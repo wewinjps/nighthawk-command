@@ -1,6 +1,14 @@
 /* 나이트호크 AI 커맨드 센터 — 화면 로직 (의존성 0) */
 (function () {
   "use strict";
+  // 점검용: 화면에서 난 오류를 세어 두면 ?debug=1 이나 외부 점검 페이지에서 바로 확인할 수 있다.
+  window.__NH_ERRORS = [];
+  window.addEventListener("error", function (e) {
+    window.__NH_ERRORS.push(String((e && e.message) || (e && e.error) || "error"));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    window.__NH_ERRORS.push("promise: " + String((e && e.reason) || "rejection"));
+  });
   var D = window.NH || {};
   var KST = "Asia/Seoul";
   var $ = function (s, r) { return (r || document).querySelector(s); };
