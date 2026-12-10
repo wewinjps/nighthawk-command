@@ -1,0 +1,23 @@
+name: Nighthawk Autopilot
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/autopilot_sync.py --out data/live-status.json --summary "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/live-status.json data/auto-content.json
+          git diff --cached --quiet || git commit -m "chore(autopilot): 무인 점검 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
