@@ -416,7 +416,8 @@
     renderReports();
     d.hidden = false;
     document.body.classList.add("no-scroll");
-    requestAnimationFrame(function () { d.classList.add("is-on"); });
+    void d.offsetWidth;   // rAF가 멈춘 환경(백그라운드 iframe)에서도 열린 상태가 되도록
+    d.classList.add("is-on");
     var panel = $(".drawer-panel", d);
     if (panel) panel.scrollTop = 0;
   }
@@ -877,7 +878,8 @@
     if (!p) return;
     p.hidden = false;
     document.body.classList.add("no-scroll");
-    requestAnimationFrame(function () { p.classList.add("is-on"); });
+    void p.offsetWidth;
+    p.classList.add("is-on");
     var fab = $("#chatFab");
     if (fab) fab.setAttribute("aria-expanded", "true");
     var topBtn = $("#chatTopBtn");
