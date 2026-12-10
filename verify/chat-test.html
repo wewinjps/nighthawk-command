@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나이트호크 v1.5.1 자동 검증</title>
+<title>나이트호크 v1.9.0 자동 검증</title>
 <style>
   body{margin:0;background:#0b0d12;color:#e6eefc;font:13px/1.5 -apple-system,'Apple SD Gothic Neo',system-ui,sans-serif}
   h1{font-size:15px;margin:14px}
@@ -16,11 +16,11 @@
 </style>
 </head>
 <body>
-<h1>나이트호크 v1.5.1 — 직통 대화 · 항목 상세/명령 · 보고함 자동 검증</h1>
+<h1>나이트호크 v1.9.0 — 직통 대화 · 항목 상세/명령 · 보고함 자동 검증</h1>
 <div id="summary">측정 중…</div>
 <div class="row">
-  <div><p class="cap">mobile 390 × 844</p><iframe id="f390" src="../index.html?v=1.5.1" width="390" height="844"></iframe></div>
-  <div><p class="cap">desktop 1280 × 800</p><iframe id="f1280" src="../index.html?v=1.5.1" width="1280" height="800"></iframe></div>
+  <div><p class="cap">mobile 390 × 844</p><iframe id="f390" src="../index.html?v=1.9.0" width="390" height="844"></iframe></div>
+  <div><p class="cap">desktop 1280 × 800</p><iframe id="f1280" src="../index.html?v=1.9.0" width="1280" height="800"></iframe></div>
 </div>
 <pre id="out"></pre>
 <script>
@@ -42,6 +42,7 @@
     w.NH_AI.callAI = function () {
       return new Promise(function (res) { setTimeout(function () { res({ text: FAKE, sources: [], grounded: false, engine: "검증엔진", model: "stub" }); }, 120); });
     };
+    w.NH_AI.callEnsemble = w.NH_AI.callAI;   // chat.js 는 callEnsemble 을 먼저 쓴다
     w.NH_AI.sanitize = function (t) { return { text: String(t || ""), hits: 0 }; };
     return true;
   }
@@ -90,6 +91,26 @@
       d.querySelectorAll("#channelsList .ch-row").length + "/" +
       d.querySelectorAll("#contestGrid .contest").length;
     log(label, counts === "9/16/18", "카드 렌더 9/16/18", counts);
+
+    /* ⓪ 자동 점검 상세가 프롬프트 재료(503·사유·진단)를 담는지 — 가짜 점검 값으로 확인 */
+    var rawLive = null;
+    try { rawLive = win.localStorage.getItem("nh.live.v1"); } catch (e) {}
+    try {
+      win.localStorage.setItem("nh.live.v1", JSON.stringify({
+        generated_at: new Date().toISOString(), runner: "github-actions",
+        summary: { total: 15, up: 14, down: 1, down_names: ["돈줄 API"], avg_ms: 400 },
+        targets: [
+          { id: "donjul-api", name: "돈줄 API", url: "https://donjul-api.onrender.com/api/health", status: 503, ok: false, ms: 1254, note: "HTTP 503" },
+          { id: "captain-ai", name: "캡틴 AI", url: "https://wewinjps.github.io/captain-ai/", status: 200, ok: true, ms: 250, note: "" }
+        ],
+        metrics: { fx: { usd_krw: 1319.26 }, blog: { posts: 20 }, tistory: { posts: 14 } }
+      }));
+    } catch (e) {}
+    var hl = "";
+    try { hl = win.NH_HEALTH.lines().join("\n"); } catch (e) { hl = "ERR " + (e && e.message); }
+    log(label, hl.indexOf("HTTP 503") >= 0 && hl.indexOf("돈줄 API") >= 0 && hl.indexOf("Render") >= 0,
+      "자동 점검 상세(코드·사유·진단) 프롬프트 반영", hl.split("\n").length + "줄");
+    try { if (rawLive) win.localStorage.setItem("nh.live.v1", rawLive); else win.localStorage.removeItem("nh.live.v1"); } catch (e) {}
 
     /* ① 직통 대화 — 열기 · 전송 · 저장 */
     click(d, "#chatFab");
@@ -141,6 +162,19 @@
     log(label, !!d.querySelector("#drawerOut .d-result"), "칩 실행 → 결과 카드");
     var outTxt = d.querySelector("#drawerOut").textContent;
     log(label, outTxt.indexOf("검증 응답") >= 0, "명령 결과 본문 렌더");
+    /* ⓪ '피클에게 바로 처리 요청' 이 3줄 초간단 요청을 복사하는지 */
+    win.__copied = "";
+    try { Object.defineProperty(win.navigator, "clipboard", { value: undefined, configurable: true }); } catch (e) {}
+    d.execCommand = function () {
+      var a = d.activeElement;
+      win.__copied = a && typeof a.value === "string" ? a.value : "";
+      return true;
+    };
+    click(d, "#dPickle");
+    await sleep(200);
+    var pkLines = String(win.__copied || "").split("\n");
+    log(label, pkLines.length === 3 && win.__copied.indexOf("· 막힘:") >= 0 && win.__copied.indexOf("· 부탁:") >= 0,
+      "피클 요청 3줄 복사", pkLines.length + "줄 · " + String(win.__copied).split("\n")[0].slice(0, 50));
     var reps = d.querySelectorAll("#drawerReports .rep").length;
     log(label, reps === 1, "보고함에 1건 기록", reps + "건");
     d.querySelector("#drawerInput").value = "이 앱 소개 문구 3안 써줘";
@@ -252,7 +286,7 @@
     var s = document.getElementById("summary");
     s.innerHTML = (fail ? "FAIL" : "PASS ") + " — " + pass + " 통과 / " + fail + " 실패 · " + results.length + "항목\n" +
       "mobile 390×844 · desktop 1280×800 · AI 호출은 검증용 가짜 응답으로 대체";
-    document.title = (fail ? "FAIL" : "PASS") + " nighthawk v1.5.1";
+    document.title = (fail ? "FAIL" : "PASS") + " nighthawk v1.9.0";
     document.body.setAttribute("data-done", fail ? "fail" : "pass");
     window.__RESULTS = results;
     /* 시험이 끝나면 이 브라우저에 남긴 가짜 대화·보고를 지운다 */
