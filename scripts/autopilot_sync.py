@@ -136,6 +136,68 @@ OPPORTUNITIES = [
 ]
 
 
+# 글로벌 발굴 카드 — 2시간마다 2개씩 돌아가며 제안한다(사실이 아니라 '각도'임을 밝힌다).
+# 전부 0원으로 시작할 수 있고, 남의 저작물을 쓰지 않는 방식만 담는다.
+GLOBAL_OPPORTUNITIES = [
+    {
+        "domain": "글로벌 마이크로 SaaS",
+        "angle": "영어권 프리랜서용 '클라이언트 견적·세금 계산기' 정적 웹앱 1장 (Cloudflare Pages 무료)",
+        "first_step": "Upwork·Reddit r/freelance에서 반복되는 계산 질문 5개를 모아 1개만 화면으로 만든다(30분)",
+        "why_free": "서버·DB 없이 정적 호스팅 + 브라우저 계산으로 동작해 비용 0원",
+        "where": "https://wewinjps.github.io/moneytools/",
+    },
+    {
+        "domain": "영문 전자책·템플릿",
+        "angle": "Gumroad용 'Notion Budget OS' 템플릿(영문) 1종 — 표지·설명·가격 $9",
+        "first_step": "기존 국문 가계부 목차를 영문으로 옮겨 Notion 페이지 1개로 만든다(40분)",
+        "why_free": "이미 만든 구조를 번역·재구성하는 방식이라 제작비 0원",
+        "where": "https://moneyarchivelab.gumroad.com",
+    },
+    {
+        "domain": "글로벌 AI 공모전",
+        "angle": "참가비 0원 해외 AI 해커톤 중 '제출물 = 데모 영상 + GitHub'인 곳만 골라 기존 앱 재제출",
+        "first_step": "Devpost에서 마감 30일 이상·참가비 0 조건으로 3건을 추린다(20분)",
+        "why_free": "이미 있는 소스·영상을 재사용하고 참가비 없는 곳만 고른다",
+        "where": "https://devpost.com/hackathons",
+    },
+    {
+        "domain": "해외 디지털 템플릿",
+        "angle": "Etsy·Creative Market용 영문 PPT/Canva 템플릿 3종을 직접 그려 업로드",
+        "first_step": "잘 팔리는 카테고리 1개를 골라 썸네일 규격과 태그 구조를 적어 둔다(20분)",
+        "why_free": "직접 만든 디자인만 올리면 되고 등록비가 없는 마켓을 고른다",
+        "where": "https://creativemarket.com",
+    },
+    {
+        "domain": "다국어 SEO 웹툴",
+        "angle": "무료 계산기 10종에 스페인어·일본어 UI를 붙여 다국어 검색 유입 만들기",
+        "first_step": "계산기 1개를 골라 화면 문구 20개를 번역 목록으로 뽑는다(25분)",
+        "why_free": "정적 파일에 언어 스위치만 추가하면 되고 번역은 직접 한다",
+        "where": "https://wewinjps.github.io/moneytools/",
+    },
+    {
+        "domain": "제휴 틈새",
+        "angle": "영문 블로그 글에 해외 SaaS 무료 체험 제휴 링크를 주제당 1개씩 붙이기",
+        "first_step": "이미 쓴 글 3편과 어울리는 제휴 프로그램 3곳을 골라 조건을 적는다(25분)",
+        "why_free": "가입비가 없는 제휴 프로그램만 쓰고, 이미 쓴 글을 수정하는 방식",
+        "where": "https://moneyarchivelab.blogspot.com",
+    },
+    {
+        "domain": "글로벌 B2B 외주",
+        "angle": "Fiverr·Upwork에 '한국어→영어 번역 + SEO 교정' 고정가 상품 1개 등록",
+        "first_step": "샘플 원고 300단어를 직접 번역해 포트폴리오 1장을 만든다(30분)",
+        "why_free": "등록비 없이 시작하고, 샘플은 직접 쓴 것만 사용한다",
+        "where": "https://www.fiverr.com",
+    },
+    {
+        "domain": "글로벌 강의·가이드",
+        "angle": "영문 'Korean market entry checklist' PDF 12쪽을 만들어 $12로 판매",
+        "first_step": "기존 사업계획서 목차에서 해외 판매자에게 필요한 항목 12개를 뽑는다(30분)",
+        "why_free": "이미 가진 문서를 영문으로 재구성하는 방식이라 비용 0원",
+        "where": "https://moneyarchivelab.gumroad.com",
+    },
+]
+
+
 def fetch(url: str, timeout: int = 20) -> tuple[int, bytes, float, str]:
     """(status, body, ms, error). 리다이렉트는 따라간다."""
     started = time.perf_counter()
@@ -432,12 +494,23 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
         ],
     })
 
-    # 6) 다분야 발굴 카드 — 6시간 단위로 3개씩 돌아가며
-    slot = (now.timetuple().tm_yday * 4) + (now.hour // 6)
+    # 6) 다분야 발굴 카드 — 2시간 단위로 국내 3개 + 글로벌 2개를 돌아가며
+    slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     picked = [OPPORTUNITIES[(slot + i) % len(OPPORTUNITIES)] for i in range(3)]
+    gpicked = [GLOBAL_OPPORTUNITIES[(slot + i) % len(GLOBAL_OPPORTUNITIES)] for i in range(2)]
     opportunities = []
     for o in picked:
         opportunities.append({
+            "scope": "KR",
+            "domain": o["domain"],
+            "angle": o["angle"],
+            "first_step": o["first_step"],
+            "why_free": o["why_free"],
+            "where": o["where"],
+        })
+    for o in gpicked:
+        opportunities.append({
+            "scope": "GLOBAL",
             "domain": o["domain"],
             "angle": o["angle"],
             "first_step": o["first_step"],
@@ -543,6 +616,39 @@ def main() -> int:
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
     write_summary(payload, content, args.summary)
+
+    # 글로벌 발굴 누적 — 같은 각도는 한 번만, 최근 200건만 남긴다(무인 24시간 순환의 기록).
+    radar_path = os.path.join(ROOT, "data", "global-radar.json")
+    radar = {"schema": 1, "updated_at": "", "count": 0, "items": []}
+    try:
+        with open(radar_path, encoding="utf-8") as f:
+            old = json.load(f)
+        if isinstance(old, dict) and isinstance(old.get("items"), list):
+            radar["items"] = old["items"]
+    except Exception:
+        pass
+    seen = {str(x.get("angle", "")) for x in radar["items"]}
+    for o in content.get("opportunities", []):
+        if o.get("scope") != "GLOBAL":
+            continue
+        if o["angle"] in seen:
+            continue
+        seen.add(o["angle"])
+        radar["items"].append({
+            "at": content["generated_at"], "domain": o["domain"], "angle": o["angle"],
+            "first_step": o["first_step"], "why_free": o["why_free"], "where": o["where"],
+            "status": "제안",
+        })
+    radar["items"] = radar["items"][-200:]
+    radar["count"] = len(radar["items"])
+    radar["updated_at"] = content["generated_at"]
+    if not args.dry_run:
+        os.makedirs(os.path.dirname(radar_path), exist_ok=True)
+        with open(radar_path, "w", encoding="utf-8") as f:
+            json.dump(radar, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        print(f"[autopilot] 글로벌 발굴 누적 {radar['count']}건 → data/global-radar.json")
+
     if not args.dry_run:
         os.makedirs(os.path.dirname(args.out), exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:

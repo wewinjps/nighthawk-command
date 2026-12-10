@@ -99,7 +99,7 @@
     <!-- 무인 상태 점검 -->
     <section class="block">
       <div class="block-head">
-        <h3>자동 점검 <span class="muted">GitHub Actions · 6시간마다</span></h3>
+        <h3>자동 점검 <span class="muted">GitHub Actions · 2시간마다 24시간</span></h3>
         <div class="head-tools">
           <span class="block-note" id="liveWhen">—</span>
           <button class="btn-mini icon" id="liveRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -129,6 +129,20 @@
       <div class="opps" id="contentOpps"></div>
       <p class="hint" id="contentHow">계산과 공개 데이터만으로 만듭니다.</p>
       <p class="hint legal-line" id="contentLegal"></p>
+    </section>
+
+    <!-- 🔄 캡틴 AI 자동 업데이트 모듈 -->
+    <section class="block" id="modBlock">
+      <div class="block-head">
+        <h3>🔄 캡틴 AI 자동 업데이트 <span class="muted">모듈은 캡틴 AI가 만들고, 화면이 스스로 받아 붙입니다</span></h3>
+        <div class="head-tools">
+          <button class="btn-mini icon" id="modRefresh" type="button" title="파일 다시 읽기" aria-label="파일 다시 읽기">↻</button>
+          <button class="btn-mini accent" id="modUpdate" type="button">🔄 지금 업데이트</button>
+        </div>
+      </div>
+      <div class="mod card" id="autoModules"></div>
+      <div class="hint" id="modOut">캡틴 AI가 0원·자체 창작 조건으로 새 수익 파이프라인을 만들어 이 카드에 바로 붙입니다. GitHub 토큰이 있으면 영구 저장, 없으면 이 기기에만.</div>
+      <p class="hint">카드의 <b>▶ 실행</b>을 누르면 그 모듈의 지시가 직통 대화로 들어가 캡틴 AI가 바로 결과물을 만듭니다. 새 모듈이 파일에 올라오면 <b>새로고침 없이</b> 다음에 화면을 열 때 자동으로 나타납니다.</p>
     </section>
 
     <section class="block">
@@ -506,6 +520,7 @@
 <script src="content.js?v=1.6.0"></script>
 <script src="autopilot.js?v=1.6.0"></script>
 <script src="update.js?v=1.6.0"></script>
+<script src="modules.js?v=1.6.0"></script>
 <script src="chat.js?v=1.6.0"></script>
 <script src="app.js?v=1.6.0"></script>
 </body>

@@ -139,6 +139,9 @@ live.js               자동 점검 표시
 content.js            무인 수익 콘텐츠 피드
 autopilot.js          AI 실행기·발굴·발행·런처 (window.NH_AI 로 엔진 노출)
 chat.js               💬 직통 대화 · 항목 상세/명령 · 보고함 · /현황 · /업데이트
+modules.js            🔄 캡틴 AI 자동 업데이트 — 모듈 카드·새 모듈 즉시 적용·커밋
+data/custom-modules.json  자동화 모듈(캡틴 AI가 추가·커밋)
+data/global-radar.json    글로벌 발굴 누적(2시간마다)
 update.js             🛠 셀프 업데이트 — 패치안 생성·문법 검사·GitHub 커밋·피클 인계
 app.js                시계·카운트다운·탭·메모·설치
 manifest.json / sw.js PWA 설치·오프라인
