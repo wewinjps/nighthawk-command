@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=1.5.1">
+<link rel="stylesheet" href="styles.css?v=2.0.0">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -33,6 +33,8 @@
       <strong id="clockTime">--:--:--</strong>
       <span id="clockDate">불러오는 중</span>
     </div>
+    <button id="briefBtn" class="btn-chat alt" type="button">🌅 아침 브리핑</button>
+    <button id="exportBtn" class="btn-chat alt" type="button">📄 현황 보고서</button>
     <button id="chatTopBtn" class="btn-chat" type="button" aria-controls="chatPane" aria-expanded="false">
       <span aria-hidden="true">💬</span> AI 대화
     </button>
@@ -53,9 +55,39 @@
   <button class="tab" type="button" data-view="desk">명령·메모</button>
 </nav>
 
+<div class="findbar">
+  <label class="find-wrap" for="nhSearch">
+    <span class="find-ico" aria-hidden="true">🔎</span>
+    <input id="nhSearch" type="search" autocomplete="off" placeholder="앱·전자책·공모전·일정을 한 글자부터 바로 찾기" aria-label="통합 검색">
+    <button id="searchClear" class="find-clear" type="button" aria-label="검색 지우기" hidden>✕</button>
+  </label>
+  <div class="find-out" id="searchOut" hidden aria-live="polite"></div>
+</div>
+
 <main>
   <!-- 대시보드 -->
   <section class="view is-active" id="view-dash">
+    <div class="summary3" id="summary3">
+      <article class="sum-card tone-money">
+        <span class="sum-k">지금 수익</span>
+        <strong class="sum-v" id="sumMoney">—</strong>
+        <span class="sum-s" id="sumMoneySub">전자책·디지털 상품</span>
+        <button class="sum-go" type="button" data-goto="channels">카탈로그 보기 →</button>
+      </article>
+      <article class="sum-card tone-time">
+        <span class="sum-k">오늘·이번 주 마감</span>
+        <strong class="sum-v" id="sumDday">—</strong>
+        <span class="sum-s" id="sumDdaySub">가장 가까운 마감</span>
+        <button class="sum-go" type="button" data-goto="contests">공모전 상세 →</button>
+      </article>
+      <article class="sum-card tone-live">
+        <span class="sum-k">24시간 무인 가동</span>
+        <strong class="sum-v" id="sumLive">—</strong>
+        <span class="sum-s" id="sumLiveSub">GitHub Actions 자동 점검</span>
+        <button class="sum-go" type="button" data-brief="1">아침 브리핑 →</button>
+      </article>
+    </div>
+
     <div class="hero-grid">
       <article class="hero card">
         <div class="hero-head">
@@ -180,9 +212,10 @@
   <section class="view" id="view-channels">
     <div class="block">
       <div class="block-head">
-        <h3>수익화 채널 현황</h3>
-        <span class="block-note" id="channelsNote">—</span>
+        <h3>수익화 채널 · 상품 카탈로그</h3>
+        <button class="btn-mini accent" id="catalogBtn" type="button">📚 전체 카탈로그</button>
       </div>
+      <p class="block-note catalog-line" id="channelsNote">—</p>
       <div class="channels card" id="channelsList"></div>
     </div>
   </section>
@@ -199,6 +232,10 @@
         <button class="filter" type="button" data-filter="마감">마감</button>
         <button class="filter" type="button" data-filter="발표">발표</button>
         <button class="filter" type="button" data-filter="일정">일정</button>
+        <span class="filters-sep" aria-hidden="true"></span>
+        <button class="filter sort is-active" type="button" data-sort="date">마감일순</button>
+        <button class="filter sort" type="button" data-sort="result">발표일순</button>
+        <button class="filter sort" type="button" data-sort="submit">출품일순</button>
       </div>
       <div class="contest-grid" id="contestGrid"></div>
     </div>
@@ -453,6 +490,13 @@
   </section>
 </main>
 
+<!-- 어느 탭에서든 바로 명령하는 캡틴 AI 빠른 명령 버 — 데스크톱은 하단, 모바일은 엄지 위치 -->
+<form class="cmdbar" id="cmdBar" autocomplete="off">
+  <span class="cmdbar-ico" aria-hidden="true">⚡</span>
+  <input id="cmdBarInput" type="text" placeholder="캡틴 AI에게 바로 명령 — 예: 아침 브리핑 / 돈줄 API 왜 빨간불?" aria-label="캡틴 AI 빠른 명령">
+  <button id="cmdBarSend" type="submit">전송</button>
+</form>
+
 <footer class="foot">
   <div class="foot-brand">
     <img src="icons/icon-192.png" alt="" width="26" height="26">
@@ -546,14 +590,14 @@
   </div>
 </div>
 
-<script src="data.js?v=1.6.0"></script>
-<script src="live.js?v=1.6.0"></script>
-<script src="content.js?v=1.6.0"></script>
-<script src="autopilot.js?v=1.9.0"></script>
-<script src="update.js?v=1.6.0"></script>
-<script src="modules.js?v=1.6.0"></script>
-<script src="ops.js?v=1.7.0"></script>
-<script src="chat.js?v=1.9.0"></script>
-<script src="app.js?v=1.6.0"></script>
+<script src="data.js?v=2.0.0"></script>
+<script src="live.js?v=2.0.0"></script>
+<script src="content.js?v=2.0.0"></script>
+<script src="autopilot.js?v=2.0.0"></script>
+<script src="update.js?v=2.0.0"></script>
+<script src="modules.js?v=2.0.0"></script>
+<script src="ops.js?v=2.0.0"></script>
+<script src="chat.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
 </body>
 </html>

@@ -744,3 +744,95 @@ body.no-scroll{overflow:hidden}
   .ops-left{width:56px}
   .ops-live{margin-left:0;flex:1 1 100%}
 }
+
+/* ═══════════════════════════════════════════════════
+   v2.0 리뉴얼 — 요약 3카드 · 통합 검색 · 빠른 명령 바 · 카탈로그
+   (가독성 우선: 큰 숫자·짧은 문장·넉넉한 여백)
+   ═══════════════════════════════════════════════════ */
+
+/* 상단 3대 요약 */
+.summary3{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:14px}
+.sum-card{position:relative;overflow:hidden;padding:16px 16px 14px;border-radius:16px;
+  border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  display:flex;flex-direction:column;gap:4px;box-shadow:0 16px 34px -26px rgba(0,0,0,.95)}
+.sum-card::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--cyan)}
+.sum-card.tone-money::before{background:var(--mint)}
+.sum-card.tone-time::before{background:var(--amber)}
+.sum-card.tone-live::before{background:var(--cyan)}
+.sum-card.is-down::before{background:var(--red)}
+.sum-k{font-size:11.5px;letter-spacing:.04em;color:var(--ink-mute);font-weight:700}
+.sum-v{font-size:clamp(18px,4.6vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.25;color:#fff}
+.sum-s{font-size:12px;color:var(--ink-dim);line-height:1.45}
+.sum-go{align-self:flex-start;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--cyan);
+  background:rgba(86,196,255,.1);border:1px solid rgba(86,196,255,.28);border-radius:999px;padding:5px 11px;cursor:pointer}
+.sum-go:hover{background:rgba(86,196,255,.18)}
+@media (min-width:760px){ .summary3{grid-template-columns:repeat(3,1fr);gap:12px} .sum-v{font-size:24px} }
+
+/* 통합 검색 */
+.findbar{padding:12px var(--pad) 0;max-width:var(--maxw);margin:0 auto;position:relative;z-index:20}
+.find-wrap{display:flex;align-items:center;gap:9px;padding:0 12px;height:48px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong)}
+.find-wrap:focus-within{border-color:rgba(86,196,255,.55);box-shadow:0 0 0 3px rgba(86,196,255,.12)}
+.find-ico{font-size:15px;opacity:.8}
+#nhSearch{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font-size:14.5px;font-family:var(--sans)}
+#nhSearch::placeholder{color:var(--ink-mute)}
+.find-clear{flex:none;width:26px;height:26px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink-dim);cursor:pointer}
+.find-out{margin-top:8px;background:var(--bg2);border:1px solid var(--line-strong);border-radius:14px;
+  padding:10px;max-height:min(58vh,460px);overflow:auto;box-shadow:0 24px 50px -24px #000}
+.find-n{margin:0 0 6px;font-size:11px;color:var(--ink-mute);font-family:var(--mono)}
+.find-list{display:flex;flex-direction:column;gap:4px}
+.find-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid transparent;color:var(--ink);cursor:pointer}
+.find-row:hover,.find-row:focus-visible{background:rgba(86,196,255,.1);border-color:rgba(86,196,255,.3)}
+.find-badge{flex:none;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:rgba(155,140,255,.16);color:#c9c2ff;border:1px solid rgba(155,140,255,.3)}
+.find-main{display:flex;flex-direction:column;min-width:0}
+.find-main b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.find-main small{font-size:11.5px;color:var(--ink-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 상단 보조 버튼 */
+.btn-chat.alt{background:rgba(255,255,255,.06);border-color:var(--line-strong);color:var(--ink-dim);font-weight:700}
+.btn-chat.alt:hover{color:#fff;border-color:rgba(86,196,255,.45)}
+
+/* 어느 탭에서나 쓰는 빠른 명령 바 */
+.cmdbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
+  width:min(760px,calc(100% - 20px));display:flex;align-items:center;gap:8px;z-index:60;
+  padding:8px 8px 8px 12px;border-radius:999px;background:rgba(10,17,32,.92);
+  border:1px solid rgba(86,196,255,.35);box-shadow:0 18px 40px -18px #000;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cmdbar-ico{font-size:15px}
+#cmdBarInput{flex:1;min-width:0;height:36px;border:0;outline:none;background:transparent;color:var(--ink);font-size:14px;font-family:var(--sans)}
+#cmdBarInput::placeholder{color:var(--ink-mute)}
+#cmdBarSend{flex:none;height:36px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;font-weight:800;font-size:13px;
+  background:linear-gradient(180deg,#7bd4ff,#3aa8e6);color:#04121f}
+#cmdBarSend:hover{filter:brightness(1.06)}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.chat-fab{bottom:calc(78px + env(safe-area-inset-bottom)) !important}
+@media (min-width:900px){ .chat-fab{bottom:calc(82px + env(safe-area-inset-bottom)) !important} }
+
+/* 드로어 안 상품 리스트 */
+.d-list{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.d-list-head{margin:0 0 2px;font-size:11px;color:var(--ink-mute);font-family:var(--mono);letter-spacing:.06em}
+.d-list-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 10px;border-radius:10px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.d-list-row b{font-size:13px;font-weight:700;line-height:1.35}
+.d-list-row small{grid-column:1;font-size:11.5px;color:var(--ink-mute);line-height:1.4}
+.d-list-row a{grid-column:2;grid-row:1/span 2;align-self:center;font-size:11.5px;font-weight:800;color:var(--cyan);
+  border:1px solid rgba(86,196,255,.3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* 공모전 카드 상세 */
+.c-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.c-prize{font-size:11.5px;font-weight:800;color:#ffd98a;background:rgba(255,176,32,.13);
+  border:1px solid rgba(255,176,32,.32);border-radius:999px;padding:2px 9px}
+.c-res{font-size:11.5px;font-weight:700;color:#a9e3ff;background:rgba(86,196,255,.12);
+  border:1px solid rgba(86,196,255,.3);border-radius:999px;padding:2px 9px}
+.ch-count{font-size:11px;font-weight:800;color:var(--mint);font-family:var(--mono);margin-left:auto;margin-right:8px}
+.filters-sep{width:1px;height:18px;background:var(--line-strong);margin:0 4px;align-self:center}
+.filter.sort{opacity:.78}
+.filter.sort.is-active{opacity:1}
+.catalog-line{margin:-4px 0 10px;font-size:12px;color:var(--ink-dim)}
+
+@media (max-width:420px){
+  .sum-v{font-size:17.5px}
+  .sum-card{padding:14px}
+  .btn-chat.alt{font-size:11px;padding:0 9px}
+}

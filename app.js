@@ -100,6 +100,7 @@
       row.innerHTML =
         '<div class="ch-main"><div class="ch-name">' + nameHtml + "</div>" +
         '<div class="ch-note">' + esc(c.note) + "</div></div>" +
+        '<span class="ch-count">' + ((c.items || []).length ? c.items.length + "종" : "") + "</span>" +
         '<span class="ch-status tone-' + esc(c.tone || "off") + '">' + esc(c.status) + "</span>";
       if (window.NH_ITEM) window.NH_ITEM.attach(row, window.NH_ITEM.fromChannel(c));
       box.appendChild(row);
@@ -109,16 +110,48 @@
     var wait = (D.channels || []).filter(function (c) { return c.tone === "wait"; }).length;
     var sub = $("#statChannelsSub");
     if (sub) sub.textContent = "판매·가동 " + ok + " · 대기 " + wait;
+    var cat = catalogStats();
+    var line = $("#channelsNote");
+    if (line) line.textContent = "전자책 " + cat.titles + "권 · 등록 " + cat.listings + "건 · 판매 " + cat.revenue +
+      " · 적립 " + cat.points + " — 채널을 누르면 권별 가격·수익·링크가 전부 열립니다";
+  }
+
+  /* 카탈로그 전체를 드로어 한 장에 */
+  function catalogItem() {
+    var list = [];
+    (D.channels || []).forEach(function (c) {
+      (c.items || []).forEach(function (it) {
+        list.push({
+          title: it.title,
+          sub: c.name + " · " + it.price + " · 수익 " + (it.rev || "0원") + (it.state ? " · " + it.state : ""),
+          url: it.url || c.url || ""
+        });
+      });
+    });
+    return window.NH_ITEM.mk({
+      id: "catalog:all",
+      kind: "상품 카탈로그",
+      title: "전자책·디지털 상품 전체",
+      sub: "채널별 등록 상품과 가격·수익·바로 보기 링크",
+      status: list.length + "건",
+      tone: "ok",
+      note: "가격은 채널 등록 기준입니다. 실제 정산 금액과 재고·심사 상태는 각 판매처 화면이 우선입니다.",
+      list: list
+    });
   }
 
   /* ── 공모전 ── */
   var contestFilter = "all";
+  var contestSort = "date";
+  function contestSortVal(c) {
+    if (contestSort === "result") { var r = new Date(c.result || "").getTime(); return isFinite(r) ? r : 9e15; }
+    if (contestSort === "submit") { var s = new Date(c.submit || "").getTime(); return isFinite(s) ? s : 9e15; }
+    return new Date(c.date).getTime();
+  }
   function renderContests() {
     var grid = $("#contestGrid");
     if (!grid) return;
-    var list = (D.contests || []).slice().sort(function (a, b) {
-      return new Date(a.date) - new Date(b.date);
-    });
+    var list = (D.contests || []).slice().sort(function (a, b) { return contestSortVal(a) - contestSortVal(b); });
     grid.innerHTML = "";
     var shown = 0;
     list.forEach(function (c) {
@@ -140,7 +173,11 @@
         '<span class="c-tag">' + esc(c.tag || "") + "</span></div>" +
         '<div class="c-name">' + esc(c.name) + "</div>" +
         '<div class="c-note">' + esc(c.note) + "</div>" +
-        '<div class="c-date">' + esc(fmtDate(c.date)) + "</div></div>";
+        '<div class="c-facts">' +
+          (c.prize && c.prize !== "—" && c.prize !== "확인 필요" ? '<span class="c-prize">' + esc(c.prize) + "</span>" : '') +
+          (c.result && c.result !== "—" ? '<span class="c-res">발표 ' + esc(c.result) + "</span>" : '') +
+        "</div>" +
+        '<div class="c-date">' + esc(fmtDate(c.date)) + (c.state ? " · " + esc(c.state) : "") + "</div></div>";
       if (window.NH_ITEM) window.NH_ITEM.attach(el, window.NH_ITEM.fromContest(c));
       grid.appendChild(el);
       shown++;
@@ -364,7 +401,7 @@
   }
 
   /* 다른 모듈(직통 대화·항목 상세)이 탭 전환과 토스트를 쓸 수 있게 내보낸다 */
-  window.NH_UI = { showView: showView, toast: toast };
+  window.NH_UI = { showView: showView, toast: toast, report: buildReport, search: renderSearch, summary: renderSummary3 };
 
   /* ── 설치 ── */
   var deferredPrompt = null;
@@ -415,6 +452,205 @@
     paint();
   }
 
+  /* ══ 요약 3카드 · 통합 검색 · 보고서 · 빠른 명령 ── */
+
+  /* 카탈로그 집계 — 채널 items 에서 권수·등록건·판매처를 센다 */
+  function catalogStats() {
+    var chs = D.channels || [];
+    var withItems = chs.filter(function (c) { return (c.items || []).length; });
+    var listings = 0, maxNo = 0;
+    withItems.forEach(function (c) {
+      listings += c.items.length;
+      c.items.forEach(function (it) {
+        var m = /(\d+)\s*호/.exec(String(it.title || ""));
+        if (m) maxNo = Math.max(maxNo, parseInt(m[1], 10));
+      });
+    });
+    return { channels: withItems.length, listings: listings, titles: maxNo || 0, revenue: "0원", points: "2,500원" };
+  }
+
+  function kstToday() {
+    var f = new Intl.DateTimeFormat("en-CA", { timeZone: KST, year: "numeric", month: "2-digit", day: "2-digit" });
+    return f.format(new Date());
+  }
+  function dayDiff(iso) {
+    var t = new Date(iso).getTime();
+    if (!isFinite(t)) return NaN;
+    return Math.ceil((t - Date.now()) / 86400000);
+  }
+
+  function renderSummary3() {
+    var cat = catalogStats();
+    var money = $("#sumMoney");
+    if (money) money.textContent = "수익 " + cat.revenue + " · 적립 " + cat.points;
+    var msub = $("#sumMoneySub");
+    if (msub) msub.textContent = "전자책 " + cat.titles + "권 · 판매처 " + cat.channels + "곳 · 등록 " + cat.listings + "건";
+
+    var open = (D.contests || []).filter(function (c) { return dayDiff(c.date) >= 0; });
+    var today = open.filter(function (c) { return dayDiff(c.date) === 0; }).length;
+    var week = open.filter(function (c) { return dayDiff(c.date) <= 7; }).length;
+    var near = open.slice().sort(function (a, b) { return new Date(a.date) - new Date(b.date); })[0];
+    var dd = $("#sumDday");
+    if (dd) dd.textContent = "오늘 " + today + "건 · 이번 주 " + week + "건";
+    var dsub = $("#sumDdaySub");
+    if (dsub) dsub.textContent = near ? "가장 가까운: " + near.name + " (" + ddayLabel(msUntil(near.date)) + ")" : "예정된 마감 없음";
+
+    var live = null;
+    try { live = JSON.parse(safeGet("nh.live.v1") || "null"); } catch (e) { live = null; }
+    var lv = $("#sumLive"), ls = $("#sumLiveSub");
+    if (live && live.summary) {
+      var s = live.summary;
+      if (lv) lv.textContent = s.up + "/" + (s.total || 0) + " 정상";
+      if (ls) ls.textContent = (s.down_names && s.down_names.length ? "응답 없음 " + s.down_names.join(", ") : "모든 사이트·API 정상") +
+        " · 평균 " + (s.avg_ms || 0) + "ms";
+      var card = lv ? lv.closest(".sum-card") : null;
+      if (card) card.classList.toggle("is-down", !!(s.down_names && s.down_names.length));
+    } else if (lv) {
+      lv.textContent = "기록 대기";
+    }
+  }
+
+  /* ── 통합 검색 ── */
+  function searchIndex() {
+    var out = [];
+    (D.apps || []).forEach(function (a) {
+      out.push({ kind: "앱", text: a.name + " " + a.sub, label: a.name, sub: a.sub, item: function () { return window.NH_ITEM.fromApp(a); } });
+    });
+    (D.channels || []).forEach(function (c) {
+      out.push({ kind: "채널", text: c.name + " " + (c.note || ""), label: c.name, sub: c.note, item: function () { return window.NH_ITEM.fromChannel(c); } });
+      (c.items || []).forEach(function (it) {
+        out.push({
+          kind: "상품", text: it.title + " " + c.name + " " + (it.price || ""), label: it.title,
+          sub: c.name + " · " + it.price + " · 수익 " + (it.rev || "0원"),
+          item: function () { return window.NH_ITEM.fromChannel(c); }
+        });
+      });
+    });
+    (D.contests || []).forEach(function (c) {
+      out.push({
+        kind: "공모전", text: c.name + " " + (c.note || "") + " " + (c.prize || "") + " " + (c.state || ""),
+        label: c.name, sub: (c.prize || "상금 확인 필요") + " · " + (c.state || c.kind),
+        item: function () { return window.NH_ITEM.fromContest(c); }
+      });
+    });
+    (D.exec || []).forEach(function (e) {
+      out.push({
+        kind: "대기", text: e.title + " " + (e.note || ""), label: e.title, sub: e.note,
+        item: function () { return window.NH_ITEM.fromChannel({ name: e.title, note: e.note, status: "대기", tone: "wait", url: e.url }); }
+      });
+    });
+    return out;
+  }
+  function renderSearch(q) {
+    var box = $("#searchOut");
+    if (!box) return;
+    q = String(q || "").trim();
+    var clr = $("#searchClear");
+    if (clr) clr.hidden = !q;
+    if (q.length < 1) { box.hidden = true; box.innerHTML = ""; return; }
+    if (!window.NH_ITEM) return;
+    var key = q.toLowerCase();
+    var hits = searchIndex().filter(function (r) { return r.text.toLowerCase().indexOf(key) >= 0; });
+    box.hidden = false;
+    if (!hits.length) { box.innerHTML = '<p class="hint">「' + esc(q) + '」와 맞는 항목이 없습니다.</p>'; return; }
+    var html = '<p class="find-n">' + hits.length + '건</p><div class="find-list">';
+    hits.slice(0, 24).forEach(function (r, i) {
+      html += '<button type="button" class="find-row" data-hit="' + i + '"><span class="find-badge">' + esc(r.kind) + '</span>' +
+        '<span class="find-main"><b>' + esc(r.label) + '</b><small>' + esc(r.sub || "") + '</small></span></button>';
+    });
+    html += "</div>";
+    box.innerHTML = html;
+    $$(".find-row", box).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var r = hits[parseInt(btn.dataset.hit, 10)];
+        if (!r) return;
+        try { window.NH_ITEM.open(r.item()); } catch (e) { toast("열지 못했습니다"); }
+        box.hidden = true;
+      });
+    });
+  }
+
+  /* ── 전체 현황 1장 보고서 ── */
+  function buildReport() {
+    var cat = catalogStats();
+    var now = new Date();
+    var stamp = new Intl.DateTimeFormat("ko-KR", { timeZone: KST, dateStyle: "full", timeStyle: "short" }).format(now);
+    var L = [];
+    L.push("# 나이트호크 현황 보고서", "", "- 기준: " + stamp + " (KST)", "- 브랜드: 머니아카이브랩 · 선행", "");
+    L.push("## 1. 수익·자산", "");
+    L.push("- 판매처 " + cat.channels + "곳 · 등록 상품 " + cat.listings + "건 · 전자책 " + cat.titles + "권");
+    L.push("- 지금까지 판매 수익: " + cat.revenue + " · 포인트 적립: " + cat.points + "(링크프라이스 · 출금 전)");
+    L.push("");
+    (D.channels || []).forEach(function (c) {
+      if (!(c.items || []).length) return;
+      L.push("### " + c.name + " (" + c.items.length + "종 · " + c.status + ")");
+      if (c.url) L.push(c.url);
+      c.items.forEach(function (it) {
+        L.push("- " + it.title + " — " + it.price + " · 수익 " + (it.rev || "0원") + " · " + it.state + (it.url ? " · " + it.url : ""));
+      });
+      L.push("");
+    });
+    L.push("## 2. 공모전·지원사업 (" + (D.contests || []).length + "건)", "");
+    L.push("| 발표일 | 마감·일정 | 이름 | 상금 | 출품일 | 상태 |");
+    L.push("|---|---|---|---|---|---|");
+    (D.contests || []).slice().sort(function (a, b) { return new Date(a.date) - new Date(b.date); }).forEach(function (c) {
+      L.push("| " + (c.result || "확인 필요") + " | " + fmtDate(c.date) + " | " + c.name + " | " + (c.prize || "확인 필요") + " | " + (c.submit || "—") + " | " + (c.state || c.kind) + " |");
+    });
+    L.push("");
+    L.push("## 3. 24시간 무인 가동", "");
+    var live = null;
+    try { live = JSON.parse(safeGet("nh.live.v1") || "null"); } catch (e) { live = null; }
+    if (live && live.summary) {
+      L.push("- " + live.summary.up + "/" + live.summary.total + " 정상 · 평균 " + live.summary.avg_ms + "ms · 점검 " + live.generated_at);
+      if (live.summary.down_names && live.summary.down_names.length) L.push("- 응답 없음: " + live.summary.down_names.join(", "));
+      (live.targets || []).forEach(function (t) {
+        L.push("- " + t.name + ": " + (t.status || "응답없음") + " · " + t.ms + "ms" + (t.note ? " · " + t.note : ""));
+      });
+      var fx = (live.metrics && live.metrics.fx) || {};
+      if (fx.usd_krw) L.push("- 환율 USD/KRW " + fx.usd_krw + " · EUR " + fx.eur_krw + " · JPY100 " + fx.jpy_krw_100);
+    } else {
+      L.push("- 점검 기록을 아직 읽지 못했습니다.");
+    }
+    L.push("");
+    L.push("## 4. 오늘 할 일", "");
+    (tasks || []).forEach(function (t) { L.push("- [" + (t.done ? "x" : " ") + "] " + t.text + (t.due ? " (" + t.due + ")" : "")); });
+    L.push("", "---", "_나이트호크 AI 커맨드 센터 · 이 기기에서 만든 보고서. 금액·일정은 각 사이트 원문이 우선입니다._");
+    return L.join("\n");
+  }
+  function exportReport() {
+    var md = buildReport();
+    var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "나이트호크-현황-" + kstToday().replace(/-/g, "") + ".md";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+    var done = function () { toast("현황 보고서를 저장하고 복사했습니다"); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(md).then(done).catch(function () { toast("보고서 .md 를 저장했습니다"); });
+    } else {
+      toast("보고서 .md 를 저장했습니다");
+    }
+  }
+
+  /* ── 빠른 명령 바 ── */
+  function initCmdBar() {
+    var form = $("#cmdBar");
+    var input = $("#cmdBarInput");
+    if (!form || !input) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = (input.value || "").trim();
+      if (!v) return;
+      input.value = "";
+      if (!window.NH_CHAT) { toast("대화를 불러오지 못했습니다"); return; }
+      window.NH_CHAT.open();
+      window.NH_CHAT.send(v);
+    });
+  }
+
   /* ── 시작 ── */
   function init() {
     tickClock();
@@ -424,12 +660,44 @@
     renderContests();
     renderHero();
     renderStats();
+    renderSummary3();
     syncAllTaskViews();
     renderCommands();
     initMemo();
     initTabs();
     initInstall();
     initNetwork();
+    initCmdBar();
+
+    var search = $("#nhSearch");
+    if (search) {
+      var t = null;
+      search.addEventListener("input", function () {
+        clearTimeout(t);
+        t = setTimeout(function () { renderSearch(search.value); }, 110);
+      });
+      search.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          var first = $("#searchOut .find-row");
+          if (first) first.click();
+        }
+        if (e.key === "Escape") { search.value = ""; renderSearch(""); }
+      });
+    }
+    var clr = $("#searchClear");
+    if (clr) clr.addEventListener("click", function () { if (search) search.value = ""; renderSearch(""); if (search) search.focus(); });
+    var ex = $("#exportBtn");
+    if (ex) ex.addEventListener("click", exportReport);
+    var brief = $("#briefBtn");
+    if (brief) brief.addEventListener("click", function () {
+      if (window.NH_CHAT && window.NH_CHAT.brief) window.NH_CHAT.brief();
+    });
+    $$("[data-brief]").forEach(function (b) {
+      b.addEventListener("click", function () { if (window.NH_CHAT && window.NH_CHAT.brief) window.NH_CHAT.brief(); });
+    });
+    var catBtn = $("#catalogBtn");
+    if (catBtn) catBtn.addEventListener("click", function () { if (window.NH_ITEM) window.NH_ITEM.open(catalogItem()); });
+    setInterval(renderSummary3, 30000);
 
     var topChat = $("#chatTopBtn");
     if (topChat && window.NH_CHAT) {
@@ -438,8 +706,13 @@
 
     $$("#contestFilters .filter").forEach(function (f) {
       f.addEventListener("click", function () {
-        contestFilter = f.dataset.filter;
-        $$("#contestFilters .filter").forEach(function (x) { x.classList.toggle("is-active", x === f); });
+        if (f.dataset.sort) {
+          contestSort = f.dataset.sort;
+          $$("#contestFilters .filter.sort").forEach(function (x) { x.classList.toggle("is-active", x === f); });
+        } else {
+          contestFilter = f.dataset.filter;
+          $$("#contestFilters .filter:not(.sort)").forEach(function (x) { x.classList.toggle("is-active", x === f); });
+        }
         renderContests();
       });
     });

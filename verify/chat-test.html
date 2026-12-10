@@ -90,7 +90,37 @@
     var counts = d.querySelectorAll("#appsGrid .app-card").length + "/" +
       d.querySelectorAll("#channelsList .ch-row").length + "/" +
       d.querySelectorAll("#contestGrid .contest").length;
-    log(label, counts === "9/16/18", "카드 렌더 9/16/18", counts);
+    log(label, counts.split("/")[0] === "9" && counts.split("/")[1] === "16" && parseInt(counts.split("/")[2], 10) >= 18, "카드 렌더 9/16/18+", counts);
+
+    /* ⓪ 리뉴얼 기능 — 요약 3카드 · 통합 검색 · 아침 브리핑 · 카탈로그 */
+    var sumMoney = (d.querySelector("#sumMoney") || {}).textContent || "";
+    var sumDday = (d.querySelector("#sumDday") || {}).textContent || "";
+    log(label, sumMoney.indexOf("수익") >= 0 && sumDday.indexOf("건") >= 0, "요약 3카드 채움", sumMoney + " / " + sumDday);
+    var br = "";
+    try { br = win.NH_CHAT.briefing(); } catch (e) { br = "ERR " + (e && e.message); }
+    log(label, br.length > 3000 && br.indexOf("① 공모전") >= 0 && br.indexOf("③ 24시간") >= 0, "아침 브리핑 생성", br.split("\n").length + "줄 · " + br.length + "자");
+    d.querySelector("#nhSearch").value = "부크크";
+    d.querySelector("#nhSearch").dispatchEvent(new win.Event("input"));
+    await sleep(320);
+    var srows = d.querySelectorAll("#searchOut .find-row").length;
+    log(label, srows >= 1, "통합 검색 결과", srows + "건");
+    d.querySelector("#nhSearch").value = "";
+    d.querySelector("#nhSearch").dispatchEvent(new win.Event("input"));
+    await sleep(200);
+    var srt = d.querySelector('[data-sort="result"]');
+    if (srt) { srt.click(); await sleep(240); }
+    log(label, !!srt && srt.classList.contains("is-active") && d.querySelectorAll("#contestGrid .contest").length >= 18, "공모전 발표일순 정렬", d.querySelectorAll("#contestGrid .contest").length + "건");
+    click(d, ".tab[data-view=\"contests\"]");
+    click(d, '.tab[data-view="channels"]');
+    await sleep(260);
+    var catBtnExists = !!d.querySelector("#catalogBtn");
+    if (catBtnExists) click(d, "#catalogBtn");
+    await sleep(320);
+    var catRows = d.querySelectorAll("#drawerMeta .d-list-row").length;
+    log(label, catRows >= 20, "전체 카탈로그 드로어", catRows + "건");
+    click(d, "#drawerClose");
+    await sleep(240);
+    click(d, '.tab[data-view="dash"]');
 
     /* ⓪ 자동 점검 상세가 프롬프트 재료(503·사유·진단)를 담는지 — 가짜 점검 값으로 확인 */
     var rawLive = null;

@@ -195,6 +195,7 @@
       note: opt.note || "",
       meta: opt.meta || [],
       facts: opt.facts || "",
+      list: opt.list || [],
       chips: opt.chips || []
     };
   }
@@ -227,6 +228,7 @@
     });
   }
   function fromChannel(c) {
+    var items = c.items || [];
     return mk({
       id: "ch:" + c.name,
       kind: "수익 채널",
@@ -236,8 +238,11 @@
       tone: c.tone,
       url: c.url || "",
       note: c.url ? "링크를 열어 실제 판매·정산 상태를 확인하세요." : "연결된 공개 링크가 아직 없습니다.",
-      meta: [["상태", c.status], ["구분", c.tone === "ok" ? "판매·가동" : c.tone === "wait" ? "대기·심사" : "미연결"]],
-      facts: c.note
+      meta: [["상태", c.status], ["등록 상품", items.length ? items.length + "종" : "—"], ["구분", c.tone === "ok" ? "판매·가동" : c.tone === "wait" ? "대기·심사" : "미연결"]],
+      list: items.map(function (it) {
+        return { title: it.title, sub: it.price + " · 수익 " + (it.rev || "0원") + (it.state ? " · " + it.state : ""), url: it.url || c.url || "" };
+      }),
+      facts: (c.note || "") + (items.length ? " / 취급 " + items.length + "종: " + items.map(function (it) { return it.title + "(" + it.price + ")"; }).join(", ") : "")
     });
   }
   function fromContest(c) {
@@ -248,9 +253,19 @@
       sub: c.note,
       status: c.kind,
       tone: c.kind === "마감" ? "wait" : "",
+      url: c.url || "",
       note: "마감·형식은 주최 측 공고가 우선입니다. 제출 전 원문을 다시 확인하세요.",
-      meta: [["일정", fmtDeadline(c.date)], ["디데이", dday(c.date)], ["구분", c.tag || c.kind]],
-      facts: "일정 " + fmtDeadline(c.date) + " (" + c.kind + ") · " + (c.note || "")
+      meta: [
+        ["마감·일정", fmtDeadline(c.date)],
+        ["디데이", dday(c.date)],
+        ["출품·접수일", c.submit || "확인 필요"],
+        ["상금", c.prize || "확인 필요"],
+        ["발표일", c.result || "확인 필요"],
+        ["상태", c.state || c.kind]
+      ],
+      facts: "마감 " + fmtDeadline(c.date) + " (" + c.kind + ") · 출품 " + (c.submit || "확인 필요") +
+        " · 상금 " + (c.prize || "확인 필요") + " · 발표 " + (c.result || "확인 필요") +
+        " · 상태 " + (c.state || "-") + " · " + (c.note || "")
     });
   }
   function fromFeed(it, edition) {
@@ -349,7 +364,35 @@
       row.innerHTML = "<b>" + esc(pair[0]) + "</b><span>" + esc(pair[1]) + "</span>";
       box.appendChild(row);
     });
-    if (!(it.meta || []).length) box.innerHTML = '<p class="hint">표시할 수치가 없습니다.</p>';
+    if (!(it.meta || []).length && !(it.list || []).length) box.innerHTML = '<p class="hint">표시할 수치가 없습니다.</p>';
+    if ((it.list || []).length) {
+      var wrap = document.createElement("div");
+      wrap.className = "d-list";
+      var head = document.createElement("p");
+      head.className = "d-list-head";
+      head.textContent = "등록 상품 " + it.list.length + "건";
+      wrap.appendChild(head);
+      it.list.forEach(function (row) {
+        var r = document.createElement("div");
+        r.className = "d-list-row";
+        var t = document.createElement("b");
+        t.textContent = row.title || "";
+        var s = document.createElement("small");
+        s.textContent = row.sub || "";
+        r.appendChild(t);
+        r.appendChild(s);
+        if (row.url) {
+          var a = document.createElement("a");
+          a.href = row.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = "보기 ↗";
+          r.appendChild(a);
+        }
+        wrap.appendChild(r);
+      });
+      box.appendChild(wrap);
+    }
   }
   function renderCheck(it) {
     var box = $("#drawerCheck");
@@ -724,7 +767,7 @@
     "- 엔진은 Gemini · Groq · ChatGPT(GitHub Models) · OpenRouter · 무키 백업(Pollinations) 순으로 쓴다. 키가 없으면 무키 백업으로 답한다고 밝힌다."
   ].join("\n");
 
-  var CHAT_CHIPS = ["오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "지금 막힌 것 뚫는 순서"];
+  var CHAT_CHIPS = ["🌅 아침 브리핑", "오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "지금 막힌 것 뚫는 순서"];
   function renderChatChips() {
     var box = $("#chatChips");
     if (!box) return;
@@ -734,7 +777,10 @@
       b.type = "button";
       b.className = "chat-chip";
       b.textContent = c;
-      b.addEventListener("click", function () { sendChat(c); });
+      b.addEventListener("click", function () {
+        if (c.indexOf("아침 브리핑") >= 0) { showBriefing(); return; }
+        sendChat(c);
+      });
       box.appendChild(b);
     });
   }
@@ -883,6 +929,10 @@
     }
     if (cmd === "현황" || cmd === "status") {
       appendChat({ role: "ai", at: new Date().toISOString(), engine: "현황 집계", text: statusDigest() });
+      return true;
+    }
+    if (cmd === "브리핑" || cmd === "brief") {
+      showBriefing(false);
       return true;
     }
     if (cmd === "업데이트" || cmd === "update") {
@@ -1062,6 +1112,114 @@
     i.style.height = Math.min(132, i.scrollHeight) + "px";
   }
 
+  /* ── 아침 브리핑 — 12/1부터 지금까지를 날짜·우선도 순으로 한 장에 ──
+     AI에게 넘기는 재료이자, 키가 없어도 그대로 읽는 정답지다(수치는 data.js·live-status.json 실값). */
+  function money(l) { return String(l == null ? "" : l).replace(/\s+/g, " ").trim(); }
+  function ddayNum(iso) {
+    var t = new Date(iso).getTime();
+    if (!isFinite(t)) return null;
+    return Math.ceil((t - Date.now()) / 86400000);
+  }
+  function dd(iso) {
+    var d = ddayNum(iso);
+    if (d === null) return "—";
+    return d >= 0 ? "D-" + d : "D+" + Math.abs(d);
+  }
+  function briefLive() {
+    try { return JSON.parse(localStorage.getItem("nh.live.v1") || "null"); } catch (e) { return null; }
+  }
+  function morningBriefing() {
+    var D = window.NH || {};
+    var ct = (D.contests || []).slice();
+    var chs = D.channels || [];
+    var open = ct.filter(function (c) { return ddayNum(c.date) !== null && ddayNum(c.date) >= 0; });
+    var today = open.filter(function (c) { return ddayNum(c.date) === 0; }).length;
+    var week = open.filter(function (c) { return ddayNum(c.date) <= 7; }).length;
+    var done = ct.filter(function (c) { return /접수|제출 완료|출품 완료|Pending|대기|판매중/.test(String(c.state || "")); }).length;
+    var listings = 0, maxNo = 0;
+    chs.forEach(function (c) {
+      (c.items || []).forEach(function (it) {
+        listings++;
+        var m = /(\d+)\s*호/.exec(String(it.title || ""));
+        if (m) maxNo = Math.max(maxNo, parseInt(m[1], 10));
+      });
+    });
+    var live = briefLive();
+    var when = new Intl.DateTimeFormat("ko-KR", { timeZone: KST, dateStyle: "full", timeStyle: "short" }).format(new Date());
+    var L = [];
+    L.push("# 🌅 아침 브리핑 — " + when + " (KST)");
+    L.push("");
+    L.push("**한 줄 요약** · 공모전 " + ct.length + "건 추적(오늘 마감 " + today + " · 이번 주 " + week + ") · 전자책 " + maxNo + "권·등록 " + listings + "건(판매 0원) · 무인 점검 " + (live && live.summary ? live.summary.up + "/" + live.summary.total + " 정상" : "기록 대기"));
+    L.push("");
+
+    /* ① 공모전·지원사업 — 발표일 임박순(없으면 마감순) */
+    var rows = ct.slice().sort(function (a, b) {
+      function k(x) { var r = new Date(x.result || "").getTime(); return isFinite(r) ? r : (new Date(x.date).getTime() + 9e12); }
+      return k(a) - k(b);
+    });
+    L.push("## ① 공모전·지원사업 " + ct.length + "건 (발표일 임박순)");
+    L.push("");
+    L.push("| 발표일 | 이름 | 상금 | 마감·일정 | 출품일 | 상태 | 확인 |");
+    L.push("|---|---|---|---|---|---|---|");
+    rows.forEach(function (c) {
+      L.push("| " + (c.result || "확인 필요") + " | " + c.name + " | " + (c.prize || "확인 필요") + " | " +
+        (c.kind === "일정" ? "일정 " : "마감 ") + dd(c.date) + "(" + String(c.date).slice(5, 10) + ") | " +
+        (c.submit || "—") + " | " + (c.state || c.kind) + " | " + (c.url ? "[열기](" + c.url + ")" : "—") + " |");
+    });
+    L.push("");
+    L.push("> 상태·상금은 내부 기록이고 주최 측 공고가 우선입니다. 표시가 '확인 필요'면 공고 원문에서 확인해야 합니다.");
+    L.push("");
+
+    /* ② 전자책·디지털 상품 — 채널별 권별 가격·수익·링크 */
+    L.push("## ② 전자책·디지털 상품 (" + maxNo + "권 · 등록 " + listings + "건 · 판매 0원)");
+    L.push("");
+    chs.forEach(function (c) {
+      if (!(c.items || []).length) return;
+      L.push("### " + c.name + " — " + c.items.length + "종 · " + c.status + (c.url ? " · " + c.url : ""));
+      c.items.forEach(function (it) {
+        L.push("- " + it.title + " · " + it.price + " · 수익 " + (it.rev || "0원") + " · " + (it.state || "") + (it.url ? " · " + it.url : ""));
+      });
+      L.push("");
+    });
+    var blogs = chs.filter(function (c) { return !(c.items || []).length; });
+    if (blogs.length) {
+      L.push("### 콘텐츠 채널");
+      blogs.forEach(function (c) { L.push("- " + c.name + " · " + c.status + " · " + (c.note || "")); });
+      L.push("");
+    }
+
+    /* ③ 무인 가동 */
+    L.push("## ③ 24시간 무인 가동");
+    if (live && live.summary) {
+      L.push("- " + live.summary.up + "/" + live.summary.total + " 정상 · 평균 " + live.summary.avg_ms + "ms · 점검 " + kstFull(live.generated_at));
+      if (live.summary.down_names && live.summary.down_names.length) L.push("- 응답 없음: " + live.summary.down_names.join(", "));
+      (live.targets || []).slice(0, 16).forEach(function (t) {
+        L.push("- " + (t.ok ? "🟢" : "🔴") + " " + t.name + " · " + (t.status || "응답없음") + " · " + t.ms + "ms" + (t.note ? " · " + t.note : ""));
+      });
+    } else {
+      L.push("- 점검 기록(data/live-status.json)을 아직 읽지 못했습니다.");
+    }
+    L.push("");
+
+    /* ④ 오늘 챙길 것 */
+    L.push("## ④ 오늘 챙길 것");
+    (D.tasks || []).forEach(function (t) { L.push("- [ ] " + t.text + (t.due ? " (" + t.due + ")" : "")); });
+    (D.contests || []).filter(function (c) { return ddayNum(c.date) !== null && ddayNum(c.date) >= 0 && ddayNum(c.date) <= 3; })
+      .forEach(function (c) { L.push("- [ ] " + c.name + " — " + dd(c.date) + " 마감, " + (c.state || "") + (c.url ? " · " + c.url : "")); });
+    L.push("");
+    L.push("---");
+    L.push("_금액·일정은 각 사이트 원문이 우선입니다. 이 브리핑은 기기에 저장된 기록과 실측 점검값만으로 만듭니다._");
+    return L.join("\n");
+  }
+  function showBriefing(echo) {
+    openChat();
+    if (echo !== false) appendChat({ role: "user", at: new Date().toISOString(), text: "🌅 아침 브리핑 — 12/1부터 지금까지 전부 정리해줘" });
+    appendChat({
+      role: "ai", at: new Date().toISOString(), engine: "캡틴 AI 브리핑 · 자동 집계",
+      text: morningBriefing()
+    });
+  }
+
   /* ── 시작 ── */
   function init() {
     chat = loadChat();
@@ -1143,7 +1301,7 @@
     fromOpp: fromOpp,
     fromIdea: fromIdea
   };
-  window.NH_CHAT = { open: openChat, close: closeChat, send: sendChat };
+  window.NH_CHAT = { open: openChat, close: closeChat, send: sendChat, brief: function () { showBriefing(true); }, briefing: morningBriefing };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
