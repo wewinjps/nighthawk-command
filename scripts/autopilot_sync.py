@@ -25,6 +25,18 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from production_bank import build_production, production_counts, CATEGORY_COUNT, CATEGORY_LABEL
+    PRODUCTION_READY = True
+except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
+    PRODUCTION_READY = False
+    build_production = None
+    production_counts = None
+    CATEGORY_COUNT = {"content": 10, "contest": 5, "growth": 5}
+    CATEGORY_LABEL = {}
+    print(f"[autopilot] 생산 모듈을 읽지 못했습니다: {_exc.__class__.__name__}", file=sys.stderr)
+
 KST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.io/nighthawk-command/)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -90,121 +102,6 @@ TOOLS = [
 BANNED = [
     "매수", "매도", "수익 보장", "수익보장", "원금 보장", "원금보장", "확정 수익", "확정수익",
     "투자 권유", "투자권유", "손실 없", "100% 수익", "고수익 보장", "목표가", "손절", "익절",
-]
-
-# 다분야 발굴 카드 — 6시간마다 3개씩 돌아가며 제안한다(사실이 아니라 '각도'임을 밝힌다).
-OPPORTUNITIES = [
-    {
-        "domain": "디지털 상품",
-        "angle": "이미 만든 전자책 5종을 주제별로 묶어 2권 번들(12,900원)로 재구성",
-        "first_step": "전자책 목차 5개를 나란히 놓고 겹치는 장을 합칠 1개를 고른다(20분)",
-        "why_free": "이미 있는 PDF를 합쳐 표지만 새로 만들면 되므로 제작비 0원",
-        "where": "https://ctee.kr/place/moneyarchivelab",
-    },
-    {
-        "domain": "AI 마이크로 웹툴",
-        "angle": "마트·가게 사장을 위한 '발주·폐기 손실 계산기' 정적 페이지 1장",
-        "first_step": "지금 매장에서 실제로 쓰는 계산 3가지를 적고 그중 하나를 화면으로 정한다(15분)",
-        "why_free": "HTML 한 장로 동작하고 서버·API가 필요 없다",
-        "where": "https://wewinjps.github.io/moneytools/",
-    },
-    {
-        "domain": "B2B 외주",
-        "angle": "소상공인 정부지원 신청서 작성 대행(신청서+사업계획서 10쪽)",
-        "first_step": "최근 공고 1건을 골라 요구 서류 목록만 뽑아 둔다(25분)",
-        "why_free": "서류 작업만으로 거래되며 사업자 없이 외주 플랫폼에서 시작 가능",
-        "where": "https://dolpagu.com",
-    },
-    {
-        "domain": "글로벌 공모전",
-        "angle": "이미 만든 동네 앱에 다른 나라 언어 1개를 더 붙여 해외 해커톤에 다시 제출",
-        "first_step": "제출했던 앱 중 조건이 살아 있는 공모전 1건을 골라 마감만 다시 확인(10분)",
-        "why_free": "이미 있는 소스·영상을 재사용하고 참가비가 없는 곳만 골라한다",
-        "where": "https://wewinjps.github.io/sunhaeng/",
-    },
-    {
-        "domain": "국내 공모전·지원사업",
-        "angle": "지자체 상금 공모전 중 서류만으로 끝나는(발표 없는) 곳을 골라 사업계획서 재활용",
-        "first_step": "마감 30일 이상 남은 공고 3건을 추려 제출 서류를 비교한다(20분)",
-        "why_free": "이미 쓴 사업계획서를 배점표에 맞춰 고치는 방식이라 비용 0원",
-        "where": "https://wewinjps.github.io/nighthawk-command/#view-contests",
-    },
-    {
-        "domain": "SEO·제휴 틈새",
-        "angle": "영문 블로그 20편에 '무료 계산기' 내부 링크를 2개씩 다시 붙여 체류·전환 올리기",
-        "first_step": "글 3편을 골라 어울리는 계산기 1개와 상품 링크를 정한다(25분)",
-        "why_free": "이미 발행된 글을 수정하는 것이라 비용도 위험도 없다",
-        "where": "https://moneyarchivelab.blogspot.com",
-    },
-    {
-        "domain": "소상공인·실생활 자동화",
-        "angle": "부모님 국수집 리뷰·키워드 모니터링을 매일 아침 자동 수집해 문자용 요약 만들기",
-        "first_step": "리뷰가 올라오는 곳 2곳을 정해 주소와 점검 항목을 적는다(15분)",
-        "why_free": "공개 페이지를 읽는 것만으로 되고 서버는 무료 정적 호스팅으로 충분",
-        "where": "https://wewinjps.github.io/nighthawk-command/",
-    },
-]
-
-
-# 글로벌 발굴 카드 — 2시간마다 2개씩 돌아가며 제안한다(사실이 아니라 '각도'임을 밝힌다).
-# 전부 0원으로 시작할 수 있고, 남의 저작물을 쓰지 않는 방식만 담는다.
-GLOBAL_OPPORTUNITIES = [
-    {
-        "domain": "글로벌 마이크로 SaaS",
-        "angle": "영어권 프리랜서용 '클라이언트 견적·세금 계산기' 정적 웹앱 1장 (Cloudflare Pages 무료)",
-        "first_step": "Upwork·Reddit r/freelance에서 반복되는 계산 질문 5개를 모아 1개만 화면으로 만든다(30분)",
-        "why_free": "서버·DB 없이 정적 호스팅 + 브라우저 계산으로 동작해 비용 0원",
-        "where": "https://wewinjps.github.io/moneytools/",
-    },
-    {
-        "domain": "영문 전자책·템플릿",
-        "angle": "Gumroad용 'Notion Budget OS' 템플릿(영문) 1종 — 표지·설명·가격 $9",
-        "first_step": "기존 국문 가계부 목차를 영문으로 옮겨 Notion 페이지 1개로 만든다(40분)",
-        "why_free": "이미 만든 구조를 번역·재구성하는 방식이라 제작비 0원",
-        "where": "https://moneyarchivelab.gumroad.com",
-    },
-    {
-        "domain": "글로벌 AI 공모전",
-        "angle": "참가비 0원 해외 AI 해커톤 중 '제출물 = 데모 영상 + GitHub'인 곳만 골라 기존 앱 재제출",
-        "first_step": "Devpost에서 마감 30일 이상·참가비 0 조건으로 3건을 추린다(20분)",
-        "why_free": "이미 있는 소스·영상을 재사용하고 참가비 없는 곳만 고른다",
-        "where": "https://devpost.com/hackathons",
-    },
-    {
-        "domain": "해외 디지털 템플릿",
-        "angle": "Etsy·Creative Market용 영문 PPT/Canva 템플릿 3종을 직접 그려 업로드",
-        "first_step": "잘 팔리는 카테고리 1개를 골라 썸네일 규격과 태그 구조를 적어 둔다(20분)",
-        "why_free": "직접 만든 디자인만 올리면 되고 등록비가 없는 마켓을 고른다",
-        "where": "https://creativemarket.com",
-    },
-    {
-        "domain": "다국어 SEO 웹툴",
-        "angle": "무료 계산기 10종에 스페인어·일본어 UI를 붙여 다국어 검색 유입 만들기",
-        "first_step": "계산기 1개를 골라 화면 문구 20개를 번역 목록으로 뽑는다(25분)",
-        "why_free": "정적 파일에 언어 스위치만 추가하면 되고 번역은 직접 한다",
-        "where": "https://wewinjps.github.io/moneytools/",
-    },
-    {
-        "domain": "제휴 틈새",
-        "angle": "영문 블로그 글에 해외 SaaS 무료 체험 제휴 링크를 주제당 1개씩 붙이기",
-        "first_step": "이미 쓴 글 3편과 어울리는 제휴 프로그램 3곳을 골라 조건을 적는다(25분)",
-        "why_free": "가입비가 없는 제휴 프로그램만 쓰고, 이미 쓴 글을 수정하는 방식",
-        "where": "https://moneyarchivelab.blogspot.com",
-    },
-    {
-        "domain": "글로벌 B2B 외주",
-        "angle": "Fiverr·Upwork에 '한국어→영어 번역 + SEO 교정' 고정가 상품 1개 등록",
-        "first_step": "샘플 원고 300단어를 직접 번역해 포트폴리오 1장을 만든다(30분)",
-        "why_free": "등록비 없이 시작하고, 샘플은 직접 쓴 것만 사용한다",
-        "where": "https://www.fiverr.com",
-    },
-    {
-        "domain": "글로벌 강의·가이드",
-        "angle": "영문 'Korean market entry checklist' PDF 12쪽을 만들어 $12로 판매",
-        "first_step": "기존 사업계획서 목차에서 해외 판매자에게 필요한 항목 12개를 뽑는다(30분)",
-        "why_free": "이미 가진 문서를 영문으로 재구성하는 방식이라 비용 0원",
-        "where": "https://moneyarchivelab.gumroad.com",
-    },
 ]
 
 
@@ -447,11 +344,12 @@ def krw(v: float) -> str:
     return f"{round(v):,}원"
 
 
-def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
-    """무인 자동 수익 콘텐츠 — 계산·공개 데이터만으로 만드는 일일 브리핑.
+def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
+    """무인 생산 라인 — 계산 브리핑 4건 + 콘텐츠 10건 + 공모전 5건 + 영업 발굴 5건.
 
     법적 위험을 줄이라: 사실(환율·수수료·응답시간)만 쓰고, 전망·추천·보장은 쓰지 않는다.
     모든 항목 끝에 실제 판매 중인 상품·도구 링크(CTA)를 붙인다.
+    앱·채널 15곳 헬스체크는 여기서 만들지 않는다(별도 모니터링 = data/live-status.json).
     """
     now = datetime.now(KST)
     day = now.timetuple().tm_yday
@@ -475,6 +373,7 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
         items.append({
             "id": "fx",
             "kind": "환율·정산",
+            "category": "brief",
             "title": f"$1 = {usd:,.0f}원 — 해외 판매 가격 원화 환산",
             "body": "\n".join(lines),
             "cta": [
@@ -504,6 +403,7 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
     items.append({
         "id": "margin",
         "kind": "가격·마진",
+        "category": "brief",
         "title": "9,900원 상품, 실제로 얼마가 남을까",
         "body": body,
         "cta": [
@@ -517,6 +417,7 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
     items.append({
         "id": "tool",
         "kind": "오늘의 툴",
+        "category": "brief",
         "title": tname + " — 3분이면 끝납니다",
         "body": "\n".join([
             tdesc + "할 수 있는 무료 계산기입니다. 설치·가입·결제 없이 바로 열립니다.",
@@ -534,38 +435,13 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
         ],
     })
 
-    # 4) 수익 통로 생존 점검
-    ok_rows = [r for r in rows if r["ok"]]
-    slow = max(ok_rows, key=lambda r: r["ms"]) if ok_rows else None
-    fast = min(ok_rows, key=lambda r: r["ms"]) if ok_rows else None
-    lines = [f"점검한 {len(rows)}곳 중 {len(ok_rows)}곳이 정상 응답했습니다."]
-    if slow:
-        lines.append(f"가장 느린 곳은 {slow['name']}({slow['ms']}ms), 가장 빠른 곳은 {fast['name']}({fast['ms']}ms)입니다.")
-    down = [r["name"] for r in rows if not r["ok"]]
-    lines.append("응답이 없던 곳: " + (", ".join(down) if down else "없음"))
-    if blog.get("posts"):
-        lines.append(f"영문 블로그 글 {blog['posts']}편이 검색에 올라가 있습니다.")
-    if tistory.get("posts"):
-        lines.append(f"티스토리 {tistory['posts']}편이 발행 상태입니다.")
-    lines += ["", "글이 쌓일수록 검색으로 들어오는 사람이 늘고, 그 글이 상품 페이지로 이어집니다."]
-    items.append({
-        "id": "health",
-        "kind": "수익 통로",
-        "title": "판매로 이어지는 길이 다 열려 있는지",
-        "body": "\n".join(lines),
-        "cta": [
-            {"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"},
-            {"label": "티스토리", "url": "https://view78561.tistory.com"},
-            {"label": "돌파구 외주", "url": STORE_LINKS[2][1]},
-        ],
-    })
-
     # 5) 연말 D-day
     end = datetime(now.year, 12, 31, 23, 59, tzinfo=KST)
     left = (end - now).days
     items.append({
         "id": "yearend",
         "kind": "D-day",
+        "category": "brief",
         "title": f"올해가 {left}일 남았습니다",
         "body": "\n".join([
             f"12월 31일까지 {left}일 남았습니다.",
@@ -583,44 +459,42 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
         ],
     })
 
-    # 6) 다분야 발굴 카드 — 2시간 단위로 국내 3개 + 글로벌 2개를 돌아가며
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 10 + 공모전 5 + 발굴 5 (최소 20건)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
-    picked = [OPPORTUNITIES[(slot + i) % len(OPPORTUNITIES)] for i in range(3)]
-    gpicked = [GLOBAL_OPPORTUNITIES[(slot + i) % len(GLOBAL_OPPORTUNITIES)] for i in range(2)]
-    opportunities = []
-    for o in picked:
-        opportunities.append({
-            "scope": "KR",
-            "domain": o["domain"],
-            "angle": o["angle"],
-            "first_step": o["first_step"],
-            "why_free": o["why_free"],
-            "where": o["where"],
-        })
-    for o in gpicked:
-        opportunities.append({
-            "scope": "GLOBAL",
-            "domain": o["domain"],
-            "angle": o["angle"],
-            "first_step": o["first_step"],
-            "why_free": o["why_free"],
-            "where": o["where"],
-        })
+    production = build_production(slot, now) if PRODUCTION_READY else []
+    items.extend(production)
+    counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
+    if counts.get("content", 0) < CATEGORY_COUNT["content"] or counts.get("contest", 0) < CATEGORY_COUNT["contest"] \
+            or counts.get("growth", 0) < CATEGORY_COUNT["growth"]:
+        raise SystemExit(f"[autopilot] 생산량 부족 — {counts} (콘텐츠 10·공모전 5·발굴 5 이상이어야 함)")
 
     payload = {
-        "schema": 1,
+        "schema": 2,
         "generated_at": now.isoformat(timespec="seconds"),
         "edition": now.strftime("%Y-%m-%d"),
+        "slot": slot,
         "runner": "github-actions" if os.environ.get("GITHUB_RUN_ID") else "manual",
         "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
         "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
+        "production": {
+            "counts": counts,
+            "targets": CATEGORY_COUNT,
+            "labels": CATEGORY_LABEL,
+            "total_this_run": len(items),
+            "note": "2시간마다 콘텐츠 10건+ · 공모전 패키지 5건+ · 영업 발굴 5건+를 새로 만듭니다.",
+        },
+        "monitor": {
+            "separated": True,
+            "file": "data/live-status.json",
+            "targets": len(TARGETS),
+            "note": "앱·채널 헬스체크 15곳은 '모니터링' 화면에서만 봅니다(생산 라인과 분리).",
+        },
         "items": items,
-        "opportunities": opportunities,
         "legal": {"banned_words": BANNED, "hits": []},
     }
 
     # 금칙어는 실제 문구에만 검사한다(금칙어 목록 자체는 제외).
-    body_text = json.dumps(payload["items"], ensure_ascii=False) + json.dumps(payload["opportunities"], ensure_ascii=False) + payload["notice"] + payload["how"]
+    body_text = json.dumps(payload["items"], ensure_ascii=False) + payload["notice"] + payload["how"]
     hits = [w for w in BANNED if w in body_text]
     if hits:
         raise SystemExit(f"[autopilot] 금칙어가 생성문에 들어갔습니다: {hits}")
@@ -683,7 +557,8 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"- 응답 없음: {', '.join(s['down_names']) if s['down_names'] else '없음'}",
         f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
         f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
-        f"- 오늘의 무인 콘텐츠 {len(content['items'])}건 · 발굴 각도 {len(content['opportunities'])}건",
+        f"- 이번 회차 생산 **{content['production']['total_this_run']}건** "
+        f"(콘텐츠 {content['production']['counts']['content']} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
         "",
         "| 채널 | 코드 | 응답 |",
         "|---|---|---|",
@@ -741,11 +616,13 @@ def main() -> int:
     }
 
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    content = build_content(rows, fx, blog, tistory)
+    content = build_content(fx, blog, tistory)
     ctext = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
     print(f"[autopilot] {payload['summary']['up']}/{payload['summary']['total']} 정상 · "
           f"평균 {payload['summary']['avg_ms']}ms · {payload['generated_at']}")
-    print(f"[autopilot] 오늘의 콘텐츠 {len(content['items'])}건 생성 (금칙어 0건 확인)")
+    print(f"[autopilot] 이번 회차 생산 {content['production']['total_this_run']}건 "
+          f"(콘텐츠 {content['production']['counts']['content']} · 공모전 {content['production']['counts']['contest']} "
+          f"· 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})")
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
     write_summary(payload, content, args.summary)
@@ -761,16 +638,17 @@ def main() -> int:
             radar["items"] = old["items"]
     except Exception:
         pass
-    seen = {str(x.get("angle", "")) for x in radar["items"]}
-    for o in content.get("opportunities", []):
-        if o.get("scope") != "GLOBAL":
+    seen = {str(x.get("title", "")) for x in radar["items"]}
+    for o in content.get("items", []):
+        if o.get("category") != "growth":
             continue
-        if o["angle"] in seen:
+        if o["title"] in seen:
             continue
-        seen.add(o["angle"])
+        seen.add(o["title"])
         radar["items"].append({
-            "at": content["generated_at"], "domain": o["domain"], "angle": o["angle"],
-            "first_step": o["first_step"], "why_free": o["why_free"], "where": o["where"],
+            "at": content["generated_at"], "domain": o.get("kind", "발굴"), "angle": o["title"],
+            "first_step": (o.get("tags") or [""])[0], "why_free": "0원·자체 창작",
+            "where": ((o.get("cta") or [{}])[0].get("url") or ""),
             "status": "제안",
         })
     radar["items"] = radar["items"][-200:]

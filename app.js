@@ -227,6 +227,8 @@
       return t > 0 && t < 7 * 86400000;
     }).length;
     setText("#statUpcoming", week);
+    var tm = $("#tabMonitor");
+    if (tm && D.monitor && D.monitor.targets) tm.textContent = String(D.monitor.targets);
     var asOf = $("#asOf");
     if (asOf) asOf.textContent = "데이터 기준 — " + (D.asOf || "—");
   }

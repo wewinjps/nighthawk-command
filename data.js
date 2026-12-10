@@ -2,8 +2,13 @@
    숫자와 날짜는 2026-12-09 19:06 통합 기록에서 옮겼고, 확인 가능한 것은 2026-12-10 14:00에 다시 확인했다.
    주최 측 공고가 바뀌면 CONTESTS 의 date 만 고치면 D-day 가 다시 계산된다. */
 window.NH = {
-  asOf: "2026-12-09 19:06 기준 · 2026-12-10 14:00 링크 확인",
+  asOf: "2026-12-11 04:30 기준 · 무인 생산·모니터링 분리 반영",
   monthSubs: 44,
+
+  /* 2시간마다 도는 무인 생산 라인의 회차 목표 (scripts/production_bank.py 와 같은 값) */
+  prod: { cycle: "2시간", content: 10, contest: 5, growth: 5, brief: 4, perRun: 24 },
+  /* 앱·채널 헬스체크 — 생산 라인과 분리된 '모니터링' 화면 담당 */
+  monitor: { targets: 15, cycle: "2시간", file: "data/live-status.json" },
 
   apps: [
     { name: "캡틴 AI", sub: "내 개인 AI 비서 · 무료 멀티 모델", url: "https://wewinjps.github.io/captain-ai/", tag: "v5.1.0", hue: "cyan" },

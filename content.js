@@ -1,12 +1,21 @@
-/* 📰 무인 자동 수익 콘텐츠 — GitHub Actions 가 만든 data/auto-content.json 을 그린다. */
+/* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
+   콘텐츠 10건 · 공모전 패키지 5건 · 영업 발굴 5건 · 계산 브리핑 4건(회차당 24건).
+   앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
-  var CACHE_KEY = "nh.content.v1";
+  var CACHE_KEY = "nh.content.v2";
+  var ORDER = ["content", "contest", "growth", "brief"];
+  var TITLE = {
+    content: "무인 수익 콘텐츠·카피",
+    contest: "고상금 공모전 1등 패키지",
+    growth: "신규 수익·영업 발굴",
+    brief: "오늘의 계산 브리핑"
+  };
+  var EMOJI = { content: "✍️", contest: "🏆", growth: "🚀", brief: "🧮" };
   var $ = function (s) { return document.querySelector(s); };
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -57,6 +66,10 @@
         out.push("<ol>" + oitems.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + "</ol>");
         continue;
       }
+      if (/^>\s?/.test(l)) {
+        out.push("<blockquote>" + inline(l.replace(/^>\s?/, "")) + "</blockquote>");
+        i++; continue;
+      }
       if (!l.trim()) { i++; continue; }
       out.push("<p>" + inline(l) + "</p>");
       i++;
@@ -64,53 +77,114 @@
     return out.join("");
   }
 
+  function categoryOf(it) {
+    if (it.category) return it.category;
+    return "brief";
+  }
+
+  function renderCard(it, open) {
+    var card = document.createElement("details");
+    card.className = "feedcard pcard";
+    if (open) card.open = true;
+    var tags = (it.tags || []).slice(0, 4).map(function (t) {
+      return '<span class="tagchip">' + esc(t) + "</span>";
+    }).join("");
+    var meta = [];
+    if (it.est_min) meta.push("⏱ " + it.est_min + "분");
+    if (it.deadline) meta.push("📅 " + String(it.deadline).slice(0, 10));
+    if (it.prize) meta.push("💰 " + it.prize);
+    var cta = (it.cta || []).map(function (c, idx) {
+      return '<a class="cta' + (idx === 0 ? " primary" : "") + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
+        esc(c.label) + " ↗</a>";
+    }).join("");
+    card.innerHTML =
+      '<summary class="pcard-sum">' +
+        '<span class="fkind">' + esc(it.kind || "초안") + "</span>" +
+        '<span class="pcard-title">' + esc(it.title) + "</span>" +
+        '<span class="pcard-open" aria-hidden="true">＋</span>' +
+      "</summary>" +
+      '<div class="pmeta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + tags + "</div>" +
+      '<div class="feed-body">' + mdToHtml(it.body) + "</div>" +
+      '<div class="feed-cta">' + cta + "</div>";
+    if (window.NH_ITEM && window.NH_ITEM.fromFeed) {
+      try { window.NH_ITEM.attach(card, window.NH_ITEM.fromFeed(it, it.made_at || "")); } catch (e) {}
+    }
+    return card;
+  }
+
+  function renderSummary(d) {
+    var box = $("#prodSummary");
+    if (!box) return;
+    var p = d.production || {};
+    var c = p.counts || {};
+    var total = p.total_this_run || (d.items || []).length;
+    var chips = [
+      ["총", total + "건"],
+      ["콘텐츠", (c.content || 0) + "건"],
+      ["공모전", (c.contest || 0) + "건"],
+      ["발굴", (c.growth || 0) + "건"],
+      ["브리핑", (c.brief || 0) + "건"]
+    ];
+    box.innerHTML = '<div class="prod-chips">' + chips.map(function (x) {
+      return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
+    }).join("") + "</div>" +
+      '<p class="prod-note">' + esc((p.note || "2시간마다 새로 만듭니다.")) +
+      (d.slot != null ? " · 회차 " + esc(d.slot) : "") + "</p>";
+  }
+
+  function renderGroups(d) {
+    var box = $("#prodGroups");
+    if (!box) return;
+    box.innerHTML = "";
+    var items = d.items || [];
+    var buckets = { content: [], contest: [], growth: [], brief: [] };
+    items.forEach(function (it) {
+      var c = categoryOf(it);
+      if (!buckets[c]) buckets[c] = [];
+      buckets[c].push(it);
+    });
+    // 예전 저장본(opportunities) 호환 — 발굴 묶음으로 붙인다.
+    (d.opportunities || []).forEach(function (o) {
+      buckets.growth.push({
+        kind: o.domain, title: o.angle, category: "growth",
+        body: "**첫 단계** " + (o.first_step || "") + "\n\n**0원 이유** " + (o.why_free || ""),
+        cta: o.where ? [{ label: "관련 페이지 열기", url: o.where }] : [],
+        tags: [o.scope === "GLOBAL" ? "글로벌" : "국내"]
+      });
+    });
+    ORDER.forEach(function (cat) {
+      var list = buckets[cat] || [];
+      if (!list.length) return;
+      var sec = document.createElement("section");
+      sec.className = "prod-group";
+      sec.innerHTML = '<div class="prod-group-head"><h4>' + EMOJI[cat] + " " + esc(TITLE[cat]) +
+        "</h4><span>" + list.length + "건</span></div>";
+      var feed = document.createElement("div");
+      feed.className = "feed";
+      list.forEach(function (it, i) { feed.appendChild(renderCard(it, i === 0)); });
+      sec.appendChild(feed);
+      box.appendChild(sec);
+    });
+  }
+
   function render(d) {
     var head = $("#contentWhen");
     if (head) {
-      head.textContent = (d.edition || "") + " · " + (d.runner === "github-actions" ? "무인 생성" : "수동 생성");
+      var when = d.generated_at ? new Date(d.generated_at) : null;
+      var t = "";
+      try {
+        t = when ? new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(when) : "";
+      } catch (e) { t = ""; }
+      head.textContent = (d.edition || "") + (t ? " " + t : "") + " · " + (d.runner === "github-actions" ? "무인 생성" : "수동 생성");
     }
     var note = $("#contentHow");
     if (note) note.textContent = d.how || "";
-    var box = $("#contentFeed");
-    if (!box) return;
-    box.innerHTML = "";
-    (d.items || []).forEach(function (it) {
-      var card = document.createElement("article");
-      card.className = "feedcard";
-      var cta = (it.cta || []).map(function (c, idx) {
-        return '<a class="cta' + (idx === 0 ? " primary" : "") + '" href="' + esc(c.url) + '" target="_blank" rel="noopener">' +
-          esc(c.label) + " ↗</a>";
-      }).join("");
-      card.innerHTML = '<div class="feed-head"><span class="fkind">' + esc(it.kind) + "</span>" +
-        "<h4>" + esc(it.title) + "</h4></div>" +
-        '<div class="feed-body">' + mdToHtml(it.body) + "</div>" +
-        '<div class="feed-cta">' + cta + "</div>";
-      if (window.NH_ITEM) window.NH_ITEM.attach(card, window.NH_ITEM.fromFeed(it, d.edition));
-      box.appendChild(card);
-    });
     var legal = $("#contentLegal");
     if (legal) {
       legal.textContent = (d.notice || "") + " (금칙어 검사: 위험 표현 " + ((d.legal && d.legal.hits) || []).length + "건)";
     }
-    renderOpps(d.opportunities || []);
-  }
-
-  function renderOpps(list) {
-    var box = $("#contentOpps");
-    if (!box) return;
-    if (!list.length) { box.innerHTML = ""; return; }
-    box.innerHTML = '<div class="opps-title">🔍 다분야 발굴 각도 <span>6시간마다 3개씩 돌아갑니다</span></div>';
-    list.forEach(function (o) {
-      var card = document.createElement("article");
-      card.className = "opp";
-      card.innerHTML = '<div class="opp-top"><span class="opp-dom">' + esc(o.domain) + "</span></div>" +
-        '<p class="opp-angle">' + esc(o.angle) + "</p>" +
-        '<div class="opp-row"><b>첫 단계</b><span>' + esc(o.first_step) + "</span></div>" +
-        '<div class="opp-row"><b>0원 이유</b><span>' + esc(o.why_free) + "</span></div>" +
-        (o.where ? '<a class="cta" href="' + esc(o.where) + '" target="_blank" rel="noopener">관련 페이지 열기 ↗</a>' : "");
-      if (window.NH_ITEM) window.NH_ITEM.attach(card, window.NH_ITEM.fromOpp(o));
-      box.appendChild(card);
-    });
+    renderSummary(d);
+    renderGroups(d);
   }
 
   function load() {
@@ -120,12 +194,25 @@
       .catch(function () {
         var raw = safeGet(CACHE_KEY);
         if (raw) { try { render(JSON.parse(raw)); return; } catch (e) {} }
-        var box = $("#contentFeed");
-        if (box) box.innerHTML = '<p class="hint">첫 무인 생성이 끝나면 여기에 오늘의 콘텐츠가 채워집니다.</p>';
+        var box = $("#prodGroups");
+        if (box) box.innerHTML = '<p class="hint">첫 무인 생성이 끝나면 여기에 이번 회차 산출물이 채워집니다.</p>';
       });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
-  else load();
-  setInterval(load, 30 * 60 * 1000);
+  function init() {
+    load();
+    setInterval(load, 30 * 60 * 1000);
+    var btn = $("#prodRefresh");
+    if (btn) btn.addEventListener("click", function () {
+      btn.classList.add("is-spin");
+      load();
+      setTimeout(function () { btn.classList.remove("is-spin"); }, 900);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") load();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

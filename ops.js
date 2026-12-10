@@ -66,12 +66,12 @@
     { id: "op-funding", owner: "피클", kind: "지원금", title: "창업지원금·정부지원 일정", repeat: "", when: "", status: "준비", tone: "wait",
       detail: "초기창업패키지·사회적기업·대구 상주기업 등 지원사업은 법인 설립 후 순서로 진행합니다. 마감이 급한 것만 먼저 접수합니다.",
       checklist: ["법인 설립 후 신청 가능 여부 확인", "사업계획서 최신본 유지", "마감 30일 내 공고 3건 추적"], url: "" },
-    { id: "op-actions", owner: "캡틴 AI", kind: "무인", title: "GitHub Actions 무인 점검 (2시간 순환)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
-      detail: "autopilot_sync.py가 15곳 응답·환율·블로그 글 수·무인 콘텐츠를 만들고 data/*.json에 커밋합니다. 실패하면 다음 순환에서 회복되고, 같은 오류가 반복될 때만 알립니다.",
-      checklist: ["마지막 실행 성공 확인", "응답 없는 사이트 확인", "글로벌 발굴 누적 확인"], url: "https://github.com/wewinjps/nighthawk-command/actions" },
-    { id: "op-discover", owner: "캡틴 AI", kind: "무인", title: "오토파일럿 발굴·콘텐츠 생성", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
-      detail: "국내 3개 + 글로벌 2개 각도를 2시간마다 돌려 data/auto-content.json·data/global-radar.json에 누적합니다. 0원·자체 창작·금칙어 0건.",
-      checklist: ["오늘 발굴 카드 확인", "실행할 것 1개 고르기"], url: "https://wewinjps.github.io/nighthawk-command/#view-dash" }
+    { id: "op-actions", owner: "캡틴 AI", kind: "무인", title: "📡 모니터링 — 앱·채널 15곳 헬스체크 (2시간 순환)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+      detail: "autopilot_sync.py가 자체 앱 9개·수익 채널 6곳의 응답·지연·환율·블로그 글 수를 점검해 data/live-status.json에 남깁니다. 생산 라인과 분리해 '모니터링' 화면에서만 봅니다. Render 무료 티어는 슬립을 재시도로 가려냅니다.",
+      checklist: ["마지막 실행 성공 확인", "응답 없는 사이트 확인", "Render 콜드 스타트 여부 확인"], url: "https://github.com/wewinjps/nighthawk-command/actions" },
+    { id: "op-discover", owner: "캡틴 AI", kind: "무인", title: "🦅 무인 생산 라인 — 회차당 24건 (콘텐츠 10·공모전 5·발굴 5·브리핑 4)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+      detail: "production_bank.py가 회차마다 콘텐츠·카피 10건, 고상금 공모전 1등 초안·배점 패키지 5건, 신규 수익·외주·제휴·마트/소상공인 영업 각도 5건을 새로 만들어 data/auto-content.json에 남깁니다. 0원·자체 창작·금칙어 0건, 확인 안 된 수치는 '공고 원문 확인'으로 표시합니다.",
+      checklist: ["이번 회차 24건 확인", "첫 단계 1개 실제로 실행", "공모전 마감 임박 1건 점검"], url: "https://wewinjps.github.io/nighthawk-command/#view-dash" }
   ];
 
   var S = { items: [], done: {}, filter: "전체" };

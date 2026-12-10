@@ -58,12 +58,14 @@
   function groqKey() { return (lsGet("mas.groqKey") || "").trim(); }
   function orKey() { return (lsGet("mas.orKey") || "").trim(); }
 
-  /* 2026-12-10 실호출 확인: 3.5 flash-lite 0.6초 · flash-lite-latest 1.5초 · 3.5 flash 2.4초 · 3.6 flash 3.9초.
-     2.5/2.0 flash와 3.1 flash-lite는 퇴역·혼잡, llama-3.3은 퇴역(404). */
-  var GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-pro-latest"];
+  /* 2026-12-11 실호출 재확인(무료 키): 3.1 flash-lite 0.39초로 가장 빠름 · 3.5 flash 3.1초 · 3.5 flash-lite 7.6초.
+     flash-lite-latest·3.8 flash·flash-latest는 20초 넘게 무응답이라 뒤로 뺐다. llama-3.3은 퇴역(404). */
+  var GEMINI_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-flash-lite-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-flash-latest"];
   var GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
   var GH_MODELS = ["openai/gpt-4o", "openai/gpt-4.1", "openai/gpt-4o-mini"];
-  var OR_MODELS = ["google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "liquid/lfm-3-1.7b:free"];
+  /* 2026-12-11 실호출: nemotron-3-nano 1.6초(본문 정상) → nemotron-3.5-lightning 1.7~4.4초.
+     gemma-4-26b는 업스트림 공유 풀 429, lfm-3·muse-ember는 본문이 비어(finish=length) 뒤로. */
+  var OR_MODELS = ["nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3.5-lightning:free", "google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "liquid/lfm-3-1.7b:free"];
 
   function ghKey() { return (lsGet("mas.ghKey") || lsGet("nh.gh.pat") || "").trim(); }
 

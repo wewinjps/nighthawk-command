@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=2.0.0">
+<link rel="stylesheet" href="styles.css?v=2.1.0">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -52,6 +52,7 @@
   <button class="tab" type="button" data-view="contests">공모전 <span class="tab-n" id="tabContests">0</span></button>
   <button class="tab" type="button" data-view="ops">일정·업무 <span class="tab-n" id="tabOps">0</span></button>
   <button class="tab" type="button" data-view="autopilot">오토파일럿</button>
+  <button class="tab" type="button" data-view="monitor">모니터링 <span class="tab-n" id="tabMonitor">15</span></button>
   <button class="tab" type="button" data-view="desk">명령·메모</button>
 </nav>
 
@@ -129,38 +130,18 @@
       </div>
     </div>
 
-    <!-- 무인 상태 점검 -->
-    <section class="block">
+    <!-- 무인 생산 라인 (2시간마다 20건+) -->
+    <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>자동 점검 <span class="muted">GitHub Actions · 2시간마다 24시간</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 콘텐츠 10 · 공모전 5 · 발굴 5</span></h3>
         <div class="head-tools">
-          <span class="block-note" id="liveWhen">—</span>
-          <button class="btn-mini icon" id="liveRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
+          <span class="block-note" id="contentWhen">—</span>
+          <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
         </div>
       </div>
-      <div class="live card">
-        <div class="live-top">
-          <div class="pulse-ring" aria-hidden="true"><i></i></div>
-          <div class="live-sum">
-            <strong id="liveSummary">불러오는 중…</strong>
-            <small id="liveSub">data/live-status.json</small>
-          </div>
-          <div class="live-fx" id="liveFx"></div>
-        </div>
-        <div class="live-grid" id="liveGrid"></div>
-        <div class="live-meta" id="liveMeta"></div>
-      </div>
-    </section>
-
-    <!-- 무인 자동 수익 콘텐츠 -->
-    <section class="block">
-      <div class="block-head">
-        <h3>무인 자동 수익 콘텐츠</h3>
-        <span class="block-note" id="contentWhen">—</span>
-      </div>
-      <div class="feed" id="contentFeed"></div>
-      <div class="opps" id="contentOpps"></div>
-      <p class="hint" id="contentHow">계산과 공개 데이터만으로 만듭니다.</p>
+      <div class="prod-sum" id="prodSummary"></div>
+      <div class="prod-groups" id="prodGroups"></div>
+      <p class="hint" id="contentHow">계산과 공개 데이터, 직접 쓴 초안만으로 만듭니다.</p>
       <p class="hint legal-line" id="contentLegal"></p>
     </section>
 
@@ -443,6 +424,44 @@
     </section>
   </section>
 
+  <!-- 모니터링 (앱·채널 헬스체크 전용) -->
+  <section class="view" id="view-monitor">
+    <div class="view-head">
+      <h2>📡 모니터링 — 앱·채널 15곳</h2>
+      <p>자체 앱 9개와 수익 채널 6곳이 <b>지금 실제로 열리는지</b>만 봅니다. 새 콘텐츠·공모전 초안·영업 각도(2시간마다 20건+)는 대시보드의 <b>무인 생산 라인</b>에서 따로 만들어집니다.</p>
+    </div>
+    <section class="block">
+      <div class="block-head">
+        <h3>자동 점검 <span class="muted">GitHub Actions · 2시간마다 24시간</span></h3>
+        <div class="head-tools">
+          <span class="block-note" id="liveWhen">—</span>
+          <button class="btn-mini icon" id="liveRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
+        </div>
+      </div>
+      <div class="live card">
+        <div class="live-top">
+          <div class="pulse-ring" aria-hidden="true"><i></i></div>
+          <div class="live-sum">
+            <strong id="liveSummary">불러오는 중…</strong>
+            <small id="liveSub">data/live-status.json</small>
+          </div>
+          <div class="live-fx" id="liveFx"></div>
+        </div>
+        <div class="live-grid" id="liveGrid"></div>
+        <div class="live-meta" id="liveMeta"></div>
+      </div>
+      <p class="hint">응답이 없다고 바로 고장은 아닙니다. 무료 호스팅(Render)은 15분 미사용 시 잠들어 첫 요청이 20~45초 걸리고, 그때만 재시도해 정상 여부를 가립니다.</p>
+    </section>
+    <section class="block">
+      <div class="block-head"><h3>읽는 법</h3><span class="block-note">점검 결과 해석</span></div>
+      <div class="card keybox">
+        <div class="keystate"><b class="ok">정상</b> 200~399 응답 — 링크가 열리고 있다는 뜻입니다.</div>
+        <div class="keystate"><b class="no">응답 없음</b> 4xx가 계속되면 주소·공개 설정이 바뀌었을 수 있습니다. 5xx·타임아웃은 다음 회차에 회복되는지 먼저 봅니다.</div>
+        <div class="keystate">점검 기록은 <code>data/live-status.json</code>, 실행 이력은 GitHub Actions에 남습니다.</div>
+      </div>
+    </section>
+  </section>
+
   <!-- 명령·메모 -->
   <section class="view" id="view-desk">
     <div class="desk-grid">
@@ -590,15 +609,15 @@
   </div>
 </div>
 
-<script src="data.js?v=2.0.3"></script>
+<script src="data.js?v=2.1.0"></script>
 <script src="live.js?v=2.0.0"></script>
-<script src="content.js?v=2.0.0"></script>
-<script src="autopilot.js?v=2.0.4"></script>
+<script src="content.js?v=2.1.0"></script>
+<script src="autopilot.js?v=2.1.0"></script>
 <script src="update.js?v=2.0.0"></script>
 <script src="modules.js?v=2.0.0"></script>
-<script src="ops.js?v=2.0.0"></script>
+<script src="ops.js?v=2.1.0"></script>
 <script src="chat.js?v=2.0.3"></script>
-<script src="app.js?v=2.0.0"></script>
+<script src="app.js?v=2.1.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
      · 일반 유저 화면에는 관리자 버튼이 없다. 앱 로고/타이틀 5회 연속 탭(2.5초 안) 또는 ?adm=1 로만 열린다.
