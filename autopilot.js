@@ -169,9 +169,15 @@
     var list = engines().filter(function (e) { return !dead[e.id]; });
     if (!list.length) return Promise.reject(new Error("무료 키가 없습니다. 위 칸에 Gemini·Groq·OpenRouter 키를 넣어 주세요."));
     var errors = [];
+    function note(label, msg) {
+      var clean = String(msg).replace(/\s+/g, " ").trim();
+      if (/API key not valid|API_KEY_INVALID|invalid api key/i.test(clean)) clean = "키가 유효하지 않습니다(새 키 필요)";
+      var line = label + " · " + clean;
+      if (errors.indexOf(line) < 0) errors.push(line);
+    }
     function tryEngine(i) {
       if (i >= list.length) {
-        return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다. " + errors.slice(0, 4).join(" / ")));
+        return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다.\n" + errors.slice(0, 6).join("\n")));
       }
       var eng = list[i];
       function tryModel(j) {
@@ -184,7 +190,7 @@
         }).catch(function (err) {
           var msg = String((err && err.message) || err);
           if (/HTTP 401|HTTP 403|HTTP 429/.test(msg)) dead[eng.id] = true;
-          errors.push(eng.label + " " + msg);
+          note(eng.label, msg);
           return tryModel(j + 1);
         });
       }
