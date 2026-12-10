@@ -1,0 +1,74 @@
+/* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
+   규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
+const CACHE = "nighthawk-1.0.0";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./data.js",
+  "./app.js",
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/apple-touch-icon-180.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+
+  let url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  if (url.origin !== self.location.origin) return;
+
+  // 화면 이동: 최신을 먼저 보고, 오프라인이면 저장본
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then((hit) => {
+      if (hit) {
+        // 뒤에서 조용히 최신본으로 갱신
+        fetch(req).then((res) => {
+          if (res && res.status === 200 && res.type === "basic") {
+            caches.open(CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
+          }
+        }).catch(() => {});
+        return hit;
+      }
+      return fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          caches.open(CACHE).then((c) => c.put(req, res.clone())).catch(() => {});
+        }
+        return res;
+      });
+    })
+  );
+});

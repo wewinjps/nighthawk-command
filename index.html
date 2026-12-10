@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나이트호크 AI 커맨드 센터</title>
+<meta name="description" content="자체 AI 9종·수익화 채널·고상금 공모전 마감을 한 화면에서 보는 개인 작전 현황판. 홈 화면에 설치해 앱처럼 씁니다.">
+<meta name="theme-color" content="#070b16">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="나이트호크">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div id="offlineBar" class="offline-bar" hidden>오프라인 — 저장된 화면으로 보고 있습니다. 링크·실시간 정보는 연결되면 열립니다.</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-mark" src="icons/icon-192.png" alt="" width="42" height="42">
+    <div class="brand-text">
+      <h1>나이트호크 <span>AI 커맨드 센터</span></h1>
+      <p class="brand-sub"><span class="dot" id="liveDot" aria-hidden="true"></span><span id="liveText">SYSTEM ONLINE</span> · MoneyArchiveLab · 선행</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="clock" aria-live="off">
+      <strong id="clockTime">--:--:--</strong>
+      <span id="clockDate">불러오는 중</span>
+    </div>
+    <button id="installBtn" class="btn-install" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      앱으로 설치
+    </button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="화면 전환">
+  <button class="tab is-active" type="button" data-view="dash">대시보드</button>
+  <button class="tab" type="button" data-view="apps">내 앱 <span class="tab-n" id="tabApps">9</span></button>
+  <button class="tab" type="button" data-view="channels">수익 채널</button>
+  <button class="tab" type="button" data-view="contests">공모전 <span class="tab-n" id="tabContests">0</span></button>
+  <button class="tab" type="button" data-view="desk">명령·메모</button>
+</nav>
+
+<main>
+  <!-- 대시보드 -->
+  <section class="view is-active" id="view-dash">
+    <div class="hero-grid">
+      <article class="hero card">
+        <div class="hero-head">
+          <span class="eyebrow">NEXT MISSION</span>
+          <span class="chip" id="heroKind">마감</span>
+        </div>
+        <h2 id="heroTitle">—</h2>
+        <p class="hero-meta" id="heroMeta">—</p>
+        <div class="countdown" id="heroCountdown" aria-live="off">
+          <div><b id="cdD">--</b><small>일</small></div>
+          <div><b id="cdH">--</b><small>시</small></div>
+          <div><b id="cdM">--</b><small>분</small></div>
+          <div><b id="cdS">--</b><small>초</small></div>
+        </div>
+        <div class="hero-bar"><i id="heroBar"></i></div>
+        <div class="hero-foot">
+          <span id="heroDate">—</span>
+          <a id="heroLink" class="link-arrow" href="#view-contests" hidden>전체 일정 →</a>
+        </div>
+      </article>
+
+      <div class="stat-grid">
+        <article class="stat card">
+          <span class="stat-label">가동 중인 자체 앱</span>
+          <strong id="statApps">—</strong><small>모두 GitHub Pages · PWA</small>
+        </article>
+        <article class="stat card">
+          <span class="stat-label">수익화 채널</span>
+          <strong id="statChannels">—</strong><small id="statChannelsSub">판매·심사·대기</small>
+        </article>
+        <article class="stat card">
+          <span class="stat-label">12월 접수·출품</span>
+          <strong id="statSubs">44</strong><small>12/03~12/09 누계</small>
+        </article>
+        <article class="stat card">
+          <span class="stat-label">다가오는 일정</span>
+          <strong id="statUpcoming">—</strong><small>7일 안에 처리할 일</small>
+        </article>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="block-head">
+        <h3>오늘 챙길 것</h3>
+        <span class="block-note" id="taskCount">—</span>
+      </div>
+      <ul class="tasks card" id="todayTasks"></ul>
+      <p class="hint">체크한 항목은 이 기기에만 저장됩니다. 새 항목은 <b>명령·메모</b> 탭에서 추가할 수 있습니다.</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h3>바로 열기</h3>
+        <a class="block-link" href="#view-apps" data-goto="apps">전체 보기</a>
+      </div>
+      <div class="app-grid" id="quickApps"></div>
+    </section>
+  </section>
+
+  <!-- 앱 -->
+  <section class="view" id="view-apps">
+    <div class="block">
+      <div class="block-head">
+        <h3>자체 AI &amp; 앱 <span class="muted" id="appsCount"></span></h3>
+        <span class="block-note">전부 직접 만든 PWA — 홈 화면에 추가 가능</span>
+      </div>
+      <div class="app-grid" id="appsGrid"></div>
+    </div>
+    <p class="hint">외부 링크는 새 창에서 열립니다. 돈줄스캐너는 카카오톡 방 전용이라 초대 링크로 연결됩니다.</p>
+  </section>
+
+  <!-- 채널 -->
+  <section class="view" id="view-channels">
+    <div class="block">
+      <div class="block-head">
+        <h3>수익화 채널 현황</h3>
+        <span class="block-note" id="channelsNote">—</span>
+      </div>
+      <div class="channels card" id="channelsList"></div>
+    </div>
+  </section>
+
+  <!-- 공모전 -->
+  <section class="view" id="view-contests">
+    <div class="block">
+      <div class="block-head">
+        <h3>고상금 공모전 &amp; 창업 트랙</h3>
+        <span class="block-note">가까운 날짜 순 · D-day 자동 계산</span>
+      </div>
+      <div class="filters" id="contestFilters" role="group" aria-label="일정 필터">
+        <button class="filter is-active" type="button" data-filter="all">전체</button>
+        <button class="filter" type="button" data-filter="마감">마감</button>
+        <button class="filter" type="button" data-filter="발표">발표</button>
+        <button class="filter" type="button" data-filter="일정">일정</button>
+      </div>
+      <div class="contest-grid" id="contestGrid"></div>
+    </div>
+  </section>
+
+  <!-- 명령·메모 -->
+  <section class="view" id="view-desk">
+    <div class="desk-grid">
+      <section class="block">
+        <div class="block-head">
+          <h3>퀵 커맨드</h3>
+          <span class="block-note">눌러서 복사 → 캡틴 AI에 붙여넣기</span>
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+        <a class="btn-primary" href="https://wewinjps.github.io/captain-ai/" target="_blank" rel="noopener">캡틴 AI 열기 ↗</a>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h3>작업 메모</h3>
+          <span class="block-note" id="memoState">이 기기에 저장</span>
+        </div>
+        <textarea id="memo" class="memo" rows="9" placeholder="오늘 처리할 일, 보류 이유, 다음에 이어갈 지점을 적어두세요."></textarea>
+        <div class="memo-foot">
+          <span id="memoCount">0자</span>
+          <button class="btn-ghost" id="memoClear" type="button">비우기</button>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h3>할 일 추가</h3>
+          <span class="block-note" id="taskHint">오늘 챙길 것과 같은 목록</span>
+        </div>
+        <form class="add-form" id="addTaskForm">
+          <input id="addTaskInput" type="text" maxlength="90" placeholder="예: 크티 정산 계좌 입력" autocomplete="off">
+          <button class="btn-primary" type="submit">추가</button>
+        </form>
+        <ul class="tasks card" id="deskTasks"></ul>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <img src="icons/icon-192.png" alt="" width="26" height="26">
+    <span>NIGHTHAWK · MoneyArchiveLab · 선행</span>
+  </div>
+  <p id="asOf">데이터 기준 —</p>
+  <p class="foot-legal">이 화면은 개인 작업 현황판입니다. 실명·계좌번호·주민등록번호 같은 민감정보는 넣지 않았고, 메모와 체크 상태는 서버로 보내지 않고 이 기기에만 저장합니다. 공모전 마감·심사 상태는 내부 기록을 옮긴 것으로, 주최 측 공고가 우선합니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sheet" id="iosSheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
+    <h3 id="iosTitle">아이폰에 설치하기</h3>
+    <ol>
+      <li>사파리 하단(또는 상단)의 <b>공유</b> 버튼을 누릅니다.</li>
+      <li>목록에서 <b>홈 화면에 추가</b>를 고릅니다.</li>
+      <li>오른쪽 위 <b>추가</b>를 누르면 앱처럼 열립니다.</li>
+    </ol>
+    <p class="hint">안드로이드 크롬은 오른쪽 위 ⋮ → <b>앱 설치</b>, PC 크롬·엣지는 주소창 오른쪽 설치 아이콘을 누르면 됩니다.</p>
+    <button class="btn-primary" id="iosClose" type="button">확인</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

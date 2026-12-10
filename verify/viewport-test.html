@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나이트호크 레이아웃 점검</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font:13px/1.5 -apple-system,system-ui,sans-serif}
+  h1{font-size:15px;margin:14px}
+  #out{margin:0 14px 14px;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;color:#9fe4ff}
+  .row{display:flex;gap:20px;align-items:flex-start;padding:0 14px 40px;flex-wrap:wrap}
+  .frame{background:#000}
+  .cap{font-size:11px;color:#888;margin:4px 0 6px}
+  iframe{border:1px solid #333;display:block;background:#05080f}
+</style>
+</head>
+<body>
+<h1>나이트호크 커맨드 센터 — 레이아웃 점검 (390×844 · 1280×800)</h1>
+<div id="out">측정 중…</div>
+<div class="row">
+  <div><p class="cap">mobile 390 × 844</p><iframe id="f390" src="../index.html" width="390" height="844"></iframe></div>
+  <div><p class="cap">desktop 1280 × 800</p><iframe id="f1280" src="../index.html" width="1280" height="800"></iframe></div>
+</div>
+<script>
+const CASES = [[390, 844], [1280, 800]];
+const report = [];
+function measure(w, h) {
+  const f = document.getElementById("f" + w);
+  const d = f.contentDocument;
+  const win = f.contentWindow;
+  const wide = [...d.querySelectorAll("body *")]
+    .filter((e) => e.getBoundingClientRect().right > win.innerWidth + 1)
+    .slice(0, 6)
+    .map((e) => e.tagName + "." + String(e.className).slice(0, 40));
+  const views = {};
+  for (const v of ["dash", "apps", "channels", "contests", "desk"]) {
+    const tab = d.querySelector('.tab[data-view="' + v + '"]');
+    if (tab) tab.click();
+    const doc = d.documentElement;
+    views[v] = { scrollW: doc.scrollWidth, over: doc.scrollWidth > win.innerWidth + 1 };
+  }
+  const tab0 = d.querySelector('.tab[data-view="dash"]');
+  if (tab0) tab0.click();
+  return {
+    size: w + "x" + h,
+    innerWidth: win.innerWidth,
+    scrollW: d.documentElement.scrollWidth,
+    overflow: d.documentElement.scrollWidth > win.innerWidth + 1,
+    wideEls: wide,
+    views,
+    cards: {
+      apps: d.querySelectorAll("#appsGrid .app-card").length,
+      channels: d.querySelectorAll("#channelsList .ch-row").length,
+      contests: d.querySelectorAll("#contestGrid .contest").length,
+      tasks: d.querySelectorAll("#todayTasks .task").length,
+      cmds: d.querySelectorAll("#cmdList .cmd").length,
+    },
+    hero: (d.querySelector("#heroTitle") || {}).textContent,
+    clock: (d.querySelector("#clockTime") || {}).textContent,
+    manifest: !!d.querySelector('link[rel="manifest"]'),
+  };
+}
+window.NH_REPORT = report;
+window.addEventListener("load", () => {
+  const lines = [];
+  let bad = 0;
+  for (const [w, h] of CASES) {
+    const r = measure(w, h);
+    report.push(r);
+    const viewBad = Object.entries(r.views).filter(([, v]) => v.over).map(([k]) => k);
+    if (r.overflow || viewBad.length) bad++;
+    lines.push(
+      `${r.size}  inner=${r.innerWidth}  scrollW=${r.scrollW}  ${r.overflow ? "OVERFLOW" : "ok"}` +
+      (viewBad.length ? `  views-overflow: ${viewBad.join(",")}` : "") +
+      (r.wideEls.length ? `\n   wide: ${r.wideEls.join(" | ")}` : "") +
+      `\n   cards=${JSON.stringify(r.cards)} hero="${r.hero}" clock=${r.clock} manifest=${r.manifest}`
+    );
+  }
+  lines.unshift(bad === 0 ? "RESULT: OK — 가로 넘침 0건" : `RESULT: ${bad}개 화면에서 넘침`);
+  document.getElementById("out").textContent = lines.join("\n");
+});
+</script>
+</body>
+</html>
