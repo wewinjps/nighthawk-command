@@ -63,12 +63,28 @@
     return true;
   }
 
+  async function resetFrame(f) {
+    var w = f.contentWindow;
+    try {
+      w.localStorage.removeItem("nh.chat.v1");
+      w.localStorage.removeItem("nh.reports.v1");
+    } catch (e) {}
+    await new Promise(function (res) {
+      f.addEventListener("load", res, { once: true });
+      w.location.reload();
+      setTimeout(res, 5000);
+    });
+    await sleep(900);
+  }
+
   async function runFrame(id, label, w, h) {
     var f = document.getElementById(id);
+    await resetFrame(f);
     var win = f.contentWindow, d = f.contentDocument;
     var t0 = Date.now();
     if (!stub(win)) { log(label, false, "NH_AI 노출 확인"); return; }
-    log(label, true, "NH_AI 엔진 노출(오토파일럿 → 대화 공유)");
+    log(label, true, "저장 초기화 후 시작(대화·보고 0건)");
+    log(label, d.querySelectorAll("#chatLog .chat-row").length === 0, "초기 대화 비어 있음");
 
     var counts = d.querySelectorAll("#appsGrid .app-card").length + "/" +
       d.querySelectorAll("#channelsList .ch-row").length + "/" +
