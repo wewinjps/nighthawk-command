@@ -855,6 +855,7 @@
       foot.appendChild(cp);
       foot.appendChild(del);
       card.appendChild(foot);
+      if (window.NH_ITEM) window.NH_ITEM.attach(card, window.NH_ITEM.fromIdea(it));
       box.appendChild(card);
     });
   }
@@ -1241,6 +1242,22 @@
     renderPatState();
     renderPosts();
   }
+
+  /* ── 같은 엔진을 직통 대화·항목 명령도 쓰도록 내보낸다 (캡틴 AI 키 저장소 공유) ── */
+  window.NH_AI = {
+    engines: engines,
+    callAI: callAI,
+    sanitize: sanitize,
+    DISCLAIMER: DISCLAIMER,
+    factsBlock: factsBlock,
+    SYS: SYS,
+    geminiKeys: geminiKeys,
+    groqKey: groqKey,
+    orKey: orKey,
+    resetDead: function () { dead = {}; },
+    download: download,
+    stamp: stamp
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

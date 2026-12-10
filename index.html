@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=1.4.6">
+<link rel="stylesheet" href="styles.css?v=1.5.0">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -33,6 +33,9 @@
       <strong id="clockTime">--:--:--</strong>
       <span id="clockDate">불러오는 중</span>
     </div>
+    <button id="chatTopBtn" class="btn-chat" type="button" aria-controls="chatPane" aria-expanded="false">
+      <span aria-hidden="true">💬</span> AI 대화
+    </button>
     <button id="installBtn" class="btn-install" type="button" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
       앱으로 설치
@@ -368,6 +371,15 @@
         <ul class="tasks card" id="deskTasks"></ul>
       </section>
     </div>
+
+    <section class="block">
+      <div class="block-head">
+        <h3>📥 보고함 <span class="muted" id="reportCount">—</span></h3>
+        <button class="btn-ghost" id="reportAll" type="button">전체 .md 내려받기</button>
+      </div>
+      <div class="card repfeed" id="reportFeed"></div>
+      <p class="hint">카드를 눌러 항목을 열고 <b>그 항목 전용 명령</b>을 실행하면 결과가 여기에 날짜·시간과 함께 쌓입니다. 보고는 이 기기에만 저장되고, 항목별 보고함에서 다시 열람·내려받기할 수 있습니다.</p>
+    </section>
   </section>
 </main>
 
@@ -382,6 +394,75 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 캡틴 AI 직통 대화 -->
+<button id="chatFab" class="chat-fab" type="button" aria-controls="chatPane" aria-expanded="false">
+  <span class="chat-fab-ico" aria-hidden="true">💬</span>
+  <span class="chat-fab-txt">AI 대화</span>
+</button>
+
+<section class="chatpane" id="chatPane" hidden aria-label="캡틴 AI 직통 대화">
+  <header class="chat-head">
+    <div class="chat-head-txt">
+      <b>캡틴 AI 직통 대화</b>
+      <small id="chatEngineState">엔진 확인 중…</small>
+    </div>
+    <div class="chat-head-btns">
+      <button class="btn-mini" id="chatNew" type="button">새 대화</button>
+      <button class="btn-mini icon" id="chatClose" type="button" aria-label="대화 닫기">✕</button>
+    </div>
+  </header>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화 내역"></div>
+  <div class="chat-chips" id="chatChips" aria-label="빠른 질문"></div>
+  <form class="chat-form" id="chatForm">
+    <textarea id="chatInput" rows="1" maxlength="2000" placeholder="여기서 바로 물어보거나 시키세요 — 예: 마감 임박 3건만 정리해줘" autocomplete="off"></textarea>
+    <button class="chat-send" id="chatSend" type="submit" aria-label="보내기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+    </button>
+  </form>
+  <p class="chat-note">Enter 전송 · Shift+Enter 줄바꿈 · 무료 키로만 호출 · 내역은 이 기기에만 저장</p>
+</section>
+
+<!-- 항목 상세·명령·보고함 -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-drawer-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <div class="drawer-top">
+        <span class="drawer-kind" id="drawerKind">항목</span>
+        <span class="d-status" id="drawerStatus"></span>
+        <button class="btn-mini icon" id="drawerClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <h2 id="drawerTitle">—</h2>
+      <p class="drawer-sub" id="drawerSub"></p>
+      <div class="drawer-actions" id="drawerActions"></div>
+    </header>
+    <div class="drawer-body">
+      <section class="d-sec">
+        <h3>현재 상태</h3>
+        <div class="d-meta" id="drawerMeta"></div>
+        <p class="hint" id="drawerNote"></p>
+      </section>
+      <section class="d-sec">
+        <h3>체크리스트</h3>
+        <ul class="d-check" id="drawerCheck"></ul>
+      </section>
+      <section class="d-sec">
+        <h3>이 항목에 명령</h3>
+        <div class="d-chips" id="drawerChips"></div>
+        <form class="d-form" id="drawerForm">
+          <textarea id="drawerInput" rows="2" maxlength="1200" placeholder="예: 이 채널 홍보글 써줘 · 이 공모전 아이디어 3개 짜줘" autocomplete="off"></textarea>
+          <button class="btn-primary" type="submit">▶ 실행</button>
+        </form>
+        <div id="drawerOut"></div>
+      </section>
+      <section class="d-sec">
+        <h3>보고함 <span class="muted" id="drawerRepCount"></span></h3>
+        <div id="drawerReports"></div>
+      </section>
+    </div>
+  </aside>
+</div>
+
 <div class="sheet" id="iosSheet" hidden>
   <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="iosTitle">
     <h3 id="iosTitle">아이폰에 설치하기</h3>
@@ -395,10 +476,11 @@
   </div>
 </div>
 
-<script src="data.js?v=1.4.6"></script>
-<script src="live.js?v=1.4.6"></script>
-<script src="content.js?v=1.4.6"></script>
-<script src="autopilot.js?v=1.4.6"></script>
-<script src="app.js?v=1.4.6"></script>
+<script src="data.js?v=1.5.0"></script>
+<script src="live.js?v=1.5.0"></script>
+<script src="content.js?v=1.5.0"></script>
+<script src="autopilot.js?v=1.5.0"></script>
+<script src="chat.js?v=1.5.0"></script>
+<script src="app.js?v=1.5.0"></script>
 </body>
 </html>

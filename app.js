@@ -57,19 +57,19 @@
   function appCard(a) {
     var host = "";
     try { host = new URL(a.url).hostname.replace(/^www\./, ""); } catch (e) { host = ""; }
-    var el = document.createElement("a");
-    el.className = "app-card hue-" + a.hue;
-    el.href = a.url;
-    el.target = "_blank";
-    el.rel = "noopener";
-    el.setAttribute("aria-label", a.name + " — " + a.sub);
+    var el = document.createElement("div");
+    el.className = "app-card hue-" + a.hue + " is-openable";
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-label", a.name + " — 상세·명령 열기");
     el.innerHTML =
       '<div class="app-mono">' + esc(mono(a.name)) + "</div>" +
       '<div><div class="app-name">' + esc(a.name) + "</div>" +
       '<div class="app-sub">' + esc(a.sub) + "</div></div>" +
       '<div class="app-foot"><span class="app-tag">' + esc(a.tag) + "</span>" +
-      '<span class="app-go">열기 ↗</span></div>';
-    el.title = host;
+      '<a class="app-go" href="' + esc(a.url) + '" target="_blank" rel="noopener">열기 ↗</a></div>';
+    el.title = host + " · 눌러서 상세·명령";
+    if (window.NH_ITEM) window.NH_ITEM.attach(el, window.NH_ITEM.fromApp(a));
     return el;
   }
   function renderApps() {
@@ -93,10 +93,15 @@
       var nameHtml = c.url
         ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + " ↗</a>"
         : '<span class="ch-no-link">' + esc(c.name) + "</span>";
+      row.classList.add("is-openable");
+      row.setAttribute("role", "button");
+      row.setAttribute("tabindex", "0");
+      row.setAttribute("aria-label", c.name + " — 상세·명령 열기");
       row.innerHTML =
         '<div class="ch-main"><div class="ch-name">' + nameHtml + "</div>" +
         '<div class="ch-note">' + esc(c.note) + "</div></div>" +
         '<span class="ch-status tone-' + esc(c.tone || "off") + '">' + esc(c.status) + "</span>";
+      if (window.NH_ITEM) window.NH_ITEM.attach(row, window.NH_ITEM.fromChannel(c));
       box.appendChild(row);
     });
     $("#statChannels").textContent = String((D.channels || []).length);
@@ -125,7 +130,10 @@
       else if (d <= 3) cls += " is-urgent";
       else if (d <= 7) cls += " is-soon";
       var el = document.createElement("article");
-      el.className = cls;
+      el.className = cls + " is-openable";
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.setAttribute("aria-label", c.name + " — 상세·명령 열기");
       el.innerHTML =
         '<div class="dday"><b>' + esc(ddayLabel(ms)) + "</b><small>" + esc(c.kind) + "</small></div>" +
         '<div><div class="c-top"><span class="c-kind k-' + esc(c.kind) + '">' + esc(c.kind) + "</span>" +
@@ -133,6 +141,7 @@
         '<div class="c-name">' + esc(c.name) + "</div>" +
         '<div class="c-note">' + esc(c.note) + "</div>" +
         '<div class="c-date">' + esc(fmtDate(c.date)) + "</div></div>";
+      if (window.NH_ITEM) window.NH_ITEM.attach(el, window.NH_ITEM.fromContest(c));
       grid.appendChild(el);
       shown++;
     });
@@ -354,6 +363,9 @@
     if (h && $("#view-" + h)) showView(h);
   }
 
+  /* 다른 모듈(직통 대화·항목 상세)이 탭 전환과 토스트를 쓸 수 있게 내보낸다 */
+  window.NH_UI = { showView: showView, toast: toast };
+
   /* ── 설치 ── */
   var deferredPrompt = null;
   var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -418,6 +430,11 @@
     initTabs();
     initInstall();
     initNetwork();
+
+    var topChat = $("#chatTopBtn");
+    if (topChat && window.NH_CHAT) {
+      topChat.addEventListener("click", function () { window.NH_CHAT.open(); });
+    }
 
     $$("#contestFilters .filter").forEach(function (f) {
       f.addEventListener("click", function () {

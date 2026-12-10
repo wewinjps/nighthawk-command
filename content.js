@@ -85,6 +85,7 @@
         "<h4>" + esc(it.title) + "</h4></div>" +
         '<div class="feed-body">' + mdToHtml(it.body) + "</div>" +
         '<div class="feed-cta">' + cta + "</div>";
+      if (window.NH_ITEM) window.NH_ITEM.attach(card, window.NH_ITEM.fromFeed(it, d.edition));
       box.appendChild(card);
     });
     var legal = $("#contentLegal");
@@ -107,6 +108,7 @@
         '<div class="opp-row"><b>첫 단계</b><span>' + esc(o.first_step) + "</span></div>" +
         '<div class="opp-row"><b>0원 이유</b><span>' + esc(o.why_free) + "</span></div>" +
         (o.where ? '<a class="cta" href="' + esc(o.where) + '" target="_blank" rel="noopener">관련 페이지 열기 ↗</a>' : "");
+      if (window.NH_ITEM) window.NH_ITEM.attach(card, window.NH_ITEM.fromOpp(o));
       box.appendChild(card);
     });
   }

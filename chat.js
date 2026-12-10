@@ -1,0 +1,994 @@
+/* 💬 캡틴 AI 직통 대화 · 항목별 상세/명령 · 보고함
+   엔진은 오토파일럿이 내보낸 window.NH_AI 를 그대로 쓴다(캡틴 AI와 같은 키 저장소 mas.*).
+   저장: 대화 nh.chat.v1 / 보고 nh.reports.v1 — 둘 다 이 기기 브라우저에만 남는다. */
+(function () {
+  "use strict";
+  var AI = window.NH_AI || null;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var KST = "Asia/Seoul";
+  var CHAT_KEY = "nh.chat.v1";
+  var CHAT_LIMIT = 120;
+  var REPORT_KEY = "nh.reports.v1";
+  var PER_ITEM = 20;
+  var ALL_ITEM = 240;
+
+  var chat = [];
+  var reports = {};
+  var current = null;
+  var chatBusy = false;
+  var cmdBusy = false;
+
+  /* ── 공통 ── */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) {
+    try { localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+  function toast(msg) {
+    if (window.NH_UI && window.NH_UI.toast) { window.NH_UI.toast(msg); return; }
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg; t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+  function showView(name) {
+    if (window.NH_UI && window.NH_UI.showView) window.NH_UI.showView(name);
+  }
+  function kstWhen(iso) {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: KST, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date(iso));
+    } catch (e) { return String(iso || ""); }
+  }
+  function kstFull(iso) {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: KST, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date(iso));
+    } catch (e) { return String(iso || ""); }
+  }
+  function fileStamp() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+  function dday(iso) {
+    var ms = new Date(iso).getTime() - Date.now();
+    if (!isFinite(ms)) return "";
+    var d = Math.ceil(ms / 86400000);
+    return d >= 0 ? "D-" + d : "D+" + Math.abs(Math.floor(ms / 86400000));
+  }
+  function fmtDeadline(iso) {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: KST, month: "2-digit", day: "2-digit", weekday: "short",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date(iso));
+    } catch (e) { return String(iso || ""); }
+  }
+
+  /* ── 마크다운(표·목록·굵게) 가벼운 변환 ── */
+  function inline(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/`(.+?)`/g, "<code>$1</code>")
+      .replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  }
+  function mdToHtml(md) {
+    var lines = String(md || "").split("\n");
+    var out = [];
+    var i = 0;
+    while (i < lines.length) {
+      var l = lines[i];
+      if (/^\s*\|/.test(l)) {
+        var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+        var cells = rows.filter(function (r) { return !/^\s*\|[\s|:-]+\|\s*$/.test(r); })
+          .map(function (r) { return r.trim().replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); });
+        if (cells.length) {
+          var t = '<div class="tblwrap"><table><thead><tr>';
+          cells[0].forEach(function (c) { t += "<th>" + inline(c) + "</th>"; });
+          t += "</tr></thead><tbody>";
+          cells.slice(1).forEach(function (r) {
+            t += "<tr>" + r.map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>";
+          });
+          out.push(t + "</tbody></table></div>");
+        }
+        continue;
+      }
+      if (/^####\s+/.test(l)) { out.push("<h5>" + inline(l.replace(/^####\s+/, "")) + "</h5>"); i++; continue; }
+      if (/^###\s+/.test(l)) { out.push("<h4>" + inline(l.replace(/^###\s+/, "")) + "</h4>"); i++; continue; }
+      if (/^##\s+/.test(l)) { out.push("<h3>" + inline(l.replace(/^##\s+/, "")) + "</h3>"); i++; continue; }
+      if (/^#\s+/.test(l)) { out.push("<h3>" + inline(l.replace(/^#\s+/, "")) + "</h3>"); i++; continue; }
+      if (/^>\s?/.test(l)) { out.push("<blockquote>" + inline(l.replace(/^>\s?/, "")) + "</blockquote>"); i++; continue; }
+      if (/^\s*[-*]\s+/.test(l)) {
+        var items = [];
+        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*]\s+/, "")); i++; }
+        out.push("<ul>" + items.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + "</ul>");
+        continue;
+      }
+      if (/^\s*\d+\.\s+/.test(l)) {
+        var oitems = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) { oitems.push(lines[i].replace(/^\s*\d+\.\s+/, "")); i++; }
+        out.push("<ol>" + oitems.map(function (x) { return "<li>" + inline(x) + "</li>"; }).join("") + "</ol>");
+        continue;
+      }
+      if (/^\s*---+\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+      if (!l.trim()) { i++; continue; }
+      out.push("<p>" + inline(l) + "</p>");
+      i++;
+    }
+    return out.join("");
+  }
+
+  /* ── 저장 ── */
+  function loadChat() {
+    var raw = safeGet(CHAT_KEY);
+    if (!raw) return [];
+    try {
+      var v = JSON.parse(raw);
+      if (Array.isArray(v)) return v.filter(function (m) { return m && m.role && typeof m.text === "string"; });
+    } catch (e) {}
+    return [];
+  }
+  function saveChat() {
+    chat = chat.slice(-CHAT_LIMIT);
+    return safeSet(CHAT_KEY, JSON.stringify(chat));
+  }
+  function loadReports() {
+    var raw = safeGet(REPORT_KEY);
+    if (!raw) return {};
+    try {
+      var v = JSON.parse(raw);
+      if (v && typeof v === "object" && !Array.isArray(v)) return v;
+    } catch (e) {}
+    return {};
+  }
+  function saveReports() {
+    var keys = Object.keys(reports);
+    var all = [];
+    keys.forEach(function (k) { (reports[k] || []).forEach(function (e) { all.push(e); }); });
+    all.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    if (all.length > ALL_ITEM) {
+      var keep = {};
+      all.slice(0, ALL_ITEM).forEach(function (e) {
+        var id = e.itemId || "misc";
+        keep[id] = keep[id] || [];
+        if (keep[id].length < PER_ITEM) keep[id].push(e);
+      });
+      reports = keep;
+    }
+    var ok = safeSet(REPORT_KEY, JSON.stringify(reports));
+    return ok;
+  }
+  function listOf(itemId) {
+    var list = reports[itemId];
+    return Array.isArray(list) ? list : [];
+  }
+  function allReports() {
+    var out = [];
+    Object.keys(reports).forEach(function (k) {
+      (reports[k] || []).forEach(function (e) { out.push(e); });
+    });
+    out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    return out;
+  }
+
+  /* ── 항목 모델 ── */
+  function mk(opt) {
+    return {
+      id: opt.id,
+      kind: opt.kind,
+      title: opt.title,
+      sub: opt.sub || "",
+      status: opt.status || "",
+      tone: opt.tone || "",
+      url: opt.url || "",
+      note: opt.note || "",
+      meta: opt.meta || [],
+      facts: opt.facts || "",
+      chips: opt.chips || []
+    };
+  }
+  var CHIPS = {
+    "내 앱": ["이 앱 다음 업데이트 아이디어 5개", "이 앱 소개 문구 3안", "이 앱으로 돈 버는 방법 3가지", "사용자가 헤맬 지점 점검"],
+    "수익 채널": ["이 채널 홍보글 써줘", "이 채널 매출 올릴 액션 3개", "정산·세금 체크리스트", "다음에 올릴 상품 5개"],
+    "공모전": ["이 공모전 아이디어 3안 짜줘", "심사 배점 대응표 만들어줘", "제출 체크리스트 뽑아줘", "1등 가능성 진단해줘"],
+    "자동 콘텐츠": ["이 글을 블로그 글로 확장해줘", "카드뉴스 5장 구성 짜줘", "다음 편 주제 3개"],
+    "발굴 기회": ["첫 30분 실행 계획 짜줘", "예상 수익 구조 정리", "법적·운영 리스크 점검"],
+    "발굴 아이템": ["이 아이템 사업계획 1장으로 정리", "가격·번들 구성 3안", "첫 3일 실행 일정"]
+  };
+  function chipsFor(it) {
+    return (it.chips && it.chips.length ? it.chips : CHIPS[it.kind] || ["이 항목 다음에 할 일 3개"]);
+  }
+  function fromApp(a) {
+    var host = "";
+    try { host = new URL(a.url).hostname.replace(/^www\./, ""); } catch (e) {}
+    return mk({
+      id: "app:" + a.name,
+      kind: "내 앱",
+      title: a.name,
+      sub: a.sub,
+      status: a.tag,
+      tone: "ok",
+      url: a.url,
+      note: "홈 화면에 설치해 앱처럼 쓰는 PWA입니다.",
+      meta: [["버전", a.tag], ["주소", host || a.url]],
+      facts: "이 앱은 직접 만든 PWA이고 GitHub Pages에 배포되어 있습니다. " + a.sub
+    });
+  }
+  function fromChannel(c) {
+    return mk({
+      id: "ch:" + c.name,
+      kind: "수익 채널",
+      title: c.name,
+      sub: c.note,
+      status: c.status,
+      tone: c.tone,
+      url: c.url || "",
+      note: c.url ? "링크를 열어 실제 판매·정산 상태를 확인하세요." : "연결된 공개 링크가 아직 없습니다.",
+      meta: [["상태", c.status], ["구분", c.tone === "ok" ? "판매·가동" : c.tone === "wait" ? "대기·심사" : "미연결"]],
+      facts: c.note
+    });
+  }
+  function fromContest(c) {
+    return mk({
+      id: "ct:" + c.name,
+      kind: "공모전",
+      title: c.name,
+      sub: c.note,
+      status: c.kind,
+      tone: c.kind === "마감" ? "wait" : "",
+      note: "마감·형식은 주최 측 공고가 우선입니다. 제출 전 원문을 다시 확인하세요.",
+      meta: [["일정", fmtDeadline(c.date)], ["디데이", dday(c.date)], ["구분", c.tag || c.kind]],
+      facts: "일정 " + fmtDeadline(c.date) + " (" + c.kind + ") · " + (c.note || "")
+    });
+  }
+  function fromFeed(it, edition) {
+    return mk({
+      id: "feed:" + (it.title || "").slice(0, 40),
+      kind: "자동 콘텐츠",
+      title: it.title || "자동 콘텐츠",
+      sub: it.kind || "",
+      status: edition || "",
+      tone: "ok",
+      note: "계산·공개 데이터로 자동 생성된 초안입니다. 숫자는 원문으로 확인하세요.",
+      meta: [["구분", it.kind || "-"], ["생성", edition || "-"]],
+      facts: String(it.body || "").slice(0, 1800)
+    });
+  }
+  function fromOpp(o) {
+    return mk({
+      id: "opp:" + (o.domain || "") + ":" + (o.angle || "").slice(0, 30),
+      kind: "발굴 기회",
+      title: o.angle || "발굴 기회",
+      sub: o.domain || "",
+      status: "0원",
+      tone: "ok",
+      url: o.where || "",
+      note: o.why_free || "",
+      meta: [["분야", o.domain || "-"], ["첫 단계", o.first_step || "-"]],
+      facts: "첫 단계: " + (o.first_step || "") + " / 0원 이유: " + (o.why_free || "")
+    });
+  }
+  function fromIdea(it) {
+    return mk({
+      id: "idea:" + (it.id || it.name),
+      kind: "발굴 아이템",
+      title: it.name,
+      sub: it.domain || "",
+      status: it.price || "",
+      tone: "ok",
+      note: it.risk || "",
+      meta: [["분야", it.domain || "-"], ["예상 단가", it.price || "확인 필요"], ["점수", it.score ? it.score + "/5" : "-"]],
+      facts: ["진입: " + (it.entry || "-"), "유입: " + (it.traffic || "-"), "첫 단계: " + (it.first || "-")].join(" / ")
+    });
+  }
+
+  /* ── 카드에 클릭 연결 ── */
+  function attach(el, item) {
+    if (!el || !item) return;
+    el.classList.add("is-openable");
+    if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    el.addEventListener("click", function (e) {
+      var inner = e.target && e.target.closest ? e.target.closest("a[href], button") : null;
+      if (inner && el.contains(inner)) return;
+      e.preventDefault();
+      open(item);
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.target !== el) return;
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        open(item);
+      }
+    });
+  }
+
+  /* ── 상세 드로어 ── */
+  function checklist(it) {
+    var list;
+    if (it.kind === "공모전") {
+      list = ["공고 원문에서 마감·형식 다시 확인", "제출물 파일명·용량 규칙 확인", "접수 확인 메일·번호 보관", "마감 24시간 전 최종 재확인"];
+    } else if (it.kind === "수익 채널") {
+      list = it.tone === "ok"
+        ? ["상품·판매 링크가 열리는지 확인", "이번 주 새 상품 1건 올리기", "정산 입금·수수료 확인"]
+        : ["막힌 단계 1개만 골라 먼저 처리", "필요 서류·인증 수단 준비", "완료 후 상태 다시 확인"];
+    } else if (it.kind === "내 앱") {
+      list = ["최신 버전 배포 확인", "오류 0건·링크 정상 확인", "공유·설치 링크 살아 있는지 확인"];
+    } else if (it.kind === "자동 콘텐츠") {
+      list = ["숫자·환율 원문 확인", "연결 링크 3개 열리는지 확인", "상품 CTA가 자연스럽게 이어지는지 확인"];
+    } else {
+      list = ["누가 돈을 내는지 한 줄로 정리", "오늘 30분 안에 할 첫 행동 정하기", "법적·저작권 문제 0건 확인"];
+    }
+    if (it.url) list.push("링크 열어 실제 화면 확인");
+    return list;
+  }
+  function renderMeta(it) {
+    var box = $("#drawerMeta");
+    if (!box) return;
+    box.innerHTML = "";
+    (it.meta || []).forEach(function (pair) {
+      var row = document.createElement("div");
+      row.className = "d-meta-row";
+      row.innerHTML = "<b>" + esc(pair[0]) + "</b><span>" + esc(pair[1]) + "</span>";
+      box.appendChild(row);
+    });
+    if (!(it.meta || []).length) box.innerHTML = '<p class="hint">표시할 수치가 없습니다.</p>';
+  }
+  function renderCheck(it) {
+    var box = $("#drawerCheck");
+    if (!box) return;
+    box.innerHTML = checklist(it).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+  }
+  function renderChips(it) {
+    var box = $("#drawerChips");
+    if (!box) return;
+    box.innerHTML = "";
+    chipsFor(it).forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "d-chip";
+      b.textContent = c;
+      b.addEventListener("click", function () { runItemCommand(c); });
+      box.appendChild(b);
+    });
+  }
+  function renderDrawerActions(it) {
+    var box = $("#drawerActions");
+    if (!box) return;
+    box.innerHTML = "";
+    if (it.url) {
+      var a = document.createElement("a");
+      a.className = "btn-mini accent";
+      a.href = it.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "🌐 열기 ↗";
+      box.appendChild(a);
+      var cp = document.createElement("button");
+      cp.type = "button";
+      cp.className = "btn-mini";
+      cp.textContent = "링크 복사";
+      cp.addEventListener("click", function () { copyText(it.url, "링크를 복사했습니다"); });
+      box.appendChild(cp);
+    }
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "btn-mini";
+    close.textContent = "닫기";
+    close.addEventListener("click", closeDrawer);
+    box.appendChild(close);
+  }
+  function open(item) {
+    if (!item) return;
+    current = item;
+    closeChat();
+    var d = $("#drawer");
+    if (!d) return;
+    $("#drawerKind").textContent = item.kind || "항목";
+    $("#drawerTitle").textContent = item.title || "";
+    $("#drawerSub").textContent = item.sub || "";
+    var st = $("#drawerStatus");
+    if (st) {
+      st.textContent = item.status || "";
+      st.className = "d-status" + (item.tone ? " tone-" + item.tone : "");
+    }
+    renderDrawerActions(item);
+    renderMeta(item);
+    var note = $("#drawerNote");
+    if (note) note.textContent = item.note || "";
+    renderCheck(item);
+    renderChips(item);
+    var out = $("#drawerOut");
+    if (out) out.innerHTML = "";
+    var inp = $("#drawerInput");
+    if (inp) inp.value = "";
+    renderReports();
+    d.hidden = false;
+    document.body.classList.add("no-scroll");
+    requestAnimationFrame(function () { d.classList.add("is-on"); });
+    var panel = $(".drawer-panel", d);
+    if (panel) panel.scrollTop = 0;
+  }
+  function closeDrawer() {
+    var d = $("#drawer");
+    if (!d || d.hidden) return;
+    d.classList.remove("is-on");
+    setTimeout(function () {
+      if (d.classList.contains("is-on")) return;   // 그사이 다른 항목을 열었으면 건드리지 않는다
+      d.hidden = true;
+      var p = $("#chatPane");
+      if (!p || p.hidden) document.body.classList.remove("no-scroll");
+      current = null;
+    }, 180);
+  }
+  function copyText(text, okMsg) {
+    var p = (navigator.clipboard && window.isSecureContext)
+      ? navigator.clipboard.writeText(text)
+      : Promise.reject(new Error("no clipboard"));
+    p.then(function () { toast(okMsg || "복사했습니다"); }).catch(function () {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? (okMsg || "복사했습니다") : "복사가 막혔습니다 — 길게 눌러 복사해 주세요");
+    });
+  }
+
+  /* ── 보고함 ── */
+  function reportMarkdown(entry) {
+    return [
+      "# 보고 — " + entry.title,
+      "",
+      "- 항목: " + entry.kind + " · " + entry.title,
+      "- 시각: " + kstFull(entry.at) + " (KST)",
+      "- 엔진: " + (entry.engine || "-") + (entry.model ? " · " + entry.model : ""),
+      "",
+      "## 내 명령",
+      entry.prompt,
+      "",
+      "## 결과",
+      entry.text,
+      "",
+      "---",
+      "_나이트호크 AI 커맨드 센터 · AI 초안입니다. 숫자·일정·가격은 원문으로 확인하세요. 실명·계좌번호 등 민감정보는 넣지 않았습니다._"
+    ].join("\n");
+  }
+  function downloadText(name, text) {
+    var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function addReport(entry) {
+    var id = entry.itemId || "misc";
+    var list = listOf(id).slice();
+    list.unshift(entry);
+    reports[id] = list.slice(0, PER_ITEM);
+    var ok = saveReports();
+    if (!ok) toast("저장 공간이 부족해 오래된 보고를 정리했습니다");
+    renderReports();
+    renderReportFeed();
+    return entry;
+  }
+  function renderReports() {
+    var box = $("#drawerReports");
+    if (!box || !current) return;
+    var list = listOf(current.id);
+    var cnt = $("#drawerRepCount");
+    if (cnt) cnt.textContent = list.length ? "(" + list.length + ")" : "";
+    if (!list.length) {
+      box.innerHTML = '<p class="hint">아직 보고가 없습니다. 위 명령을 실행하면 결과가 날짜·시간과 함께 여기에 쌓입니다.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    list.forEach(function (e, idx) {
+      box.appendChild(reportRow(e, idx === 0));
+    });
+  }
+  function reportRow(e, openFirst) {
+    var wrap = document.createElement("article");
+    wrap.className = "rep";
+    var head = document.createElement("button");
+    head.type = "button";
+    head.className = "rep-head";
+    head.setAttribute("aria-expanded", openFirst ? "true" : "false");
+    head.innerHTML = "<b>" + esc(kstWhen(e.at)) + "</b>" +
+      "<span>" + esc(String(e.prompt || "").slice(0, 60)) + "</span>" +
+      "<i>" + esc(e.engine || "AI") + "</i>";
+    var body = document.createElement("div");
+    body.className = "rep-body";
+    body.hidden = !openFirst;
+    var md = document.createElement("div");
+    md.className = "rep-md";
+    md.innerHTML = mdToHtml(e.text || "");
+    body.appendChild(md);
+    var tools = document.createElement("div");
+    tools.className = "rep-tools";
+    var cp = document.createElement("button");
+    cp.type = "button"; cp.className = "btn-mini"; cp.textContent = "복사";
+    cp.addEventListener("click", function () { copyText(e.text || "", "보고 내용을 복사했습니다"); });
+    var dl = document.createElement("button");
+    dl.type = "button"; dl.className = "btn-mini"; dl.textContent = "⬇ .md";
+    dl.addEventListener("click", function () {
+      downloadText("나이트호크-보고-" + String(e.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(e));
+    });
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "btn-mini"; del.textContent = "삭제";
+    del.addEventListener("click", function () {
+      if (!window.confirm("이 보고를 지울까요? 되돌릴 수 없습니다.")) return;
+      reports[e.itemId] = listOf(e.itemId).filter(function (x) { return x.id !== e.id; });
+      saveReports(); renderReports(); renderReportFeed();
+      toast("보고를 지웠습니다");
+    });
+    tools.appendChild(cp); tools.appendChild(dl); tools.appendChild(del);
+    body.appendChild(tools);
+    head.addEventListener("click", function () {
+      body.hidden = !body.hidden;
+      head.setAttribute("aria-expanded", body.hidden ? "false" : "true");
+    });
+    wrap.appendChild(head);
+    wrap.appendChild(body);
+    return wrap;
+  }
+  function renderReportFeed() {
+    var box = $("#reportFeed");
+    if (!box) return;
+    var all = allReports();
+    var cnt = $("#reportCount");
+    if (cnt) cnt.textContent = all.length ? all.length + "건 · 이 기기에 저장" : "아직 없음";
+    if (!all.length) {
+      box.innerHTML = '<p class="hint">카드를 눌러 항목을 열고 명령을 실행하면, 결과가 그 항목의 보고함에 날짜·시간과 함께 쌓입니다.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    all.slice(0, 12).forEach(function (e) {
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "repfeed-row";
+      row.innerHTML = '<span class="repfeed-main"><b>' + esc(e.title || "항목") + "</b>" +
+        '<small>' + esc(kstWhen(e.at)) + " · " + esc(e.engine || "AI") + " · " + esc(String(e.prompt || "").slice(0, 44)) + "</small></span>" +
+        '<span class="repfeed-kind">' + esc(e.kind || "") + "</span>";
+      row.addEventListener("click", function () {
+        var it = mk(e.itemSnapshot || { id: e.itemId, kind: e.kind, title: e.title });
+        it.id = e.itemId || it.id;
+        open(it);
+        setTimeout(function () {
+          var first = $(".rep", $("#drawerReports"));
+          if (first) {
+            var body = $(".rep-body", first);
+            if (body && body.hidden) first.querySelector(".rep-head").click();
+            first.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 240);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  /* ── 항목 명령 실행 ── */
+  var SYS_CMD = [
+    AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 대신하는 기획자다.",
+    "",
+    "[이 화면에서의 역할]",
+    "- 사용자는 나이트호크 AI 커맨드 센터에서 지금 보고 있는 항목 하나를 너에게 맡겼다.",
+    "- 항목 정보(이름·상태·링크·수치)를 근거로, 바로 복사해 쓸 수 있는 결과물을 낸다.",
+    "- 화면을 대신 조작했다고 말하지 않는다. 실제 제출·로그인·결제는 사람이 한다.",
+    "- 모르는 값은 '확인 필요'로 두고, 지어내지 않는다."
+  ].join("\n");
+
+  function ctxBlock(it) {
+    var lines = ["[지금 항목]", "· 종류: " + it.kind, "· 이름: " + it.title];
+    if (it.sub) lines.push("· 설명: " + it.sub);
+    if (it.status) lines.push("· 상태: " + it.status);
+    if (it.note) lines.push("· 메모: " + it.note);
+    if (it.url) lines.push("· 링크: " + it.url);
+    if ((it.meta || []).length) {
+      lines.push("· 핵심 수치: " + it.meta.map(function (m) { return m[0] + " " + m[1]; }).join(" / "));
+    }
+    if (it.facts) lines.push("· 상세: " + it.facts);
+    lines.push("", "[커맨드 센터 현황]");
+    try { lines.push(AI ? AI.factsBlock() : "현황 정보 없음"); } catch (e) { lines.push("현황 정보 없음"); }
+    return lines.join("\n");
+  }
+  function noKeyHint(where) {
+    return '<div class="key-hint">무료 키가 아직 없습니다. <b>오토파일럿 → 1. 키 연결</b>에서 Gemini·Groq·OpenRouter 중 하나를 넣으면 바로 답합니다.' +
+      '<button type="button" class="btn-mini" data-goto-keys="1">키 연결로 이동</button></div>';
+  }
+  function bindKeyHint(box) {
+    var b = $("[data-goto-keys]", box);
+    if (!b) return;
+    b.addEventListener("click", function () {
+      closeDrawer();
+      showView("autopilot");
+      var el = $("#kGemini");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
+  function runItemCommand(prompt) {
+    if (!current) return;
+    var p = String(prompt || "").trim();
+    if (!p) { toast("명령을 입력해 주세요"); return; }
+    if (cmdBusy) { toast("아직 생성 중입니다"); return; }
+    var out = $("#drawerOut");
+    if (!out) return;
+    if (!AI || !AI.engines().length) {
+      out.innerHTML = noKeyHint();
+      bindKeyHint(out);
+      return;
+    }
+    cmdBusy = true;
+    var form = $("#drawerForm");
+    var btn = form ? $("button[type=submit]", form) : null;
+    if (btn) { btn.disabled = true; btn.textContent = "생성 중…"; }
+    out.innerHTML = '<div class="d-run"><i class="sdot run"></i><span>「' + esc(p.slice(0, 50)) + "」 실행 중…</span></div>";
+    var user = ctxBlock(current) + "\n\n[내 명령]\n" + p +
+      "\n\n[출력 조건]\n- 한국어 마크다운\n- 바로 복사해 쓸 수 있는 완성본(인사말·설명 빼고)\n" +
+      "- 숫자·일정·가격은 '확인 필요' 표시\n- 마지막에 '다음에 할 일 3개'\n";
+    AI.callAI(SYS_CMD, user).then(function (res) {
+      var clean = AI.sanitize(res.text);
+      var entry = {
+        id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        at: new Date().toISOString(),
+        itemId: current.id,
+        kind: current.kind,
+        title: current.title,
+        prompt: p,
+        text: clean.text,
+        engine: res.engine || "",
+        model: res.model || "",
+        hits: clean.hits || 0,
+        itemSnapshot: {
+          id: current.id, kind: current.kind, title: current.title, sub: current.sub,
+          status: current.status, tone: current.tone, url: current.url, note: current.note, meta: current.meta
+        }
+      };
+      addReport(entry);
+      out.innerHTML = '<div class="d-result"><div class="d-result-head"><b>결과</b><span>' +
+        esc(res.engine || "") + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</span></div>" +
+        '<div class="rep-md">' + mdToHtml(clean.text) + "</div>" +
+        '<div class="rep-tools"><button type="button" class="btn-mini" id="dCopy">복사</button>' +
+        '<button type="button" class="btn-mini" id="dDl">⬇ .md</button></div></div>';
+      bindResultTools(entry);
+    }).catch(function (err) {
+      var msg = String((err && err.message) || err);
+      out.innerHTML = '<div class="d-err"><b>실행 실패</b><span>' + esc(msg).replace(/\n/g, "<br>") + "</span></div>";
+    }).then(function () {
+      cmdBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = "▶ 실행"; }
+    });
+  }
+  function bindResultTools(entry) {
+    var cp = $("#dCopy");
+    if (cp) cp.addEventListener("click", function () { copyText(entry.text, "결과를 복사했습니다"); });
+    var dl = $("#dDl");
+    if (dl) dl.addEventListener("click", function () {
+      downloadText("나이트호크-보고-" + String(entry.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(entry));
+    });
+  }
+
+  /* ── 직통 대화 ── */
+  var SYS_CHAT = [
+    AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 돕는 AI 비서다.",
+    "",
+    "[이 화면에서의 역할]",
+    "- 너는 나이트호크 AI 커맨드 센터에 내장된 '캡틴 AI 직통 대화'다. 사용자는 마트 점장이면서 온라인 판매·공모전을 병행하는 1인 사업자다.",
+    "- 질문에는 먼저 결론을 2~4줄로 말하고, 필요하면 목록·표로 정리한다.",
+    "- 시키면 결과물을 바로 완성해 준다. 길게 설명하지 않는다.",
+    "- 너는 화면을 직접 누르지 않는다. 로그인·결제·제출은 사용자나 피클이 한다.",
+    "- 현황에 없는 사실은 지어내지 말고 '확인 필요'라고 한다."
+  ].join("\n");
+
+  var CHAT_CHIPS = ["오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "지금 막힌 것 뚫는 순서"];
+
+  function renderChatChips() {
+    var box = $("#chatChips");
+    if (!box) return;
+    box.innerHTML = "";
+    CHAT_CHIPS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chat-chip";
+      b.textContent = c;
+      b.addEventListener("click", function () { sendChat(c); });
+      box.appendChild(b);
+    });
+  }
+  function chatRow(m) {
+    var row = document.createElement("div");
+    row.className = "chat-row " + (m.role === "user" ? "me" : "ai");
+    var bub = document.createElement("div");
+    bub.className = "chat-bubble";
+    if (m.role === "user") {
+      bub.innerHTML = esc(m.text).replace(/\n/g, "<br>");
+    } else {
+      bub.innerHTML = mdToHtml(m.text);
+      var meta = document.createElement("div");
+      meta.className = "chat-meta";
+      meta.innerHTML = '<span>' + esc(m.engine || "캡틴 AI") + " · " + esc(kstWhen(m.at)) + "</span>" +
+        '<button type="button" class="chat-copy" aria-label="복사">복사</button>';
+      meta.querySelector(".chat-copy").addEventListener("click", function () { copyText(m.text, "복사했습니다"); });
+      bub.appendChild(meta);
+    }
+    row.appendChild(bub);
+    return row;
+  }
+  function renderChat() {
+    var log = $("#chatLog");
+    if (!log) return;
+    log.innerHTML = "";
+    if (!chat.length) {
+      log.innerHTML = '<div class="chat-empty"><b>무엇이든 여기서 바로 시키세요.</b>' +
+        "<p>이 화면의 앱·채널·공모전·발굴 아이템을 알고 답합니다. 결과는 이 기기에 저장됩니다.</p></div>";
+      return;
+    }
+    chat.forEach(function (m) { log.appendChild(chatRow(m)); });
+    scrollChat();
+  }
+  function scrollChat() {
+    var log = $("#chatLog");
+    if (log) log.scrollTop = log.scrollHeight;
+  }
+  function appendChat(m) {
+    chat.push(m);
+    saveChat();
+    var log = $("#chatLog");
+    if (!log) return;
+    var empty = $(".chat-empty", log);
+    if (empty) empty.remove();
+    log.appendChild(chatRow(m));
+    scrollChat();
+  }
+  function typingRow() {
+    var row = document.createElement("div");
+    row.className = "chat-row ai";
+    row.id = "chatTyping";
+    row.innerHTML = '<div class="chat-bubble is-typing"><i></i><i></i><i></i><span>캡틴 AI가 쓰는 중…</span></div>';
+    return row;
+  }
+  function engineState() {
+    var el = $("#chatEngineState");
+    if (!el) return;
+    if (!AI) { el.textContent = "AI 엔진을 불러오지 못했습니다"; return; }
+    var g = AI.geminiKeys().length, q = AI.groqKey() ? 1 : 0, o = AI.orKey() ? 1 : 0;
+    var parts = [];
+    if (g) parts.push("Gemini " + g);
+    if (q) parts.push("Groq");
+    if (o) parts.push("OpenRouter");
+    el.textContent = parts.length ? "연결됨 · " + parts.join(" · ") : "키 없음 — 오토파일럿 탭에서 연결";
+    el.classList.toggle("is-off", !parts.length);
+  }
+  function localCommand(text) {
+    var m = /^\/([가-힣A-Za-z]+)/.exec(text.trim());
+    if (!m) return false;
+    var cmd = m[1];
+    var map = {
+      "앱": "apps", "채널": "channels", "공모전": "contests", "오토": "autopilot",
+      "오토파일럿": "autopilot", "메모": "desk", "명령": "desk", "대시보드": "dash", "홈": "dash"
+    };
+    if (cmd === "도움" || cmd === "help") {
+      appendChat({ role: "ai", at: new Date().toISOString(), engine: "앱 안내", text: "**바로 되는 것**\n- 아무 질문이나 입력: 현황 기반 답변\n- `/앱` `/채널` `/공모전` `/오토` `/메모` `/대시보드`: 화면 이동\n- `/지우기`: 대화 비우기\n- 카드를 누르면 그 항목 전용 명령·보고함이 열립니다." });
+      return true;
+    }
+    if (cmd === "지우기" || cmd === "clear") { clearChat(); return true; }
+    var v = map[cmd];
+    if (v) {
+      showView(v);
+      appendChat({ role: "ai", at: new Date().toISOString(), engine: "앱 안내", text: "**" + cmd + "** 화면을 열었습니다." });
+      return true;
+    }
+    return false;
+  }
+  function sendChat(raw) {
+    var input = $("#chatInput");
+    var text = String(raw != null ? raw : (input ? input.value : "")).trim();
+    if (!text) return;
+    if (chatBusy) { toast("아직 답을 쓰고 있습니다"); return; }
+    if (input && raw == null) { input.value = ""; autoGrow(); }
+    appendChat({ role: "user", at: new Date().toISOString(), text: text });
+    if (localCommand(text)) return;
+    var log = $("#chatLog");
+    if (!AI || !AI.engines().length) {
+      log.appendChild((function () {
+        var r = document.createElement("div");
+        r.className = "chat-row ai";
+        r.innerHTML = '<div class="chat-bubble is-err">' + noKeyHint() + "</div>";
+        bindKeyHint(r);
+        return r;
+      })());
+      scrollChat();
+      return;
+    }
+    chatBusy = true;
+    var send = $("#chatSend");
+    if (send) send.disabled = true;
+    var typing = typingRow();
+    log.appendChild(typing);
+    scrollChat();
+
+    var recent = chat.slice(-9, -1).map(function (m) {
+      return (m.role === "user" ? "나: " : "AI: ") + String(m.text).slice(0, 500);
+    }).join("\n");
+    var view = (document.querySelector(".view.is-active") || {}).id || "";
+    var user = [
+      "[오늘·현황]",
+      (function () { try { return AI.factsBlock(); } catch (e) { return "현황 정보 없음"; } })(),
+      "",
+      "[지금 화면] " + view.replace("view-", ""),
+      recent ? "\n[최근 대화]\n" + recent : "",
+      "",
+      "[내 말]",
+      text
+    ].join("\n");
+
+    AI.callAI(SYS_CHAT, user).then(function (res) {
+      var clean = AI.sanitize(res.text);
+      typing.remove();
+      appendChat({
+        role: "ai", at: new Date().toISOString(), text: clean.text,
+        engine: (res.engine || "AI") + (clean.hits ? " · 교정 " + clean.hits : "")
+      });
+    }).catch(function (err) {
+      typing.remove();
+      var msg = String((err && err.message) || err);
+      var r = document.createElement("div");
+      r.className = "chat-row ai";
+      r.innerHTML = '<div class="chat-bubble is-err"><b>답을 받지 못했습니다</b><span>' +
+        esc(msg).replace(/\n/g, "<br>") + "</span><small>오토파일럿 → 1. 키 연결에서 엔진 상태를 확인해 주세요.</small></div>";
+      log.appendChild(r);
+      scrollChat();
+    }).then(function () {
+      chatBusy = false;
+      if (send) send.disabled = false;
+      engineState();
+    });
+  }
+  function clearChat() {
+    if (!chat.length) { toast("대화가 비어 있습니다"); return; }
+    if (!window.confirm("대화 내역을 비울까요? 되돌릴 수 없습니다.")) return;
+    chat = [];
+    saveChat();
+    renderChat();
+    toast("대화를 비웠습니다");
+  }
+  function openChat() {
+    closeDrawer();
+    var p = $("#chatPane");
+    if (!p) return;
+    p.hidden = false;
+    document.body.classList.add("no-scroll");
+    requestAnimationFrame(function () { p.classList.add("is-on"); });
+    var fab = $("#chatFab");
+    if (fab) fab.setAttribute("aria-expanded", "true");
+    var topBtn = $("#chatTopBtn");
+    if (topBtn) topBtn.setAttribute("aria-expanded", "true");
+    engineState();
+    renderChat();
+    setTimeout(function () { var i = $("#chatInput"); if (i && window.innerWidth > 700) i.focus(); }, 200);
+  }
+  function closeChat() {
+    var p = $("#chatPane");
+    if (!p || p.hidden) return;
+    p.classList.remove("is-on");
+    setTimeout(function () {
+      p.hidden = true;
+      if ($("#drawer") && $("#drawer").hidden) document.body.classList.remove("no-scroll");
+    }, 180);
+    var fab = $("#chatFab");
+    if (fab) fab.setAttribute("aria-expanded", "false");
+    var topBtn = $("#chatTopBtn");
+    if (topBtn) topBtn.setAttribute("aria-expanded", "false");
+  }
+  function autoGrow() {
+    var i = $("#chatInput");
+    if (!i) return;
+    i.style.height = "auto";
+    i.style.height = Math.min(132, i.scrollHeight) + "px";
+  }
+
+  /* ── 시작 ── */
+  function init() {
+    chat = loadChat();
+    reports = loadReports();
+    renderChat();
+    renderChatChips();
+    engineState();
+    renderReportFeed();
+
+    var fab = $("#chatFab");
+    if (fab) fab.addEventListener("click", function () {
+      var p = $("#chatPane");
+      if (p && !p.hidden) closeChat(); else openChat();
+    });
+    var close = $("#chatClose");
+    if (close) close.addEventListener("click", closeChat);
+    var nw = $("#chatNew");
+    if (nw) nw.addEventListener("click", clearChat);
+
+    var form = $("#chatForm");
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); sendChat(); });
+    var input = $("#chatInput");
+    if (input) {
+      input.addEventListener("input", autoGrow);
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          sendChat();
+        }
+      });
+    }
+
+    var dclose = $("#drawerClose");
+    if (dclose) dclose.addEventListener("click", closeDrawer);
+    var scrim = $("[data-drawer-close]");
+    if (scrim) scrim.addEventListener("click", closeDrawer);
+
+    var dform = $("#drawerForm");
+    if (dform) dform.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = $("#drawerInput").value;
+      runItemCommand(v);
+    });
+    var dinput = $("#drawerInput");
+    if (dinput) dinput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        runItemCommand(dinput.value);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if ($("#drawer") && !$("#drawer").hidden) closeDrawer();
+      else closeChat();
+    });
+
+    var all = $("#reportAll");
+    if (all) all.addEventListener("click", function () {
+      var list = allReports();
+      if (!list.length) { toast("아직 보고가 없습니다"); return; }
+      var md = "# 나이트호크 보고함 — 전체\n\n- 내려받은 시각: " + kstFull(new Date().toISOString()) + " (KST)\n";
+      list.forEach(function (e) {
+        md += "\n---\n\n" + reportMarkdown(e) + "\n";
+      });
+      downloadText("나이트호크-보고함-전체-" + fileStamp() + ".md", md);
+    });
+  }
+
+  window.NH_ITEM = {
+    attach: attach,
+    open: open,
+    close: closeDrawer,
+    mk: mk,
+    fromApp: fromApp,
+    fromChannel: fromChannel,
+    fromContest: fromContest,
+    fromFeed: fromFeed,
+    fromOpp: fromOpp,
+    fromIdea: fromIdea
+  };
+  window.NH_CHAT = { open: openChat, close: closeChat, send: sendChat };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

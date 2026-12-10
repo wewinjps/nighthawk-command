@@ -1,6 +1,6 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-1.4.6";
+const CACHE = "nighthawk-1.5.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const SHELL = [
   "./live.js",
   "./content.js",
   "./autopilot.js",
+  "./chat.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
