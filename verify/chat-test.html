@@ -112,7 +112,8 @@
     log(label, d.querySelectorAll("#drawerMeta .d-meta-row").length >= 2, "핵심 수치 표시",
       d.querySelectorAll("#drawerMeta .d-meta-row").length + "행");
     log(label, d.querySelectorAll("#drawerCheck li").length >= 3, "체크리스트 표시");
-    log(label, d.querySelectorAll("#drawerChips .d-chip").length >= 3, "항목 전용 퀵 프롬프트");
+    var chipN = d.querySelectorAll("#drawerChips .d-chip").length;
+    log(label, chipN >= 3, "항목 전용 퀵 프롬프트", chipN + "개 · " + (d.querySelector("#drawerChips") || {}).innerHTML.slice(0, 60));
     var panelBox = d.querySelector(".drawer-panel").getBoundingClientRect();
     log(label, panelBox.width <= w + 1 && panelBox.right <= w + 1, "드로어가 화면 안 (" + Math.round(panelBox.width) + "px)");
     click(d, "#drawerChips .d-chip");
