@@ -1,0 +1,97 @@
+name: "🦅 나이트호크 오토파일럿 — 무인 상태 점검"
+
+# 6시간마다(UTC 00,06,12,18 = KST 09,15,21,03) 스스로 돌아
+# 평세님 사이트·API·블로그의 실제 응답을 재고 data/live-status.json 을 갱신한다.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "수동 실행 사유(선택)"
+        required: false
+        default: "수동 점검"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nighthawk-autopilot
+  cancel-in-progress: false
+
+jobs:
+  status-sync:
+    name: 상태 수집 → 커밋
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 표준 라이브러리만 사용하는지 확인
+        run: |
+          python - <<'PY'
+          import ast, pathlib
+          src = pathlib.Path("scripts/autopilot_sync.py").read_text(encoding="utf-8")
+          tree = ast.parse(src)
+          mods = set()
+          for node in ast.walk(tree):
+              if isinstance(node, ast.Import):
+                  mods.update(a.name.split(".")[0] for a in node.names)
+              elif isinstance(node, ast.ImportFrom) and node.module:
+                  mods.add(node.module.split(".")[0])
+          third = {m for m in mods if m not in {
+              "argparse", "json", "os", "re", "socket", "ssl", "sys", "time",
+              "urllib", "xml", "datetime", "concurrent", "__future__"}}
+          print("외부 패키지:", sorted(third) or "없음")
+          assert not third, "외부 패키지가 필요합니다"
+          PY
+
+      - name: 실제 상태 점검
+        run: python scripts/autopilot_sync.py --out data/live-status.json
+
+      - name: 요약 남기기
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          d = json.loads(pathlib.Path("data/live-status.json").read_text(encoding="utf-8"))
+          s = d["summary"]
+          fx = d["metrics"]["fx"]
+          lines = [
+            f"## 상태 점검 결과 — {d['generated_at']}",
+            "",
+            f"- 정상 **{s['up']}/{s['total']}** · 평균 **{s['avg_ms']}ms**",
+            f"- 응답 없음: {', '.join(s['down_names']) if s['down_names'] else '없음'}",
+            f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
+            f"- 영문 블로그 {d['metrics']['blog'].get('posts')}편 · 티스토리 {d['metrics']['tistory'].get('posts')}편",
+          "",
+          "오늘의 무인 콘텐츠는 `data/auto-content.json` 에 함께 저장됩니다.",
+            "",
+            "| 채널 | 코드 | 응답 |",
+            "|---|---|---|",
+          ]
+          for t in d["targets"]:
+              lines.append(f"| {t['name']} | {t['status'] or '-'} | {t['ms']}ms |")
+          pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: 결과 커밋·푸시
+        run: |
+          set -euo pipefail
+          git config user.name "nighthawk-autopilot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/; then
+            echo "변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git add data/live-status.json data/auto-content.json
+          git commit -m "chore(autopilot): 무인 점검 + 오늘의 수익 콘텐츠 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

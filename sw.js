@@ -1,12 +1,15 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-1.0.4";
+const CACHE = "nighthawk-1.3.0";
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./app.js",
+  "./live.js",
+  "./content.js",
+  "./autopilot.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -37,6 +40,7 @@ self.addEventListener("fetch", (event) => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf("/data/") >= 0) return;   // 점검·콘텐츠 JSON 은 항상 최신을 받는다
 
   // 화면 이동: 최신을 먼저 보고, 오프라인이면 저장본
   if (req.mode === "navigate") {

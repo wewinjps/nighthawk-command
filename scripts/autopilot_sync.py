@@ -1,0 +1,534 @@
+#!/usr/bin/env python3
+"""나이트호크 오토파일럿 — 무인 상태 점검기.
+
+GitHub Actions 가 6시간마다 이 스크립트를 돌려, 평세님의 실제 사이트·API·블로그에
+HTTP 요청을 보내 응답 코드·지연시간·공개 데이터(글 수, 최근 글, 환율)를 모아
+data/live-status.json 에 남긴다. 키·계정·개인정보는 쓰지 않는다(전부 공개 주소).
+
+사용:
+    python scripts/autopilot_sync.py            # data/live-status.json 갱신
+    python scripts/autopilot_sync.py --dry-run  # 파일을 쓰지 않고 결과만 출력
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import socket
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+KST = timezone(timedelta(hours=9))
+UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.io/nighthawk-command/)"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_OUT = os.path.join(ROOT, "data", "live-status.json")
+
+# (id, 보이는 이름, 주소, 묶음, 타임아웃초)
+TARGETS = [
+    ("captain-ai", "캡틴 AI", "https://wewinjps.github.io/captain-ai/", "apps", 20),
+    ("sunhaeng", "선행 SUNHAENG", "https://wewinjps.github.io/sunhaeng/", "apps", 20),
+    ("gachion", "GACHI ON", "https://wewinjps.github.io/gachion/", "apps", 20),
+    ("jjalpun", "짤푼", "https://wewinjps.github.io/jjalpun/", "apps", 20),
+    ("worthweave", "WorthWeave", "https://wewinjps.github.io/worthweave/", "apps", 20),
+    ("seoromarket", "SEOROMARKET", "https://wewinjps.github.io/seoromarket/", "apps", 20),
+    ("thenus", "그때우리 ThenUs", "https://wewinjps.github.io/thenus/", "apps", 20),
+    ("moneytools", "무료 웹툴 허브", "https://wewinjps.github.io/moneytools/", "apps", 20),
+    ("donjul-scanner", "돈줄스캐너 웹", "https://wewinjps.github.io/donjul-scanner/", "apps", 25),
+    ("donjul-api", "돈줄 API", "https://donjul-api.onrender.com/api/health", "api", 60),
+    ("bookk", "부크크 1호 진열", "https://bookk.co.kr/bookStore/6b0f51847c32e1dbc536acc3", "stores", 25),
+    ("gumroad", "검로드", "https://moneyarchivelab.gumroad.com", "stores", 25),
+    ("ctee", "크티", "https://ctee.kr/place/moneyarchivelab", "stores", 25),
+    ("blogspot", "영문 블로그", "https://moneyarchivelab.blogspot.com", "blogs", 25),
+    ("tistory", "티스토리", "https://view78561.tistory.com", "blogs", 25),
+]
+
+FX_URL = "https://open.er-api.com/v6/latest/USD"
+BLOG_SITEMAP = "https://moneyarchivelab.blogspot.com/sitemap.xml"
+TISTORY_RSS = "https://view78561.tistory.com/rss"
+
+# ── 무인 자동 수익 콘텐츠 재료 (전부 실제 판매 중인 상품·도구) ──
+PRODUCTS_KRW = [
+    ("2026~2027 지원금·연말정산 실전 가이드", 9900, "https://www.groble.im/products/kWwmFx"),
+    ("전세·월세·보증금 사기예방 체크북", 9900, "https://www.groble.im/products/ztfAad"),
+    ("2027 주식 기술적분석 실전 교과서", 9900, "https://www.groble.im/products/MRPLub"),
+    ("미국주식·배당주 절세 & 월배당 가이드 2027", 9900, "https://www.groble.im/products/R5h6zG"),
+]
+PRODUCTS_USD = [
+    ("2027 Smart Budget & Expense Tracker", 9, "https://moneyarchivelab.gumroad.com/l/budget-tracker-2027"),
+    ("2027 Side Hustle & Freelance Income Tracker", 9, "https://moneyarchivelab.gumroad.com/l/side-hustle-tracker-2027"),
+    ("1·2호 번들 (가계부+부업 트래커)", 14, "https://moneyarchivelab.gumroad.com/l/freelancer-bundle-2027"),
+]
+STORE_LINKS = [
+    ("크티 전자책 13종", "https://ctee.kr/place/moneyarchivelab"),
+    ("부크크 종이책", "https://bookk.co.kr/bookStore/6b0f51847c32e1dbc536acc3"),
+    ("돌파구 외주(자막·사업계획서)", "https://dolpagu.com"),
+    ("무료 계산기 10종", "https://wewinjps.github.io/moneytools/"),
+]
+TOOLS = [
+    ("가계부·복리 계산기", "월 20만원씩 3년 모으면 얼마인지 1분 안에 확인", "https://wewinjps.github.io/moneytools/"),
+    ("대출 상환·대환 계산기", "같은 금리라도 기간에 따라 총이자가 얼마나 달라지는지 비교", "https://wewinjps.github.io/moneytools/"),
+    ("프리랜서 3.3% 계산기", "외주 단가에서 원천징수 3.3%를 뺀 실수령액 확인", "https://wewinjps.github.io/moneytools/"),
+    ("고정비 감사", "매달 나가는 구독·통신비를 한 장에 모아 새는 돈 찾기", "https://wewinjps.github.io/moneytools/"),
+]
+BANNED = [
+    "매수", "매도", "수익 보장", "수익보장", "원금 보장", "원금보장", "확정 수익", "확정수익",
+    "투자 권유", "투자권유", "손실 없", "100% 수익", "고수익 보장", "목표가", "손절", "익절",
+]
+
+# 다분야 발굴 카드 — 6시간마다 3개씩 돌아가며 제안한다(사실이 아니라 '각도'임을 밝힌다).
+OPPORTUNITIES = [
+    {
+        "domain": "디지털 상품",
+        "angle": "이미 만든 전자책 5종을 주제별로 묶어 2권 번들(12,900원)로 재구성",
+        "first_step": "전자책 목차 5개를 나란히 놓고 겹치는 장을 합칠 1개를 고른다(20분)",
+        "why_free": "이미 있는 PDF를 합쳐 표지만 새로 만들면 되므로 제작비 0원",
+        "where": "https://ctee.kr/place/moneyarchivelab",
+    },
+    {
+        "domain": "AI 마이크로 웹툴",
+        "angle": "마트·가게 사장을 위한 '발주·폐기 손실 계산기' 정적 페이지 1장",
+        "first_step": "지금 매장에서 실제로 쓰는 계산 3가지를 적고 그중 하나를 화면으로 정한다(15분)",
+        "why_free": "HTML 한 장로 동작하고 서버·API가 필요 없다",
+        "where": "https://wewinjps.github.io/moneytools/",
+    },
+    {
+        "domain": "B2B 외주",
+        "angle": "소상공인 정부지원 신청서 작성 대행(신청서+사업계획서 10쪽)",
+        "first_step": "최근 공고 1건을 골라 요구 서류 목록만 뽑아 둔다(25분)",
+        "why_free": "서류 작업만으로 거래되며 사업자 없이 외주 플랫폼에서 시작 가능",
+        "where": "https://dolpagu.com",
+    },
+    {
+        "domain": "글로벌 공모전",
+        "angle": "이미 만든 동네 앱에 다른 나라 언어 1개를 더 붙여 해외 해커톤에 다시 제출",
+        "first_step": "제출했던 앱 중 조건이 살아 있는 공모전 1건을 골라 마감만 다시 확인(10분)",
+        "why_free": "이미 있는 소스·영상을 재사용하고 참가비가 없는 곳만 골라한다",
+        "where": "https://wewinjps.github.io/sunhaeng/",
+    },
+    {
+        "domain": "국내 공모전·지원사업",
+        "angle": "지자체 상금 공모전 중 서류만으로 끝나는(발표 없는) 곳을 골라 사업계획서 재활용",
+        "first_step": "마감 30일 이상 남은 공고 3건을 추려 제출 서류를 비교한다(20분)",
+        "why_free": "이미 쓴 사업계획서를 배점표에 맞춰 고치는 방식이라 비용 0원",
+        "where": "https://wewinjps.github.io/nighthawk-command/#view-contests",
+    },
+    {
+        "domain": "SEO·제휴 틈새",
+        "angle": "영문 블로그 20편에 '무료 계산기' 내부 링크를 2개씩 다시 붙여 체류·전환 올리기",
+        "first_step": "글 3편을 골라 어울리는 계산기 1개와 상품 링크를 정한다(25분)",
+        "why_free": "이미 발행된 글을 수정하는 것이라 비용도 위험도 없다",
+        "where": "https://moneyarchivelab.blogspot.com",
+    },
+    {
+        "domain": "소상공인·실생활 자동화",
+        "angle": "부모님 국수집 리뷰·키워드 모니터링을 매일 아침 자동 수집해 문자용 요약 만들기",
+        "first_step": "리뷰가 올라오는 곳 2곳을 정해 주소와 점검 항목을 적는다(15분)",
+        "why_free": "공개 페이지를 읽는 것만으로 되고 서버는 무료 정적 호스팅으로 충분",
+        "where": "https://wewinjps.github.io/nighthawk-command/",
+    },
+]
+
+
+def fetch(url: str, timeout: int = 20) -> tuple[int, bytes, float, str]:
+    """(status, body, ms, error). 리다이렉트는 따라간다."""
+    started = time.perf_counter()
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    })
+    ctx = ssl.create_default_context()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as res:
+            body = res.read(400_000)
+            ms = (time.perf_counter() - started) * 1000
+            return res.status, body, ms, ""
+    except urllib.error.HTTPError as e:
+        body = b""
+        try:
+            body = e.read(20_000)
+        except Exception:
+            pass
+        ms = (time.perf_counter() - started) * 1000
+        return e.code, body, ms, f"HTTP {e.code}"
+    except (urllib.error.URLError, socket.timeout, TimeoutError) as e:
+        ms = (time.perf_counter() - started) * 1000
+        return 0, b"", ms, f"연결 실패: {getattr(e, 'reason', e)}"
+    except Exception as e:  # noqa: BLE001 - 점검기는 어떤 예외도 기록만 하고 계속한다
+        ms = (time.perf_counter() - started) * 1000
+        return 0, b"", ms, f"오류: {type(e).__name__}"
+
+
+def pick_title(html: bytes) -> str:
+    try:
+        text = html.decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
+    if not m:
+        return ""
+    return re.sub(r"\s+", " ", m.group(1)).strip()[:90]
+
+
+def check_target(item) -> dict:
+    tid, name, url, group, timeout = item
+    status, body, ms, err = fetch(url, timeout)
+    row = {
+        "id": tid,
+        "name": name,
+        "url": url,
+        "group": group,
+        "status": status,
+        "ok": 200 <= status < 400,
+        "ms": round(ms),
+        "checked_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "note": err,
+        "title": "",
+    }
+    if row["ok"]:
+        row["title"] = pick_title(body)
+    if tid == "donjul-api" and row["ok"]:
+        try:
+            payload = json.loads(body.decode("utf-8", "ignore"))
+            row["note"] = "build " + str(payload.get("build", "?"))
+            row["api"] = {"ok": bool(payload.get("ok")), "build": payload.get("build"), "at": payload.get("at")}
+        except Exception:
+            row["note"] = "응답은 왔지만 JSON 해석 실패"
+    return row
+
+
+def check_fx() -> dict:
+    status, body, ms, err = fetch(FX_URL, 25)
+    out = {"ok": False, "source": "open.er-api.com", "checked_ms": round(ms)}
+    if status != 200:
+        out["note"] = err or f"HTTP {status}"
+        return out
+    try:
+        data = json.loads(body.decode("utf-8", "ignore"))
+        r = data.get("rates") or {}
+        usd = r.get("KRW")
+        eur = r.get("KRW") / r["EUR"] if r.get("EUR") else None
+        jpy = r.get("KRW") / r["JPY"] if r.get("JPY") else None
+        out.update({
+            "ok": bool(usd),
+            "base": "USD",
+            "usd_krw": round(usd, 2) if usd else None,
+            "eur_krw": round(eur, 2) if eur else None,
+            "jpy_krw_100": round(jpy * 100, 2) if jpy else None,
+            "as_of": data.get("time_last_update_utc"),
+        })
+    except Exception as e:  # noqa: BLE001
+        out["note"] = f"해석 실패: {type(e).__name__}"
+    return out
+
+
+def check_blogspot() -> dict:
+    status, body, ms, err = fetch(BLOG_SITEMAP, 25)
+    if status != 200:
+        return {"ok": False, "posts": None, "note": err or f"HTTP {status}"}
+    try:
+        root = ET.fromstring(body)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        items = root.findall("s:url", ns)
+        posts = len(items)
+        latest = []
+        for it in items:
+            loc = (it.findtext("s:loc", default="", namespaces=ns) or "").strip()
+            mod = (it.findtext("s:lastmod", default="", namespaces=ns) or "").strip()
+            slug = loc.rsplit("/", 1)[-1].replace(".html", "")
+            latest.append((mod, slug, loc))
+        latest.sort(reverse=True)
+        top = [{"title": s.replace("-", " "), "url": u, "at": m} for m, s, u in latest[:3]]
+        if top and top[0]["url"]:
+            # 슬러그 대신 실제 글 제목을 읽어 둔다(1회 요청)
+            st2, body2, _, _ = fetch(top[0]["url"], 20)
+            if st2 == 200:
+                real = pick_title(body2)
+                if real:
+                    top[0]["title"] = real
+        return {"ok": True, "posts": posts, "latest": top, "ms": round(ms)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "posts": None, "note": f"해석 실패: {type(e).__name__}"}
+
+
+def check_tistory() -> dict:
+    status, body, ms, err = fetch(TISTORY_RSS, 25)
+    if status != 200:
+        return {"ok": False, "note": err or f"HTTP {status}"}
+    try:
+        root = ET.fromstring(body)
+        channel = root.find("channel")
+        items = channel.findall("item") if channel is not None else []
+        latest = []
+        for it in items[:3]:
+            title = (it.findtext("title") or "").replace("&mdash;", "—").strip()
+            latest.append({
+                "title": re.sub(r"\s+", " ", title)[:120],
+                "url": (it.findtext("link") or "").strip(),
+                "at": (it.findtext("pubDate") or "").strip(),
+            })
+        # 전체 글 수는 사이트맵의 번호 글 주소로 센다(RSS 는 최근 10건만 준다).
+        posts = len(items)
+        st2, body2, _, _ = fetch("https://view78561.tistory.com/sitemap.xml", 20)
+        if st2 == 200:
+            try:
+                sm = ET.fromstring(body2)
+                nsm = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                nums = [u for u in (loc.text or "" for loc in sm.findall(".//s:loc", nsm))
+                        if re.search(r"tistory\.com/\d+$", u.strip())]
+                if nums:
+                    posts = len(nums)
+            except Exception:
+                pass
+        return {"ok": True, "posts": posts, "latest": latest, "ms": round(ms)}
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "note": f"해석 실패: {type(e).__name__}"}
+
+
+def krw(v: float) -> str:
+    return f"{round(v):,}원"
+
+
+def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
+    """무인 자동 수익 콘텐츠 — 계산·공개 데이터만으로 만드는 일일 브리핑.
+
+    법적 위험을 줄이라: 사실(환율·수수료·응답시간)만 쓰고, 전망·추천·보장은 쓰지 않는다.
+    모든 항목 끝에 실제 판매 중인 상품·도구 링크(CTA)를 붙인다.
+    """
+    now = datetime.now(KST)
+    day = now.timetuple().tm_yday
+    items = []
+
+    # 1) 환율·해외 정산
+    if fx.get("ok") and fx.get("usd_krw"):
+        usd = fx["usd_krw"]
+        lines = [
+            f"오늘 기준 1달러 = {usd:,.2f}원입니다. (자료: exchangerate-api, {fx.get('as_of', '')})",
+            "",
+            "해외 스토어에 올린 가격을 원화로 바꾸면 이렇게 됩니다.",
+        ]
+        for name, price, _url in PRODUCTS_USD:
+            lines.append(f"- ${price} · {name} → 약 {krw(price * usd)}")
+        lines += [
+            "",
+            "정산 수수료와 세금은 판매처마다 달라서 실제 입금액은 위 금액보다 적습니다. "
+            "입금액은 각 스토어 정산 화면에서 확인하세요.",
+        ]
+        items.append({
+            "id": "fx",
+            "kind": "환율·정산",
+            "title": f"$1 = {usd:,.0f}원 — 해외 판매 가격 원화 환산",
+            "body": "\n".join(lines),
+            "cta": [
+                {"label": "검로드 $9 트래커", "url": PRODUCTS_USD[0][2]},
+                {"label": "무료 환율·복리 계산기", "url": STORE_LINKS[3][1]},
+            ],
+        })
+
+    # 2) 국내 판매 마진 (그로블 수수료 구조 기준)
+    rows_fee = []
+    for price in (9900, 4900, 3900):
+        service = price * 0.015
+        pg = price * 0.029
+        vat = (service + pg) * 0.1
+        net = price - service - pg - vat
+        rows_fee.append(f"| {krw(price)} | {krw(service + pg + vat)} | {krw(net)} |")
+    body = "\n".join([
+        "그로블 무료 플랜 수수료(서비스 1.5% + 외부 결제망 2.9% + 부가세 10%)로 계산한 값입니다.",
+        "",
+        "| 판매가 | 수수료 합계 | 실수령 추정 |",
+        "|---|---|---|",
+    ] + rows_fee + [
+        "",
+        "수수료율은 판매처 공지가 바뀌면 달라집니다. 정산 화면의 실제 금액이 우선입니다.",
+        "가격을 9,900원으로 맞춘 이유도 이 구조에서 실수령이 9,400원대로 남기 때문입니다.",
+    ])
+    items.append({
+        "id": "margin",
+        "kind": "가격·마진",
+        "title": "9,900원 상품, 실제로 얼마가 남을까",
+        "body": body,
+        "cta": [
+            {"label": "그로블 전자책 4종", "url": PRODUCTS_KRW[0][2]},
+            {"label": "크티 전자책 13종", "url": STORE_LINKS[0][1]},
+        ],
+    })
+
+    # 3) 오늘의 무료 툴 (날짜로 돌아가며)
+    tname, tdesc, turl = TOOLS[day % len(TOOLS)]
+    items.append({
+        "id": "tool",
+        "kind": "오늘의 툴",
+        "title": tname + " — 3분이면 끝납니다",
+        "body": "\n".join([
+            tdesc + "할 수 있는 무료 계산기입니다. 설치·가입·결제 없이 바로 열립니다.",
+            "",
+            "쓰는 순서",
+            "1. 숫자 몇 개만 넣습니다(금액·기간·금리).",
+            "2. 나온 결과를 표로 비교합니다.",
+            "3. 결과 화면을 캡처해 두면 다음 달에 다시 계산할 때 편합니다.",
+            "",
+            "계산 결과는 참고용이고, 실제 금융사·세무 처리 결과와 다를 수 있습니다.",
+        ]),
+        "cta": [
+            {"label": "무료 계산기 10종 열기", "url": turl},
+            {"label": "연말정산 가이드 (9,900원)", "url": PRODUCTS_KRW[0][2]},
+        ],
+    })
+
+    # 4) 수익 통로 생존 점검
+    ok_rows = [r for r in rows if r["ok"]]
+    slow = max(ok_rows, key=lambda r: r["ms"]) if ok_rows else None
+    fast = min(ok_rows, key=lambda r: r["ms"]) if ok_rows else None
+    lines = [f"점검한 {len(rows)}곳 중 {len(ok_rows)}곳이 정상 응답했습니다."]
+    if slow:
+        lines.append(f"가장 느린 곳은 {slow['name']}({slow['ms']}ms), 가장 빠른 곳은 {fast['name']}({fast['ms']}ms)입니다.")
+    down = [r["name"] for r in rows if not r["ok"]]
+    lines.append("응답이 없던 곳: " + (", ".join(down) if down else "없음"))
+    if blog.get("posts"):
+        lines.append(f"영문 블로그 글 {blog['posts']}편이 검색에 올라가 있습니다.")
+    if tistory.get("posts"):
+        lines.append(f"티스토리 {tistory['posts']}편이 발행 상태입니다.")
+    lines += ["", "글이 쌓일수록 검색으로 들어오는 사람이 늘고, 그 글이 상품 페이지로 이어집니다."]
+    items.append({
+        "id": "health",
+        "kind": "수익 통로",
+        "title": "판매로 이어지는 길이 다 열려 있는지",
+        "body": "\n".join(lines),
+        "cta": [
+            {"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"},
+            {"label": "티스토리", "url": "https://view78561.tistory.com"},
+            {"label": "돌파구 외주", "url": STORE_LINKS[2][1]},
+        ],
+    })
+
+    # 5) 연말 D-day
+    end = datetime(now.year, 12, 31, 23, 59, tzinfo=KST)
+    left = (end - now).days
+    items.append({
+        "id": "yearend",
+        "kind": "D-day",
+        "title": f"올해가 {left}일 남았습니다",
+        "body": "\n".join([
+            f"12월 31일까지 {left}일 남았습니다.",
+            "",
+            "연말에 해두면 내년이 편한 것",
+            "1. 올해 카드·의료·교육비 사용 내역을 내려받아 둡니다.",
+            "2. 내년 1월에 바뀔 요금(보험·통신·구독)을 미리 확인합니다.",
+            "3. 올해 만든 전자책·상품 중 안 팔린 것을 정리해 묶음 상품으로 다시 올립니다.",
+            "",
+            "세액·공제 금액은 개인 상황에 따라 다르니 국세청 안내로 확인하세요.",
+        ]),
+        "cta": [
+            {"label": "지원금·연말정산 가이드 (9,900원)", "url": PRODUCTS_KRW[0][2]},
+            {"label": "부크크 종이책", "url": STORE_LINKS[1][1]},
+        ],
+    })
+
+    # 6) 다분야 발굴 카드 — 6시간 단위로 3개씩 돌아가며
+    slot = (now.timetuple().tm_yday * 4) + (now.hour // 6)
+    picked = [OPPORTUNITIES[(slot + i) % len(OPPORTUNITIES)] for i in range(3)]
+    opportunities = []
+    for o in picked:
+        opportunities.append({
+            "domain": o["domain"],
+            "angle": o["angle"],
+            "first_step": o["first_step"],
+            "why_free": o["why_free"],
+            "where": o["where"],
+        })
+
+    payload = {
+        "schema": 1,
+        "generated_at": now.isoformat(timespec="seconds"),
+        "edition": now.strftime("%Y-%m-%d"),
+        "runner": "github-actions" if os.environ.get("GITHUB_RUN_ID") else "manual",
+        "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
+        "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
+        "items": items,
+        "opportunities": opportunities,
+        "legal": {"banned_words": BANNED, "hits": []},
+    }
+
+    # 금칙어는 실제 문구에만 검사한다(금칙어 목록 자체는 제외).
+    body_text = json.dumps(payload["items"], ensure_ascii=False) + json.dumps(payload["opportunities"], ensure_ascii=False) + payload["notice"] + payload["how"]
+    hits = [w for w in BANNED if w in body_text]
+    if hits:
+        raise SystemExit(f"[autopilot] 금칙어가 생성문에 들어갔습니다: {hits}")
+    return payload
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--content-out", default=os.path.join(ROOT, "data", "auto-content.json"))
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    started = time.perf_counter()
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows = list(pool.map(check_target, TARGETS))
+        fx_f = pool.submit(check_fx)
+        blog_f = pool.submit(check_blogspot)
+        tistory_f = pool.submit(check_tistory)
+        fx, blog, tistory = fx_f.result(), blog_f.result(), tistory_f.result()
+
+    up = [r for r in rows if r["ok"]]
+    ms_values = [r["ms"] for r in rows if r["ok"]]
+    down = [r["name"] for r in rows if not r["ok"]]
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repo = os.environ.get("GITHUB_REPOSITORY", "wewinjps/nighthawk-command")
+
+    payload = {
+        "schema": 1,
+        "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "runner": "github-actions" if run_id else "manual",
+        "run": {
+            "id": run_id,
+            "url": f"{server}/{repo}/actions/runs/{run_id}" if run_id else "",
+        },
+        "elapsed_ms": round((time.perf_counter() - started) * 1000),
+        "summary": {
+            "total": len(rows),
+            "up": len(up),
+            "down": len(down),
+            "down_names": down,
+            "avg_ms": round(sum(ms_values) / len(ms_values)) if ms_values else 0,
+        },
+        "targets": rows,
+        "metrics": {"fx": fx, "blog": blog, "tistory": tistory},
+    }
+
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    content = build_content(rows, fx, blog, tistory)
+    ctext = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
+    print(f"[autopilot] {payload['summary']['up']}/{payload['summary']['total']} 정상 · "
+          f"평균 {payload['summary']['avg_ms']}ms · {payload['generated_at']}")
+    print(f"[autopilot] 오늘의 콘텐츠 {len(content['items'])}건 생성 (금칙어 0건 확인)")
+    if down:
+        print("[autopilot] 응답 없음: " + ", ".join(down))
+    if not args.dry_run:
+        os.makedirs(os.path.dirname(args.out), exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write(text)
+        with open(args.content_out, "w", encoding="utf-8") as f:
+            f.write(ctext)
+        print(f"[autopilot] 저장 → {os.path.relpath(args.out, ROOT)}, {os.path.relpath(args.content_out, ROOT)}")
+    else:
+        print(text[:800])
+        print(ctext[:800])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

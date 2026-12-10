@@ -1,0 +1,838 @@
+/* 캡틴 AI 오토파일럿 — 무료 키(Gemini·Groq·OpenRouter)로 여러 단계를 스스로 이어 쓰는 실행기.
+   키는 캡틴 AI와 같은 저장소(mas.keys / mas.groqKey / mas.orKey)를 쓴다. 같은 주소라 그대로 공유된다.
+   원칙: 0원(무료 키만) · 법적 위험 표현 차단 · 실명 미노출 · 로그인/결제는 피클이 처리. */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var RUNS_KEY = "nh.auto.runs";
+  var IDEAS_KEY = "nh.ideas.v1";
+  var LIVE_KEY = "nh.live.v1";
+  var running = false;
+  var discovering = false;
+  var dead = {};
+
+  /* ── 법적 안전 장치 ── */
+  var REPLACE = [
+    [/고수익\s*보장/g, "고수익을 약속하지 않음"],
+    [/수익\s*보장/g, "수익을 약속하지 않음"],
+    [/원금\s*보장/g, "원금을 약속하지 않음"],
+    [/확정\s*수익/g, "확정되지 않은 수익"],
+    [/투자\s*권유/g, "정보 제공"],
+    [/100%\s*수익/g, "수익은 보장되지 않음"],
+    [/손실\s*없/g, "손실 가능성도 있음"],
+    [/매수/g, "관심 목록에 담기"],
+    [/매도/g, "정리 검토"],
+    [/목표가/g, "참고 가격"],
+    [/손절/g, "위험 관리 기준"],
+    [/익절/g, "이익 실현 기준"],
+    [/수익보장/g, "수익을 약속하지 않음"],
+    [/원금보장/g, "원금을 약속하지 않음"]
+  ];
+  function sanitize(text) {
+    var hits = 0;
+    var out = String(text || "");
+    REPLACE.forEach(function (pair) {
+      out = out.replace(pair[0], function () { hits++; return pair[1]; });
+    });
+    return { text: out, hits: hits };
+  }
+  var DISCLAIMER = "\n\n---\n\n> **법적 안내** — 이 글은 AI가 만든 초안입니다. 숫자·일정·가격은 원문 공고나 정산 화면으로 확인한 뒤 쓰세요. " +
+    "실명·계좌번호·주민등록번호는 넣지 않았고 브랜드명(머니아카이브랩)만 씁니다. 투자·세무 판단은 전문가 상담이 필요하며, 이 문서는 매매 판단이나 수익을 약속하지 않습니다.\n";
+
+  /* ── 키 (캡틴 AI 호환) ── */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function geminiKeys() {
+    var out = [];
+    try {
+      var a = JSON.parse(lsGet("mas.keys") || "[]");
+      if (Array.isArray(a)) out = a.filter(function (x) { return typeof x === "string" && x.trim(); }).map(function (x) { return x.trim(); });
+    } catch (e) {}
+    if (!out.length) {
+      var legacy = (lsGet("mas.key") || "").trim();
+      if (legacy) out = [legacy];
+    }
+    return out.slice(0, 5);
+  }
+  function groqKey() { return (lsGet("mas.groqKey") || "").trim(); }
+  function orKey() { return (lsGet("mas.orKey") || "").trim(); }
+
+  var GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"];
+  var GROQ_MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"];
+  var OR_MODELS = ["meta/muse-ember-1.1:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free"];
+
+  function engines() {
+    var list = [];
+    geminiKeys().forEach(function (k, i) {
+      list.push({ id: "gemini" + i, engine: "gemini", label: "Gemini #" + (i + 1), key: k, models: GEMINI_MODELS });
+    });
+    if (groqKey()) list.push({ id: "groq", engine: "groq", label: "Groq", key: groqKey(), models: GROQ_MODELS });
+    if (orKey()) list.push({ id: "openrouter", engine: "openrouter", label: "OpenRouter", key: orKey(), models: OR_MODELS });
+    return list;
+  }
+
+  function fetchTimeout(url, opts, ms) {
+    var ctl = new AbortController();
+    var timer = setTimeout(function () { ctl.abort(); }, ms);
+    opts = opts || {};
+    opts.signal = ctl.signal;
+    return fetch(url, opts).finally(function () { clearTimeout(timer); });
+  }
+
+  function callGemini(eng, model, system, user) {
+    var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) +
+      ":generateContent?key=" + encodeURIComponent(eng.key);
+    return fetchTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: user }] }],
+        generationConfig: { temperature: 0.75, maxOutputTokens: 4096 }
+      })
+    }, 90000).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (body) {
+      var cand = (body.candidates || [])[0] || {};
+      var parts = (cand.content && cand.content.parts) || [];
+      var text = parts.map(function (p) { return p.text || ""; }).join("").trim();
+      if (!text) throw new Error("빈 응답");
+      return text;
+    });
+  }
+
+  function callOpenAI(eng, model, system, user) {
+    var url = eng.engine === "groq"
+      ? "https://api.groq.com/openai/v1/chat/completions"
+      : "https://openrouter.ai/api/v1/chat/completions";
+    var headers = { "Content-Type": "application/json", "Authorization": "Bearer " + eng.key };
+    if (eng.engine === "openrouter") {
+      headers["HTTP-Referer"] = "https://wewinjps.github.io/nighthawk-command/";
+      headers["X-Title"] = "Nighthawk Command Center";
+    }
+    return fetchTimeout(url, {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        model: model,
+        messages: [{ role: "system", content: system }, { role: "user", content: user }],
+        temperature: 0.75,
+        max_tokens: 4096
+      })
+    }, 90000).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (body) {
+      var text = String((((body.choices || [])[0] || {}).message || {}).content || "").trim();
+      if (!text) throw new Error("빈 응답");
+      return text;
+    });
+  }
+
+  function callAI(system, user) {
+    var list = engines().filter(function (e) { return !dead[e.id]; });
+    if (!list.length) return Promise.reject(new Error("무료 키가 없습니다. 위 칸에 Gemini·Groq·OpenRouter 키를 넣어 주세요."));
+    var errors = [];
+    function tryEngine(i) {
+      if (i >= list.length) {
+        return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다. " + errors.slice(0, 2).join(" / ")));
+      }
+      var eng = list[i];
+      function tryModel(j) {
+        if (j >= eng.models.length) return tryEngine(i + 1);
+        return (eng.engine === "gemini"
+          ? callGemini(eng, eng.models[j], system, user)
+          : callOpenAI(eng, eng.models[j], system, user)
+        ).then(function (text) {
+          return { text: text, engine: eng.label, model: eng.models[j] };
+        }).catch(function (err) {
+          var msg = String((err && err.message) || err);
+          if (/HTTP 401|HTTP 403|HTTP 429/.test(msg)) dead[eng.id] = true;
+          errors.push(eng.label + " " + msg);
+          return tryModel(j + 1);
+        });
+      }
+      return tryModel(0);
+    }
+    return tryEngine(0);
+  }
+
+  /* ── 사실 재료 ── */
+  function dday(iso) {
+    var ms = new Date(iso).getTime() - Date.now();
+    if (!isFinite(ms)) return "";
+    var d = Math.ceil(ms / 86400000);
+    return d >= 0 ? "D-" + d : "지남";
+  }
+  function factsBlock() {
+    var D = window.NH || {};
+    var out = [];
+    out.push("오늘: " + new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "full" }).format(new Date()) + " (KST)");
+    var soon = (D.contests || []).filter(function (c) {
+      var t = new Date(c.date).getTime() - Date.now();
+      return t > 0 && t < 21 * 86400000;
+    }).sort(function (a, b) { return new Date(a.date) - new Date(b.date); }).slice(0, 6);
+    if (soon.length) {
+      out.push("3주 안 일정(내부 기록): " + soon.map(function (c) {
+        return c.name + "(" + c.kind + " " + dday(c.date) + ")";
+      }).join(", "));
+    }
+    try {
+      var live = JSON.parse(lsGet(LIVE_KEY) || "null");
+      if (live && live.summary) {
+        var fx = (live.metrics && live.metrics.fx) || {};
+        out.push("자동 점검: " + live.summary.up + "/" + live.summary.total + " 정상, 평균 " + live.summary.avg_ms + "ms" +
+          (fx.usd_krw ? ", USD/KRW " + fx.usd_krw : ""));
+        var b = (live.metrics && live.metrics.blog) || {};
+        if (b.posts) out.push("영문 블로그 " + b.posts + "편 발행됨");
+      }
+    } catch (e) {}
+    if (D.channels) out.push("수익 채널 " + D.channels.length + "곳 운영 중");
+    return out.join("\n");
+  }
+
+  var LINKS = [
+    "그로블 전자책 4종 — https://www.groble.im/products/kWwmFx",
+    "크티 전자책 13종 — https://ctee.kr/place/moneyarchivelab",
+    "부크크 종이책 — https://bookk.co.kr/bookStore/6b0f51847c32e1dbc536acc3",
+    "검로드 $9 트래커 — https://moneyarchivelab.gumroad.com",
+    "돌파구 외주(자막·사업계획서) — https://dolpagu.com",
+    "무료 계산기 10종 — https://wewinjps.github.io/moneytools/"
+  ].join("\n- ");
+
+  var SYS = [
+    "너는 한국 1인 사업가(마트 점장 겸 온라인 판매자)의 실무를 대신하는 카피라이터이자 기획자다.",
+    "규칙:",
+    "1) 모르는 숫자·일정·가격은 지어내지 말고 '확인 필요'라고 표시한다.",
+    "2) 과장·허위·보장 표현을 쓰지 않는다. 특히 매매 판단, 수익 보장, 원금 보장, 확정 수익 같은 표현은 절대 쓰지 않는다.",
+    "3) 한국어로, 바로 복사해 쓸 수 있는 완성된 형태로 쓴다.",
+    "4) 마크다운으로 쓰고, 표가 유용한 곳에는 표를 쓴다.",
+    "5) 실명·계좌번호·주민등록번호 같은 민감정보는 쓰지 않는다. 브랜드명은 '머니아카이브랩'만 쓴다.",
+    "6) 마지막에 구매·문의로 이어지는 문장 1~2줄을 자연스럽게 넣는다(강매·과장 금지)."
+  ].join("\n");
+
+  var PRODUCTS = [
+    "「2026~2027 지원금·연말정산 실전 가이드」 9,900원 (A4 23쪽)",
+    "「2026~2027 전세·월세·보증금 사기예방 체크북」 9,900원 (A4 23쪽)",
+    "「2027 주식 기술적분석 실전 교과서」 9,900원 (A4 26쪽, 도해 17개)",
+    "「미국주식·배당주 절세 & 월배당 가이드 2027」 9,900원",
+    "번역 명저 『생각이 사람을 만든다』 $8 · 『부자가 되는 과학』 $9"
+  ].join("\n- ");
+
+  var TASKS = [
+    {
+      id: "ebook", name: "전자책·상품 홍보글", desc: "상품 선정 → 블로그형 홍보글 → SNS 카피 → 판매 페이지", hot: true,
+      steps: [
+        { t: "상품·타깃", p: function (c) {
+          return "아래 상품 중 하나를 골라 판매글을 준비하세요.\n\n[상품]\n- " + PRODUCTS + "\n\n[링크]\n- " + LINKS +
+            "\n\n[재료]\n" + c.facts + "\n\n[출력]\n1. 고른 상품과 이유\n2. 사는 사람(구체적 상황 2가지)\n" +
+            "3. 이 상품이 줄이는 불편 3개\n4. 9,900원의 근거(분량·구성 대비)\n5. 사지 않을 사람 1명과 이유";
+        } },
+        { t: "블로그형 홍보글", p: function (c) {
+          return "아래 준비로 블로그에 올릴 홍보글을 쓰세요.\n\n" + c.prev[0] + "\n\n[조건]\n- 1,200자 이상\n" +
+            "- 도입은 광고가 아니라 정보로 시작(독자가 겪는 상황 2문장)\n- 중반에 실제로 얻는 것(목차·분량·예시)\n" +
+            "- 과장·보장 금지, 숫자는 '확인 필요' 표시\n- 마지막에 상품 링크 1개와 무료 도구 링크 1개를 자연스럽게";
+        } },
+        { t: "SNS 카피 3종", p: function (c) {
+          return "아래 글을 SNS용으로 줄이세요.\n\n" + c.prev[1].slice(0, 2500) + "\n\n[출력]\n" +
+            "1. 인스타그램 캡션(첫 줄 훅 + 3줄 + 해시태그 8개)\n2. 스레드/엑스 1안(280자 이내)\n" +
+            "3. 카카오톡 단체방 공유 1안(3줄, 링크 자리 표시)";
+        } },
+        { t: "판매 페이지 문구", p: function (c) {
+          return "아래 내용으로 판매 페이지에 넣을 문구를 정리하세요.\n\n" + c.prev[1].slice(0, 2500) + "\n\n[구성]\n" +
+            "1. 헤드라인 3안(각 25자 이내)\n2. 구성·분량·형식 안내\n3. 이런 분께 맞습니다 / 맞지 않습니다\n" +
+            "4. 자주 묻는 질문 3개(전달 방식·환불·업데이트)\n5. 구매 전 확인 문장 1줄(가격·환불 규정은 확인 필요로 표시)";
+        } }
+      ]
+    },
+    {
+      id: "pin", name: "핀·SNS 고전환 카피", desc: "핀 5종 → 해시태그·보드 → 클릭 유도", hot: true,
+      steps: [
+        { t: "핀 5종 기획", p: function (c) {
+          return "핀터레스트에 올릴 핀 5종을 기획하세요.\n\n[재료]\n" + c.facts + "\n\n[링크]\n- " + LINKS +
+            "\n\n[조건]\n- 주제는 돈 관리·연말정산·대출·부업 중\n- 각 핀: 제목(100자 이내, 검색어 포함), 설명(300자 이내), 이미지에 넣을 문구(12자 이내), 연결 링크";
+        } },
+        { t: "해시태그·보드", p: function (c) {
+          return "아래 핀들을 보드에 배치하세요.\n\n" + c.prev[0] + "\n\n[출력]\n1. 보드 3개 이름과 각 보드에 넣을 핀\n" +
+            "2. 핀마다 해시태그 6개(검색량 많은 일반어 + 구체어 섞기)\n3. 같은 핀을 블로그·인스타에 재활용하는 방법 2줄";
+        } },
+        { t: "클릭 유도 문구", p: function (c) {
+          return "아래 핀의 클릭을 높일 문구를 만드세요.\n\n" + c.prev[0] + "\n\n[출력]\n" +
+            "1. 이미지 안 문구 대안 5개(각 10자 이내)\n2. 설명 첫 문장 5개(각 40자 이내)\n3. 저장·클릭을 부르는 마지막 문장 3개";
+        } }
+      ]
+    },
+    {
+      id: "blog", name: "블로그 초안", desc: "주제 → 목차 → 본문 → 제목·태그 → 검수",
+      steps: [
+        { t: "주제·타깃", p: function (c) {
+          return "블로그 글 주제를 하나 고르세요.\n\n[재료]\n" + c.facts + "\n\n[조건]\n" +
+            "- 독자: 30~50대 직장인·자영업자\n- 후보군: 2027 연말정산·지원금·대출·보험·절약·부업\n" +
+            "- 검색해서 들어올 만한 질문 형태\n\n[출력]\n1. 주제(한 문장)\n2. 검색 의도 2줄\n3. 한 줄 약속\n4. 다른 각도 1가지\n5. 키워드 5개";
+        } },
+        { t: "목차·구조", p: function (c) {
+          return "아래 주제로 목차를 만드세요.\n\n" + c.prev[0] + "\n\n[조건]\n- H2 5~7개, 각 H2 아래 핵심 2~3개\n" +
+            "- 숫자·기한이 들어갈 자리 표시\n- 확인 필요 항목 표시\n\n[출력] 목차만";
+        } },
+        { t: "본문 초안", p: function (c) {
+          return "아래 목차대로 본문을 쓰세요.\n\n[주제]\n" + c.prev[0] + "\n\n[목차]\n" + c.prev[1] + "\n\n[조건]\n" +
+            "- 2,000자 이상\n- 도입 3문장 안에 결론\n- 표 1개 이상\n- 근거 없는 값은 '예시' 표시\n" +
+            "- '결론적으로' 같은 상투적 표현 금지\n- 마지막에 오늘 바로 할 일 3개";
+        } },
+        { t: "제목·메타·태그", p: function (c) {
+          return "아래 글의 제목과 메타를 만드세요.\n\n[본문]\n" + c.prev[2].slice(0, 3000) + "\n\n[출력]\n" +
+            "1. 제목 5안(각 30자 이내)\n2. 메타 2안(각 80자 이내)\n3. 태그 10개\n4. 썸네일 문구 3안(각 12자 이내)";
+        } },
+        { t: "검수·발행 체크", p: function (c) {
+          return "아래 글을 발행 전 검수하세요.\n\n[본문]\n" + c.prev[2].slice(0, 3000) + "\n\n[출력]\n" +
+            "1. 사실 확인 필요 항목 표(항목 | 왜 | 확인처)\n2. 고칠 표현 3개와 대체 문장\n3. 발행 체크리스트 5줄";
+        } }
+      ]
+    },
+    {
+      id: "gig", name: "돌파구·크몽 제안·응대", desc: "문의 응대 템플릿 → 제안서 → 견적·일정", hot: true,
+      steps: [
+        { t: "문의 응대 템플릿", p: function (c) {
+          return "외주 플랫폼(돌파구·크몽)에서 자막 번역·사업계획서·업무자동화 주문이 들어왔을 때 쓸 응대 문구를 만드세요.\n\n[재료]\n" + c.facts +
+            "\n\n[출력] 문의 유형 5개마다\n- 첫 답장(3줄)\n- 확인할 것 3가지\n- 일정·수정 범위 안내\n- 마무리 문장\n\n" +
+            "유형: ①가격 문의 ②일정 문의 ③자료가 부족한 주문 ④수정 요청 ⑤환불·취소 요청";
+        } },
+        { t: "제안서 초안", p: function (c) {
+          return "아래 응대 기준으로 사업계획서 작성 외주 제안서 1건을 쓰세요.\n\n" + c.prev[0].slice(0, 2000) +
+            "\n\n[구성]\n1. 고객 상황 요약(빈칸 표시)\n2. 제공 범위(쪽수·항목·자료 조사 범위)\n3. 진행 일정(영업일 기준)\n" +
+            "4. 수정 2회 포함 기준\n5. 고객이 준비할 자료\n6. 비용 안내 문구(금액은 확인 필요)\n\n[조건] 700자 이상, 정중하고 간결하게";
+        } },
+        { t: "견적·일정 안내", p: function (c) {
+          return "아래 제안서를 기준으로 견적·일정 안내 문장을 만드세요.\n\n" + c.prev[1].slice(0, 2500) + "\n\n[출력]\n" +
+            "1. 견적 안내 3줄(금액·포함 범위·결제 시점)\n2. 일정표(접수→초안→수정→납품)\n3. 추가 요청 시 규칙\n4. 납품 후 확인 요청 문장";
+        } }
+      ]
+    },
+    {
+      id: "contest", name: "공모전 아이디어", desc: "동향 → 3안 → 1안 기획 → 제출 요약",
+      steps: [
+        { t: "동향·조건 정리", p: function (c) {
+          return "공모전 아이디어를 내기 전에 조건을 정리하세요.\n\n[재료]\n" + c.facts + "\n\n[조건]\n" +
+            "- 보유 자산: 앱 6종(봉사·기부·일자리·K마켓·추억커뮤니티·주식분석), 전자책 5종, 블로그 3개\n" +
+            "- 심사에서 보는 것: 문제 정의, 실현 가능성, 확장성, 사회적 가치\n- 0원 구조\n\n[출력]\n" +
+            "1. 요즘 주제 3개(추정 표시)\n2. 피해야 할 아이디어 2개와 이유\n3. 강점 3개";
+        } },
+        { t: "컨셉 3안", p: function (c) {
+          return "아래 정리로 아이디어 3안을 만드세요.\n\n" + c.prev[0] + "\n\n[출력] 3안 각각:\n- 한 줄 컨셉\n- 누구의 어떤 문제\n" +
+            "- 작동 3단계\n- 심사위원이 반길 포인트\n- 필요한 자료\n- 6개월 실현 가능성(상/중/하)";
+        } },
+        { t: "1안 상세 기획", p: function (c) {
+          return "아래 3안 중 실현 가능성이 가장 높은 것을 골라 기획서를 쓰세요.\n\n" + c.prev[1] + "\n\n[구성]\n" +
+            "1. 개요(5줄)\n2. 문제와 근거(통계는 '확인 필요')\n3. 해결 방식·서비스 흐름\n4. 차별점 3개\n5. 6개월 실행 계획\n" +
+            "6. 수익 구조(0원 시작)\n7. 사회적 가치\n8. 리스크와 대응\n\n[조건] A4 2쪽 분량";
+        } },
+        { t: "제출 요약·배점 대응", p: function (c) {
+          return "아래 기획을 제출용으로 압축하세요.\n\n" + c.prev[2].slice(0, 4000) + "\n\n[출력]\n" +
+            "1. 300자 요약\n2. 배점 대응표(평가 항목 | 답변 | 근거 자료)\n3. 준비물 체크리스트 7개\n4. 예상 질문 5개와 30초 답변";
+        } }
+      ]
+    },
+    {
+      id: "brief", name: "오늘의 브리핑", desc: "현황 → 우선순위 3 → 피클 지시서",
+      steps: [
+        { t: "현황 정리", p: function (c) {
+          return "아래 실제 기록만 근거로 현재 상황을 정리하세요. 없는 사실은 만들지 마세요.\n\n[재료]\n" + c.facts +
+            "\n\n[출력]\n1. 상태 3줄 요약\n2. 마감 가까운 일 3개\n3. 막힌 일(기록에 있는 것만)\n4. 오늘 확인할 숫자";
+        } },
+        { t: "우선순위 3", p: function (c) {
+          return "아래 현황으로 오늘 할 일 3개만 정하세요.\n\n" + c.prev[0] + "\n\n[기준]\n1) 마감 3일 안 2) 돈이 바로 들어오는 것 3) 30분 안에 끝나는 것\n\n" +
+            "[출력] 각 항목: 무엇을 | 왜 지금 | 예상 소요 | 첫 5분 행동";
+        } },
+        { t: "피클 전달 지시서", p: function (c) {
+          return "아래 우선순위를 피클(메인 AI 비서)에게 넘길 실행 지시서로 바꾸세요.\n\n" + c.prev[1] + "\n\n[형식] 항목마다\n" +
+            "- 목표(한 문장)\n- 어디서(사이트)\n- 무엇을 누른다(3~6단계)\n- 필요한 것\n- 로그인·캡차·결제 지점 표시\n\n" +
+            "[조건] 전화 업무는 하지 않는다. 전화가 필요하면 '불가'로 표시.";
+        } }
+      ]
+    }
+  ];
+
+  /* ── 다분야 발굴 ── */
+  var DOMAINS = [
+    { id: "digital", name: "디지털 상품", angle: "전자책·템플릿·번역·체크리스트" },
+    { id: "tool", name: "AI 마이크로 웹툴", angle: "계산기·생성기·변환기 (정적 페이지)" },
+    { id: "b2b", name: "B2B 외주", angle: "사업계획서·자막·자동화·크롤링" },
+    { id: "global", name: "글로벌 공모전", angle: "해커톤·AI 영상·디자인 어워드" },
+    { id: "kr", name: "국내 공모전·지원사업", angle: "지자체·공공기관·상금" },
+    { id: "seo", name: "SEO·제휴 틈새", angle: "검색 유입·핀·비교 콘텐츠" },
+    { id: "local", name: "소상공인·실생활 자동화", angle: "마트·가게·부모님 가게 운영 도구" }
+  ];
+  function todayDomains() {
+    var day = Math.floor(Date.now() / 86400000);
+    var picks = [];
+    for (var i = 0; i < 3; i++) picks.push(DOMAINS[(day * 3 + i) % DOMAINS.length]);
+    return picks;
+  }
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+
+  /* ── 키 화면 ── */
+  function renderKeyState() {
+    var box = $("#keyState");
+    if (!box) return;
+    var g = geminiKeys().length, q = groqKey() ? 1 : 0, o = orKey() ? 1 : 0;
+    var parts = [];
+    parts.push(g ? '<b class="ok">Gemini ' + g + "개</b>" : '<b class="no">Gemini 없음</b>');
+    parts.push(q ? '<b class="ok">Groq 연결</b>' : '<b class="no">Groq 없음</b>');
+    parts.push(o ? '<b class="ok">OpenRouter 연결</b>' : '<b class="no">OpenRouter 없음</b>');
+    box.innerHTML = parts.join(' <span class="sep">·</span> ');
+    var ready = g + q + o > 0;
+    ["#runAuto", "#runDiscover"].forEach(function (sel) {
+      var b = $(sel);
+      if (b) b.disabled = !ready || running || discovering;
+    });
+    var hint = $("#keyHint");
+    if (hint) {
+      hint.textContent = ready
+        ? "이 기기에 저장된 키로만 호출합니다. 캡틴 AI와 같은 저장소라 두 앱이 함께 씁니다."
+        : "캡틴 AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다. 아래 칸에 직접 넣어도 됩니다.";
+    }
+  }
+
+  function bindKeys() {
+    function save(which) {
+      if (which === "gemini") {
+        var inp = $("#kGemini");
+        var vals = (inp.value || "").split(/[\s,]+/).filter(function (s) { return s.length > 20; });
+        if (!vals.length) { toast("키 형식이 아닙니다"); return; }
+        var cur = geminiKeys();
+        vals.forEach(function (v) { if (cur.indexOf(v) < 0 && cur.length < 5) cur.push(v); });
+        lsSet("mas.keys", JSON.stringify(cur));
+        lsSet("mas.key", cur[0] || "");
+        inp.value = "";
+        toast("Gemini 키 " + cur.length + "개 저장 — 캡틴 AI와 공유됩니다");
+      } else if (which === "groq") {
+        var g = ($("#kGroq").value || "").trim();
+        if (!g) { toast("Groq 키를 넣어 주세요"); return; }
+        lsSet("mas.groqKey", g);
+        $("#kGroq").value = "";
+        toast("Groq 키 저장");
+      } else {
+        var o = ($("#kOr").value || "").trim();
+        if (!o) { toast("OpenRouter 키를 넣어 주세요"); return; }
+        lsSet("mas.orKey", o);
+        $("#kOr").value = "";
+        toast("OpenRouter 키 저장");
+      }
+      dead = {};
+      renderKeyState();
+    }
+    var b1 = $("#kGeminiSave"), b2 = $("#kGroqSave"), b3 = $("#kOrSave");
+    if (b1) b1.addEventListener("click", function () { save("gemini"); });
+    if (b2) b2.addEventListener("click", function () { save("groq"); });
+    if (b3) b3.addEventListener("click", function () { save("or"); });
+    var pull = $("#keyPull");
+    if (pull) pull.addEventListener("click", function () {
+      renderKeyState();
+      toast("캡틴 AI 저장소(mas.*)를 다시 읽었습니다");
+    });
+  }
+
+  function renderTaskPick() {
+    var box = $("#taskPick");
+    if (!box) return;
+    box.innerHTML = "";
+    TASKS.forEach(function (t, i) {
+      var lab = el("label", "pick");
+      lab.innerHTML = '<input type="checkbox" value="' + t.id + '"' + (i === 0 ? " checked" : "") + ">" +
+        "<span><b>" + esc(t.name) + (t.hot ? ' <span class="fkind">수익</span>' : "") + "</b><small>" + esc(t.desc) + "</small></span>";
+      box.appendChild(lab);
+    });
+    var all = $("#pickAll");
+    if (all) all.addEventListener("click", function () {
+      var boxes = $$("#taskPick input[type=checkbox]");
+      var every = boxes.every(function (b) { return b.checked; });
+      boxes.forEach(function (b) { b.checked = !every; });
+      all.textContent = every ? "전체 선택" : "전체 해제";
+    });
+  }
+
+  /* ── 저장·내려받기 ── */
+  function mdHeader(label) {
+    var d = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(new Date());
+    return "# 나이트호크 오토파일럿 — " + (label || "실행 기록") + "\n\n- 실행 시각: " + d + " (KST)\n" +
+      "- 만든 곳: 나이트호크 AI 커맨드 센터 (무료 키로 이 기기에서 직접 호출)\n" +
+      "- 주의: AI 초안입니다. 숫자·일정·가격은 원문 공고로 확인한 뒤 쓰세요.\n";
+  }
+  function stamp() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+  function download(name, text) {
+    var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function saveRun(label, md) {
+    var runs = [];
+    try { runs = JSON.parse(lsGet(RUNS_KEY) || "[]"); } catch (e) {}
+    if (!Array.isArray(runs)) runs = [];
+    runs.unshift({ id: "r" + Date.now().toString(36), at: new Date().toISOString(), label: label, md: md });
+    lsSet(RUNS_KEY, JSON.stringify(runs.slice(0, 6)));
+    renderArchive();
+  }
+  function renderArchive() {
+    var box = $("#autoArchive");
+    if (!box) return;
+    var runs = [];
+    try { runs = JSON.parse(lsGet(RUNS_KEY) || "[]"); } catch (e) {}
+    if (!Array.isArray(runs) || !runs.length) {
+      box.innerHTML = '<p class="hint">아직 저장된 실행이 없습니다. 위에서 과제를 고르고 ▶ 오토파일럿을 켜 보세요.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    runs.forEach(function (r) {
+      var row = el("div", "arow");
+      var when = "";
+      try {
+        when = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(r.at));
+      } catch (e) { when = r.at; }
+      row.innerHTML = "<span><b>" + esc(r.label) + "</b><small>" + when + " · " + (r.md || "").length.toLocaleString() + "자</small></span>";
+      var right = el("span", "arow-btn");
+      var open = el("button", "btn-mini", "보기");
+      open.type = "button";
+      open.addEventListener("click", function () {
+        var out = $("#autoResult");
+        if (out) {
+          out.innerHTML = '<div class="res-head"><b>결과</b><span></span></div><pre class="md">' + esc(r.md) + "</pre>";
+          out.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      var dl = el("button", "btn-mini", "내려받기");
+      dl.type = "button";
+      dl.addEventListener("click", function () { download("나이트호크-오토파일럿-" + stamp() + ".md", r.md); });
+      right.appendChild(open);
+      right.appendChild(dl);
+      row.appendChild(right);
+      box.appendChild(row);
+    });
+  }
+
+  /* ── 진행 표시 ── */
+  function addStepRow(container, label) {
+    if (!container) return null;
+    var row = el("div", "srow");
+    row.innerHTML = '<i class="sdot wait"></i><span>' + esc(label) + "</span><b>대기</b>";
+    container.appendChild(row);
+    return row;
+  }
+  function setStep(row, state, note) {
+    if (!row) return;
+    var dot = row.querySelector(".sdot");
+    var b = row.querySelector("b");
+    dot.className = "sdot " + (state === "run" ? "run" : state === "ok" ? "" : state === "err" ? "bad" : "wait");
+    b.textContent = note || (state === "run" ? "생성 중" : state === "ok" ? "완료" : state === "err" ? "실패" : "대기");
+    row.classList.toggle("is-run", state === "run");
+  }
+
+  function collectSelection() {
+    return $$("#taskPick input[type=checkbox]").filter(function (b) { return b.checked; })
+      .map(function (b) { return TASKS.filter(function (t) { return t.id === b.value; })[0]; })
+      .filter(Boolean);
+  }
+
+  /* ── 실행 ── */
+  function run() {
+    if (running) return;
+    var picks = collectSelection();
+    if (!picks.length) { toast("과제를 하나 이상 골라 주세요"); return; }
+    if (!engines().length) { toast("무료 키를 먼저 넣어 주세요"); return; }
+    running = true;
+    var btn = $("#runAuto");
+    btn.textContent = "■ 실행 중…";
+    renderKeyState();
+    var prog = $("#autoProgress");
+    prog.innerHTML = "";
+    var out = $("#autoResult");
+    out.innerHTML = "";
+    var state = $("#autoState");
+    state.textContent = "가동 중";
+
+    var facts = factsBlock();
+    var md = mdHeader(picks.map(function (p) { return p.name; }).join(" · "));
+    var started = Date.now();
+    var okSteps = 0, allSteps = 0, sanitized = 0;
+    picks.forEach(function (p) { allSteps += p.steps.length; });
+
+    var chain = Promise.resolve();
+    picks.forEach(function (task) {
+      var prev = [];
+      md += "\n---\n\n## " + task.name + "\n";
+      task.steps.forEach(function (step, i) {
+        var row = addStepRow(prog, task.name + " · " + (i + 1) + "단계 " + step.t);
+        chain = chain.then(function () {
+          setStep(row, "run");
+          var t0 = Date.now();
+          return callAI(SYS, step.p({ facts: facts, prev: prev })).then(function (res) {
+            var clean = sanitize(res.text);
+            sanitized += clean.hits;
+            prev.push(clean.text);
+            okSteps++;
+            md += "\n### " + (i + 1) + ". " + step.t + "\n\n" + clean.text + "\n";
+            setStep(row, "ok", (Math.round((Date.now() - t0) / 100) / 10) + "s · " + res.engine);
+            state.textContent = okSteps + "/" + allSteps + " 완료";
+          }).catch(function (err) {
+            var msg = String((err && err.message) || err);
+            md += "\n### " + (i + 1) + ". " + step.t + "\n\n> 실패: " + msg + "\n";
+            setStep(row, "err", "실패");
+            throw err;
+          });
+        });
+      });
+    });
+
+    chain.then(function () {
+      md += "\n---\n\n_나이트호크 오토파일럿 · " + Math.round((Date.now() - started) / 1000) + "초 · " + okSteps + "/" + allSteps + "단계";
+      md += sanitized ? " · 위험 표현 " + sanitized + "건 자동 교정_" : "_";
+      md += DISCLAIMER;
+      out.innerHTML = '<div class="res-head"><b>결과</b><span class="hint"></span></div><pre class="md">' + esc(md) + "</pre>";
+      var tools = el("div", "res-tools");
+      var dl = el("button", "btn-primary", "⬇ .md 내려받기");
+      dl.type = "button";
+      dl.addEventListener("click", function () { download("나이트호크-오토파일럿-" + stamp() + ".md", md); });
+      var cp = el("button", "btn-ghost", "복사");
+      cp.type = "button";
+      cp.addEventListener("click", function () {
+        (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(md) : Promise.reject())
+          .then(function () { toast("복사했습니다"); })
+          .catch(function () { toast("복사가 막혔습니다 — 길게 눌러 복사해 주세요"); });
+      });
+      var send = el("button", "btn-ghost", "피클에 넘기기");
+      send.type = "button";
+      send.addEventListener("click", function () {
+        var req = "오토파일럿 결과를 실제로 실행해줘. 아래는 이 기기에서 만든 초안이야.\n\n" +
+          "1) 마감 임박 일정부터 처리하고, 로그인·캡차·결제가 필요한 단계는 네가 이어서 끝내줘.\n" +
+          "2) 결과는 실행 여부와 함께 짧게 보고해줘.\n\n---\n" + md.slice(0, 6000);
+        (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(req) : Promise.reject())
+          .then(function () { toast("지시서를 복사했습니다 — 채팅에 붙여넣으세요"); })
+          .catch(function () { toast("복사가 막혔습니다"); });
+      });
+      tools.appendChild(dl);
+      tools.appendChild(cp);
+      tools.appendChild(send);
+      out.appendChild(tools);
+      saveRun(picks.map(function (p) { return p.name; }).join(" · "), md);
+      state.textContent = "완료 " + okSteps + "/" + allSteps;
+      download("나이트호크-오토파일럿-" + stamp() + ".md", md);
+    }).catch(function (err) {
+      out.innerHTML = '<p class="hint">중단됐습니다: ' + esc(String((err && err.message) || err)) +
+        "</p><p class=\"hint\">키·한도를 확인하고 다시 눌러 주세요.</p>";
+      state.textContent = "중단";
+      renderKeyState();
+    }).then(function () {
+      running = false;
+      btn.textContent = "▶ 오토파일럿 가동";
+      renderKeyState();
+    });
+  }
+
+  /* ── 발굴 ── */
+  function ideas() {
+    var list = [];
+    try { list = JSON.parse(lsGet(IDEAS_KEY) || "[]"); } catch (e) {}
+    return Array.isArray(list) ? list : [];
+  }
+  function saveIdeas(list) { lsSet(IDEAS_KEY, JSON.stringify(list.slice(0, 60))); }
+
+  var IDEA_SYS = SYS + "\n7) 출력은 반드시 JSON 배열만. 설명·인사·코드펜스 없이 배열만 쓴다.";
+
+  function parseIdeas(text, domain) {
+    var t = String(text || "").replace(/```json/gi, "").replace(/```/g, "").trim();
+    var start = t.indexOf("[");
+    var end = t.lastIndexOf("]");
+    if (start < 0 || end <= start) return [];
+    var arr;
+    try { arr = JSON.parse(t.slice(start, end + 1)); } catch (e) { return []; }
+    if (!Array.isArray(arr)) return [];
+    return arr.slice(0, 3).map(function (x) {
+      return {
+        name: String(x.name || x.이름 || "").slice(0, 80),
+        domain: domain.name,
+        price: String(x.price || x.단가 || "").slice(0, 60),
+        entry: String(x.entry || x.진입 || "").slice(0, 200),
+        traffic: String(x.traffic || x.유입 || "").slice(0, 200),
+        first: String(x.first_step || x.first || x.첫단계 || "").slice(0, 200),
+        risk: String(x.risk || x.리스크 || "").slice(0, 200),
+        score: Number(x.score || 0) || 0
+      };
+    }).filter(function (x) { return x.name; });
+  }
+
+  function renderIdeas() {
+    var box = $("#ideaBox");
+    if (!box) return;
+    var list = ideas();
+    if (!list.length) {
+      box.innerHTML = '<p class="hint">아직 발굴한 아이템이 없습니다. 위 🔍 버튼을 누르면 오늘 차례 분야부터 훑습니다.</p>';
+      return;
+    }
+    box.innerHTML = "";
+    list.slice(0, 12).forEach(function (it) {
+      var card = el("article", "idea");
+      card.innerHTML =
+        '<div class="idea-top"><span class="idea-name">' + esc(it.name) + "</span>" +
+        '<span class="idea-dom">' + esc(it.domain) + "</span></div>" +
+        '<div class="idea-grid">' +
+        "<div><b>예상 단가</b><span>" + esc(it.price || "확인 필요") + "</span></div>" +
+        "<div><b>진입 방법</b><span>" + esc(it.entry || "-") + "</span></div>" +
+        "<div><b>유입 동선</b><span>" + esc(it.traffic || "-") + "</span></div>" +
+        "<div><b>첫 단계</b><span>" + esc(it.first || "-") + "</span></div>" +
+        "<div><b>주의</b><span>" + esc(it.risk || "-") + "</span></div>" +
+        "</div>";
+      var foot = el("div", "idea-foot");
+      var cp = el("button", "btn-mini", "첫 단계 복사");
+      cp.type = "button";
+      cp.addEventListener("click", function () {
+        var text = it.name + " — 첫 단계: " + (it.first || "") + "\n예상 단가: " + (it.price || "확인 필요") +
+          "\n진입: " + (it.entry || "") + "\n유입: " + (it.traffic || "");
+        (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject())
+          .then(function () { toast("복사했습니다 — 캡틴 AI에 붙여넣으세요"); })
+          .catch(function () { toast("복사가 막혔습니다"); });
+      });
+      var del = el("button", "btn-mini", "삭제");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        saveIdeas(ideas().filter(function (x) { return x.id !== it.id; }));
+        renderIdeas();
+      });
+      foot.appendChild(cp);
+      foot.appendChild(del);
+      card.appendChild(foot);
+      box.appendChild(card);
+    });
+  }
+
+  function renderDomains(today) {
+    var box = $("#discDomains");
+    if (!box) return;
+    box.innerHTML = "";
+    DOMAINS.forEach(function (d) {
+      var s = el("span", "dom" + (today && today.some(function (t) { return t.id === d.id; }) ? " on" : ""));
+      s.textContent = d.name;
+      box.appendChild(s);
+    });
+    var when = $("#discWhen");
+    if (when && today) when.textContent = "오늘 차례: " + today.map(function (t) { return t.name; }).join(" · ");
+  }
+
+  function discover() {
+    if (discovering) return;
+    if (!engines().length) { toast("무료 키를 먼저 넣어 주세요"); return; }
+    discovering = true;
+    renderKeyState();
+    var today = todayDomains();
+    var prog = $("#discProgress");
+    prog.className = "card prog";
+    prog.innerHTML = "";
+    var found = [];
+    var chain = Promise.resolve();
+
+    today.forEach(function (d) {
+      var row = addStepRow(prog, "발굴 · " + d.name + " (" + d.angle + ")");
+      chain = chain.then(function () {
+        setStep(row, "run");
+        var prompt = [
+          "아래 분야에서 오늘 바로 시작할 수 있는 수익 아이템 후보를 3개 뽑고, 각각을 JSON으로 정리하세요.",
+          "",
+          "[분야] " + d.name + " — " + d.angle,
+          "[조건] 돈 0원, 사업자 없이 개인으로 가능, 법적·저작권 문제 0건(남의 콘텐츠·상표·이미지 사용 금지), 온라인만으로 진행",
+          "[재료]",
+          factsBlock(),
+          "",
+          "보유 자산: 앱 6종, 전자책 5종(9,900원), 영문 블로그 20편, 티스토리 14편, 핀터레스트, 겔로드·크티·부크크·그로블 판매처, 외주 프로필(돌파구·크몽).",
+          "",
+          "[출력 형식] 아래 키를 가진 JSON 배열 3개만 출력:",
+          'name, domain(분야명), price(예상 단가·원화 또는 달러), entry(진입 방법 3단계 요약), traffic(유입 동선), first_step(오늘 30분 안에 할 첫 행동), risk(법적·운영 주의 1줄), score(1~5)',
+          "",
+          "숫자 근거가 없으면 '확인 필요'라고 쓰세요."
+        ].join("\n");
+        return callAI(IDEA_SYS, prompt).then(function (res) {
+          var got = parseIdeas(res.text, d);
+          got.forEach(function (x) {
+            var c1 = sanitize(x.name + " " + x.entry + " " + x.traffic + " " + x.first + " " + x.risk);
+            Object.assign(x, {
+              id: "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+              at: new Date().toISOString(),
+              name: sanitize(x.name).text, entry: sanitize(x.entry).text, traffic: sanitize(x.traffic).text,
+              first: sanitize(x.first).text, risk: sanitize(x.risk).text
+            });
+            found.push(x);
+          });
+          setStep(row, got.length ? "ok" : "err", got.length ? got.length + "건 · " + res.engine : "해석 실패");
+        }).catch(function (err) {
+          setStep(row, "err", String((err && err.message) || err).slice(0, 18));
+        });
+      });
+    });
+
+    chain.then(function () {
+      if (found.length) {
+        saveIdeas(found.concat(ideas()));
+        renderIdeas();
+        toast(found.length + "건 발굴 — 기회 보관함에 담았습니다");
+      } else {
+        toast("이번에는 뽑지 못했습니다. 다시 눌러 보세요");
+      }
+    }).then(function () {
+      discovering = false;
+      renderKeyState();
+    });
+  }
+
+  function init() {
+    renderKeyState();
+    bindKeys();
+    renderTaskPick();
+    renderArchive();
+    renderIdeas();
+    renderDomains(todayDomains());
+    var btn = $("#runAuto");
+    if (btn) btn.addEventListener("click", run);
+    var disc = $("#runDiscover");
+    if (disc) disc.addEventListener("click", discover);
+    var noticeCopy = $("#handoffCopy");
+    if (noticeCopy) noticeCopy.addEventListener("click", function () {
+      var msg = "로그인·캡차·결제가 필요한 실제 제출을 대신 끝내줘. 오늘 마감이 가까운 것부터 처리하고, 결과를 짧게 보고해줘.";
+      (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(msg) : Promise.reject())
+        .then(function () { toast("요청 문장을 복사했습니다"); })
+        .catch(function () { toast("복사가 막혔습니다"); });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
