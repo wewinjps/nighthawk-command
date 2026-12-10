@@ -58,6 +58,51 @@ window.NH = {
     { name: "Cascade Greenlight", date: "2027-02-28T23:59:00+09:00", kind: "발표", note: "「THE BEEKEEPER」 제출 · 2027년 2월 발표", tag: "국제" }
   ],
 
+  /* 외부 접수·인증 대기 건 — 3종 런처(열기/원고 복사/피클 인계)에 쓴다.
+     url은 확인된 주소만 넣는다. 주소가 없으면 열기 버튼을 숨기고 복사·인계만 남는다. */
+  exec: [
+    {
+      id: "groble", title: "그로블 판매자 인증 — 상품 4종 판매개시 대기",
+      note: "정산 은행 선택 + 본인인증 + 통장 사본. 끝나면 4종이 바로 판매됩니다.",
+      due: "상시", url: "https://www.groble.im/products/kWwmFx",
+      draftTitle: "그로블 판매자 인증 요청",
+      draftSummary: "상품 4종(전자책) 등록 완료. 판매자 인증만 남아 판매개시 대기 중.",
+      draftBody: "인증 필요 항목: ① 정산 계좌(농협) ② 본인인증 ③ 통장 사본. 완료 후 4종 자동 공개."
+    },
+    {
+      id: "bookk3", title: "부크크 3호 「2027 주식 기술적분석 실전 교과서」 심사",
+      note: "12/08 심사 제출(사업번호 710864). 1·2호는 이미 판매중입니다.",
+      due: "결과 대기", url: "https://bookk.co.kr",
+      draftTitle: "2027 주식 기술적분석 실전 교과서",
+      draftSummary: "A4 26쪽·도해 17개. 기술적 분석 개념을 예시와 함께 정리한 교재.",
+      draftBody: "저자 머니아카이브랩 · 정가 9,900원 · 판매처: 부크크·그로블·크티. [페이지 구성은 확인 필요]"
+    },
+    {
+      id: "aladdinx", title: "매경 AladdinX 「닫는 날」 (마감 12/20)",
+      note: "4쪽 완성. 인증 메일·문자가 오지 않아 보류 상태입니다.",
+      due: "12/20", url: "https://aladdinx.app",
+      draftTitle: "닫는 날 — 4쪽",
+      draftSummary: "제출본 4쪽 완성. 인증 단계만 남음.",
+      draftBody: "앱에서 인증을 마치고 4쪽 PDF를 업로드하면 접수 완료. [파일 경로는 내 PC 확인 필요]"
+    },
+    {
+      id: "chroma", title: "Chroma Awards S2 — 8편 Pending (마감 1/8)",
+      note: "MV·광고·BTS·마이크로드라마 8편 제출. 전부 심사 대기입니다.",
+      due: "2027-01-08", url: "https://submit.chromaawards.com/",
+      draftTitle: "Chroma Awards S2 제출 묶음",
+      draftSummary: "8편 제출 완료(Pending). 추가 보완 시 같은 계정에서 수정 가능.",
+      draftBody: "작품: SHE REMEMBERS IT WRONG · MYEONBAL · ANALOG HEART · MOM'S VOICE 5부작 · 우리 동네 장부 등."
+    },
+    {
+      id: "devpost", title: "Devpost 2건 — Codegeist·Open Agentic Web",
+      note: "제출 완료. 마감 전 보완(영상·설명) 수정이 가능합니다.",
+      due: "12/23 · 2027-01-12", url: "https://devpost.com/software/precedent-decision-memory-for-jira-v9wf0i",
+      draftTitle: "Precedent / NeighborCover",
+      draftSummary: "Codegeist($120,000) 「Precedent」· Open Agentic Web($10,000+) 「NeighborCover」 제출 완료.",
+      draftBody: "보완하려면 Devpost 프로젝트 Edit에서 설명·영상·링크를 수정합니다."
+    }
+  ],
+
   commands: [
     "오늘 통합배치 결과를 한 줄씩 요약해줘",
     "고상금 공모전 중 1등 가능한 것만 3건 골라 바로 접수해줘",

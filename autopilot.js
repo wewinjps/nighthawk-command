@@ -1107,7 +1107,66 @@
       .catch(function () { toast("복사가 막혔습니다 — 길게 눌러 복사해 주세요"); });
   }
 
+  function renderExec() {
+    var box = $("#execList");
+    if (!box) return;
+    var items = (window.NH && window.NH.exec) || [];
+    box.innerHTML = "";
+    if (!items.length) {
+      box.innerHTML = '<p class="hint">대기 건이 없습니다.</p>';
+      return;
+    }
+    items.forEach(function (it) {
+      var card = el("article", "execrow");
+      card.innerHTML = '<div class="exec-top"><b>' + esc(it.title) + "</b>" +
+        (it.due ? '<span class="task-due">' + esc(it.due) + "</span>" : "") + "</div>" +
+        '<p class="hint">' + esc(it.note || "") + "</p>";
+      var btns = el("div", "exec-btns");
+
+      if (it.url) {
+        var open = el("a", "btn-mini", "🌐 접수창 바로 열기");
+        open.href = it.url;
+        open.target = "_blank";
+        open.rel = "noopener";
+        btns.appendChild(open);
+      }
+
+      var copyBtn = el("button", "btn-mini", "📋 제출용 원고·항목 복사");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", function () {
+        var text = [
+          "[제출용 원고 · 나이트호크]",
+          "제목: " + (it.draftTitle || it.title),
+          "요약: " + (it.draftSummary || ""),
+          "본문: " + (it.draftBody || ""),
+          it.due ? "마감: " + it.due : "",
+          it.url ? "링크: " + it.url : "",
+          "※ 숫자·일정은 원문 공고로 확인"
+        ].filter(Boolean).join("\n");
+        copyText(text, "제출용 원고를 복사했습니다");
+      });
+      btns.appendChild(copyBtn);
+
+      var hand = el("button", "btn-mini accent", "🤖 피클에게 인증·접수 맡기기");
+      hand.type = "button";
+      hand.addEventListener("click", function () {
+        var prompt = "이 건을 인증·접수까지 끝내줘: " + it.title +
+          (it.due ? " (마감 " + it.due + ")" : "") +
+          (it.url ? " — " + it.url : "") +
+          (it.note ? " / 상태: " + it.note : "") +
+          " / 원고: " + (it.draftTitle || "") + " · " + (it.draftSummary || "") +
+          ". 로그인·캡차는 네가 처리하고, 끝나면 한 일·막힌 곳·다음 필요사항 3줄로 보고해줘.";
+        copyText(prompt, "피클에 넘길 명령을 복사했습니다 — 채팅에 붙여넣으세요");
+      });
+      btns.appendChild(hand);
+
+      card.appendChild(btns);
+      box.appendChild(card);
+    });
+  }
+
   function init() {
+    renderExec();
     renderKeyState();
     bindKeys();
     renderTaskPick();
