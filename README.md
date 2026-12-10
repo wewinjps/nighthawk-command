@@ -59,11 +59,12 @@
 
 ## 2. 무인 자동화 3층 구조
 
-### ① GitHub Actions — 6시간마다 스스로 점검·집계 (`.github/workflows/autopilot.yml`)
+### ① GitHub Actions — 2시간마다 스스로 점검·집계 (`.github/workflows/autopilot.yml`)
 
-- `schedule: 0 */6 * * *` (KST 09·15·21·03) + `workflow_dispatch` 수동 실행
+- `schedule: 0 */2 * * *` + `workflow_dispatch` 수동 실행
 - `scripts/autopilot_sync.py` (표준 라이브러리만 사용)가 실제로:
   - **15곳 HTTP 요청** → 응답 코드·지연시간·제목 (`data/live-status.json`)
+  - **Render 무료 서버(`onrender.com`)는 콜드 스타트 보정** — 15분 미사용으로 잠들면 첫 요청이 20~45초 걸리거나 503을 돌려주므로, 타임아웃 45초 + 5·15·30초 간격 재시도로 실제 `200 OK`와 진짜 장애를 구분합니다(`attempts`·`cold_start` 기록)
   - **환율**(exchangerate-api) · **영문 블로그 글 수/최신 글**(sitemap) · **티스토리 글 수**(sitemap)·최근 글(RSS) · **돈줄 API health**
   - **무인 수익 콘텐츠 5건 + 발굴 각도 3건** (`data/auto-content.json`) — 계산과 공개 데이터만 사용, 남의 글·유료 API 0
   - 금칙어 검사(매수·매도·수익보장·목표가·손절 등) 통과 못 하면 실행 중단

@@ -319,19 +319,75 @@
         return c.name + "(" + c.kind + " " + dday(c.date) + ")";
       }).join(", "));
     }
-    try {
-      var live = JSON.parse(lsGet(LIVE_KEY) || "null");
-      if (live && live.summary) {
-        var fx = (live.metrics && live.metrics.fx) || {};
-        out.push("자동 점검: " + live.summary.up + "/" + live.summary.total + " 정상, 평균 " + live.summary.avg_ms + "ms" +
-          (fx.usd_krw ? ", USD/KRW " + fx.usd_krw : ""));
-        var b = (live.metrics && live.metrics.blog) || {};
-        if (b.posts) out.push("영문 블로그 " + b.posts + "편 발행됨");
-      }
-    } catch (e) {}
+    var health = healthLines();
+    if (health.length) { out.push(""); out.push("[자동 점검 상세 — scripts/autopilot_sync.py 의 실측값]"); }
+    health.forEach(function (l) { out.push(l); });
     if (D.channels) out.push("수익 채널 " + D.channels.length + "곳 운영 중");
     return out.join("\n");
   }
+
+  /* ── 자동 점검 상세 — 빨간불(응답 없음)의 실제 코드·사유를 그대로 프롬프트에 넣는다.
+     캡틴 AI가 '환율·잔액' 같은 다른 항목을 추측하지 않게 하는 근거가 된다. ── */
+  function liveWhen(iso) {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", {
+        timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).format(new Date(iso));
+    } catch (e) { return String(iso || ""); }
+  }
+  function downHint(t) {
+    var note = String(t.note || "");
+    var render = /\.onrender\.com/i.test(String(t.url || ""));
+    if (render && (!t.status || t.status >= 500)) {
+      return "Render 무료 티어 슬립(15분 미사용 시 잠들고 첫 요청 20~45초) 가능성 — 재시도·타임아웃 45초로 해결";
+    }
+    if (!t.status) return "연결 자체가 안 됨(타임아웃·DNS·서버 다운) — 주소·서버 상태 확인 필요";
+    if (t.status === 404) return "주소가 바뀌었거나 삭제됨 — 링크 수정 필요";
+    if (t.status === 429) return "요청 한도 초과(레이트 리밋) — 잠시 뒤 재시도하면 정상인 경우가 많음";
+    if (t.status >= 500) return "서버 오류(5xx) — 사이트 쪽 장애, 우리 쪽 문제 아님";
+    if (t.status >= 400) return "권한·경로 문제(4xx) — 주소·공개 설정 확인 필요";
+    return note || "사유 미기록";
+  }
+  function healthLines() {
+    var live = null;
+    try { live = JSON.parse(lsGet(LIVE_KEY) || "null"); } catch (e) { live = null; }
+    if (!live || !live.summary || !(live.targets || []).length) {
+      return ["자동 점검 기록 없음 — 이 기기가 data/live-status.json 을 아직 못 읽었습니다."];
+    }
+    var s = live.summary || {};
+    var ts = live.targets || [];
+    var ok = ts.filter(function (t) { return t.ok; });
+    var down = ts.filter(function (t) { return !t.ok; });
+    var out = [];
+    out.push("점검 시각 " + liveWhen(live.generated_at) + " · " + (live.runner === "github-actions" ? "GitHub Actions 무인 실행" : "수동 실행") +
+      " · " + (s.up || 0) + "/" + (s.total || ts.length) + " 정상 · 평균 " + (s.avg_ms || 0) + "ms");
+    out.push("정상 " + ok.length + "곳: " + ok.map(function (t) {
+      return t.name + " " + (t.status || "?") + " " + t.ms + "ms";
+    }).join(" · "));
+    if (down.length) {
+      out.push("응답 없음 " + down.length + "곳: " + down.map(function (t) { return t.name; }).join(", "));
+      down.forEach(function (t) {
+        var note = String(t.note || "");
+        var why = note && note !== ("HTTP " + t.status) ? " · 사유 " + note : "";
+        out.push("· " + t.name + " → " + (t.status ? "HTTP " + t.status : "응답 없음") + " · " + (t.ms || 0) + "ms" +
+          why + " · " + t.url);
+        out.push("   진단: " + downHint(t));
+      });
+    } else {
+      out.push("응답 없음 0곳 — 15곳 모두 정상 응답");
+    }
+    var api = ts.filter(function (t) { return t.id === "donjul-api"; })[0];
+    if (api && api.api && api.api.ok) out.push("돈줄 API 정상 · build " + (api.api.build || "?"));
+    var b = (live.metrics && live.metrics.blog) || {};
+    if (b.posts) out.push("영문 블로그 " + b.posts + "편 발행됨");
+    var ti = (live.metrics && live.metrics.tistory) || {};
+    if (ti.posts) out.push("티스토리 " + ti.posts + "편 발행됨");
+    var fx = (live.metrics && live.metrics.fx) || {};
+    if (fx.usd_krw) out.push("환율 USD/KRW " + fx.usd_krw);
+    return out;
+  }
+  window.NH_HEALTH = { lines: healthLines, hint: downHint };
 
   var TASK_QUERY = {
     ebook: "digital product selling checklist",
@@ -359,7 +415,8 @@
     "3) 한국어로, 바로 복사해 쓸 수 있는 완성된 형태로 쓴다.",
     "4) 마크다운으로 쓰고, 표가 유용한 곳에는 표를 쓴다.",
     "5) 실명·계좌번호·주민등록번호 같은 민감정보는 쓰지 않는다. 브랜드명은 '머니아카이브랩'만 쓴다.",
-    "6) 마지막에 구매·문의로 이어지는 문장 1~2줄을 자연스럽게 넣는다(강매·과장 금지)."
+    "6) 마지막에 구매·문의로 이어지는 문장 1~2줄을 자연스럽게 넣는다(강매·과장 금지).",
+    "7) 사이트·API의 빨간불(응답 없음)·오류를 설명할 때는 [자동 점검 상세]의 실제 HTTP 코드·응답시간·사유만 근거로 쓴다. 확인되지 않은 원인(환율·잔액·서버 증설 등)을 추측해 단정하지 않고, 503·타임아웃이면 'Render 무료 서버 슬립(콜드 스타트)'처럼 상세에 적힌 사유만 말한다."
   ].join("\n");
 
   var PRODUCTS = [

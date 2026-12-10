@@ -41,13 +41,20 @@ TARGETS = [
     ("thenus", "그때우리 ThenUs", "https://wewinjps.github.io/thenus/", "apps", 20),
     ("moneytools", "무료 웹툴 허브", "https://wewinjps.github.io/moneytools/", "apps", 20),
     ("donjul-scanner", "돈줄스캐너 웹", "https://wewinjps.github.io/donjul-scanner/", "apps", 25),
-    ("donjul-api", "돈줄 API", "https://donjul-api.onrender.com/api/health", "api", 60),
+    # Render 무료 티어는 15분 미사용 시 슬립 → 첫 요청이 20~45초 걸리거나 503을 먼저 돌려준다.
+    # 그래서 이 한 곳만 타임아웃을 45초로 넉넉히 주고, 첫 시도가 실패하면 5초 뒤 한 번 더 찌른다.
+    ("donjul-api", "돈줄 API", "https://donjul-api.onrender.com/api/health", "api", 45),
     ("bookk", "부크크 1호 진열", "https://bookk.co.kr/bookStore/6b0f51847c32e1dbc536acc3", "stores", 25),
     ("gumroad", "검로드", "https://moneyarchivelab.gumroad.com", "stores", 25),
     ("ctee", "크티", "https://ctee.kr/place/moneyarchivelab", "stores", 25),
     ("blogspot", "영문 블로그", "https://moneyarchivelab.blogspot.com", "blogs", 25),
     ("tistory", "티스토리", "https://view78561.tistory.com", "blogs", 25),
 ]
+
+# 첫 요청에 슬립을 깨느라 시간이 걸리거나 503을 돌려주는 무료 호스팅(Render) 목록
+COLD_HOSTS = ("onrender.com",)
+# 콜드 스타트(슬립 해제 20~45초)를 덮도록 재시도 전 대기시간(초). 0 = 바로 첫 시도.
+COLD_WAITS = (0, 5, 15, 30)
 
 FX_URL = "https://open.er-api.com/v6/latest/USD"
 BLOG_SITEMAP = "https://moneyarchivelab.blogspot.com/sitemap.xml"
@@ -228,6 +235,40 @@ def fetch(url: str, timeout: int = 20) -> tuple[int, bytes, float, str]:
         return 0, b"", ms, f"오류: {type(e).__name__}"
 
 
+def is_cold_host(url: str) -> bool:
+    """무료 호스팅이라 첫 요청이 슬립 해제에 걸릴 수 있는 주소인지."""
+    host = re.sub(r"^https?://", "", url).split("/", 1)[0].lower().split(":", 1)[0]
+    return any(host == h or host.endswith("." + h) for h in COLD_HOSTS)
+
+
+def fetch_warm(url: str, timeout: int) -> tuple[int, bytes, float, str, list]:
+    """(status, body, ms, error, attempts).
+
+    Render 무료 서버는 15분 미사용 뒤 첫 요청이 20~45초 걸리거나(슬립 해제)
+    503을 먼저 돌려준다. 그 호스트만 5·15·30초 간격으로 다시 찔러, 콜드 스타트 후
+    정상 200 OK 인지 진짜 장애인지 구분한다. 4xx 는 실제 장애이므로 재시도하지 않는다.
+    """
+    waits = COLD_WAITS if is_cold_host(url) else (0,)
+    status, body, ms, err = 0, b"", 0.0, ""
+    attempts = []
+    for i, wait in enumerate(waits):
+        if wait:
+            time.sleep(wait)
+        status, body, ms, err = fetch(url, timeout)
+        row = {
+            "try": i + 1,
+            "status": status,
+            "ms": round(ms),
+            "note": err or (f"HTTP {status}" if status >= 400 else ("응답 없음" if not status else "")),
+        }
+        if wait:
+            row["waited_s"] = wait
+        attempts.append(row)
+        if status and status < 500:
+            break
+    return status, body, ms, err, attempts
+
+
 def pick_title(html: bytes) -> str:
     try:
         text = html.decode("utf-8", "ignore")
@@ -241,7 +282,7 @@ def pick_title(html: bytes) -> str:
 
 def check_target(item) -> dict:
     tid, name, url, group, timeout = item
-    status, body, ms, err = fetch(url, timeout)
+    status, body, ms, err, attempts = fetch_warm(url, timeout)
     row = {
         "id": tid,
         "name": name,
@@ -254,15 +295,28 @@ def check_target(item) -> dict:
         "note": err,
         "title": "",
     }
+    warmed = len(attempts) > 1
+    if warmed:
+        row["attempts"] = attempts
+        row["cold_start"] = True
     if row["ok"]:
         row["title"] = pick_title(body)
     if tid == "donjul-api" and row["ok"]:
         try:
             payload = json.loads(body.decode("utf-8", "ignore"))
             row["note"] = "build " + str(payload.get("build", "?"))
+            if warmed:
+                waited = sum(a.get("waited_s", 0) for a in attempts)
+                row["note"] += (f" · Render 콜드 스타트 — {len(attempts)}차 시도에서 정상 "
+                                f"(1차 {attempts[0]['status'] or '응답없음'} {attempts[0]['ms']}ms, "
+                                f"{waited}초 대기 후 {row['ms']}ms)")
             row["api"] = {"ok": bool(payload.get("ok")), "build": payload.get("build"), "at": payload.get("at")}
         except Exception:
             row["note"] = "응답은 왔지만 JSON 해석 실패"
+    elif not row["ok"] and warmed:
+        row["note"] = (f"{len(attempts)}회 시도 모두 실패 (1차 {attempts[0]['status'] or '응답없음'} "
+                       f"{attempts[0]['ms']}ms → 최종 {status or '응답없음'} {round(ms)}ms)"
+                       + (f" · {err}" if err else ""))
     return row
 
 

@@ -697,9 +697,8 @@
         target: "나이트호크 항목 · " + (entry.title || ""),
         url: (entry.itemSnapshot && entry.itemSnapshot.url) || ""
       };
-      var text = pickleDirective("캡틴 AI 결과를 실제로 제출·실행하는 단계가 필요함", entry.prompt || entry.title, extra) +
-        "\n· 캡틴 AI가 만든 결과(그대로 제출·실행):\n" + String(entry.text || "").slice(0, 3000);
-      copyText(text, "피클에 넘길 실행 지시서를 복사했습니다 — 채팅에 붙여넣으세요");
+      var text = pickleDirective("캡틴 AI 결과를 실제로 제출·실행하는 단계가 필요함", entry.prompt || entry.title, extra);
+      copyText(text, "피클에 넘길 3줄 요청을 복사했습니다 — 채팅에 붙여넣으세요");
     });
     var cp = $("#dCopy");
     if (cp) cp.addEventListener("click", function () { copyText(entry.text, "결과를 복사했습니다"); });
@@ -719,6 +718,8 @@
     "- 시키면 결과물을 바로 완성해 준다. 길게 설명하지 않는다.",
     "- 너는 화면을 직접 누르지 않는다. 로그인·결제·제출은 사용자나 피클이 한다.",
     "- 현황에 없는 사실은 지어내지 말고 '확인 필요'라고 한다.",
+    "- 상태·빨간불·오류를 묻거나 진단을 시키면 [자동 점검 상세]의 실제 값(HTTP 코드·응답시간·사유·주소)만 근거로 짚는다. '환율·잔액·트래픽' 같은 다른 항목으로 원인을 추측하지 않는다. 사유가 없으면 '점검 파일에 사유가 없다'고 말하고, 503·타임아웃이고 주소가 onrender.com이면 Render 무료 티어 슬립(15분 미사용 → 첫 요청 20~45초)을 원인으로 제시한다.",
+    "- 빨간불이면 '무엇이 / 몇 초에 / 어떤 코드로 / 왜(상세의 사유)' 4가지를 먼저 1줄씩 쓰고, 그다음 고칠 방법(재시도·타임아웃 늘리기·링크 수정)을 쓴다.",
     "- 이 화면에는 '5. 셀프 업데이트'가 있다. 내가 기능 추가·수정을 시키면 먼저 대상 파일과 바꿀 곳을 정해 주고, 화면의 [① 패치안 만들기]로 넘기면 캡틴 AI가 실제 파일을 고쳐 GitHub에 반영한다.",
     "- 엔진은 Gemini · Groq · ChatGPT(GitHub Models) · OpenRouter · 무키 백업(Pollinations) 순으로 쓴다. 키가 없으면 무키 백업으로 답한다고 밝힌다."
   ].join("\n");
@@ -756,9 +757,8 @@
       if (pkb) pkb.addEventListener("click", function () {
         var q = "";
         for (var i = chat.length - 1; i >= 0; i--) { if (chat[i] === m || chat[i].text === m.text) { q = i > 0 ? chat[i - 1].text : ""; break; } }
-        var text = pickleDirective("답은 나왔지만 실제 제출·로그인·배포 단계가 필요함", q || m.text, { target: "나이트호크 직통 대화", url: firstUrl(q) }) +
-          "\n· 캡틴 AI 답(참고):\n" + String(m.text || "").slice(0, 2500);
-        copyText(text, "피클에 넘길 요청을 복사했습니다 — 채팅에 붙여넣으세요");
+        var text = pickleDirective("답은 나왔지만 실제 제출·로그인·배포 단계가 필요함", q || m.text, { target: "나이트호크 직통 대화", url: firstUrl(q) });
+        copyText(text, "피클에 넘길 3줄 요청을 복사했습니다 — 채팅에 붙여넣으세요");
       });
       bub.appendChild(meta);
     }
@@ -826,11 +826,21 @@
     var reps = 0;
     try { reps = (JSON.parse(localStorage.getItem("nh.reports.v1") || "[]") || []).length; } catch (e) {}
     var fx = "";
+    var check = "기록 없음";
     try {
       var live = JSON.parse(localStorage.getItem("nh.live.v1") || "null");
       var m = (live && live.metrics) || {};
-      if (m.fx && (m.fx.usd || m.fx.USD)) fx = " · 환율 " + (m.fx.usd || m.fx.USD) + "원";
-      if (m.blog && m.blog.count) fx += " · 블로그 " + m.blog.count + "편";
+      if (m.fx && m.fx.usd_krw) fx = " · 환율 " + m.fx.usd_krw + "원";
+      if (m.blog && m.blog.posts) fx += " · 블로그 " + m.blog.posts + "편";
+      if (live && live.summary) {
+        check = (live.summary.up || 0) + "/" + (live.summary.total || 0) + " 정상";
+        var dn = live.summary.down_names || [];
+        if (!dn.length) {
+          var bad = (live.targets || []).filter(function (t) { return !t.ok; });
+          dn = bad.map(function (t) { return t.name; });
+        }
+        if (dn.length) check += " · 응답 없음: " + dn.join(", ");
+      }
     } catch (e) {}
     var lines = [
       "**지금 돌아가는 것 (" + (D.asOf || "기록") + ")**",
@@ -838,6 +848,7 @@
       "| 구역 | 현황 |",
       "|---|---|",
       "| 내 앱 | " + apps.length + "개 (" + apps.map(function (a) { return a.name; }).join(" · ") + ") |",
+      "| 자동 점검 | " + check + " |",
       "| 수익 채널 | " + ch.length + "곳 — 정상 " + okCh + " · 대기/진행 " + waitCh + " |",
       "| 공모전·일정 | " + ct.length + "건 기록" + fx + " |",
       "| 자동 콘텐츠 | 이 기기 실행 기록 " + feed + "건 |",
@@ -908,18 +919,18 @@
     } catch (e) {}
     return parts.length ? parts.join(" · ") : "없음(무키 백업)";
   }
+  function oneLine(s, n) {
+    return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n || 140);
+  }
+  /* 피클 채팅에 붙여넣기만 하면 바로 실행되는 3줄 요청 — 대상 / 막힘 / 부탁 */
   function pickleDirective(cause, question, extra) {
+    var target = (extra && extra.target) || "나이트호크";
+    var url = (extra && extra.url) || firstUrl(question) || "";
     return [
-      "[피클에게 바로 처리 요청 — 나이트호크 커맨드 센터]",
-      "· 대상: " + (extra && extra.target ? extra.target : "이 화면(나이트호크)"),
-      "· 내가 하려던 일: " + String(question || "(기록 없음)").slice(0, 500),
-      "· 막힌 곳: " + String(cause || "원인 미상").slice(0, 300),
-      extra && extra.url ? "· 주소: " + extra.url : "",
-      "· 지금 엔진: " + enginesLine(),
-      "· 필요한 일: 원인을 확인해 이 일을 끝까지 처리하고, 결과를 짧게 보고해 줘.",
-      "· 조건: 전화 업무 금지 · 카드 결제·유료 가입 금지(0원 범위) · API 키는 저장소에 절대 쓰지 말고 브라우저 저장공간(mas.ghKey 등)에만.",
-      "· 코드 수정이 필요하면 deliverables/pages-nighthawk-command/ 의 해당 파일을 고치고 콘솔 오류 0건·390/1280 가로 넘침 0건을 확인해 푸시해 줘."
-    ].filter(Boolean).join("\n");
+      "[피클] " + target + " — " + (oneLine(question, 120) || "지금 막힌 것 바로 처리해줘"),
+      "· 막힘: " + (oneLine(cause, 110) || "원인 미상") + (url ? " · " + url : ""),
+      "· 부탁: 원인 확인해 끝까지 처리하고 결과만 3줄로. 조건 0원·전화 금지·키는 저장소에 금지."
+    ].join("\n");
   }
   function errActionsHtml(idp, hasUrl) {
     return '<div class="chat-err-acts">' +
@@ -930,7 +941,7 @@
   function bindErrActions(scope, cause, question, extra) {
     var pk = scope.querySelector("[data-pk]");
     if (pk) pk.addEventListener("click", function () {
-      copyText(pickleDirective(cause, question, extra), "피클에 보낼 요청을 복사했습니다 — 채팅에 붙여넣으세요");
+      copyText(pickleDirective(cause, question, extra), "피클에 보낼 3줄 요청을 복사했습니다 — 채팅에 붙여넣으세요");
     });
     var au = scope.querySelector("[data-auth]");
     if (au) au.addEventListener("click", function () {
