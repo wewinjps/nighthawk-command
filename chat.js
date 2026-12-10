@@ -697,11 +697,12 @@
     "- 질문에는 먼저 결론을 2~4줄로 말하고, 필요하면 목록·표로 정리한다.",
     "- 시키면 결과물을 바로 완성해 준다. 길게 설명하지 않는다.",
     "- 너는 화면을 직접 누르지 않는다. 로그인·결제·제출은 사용자나 피클이 한다.",
-    "- 현황에 없는 사실은 지어내지 말고 '확인 필요'라고 한다."
+    "- 현황에 없는 사실은 지어내지 말고 '확인 필요'라고 한다.",
+    "- 이 화면에는 '5. 셀프 업데이트'가 있다. 내가 기능 추가·수정을 시키면 먼저 대상 파일과 바꿀 곳을 정해 주고, 화면의 [① 패치안 만들기]로 넘기면 캡틴 AI가 실제 파일을 고쳐 GitHub에 반영한다.",
+    "- 엔진은 Gemini · Groq · ChatGPT(GitHub Models) · OpenRouter · 무키 백업(Pollinations) 순으로 쓴다. 키가 없으면 무키 백업으로 답한다고 밝힌다."
   ].join("\n");
 
   var CHAT_CHIPS = ["오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "지금 막힌 것 뚫는 순서"];
-
   function renderChatChips() {
     var box = $("#chatChips");
     if (!box) return;
@@ -772,13 +773,60 @@
     if (!el) return;
     if (!AI) { el.textContent = "AI 엔진을 불러오지 못했습니다"; return; }
     var g = AI.geminiKeys().length, q = AI.groqKey() ? 1 : 0, o = AI.orKey() ? 1 : 0;
+    var h = (function () { try { return (localStorage.getItem("mas.ghKey") || localStorage.getItem("nh.gh.pat") || "").trim() ? 1 : 0; } catch (e) { return 0; } })();
     var parts = [];
     if (g) parts.push("Gemini " + g);
     if (q) parts.push("Groq");
+    if (h) parts.push("ChatGPT(GitHub)");
     if (o) parts.push("OpenRouter");
-    el.textContent = parts.length ? "연결됨 · " + parts.join(" · ") : "키 없음 — 오토파일럿 탭에서 연결";
-    el.classList.toggle("is-off", !parts.length);
+    el.textContent = parts.length ? "연결됨 · " + parts.join(" · ") : "키 없음 — 무키 백업으로 답합니다";
+    el.classList.toggle("is-off", false);
   }
+  function statusDigest() {
+    var D = window.NH || {};
+    var apps = D.apps || [], ch = D.channels || [], ct = D.contests || [];
+    var okCh = ch.filter(function (c) { return c.tone === "ok"; }).length;
+    var waitCh = ch.filter(function (c) { return c.tone !== "ok"; }).length;
+    var now = Date.now();
+    var soon = ct.filter(function (c) { return new Date(c.date).getTime() > now; })
+      .sort(function (a, b) { return new Date(a.date) - new Date(b.date); }).slice(0, 3);
+    var ideas = 0, feed = 0;
+    try { ideas = (JSON.parse(localStorage.getItem("nh.ideas.v1") || "[]") || []).length; } catch (e) {}
+    try { feed = (JSON.parse(localStorage.getItem("nh.auto.runs") || "[]") || []).length; } catch (e) {}
+    var reps = 0;
+    try { reps = (JSON.parse(localStorage.getItem("nh.reports.v1") || "[]") || []).length; } catch (e) {}
+    var fx = "";
+    try {
+      var live = JSON.parse(localStorage.getItem("nh.live.v1") || "null");
+      var m = (live && live.metrics) || {};
+      if (m.fx && (m.fx.usd || m.fx.USD)) fx = " · 환율 " + (m.fx.usd || m.fx.USD) + "원";
+      if (m.blog && m.blog.count) fx += " · 블로그 " + m.blog.count + "편";
+    } catch (e) {}
+    var lines = [
+      "**지금 돌아가는 것 (" + (D.asOf || "기록") + ")**",
+      "",
+      "| 구역 | 현황 |",
+      "|---|---|",
+      "| 내 앱 | " + apps.length + "개 (" + apps.map(function (a) { return a.name; }).join(" · ") + ") |",
+      "| 수익 채널 | " + ch.length + "곳 — 정상 " + okCh + " · 대기/진행 " + waitCh + " |",
+      "| 공모전·일정 | " + ct.length + "건 기록" + fx + " |",
+      "| 자동 콘텐츠 | 이 기기 실행 기록 " + feed + "건 |",
+      "| 발굴 아이템 | " + ideas + "건 |",
+      "| 항목 보고 | " + reps + "건 누적 |",
+      ""
+    ];
+    if (soon.length) {
+      lines.push("**가장 가까운 일정 3건**");
+      soon.forEach(function (c) {
+        var d = Math.ceil((new Date(c.date).getTime() - now) / 86400000);
+        lines.push("- " + c.name + " (" + (c.kind || "일정") + ") — D-" + d + " · " + String(c.date).slice(0, 10));
+      });
+      lines.push("");
+    }
+    lines.push("**다음에 할 일** — `/업데이트` 로 화면·기능을 직접 고치고, 오토파일럿으로 오늘 결과물을 만들고, 토큰을 넣었으면 바로 발행합니다. 막힌 건은 항목 카드의 🤖 피클에게 맡기기로 넘기세요.");
+    return lines.join("\n");
+  }
+
   function localCommand(text) {
     var m = /^\/([가-힣A-Za-z]+)/.exec(text.trim());
     if (!m) return false;
@@ -788,7 +836,18 @@
       "오토파일럿": "autopilot", "메모": "desk", "명령": "desk", "대시보드": "dash", "홈": "dash"
     };
     if (cmd === "도움" || cmd === "help") {
-      appendChat({ role: "ai", at: new Date().toISOString(), engine: "앱 안내", text: "**바로 되는 것**\n- 아무 질문이나 입력: 현황 기반 답변\n- `/앱` `/채널` `/공모전` `/오토` `/메모` `/대시보드`: 화면 이동\n- `/지우기`: 대화 비우기\n- 카드를 누르면 그 항목 전용 명령·보고함이 열립니다." });
+      appendChat({ role: "ai", at: new Date().toISOString(), engine: "앱 안내", text: "**바로 되는 것**\n- 아무 질문이나 입력: 현황 기반 답변\n- `/현황`: 앱·수익채널·공모전·발굴 전체 요약\n- `/업데이트`: 셀프 업데이트(기능 추가·수정) 열기\n- `/앱` `/채널` `/공모전` `/오토` `/메모` `/대시보드`: 화면 이동\n- `/지우기`: 대화 비우기\n- 카드를 누르면 그 항목 전용 명령·보고함이 열립니다." });
+      return true;
+    }
+    if (cmd === "현황" || cmd === "status") {
+      appendChat({ role: "ai", at: new Date().toISOString(), engine: "현황 집계", text: statusDigest() });
+      return true;
+    }
+    if (cmd === "업데이트" || cmd === "update") {
+      showView("autopilot");
+      var ub = document.getElementById("upBlock");
+      if (ub) ub.scrollIntoView({ behavior: "smooth", block: "center" });
+      appendChat({ role: "ai", at: new Date().toISOString(), engine: "앱 안내", text: "**셀프 업데이트**를 열었습니다. 대상 파일과 바꿀 내용을 적고 [① 패치안 만들기] → 확인 → [② GitHub에 반영] 순서로 누르면 이 화면이 바로 바뀝니다. 토큰이 없으면 🤖 피클에게 맡기기를 쓰세요." });
       return true;
     }
     if (cmd === "지우기" || cmd === "clear") { clearChat(); return true; }

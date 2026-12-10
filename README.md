@@ -17,8 +17,29 @@
 | **내 앱** | 캡틴 AI · 선행 · GACHI ON · 짤푼 · WorthWeave · SEOROMARKET · 그때우리 · 돈줄스캐너 · 무료 웹툴 |
 | **수익 채널** | 검로드 · 크티 · 돌파구 · 그로블 · 부크크 · 플레이북스 · 유페이퍼 · 블로그 3종 · 핀터레스트 · 어도비 · 유튜브 · 마플샵 · itch.io · 크몽 (16곳 상태) |
 | **공모전** | 마감·발표·일정 18건, D-day 자동 계산, 필터 4종 |
-| **오토파일럿** | ① 키 연결 ② 수익형 과제 6종 ③ 즉시 실행(발행·인계) ④ 외부 접수·인증 3종 런처 · 다분야 발굴 |
+| **오토파일럿** | ① 키 연결 ② 수익형 과제 6종 ③ 즉시 실행(발행·인계) ④ 외부 접수·인증 3종 런처 ⑤ **셀프 업데이트** · 다분야 발굴 |
 | **명령·메모** | 퀵 커맨드 10개 복사 · 작업 메모(자동 저장) · 할 일 추가 · 📥 보고함(항목별 AI 실행 기록) |
+
+### 🛠 5. 셀프 업데이트 — 캡틴 AI가 이 화면을 직접 고칩니다 (v1.6.0)
+
+- **대상 파일**을 고르고( index.html · app.js · chat.js · autopilot.js · data.js · styles.css · live.js · content.js ) 바꿀 내용을 적은 뒤 **[① 패치안 만들기]** 를 누르면, 캡틴 AI가 **사이트의 실제 파일을 읽고** 고칠 곳(`찾을 문자열 → 바꿀 문자열`)을 찾아 보여 줍니다.
+- **[② GitHub에 반영]** 을 누르면 `wewinjps/nighthawk-command` 의 해당 파일을 GitHub API로 커밋 → Pages가 1~2분 뒤 새 화면을 올립니다. **확인하고 누를 때만** 반영됩니다.
+- 안전장치: ① 찾는 문자열이 파일에 정확히 한 번만 있어야 함 ② 자바스크립트는 **문법 검사를 통과해야만** 커밋 ③ 반영 전 원본은 이 기기(`nh.up.backups`, 최근 4개)에 백업 ④ 위험한 변경(외부 스크립트·eval·토큰 하드코딩)은 프롬프트에서 금지.
+- 토큰이 없으면 **[🤖 피클에게 맡기기]** — 파일·요청·패치 요약을 한 줄 명령으로 복사해 채팅에 붙여넣으면 피클이 직접 고쳐 커밋합니다.
+- 대화에서 `/업데이트` 로 이 칸을 바로 열 수 있습니다. `/현황` 은 앱 9 · 채널 16 · 공모전 · 발굴 · 보고 누적을 한 표로 요약합니다.
+
+### 🔑 무료 엔진 5곳 (v1.6.0 실호출 기준)
+
+| 엔진 | 키 | 모델 | 실측 |
+|---|---|---|---|
+| Gemini | `mas.keys`(캡틴 AI와 공유) | `gemini-3.5-flash-lite` → `flash-lite-latest` → `3.5-flash` → `3.6-flash` | 0.6~3.9초 |
+| Groq | `mas.groqKey` | `openai/gpt-oss-120b` → `gpt-oss-20b` | 0.3~0.5초 |
+| **ChatGPT (GitHub Models 무료)** | `mas.ghKey` = **GitHub PAT 하나** | `openai/gpt-4o` → `openai/gpt-4.1` → `gpt-4o-mini` | 이 서버에서는 `models.github.ai` 가 `OK`(text/plain)만 돌려줘 확인 불가 · 사용자 브라우저에서 확인 필요 |
+| OpenRouter | `mas.orKey` | `google/gemma-4-26b` → `nemotron-3-nano` → `nemotron-3-ultra` → `lfm-3` | 0.7~12초(모델별) |
+| 무키 백업 | 없음(가입 불필요) | `openai`(Pollinations, 독일) | 0.5~5초 · IP당 45초 1회 |
+
+- **GitHub 토큰은 하나입니다.** `1. 키 연결` 의 ChatGPT 칸이나 `3. 즉시 실행` 의 GitHub PAT 칸 어디에 넣어도 `mas.ghKey` + `nh.gh.pat` 에 같이 저장되어 **ChatGPT(GitHub Models)와 웹 발행이 동시에** 켜집니다.
+- 퇴역·유료화된 엔진은 뺐습니다: `llama-3.3-70b`(404 퇴역), `gemini-2.5-flash`/`2.0-flash`(404), Cerebras(카드 필수), Mistral(구독 필수), `meta/muse-ember`(짧은 답에서 본문이 비어 나옴).
 
 ### 💬 캡틴 AI 직통 대화 (v1.5.1)
 
@@ -116,7 +137,8 @@ data.js               현황 데이터(앱·채널·공모전·대기건)
 live.js               자동 점검 표시
 content.js            무인 수익 콘텐츠 피드
 autopilot.js          AI 실행기·발굴·발행·런처 (window.NH_AI 로 엔진 노출)
-chat.js               💬 직통 대화 · 항목 상세/명령 · 보고함
+chat.js               💬 직통 대화 · 항목 상세/명령 · 보고함 · /현황 · /업데이트
+update.js             🛠 셀프 업데이트 — 패치안 생성·문법 검사·GitHub 커밋·피클 인계
 app.js                시계·카운트다운·탭·메모·설치
 manifest.json / sw.js PWA 설치·오프라인
 gen_icons.py          아이콘 생성(초승달 + 날갯짓)

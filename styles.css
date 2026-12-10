@@ -669,3 +669,24 @@ body.no-scroll{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .chatpane,.drawer-panel,.drawer-scrim{transition-duration:.001ms!important}
 }
+
+/* ── 5. 셀프 업데이트 (v1.6.0) ───────────────────────────────── */
+.keyrow select{padding:9px 11px;border-radius:9px;background:rgba(4,8,16,.7);border:1px solid var(--line);color:var(--ink);font-size:12.5px;min-width:0}
+.keybox textarea#upReq{width:100%;margin-top:8px;padding:10px 12px;border-radius:9px;background:rgba(4,8,16,.7);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.55;resize:vertical;min-height:64px}
+.keybox textarea#upReq::placeholder{color:#53627f}
+.up-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.up-actions .btn-mini{flex:1 1 auto;min-width:0}
+.up-edit{margin-top:8px;padding:8px 10px;border-radius:9px;border:1px solid rgba(126,164,255,.16);background:rgba(9,15,28,.6);font-size:11.6px;line-height:1.55;color:var(--ink-dim)}
+.up-edit.ok{border-color:rgba(86,255,177,.28)}
+.up-edit.bad{border-color:rgba(255,120,120,.35)}
+.up-edit b{color:#bfe8ff;font-size:11.4px}
+.up-pre{margin:6px 0 0;padding:8px 9px;border-radius:7px;background:rgba(2,6,14,.75);color:#c9d6ee;font-size:10.8px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:150px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.up-syn{margin-top:9px;padding:7px 10px;border-radius:8px;font-size:11.6px;font-weight:700}
+.up-syn.ok{color:#8dffc4;background:rgba(18,64,44,.5)}
+.up-syn.bad{color:#ffb3b3;background:rgba(70,20,26,.5)}
+.up-go{margin-top:9px;font-size:11.8px;line-height:1.6;color:var(--ink-dim)}
+.up-go.ok{color:#8dffc4}
+.up-go.bad{color:#ffb3b3}
+@media (max-width:560px){
+  .up-actions .btn-mini{flex:1 1 100%}
+}

@@ -58,9 +58,14 @@
   function groqKey() { return (lsGet("mas.groqKey") || "").trim(); }
   function orKey() { return (lsGet("mas.orKey") || "").trim(); }
 
-  var GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-latest"];
-  var GROQ_MODELS = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "openai/gpt-oss-20b"];
-  var OR_MODELS = ["meta/muse-ember-1.1:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free"];
+  /* 2026-12-10 실호출 확인: 3.5 flash-lite 0.6초 · flash-lite-latest 1.5초 · 3.5 flash 2.4초 · 3.6 flash 3.9초.
+     2.5/2.0 flash와 3.1 flash-lite는 퇴역·혼잡, llama-3.3은 퇴역(404). */
+  var GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
+  var GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+  var GH_MODELS = ["openai/gpt-4o", "openai/gpt-4.1", "openai/gpt-4o-mini"];
+  var OR_MODELS = ["google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "liquid/lfm-3-1.7b:free"];
+
+  function ghKey() { return (lsGet("mas.ghKey") || lsGet("nh.gh.pat") || "").trim(); }
 
   function engines() {
     var list = [];
@@ -68,7 +73,10 @@
       list.push({ id: "gemini" + i, engine: "gemini", label: "Gemini #" + (i + 1), key: k, models: GEMINI_MODELS });
     });
     if (groqKey()) list.push({ id: "groq", engine: "groq", label: "Groq", key: groqKey(), models: GROQ_MODELS });
+    if (ghKey()) list.push({ id: "github", engine: "github", label: "ChatGPT(GitHub Models)", key: ghKey(), models: GH_MODELS });
     if (orKey()) list.push({ id: "openrouter", engine: "openrouter", label: "OpenRouter", key: orKey(), models: OR_MODELS });
+    /* 키가 하나도 없어도 답할 수 있게 마지막에 둔다(가입·키 불필요, IP당 45초 1회). */
+    list.push({ id: "pollinations", engine: "pollinations", label: "무키 백업", key: "", models: ["openai"] });
     return list;
   }
 
@@ -139,11 +147,20 @@
   function callOpenAI(eng, model, system, user) {
     var url = eng.engine === "groq"
       ? "https://api.groq.com/openai/v1/chat/completions"
-      : "https://openrouter.ai/api/v1/chat/completions";
-    var headers = { "Content-Type": "application/json", "Authorization": "Bearer " + eng.key };
+      : eng.engine === "github"
+        ? "https://models.github.ai/inference/chat/completions"
+        : eng.engine === "pollinations"
+          ? "https://text.pollinations.ai/openai"
+          : "https://openrouter.ai/api/v1/chat/completions";
+    var headers = { "Content-Type": "application/json" };
+    if (eng.key) headers["Authorization"] = "Bearer " + eng.key;
     if (eng.engine === "openrouter") {
       headers["HTTP-Referer"] = "https://wewinjps.github.io/nighthawk-command/";
       headers["X-Title"] = "Nighthawk Command Center";
+    }
+    if (eng.engine === "github") {
+      headers["Accept"] = "application/json";
+      headers["X-GitHub-Api-Version"] = "2022-11-28";
     }
     return fetchTimeout(url, {
       method: "POST",
@@ -486,13 +503,14 @@
   function renderKeyState() {
     var box = $("#keyState");
     if (!box) return;
-    var g = geminiKeys().length, q = groqKey() ? 1 : 0, o = orKey() ? 1 : 0;
+    var g = geminiKeys().length, q = groqKey() ? 1 : 0, o = orKey() ? 1 : 0, h = ghKey() ? 1 : 0;
     var parts = [];
     parts.push(g ? '<b class="ok">Gemini ' + g + "개</b>" : '<b class="no">Gemini 없음</b>');
     parts.push(q ? '<b class="ok">Groq 연결</b>' : '<b class="no">Groq 없음</b>');
+    parts.push(h ? '<b class="ok">ChatGPT(GitHub) 연결</b>' : '<b class="no">ChatGPT 없음</b>');
     parts.push(o ? '<b class="ok">OpenRouter 연결</b>' : '<b class="no">OpenRouter 없음</b>');
-    box.innerHTML = parts.join(' <span class="sep">·</span> ');
-    var ready = g + q + o > 0;
+    box.innerHTML = parts.join(' <span class="sep">·</span> ') + ' <span class="sep">·</span> <b class="ok">무키 백업 대기</b>';
+    var ready = g + q + h + o > 0;
     ["#runAuto", "#runDiscover"].forEach(function (sel) {
       var b = $(sel);
       if (b) b.disabled = !ready || running || discovering;
@@ -500,8 +518,8 @@
     var hint = $("#keyHint");
     if (hint) {
       hint.textContent = ready
-        ? "이 기기에 저장된 키로만 호출합니다. 캡틴 AI와 같은 저장소라 두 앱이 함께 씁니다."
-        : "캡틴 AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다. 아래 칸에 직접 넣어도 됩니다.";
+        ? "이 기기에 저장된 키로만 호출합니다. 캡틴 AI와 같은 저장소(mas.*)라 두 앱이 함께 씁니다."
+        : "키가 없어도 무키 백업(Pollinations)으로 답합니다. 캡틴 AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다.";
     }
   }
 
@@ -523,6 +541,14 @@
         lsSet("mas.groqKey", g);
         $("#kGroq").value = "";
         toast("Groq 키 저장");
+      } else if (which === "gh") {
+        var hk = ($("#kGh").value || "").trim();
+        if (hk.length < 20) { toast("GitHub 토큰 형식이 아닙니다"); return; }
+        lsSet("mas.ghKey", hk);
+        lsSet(PAT_KEY, hk);         // 발행에도 같은 토큰을 쓴다(하나로 둘 다)
+        $("#kGh").value = "";
+        renderPatState();
+        toast("GitHub 토큰 저장 — ChatGPT(GitHub Models) + 웹 발행이 함께 켜졌습니다");
       } else {
         var o = ($("#kOr").value || "").trim();
         if (!o) { toast("OpenRouter 키를 넣어 주세요"); return; }
@@ -533,10 +559,11 @@
       dead = {};
       renderKeyState();
     }
-    var b1 = $("#kGeminiSave"), b2 = $("#kGroqSave"), b3 = $("#kOrSave");
+    var b1 = $("#kGeminiSave"), b2 = $("#kGroqSave"), b3 = $("#kOrSave"), b4 = $("#kGhSave");
     if (b1) b1.addEventListener("click", function () { save("gemini"); });
     if (b2) b2.addEventListener("click", function () { save("groq"); });
     if (b3) b3.addEventListener("click", function () { save("or"); });
+    if (b4) b4.addEventListener("click", function () { save("gh"); });
     var pull = $("#keyPull");
     if (pull) pull.addEventListener("click", function () {
       renderKeyState();
@@ -1097,7 +1124,7 @@
     if (!box) return;
     var t = pat();
     box.innerHTML = t
-      ? '<b class="ok">GitHub 토큰 등록됨 (끝 ' + esc(t.slice(-4)) + ')</b> — 발행을 누르면 바로 posts/ 에 올라갑니다'
+      ? '<b class="ok">GitHub 토큰 등록됨 (끝 ' + esc(t.slice(-4)) + ')</b> — 웹 발행 + ChatGPT(GitHub Models) 동시에 켜짐'
       : '<b class="no">GitHub 토큰 없음</b> — 6시간 자동 발행(Actions)과 수동 실행 안내로 대체합니다';
   }
 
@@ -1212,14 +1239,17 @@
       var v = ($("#kPat").value || "").trim();
       if (v.length < 20) { toast("토큰 형식이 아닙니다"); return; }
       lsSet(PAT_KEY, v);
+      lsSet("mas.ghKey", v);      // 같은 토큰으로 ChatGPT(GitHub Models)도 쓴다
       $("#kPat").value = "";
       renderPatState();
-      toast("토큰 저장 — 이 기기 브라우저에만 남습니다");
+      renderKeyState();
+      toast("토큰 저장 — 발행 + ChatGPT 둘 다 켜졌습니다");
     });
     var pcl = $("#kPatClear");
     if (pcl) pcl.addEventListener("click", function () {
-      try { localStorage.removeItem(PAT_KEY); } catch (e) {}
+      try { localStorage.removeItem(PAT_KEY); localStorage.removeItem("mas.ghKey"); } catch (e) {}
       renderPatState();
+      renderKeyState();
       toast("토큰을 지웠습니다");
     });
     var pub = $("#pubBtn");
