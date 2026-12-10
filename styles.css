@@ -716,3 +716,31 @@ body.no-scroll{overflow:hidden}
 .mod-preview b{color:#bfe8ff}
 .mod-ok{color:#8dffc4}
 .mod-bad{color:#ffb3b3}
+
+/* ── 📅 통합 일정·업무 (v1.7.0) ─────────────────────────────── */
+.ops-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:8px}
+.ops-filters{display:flex;gap:5px;flex-wrap:wrap}
+.ops-filters .btn-mini.is-on{background:linear-gradient(135deg,#9fd8ff,#56c4ff);color:#0a1020;border-color:transparent}
+.ops-sum{font-size:11.6px;color:var(--ink-dim);font-weight:700}
+.ops-live{font-size:10.8px;color:var(--ink-mute);margin-left:auto}
+.ops-list{padding:4px 0}
+.ops-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(126,164,255,.08);cursor:pointer;min-width:0}
+.ops-row:last-child{border-bottom:0}
+.ops-row:hover,.ops-row:focus-visible{background:rgba(86,196,255,.06);outline:none}
+.ops-row.is-done{opacity:.5}
+.ops-row.is-done .ops-mid b{text-decoration:line-through}
+.ops-left{display:flex;flex-direction:column;gap:3px;flex:0 0 auto;width:64px}
+.ops-dd{font-family:var(--mono);font-size:10.5px;font-weight:800;color:#bfe8ff;border:1px solid rgba(86,196,255,.28);background:rgba(86,196,255,.1);border-radius:6px;padding:2px 4px;text-align:center}
+.ops-dd.hot{color:#ffd9a6;border-color:rgba(255,190,120,.4);background:rgba(255,170,80,.12)}
+.ops-owner{font-size:9.4px;font-weight:800;text-align:center;border-radius:6px;padding:1px 4px;color:var(--ink-mute);border:1px solid rgba(126,164,255,.14)}
+.own-pickle{color:#ffd9a6;border-color:rgba(255,190,120,.3)}
+.own-cap{color:#8dffc4;border-color:rgba(86,255,177,.3)}
+.own-both{color:#bfe8ff;border-color:rgba(86,196,255,.3)}
+.ops-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ops-mid b{font-size:12.4px;line-height:1.35;word-break:keep-all}
+.ops-mid small{font-size:10.6px;color:var(--ink-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ops-done{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid rgba(126,164,255,.25);background:rgba(4,8,16,.6);color:#bfe8ff;font-size:13px;font-weight:800}
+@media (max-width:560px){
+  .ops-left{width:56px}
+  .ops-live{margin-left:0;flex:1 1 100%}
+}

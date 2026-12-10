@@ -48,6 +48,7 @@
   <button class="tab" type="button" data-view="apps">내 앱 <span class="tab-n" id="tabApps">9</span></button>
   <button class="tab" type="button" data-view="channels">수익 채널</button>
   <button class="tab" type="button" data-view="contests">공모전 <span class="tab-n" id="tabContests">0</span></button>
+  <button class="tab" type="button" data-view="ops">일정·업무 <span class="tab-n" id="tabOps">0</span></button>
   <button class="tab" type="button" data-view="autopilot">오토파일럿</button>
   <button class="tab" type="button" data-view="desk">명령·메모</button>
 </nav>
@@ -204,6 +205,36 @@
   </section>
 
   <!-- 오토파일럿 -->
+  <section class="view" id="view-ops">
+    <div class="view-head">
+      <h2>📅 통합 일정·업무</h2>
+      <p>피클이 처리하는 수익화 업무와 캡틴 AI가 무인으로 돌리는 업무를 한 목록에 모았습니다. 카드를 누르면 담당·주기·상세·체크리스트·즉시 명령·보고함이 열립니다.</p>
+    </div>
+    <div class="ops-top card">
+      <div class="ops-filters">
+        <button class="btn-mini is-on" type="button" data-ops-filter="전체">전체</button>
+        <button class="btn-mini" type="button" data-ops-filter="피클">피클</button>
+        <button class="btn-mini" type="button" data-ops-filter="캡틴 AI">캡틴 AI</button>
+        <button class="btn-mini" type="button" data-ops-filter="공동">공동</button>
+      </div>
+      <span class="ops-sum" id="opsSummary">—</span>
+      <small class="ops-live" id="opsLive">무인 점검 기록 불러오는 중…</small>
+    </div>
+    <div class="ops-list card" id="opsList"></div>
+    <section class="block" id="opsAddBlock">
+      <div class="block-head"><h3>내 일정 추가</h3><span class="block-note">이 기기에만 저장</span></div>
+      <div class="card keybox">
+        <div class="keyrow"><label for="opsTitle">할 일</label><input id="opsTitle" type="text" placeholder="예: 크몽 승인 확인하고 홍보글 올리기"></div>
+        <div class="keyrow"><label for="opsWhen">날짜·시간</label><input id="opsWhen" type="datetime-local"></div>
+        <div class="keyrow"><label for="opsOwner">담당</label>
+          <select id="opsOwner"><option>피클</option><option>캡틴 AI</option><option>공동</option></select></div>
+        <div class="keyrow"><label for="opsMemo">메모</label><input id="opsMemo" type="text" placeholder="상세 내용·링크 (선택)"></div>
+        <button class="btn-primary big" id="opsAdd" type="button">＋ 일정 추가</button>
+        <p class="hint">추가한 일정도 카드를 누르면 상세 드로어에서 명령을 실행하고 보고를 쌓을 수 있습니다. 체크(○)를 누르면 완료로 바뀝니다.</p>
+      </div>
+    </section>
+  </section>
+
   <section class="view" id="view-autopilot">
     <article class="ap-intro card">
       <div class="ap-intro-txt">
@@ -521,6 +552,7 @@
 <script src="autopilot.js?v=1.6.0"></script>
 <script src="update.js?v=1.6.0"></script>
 <script src="modules.js?v=1.6.0"></script>
+<script src="ops.js?v=1.7.0"></script>
 <script src="chat.js?v=1.6.0"></script>
 <script src="app.js?v=1.6.0"></script>
 </body>
