@@ -1117,11 +1117,19 @@ CATEGORY_LABEL = {
 CATEGORY_COUNT = {"content": 10, "contest": 5, "growth": 5}
 
 
-def _pick(bank: list, count: int, start: int, stride: int = 1) -> list:
-    """회차마다 다른 조합을 뽑는다. 은행보다 많이 요청하면 있는 만큼만."""
+def _pick(bank: list, count: int, seed: int, salt: str = "") -> list:
+    """회차마다 다른 조합을 뽑는다.
+
+    은행을 회차(slot)로 섞어 앞에서 count개를 쓴다. 앞에서부터 잘라 쓰는 방식과 달리
+    연속 회차·다음 날 회차가 거의 같은 조합으로 돌아오지 않는다(중복은 우연 수준).
+    seed는 회차 번호라 같은 시간대에 두 번 돌려도 같은 결과가 나온다(재현 가능).
+    """
+    import random
     n = len(bank)
     count = min(count, n)
-    return [bank[(start + i * stride) % n] for i in range(count)]
+    order = list(range(n))
+    random.Random(f"{seed}-{salt}").shuffle(order)
+    return [bank[i] for i in order[:count]]
 
 
 def _dday_text(iso: str, now: datetime) -> str:
@@ -1144,7 +1152,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     now = now or datetime.now(KST)
     items: list = []
 
-    for o in _pick(CONTENT, CATEGORY_COUNT["content"], (slot * 7) % len(CONTENT), 1):
+    for o in _pick(CONTENT, CATEGORY_COUNT["content"], slot, "content"):
         items.append({
             "id": f"pr-{o['id']}-{now.strftime('%m%d%H')}",
             "kind": o["kind"],
@@ -1157,7 +1165,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             "made_at": now.isoformat(timespec="seconds"),
         })
 
-    for o in _pick(CONTESTS, CATEGORY_COUNT["contest"], (slot * 3) % len(CONTESTS), 1):
+    for o in _pick(CONTESTS, CATEGORY_COUNT["contest"], slot, "contest"):
         dd = _dday_text(o["when"], now)
         head = (f"**마감** {o['when'][:10]} ({dd}) · **상금** {o['prize']} · **현재** {o['state']}\n\n"
                 if dd and not dd.startswith("마감") else
@@ -1178,7 +1186,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             "made_at": now.isoformat(timespec="seconds"),
         })
 
-    for o in _pick(GROWTH, CATEGORY_COUNT["growth"], (slot * 5) % len(GROWTH), 1):
+    for o in _pick(GROWTH, CATEGORY_COUNT["growth"], slot, "growth"):
         items.append({
             "id": f"pr-{o['id']}-{now.strftime('%m%d%H')}",
             "kind": o["kind"],
