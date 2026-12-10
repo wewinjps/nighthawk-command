@@ -1,14 +1,44 @@
 {
-  "schema": 1,
-  "generated_at": "2026-12-11T03:59:49+09:00",
+  "schema": 2,
+  "generated_at": "2026-12-11T04:49:02+09:00",
   "edition": "2026-12-11",
+  "slot": 4142,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
+  "production": {
+    "counts": {
+      "content": 10,
+      "contest": 5,
+      "growth": 5,
+      "brief": 4,
+      "total": 24
+    },
+    "targets": {
+      "content": 10,
+      "contest": 5,
+      "growth": 5
+    },
+    "labels": {
+      "content": "무인 수익 콘텐츠·카피",
+      "contest": "고상금 공모전 1등 패키지",
+      "growth": "신규 수익·영업 발굴",
+      "brief": "오늘의 계산 브리핑"
+    },
+    "total_this_run": 24,
+    "note": "2시간마다 콘텐츠 10건+ · 공모전 패키지 5건+ · 영업 발굴 5건+를 새로 만듭니다."
+  },
+  "monitor": {
+    "separated": true,
+    "file": "data/live-status.json",
+    "targets": 15,
+    "note": "앱·채널 헬스체크 15곳은 '모니터링' 화면에서만 봅니다(생산 라인과 분리)."
+  },
   "items": [
     {
       "id": "fx",
       "kind": "환율·정산",
+      "category": "brief",
       "title": "$1 = 1,319원 — 해외 판매 가격 원화 환산",
       "body": "오늘 기준 1달러 = 1,319.26원입니다. (자료: exchangerate-api, Thu, 10 Dec 2026 00:02:32 +0000)\n\n해외 스토어에 올린 가격을 원화로 바꾸면 이렇게 됩니다.\n- $9 · 2027 Smart Budget & Expense Tracker → 약 11,873원\n- $9 · 2027 Side Hustle & Freelance Income Tracker → 약 11,873원\n- $14 · 1·2호 번들 (가계부+부업 트래커) → 약 18,470원\n\n정산 수수료와 세금은 판매처마다 달라서 실제 입금액은 위 금액보다 적습니다. 입금액은 각 스토어 정산 화면에서 확인하세요.",
       "cta": [
@@ -25,6 +55,7 @@
     {
       "id": "margin",
       "kind": "가격·마진",
+      "category": "brief",
       "title": "9,900원 상품, 실제로 얼마가 남을까",
       "body": "그로블 무료 플랜 수수료(서비스 1.5% + 외부 결제망 2.9% + 부가세 10%)로 계산한 값입니다.\n\n| 판매가 | 수수료 합계 | 실수령 추정 |\n|---|---|---|\n| 9,900원 | 479원 | 9,421원 |\n| 4,900원 | 237원 | 4,663원 |\n| 3,900원 | 189원 | 3,711원 |\n\n수수료율은 판매처 공지가 바뀌면 달라집니다. 정산 화면의 실제 금액이 우선입니다.\n가격을 9,900원으로 맞춘 이유도 이 구조에서 실수령이 9,400원대로 남기 때문입니다.",
       "cta": [
@@ -41,6 +72,7 @@
     {
       "id": "tool",
       "kind": "오늘의 툴",
+      "category": "brief",
       "title": "대출 상환·대환 계산기 — 3분이면 끝납니다",
       "body": "같은 금리라도 기간에 따라 총이자가 얼마나 달라지는지 비교할 수 있는 무료 계산기입니다. 설치·가입·결제 없이 바로 열립니다.\n\n쓰는 순서\n1. 숫자 몇 개만 넣습니다(금액·기간·금리).\n2. 나온 결과를 표로 비교합니다.\n3. 결과 화면을 캡처해 두면 다음 달에 다시 계산할 때 편합니다.\n\n계산 결과는 참고용이고, 실제 금융사·세무 처리 결과와 다를 수 있습니다.",
       "cta": [
@@ -55,28 +87,9 @@
       ]
     },
     {
-      "id": "health",
-      "kind": "수익 통로",
-      "title": "판매로 이어지는 길이 다 열려 있는지",
-      "body": "점검한 15곳 중 15곳이 정상 응답했습니다.\n가장 느린 곳은 티스토리(2070ms), 가장 빠른 곳은 무료 웹툴 허브(113ms)입니다.\n응답이 없던 곳: 없음\n영문 블로그 글 20편이 검색에 올라가 있습니다.\n티스토리 14편이 발행 상태입니다.\n\n글이 쌓일수록 검색으로 들어오는 사람이 늘고, 그 글이 상품 페이지로 이어집니다.",
-      "cta": [
-        {
-          "label": "영문 블로그",
-          "url": "https://moneyarchivelab.blogspot.com"
-        },
-        {
-          "label": "티스토리",
-          "url": "https://view78561.tistory.com"
-        },
-        {
-          "label": "돌파구 외주",
-          "url": "https://dolpagu.com"
-        }
-      ]
-    },
-    {
       "id": "yearend",
       "kind": "D-day",
+      "category": "brief",
       "title": "올해가 20일 남았습니다",
       "body": "12월 31일까지 20일 남았습니다.\n\n연말에 해두면 내년이 편한 것\n1. 올해 카드·의료·교육비 사용 내역을 내려받아 둡니다.\n2. 내년 1월에 바뀔 요금(보험·통신·구독)을 미리 확인합니다.\n3. 올해 만든 전자책·상품 중 안 팔린 것을 정리해 묶음 상품으로 다시 올립니다.\n\n세액·공제 금액은 개인 상황에 따라 다르니 국세청 안내로 확인하세요.",
       "cta": [
@@ -89,48 +102,437 @@
           "url": "https://bookk.co.kr/bookStore/6b0f51847c32e1dbc536acc3"
         }
       ]
-    }
-  ],
-  "opportunities": [
-    {
-      "scope": "KR",
-      "domain": "국내 공모전·지원사업",
-      "angle": "지자체 상금 공모전 중 서류만으로 끝나는(발표 없는) 곳을 골라 사업계획서 재활용",
-      "first_step": "마감 30일 이상 남은 공고 3건을 추려 제출 서류를 비교한다(20분)",
-      "why_free": "이미 쓴 사업계획서를 배점표에 맞춰 고치는 방식이라 비용 0원",
-      "where": "https://wewinjps.github.io/nighthawk-command/#view-contests"
     },
     {
-      "scope": "KR",
-      "domain": "SEO·제휴 틈새",
-      "angle": "영문 블로그 20편에 '무료 계산기' 내부 링크를 2개씩 다시 붙여 체류·전환 올리기",
-      "first_step": "글 3편을 골라 어울리는 계산기 1개와 상품 링크를 정한다(25분)",
-      "why_free": "이미 발행된 글을 수정하는 것이라 비용도 위험도 없다",
-      "where": "https://moneyarchivelab.blogspot.com"
+      "id": "pr-c03-ebook-automation-121104",
+      "kind": "전자책 장",
+      "category": "content",
+      "title": "5호 AI 부업 3장 — 자동화로 남는 시간을 돈으로 바꾸는 4단계",
+      "body": "**장 도입**\nAI 부업이 오래 가지 않는 이유는 도구를 많이 알기 때문이 아니라, 한 번 하고 끝내기 때문입니다. 이 장은 반복되는 일을 '한 번 만들고 계속 돌아가게' 바꾸는 순서만 다룹니다.\n\n**4단계**\n1. **반복 찾기** — 지난 일주일 중 같은 동작을 세 번 이상 한 일을 적습니다(표 만들기, 문구 다듬기, 링크 정리).\n2. **한 장으로 만들기** — 그 일을 입력 3개·출력 1개로 줄여 종이에 적습니다. 입력이 3개를 넘으면 아직 자동화할 때가 아닙니다.\n3. **틀에 넣기** — 스프레드시트 수식, 메모 앱 템플릿, 정적 웹페이지 중 하나만 고릅니다. 셋을 동시에 하면 다 실패합니다.\n4. **주 1회 점검** — 매주 같은 요일에 5분, 결과가 나왔는지만 봅니다. 안 나오면 도구를 늘리지 말고 입력을 줄입니다.\n\n| 단계 | 걸리는 시간 | 남는 것 |\n|---|---|---|\n| 반복 찾기 | 20분 | 자동화 후보 3개 |\n| 한 장으로 만들기 | 30분 | 입력·출력 정의 |\n| 틀에 넣기 | 60분 | 계속 돌아가는 양식 1개 |\n| 주 1회 점검 | 5분 | 고장 난 곳 조기 발견 |\n\n**주의**\n계정·결제가 걸린 자동화는 약관을 먼저 확인합니다. 자동 로그인·대량 발송은 계정 정지 사유가 될 수 있습니다.",
+      "cta": [
+        {
+          "label": "5호 AI 부업 가이드 (9,900원)",
+          "url": "https://ctee.kr/place/moneyarchivelab"
+        },
+        {
+          "label": "무료 웹툴 허브",
+          "url": "https://wewinjps.github.io/moneytools/"
+        }
+      ],
+      "tags": [
+        "전자책",
+        "AI부업",
+        "자동화"
+      ],
+      "est_min": 50,
+      "made_at": "2026-12-11T04:49:02+09:00"
     },
     {
-      "scope": "KR",
-      "domain": "소상공인·실생활 자동화",
-      "angle": "부모님 국수집 리뷰·키워드 모니터링을 매일 아침 자동 수집해 문자용 요약 만들기",
-      "first_step": "리뷰가 올라오는 곳 2곳을 정해 주소와 점검 항목을 적는다(15분)",
-      "why_free": "공개 페이지를 읽는 것만으로 되고 서버는 무료 정적 호스팅으로 충분",
-      "where": "https://wewinjps.github.io/nighthawk-command/"
+      "id": "pr-c04-copy-tracker-121104",
+      "kind": "상품 카피",
+      "category": "content",
+      "title": "영문 판매 페이지 카피 — 2027 Smart Budget Tracker",
+      "body": "**Headline (pick one)**\n① Your 2027 budget, already built. ② Stop rebuilding your budget every January. ③ One spreadsheet. Twelve months. Zero guesswork.\n\n**Subhead**\nA ready-to-use budget and expense tracker for 2027 — set your income once, log spending weekly, and see what is actually left.\n\n**Bullets**\n- 12 monthly tabs + a yearly summary that updates itself\n- Separate fixed / variable / irregular spending so leaks are visible\n- Debt and savings trackers on the same sheet\n- Works in Excel, Google Sheets, and Numbers\n- No subscription, no account, no app to install\n- Plain-English setup guide (10 minutes)\n\n**First paragraph**\nMost budgets fail in February, not January. This tracker is built for the month you stop caring: three columns to fill each week, one number to check. If the number is wrong, the sheet tells you where to look.\n\n**Price anchor**\n$9 — about the price of two coffees. One purchase, use it for every year.\n\n**Note**\nRefund and tax wording must follow the marketplace's own policy before publishing.",
+      "cta": [
+        {
+          "label": "Gumroad 트래커 ($9)",
+          "url": "https://moneyarchivelab.gumroad.com/l/budget-tracker-2027"
+        }
+      ],
+      "tags": [
+        "상품카피",
+        "Gumroad",
+        "영문"
+      ],
+      "est_min": 25,
+      "made_at": "2026-12-11T04:49:02+09:00"
     },
     {
-      "scope": "GLOBAL",
-      "domain": "제휴 틈새",
-      "angle": "영문 블로그 글에 해외 SaaS 무료 체험 제휴 링크를 주제당 1개씩 붙이기",
-      "first_step": "이미 쓴 글 3편과 어울리는 제휴 프로그램 3곳을 골라 조건을 적는다(25분)",
-      "why_free": "가입비가 없는 제휴 프로그램만 쓰고, 이미 쓴 글을 수정하는 방식",
-      "where": "https://moneyarchivelab.blogspot.com"
+      "id": "pr-c05-blog-jeonse-121104",
+      "kind": "블로그 글",
+      "category": "content",
+      "title": "전세 계약 전 5분 점검 — 등기·국세·보증보험 순서",
+      "body": "**도입**\n전세 계약에서 사고는 '계약서를 잘못 써서'보다 '확인을 안 해서' 생깁니다. 계약금을 보내기 전 5분, 이 순서대로 확인하세요.\n\n**5단계**\n1. **등기부등본** — 인터넷등기소에서 열람합니다. 갑구에 가압류·경매개시결정이 있는지, 을구 채권최고액이 집값의 몇 %인지 봅니다.\n2. **집주인 확인** — 등기부상 소유자와 계약 상대의 신분이 같은지 확인합니다. 대리인이라면 위임장과 인감증명서를 받습니다.\n3. **국세 체납** — 국세청 홈택스에서 임대인의 국세·지방세 체납 열람 동의를 받아 확인합니다.\n4. **보증보험 가능 여부** — HUG·HF 전세보증금반환보증 가입 조건(주택 가격, 선순위 채권)을 미리 조회합니다.\n5. **특약 넣기** — '잔금일까지 근저당 설정 말소', '보증보험 불가 시 계약 해제'를 특약에 적습니다.\n\n**마무리**\n확인 결과는 캡처해 두고, 계약서 사본과 함께 보관하세요. 제도와 보증 조건은 바뀌므로 기관 안내를 최종 기준으로 삼습니다.",
+      "cta": [
+        {
+          "label": "전세·월세 사기예방 체크북 (9,900원)",
+          "url": "https://www.groble.im/products/ztfAad"
+        }
+      ],
+      "tags": [
+        "전세",
+        "계약",
+        "체크리스트"
+      ],
+      "est_min": 35,
+      "made_at": "2026-12-11T04:49:02+09:00"
     },
     {
-      "scope": "GLOBAL",
-      "domain": "글로벌 B2B 외주",
-      "angle": "Fiverr·Upwork에 '한국어→영어 번역 + SEO 교정' 고정가 상품 1개 등록",
-      "first_step": "샘플 원고 300단어를 직접 번역해 포트폴리오 1장을 만든다(30분)",
-      "why_free": "등록비 없이 시작하고, 샘플은 직접 쓴 것만 사용한다",
-      "where": "https://www.fiverr.com"
+      "id": "pr-c06-pin-jeonse-121104",
+      "kind": "핀",
+      "category": "content",
+      "title": "핀 1장 — 「계약금 보내기 전 5분 체크」",
+      "body": "**핀 제목안**\n① 계약금 보내기 전, 5분만 확인하세요 ② 전세 계약 전 등기부등본 보는 순서 ③ 이것만은 꼭: 등기·국세·보증보험\n\n**설명문**\n전세 사고의 대부분은 계약서 문장이 아니라 확인 순서에서 갈립니다. ① 등기부등본 갑구·을구 ② 집주인 신분 ③ 국세 체납 ④ 보증보험 가입 가능 여부 ⑤ 특약 3줄. 이 다섯 가지만 순서대로 보면 됩니다. 확인한 화면은 캡처해서 계약서와 함께 보관하세요.\n\n**이미지 문구**\n- 계약금 보내기 전 5분\n- 등기 → 국세 → 보증보험\n- 캡처해서 보관\n\n**해시태그**\n#전세 #전세사기예방 #등기부등본 #전세보증금 #부동산 #계약서 #사회초년생 #이사",
+      "cta": [
+        {
+          "label": "전세 체크북 (9,900원)",
+          "url": "https://www.groble.im/products/ztfAad"
+        }
+      ],
+      "tags": [
+        "전세",
+        "핀",
+        "체크리스트"
+      ],
+      "est_min": 15,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c07-ebook-cheongyak-121104",
+      "kind": "전자책 장",
+      "category": "content",
+      "title": "6호 청약 4장 — 3년 로드맵 표 한 장",
+      "body": "**장 도입**\n청약은 정보가 아니라 '순서'가 어려운 일입니다. 3년을 12분기로 나누면 지금 무엇을 해야 하는지가 한 줄로 보입니다.\n\n| 시기 | 할 일 | 확인할 것 |\n|---|---|---|\n| 1분기 | 청약통장 유지·자동이체 확인 | 인정 납입 횟수·금액 |\n| 2~4분기 | 지역·평형 후보 3개로 압축 | 해당 지역 공고 일정 |\n| 5~8분기 | 특별공급 자격 점검(신혼·생애최초·다자녀) | 본인 해당 여부 |\n| 9~12분기 | 자금 계획(중도금·잔금) 표 만들기 | 대출 한도·금리 |\n\n**본문**\n1. 통장은 '많이 넣기'보다 '빠짐없이'가 먼저입니다. 자동이체일을 월급일 다음 날로 맞춥니다.\n2. 후보 지역은 3개를 넘기지 않습니다. 넘기면 공고를 하나도 안 읽게 됩니다.\n3. 특별공급은 자격이 맞아도 서류가 걸립니다. 해당 시즌 전에 서류 목록을 뽑아 둡니다.\n4. 중도금·잔금은 입주 2년 전에 표로 만듭니다. 그때 처음 계산하면 선택지가 없습니다.\n\n**주의**\n청약 제도와 특별공급 조건은 자주 바뀝니다. 이 표는 준비 순서이고, 최종 판단은 청약홈 공고로 확인하세요.",
+      "cta": [
+        {
+          "label": "6호 청약·줍줍 공략집 (9,900원)",
+          "url": "https://ctee.kr/place/moneyarchivelab"
+        }
+      ],
+      "tags": [
+        "청약",
+        "전자책",
+        "내집마련"
+      ],
+      "est_min": 45,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c08-copy-bundle-121104",
+      "kind": "상품 카피",
+      "category": "content",
+      "title": "번들 상품 소개문 — 가계부 + 부업 트래커 ($14)",
+      "body": "**누구에게**\n월급은 들어오는데 왜 남지 않는지 모르는 사람, 부업을 시작했는데 얼마를 벌었는지 정리가 안 되는 사람.\n\n**무엇이 들어 있나**\n- 2027 Smart Budget & Expense Tracker ($9 상당)\n- 2027 Side Hustle & Freelance Income Tracker ($9 상당)\n- 두 파일을 함께 쓰는 1장짜리 사용 순서\n\n**왜 묶었나**\n돈이 새는 곳과 돈이 들어오는 곳은 같은 표에서 봐야 판단이 됩니다. 따로 사면 18달러, 함께 사면 14달러입니다.\n\n**구매 후 3일 사용법**\n1일차: 고정비만 입력합니다(20분). 2일차: 이번 달 부업 수입을 입력합니다(10분). 3일차: 남은 돈 한 줄을 확인합니다(1분).\n\n**마무리 한 문장**\n예산은 참는 기술이 아니라 보이는 기술입니다. 보이면 줄일 곳은 저절로 정해집니다.",
+      "cta": [
+        {
+          "label": "1·2호 번들 ($14)",
+          "url": "https://moneyarchivelab.gumroad.com/l/freelancer-bundle-2027"
+        }
+      ],
+      "tags": [
+        "상품카피",
+        "번들",
+        "Gumroad"
+      ],
+      "est_min": 20,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c09-blog-en-budget-121104",
+      "kind": "블로그 글",
+      "category": "content",
+      "title": "EN blog — How to Build a 2027 Budget That Survives February",
+      "body": "**Title options**\n1. How to Build a 2027 Budget That Survives February\n2. The Three-Column Budget (and Why It Lasts)\n3. A 2027 Budget You Can Keep With Five Minutes a Week\n\n**Intro (ready to publish)**\nMost budgets do not fail because people lack discipline. They fail because the budget needs too much attention in the one month attention is scarce. February is when the novelty is gone and the bills are not. A budget that survives it is small enough to update on a Sunday and specific enough to show one true number.\n\n**Outline**\n- Why annual budgets collapse in week six\n- The three columns: money in, money out, money left\n- Fixed, variable, irregular: the only three expense groups you need\n- A five-minute weekly review (what to look at, what to ignore)\n- What to do when the number is wrong\n- When to move from a spreadsheet to an app (and when not to)\n\n**Closing**\nYou do not need a better budget. You need a smaller one that still tells the truth in February.\n\n**SEO**\nkeyword: 2027 budget template, three column budget, weekly budget review. Internal links: free budget calculator, tracker product page.",
+      "cta": [
+        {
+          "label": "영문 블로그",
+          "url": "https://moneyarchivelab.blogspot.com"
+        },
+        {
+          "label": "Smart Budget Tracker ($9)",
+          "url": "https://moneyarchivelab.gumroad.com/l/budget-tracker-2027"
+        }
+      ],
+      "tags": [
+        "영문블로그",
+        "SEO",
+        "budget"
+      ],
+      "est_min": 40,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c10-pin-en-freelance-121104",
+      "kind": "핀",
+      "category": "content",
+      "title": "EN pin — 「The 3.3% freelance tax, in one picture」",
+      "body": "**Pin title options**\n① What 3.3% actually takes from a freelance invoice ② Freelance invoice math, without the spreadsheet ③ The number freelancers forget to subtract\n\n**Description**\nIn Korea, a 3.3% withholding is taken from most freelance payments: 3% income tax plus 0.3% local tax. On a 1,000,000 KRW invoice you receive 967,000 KRW. Knowing that number before you quote is the difference between a profitable project and a busy month.\n\n**Image text**\n- Invoice: 1,000,000 KRW\n- Withholding: 33,000\n- You receive: 967,000\n\n**Hashtags**\n#freelance #korea #freelancer #tax #invoicing #sidehustle #budget #moneytips\n\n**Board** Freelance money / Korea business basics",
+      "cta": [
+        {
+          "label": "Side Hustle Tracker ($9)",
+          "url": "https://moneyarchivelab.gumroad.com/l/side-hustle-tracker-2027"
+        },
+        {
+          "label": "3.3% 계산기",
+          "url": "https://wewinjps.github.io/moneytools/"
+        }
+      ],
+      "tags": [
+        "핀",
+        "영문",
+        "프리랜서"
+      ],
+      "est_min": 15,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c11-newsletter-121104",
+      "kind": "뉴스레터",
+      "category": "content",
+      "title": "주간 5줄 메일 초안 — 제목·본문·CTA",
+      "body": "**제목 3안**\n① 이번 주, 5분만 쓰면 1월이 편해집니다 ② 새는 돈 3곳만 찾았습니다 ③ 12월에 해두면 좋은 것 하나\n\n**본문(5줄, 그대로 발송 가능)**\n1. 이번 주는 연말정산 준비 순서를 정리했습니다.\n2. 카드·의료·교육 내역을 한 폴더에 모으는 것만으로 1월이 달라집니다.\n3. 월세 공제는 계약서와 이체 내역이 함께 있어야 인정됩니다.\n4. 무료 계산기로 내 부담을 먼저 확인해 보세요. (링크)\n5. 다음 주에는 청약 3년 표를 보내드립니다.\n\n**P.S.**\n답장으로 '연말정산'이라고 보내주시면 체크리스트 한 장을 보내드립니다.\n\n**발송 팁**\n화요일 오전 8시, 제목에 숫자를 하나 넣기, 링크는 본문에 2개까지만. 수신 거부 링크는 반드시 넣습니다.",
+      "cta": [
+        {
+          "label": "지원금·연말정산 가이드",
+          "url": "https://www.groble.im/products/kWwmFx"
+        }
+      ],
+      "tags": [
+        "뉴스레터",
+        "이메일",
+        "전환"
+      ],
+      "est_min": 20,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-c12-idea-mart-waste-121104",
+      "kind": "상품 아이디어",
+      "category": "content",
+      "title": "마트 폐기·발주 손실 계산기 (정적 웹툴 1장)",
+      "body": "**문제**\n매장에서 폐기는 '아까운 것'으로만 기억되고 숫자로 남지 않습니다. 폐기 1건의 손실은 원가 그대로라, 하루 3건이면 한 달에 적지 않은 돈이 사라집니다.\n\n**화면 3개**\n1. **입력** — 품목, 매입 원가, 발주 수량, 판매 수량, 폐기 수량.\n2. **결과** — 폐기율(%), 폐기 손실액, 남은 재고의 원가, 다음 발주 권장 수량.\n3. **기록** — 오늘 입력을 브라우저에 저장해 주간 합계를 보여 줍니다(서버 없음).\n\n**계산식 예시**\n폐기율 = 폐기 수량 ÷ (판매 + 폐기) × 100. 폐기 손실액 = 폐기 수량 × 매입 원가.\n\n**배포와 연결**\n계산기는 무료로 공개하고, 하단에 '주간 발주표 템플릿'을 붙여 전자책·템플릿으로 연결합니다. 매장 1곳에서 먼저 써 보고 숫자가 나오면 그 사례를 소개 문구로 씁니다.\n\n**첫 30분**\n지금 매장에서 실제로 버리는 품목 3개를 적고, 그중 원가가 가장 센 것 하나로 입력 화면을 만듭니다.",
+      "cta": [
+        {
+          "label": "무료 웹툴 허브",
+          "url": "https://wewinjps.github.io/moneytools/"
+        },
+        {
+          "label": "돌파구 외주",
+          "url": "https://dolpagu.com"
+        }
+      ],
+      "tags": [
+        "마트",
+        "웹툴",
+        "소상공인"
+      ],
+      "est_min": 60,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-k08-creditguarantee-121104",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "title": "신용보증재단 캐릭터 3종 — 활용 확장성 패키지",
+      "body": "**마감** 2026-12-18 (D-7) · **상금** 공고 원문 확인 · **현재** 캐릭터 3종 출품 · 발표 대기\n\n**컨셉 한 줄**\n\"어려운 제도를 설명하는 캐릭터가 아니라, 옆에서 같이 서류를 펴는 캐릭터.\"\n\n**3종 역할**\n| 캐릭터 | 역할 | 쓰이는 곳 |\n|---|---|---|\n| 도담 | 처음 시작하는 사람 | 앱 첫 화면·안내문 |\n| 보늬 | 계산·서류를 챙기는 사람 | 신청서·체크리스트 |\n| 한결 | 오래 함께하는 사람 | 후기·만기 안내 |\n\n**심사 공략(가정 배점)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 친근성 | 25 | 표정 3종·손동작 |\n| 활용성 | 30 | 앱·서류·SNS 적용 목업 |\n| 독창성 | 25 | 기관 상징을 캐릭터에 녹인 부분 |\n| 완성도 | 20 | 색·선 통일 |\n\n**활용 목업 3장**\n1. 앱 첫 화면(도담 + 한 줄 안내)\n2. 신청서 체크리스트(보늬 + 체크 아이콘)\n3. 만기 안내 문자(한결 + 짧은 문장)\n\n**확장 아이디어**\n이모티콘 24종, 카드뉴스 6장, 지점 안내판. 캐릭터는 '설명'이 아니라 '동행'으로 씁니다.",
+      "cta": [
+        {
+          "label": "공모전 현황",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"
+        }
+      ],
+      "tags": [
+        "국내",
+        "캐릭터",
+        "디자인"
+      ],
+      "deadline": "2026-12-18T12:00:00+09:00",
+      "prize": "공고 원문 확인",
+      "url": "",
+      "est_min": 90,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-k09-heritage-121104",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "title": "국가유산 재난안전 포스터 — 메시지 3안·목업",
+      "body": "**마감** 2026-12-28 (D-17) · **상금** 공고 원문 확인 · **현재** 기획안·목업 2종 제작 완료 · 제출 준비\n\n**메시지 3안**\n1. \"불이 나면 3분, 유산은 300년.\" — 시간 대비 손실\n2. \"지금 지켜야 다음에 볼 수 있습니다.\" — 세대 연결\n3. \"가까이 있는 사람이 먼저 봅니다.\" — 지역 주민 역할\n\n**포스터 구성(1안 기준)**\n- 상단 70%: 유산의 일부가 연기로 가려진 사진풍 일러스트.\n- 하단 30%: 큰 숫자 '3분' + 작은 문장 + 행동 3개 아이콘(신고·대피·보존).\n\n**심사 공략(가정 배점)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 메시지 전달 | 30 | 3초 안에 읽히는 한 문장 |\n| 시각 완성도 | 30 | 여백·대비·타이포 |\n| 실용성 | 25 | 행동 3개가 즉시 이해됨 |\n| 독창성 | 15 | 유산을 '피해자'가 아닌 '주인공'으로 |\n\n**목업 2종**\n지하철 포스터(가로), 소셜 카드(정사각). 같은 문장·다른 비율로 통일성을 보여 줍니다.\n\n**주의**\n국가유산 이미지는 사용 허가 범위를 확인하고, 직접 그린 일러스트를 기본으로 합니다.",
+      "cta": [
+        {
+          "label": "공모전 현황",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"
+        }
+      ],
+      "tags": [
+        "국내",
+        "포스터",
+        "안전"
+      ],
+      "deadline": "2026-12-28T23:59:00+09:00",
+      "prize": "공고 원문 확인",
+      "url": "",
+      "est_min": 90,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-k10-cloud9-121104",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
+      "body": "**마감** 2027-01-12 (D-32) · **상금** $25,000 · **현재** 제작 완료 · JetBrains Junie 활성화 필요\n\n**먼저 풀 것**\nJunie 활성화가 막히면 ① 플러그인 최신 버전 ② 라이선스 계정 일치 ③ 재로그인 순서로 확인합니다. 그래도 안 되면 데모는 '기능 시연'이 아니라 '워크플로 시연'으로 구성해 심사 요건을 충족시킵니다.\n\n**한 줄 컨셉**\n\"회의가 끝나면 코드가 남는 도구 — DraftRoom.\"\n\n**심사 공략(가정 배점)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 아이디어 | 25 | 회의→코드 전환의 구체성 |\n| 구현 | 30 | 실제 생성·수정 장면 |\n| 활용성 | 25 | 팀 단위 사용 시나리오 |\n| 데모 | 20 | 2분 완주 |\n\n**데모 2분**\n0:00 팀 회의 메모 3줄 → 0:20 DraftRoom이 이슈·브랜치 초안 생성 → 0:50 코드 초안과 리뷰 포인트 → 1:30 사람이 수정 → 1:50 기록.\n\n**README 첫 문단**\n\"DraftRoom은 회의 메모를 이슈·브랜치·코드 초안으로 바꾸고, 사람이 고친 부분을 다음 회의 안건으로 되돌립니다.\"\n\n**주의**\n무료 라이선스 범위 안에서만 시연하고, 유료 결제는 하지 않습니다.",
+      "cta": [
+        {
+          "label": "공모전 현황",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"
+        }
+      ],
+      "tags": [
+        "국제",
+        "개발도구",
+        "해커톤"
+      ],
+      "deadline": "2027-01-12T23:59:00+09:00",
+      "prize": "$25,000",
+      "url": "",
+      "est_min": 90,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-k11-chojangup-121104",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "title": "2027 초기창업패키지 — 10쪽 사업계획서 뼈대",
+      "body": "**마감** 2027-02-28 (D-79) · **상금** 지원금 (공고 확인) · **현재** 법인 설립 후 신청 순서\n\n**전제**\n법인 설립(㈜선행) 후 신청하는 순서입니다. 예비창업 단계에서 받을 수 있는 지원은 따로 먼저 처리합니다.\n\n**10쪽 뼈대**\n| 쪽 | 내용 | 핵심 문장 |\n|---|---|---|\n| 1 | 문제 | \"좋은 일을 하려는 사람과 도움이 필요한 사람이 서로를 못 찾습니다.\" |\n| 2 | 해결 | 앱·기록·연계 3단 구조 |\n| 3 | 시장 | 국내 봉사·기부 참여 규모(출처 표기) |\n| 4 | 경쟁 | 기존 플랫폼과의 차이 3가지 |\n| 5 | 비즈니스 모델 | 0원 구조 + 수수료 없는 수익 3안 |\n| 6 | 실행 계획 | 12개월 마일스톤 |\n| 7 | 팀 | 대표 1인 + 자문 |\n| 8 | 자금 | 사용처·자부담 |\n| 9 | 성과 | 측정 지표(KPI) |\n| 10 | 요약 | 3문장 |\n\n**심사 공략(가정 배점, 공고 원문 확인)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 문제 인식 | 20 | 인터뷰 5건의 실제 문장 |\n| 실현 가능성 | 30 | 12개월 일정과 검증 방법 |\n| 성장 전략 | 25 | 확장 경로 3단계 |\n| 팀 역량 | 15 | 대표의 실행 이력 |\n| 자금 계획 | 10 | 항목별 근거 |\n\n**주의**\n지원금은 '받는 돈'이 아니라 '쓰는 계획'으로 심사됩니다. 항목마다 근거 단가를 적습니다.",
+      "cta": [
+        {
+          "label": "창업지원 일정",
+          "url": "https://www.startup.go.kr"
+        }
+      ],
+      "tags": [
+        "창업",
+        "지원사업",
+        "사업계획서"
+      ],
+      "deadline": "2027-02-28T23:59:00+09:00",
+      "prize": "지원금 (공고 확인)",
+      "url": "https://www.startbiz.go.kr",
+      "est_min": 90,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-k01-kwater-121104",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "title": "K-water AI 경진대회 — 1등 출품 패키지",
+      "body": "**마감** 2026-12-13 (D-2) · **상금** 공고 원문 확인 · **현재** 최종 ZIP 제출 대기 · 형식검사 10/10 통과\n\n**한 줄 컨셉**\n\"수도관이 새기 전에 알려주는 AI — 계량 데이터 3개만으로 누수 의심 구간을 좁힙니다.\"\n\n**심사 공략(가정 배점, 공고 원문으로 확정)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 문제 정의 | 20 | 누수로 사라지는 물량과 탐지 지연 시간을 한 문장으로 |\n| 독창성 | 25 | 기존 야간최소유량 방식과 다른 '구간 확률' 접근 |\n| 완성도 | 25 | 실제 동작 화면 3장 + 재현 절차 |\n| 실효성 | 20 | 적용 1곳 기준 절감 추정식(가정 명시) |\n| 발표 | 10 | 3분 안에 문제→해법→검증 순서 |\n\n**제출 서술 초안(문항 순서에 맞춰 옮겨 쓰기)**\n1. **문제** — 누수는 신고가 아니라 발견이 늦어서 커집니다. 야간 최소유량은 익일 확인이라 하루가 늦습니다.\n2. **해법** — 계량기 3개(유입·구역·세대)의 시간대별 사용량 차이를 확률로 바꿔, 의심 구간을 상위 3곳으로 좁힙니다.\n3. **검증** — 과거 30일 데이터로 재현하고, 정답 구간이 상위 3곳에 든 비율을 표로 제시합니다.\n4. **차별점** — 센서 추가 설치 없이 기존 계량 데이터만 씁니다. 도입 비용이 0에 가깝습니다.\n5. **확장** — 상수도 → 공동주택 급수 → 지자체 요금 이상 탐지로 같은 엔진을 재사용합니다.\n\n**0원 예산**\n데이터: 공개 통계·자체 생성 시나리오 / 도구: 무료 노트북·무료 API / 영상: 화면 녹화 + 자막.\n\n**제출 체크리스트**\n- [ ] 형식 검사 재통과(파일명·용량·페이지 수)\n- [ ] 개인정보·실명 0건\n- [ ] 수치마다 '가정' 표기\n- [ ] 재현 절차 5단계",
+      "cta": [
+        {
+          "label": "공모전 현황 보기",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"
+        }
+      ],
+      "tags": [
+        "국내",
+        "AI",
+        "물·환경"
+      ],
+      "deadline": "2026-12-13T10:00:00+09:00",
+      "prize": "공고 원문 확인",
+      "url": "https://www.kwater.or.kr",
+      "est_min": 90,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-g11-noodle-shop-121104",
+      "kind": "가족 매장",
+      "category": "growth",
+      "title": "진주 국시집 — 배달앱 메뉴판·사진 개선",
+      "body": "**목표** 배달앱에서 '메뉴 이름만 보고는 뭔지 모르는' 문제를 줄여 주문 전환을 올린다.\n\n**할 일 3개**\n1. 대표 메뉴 5개의 설명을 한 줄씩 새로 씁니다(재료·맛·양).\n2. 휴대폰 자연광으로 사진 5장을 다시 찍습니다(위에서, 그릇 가득).\n3. 세트 구성 1개를 만듭니다(국수+사이드).\n\n**메뉴 설명 예**\n\"멸치·다시마 육수에 잔치국수 — 국물이 담백해서 매일 먹어도 부담 없는 한 그릇.\"\n\n**첫 단계(30분)**\n현재 배달앱 화면을 캡처해 설명이 없는 메뉴를 표시하고, 5개만 고칩니다.\n\n**0원** 사진은 휴대폰, 설명은 직접 작성.\n\n**주의** 실제와 다른 사진·과장 설명은 환불·평점 하락으로 돌아옵니다.",
+      "cta": [
+        {
+          "label": "진주 국시집 메모",
+          "url": "https://wewinjps.github.io/nighthawk-command/"
+        }
+      ],
+      "tags": [
+        "진주면사무소국시집",
+        "배달",
+        "사진"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-g12-local-class-121104",
+      "kind": "신규 수익화",
+      "category": "growth",
+      "title": "동네 1시간 클래스 — 「가계부 3칸」 오프라인",
+      "body": "**아이디어** 온라인 상품을 1시간 오프라인 클래스로 바꿔 지역에서 먼저 검증합니다.\n\n**구성** 10분 문제, 30분 3칸 가계부 작성, 15분 질의, 5분 다음 안내.\n\n**가격** 1인 1만원(교재 포함) 또는 카페 공간 협찬 시 무료 + 교재 판매.\n\n**첫 단계(25분)**\n동네 카페 2곳에 '평일 저녁 1시간, 6명' 조건으로 공간 협찬을 문의합니다.\n\n**보낼 메시지 초안**\n\"사장님, 평일 저녁 비는 시간에 6명짜리 가계부 클래스를 열고 싶습니다. 참가자는 음료를 주문하고, 저는 교재를 준비합니다. 공간만 쓸 수 있을까요? 1회 1시간입니다.\"\n\n**0원** 공간 협찬 + 교재는 이미 만든 PDF.\n\n**주의** 모집은 지역 커뮤니티 1곳에만 올려 과장하지 않습니다.",
+      "cta": [
+        {
+          "label": "2027 가계부 트래커",
+          "url": "https://moneyarchivelab.gumroad.com/l/budget-tracker-2027"
+        }
+      ],
+      "tags": [
+        "강의",
+        "지역",
+        "가계부"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-g01-grant-writing-121104",
+      "kind": "B2B 외주",
+      "category": "growth",
+      "title": "소상공인 정부지원 신청서 대행 — 15만원 상품",
+      "body": "**고객** 정부지원 공고를 봤지만 서류에서 멈춘 소상공인.\n\n**상품** 신청서 + 사업계획서 10쪽 작성 대행 15만원. 1차 상담 30분, 초안 3일, 수정 2회.\n\n**왜 지금** 연말·연초 공고가 몰리고, 대부분은 '무엇을 써야 하는지'에서 시간을 다 씁니다.\n\n**첫 단계(20분)**\n최근 공고 1건을 골라 요구 서류 목록만 표로 뽑아 둡니다. 그 표가 그대로 상품 소개가 됩니다.\n\n**보낼 문자 초안**\n\"사장님, ○○지원 공고 서류 목록 정리해 봤습니다. 신청서·계획서·증빙 3종인데 계획서가 배점의 절반입니다. 초안 3일 안에 드리고, 사장님은 확인만 하시면 됩니다. 필요하시면 목록부터 보내드릴까요?\"\n\n**가격 근거** 10쪽 × 1.5만원. 첫 3건은 12만원으로 사례를 만듭니다.\n\n**0원** 등록비 없는 외주 플랫폼(돌파구)에서 시작.",
+      "cta": [
+        {
+          "label": "돌파구 외주",
+          "url": "https://dolpagu.com"
+        }
+      ],
+      "tags": [
+        "외주",
+        "지원금",
+        "소상공인"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-g02-subtitle-121104",
+      "kind": "B2B 외주",
+      "category": "growth",
+      "title": "유튜브 자막 번역 — 2.5만원 고정가",
+      "body": "**고객** 해외 유입을 늘리고 싶은 국내 채널, 한국어 자막이 필요한 해외 채널.\n\n**상품** 10분 영상 자막 번역·타임코드 2.5만원. 납기 48시간.\n\n**첫 단계(30분)**\n공개 영상 1편(3분)을 직접 번역해 샘플 1장을 만듭니다. 샘플이 상품입니다.\n\n**보낼 메시지 초안**\n\"○○ 채널 잘 보고 있습니다. 최근 영상 3편에 영어 자막이 없어서 해외 시청자에게는 내용이 닿지 않는 것 같습니다. 3분 샘플 한 편 무료로 만들어 보내드릴까요? 마음에 드시면 10분 기준 2.5만원입니다.\"\n\n**가격 근거** 10분 번역 2시간 × 시급 1.2만원 + 검수.\n\n**0원** 샘플은 공개 영상 링크만 받아 작업. 별도 장비 없음.\n\n**주의** 남의 영상을 재업로드하지 않고 자막 파일만 납품합니다.",
+      "cta": [
+        {
+          "label": "돌파구 외주",
+          "url": "https://dolpagu.com"
+        }
+      ],
+      "tags": [
+        "외주",
+        "번역",
+        "자막"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-11T04:49:02+09:00"
+    },
+    {
+      "id": "pr-g03-mart-ricecake-121104",
+      "kind": "마트·소상공인",
+      "category": "growth",
+      "title": "소포장 떡 납품처 5곳 — 방문 멘트 포함",
+      "body": "**목표** 소포장 떡을 납품할 지역 매장 5곳을 정하고, 방문 1회로 담당자 이름과 납품 조건을 확보.\n\n**후보 유형**\n1. 아침에 여는 편의점·미니마트 2. 학교·학원가 카페 3. 병원·요양시설 구내매점 4. 지역 베이커리 5. 급식 납품 업체.\n\n**방문 멘트(30초)**\n\"사장님, 저는 그린마트에서 근무합니다. 소포장 떡을 낱개로 드리는 상품인데, 아침에 1~2개만 필요하신 손님이 많더라고요. 샘플 2개 드리고 납품 조건만 여쭤보려고 왔습니다. 하루 몇 개 정도 나가실 것 같으세요?\"\n\n**확인할 것**\n납품 단가·최소 수량·유통기한·반품 조건·결제 주기.\n\n**첫 단계(40분)**\n반경 1km 안에서 후보 10곳을 적고 5곳을 고릅니다. 샘플 2개씩 준비합니다.\n\n**0원** 샘플은 매장 재고로. 차량은 기존 이동 동선에 붙입니다.\n\n**주의** 위생·표시 기준은 매장 기준을 따르고, 초과 생산은 하지 않습니다.",
+      "cta": [
+        {
+          "label": "그린마트 업무 메모",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-ops"
+        }
+      ],
+      "tags": [
+        "그린마트",
+        "납품",
+        "B2B"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-11T04:49:02+09:00"
     }
   ],
   "legal": {
@@ -174,23 +576,50 @@
       "status": "제안"
     },
     {
-      "at": "2026-12-11T03:59:49+09:00",
-      "domain": "제휴 틈새",
-      "angle": "영문 블로그 글에 해외 SaaS 무료 체험 제휴 링크를 주제당 1개씩 붙이기",
-      "first_step": "이미 쓴 글 3편과 어울리는 제휴 프로그램 3곳을 골라 조건을 적는다(25분)",
-      "why_free": "가입비가 없는 제휴 프로그램만 쓰고, 이미 쓴 글을 수정하는 방식",
-      "where": "https://moneyarchivelab.blogspot.com",
+      "at": "2026-12-11T04:49:02+09:00",
+      "domain": "가족 매장",
+      "angle": "진주 국시집 — 배달앱 메뉴판·사진 개선",
+      "first_step": "진주면사무소국시집",
+      "why_free": "0원·자체 창작",
+      "where": "https://wewinjps.github.io/nighthawk-command/",
       "status": "제안"
     },
     {
-      "at": "2026-12-11T03:59:49+09:00",
-      "domain": "글로벌 B2B 외주",
-      "angle": "Fiverr·Upwork에 '한국어→영어 번역 + SEO 교정' 고정가 상품 1개 등록",
-      "first_step": "샘플 원고 300단어를 직접 번역해 포트폴리오 1장을 만든다(30분)",
-      "why_free": "등록비 없이 시작하고, 샘플은 직접 쓴 것만 사용한다",
-      "where": "https://www.fiverr.com",
+      "at": "2026-12-11T04:49:02+09:00",
+      "domain": "신규 수익화",
+      "angle": "동네 1시간 클래스 — 「가계부 3칸」 오프라인",
+      "first_step": "강의",
+      "why_free": "0원·자체 창작",
+      "where": "https://moneyarchivelab.gumroad.com/l/budget-tracker-2027",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-11T04:49:02+09:00",
+      "domain": "B2B 외주",
+      "angle": "소상공인 정부지원 신청서 대행 — 15만원 상품",
+      "first_step": "외주",
+      "why_free": "0원·자체 창작",
+      "where": "https://dolpagu.com",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-11T04:49:02+09:00",
+      "domain": "B2B 외주",
+      "angle": "유튜브 자막 번역 — 2.5만원 고정가",
+      "first_step": "외주",
+      "why_free": "0원·자체 창작",
+      "where": "https://dolpagu.com",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-11T04:49:02+09:00",
+      "domain": "마트·소상공인",
+      "angle": "소포장 떡 납품처 5곳 — 방문 멘트 포함",
+      "first_step": "그린마트",
+      "why_free": "0원·자체 창작",
+      "where": "https://wewinjps.github.io/nighthawk-command/#view-ops",
       "status": "제안"
     }
   ],
-  "global_radar_count": 4
+  "global_radar_count": 7
 }
