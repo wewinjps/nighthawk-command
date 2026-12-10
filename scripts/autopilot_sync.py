@@ -465,10 +465,35 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
     return payload
 
 
+def write_summary(payload: dict, content: dict, path: str) -> None:
+    """GitHub Actions 실행 요약(GITHUB_STEP_SUMMARY)에 남길 마크다운."""
+    if not path:
+        return
+    s = payload["summary"]
+    fx = payload["metrics"]["fx"]
+    lines = [
+        f"## 상태 점검 결과 — {payload['generated_at']}",
+        "",
+        f"- 정상 **{s['up']}/{s['total']}** · 평균 **{s['avg_ms']}ms**",
+        f"- 응답 없음: {', '.join(s['down_names']) if s['down_names'] else '없음'}",
+        f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
+        f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
+        f"- 오늘의 무인 콘텐츠 {len(content['items'])}건 · 발굴 각도 {len(content['opportunities'])}건",
+        "",
+        "| 채널 | 코드 | 응답 |",
+        "|---|---|---|",
+    ]
+    for t in payload["targets"]:
+        lines.append(f"| {t['name']} | {t['status'] or '-'} | {t['ms']}ms |")
+    with open(path, "a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=DEFAULT_OUT)
     ap.add_argument("--content-out", default=os.path.join(ROOT, "data", "auto-content.json"))
+    ap.add_argument("--summary", default="", help="GitHub Actions 요약 파일 경로(보통 $GITHUB_STEP_SUMMARY)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -517,6 +542,7 @@ def main() -> int:
     print(f"[autopilot] 오늘의 콘텐츠 {len(content['items'])}건 생성 (금칙어 0건 확인)")
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
+    write_summary(payload, content, args.summary)
     if not args.dry_run:
         os.makedirs(os.path.dirname(args.out), exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
