@@ -76,11 +76,20 @@
   }
 
   /* ── 마크다운(표·목록·굵게) 가벼운 변환 ── */
+  /* 주소는 항상 새 창 링크로, 이미지 주소는 사진으로 */
+  function linkify(s) {
+    return String(s).replace(/https?:\/\/[^\s<>"'`)]+/g, function (u) {
+      var raw = u.replace(/&amp;/g, "&").replace(/[.,;:!?]+$/, "");
+      var img = /\.(png|jpe?g|webp|gif)(\?|$)/i.test(raw) || /image\.pollinations\.ai/i.test(raw);
+      if (img) return '<a class="md-img" href="' + raw + '" target="_blank" rel="noopener noreferrer"><img src="' + raw + '" alt="이미지" loading="lazy" referrerpolicy="no-referrer"></a>';
+      return '<a href="' + raw + '" target="_blank" rel="noopener noreferrer">' + u + "</a>";
+    });
+  }
   function inline(s) {
-    return esc(s)
+    return linkify(esc(s)
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
       .replace(/`(.+?)`/g, "<code>$1</code>")
-      .replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      .replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'));
   }
   function mdToHtml(md) {
     var lines = String(md || "").split("\n");
@@ -694,7 +703,7 @@
     out.innerHTML = '<div class="d-run"><i class="sdot run"></i><span>「' + esc(p.slice(0, 50)) + "」 실행 중…</span></div>";
     var user = ctxBlock(current) + "\n\n[내 명령]\n" + p +
       "\n\n[출력 조건]\n- 한국어 마크다운\n- 바로 복사해 쓸 수 있는 완성본(인사말·설명 빼고)\n" +
-      "- 숫자·일정·가격은 '확인 필요' 표시\n- 마지막에 '다음에 할 일 3개'\n";
+      "- 숫자·일정·가격은 '확인 필요' 표시\n- 요청받지 않은 '다음에 할 일'·추가 제안은 붙이지 않는다\n";
     (AI.callEnsemble || AI.callAI)(SYS_CMD, user).then(function (res) {
       var clean = AI.sanitize(res.text);
       var entry = {
@@ -754,6 +763,13 @@
   /* ── 직통 대화 ── */
   var SYS_CHAT = [
     AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 돕는 AI 비서다.",
+    "",
+    "[최우선 — 이번 요청만]",
+    "- 이번 질문에 직접 요청받은 내용만 정확하고 깔끔하게 답한다. 묻지 않은 일은 하지 않는다.",
+    "- 과거에 한 번 했던 작업(카톡 요약본, 파일 생성, 후속 제안)을 요청받지 않았는데 습관적으로 반복·첨부하지 않는다.",
+    "- 밝고 예의 바른 존댓말로 핵심만 간결하게 쓴다. 서론·결론·반복 설명을 줄인다.",
+    "- 링크를 알려 달라는 요청에는 파일(.md 등)을 만들거나 다운로드 카드를 붙이지 않고, 바로 누를 수 있는 https:// 주소를 한 줄로 쓴다.",
+    "- 실사 사진이 필요한 요청(마트 POP·상품 사진 등)에는 가짜 SVG·이모티콘 그림을 그리지 않고, 실사 이미지 주소(https://image.pollinations.ai/prompt/<영문 장면 설명>?model=flux&nologo=true)를 한 줄로 낸다. 요청에 없는 '구매링크 클릭'·'바로가기' 버튼은 넣지 않는다.",
     "",
     "[이 화면에서의 역할]",
     "- 너는 나이트호크 AI 커맨드 센터에 내장된 '캡틴 AI 직통 대화'다. 사용자는 마트 점장이면서 온라인 판매·공모전을 병행하는 1인 사업자다.",

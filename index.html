@@ -165,7 +165,7 @@
     </section>
 
     <!-- 🔄 캡틴 AI 자동 업데이트 모듈 -->
-    <section class="block" id="modBlock">
+    <section class="block" id="modBlock" data-adm-only>
       <div class="block-head">
         <h3>🔄 캡틴 AI 자동 업데이트 <span class="muted">모듈은 캡틴 AI가 만들고, 화면이 스스로 받아 붙입니다</span></h3>
         <div class="head-tools">
@@ -258,7 +258,7 @@
       <small class="ops-live" id="opsLive">무인 점검 기록 불러오는 중…</small>
     </div>
     <div class="ops-list card" id="opsList"></div>
-    <section class="block" id="opsAddBlock">
+    <section class="block" id="opsAddBlock" data-adm-only>
       <div class="block-head"><h3>내 일정 추가</h3><span class="block-note">이 기기에만 저장</span></div>
       <div class="card keybox">
         <div class="keyrow"><label for="opsTitle">할 일</label><input id="opsTitle" type="text" placeholder="예: 크몽 승인 확인하고 홍보글 올리기"></div>
@@ -398,7 +398,7 @@
         <b>피클에게 인증·접수 맡기기</b>로 넘기면 피클이 원격 브라우저에서 대행합니다.</p>
     </section>
 
-    <section class="block" id="upBlock">
+    <section class="block" id="upBlock" data-adm-only>
       <div class="block-head">
         <h3>5. 나이트호크 셀프 업데이트 — 캡틴 AI가 직접 고칩니다</h3>
         <span class="block-note" id="upBadge">확인 후 반영</span>
@@ -599,5 +599,558 @@
 <script src="ops.js?v=2.0.0"></script>
 <script src="chat.js?v=2.0.0"></script>
 <script src="app.js?v=2.0.0"></script>
+<script>
+  /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
+     · 일반 유저 화면에는 관리자 버튼이 없다. 앱 로고/타이틀 5회 연속 탭(2.5초 안) 또는 ?adm=1 로만 열린다.
+     · 암호는 솔트 + 반복 해시로만 비교한다(WebCrypto PBKDF2-SHA-256 20만 회, 미지원 화면은 SHA-256 3,000회).
+       평문 암호는 이 파일 어디에도 없다.
+     · 5회 연속 실패 → 15분 잠금(반복되면 2배씩 연장, 최대 4시간) · 남은 시간 카운트다운 · 시각·횟수 보안 로그.
+     · 15분 무동작 → 자동 잠금(재인증) · 탭을 닫으면 메모리 토큰 즉시 파기 · 패널 동작마다 서명 토큰 재검증
+       (개발자 도구로 DOM·localStorage 를 고쳐 관리자 창만 띄우는 시도는 즉시 잠금).
+     · 채팅·명령·AI 응답은 모두 이스케이프해 넣는다(XSS·인젝션 차단).
+     ① 캡틴 AI 실시간 명령·제어  ② 실시간 앱 업데이트(동적 설정 · 패치안 · GitHub 커밋 · 피클 인계)
+     ③ 무료 AI 키 설정·점검 */
+  var NHADM = (function () {
+    /* 앱마다 다른 솔트. 해시는 init 에서 받는다(솔트+반복 해시) — 평문 없음 */
+    var SALT = "", HASHPBK = "", HASHJS = "", ITERPBK = 200000, ITERJS = 3000;
+    var A = null, G = null, opened = false, view = null, gate = null, tab = "ctl";
+    var PATK = "cap.gh.pat";
+    var MAXFAIL = 5, LOCKMS = 15 * 60 * 1000, MAXLOCKMS = 240 * 60 * 1000, IDLEMS = 15 * 60 * 1000;
+    var SESS = { tok: null, exp: 0, sig: "", nonce: "", at: 0 };
+    var lastReason = "", clockTimer = null, watchTimer = null;
+
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function ls(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+    function sv(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function nowMs() { return Date.now(); }
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+    function hhmm(d) { try { return pad2(d.getHours()) + ":" + pad2(d.getMinutes()); } catch (e) { return ""; } }
+    function clock(ms) {
+      ms = Math.max(0, ms | 0);
+      var m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
+      return pad2(m) + ":" + pad2(s);
+    }
+    /* 위험 문자 제거 + HTML 이스케이프 — AI 응답·사용자 입력·URL 모두 이 함수를 거친다 */
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+        .replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+    }
+    function safeUrl(u) {
+      var s = String(u == null ? "" : u).trim();
+      return /^(https?:\/\/|mailto:)/i.test(s) ? s : "#";
+    }
+    function el(tag, cls, html) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (html != null) n.innerHTML = html;
+      return n;
+    }
+    function randHex(n) {
+      var a = new Uint8Array(n);
+      try { (window.crypto || window.msCrypto).getRandomValues(a); }
+      catch (e) { for (var i = 0; i < n; i++) a[i] = (Math.random() * 256) | 0; }
+      var h = "";
+      for (var j = 0; j < n; j++) h += ("0" + a[j].toString(16)).slice(-2);
+      return h;
+    }
+
+    /* ── SHA-256 ── */
+function sha256(ascii) {
+      function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var mathPow = Math.pow, maxWord = mathPow(2, 32), result = "", words = [], asciiBitLength = ascii.length * 8;
+      var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [], primeCounter = k.length;
+      var isComposite = {};
+      for (var candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (var i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) ascii += "\x00";
+      for (i = 0; i < ascii.length; i++) {
+        var j = ascii.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      for (j = 0; j < words.length;) {
+        var w = words.slice(j, j += 16), oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2];
+          var a = hash[0], e = hash[4];
+          var temp1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] +
+              (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+          var temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          var b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    /* ── 해시: 솔트 + 반복 SHA-256 (WebCrypto PBKDF2 우선) ── */
+    function enc(s) { return new TextEncoder().encode(s); }
+    function hexbuf(b) {
+      var a = new Uint8Array(b), h = "";
+      for (var i = 0; i < a.length; i++) h += ("0" + a[i].toString(16)).slice(-2);
+      return h;
+    }
+    function jsHash(pw) {
+      var x = SALT + "|" + String(pw == null ? "" : pw);
+      for (var i = 0; i < ITERJS; i++) x = sha256(x);
+      return x;
+    }
+    function verifyPw(pw, cb) {
+      var s = String(pw == null ? "" : pw).replace(/\s+/g, "");
+      var c = window.crypto && window.crypto.subtle;
+      if (c && window.isSecureContext && window.TextEncoder) {
+        try {
+          c.importKey("raw", enc(s), "PBKDF2", false, ["deriveBits"]).then(function (k) {
+            return c.deriveBits({ name: "PBKDF2", salt: enc(SALT), iterations: ITERPBK, hash: "SHA-256" }, k, 256);
+          }).then(function (b) {
+            cb(!!HASHPBK && hexbuf(b) === HASHPBK);
+          }, function () { cb(!!HASHJS && jsHash(s) === HASHJS); });
+          return;
+        } catch (e) {}
+      }
+      setTimeout(function () { cb(!!HASHJS && jsHash(s) === HASHJS); }, 0);
+    }
+
+    /* ── 잠금·실패·보안 로그 (이 기기에만 · 암호 해시는 저장하지 않는다) ── */
+    function secKey() { return "cap.sec." + ((A && A.key) || "app"); }
+    function secRead() {
+      try { var j = JSON.parse(ls(secKey(), "{}")); return (j && typeof j === "object") ? j : {}; } catch (e) { return {}; }
+    }
+    function secWrite(o) { try { sv(secKey(), JSON.stringify(o)); } catch (e) {} }
+    function num(v) { var n = parseInt(v, 10); return isFinite(n) && n > 0 ? n : 0; }
+    function failsNow() { return num(secRead().f); }
+    function lockUntil() { return num(secRead().u); }
+    function lockLeft() { return Math.max(0, lockUntil() - nowMs()); }
+    function pushLog(o, kind, note) {
+      var log = Array.isArray(o.log) ? o.log : [];
+      log.unshift({ t: new Date().toISOString(), k: kind, f: num(o.f), n: String(note || "").slice(0, 40) });
+      o.log = log.slice(0, 12);
+    }
+    function logOnly(kind, note) { var o = secRead(); pushLog(o, kind, note); secWrite(o); }
+    function onFail() {
+      var o = secRead(), f = num(o.f) + 1;
+      o.f = f;
+      var ms = 0;
+      if (f >= MAXFAIL) {
+        var r = num(o.r) + 1;
+        ms = Math.min(MAXLOCKMS, LOCKMS * Math.pow(2, r - 1));
+        o.r = r; o.u = nowMs() + ms; o.f = 0;
+        logOnly0(o, "lock", Math.round(ms / 60000) + "분 잠금");
+      } else {
+        logOnly0(o, "fail", "실패 " + f + "회");
+      }
+      secWrite(o);
+      return ms;
+    }
+    function logOnly0(o, kind, note) { pushLog(o, kind, note); }
+    function onOk() {
+      var o = secRead();
+      o.f = 0; o.u = 0;
+      pushLog(o, "ok", "인증 성공");
+      secWrite(o);
+    }
+    function recentLog(n) {
+      var list = secRead().log;
+      if (!Array.isArray(list)) return [];
+      return list.slice(0, n || 3).map(function (e) {
+        var d = new Date(String(e.t || ""));
+        var when = isNaN(d.getTime()) ? "" : (pad2(d.getMonth() + 1) + "/" + pad2(d.getDate()) + " " + hhmm(d));
+        return { when: when, k: String(e.k || ""), f: num(e.f), n: String(e.n || "") };
+      });
+    }
+    function logLine(list) {
+      if (!list.length) return "침입 시도 기록 없음";
+      return list.map(function (e) {
+        var tag = e.k === "lock" ? "🔒 잠금" : (e.k === "ok" ? "✅ 인증" : (e.k === "idle" ? "⏱ 자동잠금" : (e.k === "tamper" ? "⚠️ 변조시도" : "❌ 실패")));
+        return e.when + " " + tag + (e.n ? " · " + e.n : "");
+      }).join("\n");
+    }
+
+    /* ── 세션: 메모리에만 있는 서명 토큰. 저장소에 두지 않으므로 위조·복원이 불가능하다 ── */
+    function sigOf(tok, exp) { return sha256(SESS.nonce + "|" + tok + "|" + ((A && A.key) || "") + "|" + exp); }
+    function sessionStart() {
+      SESS.nonce = randHex(12);
+      SESS.tok = randHex(24);
+      SESS.exp = nowMs() + IDLEMS;
+      SESS.sig = sigOf(SESS.tok, SESS.exp);
+      SESS.at = nowMs();
+    }
+    function sessionOk() {
+      return !!(SESS.tok && SESS.sig && nowMs() < SESS.exp && SESS.sig === sigOf(SESS.tok, SESS.exp));
+    }
+    function sessionTouch() {
+      if (!sessionOk()) return false;
+      SESS.exp = nowMs() + IDLEMS;
+      SESS.sig = sigOf(SESS.tok, SESS.exp);
+      SESS.at = nowMs();
+      return true;
+    }
+    function sessionEnd() { SESS.tok = null; SESS.sig = ""; SESS.exp = 0; }
+
+    function purge(reason) {
+      sessionEnd();
+      try { if (view && view.parentNode) view.parentNode.removeChild(view); } catch (e) {}
+      view = null;
+      try { document.body.classList.remove("ccs-adm-lock"); } catch (e) {}
+      try {
+        var gs = document.getElementById("ccsGenScreen");
+        if (gs) gs.classList.remove("adm-open");
+      } catch (e) {}
+      if (reason) lastReason = reason;
+    }
+    /* 패널 동작마다 호출 — 메모리 토큰·서명·만료를 다시 확인한다 */
+    function guard() {
+      if (sessionOk()) { sessionTouch(); return true; }
+      purge();
+      logOnly("tamper", "세션 없이 관리자 패널 조작 시도");
+      showGate("세션이 만료되었습니다. 다시 인증하세요.");
+      return false;
+    }
+
+    /* ── 진입: 로고/타이틀 5회 연속 탭 · ?adm=1 (일반 화면에는 아무 표시도 없다) ── */
+    function entry(why) {
+      if (sessionOk()) openConsole();
+      else showGate(why || "");
+    }
+    function bindEntry() {
+      var sels = (A.targets || []).filter(Boolean);
+      if (!sels.length) return;
+      var sel = sels.join(",");
+      var n = 0, last = 0;
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        var hit = null;
+        try { hit = t && t.closest ? t.closest(sel) : null; } catch (err) { hit = null; }
+        if (!hit) { n = 0; return; }
+        var ts = nowMs();
+        if (ts - last > 2500) n = 0;
+        last = ts; n++;
+        if (n >= 5) { n = 0; entry(""); }
+      }, true);
+      try {
+        var q = String(location.search || "") + String(location.hash || "");
+        if (/[?&#]adm=1(?:&|$)/.test(q)) {
+          setTimeout(function () { entry(""); }, 350);
+        }
+      } catch (e) {}
+    }
+
+    /* ═════════ 나이트호크 관리자 모드 UI ═════════
+       · 일반 화면(공개 현황판)에는 관리자 표시가 없다. 로고 5회 연속 탭 또는 ?adm=1 로만 연다.
+       · 관리자 전용 블록(자동 업데이트 모듈·일정 추가·셀프 업데이트)은 인증 전 화면에서 숨긴다. */
+
+    var tab = "ctl";
+
+    function host() {
+      var h = document.getElementById("nhAdmHost");
+      if (!h) {
+        h = el("div", "nh-admhost notranslate");
+        h.id = "nhAdmHost";
+        h.setAttribute("translate", "no");
+        document.body.appendChild(h);
+      }
+      return h;
+    }
+    function bodyOn(on) { try { document.body.classList.toggle("adm-ok", !!on); } catch (e) {} }
+
+    function showGate(msg) {
+      var h = host(), left = lockLeft(), fl = failsNow(), log = recentLog(3);
+      h.classList.add("on");
+      var g = document.getElementById("nhAdmGate");
+      if (!g) { g = el("div", "nh-gate"); g.id = "nhAdmGate"; h.appendChild(g); }
+      g.classList.add("on");
+      g.innerHTML =
+        '<div class="nh-gatebox">' +
+        '<div class="nh-gateh"><b>🛡️ 관리자 모드</b><span class="nh-sectag">평세 전용</span>' +
+        '<button type="button" class="nh-gatex" aria-label="닫기">✕</button></div>' +
+        '<p class="nh-gatep">' + (left > 0
+          ? '<b class="bad">잠겼습니다 · <span id="nhAdmLeft">' + clock(left) + "</span> 후 다시 시도</b>"
+          : (msg ? '<b class="bad">' + esc(msg) + "</b>" : "관리자 암호를 입력하세요.")) + "</p>" +
+        '<input id="nhAdmPw" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="••••••"' +
+        (left > 0 ? " disabled" : "") + ">" +
+        '<div class="nh-gateacts"><button type="button" class="p" id="nhAdmGo"' + (left > 0 ? " disabled" : "") + ">" +
+        (left > 0 ? "잠김" : "들어가기") + "</button></div>" +
+        '<div class="nh-gatest" id="nhAdmSt">' + (left > 0 ? "" : "남은 시도 " + Math.max(0, MAXFAIL - fl) + "회") + "</div>" +
+        '<div class="nh-seclog">' + esc(log.length ? logLine(log) : "침입 시도 기록 없음") + "</div>" +
+        "</div>";
+      var pw = document.getElementById("nhAdmPw"), st = document.getElementById("nhAdmSt");
+      if (left > 0) {
+        if (clockTimer) clearInterval(clockTimer);
+        clockTimer = setInterval(function () {
+          var l = lockLeft(), b = document.getElementById("nhAdmLeft");
+          if (!document.getElementById("nhAdmGate")) { clearInterval(clockTimer); clockTimer = null; return; }
+          if (l <= 0) { clearInterval(clockTimer); clockTimer = null; showGate(""); return; }
+          if (b) b.textContent = clock(l);
+        }, 1000);
+      }
+      function go() {
+        if (lockLeft() > 0) { showGate(""); return; }
+        var v = String(pw.value == null ? "" : pw.value).trim();
+        if (!v) { st.textContent = "암호를 입력해 주세요."; return; }
+        st.textContent = "확인 중…";
+        verifyPw(v, function (ok) {
+          if (lockLeft() > 0) { showGate(""); return; }
+          if (ok) { onOk(); sessionStart(); lastReason = ""; pw.value = ""; g.classList.remove("on"); bodyOn(true); openConsole(); }
+          else { onFail(); pw.value = ""; showGate(lockLeft() > 0 ? "" : "암호가 맞지 않습니다."); }
+        });
+      }
+      document.getElementById("nhAdmGo").addEventListener("click", go);
+      pw.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+      g.querySelector(".nh-gatex").addEventListener("click", function () { g.classList.remove("on"); h.classList.remove("on"); });
+      if (left <= 0) setTimeout(function () { try { pw.focus(); } catch (e) {} }, 60);
+    }
+
+    function startClock() {
+      if (clockTimer) clearInterval(clockTimer);
+      clockTimer = setInterval(function () {
+        var c = document.getElementById("nhAdmClock");
+        if (!c) return;
+        var l = SESS.exp - nowMs();
+        if (l <= 0) { c.textContent = "잠금"; c.classList.add("bad"); return; }
+        c.textContent = clock(l);
+        c.classList.toggle("warn", l < 120000);
+      }, 1000);
+    }
+
+    function openConsole() {
+      if (!sessionOk()) { showGate("다시 인증하세요."); return; }
+      sessionTouch();
+      bodyOn(true);
+      var h = host();
+      h.classList.add("on");
+      var bar = document.getElementById("nhAdmBar");
+      if (!bar) {
+        bar = el("div", "nh-admbar notranslate");
+        bar.id = "nhAdmBar";
+        bar.innerHTML =
+          '<b>🛡️ ADMIN MODE</b><i>평세 전용</i>' +
+          '<button type="button" id="nhAdmPanelBtn" class="on">🔐 제어</button>' +
+          '<span class="nh-admclock" id="nhAdmClock">' + clock(IDLEMS) + "</span>" +
+          '<button type="button" class="nh-admx" id="nhAdmOut" aria-label="관리자 로그아웃">✕</button>';
+        h.appendChild(bar);
+        document.getElementById("nhAdmPanelBtn").addEventListener("click", function () { if (guard()) { togglePanel(); } });
+        document.getElementById("nhAdmOut").addEventListener("click", function () {
+          if (!guard()) return;
+          logOnly("ok", "로그아웃");
+          purge();
+        });
+      }
+      startClock();
+      showPanel();
+    }
+
+    function togglePanel() {
+      var p = document.getElementById("nhAdmPanel");
+      if (p && p.classList.contains("on")) { p.classList.remove("on"); return; }
+      showPanel();
+    }
+
+    function showPanel() {
+      var h = host(), p = document.getElementById("nhAdmPanel");
+      if (!p) { p = el("div", "nh-panel"); p.id = "nhAdmPanel"; h.appendChild(p); }
+      p.classList.add("on");
+      var n = 0;
+      try { n = Object.keys(localStorage).length; } catch (e) {}
+      p.innerHTML =
+        '<div class="nh-phead"><b>🔐 관리자 제어</b><span>나이트호크 · 평세 전용</span></div>' +
+        '<section class="nh-card"><h3>보안</h3>' +
+        '<div class="nh-kv"><span>세션</span><b>' + esc(clock(SESS.exp - nowMs())) + "</b></div>" +
+        '<div class="nh-kv"><span>시도</span><b>' + esc(lockLeft() > 0 ? "잠금 " + clock(lockLeft()) : "실패 " + failsNow() + "/" + MAXFAIL) + "</b></div>" +
+        '<div class="nh-seclog">' + esc(logLine(recentLog(5))) + "</div></section>" +
+        '<section class="nh-card"><h3>관리자 전용 화면</h3>' +
+        '<div class="nh-btns">' +
+        '<button type="button" data-goto="ops" data-target="opsAddBlock">＋ 일정 추가</button>' +
+        '<button type="button" data-goto="dash" data-target="modBlock">🔄 자동 업데이트 모듈</button>' +
+        '<button type="button" data-goto="autopilot" data-target="upBlock">🛠 셀프 업데이트</button>' +
+        "</div>" +
+        '<p class="nh-note">이 화면들은 인증 전에는 숨겨집니다. 일반 방문자에게는 현황만 보입니다.</p></section>' +
+        '<section class="nh-card"><h3>이 기기</h3>' +
+        '<div class="nh-kv"><span>주소</span><b>' + esc(location.host || "file") + "</b></div>" +
+        '<div class="nh-kv"><span>저장 항목</span><b>' + esc(n + "개") + "</b></div></section>" +
+        '<div class="nh-btns"><button type="button" id="nhAdmLockNow">지금 잠그기</button>' +
+        '<button type="button" id="nhAdmLogClear">보안 기록 지우기</button></div>';
+      p.querySelectorAll("[data-goto]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (!guard()) return;
+          var v = b.getAttribute("data-goto"), t = b.getAttribute("data-target");
+          p.classList.remove("on");
+          try { if (window.NH_UI && window.NH_UI.showView) window.NH_UI.showView(v); } catch (e) {}
+          setTimeout(function () {
+            var el2 = t ? document.getElementById(t) : null;
+            if (el2) { try { el2.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+          }, 220);
+        });
+      });
+      document.getElementById("nhAdmLockNow").addEventListener("click", function () { if (!guard()) return; purge(); });
+      document.getElementById("nhAdmLogClear").addEventListener("click", function () {
+        if (!guard()) return;
+        var o = secRead();
+        o.log = [];
+        secWrite(o);
+        showPanel();
+      });
+    }
+
+    function purge(reason) {
+      sessionEnd();
+      bodyOn(false);
+      try {
+        ["nhAdmBar", "nhAdmPanel"].forEach(function (id) {
+          var n = document.getElementById(id);
+          if (n && n.parentNode) n.parentNode.removeChild(n);
+        });
+      } catch (e) {}
+      var h = document.getElementById("nhAdmHost");
+      if (h) h.classList.remove("on");
+      if (reason) lastReason = reason;
+    }
+
+    function injectCss() {
+      if (document.getElementById("nhAdmCss")) return;
+      var css = [
+        "body:not(.adm-ok) [data-adm-only]{display:none!important}",
+        ".nh-admhost{position:fixed;inset:0;z-index:2147483290;display:none;pointer-events:none}",
+        ".nh-admhost.on{display:block}",
+        ".nh-admhost > *{pointer-events:auto}",
+        ".nh-admbar{position:fixed;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top));z-index:2147483295;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:14px;background:linear-gradient(90deg,#1c1405,#3a2a08 52%,#1c1405);border:2px solid #d9a520;color:#ffd76a;box-shadow:0 10px 26px rgba(0,0,0,.45);font-family:Pretendard,-apple-system,\"Malgun Gothic\",sans-serif}",
+        ".nh-admbar b{font-size:11px;font-weight:900;letter-spacing:.05em;white-space:nowrap}",
+        ".nh-admbar i{font-style:normal;font-size:9px;font-weight:900;color:#1c1405;background:#ffd76a;border-radius:999px;padding:1px 6px;white-space:nowrap}",
+        ".nh-admbar button#nhAdmPanelBtn{border:1px solid rgba(255,215,106,.4);background:rgba(255,255,255,.08);color:#ffe9ad;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;font-family:inherit;cursor:pointer}",
+        ".nh-admclock{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;color:#c9f7d8;background:rgba(255,255,255,.10);border-radius:999px;padding:1px 6px}",
+        ".nh-admclock.warn{color:#ffd0a0}.nh-admclock.bad{color:#ff9c9c}",
+        ".nh-admx{width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#ffd76a;font-size:10px;cursor:pointer;padding:0;line-height:1}",
+        ".nh-panel{position:fixed;left:8px;right:8px;top:calc(52px + env(safe-area-inset-top));z-index:2147483292;display:none;max-height:78vh;overflow-y:auto;background:#0d1424;border:2px solid #d9a520;border-radius:16px;padding:11px 12px;color:#e8edf7;box-shadow:0 18px 46px rgba(0,0,0,.55);font-family:Pretendard,-apple-system,\"Malgun Gothic\",sans-serif}",
+        ".nh-panel.on{display:block}",
+        ".nh-phead{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}",
+        ".nh-phead b{font-size:14px;font-weight:900;color:#ffd76a}",
+        ".nh-phead span{font-size:10.5px;color:#8b98ad}",
+        ".nh-card{border:1px solid #23304a;border-radius:12px;padding:9px 10px;margin:0 0 8px;background:#111a2c}",
+        ".nh-card h3{margin:0 0 6px;font-size:11px;font-weight:900;color:#ffd76a;letter-spacing:.02em}",
+        ".nh-kv{display:flex;gap:8px;font-size:11.5px;line-height:1.7}",
+        ".nh-kv span{color:#8b98ad;flex:0 0 64px}.nh-kv b{font-weight:800;overflow-wrap:anywhere}",
+        ".nh-seclog{font-family:ui-monospace,Menlo,monospace;font-size:10px;line-height:1.6;color:#9aa8bd;white-space:pre-wrap;margin-top:4px}",
+        ".nh-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}",
+        ".nh-btns button{border:1px solid #d9a520;background:#1b2133;color:#ffe9ad;border-radius:9px;padding:7px 9px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer}",
+        ".nh-note{font-size:10px;color:#8b98ad;line-height:1.5;margin:6px 0 0}",
+        ".nh-gate{position:fixed;inset:0;z-index:2147483296;display:none;align-items:center;justify-content:center;background:rgba(4,8,16,.62);padding:18px}",
+        ".nh-gate.on{display:flex}",
+        ".nh-gatebox{width:100%;max-width:300px;background:#0d1424;color:#e8edf7;border:2px solid #d9a520;border-radius:16px;padding:14px}",
+        ".nh-gateh{display:flex;align-items:center;gap:6px;margin:0 0 6px}",
+        ".nh-gateh b{font-size:13px;font-weight:900;color:#ffd76a}",
+        ".nh-sectag{margin-left:auto;font-size:9.5px;font-weight:900;color:#1c1405;background:#ffd76a;border-radius:999px;padding:2px 7px}",
+        ".nh-gatex{width:26px;height:26px;border:0;border-radius:50%;background:#1b2133;color:#ffd76a;font-size:11px;cursor:pointer;padding:0;line-height:1}",
+        ".nh-gatep{margin:0 0 9px;font-size:11.5px;color:#9aa8bd;line-height:1.5}.nh-gatep .bad{color:#ff9c9c}",
+        ".nh-gatebox input{width:100%;border:1px solid #23304a;background:#111a2c;color:#e8edf7;border-radius:10px;padding:10px;font-family:inherit;font-size:15px;letter-spacing:.28em;text-align:center;margin:0 0 9px}",
+        ".nh-gatebox input:disabled{opacity:.55}",
+        ".nh-gateacts .p{width:100%;border:0;border-radius:10px;background:linear-gradient(180deg,#8a6508,#6b4e06);color:#ffe9ad;font-family:inherit;font-size:12px;font-weight:800;padding:10px;cursor:pointer}",
+        ".nh-gatest{margin-top:8px;font-size:11px;color:#ff9c9c;min-height:14px}"
+      ].join("");
+      var st = document.createElement("style");
+      st.id = "nhAdmCss";
+      st.textContent = css;
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function mount() {
+      if (!A || A._bound) return;
+      A._bound = true;
+      bindEntry();
+      try {
+        window.addEventListener("pagehide", function () { sessionEnd(); });
+        window.addEventListener("beforeunload", function () { sessionEnd(); });
+      } catch (e) {}
+      try {
+        if (window.MutationObserver) {
+          var mo = new MutationObserver(function (list) {
+            if (sessionOk()) return;
+            for (var i = 0; i < list.length; i++) {
+              var ns = list[i].addedNodes || [];
+              for (var j = 0; j < ns.length; j++) {
+                var n = ns[j];
+                if (!n || n.nodeType !== 1) continue;
+                var hit = (n.id === "nhAdmBar" || n.id === "nhAdmPanel") ||
+                  (n.classList && (n.classList.contains("nh-admbar") || n.classList.contains("nh-panel")));
+                if (hit) {
+                  try { if (n.parentNode) n.parentNode.removeChild(n); } catch (e) {}
+                  logOnly("tamper", "DOM 변조 시도 차단");
+                  showGate("보안: 인증 없이 관리자 화면을 열 수 없습니다.");
+                  return;
+                }
+              }
+            }
+          });
+          mo.observe(document.body, { childList: true, subtree: true });
+        }
+      } catch (e) {}
+      if (watchTimer) clearInterval(watchTimer);
+      watchTimer = setInterval(function () {
+        if (SESS.tok && !sessionOk()) {
+          var idle = nowMs() >= SESS.exp;
+          purge();
+          logOnly(idle ? "idle" : "tamper", idle ? "15분 무동작 자동 잠금" : "세션 서명 불일치");
+          showGate(idle ? "15분 무동작으로 잠갔습니다. 다시 인증하세요." : "");
+          return;
+        }
+        if (document.getElementById("nhAdmBar") && !sessionOk()) { purge(); showGate("세션이 없습니다. 다시 인증하세요."); }
+      }, 4000);
+    }
+
+    function init(o) {
+      A = o || {};
+      A.app = A.app || "나이트호크";
+      A.key = A.key || "nighthawk";
+      SALT = String(A.salt || ("ccv2." + A.key + ".7c1f9a4e5b8d2036"));
+      HASHPBK = String(A.hash || "");
+      HASHJS = String(A.hashJs || "");
+      A.targets = A.targets || [".brand h1", ".brand", ".brand-mark"];
+      injectCss();
+      var start = function () { mount(); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+      else start();
+    }
+
+    return {
+      init: init,
+      open: function () { if (sessionOk()) openConsole(); else showGate(""); },
+      gate: showGate,
+      isOpen: function () { return sessionOk(); },
+      logout: function () { purge(); },
+      sha256: sha256
+    };
+  })();
+
+  window.NHADM = NHADM;
+
+  /* 로고 5회 연속 탭 또는 ?adm=1 → 암호 인증 → 🛡️ ADMIN MODE */
+  NHADM.init({
+    app: "나이트호크",
+    key: "nighthawk",
+    targets: [".brand h1", ".brand-mark"],
+    salt: "ccv2.nighthawk.7c1f9a4e5b8d2036",
+    hash: "0a427d476e20480c101187d3ca5e403ea5f1246b161429ff5bc9937acb4be602",
+    hashJs: "d2c5ccbe29eaf48636abbbd7b853dec41924bc631bdd952e88bbaddaadced455"
+  });
+</script>
 </body>
 </html>
