@@ -30,6 +30,14 @@ function measure(w, h) {
   const win = f.contentWindow;
   const wide = [...d.querySelectorAll("body *")]
     .filter((e) => e.getBoundingClientRect().right > win.innerWidth + 1)
+    .filter((e) => {
+      const cs = win.getComputedStyle(e);
+      if (cs.position === "fixed" || cs.position === "absolute") return false;
+      // 가로 스크롤 컨테이너 안쪽은 페이지 넘침이 아니다
+      let p = e.parentElement;
+      while (p) { if (win.getComputedStyle(p).overflowX !== "visible") return false; p = p.parentElement; }
+      return true;
+    })
     .slice(0, 6)
     .map((e) => e.tagName + "." + String(e.className).slice(0, 40));
   const views = {};
