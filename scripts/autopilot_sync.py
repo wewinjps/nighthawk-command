@@ -55,6 +55,8 @@ TARGETS = [
 COLD_HOSTS = ("onrender.com",)
 # 콜드 스타트(슬립 해제 20~45초)를 덮도록 재시도 전 대기시간(초). 0 = 바로 첫 시도.
 COLD_WAITS = (0, 5, 15, 30)
+# 그 밖의 사이트는 한 번만 더(레이트 리밋 429·순간 5xx 대비)
+PLAIN_WAITS = (0, 5)
 
 FX_URL = "https://open.er-api.com/v6/latest/USD"
 BLOG_SITEMAP = "https://moneyarchivelab.blogspot.com/sitemap.xml"
@@ -241,6 +243,15 @@ def is_cold_host(url: str) -> bool:
     return any(host == h or host.endswith("." + h) for h in COLD_HOSTS)
 
 
+def should_retry(status: int) -> bool:
+    """잠깐 뒤 다시 부르면 정상일 수 있는 응답만 재시도한다.
+
+    0(연결 실패·타임아웃) · 429(레이트 리밋) · 5xx(서버 기동·순간 오류).
+    4xx(404·403 등)는 실제 장애이므로 그대로 둔다.
+    """
+    return status == 0 or status == 429 or status >= 500
+
+
 def fetch_warm(url: str, timeout: int) -> tuple[int, bytes, float, str, list]:
     """(status, body, ms, error, attempts).
 
@@ -248,7 +259,7 @@ def fetch_warm(url: str, timeout: int) -> tuple[int, bytes, float, str, list]:
     503을 먼저 돌려준다. 그 호스트만 5·15·30초 간격으로 다시 찔러, 콜드 스타트 후
     정상 200 OK 인지 진짜 장애인지 구분한다. 4xx 는 실제 장애이므로 재시도하지 않는다.
     """
-    waits = COLD_WAITS if is_cold_host(url) else (0,)
+    waits = COLD_WAITS if is_cold_host(url) else PLAIN_WAITS
     status, body, ms, err = 0, b"", 0.0, ""
     attempts = []
     for i, wait in enumerate(waits):
@@ -264,7 +275,7 @@ def fetch_warm(url: str, timeout: int) -> tuple[int, bytes, float, str, list]:
         if wait:
             row["waited_s"] = wait
         attempts.append(row)
-        if status and status < 500:
+        if not should_retry(status):
             break
     return status, body, ms, err, attempts
 
@@ -280,8 +291,25 @@ def pick_title(html: bytes) -> str:
     return re.sub(r"\s+", " ", m.group(1)).strip()[:90]
 
 
-def check_target(item) -> dict:
+def check_target(item, blog: dict | None = None) -> dict:
     tid, name, url, group, timeout = item
+    if tid == "blogspot" and blog is not None:
+        # 블로그 점검은 사이트맵을 1회만 불러 집계와 같이 쓴다.
+        # 같은 주소를 동시에 두 번 치면 Blogger가 429를 돌려주는 일이 있어서다.
+        bstatus = int(blog.get("status") or 0)
+        return {
+            "id": tid,
+            "name": name,
+            "url": url,
+            "group": group,
+            "status": bstatus,
+            "ok": 200 <= bstatus < 400,
+            "ms": round(float(blog.get("ms") or 0)),
+            "checked_at": datetime.now(KST).isoformat(timespec="seconds"),
+            "note": "" if 200 <= bstatus < 400 else (blog.get("note") or ""),
+            "title": "",
+            "shared": "sitemap 1회 요청으로 블로그 집계와 함께 점검",
+        }
     status, body, ms, err, attempts = fetch_warm(url, timeout)
     row = {
         "id": tid,
@@ -298,7 +326,8 @@ def check_target(item) -> dict:
     warmed = len(attempts) > 1
     if warmed:
         row["attempts"] = attempts
-        row["cold_start"] = True
+        if is_cold_host(url):
+            row["cold_start"] = True
     if row["ok"]:
         row["title"] = pick_title(body)
     if tid == "donjul-api" and row["ok"]:
@@ -313,6 +342,11 @@ def check_target(item) -> dict:
             row["api"] = {"ok": bool(payload.get("ok")), "build": payload.get("build"), "at": payload.get("at")}
         except Exception:
             row["note"] = "응답은 왔지만 JSON 해석 실패"
+    elif row["ok"] and warmed:
+        first = attempts[0]
+        waited = sum(a.get("waited_s", 0) for a in attempts)
+        row["note"] = (f"1차 {first['status'] or '응답없음'}({first['ms']}ms) → "
+                       f"{waited}초 대기 후 재시도 정상 {row['ms']}ms")
     elif not row["ok"] and warmed:
         row["note"] = (f"{len(attempts)}회 시도 모두 실패 (1차 {attempts[0]['status'] or '응답없음'} "
                        f"{attempts[0]['ms']}ms → 최종 {status or '응답없음'} {round(ms)}ms)"
@@ -346,9 +380,9 @@ def check_fx() -> dict:
 
 
 def check_blogspot() -> dict:
-    status, body, ms, err = fetch(BLOG_SITEMAP, 25)
+    status, body, ms, err, _attempts = fetch_warm(BLOG_SITEMAP, 25)
     if status != 200:
-        return {"ok": False, "posts": None, "note": err or f"HTTP {status}"}
+        return {"ok": False, "posts": None, "note": err or f"HTTP {status}", "status": status, "ms": round(ms)}
     try:
         root = ET.fromstring(body)
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -369,9 +403,9 @@ def check_blogspot() -> dict:
                 real = pick_title(body2)
                 if real:
                     top[0]["title"] = real
-        return {"ok": True, "posts": posts, "latest": top, "ms": round(ms)}
+        return {"ok": True, "posts": posts, "latest": top, "ms": round(ms), "status": status}
     except Exception as e:  # noqa: BLE001
-        return {"ok": False, "posts": None, "note": f"해석 실패: {type(e).__name__}"}
+        return {"ok": False, "posts": None, "note": f"해석 실패: {type(e).__name__}", "status": status, "ms": round(ms)}
 
 
 def check_tistory() -> dict:
@@ -627,11 +661,12 @@ def main() -> int:
     started = time.perf_counter()
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        rows = list(pool.map(check_target, TARGETS))
+        # 영문 블로그는 사이트맵 1회 요청으로 점검·집계를 함께 한다(중복 요청 → 429 방지)
+        blog = check_blogspot()
+        rows = list(pool.map(lambda it: check_target(it, blog), TARGETS))
         fx_f = pool.submit(check_fx)
-        blog_f = pool.submit(check_blogspot)
         tistory_f = pool.submit(check_tistory)
-        fx, blog, tistory = fx_f.result(), blog_f.result(), tistory_f.result()
+        fx, tistory = fx_f.result(), tistory_f.result()
 
     up = [r for r in rows if r["ok"]]
     ms_values = [r["ms"] for r in rows if r["ok"]]
