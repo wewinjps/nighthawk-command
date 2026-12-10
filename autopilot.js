@@ -80,6 +80,21 @@
     return fetch(url, opts).finally(function () { clearTimeout(timer); });
   }
 
+  /* 응답 본문의 오류 사유를 짧게 붙인다(키 자체는 절대 출력하지 않는다). */
+  function httpErr(res) {
+    return res.text().then(function (t) {
+      var msg = "";
+      try {
+        var j = JSON.parse(t);
+        msg = (j.error && (j.error.message || j.error.status)) || (j.message || "");
+      } catch (e) {
+        msg = String(t || "").slice(0, 120);
+      }
+      msg = String(msg).replace(/\s+/g, " ").slice(0, 90);
+      return new Error("HTTP " + res.status + (msg ? " · " + msg : ""));
+    }).catch(function () { return new Error("HTTP " + res.status); });
+  }
+
   function geminiBody(system, user, ground) {
     var body = {
       system_instruction: { parts: [{ text: system }] },
@@ -101,7 +116,7 @@
         body: JSON.stringify(geminiBody(system, user, useGround))
       }, 90000).then(function (res) {
         if (res.status === 400 && useGround) return once(false);   // 그라운딩 미지원 → 일반 호출로 폴백
-        if (!res.ok) throw new Error("HTTP " + res.status);
+        if (!res.ok) return httpErr(res).then(function (e) { throw e; });
         return res.json().then(function (body) {
           var cand = (body.candidates || [])[0] || {};
           var parts = (cand.content && cand.content.parts) || [];
@@ -140,7 +155,7 @@
         max_tokens: 4096
       })
     }, 90000).then(function (res) {
-      if (!res.ok) throw new Error("HTTP " + res.status);
+      if (!res.ok) return httpErr(res).then(function (e) { throw e; });
       return res.json();
     }).then(function (body) {
       var text = String((((body.choices || [])[0] || {}).message || {}).content || "").trim();
@@ -156,7 +171,7 @@
     var errors = [];
     function tryEngine(i) {
       if (i >= list.length) {
-        return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다. " + errors.slice(0, 2).join(" / ")));
+        return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다. " + errors.slice(0, 4).join(" / ")));
       }
       var eng = list[i];
       function tryModel(j) {
@@ -1206,6 +1221,17 @@
     });
     var brief = $("#briefBtn");
     if (brief) brief.addEventListener("click", function () { copyText(briefText(), "실행 브리프를 복사했습니다"); });
+    var testBtn = $("#keyTest");
+    if (testBtn) testBtn.addEventListener("click", function () {
+      var out = $("#keyTestOut");
+      if (out) out.textContent = "확인 중…";
+      dead = {};
+      callAI("테스트", "한국어로 '연결됨'이라고만 답하세요.", {}).then(function (r) {
+        if (out) out.textContent = "정상 · " + r.engine + " (" + r.model + ")";
+      }).catch(function (err) {
+        if (out) out.textContent = "실패 · " + String((err && err.message) || err);
+      });
+    });
     renderPatState();
     renderPosts();
   }
