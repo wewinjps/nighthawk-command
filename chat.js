@@ -646,7 +646,7 @@
     var user = ctxBlock(current) + "\n\n[내 명령]\n" + p +
       "\n\n[출력 조건]\n- 한국어 마크다운\n- 바로 복사해 쓸 수 있는 완성본(인사말·설명 빼고)\n" +
       "- 숫자·일정·가격은 '확인 필요' 표시\n- 마지막에 '다음에 할 일 3개'\n";
-    AI.callAI(SYS_CMD, user).then(function (res) {
+    (AI.callEnsemble || AI.callAI)(SYS_CMD, user).then(function (res) {
       var clean = AI.sanitize(res.text);
       var entry = {
         id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
@@ -669,17 +669,32 @@
         esc(res.engine || "") + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</span></div>" +
         '<div class="rep-md">' + mdToHtml(clean.text) + "</div>" +
         '<div class="rep-tools"><button type="button" class="btn-mini" id="dCopy">복사</button>' +
-        '<button type="button" class="btn-mini" id="dDl">⬇ .md</button></div></div>';
+        '<button type="button" class="btn-mini" id="dDl">⬇ .md</button>' +
+        '<button type="button" class="btn-mini accent" id="dPickle">🤖 피클에게 바로 처리 요청</button>' +
+        (current.url ? '<a class="btn-mini" href="' + esc(current.url) + '" target="_blank" rel="noopener">🌐 직접 인증 열기</a>' : '') +
+        '</div></div>';
       bindResultTools(entry);
     }).catch(function (err) {
       var msg = String((err && err.message) || err);
-      out.innerHTML = '<div class="d-err"><b>실행 실패</b><span>' + esc(msg).replace(/\n/g, "<br>") + "</span></div>";
+      out.innerHTML = '<div class="d-err"><b>실행 실패</b><span>' + esc(msg).replace(/\n/g, "<br>") + "</span>" +
+        errActionsHtml("drawer", !!current.url) + "</div>";
+      bindErrActions(out, msg, p, { target: "나이트호크 항목 · " + current.title, url: current.url || "" });
     }).then(function () {
       cmdBusy = false;
       if (btn) { btn.disabled = false; btn.textContent = "▶ 실행"; }
     });
   }
   function bindResultTools(entry) {
+    var pk = $("#dPickle");
+    if (pk) pk.addEventListener("click", function () {
+      var extra = {
+        target: "나이트호크 항목 · " + (entry.title || ""),
+        url: (entry.itemSnapshot && entry.itemSnapshot.url) || ""
+      };
+      var text = pickleDirective("캡틴 AI 결과를 실제로 제출·실행하는 단계가 필요함", entry.prompt || entry.title, extra) +
+        "\n· 캡틴 AI가 만든 결과(그대로 제출·실행):\n" + String(entry.text || "").slice(0, 3000);
+      copyText(text, "피클에 넘길 실행 지시서를 복사했습니다 — 채팅에 붙여넣으세요");
+    });
     var cp = $("#dCopy");
     if (cp) cp.addEventListener("click", function () { copyText(entry.text, "결과를 복사했습니다"); });
     var dl = $("#dDl");
@@ -728,8 +743,17 @@
       var meta = document.createElement("div");
       meta.className = "chat-meta";
       meta.innerHTML = '<span>' + esc(m.engine || "캡틴 AI") + " · " + esc(kstWhen(m.at)) + "</span>" +
-        '<button type="button" class="chat-copy" aria-label="복사">복사</button>';
+        '<button type="button" class="chat-copy" aria-label="복사">복사</button>' +
+        '<button type="button" class="chat-copy" data-pk="ans" aria-label="피클에게 처리 요청">🤖 피클</button>';
       meta.querySelector(".chat-copy").addEventListener("click", function () { copyText(m.text, "복사했습니다"); });
+      var pkb = meta.querySelector('[data-pk="ans"]');
+      if (pkb) pkb.addEventListener("click", function () {
+        var q = "";
+        for (var i = chat.length - 1; i >= 0; i--) { if (chat[i] === m || chat[i].text === m.text) { q = i > 0 ? chat[i - 1].text : ""; break; } }
+        var text = pickleDirective("답은 나왔지만 실제 제출·로그인·배포 단계가 필요함", q || m.text, { target: "나이트호크 직통 대화", url: firstUrl(q) }) +
+          "\n· 캡틴 AI 답(참고):\n" + String(m.text || "").slice(0, 2500);
+        copyText(text, "피클에 넘길 요청을 복사했습니다 — 채팅에 붙여넣으세요");
+      });
       bub.appendChild(meta);
     }
     row.appendChild(bub);
@@ -859,6 +883,56 @@
     }
     return false;
   }
+  /* ── 막혔을 때: 🤖 피클에게 바로 처리 요청 / 🌐 직접 인증 열기 ── */
+  function firstUrl(text) {
+    var m = String(text || "").match(/https?:\/\/[^\s)\]"'<>]+/);
+    return m ? m[0] : "";
+  }
+  function enginesLine() {
+    var AI = window.NH_AI || {};
+    var parts = [];
+    try {
+      if (AI.geminiKeys && AI.geminiKeys().length) parts.push("Gemini " + AI.geminiKeys().length);
+      if (AI.groqKey && AI.groqKey()) parts.push("Groq");
+      if (AI.orKey && AI.orKey()) parts.push("OpenRouter");
+      var gh = "";
+      try { gh = (localStorage.getItem("mas.ghKey") || localStorage.getItem("nh.gh.pat") || "").trim(); } catch (e) {}
+      if (gh) parts.push("ChatGPT(GitHub Models)");
+    } catch (e) {}
+    return parts.length ? parts.join(" · ") : "없음(무키 백업)";
+  }
+  function pickleDirective(cause, question, extra) {
+    return [
+      "[피클에게 바로 처리 요청 — 나이트호크 커맨드 센터]",
+      "· 대상: " + (extra && extra.target ? extra.target : "이 화면(나이트호크)"),
+      "· 내가 하려던 일: " + String(question || "(기록 없음)").slice(0, 500),
+      "· 막힌 곳: " + String(cause || "원인 미상").slice(0, 300),
+      extra && extra.url ? "· 주소: " + extra.url : "",
+      "· 지금 엔진: " + enginesLine(),
+      "· 필요한 일: 원인을 확인해 이 일을 끝까지 처리하고, 결과를 짧게 보고해 줘.",
+      "· 조건: 전화 업무 금지 · 카드 결제·유료 가입 금지(0원 범위) · API 키는 저장소에 절대 쓰지 말고 브라우저 저장공간(mas.ghKey 등)에만.",
+      "· 코드 수정이 필요하면 deliverables/pages-nighthawk-command/ 의 해당 파일을 고치고 콘솔 오류 0건·390/1280 가로 넘침 0건을 확인해 푸시해 줘."
+    ].filter(Boolean).join("\n");
+  }
+  function errActionsHtml(idp, hasUrl) {
+    return '<div class="chat-err-acts">' +
+      '<button type="button" class="btn-mini accent" data-pk="' + idp + '">🤖 피클에게 바로 처리 요청</button>' +
+      (hasUrl ? '<button type="button" class="btn-mini" data-auth="' + idp + '">🌐 직접 인증 열기</button>' : "") +
+      "</div>";
+  }
+  function bindErrActions(scope, cause, question, extra) {
+    var pk = scope.querySelector("[data-pk]");
+    if (pk) pk.addEventListener("click", function () {
+      copyText(pickleDirective(cause, question, extra), "피클에 보낼 요청을 복사했습니다 — 채팅에 붙여넣으세요");
+    });
+    var au = scope.querySelector("[data-auth]");
+    if (au) au.addEventListener("click", function () {
+      var u = (extra && extra.url) || "";
+      if (!u) { toast("열 주소를 찾지 못했습니다"); return; }
+      window.open(u, "_blank", "noopener");
+    });
+  }
+
   function sendChat(raw) {
     var input = $("#chatInput");
     var text = String(raw != null ? raw : (input ? input.value : "")).trim();
@@ -901,7 +975,7 @@
       text
     ].join("\n");
 
-    AI.callAI(SYS_CHAT, user).then(function (res) {
+    (AI.callEnsemble || AI.callAI)(SYS_CHAT, user).then(function (res) {
       var clean = AI.sanitize(res.text);
       typing.remove();
       appendChat({
@@ -911,10 +985,13 @@
     }).catch(function (err) {
       typing.remove();
       var msg = String((err && err.message) || err);
+      var url = firstUrl(text);
       var r = document.createElement("div");
       r.className = "chat-row ai";
       r.innerHTML = '<div class="chat-bubble is-err"><b>답을 받지 못했습니다</b><span>' +
-        esc(msg).replace(/\n/g, "<br>") + "</span><small>오토파일럿 → 1. 키 연결에서 엔진 상태를 확인해 주세요.</small></div>";
+        esc(msg).replace(/\n/g, "<br>") + "</span><small>오토파일럿 → 1. 키 연결에서 엔진 상태를 확인하거나, 바로 피클에게 넘기세요.</small>" +
+        errActionsHtml("chat", !!url) + "</div>";
+      bindErrActions(r, msg, text, { target: "나이트호크 직통 대화", url: url });
       log.appendChild(r);
       scrollChat();
     }).then(function () {

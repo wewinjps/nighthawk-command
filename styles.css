@@ -690,3 +690,8 @@ body.no-scroll{overflow:hidden}
 @media (max-width:560px){
   .up-actions .btn-mini{flex:1 1 100%}
 }
+
+/* ── 막혔을 때 버튼 (피클 요청 · 직접 인증) ───────────────────── */
+.chat-err-acts,.d-err .chat-err-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chat-err-acts .btn-mini{flex:1 1 auto;min-width:0}
+.d-err .chat-err-acts .btn-mini{width:auto}

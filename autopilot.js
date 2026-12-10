@@ -181,10 +181,30 @@
     });
   }
 
-  function callAI(system, user, opts) {
+  /* 한 엔진 안에서 모델을 차례로 시도한다(엔진 하나 = 초안 한 곳). */
+  function callEngine(eng, system, user, opts) {
     var ground = !!(opts && opts.ground);
+    function tryModel(j) {
+      if (j >= eng.models.length) return Promise.reject(new Error(eng.label + " · 사용할 모델이 없습니다"));
+      var model = eng.models[j];
+      return (eng.engine === "gemini"
+        ? callGemini(eng, model, system, user, ground)
+        : callOpenAI(eng, model, system, user).then(function (text) { return { text: text, sources: [], grounded: false }; })
+      ).then(function (r) {
+        return { text: r.text, sources: r.sources || [], grounded: !!r.grounded, engine: eng.label, model: model, provider: eng.engine };
+      }).catch(function (err) {
+        var msg = String((err && err.message) || err);
+        if (/HTTP 401|HTTP 403/.test(msg)) dead[eng.id] = true;      // 키 거부만 엔진 사망 처리(429는 다음 모델로)
+        if (/HTTP 429/.test(msg)) dead[eng.id + "|429"] = true;
+        return tryModel(j + 1);
+      });
+    }
+    return tryModel(0);
+  }
+
+  function callAI(system, user, opts) {
     var list = engines().filter(function (e) { return !dead[e.id]; });
-    if (!list.length) return Promise.reject(new Error("무료 키가 없습니다. 위 칸에 Gemini·Groq·OpenRouter 키를 넣어 주세요."));
+    if (!list.length) return Promise.reject(new Error("무료 키도 없고 무키 백업도 응답하지 않습니다. 위 칸에 Gemini·Groq·OpenRouter 키를 넣어 주세요."));
     var errors = [];
     function note(label, msg) {
       var clean = String(msg).replace(/\s+/g, " ").trim();
@@ -197,23 +217,44 @@
         return Promise.reject(new Error("모든 엔진이 응답하지 않았습니다.\n" + errors.slice(0, 6).join("\n")));
       }
       var eng = list[i];
-      function tryModel(j) {
-        if (j >= eng.models.length) return tryEngine(i + 1);
-        return (eng.engine === "gemini"
-          ? callGemini(eng, eng.models[j], system, user, ground)
-          : callOpenAI(eng, eng.models[j], system, user).then(function (text) { return { text: text, sources: [], grounded: false }; })
-        ).then(function (r) {
-          return { text: r.text, sources: r.sources || [], grounded: !!r.grounded, engine: eng.label, model: eng.models[j] };
-        }).catch(function (err) {
-          var msg = String((err && err.message) || err);
-          if (/HTTP 401|HTTP 403|HTTP 429/.test(msg)) dead[eng.id] = true;
-          note(eng.label, msg);
-          return tryModel(j + 1);
-        });
-      }
-      return tryModel(0);
+      return callEngine(eng, system, user, opts).catch(function (err) {
+        note(eng.label, String((err && err.message) || err));
+        return tryEngine(i + 1);
+      });
     }
     return tryEngine(0);
+  }
+
+  /* ── 4축 병렬 초안 → 교차검증 → 통합 (캡틴 AI와 같은 방식) ──
+     키가 2개 이상이면 성격이 다른 두 엔진이 동시에 답하고, 주 엔진이 하나로 합친다.
+     키가 1개면 그 엔진으로 즉답(추가 지연 0). 보조 초안은 12초에서 끊는다. */
+  var ENS_MS = 12000;
+  function callEnsemble(system, user, opts) {
+    var list = engines().filter(function (e) { return !dead[e.id] && e.engine !== "pollinations"; });
+    if (list.length < 2) return callAI(system, user, opts);
+    var primary = list[0];
+    var secondary = list.filter(function (e) { return e.engine !== primary.engine; })[0] || list[1];
+    var draftSystem = system + "\n\n[역할] 너는 이 요청을 맡은 전문가다. 확인된 사실과 근거를 중심으로 사용자가 바로 쓸 수 있는 완성된 답안만 쓰고, 다른 AI나 비교 이야기는 하지 않는다.";
+    var a = callEngine(primary, system, user, opts).then(function (r) { return { ok: true, r: r }; }).catch(function (e) { return { ok: false, e: e }; });
+    var b = Promise.race([
+      callEngine(secondary, draftSystem, user, {}).then(function (r) { return { ok: true, r: r }; }).catch(function (e) { return { ok: false, e: e }; }),
+      new Promise(function (res) { setTimeout(function () { res({ ok: false, e: new Error("보조 초안 시간 초과") }); }, ENS_MS); })
+    ]);
+    return Promise.all([a, b]).then(function (pair) {
+      var A = pair[0], B = pair[1];
+      if (!A.ok && !B.ok) return Promise.reject(A.e);
+      if (!A.ok) return B.r;
+      if (!B.ok) return Object.assign({}, A.r, { engine: A.r.engine + " (단일)", note: "보조 엔진 응답 없음" });
+      var synthSystem = system + "\n\n[역할] 너는 여러 AI의 답안을 교차검증해 '하나의 최종 답안'을 쓰는 편집자다. 독자가 이 답 하나만 읽고 바로 행동할 수 있게 쓴다.";
+      var synthUser = "[요청]\n" + user + "\n\n[답안 A · " + A.r.engine + " " + A.r.model + "]\n" + String(A.r.text).slice(0, 5000) +
+        "\n\n[답안 B · " + B.r.engine + " " + B.r.model + "]\n" + String(B.r.text).slice(0, 5000) +
+        "\n\n[규칙] 1. 공통된 사실을 뼈대로. 2. 다른 부분은 근거가 분명한 쪽 채택, 확실치 않으면 '확인 필요'. 3. 빠진 주의점·예외를 보완. 4. 비교·메타 설명 없이 최종 답안만. 5. 한국어.";
+      return callEngine(primary, synthSystem, synthUser, {}).then(function (s) {
+        return { text: s.text, sources: A.r.sources || [], grounded: false,
+          engine: "⚡ " + A.r.engine + "+" + B.r.engine, model: s.model, ensemble: true,
+          drafts: [{ engine: B.r.engine, model: B.r.model, text: String(B.r.text).slice(0, 1200) }] };
+      }).catch(function () { return A.r; });
+    });
   }
 
   /* ── 실시간 공개 데이터 조회 (키 없이, CORS 허용된 곳만) ── */
@@ -1277,6 +1318,7 @@
   window.NH_AI = {
     engines: engines,
     callAI: callAI,
+    callEnsemble: callEnsemble,
     sanitize: sanitize,
     DISCLAIMER: DISCLAIMER,
     factsBlock: factsBlock,
