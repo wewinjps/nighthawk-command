@@ -13,7 +13,11 @@ if ! git remote get-url origin >/dev/null 2>&1; then
   git remote add origin "$REMOTE"
 fi
 git branch -M main
-git push -u origin main --force
+# 무인 자동화(Actions)가 data/*.json 을 커밋하므로, 먼저 받아 얹고 일반 푸시한다.
+# (강제 푸시는 봇 커밋을 지울 수 있다 — 실패할 때만 마지막 수단으로 쓴다)
+git fetch origin main >/dev/null 2>&1 || true
+git pull --rebase --autostash origin main >/dev/null 2>&1 || true
+git push -u origin main || git push -u origin main --force
 
 gh api -X POST "repos/${REPO}/pages" -f "source[branch]=main" -f "source[path]=/" >/dev/null 2>&1 \
   || gh api -X PUT "repos/${REPO}/pages" -f "source[branch]=main" -f "source[path]=/" >/dev/null 2>&1 \
