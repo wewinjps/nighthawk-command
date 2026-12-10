@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T21:59:25+09:00",
+  "generated_at": "2026-12-10T22:25:50+09:00",
   "edition": "2026-12-10",
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
@@ -58,7 +58,7 @@
       "id": "health",
       "kind": "수익 통로",
       "title": "판매로 이어지는 길이 다 열려 있는지",
-      "body": "점검한 15곳 중 15곳이 정상 응답했습니다.\n가장 느린 곳은 티스토리(1523ms), 가장 빠른 곳은 돈줄스캐너 웹(138ms)입니다.\n응답이 없던 곳: 없음\n영문 블로그 글 20편이 검색에 올라가 있습니다.\n티스토리 14편이 발행 상태입니다.\n\n글이 쌓일수록 검색으로 들어오는 사람이 늘고, 그 글이 상품 페이지로 이어집니다.",
+      "body": "점검한 15곳 중 14곳이 정상 응답했습니다.\n가장 느린 곳은 티스토리(1600ms), 가장 빠른 곳은 돈줄스캐너 웹(140ms)입니다.\n응답이 없던 곳: 돈줄 API\n영문 블로그 글 20편이 검색에 올라가 있습니다.\n티스토리 14편이 발행 상태입니다.\n\n글이 쌓일수록 검색으로 들어오는 사람이 늘고, 그 글이 상품 페이지로 이어집니다.",
       "cta": [
         {
           "label": "영문 블로그",
@@ -94,14 +94,6 @@
   "opportunities": [
     {
       "scope": "KR",
-      "domain": "AI 마이크로 웹툴",
-      "angle": "마트·가게 사장을 위한 '발주·폐기 손실 계산기' 정적 페이지 1장",
-      "first_step": "지금 매장에서 실제로 쓰는 계산 3가지를 적고 그중 하나를 화면으로 정한다(15분)",
-      "why_free": "HTML 한 장로 동작하고 서버·API가 필요 없다",
-      "where": "https://wewinjps.github.io/moneytools/"
-    },
-    {
-      "scope": "KR",
       "domain": "B2B 외주",
       "angle": "소상공인 정부지원 신청서 작성 대행(신청서+사업계획서 10쪽)",
       "first_step": "최근 공고 1건을 골라 요구 서류 목록만 뽑아 둔다(25분)",
@@ -117,12 +109,12 @@
       "where": "https://wewinjps.github.io/sunhaeng/"
     },
     {
-      "scope": "GLOBAL",
-      "domain": "글로벌 AI 공모전",
-      "angle": "참가비 0원 해외 AI 해커톤 중 '제출물 = 데모 영상 + GitHub'인 곳만 골라 기존 앱 재제출",
-      "first_step": "Devpost에서 마감 30일 이상·참가비 0 조건으로 3건을 추린다(20분)",
-      "why_free": "이미 있는 소스·영상을 재사용하고 참가비 없는 곳만 고른다",
-      "where": "https://devpost.com/hackathons"
+      "scope": "KR",
+      "domain": "국내 공모전·지원사업",
+      "angle": "지자체 상금 공모전 중 서류만으로 끝나는(발표 없는) 곳을 골라 사업계획서 재활용",
+      "first_step": "마감 30일 이상 남은 공고 3건을 추려 제출 서류를 비교한다(20분)",
+      "why_free": "이미 쓴 사업계획서를 배점표에 맞춰 고치는 방식이라 비용 0원",
+      "where": "https://wewinjps.github.io/nighthawk-command/#view-contests"
     },
     {
       "scope": "GLOBAL",
@@ -131,6 +123,14 @@
       "first_step": "잘 팔리는 카테고리 1개를 골라 썸네일 규격과 태그 구조를 적어 둔다(20분)",
       "why_free": "직접 만든 디자인만 올리면 되고 등록비가 없는 마켓을 고른다",
       "where": "https://creativemarket.com"
+    },
+    {
+      "scope": "GLOBAL",
+      "domain": "다국어 SEO 웹툴",
+      "angle": "무료 계산기 10종에 스페인어·일본어 UI를 붙여 다국어 검색 유입 만들기",
+      "first_step": "계산기 1개를 골라 화면 문구 20개를 번역 목록으로 뽑는다(25분)",
+      "why_free": "정적 파일에 언어 스위치만 추가하면 되고 번역은 직접 한다",
+      "where": "https://wewinjps.github.io/moneytools/"
     }
   ],
   "legal": {
@@ -172,7 +172,16 @@
       "why_free": "직접 만든 디자인만 올리면 되고 등록비가 없는 마켓을 고른다",
       "where": "https://creativemarket.com",
       "status": "제안"
+    },
+    {
+      "at": "2026-12-10T22:25:50+09:00",
+      "domain": "다국어 SEO 웹툴",
+      "angle": "무료 계산기 10종에 스페인어·일본어 UI를 붙여 다국어 검색 유입 만들기",
+      "first_step": "계산기 1개를 골라 화면 문구 20개를 번역 목록으로 뽑는다(25분)",
+      "why_free": "정적 파일에 언어 스위치만 추가하면 되고 번역은 직접 한다",
+      "where": "https://wewinjps.github.io/moneytools/",
+      "status": "제안"
     }
   ],
-  "global_radar_count": 2
+  "global_radar_count": 3
 }
