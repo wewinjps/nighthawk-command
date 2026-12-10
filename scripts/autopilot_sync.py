@@ -27,14 +27,18 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
-    from production_bank import build_production, production_counts, CATEGORY_COUNT, CATEGORY_LABEL
+    from production_bank import (build_production, production_counts, CATEGORY_COUNT,
+                                 CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
     build_production = None
     production_counts = None
-    CATEGORY_COUNT = {"content": 10, "storefront": 4, "contest": 5, "growth": 5}
+    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "brief": 4}
     CATEGORY_LABEL = {}
+    PER_RUN_TOTAL = 43
+    PER_DAY_TOTAL = 516
+    RUNS_PER_DAY = 12
     print(f"[autopilot] 생산 모듈을 읽지 못했습니다: {_exc.__class__.__name__}", file=sys.stderr)
 
 KST = timezone(timedelta(hours=9))
@@ -345,7 +349,7 @@ def krw(v: float) -> str:
 
 
 def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
-    """무인 생산 라인 — 계산 브리핑 4건 + 콘텐츠 10건 + 공모전 5건 + 영업 발굴 5건.
+    """무인 생산 라인 — 계산 브리핑 4건 + 콘텐츠 15건 + 스토어 입구 6건 + 공모전 12건 + 영업 발굴 6건.
 
     법적 위험을 줄이라: 사실(환율·수수료·응답시간)만 쓰고, 전망·추천·보장은 쓰지 않는다.
     모든 항목 끝에 실제 판매 중인 상품·도구 링크(CTA)를 붙인다.
@@ -459,15 +463,17 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 10 + 스토어 입구 4 + 공모전 5 + 발굴 5 (최소 24건)
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 (+브리핑 4 = 43건)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    if counts.get("content", 0) < CATEGORY_COUNT["content"] or counts.get("storefront", 0) < CATEGORY_COUNT["storefront"] \
-            or counts.get("contest", 0) < CATEGORY_COUNT["contest"] \
-            or counts.get("growth", 0) < CATEGORY_COUNT["growth"]:
-        raise SystemExit(f"[autopilot] 생산량 부족 — {counts} (콘텐츠 10·스토어 입구 4·공모전 5·발굴 5 이상이어야 함)")
+    for cat in ("content", "storefront", "contest", "growth", "brief"):
+        if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
+            raise SystemExit(f"[autopilot] 생산량 부족 — {counts} "
+                             f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
+    if counts.get("total", 0) < PER_RUN_TOTAL:
+        raise SystemExit(f"[autopilot] 회차 총량 부족 — {counts.get('total')}건 (기준 {PER_RUN_TOTAL}건)")
 
     payload = {
         "schema": 2,
@@ -482,7 +488,9 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
             "targets": CATEGORY_COUNT,
             "labels": CATEGORY_LABEL,
             "total_this_run": len(items),
-            "note": "2시간마다 콘텐츠 10건+ · 스토어 입구·상세페이지 전환 업그레이드 4건+ · 공모전 패키지 5건+ · 영업 발굴 5건+를 새로 만듭니다.",
+            "runs_per_day": RUNS_PER_DAY,
+            "per_day_target": PER_DAY_TOTAL,
+            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 브리핑 4건 = 회차 43건, 하루 12회 = 516건을 새로 만듭니다.",
         },
         "monitor": {
             "separated": True,
@@ -545,6 +553,38 @@ def ensure_homework_module(dry_run: bool = False) -> str:
     return "숙제 모듈 다시 붙임"
 
 
+def attach_cumulative(content: dict, path: str) -> dict:
+    """오늘 누적·전체 누적 카운터를 붙인다.
+
+    같은 날짜의 이전 실행 기록(data/auto-content.json)을 읽어 이번 회차 생산량을 더한다.
+    날짜가 바뀌면 오늘 누적은 이번 회차부터 다시 센다. 전체 누적은 이 체제가 켜진 뒤부터 센다.
+    """
+    prev = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            prev = json.load(f)
+    except Exception:
+        prev = {}
+    old = (prev.get("production") or {}) if isinstance(prev, dict) else {}
+    prod = content["production"]
+    today = content.get("edition") or datetime.now(KST).strftime("%Y-%m-%d")
+    run_total = int(prod.get("total_this_run") or len(content.get("items") or []))
+    if old.get("daily_date") == today:
+        daily = int(old.get("daily_total") or 0) + run_total
+        runs = int(old.get("runs_today") or 0) + 1
+    else:
+        daily, runs = run_total, 1
+    rolling = int(old.get("rolling_total") or 0) + run_total
+    prod["daily_date"] = today
+    prod["daily_total"] = daily
+    prod["runs_today"] = runs
+    prod["rolling_total"] = rolling
+    prod["runs_per_day"] = RUNS_PER_DAY
+    prod["per_day_target"] = PER_DAY_TOTAL
+    prod["rolling_note"] = "누적은 이 500건 체제가 켜진 실행분부터 셉니다. 회차가 겹쳐 돌면 그만큼 더해집니다."
+    return content
+
+
 def write_summary(payload: dict, content: dict, path: str) -> None:
     """GitHub Actions 실행 요약(GITHUB_STEP_SUMMARY)에 남길 마크다운."""
     if not path:
@@ -560,6 +600,8 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
         f"- 이번 회차 생산 **{content['production']['total_this_run']}건** "
         f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
+        f"- 누적: 오늘 {content['production'].get('daily_total', 0)}건 / {content['production'].get('runs_today', 0)}회차 · 전체 {content['production'].get('rolling_total', 0)}건"
+        f" (하루 목표 {content['production'].get('per_day_target', PER_DAY_TOTAL)}건)",
         "",
         "| 채널 | 코드 | 응답 |",
         "|---|---|---|",
@@ -618,6 +660,7 @@ def main() -> int:
 
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     content = build_content(fx, blog, tistory)
+    content = attach_cumulative(content, args.content_out)
     ctext = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
     print(f"[autopilot] {payload['summary']['up']}/{payload['summary']['total']} 정상 · "
           f"평균 {payload['summary']['avg_ms']}ms · {payload['generated_at']}")

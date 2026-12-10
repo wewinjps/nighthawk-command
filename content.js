@@ -1,5 +1,7 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
-   콘텐츠 10건 · 스토어 입구 4건 · 공모전 패키지 5건 · 영업 발굴 5건 · 계산 브리핑 4건(회차당 28건).
+   콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 계산 브리핑 4건 = 회차당 43건,
+   2시간 주기 12회면 하루 516건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
+   노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집)가 매 회차 나온다.
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
@@ -125,12 +127,16 @@
       ["스토어 입구", (c.storefront || 0) + "건"],
       ["공모전", (c.contest || 0) + "건"],
       ["발굴", (c.growth || 0) + "건"],
-      ["브리핑", (c.brief || 0) + "건"]
+      ["브리핑", (c.brief || 0) + "건"],
+      ["오늘 누적", (p.daily_total || 0) + "건"],
+      ["전체 누적", (p.rolling_total || 0) + "건"]
     ];
     box.innerHTML = '<div class="prod-chips">' + chips.map(function (x) {
       return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
     }).join("") + "</div>" +
       '<p class="prod-note">' + esc((p.note || "2시간마다 새로 만듭니다.")) +
+      (p.runs_today ? " · 오늘 " + esc(p.runs_today) + "회차" : "") +
+      (p.per_day_target ? " · 하루 목표 " + esc(p.per_day_target) + "건" : "") +
       (d.slot != null ? " · 회차 " + esc(d.slot) : "") + "</p>";
   }
 

@@ -220,10 +220,11 @@
 
   function renderStats() {
     var pr = D.prod || {};
-    setText("#statProd", (pr.perRun != null ? pr.perRun : "—") + "건");
+    setText("#statProd", (pr.perDay != null ? pr.perDay : pr.perRun) != null ? (pr.perDay || pr.perRun) + "건" : "—");
     var psub = $("#statProdSub");
     if (psub && pr.content != null) {
-      psub.textContent = "콘텐츠 " + pr.content + " · 스토어 입구 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth;
+      psub.textContent = "회차 " + pr.perRun + "건 × " + (pr.runsPerDay || 12) + "회 · 콘텐츠 " + pr.content +
+        " · 스토어 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth;
     }
     setText("#statSubs", D.monthSubs || 0);
     var now = Date.now();
@@ -505,10 +506,10 @@
     /* 무인 생산 카드 — 앱·채널 헬스체크는 '모니터링' 화면 담당이므로 대시보드에는 생산량만 둔다. */
     var prod = D.prod || {};
     var lv = $("#sumLive"), ls = $("#sumLiveSub");
-    if (lv) lv.textContent = (prod.perRun != null ? prod.perRun + "건" : "—");
+    if (lv) lv.textContent = (prod.perDay != null ? prod.perDay + "건" : (prod.perRun != null ? prod.perRun + "건" : "—"));
     if (ls) {
       ls.textContent = prod.content != null
-        ? "2시간마다 · 콘텐츠 " + prod.content + " · 스토어 입구 " + (prod.storefront || 0) + " · 공모전 " + prod.contest + " · 발굴 " + prod.growth
+        ? "2시간마다 " + prod.perRun + "건 (" + prod.content + "+" + (prod.storefront || 0) + "+" + prod.contest + "+" + prod.growth + "+" + (prod.brief || 4) + ")"
         : "2시간마다 새 초안";
     }
   }
@@ -654,6 +655,35 @@
     });
   }
 
+  /* ── 무인 생산 누적 — data/auto-content.json 의 오늘·전체 카운터를 지표 카드에 반영 ── */
+  function loadProdLive() {
+    var pr = D.prod || {};
+    fetch("data/auto-content.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        var p = (d && d.production) || {};
+        if (!p.daily_total) return;
+        var daily = (p.daily_total || 0) + "건";
+        setText("#statProd", daily);
+        var psub = $("#statProdSub");
+        if (psub) {
+          psub.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 회차당 " + (p.total_this_run || pr.perRun) +
+            "건 · 하루 목표 " + (p.per_day_target || pr.perDay) + "건";
+        }
+        var lv = $("#sumLive"), ls = $("#sumLiveSub");
+        if (lv) lv.textContent = daily;
+        if (ls) {
+          ls.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 전체 누적 " + (p.rolling_total || 0) +
+            "건 · 하루 목표 " + (p.per_day_target || pr.perDay) + "건";
+        }
+        var asOf = $("#asOf");
+        if (asOf && d.generated_at) {
+          asOf.textContent = "데이터 기준 — " + (D.asOf || "") + " · 생산 " + daily;
+        }
+      })
+      .catch(function () { /* 오프라인이면 data.js 목표치를 그대로 둔다 */ });
+  }
+
   /* ── 시작 ── */
   function init() {
     tickClock();
@@ -664,6 +694,7 @@
     renderHero();
     renderStats();
     renderSummary3();
+    loadProdLive();
     syncAllTaskViews();
     renderCommands();
     initMemo();
