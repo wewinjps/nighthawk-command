@@ -7,6 +7,8 @@ REPO="wewinjps/nighthawk-command"
 REMOTE="https://github.com/${REPO}.git"
 
 git add -A
+# 무인 자동화가 쓰는 데이터 파일은 봇 커밋과 부딪히므로 이 배포에서는 커밋하지 않는다.
+git reset -q -- data/live-status.json data/auto-content.json data/global-radar.json 2>/dev/null || true
 git -c user.email="wewinjps@users.noreply.github.com" -c user.name="wewinjps" commit -m "${1:-나이트호크 AI 커맨드 센터 — 배포}" || true
 
 if ! git remote get-url origin >/dev/null 2>&1; then
