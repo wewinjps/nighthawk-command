@@ -60,7 +60,7 @@
 
   /* 2026-12-10 실호출 확인: 3.5 flash-lite 0.6초 · flash-lite-latest 1.5초 · 3.5 flash 2.4초 · 3.6 flash 3.9초.
      2.5/2.0 flash와 3.1 flash-lite는 퇴역·혼잡, llama-3.3은 퇴역(404). */
-  var GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-3.6-flash", "gemini-3.1-flash-lite"];
+  var GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-pro-latest"];
   var GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
   var GH_MODELS = ["openai/gpt-4o", "openai/gpt-4.1", "openai/gpt-4o-mini"];
   var OR_MODELS = ["google/gemma-4-26b-a4b-it:free", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "liquid/lfm-3-1.7b:free"];
