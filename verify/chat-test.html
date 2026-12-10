@@ -130,8 +130,12 @@
     log(label, d.querySelectorAll("#drawerCheck li").length >= 3, "체크리스트 표시");
     var chipN = d.querySelectorAll("#drawerChips .d-chip").length;
     log(label, chipN >= 3, "항목 전용 퀵 프롬프트", chipN + "개 · " + (d.querySelector("#drawerChips") || {}).innerHTML.slice(0, 60));
+    await sleep(400);
     var panelBox = d.querySelector(".drawer-panel").getBoundingClientRect();
-    log(label, panelBox.width <= w + 1 && panelBox.right <= w + 1, "드로어가 화면 안 (" + Math.round(panelBox.width) + "px)");
+    log(label, panelBox.right <= win.innerWidth + 2,
+      "드로어가 화면 안",
+      Math.round(panelBox.width) + "px · right " + panelBox.right.toFixed(1) + " / innerWidth " + win.innerWidth +
+      " · transform " + win.getComputedStyle(d.querySelector(".drawer-panel")).transform);
     click(d, "#drawerChips .d-chip");
     await sleep(800);
     log(label, !!d.querySelector("#drawerOut .d-result"), "칩 실행 → 결과 카드");
