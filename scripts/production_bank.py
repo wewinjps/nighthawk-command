@@ -2915,10 +2915,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         by_id = {o["id"]: o for o in bank}
         covered, chosen = _cover(tracks, by_id, slot)
         for track, o in covered:
-            add(track, o, cat)
+            add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
         need = CATEGORY_COUNT[cat] - len(covered)
         for o in _fill(bank, need, slot, salt, chosen):
-            add(_track_of(o, tracks), o, cat)
+            add(_track_of(o, tracks), o, cat, "공모전 패키지" if cat == "contest" else None)
 
     return items
 

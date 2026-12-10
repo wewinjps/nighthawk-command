@@ -137,7 +137,7 @@
       '<p class="prod-note">' + esc((p.note || "2시간마다 새로 만듭니다.")) +
       (p.runs_today ? " · 오늘 " + esc(p.runs_today) + "회차" : "") +
       (p.per_day_target ? " · 하루 목표 " + esc(p.per_day_target) + "건" : "") +
-      (d.slot != null ? " · 회차 " + esc(d.slot) : "") + "</p>";
+      (d.slot != null ? " · 회차 #" + esc(d.slot) : "") + "</p>";
   }
 
   function renderGroups(d) {
