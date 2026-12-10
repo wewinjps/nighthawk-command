@@ -173,7 +173,7 @@
       var when = d.generated_at ? new Date(d.generated_at) : null;
       var t = "";
       try {
-        t = when ? new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(when) : "";
+        t = when ? new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false }).format(when) : "";
       } catch (e) { t = ""; }
       head.textContent = (d.edition || "") + (t ? " " + t : "") + " · " + (d.runner === "github-actions" ? "무인 생성" : "수동 생성");
     }
