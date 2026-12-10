@@ -649,25 +649,17 @@ def main() -> int:
             f.write("\n")
         print(f"[autopilot] 글로벌 발굴 누적 {radar['count']}건 → data/global-radar.json")
         # 워크플로가 커밋하는 파일은 auto-content.json 이므로, 누적분을 그 안에도 함께 넣는다.
-        # (워크플로 파일은 권한상 수정할 수 없어 별도 파일만 커밋되지 않는 문제를 피한다)
-        try:
-            with open(args.content_out, encoding="utf-8") as f:
-                cj = json.load(f)
-            cj["global_radar"] = radar["items"][-30:]
-            cj["global_radar_count"] = radar["count"]
-            with open(args.content_out, "w", encoding="utf-8") as f:
-                json.dump(cj, f, ensure_ascii=False, indent=2)
-                f.write("\n")
-            print(f"[autopilot] 글로벌 발굴 누적을 auto-content.json 에도 기록({min(30, radar['count'])}건)")
-        except Exception as exc:
-            print(f"[autopilot] auto-content 누적 기록 실패: {exc}")
+        content["global_radar"] = radar["items"][-30:]
+        content["global_radar_count"] = radar["count"]
+        print(f"[autopilot] 글로벌 발굴 누적을 auto-content.json 에도 기록({min(30, radar['count'])}건)")
 
     if not args.dry_run:
         os.makedirs(os.path.dirname(args.out), exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(text)
         with open(args.content_out, "w", encoding="utf-8") as f:
-            f.write(ctext)
+            # 글로벌 누적(global_radar)까지 들어간 최신 객체를 그대로 쓴다.
+            f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         print(f"[autopilot] 저장 → {os.path.relpath(args.out, ROOT)}, {os.path.relpath(args.content_out, ROOT)}")
     else:
         print(text[:800])
