@@ -242,7 +242,11 @@
     ]);
     return Promise.all([a, b]).then(function (pair) {
       var A = pair[0], B = pair[1];
-      if (!A.ok && !B.ok) return Promise.reject(A.e);
+      if (!A.ok && !B.ok) {
+        /* 키 엔진이 모두 막혔을 때(키 만료·지역 차단·한도)에도 답이 나오게 무키 백업까지 내린다.
+           캡틴 AI의 0원 원칙: 유료 결제 없이도 이 화면의 초안은 나와야 한다. */
+        return callAI(system, user, opts).catch(function () { return Promise.reject(A.e); });
+      }
       if (!A.ok) return B.r;
       if (!B.ok) return Object.assign({}, A.r, { engine: A.r.engine + " (단일)", note: "보조 엔진 응답 없음" });
       var synthSystem = system + "\n\n[역할] 너는 여러 AI의 답안을 교차검증해 '하나의 최종 답안'을 쓰는 편집자다. 독자가 이 답 하나만 읽고 바로 행동할 수 있게 쓴다.";
