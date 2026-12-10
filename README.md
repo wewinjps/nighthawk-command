@@ -123,7 +123,7 @@ gen_icons.py          아이콘 생성(초승달 + 날갯짓)
 scripts/autopilot_sync.py   무인 점검·콘텐츠 생성 (Actions)
 .github/workflows/autopilot.yml  6시간 스케줄 (웹에서 관리)
 verify/viewport-test.html  390·1280 레이아웃·오류 자동 점검
-verify/chat-test.html      v1.5.1 대화·항목 명령·보고함 자동 검증(390·1280)
+verify/chat-test.html      v1.5.1 대화·항목 명령·보고함 자동 검증(390·1280) — `?go=1` 로만 실행, 이 브라우저의 대화·보고 기록을 지우고 가짜 응답으로 시험
 data/                 무인 생성 데이터
 posts/                웹 발행 글
 ```
