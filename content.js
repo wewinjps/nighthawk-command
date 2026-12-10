@@ -1,17 +1,18 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
-   콘텐츠 10건 · 공모전 패키지 5건 · 영업 발굴 5건 · 계산 브리핑 4건(회차당 24건).
+   콘텐츠 10건 · 스토어 입구 4건 · 공모전 패키지 5건 · 영업 발굴 5건 · 계산 브리핑 4건(회차당 28건).
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
   var CACHE_KEY = "nh.content.v2";
-  var ORDER = ["content", "contest", "growth", "brief"];
+  var ORDER = ["content", "storefront", "contest", "growth", "brief"];
   var TITLE = {
     content: "무인 수익 콘텐츠·카피",
+    storefront: "스토어 입구·전환 업그레이드",
     contest: "고상금 공모전 1등 패키지",
     growth: "신규 수익·영업 발굴",
     brief: "오늘의 계산 브리핑"
   };
-  var EMOJI = { content: "✍️", contest: "🏆", growth: "🚀", brief: "🧮" };
+  var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", brief: "🧮" };
   var $ = function (s) { return document.querySelector(s); };
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -121,6 +122,7 @@
     var chips = [
       ["총", total + "건"],
       ["콘텐츠", (c.content || 0) + "건"],
+      ["스토어 입구", (c.storefront || 0) + "건"],
       ["공모전", (c.contest || 0) + "건"],
       ["발굴", (c.growth || 0) + "건"],
       ["브리핑", (c.brief || 0) + "건"]
@@ -137,7 +139,7 @@
     if (!box) return;
     box.innerHTML = "";
     var items = d.items || [];
-    var buckets = { content: [], contest: [], growth: [], brief: [] };
+    var buckets = { content: [], storefront: [], contest: [], growth: [], brief: [] };
     items.forEach(function (it) {
       var c = categoryOf(it);
       if (!buckets[c]) buckets[c] = [];

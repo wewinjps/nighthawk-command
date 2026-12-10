@@ -2,11 +2,11 @@
    숫자와 날짜는 2026-12-09 19:06 통합 기록에서 옮겼고, 확인 가능한 것은 2026-12-10 14:00에 다시 확인했다.
    주최 측 공고가 바뀌면 CONTESTS 의 date 만 고치면 D-day 가 다시 계산된다. */
 window.NH = {
-  asOf: "2026-12-11 04:30 기준 · 무인 생산·모니터링 분리 반영",
+  asOf: "2026-12-11 05:50 기준 · 스토어 입구 전환 업그레이드 반영",
   monthSubs: 44,
 
   /* 2시간마다 도는 무인 생산 라인의 회차 목표 (scripts/production_bank.py 와 같은 값) */
-  prod: { cycle: "2시간", content: 10, contest: 5, growth: 5, brief: 4, perRun: 24 },
+  prod: { cycle: "2시간", content: 10, storefront: 4, contest: 5, growth: 5, brief: 4, perRun: 28 },
   /* 앱·채널 헬스체크 — 생산 라인과 분리된 '모니터링' 화면 담당 */
   monitor: { targets: 15, cycle: "2시간", file: "data/live-status.json" },
 
@@ -79,7 +79,7 @@ window.NH = {
         { title: "6호 청약·줍줍 (715038)", price: "9,900원", rev: "0원", state: "임시서재", url: "https://bookk.co.kr" },
         { title: "11호 번역 명저 (720613)", price: "9,900원", rev: "0원", state: "심사 요청(영업일 2~3일)", url: "https://bookk.co.kr" }
       ] },
-    { name: "Google Play 북스", note: "전자책 9권 + 번역 명저 제출 · 정산·세금 대기", status: "정산 대기", tone: "wait", url: "https://play.google.com/store/books",
+    { name: "Google Play 북스", note: "정산 계좌 ••••524 연결 · 세금 인증 완료(시험입금 153원 확인)", status: "정산 완료", tone: "ok", url: "https://play.google.com/store/books",
       items: [
         { title: "3호 주식 기술적분석 실전 교과서", price: "₩9,900", rev: "0원", state: "게시 완료", url: "https://play.google.com/store/books/details?id=KS8ARZWYS91" },
         { title: "4호 미국주식·배당주 절세 & 월배당", price: "₩9,900", rev: "0원", state: "게시 완료", url: "https://play.google.com/store/books/details?id=15F79P7NZ5E" },

@@ -33,7 +33,7 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     PRODUCTION_READY = False
     build_production = None
     production_counts = None
-    CATEGORY_COUNT = {"content": 10, "contest": 5, "growth": 5}
+    CATEGORY_COUNT = {"content": 10, "storefront": 4, "contest": 5, "growth": 5}
     CATEGORY_LABEL = {}
     print(f"[autopilot] 생산 모듈을 읽지 못했습니다: {_exc.__class__.__name__}", file=sys.stderr)
 
@@ -459,14 +459,15 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 10 + 공모전 5 + 발굴 5 (최소 20건)
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 10 + 스토어 입구 4 + 공모전 5 + 발굴 5 (최소 24건)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    if counts.get("content", 0) < CATEGORY_COUNT["content"] or counts.get("contest", 0) < CATEGORY_COUNT["contest"] \
+    if counts.get("content", 0) < CATEGORY_COUNT["content"] or counts.get("storefront", 0) < CATEGORY_COUNT["storefront"] \
+            or counts.get("contest", 0) < CATEGORY_COUNT["contest"] \
             or counts.get("growth", 0) < CATEGORY_COUNT["growth"]:
-        raise SystemExit(f"[autopilot] 생산량 부족 — {counts} (콘텐츠 10·공모전 5·발굴 5 이상이어야 함)")
+        raise SystemExit(f"[autopilot] 생산량 부족 — {counts} (콘텐츠 10·스토어 입구 4·공모전 5·발굴 5 이상이어야 함)")
 
     payload = {
         "schema": 2,
@@ -481,7 +482,7 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
             "targets": CATEGORY_COUNT,
             "labels": CATEGORY_LABEL,
             "total_this_run": len(items),
-            "note": "2시간마다 콘텐츠 10건+ · 공모전 패키지 5건+ · 영업 발굴 5건+를 새로 만듭니다.",
+            "note": "2시간마다 콘텐츠 10건+ · 스토어 입구·상세페이지 전환 업그레이드 4건+ · 공모전 패키지 5건+ · 영업 발굴 5건+를 새로 만듭니다.",
         },
         "monitor": {
             "separated": True,
@@ -558,7 +559,7 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
         f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
         f"- 이번 회차 생산 **{content['production']['total_this_run']}건** "
-        f"(콘텐츠 {content['production']['counts']['content']} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
+        f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
         "",
         "| 채널 | 코드 | 응답 |",
         "|---|---|---|",
@@ -621,8 +622,9 @@ def main() -> int:
     print(f"[autopilot] {payload['summary']['up']}/{payload['summary']['total']} 정상 · "
           f"평균 {payload['summary']['avg_ms']}ms · {payload['generated_at']}")
     print(f"[autopilot] 이번 회차 생산 {content['production']['total_this_run']}건 "
-          f"(콘텐츠 {content['production']['counts']['content']} · 공모전 {content['production']['counts']['contest']} "
-          f"· 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})")
+          f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} "
+          f"· 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} "
+          f"· 브리핑 {content['production']['counts']['brief']})")
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
     write_summary(payload, content, args.summary)

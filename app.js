@@ -73,11 +73,11 @@
     return el;
   }
   function renderApps() {
+    /* 앱은 '내 앱' 탭에서만 그린다. 대시보드에는 앱 카드를 두지 않는다(수익화 생산 전용). */
     var grid = $("#appsGrid");
     var quick = $("#quickApps");
-    if (!grid || !quick) return;
+    if (!grid) return;
     (D.apps || []).forEach(function (a) { grid.appendChild(appCard(a)); });
-    (D.apps || []).slice(0, 4).forEach(function (a) { quick.appendChild(appCard(a)); });
     $("#tabApps").textContent = String((D.apps || []).length);
     var c = $("#appsCount");
     if (c) c.textContent = "(" + (D.apps || []).length + ")";
@@ -219,7 +219,12 @@
   function setText(sel, v) { var el = $(sel); if (el) el.textContent = String(v); }
 
   function renderStats() {
-    setText("#statApps", (D.apps || []).length);
+    var pr = D.prod || {};
+    setText("#statProd", (pr.perRun != null ? pr.perRun : "—") + "건");
+    var psub = $("#statProdSub");
+    if (psub && pr.content != null) {
+      psub.textContent = "콘텐츠 " + pr.content + " · 스토어 입구 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth;
+    }
     setText("#statSubs", D.monthSubs || 0);
     var now = Date.now();
     var week = (D.contests || []).filter(function (c) {
@@ -497,18 +502,14 @@
     var dsub = $("#sumDdaySub");
     if (dsub) dsub.textContent = near ? "가장 가까운: " + near.name + " (" + ddayLabel(msUntil(near.date)) + ")" : "예정된 마감 없음";
 
-    var live = null;
-    try { live = JSON.parse(safeGet("nh.live.v1") || "null"); } catch (e) { live = null; }
+    /* 무인 생산 카드 — 앱·채널 헬스체크는 '모니터링' 화면 담당이므로 대시보드에는 생산량만 둔다. */
+    var prod = D.prod || {};
     var lv = $("#sumLive"), ls = $("#sumLiveSub");
-    if (live && live.summary) {
-      var s = live.summary;
-      if (lv) lv.textContent = s.up + "/" + (s.total || 0) + " 정상";
-      if (ls) ls.textContent = (s.down_names && s.down_names.length ? "응답 없음 " + s.down_names.join(", ") : "모든 사이트·API 정상") +
-        " · 평균 " + (s.avg_ms || 0) + "ms";
-      var card = lv ? lv.closest(".sum-card") : null;
-      if (card) card.classList.toggle("is-down", !!(s.down_names && s.down_names.length));
-    } else if (lv) {
-      lv.textContent = "기록 대기";
+    if (lv) lv.textContent = (prod.perRun != null ? prod.perRun + "건" : "—");
+    if (ls) {
+      ls.textContent = prod.content != null
+        ? "2시간마다 · 콘텐츠 " + prod.content + " · 스토어 입구 " + (prod.storefront || 0) + " · 공모전 " + prod.contest + " · 발굴 " + prod.growth
+        : "2시간마다 새 초안";
     }
   }
 

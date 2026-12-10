@@ -82,10 +82,10 @@
         <button class="sum-go" type="button" data-goto="contests">공모전 상세 →</button>
       </article>
       <article class="sum-card tone-live">
-        <span class="sum-k">24시간 무인 가동</span>
+        <span class="sum-k">무인 생산 (24시간)</span>
         <strong class="sum-v" id="sumLive">—</strong>
-        <span class="sum-s" id="sumLiveSub">앱·채널 15곳 점검</span>
-        <button class="sum-go" type="button" data-goto="monitor">모니터링 보기 →</button>
+        <span class="sum-s" id="sumLiveSub">2시간마다 새 초안</span>
+        <button class="sum-go" type="button" data-goto="ops">생산·업무 보기 →</button>
       </article>
     </div>
 
@@ -112,12 +112,12 @@
 
       <div class="stat-grid">
         <article class="stat card">
-          <span class="stat-label">가동 중인 자체 앱</span>
-          <strong id="statApps">—</strong><small>모두 GitHub Pages · PWA</small>
-        </article>
-        <article class="stat card">
           <span class="stat-label">수익화 채널</span>
           <strong id="statChannels">—</strong><small id="statChannelsSub">판매·심사·대기</small>
+        </article>
+        <article class="stat card">
+          <span class="stat-label">이번 회차 생산</span>
+          <strong id="statProd">—</strong><small id="statProdSub">2시간마다 새 초안</small>
         </article>
         <article class="stat card">
           <span class="stat-label">12월 접수·출품</span>
@@ -130,10 +130,10 @@
       </div>
     </div>
 
-    <!-- 무인 생산 라인 (2시간마다 20건+) -->
+    <!-- 무인 생산 라인 (2시간마다 28건 · 앱과 분리된 수익화 생산 전용) -->
     <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 콘텐츠 10 · 공모전 5 · 발굴 5</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 콘텐츠 10 · 스토어 입구 4 · 공모전 5 · 발굴 5</span></h3>
         <div class="head-tools">
           <span class="block-note" id="contentWhen">—</span>
           <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -168,13 +168,6 @@
       <p class="hint">체크한 항목은 이 기기에만 저장됩니다. 새 항목은 <b>명령·메모</b> 탭에서 추가할 수 있습니다.</p>
     </section>
 
-    <section class="block">
-      <div class="block-head">
-        <h3>바로 열기</h3>
-        <a class="block-link" href="#" data-goto="apps">전체 보기</a>
-      </div>
-      <div class="app-grid" id="quickApps"></div>
-    </section>
   </section>
 
   <!-- 앱 -->
