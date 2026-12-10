@@ -29,6 +29,7 @@ KST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.io/nighthawk-command/)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "data", "live-status.json")
+THENUS_MODULE_ID = "m-thenus-revival"   # 「그때우리」 리뉴얼·기부 모델 연구 숙제 카드
 
 # (id, 보이는 이름, 주소, 묶음, 타임아웃초)
 TARGETS = [
@@ -626,6 +627,49 @@ def build_content(rows: list, fx: dict, blog: dict, tistory: dict) -> dict:
     return payload
 
 
+def ensure_homework_module(dry_run: bool = False) -> str:
+    """「그때우리」 리뉴얼·기부 모델 연구 숙제가 data/custom-modules.json 에서 사라지지 않게
+    무인 실행마다 확인한다. 없으면 다시 붙이고, 있으면 카드 문구만 최신으로 맞춘다(0원·자체 창작 원칙)."""
+    path = os.path.join(ROOT, "data", "custom-modules.json")
+    mod = {
+        "id": THENUS_MODULE_ID,
+        "title": "「그때우리」 리뉴얼 & 기부 모델 연구",
+        "kind": "research",
+        "tag": "커뮤니티·기부",
+        "desc": "추억과 소중함의 공간 컨셉으로 커뮤니티 핵심 요소·0원 기부 형태·홈 구성안을 한 번에 정리합니다.",
+        "steps": ["커뮤니티 3요소", "기부 3안 비교", "홈 구성안", "0원 예산·일정", "1장 요약"],
+        "prompt": (
+            "「그때우리」 리뉴얼과 기부 모델을 연구해 줘. 컨셉: '추억과 소중함의 공간 — 우리가 현재 살아가며 만들어가는 커뮤니티 공간'. "
+            "① 커뮤니티 핵심 요소: 일상 기억·타임캡슐·감사/응원 아카이브 각각의 기능·화면·참여 동선·빈 화면 방지 규칙을 표로. "
+            "② 0원·법적 무결점 기부 형태 3안(참여형 소액기부·ESG 매칭·선행 연계)을 비교표로: 참여 방법·돈의 흐름·필요한 동의와 약관·세무·법적 위험·첫 30일 실행. "
+            "기부금 모집과 세액공제가 필요한 부분은 '확인 필요'로 표시. "
+            "③ 홈페이지 구성안: 첫 화면 문구·핵심 3섹션·기부 CTA·푸터. ④ 0원 예산표와 6개월 일정. ⑤ 후원·심사용 1장 요약. "
+            "난해한 비유 금지, 첫눈에 이해되는 문장으로."
+        ),
+        "where": "https://wewinjps.github.io/thenus/",
+    }
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception as e:                        # 파일이 없거나 깨졌으면 새로 만들지 않고 알리기만 한다
+        return f"custom-modules.json 읽기 실패({e.__class__.__name__})"
+    mods = doc.get("modules")
+    if not isinstance(mods, list):
+        return "modules 형식 오류 — 손대지 않음"
+    ids = {str(m.get("id")) for m in mods if isinstance(m, dict)}
+    if THENUS_MODULE_ID in ids:
+        return "숙제 모듈 유지 확인"
+    mods.append(mod)
+    if not str(doc.get("updated_at") or "").strip():
+        doc["updated_at"] = datetime.now(KST).isoformat(timespec="seconds")
+    if dry_run:
+        return "숙제 모듈 없음 — dry-run 이라 쓰지 않음"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return "숙제 모듈 다시 붙임"
+
+
 def write_summary(payload: dict, content: dict, path: str) -> None:
     """GitHub Actions 실행 요약(GITHUB_STEP_SUMMARY)에 남길 마크다운."""
     if not path:
@@ -705,6 +749,7 @@ def main() -> int:
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
     write_summary(payload, content, args.summary)
+    print(f"[autopilot] 숙제 모듈 — {ensure_homework_module(dry_run=args.dry_run)}")
 
     # 글로벌 발굴 누적 — 같은 각도는 한 번만, 최근 200건만 남긴다(무인 24시간 순환의 기록).
     radar_path = os.path.join(ROOT, "data", "global-radar.json")
