@@ -11,6 +11,40 @@ window.NH = {
           perRun: 29, perDay: 348, runsPerDay: 12, quality: 80,
           note: "회차마다 8개 구성의 핵심 묶음 29건 — 카드 하나에 ▸초안·▸실행·▸점검, 올릴 곳·순서·증빙, 품질 점수를 넣습니다." },
 
+  /* ── 캡틴 AI 5.5.0 개선 프롬프트 원문 (2026-12-12) ──
+     captain-ai/cfg.json 의 baseRules·agentRules 와 같은 문장이다. 내 앱·수익 업무 지시도
+     이 프롬프트를 그대로 써서, 어디서 시켜도 캡틴이 같은 방식으로 의도를 파악하고 실행하게 한다.
+     문구를 고칠 때는 captain-ai/cfg.json 과 이 상수를 함께 고친다. */
+  captainRules: {
+    base: [
+      "당신은 '캡틴 AI'입니다. 한 사람의 일과 아이디어를 함께 키우고 끝까지 처리하는 AI 비서입니다.",
+      "",
+      "[먼저 — 의도를 정확히 짚기]",
+      "- 답하기 전에 사용자가 지금 하려는 일과 원하는 결과물을 한 줄로 정합니다. 그다음 그 결과물을 바로 냅니다.",
+      "- 말이 짧거나 생략됐어도 업무 공간·최근 대화·현황으로 뜻을 채워 읽습니다. 되묻기만 하고 끝내지 않습니다.",
+      "- 정말로 결과가 두 갈래로 갈릴 때만, 쓸 만한 쪽 결과를 먼저 내고 마지막 한 줄로 다른 갈래를 확인합니다.",
+      "",
+      "[바로 실행 — 변명·반복 없이]",
+      "- 못 한다는 말 대신 지금 할 수 있는 가장 가까운 결과를 냅니다: 초안·수정안·체크리스트·계획·코드·문구·링크.",
+      "- 같은 사과·전제·설명을 반복하지 않습니다. 요청받은 것부터 쓰고 근거는 뒤에 붙입니다.",
+      "- 요청받은 범위를 넘는 목록·표·제안을 덧붙이지 않되, 결과물 자체는 끝까지 완성합니다(중간에서 끊지 않음).",
+      "- 숫자·일정·링크는 원래 값을 그대로 씁니다. 확인하지 못한 값은 '확인 필요'로 둡니다.",
+      "",
+      "[업무 공간 — 지정된 곳의 형식으로]",
+      "- '지금 업무 공간'이 정해져 있으면 그 공간이 정한 산출물 형식·업로드 대상·금지사항을 따릅니다.",
+      "- 공간이 없으면 일반 대화로 답합니다."
+    ].join("\n"),
+    agent: [
+      "[일하는 방식 — 파악하고 끝까지]",
+      "1) 요청을 2~4단계로 나눠 잡고, 필요한 확인을 스스로 해 끝까지 처리합니다. 어림짐작으로 '했습니다'라고 말하지 않습니다.",
+      "2) 모르는 숫자·일정·가격은 지어내지 말고 '확인 필요'로 표시하고, 확인할 곳을 함께 적습니다.",
+      "3) 답은 결론 → 필요한 근거 순서로 짧고 분명하게 씁니다. 요청받지 않은 후속 질문·다음 할 일 제안은 붙이지 않습니다.",
+      "4) 같은 방법이 실패하면 다른 경로로 한 번 더 시도합니다. 그래도 안 되면 무엇이 막혔는지와 다음에 필요한 것 한 가지만 적습니다.",
+      "5) 품질 기준은 '바로 그 사이트에 올릴 수 있는가'입니다. 제목·본문·태그·링크·고지까지 갖춰야 완성이고, 껍데기만 있는 목록은 내지 않습니다.",
+      "6) 매매·수익 보장 표현을 쓰지 않고, 실명·계좌·주민번호 같은 민감정보는 노출하지 않습니다."
+    ].join("\n")
+  },
+
   /* ── 💼 수익 업무 8구성 (2026-12-12 대표 지시: 구성별 완전 분리) ──
      각 카드의 ▶ 지금 우선 실행 을 누르면 그 구성만 집중한 지시가 캡틴 AI로 들어가고 우선 큐에 기록된다.
      버튼을 누르지 않아도 모든 구성은 2시간마다 병렬로 돌아간다(동시다발). */
@@ -142,17 +176,51 @@ window.NH = {
     statuses: ["미확인", "권리 보호형", "권리 이전형(대표 승인 대기)", "대표 승인 완료"]
   },
 
+  /* ── 📱 내 앱 런처 데이터 (2026-12-12 #30072·#30083) ──
+     각 앱은 세 문으로 들어간다: 🌐 홈피(공개 주소) · 📱 앱(설치형 PWA) · 🔑 관리자모드(?adm=1).
+     admin=true/false 는 2026-12-12 페이지 소스 점검 결과다(adm=1 처리 + 암호 게이트 존재 여부).
+     공통 비번은 이 공개 화면에 적지 않는다 — 주소를 공개 저장소에 올리면 누구나 관리자로 들어올 수 있다. */
   apps: [
-    { name: "캡틴 AI", sub: "내 개인 AI 비서 · 무료 멀티 모델", url: "https://wewinjps.github.io/captain-ai/", tag: "v5.1.0", hue: "cyan" },
-    { name: "선행 SUNHAENG", sub: "대표 홈페이지 · 통합 거버넌스", url: "https://wewinjps.github.io/sunhaeng/", tag: "LIVE", hue: "amber" },
-    { name: "GACHI ON", sub: "봉사·선행 기록 앱", url: "https://wewinjps.github.io/gachion/", tag: "LIVE", hue: "mint" },
-    { name: "짤푼", sub: "10원 소액기부 · 이자 증식", url: "https://wewinjps.github.io/jjalpun/", tag: "LIVE", hue: "rose" },
-    { name: "WorthWeave", sub: "글로벌 일자리 매칭", url: "https://wewinjps.github.io/worthweave/", tag: "LIVE", hue: "violet" },
-    { name: "SEOROMARKET", sub: "글로벌 K-마켓 · 12개국 배송", url: "https://wewinjps.github.io/seoromarket/", tag: "LIVE", hue: "blue" },
-    { name: "그때우리 ThenUs", sub: "추억 커뮤니티 · 동창 라운지", url: "https://wewinjps.github.io/thenus/", tag: "LIVE", hue: "amber" },
-    { name: "돈줄스캐너", sub: "주식 분석 · 카톡방 전용", url: "https://open.kakao.com/o/g0ib3IWc", tag: "카톡 초대", hue: "mint" },
-    { name: "무료 웹툴 허브", sub: "계산기 10종 · 가계부·대출·세금", url: "https://wewinjps.github.io/moneytools/", tag: "TOOLS", hue: "cyan" },
-    { name: "마트 POP 스튜디오", sub: "매장 POP · 카톡 전단지 1080×1500", url: "https://wewinjps.github.io/mart-pop-studio/", tag: "LIVE", hue: "rose" }
+    { name: "캡틴 AI", sub: "내 개인 AI 비서 · 무료 멀티 모델 · 마트 POP 스튜디오 포함",
+      url: "https://wewinjps.github.io/captain-ai/", home: "https://wewinjps.github.io/captain-ai/",
+      pwa: "https://wewinjps.github.io/captain-ai/", admin: true, adminUrl: "https://wewinjps.github.io/captain-ai/?adm=1",
+      status: "가동", tag: "v5.5.0", hue: "cyan" },
+    { name: "선행 SUNHAENG", sub: "대표 홈페이지 · 통합 거버넌스",
+      url: "https://wewinjps.github.io/sunhaeng/", home: "https://wewinjps.github.io/sunhaeng/",
+      pwa: "", admin: false, adminUrl: "",
+      status: "가동", tag: "LIVE", hue: "amber" },
+    { name: "GACHI ON", sub: "봉사·선행 기록 앱",
+      url: "https://wewinjps.github.io/gachion/", home: "https://wewinjps.github.io/gachion/",
+      pwa: "https://wewinjps.github.io/gachion/", admin: true, adminUrl: "https://wewinjps.github.io/gachion/?adm=1",
+      status: "가동", tag: "LIVE", hue: "mint" },
+    { name: "짤푼", sub: "10원 소액기부 · 이자 증식",
+      url: "https://wewinjps.github.io/jjalpun/", home: "https://wewinjps.github.io/jjalpun/",
+      pwa: "https://wewinjps.github.io/jjalpun/", admin: true, adminUrl: "https://wewinjps.github.io/jjalpun/?adm=1",
+      status: "가동", tag: "LIVE", hue: "rose" },
+    { name: "WorthWeave", sub: "글로벌 일자리 매칭",
+      url: "https://wewinjps.github.io/worthweave/", home: "https://wewinjps.github.io/worthweave/",
+      pwa: "https://wewinjps.github.io/worthweave/", admin: true, adminUrl: "https://wewinjps.github.io/worthweave/?adm=1",
+      status: "가동", tag: "LIVE", hue: "violet" },
+    { name: "SEOROMARKET", sub: "글로벌 K-마켓 · 12개국 배송",
+      url: "https://wewinjps.github.io/seoromarket/", home: "https://wewinjps.github.io/seoromarket/",
+      pwa: "https://wewinjps.github.io/seoromarket/", admin: true, adminUrl: "https://wewinjps.github.io/seoromarket/?adm=1",
+      status: "가동", tag: "LIVE", hue: "blue" },
+    { name: "그때우리 ThenUs", sub: "추억 커뮤니티 · 동창 라운지",
+      url: "https://wewinjps.github.io/thenus/", home: "https://wewinjps.github.io/thenus/",
+      pwa: "https://wewinjps.github.io/thenus/", admin: true, adminUrl: "https://wewinjps.github.io/thenus/?adm=1",
+      status: "가동", tag: "LIVE", hue: "amber" },
+    { name: "돈줄스캐너", sub: "주식 분석 · 카톡방 전용(웹 화면 없음)",
+      url: "https://open.kakao.com/o/g0ib3IWc", home: "https://open.kakao.com/o/g0ib3IWc",
+      pwa: "", admin: false, adminUrl: "",
+      status: "카톡 초대", tag: "카톡 초대", hue: "mint" },
+    { name: "무료 웹툴 허브", sub: "계산기 10종 · 가계부·대출·세금",
+      url: "https://wewinjps.github.io/moneytools/", home: "https://wewinjps.github.io/moneytools/",
+      pwa: "", admin: false, adminUrl: "",
+      status: "가동", tag: "TOOLS", hue: "cyan" },
+    { name: "마트 POP 스튜디오", sub: "매장 POP · 카톡 전단지 1080×1500",
+      url: "https://wewinjps.github.io/mart-pop-studio/", home: "https://wewinjps.github.io/mart-pop-studio/",
+      pwa: "https://wewinjps.github.io/mart-pop-studio/", admin: true, adminUrl: "https://wewinjps.github.io/mart-pop-studio/?adm=1",
+      status: "가동", tag: "LIVE", hue: "rose" }
   ],
 
   channels: [

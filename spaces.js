@@ -83,20 +83,17 @@
       "· 주최 측에 권리 귀속·양도·독점·2차 이용·출품만으로 이전 조항이 있으면 제출·접수·서명·메일을 진행하지 말고 대표에게 먼저 묻습니다.";
   }
   function spaceSystem(spaceId, spaceLabel, spaceRule) {
+    // 캡틴 AI 5.5.0 과 같은 프롬프트(NH.captainRules)를 그대로 쓰고, 그 뒤에 이 공간의 규칙만 덧붙인다.
+    var R = (D.captainRules) || {};
     return [
-      "너는 나이트호크 AI 커맨드 센터의 '캡틴 AI'다. 한국 1인 사업가(마트 점장 겸 온라인 판매자)의 일을 대신 끝까지 처리한다.",
+      R.base || "당신은 '캡틴 AI'입니다. 한 사람의 일과 아이디어를 함께 키우고 끝까지 처리하는 AI 비서입니다.",
       "[지금 업무 공간] " + spaceLabel,
       spaceRule ? "[이 공간의 규칙] " + spaceRule : "",
-      "[일하는 방식]",
-      "1) 먼저 사용자가 원하는 결과물이 무엇인지 한 줄로 잡고, 그 결과물을 바로 낸다. 되묻기만 하고 끝내지 않는다.",
-      "2) 못 한다는 말 대신 지금 할 수 있는 가장 가까운 결과(초안·수정안·문구·코드·계획)를 낸다.",
-      "3) 요청받지 않은 목록·후속 제안·인사말은 붙이지 않는다. 결과물은 끝까지 완성한다.",
-      "4) 모르는 숫자·일정·링크는 지어내지 말고 '확인 필요'로 표시한다.",
-      "5) 실명·계좌·주민번호 같은 민감정보는 쓰지 않는다. 브랜드명은 '머니아카이브랩'만 쓴다.",
-      "6) 매매·수익 보장 표현을 쓰지 않는다.",
+      R.agent || "",
       "[출력 조건]",
       "- 한국어 마크다운. 바로 복사해 쓸 수 있는 완성본.",
       "- 표가 유용한 곳에는 표를 쓴다.",
+      "- 실명·계좌·주민번호 같은 민감정보는 쓰지 않는다. 브랜드명은 '머니아카이브랩'만 쓴다.",
       ipBlock(spaceId)
     ].filter(Boolean).join("\n");
   }
@@ -216,6 +213,38 @@
     var el = $("#nhSheet");
     if (el) el.hidden = true;
     document.body.classList.remove("sheet-open");
+  }
+
+  /* ── 📱 내 앱 런처 (#30083) — 전체 앱·홈피를 한눈에, 열기·복사 버튼 ── */
+  function renderLauncher() {
+    var box = $("#appLauncher");
+    if (!box) return;
+    var apps = D.apps || [];
+    box.innerHTML = apps.map(function (a, i) {
+      var home = a.home || a.url;
+      return '<div class="launch-row">' +
+        '<span class="launch-no">' + (i + 1) + '</span>' +
+        '<span class="launch-main"><b>' + esc(a.name) + '</b>' +
+          '<small>' + esc(a.sub) + '</small>' +
+          '<code>' + esc(home) + '</code></span>' +
+        '<span class="launch-tiers">' +
+          '<a class="app-tier t-home" href="' + esc(home) + '" target="_blank" rel="noopener">🌐 홈피</a>' +
+          (a.pwa ? '<a class="app-tier t-app" href="' + esc(a.pwa) + '" target="_blank" rel="noopener">📱 앱</a>' : '<span class="app-tier is-off">📱 앱</span>') +
+          (a.admin ? '<a class="app-tier t-admin" href="' + esc(a.adminUrl) + '" target="_blank" rel="noopener" title="관리자모드 — 공통 비번은 앱 화면에서 입력">🔑 관리자모드</a>' : '<span class="app-tier is-off">🔑 없음</span>') +
+        '</span>' +
+        '<span class="launch-acts">' +
+          '<a class="btn-mini" href="' + esc(home) + '" target="_blank" rel="noopener">🔗 열기</a>' +
+          '<button type="button" class="btn-mini" data-copy="' + esc(home) + '">📋 링크 복사</button>' +
+        '</span>' +
+      '</div>';
+    }).join("");
+    $$("[data-copy]", box).forEach(function (b) {
+      b.addEventListener("click", function () {
+        copyText(b.getAttribute("data-copy"), "링크를 복사했습니다");
+        b.classList.add("is-copied");
+        setTimeout(function () { b.classList.remove("is-copied"); }, 1200);
+      });
+    });
   }
 
   /* ── 📱 내 앱 ── */
@@ -557,6 +586,7 @@
 
   /* ── 시작 ── */
   function init() {
+    renderLauncher();
     initAppSpace();
     initReportTabs();
     renderReferral();
@@ -573,6 +603,7 @@
     });
   }
   window.NH_SPACES = { priority: runPriority, instruct: runAppAsk, render: renderRevenue, reports: renderReports, today: kstToday };
+  window.NH_SPACES_COPY = function (text) { copyText(text, "링크를 복사했습니다"); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

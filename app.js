@@ -62,18 +62,37 @@
     el.setAttribute("role", "button");
     el.setAttribute("tabindex", "0");
     el.setAttribute("aria-label", a.name + " — 상세·명령 열기");
+    var tier = function (href, label, cls) {
+      if (href) return '<a class="app-tier ' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + label + "</a>";
+      return '<span class="app-tier is-off" title="아직 없음">' + label + "</span>";
+    };
     el.innerHTML =
       '<div class="app-mono">' + esc(mono(a.name)) + "</div>" +
-      '<div><div class="app-name">' + esc(a.name) + "</div>" +
+      '<div><div class="app-name">' + esc(a.name) +
+        '<span class="app-status tone-' + (a.status === "가동" ? "ok" : "wait") + '">' + esc(a.status || "") + "</span></div>" +
       '<div class="app-sub">' + esc(a.sub) + "</div></div>" +
+      '<div class="app-tiers">' +
+        tier(a.home || a.url, "🌐 홈피", "t-home") +
+        tier(a.pwa, "📱 앱", "t-app") +
+        tier(a.adminUrl, a.admin ? "🔑 관리자모드" : "🔑 관리자모드 없음", "t-admin") +
+      "</div>" +
       '<div class="app-foot"><span class="app-tag">' + esc(a.tag) + "</span>" +
       '<button type="button" class="app-ask" data-appask="' + esc(a.name) + '">지시</button>' +
+      '<button type="button" class="app-copy" data-appcopy="' + esc(a.home || a.url) + '" title="홈피 주소 복사">📋</button>' +
       '<a class="app-go" href="' + esc(a.url) + '" target="_blank" rel="noopener">열기 ↗</a></div>';
     el.title = host + " · 눌러서 상세·명령";
     var ask = el.querySelector("[data-appask]");
     if (ask) ask.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
       if (window.NH_SPACES_INSTRUCT) window.NH_SPACES_INSTRUCT(a.name);
+    });
+    var cp = el.querySelector("[data-appcopy]");
+    if (cp) cp.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (window.NH_SPACES_COPY) window.NH_SPACES_COPY(cp.getAttribute("data-appcopy"));
+    });
+    $$(".app-tier", el).forEach(function (t) {
+      t.addEventListener("click", function (e) { e.stopPropagation(); });
     });
     if (window.NH_ITEM) window.NH_ITEM.attach(el, window.NH_ITEM.fromApp(a));
     return el;

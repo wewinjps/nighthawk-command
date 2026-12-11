@@ -820,7 +820,12 @@
     "- 공모전·지원사업 아이디어·출품작을 물으면 1등 기준으로 답한다: ① 첫눈에 이해되는 현실성(난해한 비유·뜬금없는 설정 금지) ② 심사 배점표 구조(문제 정의·차별성·실현 가능성·파급효과) ③ 실제 수치·일정·0원 예산 ④ 산출물 끝에 '권리 고지' 문단(지적재산권·아이디어·사업권·법적 승계권 100% 창작자 장평세(대표)·㈜선행 귀속) 필수 ⑤ 주최 측에 권리가 넘어가는 권리 이전·독점·2차 이용 조항이 있으면 제출·접수·메일 발송을 멈추고 대표에게 먼저 묻고 승인 뒤에만 실행.",
     "- 위 ④⑤는 공모전·지원사업 산출물에만 적용한다(2026-12-11 절대 원칙). 일반 대화·앱·업무 지시에서는 지적재산권 문구를 꺼내지 않는다."
   ].join("\n");
-  function sysChat(text) { return SYS_CHAT_BASE + "\n" + [spaceLine(), ipGuardFor(text)].filter(Boolean).join("\n"); }
+  function sysChat(text) {
+    // 캡틴 AI 5.5.0 개선 프롬프트(NH.captainRules)를 먼저 깔고, 이 화면 규칙을 뒤에 붙인다.
+    var R = (window.NH && window.NH.captainRules) || {};
+    return [(R.base || ""), (R.agent || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
+      .filter(Boolean).join("\n\n");
+  }
 
   var CHAT_CHIPS = ["🌅 아침 브리핑", "오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "가장 급한 공모전 제출본 1등 초안", "「그때우리」 숙제 진행", "지금 막힌 것 뚫는 순서"];
   function renderChatChips() {
