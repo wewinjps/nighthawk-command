@@ -179,7 +179,7 @@ window.NH = {
       ["YesStyle", "yesstyle.com/en/affiliate-program.html", "본문 사이트 최대 10%", "Awin/ShareASale", "쿠키 30일 · 셀프레퍼럴 제외", 2],
       ["OLIVE YOUNG Global", "global.oliveyoung.com/influencer", "5~13%", "$20 이상 PayPal", "한국 PayPal 계정 수취 불가", 3],
       ["Rakuten Advertising", "rakutenadvertising.com", "광고주별", "네트워크 정산", "가입 무료 · W-8BEN 필수 · 광고주별 트래픽 기준", 3],
-      ["Impact.com", "impact.com", "브랜드별", "브랜드 계약별", "검증된 미디어 프로퍼티 1개 필수", 3]
+      ["Impact.com", "impact.com", "브랜드별", "브랜드 계약별", "검증된 프로퍼티 1개 필수 · 12-09 신청 후 심사 대기(재신청 금지)", 3]
     ],
     sites: [
       ["Medium", "영문 장문 재게시 · Partner Program", "1일 1건", "Stripe 정산 국가 확인 필요", "https://medium.com"],
