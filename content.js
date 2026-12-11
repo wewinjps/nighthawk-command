@@ -2,10 +2,12 @@
    콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 계산 브리핑 4건 = 회차당 43건,
    2시간 주기 12회면 하루 516건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
    노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집)가 매 회차 나온다.
+   + 마트 POP 신규 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)을 매 회차 더 만들고
+   data/pop-templates-queue.json 에 쌓는다(43건 숫자에는 포함하지 않는다).
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
-  var CACHE_KEY = "nh.content.v2";
+  var CACHE_KEY = "nh.content.v3";
   var ORDER = ["content", "storefront", "contest", "growth", "brief"];
   var TITLE = {
     content: "무인 수익 콘텐츠·카피",
@@ -131,6 +133,10 @@
       ["오늘 누적", (p.daily_total || 0) + "건"],
       ["전체 누적", (p.rolling_total || 0) + "건"]
     ];
+    if (p.pop) {
+      chips.push(["POP 틀", (p.pop.count_this_run || 0) + "건"]);
+      chips.push(["POP 창고", (p.pop.queue_total || 0) + "종"]);
+    }
     box.innerHTML = '<div class="prod-chips">' + chips.map(function (x) {
       return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
     }).join("") + "</div>" +
@@ -173,6 +179,20 @@
       sec.appendChild(feed);
       box.appendChild(sec);
     });
+    // 마트 POP 신규 틀 — 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    var pops = d.pop_templates || [];
+    if (pops.length) {
+      var q = (d.pop && d.pop.queue_total) || 0;
+      var psec = document.createElement("section");
+      psec.className = "prod-group";
+      psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 신규 틀</h4><span>' +
+        pops.length + "건" + (q ? " · 창고 " + q + "종" : "") + "</span></div>";
+      var pfeed = document.createElement("div");
+      pfeed.className = "feed";
+      pops.forEach(function (it, i) { pfeed.appendChild(renderCard(it, i === 0)); });
+      psec.appendChild(pfeed);
+      box.appendChild(psec);
+    }
   }
 
   function render(d) {

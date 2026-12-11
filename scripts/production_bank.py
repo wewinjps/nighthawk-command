@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """나이트호크 무인 생산 라인 — 2시간마다 실제로 쓸 수 있는 결과물 20건을 만든다.
 
-세 갈래로 나눈다.
-  · content : 무인 수익 콘텐츠·카피·전자책 장·블로그·핀·상품 아이디어   (회차당 10건)
-  · contest : 고상금 공모전 1등 맞춤 출품 초안 + 배점 공략 패키지          (회차당 5건)
-  · growth  : 신규 수익화·외주·제휴·마트/소상공인 영업 발굴 각도          (회차당 5건)
+네 갈래로 나눈다.
+  · content    : 무인 수익 콘텐츠·카피·전자책 장·블로그·핀·상품 아이디어   (회차당 15건)
+  · storefront : 스토어 입구·상세페이지 전환 업그레이드                     (회차당 6건)
+  · contest    : 고상금 공모전 1등 맞춤 출품 초안 + 배점 공략 패키지        (회차당 12건)
+  · growth     : 신규 수익화·외주·제휴·마트/소상공인 영업 발굴 각도          (회차당 6건)
+  + 마트 POP  : 매 회차 새 POP 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마).
+                43건 커버리지와 별도로 만들고 data/pop-templates-queue.json 에 누적한다.
 
 원칙
   · 0원으로 시작할 수 있는 것만 담는다(유료 API·결제·광고비 없음).
@@ -2725,6 +2728,426 @@ QR 링크에 채널 표시를 붙여 종이책→전자책 유입을 셉니다. 
         ],
     },
 ]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. 마트 POP 신규 틀·테마 — 매 회차 3종(텍스트 전용 · 사진형 · 계절/특정데이/이미지 테마)
+#    매대 POP는 매번 새로 만들어야 손님이 안 지루하다. 그래서 배경×테두리×배지×레이아웃×
+#    업종×시즌을 회차마다 다른 조합으로 뽑고, 같은 조합이 다시 나오면 한 칸씩 밀어 피한다.
+#    생산분은 data/pop-templates-queue.json 에 쌓여 '틀 창고'가 된다(최근 240종 유지).
+# ─────────────────────────────────────────────────────────────────────────────
+POP_PER_RUN = 3
+POP_QUEUE_KEEP = 240
+POP_TYPE_LABEL = {
+    "텍스트 전용": "텍스트 전용",
+    "사진형": "사진형",
+    "계절·특정데이": "계절·특정데이",
+    "이미지 테마": "이미지 테마",
+}
+
+POP_PALETTES = [
+    {"name": "새벽 청록", "bg": "#F3FBF8", "accent": "#0E7C66", "sub": "#F2B544",
+     "text": "#12302A", "note": "채소·과일. 초록 글자가 멀리서 먼저 읽힙니다."},
+    {"name": "숯검정 판", "bg": "#1D1F21", "accent": "#FFFFFF", "sub": "#FFC845",
+     "text": "#F4F4F4", "note": "정육·수산. 사진을 붙여도 글자가 죽지 않습니다."},
+    {"name": "버터 크림", "bg": "#FFF8E7", "accent": "#8A4B12", "sub": "#D9822B",
+     "text": "#3B2A17", "note": "베이커리·델리. 아침 매대에 어울리는 따뜻한 톤입니다."},
+    {"name": "토마토 레드", "bg": "#FFF4F1", "accent": "#C0362C", "sub": "#1F4E3D",
+     "text": "#3A1410", "note": "과일·특가. 빨강은 가격 숫자에만 씁니다(전체를 칠하면 안 읽힙니다)."},
+    {"name": "바다 파랑", "bg": "#F2F7FC", "accent": "#155A94", "sub": "#E8A33D",
+     "text": "#10293F", "note": "수산·냉동. 흰 바탕에 파랑 한 색이면 충분합니다."},
+    {"name": "올리브 그린", "bg": "#F6F8EE", "accent": "#4F6B2A", "sub": "#C9762E",
+     "text": "#26310F", "note": "쌀·잡곡·건강식품. 차분한 톤으로 오래 붙여 둘 수 있습니다."},
+    {"name": "먹색 금장", "bg": "#22252A", "accent": "#E8C46A", "sub": "#9AA3AE",
+     "text": "#F6F3EC", "note": "선물세트·명절. 금색은 테두리와 배지에만 씁니다."},
+    {"name": "라벤더", "bg": "#F7F4FC", "accent": "#5B4B9A", "sub": "#D98C5F",
+     "text": "#2A2440", "note": "꽃·생활용품. 부드러운 인상이 필요할 때."},
+    {"name": "크림 커피", "bg": "#FBF6EF", "accent": "#4A3322", "sub": "#B07C3B",
+     "text": "#2B1E14", "note": "카페·디저트. 커피 색 계열로 통일합니다."},
+    {"name": "민트 네이비", "bg": "#EFFAF7", "accent": "#123C5A", "sub": "#39A88A",
+     "text": "#0F2C33", "note": "유제품·냉장. 시원한 인상이 먼저 옵니다."},
+    {"name": "체리 핑크", "bg": "#FFF5F7", "accent": "#C2185B", "sub": "#3E7D3A",
+     "text": "#3B0E1E", "note": "간식·선물. 아이 손님이 많은 시간대에."},
+    {"name": "버건디", "bg": "#FAF3F3", "accent": "#7B1F2B", "sub": "#C9A227",
+     "text": "#2E0E13", "note": "주류·정육. 가격은 크게, 색은 절제해서."},
+]
+
+POP_BACKS = [
+    {"name": "단색 평면", "how": "한 색으로 꽉 채웁니다. 잉크 1도 인쇄로도 색이 살아 있습니다."},
+    {"name": "위→아래 페이드", "how": "위 60%는 옅은 톤, 아래는 흰색으로 빠집니다. 글자는 흰 쪽에 둡니다."},
+    {"name": "가로 띠 2개", "how": "강조색 10% 톤 띠를 위·아래에 깔고, 띠 사이에 문구를 넣습니다."},
+    {"name": "오른쪽 아래 큰 원", "how": "강조색 12% 톤 원 하나만 장식으로. 글자는 왼쪽에 모읍니다."},
+    {"name": "5mm 격자", "how": "강조색 15% 톤의 가는 격자. 계산대 미니 크기에서 특히 잘 보입니다."},
+    {"name": "오른쪽 위 사선 컷", "how": "모서리를 45도로 잘라 낸 느낌(강조색 10% 톤). 배지 자리와 겹치지 않게."},
+    {"name": "종이색 그대로", "how": "배경 인쇄 없이 미색지에 검정 1도로만. 가장 싸고 가장 안 틀립니다."},
+]
+
+POP_BORDERS = [
+    {"name": "여백만", "spec": "테두리 없이 사방 18mm 여백으로 구분"},
+    {"name": "2mm 실선", "spec": "사방 2mm 실선, 직각 모서리, 안쪽 여백 12mm"},
+    {"name": "이중선", "spec": "바깥 3mm 실선 + 안쪽 1mm 선(간격 5mm)"},
+    {"name": "굵은 띠 테두리", "spec": "사방 8mm 강조색 띠(글자는 띠 안쪽 12mm부터)"},
+    {"name": "상단 띠", "spec": "위쪽에만 14mm 강조색 띠, 나머지는 여백"},
+    {"name": "하단 띠", "spec": "아래 18mm 강조색 띠 — 가격·조건을 띠 안에 넣습니다"},
+    {"name": "좌측 세로 띠", "spec": "왼쪽 12mm 세로 띠, 띠 안에 품목명을 세로쓰기"},
+    {"name": "모서리 둥글림", "spec": "모서리 반경 8mm + 1.5mm 실선"},
+    {"name": "사선 스트라이프", "spec": "15도 사선 8mm 폭(강조색 15% 톤), 테두리 선 없음"},
+    {"name": "이중 사각 프레임", "spec": "바깥 4mm · 안 1mm 사각 프레임(간격 6mm), 모서리 직각"},
+]
+
+POP_BADGES = [
+    {"name": "오른쪽 위 삼각 리본", "spec": "모서리에서 60mm 삼각 리본, 문구 3자 이내"},
+    {"name": "왼쪽 위 원형 스탬프", "spec": "지름 45mm 원, 테두리 2mm, 문구 4자 이내"},
+    {"name": "상단 중앙 직사각 배지", "spec": "가로 90mm · 세로 24mm, 모서리 4mm"},
+    {"name": "오른쪽 아래 꼬리표", "spec": "가격 옆에 붙는 작은 꼬리표(가로 60mm), 문구 5자 이내"},
+    {"name": "제목 앞 네모", "spec": "제목 왼쪽 14mm 사각 1개 + 짧은 글자(NEW 등)"},
+    {"name": "가격 옆 원", "spec": "가격 오른쪽 지름 40mm 원, '1+1' 같은 짧은 표기"},
+    {"name": "하단 띠 오른쪽", "spec": "하단 띠 오른쪽 끝에 40mm 사각(카드할인 등)"},
+    {"name": "깃발형", "spec": "상단 왼쪽에서 30mm 내려오는 깃발, 폭 50mm"},
+    {"name": "테두리 걸친 라벨", "spec": "상단 테두리에 걸치는 라벨(가로 80mm), 위로 12mm 튀어나오게"},
+    {"name": "배지 없음", "spec": "배지를 쓰지 않고 문구 굵기로만 강조(가장 깔끔)"},
+]
+
+POP_INDUSTRIES = [
+    {"name": "청과·과일", "unit": "개 / 100g", "sub": "국내산 · 아삭한 식감", "caution": "산지·등급 표기 확인"},
+    {"name": "정육·축산", "unit": "100g당", "sub": "국내산 냉장 · 당일 손질", "caution": "원산지·등급 표기"},
+    {"name": "수산·건어물", "unit": "마리 / 1팩", "sub": "국산 · 손질 완료", "caution": "해동·보관 안내"},
+    {"name": "베이커리", "unit": "1개", "sub": "오늘 구운 것", "caution": "제조 시간 표기"},
+    {"name": "델리·반찬", "unit": "1팩", "sub": "매일 조리 · 소분 포장", "caution": "알레르기 유발 재료"},
+    {"name": "유제품·냉장", "unit": "1개", "sub": "냉장 보관 · 신선", "caution": "유통기한 표기"},
+    {"name": "주류·음료", "unit": "1병 / 1캔", "sub": "시원하게 진열", "caution": "19세 미만 판매 금지 문구"},
+    {"name": "과자·간식", "unit": "1봉", "sub": "낱개로도 판매", "caution": "중량 표기"},
+    {"name": "쌀·잡곡", "unit": "1kg / 1포", "sub": "국산 · 당해 수확", "caution": "도정일 표기"},
+    {"name": "생활용품", "unit": "1개", "sub": "매일 쓰는 기본", "caution": "용량·사용 기한"},
+    {"name": "반려동물", "unit": "1봉", "sub": "급여량 확인", "caution": "급여량 안내"},
+    {"name": "화훼·꽃", "unit": "1단", "sub": "오늘 입고 · 물올림 완료", "caution": "보관 방법 안내"},
+    {"name": "문구·학용품", "unit": "1개", "sub": "학년별로 골라 담기", "caution": "학년·과목 표기"},
+    {"name": "카페·디저트", "unit": "1잔 / 1조각", "sub": "ICE · HOT 선택", "caution": "사이즈·가격 구분"},
+    {"name": "약국·건강", "unit": "1개", "sub": "매장 상담 가능", "caution": "효능 표현은 법적 제한 — 표시 기준 확인"},
+    {"name": "세탁·수선", "unit": "1벌", "sub": "맡김 당일 접수", "caution": "찾는 날짜 표기"},
+]
+
+POP_FONTS = [
+    {"name": "Pretendard Black", "spec": "제목 180pt · 본문 34pt · 단위 40pt"},
+    {"name": "Noto Sans KR Black", "spec": "제목 160pt · 본문 32pt · 단위 38pt"},
+    {"name": "나눔스퀘어 ExtraBold", "spec": "제목 170pt · 본문 32pt · 단위 36pt"},
+    {"name": "Noto Serif KR Black", "spec": "제목만 명조 150pt · 본문은 고딕 32pt"},
+    {"name": "검은고딕", "spec": "제목 190pt(가장 굵게) · 본문 30pt"},
+    {"name": "IBM Plex Sans KR Bold", "spec": "제목 160pt · 본문 32pt · 숫자는 표(table) 숫자로"},
+    {"name": "나눔손글씨 붓", "spec": "손글씨형 전용 — 제목만 150pt, 본문은 고딕 34pt"},
+]
+
+POP_SIZES = [
+    {"name": "A3 세로", "spec": "297×420mm — 매장 입구·기둥"},
+    {"name": "A4 세로", "spec": "210×297mm — 매대 기본"},
+    {"name": "A5 세로", "spec": "148×210mm — 좁은 매대·진열 칸"},
+    {"name": "계산대 미니", "spec": "100×150mm — 계산대·봉투 옆"},
+    {"name": "매대 띠", "spec": "600×150mm 가로 — 선반 앞면 띠"},
+    {"name": "X배너", "spec": "600×1600mm — 출입구(문구는 위 1/3에만)"},
+]
+
+POP_TEXT_LAYOUTS = [
+    {"name": "가격 원톱", "spec": "상단 20% 제목 · 중앙 55% 가격 숫자 · 하단 25% 조건·기간"},
+    {"name": "3단 세로", "spec": "제목 / 혜택 / 기간 3단, 단 사이에 1mm 가는 선"},
+    {"name": "좌측 정렬 카드", "spec": "왼쪽 60%에 글자, 오른쪽 40%는 비움(도형 1개까지)"},
+    {"name": "헤드라인 신문형", "spec": "위쪽 1/3은 비우고, 아래에 굵은 한 줄 + 작은 정보 3줄"},
+    {"name": "손글씨 메모", "spec": "메모지를 3도 기울여 붙인 느낌, 위 모서리에 테이프 1개"},
+    {"name": "표형 4행", "spec": "품목·중량·가격 4행 표, 표 머리만 강조색 바탕"},
+    {"name": "큰 숫자 원", "spec": "숫자를 지름 120mm 원 안에, 아래에 설명 2줄"},
+    {"name": "세로 배너", "spec": "위에서 아래로 읽는 3:10 세로 구성 — X배너·기둥용"},
+]
+
+POP_PHOTO_LAYOUTS = [
+    {"name": "사진 60 : 글자 40", "spec": "위 60% 사진, 아래 40% 글자(가격 가장 크게)"},
+    {"name": "글자 40 : 사진 60", "spec": "위 40% 글자, 아래 60% 사진 — 계산대 미니에 적합"},
+    {"name": "좌우 5:5 분할", "spec": "왼쪽 사진 / 오른쪽 글자, 경계에 1mm 선"},
+    {"name": "사진 위 하단 띠", "spec": "사진 전체 + 아래 22% 반투명 띠(밝은 사진이면 흰 85%)"},
+    {"name": "중앙 반투명 박스", "spec": "사진 전체 + 가운데 폭 70% 반투명 박스(글자 3줄까지)"},
+    {"name": "4컷 격자", "spec": "사진 4컷 격자 + 아래 캡션 1줄(품목 4개 이상일 때)"},
+    {"name": "원형 마스크", "spec": "사진을 지름 130mm 원으로 자르고 오른쪽에 글자"},
+    {"name": "폴라로이드", "spec": "흰 테두리 12mm · 아래 여백 30mm(그 자리에 손글씨 한 줄)"},
+]
+
+POP_PHOTO_SCENES = [
+    {"scene": "아침 햇빛이 드는 진열대", "how": "창가 자연광, 가로 3:2, 피사체를 왼쪽 1/3에"},
+    {"scene": "매대의 과일을 집는 손", "how": "얼굴 없이 팔꿈치까지, 손끝에 초점"},
+    {"scene": "김이 오르는 조리대", "how": "역광으로 김을 살리고, 배경은 어둡게"},
+    {"scene": "계산대 위 영수증과 카드 단말기", "how": "상표·전화번호가 보이면 촬영 후 잘라냄"},
+    {"scene": "소분 용기와 주방 저울", "how": "위에서 수직으로, 흰 바탕"},
+    {"scene": "비 오는 창가의 김 서린 유리", "how": "유리에 맺힌 물방울에 초점, 안쪽은 흐리게"},
+    {"scene": "장바구니에 담기는 순간", "how": "손만 나오게, 바구니 안쪽은 살짝 보이게"},
+    {"scene": "포장 봉투에 테이프 붙이는 손", "how": "옆에서 45도, 봉투 질감이 보이게"},
+    {"scene": "밤 조명 아래 과일 단면", "how": "따뜻한 조명 1개, 그림자는 오른쪽으로"},
+    {"scene": "가족 식탁 위 한 접시", "how": "사람은 넣지 않고, 수저·물컵만 살짝"},
+    {"scene": "꽃다발을 감싸는 손", "how": "포장지 색과 꽃 색을 2색 이내로"},
+    {"scene": "냉장고 문을 여는 손", "how": "문 안쪽 빛만, 유통기한 라벨은 잘라냄"},
+]
+
+POP_THEMES = [
+    {"label": "새해·신정", "months": (1,), "kind": "계절", "photo": False,
+     "motif": "겨울 아침 해, 붉은 인장", "copies": ["새해 복 많이 받으세요", "1월, 첫 장을 열었습니다", "올해도 같은 자리에서"],
+     "note": "1/1~1/7에만 붙이고, 지나면 바로 내립니다."},
+    {"label": "설 연휴", "months": (1, 2), "kind": "명절", "photo": True,
+     "motif": "보자기, 차례상, 금색 테두리", "copies": ["설 선물, 미리 준비하세요", "명절 전 주문 마감 안내", "가족과 나눌 한 상"],
+     "note": "설 2주 전부터 붙이고, 연휴 시작 전날 내립니다(음력 날짜는 해마다 확인)."},
+    {"label": "졸업·입학", "months": (2, 3), "kind": "계절", "photo": True,
+     "motif": "꽃다발, 연한 꽃잎, 교복 색", "copies": ["졸업, 축하합니다", "입학 준비 한 번에", "새 학년 첫 장바구니"],
+     "note": "2월 넷째 주~3월 첫째 주. 꽃은 입고 당일 촬영합니다."},
+    {"label": "밸런타인", "months": (2,), "kind": "특정데이", "photo": True,
+     "motif": "초콜릿 리본, 하트 1개", "copies": ["2/14, 마음을 고르는 날", "초콜릿 한 상자", "작은 선물, 큰 마음"],
+     "note": "2/1~2/14. 하트는 1개만 — 여러 개면 싸구려로 보입니다."},
+    {"label": "삼겹살데이", "months": (3,), "kind": "특정데이", "photo": True,
+     "motif": "불판, 숫자 3 세 개", "copies": ["3/3 삼겹살데이", "오늘은 삼겹살", "3겹을 3월 3일에"],
+     "note": "3/1~3/3. 불판 사진은 연기·기름이 과하지 않게."},
+    {"label": "신학기", "months": (3,), "kind": "계절", "photo": False,
+     "motif": "연필, 줄공책, 파란 체크", "copies": ["신학기 준비 한 번에", "학년별로 골라 담기", "3월, 책가방 안에"],
+     "note": "3월 첫 2주. 학년 표기를 꼭 넣습니다."},
+    {"label": "벚꽃·나들이", "months": (4,), "kind": "계절", "photo": True,
+     "motif": "연분홍 꽃잎, 도시락", "copies": ["벚꽃 아래 도시락", "나들이 간식 준비", "4월은 밖에서"],
+     "note": "4월. 개화 시기는 해마다 달라 매장 앞 상황을 보고 붙입니다."},
+    {"label": "어린이날", "months": (5,), "kind": "특정데이", "photo": False,
+     "motif": "풍선 3개, 크레파스 색", "copies": ["5/5 어린이날", "아이 손에 딱 맞는 크기", "하루만큼은 아이가 골라요"],
+     "note": "4월 마지막 주~5/5. 알레르기 표시를 크게."},
+    {"label": "가정의 달·어버이날", "months": (5,), "kind": "특정데이", "photo": True,
+     "motif": "카네이션, 손편지 종이", "copies": ["5/8, 감사 한 송이", "부모님 식탁에", "카네이션과 함께"],
+     "note": "5/1~5/8. 꽃은 물올림 상태로 촬영합니다."},
+    {"label": "초복·중복·말복", "months": (7, 8), "kind": "계절", "photo": True,
+     "motif": "김이 오르는 냄비", "copies": ["복날엔 따뜻한 한 그릇", "오늘은 보양식", "더위를 이기는 한 끼"],
+     "note": "복날 3일 전부터. 날짜는 해마다 다르니 달력 확인."},
+    {"label": "여름·휴가", "months": (7, 8), "kind": "계절", "photo": True,
+     "motif": "수박 단면, 파란 물빛", "copies": ["여름엔 시원한 것", "휴가 준비 한 번에", "수박 한 통, 가족 한 상"],
+     "note": "7~8월. 냉장 진열 사진은 김 서림을 살립니다."},
+    {"label": "추석", "months": (9, 10), "kind": "명절", "photo": True,
+     "motif": "송편, 보름달, 한지 질감", "copies": ["추석 선물, 미리 준비하세요", "명절 전 주문 마감", "가족과 나눌 한 상"],
+     "note": "추석 3주 전부터. 음력 날짜는 해마다 확인하고, 연휴 전날 내립니다."},
+    {"label": "김장철", "months": (11, 12), "kind": "계절", "photo": True,
+     "motif": "배추 단면, 붉은 고춧가루", "copies": ["김장 준비, 한 번에", "배추·무·양념 모음", "겨울 한 장, 김장"],
+     "note": "11월 중순~12월 초. 절임배추 입고일에 맞춥니다."},
+    {"label": "수능", "months": (11,), "kind": "특정데이", "photo": False,
+     "motif": "연필, 시계, 응원 문구", "copies": ["수능 응원합니다", "시험 전날 준비물", "끝까지 힘내세요"],
+     "note": "수능 전 주. 날짜는 해마다 다르니 공고 확인. 특정 학교·학원 이름은 쓰지 않습니다."},
+    {"label": "빼빼로데이", "months": (11,), "kind": "특정데이", "photo": False,
+     "motif": "막대 과자, 숫자 1 네 개", "copies": ["11/11 빼빼로데이", "한 개씩, 마음대로", "낱개로 골라 담기"],
+     "note": "11/1~11/11. 특정 브랜드 이름·로고는 쓰지 않습니다."},
+    {"label": "크리스마스", "months": (12,), "kind": "명절", "photo": True,
+     "motif": "전구 줄, 리스, 초록+빨강", "copies": ["12/25, 함께하는 저녁", "크리스마스 케이크 예약", "연말 선물 한 번에"],
+     "note": "12/1~12/25. 빨강과 초록은 포인트에만, 바탕은 비워 둡니다."},
+    {"label": "연말 결산·송년", "months": (12,), "kind": "계절", "photo": False,
+     "motif": "달력 마지막 장, 숫자 12", "copies": ["12월, 한 해를 정리하며", "올해 마지막 장", "송년 인사 드립니다"],
+     "note": "12월 넷째 주부터. 1월 1일에는 새해 틀로 바꿉니다."},
+    {"label": "상시 기본", "months": tuple(range(1, 13)), "kind": "상시", "photo": False,
+     "motif": "없음(문구와 여백만)", "copies": ["오늘의 매대", "매일 같은 자리", "골라 담는 재미"],
+     "note": "계절이 없어 아무 때나 붙일 수 있습니다. POP가 처음이라면 이 틀부터."},
+    {"label": "이미지 테마 — 아침 시장", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "아침 햇빛, 진열대의 그림자", "copies": ["아침에 들어온 것", "오늘 첫 진열", "해 뜨면 가장 먼저"],
+     "note": "사진 1장이 주인공. 글자는 3줄까지만."},
+    {"label": "이미지 테마 — 비 오는 날", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "김 서린 유리, 따뜻한 한 그릇", "copies": ["비 오는 날엔 따뜻하게", "젖은 우산, 따뜻한 한 끼", "창가 자리에서"],
+     "note": "비 예보 있는 날 아침에 붙이면 반응이 좋습니다."},
+    {"label": "이미지 테마 — 가족 식탁", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "한 접시, 사람 없는 식탁", "copies": ["오늘 저녁 한 접시", "식탁 위에 계절을", "가족이 모이는 시간"],
+     "note": "사람 얼굴 없이 접시와 손만. 그릇 색을 2색 이내로."},
+    {"label": "이미지 테마 — 손과 매대", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "얼굴 없는 손, 집는 순간", "copies": ["손이 먼저 가는 것", "집어 드는 순간", "오늘도 손님 손끝에"],
+     "note": "초상권 걱정 없이 찍는 방법 — 손등만, 소매까지."},
+    {"label": "이미지 테마 — 밤 진열", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "조명 아래 과일 단면", "copies": ["불을 켜면 달라지는 것", "저녁 8시의 매대", "내일 아침을 위해"],
+     "note": "저녁 시간대 매장 사진. 조명 1개만 쓰고 그림자를 살립니다."},
+    {"label": "이미지 테마 — 포장하는 손", "months": tuple(range(1, 13)), "kind": "이미지 테마", "photo": True,
+     "motif": "봉투, 테이프, 영수증", "copies": ["담아 드리는 마음", "포장까지 정성", "가져가기 편하게"],
+     "note": "포장대에서 촬영. 상표가 보이면 잘라냅니다."},
+]
+
+
+def _pop_pick(pool, n):
+    return pool[n % len(pool)]
+
+
+def _pop_sig(type_label: str, pal: dict, back: dict, layout: dict, theme: dict, ind: dict) -> str:
+    return "|".join([type_label, pal["name"], back["name"], layout["name"], theme["label"], ind["name"]])
+
+
+def _pop_body(*, type_label, pal, back, border, badge, layout, font, size, ind, theme, photo_scene) -> str:
+    month_note = theme["note"]
+    is_photo = type_label in ("사진형", "이미지 테마") or (type_label == "계절·특정데이" and theme.get("photo"))
+    copy_title = theme["copies"][0]
+    lines = [
+        f"**틀 한 줄** {pal['name']} · {layout['name']} · {badge['name']} — {ind['name']} 매대에 {size['name']} 한 장.",
+        "",
+        "| 항목 | 사양 |",
+        "|---|---|",
+        f"| 유형 | {type_label}{'' if is_photo else ' (사진 없음)'} |",
+        f"| 크기 | {size['name']} {size['spec']} |",
+        f"| 배경 | {pal['bg']} · {back['name']} — {back['how']} |",
+        f"| 강조색 | {pal['accent']} (제목·가격) · 보조 {pal['sub']} (배지·밑줄) |",
+        f"| 글자색 | {pal['text']} |",
+        f"| 테두리 | {border['name']} — {border['spec']} |",
+        f"| 배지 | {badge['name']} — {badge['spec']} |",
+        f"| 레이아웃 | {layout['name']} — {layout['spec']} |",
+        f"| 글꼴 | {font['name']} — {font['spec']} |",
+        f"| 추천 업종 | {ind['name']} ({ind['unit']} 단위로) |",
+        f"| 시즌·테마 | {theme['label']} ({theme['kind']}) — 모티프: {theme['motif']} |",
+        "",
+        "**문구 슬롯 — 이대로 채우면 됩니다**",
+        f"- 제목 (12~16자): {copy_title}",
+        f"- 부제 (18자 이내): {ind['sub']}",
+        f"- 가격 (숫자만, 가장 크게): 3,900",
+        f"- 단위·조건 (10자 이내): {ind['unit']}",
+        "- 기간 (10자 이내): 이번 주말까지",
+        f"- 하단 한 줄 (20자 이내): {ind['caution']}",
+        "",
+        "**배치 비율**",
+        "가격이 가장 커야 합니다(제목의 1.5배 이상). 여백은 사방 15mm 이상, 글자는 테두리 안쪽 12mm부터.",
+        "",
+        "**20분 만드는 순서**",
+        "1. 캔버스를 위 크기로 엽니다.",
+        "2. 배경을 사양대로 채웁니다.",
+        "3. 테두리·배지를 글자보다 먼저 놓습니다.",
+        "4. 가격 숫자를 가장 크게, 제목은 그 절반 크기로.",
+        "5. 100% 크기로 뽑아 3m 거리에서 읽히는지 확인합니다.",
+        "",
+    ]
+    if is_photo and photo_scene:
+        lines += [
+            "**사진 촬영 메모**",
+            f"- 장면: {photo_scene['scene']}",
+            f"- 방법: {photo_scene['how']}",
+            "- 금지: 손님 얼굴, 다른 매장 간판, 브랜드 로고, 유통기한 라벨",
+            "",
+        ]
+    else:
+        lines += [
+            "**사진 없이 만드는 법**",
+            "- 숫자 크기와 여백만으로 시선을 잡습니다. 사진을 넣고 싶으면 '사진형' 틀을 고르세요.",
+            "- 품목 사진을 곁들일 때는 얼굴·상표·가격표가 함께 찍히지 않게 잘라냅니다.",
+            "",
+        ]
+    lines += [
+        "**인쇄 전 확인**",
+        "- 잘림선 안쪽 5mm에는 글자를 넣지 않습니다.",
+        "- 검정은 K 100% 1도, 색은 2도 이내(단가·불량이 같이 줄어듭니다).",
+        "- 라미네이팅은 무광으로 — 유광은 조명 반사로 가격이 안 보입니다.",
+        "",
+        "**붙이는 기간**",
+        f"- {month_note}",
+        "",
+        "**하지 말 것**",
+        "- 한 장에 품목 3개 이상 넣지 않습니다.",
+        "- '최저가'·'1위'처럼 근거 없는 표현은 쓰지 않습니다.",
+        "- 다른 매장 POP를 그대로 베끼지 않습니다(문구·색·배치는 이 사양에서 새로 만듭니다).",
+    ]
+    return "\n".join(lines)
+
+
+def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None = None) -> list:
+    """회차마다 새 POP 틀 3종을 만든다.
+
+    ① 텍스트 전용(사진 없음) ② 사진형 ③ 계절·특정데이 또는 이미지 테마.
+    같은 조합(색×배경×레이아웃×테마×업종)이 이미 창고에 있으면 한 칸씩 밀어 피한다.
+    """
+    now = now or datetime.now(KST)
+    used = set(seen or ())
+    stamp = now.strftime("%Y%m%d-%H%M")
+    month = now.month
+    text_pool = [t for t in POP_THEMES if not t["photo"]]
+    photo_pool = [t for t in POP_THEMES if t["photo"]]
+    nxt = month % 12 + 1                     # 다음 달 — 명절·신학기 틀은 미리 만들어 둔다
+    out: list = []
+
+    for i in range(POP_PER_RUN):
+        for attempt in range(8):
+            k = slot + attempt
+            if i == 0:
+                # 텍스트 전용 — 사진 없이 숫자와 문구만. 계절 문구를 붙여도 사진은 넣지 않는다.
+                type_label = "텍스트 전용"
+                pool = [t for t in text_pool if month in t["months"] or nxt in t["months"]] if k % 3 else text_pool
+                theme = dict(_pop_pick(pool or text_pool, k * 29 + 1))
+                layout = _pop_pick(POP_TEXT_LAYOUTS, k * 23 + 8)
+                photo_scene = None
+            elif i == 1:
+                # 사진형 — 사진이 주인공인 틀.
+                type_label = "사진형"
+                pool = [t for t in photo_pool if month in t["months"] or nxt in t["months"]] if k % 4 else photo_pool
+                theme = dict(_pop_pick(pool or photo_pool, k * 31 + 2))
+                layout = _pop_pick(POP_PHOTO_LAYOUTS, k * 23 + 16)
+                photo_scene = _pop_pick(POP_PHOTO_SCENES, k * 37 + 4)
+            else:
+                # 계절·명절·특정데이 / 이미지 테마 — 이번 달에 맞는 테마와 이미지 테마를 번갈아.
+                if k % 2 == 0:
+                    seas = [t for t in POP_THEMES if t["kind"] in ("계절", "명절", "특정데이")]
+                    pool = [t for t in seas if month in t["months"] or nxt in t["months"]] or seas
+                    theme = dict(_pop_pick(pool, k * 29 + 3))
+                    type_label = "계절·특정데이"
+                else:
+                    imgs = [t for t in POP_THEMES if t["kind"] == "이미지 테마"]
+                    theme = dict(_pop_pick(imgs, k * 29 + 5))
+                    type_label = "이미지 테마"
+                use_photo = bool(theme.get("photo")) or type_label == "이미지 테마"
+                layout = _pop_pick(POP_PHOTO_LAYOUTS if use_photo else POP_TEXT_LAYOUTS, k * 37 + 12)
+                photo_scene = _pop_pick(POP_PHOTO_SCENES, k * 41 + 7) if use_photo else None
+
+            pal = _pop_pick(POP_PALETTES, k * 3 + i)
+            back = _pop_pick(POP_BACKS, k * 5 + i * 2)
+            border = _pop_pick(POP_BORDERS, k * 7 + i * 3)
+            badge = _pop_pick(POP_BADGES, k * 11 + i * 4)
+            ind = _pop_pick(POP_INDUSTRIES, k * 13 + i * 5)
+            font = _pop_pick(POP_FONTS, k * 17 + i * 6)
+            size = _pop_pick(POP_SIZES, k * 19 + i * 7)
+            # 손글씨 폰트는 손글씨 레이아웃에만 — 레이아웃과 크기도 짝을 맞춘다.
+            if font["name"] == "나눔손글씨 붓" and layout["name"] != "손글씨 메모":
+                font = POP_FONTS[0]
+            if layout["name"] == "세로 배너":
+                size = POP_SIZES[5]                  # 세로 배너는 X배너·기둥용
+            elif size["name"] == "계산대 미니" and layout["name"] in ("4컷 격자", "표형 4행"):
+                size = POP_SIZES[2]                  # 좁은 계산대에는 표·격자를 쓰지 않는다
+            sig = _pop_sig(type_label, pal, back, layout, theme, ind)
+            if sig not in used:
+                used.add(sig)
+                break
+
+        title = f"[POP 틀] {pal['name']} · {layout['name']} · {badge['name']} — {ind['name']} ({type_label})"
+        body = _pop_body(type_label=type_label, pal=pal, back=back, border=border, badge=badge,
+                         layout=layout, font=font, size=size, ind=ind, theme=theme, photo_scene=photo_scene)
+        out.append({
+            "id": f"pop-{stamp}-{slot % 10000}-{i + 1}",
+            "created_at": now.isoformat(timespec="seconds"),
+            "slot": slot,
+            "type": type_label,
+            "kind": "POP 틀",
+            "title": title,
+            "industry": ind["name"],
+            "season": theme["label"],
+            "theme": theme["label"],
+            "spec": {
+                "type": type_label,
+                "size": f"{size['name']} {size['spec']}",
+                "background": f"{pal['bg']} · {back['name']}",
+                "accent": pal["accent"],
+                "sub": pal["sub"],
+                "text_color": pal["text"],
+                "border": f"{border['name']} ({border['spec']})",
+                "badge": f"{badge['name']} ({badge['spec']})",
+                "layout": f"{layout['name']} ({layout['spec']})",
+                "font": f"{font['name']} ({font['spec']})",
+                "industry": ind["name"],
+                "season": theme["label"],
+                "photo": (photo_scene or {}).get("scene", ""),
+            },
+            "copy_slots": {
+                "title": theme["copies"][0],
+                "sub": ind["sub"],
+                "price": "3,900",
+                "unit": ind["unit"],
+                "period": "이번 주말까지",
+                "footer": ind["caution"],
+            },
+            "sig": sig,
+            "body": body,
+            "tags": ["POP", type_label, ind["name"], theme["label"]],
+            "est_min": 20,
+            "cta": [{"label": "마트 업무 화면", "url": "https://wewinjps.github.io/nighthawk-command/#view-ops"}],
+        })
+    return out
+
 
 CATEGORY_LABEL = {
     "content": "무인 수익 콘텐츠·카피",

@@ -17,6 +17,7 @@ import os
 import re
 import socket
 import ssl
+import subprocess
 import sys
 import time
 import urllib.error
@@ -28,23 +29,30 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from production_bank import (build_production, production_counts, CATEGORY_COUNT,
-                                 CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY)
+                                 CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY,
+                                 build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
     build_production = None
     production_counts = None
+    build_pop_templates = None
     CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "brief": 4}
     CATEGORY_LABEL = {}
     PER_RUN_TOTAL = 43
     PER_DAY_TOTAL = 516
     RUNS_PER_DAY = 12
+    POP_PER_RUN = 3
+    POP_QUEUE_KEEP = 240
+    POP_TYPE_LABEL = {"텍스트 전용": "텍스트 전용", "사진형": "사진형",
+                      "계절·특정데이": "계절·특정데이", "이미지 테마": "이미지 테마"}
     print(f"[autopilot] 생산 모듈을 읽지 못했습니다: {_exc.__class__.__name__}", file=sys.stderr)
 
 KST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.io/nighthawk-command/)"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "data", "live-status.json")
+POP_QUEUE_OUT = os.path.join(ROOT, "data", "pop-templates-queue.json")
 THENUS_MODULE_ID = "m-thenus-revival"   # 「그때우리」 리뉴얼·기부 모델 연구 숙제 카드
 
 # (id, 보이는 이름, 주소, 묶음, 타임아웃초)
@@ -348,7 +356,7 @@ def krw(v: float) -> str:
     return f"{round(v):,}원"
 
 
-def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
+def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = None) -> dict:
     """무인 생산 라인 — 계산 브리핑 4건 + 콘텐츠 15건 + 스토어 입구 6건 + 공모전 12건 + 영업 발굴 6건.
 
     법적 위험을 줄이라: 사실(환율·수수료·응답시간)만 쓰고, 전망·추천·보장은 쓰지 않는다.
@@ -467,6 +475,8 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
+    # 마트 POP 신규 틀 — 기존 43건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
     for cat in ("content", "storefront", "contest", "growth", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
@@ -491,6 +501,13 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
             "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 브리핑 4건 = 회차 43건, 하루 12회 = 516건을 새로 만듭니다.",
+            "pop": {
+                "per_run": POP_PER_RUN,
+                "count_this_run": len(pop_templates),
+                "types": list(POP_TYPE_LABEL.values()),
+                "queue_file": "data/pop-templates-queue.json",
+                "note": "마트 POP 신규 틀을 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 43건 숫자에는 포함하지 않습니다.",
+            },
         },
         "monitor": {
             "separated": True,
@@ -499,11 +516,14 @@ def build_content(fx: dict, blog: dict, tistory: dict) -> dict:
             "note": "앱·채널 헬스체크 15곳은 '모니터링' 화면에서만 봅니다(생산 라인과 분리).",
         },
         "items": items,
+        "pop_templates": pop_templates,
         "legal": {"banned_words": BANNED, "hits": []},
     }
 
     # 금칙어는 실제 문구에만 검사한다(금칙어 목록 자체는 제외).
-    body_text = json.dumps(payload["items"], ensure_ascii=False) + payload["notice"] + payload["how"]
+    body_text = (json.dumps(payload["items"], ensure_ascii=False)
+                 + json.dumps(payload.get("pop_templates") or [], ensure_ascii=False)
+                 + payload["notice"] + payload["how"])
     hits = [w for w in BANNED if w in body_text]
     if hits:
         raise SystemExit(f"[autopilot] 금칙어가 생성문에 들어갔습니다: {hits}")
@@ -585,6 +605,102 @@ def attach_cumulative(content: dict, path: str) -> dict:
     return content
 
 
+def load_pop_signatures() -> set:
+    """POP 틀 창고(data/pop-templates-queue.json)에서 이미 쓴 조합 서명을 읽는다.
+
+    같은 색×배경×레이아웃×테마×업종 조합이 다시 나오지 않게 하려고 쓴다.
+    파일이 없거나 깨졌으면 빈 집합으로 시작한다(생산은 계속된다).
+    """
+    try:
+        with open(POP_QUEUE_OUT, encoding="utf-8") as f:
+            doc = json.load(f)
+        return {str(t.get("sig")) for t in (doc.get("items") or []) if t.get("sig")}
+    except Exception:
+        return set()
+
+
+def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
+    """이번 회차 POP 틀을 창고에 쌓는다 — 최근 POP_QUEUE_KEEP종만 유지.
+
+    창고에는 '틀'만 남긴다(색·배경·테두리·배지·레이아웃·업종·시즌·문구 슬롯).
+    피드용 설명문(body)은 빼서 파일이 무수히 커지지 않게 한다.
+    """
+    doc = {"schema": 1, "updated_at": "", "count": 0, "keep_max": POP_QUEUE_KEEP,
+           "source": "scripts/production_bank.py build_pop_templates — 2시간마다 3종",
+           "note": "텍스트 전용·사진형·계절/특정데이·이미지 테마를 골고루 쌓습니다. 오래된 틀부터 밀려납니다.",
+           "by_type": {}, "items": []}
+    try:
+        with open(POP_QUEUE_OUT, encoding="utf-8") as f:
+            old = json.load(f)
+        if isinstance(old, dict) and isinstance(old.get("items"), list):
+            doc["items"] = [t for t in old["items"] if isinstance(t, dict)]
+    except Exception:
+        pass
+
+    seen = {str(t.get("id")) for t in doc["items"]}
+    added = 0
+    for t in content.get("pop_templates") or []:
+        if t.get("id") in seen:
+            continue
+        seen.add(t.get("id"))
+        doc["items"].append({
+            "id": t["id"], "created_at": t["created_at"], "slot": t.get("slot"),
+            "type": t["type"], "title": t["title"], "industry": t.get("industry", ""),
+            "season": t.get("season", ""), "spec": t.get("spec", {}),
+            "copy_slots": t.get("copy_slots", {}), "sig": t.get("sig", ""),
+            "tags": t.get("tags", []), "est_min": t.get("est_min", 20),
+        })
+        added += 1
+
+    dropped = max(0, len(doc["items"]) - POP_QUEUE_KEEP)
+    doc["items"] = doc["items"][-POP_QUEUE_KEEP:]
+    by_type: dict = {}
+    for t in doc["items"]:
+        k = t.get("type") or "기타"
+        by_type[k] = by_type.get(k, 0) + 1
+    doc["count"] = len(doc["items"])
+    doc["by_type"] = by_type
+    doc["updated_at"] = content.get("generated_at") or datetime.now(KST).isoformat(timespec="seconds")
+
+    summary = {
+        "per_run": POP_PER_RUN,
+        "count_this_run": added,
+        "queue_total": doc["count"],
+        "by_type": by_type,
+        "file": "data/pop-templates-queue.json",
+        "note": "POP 틀 창고는 최근 %d종만 유지합니다(2시간마다 3종 → 하루 36종)." % POP_QUEUE_KEEP,
+    }
+    if dropped:
+        summary["dropped"] = dropped
+    prod = content.setdefault("production", {})
+    prod["pop"] = dict(prod.get("pop") or {}, **summary)
+    content["pop"] = summary
+
+    if not dry_run:
+        os.makedirs(os.path.dirname(POP_QUEUE_OUT), exist_ok=True)
+        with open(POP_QUEUE_OUT, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+    return summary
+
+
+def stage_pop_queue() -> str:
+    """Actions 실행에서 POP 틀 창고 파일이 같은 커밋에 들어가게 '스테이징만' 한다.
+
+    워크플로(autopilot.yml)는 이 연결 토큰으로 수정할 수 없어(workflows 권한 없음),
+    스크립트가 자기 산출물 한 개만 git add 한다. 커밋·푸시는 워크플로가 그대로 한다.
+    """
+    if not os.environ.get("GITHUB_RUN_ID"):
+        return "POP 창고 — 로컬 실행이라 스테이징 생략"
+    try:
+        subprocess.run(["git", "add", "data/pop-templates-queue.json"],
+                       cwd=ROOT, check=True, timeout=30,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return "POP 창고 — data/pop-templates-queue.json 스테이징(워크플로 커밋에 포함)"
+    except Exception as e:  # noqa: BLE001 - 스테이징 실패해도 생산 기록은 남긴다
+        return f"POP 창고 — 스테이징 실패({type(e).__name__})"
+
+
 def write_summary(payload: dict, content: dict, path: str) -> None:
     """GitHub Actions 실행 요약(GITHUB_STEP_SUMMARY)에 남길 마크다운."""
     if not path:
@@ -602,6 +718,9 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
         f"- 누적: 오늘 {content['production'].get('daily_total', 0)}건 / {content['production'].get('runs_today', 0)}회차 · 전체 {content['production'].get('rolling_total', 0)}건"
         f" (하루 목표 {content['production'].get('per_day_target', PER_DAY_TOTAL)}건)",
+        f"- 마트 POP 틀: 이번 회차 {(content.get('pop') or {}).get('count_this_run', 0)}종 · "
+        f"창고 {(content.get('pop') or {}).get('queue_total', 0)}종 "
+        f"({', '.join(f'{k} {v}' for k, v in ((content.get('pop') or {}).get('by_type') or {}).items())})",
         "",
         "| 채널 | 코드 | 응답 |",
         "|---|---|---|",
@@ -659,8 +778,9 @@ def main() -> int:
     }
 
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    content = build_content(fx, blog, tistory)
+    content = build_content(fx, blog, tistory, load_pop_signatures())
     content = attach_cumulative(content, args.content_out)
+    pop = merge_pop_queue(content, dry_run=args.dry_run)
     ctext = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
     print(f"[autopilot] {payload['summary']['up']}/{payload['summary']['total']} 정상 · "
           f"평균 {payload['summary']['avg_ms']}ms · {payload['generated_at']}")
@@ -668,6 +788,10 @@ def main() -> int:
           f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} "
           f"· 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} "
           f"· 브리핑 {content['production']['counts']['brief']})")
+    print(f"[autopilot] 마트 POP 틀 {pop['count_this_run']}종 새로 생산 · 창고 {pop['queue_total']}종 "
+          f"({', '.join(f'{k} {v}' for k, v in (pop.get('by_type') or {}).items())})")
+    for t in (content.get('pop_templates') or []):
+        print(f"  · [{t['type']}] {t['title']}")
     if down:
         print("[autopilot] 응답 없음: " + ", ".join(down))
     write_summary(payload, content, args.summary)
@@ -718,6 +842,7 @@ def main() -> int:
             # 글로벌 누적(global_radar)까지 들어간 최신 객체를 그대로 쓴다.
             f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         print(f"[autopilot] 저장 → {os.path.relpath(args.out, ROOT)}, {os.path.relpath(args.content_out, ROOT)}")
+        print(f"[autopilot] {stage_pop_queue()}")
     else:
         print(text[:800])
         print(ctext[:800])
