@@ -972,6 +972,24 @@ def stage_pop_queue() -> str:
         return f"POP 창고 — 스테이징 실패({type(e).__name__})"
 
 
+def stage_daily_reports() -> str:
+    """Actions 실행에서 일자별 보고 파일이 같은 커밋에 들어가게 '스테이징만' 한다.
+
+    워크플로(autopilot.yml)는 이 연결 토큰으로 수정할 수 없어(workflows 권한 없음),
+    스크립트가 자기 산출물(data/daily-reports·reports-index.json)만 git add 한다.
+    커밋·푸시는 워크플로가 그대로 한다.
+    """
+    if not os.environ.get("GITHUB_RUN_ID"):
+        return "당일 보고 — 로컬 실행이라 스테이징 생략"
+    try:
+        subprocess.run(["git", "add", "data/daily-reports", "data/reports-index.json"],
+                       cwd=ROOT, check=True, timeout=30,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return "당일 보고 — data/daily-reports·reports-index.json 스테이징(워크플로 커밋에 포함)"
+    except Exception as e:  # noqa: BLE001
+        return f"당일 보고 — 스테이징 실패({type(e).__name__})"
+
+
 def write_summary(payload: dict, content: dict, path: str) -> None:
     """GitHub Actions 실행 요약(GITHUB_STEP_SUMMARY)에 남길 마크다운."""
     if not path:
@@ -1226,6 +1244,7 @@ def main() -> int:
         print(f"[autopilot] 당일 업무 보고 → {rep['path']} "
               f"(완료 {rep['totals']['done']} · 업로드 대기 {rep['totals']['queued']} · 생산 {rep['totals']['produced']}) "
               f"· 색인 {rep.get('index')}일")
+        print(f"[autopilot] {stage_daily_reports()}")
     else:
         print(text[:800])
         print(ctext[:800])
