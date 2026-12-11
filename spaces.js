@@ -293,19 +293,26 @@
     revs.forEach(function (rev) {
       var got = itemsOf(rev);
       var card = document.createElement("article");
-      card.className = "rev-card card";
+      card.className = "rev-card card" + (rev.focus ? " is-focus" : "");
       card.setAttribute("data-rev", rev.id);
       var list = got.length
         ? got.slice(0, 4).map(function (it) { return '<li><span class="tagchip">' + esc(it.track || it.category || "") + '</span> ' + esc(it.title) + "</li>"; }).join("")
         : '<li class="hint">다음 회차에 이 구성의 카드가 채워집니다.</li>';
+      var quotaRows = (rev.quota && rev.quota.length)
+        ? '<details class="rev-quota"><summary>🚦 채널별 하루 상한(자동화 미탐지 기준)</summary><table><thead><tr><th>채널</th><th>1일</th><th>간격</th></tr></thead><tbody>' +
+          rev.quota.map(function (q) { return "<tr><td>" + esc(q[0]) + "</td><td>" + esc(q[1]) + "</td><td>" + esc(q[2]) + "</td></tr>"; }).join("") +
+          "</tbody></table></details>"
+        : "";
       card.innerHTML =
         '<div class="rev-head"><span class="rev-no">' + esc(rev.no) + '</span>' +
           '<h3>' + esc(rev.emoji + " " + rev.name) + '</h3>' +
+          (rev.focus ? '<span class="focus-badge">🔥 ' + esc(rev.focus) + '</span>' : "") +
           '<span class="chip">' + (got.length ? "이번 회차 " + got.length + "건" : "자동 대기") + '</span></div>' +
         '<p class="rev-sub">' + esc(rev.sub) + '</p>' +
         '<ul class="rev-items">' + list + "</ul>" +
         '<div class="rev-meta"><span><b>올릴 곳</b> ' + esc(rev.sites) + '</span><span><b>수익 구조</b> ' + esc(rev.money) + '</span></div>' +
         '<div class="rev-safe"><b>🚦 업로드 안전선</b> ' + esc(rev.safety || "사이트별 1일 한도·발행 간격·중복 회피·법적 무결점") + '</div>' +
+        quotaRows +
         '<div class="rev-actions">' +
           '<button type="button" class="btn-mini accent" data-priority="' + esc(rev.id) + '">▶ 지금 우선 실행</button>' +
           '<button type="button" class="btn-mini" data-askrev="' + esc(rev.id) + '">지시 직접 쓰기</button>' +
@@ -316,14 +323,14 @@
     $$("[data-priority]", box).forEach(function (b) {
       b.addEventListener("click", function () { runPriority(b.getAttribute("data-priority")); });
     });
-    // 공통 안전 기준 — 접어서 맨 위에 둔다
+    // 공통 안전 기준 — 접어서 맨 아래에 둔다(중점 구성이 첫 칸에 오게)
     var rule = D.uploadRule || null;
     if (rule && rule.lines && rule.lines.length) {
       var det = document.createElement("details");
       det.className = "card upload-rule";
       det.innerHTML = "<summary><b>🚦 " + esc(rule.title || "사이트별 업로드 안전 기준") + "</b><span>모든 트랙 공통 · 눌러서 보기</span></summary>" +
         "<ul>" + rule.lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
-      box.insertBefore(det, box.firstChild);
+      box.appendChild(det);
     }
     $$("[data-askrev]", box).forEach(function (b) {
       b.addEventListener("click", function () { askRevenue(b.getAttribute("data-askrev"), true); });
@@ -412,7 +419,8 @@
         '<button type="button" class="btn-mini accent" id="refSave">저장</button></div>' +
       '<div class="ref-row"><span class="ref-now" id="refNow">' + (saved ? '저장됨: <a href="' + esc(saved) + '" target="_blank" rel="noopener">' + esc(saved) + "</a>" : "아직 저장된 링크가 없습니다.") + '</span></div>' +
       '<p class="hint"><b>어디서 받나요</b> ' + esc(info.where || "") + "<br><b>보상</b> " + esc(info.reward || "") +
-      "<br><b>확인</b> " + esc(info.checked || "") + "</p>" +
+      "<br><b>확인</b> " + esc(info.checked || "") +
+      "<br><b>7일 점검 주기</b> " + esc(refCycleLine()) + "</p>" +
       '<div class="rev-actions"><button type="button" class="btn-mini" id="refAsk">🎁 추천 문구 3종 만들기</button>' +
       '<a class="btn-mini" href="https://wepickle.app" target="_blank" rel="noopener">피클 앱 열기 ↗</a></div>';
     var save = $("#refSave");
@@ -431,12 +439,66 @@
       var sys = spaceSystem("referral", "🎁 피클 친구추천",
         "내 추천 링크를 넣어 3곳에 올릴 문구를 만든다. 링크가 없으면 '[내 추천 링크]' 자리표시자로 두고 게시하지 말라고 적는다. 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 쓴다.");
       var user = "[대표 지시]\n" + (rev.ask || "피클 친구추천 문구 3종을 만들어 주세요.") +
-        "\n\n[내 추천 링크] " + (link || "아직 없음 — [내 추천 링크] 자리표시자로 두세요");
+        "\n\n[내 추천 링크] " + (link || (D.referral || {}).savedLink || "");
       ask("🎁 피클 친구추천 문구", sys, user);
     });
   }
 
   /* ── 📋 업무 보고 ── */
+  /* 7일 주기 다음 점검일 — data.js referral.anchor / checkDays 기준 */
+  function refCycleLine() {
+    var info = (D.referral || {});
+    var days = info.checkDays || 7;
+    var anchor = info.anchor || "";
+    if (!anchor) return (info.how || "");
+    var a = new Date(anchor + "T00:00:00+09:00");
+    if (isNaN(a.getTime())) return (info.how || "");
+    var now = new Date();
+    var t = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
+    var today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    var gap = Math.round((today - t) / 86400000);
+    if (gap < 0) gap = 0;
+    var left = (days - (gap % days)) % days;
+    var next = new Date(today.getTime() + left * 86400000);
+    var label = next.getUTCFullYear() + "-" + ("0" + (next.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + next.getUTCDate()).slice(-2);
+    return (left === 0 ? "오늘입니다 — 링크를 새 창에서 열어 확인하세요(" + label + ")" : label + " (주기 " + ((gap % days) + 1) + "/" + days + "일차)") +
+      " · " + (info.how || "");
+  }
+
+  /* ── 🛍️ 해외 제휴·광고수익 무인화 파이프라인 ── */
+  function renderAffiliate() {
+    var box = $("#affBox");
+    if (!box) return;
+    var P = (D.affiliatePipeline || {});
+    if (!P.networks) { box.innerHTML = ""; return; }
+    var A = P.amazon || {};
+    var rows = (P.networks || []).map(function (n) {
+      return "<tr><td><b>" + esc(n[0]) + "</b></td><td>" + esc(n[2]) + "</td><td>" + esc(n[3]) + "</td><td>" + esc(n[4]) + "</td></tr>";
+    }).join("");
+    var sites = (P.sites || []).map(function (s) {
+      return '<li><a href="' + esc(s[4]) + '" target="_blank" rel="noopener"><b>' + esc(s[0]) + "</b></a> — " + esc(s[1]) +
+        ' <span class="tagchip">' + esc(s[2]) + "</span> <span class=\"hint\">" + esc(s[3]) + "</span></li>";
+    }).join("");
+    box.innerHTML =
+      '<p class="hint">' + esc(P.asOf || "") + " · 전부 0원으로 시작하고, 로그인·신청 버튼은 사람이 누릅니다.</p>" +
+      '<ol class="aff-steps">' + (P.steps || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>" +
+      '<div class="aff-amazon card">' +
+        '<div class="rev-head"><h3>📦 ' + esc(A.name || "Amazon Associates") + '</h3><span class="chip">승인 = 180일 내 3건 판매</span></div>' +
+        '<ul class="rev-items">' +
+          "<li><b>승인</b> " + esc(A.approval || "") + "</li>" +
+          "<li><b>사이트 기준</b> " + esc(A.siteRule || "") + "</li>" +
+          "<li><b>정산</b> " + esc(A.pay || "") + "</li>" +
+          "<li><b>한국 계좌</b> " + esc(A.payKr || "") + "</li>" +
+          "<li><b>금지</b> " + esc(A.rules || "") + "</li>" +
+        "</ul>" +
+        '<div class="rev-actions"><a class="btn-mini accent" href="' + esc(A.url || "https://affiliate-program.amazon.com") + '" target="_blank" rel="noopener">Amazon Associates 열기 ↗</a></div>' +
+      "</div>" +
+      '<div class="aff-table-wrap"><table class="aff-table"><thead><tr><th>프로그램</th><th>요율</th><th>정산</th><th>메모</th></tr></thead><tbody>' +
+        rows + "</tbody></table></div>" +
+      '<h4 class="aff-h4">추가 판매·광고수익 사이트</h4><ul class="aff-sites">' + sites + "</ul>" +
+      '<div class="rev-safe"><b>🚦 안전선</b> ' + (P.safety || []).map(esc).join(" · ") + "</div>";
+  }
+
   var REP = { tab: "today", day: "", index: null };
   function fetchJson(url) {
     return fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
@@ -590,6 +652,7 @@
     initAppSpace();
     initReportTabs();
     renderReferral();
+    renderAffiliate();
     loadContent(function () {
       renderRevenue();
       renderReports();
@@ -602,7 +665,7 @@
       }
     });
   }
-  window.NH_SPACES = { priority: runPriority, instruct: runAppAsk, render: renderRevenue, reports: renderReports, today: kstToday };
+  window.NH_SPACES = { priority: runPriority, instruct: runAppAsk, render: renderRevenue, reports: renderReports, today: kstToday, affiliate: renderAffiliate };
   window.NH_SPACES_COPY = function (text) { copyText(text, "링크를 복사했습니다"); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

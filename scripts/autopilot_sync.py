@@ -33,7 +33,9 @@ try:
                                  build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL,
                                  YOUTUBE_CHANNELS, YT_PER_RUN, RIGHTS_NOTICE, RIGHTS_GATE,
                                  CONTESTS, WAVES_PER_RUN, WAVE_LABEL, QUALITY_PASS,
-                                 UPLOAD_PLAN, build_referral)
+                                 UPLOAD_PLAN, build_referral, referral_cycle,
+                                 COUPANG_FOCUS, COUPANG_DAILY_QUOTA, COUPANG_DAILY_TOTAL,
+                                 AMAZON_ASSOCIATES, AFFILIATE_NETWORKS, REVENUE_SITES, REFERRAL_LINK)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
@@ -43,13 +45,21 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     build_referral = None
     YOUTUBE_CHANNELS = []
     YT_PER_RUN = 3
+    referral_cycle = None
+    COUPANG_FOCUS = {}
+    COUPANG_DAILY_QUOTA = []
+    COUPANG_DAILY_TOTAL = ""
+    AMAZON_ASSOCIATES = {}
+    AFFILIATE_NETWORKS = []
+    REVENUE_SITES = []
+    REFERRAL_LINK = ""
     RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
     RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
     CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
-                      "youtube": 3, "coupang": 6, "brief": 2}
+                      "youtube": 3, "coupang": 8, "affiliate": 2, "brief": 2}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 29
-    PER_DAY_TOTAL = 348
+    PER_RUN_TOTAL = 33
+    PER_DAY_TOTAL = 396
     RUNS_PER_DAY = 12
     CONTESTS = []
     WAVES_PER_RUN = 1
@@ -693,7 +703,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         picks.append(others[slot % len(others)])
     items = [it for it in items if it.get("category") != "brief"] + picks[:CATEGORY_COUNT["brief"]]
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "brief"):
+    for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
             raise SystemExit(f"[autopilot] 생산량 부족 — {counts} "
                              f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
@@ -707,6 +717,20 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     qrate = round(100 * (len(scored) - len(failed)) / len(scored)) if scored else 0
     if scored and qrate < QUALITY_PASS:
         raise SystemExit(f"[autopilot] 품질 미달 — 통과율 {qrate}% (기준 {QUALITY_PASS}%) · {failed[:3]}")
+
+    # 피클 친구추천 — 7일 주기 점검표 + 링크 생존 확인(공개 주소만, 로그인 없음)
+    try:
+        ref_check = referral_cycle(now) if referral_cycle else {"link": REFERRAL_LINK, "check_days": 7}
+    except Exception:                      # noqa: BLE001 - 점검표가 없어도 발행은 계속한다
+        ref_check = {"link": REFERRAL_LINK, "check_days": 7}
+    if REFERRAL_LINK:
+        st, rbody, rms, rerr = fetch(REFERRAL_LINK, 20)
+        text = rbody.decode("utf-8", "ignore")
+        ref_check.update({"http": st, "http_ms": round(rms), "http_error": rerr,
+                          "ok": st == 200 and ("피클" in text or "Pickle" in text),
+                          "checked_at": now.isoformat(timespec="seconds")})
+    else:
+        ref_check["ok"] = False
 
     payload = {
         "schema": 2,
@@ -723,7 +747,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "회차당 핵심 묶음 27건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5(피클 추천·글로벌 무인자동화 포함) · 유튜브 3채널 3 · 쿠팡 2트랙 6) + 브리핑 2건 = 29건, 하루 12회 상한 348건. 건수를 늘리는 대신 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 점수 80점 미만 카드가 20%를 넘으면 발행을 멈춥니다.",
+            "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건, 하루 12회 상한 396건. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
             "quality": {
                 "pass_line": QUALITY_PASS,
                 "scored": len(scored),
@@ -742,16 +766,36 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                 "⑤ 고상금 공모전": {"category": "contest", "items": counts.get("contest", 0)},
                 "⑥ 영업·제휴·B2B": {"category": "growth", "items": counts.get("growth", 0) - 1},
                 "⑦ 피클 친구추천": {"category": "growth", "items": 1,
-                                  "note": "내 추천 링크를 복사해 넣는 자리표시자. 링크가 없으면 게시하지 않습니다."},
+                                  "link": REFERRAL_LINK,
+                                  "note": "실제 초대 링크(2026-12-12 열림 확인)를 문구에 그대로 넣습니다. 7일마다 링크·티켓 지급을 점검합니다."},
                 "⑧ 글로벌 무인자동화 발굴": {"category": "growth", "items": 1,
                                           "note": "회차마다 전 세계 마켓플레이스 12개 각도를 돌아가며 새 수익원 1건을 발굴(0원·자체 제작)."},
+                "⑨ 해외 제휴·광고수익 무인화": {"category": "affiliate", "items": counts.get("affiliate", 0),
+                                          "note": "아마존 어소시에이트·K-뷰티 제휴(StyleKorean·Jolse·YesStyle)·Rakuten/Impact·추가 판매 사이트(Medium·Reddit·Quora·Shorts)·AdSense를 6각도로 돌립니다."},
+            },
+            "focus": {
+                "coupang2": COUPANG_FOCUS,
+                "daily_quota": [{"track": t, "channel": c, "daily": d, "gap": g, "note": n}
+                                for t, c, d, g, n in COUPANG_DAILY_QUOTA],
+                "daily_total": COUPANG_DAILY_TOTAL,
+                "rule": "게시는 사람이 직접. 채널별 하루 상한·최소 간격을 넘기지 않고, 같은 상품·문구를 두 채널에 동시에 올리지 않는다(매크로·도배 미사용).",
+            },
+            "affiliate_pipeline": {
+                "amazon": AMAZON_ASSOCIATES,
+                "networks": [{"name": n, "site": u, "rate": r, "pay": p, "note": nt, "order": o}
+                             for n, u, r, p, nt, o in AFFILIATE_NETWORKS],
+                "sites": [{"name": n, "role": d, "daily": dl, "rule": nt, "url": u} for n, d, dl, nt, u in REVENUE_SITES],
+                "order": "① 승인 준비(StyleKorean → Awin → 아마존) ② 링크 배치(블로그 표 아래·핀 설명·Quora 답변) ③ 정산 확인(한국 계좌·PayPal·기프트카드)",
+                "zero_won": "가입·신청은 전부 0원입니다. 결제·구독이 필요한 단계는 하지 않습니다.",
             },
             "upload_safety": {"source": "production_bank.UPLOAD_SAFETY",
                               "rule": "사이트별 1일 한도·발행 간격·중복/매크로 회피·법적 무결점을 카드마다 up.safety 로 붙인다. 플랫폼 공지가 우선."},
             "referral": {
-                "status": "저장된 추천 링크 없음 — 대시보드 '피클 친구추천' 카드에서 입력·저장",
+                "link": REFERRAL_LINK,
+                "status": "실제 초대 링크 사용 중(2026-12-12 '피클 초대장' 페이지 200 확인)",
                 "where": "피클 앱 → My Pickle → 사용량 → 초기화 티켓 획득하기 → 친구 초대",
                 "reward": "친구가 초대 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓",
+                "cycle": ref_check,
             },
             "youtube": {
                 "per_run": YT_PER_RUN,

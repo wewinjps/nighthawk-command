@@ -1,6 +1,6 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
    콘텐츠 45건 · 스토어 입구 18건 · 공모전 패키지 36건 · 영업 발굴 18건 · 유튜브 3채널 24건 ·
-   쿠팡파트너스 2트랙 6건 · 브리핑 2건 = 회차당 핵심 묶음 29건(2026-12-12 재편).
+   쿠팡파트너스 2트랙 8건(중점) · 해외 제휴·광고수익 2건 · 브리핑 2건 = 회차당 핵심 묶음 33건(2026-12-12 재편).
    카드 하나에 ▸초안 → ▸실행 → ▸점검을 합쳐 넣고, 올릴 곳·순서·품질 점수를 함께 보여준다.
    같은 재료라도 다른 작업 카드로 만든다. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
    노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집·쿠팡 제휴)가 매 회차 나온다.
@@ -14,17 +14,18 @@
 (function () {
   "use strict";
   var CACHE_KEY = "nh.content.v3";
-  var ORDER = ["content", "storefront", "contest", "growth", "youtube", "coupang", "brief"];
+  var ORDER = ["content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate", "brief"];
   var TITLE = {
     content: "무인 수익 콘텐츠·카피",
     storefront: "스토어 입구·전환 업그레이드",
     contest: "고상금 공모전 1등 패키지",
     growth: "신규 수익·영업 발굴",
     youtube: "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
-    coupang: "쿠팡파트너스 2트랙 (①국내 직구 · ②해외 K-상품)",
+    coupang: "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품)",
+    affiliate: "🛍️ 해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
     brief: "오늘의 계산 브리핑"
   };
-  var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", coupang: "🔗", brief: "🧮" };
+  var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", coupang: "🛒", affiliate: "🛍️", brief: "🧮" };
   var $ = function (s) { return document.querySelector(s); };
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -133,7 +134,7 @@
       '<div class="pmeta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + tags + "</div>" +
       '<div class="feed-body" hidden></div>' +
       '<div class="feed-cta">' + cta + "</div>";
-    // 회차 29건이 한 화면에 들어오므로 본문은 펼칠 때 처음 한 번만 그립니다(폰에서 버벅임 방지).
+    // 회차 33건이 한 화면에 들어오므로 본문은 펼칠 때 처음 한 번만 그립니다(폰에서 버벅임 방지).
     var bodyEl = card.querySelector(".feed-body");
     var drawn = false;
     var draw = function () {
@@ -167,6 +168,7 @@
       ["발굴", (c.growth || 0) + "건"],
       ["유튜브", (c.youtube || 0) + "건"],
       ["쿠팡 제휴", (c.coupang || 0) + "건"],
+      ["해외 제휴", (c.affiliate || 0) + "건"],
       ["브리핑", (c.brief || 0) + "건"],
       ["오늘 누적", (p.daily_total || 0) + "건"],
       ["전체 누적", (p.rolling_total || 0) + "건"]
@@ -208,7 +210,7 @@
     var roles = renderYoutubeRoles(d);
     if (roles) box.appendChild(roles);
     var items = d.items || [];
-    var buckets = { content: [], storefront: [], contest: [], growth: [], youtube: [], coupang: [], brief: [] };
+    var buckets = { content: [], storefront: [], contest: [], growth: [], youtube: [], coupang: [], affiliate: [], brief: [] };
     items.forEach(function (it) {
       var c = categoryOf(it);
       if (!buckets[c]) buckets[c] = [];

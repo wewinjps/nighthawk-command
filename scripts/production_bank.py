@@ -20,12 +20,16 @@
   · 남의 글·이미지를 쓰지 않는다. 문구는 전부 여기서 새로 쓴 초안이다.
   · 확인하지 않은 숫자(상금·배점·마감)는 단정하지 않고 '공고 원문 확인'으로 표시한다.
   · 공모전 36건 전부에 권리 고지(RIGHTS_NOTICE)·권리 이전형 점검(RIGHTS_GATE)을 붙인다.
+  · 쿠팡 2트랙은 2026-12-12부터 '중점 트랙'이다 — 회차당 8건(국내 4 + 해외 4)으로 비중을 올리고,
+    카드마다 채널별 '하루 게시 상한'(인스타 1~2 · 틱톡 2~3 · 페북/스레드/X 2~4)을 붙인다.
   · 쿠팡 18건 전부에 공정위 대가성 문구를 붙이고 비체험 허위후기를 쓰지 않는다.
+  · 해외 제휴·광고수익(affiliate)은 아마존 어소시에이트·K-뷰티 제휴·Rakuten/Impact·추가 판매 사이트를
+    '무인 파이프라인'으로 설계한 카드 2건을 매 회차 낸다(0원 · 로그인은 사람 · 확인한 값만).
   · 같은 내용이 매회 반복되지 않도록 회차(slot)에 따라 시작 위치를 옮겨 뽑는다.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
 
@@ -3608,6 +3612,46 @@ CU_EXAMPLE_LINK = "https://link.coupang.com/a/jn8UDHEk5k"   # 2026-12-11 실제 
 CU_FREE_SHIP_LINE = "29,800원 이상 무료배송, 그 외 2,500원"   # 로켓직구 상품 페이지 표기
 CU_PRICE_DATE = "2026-12-11 쿠팡 화면 기준"
 
+# ── 🛒 쿠팡 2트랙 중점 모드 (2026-12-12 대표 지시 #30104) ──────────────────
+# "쿠팡파트너스 자동화 걸리지 않는 선에서 최대한 내가 올릴 수 있는 최대치를 틱톡·인스타에,
+#  페이스북·X·외국 유저 사이트에는 국내제품/배송 가능한 인기 순으로 — 한동안 중점적으로"
+#  → 회차 구성을 6건에서 8건(국내 4 + 해외 4)으로 올리고, 카드마다 채널별 '하루 게시 상한'을 붙인다.
+#  자동화는 문안·순서·점검까지만. 로그인·게시 버튼은 사람이 누른다(매크로 미사용 = 탐지 대상 행위 없음).
+COUPANG_FOCUS = {
+    "on": True,
+    "label": "최우선 중점 트랙",
+    "since": "2026-12-12",
+    "review": "2027-01-31 재검토(그때까지 중점 유지)",
+    "why": "쿠팡파트너스는 최종승인과 단축 링크 발급이 끝나 '오늘 바로 클릭이 수익으로 이어지는' 유일한 제휴 채널입니다.",
+    "share": "회차 33건 중 8건(24%) — 9개 구성 중 단일 최대 비중",
+    "rule": "게시는 사람이 직접, 채널별 하루 상한과 최소 간격을 넘기지 않는다. 같은 상품·같은 문구를 두 채널에 동시에 올리지 않는다.",
+}
+
+# 채널별 하루 게시 상한 — '자동화에 걸리지 않는 선'의 우리 쪽 보수 운영선.
+# (트랙, 채널, 하루 상한, 최소 간격, 메모)
+COUPANG_DAILY_QUOTA = [
+    ("① 국내 직구", "인스타그램 @hamster.711739", "1~2건", "2시간", "릴스 1 + 캐러셀 1"),
+    ("① 국내 직구", "틱톡 @user4879720395752", "2~3건", "2시간", "같은 9:16을 재업로드(자막만 다르게)"),
+    ("① 국내 직구", "네이버 블로그", "1~2건", "30분", "색인 먼저 · 본문 1,800자"),
+    ("① 국내 직구", "티스토리", "1~2건", "30분", "네이버와 제목·첫 문단 다르게"),
+    ("① 국내 직구", "핀터레스트", "3장 이내", "20분", "세로 1000×1500"),
+    ("② 해외 K-상품", "페이스북 Ps Jang", "2~4건", "1시간", "영문 · 제휴 고지"),
+    ("② 해외 K-상품", "스레드 @ps._.1982", "2~4건", "1시간", "짧은 글 연속 금지"),
+    ("② 해외 K-상품", "X @jangpyeongse2", "2~4건", "1시간", "링크는 첫 답글"),
+    ("② 해외 K-상품", "영문 블로그", "1건", "1시간", "검색 색인용 장문"),
+]
+COUPANG_DAILY_TOTAL = "하루 상한 합계 14~24건(국내 7~11 · 해외 7~13) — 채널 중복 없이 역할을 나눠 쓴다"
+
+# ── 🎁 피클 친구추천 — 링크 유효성·리셋 주기 (2026-12-12) ─────────────────
+# 대표 지시: "피클친추버튼도 리셋자주(관리)시켜서 되게 해주고".
+# 초대 링크는 2026-12-12 직접 열어 '피클 초대장' 페이지(HTTP 200)를 확인했다.
+# 링크 자체의 만료는 공지된 바 없지만, 초대 보상(전체 초기화 티켓)은 '친구가 링크로 가입을 마쳐야' 들어오므로
+# 7일마다 ① 링크가 열리는지 ② 가입·티켓 지급 이력이 늘었는지 ③ 문구·게시 위치를 바꿀지를 점검한다.
+REFERRAL_LINK = "https://pickle.com/i/3VKG6LFQJ482"
+REFERRAL_CHECK_DAYS = 7
+REFERRAL_ANCHOR = date(2026, 12, 12)      # 첫 점검일 — 7일마다 같은 요일
+REFERRAL_APP = "https://pickle.com"
+
 # ① 국내 직구 트랙 채널 표 (2026-12-11 부계정 개설분 반영).
 # 핸들이 바뀌면 이 표만 고치면 5채널 복붙·링크 동선 문안에 그대로 반영된다.
 DK_CHANNELS = [
@@ -4240,17 +4284,55 @@ def _cu_gl_check_body(p: dict, slot: int) -> str:
     )
 
 
-def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -> list:
-    """쿠팡파트너스 2트랙 생산 팩 6건(한 겹) — 국내 직구 3 + 해외 K-상품 3.
+def _cu_kr_pin_body(p: dict, slot: int) -> str:
+    """국내 직구 트랙 ④ 핀·숏폼 보조 세트 — 같은 상품을 '저장'과 '숏폼'으로 한 번 더 잡는 카드.
 
-    회차 안에서 3겹을 돌리므로 겹마다 slot 이 달라져 상품이 바뀐다(18건/회차).
-    고지 문구(공정위 대가성 표기)와 비체험 허위후기 금지 원칙은 모든 겹에 그대로 붙는다.
+    릴스·5채널 카드와 상품이 겹치지 않게 두 번째 상품(b)으로만 만든다.
+    핀은 이미지 3장, 틱톡은 같은 9:16의 2차 업로드(자막만 교체), 스토리는 링크 스티커 한 장.
+    """
+    c0, c1, c2 = p["crit"]
+    price = p.get("price", "오늘 가격 확인")
+    return (
+        "**트랙** ① 국내 직구 — 핀·숏폼 보조 세트(같은 상품을 저장·재업로드로 한 번 더)\n"
+        f"**상품** {p['name']} · **검색어** `{p['search']}` · **오늘 가격** {price} ({CU_PRICE_DATE})\n\n"
+        "**① 핀터레스트 3장(세로 1000×1500 · 직접 촬영·직접 그린 그래픽만)**\n"
+        f"- 1번(표지): 큰 글씨 `{p['short']}` + 아래 작게 `{p['origin']} 직구 {p['cat']}`\n"
+        f"- 2번(체크리스트): `{c0}` / `{c1}` / `{c2}` 세 줄 + 체크박스 그림\n"
+        f"- 3번(가격·배송): `{price}` / `{CU_FREE_SHIP_LINE}` — 가격은 캡처한 날짜를 이미지 안에 작게 넣습니다\n"
+        f"- 핀 제목은 검색어(`{p['search']}`)를 그대로, 설명 첫 문장은 `{p['hook']}`로 시작합니다.\n"
+        "- 설명란 2번째 줄에 대가성 문구: " + CU_DISCLOSURE + "\n"
+        "- 링크는 리틀리 페이지(" + CU_LITTLY + ")로 연결합니다(핀에서 단축 링크 직접 노출하지 않음).\n\n"
+        "**② 틱톡 2차 업로드(같은 9:16 · 자막만 교체)**\n"
+        f"- 0~3초 자막: `{p['problem']}` → 3~12초: 세 기준을 한 줄씩 → 12~18초: `{price}` · 배송 조건\n"
+        f"- 마지막 2초: `{CU_DISCLOSURE_SHORT}`\n"
+        "- 인스타 릴스와 같은 영상을 올릴 때는 첫 자막·첫 소리를 바꿉니다(같은 파일 그대로 재업로드는 도달이 줄어듭니다).\n\n"
+        "**③ 인스타 스토리·하이라이트**\n"
+        "- 스토리 1장: 상품 사진 + ‘프로필 링크’ 스티커 → 리틀리 해당 상품 블록으로 바로 연결\n"
+        "- 하이라이트 이름 ‘구매링크’는 하나만 유지하고, 상품이 바뀌면 그 안에 추가합니다(지우고 다시 만들지 않음).\n\n"
+        "▸ 실행(오늘 12분)\n"
+        "1. 핀 3장을 만든 뒤 20분 간격으로 하나씩 올립니다(하루 3장 상한).\n"
+        "2. 틱톡은 인스타 릴스 후 최소 2시간 뒤에 올립니다.\n"
+        "3. 스토리는 상품이 바뀔 때만 1장, 하이라이트는 그대로 둡니다.\n\n"
+        "▸ 점검\n"
+        "- 핀 저장수 vs 클릭수: 저장만 늘고 클릭이 0이면 3번(가격) 카드의 문구를 바꿉니다.\n"
+        "- 게시 후 24시간 안에 파트너스 리포트 클릭을 확인합니다(리틀리 클릭과 숫자가 다를 수 있음).\n"
+        + _cu_footer()
+    )
+
+
+def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -> list:
+    """쿠팡파트너스 2트랙 생산 팩 8건 — 국내 직구 4 + 해외 K-상품 4(중점 모드).
+
+    2026-12-12 대표 지시(#30104)로 6건 → 8건. 국내는 상품 2종에 카드 4장(릴스·5채널·링크동선·핀/숏폼),
+    해외는 상품 2종에 카드 4장(영문 포스트 2종·제휴 경로·배송/통관 점검)이다.
+    카드마다 `quota`(채널별 하루 게시 상한)와 `focus`(중점 트랙 표시)가 붙는다.
+    고지 문구(공정위 대가성 표기)와 비체험 허위후기 금지 원칙은 모든 카드에 그대로 붙는다.
     """
     now = now or datetime.now(KST)
     stamp = now.strftime('%m%d%H')
-    base = slot + (wave - 1) * 2      # 겹마다 두 칸씩 밀어(3겹=6종) 같은 회차 안 중복 상품 제거
+    base = slot + (wave - 1) * 2      # 겹마다 두 칸씩 밀어 같은 회차 안 중복 상품 제거
     a, b = _dk_pick(base, 2)
-    g = _ok_pick(base, 1)[0]
+    g, h = _ok_pick(base, 2)
     specs = [
         ("국내 직구", "로켓직구 릴스", a["cat"],
          f"①국내 직구 릴스 20초 — {a['name']} ({a['origin']} 직구)",
@@ -4269,6 +4351,12 @@ def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -
          ["국내직구", "리틀리", "최종승인", "채널등록"], 10,
          [{"label": "쿠팡파트너스(내 정보 관리)", "url": CU_SITE},
           {"label": "리틀리 편집", "url": "https://app.litt.ly"}]),
+        ("국내 직구", "핀·숏폼 보조 세트", b["cat"],
+         f"①국내 직구 핀·숏폼 보조 세트 — {b['name']} (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+         _cu_kr_pin_body(b, slot),
+         ["국내직구", "핀터레스트", "숏폼", "스토리", b["cat"]], 12,
+         [{"label": "리틀리 페이지", "url": CU_LITTLY},
+          {"label": "핀터레스트", "url": "https://www.pinterest.com"}]),
         ("해외 K-상품", "K-상품 영문 포스트", g["cat"],
          f"②해외 K-상품 영문 포스트 — {g['kr']} (X·스레드·페북·영문 블로그)",
          _cu_gl_post_body(g, slot),
@@ -4286,6 +4374,12 @@ def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -
          _cu_gl_check_body(g, slot),
          ["해외K상품", "배송", "통관", "정산"], 10,
          [{"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"}]),
+        ("해외 K-상품", "K-상품 영문 포스트 2차", h["cat"],
+         f"②해외 K-상품 영문 포스트(2차 상품) — {h['kr']} (X·스레드·페북)",
+         _cu_gl_post_body(h, slot + 1),
+         ["해외K상품", "영문", "X", "스레드", "페이스북", h["cat"]], 15,
+         [{"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"},
+          {"label": "Threads 열기", "url": "https://www.threads.net"}]),
     ]
     items = []
     for i, (track, kind, cat, title, body, tags, est, cta) in enumerate(specs, 1):
@@ -4297,11 +4391,280 @@ def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -
             "sub_track": cat,
             "wave": wave,
             "wave_label": WAVE_LABEL[wave - 1],
+            "focus": COUPANG_FOCUS["label"],
+            "priority": 1,
             "title": title,
             "body": body,
             "cta": cta,
             "tags": tags,
             "est_min": est,
+            "quota": [{"channel": c, "daily": d, "gap": g_} for t, c, d, g_, _n in COUPANG_DAILY_QUOTA
+                      if t == track],
+            "made_at": now.isoformat(timespec="seconds"),
+        })
+    return items
+
+
+
+# ── 🛍️ 해외 제휴·광고수익 무인화 파이프라인 (2026-12-12 대표 지시 #30104) ─────
+# "아마존이나 외국쇼핑몰쪽 무인화도 생각좀해봐 난 중간에서 수익보는 형태든지, 판매사이트 더 많이 찾아 올려라.
+#  할수있다면 광고수익도 나게 같이해주고" → 매 회차 2건을 돌려, 승인 준비 → 링크 배치 → 정산 확인 순서로 굴린다.
+# 값은 2026-12-12 각 사 공식 도움말에서 확인한 것만 적었다. 못 확인한 것은 '확인 필요'로 남긴다.
+AMAZON_ASSOCIATES = {
+    "program": "Amazon Associates (amazon.com 미국 프로그램)",
+    "signup": "https://affiliate-program.amazon.com",
+    "approval": "가입 후 180일 안에 '적격 판매 3건'을 만들어야 심사한다. 그 뒤 1~2일 안에 결과 회신. 180일 내 3건을 못 채우면 신청이 철회되고 같은 ID로 복구되지 않는다.",
+    "site_rule": "심사 대상 사이트는 공개 상태이고, 광고를 빼도 읽히는 독창적 글이 10편 이상, 최근(대략 60일 안) 글이어야 한다. 비공개 그룹·유료벽 안쪽은 불가.",
+    "tracking": "링크 클릭 후 24시간 세션, 장바구니에 담으면 89일 안 결제까지 적립 대상. 내가 산 것은 적립 제외.",
+    "pay": "월말 마감 후 약 60일 뒤 지급. 미국 프로그램 최소액은 입금 $10 / 기프트카드 $10(최대 $2,000) / 수표 $100(수표 수수료 $15).",
+    "pay_kr": "국제 은행송금(Fx4Cash) 지원 국가 목록에 한국이 없다 → 한국 계좌 자동 입금은 이 목록 기준으로 안 된다. 남는 선택지는 아마존 기프트카드(최소 $10) 또는 수표(최소 $100·수수료 $15).",
+    "rules": "가격·재고를 직접 적지 않는다(페이지에서 자동 표시). 링크를 이메일·PDF·오프라인에 쓰지 않는다. 'As an Amazon Associate I earn from qualifying purchases.' 고지 필수.",
+    "so_what": "수익이 '현금'이 아니라 '아마존 기프트카드'로 쌓이는 구조라는 점을 먼저 알고 시작해야 한다. 현금 정산이 목적이면 K-뷰티·Awin 계열이 먼저다.",
+}
+
+# K-상품·해외몰 제휴 — 2026-12-11 각 사 페이지 + 2026-12-12 네트워크 도움말 확인분.
+AFFILIATE_NETWORKS = [
+    ("아마존 어소시에이트", "affiliate-program.amazon.com", "카테고리별(미국: 의류 4% · 도서 4.5% · 홈 3% · 식료품 1%)",
+     "기프트카드 $10 / 수표 $100", "3건 판매 후 심사 · 한국 계좌 송금 불가", 1),
+    ("StyleKorean", "stylekorean.com/affiliate", "최대 12%(등급별 · 신규 5.5~6%)",
+     "자체 대시보드", "가입 문턱 낮음 · K-뷰티 카탈로그 넓음", 1),
+    ("Jolse", "ui.awin.com/merchant-profile/90337", "7%", "Awin 경유",
+     "Awin 퍼블리셔 심사 필요 · 쿠키 30일", 2),
+    ("YesStyle", "yesstyle.com/en/affiliate-program.html", "본문 사이트 최대 10%(소셜 10% · 쿠폰 2~4%)",
+     "Awin/ShareASale/Commission Factory 경유", "쿠키 30일 · 셀프레퍼럴 제외", 2),
+    ("OLIVE YOUNG Global", "global.oliveyoung.com/influencer", "5~13%(매출 구간별)", "$20 이상 PayPal",
+     "한국 PayPal 계정 수취 불가 명시", 3),
+    ("Rakuten Advertising", "rakutenadvertising.com", "광고주별", "네트워크 정산",
+     "가입 무료·세금정보(W-8BEN) 필수 · 광고주별 트래픽 기준", 3),
+    ("Impact.com", "impact.com", "브랜드별", "브랜드 계약별",
+     "검증된 미디어 프로퍼티 1개 필수 · 마켓플레이스 심사 2영업일 내외", 3),
+    ("PartnerStack", "partnerstack.com", "파트너 프로그램별", "Stripe/PayPal",
+     "2026-12-03 신청 거절 이력 — 재신청은 실적 쌓인 뒤", 4),
+]
+
+# 추가 판매·유입·광고수익 사이트 — '지금 있는 글을 어디에 더 놓을 수 있나'.
+REVENUE_SITES = [
+    ("Medium", "영문 장문 재게시 + Partner Program", "1일 1건", "Stripe 정산 국가 확인 필요", "https://medium.com"),
+    ("Reddit", "서브레딧별 규정 안에서 답변·경험 공유", "1일 1개 서브레딧", "자기홍보 규정 확인 · 링크는 본문에 성격 표기", "https://www.reddit.com"),
+    ("Quora", "질문에 직접 답하는 글 + 링크", "1일 1답변", "질문-답변 관련성 없으면 스팸", "https://www.quora.com"),
+    ("YouTube Shorts", "세로 15~40초 K-상품·직구 팁", "채널당 1편", "수익화: 500구독자+3M 숏츠뷰(팬펀딩) · 1,000구독자+10M(광고)", "https://studio.youtube.com"),
+    ("Google AdSense", "영문 블로그·티스토리 광고 수익", "배치 점검 1회", "콘텐츠·배치 정책 · 클릭 유도 금지", "https://adsense.google.com"),
+    ("Pinterest", "K-상품 세로 핀 3장(제휴 고지 필수)", "1일 3장", "#ad 또는 '제휴 링크' 문장을 설명 2번째 줄에", "https://www.pinterest.com"),
+]
+
+
+def _aff_amazon(now: datetime) -> dict:
+    A = AMAZON_ASSOCIATES
+    body = "\n".join([
+        "▸ 초안 — 아마존 어소시에이트는 '가입'이 아니라 '3건 판매 후 심사'다.",
+        f"· 신청: {A['signup']} → 사이트·SNS 목록 등록(공개 상태 · 독창 글 10편 이상 · 최근 글).",
+        f"· 승인: {A['approval']}",
+        f"· 추적: {A['tracking']}",
+        "",
+        "▸ 실행(오늘 20분 — 0원)",
+        "1. amazon.com 어소시에이트에 신청하고, 심사 사이트로 **영문 블로그(moneyarchivelab.blogspot.com)** 를 적는다.",
+        "2. 블로그 글 10편이 '광고를 빼도 읽히는 글'인지 확인한다. 부족하면 이번 주 3편을 먼저 채운다(제휴 글만 10편이면 반려된다).",
+        "3. 승인 전에는 링크를 만들 수 없으므로, 그동안 링크를 넣을 글 3편의 위치(첫 문단 아래·표 아래·마무리)만 정해 둔다.",
+        "4. 승인 후 첫 링크는 'K-뷰티·주방 소품' 같은 실제로 사는 카테고리 1개로만 만든다.",
+        "",
+        "▸ 점검",
+        f"· 정산: {A['pay']}",
+        f"· 한국 계좌: {A['pay_kr']}",
+        f"· 금지: {A['rules']}",
+        f"· 판단: {A['so_what']}",
+    ])
+    return {
+        "kind": "아마존 파이프라인",
+        "track": "아마존 어소시에이트",
+        "title": "아마존 어소시에이트 — 승인 조건·정산 수단 점검(한국 계좌 송금 불가 확인)",
+        "body": body,
+        "tags": ["아마존", "어소시에이트", "해외제휴", "정산"],
+        "cta": [{"label": "Amazon Associates 신청", "url": A["signup"]},
+                {"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"}],
+        "est_min": 20,
+    }
+
+
+def _aff_amazon_place(now: datetime) -> dict:
+    body = "\n".join([
+        "▸ 초안 — 아마존 링크는 '글 안'에서만 산다. 이메일·PDF·오프라인은 정책 위반이다.",
+        "넣을 곳 3곳(지금 있는 글 기준)",
+        "① 영문 블로그: 리뷰·비교 글의 표 아래(가격 비교표 바로 다음) — 클릭이 가장 많이 나는 자리.",
+        "② Pinterest: 핀 설명 2번째 줄에 제휴 문장 + 링크(핀은 '저장'이 많아 시간이 지나도 클릭이 남는다).",
+        "③ Quora: 질문에 직접 답하는 답변 끝 1줄. 질문과 무관하면 달지 않는다.",
+        "",
+        "| 놓는 곳 | 왜 여기인가 | 하루 한도 | 하면 안 되는 것 |",
+        "|---|---|---|---|",
+        "| 블로그 표 아래 | 표를 보고 '가격'을 확인하려는 순간이라 클릭이 가장 자연스럽다 | 글 1편당 링크 1~2개 | 글마다 같은 링크 반복 |",
+        "| 핀 설명 2번째 줄 | 핀은 저장이 오래 남아 몇 주 뒤에도 클릭이 온다 | 하루 3장 이내 | 이미지에 링크 주소를 직접 쓰기 |",
+        "| Quora 답변 끝 | 검색으로 계속 유입되는 질문에 붙는다 | 하루 1답변 | 질문과 무관한 링크 |",
+        "",
+        "▸ 실행(오늘 15분)",
+        "1. 위 3곳 중 1곳을 골라, 이미 있는 글 1편에 링크 1개만 넣는다(한 글에 링크 3개 이상 넣지 않는다).",
+        "2. 링크 바로 위에 고지 1줄: “As an Amazon Associate I earn from qualifying purchases.”",
+        "3. 가격·재고는 직접 쓰지 않는다 — 아마존 위젯/링크 카드가 표시하게 둔다.",
+        "4. 다음 회차에 다른 1곳으로 넘어간다(같은 날 3곳 동시 배치 금지).",
+        "",
+        "▸ 점검",
+        "· 24시간 뒤 클릭 0이면 상품이 아니라 '첫 문단'을 바꾼다(누가 왜 사는지 먼저).",
+        "· 링크가 죽었는지(상품 페이지 404) 7일마다 확인한다 — 아마존 상품은 자주 내려간다.",
+        "· 같은 링크를 여러 계정에 동시에 올리지 않는다(정책 위반·계정 정지 사유).",
+    ])
+    return {
+        "kind": "아마존 링크 배치",
+        "track": "아마존 링크 배치",
+        "title": "아마존 링크 배치 — 영문 블로그·핀터레스트·Quora 3곳 동선",
+        "body": body,
+        "tags": ["아마존", "링크배치", "영문블로그", "핀터레스트", "Quora"],
+        "cta": [{"label": "영문 블로그 글쓰기", "url": "https://www.blogger.com"},
+                {"label": "Quora", "url": "https://www.quora.com"}],
+        "est_min": 15,
+    }
+
+
+def _aff_kbeauty(now: datetime) -> dict:
+    rows = "\n".join(f"| {n} | {site} | {rate} | {pay} | {_note} |" for n, site, rate, pay, _note, _p in AFFILIATE_NETWORKS[:4])
+    body = "\n".join([
+        "▸ 초안 — K-뷰티 제휴는 '가입 문턱' 순서로 간다. 요율이 높은 곳부터 가면 심사에서 막힌다.",
+        "| 프로그램 | 신청 페이지 | 요율 | 정산 | 메모 |",
+        "|---|---|---|---|---|",
+        rows,
+        "",
+        "▸ 실행(오늘 30분 — 0원)",
+        "1. StyleKorean 자체 제휴부터 신청(사이트: 영문 블로그 + 페이스북 페이지). 승인 전까지 링크를 쓰지 않는다.",
+        "2. Awin 퍼블리셔 가입 → Jolse·YesStyle 프로그램 신청(둘 다 Awin 경유). 사이트 심사에 '최근 글 3편'을 근거로 쓴다.",
+        "3. 승인된 곳의 링크로 이번 주 영문 포스트 1편에 배송 가능 국가를 직접 선택해 확인하고, 그 화면을 근거로 남긴다.",
+        "4. OLIVE YOUNG Global은 요율이 좋지만 한국 PayPal 계정 수취가 안 되므로, 해외 PayPal이 생기기 전에는 보류한다.",
+        "",
+        "▸ 점검",
+        "· 승인 상태(신청함/심사중/승인/반려)를 카드마다 적는다 — 반려 사유가 '콘텐츠 부족'이면 글 3편을 먼저 늘린다.",
+        "· 쿠키 기간(30일)이 지나면 클릭이 사라진다 → 글 발행 후 30일 안에 유입을 몰아주는 게 중요하다.",
+        "· 정산 계좌는 원화 농협(349-0206-1524) 또는 달러 토스뱅크(7000-1858-7209) 중 그 프로그램이 받는 쪽으로 정한다.",
+    ])
+    return {
+        "kind": "K-뷰티 제휴 신청",
+        "track": "K-뷰티 제휴",
+        "title": "K-뷰티 제휴 — StyleKorean → Awin(Jolse·YesStyle) 신청 순서",
+        "body": body,
+        "tags": ["K뷰티", "제휴", "StyleKorean", "Jolse", "YesStyle"],
+        "cta": [{"label": "StyleKorean 제휴", "url": "https://www.stylekorean.com/affiliate"},
+                {"label": "Awin 퍼블리셔", "url": "https://www.awin.com"}],
+        "est_min": 30,
+    }
+
+
+def _aff_networks(now: datetime) -> dict:
+    body = "\n".join([
+        "▸ 초안 — Rakuten Advertising와 Impact.com은 '네트워크'다. 하나의 계정으로 여러 브랜드에 지원한다.",
+        "· Rakuten Advertising: 가입 무료·오픈 네트워크. 가입 시 사이트 URL·월 방문자·페이지뷰·소개를 적고, 세금정보(W-8BEN)를 내야 지급된다. 브랜드마다 트래픽 기준이 따로 있다.",
+        "· Impact.com: 마켓플레이스 지원 전에 '검증된 미디어 프로퍼티 1개'가 필수다(사이트 소유 확인). 심사는 보통 2영업일 안팎. 정산 정보는 지급 전에 넣으면 된다.",
+        "· 두 곳 모두 '트래픽이 적으면 브랜드가 자동 거절'한다 — 가입은 지금, 브랜드 지원은 글 10편 뒤가 순서다.",
+        "",
+        "▸ 실행(오늘 25분)",
+        "1. Rakuten Advertising 퍼블리셔 가입 → 사이트: 영문 블로그. 세금정보는 W-8BEN으로 제출.",
+        "2. Impact.com 가입 → 영문 블로그 소유 확인(메타 태그 또는 파일 업로드).",
+        "3. 브랜드 지원은 'K-뷰티·홈리빙' 카테고리에서 트래픽 기준이 낮은 곳 2곳만. 대형 브랜드는 지금 지원하지 않는다.",
+        "4. 승인 전에는 링크를 쓰지 않는다(네트워크 정책 위반 시 계정 전체가 정지된다).",
+        "",
+        "▸ 점검",
+        "· 계정 상태(가입/검증/심사/승인)와 반려 사유를 기록한다. 반려 사유가 '트래픽'이면 3개월 뒤 재지원한다.",
+        "· W-8BEN을 안 내면 수익이 쌓여도 지급이 멈춘다 — 승인 직후에 낸다.",
+        "· Rakuten 브랜드가 impact.com으로 이전 중이므로, 같은 브랜드를 두 곳에서 중복 지원하지 않는다.",
+    ])
+    return {
+        "kind": "제휴 네트워크",
+        "track": "제휴 네트워크",
+        "title": "Rakuten Advertising·Impact.com — 퍼블리셔 등록 준비(세금정보·프로퍼티 검증)",
+        "body": body,
+        "tags": ["Rakuten", "Impact", "퍼블리셔", "해외제휴"],
+        "cta": [{"label": "Rakuten Advertising", "url": "https://rakutenadvertising.com"},
+                {"label": "Impact.com", "url": "https://impact.com"}],
+        "est_min": 25,
+    }
+
+
+def _aff_sites(now: datetime) -> dict:
+    rows = "\n".join(f"| {n} | {d} | {daily} | {note} |" for n, d, daily, note, _u in REVENUE_SITES)
+    body = "\n".join([
+        "▸ 초안 — 지금 쓴 글을 '한 번 더' 파는 곳. 새로 쓰지 않고 있는 글을 옮겨 심는다.",
+        "| 사이트 | 무엇을 올리나 | 하루 | 기준 |",
+        "|---|---|---|---|",
+        rows,
+        "",
+        "▸ 실행(오늘 20분)",
+        "1. Medium: 영문 블로그 글 1편을 '다시 쓴' 버전으로 올린다(그대로 복사 금지). 캐노니컬 링크를 원문에 걸어 중복을 피한다.",
+        "2. Reddit: 내가 실제로 아는 주제의 서브레딧 1곳에만 답변·경험 글을 쓴다. 링크는 규정이 허용할 때만 1개.",
+        "3. Quora: 질문 1개에 300자 이상 답변 + 필요하면 링크 1개(질문과 직접 관련될 때만).",
+        "4. YouTube Shorts: 이미 만든 9:16 직구 릴스를 15~40초로 잘라 올린다(자막은 새로).",
+        "",
+        "▸ 점검",
+        "· 사이트마다 '링크가 클릭되는지'가 다르다 — Reddit·Quora는 링크보다 답변 품질이 먼저다(계정 정지가 가장 큰 손실).",
+        "· Medium Partner Program 정산은 Stripe 기준 국가 확인이 필요하다 — 확인 전엔 수익화 신청을 하지 않는다.",
+        "· YouTube 수익화 기준: 500구독자+3백만 숏츠뷰(90일) → 팬펀딩·쇼핑, 1,000구독자+1천만 뷰 → 광고. 지금은 '도달'만 본다.",
+    ])
+    return {
+        "kind": "추가 판매 사이트",
+        "track": "추가 판매 사이트",
+        "title": "추가 판매·유입 사이트 — Medium·Reddit·Quora·YouTube Shorts 온보딩",
+        "body": body,
+        "tags": ["Medium", "Reddit", "Quora", "Shorts", "유입"],
+        "cta": [{"label": "Medium", "url": "https://medium.com"}, {"label": "Reddit", "url": "https://www.reddit.com"}],
+        "est_min": 20,
+    }
+
+
+def _aff_ads(now: datetime) -> dict:
+    body = "\n".join([
+        "▸ 초안 — 광고수익은 '글 수'가 아니라 '정책 준수 + 배치'에서 나온다.",
+        "· AdSense는 최소 트래픽 기준이 공지되어 있지 않다(승인은 콘텐츠·정책 심사). 그래서 지금 신청해도 되고, 글이 부족하면 반려된다.",
+        "· 영문 블로그(Blogger)는 AdSense 신청이 가장 빠른 길이고, 티스토리는 국내 광고 단가가 낮다.",
+        "· 배치 원칙: 첫 화면에 광고 3개 이상 넣지 않는다. 제목 바로 아래 1개 + 본문 중간 1개 + 마무리 1개.",
+        "",
+        "▸ 실행(오늘 20분)",
+        "1. 영문 블로그 글 10편 이상인지 확인 → AdSense 신청(사이트 소유 확인).",
+        "2. 승인되면 광고 단위를 3곳(제목 아래·본문 중간·마무리)에만 놓는다.",
+        "3. '클릭해 주세요' 같은 유도 문구·광고와 구분 안 되는 이미지 배치는 하지 않는다(계정 정지 사유).",
+        "4. 애드센스와 제휴 링크를 같은 글에 둘 때는 제휴 고지를 먼저, 광고는 레이아웃으로 분리한다.",
+        "",
+        "▸ 점검",
+        "· 주 1회: 페이지 RPM·노출 대비 클릭률·정책 알림 0건을 확인한다.",
+        "· 정책 알림이 오면 그 글을 즉시 수정·비공개로 돌린다(경고를 쌓으면 계정 전체가 정지된다).",
+        "· 광고수익은 결제 전까지 '0원'이다 — 수익이 생기면 금액과 지급 시점을 바로 보고한다.",
+    ])
+    return {
+        "kind": "광고수익",
+        "track": "광고수익",
+        "title": "광고수익 — AdSense 신청·배치·정책 점검(영문 블로그 우선)",
+        "body": body,
+        "tags": ["AdSense", "광고수익", "영문블로그", "정책"],
+        "cta": [{"label": "Google AdSense", "url": "https://adsense.google.com"},
+                {"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"}],
+        "est_min": 20,
+    }
+
+
+AFFILIATE_ANGLES = [_aff_amazon, _aff_amazon_place, _aff_kbeauty, _aff_networks, _aff_sites, _aff_ads]
+AFFILIATE_CATEGORY_LABEL = "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)"
+
+
+def build_affiliate_packs(slot: int, now: datetime | None = None) -> list:
+    """해외 제휴·광고수익 파이프라인 카드 2건 — 6각도를 회차마다 두 칸씩 돌린다(3회차=6시간에 한 바퀴)."""
+    now = now or datetime.now(KST)
+    stamp = now.strftime('%m%d%H')
+    items = []
+    for k in range(2):
+        fn = AFFILIATE_ANGLES[(slot * 2 + k) % len(AFFILIATE_ANGLES)]
+        o = fn(now)
+        items.append({
+            "id": f"fa-{k}-{stamp}",
+            "kind": o["kind"],
+            "category": "affiliate",
+            "track": o["track"],
+            "title": o["title"],
+            "body": o["body"],
+            "cta": o["cta"],
+            "tags": o["tags"],
+            "est_min": o["est_min"],
             "made_at": now.isoformat(timespec="seconds"),
         })
     return items
@@ -4313,12 +4676,13 @@ CATEGORY_LABEL = {
     "contest": "고상금 공모전 1등 패키지",
     "growth": "신규 수익·영업 발굴",
     "youtube": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
-    "coupang": "쿠팡파트너스 2트랙 (①국내 직구 · ②해외 K-상품)",
+    "coupang": "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품)",
+    "affiliate": AFFILIATE_CATEGORY_LABEL,
     "brief": "오늘의 계산 브리핑",
 }
 
 CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
-                  "youtube": 3, "coupang": 6, "brief": 2}
+                  "youtube": 3, "coupang": 8, "affiliate": 2, "brief": 2}
 RUNS_PER_DAY = 12                     # 2시간 주기 12회
 PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 28건/회차 — '핵심 묶음'
 PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 336건/일 상한
@@ -4335,6 +4699,18 @@ QUALITY_PASS = 80                 # 품질 통과 점수(100점 만점)
 
 # 트랙 → 실제로 올릴 곳. 카드마다 '어디에 어떻게'를 박아 둔다(추측 금지: 확인된 사이트만).
 UPLOAD_PLAN = [
+    # ── 해외 제휴·광고수익 (2026-12-12) — 카드마다 '어디에 무엇을' 확인된 곳만 ──
+    (("아마존 어소시에이트", "아마존 링크 배치"), {"site": "영문 블로그 · 핀터레스트 · Quora (Amazon Associates 링크)",
+                                                "how": "어소시에이트 승인 → 링크 1개 생성 → 글 1편 표 아래 배치 → 고지 1줄 → 24시간 뒤 클릭 확인",
+                                                "proof": "링크 클릭 리포트 + 게시 URL"}),
+    (("K-뷰티 제휴",), {"site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
+                       "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처", "proof": "승인 화면 + 링크 클릭"}),
+    (("제휴 네트워크",), {"site": "Rakuten Advertising · Impact.com 퍼블리셔",
+                         "how": "가입 → 사이트 소유 확인 → W-8BEN 제출 → 트래픽 기준 낮은 브랜드 2곳 지원", "proof": "계정 상태 화면"}),
+    (("추가 판매 사이트",), {"site": "Medium · Reddit · Quora · YouTube Shorts",
+                            "how": "원문 재작성 → 캐노니컬 → 서브레딧 1곳 답변 → Quora 답변 → 숏츠 1편", "proof": "게시 URL"}),
+    (("광고수익",), {"site": "Google AdSense(영문 블로그·티스토리)",
+                    "how": "AdSense 신청 → 승인 → 광고 3곳 배치 → 정책 알림 0건 확인", "proof": "AdSense 승인 화면 + 배치 캡처"}),
     (("쿠팡", "국내 직구"), {"site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
                             "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
                             "proof": "게시물 URL + 리틀리 링크"}),
@@ -4399,16 +4775,16 @@ UPLOAD_SAFETY = {
                  "legal": "AdSense 정책, 제휴 링크 고지 문구"},
     "핀터레스트": {"daily": "1일 3장 이내", "gap": "20분 이상", "dedupe": "같은 이미지 반복 핀 금지(스팸 판정)",
                    "legal": "이미지 출처 표기, 타인 사진 사용 금지"},
-    "인스타그램": {"daily": "1일 1~2건(릴스 1 포함)", "gap": "최소 2시간", "dedupe": "같은 캡션·해시태그 세트 반복 금지",
+    "인스타그램": {"daily": "1일 1~2건(릴스 1 포함) — 중점 기간에도 상한 2건", "gap": "최소 2시간", "dedupe": "같은 캡션·해시태그 세트 반복 금지",
                    "legal": "대가성 표기 #광고/#제휴, 음악은 인앱 라이브러리만"},
-    "틱톡": {"daily": "1일 1~2건", "gap": "최소 2시간", "dedupe": "타 계정 영상 재업로드 금지",
+    "틱톡": {"daily": "1일 2~3건 — 중점 기간 상한 3건", "gap": "최소 2시간", "dedupe": "타 계정 영상 재업로드 금지",
              "legal": "대가성 표기, 상표·로고 노출 주의"},
     "유튜브": {"daily": "채널당 1일 1편", "gap": "최소 4시간", "dedupe": "같은 영상 재업로드·제목 복제 금지",
                "legal": "저작권(음원·영상)·광고주 적합성 정책, 아동 대상 아님 설정 확인"},
-    "페이스북": {"daily": "1일 1~2건", "gap": "최소 2시간", "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+    "페이스북": {"daily": "1일 2~4건 — 중점 기간 상한 4건", "gap": "최소 1시간", "dedupe": "인스타와 같은 문구 그대로 복사 금지",
                  "legal": "대가성 표기, 개인 계정 노출 최소화"},
-    "스레드": {"daily": "1일 2~3건", "gap": "최소 1시간", "dedupe": "짧은 글 연속 도배 금지", "legal": "대가성 표기"},
-    "X": {"daily": "1일 2~3건", "gap": "최소 1시간", "dedupe": "동일 문구 반복 트윗 금지", "legal": "제휴 고지(#ad)"},
+    "스레드": {"daily": "1일 2~4건 — 중점 기간 상한 4건", "gap": "최소 1시간", "dedupe": "짧은 글 연속 도배 금지", "legal": "대가성 표기"},
+    "X": {"daily": "1일 2~4건 — 중점 기간 상한 4건", "gap": "최소 1시간", "dedupe": "동일 문구 반복 트윗 금지", "legal": "제휴 고지(#ad)"},
     "검로드": {"daily": "1일 1~2개", "gap": "상품 간 30분", "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
                "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"},
     "크티": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "검로드와 동일 상품은 가격·구성 명시",
@@ -4450,6 +4826,29 @@ UPLOAD_SAFETY = {
     "Algora": {"daily": "진행 1건", "gap": "-", "dedupe": "동시에 여러 건 수주 금지", "legal": "오픈소스 라이선스·CLA 확인"},
     "Adobe Stock 외": {"daily": "1일 10~20장", "gap": "배치 단위", "dedupe": "유사 이미지 대량 업로드 금지", "legal": "초상권·재산권 릴리스"},
     "링크프라이스": {"daily": "1일 1건", "gap": "-", "dedupe": "동일 캠페인 중복 글 금지", "legal": "대가성 표기, 금지 매체 확인"},
+    # ── 해외 제휴·광고수익 무인화 (2026-12-12 대표 지시 #30104) ──
+    # 아마존은 '같은 세션 24시간·장바구니 89일' 추적이고, 가격·재고를 캐시하지 못한다(공식 정책).
+    # 링크는 공개 페이지에만: 이메일·PDF·오프라인 사용 금지. 대가성 고지는 문장으로 쓴다.
+    "Amazon Associates": {"daily": "1일 1~2건(링크가 들어간 글 기준)", "gap": "최소 2시간",
+                         "dedupe": "같은 상품 링크를 여러 글·여러 계정에 동시 도배 금지(정책 위반)",
+                         "legal": "'As an Amazon Associate I earn from qualifying purchases.' 문구 필수 · 가격·재고 직접 기재 금지(페이지에서 자동 표시) · 이메일·PDF·오프라인 배포 금지"},
+    "Amazon Storefront": {"daily": "수정 1회", "gap": "-", "dedupe": "-",
+                         "legal": "인플루언서 프로그램은 별도 심사(팔로워 기준 있음) — 승인 전엔 일반 어소시에이트 링크만"},
+    "StyleKorean": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "제휴 약관·요율 등급 확인, 대가성 고지"},
+    "Jolse": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "Awin 퍼블리셔 심사 필요 — 승인 전 링크 사용 금지"},
+    "YesStyle": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "Awin/ShareASale 경유 · 본문 사이트 요율 최대 10% · 셀프레퍼럴·쿠폰사이트 요율 별도"},
+    "Rakuten Advertising": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "세금 정보(W-8BEN) 미제출 시 지급 보류 · 광고주별 트래픽 기준 있음"},
+    "Impact.com": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "검증된 미디어 프로퍼티 1개 필수 · 마켓플레이스 심사 2영업일 내외"},
+    "Medium": {"daily": "1일 1건", "gap": "최소 1시간", "dedupe": "블로그 글 그대로 복사 금지",
+                "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"},
+    "Reddit": {"daily": "1일 1개 서브레딧 1곳", "gap": "-", "dedupe": "같은 링크 여러 서브레딧 동시 게시 금지(스팸)",
+               "legal": "서브레딧별 자기홍보 규정 확인 · 수익성 링크는 본문에 성격 표기 · 계정 카르마 확인 전 게시 금지"},
+    "Quora": {"daily": "1일 1답변", "gap": "-", "dedupe": "같은 답변 복사 금지",
+              "legal": "질문과 직접 관련된 답변에만 링크 · 제휴 관계 표기"},
+    "YouTube Shorts": {"daily": "채널당 1편", "gap": "최소 4시간", "dedupe": "같은 영상 재업로드 금지",
+                      "legal": "음원 자체 창작·인앱만 · 수익화는 YPP 기준(500구독자+3백만 숏츠뷰, 광고는 1,000구독자+1천만 뷰)"},
+    "Google AdSense": {"daily": "정책 점검 1회", "gap": "-", "dedupe": "-",
+                       "legal": "콘텐츠 정책(성인·프록시·저작권)·광고 배치 정책 · 클릭 유도 문구 금지"},
 }
 
 
@@ -5216,31 +5615,61 @@ def build_global_discovery(slot: int, now: datetime) -> dict:
     }
 
 
+def referral_cycle(now: datetime | None = None) -> dict:
+    """피클 친구추천 링크의 7일 점검 주기를 계산한다(2026-12-12 대표 지시 #30104).
+
+    ① 7일마다 링크가 실제로 열리는지 ② 가입·티켓 지급이 늘었는지 ③ 문구·게시 위치를 바꿀지를 본다.
+    링크 자체는 만료 공지가 없지만, 7일 주기로 열어 보는 것이 '리셋 관리'의 최소선이다.
+    """
+    now = now or datetime.now(KST)
+    today = now.date()
+    days = (today - REFERRAL_ANCHOR).days
+    cycle_day = days % REFERRAL_CHECK_DAYS          # 0 이면 점검일
+    due = cycle_day == 0
+    next_check = today if due else today + timedelta(days=REFERRAL_CHECK_DAYS - cycle_day)
+    return {
+        "link": REFERRAL_LINK,
+        "check_days": REFERRAL_CHECK_DAYS,
+        "anchor": REFERRAL_ANCHOR.isoformat(),
+        "today": today.isoformat(),
+        "cycle_day": cycle_day + 1,                  # 1~7
+        "is_check_day": due,
+        "next_check": next_check.isoformat(),
+        "status": "오늘 점검일" if due else f"{REFERRAL_CHECK_DAYS - cycle_day}일 뒤 점검",
+        "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 "
+               "③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
+        "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. "
+                 "티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
+    }
+
+
 def build_referral(slot: int, now: datetime) -> dict:
-    """피클 친구추천 카드 — 링크는 자리표시자, 확인된 링크가 없으면 만들지 않는다."""
+    """피클 친구추천 카드 — 실제 초대 링크(2026-12-12 확인)를 문구에 그대로 넣는다."""
     stamp = now.strftime('%m%d%H')
     title, intro = REFERRAL_ANGLES[slot % len(REFERRAL_ANGLES)]
     place = REFERRAL_SLOTS[slot % len(REFERRAL_SLOTS)]
+    cyc = referral_cycle(now)
+    link = REFERRAL_LINK
     body = "\n".join([
         "▸ 초안",
         intro,
+        f"내 초대 링크: {link} (2026-12-12 '피클 초대장' 페이지 열림 확인 · 7일마다 재확인)",
         "",
-        "문구 3종(그대로 복사)",
+        "문구 3종(그대로 복사 — 링크는 실제 값이 들어가 있습니다)",
         f"1) {place}: \"요즘 피클이라는 AI 비서랑 일 정리하고 있어. 하루 한도가 있어서 그런데, "
-        "아래 링크로 시작하면 둘 다 초기화 티켓을 받아. 필요할 때만 봐줘 → [내 추천 링크]\"",
-        "2) 짧은 버전: \"AI 비서 피클 써보고 있는데 추천으로 하루 한도가 늘어. 관심 있으면 이 링크 → [내 추천 링크]\"",
-        "3) 블로그 하단: \"이 글에서 정리한 작업은 피클로 돌리고 있습니다. 추천 링크로 시작하면 양쪽에 초기화 티켓이 들어옵니다 → [내 추천 링크]\"",
+        f"아래 링크로 시작하면 둘 다 초기화 티켓을 받아. 필요할 때만 봐줘 → {link}\"",
+        f"2) 짧은 버전: \"AI 비서 피클 써보고 있는데 추천으로 하루 한도가 늘어. 관심 있으면 이 링크 → {link}\"",
+        f"3) 블로그 하단: \"이 글에서 정리한 작업은 피클로 돌리고 있습니다. 추천 링크로 시작하면 양쪽에 초기화 티켓이 들어옵니다 → {link}\"",
         "",
         "▸ 실행",
-        f"1. 피클 앱 → My Pickle → 사용량(Usage) → '초기화 티켓 획득하기' → 친구 초대 행에서 내 초대 링크를 복사합니다.",
-        "2. 위 문구의 [내 추천 링크] 자리에 복사한 링크를 붙입니다. 링크를 확인하지 못했으면 빈칸으로 두고 게시하지 않습니다.",
-        f"3. {place}에 게시하고 화면을 캐처해 둡니다.",
-        "4. 가입이 확인되면 티켓 획득 이력에서 수량을 확인합니다.",
+        f"1. {place}에 위 문구를 그대로 올립니다(링크 클릭 가능 여부는 채널마다 다르니, 링크가 막히는 곳은 프로필·스토리로 보냅니다).",
+        "2. 같은 날 여러 곳에 동시에 뿌리지 않습니다 — 하루 1곳, 순서를 돌립니다.",
+        f"3. 게시 화면을 캡처해 둡니다. 가입이 확인되면 피클 앱 → 사용량에서 티켓 수량을 확인합니다.",
         "",
-        "▸ 점검",
-        "- 하루 1회만 올립니다(도배 금지). 반응이 없으면 다른 장소로 옮깁니다.",
-        "- 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 설명합니다. 돈을 벌어준다는 약속·현금 보상 표현은 쓰지 않습니다.",
-        "- 링크가 없는 상태로 올린 글이 있으면 바로 내립니다.",
+        "▸ 점검(7일 주기 — 리셋 관리)",
+        f"- 다음 점검일 {cyc['next_check']} (오늘은 주기 {cyc['cycle_day']}/7일차). 링크를 새 창에서 열어 페이지가 뜨는지 확인합니다.",
+        "- 티켓 지급 이력이 없으면 문구를 바꿉니다(보상 설명 → 쓰는 장면 1줄로). 그래도 없으면 게시 위치를 바꿉니다.",
+        "- 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 설명합니다. 현금 보상이나 돈을 벌어준다는 표현은 쓰지 않습니다.",
     ])
     return {
         "id": f"pr-ref-{stamp}",
@@ -5249,19 +5678,22 @@ def build_referral(slot: int, now: datetime) -> dict:
         "track": "피클 친구추천",
         "title": title,
         "body": body,
-        "cta": [{"label": "피클 앱 열기(초대 링크 확인)", "url": "https://wepickle.app"}],
+        "cta": [{"label": "내 초대 링크 열기", "url": link},
+                {"label": "피클 앱 열기", "url": REFERRAL_APP}],
         "tags": ["피클", "친구추천", "초대링크"],
         "est_min": 10,
+        "referral": cyc,
         "made_at": now.isoformat(timespec="seconds"),
     }
 
 
 def build_production(slot: int, now: datetime | None = None) -> list:
-    """회차(slot)마다 핵심 묶음 28건을 만든다 — 3겹은 카드 3장이 아니라 한 장 안의 3단계다.
+    """회차(slot)마다 핵심 묶음 33건을 만든다 — 3겹은 카드 3장이 아니라 한 장 안의 3단계다.
 
-    콘텐츠 6 + 스토어 입구 3 + 공모전 4 + 발굴 3(+피클 추천 1 + 글로벌 무인자동화 1) + 유튜브 3 + 쿠팡 6 = 26,
-    브리핑 2를 더해 29건/회차. 하루 12회 = 348건이 상한이다.
+    콘텐츠 6 + 스토어 입구 3 + 공모전 4 + 발굴 5(피클 추천·글로벌 무인자동화 포함) + 유튜브 3
+    + 쿠팡 2트랙 8(국내 4·해외 4) + 해외 제휴·광고수익 2 = 31, 브리핑 2를 더해 33건/회차. 하루 12회 = 396건 상한.
     건수를 늘리는 대신 카드 하나하나에 ▸초안 / ▸실행 / ▸점검, 업로드 대상·순서, 품질 점수를 넣는다.
+    2026-12-12 대표 지시(#30104)로 쿠팡 2트랙을 6→8건(중점)으로, 해외 제휴·광고수익을 2건 신설했다.
     """
     now = now or datetime.now(KST)
     stamp = now.strftime('%m%d%H')
@@ -5336,9 +5768,14 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["up"] = upload_plan("youtube", it.get("track", ""))
         it["quality"] = quality_of(it)
         items.append(it)
-    # 쿠팡파트너스 2트랙 — 국내 직구 3 + 해외 K-상품 3, 회차마다 18종 풀에서 상품이 바뀐다
+    # 쿠팡파트너스 2트랙 — 중점 모드: 국내 4 + 해외 4, 회차마다 18종 풀에서 상품이 바뀐다
     for it in build_coupang_packs(slot, now):
         it["up"] = upload_plan("coupang", it.get("track", ""))
+        it["quality"] = quality_of(it)
+        items.append(it)
+    # 해외 제휴·광고수익 무인화 — 아마존·K-뷰티·네트워크·추가 사이트 (회차 2건)
+    for it in build_affiliate_packs(slot, now):
+        it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
         items.append(it)
     return items
@@ -5353,7 +5790,7 @@ def _track_of(o: dict, tracks: list) -> str:
 
 def production_counts(items: list) -> dict:
     out = {"content": 0, "storefront": 0, "contest": 0, "growth": 0, "youtube": 0,
-           "coupang": 0, "brief": 0}
+           "coupang": 0, "affiliate": 0, "brief": 0}
     for it in items:
         c = it.get("category") or "brief"
         out[c] = out.get(c, 0) + 1

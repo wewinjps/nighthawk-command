@@ -73,7 +73,7 @@
       <article class="sum-card tone-money">
         <span class="sum-k">지금 수익</span>
         <strong class="sum-v" id="sumMoney">—</strong>
-        <span class="sum-s" id="sumMoneySub">수익 업무 8구성 · 채널 24곳</span>
+        <span class="sum-s" id="sumMoneySub">수익 업무 9구성 · 채널 24곳</span>
         <button class="sum-go" type="button" data-goto="revenue">수익 업무 보기 →</button>
       </article>
       <article class="sum-card tone-time">
@@ -85,7 +85,7 @@
       <article class="sum-card tone-live">
         <span class="sum-k">무인 생산 (고품질 묶음)</span>
         <strong class="sum-v" id="sumLive">—</strong>
-        <span class="sum-s" id="sumLiveSub">2시간마다 핵심 묶음 29건</span>
+        <span class="sum-s" id="sumLiveSub">2시간마다 핵심 묶음 33건</span>
         <button class="sum-go" type="button" data-goto="reports">업무 보고 보기 →</button>
       </article>
     </div>
@@ -118,7 +118,7 @@
         </article>
         <article class="stat card">
           <span class="stat-label">회차 핵심 묶음</span>
-          <strong id="statProd">—</strong><small id="statProdSub">29건 × 12회(상한 348건) · 품질 80점 이상만</small>
+          <strong id="statProd">—</strong><small id="statProdSub">33건 × 12회(상한 396건) · 품질 80점 이상만</small>
         </article>
         <article class="stat card">
           <span class="stat-label">12월 접수·출품</span>
@@ -131,10 +131,10 @@
       </div>
     </div>
 
-    <!-- 무인 생산 라인 (2시간마다 핵심 묶음 29건 · 8개 구성 · 업로드 대상·품질 점수 포함) -->
+    <!-- 무인 생산 라인 (2시간마다 핵심 묶음 33건 · 9개 구성 · 업로드 대상·품질 점수 포함) -->
     <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 핵심 묶음 29건 (콘텐츠 6 · 스토어 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 6 · 브리핑 2) — 건수보다 '올릴 수 있는가'</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 핵심 묶음 33건 (콘텐츠 6 · 스토어 3 · 공모전 4 · 발굴 5 · 유튜브 3 · <b>쿠팡 2트랙 8</b> · 해외 제휴 2 · 브리핑 2) — 건수보다 '올릴 수 있는가'</span></h3>
         <div class="head-tools">
           <span class="block-note" id="contentWhen">—</span>
           <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -215,24 +215,37 @@
     </section>
   </section>
 
-  <!-- 💼 수익 업무 — 8구성 -->
+  <!-- 💼 수익 업무 — 9구성 -->
   <section class="view" id="view-revenue">
     <div class="view-head">
       <h2>💼 수익 업무 — 구성별 분리</h2>
-      <p>8개 구성을 따로 세웠습니다. <b>▶ 지금 우선 실행</b>을 누르면 그 구성만 집중한 완성본이 바로 나오고, 누르지 않아도 2시간마다 <b>모든 구성이 병렬로</b> 돕니다(동시다발).</p>
+      <p>9개 구성을 따로 세웠습니다. <b>▶ 지금 우선 실행</b>을 누르면 그 구성만 집중한 완성본이 바로 나오고, 누르지 않아도 2시간마다 <b>모든 구성이 병렬로</b> 돕니다(동시다발).</p>
     </div>
     <div class="spacebar card">
       <span class="chip">동시다발 자동</span><span class="chip">건수보다 업로드</span><span class="chip">0원 유지</span>
       <span class="hint" id="revLive">이번 회차 불러오는 중…</span>
+    </div>
+    <div class="card focus-banner" id="focusBanner">
+      <span class="focus-badge">🔥 최우선 중점 트랙</span>
+      <b>🛒 쿠팡파트너스 2트랙 — 한동안 최대 비중으로</b>
+      <p class="hint">① 국내 직구는 인스타 @hamster.711739 · 틱톡 @user4879720395752 (인스타 1~2/일 · 틱톡 2~3/일), ② 해외 K-상품은 페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그(2~4/일)에 올립니다. 자동화는 문안·순서까지만, <b>게시 버튼은 사람이</b> 누릅니다. 회차 33건 중 8건이 쿠팡입니다.</p>
     </div>
     <div class="rev-grid" id="revGrid"></div>
 
     <div class="block">
       <div class="block-head">
         <h3>🎁 피클 친구추천</h3>
-        <span class="block-note">내 초대 링크를 저장하면 카드·문구에 바로 씁니다</span>
+        <span class="block-note">실제 초대 링크 사용 중 · 7일마다 링크 유효성·티켓 지급 점검</span>
       </div>
       <div class="card" id="refBox"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>🛍️ 해외 제휴·광고수익 무인화</h3>
+        <span class="block-note">아마존 어소시에이트 · K-뷰티 · Rakuten/Impact · 추가 판매 사이트 · AdSense</span>
+      </div>
+      <div class="card" id="affBox"></div>
     </div>
 
     <div class="block">
