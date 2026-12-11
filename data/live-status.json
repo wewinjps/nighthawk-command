@@ -1,21 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T10:11:27+09:00",
-  "generated_utc": "2026-12-11T01:11:27Z",
+  "generated_at": "2026-12-11T12:06:25+09:00",
+  "generated_utc": "2026-12-11T03:06:25Z",
   "runner": "github-actions",
   "run": {
-    "id": "48687857499",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48687857499"
+    "id": "48703164491",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48703164491"
   },
-  "elapsed_ms": 82146,
+  "elapsed_ms": 53949,
   "summary": {
     "total": 15,
-    "up": 14,
-    "down": 1,
-    "down_names": [
-      "티스토리"
-    ],
-    "avg_ms": 286
+    "up": 15,
+    "down": 0,
+    "down_names": [],
+    "avg_ms": 388
   },
   "targets": [
     {
@@ -25,8 +23,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 115,
-      "checked_at": "2026-12-11T10:10:05+09:00",
+      "ms": 222,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "캡틴 AI"
     },
@@ -37,8 +35,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 113,
-      "checked_at": "2026-12-11T10:10:05+09:00",
+      "ms": 183,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "선행 SUNHAENG — 세상을 잇는 선한 영향력"
     },
@@ -49,8 +47,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 134,
-      "checked_at": "2026-12-11T10:10:05+09:00",
+      "ms": 185,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "GACHI ON — 모두가 같이 만드는 밝은 세상"
     },
@@ -61,8 +59,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 170,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 223,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "짤푼 — 10원 소액기부"
     },
@@ -73,8 +71,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 136,
-      "checked_at": "2026-12-11T10:10:05+09:00",
+      "ms": 310,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "WorthWeave 워스위브 — 일자리 매칭"
     },
@@ -85,8 +83,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 129,
-      "checked_at": "2026-12-11T10:10:05+09:00",
+      "ms": 221,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "SEOROMARKET — 글로벌 K-마켓"
     },
@@ -97,8 +95,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 59,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 160,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "그때우리 (ThenUs)"
     },
@@ -109,8 +107,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 65,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 164,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "무료 계산기 8종 — 마진·배달·프리랜서·대출·유튜브 | 머니아카이브랩"
     },
@@ -121,8 +119,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 109,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 140,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "돈줄스캐너"
     },
@@ -133,14 +131,44 @@
       "group": "api",
       "status": 200,
       "ok": true,
-      "ms": 414,
-      "checked_at": "2026-12-11T10:10:06+09:00",
-      "note": "build 2026-12-09-diagnose-v5",
+      "ms": 239,
+      "checked_at": "2026-12-11T12:06:23+09:00",
+      "note": "build 2026-12-09-diagnose-v5 · Render 콜드 스타트 — 4차 시도에서 정상 (1차 503 573ms, 50초 대기 후 239ms)",
       "title": "",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 503,
+          "ms": 573,
+          "note": "HTTP 503"
+        },
+        {
+          "try": 2,
+          "status": 503,
+          "ms": 257,
+          "note": "HTTP 503",
+          "waited_s": 5
+        },
+        {
+          "try": 3,
+          "status": 503,
+          "ms": 329,
+          "note": "HTTP 503",
+          "waited_s": 15
+        },
+        {
+          "try": 4,
+          "status": 200,
+          "ms": 239,
+          "note": "",
+          "waited_s": 30
+        }
+      ],
+      "cold_start": true,
       "api": {
         "ok": true,
         "build": "2026-12-09-diagnose-v5",
-        "at": "2026-12-11 10:10:06"
+        "at": "2026-12-11 12:06:23"
       }
     },
     {
@@ -150,8 +178,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 1324,
-      "checked_at": "2026-12-11T10:10:07+09:00",
+      "ms": 1035,
+      "checked_at": "2026-12-11T12:05:33+09:00",
       "note": "",
       "title": "2026~2027 직장인·1인가구 정부지원금 &amp; 연말정산 실전 가이드 - 머니아카이브랩"
     },
@@ -162,8 +190,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 178,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 289,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "MoneyArchiveLab"
     },
@@ -174,8 +202,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 935,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 715,
+      "checked_at": "2026-12-11T12:05:33+09:00",
       "note": "",
       "title": "머니아카이브랩(moneyarchivelab) | 크티 플레이스"
     },
@@ -186,8 +214,8 @@
       "group": "blogs",
       "status": 200,
       "ok": true,
-      "ms": 123,
-      "checked_at": "2026-12-11T10:10:06+09:00",
+      "ms": 193,
+      "checked_at": "2026-12-11T12:05:32+09:00",
       "note": "",
       "title": "",
       "shared": "sitemap 1회 요청으로 블로그 집계와 함께 점검"
@@ -197,34 +225,19 @@
       "name": "티스토리",
       "url": "https://view78561.tistory.com",
       "group": "blogs",
-      "status": 0,
-      "ok": false,
-      "ms": 25561,
-      "checked_at": "2026-12-11T10:11:02+09:00",
-      "note": "2회 시도 모두 실패 (1차 응답없음 25541ms → 최종 응답없음 25561ms) · 연결 실패: timed out",
-      "title": "",
-      "attempts": [
-        {
-          "try": 1,
-          "status": 0,
-          "ms": 25541,
-          "note": "연결 실패: timed out"
-        },
-        {
-          "try": 2,
-          "status": 0,
-          "ms": 25561,
-          "note": "연결 실패: timed out",
-          "waited_s": 5
-        }
-      ]
+      "status": 200,
+      "ok": true,
+      "ms": 1544,
+      "checked_at": "2026-12-11T12:05:34+09:00",
+      "note": "",
+      "title": "내 돈 지키는 머니노트"
     }
   ],
   "metrics": {
     "fx": {
       "ok": true,
       "source": "open.er-api.com",
-      "checked_ms": 353,
+      "checked_ms": 492,
       "base": "USD",
       "usd_krw": 1325.55,
       "eur_krw": 1432.44,
@@ -236,7 +249,7 @@
       "posts": 21,
       "latest": [
         {
-          "title": "the december close eight steps to",
+          "title": "The December Close: Eight Steps to Finish a One-Person Business Year Before December 31",
           "url": "https://moneyarchivelab.blogspot.com/2026/12/the-december-close-eight-steps-to.html",
           "at": "2026-12-10T19:12:17Z"
         },
@@ -251,12 +264,30 @@
           "at": "2026-12-09T12:59:30Z"
         }
       ],
-      "ms": 123,
+      "ms": 193,
       "status": 200
     },
     "tistory": {
-      "ok": false,
-      "note": "연결 실패: timed out"
+      "ok": true,
+      "posts": 14,
+      "latest": [
+        {
+          "title": "2026년 신용카드 소득공제 총정리 — 12월 결제수단 결정법, 자녀 한도 가산, 대중교통 40%가 마지막인 이유",
+          "url": "https://view78561.tistory.com/14",
+          "at": "Wed, 9 Dec 2026 10:44:45 +0900"
+        },
+        {
+          "title": "2026년 귀속 연말정산 부양가족 인적공제 총정리 — 부모님&middot;자녀&middot;형제자매 나이&middot;소득 요건과 과다공제 주의 5가지",
+          "url": "https://view78561.tistory.com/13",
+          "at": "Mon, 7 Dec 2026 12:17:35 +0900"
+        },
+        {
+          "title": "12월 31일 지나면 그냥 사라지는 돈 — 겨울철 난방비&middot;환급금 총정리 (2026~2027)",
+          "url": "https://view78561.tistory.com/12",
+          "at": "Sat, 5 Dec 2026 10:05:40 +0900"
+        }
+      ],
+      "ms": 1241
     }
   }
 }
