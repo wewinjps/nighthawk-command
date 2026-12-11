@@ -143,12 +143,45 @@
   /* ── 공모전 ── */
   var contestFilter = "all";
   var contestSort = "date";
+
+  /* ── 지적재산권·법적 승계권 보호 원칙 카드 (data.js 의 NH.ipPolicy 가 원본) ── */
+  function renderIpPolicy() {
+    var box = $("#ipPolicyBox");
+    if (!box) return;
+    var p = D.ipPolicy || {};
+    if (!p.notice) { box.innerHTML = '<p class="hint">원칙 문구를 불러오지 못했습니다.</p>'; return; }
+    var asOf = $("#ipAsOf");
+    if (asOf && p.asOf) asOf.textContent = p.asOf;
+    var esc2 = esc;
+    box.innerHTML =
+      '<div class="ip-row"><span class="ip-k">소유·상속</span><p class="ip-v">' +
+        esc2(p.owner || "") + " → " + esc2(p.successor || "") +
+        '<br><small>' + esc2(p.scope || "") + "</small></p></div>" +
+      '<div class="ip-row"><span class="ip-k">① 권리 고지</span><div class="ip-v"><p class="ip-notice" id="ipNoticeText">' +
+        esc2(p.noticeTitle || "권리 고지") + " — " + esc2(p.notice) + "</p>" +
+        '<button class="btn-mini" type="button" id="ipCopy">권리 고지 복사</button></div></div>' +
+      '<div class="ip-row"><span class="ip-k">② 권리 이전형</span><div class="ip-v"><p>' +
+        "공고·약관에 아래 중 <b>하나라도</b> 있으면 <b>권리 이전형</b>입니다 — 대표 승인 전에는 아이디어 정리·기획서·제출·접수·서명·메일 발송을 하지 않습니다.</p><ul class=\"ip-list\">" +
+        (p.gate || []).map(function (g) { return "<li>" + esc2(g) + "</li>"; }).join("") +
+        "</ul><p class=\"hint\">" + esc2(p.ask || "") + "</p>" +
+        "<p class=\"hint\">판정 표기: " + esc2((p.statuses || []).join(" · ")) + "</p></div></div>" +
+      '<p class="hint">이 원칙은 화면뿐 아니라 캡틴 AI(직통 대화·항목 명령)·오토파일럿 프롬프트·2시간 무인 생산 라인(공모전 12건)에 같은 문구로 들어가 있습니다.</p>';
+    var btn = $("#ipCopy");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        copyText(p.notice).then(function () { toast("권리 고지를 복사했습니다 — 출품작 맨 끝에 붙여넣으세요"); })
+          .catch(function () { toast("복사가 막혔습니다. 길게 눌러 직접 복사해 주세요"); });
+      });
+    }
+  }
+
   function contestSortVal(c) {
     if (contestSort === "result") { var r = new Date(c.result || "").getTime(); return isFinite(r) ? r : 9e15; }
     if (contestSort === "submit") { var s = new Date(c.submit || "").getTime(); return isFinite(s) ? s : 9e15; }
     return new Date(c.date).getTime();
   }
   function renderContests() {
+    renderIpPolicy();
     var grid = $("#contestGrid");
     if (!grid) return;
     var list = (D.contests || []).slice().sort(function (a, b) { return contestSortVal(a) - contestSortVal(b); });

@@ -31,7 +31,7 @@ try:
     from production_bank import (build_production, production_counts, CATEGORY_COUNT,
                                  CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY,
                                  build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL,
-                                 YOUTUBE_CHANNELS, YT_PER_RUN)
+                                 YOUTUBE_CHANNELS, YT_PER_RUN, RIGHTS_NOTICE, RIGHTS_GATE)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
@@ -40,6 +40,8 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     build_pop_templates = None
     YOUTUBE_CHANNELS = []
     YT_PER_RUN = 8
+    RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
+    RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
     CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6,
                       "youtube": 8, "coupang": 6, "brief": 4}
     CATEGORY_LABEL = {}
@@ -531,6 +533,15 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         },
         "items": items,
         "pop_templates": pop_templates,
+        "ip_policy": {
+            "title": "지적재산권·법적 승계권 보호 원칙",
+            "owner": "장평세(대표)",
+            "successor": "㈜선행(설립 예정 법인) 및 창작자의 법정 상속인",
+            "notice": RIGHTS_NOTICE,
+            "gate": RIGHTS_GATE,
+            "applied_to": "공모전 패키지 12건 전부 — 본문 끝에 권리 고지 + 권리 이전형 점검을 붙인다.",
+            "rule": "주최 측에 권리가 넘어가는(귀속·양도·독점·2차 이용·출품만으로 이전·사업권 제한) 공모전은 대표 승인 없이 아이디어·기획서·제출·접수·서명·메일을 진행하지 않는다.",
+        },
         "legal": {"banned_words": BANNED, "hits": []},
     }
 
