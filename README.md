@@ -10,7 +10,7 @@
 - **트랙 8개 병렬**(`.github/workflows/autopilot.yml`): `gate` → `track-monitor · content · brief · affiliate · youtube · contests · discovery · pop`(**동시 실행**, 각자 `data/shards/{track}.json` 한 파일만 씀 = 충돌 0건, `timeout-minutes: 5`, 실패 시 폴백 샤드) → `finalize`(`if: always()` — 샤드 병합, `auto-content.json`·`runs-status.json`·`live-status.json` 기록, `git pull --rebase && git push` **최대 5회 재시도**).
 - **자율 완결**: 트랙이 하나라도 실패하면 그 카테고리는 **직전 회차 결과로 이어받고**(`carried_categories`) 기록에 `자동 복구`로 남깁니다. 데이터가 모자라도 finalize 는 절대 실패로 끝나지 않습니다(100% 기록 유지).
 - **동시 실행·속도 설정**(같은 카드 오른쪽): `동시 실행 범위 1~8트랙`(GitHub Free 동시 20잡 안전선) + `표준 30분 / 고속 15분 / 최대 10분` + **⚡ 최대속도 동시 실행** 버튼. 설정은 이 기기(`nh.ap.settings.v1`)에 저장되고, GitHub 토큰(오토파일럿 탭의 GitHub PAT)이 있으면 `data/autopilot-settings.json` 에도 기록되어 **다음 자동 실행부터 적용**됩니다. 버튼은 `workflow_dispatch` 입력(`max_parallel`, `speed_mode`)으로 회차를 바로 띄웁니다.
-- **실제 간격**: cron 은 `*/5` 로 후보만 띄우고, `scripts/speed_gate.py` 가 설정값과 **지난 성공 회차로부터 지난 시간**으로 실행 여부를 판단합니다(지연에 강함). 수동 실행은 언제나 즉시.
+- **실제 간격**: cron 은 `*/5` 로 후보만 띄우고, `scripts/speed_gate.py` 가 설정값과 **지난 성공 회차로부터 지난 시간**으로 실행 여부를 판단합니다(시계 분이 아니라 경과 시간 기준이라 GitHub 스케줄러가 몇 분 늦게 떠도 간격이 어긋나지 않습니다). 수동 실행(`⚡ 최대속도 동시 실행`)은 언제나 즉시입니다. 단, GitHub 무료 스케줄러는 부하가 크면 후보를 몇 분~십몇 분 늦게 띄울 수 있어 **보장 간격이 아니라 목표 간격**입니다. 정확한 시각이 필요하면 버튼(수동)을 씁니다.
 - **검증 기록**: 2026-12-12 04:39 KST 수동 회차 `48860352779` — `gate` + 트랙 8개 + `finalize` **10/10 잡 success**, `자율 완료 100% · 8/8 트랙 · 33건 · 품질 100%`(모니터 15/15).
 
 ---
