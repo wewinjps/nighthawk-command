@@ -300,7 +300,13 @@ deals.html            🌐 국가별 통합 상품 허브(공개) — 국내 18�
 scripts/build_deals.py     deals.html 생성기 — DK_PRODUCTS 단일 출처, `--check` 로 최신 확인
 manifest.json / sw.js PWA 설치·오프라인
 gen_icons.py          아이콘 생성(초승달 + 날갯짓)
-scripts/autopilot_sync.py   모니터링 점검 + 생산 라인 조립 (Actions)
+progress.js                 🛰 실시간 작업 현황판 — 진행률(%)·트랙별·최근 기록·동시 실행/속도
+scripts/track_runner.py     병렬 트랙 실행기 — 트랙 하나가 자기 샤드(data/shards/{track}.json) 하나만 씀
+scripts/finalize_shards.py  합치기 — 샤드 병합·이월(자동 복구)·100% 기록·runs-status.json
+scripts/speed_gate.py       속도 게이트 — speed_mode(30/15/10분)·max_parallel 판단
+data/runs-status.json       회차 결과·트랙별 진행률·최근 기록(현황판 원본)
+data/autopilot-settings.json 화면에서 저장한 동시 실행 범위·속도(게이트가 읽음)
+scripts/autopilot_sync.py   모니터링 점검 + 생산 라인 조립 (트랙 잡이 함수 단위로 재사용)
 scripts/production_bank.py  생산 라인 원고 은행(콘텐츠 16·스토어 입구 8·공모전 11·발굴 16·직구 6·K-상품 6)
 .github/workflows/autopilot.yml  병렬 트랙 8개 + 합치기 (gate→track-*→finalize) · 웹 편집기로 관리
 verify/viewport-test.html  390·1280 레이아웃·오류 자동 점검
