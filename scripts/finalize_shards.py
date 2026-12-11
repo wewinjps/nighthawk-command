@@ -181,6 +181,15 @@ def main() -> int:
     content["edition"] = now.strftime("%Y-%m-%d")
     content["slot"] = int(now.strftime("%H")) * 60 + int(now.strftime("%M"))
     content["runner"] = "github-actions" if os.environ.get("GITHUB_RUN_ID") else "manual"
+    # 금칙어 0건 — 합친 결과 전체를 한 번 더 검사한다(트랙이 하나 실패해 이월된 문구까지 포함).
+    banned = list(getattr(A, "BANNED", []) or [])
+    hay = (json.dumps(merged, ensure_ascii=False)
+           + json.dumps(pop_templates, ensure_ascii=False)
+           + str(content.get("notice") or "") + str(content.get("how") or ""))
+    hits = [w for w in banned if w and w in hay]
+    content["legal"] = {"banned_words": banned, "hits": hits}
+    if hits:
+        print(f"[finalize] 경고 — 금칙어 발견: {hits}")
     content.setdefault("how", "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.")
     content.setdefault("notice", "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.")
 
