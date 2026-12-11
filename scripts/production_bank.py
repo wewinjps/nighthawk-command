@@ -4317,11 +4317,198 @@ CATEGORY_LABEL = {
     "brief": "오늘의 계산 브리핑",
 }
 
-CATEGORY_COUNT = {"content": 45, "storefront": 18, "contest": 36, "growth": 18,
-                  "youtube": YT_PER_RUN * 3, "coupang": 18, "brief": 12}
+CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
+                  "youtube": 3, "coupang": 6, "brief": 2}
 RUNS_PER_DAY = 12                     # 2시간 주기 12회
-PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 171건/회차 (쿠팡 2트랙 18건 · 브리핑 12건 포함)
-PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 2,052건/일
+PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 28건/회차 — '핵심 묶음'
+PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 336건/일 상한
+
+# ── 2026-12-12 대표 지시: 생산량(2,000건) → 고품질·실제 업로드 중심으로 전면 재편 ──
+#  · 3겹(초안/실행/점검)을 '카드 3장'으로 복제하지 않고, 한 장 안의 3단계(▸초안/▸실행/▸점검)로 합쳤다.
+#    → 같은 내용을 세 번 세던 171건/회차가 28건/회차의 완성 패키지가 됐다.
+#  · 모든 카드에 '어디에 어떻게 올리는지'(UPLOAD_PLAN)와 품질 점수(quality)를 붙인다.
+#    점수 미달 카드는 버리지 않고 missing 을 적어 다시 채우게 한다(통과율 80% 미만이면 실행 중단).
+#  · 쿠팡파트너스 18종 베스트셀러 회전 · 광고수익 연동(제휴 링크·공정위 고지) · 피클 친구추천 카드 포함.
+WAVES_MERGED = (1, 2, 3)          # 한 카드 안에서 합쳐 쓰는 3단계
+YT_PER_RUN_LIMIT = 3              # 유튜브는 회차마다 3채널 대표 패키지 1건씩
+QUALITY_PASS = 80                 # 품질 통과 점수(100점 만점)
+
+# 트랙 → 실제로 올릴 곳. 카드마다 '어디에 어떻게'를 박아 둔다(추측 금지: 확인된 사이트만).
+UPLOAD_PLAN = [
+    (("쿠팡", "국내 직구"), {"site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+                            "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+                            "proof": "게시물 URL + 리틀리 링크"}),
+    (("쿠팡", "해외 K-상품"), {"site": "페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그",
+                             "how": "영문 포스트 → 페이스북·스레드 동시 게시 → 영문 블로그 상품 페이지 1건",
+                             "proof": "게시물 URL + 제휴 링크 클릭 기록"}),
+    (("번역 명저",), {"site": "검로드($) · 크티(9,900원) · Google Play 북스 · 부크크",
+                    "how": "표지·본문 PDF 확정 → 크티 등록 → 검로드 등록 → 부크크 종이책(선택)", "proof": "상품 URL 4곳"}),
+    (("해외 굿즈",), {"site": "Spreadshirt · Printful",
+                    "how": "디자인 원본 업로드 → 목업 → 판매가 설정 → 상품 URL", "proof": "상품 URL"}),
+    (("이모티콘",), {"site": "OGQ마켓 · 카카오 이모티콘 스튜디오",
+                    "how": "24컷 세트 → OGQ 심사 → 카카오 스튜디오 제안", "proof": "심사 접수 화면"}),
+    (("어도비 스톡",), {"site": "Adobe Stock 기여자 포털",
+                      "how": "시리즈 10장 묶음 → 키워드 30개 → 업로드", "proof": "승인 대기 수"}),
+    (("숏폼",), {"site": "YouTube Shorts · 인스타 릴스 · 틱톡",
+                "how": "15초 대본 → 촬영/합성 → 자막 → 3채널 동시 게시", "proof": "영상 URL 3개"}),
+    (("웹툴",), {"site": "GitHub Pages(moneytools) — wewinjps",
+                "how": "단일 HTML 작성 → 커밋 → 라이브 주소 확인 → 블로그에 링크", "proof": "라이브 URL"}),
+    (("노션·엑셀",), {"site": "크몽 · 검로드 · 노션 템플릿",
+                   "how": "템플릿 완성본 → 사용법 1장 → 크몽/검로드 등록", "proof": "상품 URL"}),
+    (("AI 프롬프트",), {"site": "PromptBase · 검로드",
+                     "how": "프롬프트 30종 정리 → 샘플 3개 → 등록", "proof": "상품 URL"}),
+    (("블로그 유입", "핀 유입"), {"site": "네이버 블로그 · 티스토리 · Blogspot · 핀터레스트",
+                               "how": "본문 완성 → 티스토리 발행 → 네이버 재게시 → 핀 3장 → 영문은 Blogspot",
+                               "proof": "글 URL + 유입 수"}),
+    (("전자책",), {"site": "크티 · 검로드 · Groble · Google Play 북스",
+                  "how": "원고 → 표지 → 4채널 등록 → 가격 통일(9,900원/$9)", "proof": "상품 URL 4곳"}),
+    (("상품 카피",), {"site": "각 판매 페이지(검로드·크티·크몽)",
+                    "how": "제목·부제·상세 첫 문단 교체 → A/B 문구 교체", "proof": "전환·조회 기록"}),
+    (("검로드", "크티", "마플샵", "그로블", "돌파구", "공통 동선"), {"site": "해당 스토어 입구",
+                                                                     "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인", "proof": "반영 스크린샷"}),
+    (("해외 해커톤", "해외 AI영상", "해외 디자인", "해외 소셜임팩트", "해외 브랜드", "국내 공공", "국내 기업", "국내 지자체", "데이터 분석", "창업지원"),
+     {"site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → (권리 이전형이면 대표 승인) → 제출본 확정 → 접수 → 접수번호와 화면 저장",
+      "proof": "접수번호·제출 화면"}),
+    (("크몽", "돌파구 외주"), {"site": "크몽 · 돌파구",
+                             "how": "상품 등록(이미지 3장)·첫 답장 문안 → 가격표 → 링크", "proof": "상품 URL"}),
+    (("온달맛집", "그린마트", "진주 국시집", "B2B", "지역"), {"site": "거래처·관공서·지역 커뮤니티",
+                                                              "how": "대상 확정 → 첫 메일·문자 발송 → 회신 기록", "proof": "보낸 메일·회신"}),
+    (("피클 친구추천",), {"site": "카톡 상태메시지 · 인스타 스토리 · 블로그 하단",
+                        "how": "내 추천 링크를 넣어 3곳에 게시 → 가입 확인", "proof": "가입·티켓 지급 기록"}),
+    (("youtube", "해피트리", "Elysian", "마음백과"), {"site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+                                                      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+                                                      "proof": "영상 URL + 조회·구독"}),
+]
+
+
+# ── 사이트별 업로드 안전 기준 (2026-12-12 대표 지시 #30052) ──────────────────
+# 원칙: 플랫폼이 공지한 한도·정책이 항상 우선한다. 아래 값은 '우리 쪽 보수 운영선'이고,
+#       실제 한도는 각 사이트 정책 화면에서 확인한 값으로 바꾼다(확인 전에는 아래 선을 넘지 않는다).
+# · 같은 문구·같은 이미지를 여러 사이트에 그대로 복사하지 않는다(중복 콘텐츠·스팸 판정 회피).
+# · 자동화는 '작성·초안'까지만. 로그인·게시 버튼은 사람이 누른다(매크로·봇 탐지 대상 행위 금지).
+# · 발행 간격을 지킨다: 글은 최소 30분, 영상은 채널당 1일 1편, 핀은 1일 3장 이내.
+# · 저작권·초상권·상표 0건: 자체 촬영·자체 작성·퍼블릭 도메인만. 인용은 출처·라이선스 표기.
+# · 대가성 표기(공정위) 누락 금지. 수익·수익률 보장 표현 금지(금칙어 검사 통과 필수).
+UPLOAD_SAFETY = {
+    "네이버 블로그": {"daily": "1일 1~2건", "gap": "최소 30분", "dedupe": "같은 글 재게시·복붙 금지, 사진은 직접 촬영본",
+                     "legal": "대가성 표기(제휴·체험), 광고성 문구는 본문 상단 표시"},
+    "티스토리": {"daily": "1일 1~2건", "gap": "최소 30분", "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+                 "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"},
+    "Blogspot": {"daily": "1일 1건", "gap": "최소 1시간", "dedupe": "영문 원문만, 기계 번역 그대로 금지",
+                 "legal": "AdSense 정책, 제휴 링크 고지 문구"},
+    "핀터레스트": {"daily": "1일 3장 이내", "gap": "20분 이상", "dedupe": "같은 이미지 반복 핀 금지(스팸 판정)",
+                   "legal": "이미지 출처 표기, 타인 사진 사용 금지"},
+    "인스타그램": {"daily": "1일 1~2건(릴스 1 포함)", "gap": "최소 2시간", "dedupe": "같은 캡션·해시태그 세트 반복 금지",
+                   "legal": "대가성 표기 #광고/#제휴, 음악은 인앱 라이브러리만"},
+    "틱톡": {"daily": "1일 1~2건", "gap": "최소 2시간", "dedupe": "타 계정 영상 재업로드 금지",
+             "legal": "대가성 표기, 상표·로고 노출 주의"},
+    "유튜브": {"daily": "채널당 1일 1편", "gap": "최소 4시간", "dedupe": "같은 영상 재업로드·제목 복제 금지",
+               "legal": "저작권(음원·영상)·광고주 적합성 정책, 아동 대상 아님 설정 확인"},
+    "페이스북": {"daily": "1일 1~2건", "gap": "최소 2시간", "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+                 "legal": "대가성 표기, 개인 계정 노출 최소화"},
+    "스레드": {"daily": "1일 2~3건", "gap": "최소 1시간", "dedupe": "짧은 글 연속 도배 금지", "legal": "대가성 표기"},
+    "X": {"daily": "1일 2~3건", "gap": "최소 1시간", "dedupe": "동일 문구 반복 트윗 금지", "legal": "제휴 고지(#ad)"},
+    "검로드": {"daily": "1일 1~2개", "gap": "상품 간 30분", "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
+               "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"},
+    "크티": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "검로드와 동일 상품은 가격·구성 명시",
+             "legal": "심사 규정(표지·미리보기·환불) 준수"},
+    "그로블": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "중복 상품 금지", "legal": "정산 계좌·사업자 정보 일치"},
+    "마플샵": {"daily": "1일 2~3개", "gap": "20분 이상", "dedupe": "같은 디자인 색만 바꿔 다량 등록 금지",
+               "legal": "상표·캐릭터 침해 0건(자체 캐릭터만)"},
+    "부크크": {"daily": "1일 1권", "gap": "-", "dedupe": "동일 원고 중복 제출 금지", "legal": "ISBN·저작권자 표기, 표지 저작권"},
+    "Google Play 북스": {"daily": "1일 1권", "gap": "-", "dedupe": "타 채널과 동일 파일 가능하나 가격·권리 명시",
+                         "legal": "세금 프로필·정산 계좌 일치, DRM 없음"},
+    "크몽": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "같은 서비스 복수 등록 금지(비승인 사유)",
+             "legal": "금지 업종·표현(1위·최저가·무제한·외부 링크) 금지"},
+    "돌파구": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "중복 제안 금지", "legal": "표준 계약·저작권 귀속 조항 확인"},
+    "쿠팡파트너스": {"daily": "채널당 1일 1~2건", "gap": "최소 2시간", "dedupe": "같은 상품·같은 문구 반복 금지",
+                     "legal": "공정위 대가성 문구 필수, 체험하지 않은 후기 금지, 최저가 단정 금지"},
+    "OGQ마켓": {"daily": "세트 단위 제출", "gap": "-", "dedupe": "유사 세트 중복 제출 금지", "legal": "자체 캐릭터만, 표정·동작 규격 준수"},
+    "Adobe Stock": {"daily": "1일 10~20장", "gap": "배치 단위", "dedupe": "유사 이미지 대량 업로드 금지(반려 사유)",
+                    "legal": "초상권·재산권 릴리스, AI 생성 표기 정책"},
+    "Spreadshirt": {"daily": "1일 3~5개", "gap": "20분 이상", "dedupe": "같은 도안 색만 바꿔 다량 금지", "legal": "상표·유명인·문구 침해 0건"},
+    "Printful": {"daily": "1일 3~5개", "gap": "20분 이상", "dedupe": "동일 목업 반복 금지", "legal": "디자인 자체 제작, 사이즈·인쇄 규격 확인"},
+    "리틀리": {"daily": "수정 1~2회", "gap": "-", "dedupe": "-", "legal": "공정위 문구 상단 고정, 링크 유효성"},
+    "flick.art": {"daily": "작품 1~2편", "gap": "-", "dedupe": "동일 작품 중복 출품 금지", "legal": "AI 사용 고지, 음원 라이선스"},
+    "submit.chromaawards.com": {"daily": "작품 1~2편", "gap": "-", "dedupe": "동일 작품 중복 출제 금지", "legal": "출품 약관(권리 이전형) 확인, 대표 승인"},
+    "공모전 공식 접수 페이지": {"daily": "공고당 1회", "gap": "-", "dedupe": "동일 작품 중복 접수 금지",
+                              "legal": "권리 이전형이면 대표 승인 전 제출 금지, 참가 자격(연령·거주) 확인"},
+    # ── 글로벌 무인자동화 발굴 트랙(2026-12-12) ──
+    "Gumroad": {"daily": "1일 1개", "gap": "상품 간 30분", "dedupe": "같은 파일 재등록·가격만 바꾼 중복 금지",
+                "legal": "자체 제작·퍼블릭 도메인만, 표지 타인 이미지 금지"},
+    "PromptBase": {"daily": "1일 1팩", "gap": "-", "dedupe": "유사 프롬프트 팩 복수 등록 금지",
+                   "legal": "자체 작성 프롬프트만, 결과 예시는 직접 생성한 것"},
+    "Etsy": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "타인 템플릿 모방·재판매 금지",
+             "legal": "디지털 상품 정책, 상표·폰트 라이선스 확인"},
+    "AppSumo": {"daily": "1일 1건", "gap": "-", "dedupe": "동일 툴 중복 글 금지", "legal": "체험하지 않은 후기 금지, 제휴 고지"},
+    "PartnerStack": {"daily": "신청 2곳", "gap": "-", "dedupe": "-", "legal": "프로그램 약관·표시 광고 규정 준수"},
+    "itch.io": {"daily": "1일 1세트", "gap": "-", "dedupe": "같은 에셋 재업로드 금지", "legal": "폰트·사운드 라이선스 확인"},
+    "Payhip": {"daily": "1일 1~2개", "gap": "30분 이상", "dedupe": "타 채널과 동일 상품은 구성 명시", "legal": "환불 정책·사업자 정보 표기"},
+    "Amazon KDP": {"daily": "1일 1권", "gap": "-", "dedupe": "동일 원고 중복 등록 금지", "legal": "표지·내지 저작권, AI 생성 표기 정책"},
+    "Fiverr": {"daily": "1일 1개", "gap": "-", "dedupe": "동일 서비스 복수 등록 금지", "legal": "샘플은 자체 작업물만, 외부 링크 금지"},
+    "Algora": {"daily": "진행 1건", "gap": "-", "dedupe": "동시에 여러 건 수주 금지", "legal": "오픈소스 라이선스·CLA 확인"},
+    "Adobe Stock 외": {"daily": "1일 10~20장", "gap": "배치 단위", "dedupe": "유사 이미지 대량 업로드 금지", "legal": "초상권·재산권 릴리스"},
+    "링크프라이스": {"daily": "1일 1건", "gap": "-", "dedupe": "동일 캠페인 중복 글 금지", "legal": "대가성 표기, 금지 매체 확인"},
+}
+
+
+def safety_for(site: str) -> dict:
+    """올릴 곳 이름으로 안전 기준을 찾는다(없으면 공통 보수 기준)."""
+    t = str(site or "")
+    for key, val in UPLOAD_SAFETY.items():
+        if key in t:
+            return dict(val)
+    return {"daily": "1일 1건", "gap": "최소 30분", "dedupe": "같은 문구·이미지 반복 금지",
+            "legal": "자체 제작·출처 표기·대가성 고지"}
+
+
+def upload_plan(category: str, track: str) -> dict:
+    """카드 한 장이 실제로 '어디에 어떻게' 올라가는지. 확인된 사이트만 적는다."""
+    t = f"{category} {track}"
+    for keys, plan in UPLOAD_PLAN:
+        if any(k in t for k in keys):
+            out = dict(plan)
+            if category == "storefront" and out.get("site") == "해당 스토어 입구":
+                out["site"] = track + " 입구·상세 페이지"
+            out["safety"] = safety_for(out.get("site", ""))
+            return out
+    return {"site": "해당 판매·게시 사이트", "how": "문안 확정 → 게시 → URL 저장", "proof": "게시 URL",
+            "safety": safety_for("")}
+
+
+def quality_of(it: dict) -> dict:
+    """'바로 올릴 수 있는 완성본인가'를 100점으로 매긴다. 미달이면 무엇이 빠졌는지 남긴다."""
+    body = str(it.get("body") or "")
+    score, missing = 0, []
+    if len(body) >= 900:
+        score += 40
+    elif len(body) >= 450:
+        score += 28
+        missing.append("본문 900자 이상(근거·수치 보강)")
+    else:
+        score += 10
+        missing.append("본문 450자 미만 — 껍데기")
+    if it.get("cta"):
+        score += 15
+    else:
+        missing.append("판매·게시 링크(CTA)")
+    if len(it.get("tags") or []) >= 3:
+        score += 15
+    else:
+        missing.append("태그 3개")
+    up = it.get("up") or {}
+    if up.get("site") and up.get("how"):
+        score += 20
+    else:
+        missing.append("업로드 대상·순서")
+    if ("▸ 실행" in body and "▸ 점검" in body) or it.get("category") in ("brief", "contest"):
+        score += 10
+    else:
+        missing.append("실행·점검 단계")
+    return {"score": score, "pass": score >= QUALITY_PASS, "missing": missing,
+            "chars": len(body)}
+
 
 # ── 분야 커버리지 ────────────────────────────────────────────────────────────
 # 매 회차 모든 분야가 최소 1건씩 나온다. 후보는 회차마다 돌아가며 쓰인다.
@@ -4908,48 +5095,212 @@ def _wave_body(category: str, o: dict, slot: int, track: str, now: datetime, wav
     return fn(o, slot, track, now) if fn else o["body"]
 
 
-def build_production(slot: int, now: datetime | None = None) -> list:
-    """회차(slot)마다 콘텐츠 45 + 스토어 입구 18 + 공모전 36 + 발굴 18 + 유튜브 24 + 쿠팡 18 = 159건을 만든다.
+REFERRAL_SLOTS = ["카카오톡 상태메시지", "인스타그램 스토리", "블로그 글 하단", "단톡방 공지", "크몽 프로필 소개"]
+REFERRAL_ANGLES = [
+    ("피클 친구추천 — 1분 안에 보내는 3종 문구",
+     "추천 링크를 받은 친구가 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어옵니다. "
+     "과장 없이 '쓰고 있다'는 사실만 전달합니다."),
+    ("피클 친구추천 — 단골·지인에게 부담 없이 보내는 문장",
+     "매일 쓰는 AI 비서인데 하루 한도를 늘리는 방법이 추천이라고 짧게 알립니다. "
+     "링크는 내 추천 링크만 쓰고, 상대가 원하지 않으면 더 보내지 않습니다."),
+    ("피클 친구추천 — 블로그·프로필 하단 고정 문구",
+     "글을 다 읽은 사람이 자연스럽게 누를 수 있는 한 문단. 링크는 하나만, 보상은 실제 제도대로만 적습니다."),
+]
 
-    (브리핑 12건은 autopilot_sync 가 계산해서 붙이므로 합계 171건/회차 · 하루 2,052건.)
-    분야 커버리지(_cover)로 매 회차 모든 수익화 분야가 한 번씩은 나오게 하고,
-    한 회차 안에서 산출물 단계를 3겹(초안 → 실행 → 점검)으로 만들어 0원 그대로 3배 생산한다.
-    같은 항목이라도 겹이 다르면 다른 작업 카드(id 에 겹 번호 포함)가 된다.
+
+# ── 🌐 글로벌 신생 무인자동화 상품 발굴 (2026-12-12 대표 지시 #30052) ──────────
+# 매 회차 전 세계의 '무인으로 돌아가는' 디지털 상품·제휴·수익원을 하나씩 새로 발굴해
+# 다른 트랙과 동시다발로 병렬 가동한다. 원칙: 0원 시작 · 자체 제작 · 로그인은 사람 · 실명 비노출.
+# 가격·수수료·모집 여부는 변동되므로 카드에는 '확인할 곳'을 적고, 확인 전 값은 단정하지 않는다.
+GLOBAL_ANGLES = [
+    ("Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
+     "Gumroad", "https://gumroad.com/discover",
+     "Gumroad Discover에서 이번 주 새로 뜨는 디지털 상품 카테고리 3개를 보고, 그중 우리가 0원으로 만들 수 있는 것 1개를 고른다.",
+     "노션/엑셀 템플릿·체크리스트·프린터블 1종을 자체 제작해 $9로 올린다(이미 있는 상품은 리메이크 금지).",
+     "건당 $3~$9 · 수수료는 Gumroad 정책 확인 · 추가 비용 0원"),
+    ("PromptBase 프롬프트 팩 — 수요 있는 용도만",
+     "PromptBase", "https://promptbase.com",
+     "PromptBase에서 판매 중인 프롬프트 팩의 용도(마케팅·이커머스·디자인)를 보고, 아직 비어 있는 용도 1개를 고른다.",
+     "그 용도 전용 프롬프트 30종을 자체 작성하고, 결과 예시 3개를 붙여 팩으로 등록한다.",
+     "팩당 $4.99~$9.99 · 심사 후 판매 · 제작비 0원"),
+    ("Etsy 디지털 플래너·트래커 — 검색 수요 확인 후 1종",
+     "Etsy", "https://www.etsy.com/market/digital_planner",
+     "Etsy에서 최근 리뷰가 붙는 디지털 플래너·트래커 유형을 보고, 우리가 만들 수 있는 것 1개를 고른다.",
+     "PDF·굿노트 속지 1종을 자체 디자인해 등록한다(타인 템플릿 모방 금지).",
+     "건당 $3~$12 · 등록 수수료·거래 수수료는 Etsy 정책 확인"),
+    ("AppSumo 제휴 — 가입만으로 수수료",
+     "AppSumo", "https://appsumo.com/partners/",
+     "AppSumo 제휴 프로그램의 현재 모집 여부와 수수료율을 확인하고, 우리 블로그·유튜브와 맞는 툴 1개를 고른다.",
+     "그 툴의 소개 글 1편(실사용 후기 아님·기능 설명 중심)을 쓰고 제휴 링크를 넣는다.",
+     "건당 수수료율은 프로그램 화면 확인 · 가입 0원"),
+    ("SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
+     "PartnerStack", "https://partnerstack.com",
+     "PartnerStack·Impact·Awin에서 1인 미디어도 승인되는 프로그램 2곳을 찾아 신청 조건을 적는다.",
+     "승인되면 블로그 글 1편과 리틀리 링크에 제휴 링크를 넣는다.",
+     "승인 후 건당 수수료 · 신청 0원"),
+    ("itch.io 게임·개발 에셋 — 자체 제작 에셋",
+     "itch.io", "https://itch.io",
+     "itch.io에서 수요가 있는 에셋 유형(아이콘·사운드·UI 킷)을 보고, 우리가 만들 수 있는 것 1개를 고른다.",
+     "아이콘 24종 또는 UI 킷 1세트를 자체 제작해 무료·유료 버전으로 올린다.",
+     "세트당 $3~$10 · 플랫폼 수수료는 설정에서 조정"),
+    ("Payhip·Ko-fi 디지털 숍 — 두 번째 진열장",
+     "Payhip", "https://payhip.com",
+     "Payhip·Ko-fi 중 수수료가 낮은 쪽을 확인해 두 번째 진열장을 연다.",
+     "이미 만든 전자책·템플릿 3종을 그대로 올리고 리틀리에 링크를 추가한다.",
+     "수수료는 무료 플랜 정책 확인 · 추가 제작비 0원"),
+    ("Amazon KDP 로우콘텐츠 — 자체 편집 저작물",
+     "Amazon KDP", "https://kdp.amazon.com",
+     "KDP 로우콘텐츠(노트·플래너·로그북) 중 우리가 만들 수 있는 주제 1개를 고른다.",
+     "내지 100쪽 내외를 자체 편집해 표지까지 만들어 등록한다(타인 표지·이미지 금지).",
+     "로열티 35~70% · 인쇄비는 주문 발생 시 차감"),
+    ("Fiverr·Upwork 자동화 외주 — 달러 단가 상품",
+     "Fiverr", "https://www.fiverr.com",
+     "Fiverr에서 'automation·spreadsheet·notion' 카테고리의 인기 상품 구성을 보고, 우리 상품 1개를 정한다.",
+     "엑셀·구글시트 자동화 1건 상품을 만들고, 작업 샘플 1개를 첨부한다(남의 작업물 금지).",
+     "건당 $30~$120 · 수수료는 플랫폼 정책"),
+    ("Algora·GitHub Bounty — 코드 바운티",
+     "Algora", "https://algora.io/bounties",
+     "Algora·GitHub Bounties에서 @wewinjps로 참여 가능한 오픈소스 바운티 2건을 찾는다.",
+     "조건(언어·테스트·기한)을 확인하고, 0원으로 풀 수 있는 1건에 착수한다.",
+     "건당 $50~$500 · 지급은 플랫폼 정산"),
+    ("microstock 확장 — Adobe Stock 외 1곳",
+     "Adobe Stock", "https://contributor.stock.adobe.com",
+     "Adobe Stock 외에 무료 가입 가능한 microstock 1곳(예: Dreamstime·Freepik Contributor)의 조건을 확인한다.",
+     "이미 만든 시리즈 10장을 같은 키워드 세트로 올린다.",
+     "장당 $0.1~$1 · 가입 0원"),
+    ("해외 제휴 마켓 — CJ·링크프라이스 등 국내외 CPA",
+     "링크프라이스", "https://www.linkprice.com",
+     "국내외 CPA 네트워크에서 1인 미디어도 승인되는 캠페인 2개를 찾아 조건을 적는다.",
+     "승인되면 블로그·핀터레스트 글 1편에 해당 링크를 넣는다.",
+     "건당 수수료 · 가입 0원"),
+]
+
+
+def build_global_discovery(slot: int, now: datetime) -> dict:
+    """회차마다 글로벌 무인자동화 수익원 1건을 새로 발굴한다(같은 각도는 12회차 뒤 재등장)."""
+    stamp = now.strftime('%m%d%H')
+    title, market, url, angle, product, money = GLOBAL_ANGLES[slot % len(GLOBAL_ANGLES)]
+    body = "\n".join([
+        "▸ 초안",
+        f"이번 회차 발굴: **{market}** — {title}",
+        f"· 왜 지금: {angle}",
+        f"· 만들 것: {product}",
+        f"· 수익 구조: {money}",
+        "",
+        "▸ 실행 (오늘 30분)",
+        f"1. {url} 를 열어 위 조건(수요·모집 여부·수수료)을 직접 확인하고 화면을 저장한다.",
+        "2. 우리가 이미 가진 재료(전자책·템플릿·프롬프트·이미지) 중 이 시장에 맞는 것 1개를 고른다.",
+        "3. 새로 만들 것이면 30분 안에 만들 수 있는 최소 버전으로 만든다(표지·설명·가격 3줄).",
+        "4. 등록은 사람이 직접 누른다 — 자동화는 문안·이미지 준비까지만.",
+        "",
+        "▸ 점검",
+        "· 등록 후 48시간 안에 조회·클릭을 확인하고, 반응이 없으면 각도를 다음 회차에 바꾼다.",
+        "· 남의 상품·문구·이미지를 복제하지 않는다(저작권 0건). 가격·수수료는 확인한 값만 적는다.",
+        "· 결제·구독이 필요한 단계는 하지 않는다(0원 원칙).",
+    ])
+    return {
+        "id": f"pr-global-{stamp}",
+        "kind": "글로벌 발굴",
+        "category": "growth",
+        "track": "🌐 글로벌 무인자동화",
+        "title": f"🌐 글로벌 무인자동화 발굴 — {market}: {title}",
+        "body": body,
+        "cta": [{"label": market + " 열기", "url": url}],
+        "tags": ["글로벌", "무인자동화", "신규수익", market],
+        "est_min": 30,
+        "made_at": now.isoformat(timespec="seconds"),
+        "up": {"site": market,
+               "how": f"{url} 열기 → 모집·수수료 조건 확인 → 자체 상품 1종 등록 → 링크·조회 기록",
+               "proof": f"{market} 상품 URL + 조회·클릭 수",
+               "safety": safety_for(market)},
+    }
+
+
+def build_referral(slot: int, now: datetime) -> dict:
+    """피클 친구추천 카드 — 링크는 자리표시자, 확인된 링크가 없으면 만들지 않는다."""
+    stamp = now.strftime('%m%d%H')
+    title, intro = REFERRAL_ANGLES[slot % len(REFERRAL_ANGLES)]
+    place = REFERRAL_SLOTS[slot % len(REFERRAL_SLOTS)]
+    body = "\n".join([
+        "▸ 초안",
+        intro,
+        "",
+        "문구 3종(그대로 복사)",
+        f"1) {place}: \"요즘 피클이라는 AI 비서랑 일 정리하고 있어. 하루 한도가 있어서 그런데, "
+        "아래 링크로 시작하면 둘 다 초기화 티켓을 받아. 필요할 때만 봐줘 → [내 추천 링크]\"",
+        "2) 짧은 버전: \"AI 비서 피클 써보고 있는데 추천으로 하루 한도가 늘어. 관심 있으면 이 링크 → [내 추천 링크]\"",
+        "3) 블로그 하단: \"이 글에서 정리한 작업은 피클로 돌리고 있습니다. 추천 링크로 시작하면 양쪽에 초기화 티켓이 들어옵니다 → [내 추천 링크]\"",
+        "",
+        "▸ 실행",
+        f"1. 피클 앱 → My Pickle → 사용량(Usage) → '초기화 티켓 획득하기' → 친구 초대 행에서 내 초대 링크를 복사합니다.",
+        "2. 위 문구의 [내 추천 링크] 자리에 복사한 링크를 붙입니다. 링크를 확인하지 못했으면 빈칸으로 두고 게시하지 않습니다.",
+        f"3. {place}에 게시하고 화면을 캐처해 둡니다.",
+        "4. 가입이 확인되면 티켓 획득 이력에서 수량을 확인합니다.",
+        "",
+        "▸ 점검",
+        "- 하루 1회만 올립니다(도배 금지). 반응이 없으면 다른 장소로 옮깁니다.",
+        "- 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 설명합니다. 돈을 벌어준다는 약속·현금 보상 표현은 쓰지 않습니다.",
+        "- 링크가 없는 상태로 올린 글이 있으면 바로 내립니다.",
+    ])
+    return {
+        "id": f"pr-ref-{stamp}",
+        "kind": "친구추천 팩",
+        "category": "growth",
+        "track": "피클 친구추천",
+        "title": title,
+        "body": body,
+        "cta": [{"label": "피클 앱 열기(초대 링크 확인)", "url": "https://wepickle.app"}],
+        "tags": ["피클", "친구추천", "초대링크"],
+        "est_min": 10,
+        "made_at": now.isoformat(timespec="seconds"),
+    }
+
+
+def build_production(slot: int, now: datetime | None = None) -> list:
+    """회차(slot)마다 핵심 묶음 28건을 만든다 — 3겹은 카드 3장이 아니라 한 장 안의 3단계다.
+
+    콘텐츠 6 + 스토어 입구 3 + 공모전 4 + 발굴 3(+피클 추천 1 + 글로벌 무인자동화 1) + 유튜브 3 + 쿠팡 6 = 26,
+    브리핑 2를 더해 29건/회차. 하루 12회 = 348건이 상한이다.
+    건수를 늘리는 대신 카드 하나하나에 ▸초안 / ▸실행 / ▸점검, 업로드 대상·순서, 품질 점수를 넣는다.
     """
     now = now or datetime.now(KST)
     stamp = now.strftime('%m%d%H')
     items: list = []
 
-    def add(track: str, o: dict, category: str, wave: int, kind: str | None = None, **extra) -> None:
-        wslot = slot * WAVES_PER_RUN + (wave - 1)
-        wave_kind = WAVE_KIND.get(category, ("", "", ""))[wave - 1]
-        body = _wave_body(category, o, wslot, track, now, wave)
-        if kind:
-            kind_val = kind
-        elif wave == 1:
-            kind_val = o.get("kind") or wave_kind or "초안"
-        else:
-            kind_val = wave_kind or o.get("kind") or "초안"
+    def add(track: str, o: dict, category: str, kind: str | None = None, **extra) -> None:
+        wslot = slot
+        parts = []
+        for w in WAVES_MERGED:
+            piece = _wave_body(category, o, wslot * len(WAVES_MERGED) + (w - 1), track, now, w)
+            if w == 1:
+                parts.append(piece)
+            else:
+                label = ("▸ 실행", "▸ 점검")[w - 2]
+                parts.append(label + "\n" + piece)
+        body = "\n\n".join(parts)
         row = {
-            "id": f"pr-{wave}-{o['id']}-{stamp}",
-            "kind": kind_val,
+            "id": f"pr-{o['id']}-{stamp}",
+            "kind": kind or o.get("kind") or "초안",
             "category": category,
             "track": track,
-            "wave": wave,
-            "wave_label": WAVE_LABEL[wave - 1],
             "title": o["title"],
             "body": _contest_body(o, body) if category == "contest" else body,
             "cta": o.get("cta", []),
             "tags": o.get("tags", []),
             "est_min": o.get("est_min", 30),
             "made_at": now.isoformat(timespec="seconds"),
+            "up": o.get("up") or upload_plan(category, track),
         }
         if category == "contest":
             row["deadline"] = o.get("when", "")
             row["prize"] = o.get("prize", "")
             row["url"] = o.get("url", "")
             row["body"] = _contest_head(o, now) + row["body"]
+            row["up"] = {"site": "공모전 공식 접수 페이지",
+                         "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+                         "proof": "접수번호·제출 화면"}
         row.update(extra)
+        row["quality"] = quality_of(row)
         items.append(row)
 
     for cat, bank, tracks, salt in (
@@ -4959,23 +5310,37 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         ("growth", GROWTH, GROWTH_TRACKS, "growth"),
     ):
         by_id = {o["id"]: o for o in bank}
-        per, rem = divmod(CATEGORY_COUNT[cat], WAVES_PER_RUN)
-        for wave in range(1, WAVES_PER_RUN + 1):
-            need_n = per + (1 if wave <= rem else 0)
-            wslot = slot * WAVES_PER_RUN + (wave - 1)
-            covered, chosen = _cover(tracks, by_id, wslot)
-            covered = covered[:need_n]
-            for track, o in covered:
-                add(track, o, cat, wave, "공모전 패키지" if (cat == "contest" and wave == 1) else None)
-            for o in _fill(bank, need_n - len(covered), wslot, salt, chosen):
-                add(_track_of(o, tracks), o, cat, wave)
+        # 성장 칸은 은행 3 + 피클 친구추천 1 + 글로벌 무인자동화 발굴 1 = 5칸이다.
+        need_n = CATEGORY_COUNT[cat] - (2 if cat == "growth" else 0)
+        covered, chosen = _cover(tracks, by_id, slot)
+        covered = covered[:need_n]
+        for track, o in covered:
+            add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
+        for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
+            add(_track_of(o, tracks), o, cat)
+        if cat == "growth":
+            add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
+            add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")
 
-    for wave in range(1, WAVES_PER_RUN + 1):
-        wslot = slot * WAVES_PER_RUN + (wave - 1)
-        # 유튜브 3채널 자동 제작 8건 × 3겹 = 24건 — 겹마다 테마가 바뀐다
-        items.extend(build_youtube_packages(wslot, now, wave))
-        # 쿠팡파트너스 2트랙 팩 6건 × 3겹 = 18건 — 겹마다 상품이 바뀐다
-        items.extend(build_coupang_packs(wslot, now, wave))
+    # 유튜브 — 회차마다 3건, 3채널 각 1건(그 채널의 대표 상품을 회차에 맞춰 돌린다).
+    yt_all = build_youtube_packages(slot, now)
+    by_ch: dict[str, list] = {}
+    for it in yt_all:
+        by_ch.setdefault(it.get("channel") or it.get("track") or "", []).append(it)
+    picked = []
+    for n, (ch, group) in enumerate(by_ch.items()):
+        if len(picked) >= YT_PER_RUN_LIMIT:
+            break
+        picked.append(group[(slot + n) % len(group)])
+    for it in picked:
+        it["up"] = upload_plan("youtube", it.get("track", ""))
+        it["quality"] = quality_of(it)
+        items.append(it)
+    # 쿠팡파트너스 2트랙 — 국내 직구 3 + 해외 K-상품 3, 회차마다 18종 풀에서 상품이 바뀐다
+    for it in build_coupang_packs(slot, now):
+        it["up"] = upload_plan("coupang", it.get("track", ""))
+        it["quality"] = quality_of(it)
+        items.append(it)
     return items
 
 

@@ -47,9 +47,10 @@
 
 <nav class="tabs" aria-label="화면 전환">
   <button class="tab is-active" type="button" data-view="dash">대시보드</button>
-  <button class="tab" type="button" data-view="apps">내 앱 <span class="tab-n" id="tabApps">9</span></button>
-  <button class="tab" type="button" data-view="channels">수익 채널</button>
+  <button class="tab" type="button" data-view="apps">📱 내 앱 <span class="tab-n" id="tabApps">9</span></button>
+  <button class="tab" type="button" data-view="revenue">💼 수익 업무</button>
   <button class="tab" type="button" data-view="contests">공모전 <span class="tab-n" id="tabContests">0</span></button>
+  <button class="tab" type="button" data-view="reports">📋 업무 보고</button>
   <button class="tab" type="button" data-view="ops">일정·업무 <span class="tab-n" id="tabOps">0</span></button>
   <button class="tab" type="button" data-view="autopilot">오토파일럿</button>
   <button class="tab" type="button" data-view="monitor">모니터링 <span class="tab-n" id="tabMonitor">15</span></button>
@@ -72,8 +73,8 @@
       <article class="sum-card tone-money">
         <span class="sum-k">지금 수익</span>
         <strong class="sum-v" id="sumMoney">—</strong>
-        <span class="sum-s" id="sumMoneySub">전자책·디지털 상품</span>
-        <button class="sum-go" type="button" data-goto="channels">카탈로그 보기 →</button>
+        <span class="sum-s" id="sumMoneySub">수익 업무 8구성 · 채널 24곳</span>
+        <button class="sum-go" type="button" data-goto="revenue">수익 업무 보기 →</button>
       </article>
       <article class="sum-card tone-time">
         <span class="sum-k">오늘·이번 주 마감</span>
@@ -82,10 +83,10 @@
         <button class="sum-go" type="button" data-goto="contests">공모전 상세 →</button>
       </article>
       <article class="sum-card tone-live">
-        <span class="sum-k">무인 생산 (24시간)</span>
+        <span class="sum-k">무인 생산 (고품질 묶음)</span>
         <strong class="sum-v" id="sumLive">—</strong>
-        <span class="sum-s" id="sumLiveSub">2시간마다 새 초안</span>
-        <button class="sum-go" type="button" data-goto="ops">생산·업무 보기 →</button>
+        <span class="sum-s" id="sumLiveSub">2시간마다 핵심 묶음 29건</span>
+        <button class="sum-go" type="button" data-goto="reports">업무 보고 보기 →</button>
       </article>
     </div>
 
@@ -116,8 +117,8 @@
           <strong id="statChannels">—</strong><small id="statChannelsSub">판매·심사·대기</small>
         </article>
         <article class="stat card">
-          <span class="stat-label">하루 무인 생산</span>
-          <strong id="statProd">—</strong><small id="statProdSub">회차 171건 × 12회 = 2,052건 + POP 틀 3종</small>
+          <span class="stat-label">회차 핵심 묶음</span>
+          <strong id="statProd">—</strong><small id="statProdSub">29건 × 12회(상한 348건) · 품질 80점 이상만</small>
         </article>
         <article class="stat card">
           <span class="stat-label">12월 접수·출품</span>
@@ -130,10 +131,10 @@
       </div>
     </div>
 
-    <!-- 무인 생산 라인 (2시간마다 171건 · 하루 2,052건 + 마트 POP 틀 3종 · 3겹 생산 · 앱과 분리된 수익화 생산 전용) -->
+    <!-- 무인 생산 라인 (2시간마다 핵심 묶음 29건 · 8개 구성 · 업로드 대상·품질 점수 포함) -->
     <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 171건 · 하루 2,052건 (콘텐츠 45 · 스토어 18 · 공모전 36 · 발굴 18 · 유튜브 24 · 쿠팡 2트랙 18 · 브리핑 12 · 3겹 생산) + 마트 POP 틀 3종</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 핵심 묶음 29건 (콘텐츠 6 · 스토어 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 6 · 브리핑 2) — 건수보다 '올릴 수 있는가'</span></h3>
         <div class="head-tools">
           <span class="block-note" id="contentWhen">—</span>
           <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -171,19 +172,55 @@
   </section>
 
   <!-- 앱 -->
+  <!-- 📱 내 앱 — 앱별 지시 전용 공간 -->
   <section class="view" id="view-apps">
+    <div class="view-head">
+      <h2>📱 내 앱 — 앱별 지시 전용 공간</h2>
+      <p>앱 10개를 한곳에 모았습니다. <b>지시한 것만</b> 움직입니다 — 가동 감시·경비 서기는 하지 않고, 앱 안에 광고·결제 수익은 넣지 않습니다.</p>
+    </div>
+    <div class="spacebar card">
+      <span class="chip">지시 전용</span><span class="chip">광고수익 제외</span><span class="chip">모니터링은 따로</span>
+      <span class="hint" id="appSpaceNote"></span>
+    </div>
     <div class="block">
       <div class="block-head">
         <h3>자체 AI &amp; 앱 <span class="muted" id="appsCount"></span></h3>
-        <span class="block-note">전부 직접 만든 PWA — 홈 화면에 추가 가능</span>
+        <span class="block-note">전부 직접 만든 PWA — 카드의 지시 버튼으로 바로 수정안</span>
       </div>
       <div class="app-grid" id="appsGrid"></div>
     </div>
-    <p class="hint">외부 링크는 새 창에서 열립니다. 돈줄스캐너는 카카오톡 방 전용이라 초대 링크로 연결됩니다.</p>
+    <section class="block" id="appSpaceBlock">
+      <div class="block-head"><h3>지시 넣기 — 그 앱만 바로 고칩니다</h3><span class="block-note">Ctrl/⌘+Enter 로 실행</span></div>
+      <div class="card spaceform">
+        <label for="appPick">앱</label>
+        <select id="appPick"></select>
+        <textarea id="appAsk" rows="4" placeholder="예: 캡틴 AI 설정 화면에서 모델 순서를 Gemini → Groq → GitHub 순으로 바꾸고 안내 문구도 함께 고쳐줘"></textarea>
+        <button class="btn-primary" id="appRun" type="button">▶ 즉시 적용안 만들기</button>
+        <p class="hint">결과는 화면·파일 위치와 바뀐 문구·코드 원문으로 나옵니다. 실제 배포는 [피클에게 넘기기]로 넘기면 피클이 저장소에 적용합니다.</p>
+      </div>
+    </section>
   </section>
 
-  <!-- 채널 -->
-  <section class="view" id="view-channels">
+  <!-- 💼 수익 업무 — 8구성 -->
+  <section class="view" id="view-revenue">
+    <div class="view-head">
+      <h2>💼 수익 업무 — 구성별 분리</h2>
+      <p>8개 구성을 따로 세웠습니다. <b>▶ 지금 우선 실행</b>을 누르면 그 구성만 집중한 완성본이 바로 나오고, 누르지 않아도 2시간마다 <b>모든 구성이 병렬로</b> 돕니다(동시다발).</p>
+    </div>
+    <div class="spacebar card">
+      <span class="chip">동시다발 자동</span><span class="chip">건수보다 업로드</span><span class="chip">0원 유지</span>
+      <span class="hint" id="revLive">이번 회차 불러오는 중…</span>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+
+    <div class="block">
+      <div class="block-head">
+        <h3>🎁 피클 친구추천</h3>
+        <span class="block-note">내 초대 링크를 저장하면 카드·문구에 바로 씁니다</span>
+      </div>
+      <div class="card" id="refBox"></div>
+    </div>
+
     <div class="block">
       <div class="block-head">
         <h3>수익화 채널 · 상품 카탈로그</h3>
@@ -192,6 +229,20 @@
       <p class="block-note catalog-line" id="channelsNote">—</p>
       <div class="channels card" id="channelsList"></div>
     </div>
+  </section>
+
+  <!-- 📋 업무 보고 -->
+  <section class="view" id="view-reports">
+    <div class="view-head">
+      <h2>📋 업무 보고</h2>
+      <p>오늘 실제로 완료·업로드·제출한 내역과 근거를 <b>당일</b>에, 지난 기록은 <b>일자별</b>로 영구 보관합니다. 무인 점검이 돌 때마다 자동으로 쌓입니다.</p>
+    </div>
+    <div class="rep-tabs">
+      <button type="button" class="btn-mini is-on" data-rep="today">📋 당일 업무 보고</button>
+      <button type="button" class="btn-mini" data-rep="all">🗂️ 전체 업무 보고(일자별)</button>
+    </div>
+    <section class="block" id="repToday"></section>
+    <section class="block" id="repAll" hidden></section>
   </section>
 
   <!-- 공모전 -->
@@ -428,7 +479,7 @@
   <section class="view" id="view-monitor">
     <div class="view-head">
       <h2>📡 모니터링 — 앱·채널 15곳</h2>
-      <p>자체 앱 9개와 수익 채널 6곳이 <b>지금 실제로 열리는지</b>만 봅니다. 새 콘텐츠·공모전 초안·영업 각도(2시간마다 171건)는 대시보드의 <b>무인 생산 라인</b>에서 따로 만들어집니다.</p>
+      <p>자체 앱 9개와 수익 채널 6곳이 <b>지금 실제로 열리는지</b>만 봅니다. 새 콘텐츠·공모전 초안·영업 각도(2시간마다 핵심 묶음 29건)는 대시보드의 <b>무인 생산 라인</b>에서 따로 만들어집니다.</p>
     </div>
     <section class="block">
       <div class="block-head">
@@ -616,8 +667,9 @@
 <script src="update.js?v=2.0.0"></script>
 <script src="modules.js?v=2.0.0"></script>
 <script src="ops.js?v=2.5.0"></script>
-<script src="chat.js?v=2.1.0"></script>
-<script src="app.js?v=2.3.0"></script>
+<script src="chat.js?v=2.2.0"></script>
+<script src="spaces.js?v=1.0.0"></script>
+<script src="app.js?v=2.4.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
      · 일반 유저 화면에는 관리자 버튼이 없다. 앱 로고/타이틀 5회 연속 탭(2.5초 안) 또는 ?adm=1 로만 열린다.

@@ -32,26 +32,30 @@ try:
                                  CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY,
                                  build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL,
                                  YOUTUBE_CHANNELS, YT_PER_RUN, RIGHTS_NOTICE, RIGHTS_GATE,
-                                 CONTESTS, WAVES_PER_RUN, WAVE_LABEL)
+                                 CONTESTS, WAVES_PER_RUN, WAVE_LABEL, QUALITY_PASS,
+                                 UPLOAD_PLAN, build_referral)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
     build_production = None
     production_counts = None
     build_pop_templates = None
+    build_referral = None
     YOUTUBE_CHANNELS = []
-    YT_PER_RUN = 8
+    YT_PER_RUN = 3
     RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
     RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
-    CATEGORY_COUNT = {"content": 45, "storefront": 18, "contest": 36, "growth": 18,
-                      "youtube": 24, "coupang": 18, "brief": 12}
+    CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
+                      "youtube": 3, "coupang": 6, "brief": 2}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 171
-    PER_DAY_TOTAL = 2052
+    PER_RUN_TOTAL = 29
+    PER_DAY_TOTAL = 348
     RUNS_PER_DAY = 12
     CONTESTS = []
-    WAVES_PER_RUN = 3
-    WAVE_LABEL = ("1겹 — 초안·진단", "2겹 — 실행", "3겹 — 점검·확장")
+    WAVES_PER_RUN = 1
+    WAVE_LABEL = ("핵심 묶음(초안·실행·점검)",)
+    QUALITY_PASS = 80
+    UPLOAD_PLAN = []
     POP_PER_RUN = 3
     POP_QUEUE_KEEP = 400
     POP_TYPE_LABEL = {"텍스트 전용": "텍스트 전용", "사진형": "사진형",
@@ -672,15 +676,22 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 45 + 스토어 입구 18 + 공모전 36 + 발굴 18 + 유튜브 24 + 쿠팡 18
-    #    (한 회차 안에서 산출물을 3겹 — 초안·실행·점검 — 으로 만들어 0원 그대로 3배 생산)
+    # 6) 무인 생산 라인 — 회차마다 핵심 묶음 26건(한 카드 안에 ▸초안·▸실행·▸점검 3단계)
+    #    2026-12-12 대표 지시: 171건/2,052건 숫자 채우기 → 품질·업로드 중심으로 압축.
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
-    # 마트 POP 신규 틀 — 기존 171건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    # 마트 POP 신규 틀 — 생산 카드와 별도 창고. 매 회차 3종.
     pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
-    # 7~14) 계산 브리핑 8건 — 확인한 값만 쓰고, 없으면 숫자를 만들지 않고 '확인 실패'로 남긴다
-    items.extend(build_extra_briefs(fx, blog, tistory, pop_templates, production, now))
+    # 7~14) 계산 브리핑 — 확인한 값만 쓰고, 없으면 '확인 실패'로 남긴다
+    all_briefs = [it for it in items if it.get("category") == "brief"]
+    all_briefs.extend(build_extra_briefs(fx, blog, tistory, pop_templates, production, now))
+    # 브리핑은 회차 목표(2건)만 — 환율 카드 + 회차에 따라 돌아가는 1건.
+    others = [it for it in all_briefs if it.get("id") != "fx"]
+    picks = [it for it in all_briefs if it.get("id") == "fx"]
+    if others:
+        picks.append(others[slot % len(others)])
+    items = [it for it in items if it.get("category") != "brief"] + picks[:CATEGORY_COUNT["brief"]]
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
     for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
@@ -688,6 +699,14 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                              f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
     if counts.get("total", 0) < PER_RUN_TOTAL:
         raise SystemExit(f"[autopilot] 회차 총량 부족 — {counts.get('total')}건 (기준 {PER_RUN_TOTAL}건)")
+    # 품질 게이트 — 카드마다 '바로 올릴 수 있는가' 점수. 통과율 80% 미만이면 발행하지 않는다.
+    scored = [it for it in items if isinstance(it.get("quality"), dict)]
+    failed = [{"id": it.get("id"), "title": it.get("title"),
+               "score": it["quality"]["score"], "missing": it["quality"]["missing"]}
+              for it in scored if not it["quality"]["pass"]]
+    qrate = round(100 * (len(scored) - len(failed)) / len(scored)) if scored else 0
+    if scored and qrate < QUALITY_PASS:
+        raise SystemExit(f"[autopilot] 품질 미달 — 통과율 {qrate}% (기준 {QUALITY_PASS}%) · {failed[:3]}")
 
     payload = {
         "schema": 2,
@@ -704,23 +723,52 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "2시간마다 콘텐츠 45건 · 스토어 입구 18건 · 공모전 패키지 36건 · 영업 발굴 18건 · 유튜브 3채널 24건 · 쿠팡 2트랙 팩 18건 · 브리핑 12건 = 회차 171건, 하루 12회 = 2,052건을 새로 만듭니다. 회차 안에서 산출물을 3겹(초안 → 실행 → 점검)으로 나눠 0원 그대로 3배 생산하고, 겹이 다르면 같은 재료라도 다른 작업 카드가 됩니다.",
+            "note": "회차당 핵심 묶음 27건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5(피클 추천·글로벌 무인자동화 포함) · 유튜브 3채널 3 · 쿠팡 2트랙 6) + 브리핑 2건 = 29건, 하루 12회 상한 348건. 건수를 늘리는 대신 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 점수 80점 미만 카드가 20%를 넘으면 발행을 멈춥니다.",
+            "quality": {
+                "pass_line": QUALITY_PASS,
+                "scored": len(scored),
+                "passed": len(scored) - len(failed),
+                "rate": qrate,
+                "failed": failed[:10],
+                "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다.",
+            },
+            "bundles": {
+                "① 쿠팡파트너스 2트랙 18종": {"category": "coupang", "items": counts.get("coupang", 0),
+                                              "pool": "국내 직구 18종 베스트셀러 순차 회전", "file": "coupang"},
+                "② 블로그·티스토리·영문블로그": {"category": "content", "items": counts.get("content", 0),
+                                                    "ads": "애드센스·제휴 링크 위치를 본문에 표시"},
+                "③ 유튜브 3채널": {"category": "youtube", "items": counts.get("youtube", 0)},
+                "④ 전자책·디지털스토어": {"category": "content+storefront", "items": counts.get("storefront", 0)},
+                "⑤ 고상금 공모전": {"category": "contest", "items": counts.get("contest", 0)},
+                "⑥ 영업·제휴·B2B": {"category": "growth", "items": counts.get("growth", 0) - 1},
+                "⑦ 피클 친구추천": {"category": "growth", "items": 1,
+                                  "note": "내 추천 링크를 복사해 넣는 자리표시자. 링크가 없으면 게시하지 않습니다."},
+                "⑧ 글로벌 무인자동화 발굴": {"category": "growth", "items": 1,
+                                          "note": "회차마다 전 세계 마켓플레이스 12개 각도를 돌아가며 새 수익원 1건을 발굴(0원·자체 제작)."},
+            },
+            "upload_safety": {"source": "production_bank.UPLOAD_SAFETY",
+                              "rule": "사이트별 1일 한도·발행 간격·중복/매크로 회피·법적 무결점을 카드마다 up.safety 로 붙인다. 플랫폼 공지가 우선."},
+            "referral": {
+                "status": "저장된 추천 링크 없음 — 대시보드 '피클 친구추천' 카드에서 입력·저장",
+                "where": "피클 앱 → My Pickle → 사용량 → 초기화 티켓 획득하기 → 친구 초대",
+                "reward": "친구가 초대 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓",
+            },
             "youtube": {
                 "per_run": YT_PER_RUN,
                 "channels": [
                     {k: c.get(k, "") for k in ("key", "name", "handle", "account", "role", "note", "url", "produce")}
                     for c in YOUTUBE_CHANNELS
                 ],
-                "rule": "Haebom Studio 는 공모전 전용(자동 제작 제외). 나머지 3채널은 회차마다 롱폼·곡·숏츠 패키지를 새로 만든다. "
-                        "곡은 BGM이 아니라 8마디 훅·따라 부르는 후렴·서정적 가사·코드 진행·편곡·15초 킬링파트까지 적는다.",
-                "note": "유튜브 3채널(해피트리Music·Elysian Healing Music·마음백과)은 숏츠+롱폼을 함께 만들고, Haebom Studio 는 공모전 출품작만 올립니다.",
+                "rule": "Haebom Studio 는 공모전 전용(자동 제작 제외). 나머지 3채널은 회차마다 롱폼·곳·숏츠 중 하나를 대표 패키지로 낸다. "
+                        "곳은 BGM이 아니라 8마디 훿·따라 부르는 후렴·서정적 가사·코드 진행·편곡·15초 킬링파트까지 적는다.",
+                "note": "유튜브 3채널(해피트리Music·Elysian Healing Music·마음백과)이 회차마다 1건씩 나오고, Haebom Studio 는 공모전 출품작만 올립니다.",
             },
             "pop": {
                 "per_run": POP_PER_RUN,
                 "count_this_run": len(pop_templates),
                 "types": list(POP_TYPE_LABEL.values()),
                 "queue_file": "data/pop-templates-queue.json",
-                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 171건 숫자에는 포함하지 않습니다.",
+                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 28건 숫자에는 포함하지 않습니다.",
             },
         },
         "monitor": {
@@ -737,7 +785,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "successor": "㈜선행(설립 예정 법인) 및 창작자의 법정 상속인",
             "notice": RIGHTS_NOTICE,
             "gate": RIGHTS_GATE,
-            "applied_to": "공모전 패키지 36건 전부(1등 패키지 12 · 심사 대응 12 · 제출 실행 12) — 본문 끝에 권리 고지 + 권리 이전형 점검을 붙인다.",
+            "applied_to": "공모전 패키지 4건 전부 — 본문 끝에 권리 고지 + 권리 이전형 점검을 붙인다.",
             "rule": "주최 측에 권리가 넘어가는(귀속·양도·독점·2차 이용·출품만으로 이전·사업권 제한) 공모전은 대표 승인 없이 아이디어·기획서·제출·접수·서명·메일을 진행하지 않는다.",
         },
         "legal": {"banned_words": BANNED, "hits": []},
@@ -954,6 +1002,111 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = False) -> dict:
+    """📋 당일 업무 보고 — 일자별 영구 기록(data/daily-reports/YYYY-MM-DD.json)과 색인(reports-index.json).
+
+    2026-12-12 대표 지시: 생산 숫자만 쌓지 말고 '실제로 올리고 제출한 내역'을 날짜별로 남겨 매일 조회되게 한다.
+      · runs  — 이번 회차 생산 묶음(건수·품질 통과율·구성별)
+      · queue — 지금 올려야 하는 실전 패키지(제목·올릴 곳·순서·증빙)
+      · done  — 확인된 완료·업로드·제출 내역(링크·근거). 자동 실행은 지우지 않고 보존한다.
+    """
+    date = content.get("edition") or datetime.now(KST).strftime("%Y-%m-%d")
+    ddir = os.path.join(root, "data", "daily-reports")
+    path = os.path.join(ddir, f"{date}.json")
+    day = {
+        "schema": 1, "date": date, "updated_at": content.get("generated_at", ""),
+        "note": "당일 업무 보고 — 실제로 올리고 제출한 내역(done)과 회차별 생산 묶음(runs)·업로드 대기(queue).",
+        "runs": [], "done": [], "queue": [], "totals": {},
+    }
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                old = json.load(f)
+            if isinstance(old, dict):
+                day["runs"] = old.get("runs") or []
+                day["done"] = old.get("done") or []
+                day["queue"] = old.get("queue") or []
+        except Exception:
+            pass
+    prod = content.get("production") or {}
+    q = prod.get("quality") or {}
+    run = {
+        "at": content.get("generated_at", ""), "slot": content.get("slot"),
+        "runner": content.get("runner", ""),
+        "items": prod.get("total_this_run", 0), "counts": prod.get("counts") or {},
+        "quality": {"scored": q.get("scored", 0), "passed": q.get("passed", 0), "rate": q.get("rate", 0)},
+        "bundles": {k: v.get("items", 0) for k, v in (prod.get("bundles") or {}).items()},
+    }
+    same = [r for r in day["runs"] if r.get("slot") == run["slot"] and r.get("runner") == run["runner"]]
+    if same:
+        day["runs"] = [r for r in day["runs"] if not (r.get("slot") == run["slot"] and r.get("runner") == run["runner"])]
+    day["runs"].append(run)
+    day["runs"] = day["runs"][-48:]
+    queue = []
+    for it in content.get("items") or []:
+        up = it.get("up") or {}
+        qq = it.get("quality") or {}
+        queue.append({
+            "at": content.get("generated_at", ""),
+            "category": it.get("category", ""), "track": it.get("track", ""),
+            "title": it.get("title", ""), "site": up.get("site", ""), "how": up.get("how", ""),
+            "proof": up.get("proof", ""), "score": qq.get("score", 0),
+            "safety": up.get("safety") or {},
+            "status": "업로드 대기",
+        })
+    day["queue"] = queue
+    day["totals"] = {
+        "runs": len(day["runs"]),
+        "done": len(day["done"]),
+        "queued": len(queue),
+        "produced": sum(int(r.get("items") or 0) for r in day["runs"]),
+        "quality_pass": sum(int((r.get("quality") or {}).get("passed") or 0) for r in day["runs"]),
+    }
+    if dry_run:
+        return {"date": date, "path": os.path.relpath(path, root), "totals": day["totals"]}
+    os.makedirs(ddir, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(day, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    # 색인 — 전체 업무 보고 화면이 날짜 목록을 읽는 파일
+    days = []
+    for name in sorted(os.listdir(ddir), reverse=True):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", name):
+            continue
+        try:
+            with open(os.path.join(ddir, name), encoding="utf-8") as f:
+                d = json.load(f)
+        except Exception:
+            continue
+        t = d.get("totals") or {}
+        days.append({
+            "date": d.get("date", name[:10]), "done": t.get("done", 0), "queued": t.get("queued", 0),
+            "produced": t.get("produced", 0), "runs": t.get("runs", 0),
+            "quality_pass": t.get("quality_pass", 0), "updated_at": d.get("updated_at", ""),
+        })
+    index = {"schema": 1, "updated_at": content.get("generated_at", ""), "count": len(days), "days": days}
+    ipath = os.path.join(root, "data", "reports-index.json")
+    with open(ipath, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    # 워크플로가 커밋하는 파일은 data/auto-content.json 뿐이다(워크플로 수정 권한이 없어도 보고가 쌓이게).
+    # 같은 내용을 auto-content.json 안에도 넣어 두면 다음 실행이 이전 색인을 이어받아 일자별 누적이 유지된다.
+    merged = {d["date"]: d for d in days}
+    prev = content.get("reports_index") or []
+    for d in prev if isinstance(prev, list) else []:
+        if isinstance(d, dict) and d.get("date") and d["date"] not in merged:
+            merged[d["date"]] = d
+    merged_days = sorted(merged.values(), key=lambda d: d.get("date", ""), reverse=True)[:60]
+    content["reports_index"] = merged_days
+    content["daily_report"] = {
+        "date": date, "updated_at": day["updated_at"], "totals": day["totals"],
+        "done": day["done"][-40:], "queue": day["queue"], "runs": day["runs"][-12:],
+        "note": day["note"],
+    }
+    return {"date": date, "path": os.path.relpath(path, root), "totals": day["totals"], "index": len(days)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=DEFAULT_OUT)
@@ -1060,14 +1213,19 @@ def main() -> int:
         print(f"[autopilot] 글로벌 발굴 누적을 auto-content.json 에도 기록({min(30, radar['count'])}건)")
 
     if not args.dry_run:
+        # 당일 업무 보고를 먼저 만들어 auto-content.json 안에도 함께 넣는다(워크플로 커밋 파일 하나로 누적 유지).
+        rep = write_daily_report(content, payload, ROOT)
         os.makedirs(os.path.dirname(args.out), exist_ok=True)
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(text)
         with open(args.content_out, "w", encoding="utf-8") as f:
-            # 글로벌 누적(global_radar)까지 들어간 최신 객체를 그대로 쓴다.
+            # 글로벌 누적(global_radar)·당일 보고(daily_report)까지 들어간 최신 객체를 그대로 쓴다.
             f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         print(f"[autopilot] 저장 → {os.path.relpath(args.out, ROOT)}, {os.path.relpath(args.content_out, ROOT)}")
         print(f"[autopilot] {stage_pop_queue()}")
+        print(f"[autopilot] 당일 업무 보고 → {rep['path']} "
+              f"(완료 {rep['totals']['done']} · 업로드 대기 {rep['totals']['queued']} · 생산 {rep['totals']['produced']}) "
+              f"· 색인 {rep.get('index')}일")
     else:
         print(text[:800])
         print(ctext[:800])

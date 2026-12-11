@@ -646,7 +646,7 @@
   }
 
   /* ── 항목 명령 실행 ── */
-  var SYS_CMD = [
+  var SYS_CMD_BASE = [
     AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 대신하는 기획자다.",
     "",
     "[이 화면에서의 역할]",
@@ -654,16 +654,21 @@
     "- 항목 정보(이름·상태·링크·수치)를 근거로, 바로 복사해 쓸 수 있는 결과물을 낸다.",
     "- 화면을 대신 조작했다고 말하지 않는다. 실제 제출·로그인·결제는 사람이 한다.",
     "- 모르는 값은 '확인 필요'로 두고, 지어내지 않는다.",
-    "",
-    "[공모전 항목일 때 — 1등 퀄리티 기준]",
-    "- 종류가 '공모전'이면 아래 기준을 전부 적용한다. 공모전이 아니면 이 블록은 무시한다.",
-    (AI && AI.CONTEST_STD ? AI.CONTEST_STD :
-      "① 첫눈에 이해되는 현실성(난해한 설정 금지) ② 심사 배점표 구조 ③ 실제 수치·일정·0원 예산 ④ 권리 고지 문단 필수 ⑤ 권리 이전형은 대표 승인 전 진행 금지"),
-    "",
-    "[지적재산권 — 모든 공모전·지원사업 작업에 항상]",
-    (AI && AI.IP_GUARD ? AI.IP_GUARD :
-      "출품작·기획서·제안서에는 '지적재산권·아이디어·사업권·법적 승계권은 100% 창작자 장평세(대표)와 ㈜선행에 귀속된다'는 권리 고지 문단을 반드시 넣는다. 주최 측에 저작권·아이디어가 양도되거나 독점 귀속되는 약관이 있으면 제출·접수하지 말고 대표에게 먼저 묻고 승인받은 뒤에만 실행한다. 확인하지 못한 조항은 '확인 필요 — 권리 이전형'으로 보고 멈춘다.")
+    "- 업무 공간(내 앱·수익 업무 구성)이 정해져 있으면 그 공간의 산출물 형식으로 낸다."
   ].join("\n");
+  /* 지적재산권·1등 기준은 '지금 항목이 공모전일 때만' 붙인다(2026-12-12 지시). */
+  function isContestItem(it) {
+    if (!it) return false;
+    return it.kind === "공모전" || it.category === "contest" || /공모전|지원사업|출품/.test(String(it.kind || "") + String(it.title || ""));
+  }
+  function sysCmd(it) {
+    if (!isContestItem(it)) return SYS_CMD_BASE;
+    return SYS_CMD_BASE + "\n\n[공모전 항목 — 1등 퀄리티 기준]\n" +
+      (AI && AI.CONTEST_STD ? AI.CONTEST_STD :
+        "① 첫눈에 이해되는 현실성(난해한 설정 금지) ② 심사 배점표 구조 ③ 실제 수치·일정·0원 예산 ④ 권리 고지 문단 필수 ⑤ 권리 이전형은 대표 승인 전 진행 금지") +
+      "\n\n[지적재산권 — 공모전·지원사업 산출물에만 적용]\n" +
+      (AI && AI.IP_GUARD ? AI.IP_GUARD : "출품작·기획서에 권리 고지 문단을 넣고, 주최 측 귀속·독점 조항이 있으면 대표 승인 전 제출하지 않는다.");
+  }
 
   function ctxBlock(it) {
     var lines = ["[지금 항목]", "· 종류: " + it.kind, "· 이름: " + it.title];
@@ -713,7 +718,7 @@
     var user = ctxBlock(current) + "\n\n[내 명령]\n" + p +
       "\n\n[출력 조건]\n- 한국어 마크다운\n- 바로 복사해 쓸 수 있는 완성본(인사말·설명 빼고)\n" +
       "- 숫자·일정·가격은 '확인 필요' 표시\n- 요청받지 않은 '다음에 할 일'·추가 제안은 붙이지 않는다\n";
-    (AI.callEnsemble || AI.callAI)(SYS_CMD, user).then(function (res) {
+    (AI.callEnsemble || AI.callAI)(sysCmd(current), user).then(function (res) {
       var clean = AI.sanitize(res.text);
       var entry = {
         id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
@@ -770,7 +775,29 @@
   }
 
   /* ── 직통 대화 ── */
-  var SYS_CHAT = [
+  /* ── 지적재산권 규칙은 '공모전·지원사업 맥락일 때만' 붙인다 (2026-12-12 대표 지시) ──
+     전에는 SYS_CHAT 에 IP_GUARD 전문이 상시 들어가 공모전과 무관한 대화에서도 지재권 문구가 반복됐다. */
+  var IP_TRIGGER = /공모전|지원사업|출품|웅모|심사|공고|접수|지원금|참가신청|제안서|기획서/;
+  function ipGuardFor(text) {
+    if (!IP_TRIGGER.test(String(text || ""))) return "";
+    var A = window.NH_AI || {};
+    return ["", "[공모전·지원사업 산출물 — 해당할 때만 적용]",
+      "- 산출물 끝에 권리 고지를 글자 그대로 넣는다: \"" + (A.IP_NOTICE || "지적재산권·아이디어·사업권·법적 승계권은 100% 창작자 장평세(대표)와 ㈜선행에 귀속됩니다.") + "\"",
+      "- 주최 측에 권리 귀속·양도·독점·2차 이용·출품만으로 이전 조항이 있으면 제출·접수·서명·메일을 진행하지 말고 대표에게 먼저 묻는다."
+    ].join("\n");
+  }
+  /* 지금 화면/구성에 맞는 업무 공간 — 해당 공간의 산출물 형식으로 답하게 한다 */
+  function spaceLine() {
+    var view = (document.querySelector(".view.is-active") || {}).id || "";
+    var SP = (window.NH && window.NH.revenue) || [];
+    if (view === "view-apps") return "[지금 업무 공간] 📱 내 앱 — 앱 하나의 수정안(화면·파일·바뀔 문구·코드 원문)만 낸다. 가동 감시·경비 보고는 하지 않는다.";
+    if (view === "view-revenue") return "[지금 업무 공간] 💼 수익 업무 — 8개 구성(①쿠팡 ②블로그 ③유튜브 ④전자책 ⑤공모전 ⑥영업 ⑦피클 추천 ⑧글로벌 무인자동화) 중 질문이 가리키는 구성만 다루고, 올릴 곳·순서·붙여넣을 완성본까지 낸다.";
+    if (view === "view-reports") return "[지금 업무 공간] 📋 업무 보고 — 오늘 완료·업로드·제출한 것과 남은 업로드 대기를 구분해 근거(링크·접수번호)와 함께 정리한다.";
+    if (view === "view-contests") return "[지금 업무 공간] 🏆 고상금 공모전 — 제출 본문 1등 기준(한 문장 정의 → 이용자 하루 → 작동 3단계·배점표·0원 예산·권리 고지)으로 답한다.";
+    return "";
+  }
+
+  var SYS_CHAT_BASE = [
     AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 돕는 AI 비서다.",
     "",
     "[최우선 — 이번 요청만]",
@@ -791,9 +818,9 @@
     "- 이 화면에는 '5. 셀프 업데이트'가 있다. 내가 기능 추가·수정을 시키면 먼저 대상 파일과 바꿀 곳을 정해 주고, 화면의 [① 패치안 만들기]로 넘기면 캡틴 AI가 실제 파일을 고쳐 GitHub에 반영한다.",
     "- 엔진은 Gemini · Groq · ChatGPT(GitHub Models) · OpenRouter · 무키 백업(Pollinations) 순으로 쓴다. 키가 없으면 무키 백업으로 답한다고 밝힌다.",
     "- 공모전·지원사업 아이디어·출품작을 물으면 1등 기준으로 답한다: ① 첫눈에 이해되는 현실성(난해한 비유·뜬금없는 설정 금지) ② 심사 배점표 구조(문제 정의·차별성·실현 가능성·파급효과) ③ 실제 수치·일정·0원 예산 ④ 산출물 끝에 '권리 고지' 문단(지적재산권·아이디어·사업권·법적 승계권 100% 창작자 장평세(대표)·㈜선행 귀속) 필수 ⑤ 주최 측에 권리가 넘어가는 권리 이전·독점·2차 이용 조항이 있으면 제출·접수·메일 발송을 멈추고 대표에게 먼저 묻고 승인 뒤에만 실행.",
-    "- 위 ④⑤는 대표가 정한 절대 원칙이다(2026-12-11). 산출물을 낼 때 권리 고지가 빠지면 스스로 다시 써서 넣고, 권리 이전형인데 승인을 받지 않았으면 '대표 승인 필요'만 말하고 아이디어·초안을 더 만들지 않는다.",
-    (AI && AI.IP_GUARD ? "\n" + AI.IP_GUARD : "")
+    "- 위 ④⑤는 공모전·지원사업 산출물에만 적용한다(2026-12-11 절대 원칙). 일반 대화·앱·업무 지시에서는 지적재산권 문구를 꺼내지 않는다."
   ].join("\n");
+  function sysChat(text) { return SYS_CHAT_BASE + "\n" + [spaceLine(), ipGuardFor(text)].filter(Boolean).join("\n"); }
 
   var CHAT_CHIPS = ["🌅 아침 브리핑", "오늘 브리핑 3줄", "마감 임박 3건만", "이번 주 돈 되는 일", "공모전 1등 가능한 것만", "가장 급한 공모전 제출본 1등 초안", "「그때우리」 숙제 진행", "지금 막힌 것 뚫는 순서"];
   function renderChatChips() {
@@ -1071,7 +1098,7 @@
       text
     ].join("\n");
 
-    (AI.callEnsemble || AI.callAI)(SYS_CHAT, user).then(function (res) {
+    (AI.callEnsemble || AI.callAI)(sysChat(text), user).then(function (res) {
       var clean = AI.sanitize(res.text);
       typing.remove();
       appendChat({

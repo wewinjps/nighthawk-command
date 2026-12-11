@@ -67,13 +67,19 @@
       '<div><div class="app-name">' + esc(a.name) + "</div>" +
       '<div class="app-sub">' + esc(a.sub) + "</div></div>" +
       '<div class="app-foot"><span class="app-tag">' + esc(a.tag) + "</span>" +
+      '<button type="button" class="app-ask" data-appask="' + esc(a.name) + '">지시</button>' +
       '<a class="app-go" href="' + esc(a.url) + '" target="_blank" rel="noopener">열기 ↗</a></div>';
     el.title = host + " · 눌러서 상세·명령";
+    var ask = el.querySelector("[data-appask]");
+    if (ask) ask.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (window.NH_SPACES_INSTRUCT) window.NH_SPACES_INSTRUCT(a.name);
+    });
     if (window.NH_ITEM) window.NH_ITEM.attach(el, window.NH_ITEM.fromApp(a));
     return el;
   }
   function renderApps() {
-    /* 앱은 '내 앱' 탭에서만 그린다. 대시보드에는 앱 카드를 두지 않는다(수익화 생산 전용). */
+    /* 앱은 '내 앱' 탭에서만 그린다. 대시보드에는 앱 카드를 두지 않는다(수익 업무 공간과 분리). */
     var grid = $("#appsGrid");
     var quick = $("#quickApps");
     if (!grid) return;
@@ -696,23 +702,24 @@
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) {
         var p = (d && d.production) || {};
-        if (!p.daily_total) return;
-        var daily = (p.daily_total || 0) + "건";
-        setText("#statProd", daily);
+        var q = p.quality || {};
+        var runN = (p.total_this_run || pr.perRun) + "건";
+        setText("#statProd", runN);
         var psub = $("#statProdSub");
         if (psub) {
-          psub.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 회차당 " + (p.total_this_run || pr.perRun) +
-            "건 · 하루 목표 " + (p.per_day_target || pr.perDay) + "건";
+          psub.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 품질 " + (q.passed || 0) + "/" + (q.scored || 0) +
+            " · 하루 상한 " + (p.per_day_target || pr.perDay) + "건";
         }
+        var daily = (p.daily_total || 0) + "건";
         var lv = $("#sumLive"), ls = $("#sumLiveSub");
         if (lv) lv.textContent = daily;
         if (ls) {
-          ls.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 전체 누적 " + (p.rolling_total || 0) +
-            "건 · 하루 목표 " + (p.per_day_target || pr.perDay) + "건";
+          ls.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 회차 " + (p.total_this_run || pr.perRun) +
+            "건 · 품질 " + (q.passed || 0) + "/" + (q.scored || 0);
         }
         var asOf = $("#asOf");
         if (asOf && d.generated_at) {
-          asOf.textContent = "데이터 기준 — " + (D.asOf || "") + " · 생산 " + daily;
+          asOf.textContent = "데이터 기준 — " + (D.asOf || "") + " · 오늘 생산 " + daily;
         }
       })
       .catch(function () { /* 오프라인이면 data.js 목표치를 그대로 둔다 */ });
