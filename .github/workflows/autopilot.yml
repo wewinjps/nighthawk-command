@@ -12,7 +12,10 @@ name: Nighthawk Autopilot
 #       (standard 30분 · fast 15분 · turbo 10분)로 gate 잡이 판단한다.
 on:
   schedule:
+    # 후보를 촘촘히 띄운다 — 실제 실행은 gate 가 간격으로 판단하므로, 후보가 많을수록 GitHub 스케줄러가
+    # 늦게 띄우거나 한 번 건너뛰어도 설정 간격에 가깝게 회차가 돈다(건너뛴 후보는 5초짜리 gate 만 돈다).
     - cron: "*/5 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
     inputs:
       max_parallel:
