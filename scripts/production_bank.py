@@ -3794,9 +3794,12 @@ def _dk_pick(slot: int, n: int) -> list:
 
 
 def _ok_pick(slot: int, n: int) -> list:
-    """해외 K-상품 트랙 — 회차마다 다른 상품 n개(재현 가능)."""
+    """해외 K-상품 트랙 — 회차마다 다른 상품 n개(재현 가능).
+
+    3겹을 돌 때 겹마다 두 칸씩 밀어, 같은 회차 안에서 같은 상품이 두 번 나오지 않게 한다.
+    """
     k = len(OK_PRODUCTS)
-    start = (slot * 3) % k
+    start = slot % k
     return [OK_PRODUCTS[(start + i) % k] for i in range(n)]
 
 
@@ -4105,8 +4108,9 @@ def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -
     """
     now = now or datetime.now(KST)
     stamp = now.strftime('%m%d%H')
-    a, b = _dk_pick(slot, 2)
-    g = _ok_pick(slot, 1)[0]
+    base = slot + (wave - 1)          # 겹마다 한 칸씩 더 밀어(총 두 칸) 상품이 겹치지 않게 한다
+    a, b = _dk_pick(base, 2)
+    g = _ok_pick(base, 1)[0]
     specs = [
         ("국내 직구", "로켓직구 릴스", a["cat"],
          f"①국내 직구 릴스 20초 — {a['name']} ({a['origin']} 직구)",
