@@ -75,8 +75,12 @@
         continue;
       }
       if (/^>\s?/.test(l)) {
-        out.push("<blockquote>" + inline(l.replace(/^>\s?/, "")) + "</blockquote>");
-        i++; continue;
+        var qs = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) {
+          qs.push(lines[i].replace(/^>\s?/, "")); i++;
+        }
+        out.push("<blockquote>" + qs.map(inline).join("<br>") + "</blockquote>");
+        continue;
       }
       if (!l.trim()) { i++; continue; }
       out.push("<p>" + inline(l) + "</p>");
