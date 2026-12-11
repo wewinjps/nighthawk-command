@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T15:12:11+09:00",
-  "generated_utc": "2026-12-11T06:12:11Z",
+  "generated_at": "2026-12-11T16:03:55+09:00",
+  "generated_utc": "2026-12-11T07:03:55Z",
   "runner": "github-actions",
   "run": {
-    "id": "48726425763",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48726425763"
+    "id": "48733186125",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48733186125"
   },
-  "elapsed_ms": 4610,
+  "elapsed_ms": 24227,
   "summary": {
     "total": 15,
     "up": 15,
     "down": 0,
     "down_names": [],
-    "avg_ms": 417
+    "avg_ms": 432
   },
   "targets": [
     {
@@ -23,8 +23,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 96,
-      "checked_at": "2026-12-11T15:12:06+09:00",
+      "ms": 264,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "캡틴 AI"
     },
@@ -35,8 +35,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 61,
-      "checked_at": "2026-12-11T15:12:06+09:00",
+      "ms": 95,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "선행 SUNHAENG — 세상을 잇는 선한 영향력"
     },
@@ -47,8 +47,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 98,
-      "checked_at": "2026-12-11T15:12:06+09:00",
+      "ms": 241,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "GACHI ON — 모두가 같이 만드는 밝은 세상"
     },
@@ -59,8 +59,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 103,
-      "checked_at": "2026-12-11T15:12:06+09:00",
+      "ms": 192,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "짤푼 — 10원 소액기부"
     },
@@ -71,8 +71,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 354,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 107,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "WorthWeave 워스위브 — 일자리 매칭"
     },
@@ -83,8 +83,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 411,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 133,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "SEOROMARKET — 글로벌 K-마켓"
     },
@@ -95,8 +95,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 85,
-      "checked_at": "2026-12-11T15:12:06+09:00",
+      "ms": 143,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "그때우리 (ThenUs)"
     },
@@ -107,8 +107,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 59,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 67,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "무료 계산기 8종 — 마진·배달·프리랜서·대출·유튜브 | 머니아카이브랩"
     },
@@ -119,8 +119,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 334,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 72,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "돈줄스캐너"
     },
@@ -131,14 +131,37 @@
       "group": "api",
       "status": 200,
       "ok": true,
-      "ms": 330,
-      "checked_at": "2026-12-11T15:12:07+09:00",
-      "note": "build 2026-12-09-diagnose-v5",
+      "ms": 476,
+      "checked_at": "2026-12-11T16:03:52+09:00",
+      "note": "build 2026-12-09-diagnose-v5 · Render 콜드 스타트 — 3차 시도에서 정상 (1차 503 513ms, 20초 대기 후 476ms)",
       "title": "",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 503,
+          "ms": 513,
+          "note": "HTTP 503"
+        },
+        {
+          "try": 2,
+          "status": 503,
+          "ms": 341,
+          "note": "HTTP 503",
+          "waited_s": 5
+        },
+        {
+          "try": 3,
+          "status": 200,
+          "ms": 476,
+          "note": "",
+          "waited_s": 15
+        }
+      ],
+      "cold_start": true,
       "api": {
         "ok": true,
         "build": "2026-12-09-diagnose-v5",
-        "at": "2026-12-11 15:12:07"
+        "at": "2026-12-11 16:03:52"
       }
     },
     {
@@ -148,8 +171,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 1399,
-      "checked_at": "2026-12-11T15:12:08+09:00",
+      "ms": 1342,
+      "checked_at": "2026-12-11T16:03:32+09:00",
       "note": "",
       "title": "2026~2027 직장인·1인가구 정부지원금 &amp; 연말정산 실전 가이드 - 머니아카이브랩"
     },
@@ -160,8 +183,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 197,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 300,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "MoneyArchiveLab"
     },
@@ -172,8 +195,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 972,
-      "checked_at": "2026-12-11T15:12:08+09:00",
+      "ms": 887,
+      "checked_at": "2026-12-11T16:03:32+09:00",
       "note": "",
       "title": "머니아카이브랩(moneyarchivelab) | 크티 플레이스"
     },
@@ -184,8 +207,8 @@
       "group": "blogs",
       "status": 200,
       "ok": true,
-      "ms": 119,
-      "checked_at": "2026-12-11T15:12:07+09:00",
+      "ms": 133,
+      "checked_at": "2026-12-11T16:03:31+09:00",
       "note": "",
       "title": "",
       "shared": "sitemap 1회 요청으로 블로그 집계와 함께 점검"
@@ -197,8 +220,8 @@
       "group": "blogs",
       "status": 200,
       "ok": true,
-      "ms": 1636,
-      "checked_at": "2026-12-11T15:12:08+09:00",
+      "ms": 2021,
+      "checked_at": "2026-12-11T16:03:33+09:00",
       "note": "",
       "title": "내 돈 지키는 머니노트"
     }
@@ -207,7 +230,7 @@
     "fx": {
       "ok": true,
       "source": "open.er-api.com",
-      "checked_ms": 295,
+      "checked_ms": 368,
       "base": "USD",
       "usd_krw": 1325.55,
       "eur_krw": 1432.44,
@@ -234,7 +257,7 @@
           "at": "2026-12-09T12:59:30Z"
         }
       ],
-      "ms": 119,
+      "ms": 133,
       "status": 200
     },
     "tistory": {
@@ -257,7 +280,7 @@
           "at": "Sat, 5 Dec 2026 10:05:40 +0900"
         }
       ],
-      "ms": 1483
+      "ms": 1537
     }
   }
 }
