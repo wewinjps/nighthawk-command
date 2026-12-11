@@ -225,7 +225,7 @@
     if (psub && pr.content != null) {
       psub.textContent = "회차 " + pr.perRun + "건 × " + (pr.runsPerDay || 12) + "회 · 콘텐츠 " + pr.content +
         " · 스토어 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth +
-        (pr.youtube ? " · 유튜브 " + pr.youtube : "");
+        (pr.youtube ? " · 유튜브 " + pr.youtube : "") + (pr.coupang ? " · 쿠팡 " + pr.coupang : "");
     }
     setText("#statSubs", D.monthSubs || 0);
     var now = Date.now();
@@ -510,7 +510,7 @@
     if (lv) lv.textContent = (prod.perDay != null ? prod.perDay + "건" : (prod.perRun != null ? prod.perRun + "건" : "—"));
     if (ls) {
       ls.textContent = prod.content != null
-        ? "2시간마다 " + prod.perRun + "건 (" + prod.content + "+" + (prod.storefront || 0) + "+" + prod.contest + "+" + prod.growth + "+" + (prod.brief || 4) + ")"
+        ? "2시간마다 " + prod.perRun + "건 (" + prod.content + "+" + (prod.storefront || 0) + "+" + prod.contest + "+" + prod.growth + "+" + (prod.youtube || 0) + "+" + (prod.coupang || 0) + "+" + (prod.brief || 4) + ")"
         : "2시간마다 새 초안";
     }
   }

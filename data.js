@@ -2,12 +2,12 @@
    숫자와 날짜는 2026-12-09 19:06 통합 기록에서 옮겼고, 확인 가능한 것은 2026-12-10 14:00에 다시 확인했다.
    주최 측 공고가 바뀌면 CONTESTS 의 date 만 고치면 D-day 가 다시 계산된다. */
 window.NH = {
-  asOf: "2026-12-11 12:50 기준 · 유튜브 3채널 자동 제작 편입(하루 612건)",
+  asOf: "2026-12-11 15:02 기준 · 쿠팡파트너스 제휴 팩 편입(하루 660건)",
   monthSubs: 44,
 
   /* 2시간마다 도는 무인 생산 라인의 회차 목표 (scripts/production_bank.py 와 같은 값) */
-  prod: { cycle: "2시간", content: 15, storefront: 6, contest: 12, growth: 6, youtube: 8, brief: 4,
-          perRun: 51, perDay: 612, runsPerDay: 12 },
+  prod: { cycle: "2시간", content: 15, storefront: 6, contest: 12, growth: 6, youtube: 8, coupang: 4, brief: 4,
+          perRun: 55, perDay: 660, runsPerDay: 12 },
   /* 앱·채널 헬스체크 — 생산 라인과 분리된 '모니터링' 화면 담당 */
   monitor: { targets: 15, cycle: "2시간", file: "data/live-status.json" },
 
