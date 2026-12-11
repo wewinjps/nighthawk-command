@@ -259,11 +259,29 @@ def main() -> int:
     history = []
     if isinstance(prev_status.get("history"), list):
         history = [h for h in prev_status["history"] if isinstance(h, dict)][-19:]
-    elapsed_s = round(time.perf_counter() - t0, 1)
+
+    # 회차 소요 — 이 잡의 시간이 아니라 '가장 먼저 시작한 샤드 → 가장 늦게 끝난 샤드'로 잰다(병렬이라 실제 체감 시간).
+    def _dt(v):
+        try:
+            return datetime.fromisoformat(str(v))
+        except Exception:                                # noqa: BLE001
+            return None
+    starts = [_dt(d.get("started_at")) for d in shards.values() if _dt(d.get("started_at"))]
+    ends = [_dt(d.get("finished_at")) for d in shards.values() if _dt(d.get("finished_at"))]
+    if starts and ends:
+        elapsed_s = round((max(ends) - min(starts)).total_seconds(), 1)
+        if elapsed_s <= 0:
+            elapsed_s = round(time.perf_counter() - t0, 1)
+    else:
+        elapsed_s = round(time.perf_counter() - t0, 1)
+    event = args.event
+    if not run_id and event != "workflow_dispatch":
+        event = "local"
+
     history.append({
         "at": content["generated_at"],
         "run": run_id,
-        "event": args.event,
+        "event": event,
         "speed": args.speed_mode,
         "percent": percent,
         "state": state,
@@ -283,7 +301,7 @@ def main() -> int:
         "run": {
             "id": run_id,
             "url": f"{server}/{repo}/actions/runs/{run_id}" if run_id else "",
-            "event": args.event,
+            "event": event,
             "speed_mode": args.speed_mode,
             "max_parallel": max_parallel_n,
         },

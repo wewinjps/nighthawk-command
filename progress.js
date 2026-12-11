@@ -165,12 +165,15 @@
     }
 
     var tag = $("#pbRunTag");
+    function evLabel(e) {
+      return e === "workflow_dispatch" ? "수동" : (e === "local" ? "로컬 시험" : "정기");
+    }
     if (tag) {
       var t = "";
       if (live) {
-        t = "LIVE · " + (live.run.event === "workflow_dispatch" ? "수동" : "정기") + " 회차";
+        t = "LIVE · " + evLabel(live.run.event) + " 회차";
       } else if (s.run && s.generated_at) {
-        t = (s.run.event === "workflow_dispatch" ? "수동" : "정기") + " · " + speedLabel(s.run.speed_mode) + " · " + (s.run.max_parallel || 8) + "트랙";
+        t = evLabel(s.run.event) + " · " + speedLabel(s.run.speed_mode) + " · " + (s.run.max_parallel || 8) + "트랙";
       }
       tag.textContent = t;
       tag.hidden = !t;
