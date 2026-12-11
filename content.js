@@ -44,6 +44,15 @@
     var i = 0;
     while (i < lines.length) {
       var l = lines[i];
+      // ``` 울타리 코드 — 복붙용 문안을 그대로 담는다.
+      if (/^\s*```/.test(l)) {
+        i++;
+        var codeLines = [];
+        while (i < lines.length && !/^\s*```/.test(lines[i])) { codeLines.push(lines[i]); i++; }
+        if (i < lines.length) i++;
+        out.push('<pre class="md">' + esc(codeLines.join("\n")) + "</pre>");
+        continue;
+      }
       if (/^\s*\|/.test(l)) {
         var rows = [];
         while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i++; }
