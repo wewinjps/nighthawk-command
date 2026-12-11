@@ -41,10 +41,10 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     YOUTUBE_CHANNELS = []
     YT_PER_RUN = 8
     CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6,
-                      "youtube": 8, "coupang": 4, "brief": 4}
+                      "youtube": 8, "coupang": 6, "brief": 4}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 55
-    PER_DAY_TOTAL = 660
+    PER_RUN_TOTAL = 57
+    PER_DAY_TOTAL = 684
     RUNS_PER_DAY = 12
     POP_PER_RUN = 3
     POP_QUEUE_KEEP = 400
@@ -475,11 +475,11 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 (+브리핑 4 = 51건)
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 + 쿠팡 6 (+브리핑 4 = 57건)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
-    # 마트 POP 신규 틀 — 기존 51건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    # 마트 POP 신규 틀 — 기존 53건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
     pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
     for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "brief"):
@@ -504,7 +504,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 쿠팡 제휴 팩 4건 · 브리핑 4건 = 회차 55건, 하루 12회 = 660건을 새로 만듭니다.",
+            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 쿠팡 2트랙 팩 6건(국내 직구 3 · 해외 K-상품 3) · 브리핑 4건 = 회차 57건, 하루 12회 = 684건을 새로 만듭니다.",
             "youtube": {
                 "per_run": YT_PER_RUN,
                 "channels": [
@@ -520,7 +520,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                 "count_this_run": len(pop_templates),
                 "types": list(POP_TYPE_LABEL.values()),
                 "queue_file": "data/pop-templates-queue.json",
-                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 51건 숫자에는 포함하지 않습니다.",
+                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 57건 숫자에는 포함하지 않습니다.",
             },
         },
         "monitor": {

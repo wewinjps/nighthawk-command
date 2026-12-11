@@ -1,14 +1,14 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
    콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 ·
-   쿠팡파트너스 제휴 팩 4건 · 계산 브리핑 4건 = 회차당 55건,
-   2시간 주기 12회면 하루 660건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
+   쿠팡파트너스 2트랙 팩 6건(①국내 직구 3 · ②해외 K-상품 3) · 계산 브리핑 4건 = 회차당 57건,
+   2시간 주기 12회면 하루 684건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
    노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집·쿠팡 제휴)가 매 회차 나온다.
    유튜브는 Haebom Studio(공모전 전용)를 뺀 3채널(해피트리Music·Elysian Healing Music·마음백과)만
    롱폼·곡·숏츠 패키지로 만든다.
-   쿠팡은 회차마다 제품을 바꿔 ①릴스 20초 대본 ②인스타·페북·X·블로그 복붙 세트
-   ③링크 삽입(프로필·스토리·리틀리) ④최종승인 체크를 만들고 고지 문구를 자동 삽입한다.
+   쿠팡은 회차마다 상품을 바꿔 ①국내 직구 트랙(로켓직구 릴스·네이버/티스토리/핀터레스트/인스타/틱톡 복붙·리틀리 링크)과
+   ②해외 K-상품 트랙(영문 포스트 X/스레드/페북/블로그·올리브영 글로벌/Jolse/StyleKorean 제휴·배송·통관 점검)을 만들고 고지 문구를 자동 삽입한다.
    + 마트 POP 신규 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)을 매 회차 더 만들고
-   data/pop-templates-queue.json 에 쌓는다(55건 숫자에는 포함하지 않는다).
+   data/pop-templates-queue.json 에 쌓는다(57건 숫자에는 포함하지 않는다).
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
@@ -20,7 +20,7 @@
     contest: "고상금 공모전 1등 패키지",
     growth: "신규 수익·영업 발굴",
     youtube: "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
-    coupang: "쿠팡파트너스 릴스·SNS 제휴 팩",
+    coupang: "쿠팡파트너스 2트랙 (①국내 직구 · ②해외 K-상품)",
     brief: "오늘의 계산 브리핑"
   };
   var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", coupang: "🔗", brief: "🧮" };
@@ -201,6 +201,27 @@
     ORDER.forEach(function (cat) {
       var list = buckets[cat] || [];
       if (!list.length) return;
+      if (cat === "coupang") {
+        // 쿠팡은 2트랙 — 국내 직구(로켓직구)와 해외 K-상품을 나눠 그린다.
+        var TRACKS = [
+          ["국내 직구", "🇰🇷 국내 직구 트랙 (로켓직구 · 인스타·틱톡 부계정, 네이버·티스토리·핀터레스트)"],
+          ["해외 K-상품", "🌍 해외 K-상품 트랙 (한국→해외 실제 배송 · 페이스북·스레드·X·영문 블로그)"]
+        ];
+        TRACKS.forEach(function (t) {
+          var part = list.filter(function (it) { return (it.track || "") === t[0]; });
+          if (!part.length) return;
+          var tsec = document.createElement("section");
+          tsec.className = "prod-group";
+          tsec.innerHTML = '<div class="prod-group-head"><h4>' + esc(t[1]) +
+            "</h4><span>" + part.length + "건</span></div>";
+          var tfeed = document.createElement("div");
+          tfeed.className = "feed";
+          part.forEach(function (it, i) { tfeed.appendChild(renderCard(it, i === 0)); });
+          tsec.appendChild(tfeed);
+          box.appendChild(tsec);
+        });
+        return;
+      }
       var sec = document.createElement("section");
       sec.className = "prod-group";
       sec.innerHTML = '<div class="prod-group-head"><h4>' + EMOJI[cat] + " " + esc(TITLE[cat]) +

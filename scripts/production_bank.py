@@ -3578,162 +3578,200 @@ def build_youtube_packages(slot: int, now: datetime | None = None) -> list:
     return items
 
 
-# ── 쿠팡파트너스 릴스·SNS 제휴 팩 ───────────────────────────────────────────
-# 파트너스 ID AF2714729 · 계정 wewinjps@nate.com · 링크 생성 정상(2026-12-11 확인).
-# 회차마다 제품을 돌려 가며 ①릴스 20초 대본 ②SNS 복붙 세트 ③링크 삽입 가이드
-# ④최종승인 체크리스트 4건을 만든다. 고지 문구는 본문에 자동으로 들어간다.
-# 원칙: 써 보지 않은 것을 '써 봤다'고 쓰지 않는다. 대본·카피는 '고르는 기준'과
-# '무엇을 해결하는지'로 쓰고, 경험 한 줄은 비워 두어 평세님이 직접 채운다.
+# ── 쿠팡파트너스 2트랙 생산 라인 (2026-12-11 개편) ───────────────────────────
+# 평세님 지시: 채널을 두 트랙으로 나눈다.
+#   ① 국내 직구 트랙 — 국내 유저가 많은 채널(인스타·틱톡 부계정, 네이버 블로그·티스토리·핀터레스트)
+#      → 해외에서 한국으로 오는 '로켓직구' 상품(coupang global)만 다룬다. 파트너스 ID AF2714729.
+#   ② 해외 K-상품 트랙 — 페이스북·스레드·X·영문 블로그
+#      → 한국에서 해외로 실제 배송되는 K-뷰티·K-푸드·K-리빙만 다룬다. 영어 카피.
+# 회차마다 국내 3건(릴스 대본·5채널 복붙·링크/승인) + 해외 3건(영문 포스트·제휴 링크·점검) = 6건.
+# 원칙: 써 보지 않은 것을 '써 봤다'고 쓰지 않는다. 가격·배송조건은 '오늘 기준'으로만 적고,
+#       상품 페이지 표기를 넘어 효과·성능을 단정하지 않는다. 고지 문구는 자동 삽입.
 CU_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 CU_DISCLOSURE_SHORT = "쿠팡파트너스 활동으로 수수료를 받습니다"
+CU_DISCLOSURE_EN = ("Disclosure: this post contains affiliate links. If you buy through them, "
+                    "I may earn a commission at no extra cost to you.")
+CU_DISCLOSURE_EN_SHORT = "#ad — affiliate link, commission at no extra cost to you."
 CU_SITE = "https://partners.coupang.com"
-CU_EXAMPLE_LINK = "https://link.coupang.com/a/jn8UDHEk5k"   # 2026-12-11 실제 발급 확인
+CU_LINK_PAGE = CU_SITE + "/#affiliate/ws/link"
+CU_LITTLY = "https://litt.ly/moneyarchivelab"
+CU_EXAMPLE_LINK = "https://link.coupang.com/a/jn8UDHEk5k"   # 2026-12-11 실제 발급 확인(테스트)
+CU_FREE_SHIP_LINE = "29,800원 이상 무료배송, 그 외 2,500원"   # 로켓직구 상품 페이지 표기
+CU_PRICE_DATE = "2026-12-11 쿠팡 화면 기준"
 
-COUPANG_PRODUCTS = [
+# ① 국내 직구 트랙 — 해외→한국. 'link'가 있으면 2026-12-11 파트너스에서 실제 발급해
+#    리틀리에 올려 둔 단축 링크, 없으면 링크를 새로 만들어야 하는 후보(검색어만 확인).
+DK_PRODUCTS = [
     {
-        "id": "cu01", "cat": "주방·김장", "name": "대용량 밀폐용기 세트",
-        "search": "밀폐용기 세트 대용량", "band": "1만~3만원대",
-        "why": "12월 김장·반찬 보관 수요가 몰리고, 가격대가 낮아 첫 구매 전환이 잘 됩니다.",
-        "hook": "김장하고 일주일, 냉장고 문 열 때마다 냄새 나죠?",
-        "short": "김장 냄새 여기서",
-        "problem": "냄새 새는 통",
-        "crit": ["뚜껑 밀폐력", "냉장고 높이", "세척 입구"],
-        "cuts": ["김장 직후 냉장고 문", "냄새 새는 통 하나", "밀폐용기 3개 겹치기", "한 손으로 뚜껑 열기", "냉장고 정리 전후", "구매 링크 안내"],
-        "tags": ["김장", "주방정리", "밀폐용기", "살림템"],
+        "id": "dk01", "cat": "주방·생활", "origin": "일본", "name": "큐큣토 내추럴 데이즈 주방세제 리필, 1.25L 2개",
+        "search": "큐큣토 주방세제", "band": "1만 3천원대", "price": "13,390원(33% · 정가 19,990원)",
+        "link": "https://link.coupang.com/a/jokGHLpRtc",
+        "why": "일본 주방세제는 국내 살림 커뮤니티에서 꾸준히 회자되는 직구 품목이고, 리필 2개 구성이라 1L당 단가로 비교하기 좋습니다.",
+        "hook": "주방세제, 국내 거랑 뭐가 다르길래 직구할까요?",
+        "short": "일본 세제 이유", "problem": "기름때 남는 수세미",
+        "crit": ["리필 호환(전용 펌프 필요 여부)", "향·성분 표기", "1L당 단가"],
+        "cuts": ["기름 묻은 프라이팬", "국내 세제로 한 번 닦기", "직구 세제 리필 붓기", "거품 적게 헹구기", "물기 없는 싱크대", "구매 링크 안내"],
+        "tags": ["주방세제", "일본직구", "살림템", "로켓직구"],
     },
     {
-        "id": "cu02", "cat": "가전·겨울", "name": "전기요·온수매트 패드",
-        "search": "전기요 1인용", "band": "3만~6만원대",
-        "why": "기온이 떨어지는 12월에 매일 검색되는 생활 필수품이고, 한 번 사면 계속 쓰는 품목입니다.",
-        "hook": "보일러 낮췄는데 밤에 춥다면",
-        "short": "보일러 내렸더니",
-        "problem": "새벽에 깨는 추위",
-        "crit": ["세탁 가능 여부", "타이머·온도", "소비전력 표시"],
-        "cuts": ["보일러 온도 내리기", "이불 속 손", "전기요 펴기", "세탁 표시 확인", "취침 타이머", "구매 링크 안내"],
-        "tags": ["겨울살림", "전기요", "난방비절약", "숙면"],
+        "id": "dk02", "cat": "커피·스낵", "origin": "일본", "name": "네스카페 골드 블랜드 커피, 80g 2개",
+        "search": "네스카페 골드 블랜드", "band": "1만 2천원대", "price": "12,120원(47% · 정가 22,960원)",
+        "link": "https://link.coupang.com/a/jokEHMRTXg",
+        "why": "인스턴트 커피는 무게가 가볍고 보관이 쉬워 직구 첫 구매로 많이 선택되고, 2개 구성이라 단가 비교가 쉽습니다.",
+        "hook": "인스턴트 커피, 100g당 얼마인지 계산해 본 적 있으세요?",
+        "short": "100g당 얼마", "problem": "용량 다른 커피값",
+        "crit": ["총 중량과 1잔당 양", "분쇄도·블렌드 표기", "소비기한"],
+        "cuts": ["커피 한 잔 내리기", "봉투 뒷면 중량 확인", "숟가락으로 1잔 분량", "잔 두 개 나란히", "계산 화면", "구매 링크 안내"],
+        "tags": ["커피", "일본직구", "가성비", "로켓직구"],
     },
     {
-        "id": "cu03", "cat": "가전·건조", "name": "초음파 가습기",
-        "search": "초음파 가습기", "band": "2만~5만원대",
-        "why": "겨울철 건조·코막힘 시기에 수요가 급증하고, 물통 세척 편의가 구매를 가릅니다.",
-        "hook": "아침에 목이 칼칼한 이유, 습도 때문일 수 있습니다",
-        "short": "목 칼칼한 아침",
-        "problem": "습도 30% 방",
-        "crit": ["물통 세척 입구", "무소음 여부", "자동 건조"],
-        "cuts": ["습도계 30%", "기침하는 사람", "물통 채우기", "분무 장면", "세척하는 손", "구매 링크 안내"],
-        "tags": ["가습기", "겨울건강", "습도", "침실"],
+        "id": "dk03", "cat": "건강·영양제", "origin": "미국", "name": "센트룸 실버 우먼 50+ 멀티비타민, 200정",
+        "search": "센트룸 실버 우먼", "band": "3만원대", "price": "31,310원(5% · 정가 32,960원)",
+        "link": "https://link.coupang.com/a/jokCxZAIii",
+        "why": "미국 직구 영양제는 국내 정가와 차이가 커서 '정당 단가'로 비교하는 콘텐츠가 잘 읽힙니다. 200정 대용량이라 단가 차이가 눈에 보입니다.",
+        "hook": "영양제, 1정당 얼마인지로 보면 판이 바뀝니다",
+        "short": "1정당 단가", "problem": "비교 없이 사는 영양제",
+        "crit": ["1정당 단가(총 가격÷총 정수)", "1일 섭취량 표기", "소비기한·보관 조건"],
+        "cuts": ["영양제 통 쌓인 선반", "라벨 1일 섭취량 확인", "한 통에 든 정수 세기", "계산기 두드리기", "정리된 통", "구매 링크 안내"],
+        "tags": ["영양제", "미국직구", "단가비교", "로켓직구"],
+        "note": "건강 관련 표현은 상품 페이지 표기를 넘지 않습니다 — '효과'가 아니라 '단가·섭취량 표기'만 다룹니다.",
     },
     {
-        "id": "cu04", "cat": "시즌·12월", "name": "크리스마스 무드등·트리 소품",
-        "search": "크리스마스 무드등", "band": "1만~3만원대",
-        "why": "12월 한 달에만 검색이 몰리는 시즌 상품이라 지금 올린 릴스가 바로 노출됩니다.",
-        "hook": "12월에만 열리는 감성, 3만원 안으로 끝내는 법",
-        "short": "12월 감성 3만원",
-        "problem": "어두운 방",
-        "crit": ["밝기 조절", "충전 방식", "색온도"],
-        "cuts": ["어두운 방", "무드등 켜기", "창가 트리", "선물 포장", "가족 사진", "구매 링크 안내"],
-        "tags": ["크리스마스", "무드등", "홈스타일링", "12월"],
+        "id": "dk04", "cat": "건강·영양제", "origin": "미국", "name": "닥터스베스트 비타민 D3 10,000IU, 360정",
+        "search": "닥터스베스트 비타민D", "band": "2만원대", "price": "파트너스 화면에서 확인",
+        "link": "",
+        "why": "미국산 비타민 D는 국내에서도 인지도가 있고, 고함량·대용량 제품이라 1정당 단가 비교 콘텐츠가 잘 됩니다.",
+        "hook": "같은 비타민D, 함량이 10배 차이 나는 이유",
+        "short": "함량 10배 차이", "problem": "함량 안 보고 고르기",
+        "crit": ["1정 함량(IU)과 1일 권장량 표기", "1정당 단가", "소비기한"],
+        "cuts": ["두 제품 라벨 나란히", "함량 숫자 클로즈업", "1정 꺼내기", "물 한 컵", "정리함 보관", "구매 링크 안내"],
+        "tags": ["비타민D", "미국직구", "함량비교", "로켓직구"],
+        "note": "함량·섭취 기준은 제품 라벨과 식약처 안내로만 언급하고, 복용 권유로 읽힐 표현은 쓰지 않습니다.",
     },
     {
-        "id": "cu05", "cat": "주방", "name": "에어프라이어 용기·종이호일",
-        "search": "에어프라이어 용기 세트", "band": "1만원 안팎",
-        "why": "에어프라이어 보유 가구가 많고, 소모품이라 반복 구매가 일어납니다.",
-        "hook": "에어프라이어 설거지, 아직도 직접 하세요?",
-        "short": "설거지 0분",
-        "problem": "기름 묻은 바스켓",
-        "crit": ["내열 온도", "재사용 가능", "크기 호환"],
-        "cuts": ["기름 묻은 바스켓", "용기 꺼내기", "재료 담기", "조리 후 그대로", "설거지 0", "구매 링크 안내"],
-        "tags": ["에어프라이어", "주방꿀템", "설거지", "소모품"],
+        "id": "dk05", "cat": "커피·스낵", "origin": "일본", "name": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g",
+        "search": "AGF 조금 사치스러운 커피점", "band": "1만원대", "price": "파트너스 화면에서 확인",
+        "link": "",
+        "why": "일본 드립·인스턴트 커피는 국내 커피 커뮤니티에서 이름이 알려져 있어 검색 유입이 꾸준합니다.",
+        "hook": "이름이 특이한 커피, 맛보다 먼저 볼 것은",
+        "short": "이름보다 먼저", "problem": "이름만 보고 사는 커피",
+        "crit": ["원두 종류·배전도 표기", "총 중량", "소비기한"],
+        "cuts": ["봉투 앞면 이름", "뒷면 원두 표기", "한 잔 내리기", "향 확인 동작", "잔 정리", "구매 링크 안내"],
+        "tags": ["커피", "일본직구", "드립커피", "로켓직구"],
     },
     {
-        "id": "cu06", "cat": "주방", "name": "실리콘 조리도구 세트",
-        "search": "실리콘 조리도구 세트", "band": "1만~2만원대",
-        "why": "코팅 팬을 쓰는 집이 늘면서 흠집 안 나는 도구 수요가 꾸준합니다.",
-        "hook": "코팅 팬, 언제부터 긁혔는지 아세요?",
-        "short": "코팅 팬 긁힘",
-        "problem": "긁힌 코팅",
-        "crit": ["내열 온도", "손잡이 결합", "식세기 가능"],
-        "cuts": ["긁힌 팬", "금속 뒤집개", "실리콘으로 교체", "계란 뒤집기", "세척", "구매 링크 안내"],
-        "tags": ["주방도구", "코팅팬", "실리콘", "자취"],
-    },
-    {
-        "id": "cu07", "cat": "생활·겨울", "name": "극세사 담요·무릎담요",
-        "search": "극세사 담요 대형", "band": "1만~2만원대",
-        "why": "난방비 부담이 커진 겨울에 '한 장 더' 수요가 생기는 저가 생활품입니다.",
-        "hook": "난방비는 그대로, 체감온도만 올리는 방법",
-        "short": "난방비 그대로",
-        "problem": "소파에서 움츠림",
-        "crit": ["무게·크기", "정전기 적음", "세탁 가능"],
-        "cuts": ["소파에서 움츠림", "담요 펼치기", "무릎 덮기", "세탁망 넣기", "정리함 보관", "구매 링크 안내"],
-        "tags": ["담요", "겨울살림", "난방비", "소파"],
-    },
-    {
-        "id": "cu08", "cat": "생활·출퇴근", "name": "보온 텀블러",
-        "search": "보온 텀블러 500ml", "band": "1만~3만원대",
-        "why": "카페 테이크아웃 값이 오르면서 텀블러 검색이 겨울마다 늘어납니다.",
-        "hook": "하루 커피 두 잔, 한 달이면 얼마인지 계산해 봤어요?",
-        "short": "커피 두 잔 값",
-        "problem": "컵값이 더 비쌈",
-        "crit": ["보온 시간", "누수 방지", "세척 입구"],
-        "cuts": ["카페 컵 2개", "가격 표시", "텀블러 채우기", "가방에 넣기", "누수 테스트", "구매 링크 안내"],
-        "tags": ["텀블러", "커피값", "출퇴근", "보온"],
-    },
-    {
-        "id": "cu09", "cat": "생활", "name": "현관 발매트·미끄럼방지 매트",
-        "search": "현관 발매트 미끄럼방지", "band": "1만원 안팎",
-        "why": "겨울에 바닥이 미끄럽고 물기·모래가 늘어 교체 수요가 생깁니다.",
-        "hook": "겨울 현관, 한 번만 미끄러져도 크게 다칩니다",
-        "short": "겨울 현관 미끄럼",
-        "problem": "젖은 타일",
-        "crit": ["미끄럼 방지", "흡수력", "털어내기"],
-        "cuts": ["젖은 신발", "미끄러운 타일", "매트 깔기", "물기 흡수", "털어내기", "구매 링크 안내"],
-        "tags": ["현관", "발매트", "겨울안전", "집꾸미기"],
-    },
-    {
-        "id": "cu10", "cat": "생활·정리", "name": "수납 정리함·바구니",
-        "search": "수납 정리함 세트", "band": "1만~3만원대",
-        "why": "연말 대청소·이사 수요와 겹쳐 12월에 검색이 늘어납니다.",
-        "hook": "연말 정리, 순서만 바꿔도 반나절이면 끝납니다",
-        "short": "연말정리 반나절",
-        "problem": "어질러진 서랍",
-        "crit": ["높이 조합", "투명 여부", "라벨 칸"],
-        "cuts": ["어질러진 서랍", "비우기", "분류", "정리함 넣기", "라벨 붙이기", "구매 링크 안내"],
-        "tags": ["연말정리", "수납", "정리함", "대청소"],
-    },
-    {
-        "id": "cu11", "cat": "가전·주방", "name": "무선 전기포트",
-        "search": "무선 전기포트", "band": "2만~4만원대",
-        "why": "자취·오피스 수요가 꾸준하고, 차·커피를 많이 마시는 겨울에 다시 올라갑니다.",
-        "hook": "전기포트 하나로 아침 10분이 바뀝니다",
-        "short": "아침 10분 절약",
-        "problem": "정수기 앞 줄",
-        "crit": ["무선 여부", "용량 1.7L", "전원 차단"],
-        "cuts": ["정수기 앞 줄", "포트에 물 받기", "버튼 누르기", "김 오르는 컵", "티백 넣기", "구매 링크 안내"],
-        "tags": ["전기포트", "자취템", "아침루틴", "차"],
-    },
-    {
-        "id": "cu12", "cat": "시즌·선물", "name": "커피·차 선물세트",
-        "search": "커피 선물세트", "band": "2만~5만원대",
-        "why": "연말 선물·감사 인사 수요가 12월에 집중되고, 예산대가 넓어 고르기 쉽습니다.",
-        "hook": "연말에 가장 안 틀리는 선물, 결국 이겁니다",
-        "short": "연말 안 틀리는 선물",
-        "problem": "선물 고민",
-        "crit": ["유통기한", "포장 상태", "예산대"],
-        "cuts": ["선물 고민하는 손", "커피 세트", "메시지 카드", "포장", "전달 장면", "구매 링크 안내"],
-        "tags": ["연말선물", "커피", "선물세트", "감사"],
+        "id": "dk06", "cat": "주방·생활", "origin": "일본", "name": "카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필, 1.25L",
+        "search": "카오 큐큣토 핸드 마일드", "band": "7천원대", "price": "파트너스 화면에서 확인",
+        "link": "",
+        "why": "향이 있는 주방세제는 호불호가 갈려서 '향 표기 확인' 기준형 콘텐츠가 반응이 좋습니다.",
+        "hook": "향 좋은 주방세제, 손이 트지 않는지가 먼저입니다",
+        "short": "향 vs 손", "problem": "향만 보고 고르기",
+        "crit": ["향 종류·강도 표기", "리필 호환", "1L당 단가"],
+        "cuts": ["리필 파우치", "펌프에 붓기", "설거지하는 손", "헹굼", "개수대 물기", "구매 링크 안내"],
+        "tags": ["주방세제", "일본직구", "향", "로켓직구"],
     },
 ]
 
+# ② 해외 K-상품 트랙 — 한국→해외 실제 배송. 브랜드명을 단정하지 않고 '상품 유형'으로 쓰고,
+#    판매처·제휴 경로를 함께 적는다(가격·재고는 그날 판매처 화면이 우선).
+OK_PRODUCTS = [
+    {
+        "id": "ok01", "cat": "K-뷰티·스킨케어", "name": "hydrating serum (30ml)",
+        "kr": "수분 세럼 30ml", "search": "korean hydrating serum",
+        "why": "K-뷰티에서 가장 먼저 검색되는 카테고리이고, 30ml 소용량이라 해외 배송비 부담이 작습니다.",
+        "angle": "what to check before buying a K-beauty serum",
+        "crit": ["full ingredient list (not just 'key ingredients')", "volume and price per 10ml", "skin type the label targets"],
+        "hook": "K-beauty serums all look the same online — check these three lines on the label.",
+        "tags": ["K-beauty", "skincare", "serum", "ships worldwide"],
+        "ships": "한국에서 해외로 직접 배송되는 몰(올리브영 글로벌·StyleKorean·Jolse)에서 판매",
+    },
+    {
+        "id": "ok02", "cat": "K-뷰티·마스크팩", "name": "sheet mask set (10 sheets)",
+        "kr": "마스크팩 10매 세트", "search": "korean sheet mask set",
+        "why": "10매 세트는 선물·체험용으로 묶여 팔려 장바구니 금액이 커지고, 무게가 가벼워 배송비 비중이 낮습니다.",
+        "angle": "how to compare a 10-sheet mask set",
+        "crit": ["price per sheet", "essence volume per sheet (ml)", "expiry date printed on the box"],
+        "hook": "A 10-sheet mask set can cost twice as much per sheet as the one next to it. Here is the math.",
+        "tags": ["K-beauty", "sheet mask", "skincare set"],
+        "ships": "한국에서 해외로 직접 배송되는 몰에서 판매",
+    },
+    {
+        "id": "ok03", "cat": "K-뷰티·선케어", "name": "sunscreen SPF50+ PA++++",
+        "kr": "선크림 SPF50+", "search": "korean sunscreen SPF50",
+        "why": "K-선케어는 해외에서 재구매가 많은 품목이고, SPF·PA 표기와 용량 비교로 정보형 콘텐츠를 만들기 좋습니다.",
+        "angle": "reading a Korean sunscreen label",
+        "crit": ["SPF and PA grading printed on the tube", "volume (ml) and price per ml", "white cast / finish described by the brand"],
+        "hook": "SPF50+ on the tube is not the whole story. Check the PA grade and the ml.",
+        "tags": ["K-beauty", "sunscreen", "SPF50"],
+        "ships": "한국에서 해외로 직접 배송되는 몰에서 판매",
+    },
+    {
+        "id": "ok04", "cat": "K-뷰티·클렌징", "name": "low-pH cleanser (150ml)",
+        "kr": "약산성 클렌저 150ml", "search": "korean low pH cleanser",
+        "why": "약산성 클렌저는 성분표를 비교하는 콘텐츠가 해외 뷰티 커뮤니티에서 잘 읽힙니다.",
+        "angle": "what 'low pH' actually means on a label",
+        "crit": ["pH range stated by the brand", "surfactant type in the ingredient list", "price per 100ml"],
+        "hook": "'Low pH' is printed on almost every Korean cleanser now. Here is how to check it.",
+        "tags": ["K-beauty", "cleanser", "skincare"],
+        "ships": "한국에서 해외로 직접 배송되는 몰에서 판매",
+    },
+    {
+        "id": "ok05", "cat": "K-푸드", "name": "ramyun & snack bundle",
+        "kr": "라면·스낵 묶음", "search": "korean ramyun bundle",
+        "why": "K-푸드는 무게가 무거워 배송비 비중이 크고, 그래서 '총 중량 대비 가격' 비교가 구매 판단에 바로 쓰입니다.",
+        "angle": "how shipping weight changes the price of a K-food bundle",
+        "crit": ["total weight (g) and number of packs", "shipping cost and free-shipping threshold", "expiry date and customs limits"],
+        "hook": "Two ramyun bundles, same price online — one weighs twice as much. Shipping decides the rest.",
+        "tags": ["K-food", "ramyun", "snacks"],
+        "ships": "해외 배송을 표기한 K-푸드몰에서 판매 — 주문 전 배송 가능 국가·통관 한도 확인",
+    },
+    {
+        "id": "ok06", "cat": "K-리빙", "name": "kitchen & stationery set",
+        "kr": "주방·문구 세트", "search": "korean kitchen stationery set",
+        "why": "K-리빙 소품은 단가가 낮아 충동 구매가 나고, 사진이 예뻐 핀터레스트·인스타그램 저장이 잘 됩니다.",
+        "angle": "small K-living items worth the shipping",
+        "crit": ["shipping weight and box size", "material and dishwasher-safe marking", "whether the store ships to your country"],
+        "hook": "The cheapest K-living item online can double in price once shipping is added. Check weight first.",
+        "tags": ["K-living", "kitchen", "stationery"],
+        "ships": "해외 배송을 표기한 K-리빙몰에서 판매 — 주문 전 배송 가능 국가 확인",
+    },
+]
 
-def _cu_pick(slot: int, n: int) -> list:
-    """회차(slot)마다 다른 제품 n개를 고른다(재현 가능)."""
-    k = len(COUPANG_PRODUCTS)
+# 해외 트랙 제휴 경로 — 2026-12-11 각 사 페이지에서 확인한 표기만 적는다.
+GLOBAL_AFFILIATES = [
+    ("OLIVE YOUNG Global Affiliate", "global.oliveyoung.com/influencer", "5~13%(매출 구간별)",
+     "$20 이상 PayPal, 월 1회, 쿠키 30일", "약관에 '한국 PayPal 계정으로는 수취 불가' 명시 → 해외 PayPal 계정 필요"),
+    ("O.Y Creators (Creatable)", "global.oliveyoung.com/event/planning?plndpNo=3153", "3~11%(등급·신규/재구매)",
+     "Creatable 대시보드에서 은행계좌 또는 PayPal", "신청 심사제 · 기존 어필리에이트와 정산 체계 별도"),
+    ("Jolse (Awin)", "ui.awin.com/merchant-profile/90337", "7%",
+     "Awin 경유 정산", "Awin 퍼블리셔 가입·심사 필요"),
+    ("StyleKorean", "stylekorean.com/affiliate", "최대 12%(등급별, 신규 5.5~6%)",
+     "자체 대시보드", "링크+코드 조합 시 10.5~12%"),
+    ("Coréelle (Refersion)", "coreelle.refersion.com", "10~15%",
+     "PayPal, 매월 말일 다음 영업일", "쿠키 30일"),
+    ("Theglowk", "theglowk.com/pages/affiliate-program", "최대 15%(신규·특별 15%, 기본 10%)",
+     "월 정산(PayPal 또는 계좌)", "쿠키 90일"),
+    ("BuyBeautyKorea", "buybeautykorea.com/pages/affiliate-program", "10~15%($300 이상 15%)",
+     "PayPal $50 이상", "자기 주문도 커미션 인정"),
+]
+
+
+def _dk_pick(slot: int, n: int) -> list:
+    """국내 직구 트랙 — 회차마다 다른 로켓직구 상품 n개(재현 가능)."""
+    k = len(DK_PRODUCTS)
     start = slot % k
-    return [COUPANG_PRODUCTS[(start + i) % k] for i in range(n)]
+    return [DK_PRODUCTS[(start + i) % k] for i in range(n)]
+
+
+def _ok_pick(slot: int, n: int) -> list:
+    """해외 K-상품 트랙 — 회차마다 다른 상품 n개(재현 가능)."""
+    k = len(OK_PRODUCTS)
+    start = (slot * 3) % k
+    return [OK_PRODUCTS[(start + i) % k] for i in range(n)]
 
 
 def _cu_tags(p: dict, extra: list | None = None) -> str:
-    base = list(p["tags"]) + (extra or []) + ["쿠팡파트너스", "제휴", "추천템"]
+    base = list(p.get("tags", [])) + (extra or []) + ["쿠팡파트너스", "제휴", "추천템"]
     seen, out = set(), []
     for t in base:
         if t not in seen:
@@ -3742,183 +3780,343 @@ def _cu_tags(p: dict, extra: list | None = None) -> str:
     return " ".join("#" + t.replace(" ", "") for t in out[:12])
 
 
-def _cu_link_line() -> str:
-    return ("**링크** 파트너스 → 링크 생성 → 상품 링크에서 아래 검색어로 찾아 단축 링크를 만듭니다.\n"
-            f"예시(2026-12-11 실제 발급): {CU_EXAMPLE_LINK}\n"
-            "이 카드 맨 아래 '쿠팡 상품 링크 만들기'를 누르면 바로 그 화면이 열립니다.")
+def _en_tags(p: dict, extra: list | None = None) -> str:
+    base = list(p.get("tags", [])) + (extra or []) + ["ad", "affiliate", "Kbeauty"]
+    seen, out = set(), []
+    for t in base:
+        key = t.lower().replace(" ", "")
+        if key not in seen:
+            seen.add(key)
+            out.append("#" + key)
+    return " ".join(out[:12])
 
 
-def _cu_footer() -> str:
+def _dk_link_line(p: dict) -> str:
+    if p.get("link"):
+        return ("**단축 링크(2026-12-11 발급 · 리틀리에 게시됨)** " + p["link"] + "\n"
+                "리틀리 페이지 맨 위 '✈️ 로켓직구 인기 상품' 블록에 같은 링크가 올라가 있습니다.")
+    return ("**링크 발급** " + CU_LINK_PAGE + " → 상품 검색 → `" + p["search"] + "` → "
+            "'coupang global' 필터 켜기 → 링크 생성.\n"
+            "예시 단축 링크(형식 참고): " + CU_EXAMPLE_LINK)
+
+
+def _cu_footer(mention_rocket: bool = True) -> str:
+    ship = ("\n\n**직구 표기 원칙** 로켓직구는 배송이 며칠 걸리는지, 배송 조건(" + CU_FREE_SHIP_LINE +
+            ")이 무엇인지 영상·본문에 함께 적습니다. 해외 배송 상품이라 교환·반품 조건도 상품 페이지 표기를 그대로 옮깁니다.") \
+        if mention_rocket else ""
     return ("\n\n**필수 고지(자동 삽입)**\n> " + CU_DISCLOSURE +
+            ship +
             "\n\n**지키는 선** 직접 써 보지 않은 것을 '써 봤다'고 쓰지 않습니다. 대본·카피는 '무엇을 해결하는지'와 "
             "'고르는 기준'으로 만들고, 경험 한 줄은 비워 둡니다. 효과·성능은 상품 페이지 표기를 넘어 단정하지 않고, "
-            "가격·할인은 '오늘 기준'으로만 적습니다.")
+            "가격·할인은 '" + CU_PRICE_DATE + "'으로만 적습니다.")
 
 
-def _cu_reels_body(p: dict, slot: int) -> str:
+def _cu_gl_footer() -> str:
+    return ("\n\n**필수 고지(자동 삽입, 영어)**\n> " + CU_DISCLOSURE_EN +
+            "\n\n**지키는 선** Do not describe an item as tested unless it was. Write about what to check "
+            "(label lines, price per unit, shipping weight), not about results. Prices and stock come from the "
+            "store page on the day of posting, so always add 'as of <date>' and 'check the product page'.")
+
+
+# ── 국내 직구 트랙 ① 릴스 20초 대본 ─────────────────────────────────────────
+def _cu_kr_reels_body(p: dict, slot: int) -> str:
     subs = [p["short"], p["problem"], p["crit"][0], p["crit"][1], p["crit"][2], CU_DISCLOSURE_SHORT]
     sounds = ["효과음 1개", "잔잔한 배경", "배경 유지", "손소리", "한 단계 올림", "자막만"]
     rows = list(zip(["0~2초", "2~6초", "6~11초", "11~16초", "16~19초", "19~20초"], p["cuts"], subs, sounds))
     table = "| 초 | 화면(무엇을 찍나) | 자막 | 소리 |\n|---|---|---|---|\n" + "\n".join(
         f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows)
     shots = "\n".join(f"- 컷 {i + 1} · {c}" for i, c in enumerate(p["cuts"]))
+    price_line = p.get("price", "")
+    note = p.get("note")
+    extra = ("\n\n**주의** " + note) if note else ""
     return (
-        f"**상품** {p['name']} · **분야** {p['cat']} · **가격대** {p['band']}\n"
-        f"**검색어** `{p['search']}`\n\n"
+        "**트랙** ① 국내 직구 — 해외→한국 배송(로켓직구)\n"
+        f"**상품** {p['name']} · **원산지** {p['origin']} · **분야** {p['cat']}\n"
+        f"**오늘 가격** {price_line} · **검색어** `{p['search']}`\n\n"
         f"**왜 이 상품인가** {p['why']}\n\n"
         f"**릴스 20초 대본**\n\n{table}\n\n"
         f"**장면 컷 6개**\n{shots}\n\n"
-        "**촬영 없이 만드는 법(15분)**\n"
+        "**찍는 법(촬영 없이 15분)**\n"
         "1. 집에 있는 같은 종류 제품을 흰 벽 앞에서 찍습니다(직접 촬영분만 사용).\n"
-        "2. 컷마다 3초 고정 촬영 → 잘라 붙이면 20초가 됩니다.\n"
+        "2. 컷마다 3초 고정 촬영 → 잘라 붙이면 20초. 세로 9:16.\n"
         "3. 자막은 화면 가운데, 한 줄 12자 이내. 첫 2초에 질문을 넣어야 넘깁니다.\n"
-        f"4. 마지막 2초에 '{CU_DISCLOSURE_SHORT}' 자막을 넣습니다.\n"
-        "5. 이 상품을 직접 써 보지 않았다면 '써 봤다'는 말 없이 '고르는 기준' 릴스로 만듭니다.\n\n"
-        "**올리는 순서** 프로필 링크(리틀리) 먼저 갱신 → 릴스 업로드 → **틱톡에 같은 9:16 영상 재업로드** → "
-        "스토리에 링크 스티커 → 하이라이트 '구매링크'에 모아두기.\n\n" + _cu_link_line() + _cu_footer()
+        "4. 제품 카드 컷에 **가격·배송 조건**을 자막으로 넣습니다: `" + price_line + "` / `" + CU_FREE_SHIP_LINE + "`\n"
+        f"5. 마지막 2초에 '{CU_DISCLOSURE_SHORT}' 자막.\n"
+        "6. 이 상품을 직접 써 보지 않았다면 '써 봤다'는 말 없이 '고르는 기준' 릴스로 만듭니다.\n\n"
+        "**올리는 순서** 리틀리 블록 갱신 → 인스타 릴스 → 틱톡 부계정에 같은 9:16 재업로드 → "
+        "유튜브 숏츠(선택) → 스토리 링크 스티커 → 하이라이트 '구매링크'.\n\n"
+        + _dk_link_line(p) + extra + _cu_footer()
     )
 
 
-def _cu_copy_body(p: dict, slot: int) -> str:
+# ── 국내 직구 트랙 ② 5채널 복붙 세트 ────────────────────────────────────────
+def _cu_kr_channels_body(p: dict, slot: int) -> str:
     c0, c1, c2 = p["crit"]
     name, band = p["name"], p["band"]
-    insta = (
-        f"{p['hook']}\n\n"
-        f"{name} 고를 때 저는 이 세 가지만 봅니다.\n"
-        f"· {c0}\n· {c1}\n· {c2}\n\n"
-        "직접 써 본 한 줄을 여기에 채우세요: (            )\n\n"
-        f"가격대는 {band}이고, 링크는 프로필에 모아뒀습니다.\n\n"
-        f"{CU_DISCLOSURE}\n\n"
-        f"{_cu_tags(p)}"
-    )
-    facebook = (
-        f"{name} 살까 말까 고민되실 때\n\n"
-        f"{p['why']}\n\n"
-        "고르는 기준 3가지\n"
-        f"1. {c0}\n2. {c1}\n3. {c2}\n\n"
-        f"{band} 안에서 고를 수 있고, 아래 링크에서 바로 확인하실 수 있습니다.\n"
-        "써 보신 분은 아쉬웠던 점 한 줄을 꼭 더해 주세요.\n\n"
+    origin = p["origin"]
+    price = p.get("price", "오늘 가격 확인")
+    naver = (
+        f"**제목 후보 3**\n"
+        f"1. {name} 직구 전에 보는 3가지 — {origin} 직구 {p['cat']}\n"
+        f"2. {band}로 끝내는 {p['cat']} 직구, 단가로 비교하는 법\n"
+        f"3. {p['hook']}\n\n"
+        "**본문 구조(1,800자 이상)**\n"
+        f"1) 도입: 왜 {origin} 직구 {p['cat']}을 찾는지 한 문단\n"
+        "2) 고르는 기준 3가지 + 비교 표\n"
+        f"   | 기준 | 확인할 점 |\n   |---|---|\n   | {c0} | 상품 페이지 표기 |\n"
+        f"   | {c1} | 후기에서 반복 언급되는지 |\n   | {c2} | 직접 계산해 본 값 |\n"
+        f"3) 오늘 가격: {price} ({CU_PRICE_DATE}, 가격은 바뀔 수 있음)\n"
+        f"4) 배송·반품: 로켓직구 배송 조건: {CU_FREE_SHIP_LINE}, 도착 예정일 화면 표기 그대로\n"
+        "5) 정리 + 리틀리 링크\n\n"
+        "**고지 위치** 첫 화면(제목 아래) 한 번, 링크 바로 위 한 번 더.\n\n"
         f"{CU_DISCLOSURE}"
     )
-    x = (
+    tistory = (
+        f"**제목** {name}, {origin} 직구라서 싼 걸까 — 단가로 따져봤습니다\n\n"
+        "**구성**\n"
+        "· 표 1: 국내 동종 제품 vs 이 상품의 1회 사용당 단가\n"
+        f"· 표 2: 고르는 기준 3가지({c0} / {c1} / {c2}) 체크리스트\n"
+        "· 본문: 계산 과정을 숫자로 남기기(총 가격÷총량)\n"
+        "· 마무리: 배송 기간·무료배송 기준·교환 조건\n\n"
+        f"**링크** 글 상단 1회, 본문 끝 1회. 고지: {CU_DISCLOSURE}"
+    )
+    pin = (
+        "**핀 3장(세로 1000×1500)**\n"
+        f"1. 표지: `{p['short']}` 큰 글씨 + 제품 실루엣(직접 촬영·직접 그린 그래픽만)\n"
+        f"2. 기준 카드: 기준 3가지({c0}·{c1}·{c2}) 목록\n"
+        f"3. 가격 카드: `{price}` + `{CU_FREE_SHIP_LINE}`\n\n"
+        "**설명란** 위 3장을 한 문단으로 + 리틀리 링크 + 고지 문구. 핀 제목은 검색어(`"
+        + p["search"] + "`)를 그대로 넣습니다."
+    )
+    insta = (
         f"{p['hook']}\n\n"
-        f"{name} 고르는 기준 3가지: {c0} / {c1} / {c2}. {band}.\n\n"
-        f"{CU_DISCLOSURE}\n"
-        "(링크는 첫 답글에 둡니다 — 본문 링크는 도달이 줄어듭니다)"
+        f"{name} — {origin} 직구로 들어오는 {p['cat']}입니다.\n"
+        "고를 때 보는 기준은 세 가지예요.\n"
+        f"· {c0}\n· {c1}\n· {c2}\n\n"
+        "직접 써 본 한 줄은 여기에 채우세요: (            )\n\n"
+        f"오늘 가격 {price} ({CU_PRICE_DATE}, 바뀔 수 있어요)\n"
+        f"배송은 로켓직구 기준 무료배송 {CU_FREE_SHIP_LINE}.\n"
+        "링크는 프로필(리틀리)에 모아뒀습니다.\n\n"
+        f"{CU_DISCLOSURE}\n\n"
+        f"{_cu_tags(p, ['직구', '직구추천'])}"
     )
     tiktok = (
-        f"{p['hook']} {name} 고르는 기준 3가지 👇\n\n"
+        f"{p['hook']} {origin} 직구 {p['cat']} 고르는 기준 3가지 👇\n\n"
         f"1. {c0}\n2. {c1}\n3. {c2}\n\n"
-        f"{band}. 링크는 프로필에 있어요.\n\n"
-        f"{CU_DISCLOSURE}\n\n"
-        f"{_cu_tags(p, ['틱톡', '틱톡커', '살림템추천'])}"
+        f"{price} · 무료배송 {CU_FREE_SHIP_LINE}\n"
+        "링크는 프로필에 있어요.\n\n"
+        f"{CU_DISCLOSURE}\n"
+        f"(영상 자막에도 '{CU_DISCLOSURE_SHORT}' 한 줄)\n\n"
+        f"{_cu_tags(p, ['틱톡', '직구템'])}"
+    )
+    return (
+        "**트랙** ① 국내 직구 — 국내 채널 5종 복붙 세트(한국어)\n"
+        f"**상품** {p['name']} · **검색어** `{p['search']}`\n\n"
+        "**① 네이버 블로그**\n" + naver + "\n\n"
+        "**② 티스토리**\n" + tistory + "\n\n"
+        "**③ 핀터레스트**\n" + pin + "\n\n"
+        "**④ 인스타그램(릴스 본문)**\n```\n" + insta + "\n```\n"
+        "가이드: 본문 링크는 눌리지 않습니다 → 프로필 링크·스토리 스티커로 보냅니다.\n\n"
+        "**⑤ 틱톡(부계정)**\n```\n" + tiktok + "\n```\n"
+        "가이드: 같은 9:16 영상을 재업로드합니다. 설명란 링크는 클릭되지 않으니 프로필 링크를 씁니다.\n\n"
+        "**업로드 순서** 네이버 블로그(색인 먼저) → 티스토리 → 인스타 릴스 → 틱톡 → 핀터레스트(3장). "
+        "같은 문장을 그대로 붙이지 말고 채널별 세트를 각각 씁니다.\n\n"
+        + _dk_link_line(p) + _cu_footer()
+    )
+
+
+# ── 국내 직구 트랙 ③ 링크 동선·파트너스 채널 등록 ──────────────────────────
+def _cu_kr_flow_body(p: dict, slot: int) -> str:
+    return (
+        "**트랙** ① 국내 직구 — 링크 동선과 파트너스 채널 등록\n"
+        f"**이번 회차 기준 상품** {p['name']} (`{p['search']}`)\n\n"
+        "**리틀리 페이지 동선(`" + CU_LITTLY + "`)**\n"
+        "| 위치 | 내용 | 규칙 |\n|---|---|---|\n"
+        "| 맨 위 소개문 | '해외에서 오는 로켓직구 아이템 중 쓸 만한 것만 골라 소개합니다' + 고지 문구 | 문구는 항상 노출 |\n"
+        "| 블록 '✈️ 로켓직구 인기 상품' | 로켓직구 3~6개(회차마다 교체) | 상품마다 '로켓직구' 태그 |\n"
+        "| 고지 블록 | 공정위 문구 전문 | 지우지 않음 |\n"
+        "| SNS 아이콘 | 부계정이 생기면 부계정으로 교체 | 개인 계정은 부계정 분리 전까지만 유지 |\n\n"
+        "**새 상품 올리는 절차(3분)**\n"
+        "1. " + CU_LINK_PAGE + " 에서 상품 검색 → **coupang global 필터** 켜기(로켓직구만 보기)\n"
+        "2. '링크 생성' → 단축 링크 복사\n"
+        "3. app.litt.ly → 그룹 링크 '링크 추가' → URL 붙이고 이미지 업로드 → 생성 (가격은 자동으로 채워짐)\n"
+        "4. 대표 문구에 규격(용량·수량)을 직접 보완 → 강조 태그 '로켓직구' → 저장\n\n"
+        "**파트너스 채널 등록 체크(최종승인 필수)**\n"
+        "- [ ] 내 정보 관리 → 웹사이트 목록에 **부계정 인스타**·**틱톡**·**리틀리 주소** 추가(소셜 최대 5개)\n"
+        "- [ ] 기존 등록 3곳(유튜브 해피트리Music·네이버 블로그·티스토리) 상태 '추가완료' 유지\n"
+        "- [ ] 각 채널 '스크린샷' 버튼 → 링크·고지 문구가 보이는 화면 업로드\n"
+        "- [ ] 우측 상단 색점: 회색(기준 미달) → 노랑(심사 대기) → 초록(승인)\n"
+        "- [ ] 대금 지급: 최종승인 + 직전 월 누계 1만원 이상 → **매월 15일** 결제정보 입력\n\n"
+        "**주의** 개인 인스타(`ps._.1982`) 소개란의 대가성 문구는 2026-12-11 제거했습니다. "
+        "국내 트랙 활동은 부계정에서 하고, 개인 계정은 일상 콘텐츠로 둡니다. "
+        "등록하지 않은 채널에서 파트너스 링크를 쓰면 수익금 지급이 막힙니다(공지 #93).\n\n"
+        "**주 1회 점검** 리틀리 클릭 수 · 파트너스 리포트 클릭 · 유입 채널. 클릭 0이면 상품이 아니라 첫 2초 문장을 바꿉니다."
+        + _cu_footer()
+    )
+
+
+# ── 해외 K-상품 트랙 ① 영문 포스트 세트 ────────────────────────────────────
+def _cu_gl_post_body(p: dict, slot: int) -> str:
+    c0, c1, c2 = p["crit"]
+    name = p["name"]
+    x = (
+        f"{p['hook']}\n\n"
+        f"1) {c0}\n2) {c1}\n3) {c2}\n\n"
+        "Ships from Korea to most countries — check your country on the store page.\n\n"
+        f"{CU_DISCLOSURE_EN_SHORT}"
+    )
+    threads = (
+        f"{p['hook']}\n\n"
+        f"I keep the checklist to three lines:\n"
+        f"① {c0}\n② {c1}\n③ {c2}\n\n"
+        f"Items in this category ({p['kr']}) ship worldwide from Korea — the store page shows the countries "
+        "and the shipping weight before you pay.\n\n"
+        f"{CU_DISCLOSURE_EN}\n\n"
+        f"{_en_tags(p)}"
+    )
+    facebook = (
+        f"{p['kr']} — what to check before you order from Korea\n\n"
+        f"{p['why']}\n\n"
+        "Three lines on the label decide most of it:\n"
+        f"1. {c0}\n2. {c1}\n3. {c2}\n\n"
+        "Shipping: sold by stores that ship from Korea to overseas addresses — open the store page, "
+        "select your country, and the site shows the shipping cost and weight limit before checkout. "
+        "Customs thresholds differ by country; the store page and your local customs office are the source.\n\n"
+        f"{CU_DISCLOSURE_EN}"
     )
     blog = (
-        "**제목 후보**\n"
-        f"1. {name}, 사기 전에 이 3가지만 보세요\n"
-        f"2. {band}로 끝내는 {p['cat']} 정리 — {name} 고르는 기준\n"
+        "**Title options**\n"
+        f"1. {name}: three label lines to check before you buy\n"
+        f"2. Buying {p['kr']} from Korea — what shipping weight does to the price\n"
         f"3. {p['hook']}\n\n"
-        "**본문 구조**\n"
-        "1) 도입: 독자가 겪는 상황 한 문단\n"
-        "2) 고르는 기준 3가지 + 비교 표\n"
-        f"   | 기준 | 확인할 점 |\n   |---|---|\n   | {c0} | 상품 페이지 표기 확인 |\n"
-        f"   | {c1} | 실사용 후기에서 반복 언급되는지 |\n   | {c2} | 반품·부품 판매 여부 |\n"
-        "3) 실제 사용 장면 2개(사진은 직접 촬영, 써 본 경우에만)\n"
-        "4) 아쉬운 점 1개\n"
-        "5) 정리 + 링크\n\n"
-        "**고지 위치** 글 상단(첫 화면)에 한 번, 링크 바로 위에 한 번 더 넣습니다."
+        "**Structure (900+ words)**\n"
+        f"1) Why people outside Korea look for {p['kr']}\n"
+        "2) A table: what to check | where it is printed | why it matters\n"
+        f"   | {c0} | ingredient/label panel | often the only comparable number |\n"
+        f"   | {c1} | volume + price | gives price per 10ml / per sheet |\n"
+        f"   | {c2} | product page | decides whether it fits your routine |\n"
+        "3) Shipping and customs: what the store page states, what it does not\n"
+        "4) Where to buy: the stores that ship from Korea (affiliate link)\n"
+        "5) One thing I would check again\n\n"
+        "**Disclosure placement** top of the post, and again directly above the link."
     )
     return (
-        f"**상품** {p['name']} · **검색어** `{p['search']}`\n\n"
-        "**① 인스타그램(릴스 본문)**\n```\n" + insta + "\n```\n"
-        "가이드: 인스타는 본문 링크가 눌리지 않습니다. 프로필 링크·스토리 스티커로 보냅니다.\n\n"
-        "**② 페이스북(개인 피드·그룹)**\n```\n" + facebook + "\n```\n\n"
-        "**③ X(트위터)**\n```\n" + x + "\n```\n\n"
-        "**④ 틱톡(TikTok)**\n```\n" + tiktok + "\n```\n"
-        "가이드: 인스타 릴스를 그대로 9:16으로 재업로드합니다. 틱톡 설명란 링크도 클릭되지 않으므로 "
-        "**프로필 링크**를 쓰고, 영상 자막・설명란 **모두**에 대가성 문구를 넣습니다.\n\n"
-        "**⑤ 블로그·커뮤니티**\n" + blog + "\n\n"
-        "**동시 업로드 순서** 인스타(릴스) → 틱톡(같은 영상 재업로드) → 30분 뒤 페이스북 → 1시간 뒤 X → 저녁에 블로그. "
-        "같은 문장을 그대로 붙이지 말고 채널별로 위 세트를 각각 씁니다.\n\n" +
-        _cu_link_line() + _cu_footer()
-    )
-
-
-def _cu_linkguide_body(p: dict, slot: int) -> str:
-    return (
-        f"**대상 상품** {p['name']} · **검색어** `{p['search']}`\n\n"
-        "**인스타는 본문 링크가 눌리지 않습니다.** 그래서 링크는 세 곳으로 보냅니다.\n\n"
-        "| 통로 | 하는 일 | 규칙 |\n|---|---|---|\n"
-        "| 프로필 링크(리틀리) | 상품 6개를 한 페이지에 | 페이지 **맨 위**에 대가성 문구 |\n"
-        "| 스토리 링크 스티커 | 릴스 올린 직후 1개 | 스티커 화면에도 문구 |\n"
-        "| 하이라이트 '구매링크' | 스토리 보관 | 하이라이트 첫 화면에도 문구 |\n"
-        "| 틱톡 프로필 링크 | 릴스 영상 재업로드 | 설명란·영상 자막 모두 문구 |\n\n"
-        "**리틀리 페이지 구성(10분)**\n"
-        "1. app.litt.ly 로그인 → 새 페이지 '오늘의 살림템'\n"
-        f"2. 맨 위에 고지 문구: {CU_DISCLOSURE}\n"
-        "3. 아래에 상품 카드 6개(이번 회차 대본 상품 + 같은 분야 5개)\n"
-        "4. 카드 제목은 '무엇을 해결하는지'(예: 김장 냄새 차단)로, 가격은 넣지 않습니다.\n"
-        "5. 프로필 소개글에도 문구 한 줄 + 리틀리 주소.\n\n"
-        + _cu_link_line() +
-        "\n\n**페이스북** 본문 링크가 그대로 눌리므로 단축 링크를 본문 끝에 넣습니다. "
-        "그룹은 홍보 규칙을 먼저 확인하고, 규칙에 링크가 없으면 댓글에 둡니다.\n\n"
-        "**X** 280자 안에 고지 문구를 넣고 링크는 첫 답글에 둡니다.\n\n"
-        "**틱톡** 영상 설명란 링크는 클릭되지 않습니다. 프로필 링크(리틀리)로 보내고, "
-        "영상 자막과 설명란 두 곳에 고지 문구를 넣습니다. 파트너스 활동 채널로 틱톡을 등록할 수 있는지는 "
-        "내 정보 관리의 웹사이트 목록에서 주소를 넣어 확인합니다(소셜 최대 5개).\n\n"
-        "**블로그·커뮤니티** 글 상단 고지 → 본문 링크 → 글 끝에 한 번 더. "
-        "커뮤니티는 운영진 홍보 허용 여부를 먼저 확인합니다.\n\n"
-        "**확인(주 1회)** 리틀리 클릭 수 · 파트너스 리포트 클릭 수 · 유입 채널. "
-        "클릭 0이면 상품이 아니라 첫 2초 문장을 바꿉니다." + _cu_footer()
+        "**트랙** ② 해외 K-상품 — 한국→해외 실제 배송(영문 4채널)\n"
+        f"**상품 유형** {p['kr']} ({name}) · **검색어** `{p['search']}`\n"
+        f"**판매 경로** {p['ships']}\n\n"
+        "**① X (280자 · 링크는 첫 답글)**\n```\n" + x + "\n```\n\n"
+        "**② Threads**\n```\n" + threads + "\n```\n\n"
+        "**③ Facebook (Page·그룹)**\n```\n" + facebook + "\n```\n\n"
+        "**④ 영문 블로그(Blogger·Medium)**\n" + blog + "\n\n"
+        "**업로드 순서** 블로그 먼저(검색 색인) → X(링크는 첫 답글) → Threads → Facebook. "
+        "X·Threads는 같은 문장을 그대로 쓰지 말고 길이만 다르게 다듬습니다.\n\n"
+        "**사진·영상** 직접 찍은 사진이나 직접 그린 그래픽만 사용합니다. 판매처 상품컷은 링크 카드 밖에 쓰지 않습니다."
+        + _cu_gl_footer()
     )
 
 
-def _cu_approval_body(p: dict, slot: int) -> str:
+# ── 해외 K-상품 트랙 ② 제휴 경로·배송 확인 ────────────────────────────────
+def _cu_gl_affiliate_body(p: dict, slot: int) -> str:
+    rows = "\n".join(
+        f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in GLOBAL_AFFILIATES)
+    table = ("| 프로그램 | 신청 페이지 | 커미션 | 정산 | 주의 |\n|---|---|---|---|---|\n" + rows)
     return (
-        "**왜 중요한가** 쿠팡파트너스 최종승인은 '채널 검증'입니다. 활동 채널을 빠짐없이 등록하고, "
-        "그 채널에서 파트너스 링크와 대가성 문구가 확인되는 스크린샷을 올려야 승인과 정산이 됩니다. "
-        "등록하지 않은 채널에서 활동하면 수익금 지급이 막힙니다(공지 #93).\n\n"
-        "**체크리스트**\n"
-        "- [ ] 내 정보 관리 → 웹사이트 목록에 인스타 프로필 주소(instagram.com/ps._.1982)\n"
-        "- [ ] 같은 목록에 페이스북(Ps Jang) 주소, 틱톡(tiktok.com/@계정) 주소, 블로그·사이트 주소\n"
-        "- [ ] 소셜 채널은 최대 5개까지 — Threads·공지채널도 하면 추가\n"
-        "- [ ] 인스타 활동(링크 + 고지 문구)이 보이는 스크린샷을 이미지로 등록\n"
-        "- [ ] 최종승인 상태 색점 확인: 회색=기준 미달 · 노랑=심사 대기 · 초록=승인 · 주황=반려\n"
-        "- [ ] 대금 지급 조건: 최종승인 완료 + 직전 월 누계 1만원 이상 → 매월 15일 결제정보(계좌) 입력\n\n"
-        "**X(트위터) 주의** 공식 SNS 가이드는 인스타그램·페이스북을 기준으로 쓰여 있고 X는 언급이 없습니다. "
-        "X를 활동 채널로 등록할 수 있는지는 내 정보 관리의 등록 화면에서 직접 확인한 뒤 정합니다.\n\n"
-        f"**이번 회차 증빙용 상품** {p['name']} (`{p['search']}`)\n"
-        "스크린샷은 ①프로필 화면(링크·문구 보이게) ②릴스 본문 ③리틀리 페이지 상단 3장을 찍어 올립니다.\n\n"
-        f"**파트너스 ID** AF2714729 · 링크 생성: {CU_SITE}" + _cu_footer()
+        "**트랙** ② 해외 K-상품 — 수익화 경로(2026-12-11 각 사 페이지 확인)\n"
+        f"**이번 회차 상품** {p['kr']} (`{p['search']}`)\n\n"
+        "**왜 쿠팡파트너스로는 안 되나** 쿠팡은 국내 배송만 합니다. 해외 독자에게 K-상품을 팔려면 "
+        "'한국에서 해외로 배송하는' 몰의 제휴 프로그램이 필요합니다.\n\n"
+        f"{table}\n\n"
+        "**추천 순서**\n"
+        "1. **StyleKorean·Jolse** — 가입 문턱이 낮고 K-뷰티 카탈로그가 넓습니다. 먼저 여기서 링크를 만듭니다.\n"
+        "2. **O.Y Creators(Creatable)** — 올리브영 글로벌 공식 제휴. 심사제지만 은행계좌 정산이 가능합니다.\n"
+        "3. **OLIVE YOUNG Global Affiliate** — 요율은 좋지만 약관상 **한국 PayPal 계정으로 수취 불가**라 "
+        "해외 PayPal 계정이 없으면 보류합니다.\n"
+        "4. Coréelle·Theglowk·BuyBeautyKorea — 요율이 높은 편이라 위 셋이 자리 잡은 뒤 확장용으로 씁니다.\n\n"
+        "**가입 전에 정할 것**\n"
+        "- [ ] 정산 받을 계정: PayPal(국가 제한 확인) / 은행계좌 / 둘 다\n"
+        "- [ ] 세금: 해외 소득 신고 방식(사업소득 또는 기타소득) — 금액이 커지면 세무 확인\n"
+        "- [ ] 채널: 페이스북·Threads·X·영문 블로그 중 어디를 '활동 채널'로 신고할지\n\n"
+        f"**이번 상품 링크 절차** 판매처에서 상품 검색(`{p['search']}`) → 해외 배송 국가에 한국 외 국가가 "
+        "찍히는지 확인 → 제휴 링크 생성 → 링크에 배송 국가·가격 확인일을 함께 적기."
+        + _cu_gl_footer()
+    )
+
+
+# ── 해외 K-상품 트랙 ③ 배송·통관·정산 점검 ────────────────────────────────
+def _cu_gl_check_body(p: dict, slot: int) -> str:
+    return (
+        "**트랙** ② 해외 K-상품 — 점검 카드\n"
+        f"**이번 회차 상품** {p['kr']} (`{p['search']}`)\n\n"
+        "**게시 전 3분 점검**\n"
+        "- [ ] 판매처 페이지에서 **배송 가능 국가**에 독자 국가가 있는지 직접 선택해 확인\n"
+        "- [ ] **배송 무게·부피**와 배송비, 무료배송 기준 확인(무거운 K-푸드·리빙은 여기서 단가가 뒤집힘)\n"
+        "- [ ] **통관 한도**는 나라마다 다름 — 단정하지 말고 '현지 세관 기준 확인'으로 적기\n"
+        "- [ ] **유효기간·보관 조건**(K-푸드·뷰티) 표기 확인\n"
+        "- [ ] 반품·교환 주소가 한국인지 확인(해외 반품은 배송비가 더 큼)\n"
+        "- [ ] 영어 문안에 **가격 확인일**과 'store page may change' 문장 넣기\n"
+        "- [ ] 대가성 고지(영어) 본문 상단 + 링크 앞 두 번\n\n"
+        "**수익 계산 예시(가정)** 트래픽 1,000명 · 클릭률 2% = 20클릭 · 전환 5% = 1건 · "
+        "객단가 $40 · 커미션 7% → 회차당 약 $2.8. 채널 수와 게시 빈도를 늘리는 것이 요율 인상보다 먼저입니다.\n\n"
+        "**금지** ① 써 보지 않은 제품을 '내가 써 봤다'고 쓰기 ② '피부가 좋아졌다' 같은 결과 단정 "
+        "③ 통관·관세를 단정 ④ 같은 상품 링크를 여러 계정에 동시 도배(플랫폼 스팸 정책).\n\n"
+        "**주간 점검** 채널별 클릭 → 전환 → 커미션. 전환이 0이면 상품이 아니라 첫 문장과 사진을 바꿉니다."
+        + _cu_gl_footer()
     )
 
 
 def build_coupang_packs(slot: int, now: datetime | None = None) -> list:
-    """쿠팡파트너스 릴스·SNS 제휴 팩 4건(릴스 대본·복붙 세트·링크 가이드·승인 체크)."""
+    """쿠팡파트너스 2트랙 생산 팩 6건 — 국내 직구 3 + 해외 K-상품 3."""
     now = now or datetime.now(KST)
     stamp = now.strftime('%m%d%H')
-    a, b = _cu_pick(slot, 2)
+    a, b = _dk_pick(slot, 2)
+    g = _ok_pick(slot, 1)[0]
     specs = [
-        ("쿠팡 릴스", "릴스 20초 대본", a["cat"], f"쿠팡 릴스 20초 — {a['name']}", _cu_reels_body(a, slot),
-         ["쿠팡", "릴스", "숏폼", a["cat"]], 20),
-        ("쿠팡 SNS 복붙", "5채널 복붙 세트", a["cat"], f"쿠팡 SNS 복붙 — {a['name']} (인스타·페북·틱톡·X·블로그)",
-         _cu_copy_body(a, slot), ["쿠팡", "SNS", "틱톡", "복붙", "해시태그"], 15),
-        ("쿠팡 링크 삽입", "링크 동선", b["cat"], f"쿠팡 링크 삽입 — {b['name']} (프로필·스토리·리틀리)",
-         _cu_linkguide_body(b, slot), ["쿠팡", "리틀리", "링크", "인스타"], 15),
-        ("쿠팡 최종승인", "승인·정산 점검", "채널 등록", "쿠팡 최종승인 체크 — 채널 등록·스크린샷·계좌 조건",
-         _cu_approval_body(b, slot), ["쿠팡", "최종승인", "정산", "채널등록"], 10),
+        ("국내 직구", "로켓직구 릴스", a["cat"],
+         f"①국내 직구 릴스 20초 — {a['name']} ({a['origin']} 직구)",
+         _cu_kr_reels_body(a, slot),
+         ["국내직구", "로켓직구", "릴스", a["cat"]], 20,
+         [{"label": "쿠팡 상품 링크 만들기", "url": CU_LINK_PAGE},
+          {"label": "리틀리 페이지", "url": CU_LITTLY}]),
+        ("국내 직구", "국내 5채널 복붙", a["cat"],
+         f"①국내 직구 5채널 복붙 — {a['name']} (네이버·티스토리·핀터레스트·인스타·틱톡)",
+         _cu_kr_channels_body(a, slot),
+         ["국내직구", "복붙", "네이버블로그", "핀터레스트", "틱톡"], 15,
+         [{"label": "리틀리 페이지", "url": CU_LITTLY}]),
+        ("국내 직구", "링크 동선·채널등록", b["cat"],
+         f"①국내 직구 링크 동선·파트너스 채널 등록 — {b['name']}",
+         _cu_kr_flow_body(b, slot),
+         ["국내직구", "리틀리", "최종승인", "채널등록"], 10,
+         [{"label": "쿠팡파트너스(내 정보 관리)", "url": CU_SITE},
+          {"label": "리틀리 편집", "url": "https://app.litt.ly"}]),
+        ("해외 K-상품", "K-상품 영문 포스트", g["cat"],
+         f"②해외 K-상품 영문 포스트 — {g['kr']} (X·스레드·페북·영문 블로그)",
+         _cu_gl_post_body(g, slot),
+         ["해외K상품", "영문", "X", "스레드", "페이스북"], 15,
+         [{"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"},
+          {"label": "X 열기", "url": "https://x.com"}]),
+        ("해외 K-상품", "제휴 경로·배송", g["cat"],
+         f"②해외 K-상품 제휴 경로 — {g['kr']} (올리브영 글로벌·Jolse·StyleKorean 요율표)",
+         _cu_gl_affiliate_body(g, slot),
+         ["해외K상품", "제휴", "올리브영글로벌", "Jolse", "StyleKorean"], 15,
+         [{"label": "StyleKorean 제휴", "url": "https://www.stylekorean.com/affiliate"},
+          {"label": "OLIVE YOUNG Global 제휴", "url": "https://global.oliveyoung.com/influencer/main"}]),
+        ("해외 K-상품", "배송·통관 점검", g["cat"],
+         f"②해외 K-상품 배송·통관·정산 점검 — {g['kr']}",
+         _cu_gl_check_body(g, slot),
+         ["해외K상품", "배송", "통관", "정산"], 10,
+         [{"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"}]),
     ]
     items = []
-    for i, (track, kind, cat, title, body, tags, est) in enumerate(specs, 1):
+    for i, (track, kind, cat, title, body, tags, est, cta) in enumerate(specs, 1):
         items.append({
             "id": f"cu-{i}-{stamp}",
             "kind": kind,
             "category": "coupang",
-            "track": cat,
+            "track": track,
+            "sub_track": cat,
             "title": title,
             "body": body,
-            "cta": [{"label": "쿠팡 상품 링크 만들기", "url": CU_SITE + "/#affiliate/ws/link"},
-                    {"label": "리틀리 페이지", "url": "https://app.litt.ly"}],
+            "cta": cta,
             "tags": tags,
             "est_min": est,
             "made_at": now.isoformat(timespec="seconds"),
@@ -3932,15 +4130,15 @@ CATEGORY_LABEL = {
     "contest": "고상금 공모전 1등 패키지",
     "growth": "신규 수익·영업 발굴",
     "youtube": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
-    "coupang": "쿠팡파트너스 릴스·SNS 제휴 팩",
+    "coupang": "쿠팡파트너스 2트랙 (①국내 직구 · ②해외 K-상품)",
     "brief": "오늘의 계산 브리핑",
 }
 
 CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6,
-                  "youtube": YT_PER_RUN, "coupang": 4, "brief": 4}
+                  "youtube": YT_PER_RUN, "coupang": 6, "brief": 4}
 RUNS_PER_DAY = 12                     # 2시간 주기 12회
-PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 55건/회차
-PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 660건/일
+PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 57건/회차 (쿠팡 2트랙 6건)
+PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 684건/일
 
 # ── 분야 커버리지 ────────────────────────────────────────────────────────────
 # 매 회차 모든 분야가 최소 1건씩 나온다. 후보는 회차마다 돌아가며 쓰인다.
@@ -4079,9 +4277,9 @@ def _contest_body(o: dict) -> str:
 
 
 def build_production(slot: int, now: datetime | None = None) -> list:
-    """회차(slot)에 맞춰 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 + 쿠팡 4 = 51건을 만든다.
+    """회차(slot)에 맞춰 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 + 쿠팡 6 = 53건을 만든다.
 
-    (브리핑 4건은 autopilot_sync 가 계산해서 붙이므로 합계 55건/회차.)
+    (브리핑 4건은 autopilot_sync 가 계산해서 붙이므로 합계 57건/회차.)
     분야 커버리지(_cover)로 매 회차 모든 수익화 분야가 한 번씩은 나오게 한다.
     """
     now = now or datetime.now(KST)
@@ -4125,7 +4323,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
 
     # 유튜브 3채널 자동 제작 8건 — Haebom Studio 는 공모전 전용이라 제외
     items.extend(build_youtube_packages(slot, now))
-    # 쿠팡파트너스 릴스·SNS 제휴 팩 4건 — 회차마다 제품이 바뀐다
+    # 쿠팡파트너스 2트랙 팩 6건 — ①국내 직구 3 + ②해외 K-상품 3, 회차마다 상품이 바뀐다
     items.extend(build_coupang_packs(slot, now))
     return items
 
