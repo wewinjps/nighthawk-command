@@ -255,14 +255,19 @@ def main() -> int:
     recovered = [t for t in enabled_tracks if t["auto_recovered"]]
     qrate = production["quality"]["rate"]
     percent = round(100 * len(ok_tracks) / len(enabled_tracks)) if enabled_tracks else 0
-    if not missing and not recovered and ok_tracks:
+    if not missing and not recovered and ok_tracks and len(enabled_tracks) >= len(TRACK_ORDER):
         state = "자율 완료"
         percent = 100
-    elif not missing and enabled_tracks:
+    elif not missing and recovered and len(enabled_tracks) >= len(TRACK_ORDER):
         state = "자동 복구 완료"
         percent = 100
+    elif not missing and ok_tracks:
+        # 동시 실행 범위를 줄여 일부 트랙만 돌린 회차 — 데이터는 이전 결과로 채웠지만 그 사실을 숨기지 않는다.
+        state = "부분 실행"
+        percent = 100 if not carried else round(100 * len(enabled_tracks) / len(TRACK_ORDER))
     else:
         state = "부분 완료"
+        percent = round(100 * len(ok_tracks) / len(TRACK_ORDER)) if ok_tracks else 0
 
     prev_status = load_json(STATUS_OUT, {})
     history = []
@@ -299,7 +304,8 @@ def main() -> int:
         "produced": len(merged),
         "quality": qrate,
         "tracks_ok": len(ok_tracks),
-        "tracks_total": len(enabled_tracks),
+        "tracks_total": len(TRACK_ORDER),
+        "tracks_enabled": len(enabled_tracks),
         "auto_recovered": len(recovered),
     })
 
@@ -320,7 +326,7 @@ def main() -> int:
             "done": len(merged),
             "target": sum(int(counts_cfg.get(c, 0)) for c in CATEGORY_ORDER) or len(merged),
             "tracks_done": len(ok_tracks),
-            "tracks_total": len(enabled_tracks),
+            "tracks_total": len(TRACK_ORDER),
             "quality": qrate,
         },
         "elapsed_ms": round((time.perf_counter() - t0) * 1000),
@@ -359,7 +365,7 @@ def main() -> int:
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
 
-    print(f"[finalize] {state} {percent}% · 트랙 {len(ok_tracks)}/{len(enabled_tracks)} 정상 "
+    print(f"[finalize] {state} {percent}% · 트랙 {len(ok_tracks)}/{len(TRACK_ORDER)} 정상(켜진 트랙 {len(enabled_tracks)}) "
           f"(자동 복구 {len(recovered)}) · 생산 {len(merged)}건 · 품질 {qrate}% · "
           f"이월 {sorted(set(carried)) or '없음'} · 누락 {missing or '없음'}")
     print(f"[finalize] POP 틀 {pop_summary.get('count_this_run')}종(창고 {pop_summary.get('queue_total')}종) · "
@@ -370,7 +376,7 @@ def main() -> int:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
             "",
-            f"- 결과: **{state} {percent}%** · 트랙 **{len(ok_tracks)}/{len(enabled_tracks)} 정상** "
+            f"- 결과: **{state} {percent}%** · 트랙 **{len(ok_tracks)}/{len(TRACK_ORDER)} 정상** "
             f"(자동 복구 {len(recovered)})",
             f"- 생산 **{len(merged)}건** · 품질 통과 **{production['quality']['passed']}/{production['quality']['scored']}** "
             f"({qrate}%)",

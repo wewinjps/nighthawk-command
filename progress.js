@@ -161,7 +161,7 @@
     if (live) {
       setBadge("실행 중", "live");
     } else if (o.state) {
-      setBadge(o.state, o.state === "부분 완료" ? "warn" : "done");
+      setBadge(o.state, (o.state === "부분 완료" || o.state === "부분 실행") ? "warn" : "done");
     } else {
       setBadge("대기 중", "idle");
     }
