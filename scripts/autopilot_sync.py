@@ -40,10 +40,11 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     build_pop_templates = None
     YOUTUBE_CHANNELS = []
     YT_PER_RUN = 8
-    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "youtube": 8, "brief": 4}
+    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6,
+                      "youtube": 8, "coupang": 4, "brief": 4}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 51
-    PER_DAY_TOTAL = 612
+    PER_RUN_TOTAL = 55
+    PER_DAY_TOTAL = 660
     RUNS_PER_DAY = 12
     POP_PER_RUN = 3
     POP_QUEUE_KEEP = 400
@@ -481,7 +482,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     # 마트 POP 신규 틀 — 기존 51건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
     pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    for cat in ("content", "storefront", "contest", "growth", "youtube", "brief"):
+    for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
             raise SystemExit(f"[autopilot] 생산량 부족 — {counts} "
                              f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
@@ -503,7 +504,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 브리핑 4건 = 회차 51건, 하루 12회 = 612건을 새로 만듭니다.",
+            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 쿠팡 제휴 팩 4건 · 브리핑 4건 = 회차 55건, 하루 12회 = 660건을 새로 만듭니다.",
             "youtube": {
                 "per_run": YT_PER_RUN,
                 "channels": [
@@ -728,7 +729,7 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
         f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
         f"- 이번 회차 생산 **{content['production']['total_this_run']}건** "
-        f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 유튜브 {content['production']['counts'].get('youtube', 0)} · 브리핑 {content['production']['counts']['brief']})",
+        f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 유튜브 {content['production']['counts'].get('youtube', 0)} · 쿠팡 {content['production']['counts'].get('coupang', 0)} · 브리핑 {content['production']['counts']['brief']})",
         f"- 누적: 오늘 {content['production'].get('daily_total', 0)}건 / {content['production'].get('runs_today', 0)}회차 · 전체 {content['production'].get('rolling_total', 0)}건"
         f" (하루 목표 {content['production'].get('per_day_target', PER_DAY_TOTAL)}건)",
         f"- 마트 POP 틀: 이번 회차 {(content.get('pop') or {}).get('count_this_run', 0)}종 · "
@@ -801,6 +802,7 @@ def main() -> int:
           f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} "
           f"· 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} "
           f"· 유튜브 {content['production']['counts'].get('youtube', 0)} "
+          f"· 쿠팡 {content['production']['counts'].get('coupang', 0)} "
           f"· 브리핑 {content['production']['counts']['brief']})")
     print(f"[autopilot] 마트 POP 틀 {pop['count_this_run']}종 새로 생산 · 창고 {pop['queue_total']}종 "
           f"({', '.join(f'{k} {v}' for k, v in (pop.get('by_type') or {}).items())})")

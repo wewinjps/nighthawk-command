@@ -1,25 +1,29 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
-   콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 계산 브리핑 4건 = 회차당 51건,
-   2시간 주기 12회면 하루 612건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
-   노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집)가 매 회차 나온다.
+   콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 ·
+   쿠팡파트너스 제휴 팩 4건 · 계산 브리핑 4건 = 회차당 55건,
+   2시간 주기 12회면 하루 660건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
+   노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집·쿠팡 제휴)가 매 회차 나온다.
    유튜브는 Haebom Studio(공모전 전용)를 뺀 3채널(해피트리Music·Elysian Healing Music·마음백과)만
    롱폼·곡·숏츠 패키지로 만든다.
+   쿠팡은 회차마다 제품을 바꿔 ①릴스 20초 대본 ②인스타·페북·X·블로그 복붙 세트
+   ③링크 삽입(프로필·스토리·리틀리) ④최종승인 체크를 만들고 고지 문구를 자동 삽입한다.
    + 마트 POP 신규 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)을 매 회차 더 만들고
-   data/pop-templates-queue.json 에 쌓는다(51건 숫자에는 포함하지 않는다).
+   data/pop-templates-queue.json 에 쌓는다(55건 숫자에는 포함하지 않는다).
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
   var CACHE_KEY = "nh.content.v3";
-  var ORDER = ["content", "storefront", "contest", "growth", "youtube", "brief"];
+  var ORDER = ["content", "storefront", "contest", "growth", "youtube", "coupang", "brief"];
   var TITLE = {
     content: "무인 수익 콘텐츠·카피",
     storefront: "스토어 입구·전환 업그레이드",
     contest: "고상금 공모전 1등 패키지",
     growth: "신규 수익·영업 발굴",
     youtube: "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
+    coupang: "쿠팡파트너스 릴스·SNS 제휴 팩",
     brief: "오늘의 계산 브리핑"
   };
-  var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", brief: "🧮" };
+  var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", coupang: "🔗", brief: "🧮" };
   var $ = function (s) { return document.querySelector(s); };
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -137,6 +141,7 @@
       ["공모전", (c.contest || 0) + "건"],
       ["발굴", (c.growth || 0) + "건"],
       ["유튜브", (c.youtube || 0) + "건"],
+      ["쿠팡 제휴", (c.coupang || 0) + "건"],
       ["브리핑", (c.brief || 0) + "건"],
       ["오늘 누적", (p.daily_total || 0) + "건"],
       ["전체 누적", (p.rolling_total || 0) + "건"]
@@ -178,7 +183,7 @@
     var roles = renderYoutubeRoles(d);
     if (roles) box.appendChild(roles);
     var items = d.items || [];
-    var buckets = { content: [], storefront: [], contest: [], growth: [], youtube: [], brief: [] };
+    var buckets = { content: [], storefront: [], contest: [], growth: [], youtube: [], coupang: [], brief: [] };
     items.forEach(function (it) {
       var c = categoryOf(it);
       if (!buckets[c]) buckets[c] = [];
