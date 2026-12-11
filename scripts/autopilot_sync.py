@@ -31,7 +31,8 @@ try:
     from production_bank import (build_production, production_counts, CATEGORY_COUNT,
                                  CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY,
                                  build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL,
-                                 YOUTUBE_CHANNELS, YT_PER_RUN, RIGHTS_NOTICE, RIGHTS_GATE)
+                                 YOUTUBE_CHANNELS, YT_PER_RUN, RIGHTS_NOTICE, RIGHTS_GATE,
+                                 CONTESTS, WAVES_PER_RUN, WAVE_LABEL)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
@@ -42,12 +43,15 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     YT_PER_RUN = 8
     RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
     RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
-    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6,
-                      "youtube": 8, "coupang": 6, "brief": 4}
+    CATEGORY_COUNT = {"content": 45, "storefront": 18, "contest": 36, "growth": 18,
+                      "youtube": 24, "coupang": 18, "brief": 12}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 57
-    PER_DAY_TOTAL = 684
+    PER_RUN_TOTAL = 171
+    PER_DAY_TOTAL = 2052
     RUNS_PER_DAY = 12
+    CONTESTS = []
+    WAVES_PER_RUN = 3
+    WAVE_LABEL = ("1겹 — 초안·진단", "2겹 — 실행", "3겹 — 점검·확장")
     POP_PER_RUN = 3
     POP_QUEUE_KEEP = 400
     POP_TYPE_LABEL = {"텍스트 전용": "텍스트 전용", "사진형": "사진형",
@@ -362,8 +366,192 @@ def krw(v: float) -> str:
     return f"{round(v):,}원"
 
 
+def build_extra_briefs(fx: dict, blog: dict, tistory: dict, pop_templates: list,
+                       production: list, now: datetime) -> list:
+    """계산 브리핑 8건 — 확인한 값만 쓴다. 값이 없으면 숫자를 만들지 않고 '확인 실패'를 적는다.
+
+    기존 4건(환율·마진·오늘의 툴·연말 D-day)과 합쳐 회차마다 12건.
+    모든 문구는 실제 조회값(list-status·생산 결과·채널 설정)에서만 나온다.
+    """
+    day = now.timetuple().tm_yday
+    out: list = []
+
+    def add(bid: str, kind: str, title: str, lines: list, cta: list) -> None:
+        out.append({"id": bid, "kind": kind, "category": "brief", "title": title,
+                    "body": "\n".join(lines), "cta": cta})
+
+    # ① 오늘의 툴 ② — 무료 계산기 중 다른 하나(날짜로 돌린다)
+    tname, tdesc, turl = TOOLS[(day + 1) % len(TOOLS)]
+    add("tool2", "오늘의 툴 ②", tname + " — 두 번째 계산기", [
+        tdesc + "를 무료 계산기로 바로 확인합니다. 설치·가입·결제 없이 열립니다.",
+        "",
+        "쓰는 순서",
+        "1. 숫자 3개만 넣습니다(금액·기간·비율).",
+        "2. 결과 화면을 캒처해 둡니다.",
+        "3. 한 달 뒤 같은 숫자로 다시 돌려 차이를 봅니다.",
+        "",
+        "계산 결과는 참고용이고, 실제 금인사·세무 처리 결과와 다를 수 있습니다.",
+    ], [
+        {"label": "무료 계산기 10종 열기", "url": turl},
+        {"label": "돈 관리 도구 모음", "url": STORE_LINKS[3][1]},
+    ])
+
+    # ② 블로그·티스토리 글 수 — 사이트맵·RSS 로 센 실제 값
+    bposts = blog.get("posts") if blog.get("ok") else None
+    tposts = tistory.get("posts") if tistory.get("ok") else None
+    lines = [
+        "영문 블로그와 티스토리의 지금 글 수입니다(사이트맵·RSS 로 센 값).",
+        "",
+        "| 채널 | 글 수 | 상태 |",
+        "|---|---|---|",
+        f"| 영문 블로그 (Blogspot) | {bposts if bposts is not None else '확인 실패'} | {'정상' if bposts is not None else '응답 없음'} |",
+        f"| 티스토리 | {tposts if tposts is not None else '확인 실패'} | {'정상' if tposts is not None else '응답 없음'} |",
+    ]
+    latest = (blog.get("latest") or [])[:2]
+    if latest:
+        lines += ["", "**최근 글**"]
+        for p in latest:
+            lines.append(f"- {p.get('title') or '(제목 없음)'}" + (f" · {p.get('url')}" if p.get("url") else ""))
+    lines += ["", "새 글을 올린 날은 이 숫자가 늘어야 합니다. 그대로면 색인·발행 설정을 먼저 봅니다."]
+    add("channels", "채널 점검", "오늘 확인한 블로그 글 수", lines, [
+        {"label": "영문 블로그", "url": "https://moneyarchivelab.blogspot.com"},
+        {"label": "티스토리", "url": "https://view78561.tistory.com"},
+    ])
+
+    # ③ 마감 임박 공모전 3건 — 생산 은행에 있는 실제 공고 중 마감이 남은 것만
+    upcoming = []
+    for o in (CONTESTS or []):
+        when = str(o.get("when") or "").strip()
+        if not when:
+            continue
+        try:
+            t = datetime.fromisoformat(when)
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=KST)
+        days = (t - now).days
+        if days >= 0:
+            upcoming.append((t, days, o))
+    upcoming.sort(key=lambda x: x[0])
+    lines = [
+        "생산 은행에 들어 있는 공모전 중 마감이 남은 것만 가까운 순서로 3건 추렸습니다.",
+        "",
+        "| 마감 | 남은 날 | 공모전 | 지금 할 일 |",
+        "|---|---|---|---|",
+    ]
+    for t, days, o in upcoming[:3]:
+        todo = "제출 실행 팩 확인" if days <= 3 else "심사 대응 팩 초안"
+        lines.append(f"| {t.strftime('%Y-%m-%d %H:%M')} | D-{days} | {o['title']} | {todo} |")
+    if not upcoming:
+        lines.append("| - | - | 마감이 남은 공고 없음 | 차기 공고 확인 |")
+    lines += ["", "마감·상금은 공고 원문이 우선입니다. 권리 이전 조항이 있으면 제출 전에 대표 승인을 받습니다."]
+    add("deadlines", "공모전 마감", "마감 임박 공모전 3건", lines, [
+        {"label": "공모전 현황", "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"},
+    ])
+
+    # ④ 달러 소액 정산 — 환율만 계산하고 수수료는 판매처 화면 기준이라고 적는다
+    usd = fx["usd_krw"] if (fx.get("ok") and fx.get("usd_krw")) else None
+    if usd:
+        lines = [
+            f"오늘 기준 1달러 = {usd:,.2f}원입니다. (자료: exchangerate-api, {fx.get('as_of', '')})",
+            "",
+            "해외 스토어 소액 상품을 원화로 바꾼 값입니다.",
+            "",
+            "| 가격 | 원화 환산 |",
+            "|---|---|",
+        ]
+        for price in (9, 12, 14, 27):
+            lines.append(f"| ${price} | 약 {krw(price * usd)} |")
+        lines += [
+            "",
+            "여기서 결제망·스토어 수수료와 세금이 빠지면 실입금은 더 적습니다. 입금액은 정산 화면이 우선입니다.",
+            "환율은 조회 시점 값이라 정산일 기준으로 다시 계산됩니다.",
+        ]
+    else:
+        lines = ["환율을 확인하지 못했습니다. 숫자를 임의로 적지 않습니다.", "",
+                 "다음 회차에 다시 조회해 이 카드를 새로 만듭니다."]
+    add("fx-small", "환율·정산", "달러 소액 상품 원화 환산", lines, [
+        {"label": "검로드 $9 트래커", "url": PRODUCTS_USD[0][2]},
+        {"label": "무료 환율·복리 계산기", "url": STORE_LINKS[3][1]},
+    ])
+
+    # ⑤ 유튜브 3채널 오늘 올릴 것 — 채널 설정값 그대로
+    chans = [c for c in (YOUTUBE_CHANNELS or []) if c.get("produce")]
+    lines = [
+        "자동 제작 채널의 오늘 역할입니다. Haebom Studio 는 공모전 전용이라 여기서 만들지 않습니다.",
+        "",
+        "| 채널 | 역할 | 오늘 올릴 것 |",
+        "|---|---|---|",
+    ]
+    for c in chans:
+        lines.append(f"| {c.get('name', '')} | {c.get('role', '')} | 롱폼 1편 + 숏츠 1편 + 곡 채널이면 싱글 1곡 |")
+    lines += ["", "업로드는 채널별 고정 시간에 하고, 같은 영상을 다른 채널에 그대로 올리지 않습니다."]
+    add("yt-today", "유튜브", "유튜브 3채널 오늘 올릴 것", lines, [
+        {"label": "유튜브 스튜디오", "url": "https://studio.youtube.com"},
+    ])
+
+    # ⑥ 마트 POP 틀 3종 — 이번 회차 생성분 그대로
+    lines = ["이번 회차에 새로 만든 POP 틀입니다(171건 숫자와 별도로 매회 3종).", ""]
+    if pop_templates:
+        for t in pop_templates:
+            lines.append(f"- [{t.get('type', '')}] {t.get('title', '')} · {t.get('industry', '')} · {t.get('season', '')}")
+    else:
+        lines.append("- 이번 회차 생성 없음(다음 회차에 다시 만듭니다)")
+    lines += ["", "출력 전에 매장 프린터 크기·여백을 확인하고, 사진은 직접 찍은 것만 씁니다."]
+    add("pop-today", "마트 POP", "이번 회차 마트 POP 틀 3종", lines, [
+        {"label": "POP 창고 보기", "url": "https://wewinjps.github.io/nighthawk-command/#view-dash"},
+    ])
+
+    # ⑦ 권리 고지·이전형 점검 요약 — 이번 회차 공모전 카드 전부에 붙었는지 센다
+    ct = [i for i in production if i.get("category") == "contest"]
+    ok = sum(1 for i in ct if "권리 고지" in (i.get("body") or "") and "권리 이전형" in (i.get("body") or ""))
+    lines = [
+        "모든 공모전 카드에 붙는 권리 문구와 제출 전 점검입니다.",
+        "",
+        f"- 이번 회차 공모전 카드 **{len(ct)}건** · 권리 고지·게이트 확인 **{ok}건**",
+        f"- 고지 문구: {RIGHTS_NOTICE}",
+        f"- 게이트: {RIGHTS_GATE}",
+        "",
+        "주최 측에 권리가 넘어가는 조항이 하나라도 있으면 대표 승인 전에는 제출·서명·메일을 하지 않습니다.",
+    ]
+    add("rights", "권리·법적", "공모전 권리 고지 36건 점검", lines, [
+        {"label": "공모전 현황", "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"},
+    ])
+
+    # ⑧ 이번 회차 생산 구성 — 실제 생성 수로만 적는다
+    per: dict = {}
+    for it in production:
+        c = it.get("category") or "brief"
+        per[c] = per.get(c, 0) + 1
+    brief_n = len(out) + 1
+    total = len(production) + brief_n
+    lines = [
+        "이번 회차 생산 라인의 실제 구성입니다(계산 브리핑 포함).",
+        "",
+        "| 갈래 | 이번 회차 |",
+        "|---|---|",
+        f"| 콘텐츠·카피 | {per.get('content', 0)} |",
+        f"| 스토어 입구 | {per.get('storefront', 0)} |",
+        f"| 공모전 패키지 | {per.get('contest', 0)} |",
+        f"| 영업 발굴 | {per.get('growth', 0)} |",
+        f"| 유튜브 3채널 | {per.get('youtube', 0)} |",
+        f"| 쿠팡 2트랙 | {per.get('coupang', 0)} |",
+        f"| 계산 브리핑 | {brief_n} |",
+        f"| **합계** | **{total}** |",
+        "",
+        f"하루 {RUNS_PER_DAY}회 기준 **{PER_DAY_TOTAL:,}건**. 같은 재료라도 겹(초안·실행·점검)이 다르면 따로 셉니다.",
+        "카드를 복사해 숫자만 늘리지 않았고, 모든 문장은 자체 작성·0원 도구만 씁니다.",
+    ]
+    add("run-summary", "생산 구성", "이번 회차 생산 구성 요약", lines, [
+        {"label": "생산 라인 보기", "url": "https://wewinjps.github.io/nighthawk-command/#view-dash"},
+    ])
+    return out
+
+
 def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = None) -> dict:
-    """무인 생산 라인 — 계산 브리핑 4건 + 콘텐츠 15건 + 스토어 입구 6건 + 공모전 12건 + 영업 발굴 6건.
+    """무인 생산 라인 — 계산 브리핑 12건 + 콘텐츠 45건 + 스토어 입구 18건 + 공모전 36건 + 영업 발굴 18건
+    + 유튜브 24건 + 쿠팡 2트랙 18건 = 회차 171건(하루 2,052건).
 
     법적 위험을 줄이라: 사실(환율·수수료·응답시간)만 쓰고, 전망·추천·보장은 쓰지 않는다.
     모든 항목 끝에 실제 판매 중인 상품·도구 링크(CTA)를 붙인다.
@@ -373,9 +561,9 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     day = now.timetuple().tm_yday
     items = []
 
-    # 1) 환율·해외 정산
-    if fx.get("ok") and fx.get("usd_krw"):
-        usd = fx["usd_krw"]
+    # 1) 환율·해외 정산 — 확인하지 못해도 카드는 만들고 '확인 실패'로 남긴다(브리핑 12건 유지)
+    usd = fx["usd_krw"] if (fx.get("ok") and fx.get("usd_krw")) else None
+    if usd:
         lines = [
             f"오늘 기준 1달러 = {usd:,.2f}원입니다. (자료: exchangerate-api, {fx.get('as_of', '')})",
             "",
@@ -388,17 +576,24 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "정산 수수료와 세금은 판매처마다 달라서 실제 입금액은 위 금액보다 적습니다. "
             "입금액은 각 스토어 정산 화면에서 확인하세요.",
         ]
-        items.append({
-            "id": "fx",
-            "kind": "환율·정산",
-            "category": "brief",
-            "title": f"$1 = {usd:,.0f}원 — 해외 판매 가격 원화 환산",
-            "body": "\n".join(lines),
-            "cta": [
-                {"label": "검로드 $9 트래커", "url": PRODUCTS_USD[0][2]},
-                {"label": "무료 환율·복리 계산기", "url": STORE_LINKS[3][1]},
-            ],
-        })
+    else:
+        lines = [
+            "환율을 확인하지 못했습니다. 숫자를 임의로 적지 않습니다.",
+            "",
+            "다음 회차에 다시 조회해 이 카드를 새로 만들고, 그때 값을 함께 적습니다.",
+        ]
+    items.append({
+        "id": "fx",
+        "kind": "환율·정산",
+        "category": "brief",
+        "title": (f"$1 = {usd:,.0f}원 — 해외 판매 가격 원화 환산" if usd
+                  else "환율 확인 실패 — 숫자는 다음 회차에"),
+        "body": "\n".join(lines),
+        "cta": [
+            {"label": "검로드 $9 트래커", "url": PRODUCTS_USD[0][2]},
+            {"label": "무료 환율·복리 계산기", "url": STORE_LINKS[3][1]},
+        ],
+    })
 
     # 2) 국내 판매 마진 (그로블 수수료 구조 기준)
     rows_fee = []
@@ -477,12 +672,15 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 + 쿠팡 6 (+브리핑 4 = 57건)
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 45 + 스토어 입구 18 + 공모전 36 + 발굴 18 + 유튜브 24 + 쿠팡 18
+    #    (한 회차 안에서 산출물을 3겹 — 초안·실행·점검 — 으로 만들어 0원 그대로 3배 생산)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
-    # 마트 POP 신규 틀 — 기존 53건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    # 마트 POP 신규 틀 — 기존 171건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
     pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
+    # 7~14) 계산 브리핑 8건 — 확인한 값만 쓰고, 없으면 숫자를 만들지 않고 '확인 실패'로 남긴다
+    items.extend(build_extra_briefs(fx, blog, tistory, pop_templates, production, now))
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
     for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
@@ -506,7 +704,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 쿠팡 2트랙 팩 6건(국내 직구 3 · 해외 K-상품 3) · 브리핑 4건 = 회차 57건, 하루 12회 = 684건을 새로 만듭니다.",
+            "note": "2시간마다 콘텐츠 45건 · 스토어 입구 18건 · 공모전 패키지 36건 · 영업 발굴 18건 · 유튜브 3채널 24건 · 쿠팡 2트랙 팩 18건 · 브리핑 12건 = 회차 171건, 하루 12회 = 2,052건을 새로 만듭니다. 회차 안에서 산출물을 3겹(초안 → 실행 → 점검)으로 나눠 0원 그대로 3배 생산하고, 겹이 다르면 같은 재료라도 다른 작업 카드가 됩니다.",
             "youtube": {
                 "per_run": YT_PER_RUN,
                 "channels": [
@@ -522,7 +720,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                 "count_this_run": len(pop_templates),
                 "types": list(POP_TYPE_LABEL.values()),
                 "queue_file": "data/pop-templates-queue.json",
-                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 57건 숫자에는 포함하지 않습니다.",
+                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 171건 숫자에는 포함하지 않습니다.",
             },
         },
         "monitor": {
@@ -539,7 +737,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "successor": "㈜선행(설립 예정 법인) 및 창작자의 법정 상속인",
             "notice": RIGHTS_NOTICE,
             "gate": RIGHTS_GATE,
-            "applied_to": "공모전 패키지 12건 전부 — 본문 끝에 권리 고지 + 권리 이전형 점검을 붙인다.",
+            "applied_to": "공모전 패키지 36건 전부(1등 패키지 12 · 심사 대응 12 · 제출 실행 12) — 본문 끝에 권리 고지 + 권리 이전형 점검을 붙인다.",
             "rule": "주최 측에 권리가 넘어가는(귀속·양도·독점·2차 이용·출품만으로 이전·사업권 제한) 공모전은 대표 승인 없이 아이디어·기획서·제출·접수·서명·메일을 진행하지 않는다.",
         },
         "legal": {"banned_words": BANNED, "hits": []},
@@ -626,7 +824,7 @@ def attach_cumulative(content: dict, path: str) -> dict:
     prod["rolling_total"] = rolling
     prod["runs_per_day"] = RUNS_PER_DAY
     prod["per_day_target"] = PER_DAY_TOTAL
-    prod["rolling_note"] = "누적은 이 500건 체제가 켜진 실행분부터 셉니다. 회차가 겹쳐 돌면 그만큼 더해집니다."
+    prod["rolling_note"] = "누적은 이 171건(하루 2,052건) 체제가 켜진 실행분부터 셉니다. 회차가 겹쳐 돌면 그만큼 더해집니다."
     return content
 
 

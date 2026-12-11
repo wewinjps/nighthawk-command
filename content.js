@@ -1,14 +1,15 @@
 /* 🦅 무인 생산 라인 — GitHub Actions 가 2시간마다 만든 data/auto-content.json 을 그린다.
-   콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 ·
-   쿠팡파트너스 2트랙 팩 6건(①국내 직구 3 · ②해외 K-상품 3) · 계산 브리핑 4건 = 회차당 57건,
-   2시간 주기 12회면 하루 684건. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
+   콘텐츠 45건 · 스토어 입구 18건 · 공모전 패키지 36건 · 영업 발굴 18건 · 유튜브 3채널 24건 ·
+   쿠팡파트너스 2트랙 팩 18건 · 계산 브리핑 12건 = 회차당 171건,
+   2시간 주기 12회면 하루 2,052건. 한 회차 안에서 산출물을 3겹(초안 → 실행 → 점검)으로 나눠
+   같은 재료라도 다른 작업 카드로 만든다. 모든 수익화 분야(번역 명저·굿즈·이모티콘·스톡·숏폼·웹툴·
    노션/엑셀·프롬프트·블로그/핀 유입·공모전·스토어 입구·외주·마트/국시집·쿠팡 제휴)가 매 회차 나온다.
    유튜브는 Haebom Studio(공모전 전용)를 뺀 3채널(해피트리Music·Elysian Healing Music·마음백과)만
    롱폼·곡·숏츠 패키지로 만든다.
    쿠팡은 회차마다 상품을 바꿔 ①국내 직구 트랙(로켓직구 릴스·네이버/티스토리/핀터레스트/인스타/틱톡 복붙·리틀리 링크)과
    ②해외 K-상품 트랙(영문 포스트 X/스레드/페북/블로그·올리브영 글로벌/Jolse/StyleKorean 제휴·배송·통관 점검)을 만들고 고지 문구를 자동 삽입한다.
    + 마트 POP 신규 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)을 매 회차 더 만들고
-   data/pop-templates-queue.json 에 쌓는다(57건 숫자에는 포함하지 않는다).
+   data/pop-templates-queue.json 에 쌓는다(171건 숫자에는 포함하지 않는다).
    앱·채널 헬스체크(15곳)는 여기서 그리지 않는다 — '모니터링' 화면(live.js) 담당. */
 (function () {
   "use strict";
@@ -115,6 +116,7 @@
       return '<span class="tagchip">' + esc(t) + "</span>";
     }).join("");
     var meta = [];
+    if (it.wave_label) meta.push("🧩 " + it.wave_label);
     if (it.est_min) meta.push("⏱ " + it.est_min + "분");
     if (it.deadline) meta.push("📅 " + String(it.deadline).slice(0, 10));
     if (it.prize) meta.push("💰 " + it.prize);
@@ -129,8 +131,22 @@
         '<span class="pcard-open" aria-hidden="true">＋</span>' +
       "</summary>" +
       '<div class="pmeta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + tags + "</div>" +
-      '<div class="feed-body">' + mdToHtml(it.body) + "</div>" +
+      '<div class="feed-body" hidden></div>' +
       '<div class="feed-cta">' + cta + "</div>";
+    // 회차 171건이 한 화면에 들어오므로 본문은 펼칠 때 처음 한 번만 그립니다(폰에서 버벅임 방지).
+    var bodyEl = card.querySelector(".feed-body");
+    var drawn = false;
+    var draw = function () {
+      if (drawn || !bodyEl) return;
+      bodyEl.innerHTML = mdToHtml(it.body);
+      drawn = true;
+    };
+    card.addEventListener("toggle", function () {
+      if (!card.open) return;
+      draw();
+      bodyEl.hidden = false;
+    });
+    if (open) { draw(); bodyEl.hidden = false; }
     if (window.NH_ITEM && window.NH_ITEM.fromFeed) {
       try { window.NH_ITEM.attach(card, window.NH_ITEM.fromFeed(it, it.made_at || "")); } catch (e) {}
     }
