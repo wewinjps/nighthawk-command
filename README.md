@@ -154,6 +154,20 @@
 
 **확인된 상태(12/11 15:10)** — `내 정보 관리` 웹사이트 목록에 3곳(유튜브 해피트리Music·네이버 블로그·티스토리)이 '추가완료'로 등록돼 있고, 인스타·페이스북·틱톡은 **미등록**입니다. 우측 상단 색점은 **회색(심사 기준 미달)**, 이번 달 클릭 0·구매 0·수익 0원입니다. 볼트의 파트너스 비밀번호는 2차 인증에서 거절돼 문자 인증으로 통과했습니다(비밀번호 갱신 필요).
 
+## 1.6.1 🌐 국가별 통합 상품 허브 — `deals.html` (2026-12-12 신설)
+
+`https://wewinjps.github.io/nighthawk-command/deals.html` — 국내·해외 상품 입구를 한 페이지로 모은 착지점입니다. 생성기는 `scripts/build_deals.py` 하나이고, 상품·링크·가격은 **`DK_PRODUCTS`(2026-12-11 실측)를 그대로 읽습니다**(새 링크를 만들지 않음). `python3 scripts/build_deals.py` 로 재생성하고 `--check` 로 최신 여부를 확인합니다.
+
+| 구역 | 내용 |
+|---|---|
+| 🇰🇷 국내 | 로켓직구 18종(단축 링크·당시 가격·고르는 기준 1줄) 5개 분야 묶음 + 리틀리 `litt.ly/moneyarchivelab` 버튼 |
+| 🌍 해외 | Amazon Associates(`tag=moneyarchivel-20`) 활성 · Jolse(`MONEYARCHIVE10`, 심사 중) · StyleKorean·YesStyle(승인 대기 슬롯, 버튼 비활성) |
+| 고지 | 상·하단에 한국어(쿠팡파트너스)·영어(아마존) 대가성 고지 고정 |
+
+**약관 무결점 규칙(코드에 고정)** — ① 브라우저 언어(`ko-KR`)·시간대(`Asia/Seoul`)로 **섹션 순서만** 바뀐다. 자동 리디렉션·자동 클릭은 없다(Amazon Associates 운영협약 · 쿠팡파트너스 정책). ② 상단 지역 토글로 방문자가 직접 전환한다. ③ 쿠팡 가격은 '2026-12-11 화면 기준'으로만 적고, 아마존 상품 가격·재고는 페이지에 적지 않는다(Jolse·StyleKorean은 승인 전 링크를 쓰지 않는다). ④ `production_bank.py` 의 `deals_hub_block()` 이 국내·해외 모든 제휴 문안 끝에 허브 주소·약관·추가 매체(Medium·Substack·Lemon8·Quora·Reddit)를 자동 삽입한다.
+
+**남은 한 단계(대표 계정 작업)** — 쿠팡파트너스 '내 정보 관리 → 웹사이트'와 아마존 어소시에이트 '사이트 목록'에 이 허브 주소를 등록해야 수익금이 지급됩니다(미등록 채널 활동은 정산 보류·공지 #93). 등록 전까지는 허브를 외부 홍보의 주 착지점으로 쓰지 않고 리틀리를 유지합니다.
+
 ---
 
 ## 2. 무인 자동화 3층 구조
@@ -270,6 +284,8 @@ data/custom-modules.json  자동화 모듈(캡틴 AI가 추가·커밋)
 data/global-radar.json    글로벌 발굴 누적(2시간마다)
 update.js             🛠 셀프 업데이트 — 패치안 생성·문법 검사·GitHub 커밋·피클 인계
 app.js                시계·카운트다운·탭·메모·설치
+deals.html            🌐 국가별 통합 상품 허브(공개) — 국내 18종 + 해외 아마존·K-뷰티, 자동 리디렉션 없음
+scripts/build_deals.py     deals.html 생성기 — DK_PRODUCTS 단일 출처, `--check` 로 최신 확인
 manifest.json / sw.js PWA 설치·오프라인
 gen_icons.py          아이콘 생성(초승달 + 날갯짓)
 scripts/autopilot_sync.py   모니터링 점검 + 생산 라인 조립 (Actions)

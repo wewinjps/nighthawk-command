@@ -3612,6 +3612,46 @@ CU_EXAMPLE_LINK = "https://link.coupang.com/a/jn8UDHEk5k"   # 2026-12-11 실제 
 CU_FREE_SHIP_LINE = "29,800원 이상 무료배송, 그 외 2,500원"   # 로켓직구 상품 페이지 표기
 CU_PRICE_DATE = "2026-12-11 쿠팡 화면 기준"
 
+# ── 🌐 국가별 통합 상품 허브 (2026-12-12 대표 지시 #30496) ─────────────────
+#  국내(로켓직구 18종)·해외(아마존·K-뷰티) 상품 입구를 한 페이지로 모은다.
+#  접속 언어·시간대로 '섹션 순서'만 바꾸고 자동 리디렉션은 하지 않는다
+#  (Amazon Associates 운영협약 · 쿠팡파트너스 정책 → 제휴 링크는 방문자 직접 클릭).
+#  상품·링크·가격의 단일 출처는 아래 DK_PRODUCTS 이고, deals.html 은
+#  `python3 scripts/build_deals.py` 로 재생성한다(링크를 새로 만들지 않음).
+DEALS_HUB = "https://wewinjps.github.io/nighthawk-command/deals.html"
+DEALS_HUB_BUILDER = "scripts/build_deals.py"
+DEALS_PRICE_DATE = "2026-12-11"
+AMAZON_TAG = "moneyarchivel-20"
+JOLSE_CODE = "MONEYARCHIVE10"
+DEALS_DISCLOSURE_EN = "As an Amazon Associate I earn from qualifying purchases."
+DEALS_CHANNELS = ("Medium", "Substack", "Lemon8", "Quora", "Reddit")
+DEALS_RULES = (
+    "자동 리디렉션 금지 — 언어·시간대는 섹션 순서만 정한다. 제휴 링크는 방문자가 직접 클릭할 때만 열린다"
+    "(Amazon Associates 운영협약 · 쿠팡파트너스 정책).",
+    "대가성 고지 — 허브 상·하단에 한국어 문구와 영어 문구를 글자 그대로 표시한다: "
+    "'이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' / '"
+    + DEALS_DISCLOSURE_EN + "'",
+    "가격 표기 — 쿠팡 가격은 '" + DEALS_PRICE_DATE + " 쿠팡 화면 기준'으로만 적고, "
+    "아마존 상품의 가격·재고는 페이지에 적지 않는다.",
+    "판매처 지면 등록 — 쿠팡파트너스·아마존 어소시에이트 계정의 채널/지면 목록에 허브 주소를 "
+    "등록한 뒤 홍보한다(미등록 채널은 수익금 지급이 막힌다).",
+    "채널 한도 — 인스타 1~2 · 틱톡 2~3 · 페이스북/스레드/X 2~4 · 글 1~2 · 핀 3장 · 영상 채널당 1편, "
+    "최소 간격(글 30분·영상 2시간·SNS 1시간)을 지킨다.",
+)
+
+
+def deals_hub_block(en: bool = False) -> str:
+    """모든 직구·제휴 문안 끝에 붙는 '통합 허브 동선 + 약관 유의사항'."""
+    lines = ["**🌐 통합 상품 허브 — 국내·해외 한 페이지** " + DEALS_HUB,
+             "> 국내는 리틀리 `" + CU_LITTLY + "`, 해외는 허브(아마존 `tag=" + AMAZON_TAG
+             + "` · Jolse 코드 `" + JOLSE_CODE + "`)로 모읍니다."]
+    lines += ["> " + r for r in DEALS_RULES]
+    lines.append("> 추가 무료 매체: " + " · ".join(DEALS_CHANNELS)
+                 + " — 같은 링크를 여러 계정·여러 글에 동시에 도배하지 않습니다.")
+    if en:
+        lines.append("> " + DEALS_DISCLOSURE_EN)
+    return "\n\n" + "\n".join(lines)
+
 # ── 🛒 쿠팡 2트랙 중점 모드 (2026-12-12 대표 지시 #30104) ──────────────────
 # "쿠팡파트너스 자동화 걸리지 않는 선에서 최대한 내가 올릴 수 있는 최대치를 틱톡·인스타에,
 #  페이스북·X·외국 유저 사이트에는 국내제품/배송 가능한 인기 순으로 — 한동안 중점적으로"
@@ -4024,14 +4064,15 @@ def _cu_footer(mention_rocket: bool = True) -> str:
             ship +
             "\n\n**지키는 선** 직접 써 보지 않은 것을 '써 봤다'고 쓰지 않습니다. 대본·카피는 '무엇을 해결하는지'와 "
             "'고르는 기준'으로 만들고, 경험 한 줄은 비워 둡니다. 효과·성능은 상품 페이지 표기를 넘어 단정하지 않고, "
-            "가격·할인은 '" + CU_PRICE_DATE + "'으로만 적습니다.")
+            "가격·할인은 '" + CU_PRICE_DATE + "'으로만 적습니다.") + deals_hub_block()
 
 
 def _cu_gl_footer() -> str:
     return ("\n\n**필수 고지(자동 삽입, 영어)**\n> " + CU_DISCLOSURE_EN +
             "\n\n**지키는 선** Do not describe an item as tested unless it was. Write about what to check "
             "(label lines, price per unit, shipping weight), not about results. Prices and stock come from the "
-            "store page on the day of posting, so always add 'as of <date>' and 'check the product page'.")
+            "store page on the day of posting, so always add 'as of <date>' and 'check the product page'.") \
+        + deals_hub_block(en=True)
 
 
 # ── 국내 직구 트랙 ① 릴스 20초 대본 ─────────────────────────────────────────
@@ -4445,6 +4486,8 @@ AFFILIATE_NETWORKS = [
 # 추가 판매·유입·광고수익 사이트 — '지금 있는 글을 어디에 더 놓을 수 있나'.
 REVENUE_SITES = [
     ("Medium", "영문 장문 재게시 + Partner Program", "1일 1건", "Stripe 정산 국가 확인 필요", "https://medium.com"),
+    ("Substack", "영문 뉴스레터(재게시 + 구독자 확보)", "1일 1건", "유료화는 Stripe 국가 확인 뒤 · 제휴 링크는 공개 편에만", "https://substack.com"),
+    ("Lemon8", "K-상품 사진·짧은 글로 해외 신규 유입", "1일 1건", "제휴 고지 문장을 본문 첫줄·해시태그에 #ad 병기", "https://www.lemon8-app.com"),
     ("Reddit", "서브레딧별 규정 안에서 답변·경험 공유", "1일 1개 서브레딧", "자기홍보 규정 확인 · 링크는 본문에 성격 표기", "https://www.reddit.com"),
     ("Quora", "질문에 직접 답하는 글 + 링크", "1일 1답변", "질문-답변 관련성 없으면 스팸", "https://www.quora.com"),
     ("YouTube Shorts", "세로 15~40초 K-상품·직구 팁", "채널당 1편", "수익화: 500구독자+3M 숏츠뷰(팬펀딩) · 1,000구독자+10M(광고)", "https://studio.youtube.com"),
@@ -4509,7 +4552,7 @@ def _aff_amazon_place(now: datetime) -> dict:
         "· 24시간 뒤 클릭 0이면 상품이 아니라 '첫 문단'을 바꾼다(누가 왜 사는지 먼저).",
         "· 링크가 죽었는지(상품 페이지 404) 7일마다 확인한다 — 아마존 상품은 자주 내려간다.",
         "· 같은 링크를 여러 계정에 동시에 올리지 않는다(정책 위반·계정 정지 사유).",
-    ])
+    ]) + deals_hub_block(en=True)
     return {
         "kind": "아마존 링크 배치",
         "track": "아마존 링크 배치",
@@ -4530,21 +4573,23 @@ def _aff_kbeauty(now: datetime) -> dict:
         "|---|---|---|---|---|",
         rows,
         "",
-        "▸ 실행(오늘 30분 — 0원)",
-        "1. StyleKorean 자체 제휴부터 신청(사이트: 영문 블로그 + 페이스북 페이지). 승인 전까지 링크를 쓰지 않는다.",
-        "2. Awin 퍼블리셔 가입 → Jolse·YesStyle 프로그램 신청(둘 다 Awin 경유). 사이트 심사에 '최근 글 3편'을 근거로 쓴다.",
-        "3. 승인된 곳의 링크로 이번 주 영문 포스트 1편에 배송 가능 국가를 직접 선택해 확인하고, 그 화면을 근거로 남긴다.",
-        "4. OLIVE YOUNG Global은 요율이 좋지만 한국 PayPal 계정 수취가 안 되므로, 해외 PayPal이 생기기 전에는 보류한다.",
+        "▸ 실행(2026-12-12 현재 상태 — 다시 신청하지 않는다)",
+        "1. StyleKorean — 신청 제출 완료(결과 14일 내 메일). 승인 전에는 링크를 쓰지 않는다.",
+        "2. Awin — 신청이 반려됨(사유 미기재 · 재신청은 60일 뒤 같은 이메일). Awin 경유 Jolse·YesStyle 신청은 중단.",
+        "3. Jolse — 자체 포털(afl.jolse.com)로 0원 가입·전자서명 완료(Login ID moneyarchivelab, 코드 MONEYARCHIVE10, 심사 7일). 승인 메일 오면 링크를 허브 해외 섹션에 연결한다.",
+        "4. YesStyle — Webgains 퍼블리셔 신청 완료(5영업일 내 심사) → 승인되면 YesStyle 프로그램을 신청한다.",
+        "5. 승인된 곳의 링크로 이번 주 영문 포스트 1편에 배송 가능 국가를 직접 선택해 확인하고, 그 화면을 근거로 남긴다.",
+        "6. OLIVE YOUNG Global은 요율이 좋지만 한국 PayPal 계정 수취가 안 되므로, 해외 PayPal이 생기기 전에는 보류한다.",
         "",
         "▸ 점검",
         "· 승인 상태(신청함/심사중/승인/반려)를 카드마다 적는다 — 반려 사유가 '콘텐츠 부족'이면 글 3편을 먼저 늘린다.",
         "· 쿠키 기간(30일)이 지나면 클릭이 사라진다 → 글 발행 후 30일 안에 유입을 몰아주는 게 중요하다.",
         "· 정산 계좌는 원화 농협(349-0206-1524) 또는 달러 토스뱅크(7000-1858-7209) 중 그 프로그램이 받는 쪽으로 정한다.",
-    ])
+    ]) + deals_hub_block(en=True)
     return {
         "kind": "K-뷰티 제휴 신청",
         "track": "K-뷰티 제휴",
-        "title": "K-뷰티 제휴 — StyleKorean → Awin(Jolse·YesStyle) 신청 순서",
+        "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
         "body": body,
         "tags": ["K뷰티", "제휴", "StyleKorean", "Jolse", "YesStyle"],
         "cta": [{"label": "StyleKorean 제휴", "url": "https://www.stylekorean.com/affiliate"},
@@ -4596,8 +4641,12 @@ def _aff_sites(now: datetime) -> dict:
         "2. Reddit: 내가 실제로 아는 주제의 서브레딧 1곳에만 답변·경험 글을 쓴다. 링크는 규정이 허용할 때만 1개.",
         "3. Quora: 질문 1개에 300자 이상 답변 + 필요하면 링크 1개(질문과 직접 관련될 때만).",
         "4. YouTube Shorts: 이미 만든 9:16 직구 릴스를 15~40초로 잘라 올린다(자막은 새로).",
+        "5. Substack: Medium에 올린 글을 뉴스레터로 한 번 더 보낸다(같은 날 같은 링크를 두 곳에 동시에 올리지 않는다).",
+        "6. Lemon8: 상품 사진 3장 + 첫 줄 고지(#ad)로 한국 상품을 소개한다(모델·남의 사진 금지).",
         "",
-        "▸ 점검",
+        "▸ 허브 동선",
+        f"· 모든 글의 링크는 통합 허브({DEALS_HUB})로 보낸다 — 국내는 리틀리, 해외는 아마존·K-뷰티.",
+        "· 허브는 방문자가 직접 버튼을 누를 때만 이동한다(자동 리디렉션 없음). 대가성 고지는 허브 상·하단에 이미 있다.",
         "· 사이트마다 '링크가 클릭되는지'가 다르다 — Reddit·Quora는 링크보다 답변 품질이 먼저다(계정 정지가 가장 큰 손실).",
         "· Medium Partner Program 정산은 Stripe 기준 국가 확인이 필요하다 — 확인 전엔 수익화 신청을 하지 않는다.",
         "· YouTube 수익화 기준: 500구독자+3백만 숏츠뷰(90일) → 팬펀딩·쇼핑, 1,000구독자+1천만 뷰 → 광고. 지금은 '도달'만 본다.",
@@ -4605,10 +4654,12 @@ def _aff_sites(now: datetime) -> dict:
     return {
         "kind": "추가 판매 사이트",
         "track": "추가 판매 사이트",
-        "title": "추가 판매·유입 사이트 — Medium·Reddit·Quora·YouTube Shorts 온보딩",
+        "title": "추가 판매·유입 사이트 — Medium·Substack·Lemon8·Reddit·Quora·Shorts 온보딩",
         "body": body,
-        "tags": ["Medium", "Reddit", "Quora", "Shorts", "유입"],
-        "cta": [{"label": "Medium", "url": "https://medium.com"}, {"label": "Reddit", "url": "https://www.reddit.com"}],
+        "tags": ["Medium", "Substack", "Lemon8", "Reddit", "Quora", "Shorts", "유입"],
+        "cta": [{"label": "Medium", "url": "https://medium.com"},
+                {"label": "통합 허브", "url": DEALS_HUB},
+                {"label": "Reddit", "url": "https://www.reddit.com"}],
         "est_min": 20,
     }
 
@@ -4841,6 +4892,10 @@ UPLOAD_SAFETY = {
     "Impact.com": {"daily": "신청 1회", "gap": "-", "dedupe": "-", "legal": "검증된 미디어 프로퍼티 1개 필수 · 마켓플레이스 심사 2영업일 내외"},
     "Medium": {"daily": "1일 1건", "gap": "최소 1시간", "dedupe": "블로그 글 그대로 복사 금지",
                 "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"},
+    "Substack": {"daily": "1일 1건", "gap": "최소 2시간", "dedupe": "Medium 게시본 그대로 복사 금지(캐노니컬 링크)",
+                 "legal": "유료 구독은 Stripe 정산 국가 확인 뒤 · 제휴 링크는 공개 편에만 · 대가성 고지 각 편 상단"},
+    "Lemon8": {"daily": "1일 1건", "gap": "최소 2시간", "dedupe": "같은 사진·문구를 여러 계정에 복붙 금지",
+               "legal": "#ad 또는 제휴 문장을 첫 줄에 · 모델·남의 사진 금지(자체 촬영·자체 제작만)"},
     "Reddit": {"daily": "1일 1개 서브레딧 1곳", "gap": "-", "dedupe": "같은 링크 여러 서브레딧 동시 게시 금지(스팸)",
                "legal": "서브레딧별 자기홍보 규정 확인 · 수익성 링크는 본문에 성격 표기 · 계정 카르마 확인 전 게시 금지"},
     "Quora": {"daily": "1일 1답변", "gap": "-", "dedupe": "같은 답변 복사 금지",

@@ -152,7 +152,9 @@ window.NH = {
     review: "2027-01-31 재검토",
     share: "회차 33건 중 8건(24%) — 9개 구성 중 단일 최대 비중",
     why: "쿠팡파트너스는 최종승인·단축 링크 발급이 끝나 오늘 바로 클릭이 수익으로 이어지는 유일한 제휴 채널입니다.",
-    rule: "게시는 사람이 직접. 채널별 하루 상한과 최소 간격을 넘기지 않고, 같은 상품·문구를 두 채널에 동시에 올리지 않습니다."
+    rule: "게시는 사람이 직접. 채널별 하루 상한과 최소 간격을 넘기지 않고, 같은 상품·문구를 두 채널에 동시에 올리지 않습니다.",
+    hub: "https://wewinjps.github.io/nighthawk-command/deals.html",
+    hubWhy: "국내 홍보의 착지점은 통합 허브(deals.html)와 리틀리입니다. 허브는 자동 이동 없이 방문자가 고른 섹션만 보여 줍니다."
   },
 
   /* ── 🛍️ 해외 제휴·광고수익 무인화 파이프라인 (2026-12-12) ──
@@ -183,6 +185,8 @@ window.NH = {
     ],
     sites: [
       ["Medium", "영문 장문 재게시 · Partner Program", "1일 1건", "Stripe 정산 국가 확인 필요", "https://medium.com"],
+      ["Substack", "영문 뉴스레터 — 재게시 + 구독자", "1일 1건", "유료화는 Stripe 국가 확인 뒤", "https://substack.com"],
+      ["Lemon8", "K-상품 사진·짧은 글 유입", "1일 1건", "첫 줄 #ad 고지 · 모델 사진 금지", "https://www.lemon8-app.com"],
       ["Reddit", "서브레딧 규정 안에서 답변", "1일 1곳", "자기홍보 규정 확인 · 링크는 성격 표기", "https://www.reddit.com"],
       ["Quora", "질문에 직접 답하는 글", "1일 1답변", "질문-답변 관련성 없으면 스팸", "https://www.quora.com"],
       ["YouTube Shorts", "세로 15~40초 K-상품·직구 팁", "채널당 1편", "수익화 500구독자+3M 숏츠뷰 / 1,000+10M", "https://studio.youtube.com"],
@@ -192,8 +196,34 @@ window.NH = {
       "가입·신청은 0원 — 결제·구독이 필요한 단계는 하지 않는다.",
       "승인 전에는 링크를 쓰지 않는다(네트워크 정책 위반 시 계정 전체 정지).",
       "같은 링크를 여러 계정·여러 글에 동시에 도배하지 않는다.",
-      "대가성 고지는 문장으로: 'As an Amazon Associate I earn from qualifying purchases.' / '이 글에는 제휴 링크가 있습니다.'"
+      "대가성 고지는 문장으로: 'As an Amazon Associate I earn from qualifying purchases.' / '이 글에는 제휴 링크가 있습니다.'",
+      "링크 착지점은 통합 허브(deals.html) 한 곳 — 허브도 판매처 지면 목록에 등록한 뒤 홍보한다."
     ]
+  },
+
+  /* ── 🌐 국가별 통합 상품 허브 (2026-12-12 대표 지시 #30496) ──
+     국내(로켓직구 18종)·해외(아마존·K-뷰티) 상품 입구를 한 페이지로 모은다.
+     페이지는 scripts/build_deals.py 가 DK_PRODUCTS 로 생성한다(링크를 새로 만들지 않는다). */
+  dealsHub: {
+    url: "https://wewinjps.github.io/nighthawk-command/deals.html",
+    built: "2026-12-12",
+    builder: "scripts/build_deals.py",
+    order: "접속 언어(ko-KR)·시간대(Asia/Seoul)로 추천 섹션을 먼저 보여 준다 — 자동 리디렉션 없음, 상단 토글로 직접 전환.",
+    kr: "로켓직구 18종(2026-12-11 쿠팡 실측 단축 링크·단가) + 리틀리(litt.ly/moneyarchivelab) 버튼",
+    global: "Amazon Associates(tag=moneyarchivel-20) 활성 · Jolse(MONEYARCHIVE10, 심사 중) · StyleKorean·YesStyle(승인 대기 슬롯)",
+    disclosures: {
+      ko: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      en: "As an Amazon Associate I earn from qualifying purchases.",
+      where: "허브 상단·하단 두 곳에 고정"
+    },
+    rules: [
+      "자동 리디렉션 금지 — 언어·시간대는 섹션 순서만 정한다(Amazon Associates 운영협약 · 쿠팡파트너스 정책).",
+      "방문자가 버튼을 직접 눌러야만 링크가 열린다.",
+      "쿠팡 가격은 '2026-12-11 화면 기준'으로만 적고, 아마존 상품 가격·재고는 페이지에 적지 않는다.",
+      "판매처 지면 등록 — 쿠팡파트너스·아마존 계정의 채널/지면 목록에 허브 주소를 등록한 뒤 홍보한다(미등록 채널은 지급 보류).",
+      "추가 무료 매체: Medium · Substack · Lemon8 · Quora · Reddit — 채널별 하루 한도와 최소 간격을 지킨다."
+    ],
+    status: "2026-12-12 배포·라이브 확인. 다음: 승인되면 Jolse·StyleKorean 링크로 교체, 허브 주소를 판매처 지면 목록에 등록",
   },
 
   /* 📱 내 앱 공간 — 앱은 '지시한 것만' 움직인다(가동 감시·경비 서기 금지, 광고수익 제안 제외) */
