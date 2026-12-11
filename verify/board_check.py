@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-PORT = 8765
+PORT = int(os.environ.get("NH_PORT", "8791"))
 os.chdir(ROOT)
 
 
@@ -20,8 +20,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+class Server(socketserver.TCPServer):
+    allow_reuse_address = True
+
+
 def serve():
-    with socketserver.TCPServer(("127.0.0.1", PORT), Quiet) as httpd:
+    with Server(("127.0.0.1", PORT), Quiet) as httpd:
         httpd.serve_forever()
 
 
