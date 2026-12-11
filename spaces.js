@@ -451,11 +451,12 @@
     var days = info.checkDays || 7;
     var anchor = info.anchor || "";
     if (!anchor) return (info.how || "");
-    var a = new Date(anchor + "T00:00:00+09:00");
-    if (isNaN(a.getTime())) return (info.how || "");
-    var now = new Date();
-    var t = new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth(), a.getUTCDate()));
-    var today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    var am = String(anchor).split("-");
+    if (am.length !== 3) return (info.how || "");
+    var t = new Date(Date.UTC(+am[0], (+am[1]) - 1, +am[2]));   // 앵커는 KST 날짜 그대로
+    if (isNaN(t.getTime())) return (info.how || "");
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);           // 기기 시간대와 무관하게 KST 날짜로 센다
+    var today = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate()));
     var gap = Math.round((today - t) / 86400000);
     if (gap < 0) gap = 0;
     var left = (days - (gap % days)) % days;
