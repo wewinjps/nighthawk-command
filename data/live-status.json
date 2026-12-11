@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T04:40:50+09:00",
-  "generated_utc": "2026-12-11T19:40:50Z",
+  "generated_at": "2026-12-12T05:02:52+09:00",
+  "generated_utc": "2026-12-11T20:02:52Z",
   "runner": "github-actions",
   "run": {
-    "id": "48860698887",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48860698887"
+    "id": "48864519476",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48864519476"
   },
-  "elapsed_ms": 3551,
+  "elapsed_ms": 24617,
   "summary": {
     "total": 15,
     "up": 15,
     "down": 0,
     "down_names": [],
-    "avg_ms": 344
+    "avg_ms": 446
   },
   "targets": [
     {
@@ -23,8 +23,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 169,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 211,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "캡틴 AI"
     },
@@ -35,8 +35,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 158,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 629,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "선행 SUNHAENG — 세상을 잇는 선한 영향력"
     },
@@ -47,8 +47,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 155,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 169,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "GACHI ON — 모두가 같이 만드는 밝은 세상"
     },
@@ -59,8 +59,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 183,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 248,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "짤푼 — 10원 소액기부"
     },
@@ -71,8 +71,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 145,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 179,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "WorthWeave 워스위브 — 일자리 매칭"
     },
@@ -83,8 +83,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 217,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 162,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "SEOROMARKET — 글로벌 K-마켓"
     },
@@ -95,8 +95,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 269,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 167,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "그때우리 (ThenUs)"
     },
@@ -107,8 +107,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 114,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 146,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "무료 계산기 8종 — 마진·배달·프리랜서·대출·유튜브 | 머니아카이브랩"
     },
@@ -119,8 +119,8 @@
       "group": "apps",
       "status": 200,
       "ok": true,
-      "ms": 126,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 138,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "돈줄스캐너"
     },
@@ -131,14 +131,37 @@
       "group": "api",
       "status": 200,
       "ok": true,
-      "ms": 270,
-      "checked_at": "2026-12-12T04:40:47+09:00",
-      "note": "build 2026-12-09-diagnose-v5",
+      "ms": 1116,
+      "checked_at": "2026-12-12T05:02:50+09:00",
+      "note": "build 2026-12-09-diagnose-v5 · Render 콜드 스타트 — 3차 시도에서 정상 (1차 503 487ms, 20초 대기 후 1116ms)",
       "title": "",
+      "attempts": [
+        {
+          "try": 1,
+          "status": 503,
+          "ms": 487,
+          "note": "HTTP 503"
+        },
+        {
+          "try": 2,
+          "status": 503,
+          "ms": 304,
+          "note": "HTTP 503",
+          "waited_s": 5
+        },
+        {
+          "try": 3,
+          "status": 200,
+          "ms": 1116,
+          "note": "",
+          "waited_s": 15
+        }
+      ],
+      "cold_start": true,
       "api": {
         "ok": true,
         "build": "2026-12-09-diagnose-v5",
-        "at": "2026-12-12 04:40:47"
+        "at": "2026-12-12 05:02:50"
       }
     },
     {
@@ -148,8 +171,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 978,
-      "checked_at": "2026-12-12T04:40:48+09:00",
+      "ms": 992,
+      "checked_at": "2026-12-12T05:02:29+09:00",
       "note": "",
       "title": "2026~2027 직장인·1인가구 정부지원금 &amp; 연말정산 실전 가이드 - 머니아카이브랩"
     },
@@ -160,8 +183,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 208,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 387,
+      "checked_at": "2026-12-12T05:02:29+09:00",
       "note": "",
       "title": "MoneyArchiveLab"
     },
@@ -172,8 +195,8 @@
       "group": "stores",
       "status": 200,
       "ok": true,
-      "ms": 713,
-      "checked_at": "2026-12-12T04:40:48+09:00",
+      "ms": 716,
+      "checked_at": "2026-12-12T05:02:29+09:00",
       "note": "",
       "title": "머니아카이브랩(moneyarchivelab) | 크티 플레이스"
     },
@@ -184,8 +207,8 @@
       "group": "blogs",
       "status": 200,
       "ok": true,
-      "ms": 233,
-      "checked_at": "2026-12-12T04:40:47+09:00",
+      "ms": 173,
+      "checked_at": "2026-12-12T05:02:28+09:00",
       "note": "",
       "title": "",
       "shared": "sitemap 1회 요청으로 블로그 집계와 함께 점검"
@@ -197,8 +220,8 @@
       "group": "blogs",
       "status": 200,
       "ok": true,
-      "ms": 1216,
-      "checked_at": "2026-12-12T04:40:48+09:00",
+      "ms": 1257,
+      "checked_at": "2026-12-12T05:02:29+09:00",
       "note": "",
       "title": "내 돈 지키는 머니노트"
     }
@@ -207,7 +230,7 @@
     "fx": {
       "ok": true,
       "source": "open.er-api.com",
-      "checked_ms": 470,
+      "checked_ms": 460,
       "base": "USD",
       "usd_krw": 1325.55,
       "eur_krw": 1432.44,
@@ -219,7 +242,7 @@
       "posts": 21,
       "latest": [
         {
-          "title": "The December Close: Eight Steps to Finish a One-Person Business Year Before December 31",
+          "title": "the december close eight steps to",
           "url": "https://moneyarchivelab.blogspot.com/2026/12/the-december-close-eight-steps-to.html",
           "at": "2026-12-10T19:12:17Z"
         },
@@ -234,7 +257,7 @@
           "at": "2026-12-09T12:59:30Z"
         }
       ],
-      "ms": 233,
+      "ms": 173,
       "status": 200
     },
     "tistory": {
@@ -257,7 +280,7 @@
           "at": "Sat, 5 Dec 2026 10:05:40 +0900"
         }
       ],
-      "ms": 1020
+      "ms": 1108
     }
   }
 }
