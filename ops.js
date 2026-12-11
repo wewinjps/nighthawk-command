@@ -68,9 +68,9 @@
     { id: "op-actions", owner: "캡틴 AI", kind: "무인", title: "📡 모니터링 — 앱·채널 15곳 헬스체크 (2시간 순환)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
       detail: "autopilot_sync.py가 자체 앱 9개·수익 채널 6곳의 응답·지연·환율·블로그 글 수를 점검해 data/live-status.json에 남깁니다. 생산 라인과 분리해 '모니터링' 화면에서만 봅니다. Render 무료 티어는 슬립을 재시도로 가려냅니다.",
       checklist: ["마지막 실행 성공 확인", "응답 없는 사이트 확인", "Render 콜드 스타트 여부 확인"], url: "https://github.com/wewinjps/nighthawk-command/actions" },
-    { id: "op-discover", owner: "캡틴 AI", kind: "무인", title: "🦅 무인 생산 라인 — 회차당 43건 · 하루 516건 + 마트 POP 틀 3종 (콘텐츠 15·스토어 6·공모전 12·발굴 6·브리핑 4)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
-      detail: "production_bank.py가 회차마다 콘텐츠·카피 15건, 스토어 입구·전환 업그레이드 6건, 고상금 공모전 1등 패키지 12건(배점표·초안·0원예산·권리100% 검증), 외주·마트·국시집·지역 B2B 영업 6건, 계산 브리핑 4건 = 43건을 새로 만들어 data/auto-content.json에 남깁니다. 2시간마다 12회면 하루 516건. 번역 명저·굿즈·이모티콘·어도비 스톡·숏폼·웹툴·노션/엑셀·AI 프롬프트·블로그/핀 유입까지 매 회차 골고루 나옵니다. 0원·자체 창작·금칙어 0건. 여기에 더해 마트 POP 신규 틀을 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 새로 만들어 사양표(배경·강조색·테두리·배지·레이아웃·글꼴·인쇄 크기·문구 슬롯)와 함께 data/pop-templates-queue.json 에 쌓습니다(최근 400종 유지). 43건 숫자에는 포함하지 않습니다.",
-      checklist: ["이번 회차 43건 확인", "POP 틀 3종 확인(텍스트·사진·계절테마)", "스토어 입구 6건 중 1건 실제 적용", "공모전 마감 임박 1건 점검"], url: "https://wewinjps.github.io/nighthawk-command/#view-dash" }
+    { id: "op-discover", owner: "캡틴 AI", kind: "무인", title: "🦅 무인 생산 라인 — 회차당 51건 · 하루 612건 + 마트 POP 틀 3종 (콘텐츠 15·스토어 6·공모전 12·발굴 6·유튜브 8·브리핑 4)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+      detail: "production_bank.py가 회차마다 콘텐츠·카피 15건, 스토어 입구·전환 업그레이드 6건, 고상금 공모전 1등 패키지 12건(배점표·초안·0원예산·권리100% 검증), 외주·마트·국시집·지역 B2B 영업 6건, 유튜브 3채널 자동 제작 8건(해피트리Music·Elysian Healing Music 롱폼·곡·숏츠 + 마음백과 롱폼·숏츠), 계산 브리핑 4건 = 51건을 새로 만들어 data/auto-content.json에 남깁니다. 2시간마다 12회면 하루 612건. Haebom Studio 는 공모전 전용이라 생산에서 뺐습니다. 번역 명저·굿즈·이모티콘·어도비 스톡·숏폼·웹툴·노션/엑셀·AI 프롬프트·블로그/핀 유입까지 매 회차 골고루 나옵니다. 0원·자체 창작·금칙어 0건. 여기에 더해 마트 POP 신규 틀을 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 새로 만들어 사양표(배경·강조색·테두리·배지·레이아웃·글꼴·인쇄 크기·문구 슬롯)와 함께 data/pop-templates-queue.json 에 쌓습니다(최근 400종 유지). 51건 숫자에는 포함하지 않습니다.",
+      checklist: ["이번 회차 51건 확인", "유튜브 3채널 패키지 8건 확인", "POP 틀 3종 확인(텍스트·사진·계절테마)", "스토어 입구 6건 중 1건 실제 적용", "공모전 마감 임박 1건 점검"], url: "https://wewinjps.github.io/nighthawk-command/#view-dash" }
   ];
 
   var S = { items: [], done: {}, filter: "전체" };

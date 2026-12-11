@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""나이트호크 무인 생산 라인 — 2시간마다 실제로 쓸 수 있는 결과물 20건을 만든다.
+"""나이트호크 무인 생산 라인 — 2시간마다 실제로 쓸 수 있는 결과물 51건(+마트 POP 틀 3종)을 만든다.
 
-네 갈래로 나눈다.
+다섯 갈래로 나눈다.
   · content    : 무인 수익 콘텐츠·카피·전자책 장·블로그·핀·상품 아이디어   (회차당 15건)
   · storefront : 스토어 입구·상세페이지 전환 업그레이드                     (회차당 6건)
   · contest    : 고상금 공모전 1등 맞춤 출품 초안 + 배점 공략 패키지        (회차당 12건)
   · growth     : 신규 수익화·외주·제휴·마트/소상공인 영업 발굴 각도          (회차당 6건)
+  + 유튜브   : 회차마다 3채널 자동 제작 8건 — 해피트리Music(롱폼·싱글·숏츠), Elysian Healing Music(듣기 좋은 음악),
+               마음백과(1분 생활심리 롱폼·숏츠). Haebom Studio 는 공모전 전용이라 만들지 않는다.
   + 마트 POP  : 매 회차 새 POP 틀 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마).
-                43건 커버리지와 별도로 만들고 data/pop-templates-queue.json 에 누적한다.
+                51건 커버리지와 별도로 만들고 data/pop-templates-queue.json 에 누적한다.
 
 원칙
   · 0원으로 시작할 수 있는 것만 담는다(유료 API·결제·광고비 없음).
@@ -3153,18 +3155,380 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
     return out
 
 
+# ── 유튜브 4채널 역할 분리 · 채널별 자동 제작 ────────────────────────────────
+# 2026-12-11 사용자 지시로 역할을 확정했다.
+#  ① Haebom Studio        = 공모전 전용(자동 제작·자동 업로드 대상에서 제외)
+#  ② 해피트리Music        = 수면·힐링 롱폼 플레이리스트 + 숏츠
+#  ③ Elysian Healing Music = 부담 없이 계속 틀어두기 좋은 '듣기 좋은 음악'
+#                            (감성 피아노·어쿠스틱·로파이·재즈·수면/휴식/집중) + 숏츠
+#  ④ 마음백과(구 장대양봉)  = 1분 생활심리·인간관계 팩트 숏츠 + 10~12분 해설 롱폼
+# 곡은 배경음(BGM)이 아니라 대중화를 노리는 '곡'으로 만든다 — 8마디 훅, 따라 부를 수 있는 후렴,
+# 서정적 가사, 코드 진행·편곡·믹스까지 적고 숏츠용 15초 킬링파트를 따로 설계한다.
+YOUTUBE_CHANNELS = [
+    {
+        "key": "haebom", "name": "Haebom Studio", "handle": "@haebom.studio",
+        "account": "wewinjps@gmail.com", "role": "공모전 전용", "produce": False,
+        "url": "https://www.youtube.com/@haebom.studio",
+        "note": "공모전 출품작만 올린다. 일상·수익용 숏츠 자동 업로드 대상에서 뺀다.",
+        "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
+    },
+    {
+        "key": "happytree", "name": "해피트리Music", "handle": "채널 UC4cQt1L8MTdHUtU_gUlVC1g",
+        "account": "wewinjps100458@gmail.com", "role": "수면·힐링 음악", "produce": True,
+        "flavor": "sleep",
+        "url": "https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g",
+        "note": "잠들기 전·쉬는 시간에 계속 틀어두는 1시간 플레이리스트가 본체. 숏츠는 후렴 15초로 유입.",
+        "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
+    },
+    {
+        "key": "elysian", "name": "Elysian Healing Music", "handle": "@elysian1004music",
+        "account": "vudtpvudtp@naver.com", "role": "듣기 좋은 음악", "produce": True,
+        "flavor": "easy",
+        "url": "https://www.youtube.com/@elysian1004music",
+        "note": "감성 피아노·어쿠스틱·로파이·재즈를 부담 없이 계속 틀어두는 채널. 화면 표시 이름은 ELYSIAN SOUND.",
+        "channel_id": "",
+    },
+    {
+        "key": "maeumbaekgwa", "name": "마음백과", "handle": "@maeumbaekgwa",
+        "account": "wewinjps1@gmail.com", "role": "1분 생활심리·인간관계", "produce": True,
+        "flavor": "mind",
+        "url": "https://www.youtube.com/@maeumbaekgwa",
+        "note": "구 '장대양봉'. 45~60초 생활심리·인간관계 팩트 숏츠 + 10~12분 해설 롱폼. 대본·이미지 100% 자체 창작.",
+        "channel_id": "",
+    },
+]
+
+# 해피트리Music — 수면·힐링 (테마, 편성, BPM, 조성, 듣는 상황, 4음 모티프)
+HAPPYTREE_THEMES = [
+    ("비 오는 밤 창가", "felt piano · warm pad · rain field recording", "62", "D♭ major", "잠들기 전", "레-파-솔-파, 물방울처럼 올라갔다 내려오는 4음"),
+    ("벽난로 옆", "warm electric piano · vinyl noise · fireplace crackle", "58", "F major", "겨울밤 휴식", "도-라-솔-미, 천천히 앉아 내려오는 4음"),
+    ("새벽 세 시의 방", "music box · soft pad · room tone", "54", "A♭ major", "잠 못 드는 새벽", "미-솔-라-도, 작은 오르골이 두 번 도는 4음"),
+    ("겨울 창가", "felt piano · cello drone", "60", "B♭ major", "추운 날 오후", "파-미-레-도, 유리창에 입김처럼 내려앉는 4음"),
+    ("숲속 아침", "harp · acoustic guitar · birds field recording", "66", "G major", "아침 준비", "솔-라-시-라, 새소리 사이로 반복되는 4음"),
+    ("한강 야경", "synth pad · Rhodes · distant city hum", "64", "E♭ major", "퇴근길", "도-시-라-솔, 도시 불빛을 훑는 4음"),
+    ("눈 내리는 골목", "celesta · string pad · snow crunch", "56", "C major", "눈 오는 밤", "미-레-도-레, 발자국처럼 남는 4음"),
+    ("오래된 다락방", "detuned piano · dusthisss · music box", "52", "D minor", "혼자 있는 오후", "라-도-레-파, 먼지 앉은 상자를 여는 4음"),
+    ("바닷가 밤", "nylon guitar · waves field recording", "58", "A major", "잠들기 전", "라-시-도-시, 파도가 밀려오는 4음"),
+    ("온천", "bamboo flute · water field recording · pad", "50", "F major", "몸을 녹일 때", "솔-파-레-도, 김이 퍼지듯 내려가는 4음"),
+    ("기차 안", "soft piano · brushed hats · rail rhythm", "70", "G major", "이동 중", "레-미-솔-미, 선로를 따라 흔들리는 4음"),
+    ("캠핑 불멍", "nylon guitar · fire crackle · night insects", "60", "D major", "주말 밤", "파-솔-라-파, 불꽃이 튀는 4음"),
+    ("달빛 정원", "harp · choir pad", "54", "A♭ major", "명상", "도-레-미-솔, 달이 떠오르는 4음"),
+    ("시골 밤", "gayageum · pad · crickets field recording", "56", "E minor", "잠들기 전", "미-솔-라-도, 귀뚜라미 사이로 얹히는 4음"),
+    ("카페 창가 오후", "lo-fi piano · vinyl crackle · soft brush", "72", "B♭ major", "공부·작업", "솔-파-미-파, 창가에 머무는 4음"),
+    ("장마", "felt piano · rain on window · low pad", "58", "F minor", "비 오는 날 종일", "라-도-시-라, 창문을 두드리는 4음"),
+]
+
+# Elysian Healing Music — 듣기 좋은 음악 (테마, 장르, 코드 진행, 편성, 듣는 상황, 훅 포인트, 보컬)
+ELYSIAN_THEMES = [
+    ("새벽 카페의 재즈", "jazz ballad", "Fmaj7 – Em7 – Dm7 – Cmaj7", "Rhodes · upright bass · brushed drums", "일하기 좋은 오후", "후렴에서 Fmaj7이 Cmaj7으로 내려앉는 두 마디", "연주"),
+    ("비 오는 날의 어쿠스틱", "acoustic", "G – D/F# – Em7 – C", "nylon guitar · shaker · cello", "비 오는 오후", "기타 도입 4마디를 그대로 반복하는 편곡", "연주"),
+    ("로파이 공부방", "lo-fi", "Am7 – D9 – Gmaj7 – Cmaj7", "lo-fi piano · vinyl noise · soft kick", "공부·작업", "한 옥타브만 오르내리는 세 음 멜로디", "연주"),
+    ("일요일 아침 피아노", "emotional piano", "C – G/B – Am7 – F", "felt piano · string pad", "주말 아침", "후렴 첫 음을 3도 위로 올리는 전환", "연주"),
+    ("퇴근길 재즈", "smooth jazz", "Dm9 – G7 – Cmaj9 – Am7", "electric piano · soprano sax · bass", "저녁 이동", "멜로디를 반 박자 늦게 시작하는 여유", "연주"),
+    ("너에게 쓰는 노래", "pop ballad", "E♭ – B♭/D – Cm7 – A♭", "piano · strings · light drums", "늦은 밤", "후렴 첫 소절의 6도 점프", "보컬"),
+    ("오래된 카메라", "indie acoustic", "C – Am – F – G", "steel guitar · brushed snare · bass", "주말 오후", "1절 끝에서 3도 화음을 겹치는 부분", "보컬"),
+    ("겨울 편지", "ballad", "A♭ – E♭/G – Fm7 – D♭", "piano · cello · soft pad", "겨울밤", "브리지에서 조성을 반음 올리는 두 마디", "보컬"),
+    ("카페 라떼", "bossa nova", "C6/9 – A7 – Dm7 – G7", "nylon guitar · brushes · flute", "낮 시간", "보사 노바 리듬 위 짧은 두 음 훅", "연주"),
+    ("밤 바다 재즈", "jazz waltz", "Bm7♭5 – E7 – Am7 – Fmaj7", "piano · upright bass · ride cymbal", "늦은 밤", "3박자 후렴에서 한 번 멈추는 쉼", "연주"),
+    ("아침 창문", "easy listening", "D – A/C# – Bm7 – G", "acoustic piano · strings · light percussion", "아침", "도입 8마디를 2절에서 한 옥타브 위로", "연주"),
+    ("너의 계절", "pop", "F – C/E – Dm7 – B♭", "piano · band · strings", "드라이브", "후렴 마지막 두 마디 상승 멜로디", "보컬"),
+    ("골목 끝 찻집", "acoustic", "Em7 – A7 – Dmaj7 – Bm7", "nylon guitar · harmonica · bass", "비 오는 날", "하모니카 4마디 인트로를 후렴에 다시", "연주"),
+    ("여름 저녁 산책", "city pop", "Gmaj7 – F#m7 – Bm7 – Em7", "electric piano · chorus guitar · synth", "여름 저녁", "신스 아르페지오가 후렴에서 두 배로", "보컬"),
+    ("밤샘 로파이", "lo-fi", "Dmaj7 – C#m7 – Bm7 – A6/9", "muted piano · tape hiss · soft beat", "야근·공부", "한 마디에 두 번 나오는 같은 음 반복", "연주"),
+    ("달빛 왈츠", "piano waltz", "A minor – E/G# – F – E", "solo piano + strings", "명상·휴식", "왼손 3박자 패턴 위 세 음 멜로디", "연주"),
+]
+
+# 마음백과 — 1분 생활심리·인간관계 (주제, 심리 개념, 관찰 포인트, 반전 한 줄)
+MIND_TOPICS = [
+    ("연락을 먼저 안 하는 사람", "관계 주도권과 애착", "먼저 연락하면 관계에서 밀린다고 느끼는 감각", "기다리는 시간이 길수록 상대는 실제보다 커진다"),
+    ("칭찬을 못 받는 사람", "자기가치감", "칭찬이 들리면 겸손부터 꺼내고 화제를 돌린다", "칭찬을 밀어내는 순간 그 말은 내 것이 되지 않는다"),
+    ("눈치를 보는 사람", "사회적 위협 감지", "말을 고르기 전에 상대 표정을 먼저 읽는다", "그건 배려가 아니라 안전을 확인하는 습관에 가깝다"),
+    ("약속을 자꾸 미루는 사람", "미루기와 정서 조절", "시작하기 전에 완성된 결과부터 그린다", "미루는 건 게으름보다 감정을 피하는 방식에 가깝다"),
+    ("질투를 숨기는 사람", "사회적 비교", "잘된 소식에 축하와 함께 표정이 굳는다", "질투는 부러움의 다른 이름이고, 관계의 끝은 아니다"),
+    ("말이 적은 사람", "침묵의 기능", "대화에서 자기 이야기 비중을 스스로 줄인다", "말이 적은 이유가 무관심이라는 단서는 없다"),
+    ("거절을 못 하는 사람", "관계 유지 비용", "부탁을 받으면 손해를 계산하기 전에 수락부터 한다", "한 번의 거절이 관계를 깨는 경우는 생각보다 드물다"),
+    ("자기 이야기를 안 하는 사람", "자기노출과 신뢰", "가까운 사이에도 자기 쪽 정보는 거의 내놓지 않는다", "정보를 아끼는 사람은 신뢰를 천천히 쌓는 쪽이다"),
+    ("무기력이 오래가는 사람", "학습된 무기력", "해봐야 안 된다는 결론을 경험보다 먼저 꺼낸다", "작은 성공 하나가 결론을 흔드는 경우가 많다"),
+    ("완벽하게 하려는 사람", "완벽주의의 두 얼굴", "시작을 미루면서 기준만 높인다", "높은 기준은 나를 살리고, 완벽은 나를 멈춘다"),
+    ("모임에서 조용한 사람", "내향과 사회적 피로", "대화가 끝난 뒤에야 하고 싶은 말이 떠오른다", "조용함은 준비 시간이 필요한 사람의 방식이다"),
+    ("사과를 먼저 하는 사람", "관계 회복 우선", "잘못이 없어도 분위기를 먼저 정리한다", "먼저 사과하는 사람이 지는 게 아니라 관계를 고르는 것이다"),
+    ("화가 나면 남을 탓하는 사람", "자기방어", "불편한 감정이 생기면 원인을 밖에서 찾는다", "비난은 약한 자리일수록 커진다"),
+    ("기대를 안 하는 사람", "실망 회피", "좋은 일 앞에서도 먼저 최악을 준비한다", "기대를 접는 건 안전하지만, 기쁨도 같이 접힌다"),
+    ("싫은데 웃는 사람", "정서 억제", "불편한 순간에 웃음이 먼저 나온다", "웃음으로 넘긴 감정은 사라지지 않고 쌓인다"),
+    ("좋아하는데 티를 안 내는 사람", "호감 은폐", "좋아할수록 관심 없는 척 거리를 둔다", "숨긴 호감은 상대에게는 그냥 무관심으로 보인다"),
+]
+
+TRACK_TITLES = ["첫 번째 창", "물빛", "천천히", "남은 불빛", "새벽 세 시", "돌아오는 길",
+                "조용한 방", "숨", "겨울 손", "오래된 라디오", "비 그친 뒤", "작은 등불",
+                "지나간 계절", "너의 창가", "달의 뒷면", "이불 속", "내일의 나", "낮은 목소리"]
+
+LYRIC_CHORUS = [
+    ("천천히 와도 괜찮아", "오늘은 여기서 쉬어가"),
+    ("불 꺼진 방에 남은 말", "내일은 조금 더 가벼울 거야"),
+    ("창밖은 아직 어두워도", "너의 숨소리가 제일 가까워"),
+    ("돌아보면 늘 그 자리", "아무 말 없이 서 있던 너"),
+    ("한 걸음씩 늦어도 돼", "우린 같은 방향을 보고 있어"),
+    ("비가 그친 뒤의 골목", "젖은 냄새가 너를 닮았어"),
+    ("아침이 오면 말할게", "어젯밤 꿈에 네가 있었어"),
+    ("작은 등불 하나면 돼", "길은 천천히 밝아질 테니까"),
+]
+
+LYRIC_VERSE = [
+    ("늦은 버스 창에 기대어", "지나간 이름을 하나씩 세어 봐", "돌아오지 않는 것들도", "가끔은 나를 데우러 와"),
+    ("식은 커피를 두 손에 쥐고", "오늘의 나를 천천히 접어", "서랍 맨 아래 넣어 두면", "내일의 내가 꺼내 볼 거야"),
+    ("골목 끝 가로등 아래", "그림자만 길게 늘어놓고", "하고 싶던 말은 삼킨 채", "집으로 돌아가는 길"),
+    ("계절이 한 번 바뀌는 동안", "나는 조금 자랐을까", "아직 서툰 말투로라도", "너에게 닿고 싶어"),
+]
+
+YT_PER_RUN = 8          # 해피트리 3 + 엘리시안 3 + 마음백과 2
+
+# 해피트리 싱글의 기본 코드 진행 — 회차마다 돌린다(가제와 어울리는 것으로 교체해 쓴다).
+CHORD_BANK = [
+    "C – G/B – Am7 – F",
+    "D♭ – A♭/C – B♭m7 – G♭",
+    "E♭ – B♭/D – Cm7 – A♭",
+    "F – C/E – Dm7 – B♭",
+    "G – D/F# – Em7 – C",
+    "B♭ – F/A – Gm7 – E♭",
+]
+
+
+def _yt(theme, salt: int) -> tuple:
+    """회차(slot)마다 테마가 돌아가게 고른다. 같은 회차는 같은 결과(재현 가능)."""
+    return theme[salt % len(theme)]
+
+
+def _yt_tracks(theme_name: str, bpm: str, salt: int) -> list:
+    rows = []
+    for i in range(8):
+        t = TRACK_TITLES[(salt * 3 + i * 5) % len(TRACK_TITLES)]
+        rows.append((i + 1, t, f"{6 + (i % 3)}:{'0' if i % 2 == 0 else '2'}0",
+                     f"{int(bpm) + (i % 3) * 2} BPM",
+                     ["도입 — 테마를 세운다", "전개 — 악기 하나 추가", "후렴 — 감정선 최고점",
+                      "간주 — 숨 고르기", "반복 — 톤만 바꿔 다시", "브리지 — 조성을 흔든다",
+                      "후렴2 — 한 옥타브 위", "아웃트로 — 도입으로 돌아간다"][i]))
+    return rows
+
+
+def _yt_track_table(rows: list) -> str:
+    out = ["| # | 가제 | 길이 | BPM | 이 곡의 역할 |", "|---|---|---|---|---|"]
+    for n, t, ln, bpm, role in rows:
+        out.append(f"| {n} | {t} | {ln} | {bpm} | {role} |")
+    return "\n".join(out)
+
+
+def _yt_playlist_body(ch: dict, t: tuple, salt: int) -> str:
+    name, instr, bpm, key_name, when, motif = t
+    rows = _yt_tracks(name, bpm, salt)
+    hours = "1시간"
+    chorus = LYRIC_CHORUS[salt % len(LYRIC_CHORUS)]
+    return (
+        f"**채널** {ch['name']} (`{ch['account']}`) · **형식** 롱폼 플레이리스트 {hours} · 8트랙 · **테마** 「{name}」\n"
+        f"**듣는 상황** {when} · **BPM·조성** {bpm} BPM / {key_name} · **편성** {instr}\n\n"
+        f"**이 플레이리스트의 약속** 잠들기 전에 화면을 보지 않아도 되는 음악. 광고음악·기존곡 샘플 없이 "
+        f"전부 새로 만든다(저작권 0건). 곡마다 후렴이 있어 흘려듣다가도 한 번은 귀에 걸린다.\n\n"
+        f"**트랙 8곡**\n{_yt_track_table(rows)}\n\n"
+        f"**대중성 설계 — BGM이 아니라 곡으로**\n"
+        f"- **4음 모티프** {motif}. 도입 0:08과 첫 후렴에서 두 번 들려준다.\n"
+        f"- **후렴** 첫 음을 3도 위로 올려 한 번 더 크게. 8마디 후렴을 두 번 반복해 따라 부를 틈을 준다.\n"
+        f"- **리듬** 8분음표 한 패턴만 쓴다. 손가락으로 두드릴 수 있으면 성공이다.\n"
+        f"- **가사(부른다면)** “{chorus[0]} / {chorus[1]}” — 두 줄이 후렴 전체가 되게 짧게 남긴다.\n"
+        f"- **편곡** 1절은 악기 1~2개, 후렴에서 하나 더, 브리지에서 전부 빼고 다시 쌓는다.\n"
+        f"- **믹스** 유튜브 기준 -14 LUFS, 저역 60Hz 아래는 살짝 덜어 잠들기 좋게.\n\n"
+        f"**15초 킬링파트** 0:48~1:03 (첫 후렴) — 이 구간을 잘라 숏츠로 올린다.\n\n"
+        f"**제목 3안**\n1. {name} | 잠 잘 오는 피아노 {hours} (수면·힐링)\n"
+        f"2. {name} — 불 끄고 듣는 {hours} 플레이리스트\n"
+        f"3. 잠들기 전 {hours} | {name} (광고 없이 계속)\n\n"
+        f"**썸네일 문구** ① {name} ② 잠 잘 오는 {hours} ③ 불 끄고 듣기\n"
+        f"**태그** 수면음악, 힐링음악, 잠잘오는음악, 피아노, {name}, 공부음악, 명상, 릴랙스, 불면, "
+        f"카페음악, 빗소리, 1시간, playlist, sleep music, relaxing piano\n"
+        f"**업로드** 매일 21:30 KST · 재생목록 「{name}」에 넣고 이전 영상 카드로 연결\n\n"
+        f"**캡틴 AI 실행 프롬프트(음악 생성기)**\n"
+        f"`original composition, {instr}, {bpm} bpm, {key_name}, instrumental, no vocals, gentle rubato intro, `\n"
+        f"`hummable 4-note motif repeated in intro and chorus, slow build, seamless loop, 8 minutes, `\n"
+        f"`no copyrighted melody or sample, warm analog mix, -14 LUFS`\n\n"
+        f"**검수** 자체 창작 0건 인용 · 기계식 TTS 금지(내레이션 없음) · 썸네일 글자 6자 이내 · 도입 10초 안에 소리 시작\n"
+    )
+
+
+def _yt_song_body(ch: dict, t: tuple, salt: int) -> str:
+    name, genre, chords, instr, when, hook, vocal = t
+    verse = LYRIC_VERSE[salt % len(LYRIC_VERSE)]
+    chorus = LYRIC_CHORUS[(salt + 3) % len(LYRIC_CHORUS)]
+    return (
+        f"**채널** {ch['name']} · **형식** 싱글 1곡 ({genre} · {'보컬' if vocal == '보컬' else '연주'}) · **가제** 「{name}」\n"
+        f"**목표** 배경음이 아니라 대중화를 노리는 곡. 후렴만 기억나도 성공, 한 번 더 듣고 싶으면 성공.\n\n"
+        f"**8마디 훅 설계**\n"
+        f"- 1~2마디: 4음 모티프만 제시(가사 없이). \n"
+        f"- 3~4마디: 같은 모티프를 3도 위로 한 번 더. \n"
+        f"- 5~8마디: 후렴 첫 소절로 넘기며 한 번 크게. **{hook}** 이 지점이 킬링파트다.\n\n"
+        f"**코드 진행**\n"
+        f"| 구간 | 진행 | 비고 |\n|---|---|---|\n"
+        f"| 벌스 | {chords} | 4마디 반복, 마지막 마디는 변화음 |\n"
+        f"| 프리코러스 | {chords.split(' – ')[0]} – {chords.split(' – ')[-1]} | 위로 올리는 두 마디 |\n"
+        f"| 코러스 | {chords} | 벌스와 같은 진행, 멜로디만 올린다 |\n"
+        f"| 브리지 | {chords.split(' – ')[-1]} – {chords.split(' – ')[0]} | 조성을 반음 올려도 좋다 |\n\n"
+        f"**가사 초안(자체 창작)**\n"
+        f"1절\n- {verse[0]}\n- {verse[1]}\n- {verse[2]}\n- {verse[3]}\n\n"
+        f"후렴\n- {chorus[0]}\n- {chorus[1]}\n\n"
+        f"**따라 부르기 쉬운 이유** 후렴 음역이 한 옥타브 안쪽이고, 같은 음을 두 번 반복하는 구간을 일부러 남긴다.\n\n"
+        f"**편곡** {instr}. 2절부터 드럼(브러시) 합류, 브리지에서 전부 빼고 보컬(또는 멜로디)만, 마지막 후렴에 화음 겹침.\n"
+        f"**길이** 3:10~3:30 (숏츠·릴스에 쓰기 좋은 구간이 두 번 나온다)\n"
+        f"**믹스** 보컬 -14 LUFS 기준 앞으로, 리버브는 짧게.\n\n"
+        f"**15초 킬링파트** 후렴 1절(약 0:52~1:07) — 세로 영상용으로 따로 잘라 둔다.\n"
+        f"**숏츠 연결** 같은 회차 숏츠 카드와 묶어 올린다(롱폼 설명란에 숏츠, 숏츠에 롱폼 링크).\n\n"
+        f"**캡틴 AI 실행 프롬프트(음악 생성기)**\n"
+        f"`original {genre} song, {chords}, {instr}, {'korean female vocal, clear diction' if vocal == '보컬' else 'instrumental'}, `\n"
+        f"`memorable 4-note hook, singable chorus in one octave, 3:20 length, warm mix, `\n"
+        f"`no copyrighted melody, no sample, no artist imitation`\n\n"
+        f"**검수** 멜로디·가사 자체 창작 · 특정 가수 모창 금지 · 기계식 TTS 내레이션 없음 · 후렴을 먼저 들려주는 편집(훅 3초)\n"
+    )
+
+
+def _yt_music_short_body(ch: dict, t: tuple, salt: int) -> str:
+    name = t[0]
+    chorus = LYRIC_CHORUS[(salt + 5) % len(LYRIC_CHORUS)]
+    return (
+        f"**채널** {ch['name']} · **형식** 숏츠 15~25초 · **원본** 「{name}」 후렴 구간\n"
+        f"**목적** 롱폼으로 데려오는 입구. 숏츠 하나로 끝내지 않고 재생목록 재생으로 넘긴다.\n\n"
+        f"**초 단위 구성**\n"
+        f"| 초 | 화면 | 소리 |\n|---|---|---|\n"
+        f"| 0~3 | 어두운 방, 창밖 불빛만 (천천히 줌인) | 후렴 첫 음부터 바로(도입 없음) |\n"
+        f"| 3~10 | 손, 컵, 이불 등 작은 사물 클로즈업 3컷 | 4음 모티프 반복 |\n"
+        f"| 10~18 | 같은 장면에 자막 “{chorus[0]}” | 후렴 절정 |\n"
+        f"| 18~23 | 화면 어두워지며 자막 “{name} · 전체 듣기” | 마지막 음 여운 |\n\n"
+        f"**자막** 2줄만. “{chorus[0]}” / “{chorus[1]}”. 폰트는 명조 계열, 흰색 90%.\n"
+        f"**제목** {name} 후렴만 15초 #shorts\n"
+        f"**태그** #수면음악 #힐링 #피아노 #shorts #잠잘오는음악\n"
+        f"**올리는 법** 롱폼 업로드 후 3시간 뒤. 설명란 첫 줄에 롱폼 링크, 고정 댓글에 재생목록 링크.\n"
+        f"**검수** 원본 곡과 같은 마스터 사용(새로 만들지 않음) · 세로 9:16 · 첫 프레임에 글자 최소화\n"
+    )
+
+
+def _yt_mind_long_body(t: tuple, salt: int) -> str:
+    topic, concept, observe, twist = t
+    return (
+        f"**채널** 마음백과 (`@maeumbaekgwa`) · **형식** 롱폼 10~12분 해설 · **주제** 「{topic}」\n"
+        f"**한 줄 정의** {twist}\n\n"
+        f"**3초 훅(첫 문장)** “{topic}. 이 사람이 조용히 하는 행동 하나가 관계의 방향을 정합니다.”\n"
+        f"**오프닝 15초** 장면 하나로 시작한다(말로 설명하지 않는다). 예: 약속 시간 10분 전, 휴대폰만 보는 손.\n\n"
+        f"**본론 3막**\n"
+        f"1. **관찰** — {observe}. 시청자가 ‘나 이야기’라고 느끼는 구체적 장면 2개를 먼저 보여준다.\n"
+        f"2. **왜 그런가** — 심리 개념은 **{concept}** 하나만 쓴다. 개념 설명은 3문장을 넘기지 않는다. "
+        f"연구·수치를 말할 때는 원문을 확인한 것만 쓰고, 확인하지 못했으면 ‘일반적으로 이렇게 설명한다’로 말한다.\n"
+        f"3. **그래서 어떻게** — 오늘 바로 해볼 3가지. ① 한 번은 먼저 말해보기 ② 거절을 한 문장으로 연습하기 "
+        f"③ 상대의 반응을 해석하지 않고 물어보기(이 주제에 맞게 조정).\n\n"
+        f"**사례 2명(가상 인물)**\n"
+        f"- A: 30대 직장인. {observe} → 관계가 편해지는 대신 늘 피곤하다.\n"
+        f"- B: 20대 후반. 반대 방식으로 같은 문제를 겪는다. 두 사람을 대비시켜 결론을 만든다.\n\n"
+        f"**중간 반전** “{twist}” 를 6분 지점에 한 번 더, 다른 말로.\n"
+        f"**마무리** 질문 하나로 끝낸다 — “당신은 어느 쪽에 가깝나요?” 고정 댓글에 답을 유도.\n\n"
+        f"**내레이션** Typecast 등 자연스러운 음성만. 기계식 TTS 금지. 1분에 320~340자, 문장은 25자 안쪽으로 끊는다.\n"
+        f"**화면** AI 생성 이미지 18장(3초 간격) + 큰 자막. 인물은 뒷모습·손·사물 중심으로(얼굴 특정 금지).\n"
+        f"- 이미지 프롬프트 예: `korean woman in her 30s sitting alone at a kitchen table at night, warm lamp, `\n"
+        f"  `shot from behind, shallow depth of field, muted colors, no text, vertical 9:16, cinematic`\n"
+        f"- 장면 목록: 약속 장소 / 휴대폰 화면 / 식탁 / 창가 / 걸어가는 뒷모습 / 문 닫히는 손 / 겨울 외투 / 지하철 …\n"
+        f"**자막 스타일** 핵심 문장만 화면 중앙, 나머지는 하단. 한 화면에 12자 이내.\n\n"
+        f"**제목 3안**\n1. {topic} — 심리학이 설명하는 이유\n2. {twist}\n3. {topic}, 당신만 몰랐던 한 가지\n"
+        f"**썸네일 문구** ① {topic} ② {twist[:18]}…\n"
+        f"**태그** 심리학, 인간관계, {topic}, 생활심리, 관계, 자기이해, 마음백과, 심리, 대인관계, "
+        f"공감, 자존감, 감정, psychology, korean shorts, 마음\n"
+        f"**업로드** 화·목·토 19:00 KST (롱폼), 다음 날 숏츠\n"
+        f"**검수** 실명·실제 인물 금지(사례는 가상) · 진단·치료 표현 금지 · 인용·수치는 원문 확인 후에만 · 자체 대본\n"
+    )
+
+
+def _yt_mind_short_body(t: tuple, salt: int) -> str:
+    topic, concept, observe, twist = t
+    return (
+        f"**채널** 마음백과 · **형식** 숏츠 45~60초 · **주제** 「{topic}」\n"
+        f"**한 줄 결론** {twist}\n\n"
+        f"**대본(초 단위)**\n"
+        f"| 초 | 내레이션 | 화면 |\n|---|---|---|\n"
+        f"| 0~3 | “{topic}, 이거 성격 문제가 아닙니다.” | 인물 뒷모습 클로즈업 |\n"
+        f"| 3~12 | “{observe}.” | 손·휴대폰·식탁 3컷 |\n"
+        f"| 12~28 | “이걸 심리학에서는 {concept}라고 부릅니다.” | 개념 자막 + 사물 컷 |\n"
+        f"| 28~45 | “{twist}” | 같은 장면, 밝기만 올린다 |\n"
+        f"| 45~52 | “당신은 어느 쪽인가요? 댓글로.” | 검은 화면 + 채널 로고 |\n\n"
+        f"**첫 3초 규칙** 설명·인사·채널 소개 금지. 결론의 절반을 먼저 던진다.\n"
+        f"**자막** 한 줄 12자 이내, 화면 중앙. 핵심 단어만 굵게.\n"
+        f"**목소리** 자연스러운 한국어 음성(Typecast). 1초에 4~5자, 문장 끝을 흐리지 않는다.\n"
+        f"**화면** AI 이미지 6장 + 천천히 줌. 인물 얼굴은 넣지 않는다(재현·초상 문제 회피).\n"
+        f"**제목** {topic} | 1분 심리 #shorts\n"
+        f"**태그** #심리학 #인간관계 #shorts #생활심리 #마음백과\n"
+        f"**시리즈 연결** 「마음백과 #회차」 번호를 자막 우상단에. 롱폼 설명란에 이 숏츠를 걸어 서로 유입.\n"
+        f"**검수** 진단·치료 단정 금지 · 실제 인물·실명 금지 · 자체 대본·자체 이미지 · 45초 안에 결론 도달\n"
+    )
+
+
+def build_youtube_packages(slot: int, now: datetime | None = None) -> list:
+    """유튜브 3채널(해피트리·엘리시안·마음백과) 자동 제작 패키지 8건.
+
+    해피트리 3(플레이리스트·싱글·숏츠) + 엘리시안 3 + 마음백과 2(롱폼·숏츠) = 8건.
+    Haebom Studio 는 공모전 전용이라 여기서 만들지 않는다.
+    """
+    now = now or datetime.now(KST)
+    stamp = now.strftime('%m%d%H')
+    items: list = []
+
+    def add(ch: dict, kind: str, title: str, body: str, tags: list, est: int, cta_label: str) -> None:
+        items.append({
+            "id": f"yt-{ch['key']}-{len(items) + 1}-{stamp}",
+            "kind": kind,
+            "category": "youtube",
+            "track": ch["name"],
+            "channel": ch["name"],
+            "title": title,
+            "body": body,
+            "cta": [{"label": cta_label, "url": ch.get("url") or "https://studio.youtube.com"}],
+            "tags": tags,
+            "est_min": est,
+            "made_at": now.isoformat(timespec="seconds"),
+        })
+
+    by_key = {c["key"]: c for c in YOUTUBE_CHANNELS}
+    happy, ely, mind = by_key["happytree"], by_key["elysian"], by_key["maeumbaekgwa"]
+
+    ht = _yt(HAPPYTREE_THEMES, slot)
+    add(happy, "롱폼 플레이리스트", f"해피트리Music 롱폼 — 「{ht[0]}」 1시간 수면·힐링 8트랙",
+        _yt_playlist_body(happy, ht, slot), ["유튜브", "롱폼", "수면", "플레이리스트"], 45, "유튜브 스튜디오 열기")
+    add(happy, "싱글 곡", f"해피트리Music 싱글 — 「{ht[0]}」 후렴 설계·가사·코드 진행",
+        _yt_song_body(happy, (ht[0], "piano ballad" if slot % 2 else "acoustic", CHORD_BANK[slot % len(CHORD_BANK)],
+                              ht[1], ht[4], ht[5], "보컬" if slot % 2 else "연주"), slot),
+        ["유튜브", "싱글", "작곡", "훅"], 40, "유튜브 스튜디오 열기")
+    add(happy, "숏츠", f"해피트리Music 숏츠 — 「{ht[0]}」 후렴 15초 클립",
+        _yt_music_short_body(happy, ht, slot), ["유튜브", "숏츠", "수면"], 20, "유튜브 스튜디오 열기")
+
+    el = _yt(ELYSIAN_THEMES, slot + 5)
+    add(ely, "롱폼 플레이리스트", f"Elysian 롱폼 — 「{el[0]}」 듣기 좋은 음악 1시간 ({el[1]})",
+        _yt_playlist_body(ely, (el[0], el[3], "66", "C major", el[4], el[5]), slot + 5),
+        ["유튜브", "롱폼", "듣기좋은음악", el[1]], 45, "유튜브 스튜디오 열기")
+    add(ely, "싱글 곡", f"Elysian 싱글 — 「{el[0]}」 {el[1]} ({el[6]})",
+        _yt_song_body(ely, el, slot + 5), ["유튜브", "싱글", "작곡", el[1]], 40, "유튜브 스튜디오 열기")
+    add(ely, "숏츠", f"Elysian 숏츠 — 「{el[0]}」 킬링파트 15초",
+        _yt_music_short_body(ely, el, slot + 5), ["유튜브", "숏츠", el[1]], 20, "유튜브 스튜디오 열기")
+
+    mt = _yt(MIND_TOPICS, slot + 11)
+    add(mind, "롱폼 해설", f"마음백과 롱폼 — 「{mt[0]}」 10분 심리 해설",
+        _yt_mind_long_body(mt, slot), ["유튜브", "롱폼", "심리", "인간관계"], 40, "유튜브 스튜디오 열기")
+    add(mind, "숏츠 대본", f"마음백과 숏츠 — 「{mt[0]}」 45초 대본",
+        _yt_mind_short_body(mt, slot), ["유튜브", "숏츠", "심리"], 20, "유튜브 스튜디오 열기")
+    return items
+
+
 CATEGORY_LABEL = {
     "content": "무인 수익 콘텐츠·카피",
     "storefront": "스토어 입구·상세페이지 전환 업그레이드",
     "contest": "고상금 공모전 1등 패키지",
     "growth": "신규 수익·영업 발굴",
+    "youtube": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠)",
     "brief": "오늘의 계산 브리핑",
 }
 
-CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "brief": 4}
+CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "youtube": YT_PER_RUN, "brief": 4}
 RUNS_PER_DAY = 12                     # 2시간 주기 12회
-PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 43건/회차
-PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 516건/일
+PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 51건/회차
+PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 612건/일
 
 # ── 분야 커버리지 ────────────────────────────────────────────────────────────
 # 매 회차 모든 분야가 최소 1건씩 나온다. 후보는 회차마다 돌아가며 쓰인다.
@@ -3305,7 +3669,7 @@ def _contest_body(o: dict) -> str:
 def build_production(slot: int, now: datetime | None = None) -> list:
     """회차(slot)에 맞춰 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 = 39건을 만든다.
 
-    (브리핑 4건은 autopilot_sync 가 계산해서 붙이므로 합계 43건/회차.)
+    (브리핑 4건은 autopilot_sync 가 계산해서 붙이므로 합계 51건/회차.)
     분야 커버리지(_cover)로 매 회차 모든 수익화 분야가 한 번씩은 나오게 한다.
     """
     now = now or datetime.now(KST)
@@ -3347,6 +3711,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         for o in _fill(bank, need, slot, salt, chosen):
             add(_track_of(o, tracks), o, cat, "공모전 패키지" if cat == "contest" else None)
 
+    # 유튜브 3채널 자동 제작 8건 — Haebom Studio 는 공모전 전용이라 제외
+    items.extend(build_youtube_packages(slot, now))
     return items
 
 
@@ -3358,7 +3724,7 @@ def _track_of(o: dict, tracks: list) -> str:
 
 
 def production_counts(items: list) -> dict:
-    out = {"content": 0, "storefront": 0, "contest": 0, "growth": 0, "brief": 0}
+    out = {"content": 0, "storefront": 0, "contest": 0, "growth": 0, "youtube": 0, "brief": 0}
     for it in items:
         c = it.get("category") or "brief"
         out[c] = out.get(c, 0) + 1

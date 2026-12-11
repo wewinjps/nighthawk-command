@@ -30,17 +30,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:
     from production_bank import (build_production, production_counts, CATEGORY_COUNT,
                                  CATEGORY_LABEL, PER_RUN_TOTAL, PER_DAY_TOTAL, RUNS_PER_DAY,
-                                 build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL)
+                                 build_pop_templates, POP_PER_RUN, POP_QUEUE_KEEP, POP_TYPE_LABEL,
+                                 YOUTUBE_CHANNELS, YT_PER_RUN)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
     build_production = None
     production_counts = None
     build_pop_templates = None
-    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "brief": 4}
+    YOUTUBE_CHANNELS = []
+    YT_PER_RUN = 8
+    CATEGORY_COUNT = {"content": 15, "storefront": 6, "contest": 12, "growth": 6, "youtube": 8, "brief": 4}
     CATEGORY_LABEL = {}
-    PER_RUN_TOTAL = 43
-    PER_DAY_TOTAL = 516
+    PER_RUN_TOTAL = 51
+    PER_DAY_TOTAL = 612
     RUNS_PER_DAY = 12
     POP_PER_RUN = 3
     POP_QUEUE_KEEP = 400
@@ -471,14 +474,14 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         ],
     })
 
-    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 (+브리핑 4 = 43건)
+    # 6) 무인 생산 라인 — 회차마다 콘텐츠 15 + 스토어 입구 6 + 공모전 12 + 발굴 6 + 유튜브 8 (+브리핑 4 = 51건)
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
-    # 마트 POP 신규 틀 — 기존 43건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    # 마트 POP 신규 틀 — 기존 51건 커버리지와 별도로 매 회차 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
     pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    for cat in ("content", "storefront", "contest", "growth", "brief"):
+    for cat in ("content", "storefront", "contest", "growth", "youtube", "brief"):
         if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
             raise SystemExit(f"[autopilot] 생산량 부족 — {counts} "
                              f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
@@ -500,13 +503,23 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "total_this_run": len(items),
             "runs_per_day": RUNS_PER_DAY,
             "per_day_target": PER_DAY_TOTAL,
-            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 브리핑 4건 = 회차 43건, 하루 12회 = 516건을 새로 만듭니다.",
+            "note": "2시간마다 콘텐츠 15건 · 스토어 입구 6건 · 공모전 패키지 12건 · 영업 발굴 6건 · 유튜브 3채널 8건 · 브리핑 4건 = 회차 51건, 하루 12회 = 612건을 새로 만듭니다.",
+            "youtube": {
+                "per_run": YT_PER_RUN,
+                "channels": [
+                    {k: c.get(k, "") for k in ("key", "name", "handle", "account", "role", "note", "url", "produce")}
+                    for c in YOUTUBE_CHANNELS
+                ],
+                "rule": "Haebom Studio 는 공모전 전용(자동 제작 제외). 나머지 3채널은 회차마다 롱폼·곡·숏츠 패키지를 새로 만든다. "
+                        "곡은 BGM이 아니라 8마디 훅·따라 부르는 후렴·서정적 가사·코드 진행·편곡·15초 킬링파트까지 적는다.",
+                "note": "유튜브 3채널(해피트리Music·Elysian Healing Music·마음백과)은 숏츠+롱폼을 함께 만들고, Haebom Studio 는 공모전 출품작만 올립니다.",
+            },
             "pop": {
                 "per_run": POP_PER_RUN,
                 "count_this_run": len(pop_templates),
                 "types": list(POP_TYPE_LABEL.values()),
                 "queue_file": "data/pop-templates-queue.json",
-                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 43건 숫자에는 포함하지 않습니다.",
+                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 51건 숫자에는 포함하지 않습니다.",
             },
         },
         "monitor": {
@@ -715,7 +728,7 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f"- 환율: USD {fx.get('usd_krw')}원 · EUR {fx.get('eur_krw')}원 · JPY100 {fx.get('jpy_krw_100')}원",
         f"- 영문 블로그 {payload['metrics']['blog'].get('posts')}편 · 티스토리 {payload['metrics']['tistory'].get('posts')}편",
         f"- 이번 회차 생산 **{content['production']['total_this_run']}건** "
-        f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 브리핑 {content['production']['counts']['brief']})",
+        f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} · 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} · 유튜브 {content['production']['counts'].get('youtube', 0)} · 브리핑 {content['production']['counts']['brief']})",
         f"- 누적: 오늘 {content['production'].get('daily_total', 0)}건 / {content['production'].get('runs_today', 0)}회차 · 전체 {content['production'].get('rolling_total', 0)}건"
         f" (하루 목표 {content['production'].get('per_day_target', PER_DAY_TOTAL)}건)",
         f"- 마트 POP 틀: 이번 회차 {(content.get('pop') or {}).get('count_this_run', 0)}종 · "
@@ -787,6 +800,7 @@ def main() -> int:
     print(f"[autopilot] 이번 회차 생산 {content['production']['total_this_run']}건 "
           f"(콘텐츠 {content['production']['counts']['content']} · 스토어 입구 {content['production']['counts'].get('storefront', 0)} "
           f"· 공모전 {content['production']['counts']['contest']} · 발굴 {content['production']['counts']['growth']} "
+          f"· 유튜브 {content['production']['counts'].get('youtube', 0)} "
           f"· 브리핑 {content['production']['counts']['brief']})")
     print(f"[autopilot] 마트 POP 틀 {pop['count_this_run']}종 새로 생산 · 창고 {pop['queue_total']}종 "
           f"({', '.join(f'{k} {v}' for k, v in (pop.get('by_type') or {}).items())})")

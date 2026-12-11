@@ -224,7 +224,8 @@
     var psub = $("#statProdSub");
     if (psub && pr.content != null) {
       psub.textContent = "회차 " + pr.perRun + "건 × " + (pr.runsPerDay || 12) + "회 · 콘텐츠 " + pr.content +
-        " · 스토어 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth;
+        " · 스토어 " + (pr.storefront || 0) + " · 공모전 " + pr.contest + " · 발굴 " + pr.growth +
+        (pr.youtube ? " · 유튜브 " + pr.youtube : "");
     }
     setText("#statSubs", D.monthSubs || 0);
     var now = Date.now();

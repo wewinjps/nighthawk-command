@@ -2,12 +2,12 @@
    숫자와 날짜는 2026-12-09 19:06 통합 기록에서 옮겼고, 확인 가능한 것은 2026-12-10 14:00에 다시 확인했다.
    주최 측 공고가 바뀌면 CONTESTS 의 date 만 고치면 D-day 가 다시 계산된다. */
 window.NH = {
-  asOf: "2026-12-11 06:50 기준 · 하루 516건 생산 체제 전환",
+  asOf: "2026-12-11 12:50 기준 · 유튜브 3채널 자동 제작 편입(하루 612건)",
   monthSubs: 44,
 
   /* 2시간마다 도는 무인 생산 라인의 회차 목표 (scripts/production_bank.py 와 같은 값) */
-  prod: { cycle: "2시간", content: 15, storefront: 6, contest: 12, growth: 6, brief: 4,
-          perRun: 43, perDay: 516, runsPerDay: 12 },
+  prod: { cycle: "2시간", content: 15, storefront: 6, contest: 12, growth: 6, youtube: 8, brief: 4,
+          perRun: 51, perDay: 612, runsPerDay: 12 },
   /* 앱·채널 헬스체크 — 생산 라인과 분리된 '모니터링' 화면 담당 */
   monitor: { targets: 15, cycle: "2시간", file: "data/live-status.json" },
 
@@ -108,7 +108,13 @@ window.NH = {
     { name: "네이버 블로그", note: "꿀팁노트 · 12편 · 로그인 영수증 캡차로 막힘", status: "발행 대기", tone: "wait", url: "https://blog.naver.com/vudtpvudtp" },
     { name: "핀터레스트", note: "비즈니스 계정 · 자체 핀 14개 · 검로드 연결", status: "14핀", tone: "ok", url: "https://www.pinterest.com/moneyarchivelab/" },
     { name: "어도비 스톡", note: "MoneyArchiveLab · 8차 4장 In review · 진열 6건", status: "심사중", tone: "wait" },
-    { name: "유튜브", note: "Haebom Studio · 해피트리Music(구독 83) · ELYSIAN SOUND", status: "3채널", tone: "ok", url: "https://www.youtube.com/@haebom.studio" },
+    { name: "유튜브", note: "Haebom Studio(공모전 전용) · 해피트리Music · Elysian Healing Music · 마음백과 — 3채널 자동 제작", status: "4채널", tone: "ok", url: "https://www.youtube.com/@haebom.studio",
+      items: [
+        { title: "Haebom Studio (@haebom.studio)", price: "공모전 출품작만", rev: "0원", state: "공모전 전용 · 자동 업로드 제외", url: "https://www.youtube.com/@haebom.studio" },
+        { title: "해피트리Music (구독 83 · 영상 16)", price: "수면·힐링 1시간 플레이리스트", rev: "0원", state: "롱폼+곡+숏츠 매일", url: "https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g" },
+        { title: "Elysian Healing Music (@elysian1004music)", price: "듣기 좋은 음악 (피아노·어쿠스틱·로파이·재즈)", rev: "0원", state: "롱폼+곡+숏츠 매일", url: "https://www.youtube.com/@elysian1004music" },
+        { title: "마음백과 (@maeumbaekgwa) — 구 장대양봉", price: "1분 생활심리·인간관계", rev: "0원", state: "이름·핸들 적용 대기(wewinjps1@gmail.com)", url: "https://www.youtube.com/@maeumbaekgwa" }
+      ] },
     { name: "마플샵", note: "굿즈 5종 + 전자책·배경화면·스티커 · 정산 인증 남음", status: "정산 대기", tone: "wait", url: "https://marpple.shop/kr/moneyarchivelab",
       items: [
         { title: "10호 고정비 다이어트 계산서", price: "9,900원", rev: "0원", state: "심사 중", url: "https://marpple.shop/kr/moneyarchivelab" },
