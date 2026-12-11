@@ -1,23 +1,282 @@
 name: Nighthawk Autopilot
+# 🦅 나이트호크 병렬 회차 — 트랙 하나가 실패해도 회차 전체는 스스로 끝까지 간다.
+#
+# 구조
+#   gate      : 지금이 회차 때인지·몇 트랙을 켤지 정한다(설정 파일 + 수동 입력).
+#   track-*   : 트랙별 병렬 잡 8개. 각자 자기 샤드(data/shards/{track}.json)만 만들고 아티팩트로 넘긴다.
+#               같은 파일을 동시에 쓰지 않으므로 충돌 0건. timeout 5분, 실패해도 폴백 샤드를 남긴다.
+#   finalize  : always() — 아티팩트를 모아 data/auto-content.json · runs-status.json · live-status.json 을
+#               한 번만 쓴다. git pull --rebase && git push 를 최대 5회 재시도해 non-fast-forward 로 멈추지 않는다.
+#
+# 속도: cron 은 5분마다 후보만 띄우고, 실제 간격은 data/autopilot-settings.json 의 speed_mode
+#       (standard 30분 · fast 15분 · turbo 10분)로 gate 잡이 판단한다.
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      max_parallel:
+        description: "동시 실행 트랙 수 (1~20, 기본 8)"
+        required: false
+        default: "8"
+      speed_mode:
+        description: "실행 속도 (standard 30분 / fast 15분 / turbo 10분)"
+        required: false
+        default: "standard"
+        type: choice
+        options:
+          - standard
+          - fast
+          - turbo
 permissions:
   contents: write
+concurrency:
+  group: nighthawk-autopilot
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
 jobs:
-  sync:
+  gate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      speed_mode: ${{ steps.gate.outputs.speed_mode }}
+      max_parallel: ${{ steps.gate.outputs.max_parallel }}
+      tracks_json: ${{ steps.gate.outputs.tracks_json }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: gate
+        env:
+          IN_SPEED_MODE: ${{ github.event.inputs.speed_mode }}
+          IN_MAX_PARALLEL: ${{ github.event.inputs.max_parallel }}
+        run: python scripts/speed_gate.py
+
+  # ── 병렬 트랙 8개 (GitHub Free 동시 20잡 안전선 안에서 최대 8+1잡) ──
+  track-monitor:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'monitor')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/autopilot_sync.py --out data/live-status.json --summary "$GITHUB_STEP_SUMMARY"
-      - run: |
+      - name: 앱·채널 15곳 점검
+        run: python scripts/track_runner.py --track monitor
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-monitor
+          path: data/shards/monitor.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-content:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'content')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 콘텐츠·블로그·스토어 입구
+        run: python scripts/track_runner.py --track content
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-content
+          path: data/shards/content.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-brief:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'brief')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 오늘의 계산 브리핑
+        run: python scripts/track_runner.py --track brief
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-brief
+          path: data/shards/brief.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-affiliate:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'affiliate')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 쿠팡 2트랙 · 해외 제휴
+        run: python scripts/track_runner.py --track affiliate
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-affiliate
+          path: data/shards/affiliate.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-youtube:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'youtube')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 유튜브 3채널
+        run: python scripts/track_runner.py --track youtube
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-youtube
+          path: data/shards/youtube.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-contests:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'contests')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 고상금 공모전 패키지
+        run: python scripts/track_runner.py --track contests
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-contests
+          path: data/shards/contests.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-discovery:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'discovery')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 신규 수익·영업 발굴
+        run: python scripts/track_runner.py --track discovery
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-discovery
+          path: data/shards/discovery.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  track-pop:
+    needs: gate
+    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'pop')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 마트 POP 틀
+        run: python scripts/track_runner.py --track pop
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-pop
+          path: data/shards/pop.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  # ── 합치기 — 트랙이 하나도 못 남겨도 항상 돌아 100% 기록을 남긴다 ──
+  finalize:
+    needs: [gate, track-monitor, track-content, track-brief, track-affiliate,
+            track-youtube, track-contests, track-discovery, track-pop]
+    if: always() && needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 트랙 샤드 모으기
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: data/shards
+          merge-multiple: true
+      - name: 샤드 확인
+        run: ls -la data/shards || true
+      - name: 합치기(자율 완결)
+        env:
+          SPEED_MODE: ${{ needs.gate.outputs.speed_mode }}
+          MAX_PARALLEL: ${{ needs.gate.outputs.max_parallel }}
+        run: python scripts/finalize_shards.py --event "$GITHUB_EVENT_NAME" --speed-mode "$SPEED_MODE" --max-parallel "$MAX_PARALLEL" --summary "$GITHUB_STEP_SUMMARY"
+      - name: 커밋 · 푸시 (최대 5회 재시도)
+        run: |
+          set -u
           git config user.name nighthawk-autopilot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/live-status.json data/auto-content.json
-          git diff --cached --quiet || git commit -m "chore(autopilot): 무인 점검 $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
-
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "바뀐 데이터가 없습니다."
+            exit 0
+          fi
+          git commit -m "chore(autopilot): 병렬 회차 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "푸시 성공 (시도 ${i})"
+                exit 0
+              fi
+            else
+              echo "rebase 실패 — ${i}회차 재시도"
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 3))
+          done
+          echo "::error::5회 재시도에도 푸시하지 못했습니다"
+          exit 1
