@@ -148,6 +148,8 @@
     var o = s.overall || {};
     var live = state.live;
     var percent = live ? live.percent : (typeof o.percent === "number" ? o.percent : 0);
+    // 실행 중인데 모든 잡이 끝나 보이는 순간(합치기 마무리)에도 100%로 단정하지 않는다.
+    if (live && live.run && live.run.status === "in_progress" && percent >= 100) percent = 99;
 
     var pEl = $("#pbPercent");
     if (pEl) pEl.textContent = percent;
