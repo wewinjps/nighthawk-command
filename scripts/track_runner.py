@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""나이트호크 병렬 트랙 실행기 — 잡 하나가 트랙 하나만 만들고, 자기 샤드 파일 하나에만 쓴다.
+
+왜 이렇게 하나
+  · GitHub Actions 무료 한도 안에서 트랙을 동시에 굴리면 회차 시간이 가장 느린 트랙 하나로 줄어든다.
+  · 여러 잡이 같은 파일(data/auto-content.json)을 동시에 쓰면 마지막에 쓴 잡 것만 남아 서로를 덮어쓴다.
+    그래서 각 잡은 data/shards/{track}.json 하나만 쓰고, 합치기는 finalize 잡 한 곳에서만 한다(충돌 0건).
+
+트랙
+  monitor   앱·채널 15곳 응답 점검            → data/live-status.json 재료
+  content   콘텐츠·블로그·스토어 입구          (content 6 · storefront 3)
+  brief     오늘의 계산 브리핑                 (brief 2, 환율·블로그 실측)
+  affiliate 쿠팡 2트랙 · 해외 제휴              (coupang 8 · affiliate 2)
+  youtube   유튜브 3채널                       (youtube 3)
+  contests  고상금 공모전 패키지                (contest 4)
+  discovery 신규 수익·영업 발굴                 (growth 5)
+  pop       마트 POP 틀                        (pop_templates 3)
+
+사용
+    python scripts/track_runner.py --track content
+    python scripts/track_runner.py --track monitor --out data/shards/monitor.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import autopilot_sync as A  # noqa: E402 - 같은 폴더의 함수·상수를 그대로 쓴다
+
+KST = A.KST
+SHARD_DIR = os.path.join(ROOT, "data", "shards")
+
+# 카테고리 표시 순서(합칠 때도 이 순서를 지킨다)
+CATEGORY_ORDER = ["brief", "content", "storefront", "contest", "growth",
+                  "youtube", "coupang", "affiliate"]
+
+# 트랙 정의 — max_parallel 입력은 이 순서(idx)대로 앞에서부터 켠다.
+TRACKS = {
+    "monitor":   {"idx": 1, "name": "앱·채널 점검", "categories": []},
+    "content":   {"idx": 2, "name": "콘텐츠·블로그", "categories": ["content", "storefront"]},
+    "brief":     {"idx": 3, "name": "일일 브리핑", "categories": ["brief"]},
+    "affiliate": {"idx": 4, "name": "쿠팡·해외제휴", "categories": ["coupang", "affiliate"]},
+    "youtube":   {"idx": 5, "name": "유튜브 3채널", "categories": ["youtube"]},
+    "contests":  {"idx": 6, "name": "공모전 패키지", "categories": ["contest"]},
+    "discovery": {"idx": 7, "name": "수익 발굴", "categories": ["growth"]},
+    "pop":       {"idx": 8, "name": "POP 틀", "categories": []},
+}
+TRACK_ORDER = [k for k, v in sorted(TRACKS.items(), key=lambda kv: kv[1]["idx"])]
+
+
+def target_of(track: str) -> int:
+    """트랙 목표 건수 — 생산 모듈의 CATEGORY_COUNT 를 그대로 쓴다."""
+    if track == "monitor":
+        return len(getattr(A, "TARGETS", []) or [])
+    if track == "pop":
+        return int(getattr(A, "POP_PER_RUN", 3) or 3)
+    cat = TRACKS[track]["categories"]
+    counts = getattr(A, "CATEGORY_COUNT", {}) or {}
+    return sum(int(counts.get(c, 0)) for c in cat)
+
+
+def _build(real_market: bool) -> dict:
+    """생산 모듈을 한 번 돌려 이번 회차 결과 전체를 받는다(트랙별로 필요한 조각만 샤드에 담는다)."""
+    if not getattr(A, "PRODUCTION_READY", False):
+        raise RuntimeError("production_bank 를 불러오지 못했습니다")
+    if real_market:
+        blog = A.check_blogspot()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fx_f = pool.submit(A.check_fx)
+            ts_f = pool.submit(A.check_tistory)
+            fx, ts = fx_f.result(), ts_f.result()
+    else:
+        fx = blog = ts = {"ok": False, "note": "이 트랙은 시장 데이터가 필요 없어 조회하지 않았습니다"}
+    return A.build_content(fx, blog, ts, A.load_pop_signatures())
+
+
+def monitor_payload() -> dict:
+    """앱·채널 15곳 헬스체크 — data/live-status.json 과 같은 모양으로 만든다."""
+    started = time.perf_counter()
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        blog = A.check_blogspot()
+        rows = list(pool.map(lambda it: A.check_target(it, blog), A.TARGETS))
+        fx_f = pool.submit(A.check_fx)
+        ts_f = pool.submit(A.check_tistory)
+        fx, ts = fx_f.result(), ts_f.result()
+
+    up = [r for r in rows if r["ok"]]
+    ms_values = [r["ms"] for r in rows if r["ok"]]
+    down = [r["name"] for r in rows if not r["ok"]]
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repo = os.environ.get("GITHUB_REPOSITORY", "wewinjps/nighthawk-command")
+    return {
+        "schema": 1,
+        "generated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "runner": "github-actions" if run_id else "manual",
+        "run": {"id": run_id, "url": f"{server}/{repo}/actions/runs/{run_id}" if run_id else ""},
+        "elapsed_ms": round((time.perf_counter() - started) * 1000),
+        "summary": {
+            "total": len(rows), "up": len(up), "down": len(down),
+            "down_names": down,
+            "avg_ms": round(sum(ms_values) / len(ms_values)) if ms_values else 0,
+        },
+        "targets": rows,
+        "metrics": {"fx": fx, "blog": blog, "tistory": ts},
+    }
+
+
+def run_track(track: str) -> dict:
+    t0 = time.perf_counter()
+    started_at = datetime.now(KST).isoformat(timespec="seconds")
+    shard = {
+        "schema": 1, "track": track, "name": TRACKS[track]["name"],
+        "idx": TRACKS[track]["idx"], "target": target_of(track),
+        "ok": False, "fallback": False, "error": "",
+        "started_at": started_at, "finished_at": "",
+        "elapsed_ms": 0, "run_id": os.environ.get("GITHUB_RUN_ID") or "",
+        "items": [], "pop_templates": [], "monitor": None, "meta": None,
+        "counts": {}, "done": 0,
+    }
+    try:
+        if track == "monitor":
+            payload = monitor_payload()
+            shard["monitor"] = payload
+            shard["done"] = payload["summary"]["up"]
+            shard["target"] = payload["summary"]["total"] or shard["target"]
+        elif track == "pop":
+            content = _build(real_market=False)
+            pops = content.get("pop_templates") or []
+            shard["pop_templates"] = pops
+            shard["done"] = len(pops)
+        else:
+            # 브리핑은 환율·블로그·티스토리 실측이 필요하다. 나머지는 정적 자료에서 나온다.
+            content = _build(real_market=(track == "brief"))
+            cats = TRACKS[track]["categories"]
+            items = [it for it in (content.get("items") or []) if it.get("category") in cats]
+            items.sort(key=lambda it: CATEGORY_ORDER.index(it.get("category"))
+                       if it.get("category") in CATEGORY_ORDER else 99)
+            shard["items"] = items
+            shard["done"] = len(items)
+            counts = {}
+            for it in items:
+                counts[it.get("category")] = counts.get(it.get("category"), 0) + 1
+            shard["counts"] = counts
+            if track == "content":
+                # 합치기 담당(finalize)이 쓸 골격 — 라벨·번들·정책 문구는 생산 모듈이 만든 것을 그대로 넘긴다.
+                meta = {k: v for k, v in content.items() if k not in ("items", "pop_templates")}
+                shard["meta"] = meta
+        shard["ok"] = True
+    except BaseException as exc:                       # noqa: BLE001 - 어떤 실패든 샤드는 남긴다
+        shard["ok"] = False
+        shard["fallback"] = True
+        shard["error"] = f"{type(exc).__name__}: {exc}"[:400]
+        print(f"[track] {track} 실패 → finalize 가 이전 결과로 이어받습니다: {shard['error']}")
+    shard["elapsed_ms"] = round((time.perf_counter() - t0) * 1000)
+    shard["finished_at"] = datetime.now(KST).isoformat(timespec="seconds")
+
+    os.makedirs(SHARD_DIR, exist_ok=True)
+    out = os.path.join(SHARD_DIR, f"{track}.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(shard, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+    print(f"[track] {track}({TRACKS[track]['name']}) {'완료' if shard['ok'] else '폴백'} · "
+          f"{shard['done']}/{shard['target']}건 · {shard['elapsed_ms']}ms → data/shards/{track}.json")
+    return shard
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--track", required=True, choices=list(TRACKS))
+    ap.add_argument("--out", default="")
+    args = ap.parse_args()
+    shard = run_track(args.track)
+    if args.out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)) or ".", exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(shard, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+    # 폴백이어도 잡은 성공으로 끝낸다 — 남은 트랙·finalize 가 계속 돌아야 하기 때문.
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=2.3.0">
+<link rel="stylesheet" href="styles.css?v=2.4.0">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -69,6 +69,65 @@
 <main>
   <!-- 대시보드 -->
   <section class="view is-active" id="view-dash">
+
+    <!-- 🛰 실시간 작업 현황판 — 지금 어디까지 왔는지(%), 트랙별, 최근 기록, 동시 실행·속도 설정 -->
+    <section class="block board" id="progressBoard">
+      <div class="block-head">
+        <h3>🛰 실시간 작업 현황판 <span class="muted" id="pbSource">GitHub Actions · 30초마다 자동 갱신</span></h3>
+        <div class="head-tools">
+          <span class="block-note" id="pbWhen">—</span>
+          <button class="btn-mini icon" id="pbRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
+        </div>
+      </div>
+
+      <div class="card pb-main">
+        <div class="pb-top">
+          <div class="pb-num"><b id="pbPercent">—</b><small>%</small></div>
+          <div class="pb-meta">
+            <div class="pb-badges">
+              <span class="pb-badge is-idle" id="pbState">대기 중</span>
+              <span class="pb-chip" id="pbRunTag" hidden></span>
+            </div>
+            <p class="pb-now" id="pbNow">현재 작업을 불러오는 중…</p>
+            <small class="pb-counts" id="pbCounts">—</small>
+          </div>
+        </div>
+        <div class="pb-bar"><i id="pbBar"></i></div>
+        <div class="pb-tracks" id="pbTracks"></div>
+        <p class="hint" id="pbHint">트랙 8개가 <b>동시에</b> 돌고, 마지막 <b>합치기</b> 잡이 결과를 한 파일로 모아 100%로 끝냅니다. 실행 중에는 GitHub Actions의 실제 잡·단계 진행률을 그대로 읽습니다.</p>
+      </div>
+
+      <div class="pb-cols">
+        <div class="card pb-log">
+          <h4>최근 작업 기록 <span class="pb-sub" id="pbLogNote">—</span></h4>
+          <div class="pb-log-wrap"><table class="pb-log-table" id="pbLogTable"></table></div>
+          <p class="hint">회차마다 <b>성공률·소요·생성 건수·자동 복구</b>를 남깁니다. 실패한 트랙은 이전 결과로 이어받고 그 사실을 여기에 표시합니다.</p>
+        </div>
+
+        <div class="card pb-set">
+          <h4>동시 실행 · 속도</h4>
+          <label class="pb-field" for="pbParallel">
+            <span>동시 실행 범위</span>
+            <select id="pbParallel"></select>
+          </label>
+          <p class="hint">GitHub Free 는 동시 20잡까지 돌 수 있습니다. 지금은 <b>트랙 8개 + 합치기 1잡</b>으로 안전선 안에서 최대로 씁니다.</p>
+          <div class="pb-field">
+            <span>실행 속도</span>
+            <div class="pb-speed" id="pbSpeed" role="radiogroup" aria-label="실행 속도">
+              <button type="button" data-speed="standard">표준 30분</button>
+              <button type="button" data-speed="fast">고속 15분</button>
+              <button type="button" data-speed="turbo">최대 10분</button>
+            </div>
+          </div>
+          <div class="pb-actions">
+            <button class="btn-mini" id="pbSave" type="button">설정 저장</button>
+            <button class="btn-mini accent" id="pbTurbo" type="button">⚡ 최대속도 동시 실행</button>
+          </div>
+          <p class="hint" id="pbSetOut">설정은 이 기기에 저장되고, GitHub 토큰(<b>오토파일럿 탭</b>의 GitHub PAT)이 있으면 저장소 설정 파일에도 남겨 다음 자동 실행부터 그대로 적용됩니다.</p>
+        </div>
+      </div>
+    </section>
+
     <div class="summary3" id="summary3">
       <article class="sum-card tone-money">
         <span class="sum-k">지금 수익</span>
@@ -696,7 +755,8 @@
 <script src="ops.js?v=2.5.0"></script>
 <script src="chat.js?v=2.2.0"></script>
 <script src="spaces.js?v=1.0.0"></script>
-<script src="app.js?v=2.4.0"></script>
+<script src="progress.js?v=3.0.0"></script>
+<script src="app.js?v=2.5.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
      · 일반 유저 화면에는 관리자 버튼이 없다. 앱 로고/타이틀 5회 연속 탭(2.5초 안) 또는 ?adm=1 로만 열린다.

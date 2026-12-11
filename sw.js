@@ -1,6 +1,6 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-2.8.0";   // 2026-12-12 · 국가별 통합 상품 허브(deals.html) · 통합 허브 동선 자동 삽입 · 추가 무료 매체(Substack·Lemon8)
+const CACHE = "nighthawk-2.9.0";   // 2026-12-12 · 실시간 작업 현황판(진행률 %) · 트랙 8개 병렬 회차 · 동시 실행/속도 설정
 const SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const SHELL = [
   "./ops.js",
   "./chat.js",
   "./spaces.js",
+  "./progress.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

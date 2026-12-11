@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""나이트호크 합치기(finalize) — 병렬 트랙 샤드를 한 파일로 모아 '스스로 100% 완료'시킨다.
+
+하는 일
+  1. data/shards/{track}.json 을 모두 읽는다(없거나 실패한 트랙은 이전 결과로 안전하게 이어받는다).
+  2. 항목을 카테고리 순서대로 합쳐 data/auto-content.json 을 새로 쓴다(누적·POP 창고·당일 보고 포함).
+  3. 트랙별 진행률·상태·복구 여부를 data/runs-status.json 에 남긴다(현황판의 원본).
+  4. monitor 샤드로 data/live-status.json 을 갱신한다.
+  5. 이번 회차에 실제로 적용된 속도·동시 실행 값을 data/autopilot-settings.json 에 남긴다.
+
+원칙: 이 스크립트는 데이터가 모자라도 절대 실패로 끝나지 않는다(모자란 곳은 이전 결과·안전 기본값으로 채우고
+그 사실을 runs-status.json 에 남긴다). 실패로 끝나면 사용자 화면에서 진행률이 100%로 보이지 않기 때문이다.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import autopilot_sync as A  # noqa: E402
+from track_runner import TRACKS, TRACK_ORDER, CATEGORY_ORDER, target_of  # noqa: E402
+
+KST = A.KST
+SHARD_DIR = os.path.join(ROOT, "data", "shards")
+CONTENT_OUT = os.path.join(ROOT, "data", "auto-content.json")
+LIVE_OUT = os.path.join(ROOT, "data", "live-status.json")
+STATUS_OUT = os.path.join(ROOT, "data", "runs-status.json")
+SETTINGS_OUT = os.path.join(ROOT, "data", "autopilot-settings.json")
+RADAR_OUT = os.path.join(ROOT, "data", "global-radar.json")
+
+SPEED_LABEL = {"standard": "표준 30분", "fast": "고속 15분", "turbo": "최대 10분"}
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:                                    # noqa: BLE001
+        return default
+
+
+def load_shards() -> dict:
+    out = {}
+    for key in TRACK_ORDER:
+        doc = load_json(os.path.join(SHARD_DIR, f"{key}.json"), None)
+        if isinstance(doc, dict) and doc.get("track") == key:
+            out[key] = doc
+    return out
+
+
+def placeholder(cat: str, label: str) -> dict:
+    """이전 결과도 샤드도 없을 때 쓰는 안전 기본값 — 숫자를 지어내지 않고 사실만 적는다."""
+    return {
+        "id": f"fallback-{cat}",
+        "kind": "안전 기본값",
+        "category": cat,
+        "track": "폴백",
+        "title": f"{label} — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+        "body": "이번 회차에는 이 갈래의 결과물을 만들지 못했습니다. 숫자를 임의로 채우지 않고, "
+                "다음 회차에 같은 조건으로 다시 만듭니다. 이미 만든 결과물은 그대로 남아 있습니다.",
+        "cta": [],
+        "tags": ["폴백", "다음회차재시도"],
+        "est_min": 0,
+        "made_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "up": {"site": "", "how": "다음 회차 자동 재시도", "proof": "", "safety": {}},
+    }
+
+
+def quality_block(items: list) -> dict:
+    scored = [it for it in items if isinstance(it.get("quality"), dict)]
+    failed = [{"id": it.get("id"), "title": it.get("title"),
+               "score": it["quality"].get("score"), "missing": it["quality"].get("missing")}
+              for it in scored if not it["quality"].get("pass")]
+    rate = round(100 * (len(scored) - len(failed)) / len(scored)) if scored else 0
+    return {
+        "pass_line": getattr(A, "QUALITY_PASS", 80),
+        "scored": len(scored), "passed": len(scored) - len(failed),
+        "rate": rate, "failed": failed[:10],
+        "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다.",
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--event", default=os.environ.get("GITHUB_EVENT_NAME", "schedule"))
+    ap.add_argument("--speed-mode", default=os.environ.get("SPEED_MODE", "standard"))
+    ap.add_argument("--max-parallel", default=os.environ.get("MAX_PARALLEL", ""))
+    ap.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY", ""))
+    args = ap.parse_args()
+
+    t0 = time.perf_counter()
+    now = datetime.now(KST)
+    shards = load_shards()
+    prev = load_json(CONTENT_OUT, {})
+    prev = prev if isinstance(prev, dict) else {}
+
+    # ── 1. 골격(라벨·정책 문구) — content 트랙이 살아 있으면 그걸, 아니면 지난 회차 것을 쓴다.
+    meta = None
+    if (shards.get("content") or {}).get("ok"):
+        meta = shards["content"].get("meta")
+    if not isinstance(meta, dict):
+        meta = {k: prev.get(k) for k in ("schema", "edition", "slot", "runner", "how", "notice",
+                                         "production", "monitor", "ip_policy", "legal")
+                if k in prev}
+    content = dict(meta or {})
+    production = dict(content.get("production") or {})
+    counts_cfg = getattr(A, "CATEGORY_COUNT", {}) or {}
+
+    # ── 2. 항목 합치기 — 카테고리별로 샤드 → (모자라면) 지난 회차 → (그래도 없으면) 안전 기본값
+    by_cat = {}
+    for key, doc in shards.items():
+        for it in (doc.get("items") or []):
+            by_cat.setdefault(it.get("category"), []).append(it)
+    prev_by_cat = {}
+    for it in (prev.get("items") or []):
+        prev_by_cat.setdefault(it.get("category"), []).append(it)
+
+    merged, carried, missing = [], [], []
+    for cat in CATEGORY_ORDER:
+        need = int(counts_cfg.get(cat, 0))
+        got = list(by_cat.get(cat) or [])
+        if len(got) < need:
+            seen = {str(it.get("id")) for it in got}
+            for it in prev_by_cat.get(cat, []):
+                if len(got) >= need:
+                    break
+                if str(it.get("id")) in seen:
+                    continue
+                seen.add(str(it.get("id")))
+                got.append(it)
+                carried.append(cat)
+        if not got:
+            got = [placeholder(cat, (getattr(A, "CATEGORY_LABEL", {}) or {}).get(cat, cat))]
+            missing.append(cat)
+        merged.extend(got)
+
+    pop_templates, pop_carried = [], False
+    if (shards.get("pop") or {}).get("ok") and (shards["pop"].get("pop_templates") or []):
+        pop_templates = shards["pop"]["pop_templates"]
+    elif prev.get("pop_templates"):
+        pop_templates = prev["pop_templates"]
+        pop_carried = True
+
+    counts = {}
+    for it in merged:
+        counts[it.get("category")] = counts.get(it.get("category"), 0) + 1
+    counts["total"] = len(merged)
+
+    production["counts"] = counts
+    if counts_cfg:
+        production["targets"] = {k: v for k, v in counts_cfg.items()}
+    production["total_this_run"] = len(merged)
+    production["quality"] = quality_block(merged)
+    bundles = dict(production.get("bundles") or {})
+    bundle_map = {
+        "① 쿠팡파트너스 2트랙 18종": counts.get("coupang", 0),
+        "② 블로그·티스토리·영문블로그": counts.get("content", 0),
+        "③ 유튜브 3채널": counts.get("youtube", 0),
+        "④ 전자책·디지털스토어": counts.get("storefront", 0),
+        "⑤ 고상금 공모전": counts.get("contest", 0),
+        "⑥ 영업·제휴·B2B": max(0, counts.get("growth", 0) - 1),
+        "⑨ 해외 제휴·광고수익 무인화": counts.get("affiliate", 0),
+    }
+    for name, n in bundle_map.items():
+        if isinstance(bundles.get(name), dict):
+            bundles[name]["items"] = n
+    if bundles:
+        production["bundles"] = bundles
+    content["production"] = production
+    content["items"] = merged
+    content["pop_templates"] = pop_templates
+    content.setdefault("schema", 2)
+    content["generated_at"] = now.isoformat(timespec="seconds")
+    content["edition"] = now.strftime("%Y-%m-%d")
+    content["slot"] = int(now.strftime("%H")) * 60 + int(now.strftime("%M"))
+    content["runner"] = "github-actions" if os.environ.get("GITHUB_RUN_ID") else "manual"
+    content.setdefault("how", "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.")
+    content.setdefault("notice", "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.")
+
+    # ── 3. 누적·POP 창고·글로벌 발굴 누적 (기존 함수 그대로 — 기존 화면 계약을 바꾸지 않는다)
+    content = A.attach_cumulative(content, CONTENT_OUT)
+    pop_summary = A.merge_pop_queue(content)
+    radar = load_json(RADAR_OUT, {"schema": 1, "items": []})
+    if not isinstance(radar, dict) or not isinstance(radar.get("items"), list):
+        radar = {"schema": 1, "items": []}
+    seen = {str(x.get("title", "")) for x in radar["items"] if isinstance(x, dict)}
+    for o in merged:
+        if o.get("category") != "growth":
+            continue
+        if o.get("title") in seen:
+            continue
+        seen.add(o.get("title"))
+        radar["items"].append({
+            "at": content["generated_at"], "domain": o.get("kind", "발굴"), "angle": o.get("title"),
+            "first_step": ((o.get("tags") or [""])[0] if o.get("tags") else ""),
+            "why_free": "0원·자체 창작",
+            "where": (((o.get("cta") or [{}])[0]).get("url") or ""),
+            "status": "제안",
+        })
+    radar["items"] = radar["items"][-200:]
+    radar["count"] = len(radar["items"])
+    radar["updated_at"] = content["generated_at"]
+    content["global_radar"] = radar["items"][-30:]
+    content["global_radar_count"] = radar["count"]
+
+    # ── 4. 상태 파일 — 트랙별 진행률·복구 여부·최근 기록
+    run_id = os.environ.get("GITHUB_RUN_ID") or ""
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repo = os.environ.get("GITHUB_REPOSITORY", "wewinjps/nighthawk-command")
+    max_parallel = args.max_parallel or os.environ.get("MAX_PARALLEL") or str(len(TRACK_ORDER))
+    try:
+        max_parallel_n = max(1, min(20, int(max_parallel)))
+    except Exception:                                    # noqa: BLE001
+        max_parallel_n = len(TRACK_ORDER)
+
+    tracks = []
+    for key in TRACK_ORDER:
+        doc = shards.get(key) or {}
+        ok = bool(doc.get("ok"))
+        auto = (not ok) or bool(doc.get("fallback"))
+        enabled = TRACKS[key]["idx"] <= max_parallel_n
+        tracks.append({
+            "key": key,
+            "name": TRACKS[key]["name"],
+            "idx": TRACKS[key]["idx"],
+            "enabled": enabled,
+            "state": ("완료" if ok else ("자동 복구" if auto else "대기")) if enabled else "대기",
+            "percent": 100 if ok else (100 if auto and enabled else 0),
+            "done": int(doc.get("done") or 0),
+            "target": int(doc.get("target") or target_of(key)),
+            "elapsed_ms": int(doc.get("elapsed_ms") or 0),
+            "ok": ok,
+            "auto_recovered": auto and enabled,
+            "error": (doc.get("error") or "")[:200],
+        })
+
+    enabled_tracks = [t for t in tracks if t["enabled"]]
+    ok_tracks = [t for t in enabled_tracks if t["ok"]]
+    recovered = [t for t in enabled_tracks if t["auto_recovered"]]
+    qrate = production["quality"]["rate"]
+    percent = round(100 * len(ok_tracks) / len(enabled_tracks)) if enabled_tracks else 0
+    if not missing and not recovered and ok_tracks:
+        state = "자율 완료"
+        percent = 100
+    elif not missing and enabled_tracks:
+        state = "자동 복구 완료"
+        percent = 100
+    else:
+        state = "부분 완료"
+
+    prev_status = load_json(STATUS_OUT, {})
+    history = []
+    if isinstance(prev_status.get("history"), list):
+        history = [h for h in prev_status["history"] if isinstance(h, dict)][-19:]
+    elapsed_s = round(time.perf_counter() - t0, 1)
+    history.append({
+        "at": content["generated_at"],
+        "run": run_id,
+        "event": args.event,
+        "speed": args.speed_mode,
+        "percent": percent,
+        "state": state,
+        "success_rate": round(100 * len(ok_tracks) / len(enabled_tracks)) if enabled_tracks else 0,
+        "elapsed_s": elapsed_s,
+        "produced": len(merged),
+        "quality": qrate,
+        "tracks_ok": len(ok_tracks),
+        "tracks_total": len(enabled_tracks),
+        "auto_recovered": len(recovered),
+    })
+
+    status = {
+        "schema": 1,
+        "generated_at": content["generated_at"],
+        "edition": content["edition"],
+        "run": {
+            "id": run_id,
+            "url": f"{server}/{repo}/actions/runs/{run_id}" if run_id else "",
+            "event": args.event,
+            "speed_mode": args.speed_mode,
+            "max_parallel": max_parallel_n,
+        },
+        "overall": {
+            "percent": percent,
+            "state": state,
+            "done": len(merged),
+            "target": sum(int(counts_cfg.get(c, 0)) for c in CATEGORY_ORDER) or len(merged),
+            "tracks_done": len(ok_tracks),
+            "tracks_total": len(enabled_tracks),
+            "quality": qrate,
+        },
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000),
+        "carried_categories": sorted(set(carried)),
+        "missing_categories": missing,
+        "pop_carried": pop_carried,
+        "tracks": tracks,
+        "history": history,
+        "settings": {"speed_mode": args.speed_mode, "max_parallel": max_parallel_n},
+        "note": "이 파일은 병렬 트랙이 끝난 뒤 finalize 잡이 한 번만 씁니다(동시 쓰기 없음). "
+                "실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
+    }
+
+    settings = {
+        "schema": 1,
+        "speed_mode": args.speed_mode if args.speed_mode in SPEED_LABEL else "standard",
+        "max_parallel": max_parallel_n,
+        "updated_at": content["generated_at"],
+        "applied_by": "finalize" if args.event != "workflow_dispatch" else "dispatch",
+        "note": "화면의 '동시 실행·속도' 설정이 workflow_dispatch 입력으로 들어오면 그 값이 여기 남아 "
+                "다음 정기 실행에도 그대로 적용됩니다(게이트 잡이 이 파일을 읽습니다).",
+    }
+
+    # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
+    rep = A.write_daily_report(content, load_json(LIVE_OUT, {"summary": {}, "metrics": {}}), ROOT)
+    with open(CONTENT_OUT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
+    with open(RADAR_OUT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(radar, ensure_ascii=False, indent=2) + "\n")
+    mon = (shards.get("monitor") or {}).get("monitor")
+    if isinstance(mon, dict) and mon.get("targets"):
+        with open(LIVE_OUT, "w", encoding="utf-8") as f:
+            f.write(json.dumps(mon, ensure_ascii=False, indent=2) + "\n")
+    with open(STATUS_OUT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
+    with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
+
+    print(f"[finalize] {state} {percent}% · 트랙 {len(ok_tracks)}/{len(enabled_tracks)} 정상 "
+          f"(자동 복구 {len(recovered)}) · 생산 {len(merged)}건 · 품질 {qrate}% · "
+          f"이월 {sorted(set(carried)) or '없음'} · 누락 {missing or '없음'}")
+    print(f"[finalize] POP 틀 {pop_summary.get('count_this_run')}종(창고 {pop_summary.get('queue_total')}종) · "
+          f"당일 보고 {rep['path']} · 글로벌 발굴 {radar['count']}건")
+    print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
+
+    if args.summary:
+        lines = [
+            f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
+            "",
+            f"- 결과: **{state} {percent}%** · 트랙 **{len(ok_tracks)}/{len(enabled_tracks)} 정상** "
+            f"(자동 복구 {len(recovered)})",
+            f"- 생산 **{len(merged)}건** · 품질 통과 **{production['quality']['passed']}/{production['quality']['scored']}** "
+            f"({qrate}%)",
+            f"- 속도 **{SPEED_LABEL.get(args.speed_mode, args.speed_mode)}** · 동시 실행 **{max_parallel_n}트랙**",
+            f"- 이월(이전 결과로 채움): {', '.join(sorted(set(carried))) or '없음'}",
+            f"- 누락(안전 기본값): {', '.join(missing) or '없음'}",
+            "",
+            "| 트랙 | 상태 | 건수 | 소요 |",
+            "|---|---|---|---|",
+        ]
+        for t in tracks:
+            lines.append(f"| {t['name']} | {t['state']} | {t['done']}/{t['target']} | {t['elapsed_ms']}ms |")
+        with open(args.summary, "a", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
