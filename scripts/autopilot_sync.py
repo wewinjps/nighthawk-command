@@ -43,7 +43,7 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     PER_DAY_TOTAL = 516
     RUNS_PER_DAY = 12
     POP_PER_RUN = 3
-    POP_QUEUE_KEEP = 240
+    POP_QUEUE_KEEP = 400
     POP_TYPE_LABEL = {"텍스트 전용": "텍스트 전용", "사진형": "사진형",
                       "계절·특정데이": "계절·특정데이", "이미지 테마": "이미지 테마"}
     print(f"[autopilot] 생산 모듈을 읽지 못했습니다: {_exc.__class__.__name__}", file=sys.stderr)
@@ -506,7 +506,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                 "count_this_run": len(pop_templates),
                 "types": list(POP_TYPE_LABEL.values()),
                 "queue_file": "data/pop-templates-queue.json",
-                "note": "마트 POP 신규 틀을 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 43건 숫자에는 포함하지 않습니다.",
+                "note": "마트 POP 신규 틀을 실행 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마) 더 만들어 창고에 쌓습니다. 43건 숫자에는 포함하지 않습니다.",
             },
         },
         "monitor": {
@@ -626,8 +626,8 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
     피드용 설명문(body)은 빼서 파일이 무수히 커지지 않게 한다.
     """
     doc = {"schema": 1, "updated_at": "", "count": 0, "keep_max": POP_QUEUE_KEEP,
-           "source": "scripts/production_bank.py build_pop_templates — 2시간마다 3종",
-           "note": "텍스트 전용·사진형·계절/특정데이·이미지 테마를 골고루 쌓습니다. 오래된 틀부터 밀려납니다.",
+           "source": "scripts/production_bank.py build_pop_templates — 실행 회차마다 3종",
+           "note": "텍스트 전용·사진형·계절/특정데이·이미지 테마를 골고루 쌓습니다. 오래된 틀부터 밀려납니다(최근 400종).",
            "by_type": {}, "items": []}
     try:
         with open(POP_QUEUE_OUT, encoding="utf-8") as f:
@@ -668,7 +668,7 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
         "queue_total": doc["count"],
         "by_type": by_type,
         "file": "data/pop-templates-queue.json",
-        "note": "POP 틀 창고는 최근 %d종만 유지합니다(2시간마다 3종 → 하루 36종)." % POP_QUEUE_KEEP,
+        "note": "POP 틀 창고는 최근 %d종만 유지합니다(실행 회차마다 3종씩 추가)." % POP_QUEUE_KEEP,
     }
     if dropped:
         summary["dropped"] = dropped
