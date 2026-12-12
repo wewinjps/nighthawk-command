@@ -54,6 +54,18 @@ env:
   HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
   BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
   GOOGLE_OAUTH_TOKEN: ${{ secrets.GOOGLE_OAUTH_TOKEN }}
+  # ── 공식 SNS 발행 커넥터(scripts/social_publish.py) ────────────────────────────
+  #   유튜브: 2026-12-13 실계정(Haebom Studio) 업로드 검증 완료 — Secrets 등록됨
+  #   핀터레스트·인스타: Secrets 미등록(심사·계정 결정 대기). 값이 비면 스크립트가 '대기'로 본다.
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+  PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+  PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+  PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+  PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+  META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+  IG_USER_ID: ${{ secrets.IG_USER_ID }}
 
 jobs:
   gate:
