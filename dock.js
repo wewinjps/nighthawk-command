@@ -273,6 +273,7 @@
     var st = $("#ldState");
     if (st) {
       if (running) st.innerHTML = '<b>' + esc(state.api.current) + '</b> 진행 중';
+      else if (!state.status) st.textContent = "기록 불러오는 중…";
       else if (o.state) st.textContent = "마지막 회차 " + o.state + " · " + hhmm(s.generated_at) + " 시작";
       else st.textContent = "첫 회차를 기다리는 중";
     }
@@ -286,15 +287,16 @@
 
     var dEl = $("#ldLive");
     var lp = livePub();
-    if (dEl) dEl.textContent = lp.today + "개";
+    var loaded = !!state.status;
+    if (dEl) dEl.textContent = loaded ? lp.today + "개" : "—";
     var dSub = $("#ldLiveSub");
-    if (dSub) dSub.textContent = "이번 회차 " + lp.thisRun + "개 · 카탈로그 " + lp.catalog + "종";
+    if (dSub) dSub.textContent = loaded ? ("이번 회차 " + lp.thisRun + "개 · 카탈로그 " + lp.catalog + "종") : "불러오는 중…";
     var poEl = $("#ldPosted");
-    if (poEl) poEl.textContent = t.doneExec + "건";
+    if (poEl) poEl.textContent = loaded ? t.doneExec + "건" : "—";
     var poSub = $("#ldPostedSub");
-    if (poSub) poSub.textContent = "업로드·제출 " + t.doneExec + "건 · 오늘 완료 " + t.done + "건";
+    if (poSub) poSub.textContent = loaded ? ("업로드·제출 " + t.doneExec + "건 · 오늘 완료 " + t.done + "건") : "불러오는 중…";
     var cEl = $("#ldTotal");
-    if (cEl) cEl.textContent = cumulative() + "건";
+    if (cEl) cEl.textContent = loaded ? cumulative() + "건" : "—";
     var pSub = $("#ldPercentSub");
     if (pSub) pSub.textContent = (o.tracks_done || 0) + "/" + (o.tracks_total || 8) + " 트랙 · 품질 " + (o.quality || 0) + "%";
 
