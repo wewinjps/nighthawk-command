@@ -53,6 +53,11 @@ EXTERNAL_KEYS = {
 }
 AUTH_WORDS = ("로그인", "캡차", "본인인증", "인증번호", "2차 인증", "OTP", "접수 사이트", "심사 제출")
 
+# 이미 끝났거나(접수완료) 실제 공고가 없어 닫은(종결) 건은 돌파 대기 큐에 다시 올리지 않는다.
+# 2026-12-12 피클 검증: K-water·신용보증재단·UGREEN 접수 완료, 공공데이터(2026 예선 종료)·
+# 대구·경남 생활 아이디어(공고 없음)·Devpost 생성형AI(공고 미특정) 종결.
+SKIP_STATUS = {"완료", "접수완료", "게시완료", "종결", "중복", "보류"}
+
 RUBRIC = [
     ("본문 900자 이상", 25),
     ("판매·유입 링크(CTA)", 20),
@@ -190,8 +195,12 @@ def collect():
             "url": it.get("platform_url") or it.get("url") or "",
         }
         scored += 1
+        if str(it.get("status") or "") in SKIP_STATUS:
+            continue                              # 완료·종결·중복 — 돌파 대기 아님
+        if it.get("blocked_note"):
+            rec["reason"] = str(it.get("blocked_note"))
         if needs_external(it):
-            rec["reason"] = reason_of(it)
+            rec["reason"] = str(it.get("blocked_note") or reason_of(it))
             rec["fix_cmd"] = fix_cmd(it)
             rec.pop("missing", None)
             queue.append(rec)
