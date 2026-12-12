@@ -113,9 +113,12 @@
     var card = document.createElement("details");
     card.className = "feedcard pcard";
     if (open) card.open = true;
+    var A = window.NH_ACTOR;
     var tags = (it.tags || []).slice(0, 4).map(function (t) {
       return '<span class="tagchip">' + esc(t) + "</span>";
     }).join("");
+    /* 누가 기획·제작했고 누가 마무리하는지 — 카드마다 한 번에 보이게 */
+    var who = A ? A.pair(it, { xs: true }) : "";
     var meta = [];
     if (it.wave_label) meta.push("🧩 " + it.wave_label);
     if (it.est_min) meta.push("⏱ " + it.est_min + "분");
@@ -131,7 +134,7 @@
         '<span class="pcard-title">' + esc(it.title) + "</span>" +
         '<span class="pcard-open" aria-hidden="true">＋</span>' +
       "</summary>" +
-      '<div class="pmeta">' + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + tags + "</div>" +
+      '<div class="pmeta">' + who + meta.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + tags + "</div>" +
       '<div class="feed-body" hidden></div>' +
       '<div class="feed-cta">' + cta + "</div>";
     // 회차 33건이 한 화면에 들어오므로 본문은 펼칠 때 처음 한 번만 그립니다(폰에서 버벅임 방지).
@@ -152,6 +155,13 @@
       try { window.NH_ITEM.attach(card, window.NH_ITEM.fromFeed(it, it.made_at || "")); } catch (e) {}
     }
     return card;
+  }
+
+  function whoLine(cat) {
+    var A = window.NH_ACTOR;
+    if (!A) return "";
+    var made = (cat === "contest" || cat === "content" || cat === "storefront") ? "captain" : "night";
+    return '<span class="prod-who">' + A.badge(made, { xs: true, made: true }) + A.badge("pickle", { xs: true }) + "</span>";
   }
 
   function renderSummary(d) {
@@ -244,8 +254,7 @@
           var tsec = document.createElement("section");
           tsec.className = "prod-group";
           tsec.innerHTML = '<div class="prod-group-head"><h4>' + esc(t[1]) +
-            "</h4><span>" + part.length + "건</span></div>";
-          var tfeed = document.createElement("div");
+            "</h4>" + whoLine("coupang") + "<span>" + part.length + "건</span></div>";          var tfeed = document.createElement("div");
           tfeed.className = "feed";
           part.forEach(function (it, i) { tfeed.appendChild(renderCard(it, i === 0)); });
           tsec.appendChild(tfeed);
@@ -256,7 +265,7 @@
       var sec = document.createElement("section");
       sec.className = "prod-group";
       sec.innerHTML = '<div class="prod-group-head"><h4>' + EMOJI[cat] + " " + esc(TITLE[cat]) +
-        "</h4><span>" + list.length + "건</span></div>";
+        "</h4>" + whoLine(cat) + "<span>" + list.length + "건</span></div>";
       var feed = document.createElement("div");
       feed.className = "feed";
       list.forEach(function (it, i) { feed.appendChild(renderCard(it, i === 0)); });
@@ -269,7 +278,7 @@
       var q = (d.pop && d.pop.queue_total) || 0;
       var psec = document.createElement("section");
       psec.className = "prod-group";
-      psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 신규 틀</h4><span>' +
+      psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 신규 틀</h4>' + whoLine("pop") + "<span>" +
         pops.length + "건" + (q ? " · 창고 " + q + "종" : "") + "</span></div>";
       var pfeed = document.createElement("div");
       pfeed.className = "feed";

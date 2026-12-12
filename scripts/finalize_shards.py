@@ -249,6 +249,8 @@ def main() -> int:
             "key": key,
             "name": TRACKS[key]["name"],
             "idx": TRACKS[key]["idx"],
+            # 담당 주체 — 무인 트랙은 전부 나이트(GitHub Actions)가 돌린다(화면 배지용).
+            "actor": "나이트",
             "enabled": enabled,
             "state": ("완료" if ok else ("자동 복구" if auto else "대기")) if enabled else "대기",
             "percent": 100 if ok else (100 if auto and enabled else 0),

@@ -10,7 +10,7 @@ URL = "file://" + os.path.join(HERE, "index.html")
 OUT = os.path.join(HERE, "verify")
 os.makedirs(OUT, exist_ok=True)
 
-VIEWS = ["dash", "apps", "channels", "contests", "desk"]
+VIEWS = ["main", "revenue", "apps", "reports", "settings"]
 SIZES = [("mobile", 390, 844), ("desktop", 1280, 800)]
 
 errors = []
@@ -38,7 +38,7 @@ with sync_playwright() as p:
             failed += 1 if bad else 0
             print(f"{label:7s} {view:9s} scrollW={over['doc']:4d} win={over['win']:4d} "
                   f"{'OVERFLOW ' + str(over['wide']) if bad else 'ok'}")
-            page.screenshot(path=os.path.join(OUT, f"{label}-{view}.png"), full_page=(view != "dash"))
+            page.screenshot(path=os.path.join(OUT, f"{label}-{view}.png"), full_page=(view != "main"))
 
         # 실제 데이터 렌더 확인
         counts = page.evaluate(

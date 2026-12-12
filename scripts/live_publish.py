@@ -1273,6 +1273,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         for p in out["pages"]:
             out["done_entries"].append({
                 "key": f"live:{date}:{p['path']}", "at": p["at"], "kind": "자동",
+                "actor": "나이트", "made_by": "나이트",
                 "bundle": "🌐 라이브 발행", "status": "배포 완료" if pushed else "생성 완료(커밋 대기)",
                 "title": f"{p['title']}",
                 "link": p["url"],
@@ -1280,6 +1281,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
             })
         out["done_entries"].append({
             "key": f"live:{date}:catalog:{slot}", "at": cat_rec["at"], "kind": "자동",
+            "actor": "나이트", "made_by": "나이트",
             "bundle": "🌐 라이브 발행", "status": "갱신 완료" if pushed else "생성 완료(커밋 대기)",
             "title": f"POP 틀 카탈로그 갱신 — 전체 {len(pop_all)}종(이번 회차 신규 {len([1 for k, o, r, u, pg, t in rendered if k == 'pop'])}종)",
             "link": cat_rec["url"],

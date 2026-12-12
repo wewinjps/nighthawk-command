@@ -1067,6 +1067,14 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+PLAN_CATEGORIES = {"contest", "content", "storefront"}
+
+
+def _made_by(category: str) -> str:
+    """이 카드를 기획·검수한 주체 — 공모전·콘텐츠·스토어 설계는 캡틴, 나머지 무인 생성은 나이트."""
+    return "캡틴" if (category or "") in PLAN_CATEGORIES else "나이트"
+
+
 def _queue_key(it: dict) -> str:
     return f"{it.get('category', '')}|{str(it.get('title') or '').strip()}"
 
@@ -1099,6 +1107,8 @@ def _merge_queue(old: list, content: dict) -> list:
             "proof": up.get("proof", ""), "score": qq.get("score", 0),
             "safety": up.get("safety") or {},
             "status": "업로드 대기", "rounds": 1,
+            # 담당 주체 — 마무리(외부 업로드·게시)는 피클, 그 앞 제작·기획은 made_by.
+            "actor": "피클", "made_by": _made_by(it.get("category", "")),
         }
         k = _queue_key(row)
         if k in rows:
@@ -1138,6 +1148,7 @@ def _round_entry(content: dict, payload: dict, date: str) -> dict | None:
     run = ((payload or {}).get("run") or {})
     return {
         "at": at, "key": f"round:{date}:{slot}", "kind": "자동",
+        "actor": "나이트", "made_by": "나이트",
         "bundle": "🤖 무인 회차 반영",
         "title": (f"회차 #{slot} — " if slot is not None else "") + " · ".join(bits),
         "status": "반영 완료",
@@ -1196,6 +1207,9 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
         auto.append(entry)
         day["auto"] = auto[-60:]
     # 실제로 라이브에 올라간 것(자동 발행 페이지·POP 카탈로그·피클이 올린 글)은 '실제 완료'로 넣는다.
+    for x in day["done"]:
+        if isinstance(x, dict) and not x.get("actor"):
+            x["actor"] = "나이트" if x.get("kind") == "자동" else "피클"
     for d in (extra_done or []):
         if not isinstance(d, dict):
             continue

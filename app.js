@@ -451,9 +451,37 @@
   }
 
   /* ── 탭 ── */
+  /* 2026-12-12 #30948 — 9개 탭을 5개 묶음으로 통합. 한 묶음이 여러 화면을 보여준다. */
+  var GROUP = {
+    main: ["dash"],
+    revenue: ["revenue", "contests"],
+    apps: ["apps"],
+    reports: ["reports", "ops"],
+    settings: ["autopilot", "monitor", "desk"]
+  };
+  var VIEW_GROUP = {
+    dash: "main", revenue: "revenue", contests: "revenue", apps: "apps",
+    reports: "reports", ops: "reports", autopilot: "settings", monitor: "settings", desk: "settings"
+  };
+  var TAB_GUIDE = {
+    main: "지금 누가 몇 %로 돌고 무엇이 실제로 나왔는지 — 결과가 1순위인 화면입니다.",
+    revenue: "지금 바로 결과를 내는 일 — 수익화 트랙 · 마감 임박 공모전 · 무인 생산 33건.",
+    apps: "앱 10개의 주소·관리자모드·POP 카탈로그를 복사해 바로 엽니다.",
+    reports: "누가(피클·캡틴·나이트) 무엇을 끝냈는지 날짜별로 보고, 앞으로 할 일을 봅니다.",
+    settings: "동시 실행·속도, AI 키·PAT, 모니터링, 메모 — 평소엔 건드리지 않습니다."
+  };
   function showView(name) {
-    $$(".view").forEach(function (v) { v.classList.toggle("is-active", v.id === "view-" + name); });
-    $$(".tab").forEach(function (t) { t.classList.toggle("is-active", t.dataset.view === name); });
+    var group = GROUP[name] ? name : (VIEW_GROUP[name] || "main");
+    var ids = GROUP[group].map(function (v) { return "view-" + v; });
+    $$(".view").forEach(function (v) { v.classList.toggle("is-active", ids.indexOf(v.id) >= 0); });
+    $$(".tab").forEach(function (t) { t.classList.toggle("is-active", t.dataset.view === group); });
+    var guide = $("#tabGuide");
+    if (guide) guide.textContent = TAB_GUIDE[group] || "";
+    try { history.replaceState(null, "", "#view-" + group); } catch (e) {}
+    if (name !== group) {
+      var el = $("#view-" + name);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    }
     window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
   }
   function initTabs() {
@@ -463,8 +491,21 @@
     $$("[data-goto]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); showView(a.dataset.goto); });
     });
+    /* 묶음 안 이동 칩 — 같은 탭 안의 섹션으로 스크롤 */
+    $$("[data-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var el = document.getElementById(b.getAttribute("data-scroll"));
+        if (!el) return;
+        var box = el.closest(".view");
+        if (box && !box.classList.contains("is-active")) {
+          showView(box.id.replace("view-", ""));
+        }
+        setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 40);
+        $$(".subnav-b").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+      });
+    });
     var h = (location.hash || "").replace("#view-", "");
-    if (h && $("#view-" + h)) showView(h);
+    if (h && ($("#view-" + h) || GROUP[h])) showView(h);
   }
 
   /* 다른 모듈(직통 대화·항목 상세)이 탭 전환과 토스트를 쓸 수 있게 내보낸다 */
@@ -561,9 +602,11 @@
     if (dd) dd.textContent = "오늘 " + today + "건 · 이번 주 " + week + "건";
     var dsub = $("#sumDdaySub");
     if (dsub) dsub.textContent = near ? "가장 가까운: " + near.name + " (" + ddayLabel(msUntil(near.date)) + ")" : "예정된 마감 없음";
-
-    /* 무인 생산 카드 — 앱·채널 헬스체크는 '모니터링' 화면 담당이므로 대시보드에는 생산량만 둔다. */
-    /* 세 번째 카드는 '오늘 실제 완료' — 숫자는 loadTodayActual()이 채운다(생산 건수보다 완료가 먼저). */
+    /* 메인 핵심 지표의 4번째 칸 — 같은 계산을 그대로 쓴다(중복 카드 대신 한 곳에만) */
+    var kd = $("#kDday");
+    if (kd) kd.textContent = near ? ddayLabel(msUntil(near.date)) : "—";
+    var kds = $("#kDdaySub");
+    if (kds) kds.textContent = near ? (near.name.length > 22 ? near.name.slice(0, 22) + "…" : near.name) + " · 이번 주 " + week + "건" : "예정된 마감 없음";
   }
 
   /* ── 통합 검색 ── */
@@ -758,6 +801,19 @@
           ls.textContent = "실제 게시·제출 " + (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " +
             (pend.pending || 0) + "건 · 누적 완료 " + (cum != null ? cum + "건" : "—");
         }
+        /* 메인 핵심 지표 4칸 */
+        var kd = $("#kDone");
+        if (kd) kd.textContent = doneN != null ? doneN + "건" : "—";
+        var kds = $("#kDoneSub");
+        if (kds) kds.textContent = "🥒 게시·제출 " + (doneExec != null ? doneExec : "—") + "건 · 🦅 무인 반영 " + (autoN || 0) + "회";
+        var kl = $("#kLive");
+        if (kl) kl.textContent = liveN != null ? liveN + "개" : "—";
+        var kls = $("#kLiveSub");
+        if (kls) kls.textContent = "카탈로그 " + ((pub.catalog || {}).count || 0) + "종 · HTTP 검증 " + ((pub.verified || []).length || 0) + "건";
+        var kp = $("#kPending");
+        if (kp) kp.textContent = (pend.pending != null ? pend.pending : queued) + "건";
+        var kps = $("#kPendingSub");
+        if (kps) kps.textContent = "대기 카드 " + (queued != null ? queued : "—") + "건 · 누적 완료 " + (cum != null ? cum + "건" : "—");
         var asOf = $("#asOf");
         if (asOf) {
           var stamp = rep && rep.updated_at ? fmtDate(rep.updated_at) : "";

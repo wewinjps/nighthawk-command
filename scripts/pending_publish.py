@@ -155,6 +155,14 @@ def load_queue() -> dict:
     return q
 
 
+PLAN_CATEGORIES = {"contest", "content", "storefront"}
+
+
+def _made_by(category: str) -> str:
+    """이 카드를 기획·검수한 주체 — 공모전·콘텐츠·스토어는 캡틴, 나머지 무인 생성은 나이트."""
+    return "캡틴" if (category or "") in PLAN_CATEGORIES else "나이트"
+
+
 def build(content: dict | None = None) -> dict:
     """이번 회차 카드에서 '바로 올릴 수 있는' 대기 항목을 만든다(이미 있는 id 는 상태 보존)."""
     content = content if isinstance(content, dict) else (_load(CONTENT, {}) or {})
@@ -193,6 +201,9 @@ def build(content: dict | None = None) -> dict:
                 "platform_key": key,
                 "bundle": it.get("kind") or cat,
                 "category": cat,
+                # 담당 주체 — 마무리(외부 로그인·게시·제출)는 피클, 기획·검수는 캡틴, 무인 제작은 나이트.
+                "actor": "피클",
+                "made_by": _made_by(cat),
                 "priority": PRIORITY.get(cat, 9),
                 "title": title,
                 "body": _body(it, note),
@@ -297,6 +308,8 @@ def _record_daily(item: dict) -> None:
         "link": item.get("publish_url") or "",
         "evidence": f"pending-publish {item['id']} → 실제 발행 URL 기록",
         "kind": "실행",
+        "actor": item.get("actor") or "피클",
+        "made_by": item.get("made_by") or _made_by(item.get("category") or ""),
     }
     done = [d for d in done if d.get("key") != entry["key"]]
     done.append(entry)

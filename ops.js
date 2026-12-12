@@ -46,7 +46,7 @@
     { id: "op-store", owner: "캡틴 AI", kind: "스토어 입구", title: "🛒 스토어 입구·상세페이지 전환 카피 개선 (검로드·크티·마플샵·그로블·돌파구·영문블로그)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
       detail: "자체 앱을 뺀 외부 스토어의 입구(프로필·배너·상품명·첫 이미지·상세 첫 3줄·FAQ·번들 링크)를 회차마다 진단하고 붙여넣을 문구까지 만듭니다. 생산 라인 '스토어 입구' 18건/회차 + 오토파일럿 「스토어 입구·전환율 업그레이드」 4단계.",
       checklist: ["입구 5문항 O/X 진단", "대표 상품 상세 첫 3줄 교체안", "번들·상위 상품 링크 1개 이상", "적용 후 7일 방문→클릭→결제 숫자"], url: "https://wewinjps.github.io/nighthawk-command/#view-content" },
-    { id: "op-channels", owner: "캡틴 AI", kind: "채널", title: "🛒 채널 6곳 상태·수익 모니터링 (부크크·돌파구·크몽·그로블·Google Play·Notion)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+    { id: "op-channels", owner: "나이트", kind: "채널", title: "🛒 채널 6곳 상태·수익 모니터링 (부크크·돌파구·크몽·그로블·Google Play·Notion)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
       detail: "부크크 1·2·3호 판매중·11호 심사 · 돌파구 5종 승인 · 크몽 #903925 심사중 · 그로블 4종 판매예정 · Google Play 북스 정산 계좌(••••524) 연결·세금 인증 완료(시험입금 153원 확인) · Notion 게시. 상태 변화와 판매 수를 기록하고 사람이 필요한 지점만 피클에게 넘깁니다.",
       checklist: ["판매·심사 상태 변화 기록", "정산 금액 변동 확인", "사람이 필요한 인증만 피클 인계"], url: "https://github.com/wewinjps/nighthawk-command/actions" },
     { id: "op-groble-pay", owner: "피클", kind: "인증", title: "그로블 판매자 인증 — 통장 사본·주민번호 1회용 (1단계 남음)", repeat: "", when: "", status: "인증 대기", tone: "wait",
@@ -65,10 +65,10 @@
     { id: "op-funding", owner: "피클", kind: "지원금", title: "창업지원금·정부지원 일정", repeat: "", when: "", status: "준비", tone: "wait",
       detail: "초기창업패키지·사회적기업·대구 상주기업 등 지원사업은 법인 설립 후 순서로 진행합니다. 마감이 급한 것만 먼저 접수합니다.",
       checklist: ["법인 설립 후 신청 가능 여부 확인", "사업계획서 최신본 유지", "마감 30일 내 공고 3건 추적"], url: "" },
-    { id: "op-actions", owner: "캡틴 AI", kind: "무인", title: "📡 모니터링 — 앱·채널 17곳 헬스체크 (회차마다)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+    { id: "op-actions", owner: "나이트", kind: "무인", title: "📡 모니터링 — 앱·채널 17곳 헬스체크 (회차마다)", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
       detail: "autopilot_sync.py가 자체 앱 9개·수익 채널 6곳의 응답·지연·환율·블로그 글 수를 점검해 data/live-status.json에 남깁니다. 생산 라인과 분리해 '모니터링' 화면에서만 봅니다. Render 무료 티어는 슬립을 재시도로 가려냅니다.",
       checklist: ["마지막 실행 성공 확인", "응답 없는 사이트 확인", "Render 콜드 스타트 여부 확인"], url: "https://github.com/wewinjps/nighthawk-command/actions" },
-    { id: "op-discover", owner: "캡틴 AI", kind: "무인", title: "🦅 무인 생산 라인 — 회차 핵심 묶음 33건 (콘텐츠 6·스토어 3·공모전 4·발굴 5·유튜브 3·쿠팡 2트랙 8·해외 제휴 2·브리핑 2) + 마트 POP 틀 3종", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
+    { id: "op-discover", owner: "나이트", kind: "무인", title: "🦅 무인 생산 라인 — 회차 핵심 묶음 33건 (콘텐츠 6·스토어 3·공모전 4·발굴 5·유튜브 3·쿠팡 2트랙 8·해외 제휴 2·브리핑 2) + 마트 POP 틀 3종", repeat: "2시간마다", when: "", status: "가동", tone: "ok",
       detail: "production_bank.py가 회차마다 고품질 핵심 묶음 33건(콘텐츠·카피 6, 스토어 입구 3, 고상금 공모전 4(권리 100% 고지·이전형 게이트), 발굴 5, 유튜브 3채널, 쿠팡 2트랙 8, 해외 제휴·광고수익 2, 브리핑 2)과 마트 POP 신규 틀 3종을 만들어 data/auto-content.json·data/pop-templates-queue.json에 남깁니다. 같은 카드는 회차가 돌아도 한 번만 세고(중복 부풀리기 금지), 실제로 올림·제출한 건만 당일 보고의 '완료'로 남깁니다. 0원·자체 창작·금칙어 0건.",
       checklist: ["이번 회차 핵심 묶음 33건·품질 통과율 확인", "업로드 대기 카드의 올릴 곳·순서 확인", "쿠팡 2트랙 8건 확인(대가성 고지·채널별 하루 상한 포함)", "피클 친구추천 실제 링크·7일 주기 점검 확인 · 해외 제휴(아마존·K뷰티) 신청 상태 확인", "POP 틀 3종 확인(텍스트·사진·계절테마)", "스토어 입구 3건 중 1건 실제 적용", "공모전 4건 권리 고지·이전형 게이트 확인", "오늘 완료·업로드 내역을 업무 보고에 기록"], url: "https://wewinjps.github.io/nighthawk-command/#view-dash" }
   ];
@@ -117,7 +117,7 @@
       var urgent = (function () { var ms = whenMs(it); return ms != null && ms - Date.now() < 3 * 86400000; })();
       return '<article class="ops-row' + (done ? " is-done" : "") + '" data-ops="' + esc(it.id) + '" tabindex="0" role="button">' +
         '<div class="ops-left"><span class="ops-dd' + (urgent ? " hot" : "") + '">' + esc(dd) + "</span>" +
-        '<span class="ops-owner ' + (it.owner === "피클" ? "own-pickle" : it.owner === "캡틴 AI" ? "own-cap" : "own-both") + '">' + esc(it.owner) + "</span></div>" +
+        '<span class="ops-owner ' + (it.owner === "피클" ? "own-pickle" : (it.owner || "").indexOf("캡틴") === 0 ? "own-cap" : it.owner === "나이트" ? "own-night" : "own-both") + '">' + (window.NH_ACTOR ? window.NH_ACTOR.label(it.owner) : esc(it.owner)) + "</span></div>" +
         '<div class="ops-mid"><b>' + esc(it.title) + "</b><small>" + esc(it.kind) + (it.repeat ? " · " + esc(it.repeat) : "") +
         (it.status ? " · " + esc(it.status) : "") + "</small></div>" +
         '<button type="button" class="ops-done" data-done="' + esc(it.id) + '" aria-label="완료">' + (done ? "✓" : "○") + "</button>" +

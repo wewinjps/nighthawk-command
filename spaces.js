@@ -500,7 +500,15 @@
       '<div class="rev-safe"><b>🚦 안전선</b> ' + (P.safety || []).map(esc).join(" · ") + "</div>";
   }
 
-  var REP = { tab: "today", day: "", index: null };
+  var REP = { tab: "today", day: "", index: null, actor: "전체" };
+  function actorPass(item) {
+    if (REP.actor === "전체") return true;
+    var A = window.NH_ACTOR;
+    if (!A) return true;
+    var k = A.of(item);
+    if (k === A.norm(REP.actor)) return true;
+    return A.madeOf(item) === A.norm(REP.actor);
+  }
   function fetchJson(url) {
     return fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -516,15 +524,22 @@
   }
   function doneRow(e) {
     var isAuto = e.kind === "자동";
-    return '<li class="rep-done-row' + (isAuto ? " is-auto" : "") + '"><span class="tagchip">' + esc(e.bundle || e.track || "업무") + '</span>' +
-      (isAuto ? '<span class="rep-kind">자동</span>' : "") +
+    var A = window.NH_ACTOR;
+    return '<li class="rep-done-row' + (isAuto ? " is-auto" : "") + '">' +
+      '<span class="rep-done-top">' + (A ? A.badge(A.of(e), { xs: true }) : "") +
+        (A && A.madeOf(e) !== A.of(e) ? A.badge(A.madeOf(e), { xs: true, made: true }) : "") +
+        '<span class="tagchip">' + esc(e.bundle || e.track || "업무") + "</span>" +
+        (isAuto ? '<span class="rep-kind">자동</span>' : "") + "</span>" +
       '<b>' + esc(e.title) + '</b>' +
       '<span class="rep-done-meta">' + esc(e.status || "") + (e.at ? " · " + esc(kstWhen(e.at)) : "") + "</span>" +
       (e.evidence ? '<span class="rep-done-ev">근거: ' + esc(e.evidence) + "</span>" : "") +
       (e.link ? '<a class="rep-link" href="' + esc(e.link) + '" target="_blank" rel="noopener">근거 열기 ↗</a>' : "") + "</li>";
   }
   function queueRow(q) {
-    return '<li class="rep-q-row"><span class="tagchip">' + esc(q.track || q.category || "") + '</span>' +
+    var A = window.NH_ACTOR;
+    return '<li class="rep-q-row"><span class="rep-done-top">' +
+      (A ? A.pair(q, { xs: true }) : "") +
+      '<span class="tagchip">' + esc(q.track || q.category || "") + "</span></span>" +
       '<b>' + esc(q.title) + '</b>' +
       '<span class="rep-done-meta">' + esc(q.site || "올릴 곳 확인 필요") + (q.score ? " · 품질 " + q.score + "점" : "") +
       (q.rounds > 1 ? " · 회차 " + q.rounds + "번" : "") + "</span>" +
@@ -586,15 +601,18 @@
       if (el && c != null) el.textContent = c + "건";
     });
     var done = $("#repDone");
-    if (done) done.innerHTML = (d.done || []).length ? d.done.slice().reverse().map(doneRow).join("") :
-      '<li class="hint">오늘 기록된 완료 건이 아직 없습니다. 실제로 올림·제출한 건은 근거와 함께 여기에 남깁니다.</li>';
+    var doneList = (d.done || []).slice().reverse().filter(actorPass);
+    if (done) done.innerHTML = doneList.length ? doneList.map(doneRow).join("") :
+      '<li class="hint">' + (REP.actor !== "전체" ? "🥒🤖🦅 " + esc(REP.actor) + " 주체의 완료 기록이 없습니다." : "오늘 기록된 완료 건이 아직 없습니다. 실제로 올림·제출한 건은 근거와 함께 여기에 남깁니다.") + "</li>";
     var dn = $("#repDoneN"); if (dn) dn.textContent = execN ? execN + "건" : "";
     var auto = $("#repAuto");
-    if (auto) auto.innerHTML = (d.auto || []).length ? d.auto.slice().reverse().slice(0, 12).map(doneRow).join("") :
-      '<li class="hint">아직 회차 기록이 없습니다. 무인 회차가 돌면 POP 창고 적재·라이브 응답 확인 같은 실제 반영만 한 줄씩 남깁니다.</li>';
+    var autoList = (d.auto || []).slice().reverse().filter(actorPass);
+    if (auto) auto.innerHTML = autoList.length ? autoList.slice(0, 12).map(doneRow).join("") :
+      '<li class="hint">' + (REP.actor !== "전체" ? "이 주체의 무인 반영 기록이 없습니다." : "아직 회차 기록이 없습니다. 무인 회차가 돌면 POP 창고 적재·라이브 응답 확인 같은 실제 반영만 한 줄씩 남깁니다.") + "</li>";
     var an = $("#repAutoN"); if (an) an.textContent = autoN ? autoN + "회" : "";
     var q = $("#repQueue");
-    if (q) q.innerHTML = (d.queue || []).length ? d.queue.slice(0, 12).map(queueRow).join("") : '<li class="hint">이번 회차 생산 카드가 아직 없습니다.</li>';
+    var qList = (d.queue || []).filter(actorPass);
+    if (q) q.innerHTML = qList.length ? qList.slice(0, 12).map(queueRow).join("") : '<li class="hint">' + (REP.actor !== "전체" ? "이 주체가 맡은 올릴 카드가 없습니다." : "이번 회차 생산 카드가 아직 없습니다.") + "</li>";
     var qn = $("#repQueueN"); if (qn) qn.textContent = (d.queue || []).length ? (t.queued != null ? t.queued : d.queue.length) + "건" : "";
     var runs = $("#repRuns");
     if (runs) runs.innerHTML = (d.runs || []).length ? d.runs.slice().reverse().map(function (r) {
@@ -684,6 +702,13 @@
       b.addEventListener("click", function () {
         REP.tab = b.getAttribute("data-rep");
         $$("[data-rep]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        renderReports();
+      });
+    });
+    $$("[data-actor-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        REP.actor = b.getAttribute("data-actor-filter");
+        $$("[data-actor-filter]").forEach(function (x) { x.classList.toggle("is-on", x === b); });
         renderReports();
       });
     });

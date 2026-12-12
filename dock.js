@@ -39,7 +39,12 @@
     api: null,            // 실행 중 회차 {percent, current, jobs}
     apiAt: 0, dataAt: 0, liveAt: 0,
     errs: 0,
-    collapsed: lsGet(COLLAPSE_KEY) === "1"
+    // 폰에서는 첫 화면이 너무 길어지지 않게 트랙 목록을 접은 채로 시작한다(사용자가 펼치면 그 선택을 기억).
+    collapsed: (function () {
+      var v = lsGet(COLLAPSE_KEY);
+      if (v != null) return v === "1";
+      return window.innerWidth < 760;
+    })()
   };
 
   function fetchJson(url) {
@@ -202,6 +207,7 @@
       });
     }
     var liveJobs = (state.api && state.api.jobs) || null;
+    var A = window.NH_ACTOR;
     var html = "";
     tracks.forEach(function (t) {
       var livePct = liveJobs ? (liveJobs["track-" + t.key] != null ? liveJobs["track-" + t.key] : null) : null;
@@ -209,6 +215,7 @@
       var b = stateBadge(t, livePct);
       var n = t.target ? (t.done || 0) + "/" + t.target : "";
       html += '<div class="ld-tr">' +
+        '<span class="ld-tr-act">' + (A ? A.icon(t.actor || "night", { title: (t.name || "") + " · " + (A.label(t.actor || "night")) }) : "") + '</span>' +
         '<span class="ld-tr-name">' + esc(t.name || TRACK_NAME[t.key] || t.key) + '</span>' +
         '<span class="ld-tr-bar"><i class="' + b.cls + '" style="width:' + Math.max(0, Math.min(100, pct)) + '%"></i></span>' +
         '<span class="ld-tr-pct">' + pct + '%</span>' +
@@ -220,6 +227,7 @@
       var fp = liveJobs["finalize"];
       if (fp != null) {
         html += '<div class="ld-tr is-final">' +
+          '<span class="ld-tr-act">' + (A ? A.icon("night", { title: "마무리 합치기 · 나이트" }) : "") + '</span>' +
           '<span class="ld-tr-name">마무리 합치기</span>' +
           '<span class="ld-tr-bar"><i class="' + (fp >= 100 ? "done" : "live") + '" style="width:' + fp + '%"></i></span>' +
           '<span class="ld-tr-pct">' + fp + '%</span>' +
@@ -272,9 +280,9 @@
 
     var st = $("#ldState");
     if (st) {
-      if (running) st.innerHTML = '<b>' + esc(state.api.current) + '</b> 진행 중';
+      if (running) st.innerHTML = '<b>' + esc(state.api.current) + '</b> 진행 중 · 🦅 나이트 8트랙';
       else if (!state.status) st.textContent = "기록 불러오는 중…";
-      else if (o.state) st.textContent = "마지막 회차 " + o.state + " · " + hhmm(s.generated_at) + " 시작";
+      else if (o.state) st.textContent = "마지막 회차 " + o.state + " · " + hhmm(s.generated_at) + " 시작 · 🦅 나이트";
       else st.textContent = "첫 회차를 기다리는 중";
     }
 

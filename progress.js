@@ -201,10 +201,10 @@
         " · 📮 올릴 준비 " + (pend.pending || 0) + "건";
       if (live) {
         var doneJ = live.jobs.filter(function (j) { return j.status === "completed"; }).length;
-        counts.textContent = pubBits + " · 잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료";
+        counts.textContent = pubBits + " · 잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료 · 🦅 나이트 가동";
       } else if (o.state) {
         counts.textContent = pubBits + " · 품질 " + (o.quality || 0) + "% · 트랙 " +
-          (o.tracks_done || 0) + "/" + (o.tracks_total || 0) + " 정상";
+          (o.tracks_done || 0) + "/" + (o.tracks_total || 0) + " 정상 · 🦅 나이트 완료";
       } else {
         counts.textContent = "—";
       }
@@ -276,7 +276,7 @@
       } else {
         pct = 0; stt = "대기"; cls = "idle"; done = 0; target = tr.target; note = "";
       }
-      rows.push({ name: tr.name, pct: pct, state: stt, cls: cls, done: done, target: target, note: note, key: tr.key });
+      rows.push({ name: tr.name, pct: pct, state: stt, cls: cls, done: done, target: target, note: note, key: tr.key, actor: srow.actor || "night" });
     }
 
     /* 합치기 잡 — 실행 중일 때만 한 줄 더 */
@@ -286,15 +286,17 @@
         rows.push({
           name: "합치기(자율 완결)", pct: jobPct(fj),
           state: fj.status === "completed" ? (fj.conclusion === "success" ? "완료" : "확인 필요") : (fj.status === "in_progress" ? "진행" : "대기"),
-          cls: fj.status === "completed" ? "done" : "live", done: 0, target: 0, note: "", key: "finalize"
+          cls: fj.status === "completed" ? "done" : "live", done: 0, target: 0, note: "", key: "finalize", actor: "night"
         });
       }
     }
 
     var html = "";
+    var A = window.NH_ACTOR;
     for (var r = 0; r < rows.length; r++) {
       var x = rows[r];
       html += '<div class="pb-tr">' +
+        '<span class="pb-tr-act">' + (A ? A.icon(x.actor || "night", { title: (x.name || "") + " · " + A.label(x.actor || "night") }) : "") + '</span>' +
         '<span class="pb-tr-name">' + esc(x.name) + '</span>' +
         '<span class="pb-tr-bar"><i class="' + x.cls + '" style="width:' + Math.max(0, Math.min(100, x.pct)) + '%"></i></span>' +
         '<span class="pb-tr-pct">' + x.pct + '%</span>' +

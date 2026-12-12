@@ -1,11 +1,12 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.1.0";   // 2026-12-12 · 라이브 배포·실제 게시 중심 가동판 · 방금 올라간 페이지 칩
+const CACHE = "nighthawk-3.2.0";   // 2026-12-12 · 5탭 통합 · 담당 주체(피클·캡틴·나이트) 배지 · 3단 프리미엄 구조
 const SHELL = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
+  "./actors.js",
   "./app.js",
   "./live.js",
   "./content.js",
@@ -17,6 +18,7 @@ const SHELL = [
   "./spaces.js",
   "./progress.js",
   "./dock.js",
+  "./results.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
