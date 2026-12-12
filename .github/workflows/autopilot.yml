@@ -39,6 +39,21 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"
+  # ── 무료 AI 엔진 키 (2026-12-12 직접 발급·검증 → GitHub Secrets) ────────────────
+  #   값은 Secrets 에만 있다. 이 파일에는 이름만 있고 값은 절대 쓰지 않는다.
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  # ── 무료 외부 발행 채널 키 (없으면 어댑터가 '대기'로 남는다 — 조용한 실패 없음) ──
+  DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+  HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
+  HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
+  BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+  GOOGLE_OAUTH_TOKEN: ${{ secrets.GOOGLE_OAUTH_TOKEN }}
 
 jobs:
   gate:
