@@ -1,6 +1,6 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.2.2-i1212d";   // 2026-12-12 · 5탭 통합 · 담당 주체(피클·캡틴·나이트) 배지 · 3단 프리미엄 구조
+const CACHE = "nighthawk-3.2.3-i1212d";   // 2026-12-12 · 5탭 통합 · 담당 주체(피클·캡틴·나이트) 배지 · 3단 프리미엄 구조
 const SHELL = [
   "./icon-install.js",
   "./",
@@ -44,7 +44,8 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      /* 같은 출처(github.io)에 11개 앱이 함께 살아서, 다른 앱의 캐시는 절대 지우지 않는다. */
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf("nighthawk-") === 0 && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
