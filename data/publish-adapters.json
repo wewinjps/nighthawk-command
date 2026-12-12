@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-12T19:22:27+09:00",
-  "count": 7,
-  "ready": 2,
+  "updated_at": "2026-12-12T19:25:48+09:00",
+  "count": 8,
+  "ready": 3,
   "adapters": [
     {
       "key": "github_pages",
@@ -38,7 +38,18 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-      "note": "Google 계정 1개로 100개 블로그까지 무료"
+      "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다"
+    },
+    {
+      "key": "blogger_mail",
+      "label": "Blogger 메일 게시 + 피드 확인",
+      "kind": "무키 즉시 가동",
+      "cost": "0원",
+      "requires": [],
+      "ready": true,
+      "state": "즉시 가동(키 불필요)",
+      "how": "mail-to-blogger 주소로 글을 보내면 즉시 게시 · 회차마다 공개 피드를 읽어 실제 게시 완료 카운트를 올린다",
+      "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com"
     },
     {
       "key": "devto",

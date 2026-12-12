@@ -202,7 +202,13 @@ ADAPTERS: dict[str, dict] = {
         "label": "Google Blogger", "kind": "키 1회 연결", "cost": "0원",
         "requires": ["BLOGGER_BLOG_ID", "GOOGLE_OAUTH_TOKEN"], "fn": blogger,
         "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-        "note": "Google 계정 1개로 100개 블로그까지 무료",
+        "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
+    },
+    "blogger_mail": {
+        "label": "Blogger 메일 게시 + 피드 확인", "kind": "무키 즉시 가동", "cost": "0원",
+        "requires": [], "fn": None,
+        "how": "mail-to-blogger 주소로 글을 보내면 즉시 게시 · 회차마다 공개 피드를 읽어 실제 게시 완료 카운트를 올린다",
+        "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com",
     },
     "devto": {
         "label": "DEV.to", "kind": "키 1회 연결", "cost": "0원",
