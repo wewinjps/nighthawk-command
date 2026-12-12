@@ -945,14 +945,25 @@ def _catalog_page(pops: list[dict], now_iso: str) -> str:
     blocks = []
     for ind in sorted(by_ind, key=lambda k: -len(by_ind[k])):
         items = sorted(by_ind[ind], key=lambda p: str(p.get("created_at") or ""), reverse=True)
+        # 같은 제목·같은 규격은 카드 하나로 묶어 ×N 으로 표시한다(중복 카드로 목록이 늘어 보이지 않게).
+        groups: dict[tuple, dict] = {}
+        for p in items:
+            spec = p.get("spec") or {}
+            key = (str(p.get("title") or ""), str(spec.get("size") or ""))
+            if key in groups:
+                groups[key]["n"] += 1
+            else:
+                groups[key] = {"p": p, "n": 1}
         cards = []
-        for p in items[:24]:
+        for g in list(groups.values())[:24]:
+            p, n = g["p"], g["n"]
             spec = p.get("spec") or {}
             sw = (f'<span class="sw" style="background:{_esc(spec.get("accent"))}"></span>'
                   f'<span class="sw" style="background:{_esc(spec.get("sub"))}"></span>')
-            cards.append(f'<div class="item"><a href="pop-templates/{_pop_slug(p)}.html"><b>{_esc(scrub(p.get("title")))}</b></a>'
+            cnt = f' <b class="pill">×{n}</b>' if n > 1 else ""
+            cards.append(f'<div class="item"><a href="pop-templates/{_pop_slug(p)}.html"><b>{_esc(scrub(p.get("title")))}</b></a>{cnt}'
                          f'<small>{sw} {_esc(p.get("type"))} · {_esc(spec.get("size") or "")}</small></div>')
-        blocks.append(f"<h2>{_esc(ind)} <small>({len(items)}종)</small></h2><div class=\"list\">{''.join(cards)}</div>")
+        blocks.append(f"<h2>{_esc(ind)} <small>({len(items)}종 · 틀 {len(groups)}가지)</small></h2><div class=\"list\">{''.join(cards)}</div>")
     body = f"""
 <p class="crumb"><a href="live-tools/index.html">무료 웹툴</a> · <a href="index.html">현황판</a></p>
 <span class="badge">POP 카탈로그</span><span class="badge">자동 누적 {len(pops)}종</span>
