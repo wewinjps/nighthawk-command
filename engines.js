@@ -25,11 +25,33 @@
       return;
     }
     var ai = d.ai || {}, pub = d.publish || {};
-    var aiRows = (ai.engines || []).map(function (e) {
+    var rt = ai.routing || {};
+    var ranked = (ai.engines || []).slice().sort(function (a, b) {
+      var ra = a.rank || 999, rb = b.rank || 999;
+      return ra - rb;
+    });
+    function ago(iso) {
+      if (!iso) return "—";
+      var t = Date.parse(iso);
+      if (isNaN(t)) return esc(String(iso).replace("T", " ").slice(5, 16));
+      var d = Math.max(0, (Date.now() - t) / 1000);
+      if (d < 60) return Math.round(d) + "초 전";
+      if (d < 3600) return Math.round(d / 60) + "분 전";
+      if (d < 86400) return Math.round(d / 3600) + "시간 전";
+      return Math.round(d / 86400) + "일 전";
+    }
+    function rate(v) { var n = Math.round((Number(v) || 0) * 100); return n + "%"; }
+    var aiRows = ranked.map(function (e) {
+      var okN = Number(e.ok || 0), failN = Number(e.fail || 0);
+      var rt2 = (okN + failN) ? rate(okN / (okN + failN)) : (e.probe_ok ? "100%" : "—");
       return "<tr><td><b>" + esc(e.provider) + "</b><br><small>" + esc(e.region) + "</small></td>" +
-        "<td>" + esc(e.label) + "<br><small>" + esc(e.model) + "</small></td>" +
-        "<td>" + badge(e.state) + "</td><td class=\"num\">" + esc(ms(e.avg_ms)) + "</td>" +
-        "<td class=\"num\">" + esc(e.ok) + "/" + esc(e.fail) + "</td></tr>";
+        "<td>" + (e.rank ? "<b class=\"rk\">" + esc(e.rank) + "</b> " : "") + esc(e.label) +
+        "<br><small>" + esc(e.model) + "</small></td>" +
+        "<td>" + badge(e.state) + (e.probe_ok ? ' <span class="eng-badge on">검증</span>' : "") + "</td>" +
+        "<td class=\"num\">" + esc(ms(e.avg_ms)) + "</td>" +
+        "<td class=\"num\">" + esc(rt2) + "</td>" +
+        "<td class=\"num\">" + esc(okN) + "/" + esc(failN) + "</td>" +
+        "<td><small>" + esc(ago(e.last_ok_at)) + "</small></td></tr>";
     }).join("");
     var pubRows = ((pub.adapters) || []).map(function (a) {
       return "<tr><td><b>" + esc(a.label) + "</b><br><small>" + esc(a.kind) + " · " + esc(a.cost) + "</small></td>" +
@@ -37,20 +59,26 @@
         "<td><small>" + esc(a.how) + (a.requires && a.requires.length ? " <br><b>키:</b> " + esc(a.requires.join(", ")) : "") + "</small></td></tr>";
     }).join("");
     var rules = (d.rules || []).map(function (r) { return '<span class="eng-chip">' + esc(r) + "</span>"; }).join("");
+    var fastest = rt.fastest || null;
     box.innerHTML =
       '<div class="eng-top">' +
         '<div class="eng-kpi"><b>' + esc(d.engines_total) + "</b><small>총 엔진</small></div>" +
         '<div class="eng-kpi"><b>' + esc(ai.ready || 0) + "/" + esc(ai.count || 0) + "</b><small>AI 엔진 가동/연결</small></div>" +
         '<div class="eng-kpi"><b>' + esc(pub.count || 0) + "</b><small>발행 엔진</small></div>" +
-        '<div class="eng-kpi"><b>8</b><small>Actions 트랙</small></div>' +
-        '<div class="eng-kpi"><b>3</b><small>피드(RSS·Atom·JSON)</small></div>' +
+        '<div class="eng-kpi"><b>' + esc(rt.healthy || ai.ready || 0) + "</b><small>건강 엔진</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(rate(rt.avg_success_rate || 0)) + "</b><small>평균 성공률</small></div>" +
+        '<div class="eng-kpi"><b>' + (fastest ? esc(ms(fastest.ms)) : "—") + "</b><small>가장 빠른 엔진</small></div>" +
       "</div>" +
       '<div class="eng-rules">' + rules + "</div>" +
-      '<h5 class="eng-h">🤖 무료 AI 엔진 — 속도·실패율 순서로 자동 전환(속전속결)</h5>' +
-      '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>제공사</th><th>모델</th><th>상태</th><th>평균 응답</th><th>성공/실패</th></tr></thead><tbody>' +
-      (aiRows || '<tr><td colspan="5" class="hint">엔진 목록 없음</td></tr>') + "</tbody></table></div>" +
-      '<p class="hint">순서: ' + esc((ai.order || []).slice(0, 6).join(" → ") || "—") +
-        " · 429·지연·빈약한 출력이면 <b>기다리지 않고 즉시 다음 엔진</b>으로 넘어갑니다. 품질 게이트 미달 결과는 버립니다.</p>" +
+      '<div class="eng-livebar">🟢 <b>실시간</b> · 15초마다 자동 갱신 · 동적 라우팅 <b>' + esc(rt.mode || "dynamic-speed-quality") + "</b>" +
+        (rt.cooling && rt.cooling.length ? " · 쿨다운 " + esc(rt.cooling.length) + "개" : "") +
+        " · 마지막 반영 " + esc((d.updated_at || "").replace("T", " ").slice(11, 19)) + "</div>" +
+      '<h5 class="eng-h">🤖 무료 AI 엔진 — 성공률·지연으로 매 회차 순위를 다시 매깁니다(속전속결)</h5>' +
+      '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>제공사</th><th>모델(순위)</th><th>상태</th><th>평균 응답</th><th>성공률</th><th>성공/실패</th><th>최근 성공</th></tr></thead><tbody>' +
+      (aiRows || '<tr><td colspan="7" class="hint">엔진 목록 없음</td></tr>') + "</tbody></table></div>" +
+      '<p class="hint">동적 순서: ' + esc((ai.order || []).slice(0, 6).join(" → ") || "—") +
+        " · 429·지연·빈약한 출력이면 <b>기다리지 않고(0ms) 즉시 다음 엔진</b>으로 넘어갑니다. 품질 게이트 미달 결과는 버립니다." +
+        " · 5분 넘게 연속 실패한 엔진은 쿨다운으로 뒤로 빠집니다.</p>" +
       '<h5 class="eng-h">🚀 무인 발행 엔진</h5>' +
       '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>엔진</th><th>상태</th><th>연결 방법</th></tr></thead><tbody>' +
       (pubRows || '<tr><td colspan="3" class="hint">어댑터 없음</td></tr>') + "</tbody></table></div>" +
@@ -77,5 +105,7 @@
   window.NH_ENGINES = { reload: load };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
   else load();
-  setInterval(load, 120000);
+  // 실시간 관제 — 15초마다 상태 파일을 다시 읽는다(회차 실행 중에도 진행이 바로 보인다).
+  setInterval(function () { if (!document.hidden) load(); }, 15000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
 })();

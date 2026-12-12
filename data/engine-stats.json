@@ -1,9 +1,192 @@
 {
   "groq-gptoss-20b": {
-    "ok": 1,
+    "ok": 4,
+    "fail": 1,
+    "avg_ms": 447,
+    "last_at": "2026-12-13T06:52:37+09:00",
+    "quality": "ok",
+    "last_ok_at": "2026-12-13T06:52:03+09:00",
+    "success_rate": 0.8,
+    "last_error": "빈 응답(reasoning만 소모)"
+  },
+  "groq-gptoss-safeguard": {
+    "ok": 3,
+    "fail": 1,
+    "avg_ms": 447,
+    "last_ok_at": "2026-12-13T06:52:03+09:00",
+    "success_rate": 0.75,
+    "last_at": "2026-12-13T06:52:37+09:00",
+    "last_error": "빈 응답(reasoning만 소모)"
+  },
+  "groq-gptoss-120b": {
+    "ok": 3,
+    "fail": 1,
+    "avg_ms": 549,
+    "last_ok_at": "2026-12-13T06:52:03+09:00",
+    "success_rate": 0.75,
+    "last_at": "2026-12-13T06:52:38+09:00",
+    "last_error": "빈 응답(reasoning만 소모)"
+  },
+  "groq-allam-2-7b": {
+    "ok": 4,
     "fail": 0,
-    "avg_ms": 433,
-    "last_at": "2026-12-12T19:12:20+09:00",
+    "avg_ms": 1152,
+    "last_ok_at": "2026-12-13T06:52:47+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:47+09:00",
     "quality": "ok"
+  },
+  "gemini-35-flash-lite": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 702,
+    "last_ok_at": "2026-12-13T06:52:03+09:00",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:03+09:00",
+    "last_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  },
+  "gemini-31-flash-lite": {
+    "ok": 3,
+    "fail": 1,
+    "avg_ms": 725,
+    "last_ok_at": "2026-12-13T06:52:03+09:00",
+    "success_rate": 0.75,
+    "last_at": "2026-12-13T06:52:47+09:00",
+    "last_error": "너무 짧음(215자)",
+    "quality": "너무 짧음(215자)"
+  },
+  "gemini-flash-lite-latest": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 1517,
+    "last_ok_at": "2026-12-13T06:52:04+09:00",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:04+09:00",
+    "last_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  },
+  "gemini-36-flash": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 5588,
+    "last_error": "빈 응답(16자)",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:13+09:00",
+    "last_ok_at": "2026-12-13T06:52:13+09:00"
+  },
+  "gemini-flash-latest": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 5400,
+    "last_error": "빈 응답(15자)",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:13+09:00",
+    "last_ok_at": "2026-12-13T06:52:13+09:00"
+  },
+  "gemini-38-flash": {
+    "ok": 1,
+    "fail": 2,
+    "avg_ms": 7303,
+    "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+    "success_rate": 0.333,
+    "last_at": "2026-12-13T06:52:23+09:00",
+    "last_ok_at": "2026-12-13T06:51:43+09:00"
+  },
+  "gemini-37-flash": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 7071,
+    "last_error": "빈 응답(14자)",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:23+09:00",
+    "last_ok_at": "2026-12-13T06:52:23+09:00"
+  },
+  "gemini-gemma-4-26b": {
+    "ok": 2,
+    "fail": 1,
+    "avg_ms": 12516,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T06:52:23+09:00",
+    "last_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Thinking budget is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  },
+  "gemini-gemma-4-31b": {
+    "ok": 0,
+    "fail": 3,
+    "avg_ms": 0,
+    "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+    "success_rate": 0.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-lfm3": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 1731,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-nemotron3-nano": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 5291,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-auto-free": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 8954,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-nemotron3-ultra": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 5372,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-nemotron35-vl": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 2198,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-muse-ember": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 2682,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-nemotron35-lightning": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 4862,
+    "last_ok_at": "2026-12-13T06:52:23+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:23+09:00"
+  },
+  "openrouter-flint": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 18664,
+    "last_ok_at": "2026-12-13T06:52:30+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:30+09:00"
+  },
+  "pollinations-openai": {
+    "ok": 3,
+    "fail": 0,
+    "avg_ms": 2398,
+    "last_ok_at": "2026-12-13T06:52:30+09:00",
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T06:52:30+09:00"
   }
 }

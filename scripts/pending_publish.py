@@ -161,6 +161,50 @@ def _platforms_for(it: dict) -> list:
     return PLATFORMS.get(cat) or []
 
 
+# ── 2026-12-13 대표 지시: "자동으로 라이브 배포 가능한 건 대기열에 쌓지 말고 그 회차에 바로 완료" ──
+#   content·storefront·growth 카드는 같은 회차에 guides/{id}.html 로 이미 라이브에 올라간다.
+#   그래서 그 카드는 '대기'로 쌓지 않고, 라이브 URL 을 붙여 '완료(자동 직행)'로 기록한다.
+#   로그인·본인인증이 있어야만 되는 채널(공모전 접수·스토어 등록·SNS 게시)만 blocked-for-pickle 로 간다.
+AUTO_DIRECT_CATS = ("content", "storefront", "growth")
+LIVE_REG = os.path.join(ROOT, "data", "live-published.json")
+LIVE_SITE = "https://wewinjps.github.io/nighthawk-command"
+
+
+def _live_index() -> dict:
+    """이미 라이브에 올라간 페이지 — 제목·경로 → URL."""
+    reg = _load(LIVE_REG, {}) or {}
+    idx = {"by_title": {}, "by_path": {}}
+    for x in (reg.get("items") or []):
+        if not isinstance(x, dict):
+            continue
+        url = str(x.get("url") or "")
+        t = str(x.get("title") or "").strip()
+        pth = str(x.get("path") or "")
+        if t and url:
+            idx["by_title"][t] = url
+        if pth and url:
+            idx["by_path"][pth] = url
+    return idx
+
+
+def _live_url_for(it: dict, title: str, idx: dict) -> str:
+    """이 카드의 자동 발행판(가이드 페이지)이 이미 라이브에 있으면 그 URL."""
+    try:
+        import live_publish as L                      # slug 규칙을 한 곳에서만 쓴다
+        slug = L._guide_slug(it)
+        gtitle = L._guide_title(it)
+    except Exception:                                 # noqa: BLE001
+        slug, gtitle = "", ""
+    for pth in (f"guides/{slug}.html", f"live-tools/{slug}.html"):
+        if pth in idx["by_path"]:
+            return idx["by_path"][pth]
+    for t in (gtitle, title):
+        t = str(t or "").strip()
+        if t and t in idx["by_title"]:
+            return idx["by_title"][t]
+    return ""
+
+
 def _now() -> datetime:
     return datetime.now(KST)
 
@@ -328,6 +372,8 @@ def build(content: dict | None = None) -> dict:
     slot = content.get("slot") or int(_now().strftime("%H%M"))
     date = content.get("edition") or _now().strftime("%Y-%m-%d")
     now = _now()
+    live_idx = _live_index()
+    auto_direct = 0
 
     # ── 1. 오래된 대기·마감 지난 카드 정리 ──
     for pid in list(old):
@@ -393,6 +439,26 @@ def build(content: dict | None = None) -> dict:
             k = G.norm_key(x.get("platform_key") or "")
             active_per[k] = active_per.get(k, 0) + 1
 
+    # ── 2-2. 이미 라이브에 올라간 카드는 '대기'가 아니라 '완료(자동 직행)'로 바꾼다 ──
+    #   (자동 가능한 건 그 회차에 이미 발행됐는데 대기열에 또 쌓여 '대기 80건'으로 보이던 문제)
+    for x in list(old.values()):
+        if x.get("status") != "대기" or x.get("platform_override") or x.get("referral_code"):
+            continue
+        if (x.get("category") or "") not in AUTO_DIRECT_CATS:
+            continue
+        url = _live_url_for({"id": (x.get("source") or "").split(":")[-1], "title": x.get("title")},
+                            str(x.get("title") or ""), live_idx)
+        if url:
+            x["status"] = "완료"
+            x["publish_mode"] = "자동 직행(Pages 라이브)"
+            x["publish_url"] = url
+            x["platform_prev"] = x.get("platform")
+            x["platform"] = "자동 발행 페이지(Pages)"
+            x["platform_key"] = "live_direct"
+            x["done_at"] = x.get("done_at") or now.isoformat(timespec="seconds")
+            x["note"] = "같은 회차에 사이트 가이드 페이지로 자동 배포됨(로그인 불필요). 블로그 확장 발행은 선택."
+            auto_direct += 1
+
     made = 0
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     for it in items:
@@ -408,8 +474,31 @@ def build(content: dict | None = None) -> dict:
             # 같은 카드·같은 올릐 곳은 한 번만 — 회차마다 제목만 바뀌어 중복으로 쌓이지 않게 한다.
             if (key, title) in seen_key:
                 continue
+            live_url = _live_url_for(it, title, live_idx) if (cat in AUTO_DIRECT_CATS and not it.get("platform_override")) else ""
             pid = f"pp-{date.replace('-', '')}-{slot:04d}-{cat[:4]}-{pi}-" \
                   f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}"
+            if live_url:
+                # 자동으로 라이브 배포된 카드 — 대기열 대신 '완료' 한 줄로 기록하고 다음 카드로.
+                dpid = f"pp-{date.replace('-', '')}-{slot:04d}-{cat[:4]}-live-" \
+                       f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}"
+                if dpid not in old and made < NEW_PER_RUN:
+                    old[dpid] = {
+                        "id": dpid, "created_at": now.isoformat(timespec="seconds"),
+                        "status": "완료", "platform": "자동 발행 페이지(Pages)", "platform_key": "live_direct",
+                        "bundle": it.get("kind") or cat, "category": cat, "actor": "나이트",
+                        "made_by": "나이트", "priority": PRIORITY.get(cat, 9), "urgent": False,
+                        "title": title, "body": _body(it, "자동 발행 — 사이트 가이드 페이지로 배포"),
+                        "tags": _tags(it), "link": live_url, "how": "자동(코드가 발행)",
+                        "note": "로그인·본인인증 없이 사이트에 바로 배포된 카드입니다(대기 0건).",
+                        "source": f"{cat}:{it.get('id')}", "publish_url": live_url,
+                        "publish_mode": "자동 직행(Pages 라이브)",
+                        "done_at": now.isoformat(timespec="seconds"), "slot": slot,
+                        "blocked_note": "", "deadline": it.get("deadline") or it.get("when") or "",
+                        "referral_version": None, "referral_code": "", "source_track": it.get("track") or "",
+                    }
+                    auto_direct += 1
+                made += 1
+                break
             if pid in old:
                 continue
             # ── 제재 방지 게이트 ──
@@ -489,6 +578,9 @@ def build(content: dict | None = None) -> dict:
     q["pending"] = sum(1 for x in arr if x.get("status") == "대기")
     q["done"] = sum(1 for x in arr if x.get("status") == "완료")
     q["new_this_run"] = made
+    q["auto_direct"] = auto_direct
+    q["direct_total"] = sum(1 for x in arr if x.get("platform_key") == "live_direct")
+    q["blocked_login"] = sum(1 for x in arr if x.get("status") in ("대기", "보류"))
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "

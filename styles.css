@@ -1524,6 +1524,15 @@ body.sheet-open{overflow:hidden}
 .eng-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .eng-badge{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink-mute);white-space:nowrap}
 .eng-badge.on{background:rgba(124,224,185,.16);color:#9ff0cf;border:1px solid rgba(124,224,185,.35)}
+/* 2026-12-13 프리미엄 관제 — 실시간 라이브 바·동적 순위 번호 */
+.eng-livebar{margin:10px 0 4px;padding:8px 12px;border-radius:10px;background:rgba(124,224,185,.10);
+  border:1px solid rgba(124,224,185,.28);font-size:12px;color:var(--ink-mute)}
+.eng-livebar b{color:#9ff0cf}
+.eng-table .rk{display:inline-block;min-width:16px;padding:0 4px;border-radius:6px;background:rgba(124,224,185,.16);
+  color:#9ff0cf;font-size:10px;text-align:center;margin-right:4px}
+.eng-livebar::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#7CE0B9;margin-right:6px;
+  animation:engPulse 1.6s ease-in-out infinite}
+@keyframes engPulse{0%,100%{opacity:1}50%{opacity:.25}}
 .eng-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .eng-stamp{margin-top:8px;font-size:10.5px}
 /* 🚦 플랫폼 안전 한도 · 4분류 현황 (2026-12-12) — 사이트 제재 방지 실행 기준 */

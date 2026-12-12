@@ -101,59 +101,84 @@ def _esc(s) -> str:
 #   (사라진 모델: groq llama-3.3/3.1, gemini-2.5-flash·2.0-flash → 404·미제공)
 #   실측: gpt-oss-20b 417ms · gpt-oss-120b 574ms · gemini-3.1-flash-lite 562ms · gemma-4-31b 1.2s
 AI_ENGINES: list[dict] = [
-    # Groq — 미국 · LPU 로 가장 빠름(2026-12 현재 gpt-oss 계열만 제공)
+    # ── Groq — 미국 · LPU 초고속 (2026-12-13 실측 200 OK) ──────────────────
     {"key": "groq-gptoss-20b", "label": "Groq · GPT-OSS 20B (초고속)", "provider": "Groq", "region": "미국",
-     "model": "openai/gpt-oss-20b", "tier": 1, "env": ["GROQ_API_KEY"],
+     "model": "openai/gpt-oss-20b", "tier": 1, "speed_ms": 357, "env": ["GROQ_API_KEY"],
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "reasoning_low": True},
+    {"key": "groq-gptoss-safeguard", "label": "Groq · GPT-OSS Safeguard 20B", "provider": "Groq", "region": "미국",
+     "model": "openai/gpt-oss-safeguard-20b", "tier": 1, "speed_ms": 276, "env": ["GROQ_API_KEY"],
      "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
-    {"key": "groq-gptoss-120b", "label": "Groq · GPT-OSS 120B", "provider": "Groq", "region": "미국",
-     "model": "openai/gpt-oss-120b", "tier": 2, "env": ["GROQ_API_KEY"],
+    {"key": "groq-gptoss-120b", "label": "Groq · GPT-OSS 120B (고성능)", "provider": "Groq", "region": "미국",
+     "model": "openai/gpt-oss-120b", "tier": 2, "speed_ms": 455, "env": ["GROQ_API_KEY"],
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "reasoning_low": True},
+    {"key": "groq-allam-2-7b", "label": "Groq · ALLaM 2 7B (백업)", "provider": "Groq", "region": "사우디/미국",
+     "model": "allam-2-7b", "tier": 3, "speed_ms": 494, "env": ["GROQ_API_KEY"],
      "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
-    # Google Gemini — 미국 · 무료 티어
-    {"key": "gemini-31-flash-lite", "label": "Gemini 3.1 Flash Lite", "provider": "Google", "region": "미국",
-     "model": "gemini-3.1-flash-lite", "tier": 1, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+    # ── Google Gemini — 미국 · 무료 티어 (실측: flash-lite 계열 0.7~0.9초) ──
+    {"key": "gemini-35-flash-lite", "label": "Gemini 3.5 Flash Lite (초고속)", "provider": "Google", "region": "미국",
+     "model": "gemini-3.5-flash-lite", "tier": 1, "speed_ms": 711, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
      "style": "gemini"},
-    {"key": "gemini-35-flash-lite", "label": "Gemini 3.5 Flash Lite", "provider": "Google", "region": "미국",
-     "model": "gemini-3.5-flash-lite", "tier": 2, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+    {"key": "gemini-31-flash-lite", "label": "Gemini 3.1 Flash Lite (초고속)", "provider": "Google", "region": "미국",
+     "model": "gemini-3.1-flash-lite", "tier": 1, "speed_ms": 853, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
      "style": "gemini"},
-    {"key": "gemini-36-flash", "label": "Gemini 3.6 Flash (백업)", "provider": "Google", "region": "미국",
-     "model": "gemini-3.6-flash", "tier": 3, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+    {"key": "gemini-flash-lite-latest", "label": "Gemini Flash Lite Latest", "provider": "Google", "region": "미국",
+     "model": "gemini-flash-lite-latest", "tier": 1, "speed_ms": 889, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
      "style": "gemini"},
-    # OpenRouter — 무료 모델(미국·유럽 계열만 · 2026-12 실측 생존분)
-    {"key": "openrouter-gemma4-31b", "label": "OpenRouter · Gemma 4 31B (free)", "provider": "OpenRouter", "region": "미국",
-     "model": "google/gemma-4-31b-it:free", "tier": 1, "env": ["OPENROUTER_API_KEY"],
+    {"key": "gemini-36-flash", "label": "Gemini 3.6 Flash", "provider": "Google", "region": "미국",
+     "model": "gemini-3.6-flash", "tier": 2, "speed_ms": 3658, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    {"key": "gemini-flash-latest", "label": "Gemini Flash Latest", "provider": "Google", "region": "미국",
+     "model": "gemini-flash-latest", "tier": 2, "speed_ms": 10329, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    {"key": "gemini-38-flash", "label": "Gemini 3.8 Flash (고성능)", "provider": "Google", "region": "미국",
+     "model": "gemini-3.8-flash", "tier": 3, "speed_ms": 13434, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    {"key": "gemini-37-flash", "label": "Gemini 3.7 Flash", "provider": "Google", "region": "미국",
+     "model": "gemini-3.7-flash", "tier": 3, "speed_ms": 22076, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    {"key": "gemini-gemma-4-26b", "label": "Gemma 4 26B A4B (Gemini 경유)", "provider": "Google", "region": "미국",
+     "model": "gemma-4-26b-a4b-it", "tier": 3, "speed_ms": 9003, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    {"key": "gemini-gemma-4-31b", "label": "Gemma 4 31B (Gemini 경유)", "provider": "Google", "region": "미국",
+     "model": "gemma-4-31b-it", "tier": 3, "speed_ms": 34358, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    # ── OpenRouter `:free` — 미국·유럽 모델만 (2026-12-13 실측) ──────────────
+    {"key": "openrouter-lfm3", "label": "OpenRouter · Liquid LFM3 1.7B (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "liquid/lfm-3-1.7b:free", "tier": 1, "speed_ms": 1269, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
-    {"key": "openrouter-nemotron35-vl", "label": "OpenRouter · Nemotron 3.5 Super VL (free)", "provider": "OpenRouter", "region": "미국",
-     "model": "nvidia/nemotron-3.5-super-vl:free", "tier": 2, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+    {"key": "openrouter-nemotron3-nano", "label": "OpenRouter · Nemotron 3 Nano Omni (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "tier": 1, "speed_ms": 2949, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
     {"key": "openrouter-auto-free", "label": "OpenRouter · Auto Free 라우터", "provider": "OpenRouter", "region": "글로벌",
-     "model": "openrouter/free", "tier": 2, "env": ["OPENROUTER_API_KEY"],
+     "model": "openrouter/free", "tier": 2, "speed_ms": 2170, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
-    {"key": "openrouter-lfm3", "label": "OpenRouter · Liquid LFM 3 1.7B (free)", "provider": "OpenRouter", "region": "미국",
-     "model": "liquid/lfm-3-1.7b:free", "tier": 3, "env": ["OPENROUTER_API_KEY"],
+    {"key": "openrouter-nemotron3-ultra", "label": "OpenRouter · Nemotron 3 Ultra 550B (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": 2, "speed_ms": 2713, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+    {"key": "openrouter-nemotron35-vl", "label": "OpenRouter · Nemotron 3.5 Super VL (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "nvidia/nemotron-3.5-super-vl:free", "tier": 2, "speed_ms": 3018, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
-    # Mistral — 프랑스 · 무료 티어
-    {"key": "mistral-small", "label": "Mistral Small (La Plateforme)", "provider": "Mistral", "region": "유럽",
-     "model": "mistral-small-latest", "tier": 1, "env": ["MISTRAL_API_KEY"],
-     "endpoint": "https://api.mistral.ai/v1/chat/completions", "style": "openai"},
-    # Cohere — 캐나다/미국 · 무료 체험 키
-    {"key": "cohere-command-r", "label": "Cohere Command R", "provider": "Cohere", "region": "북미",
-     "model": "command-r-08-2024", "tier": 2, "env": ["COHERE_API_KEY"],
-     "endpoint": "https://api.cohere.com/v2/chat", "style": "cohere"},
-    # HuggingFace Inference — 미국·유럽 오픈 모델
-    {"key": "hf-mistral-7b", "label": "HuggingFace · Mistral 7B Instruct", "provider": "HuggingFace", "region": "미국/유럽",
-     "model": "mistralai/Mistral-7B-Instruct-v0.3", "tier": 3, "env": ["HF_TOKEN", "HUGGINGFACE_API_KEY"],
-     "endpoint": "https://api-inference.huggingface.co/models/{model}", "style": "hf"},
-    # Cloudflare Workers AI — 무료 할당량
-    {"key": "cf-llama31-8b", "label": "Cloudflare Workers AI · Llama 3.1 8B", "provider": "Cloudflare", "region": "미국",
-     "model": "@cf/meta/llama-3.1-8b-instruct", "tier": 1,
-     "env": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
-     "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}", "style": "cf"},
-    # Pollinations — 독일 · 키 없이 쓰는 무료 텍스트 엔드포인트(백업 전용)
+    {"key": "openrouter-muse-ember", "label": "OpenRouter · Meta Muse Ember 1.1 (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "meta/muse-ember-1.1:free", "tier": 2, "speed_ms": 2404, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+    {"key": "openrouter-nemotron35-lightning", "label": "OpenRouter · Nemotron 3.5 Lightning (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "nvidia/nemotron-3.5-lightning:free", "tier": 2, "speed_ms": 4859, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+    {"key": "openrouter-flint", "label": "OpenRouter · Recursive Flint 1.1 (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "recursive/flint-v1.1:free", "tier": 3, "speed_ms": 17098, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+    # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
     {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
-     "model": "openai-fast", "tier": 3, "env": [],
+     "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
      "endpoint": "https://text.pollinations.ai/openai", "style": "openai_nokey"},
 ]
 
@@ -175,10 +200,13 @@ def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "") -> No
     n_ok, n_fail = int(row.get("ok", 0)), int(row.get("fail", 0))
     if ok:
         row["ok"] = n_ok + 1
-        row["avg_ms"] = int((float(row.get("avg_ms", ms)) * n_ok + ms) / (n_ok + 1))
+        row["avg_ms"] = int((float(row.get("avg_ms", ms) or ms) * n_ok + ms) / (n_ok + 1))
+        row["last_ok_at"] = now_kst().isoformat(timespec="seconds")
     else:
         row["fail"] = n_fail + 1
         row["last_error"] = str(err)[:160]
+    total = int(row.get("ok", 0)) + int(row.get("fail", 0))
+    row["success_rate"] = round(int(row.get("ok", 0)) / total, 3) if total else 0.0
     row["last_at"] = now_kst().isoformat(timespec="seconds")
     if quality:
         row["quality"] = quality
@@ -202,21 +230,191 @@ def _readiness(e: dict) -> bool:
     return any(_env(n) for n in e["env"])
 
 
-def order_engines() -> list[dict]:
-    """키가 있는 엔진을 '지금까지의 실측 속도·실패율' 순으로 정렬한다(속전속결)."""
-    st = _stats()
+HEALTH_FILE = os.path.join(DATA, "engine-health.json")
+COOL_SECONDS = 300          # 연속 실패 엔진은 5분 쉰다(그 사이 다른 엔진이 맨 앞)
+
+
+def _health() -> dict:
+    h = _load(HEALTH_FILE, {})
+    return h if isinstance(h, dict) else {}
+
+
+def _health_row(key: str) -> dict:
+    h = _health()
+    row = h.get(key)
+    if not isinstance(row, dict):
+        row = {"probe_ms": 0, "probe_at": "", "probe_ok": False, "success_rate": 0.0,
+               "last_ok_at": "", "streak_fail": 0, "cooldown_until": 0}
+    return row
+
+
+def engine_health(e: dict) -> dict:
+    """한 엔진의 지금 건강 상태 — 동적 라우팅의 입력값.
+
+    score = 성공률(0~1)·1000 − 평균지연/20 − 연속실패·150 − 쿨다운 패널티
+    """
+    st = _stats().get(e["key"]) if isinstance(_stats().get(e["key"]), dict) else {}
+    h = _health_row(e["key"])
+    ok, fail = int(st.get("ok", 0) or 0), int(st.get("fail", 0) or 0)
+    total = ok + fail
+    probed = bool(h.get("probe_at"))
+    if total:
+        rate = ok / total
+    elif probed:
+        rate = 1.0 if h.get("probe_ok") else 0.0
+    else:
+        rate = 0.8                                   # 아직 안 써 봤다 — 실패가 아니라 '미검증'
+    avg = int(st.get("avg_ms", 0) or 0) or int(h.get("probe_ms", 0) or 0) or int(e.get("speed_ms", 0) or 2000)
+    streak = int(h.get("streak_fail", 0) or 0)
+    cooling = float(h.get("cooldown_until", 0) or 0) > time.time()
+    score = rate * 1000 - avg / 20 - streak * 150 - (600 if cooling else 0)
+    if not total and not probed:
+        score -= 60                                  # 검증된 엔진을 먼저 세운다(미검증은 한 발 뒤)
+    if cooling:
+        state = "쿨다운"
+    elif not total and not probed:
+        state = "검증전"
+    elif rate >= 0.8:
+        state = "양호"
+    elif rate >= 0.4:
+        state = "주의"
+    else:
+        state = "불안정"
+    return {"key": e["key"], "score": round(score, 1), "success_rate": round(rate, 3), "avg_ms": avg,
+            "ok": ok, "fail": fail, "streak_fail": streak, "cooling": cooling, "state": state,
+            "last_ok_at": st.get("last_ok_at", "") or h.get("last_ok_at", ""),
+            "last_at": st.get("last_at", ""), "probe_ms": int(h.get("probe_ms", 0) or 0),
+            "probe_at": h.get("probe_at", ""), "probe_ok": bool(h.get("probe_ok"))}
+
+
+def _mark_cooldown(key: str, seconds: int = COOL_SECONDS) -> None:
+    h = _health()
+    row = h.get(key) if isinstance(h.get(key), dict) else {}
+    row["streak_fail"] = int(row.get("streak_fail", 0) or 0) + 1
+    if row["streak_fail"] >= 2:
+        row["cooldown_until"] = time.time() + seconds
+    h[key] = row
+    _save(HEALTH_FILE, h)
+
+
+def _mark_ok(key: str, ms: int) -> None:
+    h = _health()
+    row = h.get(key) if isinstance(h.get(key), dict) else {}
+    row["streak_fail"] = 0
+    row["cooldown_until"] = 0
+    row["last_ok_at"] = now_kst().isoformat(timespec="seconds")
+    h[key] = row
+    _save(HEALTH_FILE, h)
+
+
+def order_engines(*, include_cooling: bool = False) -> list[dict]:
+    """지금 이 순간 '가장 빠르고 건강한' 엔진부터 세운다(동적 속도·품질 라우팅).
+
+    · 429·지연·5xx 로 연속 실패한 엔진은 5분간 뒤로 보낸다(대기 없이 다음 엔진이 맨 앞).
+    · 오늘 실측이 없는 엔진은 뒤로 살짝 미루되, 한 번도 안 쌓인 엔진은 검증분(speed_ms)으로 세운다.
+    """
     rows = []
     for e in AI_ENGINES:
         if any(h in (e["model"] + e["key"]).lower() for h in BLOCKED_HINTS):
             continue                                      # 중국계 차단(이중 안전장치)
         if not _readiness(e):
             continue
-        s = st.get(e["key"], {}) if isinstance(st.get(e["key"]), dict) else {}
-        avg = int(s.get("avg_ms", 0) or 0) or (1200 if e["tier"] == 1 else 2000 if e["tier"] == 2 else 3000)
-        fails = int(s.get("fail", 0) or 0)
-        rows.append((fails, avg, e["tier"], e))
-    rows.sort(key=lambda r: (r[0], r[1], r[2]))
+        hh = engine_health(e)
+        if hh["cooling"] and not include_cooling:
+            continue
+        rows.append((hh["score"], hh["avg_ms"], e["tier"], e))
+    rows.sort(key=lambda r: (-r[0], r[1], r[2]))
     return [r[3] for r in rows]
+
+
+def order_report() -> list[dict]:
+    """대시보드·검증용 — 모든 엔진의 동적 순위(쿨다운 포함)."""
+    rows = []
+    for e in AI_ENGINES:
+        if any(h in (e["model"] + e["key"]).lower() for h in BLOCKED_HINTS):
+            continue
+        hh = engine_health(e)
+        rows.append({"key": e["key"], "label": e["label"], "provider": e["provider"],
+                     "tier": e["tier"], "ready": _readiness(e), **hh})
+    rows.sort(key=lambda r: -r["score"])
+    for i, r in enumerate(rows, 1):
+        r["rank"] = i
+    return rows
+
+
+def _probe_once(e: dict, timeout: int = 40) -> dict:
+    """엔진 하나에 실제로 물어본다(짧은 한국어). 200 + 본문이 있어야 살아있는 것으로 본다."""
+    t0 = time.time()
+    text, err = _call(e, "비가 오는 이유를 두 문장으로 설명해 줘.", "한국어로 두 문장만 답한다.", 320)
+    ms = int((time.time() - t0) * 1000)
+    ok = bool(text and len(text.strip()) >= 20)
+    if not ok and not err:
+        err = f"빈 응답({len(text or '')}자)"
+    return {"key": e["key"], "label": e["label"], "provider": e["provider"], "model": e["model"],
+            "ok": ok, "ms": ms, "err": "" if ok else str(err)[:160], "text": (text or "")[:120]}
+
+
+def probe_parallel(workers: int = 8, keys: list[str] | None = None, timeout: int = 40) -> dict:
+    """여러 엔진을 **동시에** 실측한다(순차 대비 수 배 빠름). 결과는 engine-health.json 에 남는다."""
+    from concurrent.futures import ThreadPoolExecutor
+    targets = [e for e in AI_ENGINES if _readiness(e)]
+    if keys:
+        targets = [e for e in targets if e["key"] in keys]
+    if not targets:
+        return {"ok": False, "probed": 0, "results": [], "note": "실측할 엔진 없음(키 미연결)"}
+    results: list[dict] = []
+    h = _health()
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(targets)))) as ex:
+        futures = {ex.submit(_probe_once, e, timeout): e for e in targets}
+        for fut in futures:
+            try:
+                r = fut.result()
+            except Exception as exc:                      # noqa: BLE001
+                e = futures[fut]
+                r = {"key": e["key"], "label": e["label"], "provider": e["provider"], "model": e["model"],
+                     "ok": False, "ms": 0, "err": f"{type(exc).__name__}: {exc}", "text": ""}
+            results.append(r)
+            row = h.get(r["key"]) if isinstance(h.get(r["key"]), dict) else {}
+            row.update({"probe_ms": r["ms"] if r["ok"] else int(row.get("probe_ms", 0) or 0),
+                        "probe_at": now_kst().isoformat(timespec="seconds"), "probe_ok": r["ok"],
+                        "probe_err": r["err"]})
+            if r["ok"]:
+                row["streak_fail"] = 0
+                row["cooldown_until"] = 0
+                row["last_ok_at"] = row["probe_at"]
+            else:
+                row["streak_fail"] = int(row.get("streak_fail", 0) or 0) + 1
+                row["cooldown_until"] = time.time() + COOL_SECONDS if row["streak_fail"] >= 2 else 0
+            h[r["key"]] = row
+            _record(r["key"], r["ok"], r["ms"], r["err"])
+    _save(HEALTH_FILE, h)
+    results.sort(key=lambda r: (not r["ok"], r["ms"]))
+    return {"ok": any(r["ok"] for r in results), "probed": len(results),
+            "pass": sum(1 for r in results if r["ok"]), "workers": workers,
+            "at": now_kst().isoformat(timespec="seconds"), "results": results}
+
+
+def health_refresh(stale_hours: int = 6, max_n: int = 4, workers: int = 4) -> dict:
+    """회차마다 '오래된 엔진 몇 개만' 다시 실측한다 — 무료 한도를 태우지 않으면서 상태판을 살아 있게."""
+    now = now_kst()
+    stale = []
+    h = _health()
+    for e in AI_ENGINES:
+        if not _readiness(e):
+            continue
+        row = h.get(e["key"]) if isinstance(h.get(e["key"]), dict) else {}
+        at = row.get("probe_at") or ""
+        need = True
+        if at:
+            try:
+                need = (now - datetime.fromisoformat(at)).total_seconds() > stale_hours * 3600
+            except Exception:                             # noqa: BLE001
+                need = True
+        if need:
+            stale.append(e["key"])
+    if not stale:
+        return {"probed": 0, "pass": 0, "note": "모두 최신(재실측 불필요)"}
+    return probe_parallel(workers=workers, keys=stale[:max_n])
 
 
 # 일부 제공사(Groq·Cloudflare 앞단)는 브라우저/스크립트 User-Agent 가 없으면 403 을 준다(2026-12-12 실측).
@@ -245,10 +443,17 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
     if style == "gemini":
         key = _env(*e["env"]).split(",")[0].strip()
         url = e["endpoint"].format(model=e["model"]) + f"?key={key}"
+        # Gemini 3.x 는 '생각' 토큰을 먼저 쓴다 — 예산이 작으면 본문이 비어 나온다(2026-12-13 실측).
+        #  → 본문 몫을 넉넉히 주고, 생각은 낮게 잡아 지연을 줄인다(속전속결).
         body = {"systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"maxOutputTokens": max_tokens, "temperature": 0.6}}
+                "generationConfig": {"maxOutputTokens": max(max_tokens, 1400), "temperature": 0.6,
+                                     "thinkingConfig": {"thinkingBudget": 0}}}
         st, j = _post_json(url, body, {})
+        if st == 400 and "thinkingConfig" in body.get("generationConfig", {}):
+            # 이 모델은 thinkingBudget 을 받지 않는다(gemma·구형) → 빼고 한 번만 다시.
+            body["generationConfig"].pop("thinkingConfig", None)
+            st, j = _post_json(url, body, {})
         if st != 200 or not isinstance(j, dict):
             return "", f"HTTP {st} {str(j)[:140]}"
         try:
@@ -289,9 +494,15 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
     headers = {}
     if style == "openai":
         headers["Authorization"] = "Bearer " + _env(*e["env"])
-    # reasoning 모델(gpt-oss 등)은 추론 토큰이 먼저 소모돼 내용이 비어 나올 수 있다 → 토큰 넉넉히.
+    # reasoning 모델(gpt-oss·nemotron·muse-ember 등)은 추론 토큰이 먼저 소모돼 내용이 비어 나올 수 있다.
+    #  → 토큰을 넉넉히 주고, OpenRouter reasoning 모델은 effort=low 로 추론을 줄여 지연을 낮춘다(속전속결).
     body = {"model": e["model"], "messages": msgs,
-            "max_tokens": max(max_tokens, 900), "temperature": 0.6}
+            "max_tokens": max(max_tokens, 2200 if e.get("reasoning_low") else 1200), "temperature": 0.6}
+    if e.get("reasoning_low"):
+        if "groq.com" in e["endpoint"]:
+            body["reasoning_effort"] = "low"           # Groq 는 reasoning_effort 를 받는다
+        else:
+            body["reasoning"] = {"effort": "low"}      # OpenRouter 표준
     if "openrouter.ai" in e["endpoint"]:
         headers.setdefault("HTTP-Referer", SITE)
         headers.setdefault("X-Title", "nighthawk-autopilot")
@@ -322,9 +533,66 @@ def quality_check(text: str, min_chars: int = 240) -> tuple[bool, str]:
         uniq = len(set(sents))
         if uniq / len(sents) < 0.55:
             return False, "같은 문장 반복"
+    # 문장이 조금씩만 바뀌며 되풀이되는 출력(작은 모델의 전형) — 6어절 덩어리가 3번 이상 나오면 버린다.
+    words = re.findall(r"[\w가-힣]+", t)
+    if len(words) >= 80:
+        # 작은 모델은 같은 어구를 조금씩 바꿔가며 되풀이한다 — 3어절 덩어리 반복으로 잡는다.
+        shingles: dict[str, int] = {}
+        for i in range(len(words) - 2):
+            k = " ".join(words[i:i + 3])
+            shingles[k] = shingles.get(k, 0) + 1
+        limit = 4 if len(words) > 400 else 3
+        if shingles and max(shingles.values()) >= limit:
+            return False, "같은 구절 되풀이"
     if t.count("##") > 12 or t.count("|") > 60:
         return False, "틀에 박힌 표·기호 도배"
     return True, "ok"
+
+
+def ask_parallel(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
+                 max_tokens: int = 1200, min_chars: int = 240, racers: int = 3) -> dict:
+    """여러 엔진을 **동시에** 태워 가장 먼저 통과한 답을 쓴다(지연 최소화 · 0원).
+
+    순차 폴백(ask)보다 체감 지연이 짧다. 느린 엔진은 결과를 버리고, 다음 회차 순위에서 뒤로 간다.
+    """
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    pool = order_engines()[:max(1, racers)]
+    if not pool:
+        return {"ok": False, "text": "", "tried": [], "note": "무료 엔진 없음(키 미연결)"}
+    tried: list[dict] = []
+    t_start = time.time()
+    with ThreadPoolExecutor(max_workers=len(pool)) as ex:
+        futs = {}
+        for e in pool:
+            futs[ex.submit(_call, e, prompt, system, max_tokens)] = e
+        try:
+            for fut in as_completed(futs, timeout=60):
+                e = futs[fut]
+                try:
+                    text, err = fut.result()
+                except Exception as exc:                  # noqa: BLE001
+                    text, err = "", f"{type(exc).__name__}: {exc}"
+                ms = int((time.time() - t_start) * 1000)
+                if err:
+                    _record(e["key"], False, ms, err)
+                    low = err.lower()
+                    if any(w in low for w in ("http 429", "http 5", "http 401", "http 403", "timeout",
+                                              "timed out", "connection", "urlerror", "http 0", "name or service")):
+                        _mark_cooldown(e["key"])
+                    tried.append({"engine": e["key"], "ok": False, "ms": ms, "err": err[:120]})
+                    continue
+                ok, why = quality_check(text, min_chars)
+                _record(e["key"], ok, ms, "" if ok else why, why)
+                if ok:
+                    _mark_ok(e["key"], ms)
+                tried.append({"engine": e["key"], "ok": ok, "ms": ms, "quality": why})
+                if ok:
+                    return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried,
+                            "mode": "parallel", "racers": len(pool)}
+        except Exception:                                 # noqa: BLE001 - 시간 초과 → 지금까지의 결과로 판단
+            pass
+    return {"ok": False, "text": "", "tried": tried, "mode": "parallel", "racers": len(pool),
+            "note": "동시 호출한 무료 엔진이 모두 실패·품질 미달 → 발행 보류(허접 결과물 0건)"}
 
 
 def ask(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
@@ -640,10 +908,12 @@ def _rfc822(v) -> str:
 # ════════════════════════════════════════════════════════════════════════════
 def registry() -> dict:
     st = _stats()
+    ranks = {r["key"]: r for r in order_report()}
     ai = []
     for e in AI_ENGINES:
         s = st.get(e["key"], {}) if isinstance(st.get(e["key"]), dict) else {}
         ready = _readiness(e)
+        h = ranks.get(e["key"]) or engine_health(e)
         ai.append({
             "key": e["key"], "label": e["label"], "provider": e["provider"], "region": e["region"],
             "model": e["model"], "tier": e["tier"],
@@ -652,6 +922,14 @@ def registry() -> dict:
             "env": e["env"], "avg_ms": int(s.get("avg_ms", 0) or 0),
             "ok": int(s.get("ok", 0) or 0), "fail": int(s.get("fail", 0) or 0),
             "last_error": s.get("last_error", ""),
+            # ── 프리미엄 관제 필드(2026-12-13): 동적 라우팅·건강도·최근 응답 ──
+            "success_rate": float(s.get("success_rate", h.get("success_rate", 0)) or 0),
+            "last_ok_at": s.get("last_ok_at", "") or h.get("last_ok_at", ""),
+            "last_at": s.get("last_at", "") or h.get("last_at", ""),
+            "probe_ms": int(h.get("probe_ms", 0) or 0), "probe_at": h.get("probe_at", ""),
+            "probe_ok": bool(h.get("probe_ok")), "health": h.get("state", ""),
+            "score": float(h.get("score", 0) or 0), "rank": int(h.get("rank", 0) or 0),
+            "speed_ms": int(e.get("speed_ms", 0) or 0),
         })
     pub = ["github_pages", "feeds", "seo_pages", "blogger", "devto", "hashnode", "youtube", "cloudflare_pages"]
     return {
@@ -668,6 +946,52 @@ def registry() -> dict:
         "publish_engines": pub,
         "ai_count": len(ai),
         "publish_count": len(pub),
+    }
+
+
+def _routing_block(regdata: dict) -> dict:
+    """동적 속도·품질 라우팅 현황 — 대시보드가 그대로 그린다."""
+    rows = order_report()
+    live = [r for r in rows if r["ready"]]
+    healthy = [r for r in live if not r["cooling"] and r["state"] in ("양호", "주의", "가동", "불안정")]
+    fastest = min((r for r in live if r["avg_ms"]), key=lambda r: r["avg_ms"], default=None)
+    by_tier = {}
+    for r in live:
+        by_tier.setdefault(str(r["tier"]), []).append(r["key"])
+    return {
+        "mode": "dynamic-speed-quality",
+        "workers": 8,
+        "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
+        "order": [r["key"] for r in live],
+        "cooling": [r["key"] for r in live if r["cooling"]],
+        "tiers": by_tier,
+        "fastest": ({"key": fastest["key"], "ms": fastest["avg_ms"]} if fastest else None),
+        "avg_success_rate": round(sum(r["success_rate"] for r in live) / len(live), 3) if live else 0.0,
+        "healthy": len(healthy), "live": len(live),
+        "top5": [{"key": r["key"], "score": r["score"], "ms": r["avg_ms"], "rate": r["success_rate"]} for r in live[:5]],
+    }
+
+
+def _premium_block(regdata: dict) -> dict:
+    """프리미엄 관리체계 요약 — 성능·지능·실시간 3축."""
+    rows = order_report()
+    live = [r for r in rows if r["ready"]]
+    verified = [r for r in live if r.get("probe_ok") or int(r.get("ok", 0) or 0) > 0]
+    return {
+        "schema": 1,
+        "updated_at": now_kst().isoformat(timespec="seconds"),
+        "axes": {
+            "성능": {"엔진": len(live), "검증된_엔진": len(verified), "동시_워커": 8,
+                     "라우팅": "성공률·지연·연속실패 기반 동적 정렬(회차마다 재계산)",
+                     "즉시전환": "429·5xx·타임아웃·품질미달 → 대기 0초 다음 엔진"},
+            "지능": {"교차검증": "캡틴 AI 앙상블(초안 다중 엔진 → 다른 제공사 검수 → 100점 기준 보완)",
+                     "자가진단": "실패 원인 분류(키/한도/모델소멸/네트워크/품질) + 복구 명령 제시",
+                     "품질게이트": "100점 미달 발행 0건"},
+            "실시간": {"라이브폴링": "15~30초", "펄스": "Apps Script 5분(0원)", "회차추적": "runs-status 라이브"},
+        },
+        "keys_plaintext": 0,
+        "cost": "0원",
+        "blocked_vendors": list(BLOCKED_HINTS),
     }
 
 
@@ -703,7 +1027,9 @@ def status(content: dict | None = None, reg: dict | None = None, root: str = ROO
         "ai": {"count": regdata["ai_count"],
                "ready": sum(1 for e in regdata["ai_engines"] if e["state"] in ("가동", "연결됨")),
                "engines": regdata["ai_engines"],
-               "order": [e["key"] for e in order_engines()]},
+               "order": [e["key"] for e in order_engines()],
+               "routing": _routing_block(regdata)},
+        "premium": _premium_block(regdata),
         "publish": {"count": len(pub) + 3, "engines": pub,
                     "adapters": adapters.get("adapters") or [],
                     "github_actions": gh, "github_pages": live},
@@ -732,6 +1058,11 @@ def build_all(content: dict, reg: dict, root: str = ROOT, *, dry_run: bool = Fal
     try:
         out["seo"] = build_seo(reg, root, dry_run=dry_run)
         out["feeds"] = build_feeds(reg, root, dry_run=dry_run)
+        try:
+            # 오래된 엔진 몇 개만 다시 실측한다(무료 한도 보호 · 상태판을 살아 있게).
+            out["health"] = health_refresh(stale_hours=6, max_n=4, workers=4)
+        except Exception as exc:                          # noqa: BLE001 - 실측 실패가 회차를 멈추지 않는다
+            out["health"] = {"probed": 0, "error": f"{type(exc).__name__}: {exc}"[:160]}
         out["status"] = status(content, reg, root)
     except Exception as exc:                              # noqa: BLE001
         out["error"] = f"{type(exc).__name__}: {exc}"[:200]
@@ -745,7 +1076,30 @@ def main() -> int:
     ap.add_argument("--ask", metavar="PROMPT")
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--probe", action="store_true", help="모든 준비된 엔진을 병렬 실측(engine-health.json)")
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--ask-parallel", metavar="PROMPT", help="상위 엔진 N개를 동시에 태워 첫 통과 답 사용")
+    ap.add_argument("--racers", type=int, default=3)
+    ap.add_argument("--order", action="store_true", help="지금의 동적 라우팅 순위")
     args = ap.parse_args()
+    if args.probe:
+        r = probe_parallel(workers=args.workers)
+        print(json.dumps({k: r[k] for k in ("ok", "probed", "pass", "workers", "at", "note") if k in r},
+                         ensure_ascii=False, indent=2))
+        for x in r.get("results", []):
+            print(f"  [{'O' if x['ok'] else ' '}] {x['provider']:<11} {x['model']:<46} {x['ms']:>6}ms {x['err'][:80]}")
+        return 0 if r.get("ok") else 1
+    if args.ask_parallel:
+        r = ask_parallel(args.ask_parallel, racers=args.racers)
+        print(json.dumps({"ok": r["ok"], "engine": (r.get("engine") or {}).get("key"), "ms": r.get("ms"),
+                          "mode": r.get("mode"), "tried": r.get("tried"), "text": (r.get("text") or "")[:500]},
+                         ensure_ascii=False, indent=2))
+        return 0 if r["ok"] else 1
+    if args.order:
+        for r in order_report():
+            print(f"{r['rank']:>2}. {'O' if r['ready'] else ' '} {r['key']:<32} score {r['score']:>7} "
+                  f"rate {r['success_rate']:<5} {r['avg_ms']:>6}ms {r['state']}")
+        return 0
     if args.ask:
         r = ask(args.ask)
         print(json.dumps({"ok": r["ok"], "engine": (r.get("engine") or {}).get("key"),

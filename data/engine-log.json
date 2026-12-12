@@ -1,7 +1,575 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-12T19:12:20+09:00",
+  "updated_at": "2026-12-13T06:52:47+09:00",
   "items": [
+    {
+      "at": "2026-12-13T06:52:47+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": true,
+      "ms": 1141,
+      "err": "",
+      "quality": "ok"
+    },
+    {
+      "at": "2026-12-13T06:52:47+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 913,
+      "err": "너무 짧음(215자)",
+      "quality": "너무 짧음(215자)"
+    },
+    {
+      "at": "2026-12-13T06:52:38+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 2768,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:37+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 1467,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:37+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 1375,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:30+09:00",
+      "engine": "pollinations-openai",
+      "ok": true,
+      "ms": 306,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:30+09:00",
+      "engine": "openrouter-flint",
+      "ok": true,
+      "ms": 19205,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-nemotron35-lightning",
+      "ok": true,
+      "ms": 4109,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 2425,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-nemotron35-vl",
+      "ok": true,
+      "ms": 2238,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": true,
+      "ms": 3614,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": true,
+      "ms": 3039,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-nemotron3-nano",
+      "ok": true,
+      "ms": 10439,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": true,
+      "ms": 1993,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 20149,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": true,
+      "ms": 7953,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "gemini-37-flash",
+      "ok": true,
+      "ms": 7534,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:23+09:00",
+      "engine": "gemini-38-flash",
+      "ok": false,
+      "ms": 20049,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:13+09:00",
+      "engine": "gemini-flash-latest",
+      "ok": true,
+      "ms": 5539,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:13+09:00",
+      "engine": "gemini-36-flash",
+      "ok": true,
+      "ms": 10499,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:04+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 1990,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 745,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 778,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": true,
+      "ms": 1185,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 394,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": true,
+      "ms": 409,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:52:03+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 477,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:59+09:00",
+      "engine": "pollinations-openai",
+      "ok": true,
+      "ms": 467,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:59+09:00",
+      "engine": "openrouter-flint",
+      "ok": true,
+      "ms": 17520,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:48+09:00",
+      "engine": "openrouter-nemotron35-lightning",
+      "ok": true,
+      "ms": 4381,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:48+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 2879,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:48+09:00",
+      "engine": "openrouter-nemotron35-vl",
+      "ok": true,
+      "ms": 2504,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:48+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": true,
+      "ms": 3237,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:48+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": true,
+      "ms": 11382,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "openrouter-nemotron3-nano",
+      "ok": true,
+      "ms": 1900,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": true,
+      "ms": 1441,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 117,
+      "err": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Thinking budget is not supported for this model.\",\n    \"status\"",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 116,
+      "err": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Thinking budget is not supported for this model.\",\n    \"status\"",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "gemini-37-flash",
+      "ok": true,
+      "ms": 6609,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:43+09:00",
+      "engine": "gemini-38-flash",
+      "ok": true,
+      "ms": 7303,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:41+09:00",
+      "engine": "gemini-flash-latest",
+      "ok": true,
+      "ms": 5262,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:37+09:00",
+      "engine": "gemini-36-flash",
+      "ok": true,
+      "ms": 678,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:37+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 119,
+      "err": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:37+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 687,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:37+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 99,
+      "err": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:37+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": true,
+      "ms": 1129,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:36+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 788,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:36+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": true,
+      "ms": 452,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:36+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 443,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:29+09:00",
+      "engine": "pollinations-openai",
+      "ok": true,
+      "ms": 6423,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:29+09:00",
+      "engine": "openrouter-flint",
+      "ok": true,
+      "ms": 19269,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-nemotron35-lightning",
+      "ok": true,
+      "ms": 6098,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 2744,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-nemotron35-vl",
+      "ok": true,
+      "ms": 1854,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": true,
+      "ms": 9265,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": true,
+      "ms": 12442,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-nemotron3-nano",
+      "ok": true,
+      "ms": 3534,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": true,
+      "ms": 1760,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 239,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:23+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": true,
+      "ms": 17080,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:15+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 4606,
+      "err": "빈 응답(14자)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:15+09:00",
+      "engine": "gemini-38-flash",
+      "ok": false,
+      "ms": 4749,
+      "err": "빈 응답(14자)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:15+09:00",
+      "engine": "gemini-flash-latest",
+      "ok": false,
+      "ms": 4568,
+      "err": "빈 응답(15자)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:15+09:00",
+      "engine": "gemini-36-flash",
+      "ok": false,
+      "ms": 10503,
+      "err": "빈 응답(16자)",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:06+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 1045,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:06+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 746,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:06+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 626,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:06+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": true,
+      "ms": 1156,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:05+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 467,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:05+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": true,
+      "ms": 480,
+      "err": "",
+      "quality": ""
+    },
+    {
+      "at": "2026-12-13T06:51:05+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 435,
+      "err": "",
+      "quality": ""
+    },
     {
       "at": "2026-12-12T19:12:20+09:00",
       "engine": "groq-gptoss-20b",

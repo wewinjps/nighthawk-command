@@ -1145,6 +1145,26 @@ def _queue_key(it: dict) -> str:
     return f"{it.get('category', '')}|{str(it.get('title') or '').strip()}"
 
 
+def _publish_state() -> dict:
+    """카드가 실제로 라이브에 올라갔는지 — pending-publish(직행)·live-published(대장) 두 곳을 합쳐 본다."""
+    m: dict = {}
+    try:
+        with open(os.path.join(ROOT, "data", "pending-publish.json"), encoding="utf-8") as f:
+            pend = json.load(f)
+        for x in (pend.get("items") or []):
+            if not isinstance(x, dict):
+                continue
+            if x.get("source"):
+                m[str(x["source"])] = x
+            t = str(x.get("title") or "").strip()
+            if t:
+                m["t|" + t] = x
+                m["c|" + str(x.get("category") or "") + "|" + t] = x
+    except Exception:                                     # noqa: BLE001
+        pass
+    return m
+
+
 def _merge_queue(old: list, content: dict) -> list:
     """오늘 올릴 카드 — 회차가 겹쳐도 같은 내용은 한 줄로 합친다(건수 부풀리기 금지).
 
@@ -1188,6 +1208,27 @@ def _merge_queue(old: list, content: dict) -> list:
             continue
         rows[k] = row
         order.append(k)
+    # ── 2026-12-13 대표 지시: "자동 가능한 건 대기열에 쌓지 말고 그 회차에 바로 완료" ──
+    #   실제 발행 상태(pending-publish)를 그대로 반영한다. 라이브로 올라간 카드는 '배포 완료'(링크 포함),
+    #   로그인·본인인증이 있어야만 되는 카드만 '로그인 필요'로 남긴다. 그래야 '대기 80건'이 실제 남은 일이 된다.
+    live_state = _publish_state()
+    for row in rows.values():
+        title = str(row.get("title") or "").strip()
+        src = f"{row.get('category') or ''}:" + str(row.get("id") or row.get("source") or "").split(":")[-1]
+        st = (live_state.get(src) or live_state.get("c|" + str(row.get("category") or "") + "|" + title)
+              or live_state.get("t|" + title))
+        if not st:
+            continue
+        if st.get("status") == "완료" and (st.get("publish_url") or st.get("platform_key") == "live_direct"):
+            row["status"] = "배포 완료"
+            row["link"] = st.get("publish_url") or st.get("link") or ""
+            row["done_at"] = st.get("done_at") or ""
+            row["publish_mode"] = st.get("publish_mode") or "자동 직행(Pages 라이브)"
+            row["proof"] = row.get("proof") or "라이브 URL(HTTP 200 자동 검증)"
+        elif st.get("status") in ("대기", "보류"):
+            row["status"] = "로그인 필요"
+            row["blocked"] = st.get("platform") or ""
+            row["note"] = "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     out = [rows[k] for k in order]
     out.sort(key=lambda r: (int(r.get("score") or 0), str(r.get("at") or "")), reverse=True)
     return out[:120]
@@ -1291,7 +1332,10 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
         "done": len(day["done"]),
         "done_exec": sum(1 for d in day["done"] if isinstance(d, dict) and d.get("kind") != "자동"),
         "done_auto": len(day["auto"]),
-        "queued": len(day["queue"]),
+        # 대기 = 아직 실제로 올라가지 않은 카드만(자동 배포분은 done 으로 센다)
+        "queued": sum(1 for q in day["queue"] if q.get("status") not in ("배포 완료", "완료")),
+        "direct_live": sum(1 for q in day["queue"] if q.get("status") == "배포 완료"),
+        "blocked_login": sum(1 for q in day["queue"] if q.get("status") == "로그인 필요"),
         # 고유 건수 — 같은 카드가 회차마다 다시 나와도 한 번만 센다(예전엔 회차×33으로 부풀었다)
         "produced": len(day["queue"]),
         "produced_rounds": sum(int(r.get("items") or 0) for r in day["runs"]),

@@ -47,7 +47,10 @@ REGISTRY = os.path.join(ROOT, "data", "live-published.json")
 POP_QUEUE = os.path.join(ROOT, "data", "pop-templates-queue.json")
 
 # ── 회차당 발행량 · 하루 상한(색인 품질 보호) ────────────────────────────────
-TOOLS_PER_RUN = 2          # 웹툴 · 가이드 새 페이지
+TOOLS_PER_RUN = 2          # 웹툴 새 페이지
+# 2026-12-13 대표 지시 "일거리가 밀려있는게 싫다" — 카드가 회차에 그대로 라이브로 직행하도록 가이드 몫을 늘린다.
+#  (본문 400자 미만·중복 제목·개인정보·금칙어는 그대로 거른다 — 허접 페이지 0건 원칙 유지)
+GUIDES_PER_RUN = int(os.environ.get("NH_GUIDES_PER_RUN", "6"))
 POPS_PER_RUN = 3           # POP 틀 상세 페이지(이번 회차 신규 3종)
 DAILY_PAGE_CAP = 240       # 하루 새 페이지 상한(넘으면 카탈로그·검증으로 실적 유지)
 VERIFY_PER_RUN = 5         # 이전에 배포한 URL HTTP 재검증 건수
@@ -1240,7 +1243,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         jobs: list[tuple[str, dict]] = []
         for t in new_tools[:TOOLS_PER_RUN]:
             jobs.append(("tool", t))
-        for g in new_guides[:TOOLS_PER_RUN]:
+        for g in new_guides[:GUIDES_PER_RUN]:
             jobs.append(("guide", g))
         for p in pops[:POPS_PER_RUN]:
             jobs.append(("pop", p))
@@ -1248,7 +1251,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         capped = False
         if len(jobs) > budget:
             jobs = jobs[:budget]
-            if budget < TOOLS_PER_RUN:
+            if budget < (TOOLS_PER_RUN + GUIDES_PER_RUN):
                 capped = True
 
         rendered: list[tuple[str, dict, str, str]] = []   # (kind, obj, path, url)
