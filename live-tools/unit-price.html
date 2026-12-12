@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단위가격 비교 계산기 — 100g·100ml당 얼마인지 한 번에 | 나이트호크 무료 웹툴</title>
+<meta name="description" content="용량이 다른 두 상품을 같은 단위로 바꿔 비교합니다. 마트 매대에서 3초 안에 판단할 때 씁니다.">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/live-tools/unit-price.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단위가격 비교 계산기 — 100g·100ml당 얼마인지 한 번에 | 나이트호크 무료 웹툴">
+<meta property="og:description" content="용량이 다른 두 상품을 같은 단위로 바꿔 비교합니다. 마트 매대에서 3초 안에 판단할 때 씁니다.">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/live-tools/unit-price.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#ffffff;--soft:#f5f8fa;--accent:#0f6b4f;--accent2:#eaf6f1;--warn:#8a4b00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.2px}
+.brand span{color:var(--accent)}
+nav.hub{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 0}
+h1{font-size:26px;line-height:1.32;letter-spacing:-.4px;margin:10px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;letter-spacing:-.3px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:10px 0}
+.lead{font-size:17px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border:1px solid #cfe8de;border-radius:999px;padding:3px 10px;margin-right:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.04)}
+.tool{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+label.f span{font-weight:500;color:#7b8794}
+input.f,select.f{width:100%;font:inherit;padding:10px 12px;border:1px solid #ccd5dd;border-radius:10px;background:#fff}
+input.f:focus,select.f:focus{outline:2px solid #b9e0d2;border-color:var(--accent)}
+table.r{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+table.r th,table.r td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+table.r td.v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.r tr.hero td{background:var(--accent2);font-size:17px}
+.note{font-size:14px;color:var(--warn, #8a4b00);background:#fff8e8;border:1px solid #f3e2bd;border-radius:10px;padding:10px 12px}
+.ok{font-size:14px;color:var(--sub)}
+ul.tight,ol.tight{padding-left:20px;margin:8px 0}
+ul.tight li,ol.tight li{margin:6px 0}
+.cta{display:block;border:1px solid #cfe8de;background:var(--accent2);border-radius:12px;padding:14px 16px;margin:18px 0}
+.cta b{display:block;font-size:16px;margin-bottom:4px;color:var(--accent)}
+.cta small{color:var(--sub)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+.list{display:grid;gap:10px;margin:14px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.item b{display:block;font-size:15px}
+.item small{color:var(--sub)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:6px}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--sub)}
+footer .wrap{padding:22px 18px 34px}
+footer p{margin:6px 0}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;background:#fff;color:var(--sub)}
+@media (max-width:520px){h1{font-size:22px}.wrap{padding:0 14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "단위가격 비교 계산기 — 100g·100ml당 얼마인지 한 번에", "applicationCategory": "BusinessApplication", "operatingSystem": "웹 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://wewinjps.github.io/nighthawk-command/live-tools/unit-price.html", "description": "용량이 다른 두 상품을 같은 단위로 바꿔 비교합니다. 마트 매대에서 3초 안에 판단할 때 씁니다."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">나이트호크 <span>무인 작업소</span></a>
+  <nav class="hub">
+    <a href="../live-tools/index.html">무료 웹툴</a>
+    <a href="../pop-catalog.html">POP 카탈로그</a>
+    <a href="../deals.html">상품 허브</a>
+    <a href="../index.html">현황판</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<p class="crumb"><a href="index.html">무료 웹툴</a> · <a href="../index.html">현황판</a></p>
+<span class="badge">가격 비교</span><span class="badge">무료 · 설치 없음</span>
+<h1>단위가격 비교 계산기 — 100g·100ml당 얼마인지 한 번에</h1>
+<p class="lead">용량이 다른 두 상품을 같은 단위로 바꿔 비교합니다. 마트 매대에서 3초 안에 판단할 때 씁니다.</p>
+<div class="card tool">
+  <div class="grid"><div><label class="f" for="a_price">A 상품 가격 <span>(원)</span></label><input class="f" type="number" step="any" id="a_price" value="3980"></div><div><label class="f" for="a_qty">A 상품 중량·용량 <span>(g·ml)</span></label><input class="f" type="number" step="any" id="a_qty" value="1000"></div><div><label class="f" for="b_price">B 상품 가격 <span>(원)</span></label><input class="f" type="number" step="any" id="b_price" value="4200"></div><div><label class="f" for="b_qty">B 상품 중량·용량 <span>(g·ml)</span></label><input class="f" type="number" step="any" id="b_qty" value="1200"></div></div>
+  <table class="r" id="out" aria-live="polite"></table>
+  <p class="note" id="msg" hidden></p>
+  <p class="ok">숫자를 바꾸면 바로 다시 계산됩니다. 값은 이 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다.</p>
+</div>
+<h2>계산식</h2>
+<p>100당 단가 = 가격 ÷ 중량 × 100. 같은 단위로 바꾼 뒤 큰 값과 작은 값의 차이를 비율로 냅니다.</p>
+<h2>쓰는 순서</h2>
+<ol class="tight"><li>매대 라벨의 총중량(속재 포함)을 확인해 넣습니다.</li><li>두 상품의 단위가 다르면(g↔kg, ml↔L) 같은 단위로 바꿔 넣습니다.</li><li>차이가 5% 안쪽이면 소비자 눈에는 거의 같게 보입니다 — 진열은 브랜드·구성으로 나눕니다.</li></ol>
+<a class="cta" href="../deals.html"><b>오늘 조건으로 실제 가격 확인하기 →</b>
+  <small>상품 허브(deals.html)에서 쿠팡·해외 직구 상품의 현재 가격과 배송 조건을 볼 수 있습니다.</small></a>
+<h2>자주 묻는 질문</h2>
+<details><summary>배송비도 넣어야 하나요?</summary><p>배송비가 붙으면 실제 지출이 달라집니다. 위쪽 &#x27;배송비 포함 단가&#x27; 계산기에 같이 넣으면 정확합니다.</p></details><details><summary>개수로 파는 상품은요?</summary><p>중량 대신 개수를 넣고 &#x27;1개당&#x27;으로 읽으면 됩니다.</p></details>
+<h2>같이 쓰면 좋은 계산기</h2>
+<div class="list"><div class="item"><a href="margin-calc.html"><b>마진·마진율 계산기 — 부가세 빼고 진짜 남는 돈</b></a><small>마진 · 판매가에 부가세가 포함돼 있어도 실제 마진은 공급가액 기준입니다. 원가·판매가만 넣으면 마진율과 최저 판매가…</small></div><div class="item"><a href="vat-calc.html"><b>부가세 계산기 — 포함·별도 한 번에 (10%)</b></a><small>부가세 · 금액 하나만 넣으면 공급가액·부가세·합계를 냅니다. 거래명세서·세금계산서 확인용.…</small></div><div class="item"><a href="break-even.html"><b>손익분기 판매량 계산기 — 하루 몇 개 팔아야 남는가</b></a><small>손익분기 · 월 고정비와 개당 마진으로 손익분기 수량과 하루 목표량을 냅니다.…</small></div></div>
+
+</main>
+<footer><div class="wrap">
+  <p><b>대가성 고지</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+  <p>이 페이지는 자동 발행 · 자동 검증되는 무료 자료입니다. 개인정보(이름·연락처·주소·메일)는 넣지 않습니다.
+     숫자와 계산 결과는 입력값에 따른 참고값이며, 실제 결제·정산 금액은 각 서비스 화면이 우선합니다.</p>
+  <p>© 2026 Nighthawk Tools · 무료 웹툴 · 발행 2026-12-12</p>
+</div></footer>
+
+<script>
+function v(id){var e=document.getElementById(id);return e?e.value:"";}
+function n(id){var x=parseFloat(String(v(id)).replace(/[^0-9.\-]/g,""));return isFinite(x)?x:0;}
+function won(x){return Math.round(x).toLocaleString("ko-KR")+"원";}
+function calc(){ 
+  var ap=n("a_price"), aq=n("a_qty"), bp=n("b_price"), bq=n("b_qty");
+  if(aq<=0||bq<=0) return {rows:[], note:"중량·용량은 1 이상으로 넣어 주세요."};
+  var au=ap/aq*100, bu=bp/bq*100;
+  var diff=Math.abs(au-bu)/Math.max(au,bu)*100;
+  return {rows:[
+    ["A 100당", won(au)],
+    ["B 100당", won(bu)],
+    ["더 싼 쪽", (au<bu?"A":"B")+" — "+diff.toFixed(1)+"% 저렴"],
+    ["1,000당 차액", won(Math.abs(au-bu)*10)],
+    ["A 1,000당", won(au*10)],
+    ["B 1,000당", won(bu*10)]
+  ], note:"표시 중량과 실제 내용량(속재·물기)이 다르면 실측 무게를 넣으세요. 단위가 다르면 같은 단위(g·ml·개)로 맞춰야 합니다."};
+ }
+function paint(){
+  var out=document.getElementById("out"), msg=document.getElementById("msg");
+  var r={rows:[],note:""};
+  try{ r=calc()||r; }catch(e){ r={rows:[],note:"입력값을 확인해 주세요."}; }
+  out.innerHTML = r.rows.map(function(row,i){
+    return '<tr'+(i===0?' class="hero"':'')+'><th>'+row[0]+'</th><td class="v">'+row[1]+'</td></tr>';
+  }).join("");
+  if(r.note){ msg.hidden=false; msg.textContent=r.note; } else { msg.hidden=true; msg.textContent=""; }
+}
+["input","change"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="SELECT")) paint();
+  }, true);
+});
+paint();
+</script>
+
+</body>
+</html>
