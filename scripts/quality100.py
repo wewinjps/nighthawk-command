@@ -58,6 +58,25 @@ AUTH_WORDS = ("로그인", "캡차", "본인인증", "인증번호", "2차 인�
 # 대구·경남 생활 아이디어(공고 없음)·Devpost 생성형AI(공고 미특정) 종결.
 SKIP_STATUS = {"완료", "접수완료", "게시완료", "종결", "중복", "보류"}
 
+# 2026-12-13 대표 지시("이미 끝난 건 큐 정리")로 닫은 공모전.
+# production_bank.py가 다음 회차에 같은 공모전을 새 ID로 다시 만들기 때문에,
+# 카드 status만 고치면 큐에 되살아난다. 그래서 제목으로 한 번 더 막는다.
+# 다시 도전할 회차가 오면 이 목록에서 그 줄만 지우면 된다.
+CLOSED_CONTESTS = [
+    {"match": "K-water AI 경진대회", "why": "접수 완료 — 2026-12-12 최종 ZIP 2건 제출(증빙 deliverables/contests/k-water-2026-12-12)"},
+    {"match": "신용보증재단 캐릭터", "why": "접수 완료 — 2026-12-04 캐릭터 3종 기접수(발표 12/18)"},
+    {"match": "AladdinX", "why": "접수 완료 — 매경 AladdinX 신청(2026-12-10 대기자 84번)"},
+    {"match": "Open Agentic Web", "why": "접수 완료 — 「NeighborCover」 기출품(마감 2027-01-11)"},
+    {"match": "Codegeist", "why": "접수 완료 — 출품 완료, ECOHELP-193628 보안 설문만 별도 일정으로 관리"},
+    {"match": "해양안전 마일리지앱", "why": "자격 불가 — 부산지역 대학 재학생 3인 이내 팀 한정(대표 단독 접수 불가)"},
+    {"match": "대구 리빙랩", "why": "종결 — 대표 2026-12-11 \"4번은 패쓰하자\" + 3인 전원 오프라인 필수"},
+    {"match": "국가유산 재난안전", "why": "출품 불가 — 요강이 AI 전적 활용 작품 불가 + 수상 시 ai/psd 원본 필수"},
+    {"match": "테크포임팩트", "why": "모집 종료 — 26-2학기 사회혁신가 모집 마감 2026-07-19, 9~12월 진행 중(2026-12-13 확인)"},
+    {"match": "공공데이터 활용 창업경진대회", "why": "기간 종료 — 행안부 제14회 통합공고 예선 ~2026-08(2027 예선은 4월경)"},
+    {"match": "대구·경남 생활 아이디어", "why": "공고 없음 — 해당 명칭 실제 공고 미확인"},
+    {"match": "천안시 AI 기본사회", "why": "자격 불가 — 전국 대학(원)생 2~4인 팀 + 전원 재학증명서·본선 오프라인 필수"},
+]
+
 RUBRIC = [
     ("본문 900자 이상", 25),
     ("판매·유입 링크(CTA)", 20),
@@ -185,6 +204,7 @@ def collect():
     items = [it for it in (items or []) if isinstance(it, dict)]
     queue, regen, hold = [], [], []
     scored = 0
+    closed = []
     for it in items:
         sc, miss = score100(it)
         rec = {
@@ -197,6 +217,10 @@ def collect():
         scored += 1
         if str(it.get("status") or "") in SKIP_STATUS:
             continue                              # 완료·종결·중복 — 돌파 대기 아님
+        cm = next((c for c in CLOSED_CONTESTS if c["match"] in str(it.get("title") or "")), None)
+        if cm:
+            closed.append({"id": it.get("id"), "title": it.get("title"), "why": cm["why"]})
+            continue                              # 이미 닫은 공모전 — 새 ID로 다시 만들어져도 큐 제외
         if it.get("blocked_note"):
             rec["reason"] = str(it.get("blocked_note"))
         if needs_external(it):
@@ -215,7 +239,7 @@ def collect():
     hold.sort(key=lambda r: (-r["score"], str(r["id"])))
     queue.sort(key=lambda r: (str(r.get("platform_key")), str(r["id"])))
     done = [it for it in items if str(it.get("status") or "") in ("완료", "게시완료", "접수완료")]
-    published = max(0, len(items) - len(queue) - len(regen) - len(hold))
+    published = max(0, len(items) - len(queue) - len(regen) - len(hold) - len(closed))
     blocked = load("blocked-for-pickle.json", {})
     prev = {str(x.get("id")): x for x in (blocked.get("items") or []) if isinstance(x, dict)}
     stamp = now_kst().isoformat(timespec="seconds")
@@ -242,7 +266,8 @@ def collect():
              "count": len(queue), "hint": "로그인·캡차·접수 — 24시간 상시 돌파"},
         ],
         "counts": {"scored": scored, "perfect": published, "regenerate": len(regen),
-                   "hold": len(hold), "blocked": len(queue), "done": len(done)},
+                   "hold": len(hold), "blocked": len(queue), "done": len(done), "closed": len(closed)},
+        "closed": closed[:20],
         "regen": regen[:20],
         "hold": hold[:20],
     }
