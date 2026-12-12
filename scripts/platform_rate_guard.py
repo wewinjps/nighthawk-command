@@ -231,27 +231,7 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
             out["reason"] = f"오늘 상한 도달({u['count']}/{c['daily']}건) — 내일 다시"
             return out
 
-    # 최소 간격
-    if c.get("gap_min"):
-        last = _last_at(u["items"])
-        if last is not None:
-            nxt = last + timedelta(minutes=int(c["gap_min"]))
-            if now() < nxt:
-                out["ok"] = False
-                out["next_at"] = nxt.isoformat(timespec="minutes")
-                out["reason"] = f"간격 대기 — {nxt.strftime('%H:%M')} 이후 가능(최소 {c['gap_min']}분)"
-                return out
-
-    # 같은 공고·같은 상품 1회
-    src = str(source or "").strip()
-    if c.get("per_source") and src:
-        for i in u["items"]:
-            if str(i.get("source") or "") == src:
-                out["ok"] = False
-                out["reason"] = f"같은 건({src})은 오늘 이미 처리 — 중복 금지"
-                return out
-
-    # 같은 문구 지문(같은 채널 + 같은 날 다른 채널로의 복사)
+    # 같은 문구 지문(같은 채널 + 같은 날 다른 채널로의 복사) — 간격보다 먼저 본다(이유가 더 정확)
     f = fp(title, text) if (title or text) else ""
     if f:
         day = (d.get("days") or {}).get(today()) or {}
@@ -266,6 +246,26 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
                 # 다른 채널이라도 같은 날 '같은 문장 그대로'는 도배 신호 → 막는다.
                 out["ok"] = False
                 out["reason"] = f"같은 문구가 오늘 {cap(k)['label']}에 이미 올라감 — 채널별로 다시 써야 함"
+                return out
+
+    # 같은 공고·같은 상품 1회
+    src = str(source or "").strip()
+    if c.get("per_source") and src:
+        for i in u["items"]:
+            if str(i.get("source") or "") == src:
+                out["ok"] = False
+                out["reason"] = f"같은 건({src})은 오늘 이미 처리 — 중복 금지"
+                return out
+
+    # 최소 간격
+    if c.get("gap_min"):
+        last = _last_at(u["items"])
+        if last is not None:
+            nxt = last + timedelta(minutes=int(c["gap_min"]))
+            if now() < nxt:
+                out["ok"] = False
+                out["next_at"] = nxt.isoformat(timespec="minutes")
+                out["reason"] = f"간격 대기 — {nxt.strftime('%H:%M')} 이후 가능(최소 {c['gap_min']}분)"
                 return out
     out["fp"] = f
     return out
