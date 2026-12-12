@@ -1,6 +1,6 @@
 /* 나이트호크 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.4.1-i1212v3";   // 2026-12-12 · 플랫폼 안전 한도(guard.js·platform_rate_guard) 탑재
+const CACHE = "nighthawk-3.4.2-i1212v4";   // 2026-12-12 · 플랫폼 안전 한도 표 정리(사유는 툴팁·막힌 행만)
 const SHELL = [
   "./icon-install.js",
   "./",
