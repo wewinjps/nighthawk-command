@@ -244,7 +244,7 @@ window.NH = {
   },
 
   /* 앱·채널 헬스체크 — 생산 라인과 분리된 '모니터링' 화면 담당 */
-  monitor: { targets: 15, cycle: "2시간", file: "data/live-status.json" },
+  monitor: { targets: 17, cycle: "회차마다", file: "data/live-status.json" },
 
   /* ── 공모전 지적재산권·법적 승계권 보호 원칙 (2026-12-11 대표 지시) ──
      대표 원문: "공모전할 때 모든 지적재산권이나 아이디어 법적 상속권 같은 내 것임을 증명하는 내용을 꼭 포함하라.
