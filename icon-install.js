@@ -5,14 +5,14 @@
  *    크롬·사파리 설치 경로와 '예전 아이콘 지우고 다시 받기' 안내를 띄운다.
  *  · 캐시·서비스워커를 비우고 최신 버전으로 다시 여는 버튼도 함께 준다.
  *
- *  의존성 없음. index.html 에 <script src="icon-install.js?v=20261212b" defer> 한 줄만 추가하면 된다.
+ *  의존성 없음. index.html 에 <script src="icon-install.js?v=20261212c" defer> 한 줄만 추가하면 된다.
  */
 (function () {
   "use strict";
   if (window.__newIconLoaded) return;
   window.__newIconLoaded = true;
 
-  var V = "20261212b";
+  var V = "20261212c";
   var deferred = null;
   var installed = false;
   var bar = null;

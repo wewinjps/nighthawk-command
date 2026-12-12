@@ -12,12 +12,12 @@
 <meta name="apple-mobile-web-app-title" content="나이트호크">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css?v=3.2.0">
-<link rel="manifest" href="manifest.json?v=20261212b">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212b">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212b">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261212b">
-<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261212b">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=20261212b">
+<link rel="manifest" href="manifest.json?v=20261212c">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212c">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212c">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261212c">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261212c">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=20261212c">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -25,7 +25,7 @@
 
 <header class="topbar">
   <div class="brand">
-    <img class="brand-mark" src="icons/icon-192.png?v=20261212b" alt="" width="42" height="42">
+    <img class="brand-mark" src="icons/icon-192.png?v=20261212c" alt="" width="42" height="42">
     <div class="brand-text">
       <h1>나이트호크 <span>AI 커맨드 센터</span></h1>
       <p class="brand-sub"><span class="dot" id="liveDot" aria-hidden="true"></span><span id="liveText">SYSTEM ONLINE</span> · MoneyArchiveLab · 선행</p>
@@ -110,6 +110,34 @@
       <h2>⚡ 실시간·결과</h2>
       <p>맨 위 <b>실시간 가동</b>이 지금 누가 몇 %로 돌고 있는지, 그 아래는 <b>오늘 실제로 나온 결과물</b>입니다. 결과를 만드는 일이 언제나 1순위입니다.</p>
     </div>
+
+    <!-- 🔁 4단계 협업 파이프라인 — 피클 지시·100점 검수 → 캡틴 100점 생성 → 나이트 발행 → 처리불능 피클 돌파 (24시간 상시) -->
+    <section class="pipe-band" id="pipeBand" aria-label="4단계 협업 파이프라인">
+      <div class="pipe-head">
+        <b>🔁 4단계 협업 파이프라인</b>
+        <span class="pipe-live"><i aria-hidden="true"></i>24시간 상시 실시간 감시 · 막힘 즉시 돌파</span>
+      </div>
+      <div class="pipe-row">
+        <div class="pipe-step" data-stage="brief"><span class="pipe-no">1</span><b>피클 지시·100점 검수</b><em id="pipeBrief">—</em><small>오늘 지시·검수 카드</small></div>
+        <span class="pipe-arrow" aria-hidden="true">→</span>
+        <div class="pipe-step" data-stage="generate"><span class="pipe-no">2</span><b>캡틴 100점 생성</b><em id="pipeGen">—</em><small>80~99점 → 재생성</small></div>
+        <span class="pipe-arrow" aria-hidden="true">→</span>
+        <div class="pipe-step" data-stage="publish"><span class="pipe-no">3</span><b>나이트 결과물 발행</b><em id="pipePub">—</em><small>100점만 발행</small></div>
+        <span class="pipe-arrow" aria-hidden="true">→</span>
+        <div class="pipe-step" data-stage="blocked"><span class="pipe-no">4</span><b>처리불능·피클 돌파 대기</b><em id="pipeBlk">—</em><small>로그인·캡차·접수 → 즉시</small></div>
+      </div>
+      <details class="pipe-rule">
+        <summary>100점 품질 검수 기준 — 미달 시 캡틴 재생성 / 외부 로그인·캡차·접수 불가 건만 '피클 처리 대기' 큐로 자동 분리</summary>
+        <ul>
+          <li>본문 900자 25 · 판매·유입 링크 20 · 태그 3개 15 · 업로드할 곳·순서 15 · 실행·점검 15 · 증빙 10 = <b>100점</b></li>
+          <li><b>100점</b>만 발행 · <b>80~99점</b>은 캡틴이 다시 생성 · <b>80점 미만</b>은 자동 보류</li>
+          <li>외부 로그인·캡차·본인인증·접수 사이트가 있어야 끝나는 건은 점수와 무관하게 <b>피클 돌파 대기</b>로 자동 분리(원인 + 1줄 복사 명령 첨부)</li>
+          <li>아침 1회 몰아서가 아니라 <b>24시간 상시</b> 감시 — 막힘이 생기면 그 회차에 바로 큐에 뜹니다. <span id="pipeWhen" class="muted">—</span></li>
+        </ul>
+        <div class="pipe-blocked" id="pipeBlockedList"></div>
+        <p class="hint" id="pipeRule">100점만 발행 · 80~99점은 캡틴 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle</p>
+      </details>
+    </section>
 
     <!-- 🤖🦅🥒 3단 프리미엄 구조 — 캡틴이 기획·검수, 나이트가 24시간 제작·배포, 피클이 외부 마무리 -->
     <section class="tier-band" id="tierBand" aria-label="캡틴·나이트·피클 3단 구조">
@@ -797,7 +825,7 @@
 
 <footer class="foot">
   <div class="foot-brand">
-    <img src="icons/icon-192.png?v=20261212b" alt="" width="26" height="26">
+    <img src="icons/icon-192.png?v=20261212c" alt="" width="26" height="26">
     <span>NIGHTHAWK · MoneyArchiveLab · 선행</span>
   </div>
   <p id="asOf">데이터 기준 —</p>
@@ -1456,6 +1484,7 @@ function sha256(ascii) {
     hashJs: "d2c5ccbe29eaf48636abbbd7b853dec41924bc631bdd952e88bbaddaadced455"
   });
 </script>
-<script src="icon-install.js?v=20261212b" defer></script>
+<script src="pipe.js?v=20261212c" defer></script>
+<script src="icon-install.js?v=20261212c" defer></script>
 </body>
 </html>

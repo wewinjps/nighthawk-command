@@ -1460,6 +1460,17 @@ def main() -> int:
               f"(완료 {rep['totals']['done']} · 업로드 대기 {rep['totals']['queued']} · 생산 {rep['totals']['produced']}) "
               f"· 색인 {rep.get('index')}일")
         print(f"[autopilot] {stage_daily_reports()}")
+        # 100점 품질 게이트 + 처리불능 큐 — 회차마다 갱신(24시간 상시 감시).
+        # 100점만 발행 · 80~99는 캡틴 재생성 · 외부 로그인·캡차·접수 건만 blocked_for_pickle.
+        try:
+            sys.path.insert(0, HERE)
+            import quality100  # noqa: WPS433
+            g = quality100.collect()
+            c = g["counts"]
+            print(f"[autopilot] 100점 게이트 — 발행 {c['perfect']} · 재생성 {c['regenerate']} · "
+                  f"보류 {c['hold']} · 피클 돌파 대기 {c['blocked']} → data/quality-gate.json")
+        except Exception as e:                            # noqa: BLE001
+            print(f"[autopilot] 100점 게이트 건너뜀: {type(e).__name__}: {e}")
     else:
         print(text[:800])
         print(ctext[:800])
