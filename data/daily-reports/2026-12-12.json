@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-12",
-  "updated_at": "2026-12-12T19:29:03+09:00",
+  "updated_at": "2026-12-12T19:26:42+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -830,8 +830,8 @@
       }
     },
     {
-      "at": "2026-12-12T19:29:03+09:00",
-      "slot": 1169,
+      "at": "2026-12-12T19:26:42+09:00",
+      "slot": 1166,
       "runner": "github-actions",
       "items": 33,
       "counts": {
@@ -942,6 +942,39 @@
       "made_by": "나이트"
     },
     {
+      "at": "2026-12-12T02:04:41+09:00",
+      "bundle": "⑨ 해외 제휴·광고수익",
+      "title": "아마존 2단계 인증(SMS) 등록 완료",
+      "status": "설정 완료",
+      "link": "https://affiliate-program.amazon.com",
+      "evidence": "browser/amazon-2sv-active-2026-12-12-020441.png",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T02:05:09+09:00",
+      "bundle": "⑨ 해외 제휴·광고수익",
+      "title": "아마존 세금정보 W-8BEN 제출·검증 완료 (미국 원천징수율 0.0%)",
+      "status": "검증 완료",
+      "link": "https://affiliate-program.amazon.com",
+      "evidence": "browser/amazon-tax-complete-2026-12-12-020509.png · 캐나다(0.00 CAD)는 미완료로 남음",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T02:08:47+09:00",
+      "bundle": "⑨ 해외 제휴·광고수익",
+      "title": "아마존 지급수단 기프트카드($10·수수료 0원) 배정 완료",
+      "status": "설정 완료",
+      "link": "https://affiliate-program.amazon.com",
+      "evidence": "browser/amazon-payment-giftcard-assigned-2026-12-12-020847.png",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
       "at": "2026-12-12T02:06:28+09:00",
       "bundle": "① 쿠팡파트너스",
       "title": "리틀리(litt.ly/moneyarchivelab) 로켓직구 베스트셀러 10종 → 18종 확장 완료",
@@ -959,6 +992,39 @@
       "status": "배포 완료",
       "link": "https://wewinjps.github.io/nighthawk-command/deals.html",
       "evidence": "HTTP 200(30,535 bytes) 재확인 · 쿠팡 단축 제휴링크 18개 전부 lptag=AF2714729 · browser/deals-kr-2026-12-12-041847.png",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T04:30:42+09:00",
+      "bundle": "① 쿠팡파트너스",
+      "title": "쿠팡파트너스 웹사이트 목록에 deals.html 10번째 채널로 추가·증빙 첨부·저장",
+      "status": "등록 완료",
+      "link": "https://partners.coupang.com",
+      "evidence": "deliverables/nighthawk-command/coupang-deals-registered-2026-12-12-0433-2026-12-12-043042.png · 재접속 잔존 확인",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T04:31:54+09:00",
+      "bundle": "⑨ 해외 제휴·광고수익",
+      "title": "아마존 어소시에이트 사이트 목록에 deals.html 등록·저장 (13세 미만 미대상 확인)",
+      "status": "등록 완료",
+      "link": "https://affiliate-program.amazon.com",
+      "evidence": "deliverables/nighthawk-command/amazon-sitelist-saved-2026-12-12-0438-2026-12-12-043154.png",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T04:39:56+09:00",
+      "bundle": "① 쿠팡파트너스",
+      "title": "쿠팡파트너스 10개 채널 전체 증빙 스크린샷 첨부·저장 완료 (빈 채널 6곳 채움)",
+      "status": "증빙 완료",
+      "link": "https://partners.coupang.com",
+      "evidence": "deliverables/nighthawk-command/2026-12-12-쿠팡-채널-증빙/00_쿠팡-웹사이트목록-전체-증빙첨부-완료.png",
       "kind": "실행",
       "actor": "피클",
       "made_by": "나이트"
@@ -1155,6 +1221,18 @@
       "made_by": "나이트"
     },
     {
+      "key": "live:2026-12-12:catalog:576",
+      "at": "2026-12-12T09:36:47+09:00",
+      "kind": "자동",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 141종(이번 회차 신규 3종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
       "key": "live:2026-12-12:live-tools/discount-calc.html",
       "at": "2026-12-12T09:40:31+09:00",
       "kind": "자동",
@@ -1199,6 +1277,18 @@
       "title": "3.3% vs 8.8% 원천징수 비교 계산기 — 프리랜서·개인사업자",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c27-webcalc-tax-121209.html",
       "evidence": "회차 #580 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "live:2026-12-12:catalog:580",
+      "at": "2026-12-12T09:40:31+09:00",
+      "kind": "자동",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 144종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신",
       "actor": "나이트",
       "made_by": "나이트"
     },
@@ -1287,6 +1377,18 @@
       "evidence": "회차 #608 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
     },
     {
+      "key": "live:2026-12-12:catalog:608",
+      "at": "2026-12-12T10:08:23+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 3종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
       "key": "live:2026-12-12:live-tools/labor-cost.html",
       "at": "2026-12-12T11:26:51+09:00",
       "kind": "자동",
@@ -1309,6 +1411,18 @@
       "title": "카드·플랫폼 수수료 정산 계산기 — 실입금액",
       "link": "https://wewinjps.github.io/nighthawk-command/live-tools/card-fee.html",
       "evidence": "회차 #686 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
+    },
+    {
+      "key": "live:2026-12-12:catalog:686",
+      "at": "2026-12-12T11:26:51+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     },
     {
       "key": "live:2026-12-12:live-tools/recipe-cost.html",
@@ -1335,6 +1449,18 @@
       "evidence": "회차 #701 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
     },
     {
+      "key": "live:2026-12-12:catalog:701",
+      "at": "2026-12-12T11:41:42+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
       "key": "live:2026-12-12:live-tools/pop-letter-size.html",
       "at": "2026-12-12T12:59:20+09:00",
       "kind": "자동",
@@ -1357,6 +1483,78 @@
       "title": "재고 회전율·재고일수 계산기",
       "link": "https://wewinjps.github.io/nighthawk-command/live-tools/inventory-turnover.html",
       "evidence": "회차 #779 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
+    },
+    {
+      "key": "live:2026-12-12:catalog:779",
+      "at": "2026-12-12T12:59:20+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:794",
+      "at": "2026-12-12T13:14:11+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:856",
+      "at": "2026-12-12T14:16:35+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:887",
+      "at": "2026-12-12T14:47:42+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:946",
+      "at": "2026-12-12T15:46:50+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:963",
+      "at": "2026-12-12T16:03:08+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     },
     {
       "key": "live:2026-12-12:deals/kitchen-living.html",
@@ -1395,7 +1593,91 @@
       "evidence": "회차 #984 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
     },
     {
-      "key": "pending:ext-blogger-20261212-1925",
+      "key": "live:2026-12-12:catalog:984",
+      "at": "2026-12-12T16:24:31+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:988",
+      "at": "2026-12-12T16:28:54+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:1054",
+      "at": "2026-12-12T17:34:08+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:1069",
+      "at": "2026-12-12T17:49:58+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:1139",
+      "at": "2026-12-12T18:59:16+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:1143",
+      "at": "2026-12-12T19:03:10+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:1154",
+      "at": "2026-12-12T19:14:14+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:ext-blogger-the-side-hustle-back-office-in-2027-90.html",
       "at": "2026-12-12T19:25:49+09:00",
       "bundle": "📮 실제 게시 · Google Blogger",
       "title": "The Side-Hustle Back Office in 2027: A 90-Minute-a-Month Automation Stack for In",
@@ -1407,8 +1689,8 @@
       "made_by": "나이트"
     },
     {
-      "key": "live:2026-12-12:catalog:1169",
-      "at": "2026-12-12T19:29:03+09:00",
+      "key": "live:2026-12-12:catalog:1166",
+      "at": "2026-12-12T19:26:43+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
@@ -1417,6 +1699,18 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:ext-blogger-spreadshirt-12-0.html",
+      "at": "2026-12-12T19:24:52+09:00",
+      "bundle": "📮 실제 게시 · Google Blogger",
+      "title": "Spreadshirt 영문 문구 12종 — 재고 0원, 도안은 글자만",
+      "status": "게시 완료",
+      "link": "https://moneyarchivelab.blogspot.com/2026/12/spreadshirt-12-0.html",
+      "evidence": "mail-to-blogger 실제 발행 → 공개 피드 확인",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
     }
   ],
   "auto": [
@@ -1721,21 +2015,21 @@
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     },
     {
-      "at": "2026-12-12T19:29:03+09:00",
-      "key": "round:2026-12-12:1169",
+      "at": "2026-12-12T19:26:42+09:00",
+      "key": "round:2026-12-12:1166",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
       "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #1169 — 자체 앱·채널 17/17곳 응답 정상",
+      "title": "회차 #1166 — 자체 앱·채널 17/17곳 응답 정상",
       "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/48963320059",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/48963122390",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "번역 명저",
       "title": "『부자가 되는 과학』(1910, PD) 동반 워크북 2장 — 30일 체크리스트",
@@ -1755,7 +2049,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "해외 굿즈",
       "title": "Spreadshirt 영문 문구 12종 — 재고 0원, 도안은 글자만",
@@ -1775,7 +2069,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "이모티콘",
       "title": "이모티콘 움직임 3종 대사 — 눈 깜빡·고개 갸웃·통통",
@@ -1795,7 +2089,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "어도비 스톡",
       "title": "어도비 스톡 고수요 10컷 — 모델 없이 찍는 생활 소재",
@@ -1815,7 +2109,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "숏폼 대본",
       "title": "릴스·틱톡 15초 대본 3편 — 첫 3초 훅 5종 포함",
@@ -1835,7 +2129,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "content",
       "track": "웹툴·계산기",
       "title": "소포장 납품 마진 계산기 — 원가·배송·수수료 넣으면 남는 돈",
@@ -1855,7 +2149,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "storefront",
       "track": "크티 입구",
       "title": "크티 크리에이터 홈 — 소개·배너·대표 전자책 상세 3종 정리",
@@ -1875,7 +2169,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "storefront",
       "track": "마플샵 입구",
       "title": "마플샵 상품명·태그·이미지 8장 순서 — 굿즈 검색에 걸리게",
@@ -1895,7 +2189,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "storefront",
       "track": "검로드 입구",
       "title": "검로드 프로필 입구 — 첫 화면 3초 카피 + 바이오 재설계",
@@ -1915,7 +2209,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "growth",
       "track": "크몽 외주",
       "title": "크몽 — 전자책 표지·내지 편집 (건당 3만원)",
@@ -1935,7 +2229,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "growth",
       "track": "돌파구 외주",
       "title": "유튜브 자막 번역 — 2.5만원 고정가",
@@ -1955,7 +2249,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "growth",
       "track": "온달맛집",
       "title": "온달맛집(버섯재배사) — 지역 식당·급식 소분 납품 제안서",
@@ -1975,7 +2269,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "growth",
       "track": "피클 친구추천",
       "title": "피클 친구추천 — 1분 안에 보내는 3종 문구",
@@ -1995,7 +2289,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:46+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "growth",
       "track": "🌐 글로벌 무인자동화",
       "title": "🌐 글로벌 무인자동화 발굴 — Algora: Algora·GitHub Bounty — 코드 바운티",
@@ -2015,67 +2309,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:41+09:00",
-      "category": "contest",
-      "track": "해외 브랜드·아이디어",
-      "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 7,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T19:28:41+09:00",
-      "category": "contest",
-      "track": "국내 공공·데이터",
-      "title": "K-water AI 경진대회 — 1등 출품 패키지",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 16,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T19:28:41+09:00",
-      "category": "contest",
-      "track": "국내 기업·캐릭터",
-      "title": "국가유산 재난안전 포스터 — 메시지 3안·목업",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 8,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T19:28:41+09:00",
-      "category": "contest",
-      "track": "국내 지자체",
-      "title": "천안시 AI 기본사회 아이디어 경진대회 — 대상 150만원 기획서 패키지",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "affiliate",
       "track": "아마존 어소시에이트",
       "title": "아마존 어소시에이트 — 승인 조건·정산 수단 점검(한국 계좌 송금 불가 확인)",
@@ -2095,7 +2329,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "affiliate",
       "track": "아마존 링크 배치",
       "title": "아마존 링크 배치 — 영문 블로그·핀터레스트·Quora 3곳 동선",
@@ -2115,7 +2349,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 핀·숏폼 보조 세트 — 네스카페 골드 디럭스 오리지널 커피, 200g (핀터레스트 3장 + 틱톡 2차 + 스토리)",
@@ -2133,6 +2367,66 @@
       "rounds": 4,
       "actor": "피클",
       "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T19:26:28+09:00",
+      "category": "contest",
+      "track": "해외 브랜드·아이디어",
+      "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 7,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T19:26:28+09:00",
+      "category": "contest",
+      "track": "국내 공공·데이터",
+      "title": "K-water AI 경진대회 — 1등 출품 패키지",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 16,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T19:26:28+09:00",
+      "category": "contest",
+      "track": "국내 기업·캐릭터",
+      "title": "국가유산 재난안전 포스터 — 메시지 3안·목업",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 8,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T19:26:28+09:00",
+      "category": "contest",
+      "track": "국내 지자체",
+      "title": "천안시 AI 기본사회 아이디어 경진대회 — 대상 150만원 기획서 패키지",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 4,
+      "actor": "피클",
+      "made_by": "캡틴"
     },
     {
       "at": "2026-12-12T17:49:24+09:00",
@@ -2870,7 +3164,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T19:28:47+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "youtube",
       "track": "해피트리Music",
       "title": "해피트리Music 롱폼 — 「벽난로 옆」 1시간 수면·힐링 8트랙",
@@ -2890,7 +3184,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:47+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "youtube",
       "track": "Elysian Healing Music",
       "title": "Elysian 싱글 — 「오래된 카메라」 indie acoustic (보컬)",
@@ -2910,7 +3204,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:47+09:00",
+      "at": "2026-12-12T19:26:29+09:00",
       "category": "youtube",
       "track": "마음백과",
       "title": "마음백과 숏츠 — 「화가 나면 남을 탓하는 사람」 45초 대본",
@@ -2930,7 +3224,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 릴스 20초 — 네스카페 골드 블랜드 커피, 80g 2개 (일본 직구)",
@@ -2950,7 +3244,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 5채널 복붙 — 네스카페 골드 블랜드 커피, 80g 2개 (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -2970,7 +3264,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 네스카페 골드 디럭스 오리지널 커피, 200g",
@@ -2990,7 +3284,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트 — 약산성 클렌저 150ml (X·스레드·페북·영문 블로그)",
@@ -3010,7 +3304,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 제휴 경로 — 약산성 클렌저 150ml (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -3030,7 +3324,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 배송·통관·정산 점검 — 약산성 클렌저 150ml",
@@ -3050,7 +3344,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T19:28:40+09:00",
+      "at": "2026-12-12T19:26:28+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트(2차 상품) — 라면·스낵 묶음 (X·스레드·페북)",
@@ -4052,8 +4346,8 @@
   ],
   "totals": {
     "runs": 26,
-    "done": 47,
-    "done_exec": 11,
+    "done": 72,
+    "done_exec": 18,
     "done_auto": 26,
     "queued": 120,
     "produced": 120,
