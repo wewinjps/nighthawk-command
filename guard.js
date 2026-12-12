@@ -53,7 +53,8 @@
       var queued = r.queue_cap ? (r.queued || 0) + "/" + r.queue_cap : (r.queued || 0);
       var blocked = !!r.blocked;
       return "<tr" + (blocked ? ' class="is-blocked"' : "") + ">" +
-        "<td><b>" + esc(r.label) + "</b>" + (r.why ? '<small class="guard-why">' + esc(r.why) + "</small>" : "") + "</td>" +
+        '<td title="' + esc(r.why || "") + '"><b>' + esc(r.label) + "</b>" +
+          (blocked && r.why ? '<small class="guard-why">' + esc(r.why) + "</small>" : "") + "</td>" +
         "<td>" + esc(daily) + "</td>" +
         "<td>" + esc(used) + "</td>" +
         "<td>" + esc(queued) + "</td>" +

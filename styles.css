@@ -1534,9 +1534,11 @@ body.sheet-open{overflow:hidden}
 .guard-table-wrap{border:1px solid var(--line);border-radius:12px}
 .guard-table th{background:rgba(255,255,255,.04);font-size:10.5px}
 .guard-table td{font-size:11px;white-space:nowrap}
+.guard-table td:first-child{white-space:nowrap;padding-right:14px}
+.guard-table tbody tr{height:auto}
 .guard-table td:nth-child(3),.guard-table td:nth-child(4){font-variant-numeric:tabular-nums}
 .guard-table tr.is-blocked td{background:rgba(255,120,120,.06)}
-.guard-why{display:block;color:var(--ink-mute);font-size:9.5px;font-weight:600;white-space:normal;max-width:240px;line-height:1.4;margin-top:2px}
+.guard-why{display:block;color:#ffb4b4;font-size:9.5px;font-weight:700;white-space:normal;max-width:220px;line-height:1.45;margin-top:3px}
 .guard-ok{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(124,224,185,.16);color:#9ff0cf;border:1px solid rgba(124,224,185,.34)}
 .guard-bad{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(255,120,120,.16);color:#ffb4b4;border:1px solid rgba(255,120,120,.34);margin-right:4px}
 @media (min-width:760px){ .guard-fams{grid-template-columns:repeat(4,1fr)} }
