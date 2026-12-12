@@ -283,7 +283,9 @@
   function mmss(ms) {
     var s = Math.max(0, Math.floor(ms / 1000));
     var m = Math.floor(s / 60);
-    return pad(m) + ":" + pad(s % 60);
+    var r = s % 60;
+    if (m <= 0) return r + "초";
+    return m + "분 " + (r < 10 ? "0" + r : r) + "초";
   }
 
   /* 매초 도는 실시간 표시 — 1초마다 '몇 초 전 갱신'과 카운트다운이 실제로 움직인다 */
