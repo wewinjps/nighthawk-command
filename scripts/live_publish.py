@@ -1108,6 +1108,8 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 os.makedirs(d, exist_ok=True)
         reg = load_registry()
         published_slugs = {x.get("path") for x in reg["items"]}
+        # 같은 제목이 이미 라이브에 있으면 다시 만들지 않는다(중복 문서 방지 — POP 틀은 서명이 달라도 제목이 같을 수 있다).
+        published_titles = {str(x.get("title") or "").strip() for x in reg["items"]}
         today = _now().strftime("%Y-%m-%d")
         used_today = int(reg["days"].get(today, 0))
         budget = max(0, DAILY_PAGE_CAP - used_today)
@@ -1130,7 +1132,6 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
             jobs.append(("guide", g))
         for p in pops[:POPS_PER_RUN]:
             jobs.append(("pop", p))
-
         # 하루 상한 — 넘으면 새 페이지는 만들지 않고 카탈로그·검증만(색인 품질 보호)
         capped = False
         if len(jobs) > budget:
@@ -1139,24 +1140,32 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 capped = True
 
         rendered: list[tuple[str, dict, str, str]] = []   # (kind, obj, path, url)
+        skipped_dup = 0
         for kind, obj in jobs:
             try:
                 if kind == "tool":
+                    title = obj["title"]
+                elif kind == "guide":
+                    title = _guide_title(obj)
+                else:
+                    title = scrub(obj.get("title") or "POP 틀")
+                if title.strip() in published_titles:
+                    skipped_dup += 1
+                    continue
+                if kind == "tool":
                     page = _inject_tool_js(_tool_page(obj, _related_tools(obj)), obj)
                     rel = f"live-tools/{obj['slug']}.html"
-                    title = obj["title"]
                 elif kind == "guide":
                     page = _guide_page(obj, _related_tools(None, 3))
                     rel = f"guides/{_guide_slug(obj)}.html"
-                    title = _guide_title(obj)
                 else:
                     page = _pop_page(obj)
                     rel = f"pop-templates/{_pop_slug(obj)}.html"
-                    title = scrub(obj.get("title") or "POP 틀")
                 bad = unsafe(page)
                 if bad:
                     print(f"[live] 건너뜀(개인정보·금칙 표현 {bad}) {rel}")
                     continue
+                published_titles.add(title.strip())
                 rendered.append((kind, obj, rel, f"{SITE}/{rel}", page, title))
             except Exception as exc:                     # noqa: BLE001
                 print(f"[live] 페이지 생성 실패 {kind}: {type(exc).__name__}: {exc}")
@@ -1243,7 +1252,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         out["counts"] = {"pages": len(out["pages"]), "catalog": len(pop_all),
                          "by_type": {k: sum(1 for p in out["pages"] if p["kind"] == k) for k in ("tool", "guide", "pop")},
                          "today_pages": int(reg["days"].get(today, 0)), "daily_cap": DAILY_PAGE_CAP,
-                         "capped": capped, "verified": len(out["verified"])}
+                         "capped": capped, "verified": len(out["verified"]), "skipped_dup": skipped_dup}
         out["recent"] = sorted(
             [{"title": x.get("title"), "url": x.get("url"), "at": x.get("at"), "type": x.get("type")}
              for x in reg["items"]], key=lambda x: x.get("at") or "", reverse=True)[:6]
