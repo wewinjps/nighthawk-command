@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:17:20+09:00",
+  "updated_at": "2026-12-13T07:26:50+09:00",
   "count": 12,
-  "ready": 4,
+  "ready": 5,
   "adapters": [
     {
       "key": "github_pages",
@@ -104,16 +104,18 @@
     },
     {
       "key": "youtube",
-      "label": "YouTube (영상 업로드)",
-      "kind": "키 1회 연결",
+      "label": "YouTube (Haebom Studio 영상 업로드)",
+      "kind": "키 연결 완료",
       "cost": "0원",
       "requires": [
-        "YOUTUBE_OAUTH_TOKEN"
+        "YOUTUBE_CLIENT_ID",
+        "YOUTUBE_CLIENT_SECRET",
+        "YOUTUBE_REFRESH_TOKEN"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
-      "how": "Google Cloud → YouTube Data API v3 사용 설정 → OAuth 토큰 → Secrets",
-      "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인",
+      "ready": true,
+      "state": "가동",
+      "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
+      "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
       "actor": "나이트",
       "made_by": "나이트",
       "stage": "발행",

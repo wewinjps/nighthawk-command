@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:17:18+09:00",
+  "updated_at": "2026-12-13T07:26:47+09:00",
   "engines_total": 33,
-  "engines_ready": 26,
+  "engines_ready": 27,
   "ai": {
     "count": 22,
     "ready": 22,
@@ -885,7 +885,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T07:17:18+09:00",
+    "updated_at": "2026-12-13T07:26:47+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -923,7 +923,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-13T07:17:18+09:00",
+    "at": "2026-12-13T07:26:47+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -931,8 +931,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 26,
-      "waiting_login": 32,
+      "direct_live": 23,
+      "waiting_login": 35,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1099,16 +1099,18 @@
       },
       {
         "key": "youtube",
-        "label": "YouTube (영상 업로드)",
-        "kind": "키 1회 연결",
+        "label": "YouTube (Haebom Studio 영상 업로드)",
+        "kind": "키 연결 완료",
         "cost": "0원",
         "requires": [
-          "YOUTUBE_OAUTH_TOKEN"
+          "YOUTUBE_CLIENT_ID",
+          "YOUTUBE_CLIENT_SECRET",
+          "YOUTUBE_REFRESH_TOKEN"
         ],
-        "ready": false,
-        "state": "대기(키 필요)",
-        "how": "Google Cloud → YouTube Data API v3 사용 설정 → OAuth 토큰 → Secrets",
-        "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인",
+        "ready": true,
+        "state": "가동",
+        "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
+        "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
         "actor": "나이트",
         "made_by": "나이트",
         "stage": "발행",
@@ -1214,7 +1216,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 60,
+      "pages": 62,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
