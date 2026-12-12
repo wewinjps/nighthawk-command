@@ -169,21 +169,25 @@
       ["유튜브", (c.youtube || 0) + "건"],
       ["쿠팡 제휴", (c.coupang || 0) + "건"],
       ["해외 제휴", (c.affiliate || 0) + "건"],
-      ["브리핑", (c.brief || 0) + "건"],
-      ["오늘 누적", (p.daily_total || 0) + "건"],
-      ["전체 누적", (p.rolling_total || 0) + "건"]
+      ["브리핑", (c.brief || 0) + "건"]
     ];
+    /* 생산 숫자만 커 보이던 칩(오늘 누적·전체 누적 = 회차×33)은 뺐다.
+       대신 '실제로 올려서 끝낸 것'과 '오늘 만든 고유 카드'를 앞에 둔다(2026-12-12 지시). */
+    var rt = (d.daily_report || {}).totals || {};
+    if (rt.done != null) chips.push(["오늘 실제 완료", (rt.done || 0) + "건", "is-done"]);
+    if (rt.done_auto != null) chips.push(["무인 반영", (rt.done_auto || 0) + "회", "is-auto"]);
+    if (rt.produced != null) chips.push(["오늘 고유 카드", (rt.produced || 0) + "건", "is-mute"]);
     if (p.pop) {
       chips.push(["POP 틀", (p.pop.count_this_run || 0) + "건"]);
       chips.push(["POP 창고", (p.pop.queue_total || 0) + "종"]);
     }
     box.innerHTML = '<div class="prod-chips">' + chips.map(function (x) {
-      return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
+      return '<span class="prod-chip ' + esc(x[2] || "") + '"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
     }).join("") + "</div>" +
-      '<p class="prod-note">' + esc((p.note || "2시간마다 새로 만듭니다.")) +
+      '<p class="prod-note">' + esc((p.note || "회차마다 맞춤형으로 만듭니다.")) +
       (p.runs_today ? " · 오늘 " + esc(p.runs_today) + "회차" : "") +
-      (p.per_day_target ? " · 하루 목표 " + esc(p.per_day_target) + "건" : "") +
-      (d.slot != null ? " · 회차 #" + esc(d.slot) : "") + "</p>";
+      (d.slot != null ? " · 회차 #" + esc(d.slot) : "") +
+      " · 같은 카드는 회차가 돌아도 한 번만 셉니다." + "</p>";
   }
 
   function renderYoutubeRoles(d) {

@@ -918,7 +918,8 @@ def attach_cumulative(content: dict, path: str) -> dict:
     prod["rolling_total"] = rolling
     prod["runs_per_day"] = RUNS_PER_DAY
     prod["per_day_target"] = PER_DAY_TOTAL
-    prod["rolling_note"] = "누적은 이 171건(하루 2,052건) 체제가 켜진 실행분부터 셉니다. 회차가 겹쳐 돌면 그만큼 더해집니다."
+    prod["rolling_note"] = ("daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). "
+                            "실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다.")
     return content
 
 
