@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T12:59:20+09:00",
+  "generated_at": "2026-12-12T13:14:11+09:00",
   "edition": "2026-12-12",
   "run": {
-    "id": "48928102967",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48928102967",
+    "id": "48929526839",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48929526839",
     "event": "schedule",
     "speed_mode": "standard",
     "max_parallel": 8
@@ -18,7 +18,7 @@
     "tracks_total": 8,
     "quality": 100
   },
-  "elapsed_ms": 13,
+  "elapsed_ms": 16,
   "carried_categories": [],
   "missing_categories": [],
   "pop_carried": false,
@@ -33,7 +33,7 @@
       "percent": 100,
       "done": 17,
       "target": 17,
-      "elapsed_ms": 24486,
+      "elapsed_ms": 4642,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -48,7 +48,7 @@
       "percent": 100,
       "done": 9,
       "target": 9,
-      "elapsed_ms": 153,
+      "elapsed_ms": 283,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -63,7 +63,7 @@
       "percent": 100,
       "done": 2,
       "target": 2,
-      "elapsed_ms": 3277,
+      "elapsed_ms": 3654,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -78,7 +78,7 @@
       "percent": 100,
       "done": 10,
       "target": 10,
-      "elapsed_ms": 214,
+      "elapsed_ms": 139,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -93,7 +93,7 @@
       "percent": 100,
       "done": 3,
       "target": 3,
-      "elapsed_ms": 258,
+      "elapsed_ms": 196,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -108,7 +108,7 @@
       "percent": 100,
       "done": 4,
       "target": 4,
-      "elapsed_ms": 107,
+      "elapsed_ms": 306,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -123,7 +123,7 @@
       "percent": 100,
       "done": 5,
       "target": 5,
-      "elapsed_ms": 146,
+      "elapsed_ms": 218,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -138,29 +138,13 @@
       "percent": 100,
       "done": 3,
       "target": 3,
-      "elapsed_ms": 217,
+      "elapsed_ms": 179,
       "ok": true,
       "auto_recovered": false,
       "error": ""
     }
   ],
   "history": [
-    {
-      "at": "2026-12-12T05:04:48+09:00",
-      "run": "48864874634",
-      "event": "workflow_dispatch",
-      "speed": "turbo",
-      "percent": 100,
-      "state": "자율 완료",
-      "success_rate": 100,
-      "elapsed_s": 9.0,
-      "produced": 33,
-      "quality": 100,
-      "tracks_ok": 8,
-      "tracks_total": 8,
-      "tracks_enabled": 8,
-      "auto_recovered": 0
-    },
     {
       "at": "2026-12-12T05:52:24+09:00",
       "run": "48873183866",
@@ -464,6 +448,22 @@
       "tracks_total": 8,
       "tracks_enabled": 8,
       "auto_recovered": 0
+    },
+    {
+      "at": "2026-12-12T13:14:11+09:00",
+      "run": "48929526839",
+      "event": "schedule",
+      "speed": "standard",
+      "percent": 100,
+      "state": "자율 완료",
+      "success_rate": 100,
+      "elapsed_s": 7.0,
+      "produced": 33,
+      "quality": 100,
+      "tracks_ok": 8,
+      "tracks_total": 8,
+      "tracks_enabled": 8,
+      "auto_recovered": 0
     }
   ],
   "settings": {
@@ -472,29 +472,17 @@
   },
   "note": "이 파일은 병렬 트랙이 끝난 뒤 finalize 잡이 한 번만 씁니다(동시 쓰기 없음). 실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
   "today": {
-    "runs": 13,
-    "done": 54,
+    "runs": 14,
+    "done": 55,
     "done_exec": 16,
-    "done_auto": 13,
+    "done_auto": 14,
     "queued": 86,
     "produced": 86,
-    "produced_rounds": 429,
+    "produced_rounds": 462,
     "quality_pass": 81,
     "date": "2026-12-12",
-    "updated_at": "2026-12-12T12:59:20+09:00",
+    "updated_at": "2026-12-12T13:14:11+09:00",
     "done_list": [
-      {
-        "key": "live:2026-12-12:live-tools/recipe-cost.html",
-        "at": "2026-12-12T11:41:42+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "bundle": "🌐 라이브 발행",
-        "status": "배포 완료",
-        "title": "레시피 원가 계산기 — 한 회차 재료비로 1개 원가",
-        "link": "https://wewinjps.github.io/nighthawk-command/live-tools/recipe-cost.html",
-        "evidence": "회차 #701 자동 생성·푸시 · 고유 주제(중복 0건) · 개인정보 0건 · 다음 회차에 HTTP 200 재검증"
-      },
       {
         "key": "live:2026-12-12:live-tools/roas-calc.html",
         "at": "2026-12-12T11:41:42+09:00",
@@ -554,44 +542,58 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2026-12-12:catalog:794",
+        "at": "2026-12-12T13:14:11+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ]
   },
   "live": {
-    "checked_at": "2026-12-12T12:59:10+09:00",
+    "checked_at": "2026-12-12T13:13:59+09:00",
     "up": 17,
     "total": 17,
     "down_names": []
   },
   "published": {
-    "this_run": 2,
+    "this_run": 0,
     "by_type": {
-      "tool": 2,
+      "tool": 0,
       "guide": 0,
       "pop": 0
     },
-    "today": 43,
+    "today": 44,
     "cap": 240,
     "catalog": {
       "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "count": 150,
-      "at": "2026-12-12T12:59:20+09:00"
+      "at": "2026-12-12T13:14:11+09:00"
     },
     "verified": [
       {
-        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/card-fee.html",
+        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/pop-letter-size.html",
         "code": 200
       },
       {
-        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/recipe-cost.html",
-        "code": 200
-      },
-      {
-        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/roas-calc.html",
+        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/inventory-turnover.html",
         "code": 200
       }
     ],
     "recent": [
+      {
+        "title": "POP 틀 카탈로그 갱신 — 150종",
+        "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "at": "2026-12-12T13:14:11+09:00",
+        "type": "catalog"
+      },
       {
         "title": "POP 글자 크기 계산기 — 몇 m에서 읽히게 할까",
         "url": "https://wewinjps.github.io/nighthawk-command/live-tools/pop-letter-size.html",
@@ -603,12 +605,6 @@
         "url": "https://wewinjps.github.io/nighthawk-command/live-tools/inventory-turnover.html",
         "at": "2026-12-12T12:59:20+09:00",
         "type": "tool"
-      },
-      {
-        "title": "POP 틀 카탈로그 갱신 — 150종",
-        "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "at": "2026-12-12T12:59:20+09:00",
-        "type": "catalog"
       },
       {
         "title": "레시피 원가 계산기 — 한 회차 재료비로 1개 원가",
@@ -636,7 +632,7 @@
     "pending": 60,
     "done": 0,
     "new_this_run": 14,
-    "updated_at": "2026-12-12T12:59:22+09:00",
+    "updated_at": "2026-12-12T13:14:13+09:00",
     "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json)."
   }
 }
