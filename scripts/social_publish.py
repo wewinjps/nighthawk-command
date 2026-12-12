@@ -237,8 +237,10 @@ def status(write: bool = True) -> dict:
                         "scopes": ["youtube.upload", "youtube.readonly"], "cost": "0원", **youtube_probe()},
             "pinterest": {"label": "Pinterest (moneyarchivelab)", "api": "Pinterest API v5",
                           "scopes": ["pins:write", "boards:read", "boards:write"], "cost": "0원", **pinterest_probe()},
-            "instagram": {"label": "Instagram (ps._.1982)", "api": "Instagram Graph API",
-                          "scopes": ["instagram_content_publish"], "cost": "0원", **instagram_probe()},
+            "instagram": {"label": "Instagram (hamster.711739)", "api": "Instagram Graph API",
+                          "scopes": ["instagram_basic", "instagram_content_publish",
+                                    "pages_show_list", "pages_read_engagement"],
+                          "cost": "0원", **instagram_probe()},
         },
         "rule": "공식 API만. 키는 Secrets·vault 에만. 1회 1건·채널별 하루 상한.",
     }

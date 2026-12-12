@@ -41,16 +41,30 @@
 
 필요한 것: Pinterest의 Trial/Standard 액세스 심사 통과. 표준 핀이 **다른 사용자에게도 보이려면 Standard 액세스**가 필요하고, Trial은 작성자 본인에게만 보인다.
 
-## 3. 인스타그램 — 계정 전제 미충족
+## 3. 인스타그램 — 연결 완료 (`hamster.711739`, 2026-12-13)
 
 | 항목 | 값 |
 | --- | --- |
-| 현재 인스타 | `ps._.1982` (Ps Jang, 팔로워 1,286, 링크 litt.ly/moneyarchivelab) — **프로페셔널(비즈니스/크리에이터) 계정 아님**(카테고리 표기 없음) |
-| Facebook | `Ps Jang` 로그인됨, 페이지 존재 |
-| Meta 개발자 | `developers.facebook.com/apps` 접근 시 개발자 홈으로 돌아감 = **개발자 등록/앱 없음** |
-| 게시 요건 | 인스타 **프로페셔널 계정** + **Facebook 페이지 연결** + Meta 앱 + `instagram_content_publish` (앱 개발 모드에서는 앱 역할 보유 계정만 게시 가능) |
+| 발행 대상 | **`@hamster.711739`** (`머니아카이브랩 | 직구꿀템`) — 2026-12-13 **비즈니스 프로필로 전환**(카테고리 `쇼핑 및 유통`, 연락처 비공개) |
+| Instagram Business ID | **`17841435832717368`** |
+| Facebook 페이지 | **`머니아카이브랩`** (page id `1507113559152434`, `facebook.com/profile.php?id=61597449302714`) 신규 생성·로고·소개·웹사이트(litt.ly/moneyarchivelab) 등록 |
+| 비즈니스 포트폴리오 | `머니아카이브랩 | 직구꿀템` (`1961539071496687`) |
+| Meta 앱 | **`MoneyArchiveLab Publisher`** · App ID `1541301931292530` · 이용 사례 `Instagram에서 메시지 및 콘텐츠 관리` (API 유형: **Facebook 로그인이 포함된 API**) |
+| 앱 권한 | `instagram_basic` · `instagram_content_publish` · `pages_show_list` · `pages_read_engagement` — 대시보드에서 **테스트 준비 완료**(표준 액세스) |
+| 토큰 | **시스템 사용자 액세스 토큰(SUAT)** — 시스템 사용자 `nighthawk-publisher`(`61597399115279`), **만료 없음**, 자산 = 페이지 `머니아카이브랩`(콘텐츠) + Instagram `hamster.711739`(콘텐츠), 앱 역할 `앱 테스트` |
+| Secrets | `META_ACCESS_TOKEN` · `IG_USER_ID` (2026-12-13 등록 완료) · vault 에도 `META_ACCESS_TOKEN` |
 
-결정이 필요한 것: 어느 인스타 계정을 발행 대상으로 삼을지. 개인 `ps._.1982`를 프로페셔널로 전환하는 것과, 2026-12-11 방침대로 홍보용 부계정을 새로 만들어 프로페셔널+페이지 연결하는 것은 결과가 다르다.
+검증(2026-12-13, 실제 호출):
+- `GET /17841435832717368?fields=username,followers_count,media_count` → **200** `hamster.711739` (팔로워 0, 게시물 1)
+- `GET /17841435832717368/media` → 200, 2026-12-11 릴스 `Dg0MhyZOe7q` 확인
+- `GET /17841435832717368/content_publishing_limit` → **200**, `quota_usage 0 / quota_total 100`(24시간) = 게시 권한 살아 있음
+- `python3 scripts/social_publish.py --status` → `instagram.ready: true`, `username: hamster.711739`
+- 토큰은 만료가 없어 60일 갱신 작업이 필요 없다.
+
+한계(확인된 사실):
+- 앱이 **개발 모드**라 앱 역할(관리자·테스터)을 가진 계정만 게시할 수 있다. 불특정 사용자를 대신해 게시하려면 `instagram_content_publish` **고급 액세스 심사**가 필요하다(지금 용도는 본인 계정 게시라 불필요).
+- 실제 게시는 하지 않았다(요청 범위 = 연결·검증). 첫 실제 게시는 `--instagram` 실행 또는 나이트호크 회차가 한다.
+- 개인 계정 `ps._.1982`와 그 Facebook 페이지(`Ps.1982`)는 건드리지 않았다.
 
 ## 4. 코드
 
@@ -79,7 +93,9 @@ python3 scripts/social_publish.py --instagram --image <url> --caption "문구"
   IG_USER_ID: ${{ secrets.IG_USER_ID }}
 ```
 
-유튜브 3종은 Secrets 등록이 끝나 있어 회차에서 바로 쓰인다. 핀터레스트·인스타 6종은 Secrets 가 아직 없어 빈 값으로 들어가고, `scripts/social_publish.py` 의 `env()` 가 빈 값을 '없음'으로 처리하므로 '대기'로 남는다(조용한 실패 없음).
+유튜브 3종·**인스타 2종(`META_ACCESS_TOKEN`·`IG_USER_ID`, 2026-12-13 등록)** 은 Secrets 등록이 끝나 있어 회차에서 바로 쓰인다. 핀터레스트 4종은 Secrets 가 아직 없어 빈 값으로 들어가고, `scripts/social_publish.py` 의 `env()` 가 빈 값을 '없음'으로 처리하므로 '대기'로 남는다(조용한 실패 없음).
+
+Secrets 등록은 이 환경의 `gh` 가 GitHub App 토큰으로 프록시되어 `actions/secrets` 가 403 이므로, **API 를 직접 호출**해 넣었다(공개키 조회 → libsodium sealed box 암호화 → PUT). fine-grained PAT(`Secrets: Read and write`, nighthawk-command 1개 저장소)는 vault `NIGHTHAWK_SECRETS_PAT` 에 있고 2027-01-12 만료다.
 
 ### 푸시가 `without workflows permission` 으로 거부될 때 (해결 방법)
 

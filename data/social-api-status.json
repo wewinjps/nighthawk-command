@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-13T07:52:58+09:00",
+  "channels": {
+    "youtube": {
+      "label": "YouTube (Haebom Studio)",
+      "api": "YouTube Data API v3",
+      "scopes": [
+        "youtube.upload",
+        "youtube.readonly"
+      ],
+      "cost": "0원",
+      "ready": false,
+      "error": "키 없음(YOUTUBE_CLIENT_ID)"
+    },
+    "pinterest": {
+      "label": "Pinterest (moneyarchivelab)",
+      "api": "Pinterest API v5",
+      "scopes": [
+        "pins:write",
+        "boards:read",
+        "boards:write"
+      ],
+      "cost": "0원",
+      "ready": false,
+      "error": "키 없음(PINTEREST_ACCESS_TOKEN 또는 REFRESH_TOKEN+CLIENT_ID/SECRET)"
+    },
+    "instagram": {
+      "label": "Instagram (hamster.711739)",
+      "api": "Instagram Graph API",
+      "scopes": [
+        "instagram_basic",
+        "instagram_content_publish",
+        "pages_show_list",
+        "pages_read_engagement"
+      ],
+      "cost": "0원",
+      "ready": false,
+      "error": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"
+    }
+  },
+  "rule": "공식 API만. 키는 Secrets·vault 에만. 1회 1건·채널별 하루 상한."
+}
