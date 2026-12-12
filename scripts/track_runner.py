@@ -14,7 +14,7 @@
   youtube   유튜브 3채널                       (youtube 3)
   contests  고상금 공모전 패키지                (contest 4)
   discovery 신규 수익·영업 발굴                 (growth 5)
-  pop       마트 POP 틀                        (pop_templates 3)
+  pop       마트 POP 틀 (이틀에 1회 3종)        (pop_templates 3)
 
 사용
     python scripts/track_runner.py --track content
@@ -137,8 +137,16 @@ def run_track(track: str) -> dict:
         elif track == "pop":
             content = _build(real_market=False)
             pops = content.get("pop_templates") or []
+            cad = content.get("pop") or {}
             shard["pop_templates"] = pops
-            shard["done"] = len(pops)
+            shard["cadence"] = {k: cad.get(k) for k in ("interval_hours", "last_pop_gen_at", "next_pop_gen_at", "cadence")}
+            if pops:
+                shard["done"] = len(pops)
+                shard["note"] = "이번 회차에 새 틀 %d종 생성" % len(pops)
+            else:
+                # 이틀에 1회 주기 — 만드는 회차가 아니면 창고를 그대로 쓰므로 목표를 채운 것으로 본다.
+                shard["done"] = shard["target"]
+                shard["note"] = "이틀에 1회 생성 주기 — 새로 만들지 않음 (다음 생성 %s)" % (cad.get("next_pop_gen_at") or "미정")
         else:
             # 브리핑은 환율·블로그·티스토리 실측이 필요하다. 나머지는 정적 자료에서 나온다.
             content = _build(real_market=(track == "brief"))

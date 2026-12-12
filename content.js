@@ -164,6 +164,15 @@
     return '<span class="prod-who">' + A.badge(made, { xs: true, made: true }) + A.badge("pickle", { xs: true }) + "</span>";
   }
 
+  /* ISO 시각 → 'M/D HH:MM' (KST) */
+  function fmtKST(iso) {
+    try {
+      var dt = new Date(iso);
+      if (isNaN(dt.getTime())) return String(iso);
+      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).format(dt);
+    } catch (e) { return String(iso); }
+  }
+
   function renderSummary(d) {
     var box = $("#prodSummary");
     if (!box) return;
@@ -188,8 +197,11 @@
     if (rt.done_auto != null) chips.push(["무인 반영", (rt.done_auto || 0) + "회", "is-auto"]);
     if (rt.produced != null) chips.push(["오늘 고유 카드", (rt.produced || 0) + "건", "is-mute"]);
     if (p.pop) {
-      chips.push(["POP 틀", (p.pop.count_this_run || 0) + "건"]);
-      chips.push(["POP 창고", (p.pop.queue_total || 0) + "종"]);
+      var pc = p.pop;
+      chips.push(["POP 틀", (pc.count_this_run || 0) + "건"]);
+      chips.push(["POP 주기", pc.interval_hours ? "이틀에 1회" : "—"]);
+      chips.push(["POP 창고", (pc.queue_total || 0) + "종"]);
+      if (pc.next_pop_gen_at) chips.push(["POP 다음 생성", fmtKST(pc.next_pop_gen_at), "is-mute"]);
     }
     box.innerHTML = '<div class="prod-chips">' + chips.map(function (x) {
       return '<span class="prod-chip ' + esc(x[2] || "") + '"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>";
@@ -272,18 +284,25 @@
       sec.appendChild(feed);
       box.appendChild(sec);
     });
-    // 마트 POP 신규 틀 — 회차마다 3종(텍스트 전용·사진형·계절/특정데이·이미지 테마)
+    // 마트 POP 틀 — 이틀에 1회 3종(2026-12-12). 만드는 회차가 아니면 '다음 생성 시각'만 보여 준다.
     var pops = d.pop_templates || [];
-    if (pops.length) {
-      var q = (d.pop && d.pop.queue_total) || 0;
+    var popInfo = (d.production && d.production.pop) || d.pop || {};
+    if (pops.length || popInfo.interval_hours) {
+      var q = popInfo.queue_total || 0;
       var psec = document.createElement("section");
       psec.className = "prod-group";
-      psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 신규 틀</h4>' + whoLine("pop") + "<span>" +
-        pops.length + "건" + (q ? " · 창고 " + q + "종" : "") + "</span></div>";
-      var pfeed = document.createElement("div");
-      pfeed.className = "feed";
-      pops.forEach(function (it, i) { pfeed.appendChild(renderCard(it, i === 0)); });
-      psec.appendChild(pfeed);
+      var head = pops.length
+        ? pops.length + "건 새로 생성" + (q ? " · 창고 " + q + "종" : "")
+        : "이틀에 1회 생성 주기 — 이번 회차는 새로 만들지 않음" +
+          (popInfo.next_pop_gen_at ? " · 다음 " + fmtKST(popInfo.next_pop_gen_at) : "") +
+          (q ? " · 창고 " + q + "종" : "");
+      psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 틀</h4>' + whoLine("pop") + "<span>" + esc(head) + "</span></div>";
+      if (pops.length) {
+        var pfeed = document.createElement("div");
+        pfeed.className = "feed";
+        pops.forEach(function (it, i) { pfeed.appendChild(renderCard(it, i === 0)); });
+        psec.appendChild(pfeed);
+      }
       box.appendChild(psec);
     }
   }

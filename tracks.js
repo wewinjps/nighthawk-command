@@ -14,7 +14,7 @@
     { key: "youtube", name: "유튜브 3채널", emoji: "🎬", desc: "롱폼·곡·숏츠 패키지" },
     { key: "contests", name: "공모전 패키지", emoji: "🏆", desc: "심사 공략·발표 구성" },
     { key: "discovery", name: "수익 발굴", emoji: "🚀", desc: "새 수익원 5건 조사" },
-    { key: "pop", name: "POP 틀", emoji: "🖼️", desc: "마트 POP 신규 틀 3종" }
+    { key: "pop", name: "POP 틀", emoji: "🖼️", desc: "마트 POP 틀 — 이틀에 1회 3종(가격 대문짝 우선)" }
   ];
   var SUGGEST = [
     { id: "pop-category", title: "마트 업종별 POP 확장", emoji: "🏪",

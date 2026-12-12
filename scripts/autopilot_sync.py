@@ -77,6 +77,8 @@ UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT = os.path.join(ROOT, "data", "live-status.json")
 POP_QUEUE_OUT = os.path.join(ROOT, "data", "pop-templates-queue.json")
+# 2026-12-12 대표 지시(#31058): POP 틀은 회차마다 찍지 않고 "이틀에 1번"만 새로 만든다.
+POP_GEN_INTERVAL_HOURS = 48
 THENUS_MODULE_ID = "m-thenus-revival"   # 「그때우리」 리뉴얼·기부 모델 연구 숙제 카드
 
 # (id, 보이는 이름, 주소, 묶음, 타임아웃초)
@@ -693,8 +695,10 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
     production = build_production(slot, now) if PRODUCTION_READY else []
     items.extend(production)
-    # 마트 POP 신규 틀 — 생산 카드와 별도 창고. 매 회차 3종.
-    pop_templates = build_pop_templates(slot, now, pop_seen) if (PRODUCTION_READY and build_pop_templates) else []
+    # 마트 POP 신규 틀 — 생산 카드와 별도 창고. 이틀(48시간)에 1회만 3종을 새로 만든다.
+    pop_due, pop_last, pop_next, pop_remain = pop_generation_gate(now)
+    pop_templates = (build_pop_templates(slot, now, pop_seen)
+                     if (PRODUCTION_READY and build_pop_templates and pop_due) else [])
     # 7~14) 계산 브리핑 — 확인한 값만 쓰고, 없으면 '확인 실패'로 남긴다
     all_briefs = [it for it in items if it.get("category") == "brief"]
     all_briefs.extend(build_extra_briefs(fx, blog, tistory, pop_templates, production, now))
@@ -923,6 +927,40 @@ def attach_cumulative(content: dict, path: str) -> dict:
     return content
 
 
+def load_pop_cadence() -> dict:
+    """POP 틀 창고에서 마지막 생성 시각을 읽는다 — 이틀(48시간) 1회 판단에 쓴다."""
+    try:
+        with open(POP_QUEUE_OUT, encoding="utf-8") as f:
+            doc = json.load(f)
+        last = doc.get("last_pop_gen_at") or ""
+        items = doc.get("items") or []
+        if not last and items:
+            last = str(items[-1].get("created_at") or "")
+        return {"last_pop_gen_at": last, "queue_total": len(items)}
+    except Exception:
+        return {"last_pop_gen_at": "", "queue_total": 0}
+
+
+def pop_generation_gate(now: datetime) -> tuple:
+    """(이번 회차에 새로 만들지?, 마지막 생성 시각, 다음 생성 예정 시각, 남은 시간)"""
+    cad = load_pop_cadence()
+    last_raw = cad.get("last_pop_gen_at") or ""
+    last = None
+    if last_raw:
+        try:
+            last = datetime.fromisoformat(last_raw)
+            if last.tzinfo is None:
+                last = last.replace(tzinfo=KST)
+        except Exception:
+            last = None
+    if last is None:
+        return True, "", now.isoformat(timespec="seconds"), 0
+    nxt = last + timedelta(hours=POP_GEN_INTERVAL_HOURS)
+    remain = (nxt - now).total_seconds()
+    due = remain <= 0
+    return due, last.isoformat(timespec="seconds"), nxt.isoformat(timespec="seconds"), max(0, int(remain // 60))
+
+
 def load_pop_signatures() -> set:
     """POP 틀 창고(data/pop-templates-queue.json)에서 이미 쓴 조합 서명을 읽는다.
 
@@ -944,14 +982,17 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
     피드용 설명문(body)은 빼서 파일이 무수히 커지지 않게 한다.
     """
     doc = {"schema": 1, "updated_at": "", "count": 0, "keep_max": POP_QUEUE_KEEP,
-           "source": "scripts/production_bank.py build_pop_templates — 실행 회차마다 3종",
-           "note": "텍스트 전용·사진형·계절/특정데이·이미지 테마를 골고루 쌓습니다. 오래된 틀부터 밀려납니다(최근 400종).",
+           "source": "scripts/production_bank.py build_pop_templates — 이틀(48시간)에 1회 3종",
+           "note": "텍스트 전용·사진형·계절/특정데이·이미지 테마를 골고루 쌓습니다. 새 틀은 이틀에 1번만 만들고, 그 사이 회차는 창고를 그대로 씁니다(최근 400종).",
+           "interval_hours": POP_GEN_INTERVAL_HOURS, "last_pop_gen_at": "",
            "by_type": {}, "items": []}
     try:
         with open(POP_QUEUE_OUT, encoding="utf-8") as f:
             old = json.load(f)
         if isinstance(old, dict) and isinstance(old.get("items"), list):
             doc["items"] = [t for t in old["items"] if isinstance(t, dict)]
+        if isinstance(old, dict):
+            doc["last_pop_gen_at"] = old.get("last_pop_gen_at") or ""
     except Exception:
         pass
 
@@ -979,6 +1020,19 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
     doc["count"] = len(doc["items"])
     doc["by_type"] = by_type
     doc["updated_at"] = content.get("generated_at") or datetime.now(KST).isoformat(timespec="seconds")
+    if added:
+        # 이번 회차에 새로 만들었으면 그 시각을 '마지막 생성'으로 남긴다 → 다음 생성은 48시간 뒤.
+        doc["last_pop_gen_at"] = doc["updated_at"]
+    last_at = doc.get("last_pop_gen_at") or ""
+    next_at = ""
+    if last_at:
+        try:
+            base = datetime.fromisoformat(last_at)
+            if base.tzinfo is None:
+                base = base.replace(tzinfo=KST)
+            next_at = (base + timedelta(hours=POP_GEN_INTERVAL_HOURS)).isoformat(timespec="seconds")
+        except Exception:
+            next_at = ""
 
     summary = {
         "per_run": POP_PER_RUN,
@@ -986,7 +1040,11 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
         "queue_total": doc["count"],
         "by_type": by_type,
         "file": "data/pop-templates-queue.json",
-        "note": "POP 틀 창고는 최근 %d종만 유지합니다(실행 회차마다 3종씩 추가)." % POP_QUEUE_KEEP,
+        "interval_hours": POP_GEN_INTERVAL_HOURS,
+        "last_pop_gen_at": last_at,
+        "next_pop_gen_at": next_at,
+        "cadence": "이틀에 1회 생성" if not added else "이번 회차에 새로 생성",
+        "note": "POP 틀 창고는 최근 %d종만 유지합니다. 새 틀은 이틀(48시간)에 1회 3종만 만들고, 그 사이 회차는 기존 창고를 그대로 씁니다." % POP_QUEUE_KEEP,
     }
     if dropped:
         summary["dropped"] = dropped

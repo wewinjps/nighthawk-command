@@ -2783,6 +2783,26 @@ POP_PALETTES = [
      "text": "#2E0E13", "note": "주류·정육. 가격은 크게, 색은 절제해서."},
 ]
 
+# 원색 세련 팔레트 — 선명한 원색 1색 + 흰 여백(2026-12-12 지시)
+POP_CLEAN_PALETTES = [
+    {"name": "코발트 원색", "bg": "#FFFFFF", "accent": "#1741D1", "sub": "#0B2A8A",
+     "text": "#14161C", "note": "흰 바탕 + 코발트 한 색. 굵은 제목과 큰 가격만으로 채웁니다."},
+    {"name": "무지 먹색", "bg": "#FFFFFF", "accent": "#111111", "sub": "#555555",
+     "text": "#111111", "note": "배경색 0% · 검정 1도. 색지·잉크 절약, 가장 안 틀리는 기본."},
+    {"name": "비비드 레드", "bg": "#FFFFFF", "accent": "#E01B2E", "sub": "#F4B400",
+     "text": "#14161C", "note": "빨강은 가격에만 크게. 나머지는 흰 여백으로 둡니다."},
+    {"name": "에메랄드 원색", "bg": "#FFFFFF", "accent": "#00875A", "sub": "#0B5D3B",
+     "text": "#12221C", "note": "신선·채소. 초록 한 색 + 흰 여백이면 촌스럽지 않습니다."},
+]
+
+# 깔끔한 틀 — 무지·미니멀·원색 면 (군더더기 0)
+POP_CLEAN_LAYOUTS = [
+    {"name": "무지 한 색", "spec": "배경 없이 흰 종이 · 마트명·품목명·판매가·행사명만 검정 1도, 장식 0"},
+    {"name": "미니멀 와이드", "spec": "얇은 선 1개 · 큰 글씨 · 여백 60% 이상(사진 없음)"},
+    {"name": "원색 면", "spec": "위 55%만 원색 1색으로 채우고 아래는 흰 여백 · 가격은 원색"},
+    {"name": "흰 여백 카드", "spec": "가운데 정렬 · 테두리 없는 흰 바탕 · 품목명·판매가 두 줄만"},
+]
+
 POP_BACKS = [
     {"name": "단색 평면", "how": "한 색으로 꽉 채웁니다. 잉크 1도 인쇄로도 색이 살아 있습니다."},
     {"name": "위→아래 페이드", "how": "위 60%는 옅은 톤, 아래는 흰색으로 빠집니다. 글자는 흰 쪽에 둡니다."},
@@ -2791,6 +2811,7 @@ POP_BACKS = [
     {"name": "5mm 격자", "how": "강조색 15% 톤의 가는 격자. 계산대 미니 크기에서 특히 잘 보입니다."},
     {"name": "오른쪽 위 사선 컷", "how": "모서리를 45도로 잘라 낸 느낌(강조색 10% 톤). 배지 자리와 겹치지 않게."},
     {"name": "종이색 그대로", "how": "배경 인쇄 없이 미색지에 검정 1도로만. 가장 싸고 가장 안 틀립니다."},
+    {"name": "전체 무지", "how": "배경색 0% · 장식 0%. 흰 종이에 마트명·품목명·판매가·행사명만 단색으로 큼직하게."},
 ]
 
 POP_BORDERS = [
@@ -2855,6 +2876,16 @@ POP_SIZES = [
     {"name": "계산대 미니", "spec": "100×150mm — 계산대·봉투 옆"},
     {"name": "매대 띠", "spec": "600×150mm 가로 — 선반 앞면 띠"},
     {"name": "X배너", "spec": "600×1600mm — 출입구(문구는 위 1/3에만)"},
+]
+
+# 가격 대문짝 레이아웃 — 마트명·품목명·판매가가 가장 크게 나오는 실전형(2026-12-12 지시)
+POP_PRICE_LAYOUTS = [
+    {"name": "대문짝 가격", "spec": "마트명 12% · 품목명 30% · 판매가 40% — 판매가가 화면 폭을 거의 다 쓰고, 할인 배지는 품목명 위 오른쪽"},
+    {"name": "마트명 3단", "spec": "상단 마트명 띠 20% · 중앙 품목명 · 하단 가격 밴드(판매가 가장 크게)"},
+    {"name": "품목명 원톱", "spec": "품목명을 위 1/3에 초대형 · 가운데 정상가 취소선 · 아래 판매가 초대형"},
+    {"name": "가격 밴드형", "spec": "품목명 두 줄까지 · 아래 강조색 밴드 안에 판매가+할인율 원을 나란히(겹치지 않게)"},
+    {"name": "무지 가격", "spec": "배경 0% 흰 종이 · 마트명(위) · 품목명(중간, 가장 큼) · 판매가(아래, 초대형) · 행사명은 적었을 때만"},
+    {"name": "미니멀 가격", "spec": "얇은 선 1개 · 여백 55% · 품목명과 판매가만 두 덩어리로"},
 ]
 
 POP_TEXT_LAYOUTS = [
@@ -2998,6 +3029,8 @@ def _pop_body(*, type_label, pal, back, border, badge, layout, font, size, ind, 
         f"| 글꼴 | {font['name']} — {font['spec']} |",
         f"| 추천 업종 | {ind['name']} ({ind['unit']} 단위로) |",
         f"| 시즌·테마 | {theme['label']} ({theme['kind']}) — 모티프: {theme['motif']} |",
+        "| 배경바탕 전환 | 같은 그림을 POP 전체 배경으로 깔 수 있습니다(2026-12-12 추가) — 위에 마트명·품목명·판매가를 얹고, 글자 뒤에 반투명 판(검정 60%)을 깝니다. |",
+        "| 할인 배지 규칙 | 할인율 원형 배지는 **품목명을 절대 가리지 않습니다** — 품목명 사각형 위로 16mm 띄우고, 자리가 없으면 오른쪽 위 코너로 보냅니다. |",
         "",
         "**문구 슬롯 — 이대로 채우면 됩니다**",
         f"- 매대 제목 (12~16자): {ind.get('headline') or copy_title}",
@@ -3010,6 +3043,8 @@ def _pop_body(*, type_label, pal, back, border, badge, layout, font, size, ind, 
         "",
         "**배치 비율**",
         "가격이 가장 커야 합니다(제목의 1.5배 이상). 여백은 사방 15mm 이상, 글자는 테두리 안쪽 12mm부터.",
+        "마트 이름은 위쪽에 (품목명의 60% 크기), 품목명은 두 번째로 크게, 판매가는 가장 크게 — 이 세 줄이 3m 거리에서 읽혀야 합니다.",
+        "할인율 배지를 놓을 때는 **품목명 글자 상자를 먼저 상상해 그리고**, 그 위/오른쪽 빈 곳에만 놓습니다. 품목명과 겹치면 배지를 옆으로 옮기거나 작게 줄입니다.",
         "",
         "**20분 만드는 순서**",
         "1. 캔버스를 위 크기로 엽니다.",
@@ -3067,14 +3102,16 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
     out: list = []
 
     for i in range(POP_PER_RUN):
+        clean_run = False
         for attempt in range(8):
             k = slot + attempt
             if i == 0:
-                # 텍스트 전용 — 사진 없이 숫자와 문구만. 계절 문구를 붙여도 사진은 넣지 않는다.
+                # 텍스트 전용 — 사진 없이 마트명·품목명·판매가만 크게. 계절 문구를 붙여도 사진은 넣지 않는다.
                 type_label = "텍스트 전용"
                 pool = [t for t in text_pool if month in t["months"] or nxt in t["months"]] if k % 3 else text_pool
                 theme = dict(_pop_pick(pool or text_pool, k * 29 + 1))
-                layout = _pop_pick(POP_TEXT_LAYOUTS, k * 23 + 8)
+                # 매 생성마다 최소 1종은 '가격 대문짝' 레이아웃으로 뽑는다.
+                layout = _pop_pick(POP_PRICE_LAYOUTS, k * 23 + 8)
                 photo_scene = None
             elif i == 1:
                 # 사진형 — 사진이 주인공인 틀.
@@ -3084,8 +3121,14 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
                 layout = _pop_pick(POP_PHOTO_LAYOUTS, k * 23 + 16)
                 photo_scene = _pop_pick(POP_PHOTO_SCENES, k * 37 + 4)
             else:
-                # 계절·명절·특정데이 / 이미지 테마 — 이번 달에 맞는 테마와 이미지 테마를 번갈아.
-                if k % 2 == 0:
+                # 두 회차에 한 번은 '깔끔한 틀'(무지·미니멀·원색 면)을 반드시 섞는다.
+                clean_run = (slot % 2 == 1)
+                if clean_run:
+                    type_label = "텍스트 전용"
+                    theme = dict(_pop_pick([t for t in POP_THEMES if t["label"] == "상시 기본"], k))
+                    layout = _pop_pick(POP_CLEAN_LAYOUTS, k * 37 + 12)
+                    photo_scene = None
+                elif k % 2 == 0:
                     seas = [t for t in POP_THEMES if t["kind"] in ("계절", "명절", "특정데이")]
                     pool = [t for t in seas if month in t["months"] or nxt in t["months"]] or seas
                     theme = dict(_pop_pick(pool, k * 29 + 3))
@@ -3098,8 +3141,13 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
                 layout = _pop_pick(POP_PHOTO_LAYOUTS if use_photo else POP_TEXT_LAYOUTS, k * 37 + 12)
                 photo_scene = _pop_pick(POP_PHOTO_SCENES, k * 41 + 7) if use_photo else None
 
-            pal = _pop_pick(POP_PALETTES, k * 3 + i)
-            back = _pop_pick(POP_BACKS, k * 5 + i * 2)
+            if clean_run:
+                pal = _pop_pick(POP_CLEAN_PALETTES, k * 3 + i)
+                back = _pop_pick([b for b in POP_BACKS
+                                  if b["name"] in ("전체 무지", "단색 평면", "종이색 그대로")], k + i)
+            else:
+                pal = _pop_pick(POP_PALETTES, k * 3 + i)
+                back = _pop_pick(POP_BACKS, k * 5 + i * 2)
             border = _pop_pick(POP_BORDERS, k * 7 + i * 3)
             badge = _pop_pick(POP_BADGES, k * 11 + i * 4)
             fit = theme.get("fit") or []
@@ -3146,6 +3194,8 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
                 "industry": ind["name"],
                 "season": theme["label"],
                 "photo": (photo_scene or {}).get("scene", ""),
+                "bg_base": "같은 그림을 POP 전체 배경바탕으로 전환 가능 — 위에 마트명·품목명·판매가, 글자 뒤에 반투명 판",
+                "badge_rule": "할인율 배지는 품목명을 가리지 않는다 — 품목명 사각형 위 16mm 이격, 자리가 없으면 오른쪽 위 코너",
             },
             "copy_slots": {
                 "headline": ind.get("headline") or theme["copies"][0],
