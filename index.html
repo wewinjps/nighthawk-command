@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>나이트호크 AI 커맨드 센터</title>
+<script>
+/* 📲 설치 부트스트랩 (2026-12-12d) — 매니페스트·서비스워커·설치 프롬프트를 문서 맨 앞에서 먼저 잡습니다.
+   스크립트를 늦게 읽어 beforeinstallprompt 를 놓치는 경우와, 서비스워커 등록 전이라 설치 조건이 늦게 차는 경우를 없앱니다. */
+window.__bip = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  try { e.preventDefault(); } catch (err) {}
+  window.__bip = e;
+  try { window.dispatchEvent(new Event("bip-ready")); } catch (err) {}
+});
+try {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+} catch (e) {}
+</script>
 <meta name="description" content="자체 AI 9종·수익 채널·공모전 마감·무인 자동 점검·무인 수익 콘텐츠를 한 화면에서 보는 개인 작전 현황판. 홈 화면에 설치해 앱처럼 씁니다.">
 <meta name="theme-color" content="#070b16">
 <meta name="color-scheme" content="dark">
@@ -12,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="나이트호크">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css?v=3.2.0">
-<link rel="manifest" href="manifest.json?v=20261212c">
+<link rel="manifest" href="manifest.json?v=20261212d">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212c">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212c">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261212c">
@@ -1485,6 +1498,6 @@ function sha256(ascii) {
   });
 </script>
 <script src="pipe.js?v=20261212c" defer></script>
-<script src="icon-install.js?v=20261212c" defer></script>
+<script src="icon-install.js?v=20261212d" defer></script>
 </body>
 </html>

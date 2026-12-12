@@ -1,23 +1,39 @@
-/*! 📲 새 아이콘 받기 — 홈 화면 설치 한 번에 (2026-12-12b)
+/*! 📲 새 아이콘 받기 — 홈 화면 설치 한 번에 (2026-12-12d)
  *
  *  · beforeinstallprompt 를 잡아 두었다가 「📲 새 아이콘 받기」를 누르면 바로 설치 창을 띄운다.
  *  · 이미 예전 아이콘이 설치돼 있거나 브라우저가 설치 창을 주지 않으면,
  *    크롬·사파리 설치 경로와 '예전 아이콘 지우고 다시 받기' 안내를 띄운다.
  *  · 캐시·서비스워커를 비우고 최신 버전으로 다시 여는 버튼도 함께 준다.
  *
- *  의존성 없음. index.html 에 <script src="icon-install.js?v=20261212c" defer> 한 줄만 추가하면 된다.
+ *  2026-12-12d — 안드로이드 크롬에서 "설치가 안 된다"는 신고로 손본 곳:
+ *   ① index.html <head> 안 인라인 부트스트랩(window.__bip·sw.js 선등록)이 잡은 이벤트를 그대로 이어받는다.
+ *   ② 크롬은 [한 번 이상 화면을 누름 + 30초 이상 머묾] 이후에 beforeinstallprompt 를 준다.
+ *      그래서 버튼을 먼저 누르면 이벤트가 아직 없어 안내만 떴다 → 이제 25초까지 기다렸다가
+ *      이벤트가 오면 "한 번 더 눌러 주세요"로 바로 설치 창까지 이어진다.
+ *   ③ 카톡·인스타·네이버 등 앱 안 브라우저에서는 설치가 원래 막힌다 → 크롬으로 여는 길을 안내.
+ *   ④ 안드로이드 크롬 ⋮ 메뉴에 [앱 설치]가 없으면 이미 설치된 상태라는 설명을 넣었다.
+ *
+ *  의존성 없음. index.html 에 <script src="icon-install.js?v=20261212d" defer> 한 줄만 추가하면 된다.
  */
 (function () {
   "use strict";
   if (window.__newIconLoaded) return;
   window.__newIconLoaded = true;
 
-  var V = "20261212c";
+  var V = "20261212d";
   var deferred = null;
   var installed = false;
+  var waiting = false;
+  var waitTimer = 0;
   var bar = null;
   var card = null;
   var mq = window.matchMedia ? window.matchMedia("(display-mode: standalone)") : null;
+
+  /* <head> 인라인 부트스트랩이 먼저 잡아 둔 이벤트(window.__bip)를 이어받는다. */
+  function syncBip() {
+    if (!deferred && window.__bip) deferred = window.__bip;
+    return deferred;
+  }
 
   var KEY_SESSION = "nil.dismiss." + V;
   var KEY_STANDALONE = "nil.standalone." + V;
@@ -47,6 +63,18 @@
     return /Macintosh/.test(ua) && "ontouchend" in document;
   }
   function isAndroid() { return /Android/i.test(navigator.userAgent || ""); }
+
+  /* 카톡·인스타·네이버·라인 등 앱 안 브라우저 — 여기서는 설치 자체가 막힌다. */
+  function inAppBrowser() {
+    var ua = navigator.userAgent || "";
+    return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps|Snapchat|Twitter|everytimeApp|wadiz|Android.*; wv\)/i.test(ua);
+  }
+
+  /* 안드로이드: 같은 주소를 크롬 앱으로 바로 열어 주는 intent 주소 */
+  function chromeIntent() {
+    var u = location.protocol + "//" + location.host + location.pathname + location.search;
+    return "intent://" + u.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+  }
 
   /* ---------------------------------------------------------------- 스타일 */
   function style() {
@@ -232,9 +260,31 @@
 
   /* -------------------------------------------------------------------- 동작 */
   function onClick() {
+    syncBip();
     if (deferred) { promptInstall(); return; }
     if (isStandalone()) { hardReload(); return; }
-    openGuide();
+    waitForPrompt();
+  }
+
+  /* 크롬은 [화면을 한 번 누름 + 30초 이상 머무름] 이후에야 beforeinstallprompt 를 준다.
+     방금 누른 것 자체가 그 조건을 채우므로, 최대 25초까지 기다렸다가 바로 설치로 이어 준다. */
+  function waitForPrompt() {
+    if (isAndroid() && inAppBrowser()) { openGuide(); return; }
+    if (waiting) { openGuide(); return; }
+    waiting = true;
+    toast("설치 준비 중이에요… 잠시만 기다려 주세요");
+    if (bar) {
+      var lbl = bar.querySelector(".nil-lbl");
+      if (lbl) lbl.textContent = "설치 준비 중…";
+    }
+    waitTimer = setTimeout(function () {
+      waiting = false;
+      waitTimer = 0;
+      if (bar) refreshBar();
+      syncBip();
+      if (deferred) { toast("준비됐어요. 버튼을 한 번 더 누르면 설치 창이 떠요."); return; }
+      openGuide();
+    }, 25000);
   }
 
   function promptInstall() {
@@ -288,7 +338,13 @@
     wrap.setAttribute("aria-label", "새 아이콘으로 앱 설치하는 방법");
 
     var steps;
-    if (isIOS()) {
+    if (!isIOS() && inAppBrowser()) {
+      steps = [
+        ["지금은 <b>카톡·인스타·네이버 같은 앱 안의 브라우저</b>예요. 이런 화면에서는 설치가 막힙니다.", true],
+        ["오른쪽 위 <b>⋮</b> → <b>[다른 브라우저로 열기]</b> 에서 <b>Chrome</b> 을 고릅니다.", false],
+        ["크롬에서 열린 화면에서 <b>📲 새 아이콘 받기</b> 를 다시 누릅니다.", false]
+      ];
+    } else if (isIOS()) {
       steps = [
         ["Safari 하단(또는 상단)의 <b>공유 버튼 □↑</b> 을 누릅니다.", true],
         ["목록에서 <b>[홈 화면에 추가]</b> 를 고릅니다.", false],
@@ -325,7 +381,13 @@
 
     var note = document.createElement("p");
     note.className = "nil-note";
-    note.innerHTML = "이미 <b>예전 아이콘</b>이 홈 화면에 있으면, 그 아이콘을 <b>길게 눌러 [삭제]</b>한 뒤 다시 받아 주세요. 그래야 새 아이콘으로 바뀝니다.";
+    if (!isIOS() && inAppBrowser()) {
+      note.innerHTML = "카톡·인스타·네이버 앱 안에서는 설치가 안 됩니다. <b>Chrome</b> 으로 열린 화면에서 다시 눌러 주세요.";
+    } else if (isAndroid()) {
+      note.innerHTML = "크롬은 화면을 한 번 누른 뒤 <b>30초쯤 지나야</b> 설치 창을 줍니다. 방금 버튼을 누르셨으니 <b>한 번만 더</b> 눌러 보세요. 그래도 ⋮ 메뉴에 <b>[앱 설치]</b>가 없다면 <b>이미 설치된 상태</b>예요 — 홈 화면의 예전 아이콘을 길게 눌러 [삭제]한 뒤 다시 접속해 주세요.";
+    } else {
+      note.innerHTML = "이미 <b>예전 아이콘</b>이 홈 화면에 있으면, 그 아이콘을 <b>길게 눌러 [삭제]</b>한 뒤 다시 받아 주세요. 그래야 새 아이콘으로 바뀝니다.";
+    }
 
     var acts = document.createElement("div");
     acts.className = "nil-acts";
@@ -343,6 +405,17 @@
     close.addEventListener("click", closeCard);
 
     acts.appendChild(reload);
+    if (!isIOS() && isAndroid() && inAppBrowser()) {
+      var openChrome = document.createElement("button");
+      openChrome.type = "button";
+      openChrome.className = "nil-btn primary";
+      openChrome.textContent = "🌐 크롬으로 열기";
+      openChrome.addEventListener("click", function () {
+        closeCard();
+        try { location.href = chromeIntent(); } catch (e) { location.href = location.href; }
+      });
+      acts.appendChild(openChrome);
+    }
     acts.appendChild(close);
 
     var h = document.createElement("h3");
@@ -351,7 +424,9 @@
 
     var sub = document.createElement("p");
     sub.className = "nil-sub";
-    sub.textContent = "브라우저가 설치 창을 띄우지 않을 때는 아래 순서로 설치해 주세요.";
+    sub.textContent = (!isIOS() && inAppBrowser())
+      ? "지금은 앱 안의 브라우저라서 설치가 막혀 있어요. 크롬에서 열면 바로 설치됩니다."
+      : "브라우저가 설치 창을 띄우지 않을 때는 아래 순서로 설치해 주세요.";
 
     var cardEl = document.createElement("div");
     cardEl.className = "nil-card";
@@ -383,6 +458,14 @@
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
+    window.__bip = e;
+    if (waiting) {
+      waiting = false;
+      if (waitTimer) { clearTimeout(waitTimer); waitTimer = 0; }
+      if (bar) refreshBar();
+      toast("준비됐어요! 버튼을 한 번 더 누르면 설치 창이 떠요.");
+      return;
+    }
     if (bar) refreshBar();
   });
 
