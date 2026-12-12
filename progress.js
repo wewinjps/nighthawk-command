@@ -52,7 +52,8 @@
     settings: loadSettings(),
     lastStatusAt: 0,
     lastApiAt: 0,
-    apiErrs: 0
+    apiErrs: 0,
+    apiBlockedUntil: 0
   };
 
   function loadSettings() {
@@ -474,6 +475,7 @@
 
   function refreshApi() {
     state.lastApiAt = Date.now();
+    if (state.apiBlockedUntil && Date.now() < state.apiBlockedUntil) { render(); return Promise.resolve(null); }
     return apiGet("/repos/" + REPO + "/actions/workflows/" + WF + "/runs?per_page=3")
       .then(function (d) {
         var runs = (d && d.workflow_runs) || [];
@@ -494,9 +496,10 @@
         render();
         return null;
       })
-      .catch(function () {
+      .catch(function (e) {
         state.apiErrs++;
         state.live = null;
+        if (/40[13]|429/.test(String(e && e.message))) state.apiBlockedUntil = Date.now() + 10 * 60000;
         render();
         return null;
       });

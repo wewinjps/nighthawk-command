@@ -38,6 +38,7 @@
     status: null, today: null, index: null, live: null,
     api: null,            // 실행 중 회차 {percent, current, jobs}
     apiAt: 0, dataAt: 0, liveAt: 0,
+    apiBlockedUntil: 0,   // 공개 API 한도(403/429)에 걸리면 10분 쉰다 — 실패 요청을 반복하지 않는다
     errs: 0,
     // 폰에서는 첫 화면이 너무 길어지지 않게 트랙 목록을 접은 채로 시작한다(사용자가 펼치면 그 선택을 기억).
     collapsed: (function () {
@@ -89,6 +90,7 @@
 
   function loadApi() {
     state.apiAt = Date.now();
+    if (state.apiBlockedUntil && Date.now() < state.apiBlockedUntil) return Promise.resolve();
     return apiGet("/repos/" + REPO + "/actions/workflows/" + WF + "/runs?per_page=2").then(function (d) {
       var runs = (d && d.workflow_runs) || [];
       if (!runs.length) { state.api = null; return; }
@@ -109,7 +111,11 @@
           jobs: liveJobs, started: r.run_started_at || r.created_at, url: r.html_url
         };
       }).catch(function () { state.api = null; });
-    }).catch(function () { state.api = null; state.errs++; });
+    }).catch(function (e) {
+      state.api = null;
+      state.errs++;
+      if (/40[13]|429/.test(String(e && e.message))) state.apiBlockedUntil = Date.now() + 10 * 60000;
+    });
   }
 
   function loadData() {

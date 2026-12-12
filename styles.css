@@ -1446,3 +1446,9 @@ body.sheet-open{overflow:hidden}
 .pb-tr.is-off{opacity:.48}
 @media (min-width:760px){ .tk-grid{grid-template-columns:1fr 1fr} }
 .tk-arrow{font-size:9px;color:var(--ink-mute);margin:0 1px}
+
+/* 폰에서 가동판 링크 줄 — 오른쪽이 잘려 보이지 않게 페이드 */
+@media (max-width:760px){
+  .ld-links{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%);padding-right:10px}
+}
