@@ -350,15 +350,20 @@ def main() -> int:
                 "실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
     }
 
-    settings = {
+    # 기존 설정을 보존한다(사용자가 넣은 enforce_interval 같은 키를 지우지 않는다).
+    _prev_set = load_json(SETTINGS_OUT, {})
+    settings = dict(_prev_set) if isinstance(_prev_set, dict) else {}
+    settings.update({
         "schema": 1,
-        "speed_mode": args.speed_mode if args.speed_mode in SPEED_LABEL else "standard",
+        "speed_mode": args.speed_mode if args.speed_mode in SPEED_LABEL else "always",
         "max_parallel": max_parallel_n,
         "updated_at": content["generated_at"],
         "applied_by": "finalize" if args.event != "workflow_dispatch" else "dispatch",
-        "note": "화면의 '동시 실행·속도' 설정이 workflow_dispatch 입력으로 들어오면 그 값이 여기 남아 "
-                "다음 정기 실행에도 그대로 적용됩니다(게이트 잡이 이 파일을 읽습니다).",
-    }
+        "note": "게이트 기본값은 '무조건 매 회차 실행'입니다(간격 미달 skip 없음). "
+                "간격을 지키게 하려면 이 파일에 \"enforce_interval\": true 를 넣으세요.",
+    })
+    # 화면이 '지금 실제로 매 트리거마다 도는지'를 알 수 있게 함께 남긴다.
+    settings["always_run"] = not bool(settings.get("enforce_interval"))
 
     # ── 4-B. 실제 라이브 발행(피클 크레딧 0) — 매 회차 실제로 열리는 페이지를 만들어 배포한다.
     #   · 웹툴·가이드·POP 상세 페이지 + 카탈로그·허브·사이트맵 → 커밋·푸시 → 라이브 URL 확보

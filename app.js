@@ -755,14 +755,14 @@
         var lv = $("#sumLive"), ls = $("#sumLiveSub");
         if (lv) lv.textContent = liveN + "개";
         if (ls) {
-          ls.textContent = "실제 게시·제줄 " + (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " +
+          ls.textContent = "실제 게시·제출 " + (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " +
             (pend.pending || 0) + "건 · 누적 완료 " + (cum != null ? cum + "건" : "—");
         }
         var asOf = $("#asOf");
         if (asOf) {
           var stamp = rep && rep.updated_at ? fmtDate(rep.updated_at) : "";
           asOf.textContent = "실적 기준 — " + (stamp ? "마지막 회차 " + stamp + " · " : "") +
-            "오늘 라이브 배포 " + liveN + "개(카탈로그 " + ((pub.catalog || {}).count || 0) + "종) · 실제 게시·제줄 " +
+            "오늘 라이브 배포 " + liveN + "개(카탈로그 " + ((pub.catalog || {}).count || 0) + "종) · 실제 게시·제출 " +
             (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " + (pend.pending || 0) + "건 · 생산 " + produced + "건(고유)";
         }
       });

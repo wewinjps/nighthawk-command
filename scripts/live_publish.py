@@ -157,7 +157,9 @@ input.f:focus,select.f:focus{outline:2px solid #b9e0d2;border-color:var(--accent
 table.r{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
 table.r th,table.r td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
 table.r td.v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-table.r tr.hero td{background:var(--accent2);font-size:17px}
+table.r tr.hero th,table.r tr.hero td{background:var(--accent2);font-size:17px}
+table.r tr.hero th{border-radius:8px 0 0 8px}
+table.r tr.hero td{border-radius:0 8px 8px 0}
 .note{font-size:14px;color:var(--warn, #8a4b00);background:#fff8e8;border:1px solid #f3e2bd;border-radius:10px;padding:10px 12px}
 .ok{font-size:14px;color:var(--sub)}
 ul.tight,ol.tight{padding-left:20px;margin:8px 0}
@@ -249,12 +251,12 @@ TOOL_BANK: list[dict] = [
   var au=ap/aq*100, bu=bp/bq*100;
   var diff=Math.abs(au-bu)/Math.max(au,bu)*100;
   return {rows:[
-    ["A 100당", won(au)],
-    ["B 100당", won(bu)],
+    ["A 100(g·ml)당", won(au)],
+    ["B 100(g·ml)당", won(bu)],
     ["더 싼 쪽", (au<bu?"A":"B")+" — "+diff.toFixed(1)+"% 저렴"],
-    ["1,000당 차액", won(Math.abs(au-bu)*10)],
-    ["A 1,000당", won(au*10)],
-    ["B 1,000당", won(bu*10)]
+    ["1,000(g·ml)당 차액", won(Math.abs(au-bu)*10)],
+    ["A 1,000(g·ml)당", won(au*10)],
+    ["B 1,000(g·ml)당", won(bu*10)]
   ], note:"표시 중량과 실제 내용량(속재·물기)이 다르면 실측 무게를 넣으세요. 단위가 다르면 같은 단위(g·ml·개)로 맞춰야 합니다."};
 """,
         "formula": "100당 단가 = 가격 ÷ 중량 × 100. 같은 단위로 바꾼 뒤 큰 값과 작은 값의 차이를 비율로 냅니다.",

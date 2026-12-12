@@ -166,13 +166,15 @@
   /* ── 다음 회차까지 남은 시간 (설정 간격 기준 · 스케줄러 지연은 감안해서 표시) ── */
   function nextRunInfo() {
     var s = state.status || {};
-    var mode = ((s.settings || {}).speed_mode) || "always";
-    var gap = SPEED_MIN[mode] || 5;
+    var st = s.settings || {};
+    var mode = st.speed_mode || "always";
+    var always = st.always_run !== false;          // 게이트가 매 트리거마다 도는지
+    var gap = always ? 5 : (SPEED_MIN[mode] || 30); // 무조건 실행이면 cron 5분
     var last = s.generated_at ? new Date(s.generated_at) : null;
     if (!last || isNaN(last.getTime())) return { text: "매 " + gap + "분 트리거", left: null };
     var next = new Date(last.getTime() + gap * 60000);
     var left = next.getTime() - Date.now();
-    var label = mode === "always" ? "무조건 실행 · " + gap + "분 트리거" : gap + "분 간격";
+    var label = always ? "무조건 실행 · " + gap + "분 트리거" : gap + "분 간격";
     return { text: label, left: left, next: next, gap: gap, mode: mode };
   }
 

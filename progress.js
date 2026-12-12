@@ -175,7 +175,7 @@
       if (live) {
         t = "LIVE · " + evLabel(live.run.event) + " 회차";
       } else if (s.run && s.generated_at) {
-        t = evLabel(s.run.event) + " · " + speedLabel(s.run.speed_mode) + " · " + (s.run.max_parallel || 8) + "트랙";
+          t = evLabel(s.run.event) + " · " + (((s.settings || {}).always_run === false) ? speedLabel(s.run.speed_mode) : "무조건 실행") + " · " + (s.run.max_parallel || 8) + "트랙";
       }
       tag.textContent = t;
       tag.hidden = !t;
@@ -186,7 +186,9 @@
       if (live) {
         now.textContent = "▶ " + live.current + " 진행 중";
       } else if (o.state) {
-        now.textContent = "마지막 회차 " + o.state + " — 다음 회차는 " + speedLabel((s.settings || {}).speed_mode) + " 간격으로 자동 시작";
+        now.textContent = "마지막 회차 " + o.state + " — " + (((s.settings || {}).always_run === false)
+          ? ("다음 회차는 " + speedLabel((s.settings || {}).speed_mode) + " 간격으로 자동 시작")
+          : "간격 건너뛰기 없음 · 5분 트리거마다 8트랙 풀가동");
       } else {
         now.textContent = "첫 회차를 기다리는 중입니다 (자동 실행 5분마다 후보 · 설정 간격에 맞춰 실제 실행)";
       }
