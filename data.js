@@ -239,7 +239,7 @@ window.NH = {
       "그때우리 ThenUs": "추억 커뮤니티 기능·초대 문구 수정안.",
       "돈줄스캐너": "주식 분석 화면 — 매수·매도 단어 금지, 빨강·파랑 표시만.",
       "무료 웹툴 허브": "계산기 추가·문구·레이아웃 수정안(GitHub Pages).",
-      "POP ON": "POP·카톡 전단지 화면·템플릿·엑셀 일괄 채우기 수정안."
+      "POPLAB 피오피랩": "POP·카톡 전단지 화면·템플릿·엑셀 일괄 채우기 수정안."
     }
   },
 
@@ -278,7 +278,7 @@ window.NH = {
      admin=true/false 는 2026-12-12 페이지 소스 점검 결과다(adm=1 처리 + 암호 게이트 존재 여부).
      공통 비번은 이 공개 화면에 적지 않는다 — 주소를 공개 저장소에 올리면 누구나 관리자로 들어올 수 있다. */
   apps: [
-    { name: "캡틴 AI", sub: "내 개인 AI 비서 · 무료 멀티 모델 · POP ON 포함",
+    { name: "캡틴 AI", sub: "내 개인 AI 비서 · 무료 멀티 모델 · POPLAB 포함",
       url: "https://wewinjps.github.io/captain-ai/", home: "https://wewinjps.github.io/captain-ai/",
       pwa: "https://wewinjps.github.io/captain-ai/", admin: true, adminUrl: "https://wewinjps.github.io/captain-ai/?adm=1",
       status: "가동", tag: "v5.5.0", hue: "cyan" },
@@ -314,7 +314,7 @@ window.NH = {
       url: "https://wewinjps.github.io/moneytools/", home: "https://wewinjps.github.io/moneytools/",
       pwa: "", admin: false, adminUrl: "",
       status: "가동", tag: "TOOLS", hue: "cyan" },
-    { name: "POP ON", sub: "스마트 마트 가격표·POP 스튜디오 · 카톡 전단지",
+    { name: "POPLAB 피오피랩", sub: "스마트 마트 가격표·POP 스튜디오 · 카톡 전단지",
       url: "https://wewinjps.github.io/mart-pop-studio/", home: "https://wewinjps.github.io/mart-pop-studio/",
       pwa: "https://wewinjps.github.io/mart-pop-studio/", admin: true, adminUrl: "https://wewinjps.github.io/mart-pop-studio/?adm=1",
       status: "가동", tag: "LIVE", hue: "rose" }
