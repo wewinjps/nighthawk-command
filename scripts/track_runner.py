@@ -156,6 +156,12 @@ def run_track(track: str) -> dict:
                 # 합치기 담당(finalize)이 쓸 골격 — 라벨·번들·정책 문구는 생산 모듈이 만든 것을 그대로 넘긴다.
                 meta = {k: v for k, v in content.items() if k not in ("items", "pop_templates")}
                 shard["meta"] = meta
+            # 라이브 발행 후보 — finalize 가 이 카드들을 실제 HTML 페이지(가이드)로 배포한다.
+            shard["live_candidates"] = [
+                {"id": it.get("id"), "title": it.get("title"), "category": it.get("category"),
+                 "chars": len(str(it.get("body") or ""))}
+                for it in items if len(str(it.get("body") or "")) >= 400
+            ]
         shard["ok"] = True
     except BaseException as exc:                       # noqa: BLE001 - 어떤 실패든 샤드는 남긴다
         shard["ok"] = False

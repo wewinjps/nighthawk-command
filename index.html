@@ -54,16 +54,17 @@
       <button class="ld-toggle" id="ldToggle" type="button" aria-expanded="true" aria-controls="ldCollapse">접기</button>
     </div>
     <div class="ld-kpis" id="ldKpis" role="group" aria-label="오늘 실적 요약">
-      <div class="ld-kpi"><small>전체 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em></div>
-      <div class="ld-kpi tone-done"><small>오늘 실제 완료</small><b id="ldDone">—</b><em id="ldDoneSub">직접 올림·제출 —</em></div>
+      <div class="ld-kpi tone-live"><small>🌐 라이브 배포 (오늘)</small><b id="ldLive">—</b><em id="ldLiveSub">이번 회차 —</em></div>
+      <div class="ld-kpi tone-done"><small>📮 실제 게시 완료</small><b id="ldPosted">—</b><em id="ldPostedSub">업로드·제출 —</em></div>
       <div class="ld-kpi tone-total"><small>누적 성과</small><b id="ldTotal">—</b><em id="ldTotalSub">일자별 합계</em></div>
-      <div class="ld-kpi tone-auto"><small>자동 반영</small><b id="ldAuto">—</b><em id="ldAutoSub">무인 회차</em></div>
+      <div class="ld-kpi"><small>회차 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em></div>
     </div>
     <div class="ld-bar" id="ldBarWrap"><i id="ldBar"></i></div>
     <div class="ld-ticker">
       <span id="ldTick">실시간 감시 준비 중…</span>
       <span id="ldNext">다음 회차 —</span>
     </div>
+    <div class="ld-links" id="ldLinks" aria-label="방금 배포된 라이브 페이지"></div>
     <div class="ld-collapse" id="ldCollapse">
       <div class="ld-tracks" id="ldTracks"></div>
       <p class="ld-foot" id="ldFoot"></p>
@@ -140,6 +141,7 @@
           <div class="pb-field">
             <span>실행 속도</span>
             <div class="pb-speed" id="pbSpeed" role="radiogroup" aria-label="실행 속도">
+              <button type="button" data-speed="always">무조건 매 회차(최대)</button>
               <button type="button" data-speed="standard">표준 30분</button>
               <button type="button" data-speed="fast">고속 15분</button>
               <button type="button" data-speed="turbo">최대 10분</button>
@@ -168,10 +170,10 @@
         <button class="sum-go" type="button" data-goto="contests">공모전 상세 →</button>
       </article>
       <article class="sum-card tone-live">
-        <span class="sum-k">오늘 실제 완료</span>
+        <span class="sum-k">🌐 라이브 배포 (오늘)</span>
         <strong class="sum-v" id="sumLive">—</strong>
-        <span class="sum-s" id="sumLiveSub">누적 — · 자동 반영 —</span>
-        <button class="sum-go" type="button" data-goto="reports">완료 내역 보기 →</button>
+        <span class="sum-s" id="sumLiveSub">실제 게시·제줄 — · 올릴 준비 —</span>
+        <button class="sum-go" type="button" data-goto="reports">배포·게시 내역 →</button>
       </article>
     </div>
 

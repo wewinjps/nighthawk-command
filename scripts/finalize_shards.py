@@ -26,6 +26,16 @@ sys.path.insert(0, HERE)
 
 import autopilot_sync as A  # noqa: E402
 from track_runner import TRACKS, TRACK_ORDER, CATEGORY_ORDER, target_of  # noqa: E402
+try:
+    import live_publish as L  # noqa: E402 - 회차마다 실제 라이브 페이지를 만들어 배포
+except Exception as _exc:                                 # noqa: BLE001
+    L = None
+    print(f"[finalize] 라이브 발행기를 불러오지 못했습니다(회차는 계속): {_exc}")
+try:
+    import pending_publish as PP  # noqa: E402 - 외부 사이트에 바로 올릴 발행 대기열
+except Exception as _exc:                                 # noqa: BLE001
+    PP = None
+    print(f"[finalize] 발행 대기열을 불러오지 못했습니다(회차는 계속): {_exc}")
 
 KST = A.KST
 SHARD_DIR = os.path.join(ROOT, "data", "shards")
@@ -35,7 +45,7 @@ STATUS_OUT = os.path.join(ROOT, "data", "runs-status.json")
 SETTINGS_OUT = os.path.join(ROOT, "data", "autopilot-settings.json")
 RADAR_OUT = os.path.join(ROOT, "data", "global-radar.json")
 
-SPEED_LABEL = {"standard": "표준 30분", "fast": "고속 15분", "turbo": "최대 10분"}
+SPEED_LABEL = {"always": "무조건 매 회차(최대)", "standard": "표준 30분", "fast": "고속 15분", "turbo": "최대 10분"}
 
 
 def load_json(path, default):
@@ -350,10 +360,28 @@ def main() -> int:
                 "다음 정기 실행에도 그대로 적용됩니다(게이트 잡이 이 파일을 읽습니다).",
     }
 
+    # ── 4-B. 실제 라이브 발행(피클 크레딧 0) — 매 회차 실제로 열리는 페이지를 만들어 배포한다.
+    #   · 웹툴·가이드·POP 상세 페이지 + 카탈로그·허브·사이트맵 → 커밋·푸시 → 라이브 URL 확보
+    #   · 외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 바로 올릴 수 있는 발행 대기열
+    live = {"ok": False, "pages": [], "done_entries": [], "counts": {}, "recent": []}
+    if L is not None:
+        try:
+            live = L.publish(content, ROOT)
+        except Exception as exc:                         # noqa: BLE001
+            live = {"ok": False, "pages": [], "done_entries": [], "counts": {}, "recent": [],
+                    "error": f"{type(exc).__name__}: {exc}"}
+            print(f"[finalize] 라이브 발행 실패(회차는 계속): {live['error']}")
+    queue = {}
+    if PP is not None:
+        try:
+            queue = PP.build(content)
+        except Exception as exc:                         # noqa: BLE001
+            print(f"[finalize] 발행 대기열 생성 실패(회차는 계속): {type(exc).__name__}: {exc}")
+
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
     mon = (shards.get("monitor") or {}).get("monitor")
     live_payload = mon if (isinstance(mon, dict) and mon.get("targets")) else load_json(LIVE_OUT, {"summary": {}, "metrics": {}})
-    rep = A.write_daily_report(content, live_payload, ROOT)
+    rep = A.write_daily_report(content, live_payload, ROOT, extra_done=live.get("done_entries") or [])
     with open(CONTENT_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
     with open(RADAR_OUT, "w", encoding="utf-8") as f:
@@ -371,6 +399,24 @@ def main() -> int:
         "total": ((mon or {}).get("summary") or {}).get("total", 0),
         "down_names": ((mon or {}).get("summary") or {}).get("down_names", []),
     }
+    # 🌐 실제로 인터넷에 올라간 것 — 화면 맨 위(실시간 가동판)가 가장 크게 보여 주는 숫자.
+    lp = live.get("counts") or {}
+    status["published"] = {
+        "this_run": len(live.get("pages") or []),
+        "by_type": lp.get("by_type") or {},
+        "today": lp.get("today_pages", 0),
+        "cap": lp.get("daily_cap", 0),
+        "catalog": (live.get("catalog") or {}),
+        "verified": live.get("verified") or [],
+        "recent": live.get("recent") or [],
+        "note": "회차마다 실제로 생성·커밋되어 열리는 URL 만 셉니다(초안 JSON 은 세지 않습니다).",
+    }
+    status["pending"] = {
+        "count": queue.get("count", 0), "pending": queue.get("pending", 0),
+        "done": queue.get("done", 0), "new_this_run": queue.get("new_this_run", 0),
+        "updated_at": queue.get("updated_at", ""),
+        "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json).",
+    }
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
@@ -384,6 +430,12 @@ def main() -> int:
     _t = rep.get("totals") or {}
     print(f"[finalize] 오늘 실제 완료 {_t.get('done', 0)}건(제출·업로드) · 무인 회차 반영 {_t.get('done_auto', 0)}회 · "
           f"올릴 카드(고유) {_t.get('queued', 0)}건(회차 합산 {_t.get('produced_rounds', 0)}건) · 품질 통과 {_t.get('quality_pass', 0)}건")
+    print(f"[finalize] 🌐 라이브 발행 {len(live.get('pages') or [])}건"
+          f"(웹툴 {lp.get('by_type', {}).get('tool', 0)} · 가이드 {lp.get('by_type', {}).get('guide', 0)} · "
+          f"POP {lp.get('by_type', {}).get('pop', 0)}) · 카탈로그 {(live.get('catalog') or {}).get('count', 0)}종 · "
+          f"오늘 {lp.get('today_pages', 0)}/{lp.get('daily_cap', 0)} · HTTP 검증 {len(live.get('verified') or [])}건 · "
+          f"git {(live.get('git') or {}).get('pushed')}")
+    print(f"[finalize] 📮 발행 대기열 {queue.get('pending', 0)}건 대기(전체 {queue.get('count', 0)}건 · 이번 신규 {queue.get('new_this_run', 0)}건)")
     print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
 
     if args.summary:
@@ -395,6 +447,9 @@ def main() -> int:
             f"- 생산 **{len(merged)}건** · 품질 통과 **{production['quality']['passed']}/{production['quality']['scored']}** "
             f"({qrate}%)",
             f"- 속도 **{SPEED_LABEL.get(args.speed_mode, args.speed_mode)}** · 동시 실행 **{max_parallel_n}트랙**",
+            f"- 🌐 라이브 발행 **{len(live.get('pages') or [])}건** · 카탈로그 **{(live.get('catalog') or {}).get('count', 0)}종**"
+            f" · HTTP 검증 {len(live.get('verified') or [])}건 · git {'성공' if (live.get('git') or {}).get('pushed') else '없음'}",
+            f"- 📮 발행 대기열 **{queue.get('pending', 0)}건** 대기(이번 신규 {queue.get('new_this_run', 0)}건)",
             f"- 이월(이전 결과로 채움): {', '.join(sorted(set(carried))) or '없음'}",
             f"- 누락(안전 기본값): {', '.join(missing) or '없음'}",
             "",

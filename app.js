@@ -735,11 +735,14 @@
 
   function loadTodayActual() {
     var day = kstToday();
-    Promise.all([fetchSoft("data/daily-reports/" + day + ".json"), fetchSoft("data/reports-index.json")])
+    Promise.all([fetchSoft("data/daily-reports/" + day + ".json"), fetchSoft("data/reports-index.json"),
+                 fetchSoft("data/runs-status.json")])
       .then(function (out) {
-        var rep = out[0], idx = out[1];
+        var rep = out[0], idx = out[1], st = out[2] || {};
+        var pub = st.published || {}, pend = st.pending || {};
         var t = (rep && rep.totals) || {};
         var doneN = t.done != null ? t.done : ((rep && rep.done) || []).length;
+        var doneExec = t.done_exec != null ? t.done_exec : null;
         var autoN = t.done_auto != null ? t.done_auto : ((rep && rep.auto) || []).length;
         var queued = t.queued != null ? t.queued : ((rep && rep.queue) || []).length;
         var produced = t.produced != null ? t.produced : 0;
@@ -748,16 +751,19 @@
           cum = 0;
           idx.days.forEach(function (x) { cum += Number(x.done || 0); });
         }
+        var liveN = pub.today || 0;
         var lv = $("#sumLive"), ls = $("#sumLiveSub");
-        if (lv) lv.textContent = doneN + "건";
+        if (lv) lv.textContent = liveN + "개";
         if (ls) {
-          ls.textContent = "누적 " + (cum != null ? cum + "건" : "—") + " · 무인 반영 " + autoN + "회 · 올릴 카드 " + queued + "건";
+          ls.textContent = "실제 게시·제줄 " + (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " +
+            (pend.pending || 0) + "건 · 누적 완료 " + (cum != null ? cum + "건" : "—");
         }
         var asOf = $("#asOf");
         if (asOf) {
           var stamp = rep && rep.updated_at ? fmtDate(rep.updated_at) : "";
           asOf.textContent = "실적 기준 — " + (stamp ? "마지막 회차 " + stamp + " · " : "") +
-            "오늘 실제 완료 " + doneN + "건(누적 " + (cum != null ? cum : "—") + "건) · 무인 회차 반영 " + autoN + "회 · 생산 " + produced + "건(고유)";
+            "오늘 라이브 배포 " + liveN + "개(카탈로그 " + ((pub.catalog || {}).count || 0) + "종) · 실제 게시·제줄 " +
+            (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " + (pend.pending || 0) + "건 · 생산 " + produced + "건(고유)";
         }
       });
   }

@@ -10,7 +10,7 @@
   var TTL_IDLE = 45000;      // 실행 중이 아닐 때 갱신 주기
   var TTL_LIVE = 20000;      // 실행 중일 때
   var COLLAPSE_KEY = "nh.dock.collapsed.v1";
-  var SPEED_MIN = { standard: 30, fast: 15, turbo: 10 };
+  var SPEED_MIN = { always: 5, standard: 30, fast: 15, turbo: 10 };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function esc(s) {
@@ -135,6 +135,27 @@
       runs: t.runs != null ? t.runs : (api.runs || 0)
     };
   }
+  /* 🌐 실제로 인터넷에 올라간 것 — 상태 파일의 published(회차마다 새로 배포된 URL) */
+  function livePub() {
+    var s = state.status || {};
+    var p = s.published || {};
+    var pend = s.pending || {};
+    var by = p.by_type || {};
+    return {
+      today: p.today || 0,
+      thisRun: p.this_run || 0,
+      cap: p.cap || 0,
+      tools: by.tool || 0,
+      guides: by.guide || 0,
+      pops: by.pop || 0,
+      catalog: (p.catalog || {}).count || 0,
+      verified: (p.verified || []).length,
+      recent: p.recent || [],
+      pending: pend.pending || 0,
+      pendingTotal: pend.count || 0,
+      pendingDone: pend.done || 0
+    };
+  }
   function cumulative() {
     var days = (state.index && state.index.days) || [];
     var sum = 0;
@@ -145,13 +166,14 @@
   /* ── 다음 회차까지 남은 시간 (설정 간격 기준 · 스케줄러 지연은 감안해서 표시) ── */
   function nextRunInfo() {
     var s = state.status || {};
-    var mode = ((s.settings || {}).speed_mode) || "standard";
-    var gap = SPEED_MIN[mode] || 30;
+    var mode = ((s.settings || {}).speed_mode) || "always";
+    var gap = SPEED_MIN[mode] || 5;
     var last = s.generated_at ? new Date(s.generated_at) : null;
-    if (!last || isNaN(last.getTime())) return { text: "간격 " + gap + "분마다", left: null };
+    if (!last || isNaN(last.getTime())) return { text: "매 " + gap + "분 트리거", left: null };
     var next = new Date(last.getTime() + gap * 60000);
     var left = next.getTime() - Date.now();
-    return { text: gap + "분 간격 · 다음 " + hhmm(next.toISOString()), left: left, next: next, gap: gap, mode: mode };
+    var label = mode === "always" ? "무조건 실행 · " + gap + "분 트리거" : gap + "분 간격";
+    return { text: label, left: left, next: next, gap: gap, mode: mode };
   }
 
   function stateBadge(track, livePct) {
@@ -206,6 +228,27 @@
     box.innerHTML = html;
   }
 
+  /* 🌐 방금 배포된 실제 라이브 URL — 누르면 바로 열린다 */
+  function renderLinks() {
+    var box = $("#ldLinks");
+    if (!box) return;
+    var lp = livePub();
+    var items = lp.recent || [];
+    var html = '<span class="ld-links-k">🌐 방금 올라간 페이지</span>';
+    if (!items.length) {
+      html += '<span class="ld-links-empty">첫 발행을 기다리는 중…</span>';
+    } else {
+      items.slice(0, 5).forEach(function (p) {
+        var label = String(p.title || "페이지");
+        if (label.length > 26) label = label.slice(0, 26) + "…";
+        html += '<a class="ld-chip" href="' + esc(p.url || "#") + '" target="_blank" rel="noopener">' + esc(label) + '</a>';
+      });
+    }
+    html += '<a class="ld-chip is-go" href="live-tools/index.html">무료 웹툴 전체 →</a>';
+    html += '<a class="ld-chip is-go" href="pop-catalog.html">POP 카탈로그 ' + lp.catalog + '종 →</a>';
+    box.innerHTML = html;
+  }
+
   function intervalLabel() {
     var info = nextRunInfo();
     return "자동 갱신 " + Math.round(TTL_IDLE / 1000) + "초 · " + info.text;
@@ -239,18 +282,19 @@
     var wrap = $("#ldBarWrap");
     if (wrap) wrap.classList.toggle("is-live", running);
 
-    var dEl = $("#ldDone");
-    if (dEl) dEl.textContent = t.done + "건";
-    var dSub = $("#ldDoneSub");
-    if (dSub) dSub.textContent = "직접 올림·제출 " + t.doneExec + "건";
+    var dEl = $("#ldLive");
+    var lp = livePub();
+    if (dEl) dEl.textContent = lp.today + "개";
+    var dSub = $("#ldLiveSub");
+    if (dSub) dSub.textContent = "이번 회차 " + lp.thisRun + "개 · 카탈로그 " + lp.catalog + "종";
+    var poEl = $("#ldPosted");
+    if (poEl) poEl.textContent = t.doneExec + "건";
+    var poSub = $("#ldPostedSub");
+    if (poSub) poSub.textContent = "업로드·제출 " + t.doneExec + "건 · 오늘 완료 " + t.done + "건";
     var cEl = $("#ldTotal");
     if (cEl) cEl.textContent = cumulative() + "건";
-    var aEl = $("#ldAuto");
-    if (aEl) aEl.textContent = t.auto + "회";
     var pSub = $("#ldPercentSub");
     if (pSub) pSub.textContent = (o.tracks_done || 0) + "/" + (o.tracks_total || 8) + " 트랙 · 품질 " + (o.quality || 0) + "%";
-    var aSub = $("#ldAutoSub");
-    if (aSub) aSub.textContent = "오늘 회차 " + t.runs + "회";
 
     var next = $("#ldNext");
     if (next) {
@@ -260,14 +304,15 @@
     }
 
     renderTracks();
+    renderLinks();
     var foot = $("#ldFoot");
     if (foot) {
       var lv = state.live || {};
       var ls = lv.summary || {};
       var bits = [];
-      if (ls.total) bits.push("자체 앱·채널 " + ls.up + "/" + ls.total + "곳 정상" + (lv.generated_at ? " (" + hhmm(lv.generated_at) + ")" : ""));
-      bits.push("올릴 카드(고유) " + t.queued + "건");
-      bits.push("회차 " + t.runs + "회 · 오늘 만든 고유 카드 " + t.produced + "건");
+      bits.push("📮 올릴 준비 " + lp.pending + "건 대기(완료 " + lp.pendingDone + ")");
+      bits.push("자체 앱·채널 " + (ls.total ? ls.up + "/" + ls.total + "곳 정상" : "—"));
+      bits.push("회차 " + t.runs + "회 · 딜카드 고유 " + t.produced + "건 · HTTP 검증 " + lp.verified + "건");
       var txt = bits.filter(Boolean).join(" · ");
       foot.innerHTML = esc(txt) + ' <a class="ld-link" href="#view-reports" data-goto="reports">완료 내역 보기 →</a>' +
         (s.run && s.run.url ? ' <a class="ld-link" href="' + esc(s.run.url) + '" target="_blank" rel="noopener">마지막 실행 로그 ↗</a>' : "");

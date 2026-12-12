@@ -56,13 +56,13 @@
   };
 
   function loadSettings() {
-    var def = { max_parallel: 8, speed_mode: "standard" };
+    var def = { max_parallel: 8, speed_mode: "always" };
     try {
       var raw = JSON.parse(lsGet(SET_KEY) || "null");
       if (raw && typeof raw === "object") {
         return {
           max_parallel: Math.max(1, Math.min(20, parseInt(raw.max_parallel, 10) || 8)),
-          speed_mode: ["standard", "fast", "turbo"].indexOf(raw.speed_mode) >= 0 ? raw.speed_mode : "standard"
+          speed_mode: ["always", "standard", "fast", "turbo"].indexOf(raw.speed_mode) >= 0 ? raw.speed_mode : "always"
         };
       }
     } catch (e) { /* 기본값 */ }
@@ -193,11 +193,15 @@
     }
     var counts = $("#pbCounts");
     if (counts) {
+      var pub = s.published || {};
+      var pend = s.pending || {};
+      var pubBits = "🌐 라이브 배포 " + (pub.today || 0) + "개(이번 회차 " + (pub.this_run || 0) + "개)" +
+        " · 📮 올릴 준비 " + (pend.pending || 0) + "건";
       if (live) {
         var doneJ = live.jobs.filter(function (j) { return j.status === "completed"; }).length;
-        counts.textContent = "잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료 · 시작 " + mmddhhmm(live.run.run_started_at || live.run.created_at);
+        counts.textContent = pubBits + " · 잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료";
       } else if (o.state) {
-        counts.textContent = "완료 " + (o.done || 0) + "/" + (o.target || 0) + "건 · 품질 " + (o.quality || 0) + "% · 트랙 " +
+        counts.textContent = pubBits + " · 품질 " + (o.quality || 0) + "% · 트랙 " +
           (o.tracks_done || 0) + "/" + (o.tracks_total || 0) + " 정상";
       } else {
         counts.textContent = "—";
@@ -223,7 +227,14 @@
   }
 
   function speedLabel(mode) {
+    if (mode === "always") return "무조건 매 회차 실행(최대)";
     return mode === "turbo" ? "최대 10분" : (mode === "fast" ? "고속 15분" : "표준 30분");
+  }
+  /* 워크플로 입력(speed_mode)은 표준/고속/최대 10분 세 가지 choice 만 받는다(워크플로 파일은
+     GitHub App 에 workflows 권한이 없어 고칠 수 없다). 게이트는 어느 값이든 무조건 실행하므로
+     '무조건 매 회차'는 turbo 로 보내도 동작이 같다. */
+  function dispatchMode(mode) {
+    return mode === "always" ? "turbo" : mode;
   }
 
   function renderTracks(live) {
@@ -393,7 +404,7 @@
     return fetch(url, {
       method: "POST",
       headers: { Authorization: "token " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: BRANCH, inputs: { max_parallel: String(state.settings.max_parallel), speed_mode: state.settings.speed_mode } })
+      body: JSON.stringify({ ref: BRANCH, inputs: { max_parallel: String(state.settings.max_parallel), speed_mode: dispatchMode(state.settings.speed_mode) } })
     }).then(function (res) {
       if (res.status === 204) {
         setOut("✅ " + speedLabel(state.settings.speed_mode) + " · " + state.settings.max_parallel + "트랙으로 회차를 띄웠습니다. 20~40초 뒤 위 진행률이 움직입니다.");

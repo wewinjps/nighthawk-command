@@ -1174,6 +1174,16 @@ body.sheet-open{overflow:hidden}
 .ld-kpi.tone-total b{color:#ffd27a}
 .ld-kpi.tone-auto{border-color:rgba(155,140,255,.32);background:rgba(155,140,255,.08)}
 .ld-kpi.tone-auto b{color:#c9c2ff}
+/* 🌐 맨 위 가동판 — 방금 배포된 실제 라이브 URL */
+.ld-kpi.tone-live{border-color:rgba(80,190,255,.42);background:rgba(80,190,255,.1)}
+.ld-kpi.tone-live b{color:#8fd8ff;font-size:21px}
+.ld-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;position:relative;z-index:1}
+.ld-links-k{font-size:10.5px;color:var(--ink-mute);font-family:var(--mono);letter-spacing:.02em;margin-right:2px}
+.ld-links-empty{font-size:10.5px;color:var(--ink-mute)}
+.ld-chip{display:inline-block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.6;padding:3px 9px;border-radius:999px;border:1px solid rgba(80,190,255,.3);background:rgba(80,190,255,.1);color:#bfe8ff;text-decoration:none}
+.ld-chip:hover,.ld-chip:focus-visible{background:rgba(80,190,255,.2);text-decoration:none;color:#e6f7ff}
+.ld-chip.is-go{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dfe8ef}
+@media (max-width:520px){.ld-chip{max-width:170px;font-size:10.5px}}
 .ld-bar{position:relative;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
 .ld-bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4fe0b0,#56c4ff 55%,#9b8cff);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .ld-bar.is-live>i{background-image:linear-gradient(90deg,#4fe0b0,#56c4ff 40%,#9b8cff 70%,#56c4ff);background-size:220% 100%;animation:ld-shimmer 1.6s linear infinite}

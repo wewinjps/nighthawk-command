@@ -1146,7 +1146,8 @@ def _round_entry(content: dict, payload: dict, date: str) -> dict | None:
     }
 
 
-def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = False) -> dict:
+def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = False,
+                       extra_done: list | None = None) -> dict:
     """📋 당일 업무 보고 — 일자별 영구 기록(data/daily-reports/YYYY-MM-DD.json)과 색인(reports-index.json).
 
     2026-12-12 대표 지시: 생산 숫자만 쌓지 말고 '실제로 올리고 제출한 내역'을 날짜별로 남겨 매일 조회되게 한다.
@@ -1194,6 +1195,15 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
         auto = [a for a in (day.get("auto") or []) if isinstance(a, dict) and a.get("key") != entry["key"]]
         auto.append(entry)
         day["auto"] = auto[-60:]
+    # 실제로 라이브에 올라간 것(자동 발행 페이지·POP 카탈로그·피클이 올린 글)은 '실제 완료'로 넣는다.
+    for d in (extra_done or []):
+        if not isinstance(d, dict):
+            continue
+        key = d.get("key") or d.get("link") or d.get("title")
+        if any((x.get("key") or x.get("link")) == key for x in day["done"] if isinstance(x, dict)):
+            continue
+        day["done"].append(dict(d, key=key))
+    day["done"] = day["done"][-300:]
     day["queue"] = _merge_queue(day.get("queue") or [], content)
     pass_line = int(globals().get("QUALITY_PASS", 80) or 80)
     day["totals"] = {
