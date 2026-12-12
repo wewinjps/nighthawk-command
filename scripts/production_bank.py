@@ -6337,6 +6337,37 @@ def build_production(slot: int, now: datetime | None = None) -> list:
 GATED_CATEGORIES = ("content", "storefront", "growth", "affiliate", "coupang")
 
 
+def _top50_growth_cards(n: int, t50: dict, now: datetime) -> list:
+    """TOP50 테마에서 바로 뽑는 '영업·제휴' 카드 — 개인 사업장 없이도 회차 최소량을 채운다."""
+    themes = [t for t in (t50.get("themes") or []) if t.get("count", 0) > 0][:6] or (t50.get("themes") or [])[:3]
+    out = []
+    for i in range(max(0, n)):
+        t = themes[i % len(themes)] if themes else {"ko": "돈·재테크", "count": 0}
+        ko = t.get("ko") or "상업 주제"
+        body = (
+            f"**왜 이 카드인가**\n- 글로벌 TOP50에서 {ko} 수요가 확인됐다({t.get('count', 0)}건). "
+            f"이 수요에 맞는 상품을 파는 판매처·제휴처를 직접 찾아 접촉한다.\n\n"
+            f"**할 일 (3곳부터)**\n1. {ko} 상품을 이미 파는 사이트·스토어 3곳을 찾아 링크를 저장한다.\n"
+            f"2. 각 곳의 입점·제휴 안내 페이지에서 조건(수수료·정산·심사)을 확인해 표로 적는다.\n"
+            f"3. 1곳에 보낼 3문장 제안: 무엇을(상품 1종) · 왜 여기(그 카테고리 취급) · 다음 단계(샘플 1개).\n\n"
+            f"**확인 필요**\n- 수수료·정산 주기·최소 판매량은 사이트 화면에서 확인한 값만 적는다.\n"
+            f"- 확인 전에는 매출·수익을 단정하지 않는다.\n\n"
+            f"▸ 실행\n- 후보 3곳 표 작성 → 1곳에 제안 문안 복사·발송 → 답장·거절 사유 기록\n"
+            f"▸ 점검\n- 7일 뒤 답장률·계약 여부를 표로 남기고, 안 되면 다음 3곳으로 넘어간다"
+        )
+        out.append({
+            "id": f"top50-g{i + 1}-{now.strftime('%m%d%H')}",
+            "kind": "TOP50 영업", "category": "growth", "track": f"TOP50 · {ko} 판로",
+            "title": f"TOP50 {ko} — 판매처·제휴 3곳 접촉 카드",
+            "body": body, "tags": [ko, "TOP50", "제휴", "판로"],
+            "cta": [{"label": "무료 웹툴", "url": "https://wewinjps.github.io/moneytools/"}],
+            "made_at": now.isoformat(timespec="seconds"),
+        })
+        out[-1]["up"] = upload_plan("growth", out[-1]["track"])
+        out[-1]["quality"] = quality_of(out[-1])
+    return out
+
+
 def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = None, min_content: int = 6) -> list:
     """생산 라인의 마지막 관문 — 개인 생활 차단 + TOP50 주제 제한 + 부족분 보충."""
     import security_gate as SG
@@ -6373,6 +6404,10 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
             idea["quality"] = quality_of(idea)
             idea["gate"] = {"personal": "ok", "top50": "TOP50 보충"}
             out.append(idea)
+    # 발굴(growth)는 회차 최소 5건 — 개인 사업장 카드가 빠진 자리를 TOP50 영업 카드로 채운다.
+    if T50 and sum(1 for x in out if x.get("category") == "growth") < 5:
+        need_g = 5 - sum(1 for x in out if x.get("category") == "growth")
+        out.extend(_top50_growth_cards(need_g, t50, now))
     return out
 
 def _track_of(o: dict, tracks: list) -> str:
