@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T07:00:35+09:00",
+ "updated_at": "2026-12-13T07:07:13+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -57,19 +57,6 @@
    "why": "1일 1~2건 · 같은 글 재게시·복붙은 저품질 판정"
   },
   {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 3,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"
-  },
-  {
    "key": "tistory",
    "label": "티스토리",
    "daily": 2,
@@ -89,7 +76,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 6,
+   "queued": 3,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -187,6 +174,19 @@
    "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"
   },
   {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 0,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"
+  },
+  {
    "key": "facebook",
    "label": "페이스북",
    "daily": 4,
@@ -213,6 +213,19 @@
    "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회"
   },
   {
+   "key": "telegraph",
+   "label": "Telegraph(무료 공개)",
+   "daily": 4,
+   "gap_min": 20,
+   "used": 0,
+   "remain": 4,
+   "queued": 0,
+   "queue_cap": 8,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
+  },
+  {
    "key": "threads",
    "label": "스레드",
    "daily": 4,
@@ -237,6 +250,19 @@
    "next_at": "지금",
    "blocked": "",
    "why": "1일 2~4건"
+  },
+  {
+   "key": "indexnow",
+   "label": "IndexNow(색인 핑)",
+   "daily": null,
+   "gap_min": 0,
+   "used": 0,
+   "remain": null,
+   "queued": 0,
+   "queue_cap": null,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"
   }
  ],
  "families": [
@@ -248,7 +274,7 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 5
+   "queued": 4
   },
   {
    "key": "commerce",
@@ -258,19 +284,19 @@
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 3
+   "queued": 0
   }
  ],
  "queue": {
   "count": 60,
-  "pending": 38,
-  "done": 20,
+  "pending": 32,
+  "done": 25,
   "archived": 632,
   "archived_this_run": 0
  },
  "today_used": 2,
- "today_cap": 49,
- "channels": 18,
+ "today_cap": 53,
+ "channels": 19,
  "admin_used": 0,
  "log": [
   {
