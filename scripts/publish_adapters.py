@@ -142,39 +142,29 @@ def hashnode(post: dict) -> dict:
 
 
 def youtube(post: dict) -> dict:
-    """영상 1편 업로드 — 파일 경로는 post['video'] 로 받는다. OAuth 토큰 필요."""
-    token = _env("YOUTUBE_OAUTH_TOKEN")
+    """영상 1편 업로드 — 파일 경로는 post['video'] 로 받는다.
+
+    인증은 `scripts/social_publish.py` 의 검증된 리프레시 토큰 경로를 그대로 쓴다
+    (YOUTUBE_CLIENT_ID·YOUTUBE_CLIENT_SECRET·YOUTUBE_REFRESH_TOKEN → 액세스 토큰 자동 갱신).
+    예전에는 정적 YOUTUBE_OAUTH_TOKEN 하나를 요구했는데, 그 값은 Secrets 에 없어서
+    어댑터가 영원히 '대기'였다. 2026-12-13 실계정(Haebom Studio) 업로드로 검증된 경로로 바꾼다.
+    """
     path = post.get("video") or ""
-    if not token:
-        return {"ok": False, "skipped": "키 없음(YOUTUBE_OAUTH_TOKEN)"}
     if not path or not os.path.exists(path):
         return {"ok": False, "skipped": "영상 파일 없음(post.video)"}
-    meta = {"snippet": {"title": post["title"][:95], "description": post["body"][:4900],
-                        "categoryId": "22"},
-            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "private")}}
-    init = json.dumps(meta).encode("utf-8")
-    url = ("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status")
-    req = urllib.request.Request(url, data=init, method="POST",
-                                 headers={"Authorization": "Bearer " + token,
-                                          "Content-Type": "application/json; charset=UTF-8",
-                                          "X-Upload-Content-Type": "video/mp4"})
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            loc = r.headers.get("Location", "")
-    except Exception as exc:                             # noqa: BLE001
-        return {"ok": False, "error": f"init 실패: {type(exc).__name__}: {exc}"[:200]}
-    if not loc:
-        return {"ok": False, "error": "업로드 세션을 받지 못했습니다"}
-    try:
-        with open(path, "rb") as f:
-            data = f.read()
-        st, raw = _req(loc, method="PUT", headers={"Content-Type": "video/mp4"}, body=data, timeout=180)
-        if st in (200, 201):
-            vid = json.loads(raw).get("id", "")
-            return {"ok": True, "url": f"https://youtu.be/{vid}" if vid else ""}
-        return {"ok": False, "error": f"HTTP {st} {raw[:180]}"}
-    except Exception as exc:                             # noqa: BLE001
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]}
+        import social_publish as SP                      # 같은 scripts/ 폴더
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": f"social_publish 불러오기 실패: {type(exc).__name__}: {exc}"[:200]}
+    r = SP.youtube_upload(path, (post.get("title") or "")[:95], (post.get("body") or "")[:4900],
+                          privacy=os.environ.get("YT_PRIVACY", "private"),
+                          tags=post.get("tags") or [])
+    if r.get("ok"):
+        return {"ok": True, "url": r.get("url", ""), "video_id": r.get("video_id", ""),
+                "privacy": r.get("privacy", ""), "via": "social_publish.youtube_upload"}
+    return {"ok": False, "skipped": r.get("skipped", ""), "error": r.get("error", "")}
 
 
 def cloudflare_pages(post: dict) -> dict:
@@ -446,10 +436,11 @@ ADAPTERS: dict[str, dict] = {
         "note": "커스텀 도메인 블로그 운영 가능(무료)",
     },
     "youtube": {
-        "label": "YouTube (영상 업로드)", "kind": "키 1회 연결", "cost": "0원",
-        "requires": ["YOUTUBE_OAUTH_TOKEN"], "fn": youtube,
-        "how": "Google Cloud → YouTube Data API v3 사용 설정 → OAuth 토큰 → Secrets",
-        "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인",
+        "label": "YouTube (Haebom Studio 영상 업로드)", "kind": "키 연결 완료", "cost": "0원",
+        "requires": ["YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"],
+        "fn": youtube,
+        "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
+        "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
     },
     "cloudflare_pages": {
         "label": "Cloudflare Pages", "kind": "키 1회 연결", "cost": "0원",
