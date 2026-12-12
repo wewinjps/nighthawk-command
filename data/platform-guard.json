@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-12T21:28:46+09:00",
+ "updated_at": "2026-12-12T21:29:32+09:00",
  "day": "2026-12-12",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -16,6 +16,19 @@
    "next_at": "지금",
    "blocked": "",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"
+  },
+  {
+   "key": "blogger",
+   "label": "Blogspot(영문)",
+   "daily": 2,
+   "gap_min": 60,
+   "used": 0,
+   "remain": 2,
+   "queued": 1,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "영문 원문만 · 기계 번역 그대로 올리면 AdSense 심사에서 걸린다"
   },
   {
    "key": "instagram",
@@ -37,7 +50,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 2,
-   "queued": 3,
+   "queued": 4,
    "queue_cap": 4,
    "next_at": "지금",
    "blocked": "",
@@ -55,6 +68,19 @@
    "next_at": "지금",
    "blocked": "",
    "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"
+  },
+  {
+   "key": "tistory",
+   "label": "티스토리",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 3,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게"
   },
   {
    "key": "email",
@@ -174,32 +200,6 @@
    "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"
   },
   {
-   "key": "blogger",
-   "label": "Blogspot(영문)",
-   "daily": 2,
-   "gap_min": 60,
-   "used": 0,
-   "remain": 2,
-   "queued": 0,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "영문 원문만 · 기계 번역 그대로 올리면 AdSense 심사에서 걸린다"
-  },
-  {
-   "key": "tistory",
-   "label": "티스토리",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 0,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게"
-  },
-  {
    "key": "facebook",
    "label": "페이스북",
    "daily": 4,
@@ -253,7 +253,7 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 10
+   "queued": 11
   },
   {
    "key": "digital",
@@ -262,11 +262,11 @@
   }
  ],
  "queue": {
-  "count": 43,
-  "pending": 43,
+  "count": 48,
+  "pending": 48,
   "done": 0,
-  "archived": 31,
-  "archived_this_run": 31
+  "archived": 38,
+  "archived_this_run": 7
  },
  "today_used": 0,
  "today_cap": 49,
