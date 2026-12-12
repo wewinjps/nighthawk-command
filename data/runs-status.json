@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T00:17:10+09:00",
+  "generated_at": "2026-12-13T00:27:13+09:00",
   "edition": "2026-12-13",
   "run": {
-    "id": "48990413343",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48990413343",
+    "id": "48991434095",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/48991434095",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -33,7 +33,7 @@
       "percent": 100,
       "done": 17,
       "target": 17,
-      "elapsed_ms": 5366,
+      "elapsed_ms": 3787,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -48,7 +48,7 @@
       "percent": 100,
       "done": 9,
       "target": 9,
-      "elapsed_ms": 120,
+      "elapsed_ms": 196,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -63,7 +63,7 @@
       "percent": 100,
       "done": 2,
       "target": 2,
-      "elapsed_ms": 3031,
+      "elapsed_ms": 3195,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -78,7 +78,7 @@
       "percent": 100,
       "done": 10,
       "target": 10,
-      "elapsed_ms": 82,
+      "elapsed_ms": 280,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -93,7 +93,7 @@
       "percent": 100,
       "done": 3,
       "target": 3,
-      "elapsed_ms": 236,
+      "elapsed_ms": 168,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -108,7 +108,7 @@
       "percent": 100,
       "done": 4,
       "target": 4,
-      "elapsed_ms": 169,
+      "elapsed_ms": 158,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -123,7 +123,7 @@
       "percent": 100,
       "done": 5,
       "target": 5,
-      "elapsed_ms": 142,
+      "elapsed_ms": 249,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -138,29 +138,13 @@
       "percent": 100,
       "done": 3,
       "target": 3,
-      "elapsed_ms": 195,
+      "elapsed_ms": 191,
       "ok": true,
       "auto_recovered": false,
       "error": ""
     }
   ],
   "history": [
-    {
-      "at": "2026-12-12T21:37:16+09:00",
-      "run": "48975001931",
-      "event": "workflow_dispatch",
-      "speed": "turbo",
-      "percent": 100,
-      "state": "자율 완료",
-      "success_rate": 100,
-      "elapsed_s": 10.0,
-      "produced": 33,
-      "quality": 100,
-      "tracks_ok": 8,
-      "tracks_total": 8,
-      "tracks_enabled": 8,
-      "auto_recovered": 0
-    },
     {
       "at": "2026-12-12T21:41:36+09:00",
       "run": "48975408158",
@@ -464,6 +448,22 @@
       "tracks_total": 8,
       "tracks_enabled": 8,
       "auto_recovered": 0
+    },
+    {
+      "at": "2026-12-13T00:27:13+09:00",
+      "run": "48991434095",
+      "event": "workflow_dispatch",
+      "speed": "turbo",
+      "percent": 100,
+      "state": "자율 완료",
+      "success_rate": 100,
+      "elapsed_s": 8.0,
+      "produced": 33,
+      "quality": 100,
+      "tracks_ok": 8,
+      "tracks_total": 8,
+      "tracks_enabled": 8,
+      "auto_recovered": 0
     }
   ],
   "settings": {
@@ -472,16 +472,16 @@
   },
   "note": "이 파일은 병렬 트랙이 끝난 뒤 finalize 잡이 한 번만 씁니다(동시 쓰기 없음). 실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
   "today": {
-    "runs": 2,
-    "done": 5,
+    "runs": 3,
+    "done": 6,
     "done_exec": 0,
-    "done_auto": 2,
+    "done_auto": 3,
     "queued": 34,
     "produced": 34,
-    "produced_rounds": 66,
+    "produced_rounds": 99,
     "quality_pass": 31,
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T00:17:10+09:00",
+    "updated_at": "2026-12-13T00:27:13+09:00",
     "done_list": [
       {
         "key": "live:2026-12-13:deals/kitchen-living.html",
@@ -542,11 +542,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2026-12-13:catalog:27",
+        "at": "2026-12-13T00:27:13+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ]
   },
   "live": {
-    "checked_at": "2026-12-13T00:16:59+09:00",
+    "checked_at": "2026-12-13T00:26:55+09:00",
     "up": 17,
     "total": 17,
     "down_names": []
@@ -559,37 +571,37 @@
       "pop": 0,
       "seo": 3
     },
-    "today": 2,
+    "today": 3,
     "cap": 240,
     "catalog": {
       "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "count": 150,
-      "at": "2026-12-13T00:17:10+09:00"
+      "at": "2026-12-13T00:27:13+09:00"
     },
     "verified": [],
     "recent": [
       {
         "title": "POP 틀 카탈로그 갱신 — 150종",
         "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "at": "2026-12-13T00:17:10+09:00",
+        "at": "2026-12-13T00:27:13+09:00",
         "type": "catalog"
       },
       {
         "title": "주방·생활 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/kitchen-living.html",
-        "at": "2026-12-13T00:17:10+09:00",
+        "at": "2026-12-13T00:27:13+09:00",
         "type": "seo"
       },
       {
         "title": "커피·스낵 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/coffee-snack.html",
-        "at": "2026-12-13T00:17:10+09:00",
+        "at": "2026-12-13T00:27:13+09:00",
         "type": "seo"
       },
       {
         "title": "상품 비교·구매 가이드 3편",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/index.html",
-        "at": "2026-12-13T00:17:10+09:00",
+        "at": "2026-12-13T00:27:13+09:00",
         "type": "seo"
       },
       {
@@ -613,9 +625,9 @@
     "done": 0,
     "new_this_run": 10,
     "archived": 10,
-    "archive_total": 188,
+    "archive_total": 198,
     "guard_skipped": 15,
-    "updated_at": "2026-12-13T00:17:12+09:00",
+    "updated_at": "2026-12-13T00:27:14+09:00",
     "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json). 플랫폼별 하루 상한×2일치까지만 쌓고, 초과·중복·오래된 카드는 archive 로 보냅니다."
   }
 }
