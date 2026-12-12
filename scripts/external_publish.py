@@ -195,7 +195,7 @@ def record_done(item: dict, channel: str, url: str) -> None:
     try:
         import pending_publish as PP
         synthetic = {
-            "id": f"ext-{channel}-{now().strftime('%Y%m%d-%H%M')}",
+            "id": item.get("id") or f"ext-{channel}-{now().strftime('%Y%m%d-%H%M')}",
             "platform": CHANNELS.get(channel, channel),
             "title": (item.get("title") or "")[:80],
             "category": "content",
