@@ -49,7 +49,7 @@ POP_QUEUE = os.path.join(ROOT, "data", "pop-templates-queue.json")
 # ── 회차당 발행량 · 하루 상한(색인 품질 보호) ────────────────────────────────
 TOOLS_PER_RUN = 2          # 웹툴 · 가이드 새 페이지
 POPS_PER_RUN = 3           # POP 틀 상세 페이지(이번 회차 신규 3종)
-DAILY_PAGE_CAP = 120       # 하루 새 페이지 상한(넘으면 카탈로그·검증으로 실적 유지)
+DAILY_PAGE_CAP = 240       # 하루 새 페이지 상한(넘으면 카탈로그·검증으로 실적 유지)
 VERIFY_PER_RUN = 5         # 이전에 배포한 URL HTTP 재검증 건수
 VERIFY_MIN_AGE_MIN = 3     # 배포 직후 Pages 반영 전에는 검증하지 않는다
 
