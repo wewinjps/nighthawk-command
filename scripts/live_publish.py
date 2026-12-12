@@ -195,6 +195,8 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
 <link rel="canonical" href="{{canonical}}">
+<link rel="alternate" type="application/rss+xml" title="MoneyArchiveLab RSS" href="https://wewinjps.github.io/nighthawk-command/feed.xml">
+<link rel="alternate" type="application/feed+json" title="MoneyArchiveLab JSON Feed" href="https://wewinjps.github.io/nighthawk-command/feed.json">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
@@ -679,6 +681,79 @@ TOOL_BANK: list[dict] = [
         "formula": "회전율 = 매출원가 ÷ 평균재고 · 재고일수 = 기간 ÷ 회전율.",
         "howto": ["평균 재고는 (기초 + 기말) ÷ 2로 넣습니다.", "품목군별로 나눠 계산하면 묵힌 재고가 바로 보입니다.", "재고일수가 기준의 2배인 품목은 발주를 절반으로 줄입니다."],
         "faq": [["매출원가를 모르면?", "매출 × (1 − 평균 마진율)로 근사합니다."]],
+    },
+    # ── 2026-12-12 공장 엔진 증설분(#31899) — 공모전·구독 계산 도구 2종 ──
+    {
+        "slug": "contest-dday", "tag": "공모전", "title": "공모전 마감 D-day·작업 배분 계산기",
+        "lead": "마감일과 남은 준비 항목을 넣으면 남은 일수와 하루에 몇 시간을 써야 하는지, 하루 한도로 끝나는 날을 냅니다.",
+        "kw": "공모전 마감 계산, D-day, 작업 배분, 제출 계획",
+        "fields": [
+            {"id": "deadline", "label": "마감일(제출 마감)", "type": "date", "value": ""},
+            {"id": "items", "label": "남은 준비 항목 수", "value": "8", "unit": "개"},
+            {"id": "per_item", "label": "항목당 걸리는 시간", "value": "3", "unit": "시간"},
+            {"id": "hours", "label": "하루에 쓸 수 있는 시간", "value": "2", "unit": "시간"},
+        ],
+        "compute": """
+  var dl=v("deadline"), items=n("items"), per=n("per_item"), hours=n("hours");
+  var end = dl ? new Date(dl+"T23:59:00") : null;
+  if(!end || isNaN(end.getTime())) return {rows:[], note:"마감일을 넣어 주세요."};
+  var today=new Date(); today.setHours(0,0,0,0);
+  var days=Math.ceil((end-today)/86400000);
+  if(items<=0||per<=0) return {rows:[], note:"남은 항목과 항목당 시간을 1 이상으로 넣어 주세요."};
+  var need=items*per;
+  var perDay = days>0 ? need/days : need;
+  var ok = perDay<=hours;
+  var finish=new Date(today.getTime()+(need/Math.max(hours,0.1))*86400000);
+  function fmt(x){return x.getFullYear()+"-"+(x.getMonth()+1<10?"0":"")+(x.getMonth()+1)+"-"+(x.getDate()<10?"0":"")+x.getDate();}
+  return {rows:[
+    ["남은 일수(D-day)", days>=0?"D-"+days:"마감 지남(D+"+Math.abs(days)+")"],
+    ["마감일", fmt(end)],
+    ["필요한 총시간", need.toFixed(1)+"시간"],
+    ["하루에 필요한 시간", perDay.toFixed(1)+"시간"],
+    ["하루 한도로 버티나", ok?"가능":"부족 — 항목을 줄이거나 단축"],
+    ["하루 한도로 끝나는 날", ok?fmt(finish):"한도 내 불가"],
+    ["항목 줄이기 목표", ok?"-":Math.max(0,Math.floor(hours*days/per))+"개 이하로 축약"]
+  ], note: ok ? "마감 전에 끝나도록 잡혔습니다. 제출 양식 검사(파일명·용량·페이지)에 2시간은 따로 남겨 두세요." : "하루 시간이 부족합니다. 지금 할 수 있는 가장 빠른 길은 '필수 항목만 남기고 나머지를 버리는 것'입니다. 버릴 항목을 먼저 정하세요."};
+""",
+        "formula": "남은 일수 = 마감일 − 오늘 · 하루 필요시간 = (남은 항목 × 항목당 시간) ÷ 남은 일수.",
+        "howto": ["마감일은 공고 원문의 '제출 마감 시각'을 넣습니다(23:59인지 17:00인지 확인).",
+                  "항목 수는 '제출물 목록'을 그대로 세는 게 안전합니다.",
+                  "결과가 '부족'이면 항목을 지우는 결정을 먼저 하고, 남은 것에 시간을 몰아 줍니다."],
+        "faq": [["마감일이 주말이면?", "주최 측이 주말을 포함해 받는지 공고에서 확인하세요. 마감일이 공휴일이면 미리 제출이 안전합니다."],
+                ["제출만 남았는데도 계산하나요?", "제출 양식 검사·첨부·접수번호 캡처에 생각보다 시간이 듭니다. 항목에 '제출·검수'를 꼭 넣으세요."]],
+    },
+    {
+        "slug": "subs-annual", "tag": "구독", "title": "구독·멤버십 연간 비용 계산기",
+        "lead": "월 구독료를 연간으로 바꾸고, 안 쓰는 것을 정리했을 때 1년에 얼마가 남는지 보여 줍니다.",
+        "kw": "구독 연간 비용, 멤버십 정리, 구독 해지, 고정지출",
+        "fields": [
+            {"id": "monthly", "label": "월 구독료 합계", "value": "29000", "unit": "원"},
+            {"id": "count", "label": "구독 개수", "value": "4", "unit": "개"},
+            {"id": "unused", "label": "안 쓰는 개수", "value": "1", "unit": "개"},
+            {"id": "annual_disc", "label": "연간 결제 할인율(없으면 0)", "value": "0", "unit": "%"},
+        ],
+        "compute": """
+  var m=n("monthly"), c=n("count"), u=n("unused"), d=n("annual_disc");
+  if(m<=0) return {rows:[], note:"월 구독료 합계를 넣어 주세요."};
+  var year=m*12;
+  var perSub=c>0?m/c:0;
+  var saveYear=c>0? perSub*Math.min(u,c)*12 : 0;
+  var discYear=d>0? year*(d/100) : 0;
+  return {rows:[
+    ["연간 총액(월 결제)", won(year)],
+    ["1개월 평균", won(m)],
+    ["구독 1개 평균", won(perSub)],
+    ["안 쓰는 구독 정리 시 연간 절약", won(saveYear)],
+    ["연간 결제 할인 적용 시", d>0?won(year-discYear):"할인율을 넣으면 계산"],
+    ["하루 비용으로 보면", won(year/365)]
+  ], note: "안 쓰는 구독은 '해지'보다 '일시정지'가 가능한지 먼저 확인하세요. 정리한 금액은 따로 통장에 옮겨 두면 1년 뒤 실제로 남습니다."};
+""",
+        "formula": "연간 비용 = 월 요금 × 12 · 정리 절약 = (월 합계 ÷ 구독 수) × 안 쓰는 수 × 12.",
+        "howto": ["카드 명세서의 정기결제 내역을 보고 월 합계를 넣습니다.",
+                  "최근 1개월에 한 번도 열지 않은 서비스를 '안 쓰는 개수'로 넣습니다.",
+                  "연간 결제 할인이 있으면 할인율을 넣어 실제 결제액과 비교합니다."],
+        "faq": [["연간 결제가 항상 싼가요?", "할인이 커도 중간에 해지하면 환불이 안 되는 경우가 많습니다. 3개월 이상 쓸 것이 확실할 때만 연간을 권합니다."],
+                ["가족 요금제는요?", "구성원 수로 나눈 1인당 금액을 월 합계에 넣으면 같은 방식으로 계산됩니다."]],
     },
 ]
 
@@ -1244,6 +1319,24 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         cat_rec["verified"] = ""                          # 갱신 시각 갱신 → 다음 회차 검증
         out["catalog"] = {"url": f"{SITE}/pop-catalog.html", "count": len(pop_all), "at": cat_rec["at"]}
 
+        # ── ② 공장 엔진 확장(2026-12-12 #31888·#31899) ──
+        #   SEO 상품 비교·가이드 HTML 을 먼저 만들고 대장에 등록한다(그래야 sitemap 에 들어간다).
+        #   그 다음 RSS 2.0 · Atom · JSON Feed · 엔진 상태판(data/engines-status.json).
+        #   전부 0원·무키·무로그인 — 외부 API 가 필요한 발행은 scripts/publish_adapters.py 가 담당.
+        fty = {"seo": [], "feeds": {}, "status": {}, "error": ""}
+        try:
+            import factory_engines as FE
+            fty["seo"] = FE.build_seo(reg, root, dry_run=dry_run)
+            for rec in fty["seo"]:
+                out["pages"].append({"kind": "seo", "title": rec["title"], "url": rec["url"],
+                                     "path": rec["path"], "at": rec["at"]})
+            fty["feeds"] = FE.build_feeds(reg, root, dry_run=dry_run)
+            fty["status"] = FE.status(content, reg, root)
+        except Exception as exc:                        # noqa: BLE001 - 엔진 확장 실패가 회차를 멈추지 않는다
+            fty["error"] = f"{type(exc).__name__}: {exc}"[:200]
+            print(f"[live] 공장 엔진 확장 실패(회차는 계속): {fty['error']}")
+        out["factory"] = fty
+
         # 이전 발행분 HTTP 재검증(라이브 근거)
         if not dry_run:
             out["verified"] = verify_urls(reg)
@@ -1289,7 +1382,9 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         })
 
         out["counts"] = {"pages": len(out["pages"]), "catalog": len(pop_all),
-                         "by_type": {k: sum(1 for p in out["pages"] if p["kind"] == k) for k in ("tool", "guide", "pop")},
+                         "by_type": {k: sum(1 for p in out["pages"] if p["kind"] == k) for k in ("tool", "guide", "pop", "seo")},
+                         "feeds": 3 if (fty.get("feeds") or {}).get("ok") else 0,
+                         "engines": (fty.get("status") or {}).get("engines_total", 0),
                          "today_pages": int(reg["days"].get(today, 0)), "daily_cap": DAILY_PAGE_CAP,
                          "capped": capped, "verified": len(out["verified"]), "skipped_dup": skipped_dup}
         out["recent"] = sorted(

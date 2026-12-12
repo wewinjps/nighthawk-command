@@ -333,3 +333,42 @@ verify/chat-test.html      v1.5.1 대화·항목 명령·보고함 자동 검증
 data/                 무인 생성 데이터
 posts/                웹 발행 글
 ```
+
+---
+
+## 🔗 피클 친구추천 코드 — 단일 진실 원천과 전체 자동 리셋 (2026-12-12 · #31839)
+
+추천 코드·링크는 **`data/referral-config.json` 한 파일**이 진실 원천입니다. 코드에는 하드코딩하지 않습니다.
+
+```json
+{ "code": "3VKG6LFQJ482", "url": "https://pickle.com/i/3VKG6LFQJ482", "version": 1, "updated_at": "..." }
+```
+
+- **바꾸는 곳 3가지** — ① 대시보드 `⚙️ 설정 → 🔗 피클 친구추천 코드·링크 관리` ② `python3 scripts/referral_config.py --set <코드 또는 URL>` ③ 파일 직접 수정(+`version` 증가).
+- **리셋되는 것** — 생산 카드의 모든 홍보 문안·CTA·공유 링크, `deals.html` 배너(`#pickleBanner`), 대시보드 추천 링크 칸, 그리고 `pickle-promo` 발행 대기 카드.
+- **동작 방식** — `scripts/referral_config.py`가 회차마다 `data/pickle-promo-state.json`의 코드/버전과 비교합니다. 다르면 발행 대기열의 **구코드 카드를 폐기**(`data/pickle-promo-archive.json`에 기록)하고 새 코드 카드를 만듭니다. `finalize_shards.py` → `PP.build()` 전에 자동 실행됩니다.
+- **홍보 카드 5각도** — 유튜브 쇼츠 · 인스타 릴스 · 틱톡 · 네이버 블로그·카페 · 스레드/X. 회차마다 하나씩 0원 생성.
+- **보안** — 코드 입력은 `[A-Za-z0-9_-]{4,40}`만 허용, 렌더링은 전부 이스케이프, 외부 링크는 `rel="noopener noreferrer"`. PAT는 브라우저 `localStorage`에만 두고 파일·화면에 쓰지 않습니다.
+
+관련 파일: `referral.js`(설정 패널·커뮤니티 팩 복사) · `scripts/referral_config.py` · `data/referral-config.json`
+
+## 🏭 공장 엔진 — 무료 AI + 무인 발행 (2026-12-12 · #31888/#31899/#31910)
+
+| 구분 | 파일 | 하는 일 |
+|---|---|---|
+| AI 엔진 | `scripts/factory_engines.py` | 무료 엔진 11개(Groq·Gemini·OpenRouter·Mistral·Cohere·HuggingFace·Cloudflare·Pollinations) **속도·실패율 순 자동 전환**. 429·지연·품질 미달이면 **기다리지 않고 즉시 다음 엔진**. 중국계 모델 0건(이중 차단). |
+| 품질 게이트 | `ask()` / `quality_check()` | 240자 미만·상투어·문장 반복·기호 도배 → 결과 폐기, 다음 엔진으로. **허접한 결과물 발행 0건.** |
+| SEO 발행 | `build_seo()` | 상품 비교·가이드 HTML(`deals/{카테고리}.html`, `deals/index.html`) — 가격(확인 시점)·고를 때 확인·체크리스트·대가성 고지(한/영)·JSON-LD |
+| 피드 | `build_feeds()` | `feed.xml`(RSS 2.0) · `atom.xml` · `feed.json`(JSON Feed 1.1) — 검색엔진·리더가 자동 수집 |
+| 외부 어댑터 | `scripts/publish_adapters.py` | Blogger · DEV.to · Hashnode · YouTube · Cloudflare Pages — **키는 환경변수/Secrets에만**, 없으면 '대기'로 표시하고 아무 것도 보내지 않음 |
+| 상태판 | `engines.js` + `data/engines-status.json` | 대시보드 `⚙️ 설정 → 🏭 공장 엔진 현황` — 총 엔진 수·가동/대기·평균 응답·성공/실패·연결 방법 |
+| 캡틴 공유 | `data/engines.json` → `captain-ai/engines.json` | 두 저장소가 같은 규격·우선순위 사용 |
+
+```bash
+python3 scripts/factory_engines.py --status   # 엔진 목록·상태
+python3 scripts/factory_engines.py --ask "질문"  # 무료 엔진 폴백 시험
+python3 scripts/publish_adapters.py --status  # 외부 발행 어댑터 준비 상태
+```
+
+> **비용 0원 · 법적 무결점 · 보안**: 유료 API·호스팅·결제 0건, 실명·연락처 0건, 대가성 고지(한/영) 필수, 외부 링크 `rel="sponsored noopener noreferrer"`, 키 평문 저장 0건, 중국계 모델 0건.
+> 결과물의 저작권·재산권은 100% 창작자에게 귀속됩니다.

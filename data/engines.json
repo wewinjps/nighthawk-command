@@ -1,0 +1,229 @@
+{
+  "schema": 2,
+  "updated_at": "2026-12-12T16:17:44+09:00",
+  "note": "캡틴 AI·나이트호크 공용 무료 엔진 레지스트리. 중국계 모델 0건 · 유료 0원 · 키는 환경변수에만.",
+  "policy": {
+    "free_only": true,
+    "blocked_vendors_hint": [
+      "deepseek",
+      "qwen",
+      "glm",
+      "zhipu",
+      "minimax",
+      "moonshot",
+      "kimi",
+      "baichuan",
+      "yi-",
+      "ernie",
+      "hunyuan"
+    ],
+    "fallback": "429·타임아웃·5xx·품질 미달이면 기다리지 않고 즉시 다음 엔진(속전속결)",
+    "quality_gate": "길이 240자 미만·상투어·문장 반복·기호 도배 → 그 결과는 버리고 다음 엔진",
+    "publish_rule": "100점 미달·빈약한 결과물은 발행하지 않고 보류(허접 결과물 0건)"
+  },
+  "ai_engines": [
+    {
+      "key": "groq-llama33",
+      "label": "Groq · Llama 3.3 70B",
+      "provider": "Groq",
+      "region": "미국",
+      "model": "llama-3.3-70b-versatile",
+      "tier": 2,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "GROQ_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "groq-llama31-8b",
+      "label": "Groq · Llama 3.1 8B (초고속)",
+      "provider": "Groq",
+      "region": "미국",
+      "model": "llama-3.1-8b-instant",
+      "tier": 1,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "GROQ_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "gemini-25-flash",
+      "label": "Gemini 2.5 Flash",
+      "provider": "Google",
+      "region": "미국",
+      "model": "gemini-2.5-flash",
+      "tier": 2,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "GEMINI_API_KEYS"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "gemini-20-flash",
+      "label": "Gemini 2.0 Flash (백업)",
+      "provider": "Google",
+      "region": "미국",
+      "model": "gemini-2.0-flash",
+      "tier": 3,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "GEMINI_API_KEYS"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "openrouter-llama33",
+      "label": "OpenRouter · Llama 3.3 70B (free)",
+      "provider": "OpenRouter",
+      "region": "미국",
+      "model": "meta-llama/llama-3.3-70b-instruct:free",
+      "tier": 2,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "openrouter-mistral-small",
+      "label": "OpenRouter · Mistral Small (free)",
+      "provider": "OpenRouter",
+      "region": "유럽",
+      "model": "mistralai/mistral-small-3.2-24b-instruct:free",
+      "tier": 1,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "mistral-small",
+      "label": "Mistral Small (La Plateforme)",
+      "provider": "Mistral",
+      "region": "유럽",
+      "model": "mistral-small-latest",
+      "tier": 1,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "MISTRAL_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "cohere-command-r",
+      "label": "Cohere Command R",
+      "provider": "Cohere",
+      "region": "북미",
+      "model": "command-r-08-2024",
+      "tier": 2,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "COHERE_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "hf-mistral-7b",
+      "label": "HuggingFace · Mistral 7B Instruct",
+      "provider": "HuggingFace",
+      "region": "미국/유럽",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "tier": 3,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "HF_TOKEN",
+        "HUGGINGFACE_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "cf-llama31-8b",
+      "label": "Cloudflare Workers AI · Llama 3.1 8B",
+      "provider": "Cloudflare",
+      "region": "미국",
+      "model": "@cf/meta/llama-3.1-8b-instruct",
+      "tier": 1,
+      "state": "대기(키 필요)",
+      "key_source": "미설정",
+      "env": [
+        "CLOUDFLARE_API_TOKEN",
+        "CLOUDFLARE_ACCOUNT_ID"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "pollinations-openai",
+      "label": "Pollinations · OpenAI 호환(무키)",
+      "provider": "Pollinations",
+      "region": "유럽",
+      "model": "openai-fast",
+      "tier": 3,
+      "state": "가동",
+      "key_source": "키 불필요",
+      "env": [],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    }
+  ],
+  "publish_engines": [
+    "github_pages",
+    "feeds",
+    "seo_pages",
+    "blogger",
+    "devto",
+    "hashnode",
+    "youtube",
+    "cloudflare_pages"
+  ],
+  "ai_count": 11,
+  "publish_count": 8
+}

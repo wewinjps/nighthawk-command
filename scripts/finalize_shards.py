@@ -379,6 +379,31 @@ def main() -> int:
                     "error": f"{type(exc).__name__}: {exc}"}
             print(f"[finalize] 라이브 발행 실패(회차는 계속): {live['error']}")
     queue = {}
+    # ── 4-C. 피클 추천코드 자동 리셋 (2026-12-12 대표 지시 #31839) ──
+    #   코드/버전이 바뀌었으면 대기열의 '구코드 홍보물'을 폐기하고, 이번 회차 카드도 새 코드로 다시 만든다.
+    #   바뀐 게 없으면 아무것도 쓰지 않는다(불필요한 커밋·크레딧 0).
+    ref_reset = {"reset": False}
+    try:
+        import referral_config as RC  # noqa: E402
+    except Exception as exc:                              # noqa: BLE001
+        RC = None
+        print(f"[finalize] 추천코드 모듈 없음(회차는 계속): {exc}")
+    if RC is not None:
+        try:
+            ref_reset = RC.sync(now)
+            ver = int(ref_reset.get("version") or 0)
+            promo = [it for it in (content.get("items") or [])
+                     if str(it.get("id") or "").startswith("pr-picklepromo-")]
+            keep = [it for it in promo if int(it.get("referral_version") or 0) == ver]
+            if len(keep) != len(promo) or not promo:
+                others = [it for it in (content.get("items") or [])
+                          if not str(it.get("id") or "").startswith("pr-picklepromo-")]
+                content["items"] = others + RC.promo_items(int(content.get("slot") or 0), now, count=1)
+            if ref_reset.get("reset"):
+                print(f"[finalize] 🔗 추천코드 리셋 · {ref_reset.get('reason')} · "
+                      f"코드 {ref_reset.get('code')} v{ref_reset.get('version')} · 폐기 {ref_reset.get('dropped')}건")
+        except Exception as exc:                          # noqa: BLE001
+            print(f"[finalize] 추천코드 리셋 실패(회차는 계속): {type(exc).__name__}: {exc}")
     if PP is not None:
         try:
             queue = PP.build(content)

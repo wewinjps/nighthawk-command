@@ -35,7 +35,8 @@ try:
                                  CONTESTS, WAVES_PER_RUN, WAVE_LABEL, QUALITY_PASS,
                                  UPLOAD_PLAN, build_referral, referral_cycle,
                                  COUPANG_FOCUS, COUPANG_DAILY_QUOTA, COUPANG_DAILY_TOTAL,
-                                 AMAZON_ASSOCIATES, AFFILIATE_NETWORKS, REVENUE_SITES, REFERRAL_LINK)
+                                 AMAZON_ASSOCIATES, AFFILIATE_NETWORKS, REVENUE_SITES, REFERRAL_LINK,
+                                 REFERRAL_CODE, REFERRAL_VERSION)
     PRODUCTION_READY = True
 except Exception as _exc:            # 생산 모듈이 빠져도 모니터링은 계속 돌아가게 한다
     PRODUCTION_READY = False
@@ -53,6 +54,8 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     AFFILIATE_NETWORKS = []
     REVENUE_SITES = []
     REFERRAL_LINK = ""
+    REFERRAL_CODE = ""
+    REFERRAL_VERSION = 1
     RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
     RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
     CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
@@ -798,6 +801,9 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                               "rule": "사이트별 1일 한도·발행 간격·중복/매크로 회피·법적 무결점을 카드마다 up.safety 로 붙인다. 플랫폼 공지가 우선."},
             "referral": {
                 "link": REFERRAL_LINK,
+                "code": REFERRAL_CODE,
+                "version": REFERRAL_VERSION,
+                "source": "data/referral-config.json 단일 진실 원천 — 코드가 바뀌면 홍보 카드·대기열이 자동 리셋",
                 "status": "실제 초대 링크 사용 중(2026-12-12 '피클 초대장' 페이지 200 확인)",
                 "where": "피클 앱 → My Pickle → 사용량 → 초기화 티켓 획득하기 → 친구 초대",
                 "reward": "친구가 초대 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓",

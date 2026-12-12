@@ -518,6 +518,8 @@ try {
     </div>
     <div class="subnav" role="group" aria-label="설정 안에서 이동">
       <button class="subnav-b is-on" type="button" data-scroll="pbSetCard">⚡ 동시 실행·속도</button>
+      <button class="subnav-b" type="button" data-scroll="refAdminCard">🔗 피클 추천코드</button>
+      <button class="subnav-b" type="button" data-scroll="factoryCard">🏭 공장 엔진</button>
       <button class="subnav-b" type="button" data-scroll="apIntro">🤖 키·PAT·자동화</button>
       <button class="subnav-b" type="button" data-scroll="trackAddBlock">🧩 가동 요소</button>
       <button class="subnav-b" type="button" data-scroll="view-monitor">📡 모니터링</button>
@@ -550,6 +552,25 @@ try {
         <a href="https://github.com/wewinjps/nighthawk-command/actions/workflows/autopilot.yml" target="_blank" rel="noopener">▶ Actions에서 직접 실행</a>
       </p>
     </div>
+
+    <!-- 🔗 피클 친구추천 코드·링크 관리 + 전체 리셋 (2026-12-12 대표 지시 #31839)
+         코드를 바꾸면 이 화면의 홍보 문안·CTA·공유 링크와 나이트호크 pickle-promo 대기 카드가 한 번에 새 코드로 리셋된다. -->
+    <section class="card ref-admin" id="refAdminCard">
+      <h4>🔗 피클 친구추천 코드·링크 관리 + 전체 리셋</h4>
+      <p class="hint">여기서 코드를 바꾸면 <b>모든 홍보물(쇼츠·릴스·틱톡·블로그·스레드 문안, CTA, 공유 링크, deals.html 배너)</b>이 같은 값으로 즉시 바뀝니다.
+        저장소 <b>data/referral-config.json</b> 한 파일이 단일 진실 원천이고, <b>version</b>이 올라가면 나이트가 옛 코드 홍보 카드를 폐기하고 새로 만듭니다.</p>
+      <div id="refAdminPanel"><p class="hint">불러오는 중…</p></div>
+      <div id="refPacks" class="ref-packs"></div>
+    </section>
+
+    <!-- 🏭 공장 엔진 현황 — 무료 AI 엔진·무인 발행 엔진·회차 트랙 (2026-12-12 #31899·#31910)
+         원본: data/engines-status.json (scripts/factory_engines.py 가 회차마다 갱신). 키는 화면에 쓰지 않는다. -->
+    <section class="card factory" id="factoryCard">
+      <h4>🏭 공장 엔진 현황 <span class="hint">현재 가동: GitHub Actions 8트랙 + GitHub Pages 라이브 발행 · 0원</span></h4>
+      <p class="hint">무료 AI 엔진(미국·유럽·글로벌만, 중국계 0건)과 무인 발행 엔진(SEO 비교 페이지·웹툴·RSS/Atom/JSON Feed·sitemap·외부 API 어댑터)의 가동 상태입니다.
+        엔진이 429·지연·빈약한 출력을 내면 <b>기다리지 않고 즉시 다음 엔진</b>으로 넘어가고, 품질 게이트 미달 결과는 발행하지 않습니다.</p>
+      <div id="factoryPanel"><p class="hint">불러오는 중…</p></div>
+    </section>
 
     <article class="ap-intro card" id="apIntro">
       <div class="ap-intro-txt">
@@ -939,6 +960,8 @@ try {
 <script src="ops.js?v=3.2.0"></script>
 <script src="chat.js?v=2.2.0"></script>
 <script src="spaces.js?v=3.2.0"></script>
+<script src="referral.js?v=20261212a"></script>
+<script src="engines.js?v=20261212a"></script>
 <script src="progress.js?v=3.2.0"></script>
 <script src="dock.js?v=3.2.0"></script>
 <script src="results.js?v=3.2.0"></script>

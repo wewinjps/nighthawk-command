@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-12T16:17:44+09:00",
+  "engines_total": 22,
+  "engines_ready": 3,
+  "ai": {
+    "count": 11,
+    "ready": 1,
+    "engines": [
+      {
+        "key": "groq-llama33",
+        "label": "Groq · Llama 3.3 70B",
+        "provider": "Groq",
+        "region": "미국",
+        "model": "llama-3.3-70b-versatile",
+        "tier": 2,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "GROQ_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "groq-llama31-8b",
+        "label": "Groq · Llama 3.1 8B (초고속)",
+        "provider": "Groq",
+        "region": "미국",
+        "model": "llama-3.1-8b-instant",
+        "tier": 1,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "GROQ_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "gemini-25-flash",
+        "label": "Gemini 2.5 Flash",
+        "provider": "Google",
+        "region": "미국",
+        "model": "gemini-2.5-flash",
+        "tier": 2,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "GEMINI_API_KEY",
+          "GOOGLE_API_KEY",
+          "GEMINI_API_KEYS"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "gemini-20-flash",
+        "label": "Gemini 2.0 Flash (백업)",
+        "provider": "Google",
+        "region": "미국",
+        "model": "gemini-2.0-flash",
+        "tier": 3,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "GEMINI_API_KEY",
+          "GOOGLE_API_KEY",
+          "GEMINI_API_KEYS"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "openrouter-llama33",
+        "label": "OpenRouter · Llama 3.3 70B (free)",
+        "provider": "OpenRouter",
+        "region": "미국",
+        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "tier": 2,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "OPENROUTER_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "openrouter-mistral-small",
+        "label": "OpenRouter · Mistral Small (free)",
+        "provider": "OpenRouter",
+        "region": "유럽",
+        "model": "mistralai/mistral-small-3.2-24b-instruct:free",
+        "tier": 1,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "OPENROUTER_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "mistral-small",
+        "label": "Mistral Small (La Plateforme)",
+        "provider": "Mistral",
+        "region": "유럽",
+        "model": "mistral-small-latest",
+        "tier": 1,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "MISTRAL_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "cohere-command-r",
+        "label": "Cohere Command R",
+        "provider": "Cohere",
+        "region": "북미",
+        "model": "command-r-08-2024",
+        "tier": 2,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "COHERE_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "hf-mistral-7b",
+        "label": "HuggingFace · Mistral 7B Instruct",
+        "provider": "HuggingFace",
+        "region": "미국/유럽",
+        "model": "mistralai/Mistral-7B-Instruct-v0.3",
+        "tier": 3,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "HF_TOKEN",
+          "HUGGINGFACE_API_KEY"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "cf-llama31-8b",
+        "label": "Cloudflare Workers AI · Llama 3.1 8B",
+        "provider": "Cloudflare",
+        "region": "미국",
+        "model": "@cf/meta/llama-3.1-8b-instruct",
+        "tier": 1,
+        "state": "대기(키 필요)",
+        "key_source": "미설정",
+        "env": [
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID"
+        ],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      },
+      {
+        "key": "pollinations-openai",
+        "label": "Pollinations · OpenAI 호환(무키)",
+        "provider": "Pollinations",
+        "region": "유럽",
+        "model": "openai-fast",
+        "tier": 3,
+        "state": "가동",
+        "key_source": "키 불필요",
+        "env": [],
+        "avg_ms": 0,
+        "ok": 0,
+        "fail": 0,
+        "last_error": ""
+      }
+    ],
+    "order": [
+      "pollinations-openai"
+    ]
+  },
+  "publish": {
+    "count": 11,
+    "engines": [
+      "github_pages",
+      "feeds",
+      "seo_pages",
+      "blogger",
+      "devto",
+      "hashnode",
+      "youtube",
+      "cloudflare_pages"
+    ],
+    "adapters": [
+      {
+        "key": "github_pages",
+        "label": "GitHub Pages (우리 사이트)",
+        "kind": "무키 즉시 가동",
+        "cost": "0원",
+        "requires": [],
+        "ready": true,
+        "state": "즉시 가동(키 불필요)",
+        "how": "회차마다 live_publish 가 페이지를 만들고 git push — 이미 24시간 자동",
+        "note": "웹툴·가이드·SEO 비교 페이지·피드가 여기로 나간다(로그인 불필요)"
+      },
+      {
+        "key": "feeds",
+        "label": "RSS 2.0 · Atom · JSON Feed",
+        "kind": "무키 즉시 가동",
+        "cost": "0원",
+        "requires": [],
+        "ready": true,
+        "state": "즉시 가동(키 불필요)",
+        "how": "feed.xml · atom.xml · feed.json — 검색엔진·외부 리더가 자동 수집",
+        "note": "발행할 때마다 자동 갱신(사람 손 0)"
+      },
+      {
+        "key": "blogger",
+        "label": "Google Blogger",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "BLOGGER_BLOG_ID",
+          "GOOGLE_OAUTH_TOKEN"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
+        "note": "Google 계정 1개로 100개 블로그까지 무료"
+      },
+      {
+        "key": "devto",
+        "label": "DEV.to",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "DEVTO_API_KEY"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
+        "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개"
+      },
+      {
+        "key": "hashnode",
+        "label": "Hashnode",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "HASHNODE_TOKEN",
+          "HASHNODE_PUBLICATION_ID"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Account settings → Developer → 토큰 발급",
+        "note": "커스텀 도메인 블로그 운영 가능(무료)"
+      },
+      {
+        "key": "youtube",
+        "label": "YouTube (영상 업로드)",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "YOUTUBE_OAUTH_TOKEN"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Google Cloud → YouTube Data API v3 사용 설정 → OAuth 토큰 → Secrets",
+        "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인"
+      },
+      {
+        "key": "cloudflare_pages",
+        "label": "Cloudflare Pages",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
+        "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)"
+      }
+    ],
+    "github_actions": {
+      "label": "GitHub Actions 병렬 트랙",
+      "kind": "무키 즉시 가동",
+      "cost": "0원",
+      "state": "가동",
+      "tracks": 8,
+      "note": "monitor·content·brief·affiliate·youtube·contests·discovery·pop → finalize"
+    },
+    "github_pages": {
+      "label": "GitHub Pages 라이브 발행",
+      "kind": "무키 즉시 가동",
+      "cost": "0원",
+      "state": "가동",
+      "pages": 41,
+      "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
+    }
+  },
+  "feeds": {
+    "rss": "https://wewinjps.github.io/nighthawk-command/feed.xml",
+    "atom": "https://wewinjps.github.io/nighthawk-command/atom.xml",
+    "json": "https://wewinjps.github.io/nighthawk-command/feed.json",
+    "sitemap": "https://wewinjps.github.io/nighthawk-command/sitemap.xml",
+    "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
+  },
+  "content": {
+    "total": 33,
+    "by_category": {
+      "brief": 2,
+      "content": 6,
+      "storefront": 3,
+      "contest": 4,
+      "growth": 5,
+      "youtube": 3,
+      "coupang": 8,
+      "affiliate": 2,
+      "total": 33
+    }
+  },
+  "rules": [
+    "0원(무료 티어만)",
+    "중국계 모델 0건",
+    "키 평문 저장 0건",
+    "품질 미달 발행 0건",
+    "대가성 고지(한/영)",
+    "실명·연락처 0건"
+  ]
+}

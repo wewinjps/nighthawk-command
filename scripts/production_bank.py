@@ -29,9 +29,21 @@
 """
 from __future__ import annotations
 
+import os
+import sys
 from datetime import date, datetime, timedelta, timezone
 
 KST = timezone(timedelta(hours=9))
+
+# 피클 친구추천 — 코드·링크의 단일 진실 원천(data/referral-config.json)을 그대로 읽는다.
+# 2026-12-12 대표 지시 #31839: "추천 코드가 바뀌면 전체가 자동으로 리셋·갱신되게".
+#  → 코드는 이 파일에 하드코딩하지 않는다. referral_config 가 없으면(다른 환경에서 단독 실행)
+#    아래 폴백 상수로 계속 돌아가고, 있으면 그 파일의 값이 이긴다.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import referral_config as RC
+except Exception:                                     # noqa: BLE001
+    RC = None
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 무인 수익 콘텐츠·카피 (16종 중 회차마다 10건)
@@ -1870,6 +1882,221 @@ Ask — $10k to run a 3-month pilot in Daegu.
 **권리 100% 검증**
 데이터 라이선스 표기, 코드에 출처 주석, 타인 커널 복사 금지(아이디어 참고는 출처 표기).""",
         "cta": [{"label": "Kaggle 대회 목록", "url": "https://www.kaggle.com/competitions"}],
+    },
+    # ── 2026-12-12 대표 지시(#31842) 신규 4건 — 캡틴·나이트가 0원으로 100점 기획안까지,
+    #    포털 업로드만 피클(blocked-for-pickle)로 넘긴다. 마감 임박 순으로 둔다.
+    {
+        "id": "k24-mof-safety",
+        "focus": True,          # 대표 지시(#31842) — 마감 임박, 회차마다 앞자리에 포함
+        "title": "해양안전 마일리지앱 서비스 기획 공모전 — 대상 200만원 패키지",
+        "when": "2026-12-15T17:00:00+09:00",
+        "prize": "총 790만원 (대상 200만 · 최우수 2팀 각 100만 · 우수 2팀 각 70만 · 장려 5팀 각 50만)",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSdH0WiNblrJTTlQ6GK6glqW05YFxTqYnTFaM-sfSsZLmRnSrw/viewform",
+        "state": "⚠️ 자격 확인 필요 — 부산지역 대학 재학생 3인 이내 팀만(총 10팀). 기획안·베타 시나리오는 완성",
+        "tags": ["국내", "해양안전", "앱기획", "부산"],
+        "blocked_note": "참가자격이 '부산지역 대학 재학생 3인 이내 팀'입니다(총 10팀 선발·팀 배분). 대표 단독 접수 불가 — 재학생 팀원 구성 여부를 결정해야 접수할 수 있습니다(문의 051-410-5399). 기획서·UI/UX·시범운영 시나리오·베타 화면은 아래 본문대로 완성되어 있습니다.",
+        "eligibility": "부산지역 대학 재학생 · 팀 3인 이내 · 총 10팀",
+        "body": """**한 줄 컨셉**
+"QR 한 번 찍으면 '오늘 어디서 무엇을 조심해야 하는지'가 3초에 나오고, 실천하면 마일리지가 쌓입니다."
+
+**공모 핵심(원문 확인)**
+- 주제: QR로 인증하고 마일리지로 보상받는 해양안전 앱 서비스 기획 및 베타 버전 제작
+- 주최·운영: 부산앵커센터·앵커사업단(한국해양교통안전공단·국립한국해양대·부경대 등) / 시상 명의 3종
+- 제출물: 서비스 기획서 · UI/UX 설계 · 핵심 기능 설계 · 시범운영 시나리오 · 베타 버전
+- 마감: 2026-12-15(화) 17:00 · 발대식 12/19 · AI 교육 3회(12/22·12/29·1/5) · 제작·멘토링 1/6~1/29
+- 특전: 우수 아이디어는 2027년 해양수산부 해양안전마일리지 부산지역 시범사업과 연계
+
+**심사 공략(공고에 배점 미공개 → 가정 배점, 원문으로 확정)**
+| 항목 | 가정 배점 | 보여줄 것 |
+|---|---|---|
+| 문제 정의 | 20 | 부산 연안 사고 유형별 실제 통계 1장(출처 표기) |
+| 서비스 구체성 | 25 | 화면 5장 + QR 인증 흐름 3단계 |
+| 실천 유도 | 25 | 마일리지 적립·교환 규칙표(남용 방지 포함) |
+| 실행 가능성 | 20 | 6주 제작 일정·역할·사용 데이터 |
+| 발표 | 10 | 3분: 문제→서비스→검증 계획 |
+
+**서비스 기획서 골자(그대로 옮겨 쓰기)**
+1. 문제 — 해양안전 교육은 '들었지만 기억나지 않는다'. 구명조끼 착용·입수 전 확인 같은 행동은 반복해야 습관이 됩니다.
+2. 해법 — ① 해변·항포구에 붙은 QR을 찍으면 그 장소의 위험 요소 3개와 오늘 조위·풍속이 뜹니다. ② 실천 항목 3개를 체크하면 마일리지 10점. ③ 30점마다 지역 상권 할인·체험 프로그램으로 교환.
+3. 차별점 — 새 앱 설치 없이 QR→웹으로 시작(진입 장벽 0), 위치 기반이라 '그 장소에서만' 인증이 됩니다.
+4. 검증 — 2주 시범운영에서 QR 스캔 수, 실천 체크 완료율, 재방문율 3개만 측정합니다.
+5. 확장 — 부산 5개 해변 → 전국 항포구 → 낚시·레저 사업자 제휴.
+
+**UI/UX 설계(화면 5장)**
+- 홈: 오늘의 위험 3개 + 실천 체크 3칸 + 내 마일리지(큰 숫자 1개)
+- QR 인증: 카메라 → 장소 확인 → 인증 성공 애니메이션(1초)
+- 실천 기록: 체크 3개 → +10점 → 주간 달성률 그래프
+- 교환: 30점 단위 쿠폰·체험 3종, 잔여 수량 표시
+- 안전 정보: 조위·풍속·구명조끼 대여소 위치(공공데이터)
+
+**시범운영 시나리오(2주)**
+- 1주차: 해변 1곳 QR 10개 부착, 참여 50명 목표, 현장 안내 1명
+- 2주차: 실천 완료자 20명에게 지역 상권 쿠폰 지급, 재방문 측정
+- 기록: 일별 스캔·체크·교환 수를 스프레드시트 1장으로
+
+**베타 버전(0원 제작)**
+정적 웹(HTML 1장 + QR 인식 라이브러리)으로 제작. 서버 없이 기기 저장(localStorage)으로 마일리지 계산 → 심사장에서 바로 시연 가능.
+
+**권리 100% 검증**
+화면·문구·아이콘 전부 자체 제작, 공공데이터는 출처(해양수산부·기상청) 표기, 지도는 공개 지도 캡처만. 개인정보 최소 수집(위치·닉네임만).""",
+        "cta": [{"label": "공모전 원문(링커리어)", "url": "https://linkareer.com/activity/369547"},
+                {"label": "온라인 참가신청", "url": "https://docs.google.com/forms/d/e/1FAIpQLSdH0WiNblrJTTlQ6GK6glqW05YFxTqYnTFaM-sfSsZLmRnSrw/viewform"}],
+    },
+    {
+        "id": "k25-com2us-aidea",
+        "focus": True,          # 대표 지시(#31842) — 마감 임박, 회차마다 앞자리에 포함
+        "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
+        "when": "2026-12-31T23:59:00+09:00",
+        "prize": "총 1,000만원 (대상 300만 · 최우수 200만 · 우수 3명 각 100만 · 특별상 4명 각 50만)",
+        "url": "https://zeus.com2us.com/events/aidea-awards",
+        "state": "제작 전 — 9:16 숏폼 1편 + 4컷 만화 1편 + 등록 문안",
+        "tags": ["국내", "AI영상", "게임", "컴투스"],
+        "blocked_note": "'제우스: 오만의 신' 공식 홈페이지 가입 → 팬아트 게시판에 제목 앞 [응모]로 등록해야 마감됩니다(계정·게시 필요). 작품 콘티·문안·해시태그는 완성.",
+        "eligibility": "만 19세 이상 국내 거주자 누구나(1인 1회 수상)",
+        "body": """**한 줄 컨셉**
+"AI 모드로 하루가 30분씩 남는 사람의 하루 — 남는 시간에 '진짜 게임'을 하는 20초."
+
+**공모 핵심(원문 확인)**
+- 주최: 컴투스 <제우스: 오만의 신> / 주제: AI 모드의 매력(편리한 성장·24시간 플레이)을 생성형 AI로 표현
+- 형식: 이미지·4컷 만화·짧은 영상 자유(권장 비율 이미지 1:1·4:5, 영상 16:9·9:16)
+- 응모: 공식 홈페이지 팬아트 게시판에 제목 맨 앞 **[응모]** → 등록. 사용한 AI 툴 기재 권장
+- 기간: 2026-12-10 ~ 12-31 23:59 / 발표 2027-01-07 / 상금 제세공과금 주최 측 부담
+- 유의: 생성형 AI로 만든 작품만 인정 · 본인 창작만 · 영상은 YouTube 링크(공개 유지)
+
+**심사 공략(공고 배점 그대로)**
+| 항목 | 배점 | 답안에서 보여줄 것 |
+|---|---|---|
+| 창의성 | 40 | 'AI가 대신 해주는 동안 사람이 하는 일'이라는 반전 구조 |
+| 주제 적합성(AI 모드 홍보) | 30 | AI 모드 기능 3개를 장면으로 직접 보여주기 |
+| AI 활용도 | 20 | 이미지·영상·보이스 제작 과정 3줄 기재 |
+| 완성도 | 10 | 자막·색보정·사운드까지 마감 |
+
+**작품 A — 9:16 숏폼 20초(콘티)**
+- 0:00 검은 화면, 자막 "어제는 3시간 걸렸다"
+- 0:03 캐릭터가 자동 사냥·자동 성장 화면을 켜 두고 커피를 든다
+- 0:08 시계가 빨라지고 레벨이 오른다(화면 녹화 아님·자체 제작 모션)
+- 0:13 "남는 30분에 나는 신전에 간다" — 직접 조작 장면
+- 0:17 로고 + "AI 모드, 켜 두면 알아서 자란다"
+- 화면 하단 고정: 제작에 사용한 AI 툴 3종
+
+**작품 B — 4컷 만화(대사)**
+1컷 "연말인데 나만 바쁘다" / 2컷 AI 모드 ON, 폰을 내려놓는다 / 3컷 다음 날 접속 — 레벨이 올라 있다 / 4컷 "나 대신 일하는 AI, 이게 신세계"
+
+**등록 문안(팬아트 게시판)**
+제목: [응모] AI가 대신 자라는 동안, 나는 진짜 게임을 한다
+본문: 작품 소개 3줄 + 사용 AI 툴(Gemini·이미지 생성·편집 도구) + "영상은 YouTube 링크 참조" + 해시태그 #제우스오만의신 #AI디어어워즈 #아르콘
+
+**0원 제작**
+이미지·영상은 무료 크레딧으로 생성, 음악은 자체 합성(저작권 0건), 자막은 무료 폰트(상업용 허용 확인).
+
+**권리 100% 검증**
+게임 로고·캐릭터 원본 이미지는 주최 측 가이드 범위에서만 사용, 타 대회 수상작·타인 팬아트 미사용, AI 툴 약관상 상업적 사용 가능 여부 확인 후 게시.""",
+        "cta": [{"label": "AI디어 어워즈 안내", "url": "https://zeus.com2us.com/events/aidea-awards"},
+                {"label": "제우스 공식 홈페이지", "url": "https://zeus.com2us.com"}],
+    },
+    {
+        "id": "k26-cheonan-ai",
+        "focus": True,          # 대표 지시(#31842) — 마감 임박, 회차마다 앞자리에 포함
+        "title": "천안시 AI 기본사회 아이디어 경진대회 — 대상 150만원 기획서 패키지",
+        "when": "2027-01-02T23:59:00+09:00",
+        "prize": "총 300만원 상당 (대상 150만 · 최우수 100만 · 우수 50만 · 장려 상품)",
+        "url": "https://walla.my/v/tl4z1eDix3EfJ11qyOrR",
+        "state": "⚠️ 자격 확인 필요 — 전국 대학(원)생 2~4인 팀·전원 재학증명서. 요약서 1쪽·기획서 10쪽은 완성",
+        "tags": ["국내", "지자체", "AI", "천안"],
+        "blocked_note": "참가자격이 '전국 대학(원)생 2~4인 팀 + 팀원 전원 재학증명서'입니다 — 대표 단독 접수 불가(팀 구성 결정 필요). 아이디어 요약서 1쪽·기획서 10쪽·PDF 형식은 아래대로 완성되어 있습니다.",
+        "eligibility": "전국 대학(원)생 2~4인 팀(전원 재학증명서) · 참가비 무료",
+        "body": """**한 줄 컨셉**
+"천안 어르신도, 장애인도, 다문화 가정도 — 같은 AI를 '말로' 쓸 수 있게 하는 시민용 AI 창구."
+
+**공모 핵심(원문 확인)**
+- 주최·주관: 한국기술교육대학교 앵커사업단 / 주제: 천안시 AI 기본사회 실현을 위한 AI 활용 아이디어
+- 분야(택1): AI복지 · AI교육 · AI안전·환경 · AI생활·행정 · AI건강·돌봄 · 기타
+- 제출: 참가신청서류 PDF · 아이디어 요약서(A4 1쪽) + 기획서(A4 10쪽) PDF · 팀원 재학증명서 PDF
+- 일정: 2026-12-08 ~ 2027-01-02 23:59 → 서류평가 1/7 → 발표 1/11 → 리빙랩 1/16·1/23 → 본선 2/2
+- 유의: 타 경진대회 제출·수상작 재사용 금지, 본선 3일 오프라인 참석 필수, 개발·시제품 제작 필수 아님
+
+**선택 분야** AI복지(고령자·장애인·취약계층 생활 불편 해소)
+
+**심사 기준 대응(공고의 판단 기준 5개에 1:1 대응)**
+| 판단 기준 | 우리 답안 |
+|---|---|
+| 사회문제 해결 | 천안 65세 이상 인구 비율과 디지털 취약 실태를 공표 통계로 제시 |
+| 누구나 혜택 | 앱 설치 없이 전화·문자·키오스크 3경로 |
+| 기본 삶과 연결 | 병원 예약·복지 신청·대중교통 3개만 다룬다 |
+| AI의 실질 역할 | 음성→서류 초안 변환, 누락 항목 점검 |
+| 사회적 책임 | 개인정보 최소 수집·보호자 동의·사람 확인 단계 유지 |
+
+**아이디어 요약서(1쪽) 구성**
+문제 3줄 → 해법 3줄 → 작동 방식 3단계 → 기대효과 2줄 → 검증 방법 2줄.
+
+**기획서 10쪽 목차(그대로 쓰면 됨)**
+1. 천안의 디지털 격차 현황(공표 통계·출처)
+2. 사용자 3명 페르소나(익명)
+3. 서비스 흐름도(전화·문자·키오스크)
+4. AI가 하는 일과 사람이 하는 일 구분표
+5. 화면 5장(큰 글씨·3버튼 원칙)
+6. 개인정보·보안 설계(수집 항목·보관 기간)
+7. 유사 서비스 비교 3종과 차별점
+8. 리빙랩 6주 실행계획(측정 지표 포함)
+9. 확장 — 천안시청·복지관·도서관 3곳
+10. 예산(0원 시작 + 확장 시 항목별 단가)
+
+**측정 지표(리빙랩)**
+완료율(시작→신청 완료), 평균 소요시간(분), 직원 개입 건수 3개만 봅니다.
+
+**권리 100% 검증**
+통계는 공표 자료 출처 표기, 페르소나는 완전 창작·익명, 화면은 자체 제작. 타 공모 제출 이력 0건.""",
+        "cta": [{"label": "접수 페이지(와라)", "url": "https://walla.my/v/tl4z1eDix3EfJ11qyOrR"},
+                {"label": "공모 요강(코드씨)", "url": "https://www.code-c.kr/post/contest/558806"}],
+    },
+    {
+        "id": "k27-dacon-hitl",
+        "focus": True,          # 대표 지시(#31842) — 마감 임박, 회차마다 앞자리에 포함
+        "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
+        "when": "2027-01-04T10:00:00+09:00",
+        "prize": "총 100만원 (대상 60만 · 최우수 30만 · 우수 10만) + 데이콘 채용 전형 기회",
+        "url": "https://teaser.daker.ai/dacon-human-in-the-loop",
+        "state": "1차 기획서 작성 가능 — 데이콘 회원 로그인 후 PDF 제출(1인 1팀)",
+        "tags": ["국내", "해커톤", "데이콘", "AI"],
+        "blocked_note": "데이커 회원가입·로그인 후 기획서 PDF(20쪽 이내)를 제출해야 접수됩니다 — 포털 업로드만 남음. 단계: 1차 기획(~1/4 10:00) → UX/UI(~1/12) → 프로토타입(~1/20) → 최종 발표(1/29 오프라인).",
+        "eligibility": "데이커 회원 누구나 · 1인 1팀",
+        "body": """**한 줄 컨셉**
+"대회 참가자가 마감 3일 전에 '빠진 서류'를 먼저 알게 하는 제출 점검 비서 — 우리가 이미 돌리는 품질 게이트를 그대로 쓰는 아이디어."
+
+**공모 핵심(원문 확인)**
+- 주최: 데이콘 / 주제: AI를 활용한 대회 서비스 및 대회 운영 개선(참가자·운영진 관점)
+- 1차: 문제 정의 + 서비스·AI 활용 기획, 기획서 PDF 20쪽 이내 → **LLM AI 50% + 심사위원 50%, 30명 선발**
+- 이후: UX/UI 설계(1/12) → 프로토타입(1/20) → 발표자료(1/23) → 오프라인 발표(1/29)
+- 조건: 1인 팀만, 로그인·서버·플랫폼 연동 필수 아님, 심사위원이 결제·개인 API 키 없이 체험 가능해야 함
+- 생성형 AI·바이브코딩 허용(외부 데이터·코드·API는 라이선스·출처 표기)
+
+**문제 정의(참가자 관점)**
+참가자는 '무엇이 빠졌는지'를 마감 직전에 압니다. 대회마다 양식·파일명·용량 규칙이 달라서, 같은 실수가 반복됩니다.
+
+**기획서 20쪽 목차**
+1. 문제(참가자 인터뷰 3건 요약·익명) 2. 기존 대회 경험 분석 3. 서비스 개요 4. 핵심 기능 4개
+5. 화면 흐름 6. AI 역할과 사람 확인 지점 7. 데이터·개인정보 처리 8. 운영진용 기능
+9. 측정 지표 10. 4단계 개발 일정 11. 리스크와 대응 12. 라이선스·출처
+
+**핵심 기능 4개(심사위원이 바로 체험 가능하게)**
+1. 공고문 붙여넣기 → 요구 서류·형식·마감을 표로 추출(룰 + AI 요약)
+2. 제출 파일 업로드 → 파일명·용량·페이지·개인정보 포함 여부 점검
+3. 마감 리마인드(3일·1일·6시간 전) 문구 자동 생성
+4. 제출 후 체크리스트 PDF 1장(접수번호 기록란 포함)
+
+**AI 역할 구분(휴먼 인 더 루프)**
+AI는 '추출·요약·누락 후보'까지만, 최종 제출 판단은 참가자가 누릅니다. AI가 틀릴 수 있는 항목(규정 해석)은 근거 문장을 함께 보여 줍니다.
+
+**측정 지표**
+점검 소요시간(분), 누락 발견 건수, 제출 후 반려율(운영진 관점), 재사용률.
+
+**0원 제작**
+정적 웹 1장 + 브라우저 내 파일 점검(서버 0). 심사위원이 별도 키 없이 체험 가능.
+
+**권리 100% 검증**
+이 아이디어는 나이트호크의 기존 품질 게이트(자체 제작)에서 출발 — 외부 코드 미사용, 공고문은 참가자 입력값으로만 처리.""",
+        "cta": [{"label": "데이콘 대회 페이지", "url": "https://teaser.daker.ai/dacon-human-in-the-loop"},
+                {"label": "데이콘", "url": "https://dacon.io"}],
     },
 ]
 
@@ -3737,7 +3964,24 @@ COUPANG_DAILY_TOTAL = "하루 상한 합계 14~24건(국내 7~11 · 해외 7~13)
 # 초대 링크는 2026-12-12 직접 열어 '피클 초대장' 페이지(HTTP 200)를 확인했다.
 # 링크 자체의 만료는 공지된 바 없지만, 초대 보상(전체 초기화 티켓)은 '친구가 링크로 가입을 마쳐야' 들어오므로
 # 7일마다 ① 링크가 열리는지 ② 가입·티켓 지급 이력이 늘었는지 ③ 문구·게시 위치를 바꿀지를 점검한다.
-REFERRAL_LINK = "https://pickle.com/i/3VKG6LFQJ482"
+#
+# 2026-12-12(#31839)부터 실제 값은 data/referral-config.json 한 곳에서 온다.
+#  코드·URL·version 이 바뀌면 대시보드·발행 대기열·홍보 카드가 같은 회차에 자동 리셋된다.
+def referral_cfg() -> dict:
+    """현재 추천 코드·링크·버전 — 항상 진실 원천에서 읽는다(하드코딩 금지)."""
+    if RC is not None:
+        try:
+            return RC.load_config()
+        except Exception:                             # noqa: BLE001 - 설정이 깨져도 생산은 계속
+            pass
+    return {"code": "3VKG6LFQJ482", "url": "https://pickle.com/i/3VKG6LFQJ482",
+            "version": 1, "updated_at": "", "source": "fallback"}
+
+
+_RC0 = referral_cfg()
+REFERRAL_CODE = _RC0["code"]
+REFERRAL_LINK = _RC0["url"]
+REFERRAL_VERSION = int(_RC0.get("version") or 1)
 REFERRAL_CHECK_DAYS = 7
 REFERRAL_ANCHOR = date(2026, 12, 12)      # 첫 점검일 — 7일마다 같은 요일
 REFERRAL_APP = "https://pickle.com"
@@ -5044,15 +5288,15 @@ STOREFRONT_TRACKS = [
 ]
 
 CONTEST_TRACKS = [
-    ("국내 공공·데이터", ["k01-kwater", "k12-data-contest"]),
+    ("국내 공공·데이터", ["k01-kwater", "k12-data-contest", "k24-mof-safety"]),
     ("국내 기업·캐릭터", ["k07-maekyung", "k08-creditguarantee", "k09-heritage", "k13-techforimpact"]),
-    ("국내 지자체", ["k14-daegu-livinglab", "k22-local-idea"]),
+    ("국내 지자체", ["k14-daegu-livinglab", "k22-local-idea", "k26-cheonan-ai"]),
     ("해외 해커톤", ["k02-ugreen", "k03-codegeist", "k05-agentic", "k10-cloud9", "k15-devpost-agent"]),
     ("해외 AI영상·미디어", ["k04-chroma", "k06-nexmuse", "k16-ai-film"]),
     ("해외 디자인", ["k17-dyson", "k18-lexus"]),
     ("해외 소셜임팩트", ["k19-hult", "k20-mitsolve"]),
-    ("해외 브랜드·아이디어", ["k21-fastcompany"]),
-    ("데이터 분석", ["k23-datascience"]),
+    ("해외 브랜드·아이디어", ["k21-fastcompany", "k25-com2us-aidea"]),
+    ("데이터 분석", ["k23-datascience", "k27-dacon-hitl"]),
     ("창업지원", ["k11-chojangup"]),
 ]
 
@@ -5101,6 +5345,34 @@ def _cover(tracks: list, bank_by_id: dict, seed: int) -> tuple[list, list]:
         chosen.add(oid)
         picked.append((track, o))
     return picked, chosen
+
+
+def _contest_focus(covered: list, bank_by_id: dict, tracks: list, need_n: int,
+                   slot: int, now: datetime) -> list:
+    """마감이 임박한 '대표 지시 공모전'을 매 회차 최소 1~2건 앞에 세운다.
+
+    _cover 는 트랙 순서대로 앞에서 need_n 만큼만 잘라 쓰기 때문에, 뒤쪽 트랙에 넣은
+    공모전은 영원히 안 나온다. 그래서 focus=True 인 건(마감 임박·대표 지시분)은
+    회차마다 돌아가며 앞자리에 넣고, 나머지 칸은 기존 커버리지로 채운다.
+    """
+    flagged = [o for o in bank_by_id.values() if o.get("focus")]
+    flagged = [o for o in flagged if not o.get("when") or str(o["when"]) >= now.isoformat(timespec="seconds")]
+    if not flagged:
+        return covered
+    flagged.sort(key=lambda o: (str(o.get("when") or ""), str(o.get("id"))))
+    take = min(2, need_n, len(flagged))
+    start = slot % len(flagged)
+    picks = [flagged[(start + i) % len(flagged)] for i in range(take)]
+    track_of = {oid: name for name, ids in tracks for oid in ids}
+    out = [(track_of.get(o["id"], "마감 임박"), o) for o in picks]
+    picked = {o["id"] for o in picks}
+    for track, o in covered:
+        if len(out) >= need_n:
+            break
+        if o["id"] in picked or o.get("focus"):
+            continue
+        out.append((track, o))
+    return out[:need_n]
 
 
 def _fill(bank: list, need: int, seed: int, salt: str, exclude: set) -> list:
@@ -5727,13 +5999,17 @@ def referral_cycle(now: datetime | None = None) -> dict:
     링크 자체는 만료 공지가 없지만, 7일 주기로 열어 보는 것이 '리셋 관리'의 최소선이다.
     """
     now = now or datetime.now(KST)
+    cfg = referral_cfg()
     today = now.date()
     days = (today - REFERRAL_ANCHOR).days
     cycle_day = days % REFERRAL_CHECK_DAYS          # 0 이면 점검일
     due = cycle_day == 0
     next_check = today if due else today + timedelta(days=REFERRAL_CHECK_DAYS - cycle_day)
     return {
-        "link": REFERRAL_LINK,
+        "link": cfg["url"],
+        "code": cfg["code"],
+        "version": int(cfg.get("version") or 1),
+        "code_updated_at": cfg.get("updated_at", ""),
         "check_days": REFERRAL_CHECK_DAYS,
         "anchor": REFERRAL_ANCHOR.isoformat(),
         "today": today.isoformat(),
@@ -5754,18 +6030,18 @@ def build_referral(slot: int, now: datetime) -> dict:
     title, intro = REFERRAL_ANGLES[slot % len(REFERRAL_ANGLES)]
     place = REFERRAL_SLOTS[slot % len(REFERRAL_SLOTS)]
     cyc = referral_cycle(now)
-    link = REFERRAL_LINK
+    link = cyc["link"]
+    code = cyc["code"]
     body = "\n".join([
         "▸ 초안",
         intro,
-        f"내 초대 링크: {link} (2026-12-12 '피클 초대장' 페이지 열림 확인 · 7일마다 재확인)",
+        f"내 초대 링크: {link} (코드 {code} · v{cyc['version']} · {cyc['code_updated_at']} 갱신 · 7일마다 재확인)",
         "",
-        "문구 3종(그대로 복사 — 링크는 실제 값이 들어가 있습니다)",
+        "문구 3종(그대로 복사 — 코드·링크는 진실 원천 data/referral-config.json 의 실제 값입니다)",
         f"1) {place}: \"요즘 피클이라는 AI 비서랑 일 정리하고 있어. 하루 한도가 있어서 그런데, "
-        f"아래 링크로 시작하면 둘 다 초기화 티켓을 받아. 필요할 때만 봐줘 → {link}\"",
-        f"2) 짧은 버전: \"AI 비서 피클 써보고 있는데 추천으로 하루 한도가 늘어. 관심 있으면 이 링크 → {link}\"",
-        f"3) 블로그 하단: \"이 글에서 정리한 작업은 피클로 돌리고 있습니다. 추천 링크로 시작하면 양쪽에 초기화 티켓이 들어옵니다 → {link}\"",
-        "",
+        f"아래 링크로 시작하면 둘 다 초기화 티켓을 받아. 추천코드 {code} · 필요할 때만 봐줘 → {link}\"",
+        f"2) 짧은 버전: \"AI 비서 피클 써보고 있는데 추천으로 하루 한도가 늘어. 추천코드 {code} · 관심 있으면 이 링크 → {link}\"",
+        f"3) 블로그 하단: \"이 글에서 정리한 작업은 피클로 돌리고 있습니다. 추천코드 {code} · 추천 링크로 시작하면 양쪽에 초기화 티켓이 들어옵니다 → {link}\"",
         "▸ 실행",
         f"1. {place}에 위 문구를 그대로 올립니다(링크 클릭 가능 여부는 채널마다 다르니, 링크가 막히는 곳은 프로필·스토리로 보냅니다).",
         "2. 같은 날 여러 곳에 동시에 뿌리지 않습니다 — 하루 1곳, 순서를 돌립니다.",
@@ -5788,8 +6064,25 @@ def build_referral(slot: int, now: datetime) -> dict:
         "tags": ["피클", "친구추천", "초대링크"],
         "est_min": 10,
         "referral": cyc,
+        "referral_version": cyc["version"],
+        "referral_code": code,
         "made_at": now.isoformat(timespec="seconds"),
     }
+
+
+def build_pickle_promo(slot: int, now: datetime) -> list:
+    """🥒 피클 홍보 트랙 — 쇼츠·릴스·틱톡·블로그·스레드 문안을 회차마다 0원으로 한 건씩 만든다.
+
+    문안·영상 파일 안내·링크는 전부 referral_config.promo_items 가 현재 코드로 만든다.
+    코드가 바뀌면(version 변경) 발행 대기열의 구코드 카드는 referral_config.sync 가 폐기하고
+    이 함수가 다음 회차에 새 코드 카드를 다시 만든다.
+    """
+    if RC is None:
+        return []
+    try:
+        return RC.promo_items(slot, now, count=1)
+    except Exception:                                 # noqa: BLE001 - 홍보 카드가 없어도 회차는 계속
+        return []
 
 
 def build_production(slot: int, now: datetime | None = None) -> list:
@@ -5836,6 +6129,12 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             row["up"] = {"site": "공모전 공식 접수 페이지",
                          "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
                          "proof": "접수번호·제출 화면"}
+        # 통과 필드 — 공모전 자격·마감 사유와 피클 홍보 코드 버전을 대기열까지 가지고 간다.
+        # (pending_publish → quality100 이 이 값을 그대로 blocked_note·referral_version 으로 쓴다)
+        for k in ("blocked_note", "referral", "referral_version", "referral_code",
+                  "platform_override", "ref_track", "deadline_iso", "eligibility"):
+            if k in o:
+                row[k] = o[k]
         row.update(extra)
         row["quality"] = quality_of(row)
         items.append(row)
@@ -5851,6 +6150,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         need_n = CATEGORY_COUNT[cat] - (2 if cat == "growth" else 0)
         covered, chosen = _cover(tracks, by_id, slot)
         covered = covered[:need_n]
+        if cat == "contest":
+            # 마감 임박·대표 지시 공모전(해양안전 12/15 · 아르콘 12/31 · 천안 1/2 · 데이콘 1/4)을 앞세운다.
+            covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
+            chosen = {o["id"] for _, o in covered}
         for track, o in covered:
             add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
         for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
@@ -5858,6 +6161,12 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         if cat == "growth":
             add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
             add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")
+            # 🥒 피클 홍보 트랙 — 쇼츠·릴스·틱톡·블로그·스레드 문안을 현재 추천코드로 0원 생성.
+            #    코드가 바뀌면 referral_config.sync 가 대기열의 구코드 카드를 폐기하고 여기서 새로 만든다.
+            for it in build_pickle_promo(slot, now):
+                it["up"] = it.get("up") or upload_plan("growth", "🥒 피클 홍보")
+                it["quality"] = quality_of(it)
+                items.append(it)
 
     # 유튜브 — 회차마다 3건, 3채널 각 1건(그 채널의 대표 상품을 회차에 맞춰 돌린다).
     yt_all = build_youtube_packages(slot, now)

@@ -54,8 +54,7 @@
   main { padding:22px 0 40px; }
   .panel[hidden] { display:none; }
 
-  .lead-cta {
-    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  .lead-cta { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
     background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px;
     box-shadow:var(--shadow); margin:0 0 22px;
   }
@@ -63,6 +62,19 @@
   .lead-cta p { margin:0; font-size:13px; color:var(--ink-3); }
   .btn-line { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:14px; padding:11px 16px; border-radius:999px; }
   .btn-line:hover { opacity:.9; }
+
+  /* 🎁 피클 친구추천 배너 — 코드·링크는 referral-config.json 이 채운다 */
+  .pickle-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#131a26 0%,#1d2a3f 60%,#23364f 100%);color:#fff;border-radius:var(--radius);
+    padding:18px 20px;margin:0 0 22px;box-shadow:var(--shadow)}
+  .pickle-banner h2{margin:2px 0 6px;font-size:clamp(17px,3.4vw,21px);line-height:1.3;letter-spacing:-.01em}
+  .pickle-banner p{margin:0;font-size:13.5px;color:#c8d3e3;max-width:560px}
+  .pickle-banner b{color:#fff}
+  .pickle-eyebrow{font-size:10.5px;letter-spacing:.16em;font-weight:800;color:#8fc4ff}
+  .pickle-code{margin-top:8px !important;font-size:12.5px;color:#a9e3ff}
+  .pickle-code b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;background:rgba(255,255,255,.1);
+    padding:2px 8px;border-radius:8px}
+  .pickle-banner .btn-line{background:#fff;color:#131a26;white-space:nowrap}
 
   .group { margin:0 0 26px; }
   .group h3 { margin:0 0 10px; font-size:15px; letter-spacing:.01em; }
@@ -134,6 +146,18 @@
 </header>
 
 <main class="wrap">
+
+  <!-- 🎁 피클 친구추천 — 코드·링크는 data/referral-config.json 한 곳에서 온다(2026-12-12 #31839).
+       대시보드에서 코드를 바꾸면 이 배너도 같이 바뀐다(하드코딩 금지). -->
+  <section class="pickle-banner" id="pickleBanner" aria-label="피클 친구추천">
+    <div class="pickle-banner-txt">
+      <span class="pickle-eyebrow">MY AI ASSISTANT</span>
+      <h2>하루 24시간, 나 대신 일하는 AI 비서 피클</h2>
+      <p>메일·일정·공모전 마감 정리를 맡기고 남는 시간을 씁니다. 추천 링크로 시작하면 나와 친구 모두에게 <b>전체 초기화 티켓</b>이 들어옵니다.</p>
+      <p class="pickle-code">추천코드 <b id="pickleCode">3VKG6LFQJ482</b></p>
+    </div>
+    <a class="btn-line" id="pickleLink" href="https://pickle.com/i/3VKG6LFQJ482" target="_blank" rel="noopener noreferrer">피클 시작하기 <span aria-hidden="true">↗</span></a>
+  </section>
 
   <!-- ── 국내 ───────────────────────────────────────────────────────────── -->
   <div class="panel" id="panel-kr" role="tabpanel" aria-labelledby="tab-kr">
@@ -390,6 +414,37 @@
 <noscript>
   <div class="wrap"><p class="fine">자바스크립트가 꺼져 있어 한국 섹션을 먼저 보여 드립니다. 위 버튼으로 해외 섹션을 열 수 있습니다.</p></div>
 </noscript>
+
+<script>
+/* 🎁 피클 친구추천 배너 — data/referral-config.json(단일 진실 원천)에서 코드·링크를 읽는다.
+   대시보드 ⚙️설정에서 코드를 바꾸면 이 배너도 같은 값으로 바뀐다. 실패하면 기본값으로 기존 링크를 그대로 둔다.
+   (실명·전화번호 없음. 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 표기) */
+(function () {
+  var elCode = document.getElementById("pickleCode");
+  var elLink = document.getElementById("pickleLink");
+  if (!elCode || !elLink) return;
+  function apply(cfg) {
+    if (!cfg || !cfg.code) return;
+    elCode.textContent = cfg.code;
+    var url = cfg.url || ("https://pickle.com/i/" + cfg.code);
+    elLink.href = url;
+    elLink.setAttribute("aria-label", "피클 시작하기 — 추천코드 " + cfg.code);
+  }
+  try {
+    var local = JSON.parse(localStorage.getItem("nh.referral.config.v1") || "null");
+    if (local && local.code) apply(local);
+  } catch (e) {}
+  fetch("data/referral-config.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (cfg) {
+      if (!cfg || !cfg.code) return;
+      var localVer = 0;
+      try { localVer = parseInt((JSON.parse(localStorage.getItem("nh.referral.config.v1") || "{}")).version || 0, 10); } catch (e) {}
+      if (parseInt(cfg.version || 1, 10) >= localVer) apply(cfg);   // 저장소가 더 새 버전이면 그것을 쓴다
+    })
+    .catch(function () {});
+})();
+</script>
 
 <script>
 /* 지역 추천 — 순서만 바꾼다. 어떤 링크도 자동으로 열지 않는다(자동 리디렉션 금지).

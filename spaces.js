@@ -412,7 +412,9 @@
     var box = $("#refBox");
     if (!box) return;
     var info = (D.referral || {});
-    var saved = get(K.ref, info.savedLink || "");
+    // 🔗 단일 진실 원천(referral.js → data/referral-config.json)이 있으면 그 값을 먼저 쓴다.
+    //    대시보드 ⚙️설정에서 코드를 바꾸면 이 칸도 같이 바뀐다.
+    var saved = (window.NH_REF && window.NH_REF.get ? window.NH_REF.get().url : "") || get(K.ref, info.savedLink || "");
     box.innerHTML =
       '<div class="ref-row"><label for="refLink">내 추천 링크</label>' +
         '<input id="refLink" type="url" inputmode="url" placeholder="https://... (피클 앱에서 복사)" value="' + esc(saved) + '">' +
@@ -720,6 +722,7 @@
     initAppSpace();
     initReportTabs();
     renderReferral();
+    document.addEventListener("nh:referral", renderReferral);
     renderAffiliate();
     loadContent(function () {
       renderRevenue();

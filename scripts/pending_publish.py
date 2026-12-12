@@ -138,11 +138,19 @@ def _body(item: dict, platform_note: str) -> str:
     body = _plain(scrub(item.get("body") or "")).strip()
     cta = (item.get("cta") or [{}])[0] or {}
     link = cta.get("url") or DEALS
-    if "wewinjps.github.io" not in link:
+    # 피클 홍보 카드는 추천 링크를 그대로 둔다(허브 주소로 바꾸면 추천코드가 죽는다).
+    is_ref = bool(item.get("referral_code"))
+    if "wewinjps.github.io" not in link and not is_ref:
         link = DEALS
-    tail = (f"\n\n▸ 자료·가격 링크\n{link}\n\n"
-            f"▸ 올리는 요령\n{platform_note}\n\n"
-            "※ 이 글은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다(해당 상품 링크 포함 시).")
+    if is_ref:
+        tail = (f"\n\n▸ 초대 링크 (추천코드 {item.get('referral_code')})\n{link}\n\n"
+                f"▸ 올리는 요령\n{platform_note}\n\n"
+                "※ 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'뿐입니다. "
+                "현금·수익 보장 표현은 쓰지 않습니다.")
+    else:
+        tail = (f"\n\n▸ 자료·가격 링크\n{link}\n\n"
+                f"▸ 올리는 요령\n{platform_note}\n\n"
+                "※ 이 글은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다(해당 상품 링크 포함 시).")
     return body + tail
 
 
@@ -180,7 +188,9 @@ def build(content: dict | None = None) -> dict:
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     for it in items:
         cat = it.get("category")
-        for pi, (label, key, how, note) in enumerate(PLATFORMS.get(cat) or []):
+        # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
+        plats = it.get("platform_override") or PLATFORMS.get(cat) or []
+        for pi, (label, key, how, note) in enumerate(plats):
             if made >= NEW_PER_RUN:
                 break
             title = scrub(it.get("title") or "").strip()
@@ -215,6 +225,12 @@ def build(content: dict | None = None) -> dict:
                 "publish_url": "",
                 "done_at": "",
                 "slot": slot,
+                # 공모전 자격·막힘 사유와 피클 홍보 코드 버전 — quality100 이 그대로 사유로 쓴다.
+                "blocked_note": it.get("blocked_note") or "",
+                "deadline": it.get("deadline") or it.get("when") or "",
+                "referral_version": it.get("referral_version"),
+                "referral_code": it.get("referral_code") or "",
+                "source_track": it.get("track") or "",
             }
             seen_key.add((key, title))
             made += 1
