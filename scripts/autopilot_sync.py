@@ -1025,6 +1025,7 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
         doc["last_pop_gen_at"] = doc["updated_at"]
     last_at = doc.get("last_pop_gen_at") or ""
     next_at = ""
+    doc["next_pop_gen_at"] = ""
     if last_at:
         try:
             base = datetime.fromisoformat(last_at)
@@ -1033,6 +1034,7 @@ def merge_pop_queue(content: dict, dry_run: bool = False) -> dict:
             next_at = (base + timedelta(hours=POP_GEN_INTERVAL_HOURS)).isoformat(timespec="seconds")
         except Exception:
             next_at = ""
+    doc["next_pop_gen_at"] = next_at
 
     summary = {
         "per_run": POP_PER_RUN,
