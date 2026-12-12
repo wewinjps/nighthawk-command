@@ -6161,12 +6161,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         if cat == "growth":
             add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
             add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")
-            # 🥒 피클 홍보 트랙 — 쇼츠·릴스·틱톡·블로그·스레드 문안을 현재 추천코드로 0원 생성.
-            #    코드가 바뀌면 referral_config.sync 가 대기열의 구코드 카드를 폐기하고 여기서 새로 만든다.
-            for it in build_pickle_promo(slot, now):
-                it["up"] = it.get("up") or upload_plan("growth", "🥒 피클 홍보")
-                it["quality"] = quality_of(it)
-                items.append(it)
+            # 피클 홍보 영상/카드 생성 비활성화 (2026-12-12 #32039 대표 지시)
 
     # 유튜브 — 회차마다 3건, 3채널 각 1건(그 채널의 대표 상품을 회차에 맞춰 돌린다).
     yt_all = build_youtube_packages(slot, now)
