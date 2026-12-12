@@ -515,7 +515,9 @@
     if (REP.tab === "today") renderToday(); else renderAllDays();
   }
   function doneRow(e) {
-    return '<li class="rep-done-row"><span class="tagchip">' + esc(e.bundle || e.track || "업무") + '</span>' +
+    var isAuto = e.kind === "자동";
+    return '<li class="rep-done-row' + (isAuto ? " is-auto" : "") + '"><span class="tagchip">' + esc(e.bundle || e.track || "업무") + '</span>' +
+      (isAuto ? '<span class="rep-kind">자동</span>' : "") +
       '<b>' + esc(e.title) + '</b>' +
       '<span class="rep-done-meta">' + esc(e.status || "") + (e.at ? " · " + esc(kstWhen(e.at)) : "") + "</span>" +
       (e.evidence ? '<span class="rep-done-ev">근거: ' + esc(e.evidence) + "</span>" : "") +
@@ -524,10 +526,22 @@
   function queueRow(q) {
     return '<li class="rep-q-row"><span class="tagchip">' + esc(q.track || q.category || "") + '</span>' +
       '<b>' + esc(q.title) + '</b>' +
-      '<span class="rep-done-meta">' + esc(q.site || "올릴 곳 확인 필요") + (q.score ? " · 품질 " + q.score + "점" : "") + "</span>" +
+      '<span class="rep-done-meta">' + esc(q.site || "올릴 곳 확인 필요") + (q.score ? " · 품질 " + q.score + "점" : "") +
+      (q.rounds > 1 ? " · 회차 " + q.rounds + "번" : "") + "</span>" +
       (q.how ? '<span class="rep-done-ev">순서: ' + esc(q.how) + "</span>" : "") +
       (q.proof ? '<span class="rep-done-ev">증빙: ' + esc(q.proof) + "</span>" : "") +
       (q.safety && q.safety.daily ? '<span class="rep-done-ev">🚦 ' + esc(q.safety.daily) + " · " + esc(q.safety.gap || "") + " · " + esc(q.safety.legal || "") + "</span>" : "") + "</li>";
+  }
+  /* 누적 성과 — 일자별 색인(data/reports-index.json)의 완료 합계 */
+  function cumulativeDone() {
+    var days = (REP.index && REP.index.days) || [];
+    var s = 0;
+    days.forEach(function (d) { s += Number(d.done || 0); });
+    return days.length ? s : null;
+  }
+  function ensureIndex(cb) {
+    if (REP.index) { cb(); return; }
+    fetchJson("data/reports-index.json").then(function (d) { REP.index = d; cb(); }).catch(function () { cb(); });
   }
   function renderToday() {
     var box = $("#repToday");
@@ -535,8 +549,9 @@
     box.innerHTML = '<div class="block-head"><h3>📋 당일 업무 보고 <span class="muted">' + day + " · KST</span></h3>" +
       '<span class="block-note" id="repWhen">불러오는 중…</span></div>' +
       '<div class="rep-sum" id="repSum"></div>' +
-      '<div class="rep-sec"><h4>✅ 실제로 완료·업로드·제출</h4><ul class="rep-list" id="repDone"></ul></div>' +
-      '<div class="rep-sec"><h4>📤 업로드 대기(이번 회차 완성본)</h4><ul class="rep-list" id="repQueue"></ul></div>' +
+      '<div class="rep-sec"><h4>✅ 실제로 완료·업로드·제출 <span class="rep-sec-n" id="repDoneN"></span></h4><ul class="rep-list" id="repDone"></ul></div>' +
+      '<div class="rep-sec"><h4>🤖 무인 회차 반영 <span class="rep-sec-n" id="repAutoN"></span></h4><ul class="rep-list" id="repAuto"></ul></div>' +
+      '<div class="rep-sec"><h4>📤 올릴 카드(중복 합침) <span class="rep-sec-n" id="repQueueN"></span></h4><ul class="rep-list" id="repQueue"></ul></div>' +
       '<div class="rep-sec"><h4>🦅 회차 기록</h4><div id="repRuns" class="rep-runs"></div></div>';
     fetchJson("data/daily-reports/" + day + ".json").then(paintToday).catch(function () {
       // 워크플로가 별도 파일을 커밋하지 못하는 환경에서도 오늘 보고가 보이게 —
@@ -550,17 +565,39 @@
     var t = d.totals || {};
     var when = $("#repWhen"); if (when) when.textContent = d.updated_at ? "갱신 " + kstWhen(d.updated_at) : "";
     var sum = $("#repSum");
+    var doneN = t.done != null ? t.done : (d.done || []).length;
+    var autoN = t.done_auto != null ? t.done_auto : (d.auto || []).length;
+    var execN = t.done_exec != null ? t.done_exec : doneN;
     if (sum) sum.innerHTML = [
-      ["완료·제출", (t.done || 0) + "건"], ["업로드 대기", (t.queued || 0) + "건"],
-      ["회차 생산", (t.produced || 0) + "건"], ["품질 통과", (t.quality_pass || 0) + "건"], ["회차", (t.runs || 0) + "회"]
-    ].map(function (x) { return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>"; }).join("");
+      ["실제 완료", doneN + "건", "is-done"], ["무인 반영", autoN + "회", "is-auto"],
+      ["누적 성과", "—", "is-cum", "repCum"],
+      ["올릴 카드", (t.queued != null ? t.queued : (d.queue || []).length) + "건", ""],
+      ["회차", (t.runs || 0) + "회", ""],
+      ["오늘 생산(고유)", (t.produced != null ? t.produced : "—") + "건", "is-mute"]
+    ].map(function (x) {
+      return '<span class="prod-chip ' + (x[2] || "") + '"><small>' + esc(x[0]) + "</small><b" + (x[3] ? ' id="' + x[3] + '"' : "") + ">" + esc(x[1]) + "</b></span>";
+    }).join("");
+    var cum = cumulativeDone();
+    var cumEl = $("#repCum");
+    if (cumEl) cumEl.textContent = cum != null ? cum + "건" : "—";
+    ensureIndex(function () {
+      var el = $("#repCum");
+      var c = cumulativeDone();
+      if (el && c != null) el.textContent = c + "건";
+    });
     var done = $("#repDone");
-    if (done) done.innerHTML = (d.done || []).length ? d.done.map(doneRow).join("") :
-      '<li class="hint">오늘 기록된 완료 건이 아직 없습니다. 피클이 실제 업로드·제출을 마치면 근거와 함께 여기에 남깁니다.</li>';
+    if (done) done.innerHTML = (d.done || []).length ? d.done.slice().reverse().map(doneRow).join("") :
+      '<li class="hint">오늘 기록된 완료 건이 아직 없습니다. 실제로 올림·제출한 건은 근거와 함께 여기에 남깁니다.</li>';
+    var dn = $("#repDoneN"); if (dn) dn.textContent = execN ? execN + "건" : "";
+    var auto = $("#repAuto");
+    if (auto) auto.innerHTML = (d.auto || []).length ? d.auto.slice().reverse().slice(0, 12).map(doneRow).join("") :
+      '<li class="hint">아직 회차 기록이 없습니다. 무인 회차가 돌면 POP 창고 적재·라이브 응답 확인 같은 실제 반영만 한 줄씩 남깁니다.</li>';
+    var an = $("#repAutoN"); if (an) an.textContent = autoN ? autoN + "회" : "";
     var q = $("#repQueue");
     if (q) q.innerHTML = (d.queue || []).length ? d.queue.slice(0, 12).map(queueRow).join("") : '<li class="hint">이번 회차 생산 카드가 아직 없습니다.</li>';
+    var qn = $("#repQueueN"); if (qn) qn.textContent = (d.queue || []).length ? (t.queued != null ? t.queued : d.queue.length) + "건" : "";
     var runs = $("#repRuns");
-    if (runs) runs.innerHTML = (d.runs || []).length ? d.runs.map(function (r) {
+    if (runs) runs.innerHTML = (d.runs || []).length ? d.runs.slice().reverse().map(function (r) {
       return '<div class="rep-run"><b>#' + esc(r.slot != null ? r.slot : "-") + "</b><span>" + esc(kstWhen(r.at)) + " · " + esc(r.runner || "") +
         " · " + esc(r.items || 0) + "건 · 품질 " + esc((r.quality || {}).passed || 0) + "/" + esc((r.quality || {}).scored || 0) + "</span></div>";
     }).join("") : '<p class="hint">회차 기록이 없습니다.</p>';
@@ -595,10 +632,11 @@
       return;
     }
     var days = (REP.index.days || []);
-    box.innerHTML = '<div class="block-head"><h3>🗂️ 전체 업무 보고 <span class="muted">일자별 영구 보존</span></h3><span class="block-note">' + days.length + "일</span></div>" +
+    var cum = cumulativeDone();
+    box.innerHTML = '<div class="block-head"><h3>🗂️ 전체 업무 보고 <span class="muted">일자별 영구 보존</span></h3><span class="block-note">' + days.length + "일" + (cum != null ? " · 누적 완료 " + cum + "건" : "") + "</span></div>" +
       '<div class="rep-days">' + (days.length ? days.map(function (d) {
         return '<button type="button" class="rep-day' + (REP.day === d.date ? " is-on" : "") + '" data-day="' + esc(d.date) + '">' +
-          "<b>" + esc(d.date) + "</b><span>완료 " + esc(d.done) + " · 대기 " + esc(d.queued) + " · 생산 " + esc(d.produced) + "</span></button>";
+          "<b>" + esc(d.date) + "</b><span>완료 " + esc(d.done) + "건 · 자동 반영 " + esc(d.done_auto != null ? d.done_auto : 0) + "회 · 생산 " + esc(d.produced) + "건</span></button>";
       }).join("") : '<p class="hint">기록이 없습니다.</p>') + "</div>" +
       '<div id="repDayBody" class="rep-day-body"></div>';
     $$("[data-day]", box).forEach(function (b) {
@@ -617,13 +655,17 @@
     fetchJson("data/daily-reports/" + date + ".json").then(function (d) {
       var t = d.totals || {};
       body.innerHTML = '<div class="rep-sum">' + [
-        ["완료·제출", (t.done || 0) + "건"], ["업로드 대기", (t.queued || 0) + "건"], ["회차 생산", (t.produced || 0) + "건"], ["품질 통과", (t.quality_pass || 0) + "건"]
-      ].map(function (x) { return '<span class="prod-chip"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>"; }).join("") + "</div>" +
+        ["실제 완료", (t.done != null ? t.done : (d.done || []).length) + "건", "is-done"],
+        ["무인 반영", (t.done_auto != null ? t.done_auto : (d.auto || []).length) + "회", "is-auto"],
+        ["올릴 카드", (t.queued || 0) + "건", ""], ["생산(고유)", (t.produced != null ? t.produced : 0) + "건", "is-mute"]
+      ].map(function (x) { return '<span class="prod-chip ' + x[2] + '"><small>' + esc(x[0]) + "</small><b>" + esc(x[1]) + "</b></span>"; }).join("") + "</div>" +
         '<div class="rep-sec"><h4>✅ 완료·업로드·제출</h4><ul class="rep-list">' +
-        ((d.done || []).length ? d.done.map(doneRow).join("") : '<li class="hint">기록 없음</li>') + "</ul></div>" +
-        '<div class="rep-sec"><h4>📤 업로드 대기</h4><ul class="rep-list">' +
+        ((d.done || []).length ? d.done.slice().reverse().map(doneRow).join("") : '<li class="hint">기록 없음</li>') + "</ul></div>" +
+        '<div class="rep-sec"><h4>🤖 무인 회차 반영</h4><ul class="rep-list">' +
+        ((d.auto || []).length ? d.auto.slice().reverse().map(doneRow).join("") : '<li class="hint">기록 없음</li>') + "</ul></div>" +
+        '<div class="rep-sec"><h4>📤 올릴 카드</h4><ul class="rep-list">' +
         ((d.queue || []).length ? d.queue.slice(0, 40).map(queueRow).join("") : '<li class="hint">기록 없음</li>') + "</ul></div>" +
-        '<div class="rep-sec"><h4>🦅 회차</h4>' + ((d.runs || []).length ? d.runs.map(function (r) {
+        '<div class="rep-sec"><h4>🦅 회차</h4>' + ((d.runs || []).length ? d.runs.slice().reverse().map(function (r) {
           return '<div class="rep-run"><b>#' + esc(r.slot != null ? r.slot : "-") + "</b><span>" + esc(kstWhen(r.at)) + " · " + esc(r.items || 0) + "건 · 품질 " + esc((r.quality || {}).passed || 0) + "/" + esc((r.quality || {}).scored || 0) + "</span></div>";
         }).join("") : '<p class="hint">회차 기록 없음</p>') + "</div>";
     }).catch(function () {

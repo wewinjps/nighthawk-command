@@ -351,15 +351,26 @@ def main() -> int:
     }
 
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
-    rep = A.write_daily_report(content, load_json(LIVE_OUT, {"summary": {}, "metrics": {}}), ROOT)
+    mon = (shards.get("monitor") or {}).get("monitor")
+    live_payload = mon if (isinstance(mon, dict) and mon.get("targets")) else load_json(LIVE_OUT, {"summary": {}, "metrics": {}})
+    rep = A.write_daily_report(content, live_payload, ROOT)
     with open(CONTENT_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
     with open(RADAR_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(radar, ensure_ascii=False, indent=2) + "\n")
-    mon = (shards.get("monitor") or {}).get("monitor")
     if isinstance(mon, dict) and mon.get("targets"):
         with open(LIVE_OUT, "w", encoding="utf-8") as f:
             f.write(json.dumps(mon, ensure_ascii=False, indent=2) + "\n")
+    # 오늘의 실제 실적을 상태 파일에도 넣는다 — 맨 위 실시간 가동판이 이 파일 하나로 숫자를 채울 수 있게.
+    #   (done = 실제 완료·제출 / done_auto = 무인 회차가 반영한 횟수 / produced = 오늘 만든 고유 카드)
+    status["today"] = dict(rep.get("totals") or {}, date=rep.get("date"), updated_at=content["generated_at"],
+                           done_list=(content.get("daily_report") or {}).get("done", [])[-6:])
+    status["live"] = {
+        "checked_at": (mon or {}).get("generated_at", ""),
+        "up": ((mon or {}).get("summary") or {}).get("up", 0),
+        "total": ((mon or {}).get("summary") or {}).get("total", 0),
+        "down_names": ((mon or {}).get("summary") or {}).get("down_names", []),
+    }
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
@@ -370,6 +381,9 @@ def main() -> int:
           f"이월 {sorted(set(carried)) or '없음'} · 누락 {missing or '없음'}")
     print(f"[finalize] POP 틀 {pop_summary.get('count_this_run')}종(창고 {pop_summary.get('queue_total')}종) · "
           f"당일 보고 {rep['path']} · 글로벌 발굴 {radar['count']}건")
+    _t = rep.get("totals") or {}
+    print(f"[finalize] 오늘 실제 완료 {_t.get('done', 0)}건(제출·업로드) · 무인 회차 반영 {_t.get('done_auto', 0)}회 · "
+          f"올릴 카드(고유) {_t.get('queued', 0)}건(회차 합산 {_t.get('produced_rounds', 0)}건) · 품질 통과 {_t.get('quality_pass', 0)}건")
     print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
 
     if args.summary:

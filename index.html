@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
-<link rel="stylesheet" href="styles.css?v=2.4.0">
+<link rel="stylesheet" href="styles.css?v=3.0.0">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -45,6 +45,32 @@
   </div>
 </header>
 
+<!-- ⚡ 젤 첫 상단 — 어느 탭에서나 보이는 실시간 가동 별도공간 (탭 바보다 위) -->
+<section class="live-dock" id="liveTopDock" aria-label="실시간 가동 현황">
+  <div class="ld-card" id="ldCard">
+    <div class="ld-head">
+      <span class="ld-live"><i class="ld-dot" aria-hidden="true"></i>실시간 가동</span>
+      <span class="ld-state" id="ldState">불러오는 중…</span>
+      <button class="ld-toggle" id="ldToggle" type="button" aria-expanded="true" aria-controls="ldCollapse">접기</button>
+    </div>
+    <div class="ld-kpis" id="ldKpis" role="group" aria-label="오늘 실적 요약">
+      <div class="ld-kpi"><small>전체 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em></div>
+      <div class="ld-kpi tone-done"><small>오늘 실제 완료</small><b id="ldDone">—</b><em id="ldDoneSub">직접 올림·제출 —</em></div>
+      <div class="ld-kpi tone-total"><small>누적 성과</small><b id="ldTotal">—</b><em id="ldTotalSub">일자별 합계</em></div>
+      <div class="ld-kpi tone-auto"><small>자동 반영</small><b id="ldAuto">—</b><em id="ldAutoSub">무인 회차</em></div>
+    </div>
+    <div class="ld-bar" id="ldBarWrap"><i id="ldBar"></i></div>
+    <div class="ld-ticker">
+      <span id="ldTick">실시간 감시 준비 중…</span>
+      <span id="ldNext">다음 회차 —</span>
+    </div>
+    <div class="ld-collapse" id="ldCollapse">
+      <div class="ld-tracks" id="ldTracks"></div>
+      <p class="ld-foot" id="ldFoot"></p>
+    </div>
+  </div>
+</section>
+
 <nav class="tabs" aria-label="화면 전환">
   <button class="tab is-active" type="button" data-view="dash">대시보드</button>
   <button class="tab" type="button" data-view="apps">📱 내 앱 <span class="tab-n" id="tabApps">9</span></button>
@@ -53,7 +79,7 @@
   <button class="tab" type="button" data-view="reports">📋 업무 보고</button>
   <button class="tab" type="button" data-view="ops">일정·업무 <span class="tab-n" id="tabOps">0</span></button>
   <button class="tab" type="button" data-view="autopilot">오토파일럿</button>
-  <button class="tab" type="button" data-view="monitor">모니터링 <span class="tab-n" id="tabMonitor">15</span></button>
+  <button class="tab" type="button" data-view="monitor">모니터링 <span class="tab-n" id="tabMonitor">17</span></button>
   <button class="tab" type="button" data-view="desk">명령·메모</button>
 </nav>
 
@@ -142,10 +168,10 @@
         <button class="sum-go" type="button" data-goto="contests">공모전 상세 →</button>
       </article>
       <article class="sum-card tone-live">
-        <span class="sum-k">무인 생산 (고품질 묶음)</span>
+        <span class="sum-k">오늘 실제 완료</span>
         <strong class="sum-v" id="sumLive">—</strong>
-        <span class="sum-s" id="sumLiveSub">2시간마다 핵심 묶음 33건</span>
-        <button class="sum-go" type="button" data-goto="reports">업무 보고 보기 →</button>
+        <span class="sum-s" id="sumLiveSub">누적 — · 자동 반영 —</span>
+        <button class="sum-go" type="button" data-goto="reports">완료 내역 보기 →</button>
       </article>
     </div>
 
@@ -177,7 +203,7 @@
         </article>
         <article class="stat card">
           <span class="stat-label">회차 핵심 묶음</span>
-          <strong id="statProd">—</strong><small id="statProdSub">33건 × 12회(상한 396건) · 품질 80점 이상만</small>
+          <strong id="statProd">—</strong><small id="statProdSub">회차 33건 · 품질 80점 이상만 · 같은 카드는 한 번만</small>
         </article>
         <article class="stat card">
           <span class="stat-label">12월 접수·출품</span>
@@ -190,10 +216,10 @@
       </div>
     </div>
 
-    <!-- 무인 생산 라인 (2시간마다 핵심 묶음 33건 · 9개 구성 · 업로드 대상·품질 점수 포함) -->
+    <!-- 무인 생산 라인 (회차마다 맞춤형 핵심 묶음 33건 · 9개 구성 · 업로드 대상·품질 점수 포함) -->
     <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>🦅 무인 생산 라인 <span class="muted">2시간마다 핵심 묶음 33건 (콘텐츠 6 · 스토어 3 · 공모전 4 · 발굴 5 · 유튜브 3 · <b>쿠팡 2트랙 8</b> · 해외 제휴 2 · 브리핑 2) — 건수보다 '올릴 수 있는가'</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">회차마다 맞춤형 핵심 묶음 33건 (콘텐츠 6 · 스토어 3 · 공모전 4 · 발굴 5 · 유튜브 3 · <b>쿠팡 2트랙 8</b> · 해외 제휴 2 · 브리핑 2) — 건수보다 '올릴 수 있는가'</span></h3>
         <div class="head-tools">
           <span class="block-note" id="contentWhen">—</span>
           <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -278,7 +304,7 @@
   <section class="view" id="view-revenue">
     <div class="view-head">
       <h2>💼 수익 업무 — 구성별 분리</h2>
-      <p>9개 구성을 따로 세웠습니다. <b>▶ 지금 우선 실행</b>을 누르면 그 구성만 집중한 완성본이 바로 나오고, 누르지 않아도 2시간마다 <b>모든 구성이 병렬로</b> 돕니다(동시다발).</p>
+      <p>9개 구성을 따로 세웠습니다. <b>▶ 지금 우선 실행</b>을 누르면 그 구성만 집중한 완성본이 바로 나오고, 누르지 않아도 설정 간격(최소 10분)마다 <b>모든 구성이 병렬로</b> 돕니다(동시다발).</p>
     </div>
     <div class="spacebar card">
       <span class="chip">동시다발 자동</span><span class="chip">건수보다 업로드</span><span class="chip">0원 유지</span>
@@ -321,7 +347,7 @@
   <section class="view" id="view-reports">
     <div class="view-head">
       <h2>📋 업무 보고</h2>
-      <p>오늘 실제로 완료·업로드·제출한 내역과 근거를 <b>당일</b>에, 지난 기록은 <b>일자별</b>로 영구 보관합니다. 무인 점검이 돌 때마다 자동으로 쌓입니다.</p>
+      <p><b>실제로 올리고 제출한 것</b>을 먼저, 근거(링크·스크린샷)와 함께 당일에 남깁니다. 무인 회차가 반영한 것은 따로 표시하고, 지난 기록은 일자별로 영구 보관합니다.</p>
     </div>
     <div class="rep-tabs">
       <button type="button" class="btn-mini is-on" data-rep="today">📋 당일 업무 보고</button>
@@ -564,12 +590,12 @@
   <!-- 모니터링 (앱·채널 헬스체크 전용) -->
   <section class="view" id="view-monitor">
     <div class="view-head">
-      <h2>📡 모니터링 — 앱·채널 15곳</h2>
-      <p>자체 앱 9개와 수익 채널 6곳이 <b>지금 실제로 열리는지</b>만 봅니다. 새 콘텐츠·공모전 초안·영업 각도(2시간마다 핵심 묶음 29건)는 대시보드의 <b>무인 생산 라인</b>에서 따로 만들어집니다.</p>
+      <h2>📡 모니터링 — 앱·채널 17곳</h2>
+      <p>자체 앱 9개와 수익 채널 6곳이 <b>지금 실제로 열리는지</b>만 봅니다. 새 콘텐츠·공모전 초안·영업 각도(회차 핵심 묶음 33건)는 대시보드의 <b>무인 생산 라인</b>에서 따로 만들어집니다.</p>
     </div>
     <section class="block">
       <div class="block-head">
-        <h3>자동 점검 <span class="muted">GitHub Actions · 2시간마다 24시간</span></h3>
+        <h3>자동 점검 <span class="muted">GitHub Actions · 24시간 무인</span></h3>
         <div class="head-tools">
           <span class="block-note" id="liveWhen">—</span>
           <button class="btn-mini icon" id="liveRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -746,7 +772,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2.5.0"></script>
+<script src="data.js?v=3.0.0"></script>
 <script src="live.js?v=2.0.0"></script>
 <script src="content.js?v=2.5.0"></script>
 <script src="autopilot.js?v=2.2.0"></script>
@@ -754,9 +780,10 @@
 <script src="modules.js?v=2.0.0"></script>
 <script src="ops.js?v=2.5.0"></script>
 <script src="chat.js?v=2.2.0"></script>
-<script src="spaces.js?v=1.0.0"></script>
+<script src="spaces.js?v=3.0.0"></script>
 <script src="progress.js?v=3.0.0"></script>
-<script src="app.js?v=2.5.0"></script>
+<script src="dock.js?v=3.0.0"></script>
+<script src="app.js?v=3.0.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
      · 일반 유저 화면에는 관리자 버튼이 없다. 앱 로고/타이틀 5회 연속 탭(2.5초 안) 또는 ?adm=1 로만 열린다.

@@ -14,7 +14,7 @@
   var STATUS_TTL = 30000;                 // 상태 파일: 30초
 
   var TRACKS = [
-    { key: "monitor", name: "앱·채널 점검", target: 15 },
+    { key: "monitor", name: "앱·채널 점검", target: 17 },
     { key: "content", name: "콘텐츠·블로그", target: 9 },
     { key: "brief", name: "일일 브리핑", target: 2 },
     { key: "affiliate", name: "쿠팡·해외제휴", target: 10 },

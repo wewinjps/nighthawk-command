@@ -81,6 +81,8 @@ THENUS_MODULE_ID = "m-thenus-revival"   # 「그때우리」 리뉴얼·기부 �
 
 # (id, 보이는 이름, 주소, 묶음, 타임아웃초)
 TARGETS = [
+    ("nighthawk", "나이트호크 현황판", "https://wewinjps.github.io/nighthawk-command/", "apps", 20),
+    ("deals", "통합 상품 허브(deals)", "https://wewinjps.github.io/nighthawk-command/deals.html", "stores", 20),
     ("captain-ai", "캡틴 AI", "https://wewinjps.github.io/captain-ai/", "apps", 20),
     ("sunhaeng", "선행 SUNHAENG", "https://wewinjps.github.io/sunhaeng/", "apps", 20),
     ("gachion", "GACHI ON", "https://wewinjps.github.io/gachion/", "apps", 20),
@@ -1064,21 +1066,101 @@ def write_summary(payload: dict, content: dict, path: str) -> None:
         f.write("\n".join(lines) + "\n")
 
 
+def _queue_key(it: dict) -> str:
+    return f"{it.get('category', '')}|{str(it.get('title') or '').strip()}"
+
+
+def _merge_queue(old: list, content: dict) -> list:
+    """오늘 올릴 카드 — 회차가 겹쳐도 같은 내용은 한 줄로 합친다(건수 부풀리기 금지).
+
+    2026-12-12 대표 지시("생산만 가득하고 성과가 없다")에 따라:
+      · 새 회차 카드가 오늘 이미 있던 카드와 같으면 '회차 N'만 늘리고 최신 시각·점수로 갱신한다.
+      · 하루 동안 만든 카드는 이어받아 모두 보이게 하고, 같은 카드의 복제본은 남기지 않는다.
+      · 정렬은 품질 점수 높은 순, 같은 점수면 최근 순. 최대 120줄.
+    """
+    rows: dict = {}
+    order: list = []
+    for q in old or []:
+        if not isinstance(q, dict):
+            continue
+        k = _queue_key(q)
+        q.setdefault("rounds", 1)
+        if k not in rows:
+            rows[k] = q
+            order.append(k)
+    for it in content.get("items") or []:
+        up = it.get("up") or {}
+        qq = it.get("quality") or {}
+        row = {
+            "at": it.get("made_at") or content.get("generated_at", ""),
+            "category": it.get("category", ""), "track": it.get("track", ""),
+            "title": it.get("title", ""), "site": up.get("site", ""), "how": up.get("how", ""),
+            "proof": up.get("proof", ""), "score": qq.get("score", 0),
+            "safety": up.get("safety") or {},
+            "status": "업로드 대기", "rounds": 1,
+        }
+        k = _queue_key(row)
+        if k in rows:
+            prev = rows[k]
+            prev["rounds"] = int(prev.get("rounds") or 1) + 1
+            prev["at"] = row["at"]
+            prev["score"] = max(int(prev.get("score") or 0), int(row.get("score") or 0))
+            for f in ("site", "how", "proof", "track"):
+                if row.get(f) and not prev.get(f):
+                    prev[f] = row[f]
+            continue
+        rows[k] = row
+        order.append(k)
+    out = [rows[k] for k in order]
+    out.sort(key=lambda r: (int(r.get("score") or 0), str(r.get("at") or "")), reverse=True)
+    return out[:120]
+
+
+def _round_entry(content: dict, payload: dict, date: str) -> dict | None:
+    """🤖 무인 회차가 '실제로 반영한 것'만 한 줄로 남긴다.
+
+    지어내지 않는다 — 이번 회차에 창고에 새로 들어간 POP 틀, 방금 확인한 라이브 응답 수,
+    같은 커밋으로 배포된 실행 로그 주소. 셋 다 파일과 커밋으로 증명되는 사실이다.
+    """
+    at = content.get("generated_at") or ""
+    slot = content.get("slot")
+    pop = content.get("pop") or {}
+    s = ((payload or {}).get("summary") or {})
+    bits = []
+    n_pop = int(pop.get("count_this_run") or 0)
+    if n_pop:
+        bits.append(f"POP 틀 {n_pop}종 신규 제작·창고 반영(창고 {pop.get('queue_total', 0)}종)")
+    if s.get("total"):
+        bits.append(f"자체 앱·채널 {s.get('up', 0)}/{s.get('total', 0)}곳 응답 정상")
+    if not bits:
+        return None
+    run = ((payload or {}).get("run") or {})
+    return {
+        "at": at, "key": f"round:{date}:{slot}", "kind": "자동",
+        "bundle": "🤖 무인 회차 반영",
+        "title": (f"회차 #{slot} — " if slot is not None else "") + " · ".join(bits),
+        "status": "반영 완료",
+        "link": run.get("url") or "",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)",
+    }
+
+
 def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = False) -> dict:
     """📋 당일 업무 보고 — 일자별 영구 기록(data/daily-reports/YYYY-MM-DD.json)과 색인(reports-index.json).
 
     2026-12-12 대표 지시: 생산 숫자만 쌓지 말고 '실제로 올리고 제출한 내역'을 날짜별로 남겨 매일 조회되게 한다.
       · runs  — 이번 회차 생산 묶음(건수·품질 통과율·구성별)
-      · queue — 지금 올려야 하는 실전 패키지(제목·올릴 곳·순서·증빙)
-      · done  — 확인된 완료·업로드·제출 내역(링크·근거). 자동 실행은 지우지 않고 보존한다.
+      · done  — 사람·피클이 실제로 올리고 제출한 내역(링크·근거). 자동 실행은 지우지 않고 보존한다.
+      · auto  — 무인 회차가 실제로 반영한 것(POP 창고 적재·라이브 응답·커밋). 회차당 한 줄.
+      · queue — 오늘 올릴 카드. 같은 내용은 한 줄로 합쳐 '고유 건수'만 센다(중복 부풀리기 금지).
     """
     date = content.get("edition") or datetime.now(KST).strftime("%Y-%m-%d")
     ddir = os.path.join(root, "data", "daily-reports")
     path = os.path.join(ddir, f"{date}.json")
     day = {
-        "schema": 1, "date": date, "updated_at": content.get("generated_at", ""),
-        "note": "당일 업무 보고 — 실제로 올리고 제출한 내역(done)과 회차별 생산 묶음(runs)·업로드 대기(queue).",
-        "runs": [], "done": [], "queue": [], "totals": {},
+        "schema": 2, "date": date, "updated_at": content.get("generated_at", ""),
+        "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
+        "runs": [], "done": [], "auto": [], "queue": [], "totals": {},
     }
     if os.path.exists(path):
         try:
@@ -1087,6 +1169,7 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
             if isinstance(old, dict):
                 day["runs"] = old.get("runs") or []
                 day["done"] = old.get("done") or []
+                day["auto"] = old.get("auto") or []
                 day["queue"] = old.get("queue") or []
         except Exception:
             pass
@@ -1104,25 +1187,24 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
         day["runs"] = [r for r in day["runs"] if not (r.get("slot") == run["slot"] and r.get("runner") == run["runner"])]
     day["runs"].append(run)
     day["runs"] = day["runs"][-48:]
-    queue = []
-    for it in content.get("items") or []:
-        up = it.get("up") or {}
-        qq = it.get("quality") or {}
-        queue.append({
-            "at": content.get("generated_at", ""),
-            "category": it.get("category", ""), "track": it.get("track", ""),
-            "title": it.get("title", ""), "site": up.get("site", ""), "how": up.get("how", ""),
-            "proof": up.get("proof", ""), "score": qq.get("score", 0),
-            "safety": up.get("safety") or {},
-            "status": "업로드 대기",
-        })
-    day["queue"] = queue
+    # 이번 회차가 실제로 반영한 것 — 회차당 한 줄(같은 회차를 다시 돌리면 덮어쓴다)
+    entry = _round_entry(content, payload, date)
+    if entry:
+        auto = [a for a in (day.get("auto") or []) if isinstance(a, dict) and a.get("key") != entry["key"]]
+        auto.append(entry)
+        day["auto"] = auto[-60:]
+    day["queue"] = _merge_queue(day.get("queue") or [], content)
+    pass_line = int(globals().get("QUALITY_PASS", 80) or 80)
     day["totals"] = {
         "runs": len(day["runs"]),
         "done": len(day["done"]),
-        "queued": len(queue),
-        "produced": sum(int(r.get("items") or 0) for r in day["runs"]),
-        "quality_pass": sum(int((r.get("quality") or {}).get("passed") or 0) for r in day["runs"]),
+        "done_exec": sum(1 for d in day["done"] if isinstance(d, dict) and d.get("kind") != "자동"),
+        "done_auto": len(day["auto"]),
+        "queued": len(day["queue"]),
+        # 고유 건수 — 같은 카드가 회차마다 다시 나와도 한 번만 센다(예전엔 회차×33으로 부풀었다)
+        "produced": len(day["queue"]),
+        "produced_rounds": sum(int(r.get("items") or 0) for r in day["runs"]),
+        "quality_pass": sum(1 for q in day["queue"] if int(q.get("score") or 0) >= pass_line),
     }
     if dry_run:
         return {"date": date, "path": os.path.relpath(path, root), "totals": day["totals"]}
@@ -1142,8 +1224,11 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
             continue
         t = d.get("totals") or {}
         days.append({
-            "date": d.get("date", name[:10]), "done": t.get("done", 0), "queued": t.get("queued", 0),
-            "produced": t.get("produced", 0), "runs": t.get("runs", 0),
+            "date": d.get("date", name[:10]), "done": t.get("done", 0),
+            "done_exec": t.get("done_exec", t.get("done", 0)), "done_auto": t.get("done_auto", 0),
+            "queued": t.get("queued", 0),
+            "produced": t.get("produced", 0), "produced_rounds": t.get("produced_rounds", t.get("produced", 0)),
+            "runs": t.get("runs", 0),
             "quality_pass": t.get("quality_pass", 0), "updated_at": d.get("updated_at", ""),
         })
     index = {"schema": 1, "updated_at": content.get("generated_at", ""), "count": len(days), "days": days}
@@ -1163,7 +1248,8 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
     content["reports_index"] = merged_days
     content["daily_report"] = {
         "date": date, "updated_at": day["updated_at"], "totals": day["totals"],
-        "done": day["done"][-40:], "queue": day["queue"], "runs": day["runs"][-12:],
+        "done": day["done"][-40:], "auto": (day.get("auto") or [])[-12:],
+        "queue": day["queue"], "runs": day["runs"][-12:],
         "note": day["note"],
     }
     return {"date": date, "path": os.path.relpath(path, root), "totals": day["totals"], "index": len(days)}

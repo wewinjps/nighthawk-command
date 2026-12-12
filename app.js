@@ -563,14 +563,7 @@
     if (dsub) dsub.textContent = near ? "가장 가까운: " + near.name + " (" + ddayLabel(msUntil(near.date)) + ")" : "예정된 마감 없음";
 
     /* 무인 생산 카드 — 앱·채널 헬스체크는 '모니터링' 화면 담당이므로 대시보드에는 생산량만 둔다. */
-    var prod = D.prod || {};
-    var lv = $("#sumLive"), ls = $("#sumLiveSub");
-    if (lv) lv.textContent = (prod.perDay != null ? prod.perDay + "건" : (prod.perRun != null ? prod.perRun + "건" : "—"));
-    if (ls) {
-      ls.textContent = prod.content != null
-        ? "2시간마다 " + prod.perRun + "건 (" + prod.content + "+" + (prod.storefront || 0) + "+" + prod.contest + "+" + prod.growth + "+" + (prod.youtube || 0) + "+" + (prod.coupang || 0) + "+" + (prod.affiliate || 0) + "+" + (prod.brief || 4) + ")"
-        : "2시간마다 새 초안";
-    }
+    /* 세 번째 카드는 '오늘 실제 완료' — 숫자는 loadTodayActual()이 채운다(생산 건수보다 완료가 먼저). */
   }
 
   /* ── 통합 검색 ── */
@@ -714,7 +707,8 @@
     });
   }
 
-  /* ── 무인 생산 누적 — data/auto-content.json 의 오늘·전체 카운터를 지표 카드에 반영 ── */
+  /* ── 무인 생산 누적 — 회차 생산량은 '회차 핵심 묶음' 카드에만 쓰고, ──
+     ── 실제 실적(완료·누적·자동 반영)은 당일 보고 파일에서 직접 읽어 맨 앞에 보여준다. ── */
   function loadProdLive() {
     var pr = D.prod || {};
     fetch("data/auto-content.json?t=" + Date.now(), { cache: "no-store" })
@@ -722,26 +716,50 @@
       .then(function (d) {
         var p = (d && d.production) || {};
         var q = p.quality || {};
-        var runN = (p.total_this_run || pr.perRun) + "건";
-        setText("#statProd", runN);
+        setText("#statProd", (p.total_this_run || pr.perRun) + "건");
         var psub = $("#statProdSub");
         if (psub) {
           psub.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 품질 " + (q.passed || 0) + "/" + (q.scored || 0) +
-            " · 하루 상한 " + (p.per_day_target || pr.perDay) + "건";
-        }
-        var daily = (p.daily_total || 0) + "건";
-        var lv = $("#sumLive"), ls = $("#sumLiveSub");
-        if (lv) lv.textContent = daily;
-        if (ls) {
-          ls.textContent = "오늘 " + (p.runs_today || 1) + "회차 · 회차 " + (p.total_this_run || pr.perRun) +
-            "건 · 품질 " + (q.passed || 0) + "/" + (q.scored || 0);
-        }
-        var asOf = $("#asOf");
-        if (asOf && d.generated_at) {
-          asOf.textContent = "데이터 기준 — " + (D.asOf || "") + " · 오늘 생산 " + daily;
+            " · 같은 카드는 회차가 돌아도 한 번만 셉니다";
         }
       })
-      .catch(function () { /* 오프라인이면 data.js 목표치를 그대로 둔다 */ });
+      .catch(function () { /* 오프라인이면 data.js 목표치를 그대로 둔다 */ })
+      .then(loadTodayActual);
+  }
+
+  function fetchSoft(url) {
+    return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+
+  function loadTodayActual() {
+    var day = kstToday();
+    Promise.all([fetchSoft("data/daily-reports/" + day + ".json"), fetchSoft("data/reports-index.json")])
+      .then(function (out) {
+        var rep = out[0], idx = out[1];
+        var t = (rep && rep.totals) || {};
+        var doneN = t.done != null ? t.done : ((rep && rep.done) || []).length;
+        var autoN = t.done_auto != null ? t.done_auto : ((rep && rep.auto) || []).length;
+        var queued = t.queued != null ? t.queued : ((rep && rep.queue) || []).length;
+        var produced = t.produced != null ? t.produced : 0;
+        var cum = null;
+        if (idx && idx.days && idx.days.length) {
+          cum = 0;
+          idx.days.forEach(function (x) { cum += Number(x.done || 0); });
+        }
+        var lv = $("#sumLive"), ls = $("#sumLiveSub");
+        if (lv) lv.textContent = doneN + "건";
+        if (ls) {
+          ls.textContent = "누적 " + (cum != null ? cum + "건" : "—") + " · 무인 반영 " + autoN + "회 · 올릴 카드 " + queued + "건";
+        }
+        var asOf = $("#asOf");
+        if (asOf) {
+          var stamp = rep && rep.updated_at ? fmtDate(rep.updated_at) : "";
+          asOf.textContent = "실적 기준 — " + (stamp ? "마지막 회차 " + stamp + " · " : "") +
+            "오늘 실제 완료 " + doneN + "건(누적 " + (cum != null ? cum : "—") + "건) · 무인 회차 반영 " + autoN + "회 · 생산 " + produced + "건(고유)";
+        }
+      });
   }
 
   /* ── 시작 ── */
@@ -830,7 +848,21 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {
-        navigator.serviceWorker.register("sw.js").catch(function () { /* 파일로 열면 등록되지 않음 */ });
+        var hadController = !!navigator.serviceWorker.controller;
+        var reloaded = false;
+        // 새 서비스워커가 제어를 잡으면(폰에 옛 화면이 남아 있을 때) 한 번 새로고침 — 옛 캐시에 갇히지 않게.
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!hadController || reloaded) return;
+          reloaded = true;
+          location.reload();
+        });
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) {
+          reg.update().catch(function () {});
+          setInterval(function () { reg.update().catch(function () {}); }, 30 * 60 * 1000);
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") reg.update().catch(function () {});
+          });
+        }).catch(function () { /* 파일로 열면 등록되지 않음 */ });
       });
     }
   }
