@@ -2329,7 +2329,7 @@
     function loadRecord(rec) {
       if (!rec) return toast("불러올 기록이 없습니다");
       resetView();
-      lastRun = { started: rec.at };
+      lastRun = { started: rec.at, task: rec.task || "", understanding: rec.und || null };
       lastText = rec.text || "";
       lastMode = rec.mode || "task";
       refs.input.value = rec.task || "";
