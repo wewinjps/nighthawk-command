@@ -123,8 +123,15 @@ def scrub(text: str) -> str:
     return out
 
 
-def unsafe(text: str) -> list[str]:
-    return [p for p in FORBIDDEN if re.search(p, text or "")]
+def unsafe(text: str, scope: str = "commercial") -> list[str]:
+    """발행 전 금칙 검사 — 실명·연락처·주소 + 개인 생활 상업화(2026-12-13 대표 지시)까지."""
+    hits = [p for p in FORBIDDEN if re.search(p, text or "")]
+    try:
+        import security_gate as SG
+        hits += [f["kind"] for f in SG.personal(text, scope)]
+    except Exception:                                    # noqa: BLE001 - 게이트가 없어도 기존 검사는 계속
+        pass
+    return hits
 
 
 def _won(x: float) -> str:
@@ -1288,9 +1295,21 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 else:
                     page = _pop_page(obj)
                     rel = f"pop-templates/{_pop_slug(obj)}.html"
-                bad = unsafe(page)
+                # 상업 콘텐츠(가이드·적체 카드)는 글로벌 TOP50 주제만 발행한다.
+                if kind in ("guide", "backlog"):
+                    try:
+                        import top50 as T50
+                        ok_topic, why_topic = T50.allowed(
+                            title + " " + str(obj.get("body") or obj.get("summary") or ""))
+                        if not ok_topic:
+                            print(f"[live] 건너뜀(TOP50 밖 주제 — {why_topic}) {rel}")
+                            continue
+                        obj["top50"] = why_topic
+                    except Exception:                    # noqa: BLE001 - 레이더가 없으면 기존 규칙으로
+                        pass
+                bad = unsafe(page, "submission" if kind == "pop" else "commercial")
                 if bad:
-                    print(f"[live] 건너뜀(개인정보·금칙 표현 {bad}) {rel}")
+                    print(f"[live] 건너뜀(개인정보·개인 생활·금칙 표현 {bad}) {rel}")
                     continue
                 published_titles.add(title.strip())
                 rendered.append((kind, obj, rel, f"{SITE}/{rel}", page, title))

@@ -47,6 +47,23 @@ PII_PATTERNS = [
     ("상세주소", re.compile(r"대구광역시\s*\S*구\s*\S*로\s*\d")),
 ]
 
+# ── 대표의 개인 생활 — 상업화 영구 차단 (2026-12-13 대표 지시) ──────────────────
+#   "내 개인적 생활과 관련된 내용은 상업화에 쓰이면 안 된다. 막고 만들어져 유통된 것도 다 없애라."
+#   이 목록에 하나라도 걸리면 점수 0 · 폐기. (대표의 앱 자체를 관리하는 일반 업무는 예외 — scope="app".)
+PERSONAL_PATTERNS = [
+    ("가족·본인 사업장", re.compile(r"온달맛집|버섯재배사|478-91-01893")),
+    ("근무 매장", re.compile(r"그린마트")),
+    ("부모님 가게", re.compile(r"진주\s*국시집|국시집|진주면사무소")),
+    ("부동산 매각", re.compile(r"구랑리|삼호로|선창길|농지은행\s*매도")),
+    ("자택·주소", re.compile(r"위즈덤\s*\d|서대구로\s*8길")),
+    ("개인 계좌", re.compile(r"349-0206-1524|7000-1858-7209|농협\s*349|토스뱅크\s*7000")),
+    ("가족 채무·개인 대출 사연", re.compile(r"가족\s*채무|부모님\s*빚|버팀목\s*대출|전세\s*대출\s*사연")),
+]
+
+# 실명은 '상업 배포물'에서는 차단, 공모전·제출 서류(scope="submission")에서만 허용한다.
+NAME_PATTERN = re.compile(r"장평세|김하늘")
+
+
 XSS_PATTERNS = [
     ("script 태그", re.compile(r"<\s*script\b", re.I)),
     ("인라인 이벤트 핸들러", re.compile(r"<[^>]{0,200}\bon(?:load|error|click|mouseover|focus|submit)\s*=", re.I)),
@@ -60,7 +77,28 @@ SHORTENERS = ("bit.ly", "t.co", "tinyurl.com", "goo.gl", "is.gd", "ow.ly", "buff
 URL_RE = re.compile(r"""https?://[^\s<>"')\]]{4,500}""", re.I)
 
 
-def scan(text: str) -> dict:
+def personal(text: str, scope: str = "commercial") -> list[dict]:
+    """개인 생활 상업화 차단 검사 — 결과가 있으면 무조건 폐기.
+
+    scope="commercial"(기본): 상업 배포물 — 실명도 차단
+    scope="submission"      : 공모전·제출 서류 — 실명만 허용(플랫폼이 요구하는 경우)
+    scope="app"             : 대표의 앱을 관리하는 내부 화면·로그 — 개인 생활 정보 허용
+    """
+    t = str(text or "")
+    if scope == "app":
+        return []
+    hits: list[dict] = []
+    for label, rx in PERSONAL_PATTERNS:
+        m = rx.search(t)
+        if m:
+            raw = m.group(0)
+            hits.append({"kind": "개인 생활 상업화 · " + label, "sample": raw[:4] + "…"})
+    if scope != "submission" and NAME_PATTERN.search(t):
+        hits.append({"kind": "개인 생활 상업화 · 실명", "sample": "장…"})
+    return hits
+
+
+def scan(text: str, scope: str = "commercial") -> dict:
     """글 전체를 검사한다. findings 가 하나라도 있으면 발행 불가(점수 0)."""
     t = str(text or "")
     findings: list[dict] = []
@@ -75,10 +113,14 @@ def scan(text: str) -> dict:
         if m:
             add("비밀키 노출 · " + label, m)
     for label, rx in PII_PATTERNS:
+        if scope != "submission" and label == "실명":
+            continue                                       # 실명은 아래 personal() 에서 scope 별로 판단
         m = rx.search(t)
         if m:
             # 이메일은 '수신 동의 안내' 같은 문맥에서도 위험하므로 그대로 막는다(공개 페이지에 개인 연락처 금지).
             add("개인정보 · " + label, m)
+    for f in personal(t, scope):
+        findings.append(f)
     for label, rx in XSS_PATTERNS:
         m = rx.search(t)
         if m:
@@ -121,6 +163,7 @@ def scan(text: str) -> dict:
         "items": {
             "비밀키": sum(1 for f in findings if f["kind"].startswith("비밀키")),
             "개인정보": sum(1 for f in findings if f["kind"].startswith("개인정보")),
+            "개인생활": sum(1 for f in findings if f["kind"].startswith("개인 생활")),
             "실행코드": sum(1 for f in findings if f["kind"].startswith("실행 코드")),
             "의심URL": sum(1 for f in findings if f["kind"].startswith("의심 URL")),
         },
@@ -131,12 +174,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="보안 게이트 — 발행 전 필수 검사")
     ap.add_argument("--text", default="")
     ap.add_argument("--file", default="")
+    ap.add_argument("--scope", default="commercial", choices=("commercial", "submission", "app"))
     a = ap.parse_args()
     t = a.text
     if a.file:
         with open(a.file, encoding="utf-8") as f:
             t = f.read()
-    r = scan(t)
+    r = scan(t, a.scope)
     print(json.dumps(r, ensure_ascii=False, indent=2))
     return 0 if r["ok"] else 1
 

@@ -61,6 +61,13 @@
     }).join("");
     var rules = (d.rules || []).map(function (r) { return '<span class="eng-chip">' + esc(r) + "</span>"; }).join("");
     var fastest = rt.fastest || null;
+    var sc = d.supercompute || {};
+    var scLast = sc.last || {};
+    var t50 = d.top50 || {};
+    var t50Themes = (t50.themes || []).map(function (t) { return esc(t.ko) + "(" + esc(t.count) + ")"; }).join(" · ");
+    var t50Top = (t50.top10 || []).slice(0, 5).map(function (x) {
+      return "<li>" + esc(x.rank) + ". " + esc(String(x.title || "").slice(0, 54)) + " <small>" + esc(x.source || "") + "</small></li>";
+    }).join("");
     box.innerHTML =
       '<div class="eng-top">' +
         '<div class="eng-kpi"><b>' + esc(d.engines_total) + "</b><small>총 엔진</small></div>" +
@@ -70,6 +77,8 @@
         '<div class="eng-kpi"><b>' + esc(rate(rt.avg_success_rate || 0)) + "</b><small>평균 성공률</small></div>" +
         '<div class="eng-kpi"><b>' + (fastest ? esc(ms(fastest.ms)) : "—") + "</b><small>가장 빠른 엔진</small></div>" +
         '<div class="eng-kpi"><b>' + esc((((d.attribution || {}).missing) === 0 ? "0" : (((d.attribution || {}).missing) ?? "—"))) + "</b><small>배지 미표기</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(sc.heavy_brains || 0) + "</b><small>🧠 슈퍼컴 두뇌</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(t50.count || 0) + "</b><small>🌍 TOP50 주제</small></div>" +
       "</div>" +
       '<div class="eng-livebar">🏷 <b>누가 했는지</b> — ' +
         esc(((((d.attribution || {}).actors) || ["피클", "캡틴", "나이트"]).join(" · "))) +
@@ -80,6 +89,15 @@
       '<div class="eng-livebar">🟢 <b>실시간</b> · 15초마다 자동 갱신 · 동적 라우팅 <b>' + esc(rt.mode || "dynamic-speed-quality") + "</b>" +
         (rt.cooling && rt.cooling.length ? " · 쿨다운 " + esc(rt.cooling.length) + "개" : "") +
         " · 마지막 반영 " + esc((d.updated_at || "").replace("T", " ").slice(11, 19)) + "</div>" +
+      '<div class="eng-livebar">🧠 <b>슈퍼컴 앙상블</b> ' + esc(sc.mode || "MoA Fusion") + " · 두뇌 " + esc(sc.heavy_brains || 0) + "개 · 제공사 " + esc((sc.providers || []).join(" · ") || "—") +
+        " · 최근 회차: " + (scLast.ok ? "✅ 합성 " + esc(scLast.verify_score == null ? "—" : scLast.verify_score + "점") : (scLast.at ? "⏳ 보류" : "기록 없음")) +
+        (scLast.ms ? " · " + esc(Math.round(scLast.ms / 1000)) + "초" : "") +
+        "<br>단계: " + esc((sc.stages || []).join(" → ") || "다중 두뇌 → 융합 → 독립 검증") +
+        " · 기획·공모전·고퀄 글·복잡한 문제는 자동으로 이 경로를 씁니다.</div>" +
+      '<div class="eng-livebar">🌍 <b>글로벌 TOP50</b> ' + (t50.updated_at ? esc(String(t50.updated_at).replace("T", " ").slice(5, 16)) + " 수집 · " : "") +
+        esc(t50Themes || "수집 전") + (t50.stale ? " · <b>이전 수집본 사용 중</b>" : "") +
+        '<ul class="eng-top50" style="margin:6px 0 0 16px;padding:0">' + t50Top + "</ul>" +
+        "<small>모든 상업용 콘텐츠·상품 주제는 이 목록 안에서만 고릅니다. 개인 생활 정보는 상업화하지 않습니다.</small></div>" +
       '<h5 class="eng-h">🤖 무료 AI 엔진 — 성공률·지연으로 매 회차 순위를 다시 매깁니다(속전속결)</h5>' +
       '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>제공사</th><th>모델(순위)</th><th>실행 주체 · 상태</th><th>평균 응답</th><th>성공률</th><th>성공/실패</th><th>최근 성공</th></tr></thead><tbody>' +
       (aiRows || '<tr><td colspan="7" class="hint">엔진 목록 없음</td></tr>') + "</tbody></table></div>" +

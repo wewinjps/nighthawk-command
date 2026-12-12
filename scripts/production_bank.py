@@ -4999,7 +4999,7 @@ def _aff_kbeauty(now: datetime) -> dict:
         "▸ 점검",
         "· 승인 상태(신청함/심사중/승인/반려)를 카드마다 적는다 — 반려 사유가 '콘텐츠 부족'이면 글 3편을 먼저 늘린다.",
         "· 쿠키 기간(30일)이 지나면 클릭이 사라진다 → 글 발행 후 30일 안에 유입을 몰아주는 게 중요하다.",
-        "· 정산 계좌는 원화 농협(349-0206-1524) 또는 달러 토스뱅크(7000-1858-7209) 중 그 프로그램이 받는 쪽으로 정한다.",
+        "· 정산 계좌는 그 프로그램이 받는 통화(원화·달러)에 맞춰 본인이 직접 등록한다(계좌 정보는 화면·문서에 쓰지 않는다).",
     ]) + deals_hub_block(en=True)
     return {
         "kind": "K-뷰티 제휴 신청",
@@ -6322,8 +6322,58 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
         items.append(it)
+    # 마지막 관문 — 개인 생활 상업화 0건 · TOP50 주제만 (2026-12-13 대표 지시)
+    items = apply_universe_gate(items, slot=slot, now=now)
     return items
 
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 상업 산출물 게이트 — 2026-12-13 대표 지시
+#   ① 주제는 글로벌 TOP50(실시간 베스트셀러·급상승 검색) 안에서만 고른다.
+#   ② 대표의 개인 생활(가족 사업·근무 매장·부동산·계좌·실명)은 상업화하지 않는다 — 무조건 폐기.
+#   공모전·제출 서류(contest)는 실명이 필요한 제출물이라 personal(scope="submission")로 이름만 허용한다.
+# ════════════════════════════════════════════════════════════════════════════
+GATED_CATEGORIES = ("content", "storefront", "growth", "affiliate", "coupang")
+
+
+def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = None, min_content: int = 6) -> list:
+    """생산 라인의 마지막 관문 — 개인 생활 차단 + TOP50 주제 제한 + 부족분 보충."""
+    import security_gate as SG
+    try:
+        import top50 as T50
+        t50 = T50.load()
+    except Exception:                                     # noqa: BLE001 - 레이더가 없어도 개인 차단은 계속
+        T50, t50 = None, {}
+    now = now or datetime.now(KST)
+    out: list = []
+    dropped = {"personal": 0, "top50": 0}
+    for it in items:
+        cat = it.get("category") or ""
+        text = " ".join([str(it.get("title") or ""), str(it.get("body") or ""),
+                         " ".join(str(t) for t in (it.get("tags") or []))])
+        scope = "submission" if cat == "contest" else "commercial"
+        if SG.personal(text, scope):
+            dropped["personal"] += 1
+            continue
+        if T50 and cat in GATED_CATEGORIES:
+            ok, why = T50.allowed(text, t50)
+            if not ok:
+                dropped["top50"] += 1
+                continue
+            it["top50"] = why
+        it["gate"] = {"personal": "ok", "top50": it.get("top50", "제한 없음")}
+        out.append(it)
+    # 콘텐츠가 너무 적으면 TOP50 항목에서 바로 만들 수 있는 상품 기획으로 채운다.
+    if T50 and sum(1 for x in out if x.get("category") == "content") < min_content:
+        need = min_content - sum(1 for x in out if x.get("category") == "content")
+        for idea in T50.ideas(need, t50):
+            idea["made_at"] = now.isoformat(timespec="seconds")
+            idea["up"] = upload_plan("content", idea.get("track", ""))
+            idea["quality"] = quality_of(idea)
+            idea["gate"] = {"personal": "ok", "top50": "TOP50 보충"}
+            out.append(idea)
+    return out
 
 def _track_of(o: dict, tracks: list) -> str:
     for track, ids in tracks:

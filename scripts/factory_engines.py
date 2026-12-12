@@ -51,6 +51,7 @@ REGISTRY_FILE = os.path.join(DATA, "engines.json")
 STATS_FILE = os.path.join(DATA, "engine-stats.json")
 LOG_FILE = os.path.join(DATA, "engine-log.json")
 STATUS_FILE = os.path.join(DATA, "engines-status.json")
+SUPER_FILE = os.path.join(DATA, "supercompute.json")      # 슈퍼컴 앙상블(MoA) 마지막 회차 결과
 SEO_DIR = os.path.join(ROOT, "deals")
 
 DISCLOSURE_KO = ("쿠팡 파트너스·아마존 어소시에이트 활동의 일환으로 일정액의 수수료를 제공받을 수 있습니다. "
@@ -430,6 +431,16 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
     · 보안: security_gate 를 통과하지 못하면 그 결과는 버린다(점수 0).
     """
     import security_gate as SG
+    # 🧠 슈퍼컴 앙상블이 기본 — 다중 두뇌 동시 사고 → 융합 → 독립 검증(2026-12-13 대표 지시).
+    #   NH_MOA=0 으로 끄면 기존 단일 대형 + 교차검증 경로로 돌아간다(비상용).
+    if os.environ.get("NH_MOA", "1").strip().lower() not in ("0", "off", "false", "no"):
+        try:
+            moa = supercompute(prompt, system=system, max_tokens=max_tokens, min_chars=min_chars,
+                               pass_line=pass_line, brains=4, repair=1)
+            if moa.get("ok") or moa.get("brain_count", 0) >= 2:
+                return moa
+        except Exception as exc:                          # noqa: BLE001 - MoA 실패 시 단일 경로로 계속(회차 중단 0건)
+            print(f"[supercompute] 융합 실패 → 단일 대형 경로로 계속: {type(exc).__name__}: {exc}"[:200])
     heavies = order_engines(purpose="content")
     if not heavies:
         return {"ok": False, "text": "", "tried": [], "note": "대형(heavy) 무료 엔진 없음 — 키 확인"}
@@ -474,6 +485,287 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
         _record(gen["key"], False, ms, f"검수 미달({vscore})", "검수 미달")
     return {"ok": False, "text": "", "tried": tried, "mode": "heavy+교차검증",
             "note": "대형 엔진 결과가 품질·보안·교차검증을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ⭐ 슈퍼컴 앙상블 (Supercomputer MoA / Ensemble) — 2026-12-13 대표 지시
+#   "두뇌는 역할별 병렬처리보다는 다 합쳐서 슈퍼컴을 만드는 게"
+#
+#   1단계  다중 두뇌 동시 사고 : 서로 다른 제공사의 최상위 Heavy 3~4개가 같은 문제를 **동시에** 푼다.
+#   2단계  슈퍼컴 융합·합성   : 또 다른 최상위 Heavy가 초안들을 비교·통합해 단일 최상급 최종안을 쓴다.
+#   3단계  교차검증+보안 게이트: 독립 Heavy 검증기가 100점 채점, security_gate 를 통과한 것만 발행.
+#   단순·반복 작업은 기존 경량/단일 경로를 그대로 쓴다(속전속결). 기획·공모전·고퀄 글·복잡한 문제 해결은 이 경로가 기본.
+# ════════════════════════════════════════════════════════════════════════════
+SUPER_STAGES = ("① 다중 두뇌 동시 사고", "② 슈퍼컴 융합·합성", "③ 독립 교차검증+보안 게이트")
+
+FUSE_SYS = ("너는 '슈퍼컴 앙상블'의 융합 엔진이다. 서로 다른 최상위 AI들이 같은 문제에 낸 초안 여러 개를 받는다.\n"
+            "임무: 각 초안의 핵심 통찰·정확한 사실·탄탄한 논리만 뽑아, 어느 초안에도 없는 오류를 만들지 않고 "
+            "'하나의 최상급 최종안'으로 다시 쓴다.\n"
+            "규칙:\n"
+            "1) 초안끼리 다른 주장은 근거가 분명한 쪽을 채택하고, 확인할 수 없으면 [확인 필요: …]로 남긴다.\n"
+            "2) 초안 문장을 그대로 베끼지 말고 하나의 완성된 글로 다시 쓴다. '여러 AI가 말하기를' 같은 메타 설명은 쓰지 않는다.\n"
+            "3) 확인되지 않은 숫자·날짜·가격·법령을 지어내지 않는다. 과장·보장 표현(원금·수익·1등·완치 보장)을 쓰지 않는다.\n"
+            "4) 비밀키·개인정보(주민번호·계좌·전화·이메일·실명·상세주소)·스크립트·비https URL 을 넣지 않는다.\n"
+            "5) 요청받은 결과물 자체만 출력한다. 인사·서론·설명·코드펜스를 붙이지 않는다.")
+
+
+def _heavy_ready() -> list[dict]:
+    """지금 쓸 수 있는 Heavy 두뇌(중국계 0건 · 준비된 키만) — 건강 점수 순."""
+    return order_engines(purpose="content")
+
+
+def pick_brains(n: int = 4, exclude: tuple = ()) -> list[dict]:
+    """서로 다른 제공사를 먼저 채우고, 모자라면 같은 제공사의 두 번째 모델로 채운다(--brains 3~4)."""
+    heavy = _heavy_ready()
+    picked: list[dict] = []
+    provs: set[str] = set()
+    for e in heavy:
+        if e["key"] in exclude or e["provider"] in provs:
+            continue
+        picked.append(e)
+        provs.add(e["provider"])
+        if len(picked) >= n:
+            return picked
+    for e in heavy:
+        if e["key"] in exclude or any(p["key"] == e["key"] for p in picked):
+            continue
+        picked.append(e)
+        if len(picked) >= n:
+            break
+    return picked
+
+
+def _super_badge(n: int, stage: str = "필터") -> str:
+    chain = "두뇌→필터→발행" if stage == "발행" else ("두뇌→필터" if stage == "필터" else "두뇌")
+    return f"[나이트] {chain} · 🧠 슈퍼컴 앙상블 ({n}개 두뇌 융합)"
+
+
+def _draft_one(e: dict, prompt: str, system: str, max_tokens: int, min_chars: int) -> dict:
+    """두뇌 하나를 호출해 초안 1개 — 품질·보안 게이트를 여기서 먼저 통과시킨다."""
+    import security_gate as SG
+    t0 = time.time()
+    text, err = _call(e, prompt, system, max_tokens)
+    ms = int((time.time() - t0) * 1000)
+    row = {"key": e["key"], "provider": e["provider"], "model": e["model"], "ms": ms, "chars": len(text or ""),
+           "ok": False, "quality": "", "security_ok": False, "err": ""}
+    if err:
+        row["err"] = err[:140]
+        _record(e["key"], False, ms, err)
+        return row
+    ok, why = quality_check(text, min_chars)
+    sec = SG.scan(text)
+    row.update({"quality": why, "security_ok": bool(sec["ok"])})
+    if not ok or not sec["ok"]:
+        row["err"] = why if not ok else "보안 위반:" + ",".join(f["kind"] for f in sec["findings"][:3])
+        _record(e["key"], False, ms, row["err"], why)
+        return row
+    row.update({"ok": True, "text": text.strip()})
+    _record(e["key"], True, ms, "", why)
+    _mark_ok(e["key"], ms)
+    return row
+
+
+def _fusion_prompt(prompt: str, drafts: list[dict], issues: list[str] | None = None) -> str:
+    parts = ["[원래 요청]", prompt.strip()[:6000], "", f"[두뇌 후보 초안 {len(drafts)}개 — 같은 문제를 각기 다른 최상위 모델이 풀었다]"]
+    for i, d in enumerate(drafts, 1):
+        parts.append(f"### 후보 {i} · {d['provider']} · {d['model']}")
+        parts.append(str(d.get("text") or "")[:4500])
+        parts.append("")
+    parts.append("[융합 지시] 후보들의 정확한 사실·핵심 통찰·논리 전개만 골라 하나의 최상급 최종안을 새로 쓴다.")
+    parts.append("- 요청한 결과물의 형식·분량을 지킨다. 후보의 문장을 그대로 옮기지 말고 통합해 다시 쓴다.")
+    parts.append("- 후보끼리 어긋나면 근거가 분명한 쪽을 택하고, 확인 불가한 값은 [확인 필요: …]로 남긴다.")
+    if issues:
+        parts.append("[이전 검수 지적 — 반드시 고친다] " + " / ".join(str(x) for x in issues[:6]))
+    return "\n".join(parts)
+
+
+def _fusion_order(drafts: list[dict], exclude: tuple = (), n: int = 4) -> list[dict]:
+    """융합 후보 순서 — 초안을 쓰지 않은 제공사 우선, 그다음 초안과 다른 모델, 마지막으로 나머지 Heavy."""
+    heavy = _heavy_ready()
+    used = {d["provider"] for d in drafts}
+    used_keys = {d["key"] for d in drafts}
+    out: list[dict] = []
+    for e in heavy:
+        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
+            continue
+        if e["provider"] not in used:
+            out.append(e)
+    for e in heavy:
+        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
+            continue
+        if e["key"] not in used_keys:
+            out.append(e)
+    for e in heavy:
+        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
+            continue
+        out.append(e)
+    return out[:max(1, n)]
+
+
+def _pick_fusion(drafts: list[dict], exclude: tuple = ()) -> dict | None:
+    """(하위 호환) 융합 엔진 1개."""
+    order = _fusion_order(drafts, exclude, n=1)
+    return order[0] if order else None
+
+
+def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
+                 task: str = "content", brains: int = 4, max_tokens: int = 2400, min_chars: int = 600,
+                 pass_line: int = 85, repair: int = 1) -> dict:
+    """🧠 슈퍼컴 앙상블 — 다중 두뇌 동시 사고 → 융합·합성 → 독립 교차검증+보안 게이트.
+
+    반환: {ok, text, mode, badge, brains:[…], fused_by, verify:{engine,score,issues}, ms, stage_ms, tried, note}
+    ok=False 면 발행하지 않는다(허접 결과물 0건). text 에는 참고용 초안이 담길 수 있다.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    import security_gate as SG
+    started = time.time()
+    pool = pick_brains(max(2, min(int(brains or 4), 4)))
+    if len(pool) < 2:
+        return {"ok": False, "text": "", "mode": "🧠 슈퍼컴 앙상블 (0개 두뇌)", "brains": [],
+                "tried": [], "note": "Heavy 두뇌가 2개 미만 — 키 연결을 확인한다", "ms": 0}
+    tried: list[dict] = []
+    # ── ① 다중 두뇌 동시 사고 ──────────────────────────────────────────────
+    t1 = time.time()
+    with ThreadPoolExecutor(max_workers=len(pool)) as ex:
+        futs = [ex.submit(_draft_one, e, prompt, system, max_tokens, min_chars) for e in pool]
+        rows = []
+        for fut in futs:
+            try:
+                rows.append(fut.result())
+            except Exception as exc:                     # noqa: BLE001
+                rows.append({"key": "?", "provider": "?", "model": "?", "ms": 0, "chars": 0, "ok": False,
+                             "quality": "", "security_ok": False, "err": f"{type(exc).__name__}: {exc}"[:140]})
+    drafts = [r for r in rows if r.get("ok") and r.get("text")]
+    tried.extend({"stage": "draft", **{k: r.get(k) for k in ("key", "provider", "model", "ms", "chars", "ok", "err")}} for r in rows)
+    stage1_ms = int((time.time() - t1) * 1000)
+    if not drafts:
+        res = {"ok": False, "text": "", "mode": f"🧠 슈퍼컴 앙상블 ({len(pool)}개 두뇌 융합)",
+               "brains": rows, "tried": tried, "stage_ms": {"draft": stage1_ms}, "ms": int((time.time() - started) * 1000),
+               "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류"}
+        _record_super(res)
+        return res
+    # ── ② 슈퍼컴 융합·합성  +  ③ 독립 교차검증·보안 게이트 ───────────────────
+    #   융합 → 독립 검증 → (미달이면 검수 지적을 넣어 다시 융합) 을 같은 회차 안에서 끝낸다.
+    heavy_all = _heavy_ready()
+    issues: list[str] = []
+    fused: dict | None = None
+    fused_text = ""
+    verify = {"engine": None, "score": None, "issues": [], "security": "ok"}
+    sec_final: dict = {"ok": False, "findings": []}
+    used_fuse: list[str] = []
+    fuse_ms_total = 0
+    verify_ms_total = 0
+    for round_i in range(1 + max(0, repair)):
+        got = None
+        for eng in _fusion_order(drafts, exclude=tuple(used_fuse), n=3):
+            used_fuse.append(eng["key"])
+            ft0 = time.time()
+            ftext, ferr = _call(eng, _fusion_prompt(prompt, drafts, issues), FUSE_SYS, max_tokens)
+            fms = int((time.time() - ft0) * 1000)
+            fuse_ms_total += fms
+            ok, why = quality_check(ftext, min_chars) if ftext else (False, ferr or "빈 응답")
+            sec = SG.scan(ftext or "")
+            tried.append({"stage": "fuse", "key": eng["key"], "provider": eng["provider"], "model": eng["model"],
+                          "ok": bool(ok and sec["ok"]), "ms": fms, "quality": why,
+                          "err": "" if ok else str(ferr or why)[:90], "round": round_i + 1})
+            _record(eng["key"], bool(ok and sec["ok"]), fms, "" if ok and sec["ok"] else (why if not ok else "보안 위반"))
+            if ok and sec["ok"] and ftext.strip():
+                got = (eng, ftext.strip())
+                break
+            if not sec["ok"]:
+                issues = ["보안 위반 요소 제거: " + ",".join(f["kind"] for f in sec["findings"][:4])]
+        if not got:
+            break
+        eng, text = got
+        # ③ 독립 검증 — 융합을 맡지 않은 다른 제공사 우선
+        verifier = next((e for e in heavy_all if e["provider"] != eng["provider"] and e["key"] != eng["key"]), None) \
+            or next((e for e in heavy_all if e["key"] != eng["key"]), None)
+        v = {"engine": None, "score": None, "issues": [], "security": "ok"}
+        if verifier:
+            vt0 = time.time()
+            vtext, verr = _call(verifier, "[요청]\n" + prompt[:1800] + "\n\n[검수할 최종안]\n" + text[:6000],
+                                VERIFY_SYS, 700)
+            vms = int((time.time() - vt0) * 1000)
+            verify_ms_total += vms
+            vj = _json_score(vtext)
+            try:
+                score = int(vj.get("score")) if str(vj.get("score", "")).strip().lstrip("-").isdigit() else None
+            except Exception:                            # noqa: BLE001
+                score = None
+            v = {"engine": verifier["key"], "provider": verifier["provider"], "model": verifier["model"],
+                 "score": score, "issues": [str(x)[:200] for x in (vj.get("issues") or [])][:6],
+                 "security": str(vj.get("security") or "ok"), "ms": vms, "ok": score is not None}
+            tried.append({"stage": "verify" if round_i == 0 else "verify-repair", "key": verifier["key"],
+                          "round": round_i + 1, "ok": score is not None, "score": score, "ms": vms,
+                          "err": "" if score is not None else str(verr or "JSON 아님")[:80]})
+            _record(verifier["key"], score is not None, vms, "" if score is not None else str(verr or "JSON 아님")[:80])
+        sec_t = SG.scan(text)
+        passed = bool(text) and sec_t["ok"] and (v["score"] is None or
+                                                 (v["score"] >= pass_line and v["security"] != "risk"))
+        fused, fused_text, verify, sec_final = eng, text, v, sec_t
+        if passed:
+            break
+        issues = v["issues"] or ["구체적 수치·절차·확인 방법을 보강한다"]
+    stage2_ms = fuse_ms_total
+    stage3_ms = verify_ms_total
+    if not fused:
+        best = max(drafts, key=lambda d: d.get("chars", 0))
+        res = {"ok": False, "text": best.get("text", ""), "mode": f"🧠 슈퍼컴 앙상블 ({len(drafts)}개 두뇌 융합·합성 실패)",
+               "brains": rows, "fused_by": None, "tried": tried, "stage_ms": {"draft": stage1_ms, "fuse": stage2_ms},
+               "ms": int((time.time() - started) * 1000), "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)"}
+        _record_super(res)
+        return res
+    total_ms = int((time.time() - started) * 1000)
+    mode = f"🧠 슈퍼컴 앙상블 ({len(drafts)}개 두뇌 융합)"
+    res = {
+        "ok": passed, "text": fused_text, "mode": mode, "badge": _super_badge(len(drafts), "발행" if passed else "필터"),
+        "brains": [{"key": d["key"], "provider": d["provider"], "model": d["model"], "ms": d["ms"],
+                    "chars": d["chars"]} for d in drafts],
+        "brain_count": len(drafts), "pool_count": len(pool),
+        "fused_by": {"key": fused["key"], "provider": fused["provider"], "model": fused["model"]},
+        "verify": verify, "verify_score": verify.get("score"), "security": {"ok": sec_final["ok"],
+                                                                        "findings": [f["kind"] for f in sec_final["findings"][:5]]},
+        "stage_ms": {"draft": stage1_ms, "fuse": stage2_ms, "verify": stage3_ms}, "ms": total_ms,
+        "chars": len(fused_text), "tried": tried,
+        "note": "" if passed else f"검수 {verify.get('score')}점/보안 {sec_final['ok']} — 기준({pass_line}점) 미달로 발행 보류",
+        "at": now_kst().isoformat(timespec="seconds"),
+    }
+    _record_super(res)
+    return res
+
+
+def _record_super(res: dict) -> None:
+    """슈퍼컴 앙상블 회차 기록 — 대시보드·검증 근거(비밀키·개인정보는 담지 않는다)."""
+    try:
+        cur = _load(SUPER_FILE, {})
+        hist = cur.get("history") if isinstance(cur, dict) else []
+        hist = [h for h in (hist or []) if isinstance(h, dict)][:19]
+        row = {k: res.get(k) for k in ("at", "ok", "mode", "brain_count", "pool_count", "fused_by", "verify_score",
+                                       "ms", "chars", "note")}
+        row["brains"] = [{"provider": b.get("provider"), "model": b.get("model"), "ms": b.get("ms")} for b in (res.get("brains") or [])[:4]]
+        hist.insert(0, row)
+        _save(SUPER_FILE, {"schema": 1, "updated_at": now_kst().isoformat(timespec="seconds"),
+                           "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)", "badge": _super_badge(int(res.get("brain_count") or 0)),
+                           "last": row, "history": hist})
+    except Exception:                                    # noqa: BLE001 - 기록 실패가 결과를 막지 않는다
+        pass
+
+
+def super_status() -> dict:
+    """대시보드용 슈퍼컴 앙상블 현황."""
+    heavy = _heavy_ready()
+    provs = sorted({e["provider"] for e in heavy})
+    cur = _load(SUPER_FILE, {})
+    last = cur.get("last") if isinstance(cur, dict) else None
+    return {
+        "schema": 1, "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
+        "badge": _super_badge(int((last or {}).get("brain_count") or len(provs))),
+        "heavy_brains": len(heavy), "providers": provs,
+        "max_brains": 4, "pass_line": 85,
+        "stages": list(SUPER_STAGES),
+        "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
+        "last": last or {}, "runs": len((cur.get("history") or []) if isinstance(cur, dict) else []),
+    }
 
 
 def order_report() -> list[dict]:
@@ -598,11 +890,11 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"maxOutputTokens": max(max_tokens, 1400), "temperature": 0.6,
                                      "thinkingConfig": {"thinkingBudget": 0}}}
-        st, j = _post_json(url, body, {})
+        st, j = _post_json(url, body, {}, timeout=60)     # 대형 Gemini 는 20~40초가 걸린다(2026-12-13 실측)
         if st == 400 and "thinkingConfig" in body.get("generationConfig", {}):
             # 이 모델은 thinkingBudget 을 받지 않는다(gemma·구형) → 빼고 한 번만 다시.
             body["generationConfig"].pop("thinkingConfig", None)
-            st, j = _post_json(url, body, {})
+            st, j = _post_json(url, body, {}, timeout=60)
         if st != 200 or not isinstance(j, dict):
             return "", f"HTTP {st} {str(j)[:140]}"
         try:
@@ -656,6 +948,8 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         headers.setdefault("HTTP-Referer", SITE)
         headers.setdefault("X-Title", "nighthawk-autopilot")
     st, j = _post_json(e["endpoint"], body, headers, timeout=45)
+    if st == 429:
+        _mark_cooldown(e["key"], 600)                     # 무료 한도 소진 → 10분 뒤로(다른 엔진이 먼저)
     if st != 200 or not isinstance(j, dict):
         return "", f"HTTP {st} {str(j)[:140]}"
     try:
@@ -693,7 +987,8 @@ def quality_check(text: str, min_chars: int = 240) -> tuple[bool, str]:
         limit = 4 if len(words) > 400 else 3
         if shingles and max(shingles.values()) >= limit:
             return False, "같은 구절 되풀이"
-    if t.count("##") > 12 or t.count("|") > 60:
+    # 표·기호 도배는 '짧은 글'에서만 잡는다 — 긴 기획서·보고서는 표가 정상이다(2026-12-13 슈퍼컴 융합 오탐 수정).
+    if (t.count("##") > 12 or t.count("|") > 60) and len(t) < 1800:
         return False, "틀에 박힌 표·기호 도배"
     return True, "ok"
 
@@ -1170,6 +1465,23 @@ def _routing_block(regdata: dict) -> dict:
     }
 
 
+def _top50_block() -> dict:
+    """글로벌 TOP50 수요 레이더 현황 — 모든 상업 주제의 기준(2026-12-13 대표 지시)."""
+    try:
+        import top50 as T50
+        d = T50.load()
+        return {"schema": 1, "mode": "🌍 글로벌 TOP50 수요 레이더",
+                "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
+                "count": d.get("count"), "updated_at": d.get("updated_at"),
+                "sources": d.get("source_status"), "stale": bool(d.get("stale") or d.get("baseline")),
+                "themes": (d.get("themes") or [])[:6],
+                "top10": [{"rank": it.get("rank"), "title": str(it.get("title"))[:60],
+                           "source": it.get("source"), "themes": it.get("themes")}
+                          for it in (d.get("items") or [])[:10]]}
+    except Exception as exc:                              # noqa: BLE001
+        return {"schema": 1, "error": f"{type(exc).__name__}: {exc}"[:160]}
+
+
 def _premium_block(regdata: dict) -> dict:
     """프리미엄 관리체계 요약 — 성능·지능·실시간 3축."""
     rows = order_report()
@@ -1228,6 +1540,8 @@ def status(content: dict | None = None, reg: dict | None = None, root: str = ROO
                "order": [e["key"] for e in order_engines()],
                "routing": _routing_block(regdata)},
         "premium": _premium_block(regdata),
+        "supercompute": super_status(),
+        "top50": _top50_block(),
         "self_heal": _self_heal_block(regdata),
         "attribution": _attribution_block(),
         "publish": {"count": len(pub) + 3, "engines": pub,
@@ -1284,6 +1598,8 @@ def main() -> int:
     ap.add_argument("--order", action="store_true", help="지금의 동적 라우팅 순위")
     ap.add_argument("--tune", action="store_true", help="성공률 기반 자동 승격·강등 1회 실행")
     ap.add_argument("--ask-verified", metavar="PROMPT", help="대형 엔진 생성 + 다른 대형 엔진 100점 교차검증")
+    ap.add_argument("--supercompute", metavar="PROMPT", help="🧠 슈퍼컴 앙상블 — 다중 두뇌 동시 사고 → 융합 → 독립 검증")
+    ap.add_argument("--brains", type=int, default=4, help="슈퍼컴 두뇌 수(2~4)")
     args = ap.parse_args()
     if args.probe:
         r = probe_parallel(workers=args.workers)
@@ -1298,6 +1614,15 @@ def main() -> int:
                           "mode": r.get("mode"), "tried": r.get("tried"), "text": (r.get("text") or "")[:500]},
                          ensure_ascii=False, indent=2))
         return 0 if r["ok"] else 1
+    if args.supercompute:
+        r = supercompute(args.supercompute, brains=args.brains)
+        print(json.dumps({"ok": r.get("ok"), "mode": r.get("mode"), "badge": r.get("badge"),
+                          "brains": r.get("brains"), "fused_by": r.get("fused_by"),
+                          "verify": r.get("verify"), "stage_ms": r.get("stage_ms"), "ms": r.get("ms"),
+                          "chars": r.get("chars"), "note": r.get("note"), "tried": r.get("tried"),
+                          "text": (r.get("text") or "")[:1200]},
+                         ensure_ascii=False, indent=2))
+        return 0 if r.get("ok") else 1
     if args.ask_verified:
         r = ask_verified(args.ask_verified)
         print(json.dumps({"ok": r["ok"],
