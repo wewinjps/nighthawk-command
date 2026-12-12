@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-13T07:00:33+09:00",
+  "updated_at": "2026-12-13T07:06:26+09:00",
   "note": "캡틴 AI·나이트호크 공용 무료 엔진 레지스트리. 중국계 모델 0건 · 유료 0원 · 키는 환경변수에만.",
   "policy": {
     "free_only": true,
@@ -29,6 +29,7 @@
       "region": "미국",
       "model": "openai/gpt-oss-20b",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -46,7 +47,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 777.6,
-      "rank": 6,
+      "rank": 5,
       "speed_ms": 357
     },
     {
@@ -56,6 +57,7 @@
       "region": "미국",
       "model": "openai/gpt-oss-safeguard-20b",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -73,7 +75,7 @@
       "probe_ok": true,
       "health": "주의",
       "score": 727.6,
-      "rank": 10,
+      "rank": 9,
       "speed_ms": 276
     },
     {
@@ -83,6 +85,7 @@
       "region": "미국",
       "model": "openai/gpt-oss-120b",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -100,7 +103,7 @@
       "probe_ok": true,
       "health": "주의",
       "score": 722.5,
-      "rank": 11,
+      "rank": 10,
       "speed_ms": 455
     },
     {
@@ -110,6 +113,7 @@
       "region": "사우디/미국",
       "model": "allam-2-7b",
       "tier": 3,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -137,6 +141,7 @@
       "region": "미국",
       "model": "gemini-3.5-flash-lite",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -166,6 +171,7 @@
       "region": "미국",
       "model": "gemini-3.1-flash-lite",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -185,7 +191,7 @@
       "probe_ok": true,
       "health": "주의",
       "score": 713.8,
-      "rank": 12,
+      "rank": 11,
       "speed_ms": 853
     },
     {
@@ -195,6 +201,7 @@
       "region": "미국",
       "model": "gemini-flash-lite-latest",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -224,6 +231,7 @@
       "region": "미국",
       "model": "gemini-3.6-flash",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -253,6 +261,7 @@
       "region": "미국",
       "model": "gemini-flash-latest",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -282,6 +291,7 @@
       "region": "미국",
       "model": "gemini-3.8-flash",
       "tier": 3,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -311,6 +321,7 @@
       "region": "미국",
       "model": "gemini-3.7-flash",
       "tier": 3,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -340,6 +351,7 @@
       "region": "미국",
       "model": "gemma-4-26b-a4b-it",
       "tier": 3,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -369,6 +381,7 @@
       "region": "미국",
       "model": "gemma-4-31b-it",
       "tier": 3,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -398,6 +411,7 @@
       "region": "미국",
       "model": "liquid/lfm-3-1.7b:free",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -425,6 +439,7 @@
       "region": "미국",
       "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
       "tier": 1,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -442,7 +457,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 735.5,
-      "rank": 8,
+      "rank": 7,
       "speed_ms": 2949
     },
     {
@@ -452,6 +467,7 @@
       "region": "글로벌",
       "model": "openrouter/free",
       "tier": 2,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -479,6 +495,7 @@
       "region": "미국",
       "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -496,7 +513,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 731.4,
-      "rank": 9,
+      "rank": 8,
       "speed_ms": 2713
     },
     {
@@ -506,6 +523,7 @@
       "region": "미국",
       "model": "nvidia/nemotron-3.5-super-vl:free",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -513,17 +531,17 @@
       ],
       "avg_ms": 2198,
       "ok": 3,
-      "fail": 0,
-      "last_error": "",
-      "success_rate": 1.0,
+      "fail": 1,
+      "last_error": "빈 응답(reasoning만 소모)",
+      "success_rate": 0.75,
       "last_ok_at": "2026-12-13T06:52:23+09:00",
-      "last_at": "2026-12-13T06:52:23+09:00",
+      "last_at": "2026-12-13T07:01:38+09:00",
       "probe_ms": 2238,
       "probe_at": "2026-12-13T06:52:23+09:00",
       "probe_ok": true,
-      "health": "양호",
-      "score": 890.1,
-      "rank": 3,
+      "health": "주의",
+      "score": 640.1,
+      "rank": 12,
       "speed_ms": 3018
     },
     {
@@ -533,6 +551,7 @@
       "region": "미국",
       "model": "meta/muse-ember-1.1:free",
       "tier": 2,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -550,7 +569,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 865.9,
-      "rank": 5,
+      "rank": 4,
       "speed_ms": 2404
     },
     {
@@ -560,6 +579,7 @@
       "region": "미국",
       "model": "nvidia/nemotron-3.5-lightning:free",
       "tier": 2,
+      "class": "light",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -577,7 +597,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 756.9,
-      "rank": 7,
+      "rank": 6,
       "speed_ms": 4859
     },
     {
@@ -587,6 +607,7 @@
       "region": "미국",
       "model": "recursive/flint-v1.1:free",
       "tier": 3,
+      "class": "heavy",
       "state": "연결됨",
       "key_source": "Secrets/환경변수",
       "env": [
@@ -614,6 +635,7 @@
       "region": "유럽",
       "model": "openai",
       "tier": 3,
+      "class": "light",
       "state": "가동",
       "key_source": "키 불필요",
       "env": [],
@@ -629,7 +651,7 @@
       "probe_ok": true,
       "health": "양호",
       "score": 880.1,
-      "rank": 4,
+      "rank": 3,
       "speed_ms": 462
     }
   ],

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:00:33+09:00",
+  "updated_at": "2026-12-13T07:06:26+09:00",
   "engines_total": 33,
-  "engines_ready": 25,
+  "engines_ready": 27,
   "ai": {
     "count": 22,
     "ready": 22,
@@ -14,6 +14,7 @@
         "region": "미국",
         "model": "openai/gpt-oss-20b",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -31,7 +32,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 777.6,
-        "rank": 6,
+        "rank": 5,
         "speed_ms": 357
       },
       {
@@ -41,6 +42,7 @@
         "region": "미국",
         "model": "openai/gpt-oss-safeguard-20b",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -58,7 +60,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 727.6,
-        "rank": 10,
+        "rank": 9,
         "speed_ms": 276
       },
       {
@@ -68,6 +70,7 @@
         "region": "미국",
         "model": "openai/gpt-oss-120b",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -85,7 +88,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 722.5,
-        "rank": 11,
+        "rank": 10,
         "speed_ms": 455
       },
       {
@@ -95,6 +98,7 @@
         "region": "사우디/미국",
         "model": "allam-2-7b",
         "tier": 3,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -122,6 +126,7 @@
         "region": "미국",
         "model": "gemini-3.5-flash-lite",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -151,6 +156,7 @@
         "region": "미국",
         "model": "gemini-3.1-flash-lite",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -170,7 +176,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 713.8,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 853
       },
       {
@@ -180,6 +186,7 @@
         "region": "미국",
         "model": "gemini-flash-lite-latest",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -209,6 +216,7 @@
         "region": "미국",
         "model": "gemini-3.6-flash",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -238,6 +246,7 @@
         "region": "미국",
         "model": "gemini-flash-latest",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -267,6 +276,7 @@
         "region": "미국",
         "model": "gemini-3.8-flash",
         "tier": 3,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -296,6 +306,7 @@
         "region": "미국",
         "model": "gemini-3.7-flash",
         "tier": 3,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -325,6 +336,7 @@
         "region": "미국",
         "model": "gemma-4-26b-a4b-it",
         "tier": 3,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -354,6 +366,7 @@
         "region": "미국",
         "model": "gemma-4-31b-it",
         "tier": 3,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -383,6 +396,7 @@
         "region": "미국",
         "model": "liquid/lfm-3-1.7b:free",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -410,6 +424,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "tier": 1,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -427,7 +442,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 735.5,
-        "rank": 8,
+        "rank": 7,
         "speed_ms": 2949
       },
       {
@@ -437,6 +452,7 @@
         "region": "글로벌",
         "model": "openrouter/free",
         "tier": 2,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -464,6 +480,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -481,7 +498,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 731.4,
-        "rank": 9,
+        "rank": 8,
         "speed_ms": 2713
       },
       {
@@ -491,6 +508,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -498,17 +516,17 @@
         ],
         "avg_ms": 2198,
         "ok": 3,
-        "fail": 0,
-        "last_error": "",
-        "success_rate": 1.0,
+        "fail": 1,
+        "last_error": "빈 응답(reasoning만 소모)",
+        "success_rate": 0.75,
         "last_ok_at": "2026-12-13T06:52:23+09:00",
-        "last_at": "2026-12-13T06:52:23+09:00",
+        "last_at": "2026-12-13T07:01:38+09:00",
         "probe_ms": 2238,
         "probe_at": "2026-12-13T06:52:23+09:00",
         "probe_ok": true,
-        "health": "양호",
-        "score": 890.1,
-        "rank": 3,
+        "health": "주의",
+        "score": 640.1,
+        "rank": 12,
         "speed_ms": 3018
       },
       {
@@ -518,6 +536,7 @@
         "region": "미국",
         "model": "meta/muse-ember-1.1:free",
         "tier": 2,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -535,7 +554,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 865.9,
-        "rank": 5,
+        "rank": 4,
         "speed_ms": 2404
       },
       {
@@ -545,6 +564,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3.5-lightning:free",
         "tier": 2,
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -562,7 +582,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 756.9,
-        "rank": 7,
+        "rank": 6,
         "speed_ms": 4859
       },
       {
@@ -572,6 +592,7 @@
         "region": "미국",
         "model": "recursive/flint-v1.1:free",
         "tier": 3,
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -599,6 +620,7 @@
         "region": "유럽",
         "model": "openai",
         "tier": 3,
+        "class": "light",
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
@@ -614,14 +636,13 @@
         "probe_ok": true,
         "health": "양호",
         "score": 880.1,
-        "rank": 4,
+        "rank": 3,
         "speed_ms": 462
       }
     ],
     "order": [
       "groq-allam-2-7b",
       "openrouter-lfm3",
-      "openrouter-nemotron35-vl",
       "pollinations-openai",
       "openrouter-muse-ember",
       "groq-gptoss-20b",
@@ -631,6 +652,7 @@
       "groq-gptoss-safeguard",
       "groq-gptoss-120b",
       "gemini-31-flash-lite",
+      "openrouter-nemotron35-vl",
       "gemini-35-flash-lite",
       "gemini-flash-lite-latest",
       "openrouter-auto-free",
@@ -649,7 +671,6 @@
       "order": [
         "groq-allam-2-7b",
         "openrouter-lfm3",
-        "openrouter-nemotron35-vl",
         "pollinations-openai",
         "openrouter-muse-ember",
         "groq-gptoss-20b",
@@ -659,6 +680,7 @@
         "groq-gptoss-safeguard",
         "groq-gptoss-120b",
         "gemini-31-flash-lite",
+        "openrouter-nemotron35-vl",
         "gemini-35-flash-lite",
         "gemini-flash-lite-latest",
         "openrouter-auto-free",
@@ -691,21 +713,52 @@
           "gemini-flash-lite-latest"
         ],
         "2": [
-          "openrouter-nemotron35-vl",
           "openrouter-muse-ember",
           "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-ultra",
           "groq-gptoss-120b",
+          "openrouter-nemotron35-vl",
           "openrouter-auto-free",
           "gemini-flash-latest",
           "gemini-36-flash"
         ]
       },
+      "brain": {
+        "heavy": [
+          "openrouter-muse-ember",
+          "openrouter-nemotron3-ultra",
+          "groq-gptoss-120b",
+          "openrouter-nemotron35-vl",
+          "gemini-flash-latest",
+          "gemini-36-flash",
+          "gemini-37-flash",
+          "openrouter-flint",
+          "gemini-gemma-4-26b",
+          "gemini-38-flash",
+          "gemini-gemma-4-31b"
+        ],
+        "light": [
+          "groq-allam-2-7b",
+          "openrouter-lfm3",
+          "pollinations-openai",
+          "groq-gptoss-20b",
+          "openrouter-nemotron35-lightning",
+          "openrouter-nemotron3-nano",
+          "groq-gptoss-safeguard",
+          "gemini-31-flash-lite",
+          "gemini-35-flash-lite",
+          "gemini-flash-lite-latest",
+          "openrouter-auto-free"
+        ],
+        "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
+        "heavy_count": 11,
+        "light_count": 11
+      },
       "fastest": {
         "key": "groq-gptoss-20b",
         "ms": 447
       },
-      "avg_success_rate": 0.79,
+      "avg_success_rate": 0.779,
       "healthy": 22,
       "live": 22,
       "top5": [
@@ -722,12 +775,6 @@
           "rate": 1.0
         },
         {
-          "key": "openrouter-nemotron35-vl",
-          "score": 890.1,
-          "ms": 2198,
-          "rate": 1.0
-        },
-        {
           "key": "pollinations-openai",
           "score": 880.1,
           "ms": 2398,
@@ -738,13 +785,19 @@
           "score": 865.9,
           "ms": 2682,
           "rate": 1.0
+        },
+        {
+          "key": "groq-gptoss-20b",
+          "score": 777.6,
+          "ms": 447,
+          "rate": 0.8
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T07:00:33+09:00",
+    "updated_at": "2026-12-13T07:06:26+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -779,6 +832,29 @@
       "ernie",
       "hunyuan"
     ]
+  },
+  "self_heal": {
+    "schema": 1,
+    "at": "2026-12-13T07:06:26+09:00",
+    "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
+    "engine_autotune": {
+      "demoted": [],
+      "demoted_count": 0,
+      "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
+    },
+    "queue": {
+      "direct_live": 21,
+      "waiting_login": 37,
+      "backlog_cap_per_run": 8,
+      "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
+    },
+    "blocked_login": 7,
+    "guards": [
+      "100점 품질 게이트",
+      "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
+      "platform_rate_guard(채널별 하루 상한·간격·중복 지문)"
+    ],
+    "loop_rule": "가드 3종을 통과한 것만 발행 — 무한 루프가 스팸·저품질로 이어지지 않는다"
   },
   "publish": {
     "count": 11,
@@ -893,6 +969,58 @@
         "state": "대기(키 필요)",
         "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
         "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)"
+      },
+      {
+        "key": "telegraph",
+        "label": "Telegraph (무료 · 무캡차)",
+        "kind": "즉시 공개",
+        "cost": "0원",
+        "requires": [
+          "TELEGRAPH_ACCESS_TOKEN"
+        ],
+        "ready": true,
+        "state": "가동",
+        "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
+        "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한"
+      },
+      {
+        "key": "indexnow",
+        "label": "IndexNow (검색엔진 색인 핑)",
+        "kind": "무키 즉시 가동",
+        "cost": "0원",
+        "requires": [],
+        "ready": true,
+        "state": "즉시 가동(키 불필요)",
+        "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
+        "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)"
+      },
+      {
+        "key": "pinterest",
+        "label": "Pinterest (핀 발행)",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "PINTEREST_ACCESS_TOKEN",
+          "PINTEREST_BOARD_ID"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
+        "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로"
+      },
+      {
+        "key": "instagram",
+        "label": "Instagram (Graph API)",
+        "kind": "키 1회 연결",
+        "cost": "0원",
+        "requires": [
+          "IG_ACCESS_TOKEN",
+          "IG_USER_ID"
+        ],
+        "ready": false,
+        "state": "대기(키 필요)",
+        "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
+        "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입"
       }
     ],
     "github_actions": {
@@ -908,7 +1036,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 54,
+      "pages": 60,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -920,7 +1048,7 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 33,
+    "total": 34,
     "by_category": {
       "brief": 2,
       "content": 6,

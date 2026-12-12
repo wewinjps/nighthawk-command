@@ -231,6 +231,7 @@ def _readiness(e: dict) -> bool:
 
 
 HEALTH_FILE = os.path.join(DATA, "engine-health.json")
+TUNE_FILE = os.path.join(DATA, "engine-tuning.json")      # 매 회차 자동 승격/강등 결과(2026-12-13)
 COOL_SECONDS = 300          # 연속 실패 엔진은 5분 쉰다(그 사이 다른 엔진이 맨 앞)
 
 
@@ -267,10 +268,13 @@ def engine_health(e: dict) -> dict:
     avg = int(st.get("avg_ms", 0) or 0) or int(h.get("probe_ms", 0) or 0) or int(e.get("speed_ms", 0) or 2000)
     streak = int(h.get("streak_fail", 0) or 0)
     cooling = float(h.get("cooldown_until", 0) or 0) > time.time()
-    score = rate * 1000 - avg / 20 - streak * 150 - (600 if cooling else 0)
+    tune = _tune_row(e["key"])
+    score = rate * 1000 - avg / 20 - streak * 150 - (600 if cooling else 0) - (250 if tune.get("demoted") else 0)
     if not total and not probed:
         score -= 60                                  # 검증된 엔진을 먼저 세운다(미검증은 한 발 뒤)
-    if cooling:
+    if tune.get("demoted"):
+        state = "자동 강등"
+    elif cooling:
         state = "쿨다운"
     elif not total and not probed:
         state = "검증전"
@@ -284,7 +288,8 @@ def engine_health(e: dict) -> dict:
             "ok": ok, "fail": fail, "streak_fail": streak, "cooling": cooling, "state": state,
             "last_ok_at": st.get("last_ok_at", "") or h.get("last_ok_at", ""),
             "last_at": st.get("last_at", ""), "probe_ms": int(h.get("probe_ms", 0) or 0),
-            "probe_at": h.get("probe_at", ""), "probe_ok": bool(h.get("probe_ok"))}
+            "probe_at": h.get("probe_at", ""), "probe_ok": bool(h.get("probe_ok")),
+            "demoted": bool(tune.get("demoted")), "tune_why": tune.get("why", "")}
 
 
 def _mark_cooldown(key: str, seconds: int = COOL_SECONDS) -> None:
@@ -311,8 +316,56 @@ HEAVY_TASKS = ("content", "doc", "plan", "verify", "review", "code")   # 본문�
 LIGHT_TASKS = ("aux", "summary", "classify", "tag", "title", "quick")    # 요약·태그·분류·보조
 
 
+def _tuning() -> dict:
+    t = _load(TUNE_FILE, {})
+    return t if isinstance(t, dict) else {}
+
+
+def _tune_row(key: str) -> dict:
+    row = _tuning().get(key)
+    return row if isinstance(row, dict) else {}
+
+
+def auto_tune(min_samples: int = 4) -> dict:
+    """매 회차 스스로 엔진을 승격/강등한다(사람 손 0).
+
+    · 성공률 < 0.5 이고 표본 ≥ min_samples → 강등(heavy 자격 박탈 + 점수 −250)
+    · 성공률 ≥ 0.9 이고 평균 응답 < 8초 → 승격(강등 해제)
+    · 결과는 data/engine-tuning.json — 화면·순위가 다음 회차부터 즉시 반영된다.
+    """
+    cur = _tuning()
+    out = {"schema": 1, "at": now_kst().isoformat(timespec="seconds"), "demoted": [], "promoted": [], "kept": 0}
+    for e in AI_ENGINES:
+        if not _readiness(e):
+            continue
+        hh = engine_health(e)
+        ok, fail = int(hh.get("ok", 0)), int(hh.get("fail", 0))
+        total = ok + fail
+        row = dict(cur.get(e["key"]) or {})
+        rate = hh.get("success_rate", 0)
+        if total >= min_samples and rate < 0.5:
+            if not row.get("demoted"):
+                row.update({"demoted": True, "why": f"성공률 {rate:.2f}({ok}/{total}) — 자동 강등",
+                            "at": out["at"]})
+                out["demoted"].append({"key": e["key"], "why": row["why"]})
+            cur[e["key"]] = row
+        elif total >= min_samples and rate >= 0.9 and int(hh.get("avg_ms", 99999)) < 8000:
+            if row.get("demoted"):
+                row.update({"demoted": False, "why": f"성공률 {rate:.2f}·{hh.get('avg_ms')}ms — 자동 승격",
+                            "at": out["at"]})
+                out["promoted"].append({"key": e["key"], "why": row["why"]})
+            cur[e["key"]] = row
+            out["kept"] += 1
+    _save(TUNE_FILE, cur)
+    return out
+
+
 def engine_class(e: dict) -> str:
-    return str(e.get("class") or ("heavy" if int(e.get("tier", 3)) <= 2 else "light"))
+    """강등된 엔진은 heavy(본문·검수) 자격을 잃는다 — 초소형 모델과 같은 취급."""
+    base = str(e.get("class") or ("heavy" if int(e.get("tier", 3)) <= 2 else "light"))
+    if _tune_row(e["key"]).get("demoted"):
+        return "light"
+    return base
 
 
 def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> list[dict]:
@@ -1039,6 +1092,30 @@ def registry() -> dict:
     }
 
 
+def _self_heal_block(regdata: dict) -> dict:
+    """매 회차 스스로 도는 자가 관리 요약 — 누가 봐도 '지금 돌고 있는지'가 보이게."""
+    tune = _tuning()
+    demoted = [k for k, v in tune.items() if isinstance(v, dict) and v.get("demoted")]
+    q = _load(os.path.join(DATA, "pending-publish.json"), {}) or {}
+    items = q.get("items") or []
+    direct = sum(1 for x in items if isinstance(x, dict) and x.get("platform_key") == "live_direct")
+    waiting = sum(1 for x in items if isinstance(x, dict) and x.get("status") in ("대기", "보류"))
+    blocked = _load(os.path.join(DATA, "blocked-for-pickle.json"), {}) or {}
+    return {
+        "schema": 1, "at": now_kst().isoformat(timespec="seconds"),
+        "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
+        "engine_autotune": {"demoted": demoted[:10], "demoted_count": len(demoted),
+                            "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"},
+        "queue": {"direct_live": direct, "waiting_login": waiting,
+                  "backlog_cap_per_run": int(os.environ.get("NH_BACKLOG_PER_RUN", "8")),
+                  "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"},
+        "blocked_login": int(blocked.get("count") or 0),
+        "guards": ["100점 품질 게이트", "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
+                   "platform_rate_guard(채널별 하루 상한·간격·중복 지문)"],
+        "loop_rule": "가드 3종을 통과한 것만 발행 — 무한 루프가 스팸·저품질로 이어지지 않는다",
+    }
+
+
 def _routing_block(regdata: dict) -> dict:
     """동적 속도·품질 라우팅 현황 — 대시보드가 그대로 그린다."""
     rows = order_report()
@@ -1127,6 +1204,7 @@ def status(content: dict | None = None, reg: dict | None = None, root: str = ROO
                "order": [e["key"] for e in order_engines()],
                "routing": _routing_block(regdata)},
         "premium": _premium_block(regdata),
+        "self_heal": _self_heal_block(regdata),
         "publish": {"count": len(pub) + 3, "engines": pub,
                     "adapters": adapters.get("adapters") or [],
                     "github_actions": gh, "github_pages": live},
@@ -1158,6 +1236,7 @@ def build_all(content: dict, reg: dict, root: str = ROOT, *, dry_run: bool = Fal
         try:
             # 오래된 엔진 몇 개만 다시 실측한다(무료 한도 보호 · 상태판을 살아 있게).
             out["health"] = health_refresh(stale_hours=6, max_n=4, workers=4)
+            out["tuning"] = auto_tune()               # 실패·지연 엔진 자동 강등 / 정상 엔진 승격
         except Exception as exc:                          # noqa: BLE001 - 실측 실패가 회차를 멈추지 않는다
             out["health"] = {"probed": 0, "error": f"{type(exc).__name__}: {exc}"[:160]}
         out["status"] = status(content, reg, root)
@@ -1178,6 +1257,7 @@ def main() -> int:
     ap.add_argument("--ask-parallel", metavar="PROMPT", help="상위 엔진 N개를 동시에 태워 첫 통과 답 사용")
     ap.add_argument("--racers", type=int, default=3)
     ap.add_argument("--order", action="store_true", help="지금의 동적 라우팅 순위")
+    ap.add_argument("--tune", action="store_true", help="성공률 기반 자동 승격·강등 1회 실행")
     ap.add_argument("--ask-verified", metavar="PROMPT", help="대형 엔진 생성 + 다른 대형 엔진 100점 교차검증")
     args = ap.parse_args()
     if args.probe:
@@ -1202,6 +1282,9 @@ def main() -> int:
                           "tried": r.get("tried"), "text": (r.get("text") or "")[:400]},
                          ensure_ascii=False, indent=2))
         return 0 if r["ok"] else 1
+    if args.tune:
+        print(json.dumps(auto_tune(), ensure_ascii=False, indent=2))
+        return 0
     if args.order:
         for r in order_report():
             print(f"{r['rank']:>2}. {'O' if r['ready'] else ' '} {r['key']:<32} score {r['score']:>7} "

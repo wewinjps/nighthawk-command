@@ -51,6 +51,8 @@ TOOLS_PER_RUN = 2          # 웹툴 새 페이지
 # 2026-12-13 대표 지시 "일거리가 밀려있는게 싫다" — 카드가 회차에 그대로 라이브로 직행하도록 가이드 몫을 늘린다.
 #  (본문 400자 미만·중복 제목·개인정보·금칙어는 그대로 거른다 — 허접 페이지 0건 원칙 유지)
 GUIDES_PER_RUN = int(os.environ.get("NH_GUIDES_PER_RUN", "6"))
+# 2026-12-13 대표 지시 "일처리 안 밀리는 시스템" — 지난 회차에 못 올린 카드를 이번 회차에 소진한다.
+BACKLOG_PER_RUN = int(os.environ.get("NH_BACKLOG_PER_RUN", "8"))
 POPS_PER_RUN = 3           # POP 틀 상세 페이지(이번 회차 신규 3종)
 DAILY_PAGE_CAP = 240       # 하루 새 페이지 상한(넘으면 카탈로그·검증으로 실적 유지)
 VERIFY_PER_RUN = 5         # 이전에 배포한 URL HTTP 재검증 건수
@@ -1216,7 +1218,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
     """회차마다 실제 라이브 페이지를 만들고 배포한다. 어떤 실패도 회차를 멈추지 않는다."""
     t0 = _now()
     out = {"ok": False, "pages": [], "catalog": None, "verified": [], "git": {}, "error": "",
-           "counts": {}, "done_entries": [], "recent": []}
+           "counts": {}, "done_entries": [], "recent": [], "backlog": []}
     try:
         for d in (TOOL_DIR, GUIDE_DIR, POP_DIR):
             if not dry_run:
@@ -1254,6 +1256,11 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
             if budget < (TOOLS_PER_RUN + GUIDES_PER_RUN):
                 capped = True
 
+        # ── 적체 소진(2026-12-13) — 지난 회차 '대기' 카드를 이번 회차에 라이브로 직행시킨다 ──
+        backlog = _backlog_candidates(reg, max(0, BACKLOG_PER_RUN))
+        for b in backlog:
+            jobs.append(("backlog", b))
+
         rendered: list[tuple[str, dict, str, str]] = []   # (kind, obj, path, url)
         skipped_dup = 0
         for kind, obj in jobs:
@@ -1262,6 +1269,8 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                     title = obj["title"]
                 elif kind == "guide":
                     title = _guide_title(obj)
+                elif kind == "backlog":
+                    title = obj["title"]
                 else:
                     title = scrub(obj.get("title") or "POP 틀")
                 if title.strip() in published_titles:
@@ -1273,6 +1282,9 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 elif kind == "guide":
                     page = _guide_page(obj, _related_tools(None, 3))
                     rel = f"guides/{_guide_slug(obj)}.html"
+                elif kind == "backlog":
+                    page = _guide_page(obj, _related_tools(None, 3))
+                    rel = obj["rel"]
                 else:
                     page = _pop_page(obj)
                     rel = f"pop-templates/{_pop_slug(obj)}.html"
@@ -1310,6 +1322,16 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 f.write(catalog_html)
             with open(HUB_PATH, "w", encoding="utf-8") as f:
                 f.write(hub_html)
+
+        # 적체 소진분 → 대기열 완료 기록(다음 회차에 다시 쌓이지 않는다)
+        back_done = 0
+        if not dry_run and backlog:
+            try:
+                back_done = _mark_backlog_done(backlog, rendered, reg, _iso())
+            except Exception as exc:                  # noqa: BLE001
+                print(f"[live] 적체 소진 기록 실패(계속): {type(exc).__name__}: {exc}")
+            if back_done:
+                print(f"[live] 🧹 적체 소진 {back_done}건 → 라이브 직행(대기열에서 완료 처리)")
 
         # 대장 갱신
         for kind, obj, rel, url, page, title in rendered:
@@ -1393,7 +1415,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
             "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신",
         })
 
-        out["counts"] = {"pages": len(out["pages"]), "catalog": len(pop_all),
+        out["counts"] = {"pages": len(out["pages"]), "catalog": len(pop_all), "backlog_drained": back_done,
                          "by_type": {k: sum(1 for p in out["pages"] if p["kind"] == k) for k in ("tool", "guide", "pop", "seo")},
                          "feeds": 3 if (fty.get("feeds") or {}).get("ok") else 0,
                          "engines": (fty.get("status") or {}).get("engines_total", 0),
@@ -1412,6 +1434,105 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         out["error"] = f"{type(exc).__name__}: {exc}"[:300]
         print(f"[live] 발행 실패(회차는 계속): {out['error']}")
         return out
+
+
+PENDING = os.path.join(ROOT, "data", "pending-publish.json")
+
+
+def _backlog_candidates(reg: dict, limit: int) -> list[dict]:
+    """지난 회차에 '대기'로 남은 카드 중, 로그인 없이 사이트로 바로 낼 수 있는 것.
+
+    조건(전부 통과해야 함 — 스팸·저품질 방지):
+      · 자동 발행 대상 분류(content·storefront·growth) · 본문 400자 이상
+      · 이미 라이브에 있는 제목·경로가 아님 · platform_override/referral 아님
+      · 보안 게이트 통과(비밀키·개인정보·XSS·의심 URL 0건)
+    """
+    import json as _json
+    try:
+        with open(PENDING, encoding="utf-8") as f:
+            q = _json.load(f)
+    except Exception:                                     # noqa: BLE001
+        return []
+    try:
+        import security_gate as SG
+    except Exception:                                     # noqa: BLE001
+        SG = None
+    done_paths = {x.get("path") for x in reg.get("items") or []}
+    done_titles = {str(x.get("title") or "").strip() for x in reg.get("items") or []}
+    out = []
+    for it in q.get("items") or []:
+        if not isinstance(it, dict) or it.get("status") not in ("대기",):
+            continue
+        if it.get("platform_override") or it.get("referral_code"):
+            continue
+        if (it.get("category") or "") not in ("content", "storefront", "growth"):
+            continue
+        body = str(it.get("body") or "")
+        if len(body) < 400:
+            continue
+        title = scrub(it.get("title") or "").strip()
+        if not title or title in done_titles:
+            continue
+        # pending 카드 id → guide slug 규칙(라이브 발행과 동일)
+        slug = _guide_slug({"id": (it.get("source") or "").split(":")[-1] or it.get("id"), "title": title})
+        rel = f"guides/{slug}.html"
+        if rel in done_paths:
+            continue
+        if SG is not None:
+            sec = SG.scan(title + "\n" + body)
+            if not sec["ok"]:
+                continue
+        out.append({"id": it.get("id"), "title": title, "body": body,
+                    "tags": it.get("tags") or [], "kind": it.get("kind") or "소진",
+                    "category": it.get("category"), "rel": rel, "slug": slug})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _mark_backlog_done(rows: list[dict], rendered: list[tuple], reg: dict, now_iso: str) -> int:
+    """적체 소진분을 대기열 카드에 '완료 + 라이브 URL'로 기록한다(다음 회차에 다시 안 쌓이게)."""
+    if not rows:
+        return 0
+    import json as _json
+    url_by = {r["rel"]: u for (_k, _o, r, u, _p, _t) in rendered}
+    try:
+        with open(PENDING, encoding="utf-8") as f:
+            q = _json.load(f)
+    except Exception:                                     # noqa: BLE001
+        return 0
+    n = 0
+    by_id = {r["id"]: r for r in rows}
+    for it in q.get("items") or []:
+        if not isinstance(it, dict):
+            continue
+        r = by_id.get(it.get("id"))
+        if not r:
+            continue
+        url = url_by.get(r["rel"])
+        if not url:
+            continue
+        it["status"] = "완료"
+        it["platform_prev"] = it.get("platform")
+        it["platform"] = "자동 발행 페이지(Pages)"
+        it["platform_key"] = "live_direct"
+        it["publish_mode"] = "자동 직행(적체 소진)"
+        it["publish_url"] = url
+        it["done_at"] = now_iso
+        it["note"] = "지난 회차에 남은 카드를 이번 회차가 사이트로 직접 배포했습니다(로그인 불필요)."
+        n += 1
+    if n:
+        q["auto_direct"] = int(q.get("auto_direct") or 0) + n
+        q["direct_total"] = sum(1 for x in (q.get("items") or []) if isinstance(x, dict) and x.get("platform_key") == "live_direct")
+        q["pending"] = sum(1 for x in (q.get("items") or []) if isinstance(x, dict) and x.get("status") == "대기")
+        q["updated_at"] = now_iso
+        try:
+            with open(PENDING, "w", encoding="utf-8") as f:
+                _json.dump(q, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+        except Exception:                                 # noqa: BLE001
+            return 0
+    return n
 
 
 def _related_tools(tool: dict | None, n: int = 3) -> list[dict]:
