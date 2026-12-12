@@ -425,6 +425,13 @@ def main() -> int:
             queue = PP.build(content)
         except Exception as exc:                         # noqa: BLE001
             print(f"[finalize] 발행 대기열 생성 실패(회차는 계속): {type(exc).__name__}: {exc}")
+        # 오늘 보고에만 적힌 실제 게시(수동 업로드)도 한도 장부에 채워 넣는다(중복은 id 로 걸러짐).
+        try:
+            bf = PP.G.backfill_from_reports()
+            if bf.get("added"):
+                print(f"[finalize] 🚦 한도 장부 보충 {len(bf['added'])}건 — {', '.join(a['key'] for a in bf['added'])}")
+        except Exception as exc:                         # noqa: BLE001
+            print(f"[finalize] 한도 장부 보충 실패(계속): {type(exc).__name__}: {exc}")
 
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
     mon = (shards.get("monitor") or {}).get("monitor")

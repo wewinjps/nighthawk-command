@@ -291,6 +291,70 @@ def record(key: str, item_id: str = "", title: str = "", text: str = "", url: st
     return entry
 
 
+def _key_from_text(text: str) -> str:
+    """보고 문구("인스타 @hamster... 실제 게시")에서 채널 키를 찾는다."""
+    t = str(text or "").lower()
+    table = [
+        ("인스타", "instagram"), ("틱톡", "tiktok"), ("핀터레스트", "pinterest"),
+        ("유튜브", "youtube"), ("쇼츠", "youtube"),
+        ("네이버", "naver_blog"), ("티스토리", "tistory"),
+        ("blogger", "blogger"), ("blogspot", "blogger"),
+        ("스레드", "sns"), ("페이스북", "sns"),
+        ("스마트스토어", "smartstore"),
+        ("공모전", "contest"), ("접수", "contest"),
+        ("검로드", "store"), ("크티", "store"), ("gumroad", "store"), ("play 북스", "store"),
+        ("부크크", "store"), ("마플샵", "store"), ("spreadshirt", "store"), ("printful", "store"),
+        ("ogq", "store"), ("adobe stock", "store"), ("kdp", "store"), ("payhip", "store"),
+        ("메일", "email"), ("리틀리", "admin"),
+    ]
+    for word, key in table:
+        if word in t:
+            return key
+    return ""
+
+
+def backfill_from_reports(day: str | None = None, repo_root: str = ROOT) -> dict:
+    """오늘 업무 보고의 '실제 게시·제출 완료'를 장부에 한 번만 옮긴다.
+
+    왜: 한도표를 저녁에 넣었다면 그 전에 올린 글(Blogger 2건·인스타 1건…)이 장부에 없다.
+    그 상태로 상한을 판단하면 이미 나간 하루 몫을 모른 채 같은 채널에 또 권하게 된다.
+    그래서 오늘 보고에 이미 적힌 실제 게시를 한 번 채워 넣는다(같은 건은 id 로 걸러 한 번만).
+    """
+    day = day or today()
+    path = os.path.join(repo_root, "data", "daily-reports", f"{day}.json")
+    report = _load(path, {}) or {}
+    d = load_ledger()
+    added, skipped = [], 0
+    for x in (report.get("done") or []):
+        if not isinstance(x, dict):
+            continue
+        status = str(x.get("status") or "")
+        bundle = str(x.get("bundle") or "")
+        if "게시" not in status and "실제 게시" not in bundle and "제출 완료" not in status:
+            continue
+        title = str(x.get("title") or bundle)
+        key = _key_from_text(f"{bundle} {title}")
+        if not key:
+            continue
+        at = str(x.get("at") or "")[:16]
+        rid = f"report:{key}:{at}:{title[:30]}"
+        rows = ((d.get("days") or {}).get(day) or {}).get(key) or {}
+        if any(str(i.get("id")) == rid for i in (rows.get("items") or [])):
+            skipped += 1
+            continue
+        days = d.setdefault("days", {})
+        days.setdefault(day, {}).setdefault(key, {"count": 0, "items": []})
+        row = days[day][key]
+        row["items"] = ([{"id": rid, "title": title[:90], "at": x.get("at") or "",
+                         "url": x.get("link") or "", "fp": "", "source": "report"}]
+                        + list(row.get("items") or []))[:40]
+        row["count"] = int(row.get("count") or 0) + 1
+        added.append({"key": key, "title": title[:60]})
+    if added:
+        save_ledger(d)
+    return {"ok": True, "day": day, "added": added, "skipped": skipped}
+
+
 def _next_slot(c: dict, u: dict) -> str:
     """다음 발행 가능 시각(사람이 읽는 형태)."""
     if c["daily"] is not None and u["count"] >= int(c["daily"]):
@@ -422,7 +486,12 @@ def main() -> int:
     ap.add_argument("--text", default="")
     ap.add_argument("--url", default="")
     ap.add_argument("--source", default="")
+    ap.add_argument("--backfill", action="store_true", help="오늘 업무 보고의 실제 게시·제출을 장부에 한 번 채워 넣기")
     args = ap.parse_args()
+
+    if args.backfill:
+        print(json.dumps(backfill_from_reports(), ensure_ascii=False, indent=1))
+        return 0
 
     if args.check:
         print(json.dumps(check(args.check, args.title, args.text, args.source), ensure_ascii=False, indent=1))
