@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-12",
-  "updated_at": "2026-12-12T15:46:50+09:00",
+  "updated_at": "2026-12-12T16:03:08+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -535,6 +535,39 @@
     {
       "at": "2026-12-12T15:46:50+09:00",
       "slot": 946,
+      "runner": "github-actions",
+      "items": 33,
+      "counts": {
+        "brief": 2,
+        "content": 6,
+        "storefront": 3,
+        "contest": 4,
+        "growth": 5,
+        "youtube": 3,
+        "coupang": 8,
+        "affiliate": 2,
+        "total": 33
+      },
+      "quality": {
+        "scored": 31,
+        "passed": 31,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 8,
+        "② 블로그·티스토리·영문블로그": 6,
+        "③ 유튜브 3채널": 3,
+        "④ 전자책·디지털스토어": 3,
+        "⑤ 고상금 공모전": 4,
+        "⑥ 영업·제휴·B2B": 4,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 2
+      }
+    },
+    {
+      "at": "2026-12-12T16:03:08+09:00",
+      "slot": 963,
       "runner": "github-actions",
       "items": 33,
       "counts": {
@@ -1246,6 +1279,18 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-12:catalog:963",
+      "at": "2026-12-12T16:03:08+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -1452,9 +1497,381 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/48943319148",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-12T16:03:08+09:00",
+      "key": "round:2026-12-12:963",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #963 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/48944781897",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "번역 명저",
+      "title": "『하루 24시간을 쓰는 법』(1908, 퍼블릭 도메인) 해설판 3장 — 오늘 30분을 되찾는 법",
+      "site": "검로드($) · 크티(9,900원) · Google Play 북스 · 부크크",
+      "how": "표지·본문 PDF 확정 → 크티 등록 → 검로드 등록 → 부크크 종이책(선택)",
+      "proof": "상품 URL 4곳",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2개",
+        "gap": "상품 간 30분",
+        "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
+        "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "해외 굿즈",
+      "title": "Printful 무재고 5종 — 자체 도안 SVG·인쇄 크기·색 수 제한표",
+      "site": "Spreadshirt · Printful",
+      "how": "디자인 원본 업로드 → 목업 → 판매가 설정 → 상품 URL",
+      "proof": "상품 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 3~5개",
+        "gap": "20분 이상",
+        "dedupe": "같은 도안 색만 바꿔 다량 금지",
+        "legal": "상표·유명인·문구 침해 0건"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "이모티콘",
+      "title": "콩몽이 시즌2 24컷 — 표정 12 + 동작 12 컨셉표(카카오 규격 체크)",
+      "site": "OGQ마켓 · 카카오 이모티콘 스튜디오",
+      "how": "24컷 세트 → OGQ 심사 → 카카오 스튜디오 제안",
+      "proof": "심사 접수 화면",
+      "score": 100,
+      "safety": {
+        "daily": "세트 단위 제출",
+        "gap": "-",
+        "dedupe": "유사 세트 중복 제출 금지",
+        "legal": "자체 캐릭터만, 표정·동작 규격 준수"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "어도비 스톡",
+      "title": "어도비 스톡 시리즈 「동네 가게의 하루」 6컷 — 초상권 0건 구성",
+      "site": "Adobe Stock 기여자 포털",
+      "how": "시리즈 10장 묶음 → 키워드 30개 → 업로드",
+      "proof": "승인 대기 수",
+      "score": 100,
+      "safety": {
+        "daily": "1일 10~20장",
+        "gap": "배치 단위",
+        "dedupe": "유사 이미지 대량 업로드 금지(반려 사유)",
+        "legal": "초상권·재산권 릴리스, AI 생성 표기 정책"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "숏폼 대본",
+      "title": "30초 숏폼 — 「가계부 3칸」 (촬영 없이 화면 녹화)",
+      "site": "YouTube Shorts · 인스타 릴스 · 틱톡",
+      "how": "15초 대본 → 촬영/합성 → 자막 → 3채널 동시 게시",
+      "proof": "영상 URL 3개",
+      "score": 100,
+      "safety": {
+        "daily": "1일 2~3건 — 중점 기간 상한 3건",
+        "gap": "최소 2시간",
+        "dedupe": "타 계정 영상 재업로드 금지",
+        "legal": "대가성 표기, 상표·로고 노출 주의"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "content",
+      "track": "웹툴·계산기",
+      "title": "3.3% vs 8.8% 원천징수 비교 계산기 — 프리랜서·개인사업자",
+      "site": "GitHub Pages(moneytools) — wewinjps",
+      "how": "단일 HTML 작성 → 커밋 → 라이브 주소 확인 → 블로그에 링크",
+      "proof": "라이브 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "storefront",
+      "track": "크티 입구",
+      "title": "크티 상세 첫 3줄 — 목차 미리보기와 가격 표기 정리",
+      "site": "크티 입구 입구·상세 페이지",
+      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
+      "proof": "반영 스크린샷",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2개",
+        "gap": "30분 이상",
+        "dedupe": "검로드와 동일 상품은 가격·구성 명시",
+        "legal": "심사 규정(표지·미리보기·환불) 준수"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "storefront",
+      "track": "마플샵 입구",
+      "title": "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검",
+      "site": "마플샵 입구 입구·상세 페이지",
+      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
+      "proof": "반영 스크린샷",
+      "score": 100,
+      "safety": {
+        "daily": "1일 2~3개",
+        "gap": "20분 이상",
+        "dedupe": "같은 디자인 색만 바꿔 다량 등록 금지",
+        "legal": "상표·캐릭터 침해 0건(자체 캐릭터만)"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:42+09:00",
+      "category": "storefront",
+      "track": "검로드 입구",
+      "title": "검로드 커버 5종 — 글자 3단 규칙과 썸네일 크기 맞추기",
+      "site": "검로드 입구 입구·상세 페이지",
+      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
+      "proof": "반영 스크린샷",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2개",
+        "gap": "상품 간 30분",
+        "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
+        "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
+      },
+      "status": "업로드 대기",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 네스카페 골드 블랜드 커피, 80g 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "contest",
+      "track": "국내 공공·데이터",
+      "title": "K-water AI 경진대회 — 1등 출품 패키지",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "contest",
+      "track": "국내 지자체",
+      "title": "대구 리빙랩·지역문제 해결 — 1등 패키지 (서구 골목 배송)",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "growth",
+      "track": "크몽 외주",
+      "title": "사업계획서 1:1 첨삭 — 건당 3만원",
+      "site": "크몽 · 돌파구",
+      "how": "상품 등록(이미지 3장)·첫 답장 문안 → 가격표 → 링크",
+      "proof": "상품 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2개",
+        "gap": "30분 이상",
+        "dedupe": "같은 서비스 복수 등록 금지(비승인 사유)",
+        "legal": "금지 업종·표현(1위·최저가·무제한·외부 링크) 금지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "growth",
+      "track": "돌파구 외주",
+      "title": "돌파구 — 썸네일·숏폼 편집 (건당 5만원)",
+      "site": "해당 스토어 입구",
+      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
+      "proof": "반영 스크린샷",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "growth",
+      "track": "온달맛집",
+      "title": "버섯재배사 사업자를 쓰는 0원 수익화 3트랙 (그린마트·지역 연계)",
+      "site": "거래처·관공서·지역 커뮤니티",
+      "how": "대상 확정 → 첫 메일·문자 발송 → 회신 기록",
+      "proof": "보낸 메일·회신",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "growth",
+      "track": "피클 친구추천",
+      "title": "피클 친구추천 — 블로그·프로필 하단 고정 문구",
+      "site": "카톡 상태메시지 · 인스타 스토리 · 블로그 하단",
+      "how": "내 추천 링크를 넣어 3곳에 게시 → 가입 확인",
+      "proof": "가입·티켓 지급 기록",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "contest",
+      "track": "국내 기업·캐릭터",
+      "title": "신용보증재단 캐릭터 3종 — 활용 확장성 패키지",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 9,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "contest",
+      "track": "해외 해커톤",
+      "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:34+09:00",
+      "category": "growth",
+      "track": "🌐 글로벌 무인자동화",
+      "title": "🌐 글로벌 무인자동화 발굴 — Fiverr: Fiverr·Upwork 자동화 외주 — 달러 단가 상품",
+      "site": "Fiverr",
+      "how": "https://www.fiverr.com 열기 → 모집·수수료 조건 확인 → 자체 상품 1종 등록 → 링크·조회 기록",
+      "proof": "Fiverr 상품 URL + 조회·클릭 수",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1개",
+        "gap": "-",
+        "dedupe": "동일 서비스 복수 등록 금지",
+        "legal": "샘플은 자체 작업물만, 외부 링크 금지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
     {
       "at": "2026-12-12T15:46:18+09:00",
       "category": "affiliate",
@@ -1897,166 +2314,6 @@
     },
     {
       "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "번역 명저",
-      "title": "『하루 24시간을 쓰는 법』(1908, 퍼블릭 도메인) 해설판 3장 — 오늘 30분을 되찾는 법",
-      "site": "검로드($) · 크티(9,900원) · Google Play 북스 · 부크크",
-      "how": "표지·본문 PDF 확정 → 크티 등록 → 검로드 등록 → 부크크 종이책(선택)",
-      "proof": "상품 URL 4곳",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2개",
-        "gap": "상품 간 30분",
-        "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
-        "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "해외 굿즈",
-      "title": "Printful 무재고 5종 — 자체 도안 SVG·인쇄 크기·색 수 제한표",
-      "site": "Spreadshirt · Printful",
-      "how": "디자인 원본 업로드 → 목업 → 판매가 설정 → 상품 URL",
-      "proof": "상품 URL",
-      "score": 100,
-      "safety": {
-        "daily": "1일 3~5개",
-        "gap": "20분 이상",
-        "dedupe": "같은 도안 색만 바꿔 다량 금지",
-        "legal": "상표·유명인·문구 침해 0건"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "이모티콘",
-      "title": "콩몽이 시즌2 24컷 — 표정 12 + 동작 12 컨셉표(카카오 규격 체크)",
-      "site": "OGQ마켓 · 카카오 이모티콘 스튜디오",
-      "how": "24컷 세트 → OGQ 심사 → 카카오 스튜디오 제안",
-      "proof": "심사 접수 화면",
-      "score": 100,
-      "safety": {
-        "daily": "세트 단위 제출",
-        "gap": "-",
-        "dedupe": "유사 세트 중복 제출 금지",
-        "legal": "자체 캐릭터만, 표정·동작 규격 준수"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "어도비 스톡",
-      "title": "어도비 스톡 시리즈 「동네 가게의 하루」 6컷 — 초상권 0건 구성",
-      "site": "Adobe Stock 기여자 포털",
-      "how": "시리즈 10장 묶음 → 키워드 30개 → 업로드",
-      "proof": "승인 대기 수",
-      "score": 100,
-      "safety": {
-        "daily": "1일 10~20장",
-        "gap": "배치 단위",
-        "dedupe": "유사 이미지 대량 업로드 금지(반려 사유)",
-        "legal": "초상권·재산권 릴리스, AI 생성 표기 정책"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "숏폼 대본",
-      "title": "30초 숏폼 — 「가계부 3칸」 (촬영 없이 화면 녹화)",
-      "site": "YouTube Shorts · 인스타 릴스 · 틱톡",
-      "how": "15초 대본 → 촬영/합성 → 자막 → 3채널 동시 게시",
-      "proof": "영상 URL 3개",
-      "score": 100,
-      "safety": {
-        "daily": "1일 2~3건 — 중점 기간 상한 3건",
-        "gap": "최소 2시간",
-        "dedupe": "타 계정 영상 재업로드 금지",
-        "legal": "대가성 표기, 상표·로고 노출 주의"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "content",
-      "track": "웹툴·계산기",
-      "title": "3.3% vs 8.8% 원천징수 비교 계산기 — 프리랜서·개인사업자",
-      "site": "GitHub Pages(moneytools) — wewinjps",
-      "how": "단일 HTML 작성 → 커밋 → 라이브 주소 확인 → 블로그에 링크",
-      "proof": "라이브 URL",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "storefront",
-      "track": "크티 입구",
-      "title": "크티 상세 첫 3줄 — 목차 미리보기와 가격 표기 정리",
-      "site": "크티 입구 입구·상세 페이지",
-      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
-      "proof": "반영 스크린샷",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2개",
-        "gap": "30분 이상",
-        "dedupe": "검로드와 동일 상품은 가격·구성 명시",
-        "legal": "심사 규정(표지·미리보기·환불) 준수"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "storefront",
-      "track": "마플샵 입구",
-      "title": "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검",
-      "site": "마플샵 입구 입구·상세 페이지",
-      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
-      "proof": "반영 스크린샷",
-      "score": 100,
-      "safety": {
-        "daily": "1일 2~3개",
-        "gap": "20분 이상",
-        "dedupe": "같은 디자인 색만 바꿔 다량 등록 금지",
-        "legal": "상표·캐릭터 침해 0건(자체 캐릭터만)"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
       "category": "storefront",
       "track": "검로드 입구",
       "title": "검로드 프로필 입구 — 첫 화면 3초 카피 + 바이오 재설계",
@@ -2072,36 +2329,6 @@
       },
       "status": "업로드 대기",
       "rounds": 2,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "contest",
-      "track": "국내 공공·데이터",
-      "title": "K-water AI 경진대회 — 1등 출품 패키지",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "contest",
-      "track": "국내 지자체",
-      "title": "대구 리빙랩·지역문제 해결 — 1등 패키지 (서구 골목 배송)",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 10,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -2134,46 +2361,6 @@
       "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "growth",
-      "track": "크몽 외주",
-      "title": "사업계획서 1:1 첨삭 — 건당 3만원",
-      "site": "크몽 · 돌파구",
-      "how": "상품 등록(이미지 3장)·첫 답장 문안 → 가격표 → 링크",
-      "proof": "상품 URL",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2개",
-        "gap": "30분 이상",
-        "dedupe": "같은 서비스 복수 등록 금지(비승인 사유)",
-        "legal": "금지 업종·표현(1위·최저가·무제한·외부 링크) 금지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-12T13:13:54+09:00",
-      "category": "growth",
-      "track": "돌파구 외주",
-      "title": "돌파구 — 썸네일·숏폼 편집 (건당 5만원)",
-      "site": "해당 스토어 입구",
-      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
-      "proof": "반영 스크린샷",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
     },
     {
       "at": "2026-12-12T13:13:54+09:00",
@@ -2232,46 +2419,6 @@
       },
       "status": "업로드 대기",
       "rounds": 2,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-12T11:41:30+09:00",
-      "category": "growth",
-      "track": "온달맛집",
-      "title": "버섯재배사 사업자를 쓰는 0원 수익화 3트랙 (그린마트·지역 연계)",
-      "site": "거래처·관공서·지역 커뮤니티",
-      "how": "대상 확정 → 첫 메일·문자 발송 → 회신 기록",
-      "proof": "보낸 메일·회신",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-12T11:41:30+09:00",
-      "category": "growth",
-      "track": "피클 친구추천",
-      "title": "피클 친구추천 — 블로그·프로필 하단 고정 문구",
-      "site": "카톡 상태메시지 · 인스타 스토리 · 블로그 하단",
-      "how": "내 추천 링크를 넣어 3곳에 게시 → 가입 확인",
-      "proof": "가입·티켓 지급 기록",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 4,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -2346,26 +2493,6 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-12T11:41:20+09:00",
-      "category": "storefront",
-      "track": "검로드 입구",
-      "title": "검로드 커버 5종 — 글자 3단 규칙과 썸네일 크기 맞추기",
-      "site": "검로드 입구 입구·상세 페이지",
-      "how": "입구·상세·가격표 문구 교체 → 반영 화면 확인",
-      "proof": "반영 스크린샷",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2개",
-        "gap": "상품 간 30분",
-        "dedupe": "같은 파일 재업로드·가격만 바꿔 중복 등록 금지",
-        "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
-      },
-      "status": "업로드 대기",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
       "at": "2026-12-12T09:40:18+09:00",
       "category": "growth",
       "track": "🌐 글로벌 무인자동화",
@@ -2408,21 +2535,6 @@
     {
       "at": "2026-12-12T09:40:17+09:00",
       "category": "contest",
-      "track": "국내 기업·캐릭터",
-      "title": "신용보증재단 캐릭터 3종 — 활용 확장성 패키지",
-      "site": "공모전 공식 접수 페이지",
-      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-      "proof": "접수번호·제출 화면",
-      "score": 100,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 8,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-12T09:40:17+09:00",
-      "category": "contest",
       "track": "해외 해커톤",
       "title": "Devpost 생성형 AI 해커톤 — 기존 앱 재사용 3일 제출 패키지",
       "site": "공모전 공식 접수 페이지",
@@ -2434,6 +2546,226 @@
       "rounds": 8,
       "actor": "피클",
       "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "affiliate",
+      "track": "추가 판매 사이트",
+      "title": "추가 판매·유입 사이트 — Medium·Substack·Lemon8·Reddit·Quora·Shorts 온보딩",
+      "site": "Medium · Reddit · Quora · YouTube Shorts",
+      "how": "원문 재작성 → 캐노니컬 → 서브레딧 1곳 답변 → Quora 답변 → 숏츠 1편",
+      "proof": "게시 URL",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 1시간",
+        "dedupe": "블로그 글 그대로 복사 금지",
+        "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"
+      },
+      "status": "업로드 대기",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 릴스 20초 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (일본 직구)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 5채널 복붙 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (네이버·티스토리·핀터레스트·인스타·틱톡)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 네스카페 골드 블랜드 커피, 80g 2개",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "해외 K-상품",
+      "title": "②해외 K-상품 영문 포스트 — 선크림 SPF50+ (X·스레드·페북·영문 블로그)",
+      "site": "페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그",
+      "how": "영문 포스트 → 페이스북·스레드 동시 게시 → 영문 블로그 상품 페이지 1건",
+      "proof": "게시물 URL + 제휴 링크 클릭 기록",
+      "score": 90,
+      "safety": {
+        "daily": "1일 2~4건 — 중점 기간 상한 4건",
+        "gap": "최소 1시간",
+        "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+        "legal": "대가성 표기, 개인 계정 노출 최소화"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "해외 K-상품",
+      "title": "②해외 K-상품 제휴 경로 — 선크림 SPF50+ (올리브영 글로벌·Jolse·StyleKorean 요율표)",
+      "site": "페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그",
+      "how": "영문 포스트 → 페이스북·스레드 동시 게시 → 영문 블로그 상품 페이지 1건",
+      "proof": "게시물 URL + 제휴 링크 클릭 기록",
+      "score": 90,
+      "safety": {
+        "daily": "1일 2~4건 — 중점 기간 상한 4건",
+        "gap": "최소 1시간",
+        "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+        "legal": "대가성 표기, 개인 계정 노출 최소화"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "해외 K-상품",
+      "title": "②해외 K-상품 배송·통관·정산 점검 — 선크림 SPF50+",
+      "site": "페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그",
+      "how": "영문 포스트 → 페이스북·스레드 동시 게시 → 영문 블로그 상품 페이지 1건",
+      "proof": "게시물 URL + 제휴 링크 클릭 기록",
+      "score": 90,
+      "safety": {
+        "daily": "1일 2~4건 — 중점 기간 상한 4건",
+        "gap": "최소 1시간",
+        "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+        "legal": "대가성 표기, 개인 계정 노출 최소화"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "coupang",
+      "track": "해외 K-상품",
+      "title": "②해외 K-상품 영문 포스트(2차 상품) — 약산성 클렌저 150ml (X·스레드·페북)",
+      "site": "페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그",
+      "how": "영문 포스트 → 페이스북·스레드 동시 게시 → 영문 블로그 상품 페이지 1건",
+      "proof": "게시물 URL + 제휴 링크 클릭 기록",
+      "score": 90,
+      "safety": {
+        "daily": "1일 2~4건 — 중점 기간 상한 4건",
+        "gap": "최소 1시간",
+        "dedupe": "인스타와 같은 문구 그대로 복사 금지",
+        "legal": "대가성 표기, 개인 계정 노출 최소화"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:35+09:00",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "title": "해피트리Music 숏츠 — 「비 오는 밤 창가」 후렴 15초 클립",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:35+09:00",
+      "category": "youtube",
+      "track": "Elysian Healing Music",
+      "title": "Elysian 롱폼 — 「너에게 쓰는 노래」 듣기 좋은 음악 1시간 (pop ballad)",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:02:35+09:00",
+      "category": "youtube",
+      "track": "마음백과",
+      "title": "마음백과 롱폼 — 「사과를 먼저 하는 사람」 10분 심리 해설",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
     },
     {
       "at": "2026-12-12T15:46:22+09:00",
@@ -2976,26 +3308,6 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T11:41:26+09:00",
-      "category": "affiliate",
-      "track": "추가 판매 사이트",
-      "title": "추가 판매·유입 사이트 — Medium·Substack·Lemon8·Reddit·Quora·Shorts 온보딩",
-      "site": "Medium · Reddit · Quora · YouTube Shorts",
-      "how": "원문 재작성 → 캐노니컬 → 서브레딧 1곳 답변 → Quora 답변 → 숏츠 1편",
-      "proof": "게시 URL",
-      "score": 90,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 1시간",
-        "dedupe": "블로그 글 그대로 복사 금지",
-        "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"
-      },
-      "status": "업로드 대기",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
       "at": "2026-12-12T11:41:21+09:00",
       "category": "youtube",
       "track": "해피트리Music",
@@ -3256,6 +3568,26 @@
       "made_by": "나이트"
     },
     {
+      "at": "2026-12-12T16:02:40+09:00",
+      "category": "affiliate",
+      "track": "광고수익",
+      "title": "광고수익 — AdSense 신청·배치·정책 점검(영문 블로그 우선)",
+      "site": "Google AdSense(영문 블로그·티스토리)",
+      "how": "AdSense 신청 → 승인 → 광고 3곳 배치 → 정책 알림 0건 확인",
+      "proof": "AdSense 승인 화면 + 배치 캡처",
+      "score": 88,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
       "at": "2026-12-12T15:46:18+09:00",
       "category": "affiliate",
       "track": "제휴 네트워크",
@@ -3276,27 +3608,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-12T11:41:26+09:00",
-      "category": "affiliate",
-      "track": "광고수익",
-      "title": "광고수익 — AdSense 신청·배치·정책 점검(영문 블로그 우선)",
-      "site": "Google AdSense(영문 블로그·티스토리)",
-      "how": "AdSense 신청 → 승인 → 광고 3곳 배치 → 정책 알림 0건 확인",
-      "proof": "AdSense 승인 화면 + 배치 캡처",
-      "score": 88,
-      "safety": {
-        "daily": "1일 1~2건",
-        "gap": "최소 30분",
-        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
-        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
-      },
-      "status": "업로드 대기",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-12T15:46:50+09:00",
+      "at": "2026-12-12T16:03:08+09:00",
       "category": "brief",
       "track": "",
       "title": "$1 = 1,325원 — 해외 판매 가격 원화 환산",
@@ -3306,7 +3618,22 @@
       "score": 0,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 14,
+      "rounds": 15,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-12T16:03:08+09:00",
+      "category": "brief",
+      "track": "",
+      "title": "올해가 19일 남았습니다",
+      "site": "",
+      "how": "",
+      "proof": "",
+      "score": 0,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3387,13 +3714,13 @@
     }
   ],
   "totals": {
-    "runs": 17,
-    "done": 58,
+    "runs": 18,
+    "done": 59,
     "done_exec": 16,
-    "done_auto": 17,
-    "queued": 101,
-    "produced": 101,
-    "produced_rounds": 561,
-    "quality_pass": 95
+    "done_auto": 18,
+    "queued": 115,
+    "produced": 115,
+    "produced_rounds": 594,
+    "quality_pass": 108
   }
 }
