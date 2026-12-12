@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:00:35+09:00",
-  "count": 8,
-  "ready": 3,
+  "updated_at": "2026-12-13T06:59:47+09:00",
+  "count": 12,
+  "ready": 4,
   "adapters": [
     {
       "key": "github_pages",
@@ -104,6 +104,58 @@
       "state": "대기(키 필요)",
       "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
       "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)"
+    },
+    {
+      "key": "telegraph",
+      "label": "Telegraph (무료 · 무캡차)",
+      "kind": "즉시 공개",
+      "cost": "0원",
+      "requires": [
+        "TELEGRAPH_ACCESS_TOKEN"
+      ],
+      "ready": false,
+      "state": "대기(키 필요)",
+      "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
+      "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한"
+    },
+    {
+      "key": "indexnow",
+      "label": "IndexNow (검색엔진 색인 핑)",
+      "kind": "무키 즉시 가동",
+      "cost": "0원",
+      "requires": [],
+      "ready": true,
+      "state": "즉시 가동(키 불필요)",
+      "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
+      "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)"
+    },
+    {
+      "key": "pinterest",
+      "label": "Pinterest (핀 발행)",
+      "kind": "키 1회 연결",
+      "cost": "0원",
+      "requires": [
+        "PINTEREST_ACCESS_TOKEN",
+        "PINTEREST_BOARD_ID"
+      ],
+      "ready": false,
+      "state": "대기(키 필요)",
+      "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
+      "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로"
+    },
+    {
+      "key": "instagram",
+      "label": "Instagram (Graph API)",
+      "kind": "키 1회 연결",
+      "cost": "0원",
+      "requires": [
+        "IG_ACCESS_TOKEN",
+        "IG_USER_ID"
+      ],
+      "ready": false,
+      "state": "대기(키 필요)",
+      "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
+      "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입"
     }
   ],
   "rule": "키는 환경변수(Secrets)에만. 저장소 파일·화면에는 절대 쓰지 않는다. 1회 1건·채널별 하루 상한.",

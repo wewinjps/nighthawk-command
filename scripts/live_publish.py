@@ -1344,6 +1344,15 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         if not dry_run:
             out["verified"] = verify_urls(reg)
 
+        # ── IndexNow 색인 핑(2026-12-13) — 새 페이지를 검색엔진에 회차마다 즉시 알린다(0원) ──
+        if not dry_run:
+            try:
+                import publish_adapters as PA
+                ping_urls = [p["url"] for p in out["pages"]] + [f"{SITE}/deals/index.html", f"{SITE}/pop-catalog.html"]
+                out["indexnow"] = PA.indexnow_ping(sorted(set(ping_urls)))
+            except Exception as exc:                     # noqa: BLE001 - 핑 실패가 회차를 멈추지 않는다
+                out["indexnow"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:160]}
+
         # 사이트맵 · robots
         if not dry_run:
             _write_sitemap(reg, pop_all)

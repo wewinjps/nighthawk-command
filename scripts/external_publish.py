@@ -46,6 +46,7 @@ CHANNELS = {
     "blogger": "Google Blogger",
     "hashnode": "Hashnode",
     "devto": "DEV.to",
+    "telegraph": "Telegraph(무료·무캡차)",          # 2026-12-13 신규: 0원 즉시 공개
 }
 
 BAD_PATTERNS = [

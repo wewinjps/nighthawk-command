@@ -181,6 +181,224 @@ def cloudflare_pages(post: dict) -> dict:
     return {"ok": False, "skipped": "wrangler CLI 업로드 단계 필요(토큰 확인됨) — 대시보드에서 실행"}
 
 
+# ════════════════════════════════════════════════════════════════════════════
+# 2026-12-13 발행 엔진 강화 — 0원 공식 API 채널
+#   ① Telegraph(무료·무캡차·즉시 공개) ② IndexNow(검색엔진 색인 핑)
+#   ③ Pinterest v5 ④ Instagram Graph — 키가 들어오면 바로 자동 발행(안전 한도 준수)
+# ════════════════════════════════════════════════════════════════════════════
+TELEGRAPH_API = "https://api.telegra.ph"
+INDEXNOW_API = "https://api.indexnow.org/indexnow"
+AUTHOR_NAME = "MoneyArchiveLab"          # 실명 금지 — 공개 필명 고정
+
+
+def _tg_nodes(md: str) -> list:
+    """markdown-lite → Telegraph Node 배열(문단·소제목·목록·링크)."""
+    import re as _re
+    nodes: list = []
+    text = str(md or "").replace("\r", "")
+    blocks = _re.split(r"\n{2,}", text)
+    for b in blocks:
+        b = b.strip()
+        if not b:
+            continue
+        lines = b.split("\n")
+        if b.startswith("### "):
+            nodes.append({"tag": "h4", "children": [_tg_inline(b[4:])]})
+        elif b.startswith("## "):
+            nodes.append({"tag": "h3", "children": [_tg_inline(b[3:])]})
+        elif b.startswith("# "):
+            nodes.append({"tag": "h3", "children": [_tg_inline(b[2:])]})
+        elif all(_re.match(r"^[-*·]\s+", ln) for ln in lines if ln.strip()):
+            nodes.append({"tag": "ul", "children": [
+                {"tag": "li", "children": [_tg_inline(_re.sub(r"^[-*·]\s+", "", ln))]} for ln in lines if ln.strip()]})
+        elif all(_re.match(r"^\d+[.)]\s+", ln) for ln in lines if ln.strip()):
+            nodes.append({"tag": "ol", "children": [
+                {"tag": "li", "children": [_tg_inline(_re.sub(r"^\d+[.)]\s+", "", ln))]} for ln in lines if ln.strip()]})
+        elif b.startswith(">"):
+            nodes.append({"tag": "blockquote", "children": [_tg_inline(_re.sub(r"^>\s?", "", b, flags=_re.M))]})
+        else:
+            nodes.append({"tag": "p", "children": [_tg_inline(" ".join(ln.strip() for ln in lines))]})
+    return nodes[:180]                                     # 64KB 제한 대비
+
+
+def _tg_inline(text: str):
+    """인라인 링크·굵게를 Telegraph 노드로(문자열과 노드 혼합 허용)."""
+    import re as _re
+    out: list = []
+    pos = 0
+    pat = _re.compile(r"\[([^\]]{1,120})\]\((https?://[^\s)]{4,400})\)")
+    for m in pat.finditer(text or ""):
+        if m.start() > pos:
+            out.append(text[pos:m.start()])
+        out.append({"tag": "a", "attrs": {"href": m.group(2)}, "children": [m.group(1)]})
+        pos = m.end()
+    if pos < len(text or ""):
+        out.append(text[pos:])
+    # 굵게(**) 는 Telegraph 가 <b> 대신 strong 노드를 받는다
+    merged = []
+    for piece in out:
+        if isinstance(piece, str) and "**" in piece:
+            parts = piece.split("**")
+            for i, pp in enumerate(parts):
+                if not pp:
+                    continue
+                merged.append({"tag": "strong", "children": [pp]} if i % 2 else pp)
+        else:
+            merged.append(piece)
+    return merged or [""]
+
+
+def telegraph_create_account(short_name: str = AUTHOR_NAME) -> dict:
+    """1회용 — 무료 계정 토큰 발급. 토큰은 화면·파일이 아니라 vault 로만 보낸다."""
+    st, raw = _req(TELEGRAPH_API + "/createAccount", method="POST",
+                   headers={"Content-Type": "application/x-www-form-urlencoded"},
+                   body=urllib.parse.urlencode({"short_name": short_name, "author_name": AUTHOR_NAME}).encode())
+    if st != 200:
+        return {"ok": False, "error": f"HTTP {st} {raw[:160]}"}
+    try:
+        j = json.loads(raw)
+        if j.get("ok"):
+            return {"ok": True, "token": (j.get("result") or {}).get("access_token", ""),
+                    "author_url": (j.get("result") or {}).get("author_url", "")}
+        return {"ok": False, "error": str(j.get("error"))[:160]}
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+
+def telegraph(post: dict) -> dict:
+    """Telegraph — 무료·무캡차·로그인 없이 즉시 공개되는 정식 페이지."""
+    token = _env("TELEGRAPH_ACCESS_TOKEN")
+    if not token:
+        return {"ok": False, "skipped": "키 없음(TELEGRAPH_ACCESS_TOKEN)"}
+    title = (post.get("title") or "생활비 아끼는 비교 노트")[:200]
+    nodes = _tg_nodes(post.get("body") or "")
+    # 대가성 고지 + 우리 사이트 원문 링크(캐노니컬 역할)를 마지막 문단에 넣는다.
+    nodes.append({"tag": "p", "children": [
+        {"tag": "em", "children": [DISCLOSURE_KO]}]})
+    nodes.append({"tag": "p", "children": [
+        "원문·전체 표: ",
+        {"tag": "a", "attrs": {"href": post.get("link") or DEALS}, "children": ["우리 사이트 비교 허브"]}]})
+    payload = urllib.parse.urlencode({
+        "access_token": token, "title": title, "author_name": AUTHOR_NAME,
+        "content": json.dumps(nodes, ensure_ascii=False), "return_content": "false",
+    }).encode()
+    st, raw = _req(TELEGRAPH_API + "/createPage", method="POST",
+                   headers={"Content-Type": "application/x-www-form-urlencoded"}, body=payload)
+    if st != 200:
+        return {"ok": False, "error": f"HTTP {st} {raw[:200]}"}
+    try:
+        j = json.loads(raw)
+        if j.get("ok"):
+            url = (j.get("result") or {}).get("url") or ("https://telegra.ph/" + str((j.get("result") or {}).get("path", "")))
+            return {"ok": True, "url": url, "path": (j.get("result") or {}).get("path", "")}
+        return {"ok": False, "error": str(j.get("error"))[:200]}
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+
+def telegraph_edit(token: str, path: str, post: dict) -> dict:
+    """이미 올린 페이지 수정(오타·고지 보완). path 는 응답의 path 값."""
+    if not token or not path:
+        return {"ok": False, "skipped": "토큰·경로 필요"}
+    payload = urllib.parse.urlencode({
+        "access_token": token, "path": path, "title": (post.get("title") or "")[:200],
+        "author_name": AUTHOR_NAME, "content": json.dumps(_tg_nodes(post.get("body") or ""), ensure_ascii=False),
+    }).encode()
+    st, raw = _req(TELEGRAPH_API + "/editPage/" + urllib.parse.quote(path), method="POST",
+                   headers={"Content-Type": "application/x-www-form-urlencoded"}, body=payload)
+    return {"ok": st == 200, "url": f"https://telegra.ph/{path}", "error": "" if st == 200 else f"HTTP {st} {raw[:160]}"}
+
+
+def indexnow_key() -> dict:
+    """IndexNow 키 — 비밀이 아니라 '소유 증명용 공개 파일'이다. 저장소 루트의 {key}.txt 로 서빙된다."""
+    import glob
+    import re as _re
+    for path in glob.glob(os.path.join(ROOT, "*.txt")):
+        name = os.path.basename(path)
+        if _re.fullmatch(r"[0-9a-f]{32}\.txt", name):
+            try:
+                with open(path, encoding="utf-8") as f:
+                    key = f.read().strip()
+                if key and key in name:
+                    return {"key": key, "path": name, "file": path}
+            except Exception:                             # noqa: BLE001
+                continue
+    return {"key": "", "path": "", "file": ""}
+
+
+def indexnow_ping(urls: list[str], *, dry_run: bool = False) -> dict:
+    """새 페이지를 검색엔진(Bing·Yandex·Naver 협력)에 즉시 알린다 — 0원, 키 발급 불필요."""
+    k = indexnow_key()
+    host = "wewinjps.github.io"
+    urls = [u for u in (urls or []) if str(u).startswith("https://" + host)][:200]
+    if not urls:
+        return {"ok": False, "skipped": "알릴 URL 없음"}
+    if not k["key"]:
+        return {"ok": False, "skipped": "IndexNow 키 파일 없음({key}.txt)"}
+    body = {"host": host, "key": k["key"], "keyLocation": f"{SITE}/{k['path']}",
+            "urlList": urls}
+    if dry_run:
+        return {"ok": True, "dry_run": True, "count": len(urls), "key": k["key"][:6] + "…"}
+    st, raw = _req(INDEXNOW_API, method="POST",
+                   headers={"Content-Type": "application/json; charset=utf-8"}, body=body)
+    return {"ok": st in (200, 202), "status": st, "count": len(urls),
+            "error": "" if st in (200, 202) else f"HTTP {st} {raw[:160]}"}
+
+
+def pinterest(post: dict) -> dict:
+    """Pinterest v5 — 핀 1장(이미지 URL + 링크). PINTEREST_ACCESS_TOKEN·PINTEREST_BOARD_ID 필요."""
+    token = _env("PINTEREST_ACCESS_TOKEN")
+    board = _env("PINTEREST_BOARD_ID")
+    if not (token and board):
+        return {"ok": False, "skipped": "키 없음(PINTEREST_ACCESS_TOKEN·PINTEREST_BOARD_ID)"}
+    img = post.get("image") or ""
+    if not str(img).startswith("https://"):
+        return {"ok": False, "skipped": "이미지 URL 필요(post.image, https)"}
+    body = {"board_id": board, "title": (post.get("title") or "")[:100],
+            "description": (post.get("body") or "")[:800], "link": post.get("link") or DEALS,
+            "media_source": {"source_type": "image_url", "url": img}}
+    st, raw = _req("https://api.pinterest.com/v5/pins", method="POST",
+                   headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}, body=body)
+    if st in (200, 201):
+        try:
+            pid = json.loads(raw).get("id", "")
+            return {"ok": True, "url": f"https://www.pinterest.com/pin/{pid}/" if pid else ""}
+        except Exception:                                 # noqa: BLE001
+            return {"ok": True, "url": ""}
+    return {"ok": False, "error": f"HTTP {st} {raw[:180]}"}
+
+
+def instagram(post: dict) -> dict:
+    """Instagram Graph — 이미지 1장 발행(2단계: media → media_publish). IG_USER_ID·IG_ACCESS_TOKEN 필요."""
+    token = _env("IG_ACCESS_TOKEN")
+    ig = _env("IG_USER_ID", "INSTAGRAM_USER_ID")
+    if not (token and ig):
+        return {"ok": False, "skipped": "키 없음(IG_ACCESS_TOKEN·IG_USER_ID)"}
+    img = post.get("image") or ""
+    if not str(img).startswith("https://"):
+        return {"ok": False, "skipped": "이미지 URL 필요(post.image, https)"}
+    caption = (post.get("title") or "") + "\n\n" + (post.get("body") or "") + "\n\n" + DISCLOSURE_KO
+    st, raw = _req(f"https://graph.facebook.com/v21.0/{ig}/media", method="POST",
+                   headers={"Content-Type": "application/json"},
+                   body={"image_url": img, "caption": caption[:2200], "access_token": token})
+    if st != 200:
+        return {"ok": False, "error": f"media HTTP {st} {raw[:160]}"}
+    try:
+        cid = json.loads(raw).get("id", "")
+    except Exception:                                     # noqa: BLE001
+        return {"ok": False, "error": "media 응답 해석 실패"}
+    st2, raw2 = _req(f"https://graph.facebook.com/v21.0/{ig}/media_publish", method="POST",
+                     headers={"Content-Type": "application/json"},
+                     body={"creation_id": cid, "access_token": token})
+    if st2 == 200:
+        try:
+            mid = json.loads(raw2).get("id", "")
+            return {"ok": True, "url": f"https://www.instagram.com/p/{mid}/" if mid else ""}
+        except Exception:                                 # noqa: BLE001
+            return {"ok": True, "url": ""}
+    return {"ok": False, "error": f"publish HTTP {st2} {raw2[:160]}"}
+
+
 def _esc(s: str) -> str:
     return (str(s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
@@ -234,6 +452,31 @@ ADAPTERS: dict[str, dict] = {
         "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
         "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
     },
+    # ── 2026-12-13 신규: 0원 공식 API 발행 채널 ──────────────────────────
+    "telegraph": {
+        "label": "Telegraph (무료 · 무캡차)", "kind": "즉시 공개", "cost": "0원",
+        "requires": ["TELEGRAPH_ACCESS_TOKEN"], "fn": telegraph,
+        "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
+        "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
+    },
+    "indexnow": {
+        "label": "IndexNow (검색엔진 색인 핑)", "kind": "무키 즉시 가동", "cost": "0원",
+        "requires": [], "fn": indexnow_ping,
+        "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
+        "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)",
+    },
+    "pinterest": {
+        "label": "Pinterest (핀 발행)", "kind": "키 1회 연결", "cost": "0원",
+        "requires": ["PINTEREST_ACCESS_TOKEN", "PINTEREST_BOARD_ID"], "fn": pinterest,
+        "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
+        "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로",
+    },
+    "instagram": {
+        "label": "Instagram (Graph API)", "kind": "키 1회 연결", "cost": "0원",
+        "requires": ["IG_ACCESS_TOKEN", "IG_USER_ID"], "fn": instagram,
+        "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
+        "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
+    },
 }
 
 
@@ -279,7 +522,22 @@ def main() -> int:
     ap.add_argument("--title", default="")
     ap.add_argument("--video", default="", help="유튜브 업로드용 mp4 경로")
     ap.add_argument("--link", default=DEALS)
+    ap.add_argument("--create-telegraph-account", action="store_true",
+                    help="Telegraph 무료 계정 토큰 1회 발급(출력은 토큰 한 줄 — vault 로 파이프할 때만)")
+    ap.add_argument("--indexnow", metavar="URLS", help="쉼표로 구분한 새 URL 색인 핑")
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if args.create_telegraph_account:
+        r = telegraph_create_account()
+        if not r.get("ok"):
+            print(json.dumps(r, ensure_ascii=False))
+            return 1
+        print(r["token"])                                 # 파이프 밖으로 새지 않게: vault add-secret 로만
+        return 0
+    if args.indexnow:
+        r = indexnow_ping([u.strip() for u in args.indexnow.split(",") if u.strip()], dry_run=args.dry_run)
+        print(json.dumps(r, ensure_ascii=False))
+        return 0 if r.get("ok") else 1
     if args.status or not args.post:
         s = status()
         print(f"발행 어댑터 {s['count']}개 · 준비 {s['ready']}개")

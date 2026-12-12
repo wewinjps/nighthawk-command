@@ -104,82 +104,82 @@ AI_ENGINES: list[dict] = [
     # ── Groq — 미국 · LPU 초고속 (2026-12-13 실측 200 OK) ──────────────────
     {"key": "groq-gptoss-20b", "label": "Groq · GPT-OSS 20B (초고속)", "provider": "Groq", "region": "미국",
      "model": "openai/gpt-oss-20b", "tier": 1, "speed_ms": 357, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light", "reasoning_low": True},
     {"key": "groq-gptoss-safeguard", "label": "Groq · GPT-OSS Safeguard 20B", "provider": "Groq", "region": "미국",
      "model": "openai/gpt-oss-safeguard-20b", "tier": 1, "speed_ms": 276, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light"},
     {"key": "groq-gptoss-120b", "label": "Groq · GPT-OSS 120B (고성능)", "provider": "Groq", "region": "미국",
      "model": "openai/gpt-oss-120b", "tier": 2, "speed_ms": 455, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "heavy", "reasoning_low": True},
     {"key": "groq-allam-2-7b", "label": "Groq · ALLaM 2 7B (백업)", "provider": "Groq", "region": "사우디/미국",
      "model": "allam-2-7b", "tier": 3, "speed_ms": 494, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light"},
     # ── Google Gemini — 미국 · 무료 티어 (실측: flash-lite 계열 0.7~0.9초) ──
     {"key": "gemini-35-flash-lite", "label": "Gemini 3.5 Flash Lite (초고속)", "provider": "Google", "region": "미국",
      "model": "gemini-3.5-flash-lite", "tier": 1, "speed_ms": 711, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "light"},
     {"key": "gemini-31-flash-lite", "label": "Gemini 3.1 Flash Lite (초고속)", "provider": "Google", "region": "미국",
      "model": "gemini-3.1-flash-lite", "tier": 1, "speed_ms": 853, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "light"},
     {"key": "gemini-flash-lite-latest", "label": "Gemini Flash Lite Latest", "provider": "Google", "region": "미국",
      "model": "gemini-flash-lite-latest", "tier": 1, "speed_ms": 889, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "light"},
     {"key": "gemini-36-flash", "label": "Gemini 3.6 Flash", "provider": "Google", "region": "미국",
      "model": "gemini-3.6-flash", "tier": 2, "speed_ms": 3658, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     {"key": "gemini-flash-latest", "label": "Gemini Flash Latest", "provider": "Google", "region": "미국",
      "model": "gemini-flash-latest", "tier": 2, "speed_ms": 10329, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     {"key": "gemini-38-flash", "label": "Gemini 3.8 Flash (고성능)", "provider": "Google", "region": "미국",
      "model": "gemini-3.8-flash", "tier": 3, "speed_ms": 13434, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     {"key": "gemini-37-flash", "label": "Gemini 3.7 Flash", "provider": "Google", "region": "미국",
      "model": "gemini-3.7-flash", "tier": 3, "speed_ms": 22076, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     {"key": "gemini-gemma-4-26b", "label": "Gemma 4 26B A4B (Gemini 경유)", "provider": "Google", "region": "미국",
      "model": "gemma-4-26b-a4b-it", "tier": 3, "speed_ms": 9003, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     {"key": "gemini-gemma-4-31b", "label": "Gemma 4 31B (Gemini 경유)", "provider": "Google", "region": "미국",
      "model": "gemma-4-31b-it", "tier": 3, "speed_ms": 34358, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-     "style": "gemini"},
+     "style": "gemini", "class": "heavy"},
     # ── OpenRouter `:free` — 미국·유럽 모델만 (2026-12-13 실측) ──────────────
     {"key": "openrouter-lfm3", "label": "OpenRouter · Liquid LFM3 1.7B (free)", "provider": "OpenRouter", "region": "미국",
      "model": "liquid/lfm-3-1.7b:free", "tier": 1, "speed_ms": 1269, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "light"},
     {"key": "openrouter-nemotron3-nano", "label": "OpenRouter · Nemotron 3 Nano Omni (free)", "provider": "OpenRouter", "region": "미국",
      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", "tier": 1, "speed_ms": 2949, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "light", "reasoning_low": True},
     {"key": "openrouter-auto-free", "label": "OpenRouter · Auto Free 라우터", "provider": "OpenRouter", "region": "글로벌",
      "model": "openrouter/free", "tier": 2, "speed_ms": 2170, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "light"},
     {"key": "openrouter-nemotron3-ultra", "label": "OpenRouter · Nemotron 3 Ultra 550B (free)", "provider": "OpenRouter", "region": "미국",
      "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": 2, "speed_ms": 2713, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "heavy", "reasoning_low": True},
     {"key": "openrouter-nemotron35-vl", "label": "OpenRouter · Nemotron 3.5 Super VL (free)", "provider": "OpenRouter", "region": "미국",
      "model": "nvidia/nemotron-3.5-super-vl:free", "tier": 2, "speed_ms": 3018, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "heavy"},
     {"key": "openrouter-muse-ember", "label": "OpenRouter · Meta Muse Ember 1.1 (free)", "provider": "OpenRouter", "region": "미국",
      "model": "meta/muse-ember-1.1:free", "tier": 2, "speed_ms": 2404, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "heavy", "reasoning_low": True},
     {"key": "openrouter-nemotron35-lightning", "label": "OpenRouter · Nemotron 3.5 Lightning (free)", "provider": "OpenRouter", "region": "미국",
      "model": "nvidia/nemotron-3.5-lightning:free", "tier": 2, "speed_ms": 4859, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "reasoning_low": True},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "light", "reasoning_low": True},
     {"key": "openrouter-flint", "label": "OpenRouter · Recursive Flint 1.1 (free)", "provider": "OpenRouter", "region": "미국",
      "model": "recursive/flint-v1.1:free", "tier": 3, "speed_ms": 17098, "env": ["OPENROUTER_API_KEY"],
-     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "heavy"},
     # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
     {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
      "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
-     "endpoint": "https://text.pollinations.ai/openai", "style": "openai_nokey"},
+     "endpoint": "https://text.pollinations.ai/openai", "style": "openai_nokey", "class": "light"},
 ]
 
 # 중국계(DeepSeek·Qwen·GLM·MiniMax·Moonshot·Yi·Baichuan 등)는 어떤 경우에도 쓰지 않는다.
@@ -307,7 +307,15 @@ def _mark_ok(key: str, ms: int) -> None:
     _save(HEALTH_FILE, h)
 
 
-def order_engines(*, include_cooling: bool = False) -> list[dict]:
+HEAVY_TASKS = ("content", "doc", "plan", "verify", "review", "code")   # 본문·기획·최종검수
+LIGHT_TASKS = ("aux", "summary", "classify", "tag", "title", "quick")    # 요약·태그·분류·보조
+
+
+def engine_class(e: dict) -> str:
+    return str(e.get("class") or ("heavy" if int(e.get("tier", 3)) <= 2 else "light"))
+
+
+def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> list[dict]:
     """지금 이 순간 '가장 빠르고 건강한' 엔진부터 세운다(동적 속도·품질 라우팅).
 
     · 429·지연·5xx 로 연속 실패한 엔진은 5분간 뒤로 보낸다(대기 없이 다음 엔진이 맨 앞).
@@ -319,12 +327,94 @@ def order_engines(*, include_cooling: bool = False) -> list[dict]:
             continue                                      # 중국계 차단(이중 안전장치)
         if not _readiness(e):
             continue
+        cls = engine_class(e)
+        # 계층형 두뇌 라우팅(2026-12-13 대표 지시) — 초소형 모델은 핵심 산출물에 쓰지 않는다.
+        if purpose in HEAVY_TASKS and cls != "heavy":
+            continue
+        if purpose in LIGHT_TASKS and cls != "light":
+            continue
         hh = engine_health(e)
         if hh["cooling"] and not include_cooling:
             continue
         rows.append((hh["score"], hh["avg_ms"], e["tier"], e))
     rows.sort(key=lambda r: (-r[0], r[1], r[2]))
     return [r[3] for r in rows]
+
+
+# ── 최종 검수(다른 대형 엔진의 100점 교차검증) ──────────────────────────────
+VERIFY_SYS = ("너는 발행 전 최종 심사자다. 아래 100점 기준으로 냉정하게 채점한다.\n"
+              "배점: 사실·근거 정확성 25 / 요구 충족·완성도 25 / 실행가능성 20 / 분량·구조 10 / "
+              "법적·보안 위험 없음 10 / 한국어 문장 품질 10.\n"
+              "확인할 수 없는 숫자·날짜·가격·법령은 감점한다. 결제·게시·계정·개인정보 전송을 실행하도록 쓴 부분, "
+              "원금·수익·1등·완치 보장 표현은 감점한다. 비밀키·개인정보·스크립트 삽입이 보이면 0점.\n"
+              '설명 없이 JSON 하나만: {"score":0~100,"pass":true|false,"issues":["고칠 점"],"security":"ok|risk"}')
+
+
+def _json_score(text: str) -> dict:
+    import re as _re
+    m = _re.search(r"\{[\s\S]{0,1200}\}", str(text or ""))
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(0))
+    except Exception:                                     # noqa: BLE001
+        return {}
+
+
+def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다.",
+                 max_tokens: int = 1800, min_chars: int = 400, pass_line: int = 85,
+                 attempts: int = 2) -> dict:
+    """계층형 두뇌 라우팅 + 교차검증 — **대형 엔진이 쓰고, 다른 대형 엔진이 100점 검수**한 답만 돌려준다.
+
+    · 생성: class=heavy(대형·고성능)만. 초소형 모델은 본문에 쓰지 않는다(저품질 원천 차단).
+    · 검수: 생성 엔진과 **다른 제공사**의 heavy 엔진. 통과 못하면 다음 대형 엔진으로 다시 쓴다.
+    · 보안: security_gate 를 통과하지 못하면 그 결과는 버린다(점수 0).
+    """
+    import security_gate as SG
+    heavies = order_engines(purpose="content")
+    if not heavies:
+        return {"ok": False, "text": "", "tried": [], "note": "대형(heavy) 무료 엔진 없음 — 키 확인"}
+    tried: list[dict] = []
+    for gen in heavies[:max(1, attempts)]:
+        t0 = time.time()
+        text, err = _call(gen, prompt, system, max_tokens)
+        ms = int((time.time() - t0) * 1000)
+        if err:
+            _record(gen["key"], False, ms, err)
+            tried.append({"stage": "generate", "engine": gen["key"], "ok": False, "err": err[:120]})
+            continue
+        ok, why = quality_check(text, min_chars)
+        sec = SG.scan(text)
+        tried.append({"stage": "generate", "engine": gen["key"], "ok": ok, "ms": ms, "quality": why,
+                      "security_ok": sec["ok"]})
+        if not ok:
+            _record(gen["key"], False, ms, why, why)
+            continue
+        if not sec["ok"]:
+            _record(gen["key"], False, ms, "보안 위반", "보안 위반")
+            tried.append({"stage": "security", "ok": False, "findings": [f["kind"] for f in sec["findings"]][:4]})
+            continue                                  # 보안 위반 결과는 폐기(점수 0)
+        # 다른 제공사의 대형 엔진이 검수
+        verifier = next((v for v in heavies if v["key"] != gen["key"] and v["provider"] != gen["provider"]), None)             or next((v for v in heavies if v["key"] != gen["key"]), None)
+        if not verifier:
+            return {"ok": True, "engine": gen, "text": text, "ms": ms, "tried": tried,
+                    "verified": False, "note": "검수할 다른 대형 엔진 없음 — 단일 검증"}
+        vt0 = time.time()
+        vtext, verr = _call(verifier, "[요청]\n" + prompt[:1500] + "\n\n[검수할 결과물]\n" + text[:5000],
+                            VERIFY_SYS, 700)
+        vms = int((time.time() - vt0) * 1000)
+        vj = _json_score(vtext)
+        vscore = int(vj.get("score")) if str(vj.get("score", "")).strip().lstrip("-").isdigit() else None
+        tried.append({"stage": "verify", "engine": verifier["key"], "ok": vscore is not None,
+                      "score": vscore, "ms": vms, "issues": (vj.get("issues") or [])[:3]})
+        if vscore is not None and vscore >= pass_line and str(vj.get("security", "ok")) != "risk":
+            _mark_ok(gen["key"], ms)
+            return {"ok": True, "engine": gen, "verifier": verifier, "text": text, "ms": ms,
+                    "verify_score": vscore, "verified": True, "security": sec, "tried": tried,
+                    "mode": "heavy+교차검증"}
+        _record(gen["key"], False, ms, f"검수 미달({vscore})", "검수 미달")
+    return {"ok": False, "text": "", "tried": tried, "mode": "heavy+교차검증",
+            "note": "대형 엔진 결과가 품질·보안·교차검증을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
 
 
 def order_report() -> list[dict]:
@@ -335,7 +425,7 @@ def order_report() -> list[dict]:
             continue
         hh = engine_health(e)
         rows.append({"key": e["key"], "label": e["label"], "provider": e["provider"],
-                     "tier": e["tier"], "ready": _readiness(e), **hh})
+                     "tier": e["tier"], "class": engine_class(e), "ready": _readiness(e), **hh})
     rows.sort(key=lambda r: -r["score"])
     for i, r in enumerate(rows, 1):
         r["rank"] = i
@@ -916,7 +1006,7 @@ def registry() -> dict:
         h = ranks.get(e["key"]) or engine_health(e)
         ai.append({
             "key": e["key"], "label": e["label"], "provider": e["provider"], "region": e["region"],
-            "model": e["model"], "tier": e["tier"],
+            "model": e["model"], "tier": e["tier"], "class": engine_class(e),
             "state": ("가동" if ready and not e["env"] else "연결됨" if ready else "대기(키 필요)"),
             "key_source": ("키 불필요" if not e["env"] else ("Secrets/환경변수" if ready else "미설정")),
             "env": e["env"], "avg_ms": int(s.get("avg_ms", 0) or 0),
@@ -958,6 +1048,8 @@ def _routing_block(regdata: dict) -> dict:
     by_tier = {}
     for r in live:
         by_tier.setdefault(str(r["tier"]), []).append(r["key"])
+    heavy = [r["key"] for r in live if r.get("class") == "heavy"]
+    light = [r["key"] for r in live if r.get("class") != "heavy"]
     return {
         "mode": "dynamic-speed-quality",
         "workers": 8,
@@ -965,6 +1057,11 @@ def _routing_block(regdata: dict) -> dict:
         "order": [r["key"] for r in live],
         "cooling": [r["key"] for r in live if r["cooling"]],
         "tiers": by_tier,
+        "brain": {
+            "heavy": heavy, "light": light,
+            "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
+            "heavy_count": len(heavy), "light_count": len(light),
+        },
         "fastest": ({"key": fastest["key"], "ms": fastest["avg_ms"]} if fastest else None),
         "avg_success_rate": round(sum(r["success_rate"] for r in live) / len(live), 3) if live else 0.0,
         "healthy": len(healthy), "live": len(live),
@@ -1081,6 +1178,7 @@ def main() -> int:
     ap.add_argument("--ask-parallel", metavar="PROMPT", help="상위 엔진 N개를 동시에 태워 첫 통과 답 사용")
     ap.add_argument("--racers", type=int, default=3)
     ap.add_argument("--order", action="store_true", help="지금의 동적 라우팅 순위")
+    ap.add_argument("--ask-verified", metavar="PROMPT", help="대형 엔진 생성 + 다른 대형 엔진 100점 교차검증")
     args = ap.parse_args()
     if args.probe:
         r = probe_parallel(workers=args.workers)
@@ -1093,6 +1191,15 @@ def main() -> int:
         r = ask_parallel(args.ask_parallel, racers=args.racers)
         print(json.dumps({"ok": r["ok"], "engine": (r.get("engine") or {}).get("key"), "ms": r.get("ms"),
                           "mode": r.get("mode"), "tried": r.get("tried"), "text": (r.get("text") or "")[:500]},
+                         ensure_ascii=False, indent=2))
+        return 0 if r["ok"] else 1
+    if args.ask_verified:
+        r = ask_verified(args.ask_verified)
+        print(json.dumps({"ok": r["ok"],
+                          "engine": (r.get("engine") or {}).get("key"),
+                          "verifier": (r.get("verifier") or {}).get("key"),
+                          "verify_score": r.get("verify_score"), "mode": r.get("mode"),
+                          "tried": r.get("tried"), "text": (r.get("text") or "")[:400]},
                          ensure_ascii=False, indent=2))
         return 0 if r["ok"] else 1
     if args.order:

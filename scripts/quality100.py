@@ -34,6 +34,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import security_gate as SG  # noqa: E402 - 보안 게이트(필수 통과 항목)
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 KST = timezone(timedelta(hours=9))
@@ -56,7 +58,7 @@ AUTH_WORDS = ("로그인", "캡차", "본인인증", "인증번호", "2차 인�
 # 이미 끝났거나(접수완료) 실제 공고가 없어 닫은(종결) 건은 돌파 대기 큐에 다시 올리지 않는다.
 # 2026-12-12 피클 검증: K-water·신용보증재단·UGREEN 접수 완료, 공공데이터(2026 예선 종료)·
 # 대구·경남 생활 아이디어(공고 없음)·Devpost 생성형AI(공고 미특정) 종결.
-SKIP_STATUS = {"완료", "접수완료", "게시완료", "종결", "중복", "보류"}
+SKIP_STATUS = {"완료", "접수완료", "게시완료", "종결", "중복", "보류", "폐기"}
 
 # 2026-12-13 대표 지시("이미 끝난 건 큐 정리")로 닫은 공모전.
 # production_bank.py가 다음 회차에 같은 공모전을 새 ID로 다시 만들기 때문에,
@@ -205,16 +207,33 @@ def collect():
     queue, regen, hold = [], [], []
     scored = 0
     closed = []
+    sec_blocked: list = []
     for it in items:
         sc, miss = score100(it)
+        # ── 보안 게이트(필수) — 2026-12-13 대표 지시: 하나라도 걸리면 점수 0 · 즉시 폐기 ──
+        sec_text = "\n".join([str(it.get("title") or ""), str(it.get("body") or ""),
+                              " ".join(str(t) for t in (it.get("tags") or [])),
+                              " ".join(str((c or {}).get("url") or "") for c in (it.get("cta") or []))])
+        sec = SG.scan(sec_text)
+        if not sec["ok"]:
+            sc = 0
+            miss = ["보안:" + f["kind"] for f in sec["findings"]][:4]
+            it["status"] = "폐기"
+            it["security_blocked"] = sec["items"]
+            sec_blocked.append({"id": it.get("id"), "title": str(it.get("title") or "")[:80],
+                                "platform": it.get("platform"), "items": sec["items"],
+                                "findings": [f["kind"] for f in sec["findings"]][:4]})
         rec = {
             "id": it.get("id"), "title": it.get("title"), "platform": it.get("platform"),
             "platform_key": it.get("platform_key") or it.get("category"),
             "category": it.get("category"), "actor": it.get("actor"), "made_by": it.get("made_by"),
             "status": it.get("status"), "score": sc, "missing": miss,
+            "security_ok": bool(sec["ok"]), "security": sec["items"],
             "url": it.get("platform_url") or it.get("url") or "",
         }
         scored += 1
+        if not sec["ok"]:
+            continue                              # 보안 폐기 — 발행·재생성 대상 아님(점수 0)
         if str(it.get("status") or "") in SKIP_STATUS:
             continue                              # 완료·종결·중복 — 돌파 대기 아님
         cm = next((c for c in CLOSED_CONTESTS if c["match"] in str(it.get("title") or "")), None)
@@ -270,7 +289,27 @@ def collect():
         "closed": closed[:20],
         "regen": regen[:20],
         "hold": hold[:20],
+        "security": {
+            "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
+            "scanned": scored, "blocked": len(sec_blocked), "items": sec_blocked[:20],
+        },
     }
+    if sec_blocked:
+        # 보안 폐기 카드는 다시 발행되지 않도록 상태를 남긴다(본문은 그대로 두고 상태만).
+        try:
+            pend2 = load("pending-publish.json", {})
+            changed = False
+            for x in (pend2.get("items") or []):
+                if str(x.get("status") or "") == "폐기":
+                    continue
+                if any(b.get("id") and b["id"] == x.get("id") for b in sec_blocked):
+                    x["status"] = "폐기"
+                    x["security_blocked"] = "보안 게이트"
+                    changed = True
+            if changed:
+                save("pending-publish.json", pend2)
+        except Exception:                                 # noqa: BLE001
+            pass
     save("quality-gate.json", gate)
     save("blocked-for-pickle.json", {
         "schema": 1, "updated_at": stamp, "count": len(queue),

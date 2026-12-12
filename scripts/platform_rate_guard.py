@@ -86,6 +86,11 @@ CAPS: dict[str, dict] = {
                 "why": "공고당 1회(중복 접수 금지) · 하루 6건까지만 접수(권리 이전형은 대표 승인 뒤)"},
     "email": {"label": "제안·회신 메일", "daily": 3, "gap_min": 30, "per_source": True, "group": "mail",
               "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"},
+    # ── 0원 공식 API 발행(2026-12-13) ──
+    "telegraph": {"label": "Telegraph(무료 공개)", "daily": 4, "gap_min": 20, "per_source": True, "group": "blog",
+                  "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"},
+    "indexnow": {"label": "IndexNow(색인 핑)", "daily": None, "gap_min": 0, "per_source": True, "group": "index",
+                 "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"},
     # ── 게시가 아닌 작업(가입·링크·점검) ──
     "admin": {"label": "사이트 작업(가입·링크·점검)", "daily": 8, "gap_min": 0, "per_source": False, "group": "admin",
               "why": "게시가 아닌 준비 작업 — 하루 8건까지 묶어서 처리"},
