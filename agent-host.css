@@ -1,0 +1,77 @@
+/* 🎛️ 캡틴 AI 자율 에이전트 — 나이트호크 테마 맞춤(호스트 CSS)
+   agent.css(캡틴 AI와 같은 파일)는 앱 공통 변수·버튼·마크다운 스타일을 앱에서 받는다.
+   나이트호크에는 그 공통분이 없으므로, 이 파일이 **에이전트 화면 안에서만** 그 부분을 채운다.
+   → agent.js / agent.css 는 두 저장소에서 같은 파일로 유지하고, 호스트 차이는 여기서만 흡수한다. */
+
+#agentPanel, #agReport, #agPng {
+  --surface: #0b1424;
+  --surface-2: #0f1b30;
+  --line-2: rgba(126, 164, 255, .10);
+  --ink-2: #c4d1e8;
+  --ink-3: #8194b3;
+  --brand-line: rgba(86, 196, 255, .34);
+  --warn: #ffb020;
+  --warn-soft: rgba(255, 176, 32, .13);
+  --radius: 14px;
+  --ag-ok: #4fe0b0;
+  --ag-ok-soft: rgba(79, 224, 176, .12);
+  --ag-bad: #ff8fa3;
+  --ag-bad-soft: rgba(255, 143, 163, .12);
+}
+
+/* ── 버튼·입력 (캡틴 AI 앱의 공통 클래스를 나이트호크 톤으로) ── */
+#agentPanel .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 36px; padding: 0 13px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1;
+  white-space: nowrap; cursor: pointer;
+}
+#agentPanel .btn:hover { border-color: var(--line-strong, rgba(126,164,255,.26)); }
+#agentPanel .btn.primary { background: linear-gradient(180deg, #7ce0ff, #38b6ff); color: #04121f; border-color: transparent; }
+#agentPanel .btn.danger { color: var(--ag-bad); border-color: rgba(255,143,163,.4); background: var(--ag-bad-soft); }
+#agentPanel .btn.sm { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 9px; }
+#agentPanel .btn[disabled] { opacity: .5; cursor: not-allowed; }
+#agentPanel .inp {
+  width: 100%; height: 36px; padding: 6px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  font-family: inherit; font-size: 13px; outline: none;
+}
+#agentPanel .inp:focus { border-color: var(--line-strong, rgba(126,164,255,.26)); }
+#agentPanel select.inp { appearance: auto; }
+#agentPanel input[type="password"].inp { letter-spacing: .08em; }
+
+/* ── 결과 마크다운 (.md) ── */
+#agentPanel .md { font-size: 13.4px; line-height: 1.62; color: var(--ink); word-break: break-word; }
+#agentPanel .md p { margin: 0 0 10px; }
+#agentPanel .md p:last-child { margin-bottom: 0; }
+#agentPanel .md ul, #agentPanel .md ol { margin: 0 0 10px; padding-left: 20px; }
+#agentPanel .md li { margin: 0 0 4px; }
+#agentPanel .md .md-h { font-weight: 800; font-size: 14px; color: #fff; margin: 14px 0 7px; letter-spacing: -.01em; }
+#agentPanel .md .md-h:first-child { margin-top: 0; }
+#agentPanel .md blockquote { margin: 0 0 10px; padding: 8px 11px; border-left: 2px solid var(--amber); background: rgba(255,176,32,.08); color: var(--ink-2); border-radius: 0 8px 8px 0; }
+#agentPanel .md hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+#agentPanel .md code { font-size: 12.2px; background: rgba(126,164,255,.12); border-radius: 5px; padding: 1px 5px; }
+#agentPanel .md pre.code { background: #060d1a; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; overflow: auto; font-size: 12px; line-height: 1.5; }
+#agentPanel .md pre.code code { background: none; padding: 0; }
+#agentPanel .md .tw { overflow-x: auto; margin: 0 0 10px; }
+#agentPanel .md table { border-collapse: collapse; width: 100%; font-size: 12.4px; min-width: 320px; }
+#agentPanel .md th, #agentPanel .md td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+#agentPanel .md th { background: rgba(126,164,255,.08); font-weight: 700; color: #fff; }
+
+/* ── 토스트 (agent.js 는 #toast 에 .on 을 붙인다) ── */
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 관리자 표시 카드(.ag-adm)는 body.adm-ok 일 때만 ── */
+body:not(.adm-ok) .ag-adm { display: none; }
+
+/* ── 상단 🤖 버튼 — 캡틴 AI와 같은 점 표시 ── */
+#agentBtn.ag-new::after {
+  content: ""; position: absolute; top: 7px; right: 8px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--mint, #4fe0b0); box-shadow: 0 0 0 2px var(--bg, #05080f);
+}
+#agentBtn { position: relative; }
+
+@media (max-width: 640px) {
+  #agentPanel .md { font-size: 13.6px; }
+}

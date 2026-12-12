@@ -25,6 +25,9 @@ try {
 <meta name="apple-mobile-web-app-title" content="나이트호크">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css?v=3.2.0">
+<!-- 🤖 자율 에이전트 V2 — 캡틴 AI(captain-ai)와 같은 agent.css 를 쓰고, 호스트 차이는 agent-host.css 에서만 -->
+<link rel="stylesheet" href="agent.css?v=20261212v2">
+<link rel="stylesheet" href="agent-host.css?v=20261212v2">
 <link rel="manifest" href="manifest.json?v=20261212d">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212c">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261212c">
@@ -51,6 +54,9 @@ try {
     </div>
     <button id="briefBtn" class="btn-chat alt" type="button">🌅 아침 브리핑</button>
     <button id="exportBtn" class="btn-chat alt" type="button">📄 현황 보고서</button>
+    <button id="agentBtn" class="btn-chat alt" type="button" aria-controls="agentPanel" aria-expanded="false" title="자율 에이전트 V2 — PDF·PNG·GitHub">
+      <span aria-hidden="true">🤖</span> 자율 에이전트
+    </button>
     <button id="chatTopBtn" class="btn-chat" type="button" aria-controls="chatPane" aria-expanded="false">
       <span aria-hidden="true">💬</span> AI 대화
     </button>
@@ -617,6 +623,14 @@ try {
           <div class="keyrow foot">
             <p class="hint" id="keyHint">키는 이 기기 브라우저에만 저장됩니다.</p>
             <button class="btn-ghost" id="keyPull" type="button">캡틴 AI 키 다시 읽기</button>
+          </div>
+          <div class="keyrow foot">
+            <p class="hint" id="agentAdmState">일반 화면 · GitHub 쓰기 카드는 숨겨져 있습니다</p>
+            <button class="btn-ghost" id="agentAdmBtn" type="button">🔐 관리자 표시(GitHub 쓰기)</button>
+          </div>
+          <div class="keyrow foot">
+            <p class="hint">🤖 자율 에이전트에 이미 연결한 GitHub 토큰을 넘깁니다(이 탭에서만 · 저장소에 쓰지 않음).</p>
+            <button class="btn-ghost" id="agentPatPull" type="button">🤖 에이전트에 토큰 넘기기</button>
           </div>
           <div class="keyrow foot">
             <p class="hint" id="keyTestOut">연결이 의심되면 짧게 한 번 호출해 확인합니다.</p>
@@ -1521,6 +1535,8 @@ function sha256(ascii) {
   });
 </script>
 <script src="pipe.js?v=20261212c" defer></script>
+<script src="captain-bridge.js?v=20261212v2" defer></script>
+<script src="agent.js?v=20261212v2" defer></script>
 <script src="icon-install.js?v=20261212d" defer></script>
 </body>
 </html>
