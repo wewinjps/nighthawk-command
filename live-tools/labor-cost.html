@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알바 인건비 계산기 — 주휴수당·4대보험 포함 | 나이트호크 무료 웹툴</title>
+<meta name="description" content="시급·근무시간으로 주 급여·주휴수당·월 예상·사업주 부담까지 냅니다.">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/live-tools/labor-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="알바 인건비 계산기 — 주휴수당·4대보험 포함 | 나이트호크 무료 웹툴">
+<meta property="og:description" content="시급·근무시간으로 주 급여·주휴수당·월 예상·사업주 부담까지 냅니다.">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/live-tools/labor-cost.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#ffffff;--soft:#f5f8fa;--accent:#0f6b4f;--accent2:#eaf6f1;--warn:#8a4b00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.2px}
+.brand span{color:var(--accent)}
+nav.hub{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 0}
+h1{font-size:26px;line-height:1.32;letter-spacing:-.4px;margin:10px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;letter-spacing:-.3px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:10px 0}
+.lead{font-size:17px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border:1px solid #cfe8de;border-radius:999px;padding:3px 10px;margin-right:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.04)}
+.tool{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+label.f span{font-weight:500;color:#7b8794}
+input.f,select.f{width:100%;font:inherit;padding:10px 12px;border:1px solid #ccd5dd;border-radius:10px;background:#fff}
+input.f:focus,select.f:focus{outline:2px solid #b9e0d2;border-color:var(--accent)}
+table.r{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+table.r th,table.r td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+table.r td.v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.r tr.hero th,table.r tr.hero td{background:var(--accent2);font-size:17px}
+table.r tr.hero th{border-radius:8px 0 0 8px}
+table.r tr.hero td{border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--warn, #8a4b00);background:#fff8e8;border:1px solid #f3e2bd;border-radius:10px;padding:10px 12px}
+.ok{font-size:14px;color:var(--sub)}
+ul.tight,ol.tight{padding-left:20px;margin:8px 0}
+ul.tight li,ol.tight li{margin:6px 0}
+.cta{display:block;border:1px solid #cfe8de;background:var(--accent2);border-radius:12px;padding:14px 16px;margin:18px 0}
+.cta b{display:block;font-size:16px;margin-bottom:4px;color:var(--accent)}
+.cta small{color:var(--sub)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+.list{display:grid;gap:10px;margin:14px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.item b{display:block;font-size:15px}
+.item small{color:var(--sub)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:6px}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--sub)}
+footer .wrap{padding:22px 18px 34px}
+footer p{margin:6px 0}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;background:#fff;color:var(--sub)}
+@media (max-width:520px){h1{font-size:22px}.wrap{padding:0 14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "알바 인건비 계산기 — 주휴수당·4대보험 포함", "applicationCategory": "BusinessApplication", "operatingSystem": "웹 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://wewinjps.github.io/nighthawk-command/live-tools/labor-cost.html", "description": "시급·근무시간으로 주 급여·주휴수당·월 예상·사업주 부담까지 냅니다."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">나이트호크 <span>무인 작업소</span></a>
+  <nav class="hub">
+    <a href="../live-tools/index.html">무료 웹툴</a>
+    <a href="../pop-catalog.html">POP 카탈로그</a>
+    <a href="../deals.html">상품 허브</a>
+    <a href="../index.html">현황판</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<p class="crumb"><a href="index.html">무료 웹툴</a> · <a href="../index.html">현황판</a></p>
+<span class="badge">인건비</span><span class="badge">무료 · 설치 없음</span>
+<h1>알바 인건비 계산기 — 주휴수당·4대보험 포함</h1>
+<p class="lead">시급·근무시간으로 주 급여·주휴수당·월 예상·사업주 부담까지 냅니다.</p>
+<div class="card tool">
+  <div class="grid"><div><label class="f" for="wage">시급 <span>(원)</span></label><input class="f" type="number" step="any" id="wage" value="10320"></div><div><label class="f" for="hours">하루 근무시간 <span>(시간)</span></label><input class="f" type="number" step="any" id="hours" value="4"></div><div><label class="f" for="days">주 근무일 <span>(일)</span></label><input class="f" type="number" step="any" id="days" value="5"></div><div><label class="f" for="holiday">주휴수당</label><select class="f" id="holiday"><option value="yes" selected>포함(주 15시간 이상)</option><option value="no">없음(15시간 미만)</option></select></div></div>
+  <table class="r" id="out" aria-live="polite"></table>
+  <p class="note" id="msg" hidden></p>
+  <p class="ok">숫자를 바꾸면 바로 다시 계산됩니다. 값은 이 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다.</p>
+</div>
+<h2>계산식</h2>
+<p>주휴수당 = (주 소정근로시간 ÷ 40) × 8 × 시급 (주 15시간 이상) · 월 = 주 합계 × 4.345.</p>
+<h2>쓰는 순서</h2>
+<ol class="tight"><li>근무표의 실제 시간을 넣습니다(휴게시간 제외).</li><li>주 15시간 경계는 매달 확인합니다 — 한 주라도 넘으면 주휴수당이 발생합니다.</li><li>4대보험 요율은 해마다 바뀌므로 보험료 고지서로 확인합니다.</li></ol>
+<a class="cta" href="../deals.html"><b>오늘 조건으로 실제 가격 확인하기 →</b>
+  <small>상품 허브(deals.html)에서 쿠팡·해외 직구 상품의 현재 가격과 배송 조건을 볼 수 있습니다.</small></a>
+<h2>자주 묻는 질문</h2>
+<details><summary>주휴수당은 누가 내나요?</summary><p>사업주가 지급합니다. 급여명세서에 항목으로 표시합니다.</p></details><details><summary>최저임금보다 낮으면?</summary><p>약정 시급이 최저임금 미만이면 최저임금이 적용됩니다.</p></details>
+<h2>같이 쓰면 좋은 계산기</h2>
+<div class="list"><div class="item"><a href="card-fee.html"><b>카드·플랫폼 수수료 정산 계산기 — 실입금액</b></a><small>정산 · 결제액과 수수료율로 실입금액을 냅니다. 수수료 부가세까지 반영한 실수수료율도 함께 봅니다.…</small></div><div class="item"><a href="recipe-cost.html"><b>레시피 원가 계산기 — 한 회차 재료비로 1개 원가</b></a><small>원가 · 재료비·부대비용·생산량으로 개당 원가와 마진을 냅니다. 반찬·디저트·델리 매대용.…</small></div><div class="item"><a href="roas-calc.html"><b>광고 수익성(ROAS) 계산기 — 광고비 써도 남는가</b></a><small>광고 · 광고비·매출·원가율로 ROAS와 광고 후 마진을 냅니다. 손익분기 ROAS도 함께.…</small></div></div>
+
+</main>
+<footer><div class="wrap">
+  <p><b>대가성 고지</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+  <p>이 페이지는 자동 발행 · 자동 검증되는 무료 자료입니다. 개인정보(이름·연락처·주소·메일)는 넣지 않습니다.
+     숫자와 계산 결과는 입력값에 따른 참고값이며, 실제 결제·정산 금액은 각 서비스 화면이 우선합니다.</p>
+  <p>© 2026 Nighthawk Tools · 무료 웹툴 · 발행 2026-12-12</p>
+</div></footer>
+
+<script>
+function v(id){var e=document.getElementById(id);return e?e.value:"";}
+function n(id){var x=parseFloat(String(v(id)).replace(/[^0-9.\-]/g,""));return isFinite(x)?x:0;}
+function won(x){return Math.round(x).toLocaleString("ko-KR")+"원";}
+function calc(){ 
+  var w=n("wage"), h=n("hours"), d=n("days")||1, hol=(v("holiday")==="yes");
+  var week=w*h*d;
+  var weekly = (hol && h*d>=15) ? (h*d/40)*8*w : 0;
+  var total=week+weekly;
+  var month=total*(52/12);
+  var insure=month*0.1076;
+  return {rows:[
+    ["주 근무시간", (h*d).toFixed(1)+"시간"],
+    ["주 급여", won(week)],
+    ["주휴수당", won(weekly)],
+    ["주 합계", won(total)],
+    ["월 예상(4.345주)", won(month)],
+    ["사업주 4대보험(약 10.76%)", won(insure)],
+    ["월 총 인건비", won(month+insure)]
+  ], note:"주 15시간 미만이면 주휴수당이 없습니다. 5인 이상 사업장은 연장·야간·휴일 가산과 연차가 추가로 붙습니다."};
+ }
+function paint(){
+  var out=document.getElementById("out"), msg=document.getElementById("msg");
+  var r={rows:[],note:""};
+  try{ r=calc()||r; }catch(e){ r={rows:[],note:"입력값을 확인해 주세요."}; }
+  out.innerHTML = r.rows.map(function(row,i){
+    return '<tr'+(i===0?' class="hero"':'')+'><th>'+row[0]+'</th><td class="v">'+row[1]+'</td></tr>';
+  }).join("");
+  if(r.note){ msg.hidden=false; msg.textContent=r.note; } else { msg.hidden=true; msg.textContent=""; }
+}
+["input","change"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="SELECT")) paint();
+  }, true);
+});
+paint();
+</script>
+
+</body>
+</html>
