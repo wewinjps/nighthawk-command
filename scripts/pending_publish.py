@@ -181,8 +181,14 @@ def build(content: dict | None = None) -> dict:
     now = _now()
 
     items = [it for it in (content.get("items") or [])
-             if it.get("category") in PLATFORMS and len(str(it.get("body") or "")) > 200]
-    items.sort(key=lambda it: PRIORITY.get(it.get("category"), 9))
+             if (it.get("category") in PLATFORMS or it.get("platform_override"))
+             and len(str(it.get("body") or "")) > 200]
+    # 마감 임박·대표 지시 공모전(focus)과 피클 홍보(referral_code)는 큐 앞으로 당긴다.
+    # (우선순위가 밀려 마감을 놓치거나 추천코드 카드가 사라지는 일을 막는다)
+    urgent = [it for it in items if it.get("focus") is True or it.get("referral_code")]
+    rest = [it for it in items if not (it.get("focus") is True or it.get("referral_code"))]
+    rest.sort(key=lambda it: PRIORITY.get(it.get("category"), 9))
+    items = urgent + rest
 
     made = 0
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
@@ -214,7 +220,8 @@ def build(content: dict | None = None) -> dict:
                 # 담당 주체 — 마무리(외부 로그인·게시·제출)는 피클, 기획·검수는 캡틴, 무인 제작은 나이트.
                 "actor": "피클",
                 "made_by": _made_by(cat),
-                "priority": PRIORITY.get(cat, 9),
+                "priority": 0 if (it.get("focus") is True or it.get("referral_code")) else PRIORITY.get(cat, 9),
+                "urgent": bool(it.get("focus") is True or it.get("referral_code")),
                 "title": title,
                 "body": _body(it, note),
                 "tags": _tags(it),
@@ -239,7 +246,8 @@ def build(content: dict | None = None) -> dict:
 
     # 정리 — 완료는 뒤로, 대기 우선순위대로 앞에 (최근 것 우선)
     arr = list(old.values())
-    arr.sort(key=lambda x: (0 if x.get("status") == "대기" else 1, x.get("priority", 9), -_ts(x.get("created_at"))))
+    arr.sort(key=lambda x: (0 if x.get("status") == "대기" else 1, 0 if x.get("urgent") else 1,
+                            x.get("priority", 9), -_ts(x.get("created_at"))))
     arr = arr[:MAX_ITEMS]
     q["items"] = arr
     q["count"] = len(arr)

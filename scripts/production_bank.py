@@ -6132,7 +6132,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         # 통과 필드 — 공모전 자격·마감 사유와 피클 홍보 코드 버전을 대기열까지 가지고 간다.
         # (pending_publish → quality100 이 이 값을 그대로 blocked_note·referral_version 으로 쓴다)
         for k in ("blocked_note", "referral", "referral_version", "referral_code",
-                  "platform_override", "ref_track", "deadline_iso", "eligibility"):
+                  "platform_override", "ref_track", "deadline_iso", "eligibility", "focus"):
             if k in o:
                 row[k] = o[k]
         row.update(extra)
