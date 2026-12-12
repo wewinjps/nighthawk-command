@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-12T19:03:10+09:00",
+  "updated_at": "2026-12-12T19:12:12+09:00",
   "note": "캡틴 AI·나이트호크 공용 무료 엔진 레지스트리. 중국계 모델 0건 · 유료 0원 · 키는 환경변수에만.",
   "policy": {
     "free_only": true,
@@ -23,14 +23,14 @@
   },
   "ai_engines": [
     {
-      "key": "groq-llama33",
-      "label": "Groq · Llama 3.3 70B",
+      "key": "groq-gptoss-20b",
+      "label": "Groq · GPT-OSS 20B (초고속)",
       "provider": "Groq",
       "region": "미국",
-      "model": "llama-3.3-70b-versatile",
-      "tier": 2,
-      "state": "대기(키 필요)",
-      "key_source": "미설정",
+      "model": "openai/gpt-oss-20b",
+      "tier": 1,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
       "env": [
         "GROQ_API_KEY"
       ],
@@ -40,16 +40,35 @@
       "last_error": ""
     },
     {
-      "key": "groq-llama31-8b",
-      "label": "Groq · Llama 3.1 8B (초고속)",
+      "key": "groq-gptoss-120b",
+      "label": "Groq · GPT-OSS 120B",
       "provider": "Groq",
       "region": "미국",
-      "model": "llama-3.1-8b-instant",
+      "model": "openai/gpt-oss-120b",
+      "tier": 2,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
+      "env": [
+        "GROQ_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "gemini-31-flash-lite",
+      "label": "Gemini 3.1 Flash Lite",
+      "provider": "Google",
+      "region": "미국",
+      "model": "gemini-3.1-flash-lite",
       "tier": 1,
       "state": "대기(키 필요)",
       "key_source": "미설정",
       "env": [
-        "GROQ_API_KEY"
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "GEMINI_API_KEYS"
       ],
       "avg_ms": 0,
       "ok": 0,
@@ -57,11 +76,11 @@
       "last_error": ""
     },
     {
-      "key": "gemini-25-flash",
-      "label": "Gemini 2.5 Flash",
+      "key": "gemini-35-flash-lite",
+      "label": "Gemini 3.5 Flash Lite",
       "provider": "Google",
       "region": "미국",
-      "model": "gemini-2.5-flash",
+      "model": "gemini-3.5-flash-lite",
       "tier": 2,
       "state": "대기(키 필요)",
       "key_source": "미설정",
@@ -76,11 +95,11 @@
       "last_error": ""
     },
     {
-      "key": "gemini-20-flash",
-      "label": "Gemini 2.0 Flash (백업)",
+      "key": "gemini-36-flash",
+      "label": "Gemini 3.6 Flash (백업)",
       "provider": "Google",
       "region": "미국",
-      "model": "gemini-2.0-flash",
+      "model": "gemini-3.6-flash",
       "tier": 3,
       "state": "대기(키 필요)",
       "key_source": "미설정",
@@ -95,14 +114,14 @@
       "last_error": ""
     },
     {
-      "key": "openrouter-llama33",
-      "label": "OpenRouter · Llama 3.3 70B (free)",
+      "key": "openrouter-gemma4-31b",
+      "label": "OpenRouter · Gemma 4 31B (free)",
       "provider": "OpenRouter",
       "region": "미국",
-      "model": "meta-llama/llama-3.3-70b-instruct:free",
-      "tier": 2,
-      "state": "대기(키 필요)",
-      "key_source": "미설정",
+      "model": "google/gemma-4-31b-it:free",
+      "tier": 1,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
       "env": [
         "OPENROUTER_API_KEY"
       ],
@@ -112,14 +131,48 @@
       "last_error": ""
     },
     {
-      "key": "openrouter-mistral-small",
-      "label": "OpenRouter · Mistral Small (free)",
+      "key": "openrouter-nemotron35-vl",
+      "label": "OpenRouter · Nemotron 3.5 Super VL (free)",
       "provider": "OpenRouter",
-      "region": "유럽",
-      "model": "mistralai/mistral-small-3.2-24b-instruct:free",
-      "tier": 1,
-      "state": "대기(키 필요)",
-      "key_source": "미설정",
+      "region": "미국",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "tier": 2,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "openrouter-auto-free",
+      "label": "OpenRouter · Auto Free 라우터",
+      "provider": "OpenRouter",
+      "region": "글로벌",
+      "model": "openrouter/free",
+      "tier": 2,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
+      "env": [
+        "OPENROUTER_API_KEY"
+      ],
+      "avg_ms": 0,
+      "ok": 0,
+      "fail": 0,
+      "last_error": ""
+    },
+    {
+      "key": "openrouter-lfm3",
+      "label": "OpenRouter · Liquid LFM 3 1.7B (free)",
+      "provider": "OpenRouter",
+      "region": "미국",
+      "model": "liquid/lfm-3-1.7b:free",
+      "tier": 3,
+      "state": "연결됨",
+      "key_source": "Secrets/환경변수",
       "env": [
         "OPENROUTER_API_KEY"
       ],
@@ -224,6 +277,6 @@
     "youtube",
     "cloudflare_pages"
   ],
-  "ai_count": 11,
+  "ai_count": 14,
   "publish_count": 8
 }

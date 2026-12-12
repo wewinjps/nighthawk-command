@@ -379,6 +379,22 @@ def main() -> int:
                     "error": f"{type(exc).__name__}: {exc}"}
             print(f"[finalize] 라이브 발행 실패(회차는 계속): {live['error']}")
     queue = {}
+    # ── 4-B-2. 외부 채널 실제 발행 (2026-12-12 대표 지시 #31910 "실제 발행 연동") ──
+    #   Secrets 에 키가 있는 채널(Hashnode·Blogger·DEV.to)로 **오늘 몫 1건씩** 실제로 내보내고,
+    #   성공하면 하루 보고의 done_exec(대시보드 `📮 실제 게시 완료`)가 자동으로 올라간다.
+    #   키가 없거나 품질 미달이면 아무 것도 보내지 않고 이유만 data/external-publish.json 에 남긴다.
+    ext = {"ok": False, "sent": [], "skipped": [], "note": ""}
+    try:
+        import external_publish as EP  # noqa: E402
+        ext = EP.run()
+        if ext.get("sent"):
+            print(f"[finalize] 외부 발행 {len(ext['sent'])}건 · " +
+                  ", ".join(f"{s.get('channel')}→{s.get('url') or 'ok'}" for s in ext["sent"]))
+        else:
+            print(f"[finalize] 외부 발행 0건 · 후보 {ext.get('candidates', 0)} · "
+                  f"{(ext.get('skipped') or ext.get('note') or '')}"[:180])
+    except Exception as exc:                            # noqa: BLE001
+        print(f"[finalize] 외부 발행 실패(회차는 계속): {type(exc).__name__}: {exc}")
     # ── 4-C. 피클 추천코드 자동 리셋 (2026-12-12 대표 지시 #31839) ──
     #   코드/버전이 바뀌었으면 대기열의 '구코드 홍보물'을 폐기하고, 이번 회차 카드도 새 코드로 다시 만든다.
     #   바뀐 게 없으면 아무것도 쓰지 않는다(불필요한 커밋·크레딧 0).

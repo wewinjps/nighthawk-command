@@ -97,29 +97,42 @@ def _esc(s) -> str:
 # ① AI 생성 엔진 — 무료 티어 · 미국/유럽/글로벌 모델만 (중국계 0건)
 #    tier: 1=초고속(작은 모델) 2=고성능(품질 게이트 미달 시 승격) 3=백업
 # ════════════════════════════════════════════════════════════════════════════
+# 2026-12-12 실측 갱신 — 키 3종을 실제로 쏴 보고 **지금 응답하는 모델만** 남겼다.
+#   (사라진 모델: groq llama-3.3/3.1, gemini-2.5-flash·2.0-flash → 404·미제공)
+#   실측: gpt-oss-20b 417ms · gpt-oss-120b 574ms · gemini-3.1-flash-lite 562ms · gemma-4-31b 1.2s
 AI_ENGINES: list[dict] = [
-    # Groq — 미국 · LPU 로 가장 빠름
-    {"key": "groq-llama33", "label": "Groq · Llama 3.3 70B", "provider": "Groq", "region": "미국",
-     "model": "llama-3.3-70b-versatile", "tier": 2, "env": ["GROQ_API_KEY"],
+    # Groq — 미국 · LPU 로 가장 빠름(2026-12 현재 gpt-oss 계열만 제공)
+    {"key": "groq-gptoss-20b", "label": "Groq · GPT-OSS 20B (초고속)", "provider": "Groq", "region": "미국",
+     "model": "openai/gpt-oss-20b", "tier": 1, "env": ["GROQ_API_KEY"],
      "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
-    {"key": "groq-llama31-8b", "label": "Groq · Llama 3.1 8B (초고속)", "provider": "Groq", "region": "미국",
-     "model": "llama-3.1-8b-instant", "tier": 1, "env": ["GROQ_API_KEY"],
+    {"key": "groq-gptoss-120b", "label": "Groq · GPT-OSS 120B", "provider": "Groq", "region": "미국",
+     "model": "openai/gpt-oss-120b", "tier": 2, "env": ["GROQ_API_KEY"],
      "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai"},
     # Google Gemini — 미국 · 무료 티어
-    {"key": "gemini-25-flash", "label": "Gemini 2.5 Flash", "provider": "Google", "region": "미국",
-     "model": "gemini-2.5-flash", "tier": 2, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+    {"key": "gemini-31-flash-lite", "label": "Gemini 3.1 Flash Lite", "provider": "Google", "region": "미국",
+     "model": "gemini-3.1-flash-lite", "tier": 1, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
      "style": "gemini"},
-    {"key": "gemini-20-flash", "label": "Gemini 2.0 Flash (백업)", "provider": "Google", "region": "미국",
-     "model": "gemini-2.0-flash", "tier": 3, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+    {"key": "gemini-35-flash-lite", "label": "Gemini 3.5 Flash Lite", "provider": "Google", "region": "미국",
+     "model": "gemini-3.5-flash-lite", "tier": 2, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
      "style": "gemini"},
-    # OpenRouter — 무료 모델(미국·유럽 계열만)
-    {"key": "openrouter-llama33", "label": "OpenRouter · Llama 3.3 70B (free)", "provider": "OpenRouter", "region": "미국",
-     "model": "meta-llama/llama-3.3-70b-instruct:free", "tier": 2, "env": ["OPENROUTER_API_KEY"],
+    {"key": "gemini-36-flash", "label": "Gemini 3.6 Flash (백업)", "provider": "Google", "region": "미국",
+     "model": "gemini-3.6-flash", "tier": 3, "env": ["GEMINI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEYS"],
+     "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+     "style": "gemini"},
+    # OpenRouter — 무료 모델(미국·유럽 계열만 · 2026-12 실측 생존분)
+    {"key": "openrouter-gemma4-31b", "label": "OpenRouter · Gemma 4 31B (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "google/gemma-4-31b-it:free", "tier": 1, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
-    {"key": "openrouter-mistral-small", "label": "OpenRouter · Mistral Small (free)", "provider": "OpenRouter", "region": "유럽",
-     "model": "mistralai/mistral-small-3.2-24b-instruct:free", "tier": 1, "env": ["OPENROUTER_API_KEY"],
+    {"key": "openrouter-nemotron35-vl", "label": "OpenRouter · Nemotron 3.5 Super VL (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "nvidia/nemotron-3.5-super-vl:free", "tier": 2, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+    {"key": "openrouter-auto-free", "label": "OpenRouter · Auto Free 라우터", "provider": "OpenRouter", "region": "글로벌",
+     "model": "openrouter/free", "tier": 2, "env": ["OPENROUTER_API_KEY"],
+     "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
+    {"key": "openrouter-lfm3", "label": "OpenRouter · Liquid LFM 3 1.7B (free)", "provider": "OpenRouter", "region": "미국",
+     "model": "liquid/lfm-3-1.7b:free", "tier": 3, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai"},
     # Mistral — 프랑스 · 무료 티어
     {"key": "mistral-small", "label": "Mistral Small (La Plateforme)", "provider": "Mistral", "region": "유럽",
@@ -182,7 +195,11 @@ def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "") -> No
 def _readiness(e: dict) -> bool:
     if not e["env"]:
         return True                                       # 무키 엔진
-    return all(_env(n) for n in e["env"]) if e["style"] != "cf" else bool(_env("CLOUDFLARE_API_TOKEN") and _env("CLOUDFLARE_ACCOUNT_ID"))
+    if e["style"] == "cf":
+        return bool(_env("CLOUDFLARE_API_TOKEN") and _env("CLOUDFLARE_ACCOUNT_ID"))
+    # env 목록은 '같은 키의 다른 이름'(예: GEMINI_API_KEY·GOOGLE_API_KEY)이다 — **하나만 있으면 준비**.
+    # (2026-12-12 수정: 전에 all() 이라 별칭을 다 넣어야 '연결됨'이 되던 버그)
+    return any(_env(n) for n in e["env"])
 
 
 def order_engines() -> list[dict]:
@@ -202,10 +219,14 @@ def order_engines() -> list[dict]:
     return [r[3] for r in rows]
 
 
+# 일부 제공사(Groq·Cloudflare 앞단)는 브라우저/스크립트 User-Agent 가 없으면 403 을 준다(2026-12-12 실측).
+UA = "Mozilla/5.0 (X11; Linux x86_64) nighthawk-autopilot/1.1 (+https://wewinjps.github.io/nighthawk-command)"
+
+
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 20) -> tuple[int, dict | str]:
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, method="POST",
-                                 headers={"Content-Type": "application/json", **headers})
+                                 headers={"Content-Type": "application/json", "User-Agent": UA, **headers})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.loads(r.read().decode("utf-8", "ignore") or "{}")
@@ -268,12 +289,21 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
     headers = {}
     if style == "openai":
         headers["Authorization"] = "Bearer " + _env(*e["env"])
-    body = {"model": e["model"], "messages": msgs, "max_tokens": max_tokens, "temperature": 0.6}
-    st, j = _post_json(e["endpoint"], body, headers)
+    # reasoning 모델(gpt-oss 등)은 추론 토큰이 먼저 소모돼 내용이 비어 나올 수 있다 → 토큰 넉넉히.
+    body = {"model": e["model"], "messages": msgs,
+            "max_tokens": max(max_tokens, 900), "temperature": 0.6}
+    if "openrouter.ai" in e["endpoint"]:
+        headers.setdefault("HTTP-Referer", SITE)
+        headers.setdefault("X-Title", "nighthawk-autopilot")
+    st, j = _post_json(e["endpoint"], body, headers, timeout=45)
     if st != 200 or not isinstance(j, dict):
         return "", f"HTTP {st} {str(j)[:140]}"
     try:
-        return (j["choices"][0]["message"]["content"] or "").strip(), ""
+        msg = j["choices"][0]["message"] or {}
+        text = (msg.get("content") or "").strip()
+        if not text:
+            return "", "빈 응답(reasoning만 소모)"
+        return text, ""
     except Exception:                                     # noqa: BLE001
         return "", "응답 형식 오류"
 
