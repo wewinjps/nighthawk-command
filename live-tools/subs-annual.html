@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구독·멤버십 연간 비용 계산기 | 나이트호크 무료 웹툴</title>
+<meta name="description" content="월 구독료를 연간으로 바꾸고, 안 쓰는 것을 정리했을 때 1년에 얼마가 남는지 보여 줍니다.">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/live-tools/subs-annual.html">
+<link rel="alternate" type="application/rss+xml" title="MoneyArchiveLab RSS" href="https://wewinjps.github.io/nighthawk-command/feed.xml">
+<link rel="alternate" type="application/feed+json" title="MoneyArchiveLab JSON Feed" href="https://wewinjps.github.io/nighthawk-command/feed.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="구독·멤버십 연간 비용 계산기 | 나이트호크 무료 웹툴">
+<meta property="og:description" content="월 구독료를 연간으로 바꾸고, 안 쓰는 것을 정리했을 때 1년에 얼마가 남는지 보여 줍니다.">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/live-tools/subs-annual.html">
+<meta name="robots" content="index,follow">
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#ffffff;--soft:#f5f8fa;--accent:#0f6b4f;--accent2:#eaf6f1;--warn:#8a4b00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#0b5cad;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;font-size:16px;letter-spacing:-.2px}
+.brand span{color:var(--accent)}
+nav.hub{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 0}
+h1{font-size:26px;line-height:1.32;letter-spacing:-.4px;margin:10px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;letter-spacing:-.3px}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:10px 0}
+.lead{font-size:17px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border:1px solid #cfe8de;border-radius:999px;padding:3px 10px;margin-right:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.04)}
+.tool{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+label.f span{font-weight:500;color:#7b8794}
+input.f,select.f{width:100%;font:inherit;padding:10px 12px;border:1px solid #ccd5dd;border-radius:10px;background:#fff}
+input.f:focus,select.f:focus{outline:2px solid #b9e0d2;border-color:var(--accent)}
+table.r{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+table.r th,table.r td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+table.r td.v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.r tr.hero th,table.r tr.hero td{background:var(--accent2);font-size:17px}
+table.r tr.hero th{border-radius:8px 0 0 8px}
+table.r tr.hero td{border-radius:0 8px 8px 0}
+.note{font-size:14px;color:var(--warn, #8a4b00);background:#fff8e8;border:1px solid #f3e2bd;border-radius:10px;padding:10px 12px}
+.ok{font-size:14px;color:var(--sub)}
+ul.tight,ol.tight{padding-left:20px;margin:8px 0}
+ul.tight li,ol.tight li{margin:6px 0}
+.cta{display:block;border:1px solid #cfe8de;background:var(--accent2);border-radius:12px;padding:14px 16px;margin:18px 0}
+.cta b{display:block;font-size:16px;margin-bottom:4px;color:var(--accent)}
+.cta small{color:var(--sub)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:700}
+.list{display:grid;gap:10px;margin:14px 0}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.item b{display:block;font-size:15px}
+.item small{color:var(--sub)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.15);vertical-align:-2px;margin-right:6px}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--soft);font-size:13px;color:var(--sub)}
+footer .wrap{padding:22px 18px 34px}
+footer p{margin:6px 0}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0;background:#fff;color:var(--sub)}
+@media (max-width:520px){h1{font-size:22px}.wrap{padding:0 14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "구독·멤버십 연간 비용 계산기", "applicationCategory": "BusinessApplication", "operatingSystem": "웹 브라우저", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "url": "https://wewinjps.github.io/nighthawk-command/live-tools/subs-annual.html", "description": "월 구독료를 연간으로 바꾸고, 안 쓰는 것을 정리했을 때 1년에 얼마가 남는지 보여 줍니다."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">나이트호크 <span>무인 작업소</span></a>
+  <nav class="hub">
+    <a href="../live-tools/index.html">무료 웹툴</a>
+    <a href="../pop-catalog.html">POP 카탈로그</a>
+    <a href="../deals.html">상품 허브</a>
+    <a href="../index.html">현황판</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<p class="crumb"><a href="index.html">무료 웹툴</a> · <a href="../index.html">현황판</a></p>
+<span class="badge">구독</span><span class="badge">무료 · 설치 없음</span>
+<h1>구독·멤버십 연간 비용 계산기</h1>
+<p class="lead">월 구독료를 연간으로 바꾸고, 안 쓰는 것을 정리했을 때 1년에 얼마가 남는지 보여 줍니다.</p>
+<div class="card tool">
+  <div class="grid"><div><label class="f" for="monthly">월 구독료 합계 <span>(원)</span></label><input class="f" type="number" step="any" id="monthly" value="29000"></div><div><label class="f" for="count">구독 개수 <span>(개)</span></label><input class="f" type="number" step="any" id="count" value="4"></div><div><label class="f" for="unused">안 쓰는 개수 <span>(개)</span></label><input class="f" type="number" step="any" id="unused" value="1"></div><div><label class="f" for="annual_disc">연간 결제 할인율(없으면 0) <span>(%)</span></label><input class="f" type="number" step="any" id="annual_disc" value="0"></div></div>
+  <table class="r" id="out" aria-live="polite"></table>
+  <p class="note" id="msg" hidden></p>
+  <p class="ok">숫자를 바꾸면 바로 다시 계산됩니다. 값은 이 브라우저 안에서만 계산되고 어디로도 전송되지 않습니다.</p>
+</div>
+<h2>계산식</h2>
+<p>연간 비용 = 월 요금 × 12 · 정리 절약 = (월 합계 ÷ 구독 수) × 안 쓰는 수 × 12.</p>
+<h2>쓰는 순서</h2>
+<ol class="tight"><li>카드 명세서의 정기결제 내역을 보고 월 합계를 넣습니다.</li><li>최근 1개월에 한 번도 열지 않은 서비스를 &#x27;안 쓰는 개수&#x27;로 넣습니다.</li><li>연간 결제 할인이 있으면 할인율을 넣어 실제 결제액과 비교합니다.</li></ol>
+<a class="cta" href="../deals.html"><b>오늘 조건으로 실제 가격 확인하기 →</b>
+  <small>상품 허브(deals.html)에서 쿠팡·해외 직구 상품의 현재 가격과 배송 조건을 볼 수 있습니다.</small></a>
+<h2>자주 묻는 질문</h2>
+<details><summary>연간 결제가 항상 싼가요?</summary><p>할인이 커도 중간에 해지하면 환불이 안 되는 경우가 많습니다. 3개월 이상 쓸 것이 확실할 때만 연간을 권합니다.</p></details><details><summary>가족 요금제는요?</summary><p>구성원 수로 나눈 1인당 금액을 월 합계에 넣으면 같은 방식으로 계산됩니다.</p></details>
+<h2>같이 쓰면 좋은 계산기</h2>
+<div class="list"><div class="item"><a href="unit-price.html"><b>단위가격 비교 계산기 — 100g·100ml당 얼마인지 한 번에</b></a><small>가격 비교 · 용량이 다른 두 상품을 같은 단위로 바꿔 비교합니다. 마트 매대에서 3초 안에 판단할 때 씁니다.…</small></div><div class="item"><a href="margin-calc.html"><b>마진·마진율 계산기 — 부가세 빼고 진짜 남는 돈</b></a><small>마진 · 판매가에 부가세가 포함돼 있어도 실제 마진은 공급가액 기준입니다. 원가·판매가만 넣으면 마진율과 최저 판매가…</small></div><div class="item"><a href="vat-calc.html"><b>부가세 계산기 — 포함·별도 한 번에 (10%)</b></a><small>부가세 · 금액 하나만 넣으면 공급가액·부가세·합계를 냅니다. 거래명세서·세금계산서 확인용.…</small></div></div>
+
+</main>
+<footer><div class="wrap">
+  <p><b>대가성 고지</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+  <p>이 페이지는 자동 발행 · 자동 검증되는 무료 자료입니다. 개인정보(이름·연락처·주소·메일)는 넣지 않습니다.
+     숫자와 계산 결과는 입력값에 따른 참고값이며, 실제 결제·정산 금액은 각 서비스 화면이 우선합니다.</p>
+  <p>© 2026 Nighthawk Tools · 무료 웹툴 · 발행 2026-12-12</p>
+</div></footer>
+
+<script>
+function v(id){var e=document.getElementById(id);return e?e.value:"";}
+function n(id){var x=parseFloat(String(v(id)).replace(/[^0-9.\-]/g,""));return isFinite(x)?x:0;}
+function won(x){return Math.round(x).toLocaleString("ko-KR")+"원";}
+function calc(){ 
+  var m=n("monthly"), c=n("count"), u=n("unused"), d=n("annual_disc");
+  if(m<=0) return {rows:[], note:"월 구독료 합계를 넣어 주세요."};
+  var year=m*12;
+  var perSub=c>0?m/c:0;
+  var saveYear=c>0? perSub*Math.min(u,c)*12 : 0;
+  var discYear=d>0? year*(d/100) : 0;
+  return {rows:[
+    ["연간 총액(월 결제)", won(year)],
+    ["1개월 평균", won(m)],
+    ["구독 1개 평균", won(perSub)],
+    ["안 쓰는 구독 정리 시 연간 절약", won(saveYear)],
+    ["연간 결제 할인 적용 시", d>0?won(year-discYear):"할인율을 넣으면 계산"],
+    ["하루 비용으로 보면", won(year/365)]
+  ], note: "안 쓰는 구독은 '해지'보다 '일시정지'가 가능한지 먼저 확인하세요. 정리한 금액은 따로 통장에 옮겨 두면 1년 뒤 실제로 남습니다."};
+ }
+function paint(){
+  var out=document.getElementById("out"), msg=document.getElementById("msg");
+  var r={rows:[],note:""};
+  try{ r=calc()||r; }catch(e){ r={rows:[],note:"입력값을 확인해 주세요."}; }
+  out.innerHTML = r.rows.map(function(row,i){
+    return '<tr'+(i===0?' class="hero"':'')+'><th>'+row[0]+'</th><td class="v">'+row[1]+'</td></tr>';
+  }).join("");
+  if(r.note){ msg.hidden=false; msg.textContent=r.note; } else { msg.hidden=true; msg.textContent=""; }
+}
+["input","change"].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="SELECT")) paint();
+  }, true);
+});
+paint();
+</script>
+
+</body>
+</html>
