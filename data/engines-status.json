@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T06:56:39+09:00",
+  "updated_at": "2026-12-13T06:58:31+09:00",
   "engines_total": 33,
   "engines_ready": 25,
   "ai": {
@@ -371,8 +371,8 @@
         "probe_ms": 0,
         "probe_at": "2026-12-13T06:52:23+09:00",
         "probe_ok": false,
-        "health": "쿨다운",
-        "score": -2767.9,
+        "health": "불안정",
+        "score": -2167.9,
         "rank": 22,
         "speed_ms": 34358
       },
@@ -639,7 +639,8 @@
       "gemini-37-flash",
       "openrouter-flint",
       "gemini-gemma-4-26b",
-      "gemini-38-flash"
+      "gemini-38-flash",
+      "gemini-gemma-4-31b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -669,9 +670,7 @@
         "gemini-38-flash",
         "gemini-gemma-4-31b"
       ],
-      "cooling": [
-        "gemini-gemma-4-31b"
-      ],
+      "cooling": [],
       "tiers": {
         "3": [
           "groq-allam-2-7b",
@@ -707,7 +706,7 @@
         "ms": 447
       },
       "avg_success_rate": 0.79,
-      "healthy": 21,
+      "healthy": 22,
       "live": 22,
       "top5": [
         {
@@ -745,7 +744,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T06:56:39+09:00",
+    "updated_at": "2026-12-13T06:58:31+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -909,7 +908,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 0,
+      "pages": 54,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -921,8 +920,18 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 0,
-    "by_category": {}
+    "total": 33,
+    "by_category": {
+      "brief": 2,
+      "content": 6,
+      "storefront": 3,
+      "contest": 4,
+      "growth": 5,
+      "youtube": 3,
+      "coupang": 8,
+      "affiliate": 2,
+      "total": 33
+    }
   },
   "rules": [
     "0원(무료 티어만)",

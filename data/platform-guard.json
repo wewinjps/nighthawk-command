@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T06:56:39+09:00",
+ "updated_at": "2026-12-13T06:58:33+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -50,7 +50,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 2,
-   "queued": 4,
+   "queued": 3,
    "queue_cap": 4,
    "next_at": "지금",
    "blocked": "",
@@ -76,7 +76,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 2,
-   "queued": 2,
+   "queued": 1,
    "queue_cap": 4,
    "next_at": "지금",
    "blocked": "",
@@ -133,19 +133,6 @@
    "next_at": "지금",
    "blocked": "",
    "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"
-  },
-  {
-   "key": "store",
-   "label": "전자책·굿즈·번역 상품 등록",
-   "daily": 4,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 4,
-   "queued": 1,
-   "queue_cap": 8,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회"
   },
   {
    "key": "contest",
@@ -213,6 +200,19 @@
    "why": "1일 2~4건"
   },
   {
+   "key": "store",
+   "label": "전자책·굿즈·번역 상품 등록",
+   "daily": 4,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 4,
+   "queued": 0,
+   "queue_cap": 8,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회"
+  },
+  {
    "key": "threads",
    "label": "스레드",
    "daily": 4,
@@ -258,13 +258,13 @@
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 6
+   "queued": 3
   }
  ],
  "queue": {
   "count": 60,
-  "pending": 40,
-  "done": 14,
+  "pending": 37,
+  "done": 21,
   "archived": 632,
   "archived_this_run": 0
  },
