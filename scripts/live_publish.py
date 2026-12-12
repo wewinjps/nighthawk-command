@@ -1067,6 +1067,13 @@ def _http_code(url: str) -> int:
 
 # ── git 커밋 · 푸시(액션 안에서만) ───────────────────────────────────────────
 def _git(paths: list[str], message: str) -> dict:
+    """생성 페이지를 커밋·푸시한다.
+
+    주의: 회차가 겹치면 생성물(pop-catalog.html·sitemap.xml)이 서로 부딪힐 수 있다.
+    그때는 생성물이므로 **내 쪽(ours)을 남기고** 진행한다(다음 회차에 어차피 다시 만든다).
+    어떤 경우에도 저장소를 unmerged 상태로 남기지 않는다 — 남기면 뒤따르는 워크플로
+    커밋 단계가 'unmerged files' 로 통째로 실패한다.
+    """
     if os.environ.get("LIVE_NO_GIT") == "1" or os.environ.get("GITHUB_ACTIONS") != "true":
         return {"pushed": False, "why": "로컬 시험 — 커밋하지 않음"}
     branch = os.environ.get("GITHUB_REF_NAME", "main")
@@ -1074,25 +1081,44 @@ def _git(paths: list[str], message: str) -> dict:
     def run(args: list[str]) -> subprocess.CompletedProcess:
         return subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
 
-    for p in paths:
-        run(["git", "add", "-A", "--", p])
-    staged = run(["git", "diff", "--cached", "--name-only"])
-    if not staged.stdout.strip():
-        return {"pushed": False, "why": "새 파일 없음"}
     ident = ["-c", "user.name=nighthawk-autopilot",
              "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+
+    def clean_state() -> None:
+        run(["git", "rebase", "--abort"])
+        run(["git", "merge", "--abort"])
+        unmerged = run(["git", "diff", "--name-only", "--diff-filter=U"]).stdout.split()
+        if unmerged:
+            run(["git", "checkout", "--ours", "--"] + unmerged)
+            run(["git", "add", "--"] + unmerged)
+            run(["git"] + ident + ["commit", "-m", "merge(생성물 ours)"])
+
+    for p in paths:
+        run(["git", "add", "-A", "--", p])
+    if not run(["git", "diff", "--cached", "--name-only"]).stdout.strip():
+        return {"pushed": False, "why": "새 파일 없음"}
     c = run(["git"] + ident + ["commit", "-m", message])
     if c.returncode != 0:
+        clean_state()
         return {"pushed": False, "why": (c.stderr or c.stdout)[:200]}
     last = (c.stdout or "").splitlines()[0] if c.stdout else ""
-    for i in range(1, 4):
-        pull = run(["git", "pull", "--rebase", "--autostash", "origin", branch])
-        if pull.returncode != 0:
-            run(["git", "rebase", "--abort"])
+
+    for attempt in range(1, 4):
+        run(["git", "fetch", "origin", branch])
         push = run(["git", "push", "origin", f"HEAD:{branch}"])
         if push.returncode == 0:
-            return {"pushed": True, "commit": last, "tries": i}
-        run(["git", "reset", "--soft", "HEAD~1"]) if i < 3 else None
+            return {"pushed": True, "commit": last, "tries": attempt}
+        rb = run(["git", "pull", "--rebase", "--autostash", "origin", branch])
+        if rb.returncode == 0:
+            continue
+        run(["git", "rebase", "--abort"])
+        mg = run(["git"] + ident + ["merge", "-X", "ours", "--no-edit", f"origin/{branch}"])
+        if mg.returncode != 0:
+            clean_state()
+        push = run(["git", "push", "origin", f"HEAD:{branch}"])
+        if push.returncode == 0:
+            return {"pushed": True, "commit": last, "tries": attempt}
+    clean_state()
     return {"pushed": False, "why": "푸시 3회 실패"}
 
 
