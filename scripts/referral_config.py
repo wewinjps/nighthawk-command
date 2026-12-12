@@ -236,7 +236,7 @@ def _promo_body(a: dict, cfg: dict, now: datetime) -> str:
 1. 나이트호크 산출물 `deliverables/pickle-promo/`의 9:16 MP4를 내려받는다(파일명에 코드 버전이 붙어 있다).
 2. {a['platform'][2]}
 3. 게시 전 확인: ① 코드가 `{code}` 인지 ② 링크가 {url} 인지 ③ 실명·전화번호·주소가 화면에 없는지.
-4. 게시 후 URL을 `python3 scripts/pending_publish.py --done <id> --url ...` 로 기록한다.
+4. 게시 화면을 캡처(증빙)해 두고 URL을 `python3 scripts/pending_publish.py --done <id> --url ...` 로 기록한다.
 
 **▸ 점검 — 48시간 뒤**
 - 조회 대비 링크 클릭이 0이면 첫 3초 훅을 바꾼다(문제 → 결과 순서로).

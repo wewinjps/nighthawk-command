@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-12T15:29:17+09:00",
-  "count": 6,
+  "updated_at": "2026-12-12T16:32:45+09:00",
+  "count": 12,
   "note": "외부 로그인·캡차·본인인증·접수 사이트 때문에 자동으로 끝낼 수 없는 건만 모읍니다. 피클이 크레딧을 쓰지 않고 이 목록만 보고 바로 뚫습니다(24시간 상시).",
   "items": [
     {
@@ -18,7 +18,7 @@
       "reason": "실제 공고 살아있음 — 대구에서 12월 현재 접수 중인 리빙랩 사업은 「2026 지역밀착형 사회문제 해결지원 프로젝트」(접수 ~12/27, 무료, 온라인 폼) · 단 3인 1팀 필수·전 일정 팀원 3명 오프라인 참석 필수 → 팀 2명 확정 전 신청 불가(대표 결정 필요)",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0571-cont-0-ab121209",
       "first_seen": "2026-12-12T13:15:17+09:00",
-      "waited_min": 134
+      "waited_min": 197
     },
     {
       "id": "pp-20261212-0608-cont-0-ge121210",
@@ -34,7 +34,7 @@
       "reason": "실제 공고 살아있음(국가유산청 2027 국가유산 재난안전 공모전, 접수 ~2026-12-28 18:00) · 다만 요강이 'AI를 전적으로 활용하여 만든 작품은 출품불가' + 수상 시 ai/psd 원본 요구 → 코드 목업은 출품 불가. 대표가 직접 그린 원본이 있어야 접수 대행 가능",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0608-cont-0-ge121210",
       "first_seen": "2026-12-12T13:15:17+09:00",
-      "waited_min": 134
+      "waited_min": 197
     },
     {
       "id": "pp-20261212-0779-cont-0-ct121212",
@@ -50,7 +50,7 @@
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0779-cont-0-ct121212",
       "first_seen": "2026-12-12T15:29:17+09:00",
-      "waited_min": 0
+      "waited_min": 63
     },
     {
       "id": "pp-20261212-0779-cont-0-st121212",
@@ -66,7 +66,7 @@
       "reason": "공모전 접수 사이트 · 심사 제출 필요",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0779-cont-0-st121212",
       "first_seen": "2026-12-12T15:29:17+09:00",
-      "waited_min": 0
+      "waited_min": 63
     },
     {
       "id": "pp-20261212-0856-cont-0-ic121214",
@@ -82,7 +82,7 @@
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0856-cont-0-ic121214",
       "first_seen": "2026-12-12T15:29:17+09:00",
-      "waited_min": 0
+      "waited_min": 63
     },
     {
       "id": "pp-20261212-0856-cont-0-ng121214",
@@ -98,6 +98,102 @@
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0856-cont-0-ng121214",
       "first_seen": "2026-12-12T15:29:17+09:00",
+      "waited_min": 63
+    },
+    {
+      "id": "pp-20261212-0963-cont-0-d9121216",
+      "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
+      "platform": "공모전 접수",
+      "platform_key": "contest",
+      "category": "contest",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 100,
+      "url": "",
+      "reason": "공모전 접수 사이트 · 로그인 필요",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0963-cont-0-d9121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
+      "waited_min": 0
+    },
+    {
+      "id": "pp-20261212-0963-cont-0-ee121216",
+      "title": "신용보증재단 캐릭터 3종 — 활용 확장성 패키지",
+      "platform": "공모전 접수",
+      "platform_key": "contest",
+      "category": "contest",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 100,
+      "url": "",
+      "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0963-cont-0-ee121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
+      "waited_min": 0
+    },
+    {
+      "id": "pp-20261212-0963-cont-0-er121216",
+      "title": "K-water AI 경진대회 — 1등 출품 패키지",
+      "platform": "공모전 접수",
+      "platform_key": "contest",
+      "category": "contest",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 100,
+      "url": "",
+      "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0963-cont-0-er121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
+      "waited_min": 0
+    },
+    {
+      "id": "pp-20261212-0988-cont-0-ea121216",
+      "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
+      "platform": "공모전 접수",
+      "platform_key": "contest",
+      "category": "contest",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 100,
+      "url": "",
+      "reason": "'제우스: 오만의 신' 공식 홈페이지 가입 → 팬아트 게시판에 제목 앞 [응모]로 등록해야 마감됩니다(계정·게시 필요). 작품 콘티·문안·해시태그는 완성.",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0988-cont-0-ea121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
+      "waited_min": 0
+    },
+    {
+      "id": "pp-20261212-0988-cont-0-ty121216",
+      "title": "해양안전 마일리지앱 서비스 기획 공모전 — 대상 200만원 패키지",
+      "platform": "공모전 접수",
+      "platform_key": "contest",
+      "category": "contest",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 100,
+      "url": "",
+      "reason": "참가자격이 '부산지역 대학 재학생 3인 이내 팀'입니다(총 10팀 선발·팀 배분). 대표 단독 접수 불가 — 재학생 팀원 구성 여부를 결정해야 접수할 수 있습니다(문의 051-410-5399). 기획서·UI/UX·시범운영 시나리오·베타 화면은 아래 본문대로 완성되어 있습니다.",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0988-cont-0-ty121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
+      "waited_min": 0
+    },
+    {
+      "id": "pp-20261212-0988-grow-0-ts121216",
+      "title": "🥒 피클 홍보 — 유튜브 쇼츠: 피클 쇼츠 — 20초에 보여주는 '나 대신 일하는 AI 비서'",
+      "platform": "유튜브 쇼츠",
+      "platform_key": "youtube",
+      "category": "growth",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 90,
+      "url": "",
+      "reason": "SNS 게시 — 계정 로그인 필요(게시 버튼은 사람이). 문안·영상·링크는 완성(코드 3VKG6LFQJ482 v1)",
+      "fix_cmd": "python3 scripts/quality100.py --show pp-20261212-0988-grow-0-ts121216",
+      "first_seen": "2026-12-12T16:32:45+09:00",
       "waited_min": 0
     }
   ]
