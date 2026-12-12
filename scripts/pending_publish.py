@@ -13,7 +13,12 @@
     python3 scripts/pending_publish.py --hold pp-...     # 보류(이유는 --note)
 
   · 완료 기록은 data/daily-reports/{오늘}.json 의 done 배열에도 '실제 게시 완료'로 들어간다.
-  · 대기열은 60건까지만 유지한다(오래된 완료 → 오래된 대기 순으로 정리).
+  · 대기열은 **실제로 올릴 수 있는 만큼만** 유지한다(2026-12-12):
+      - 플랫폼별로 '하루 상한 × 2일치'까지만 쌓는다(인스타 2/일 → 대기 4건).
+        상한은 scripts/platform_rate_guard.py 한 곳에서 온다(사이트 제재 방지).
+      - 36시간 넘은 대기·마감 지난 공모전·같은 채널 같은 문구는 data/pending-publish.json 의
+        archive 로 옮긴다(지우지 않고 이유와 함께 보관 — 나중에 근거로 쓴다).
+      - 정렬은 고수익(공모전·전자책·굿즈·번역 판매) → 마감 임박 → 최신 순.
 """
 from __future__ import annotations
 
@@ -26,6 +31,10 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import platform_rate_guard as G  # noqa: E402 - 플랫폼 안전 한도(제재 방지) 단일 기준
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -33,8 +42,12 @@ DAILY_DIR = os.path.join(ROOT, "data", "daily-reports")
 INDEX = os.path.join(ROOT, "data", "reports-index.json")
 CONTENT = os.path.join(ROOT, "data", "auto-content.json")
 
-MAX_ITEMS = 60
+# 상한 — '많이 쌓기'가 아니라 '올릴 수 있는 만큼만'
+MAX_ITEMS = 60          # 파일에 남기는 활성 카드 상한(대기+보류+완료)
+ACTIVE_MAX = 48         # 대기+보류 상한 — 넘으면 우선순위 낮은 것부터 보관
 NEW_PER_RUN = 14
+STALE_HOURS = 36        # 36시간 넘게 안 올라간 대기 카드는 보관(지문이 낡아 다시 써야 함)
+ARCHIVE_MAX = 400       # 보관함 상한(이유·제목만 남긴다 — 본문은 버린다)
 
 DEALS = "https://wewinjps.github.io/nighthawk-command/deals.html"
 
@@ -83,6 +96,69 @@ PLATFORMS = {
     ],
 }
 PRIORITY = {"contest": 1, "coupang": 2, "content": 3, "storefront": 4, "youtube": 5, "affiliate": 6, "growth": 7}
+
+# 고수익·판매 직결 카드를 앞에 세운다(같은 카테고리 안에서도 순서가 갈린다)
+REVENUE_RANK = {"contest": 0, "coupang": 0, "storefront": 0, "youtube": 1, "affiliate": 1,
+                "content": 2, "growth": 3}
+SALE_WORDS = ("번역", "전자책", "굿즈", "이모티콘", "스톡", "ebook", "goods", "translation")
+
+# ── 카드 종류별 '올릴 곳' 라우팅 ───────────────────────────────────────────
+#   지금까지는 쿠팡 카드 8장이 모두 인스타+핀터레스트로 가서 하루 대기만 19건씩 쌓였다.
+#   카드가 실제로 올라갈 채널 하나에만 붙게 나눈다(한 카드 = 실제 올릴 채널 몫).
+STORE_HOW = ("해당 스토어(검로드·크티·Gumroad·Google Play 북스·Amazon KDP·Spreadshirt·Printful·마플샵) > "
+             "상품 등록 > 가격·구성·환불 정책 입력 > 저장 > 상품 URL 복사")
+STORE_NOTE = ("같은 상품은 채널별 1회만. 표지·미리보기·도안은 전부 자체 제작(외부 이미지 0건). "
+              "정산 계좌·사업자 정보가 판매자 정보와 같아야 한다.")
+ADMIN_HOW = "해당 사이트 로그인 > 화면 그대로 따라 하기 > 결과 화면(URL·캡처) 저장"
+ADMIN_NOTE = "게시가 아니라 준비 작업(가입·링크·점검)입니다. 하루 8건까지 묶어서 처리합니다."
+
+COUPANG_KIND = {
+    "릴스": [("인스타 릴스", "instagram", "인스타그램 앱 > 릴스 > 영상/사진 선택 > 캡션 붙여넣기 > 해시태그 > 공유",
+             "릴스 캡션은 3줄 + 해시태그 8개. 링크는 프로필 링크(리틀리)에 넣고 캡션에는 '프로필 링크'로 안내")],
+    "5채널": [("네이버 블로그", "naver_blog", "blog.naver.com > 글쓰기 > 제목·본문 붙여넣기 > 태그 > 발행 > 주소 복사",
+              "본문 1,800자 이상 · 대가성 고지를 본문 상단에"),
+             ("티스토리", "tistory", "tistory.com 관리자 > 글쓰기 > 제목·본문 > 태그 > 공개 발행 > 주소 복사",
+              "네이버와 같은 문장 금지 — 문단 순서를 바꿔 재구성")],
+    "핀": [("핀터레스트", "pinterest", "Pinterest > 핀 만들기 > 이미지 업로드 > 제목·설명 > 링크 > 게시",
+             "세로 1000×1500 · 같은 이미지 반복 핀 금지"),
+           ("틱톡", "tiktok", "틱톡 앱 > + > 영상 업로드 > 캡션·해시태그 > 게시",
+            "15~20초 세로 영상 · 타 계정 영상 재업로드 금지")],
+    "영문": [("Blogspot 영문", "blogger", "blogger.com > 새 글 > 제목·본문(영문) > 라벨 > 게시",
+              "기계 번역 그대로 금지 · 제휴 고지 1줄 필수")],
+}
+
+
+def _platforms_for(it: dict) -> list:
+    """이 카드가 실제로 올라갈 채널(들). 카드가 지정했으면 그대로 따른다."""
+    ov = it.get("platform_override")
+    if ov:
+        return ov
+    cat = it.get("category") or ""
+    track = str(it.get("track") or "")
+    kind = str(it.get("kind") or "")
+    if cat == "coupang":
+        for word, plats in COUPANG_KIND.items():
+            if word in kind:
+                return plats
+        return [("사이트 작업", "admin", ADMIN_HOW, ADMIN_NOTE)]     # 링크 동선·제휴 경로·통관 점검
+    if cat == "content":
+        if any(w in track for w in ("번역", "전자책", "굿즈")):
+            return [("전자책·굿즈·번역 상품 등록", "store", STORE_HOW, STORE_NOTE)]
+        if "이모티콘" in track or "스톡" in track:
+            return [("이모티콘·스톡 등록", "store", STORE_HOW, STORE_NOTE)]
+        if "핀" in track:
+            return [("핀터레스트", "pinterest", "Pinterest > 핀 만들기 > 이미지 > 제목·설명 > 링크 > 게시",
+                     "세로 1000×1500 · 설명 첫 문장에 상품명")]
+        if "숏폼" in track:
+            return [("인스타 릴스", "instagram", "인스타그램 앱 > 릴스 > 업로드 > 캡션 > 공유",
+                     "20초 · 자막 필수 · 해시태그 8개"),
+                    ("틱톡", "tiktok", "틱톡 앱 > + > 업로드 > 캡션 > 게시", "15~20초 세로 · 자체 촬영/합성만")]
+        if "웹툴" in track:
+            return [("블로그 소개 글", "naver_blog", "블로그 > 글쓰기 > 본문 > 발행",
+                     "웹툴 주소를 본문 2번째 문단에 · 스크린샷 1장")]
+    if cat == "storefront":
+        return PLATFORMS["storefront"]
+    return PLATFORMS.get(cat) or []
 
 
 def _now() -> datetime:
@@ -160,6 +236,7 @@ def load_queue() -> dict:
         q = {}
     q.setdefault("schema", 1)
     q.setdefault("items", [])
+    q.setdefault("archive", [])
     return q
 
 
@@ -171,14 +248,119 @@ def _made_by(category: str) -> str:
     return "캡틴" if (category or "") in PLAN_CATEGORIES else "나이트"
 
 
+def _revenue_rank(x: dict) -> int:
+    """고수익·판매 직결이 앞 — 공모전·판매 상품(전자책·굿즈·번역) → 쿠팡·제휴 → 콘텐츠 → 발굴."""
+    text = f"{x.get('source_track') or ''} {x.get('title') or ''} {x.get('bundle') or ''}"
+    if any(w in text for w in SALE_WORDS):
+        return 0
+    return REVENUE_RANK.get(x.get("category") or "", 9)
+
+
+def _deadline_ts(x: dict) -> float:
+    """마감이 가까운 카드를 위로. 마감이 없는 카드는 뒤로 보낸다."""
+    for key in ("deadline", "deadline_iso"):
+        v = str(x.get(key) or "").strip()
+        if not v:
+            continue
+        try:
+            t = datetime.fromisoformat(v.replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=KST)
+            return t.timestamp()
+        except Exception:                                # noqa: BLE001
+            continue
+    return 9e18
+
+
+def _stale_why(x: dict, now: datetime) -> str:
+    """이 대기 카드를 지금 보관해야 하는 이유(없으면 빈 문자열)."""
+    if x.get("status") != "대기":
+        return ""
+    # 마감이 지난 공모전 카드는 접수할 수 없다 → 보관(근거로 남긴다)
+    if x.get("category") == "contest" and x.get("deadline"):
+        try:
+            t = datetime.fromisoformat(str(x["deadline"]).replace("Z", "+00:00"))
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=KST)
+            if t < now:
+                return "마감 지남 — 접수 불가(기록만 보관)"
+        except Exception:                                # noqa: BLE001
+            pass
+    age_h = (now.timestamp() - _ts(x.get("created_at"))) / 3600 if _ts(x.get("created_at")) else 0
+    if age_h > STALE_HOURS:
+        return f"오래된 대기({int(age_h)}시간 경과) — 새 카드로 교체"
+    return ""
+
+
+def _archive(x: dict, archive: list, why: str, now: datetime) -> None:
+    """대기에서 빼고 이유와 함께 보관(본문은 버리고 제목·채널·이유만 남긴다)."""
+    archive.append({
+        "id": x.get("id"), "title": x.get("title"), "platform": x.get("platform"),
+        "platform_key": x.get("platform_key"), "category": x.get("category"),
+        "created_at": x.get("created_at"), "archived_at": now.isoformat(timespec="seconds"),
+        "why": why,
+    })
+
+
+def _sort_key(x: dict):
+    return (0 if x.get("status") == "대기" else 1,
+            0 if x.get("urgent") else 1,
+            _revenue_rank(x),
+            _deadline_ts(x),
+            -_ts(x.get("created_at")))
+
+
 def build(content: dict | None = None) -> dict:
-    """이번 회차 카드에서 '바로 올릴 수 있는' 대기 항목을 만든다(이미 있는 id 는 상태 보존)."""
+    """이번 회차 카드에서 '바로 올릴 수 있는' 대기 항목을 만든다(이미 있는 id 는 상태 보존).
+
+    2026-12-12 개편 — 60건이 영원히 60건이던 대기열을 '실제로 올릴 수 있는 만큼'으로 바꿨다.
+      ① 오래된 대기·마감 지난 공모전·같은 채널 같은 문구 → archive(이유 기록)
+      ② 플랫폼별 대기 상한 = 하루 상한 × QUEUE_DAYS(2일치) · 오늘 상한·간격·지문은
+         platform_rate_guard 가 판정(사이트 제재 방지)
+      ③ 정렬 = 고수익·판매 직결 → 마감 임박 → 최신
+    """
     content = content if isinstance(content, dict) else (_load(CONTENT, {}) or {})
     q = load_queue()
     old = {x.get("id"): x for x in q["items"] if isinstance(x, dict)}
+    archive = [a for a in (q.get("archive") or []) if isinstance(a, dict)]
+    archived_now = 0
+    skipped: list[dict] = []
     slot = content.get("slot") or int(_now().strftime("%H%M"))
     date = content.get("edition") or _now().strftime("%Y-%m-%d")
     now = _now()
+
+    # ── 1. 오래된 대기·마감 지난 카드 정리 ──
+    for pid in list(old):
+        why = _stale_why(old[pid], now)
+        if why:
+            _archive(old.pop(pid), archive, why, now)
+            archived_now += 1
+
+    # ── 2. 같은 채널·같은 문구 중복 정리(최신 것만 남긴다) ──
+    newest_first = sorted((x for x in old.values() if x.get("status") == "대기"),
+                          key=lambda x: -_ts(x.get("created_at")))
+    seen_fp = set()
+    for x in newest_first:
+        k = (x.get("platform_key"), G.fp(x.get("title"), x.get("body")))
+        if k in seen_fp:
+            _archive(old.pop(x["id"], x), archive, "같은 채널 같은 문구(중복) — 최신 것만 유지", now)
+            archived_now += 1
+            continue
+        seen_fp.add(k)
+
+    # ── 2-1. 플랫폼별 대기 상한으로 줄이기 ──
+    #  인스타 하루 2건인데 대기 19건이면 아무도 못 올리고 영원히 19건이다.
+    #  '하루 상한 × 2일치'만 남기고 우선순위 낮은(오래된) 것부터 보관한다.
+    by_plat: dict[str, list] = {}
+    for x in sorted((y for y in old.values() if y.get("status") in ("대기", "보류")), key=_sort_key):
+        by_plat.setdefault(G.norm_key(x.get("platform_key") or ""), []).append(x)
+    for k, lst in by_plat.items():
+        c = G.cap(k)
+        q_cap = (int(c["daily"]) * G.QUEUE_DAYS) if c["daily"] is not None else 12
+        for x in lst[q_cap:]:
+            _archive(old.pop(x["id"], x), archive,
+                     f"플랫폼 대기 상한({q_cap}건 = 하루 {c['daily']}건×{G.QUEUE_DAYS}일)", now)
+            archived_now += 1
 
     items = [it for it in (content.get("items") or [])
              if (it.get("category") in PLATFORMS or it.get("platform_override"))
@@ -187,27 +369,60 @@ def build(content: dict | None = None) -> dict:
     # (우선순위가 밀려 마감을 놓치거나 추천코드 카드가 사라지는 일을 막는다)
     urgent = [it for it in items if it.get("focus") is True or it.get("referral_code")]
     rest = [it for it in items if not (it.get("focus") is True or it.get("referral_code"))]
-    rest.sort(key=lambda it: PRIORITY.get(it.get("category"), 9))
-    items = urgent + rest
+    # 분류를 번갈아 배치 — 한 분류가 회차 물량을 다 먹지 않게(공모전·숏폼·쿠팡·전자책·굿즈·번역이 매일 같이 돈다).
+    order = ["contest", "coupang", "content", "affiliate", "storefront", "youtube", "growth"]
+    buckets: dict[str, list] = {c: [] for c in order}
+    other: list = []
+    for it in rest:
+        (buckets.get(it.get("category")) or other).append(it)
+    for c in buckets:
+        buckets[c].sort(key=lambda it: (0 if any(w in f"{it.get('track') or ''} {it.get('title') or ''}"
+                                                        for w in SALE_WORDS) else 1,
+                                        PRIORITY.get(c, 9)))
+    inter: list = []
+    while any(buckets.values()):
+        for c in order:
+            if buckets[c]:
+                inter.append(buckets[c].pop(0))
+    items = urgent + inter + other
+
+    # 플랫폼별 '지금 대기 중' 개수 — 상한(하루 상한 × 2일)까지만 쌓는다.
+    active_per: dict[str, int] = {}
+    for x in old.values():
+        if x.get("status") in ("대기", "보류"):
+            k = G.norm_key(x.get("platform_key") or "")
+            active_per[k] = active_per.get(k, 0) + 1
 
     made = 0
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     for it in items:
         cat = it.get("category")
         # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
-        plats = it.get("platform_override") or PLATFORMS.get(cat) or []
+        plats = _platforms_for(it)
         for pi, (label, key, how, note) in enumerate(plats):
             if made >= NEW_PER_RUN:
                 break
             title = scrub(it.get("title") or "").strip()
             if not title:
                 continue
-            # 같은 카드·같은 올릴 곳은 한 번만 — 회차마다 제목만 바뀌어 중복으로 쌓이지 않게 한다.
+            # 같은 카드·같은 올릐 곳은 한 번만 — 회차마다 제목만 바뀌어 중복으로 쌓이지 않게 한다.
             if (key, title) in seen_key:
                 continue
             pid = f"pp-{date.replace('-', '')}-{slot:04d}-{cat[:4]}-{pi}-" \
                   f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}"
             if pid in old:
+                continue
+            # ── 제재 방지 게이트 ──
+            c = G.cap(key)
+            q_cap = (int(c["daily"]) * G.QUEUE_DAYS) if c["daily"] is not None else 12
+            if active_per.get(c["key"], 0) >= q_cap:
+                skipped.append({"platform": label, "key": c["key"],
+                                "why": f"대기 상한({active_per.get(c['key'], 0)}/{q_cap}건) — 오늘 몫이 차서 다음으로"})
+                continue
+            body_text = _body(it, note)
+            verdict = G.check(key, title, body_text, source=f"{cat}:{it.get('id')}")
+            if not verdict.get("ok"):
+                skipped.append({"platform": label, "key": c["key"], "why": verdict.get("reason", "")})
                 continue
             old[pid] = {
                 "id": pid,
@@ -223,7 +438,7 @@ def build(content: dict | None = None) -> dict:
                 "priority": 0 if (it.get("focus") is True or it.get("referral_code")) else PRIORITY.get(cat, 9),
                 "urgent": bool(it.get("focus") is True or it.get("referral_code")),
                 "title": title,
-                "body": _body(it, note),
+                "body": body_text,
                 "tags": _tags(it),
                 "link": (it.get("cta") or [{}])[0].get("url") or DEALS,
                 "how": how,
@@ -240,24 +455,49 @@ def build(content: dict | None = None) -> dict:
                 "source_track": it.get("track") or "",
             }
             seen_key.add((key, title))
+            active_per[c["key"]] = active_per.get(c["key"], 0) + 1
             made += 1
         if made >= NEW_PER_RUN:
             break
 
-    # 정리 — 완료는 뒤로, 대기 우선순위대로 앞에 (최근 것 우선)
+    # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())
-    arr.sort(key=lambda x: (0 if x.get("status") == "대기" else 1, 0 if x.get("urgent") else 1,
-                            x.get("priority", 9), -_ts(x.get("created_at"))))
+    arr.sort(key=_sort_key)
+    # 활성(대기+보류)이 ACTIVE_MAX 를 넘으면 우선순위 낮은 대기부터 보관
+    active_n = sum(1 for x in arr if x.get("status") in ("대기", "보류"))
+    if active_n > ACTIVE_MAX:
+        keep, over = [], active_n - ACTIVE_MAX
+        for x in arr:
+            if over > 0 and x.get("status") == "대기" and not x.get("urgent"):
+                _archive(x, archive, f"대기 상한 초과({ACTIVE_MAX}건) — 우선순위 낮음", now)
+                archived_now += 1
+                over -= 1
+                continue
+            keep.append(x)
+        arr = keep
+        arr.sort(key=_sort_key)
+    overflow = arr[MAX_ITEMS:]
+    for x in overflow:
+        _archive(x, archive, "파일 상한 초과", now)
     arr = arr[:MAX_ITEMS]
     q["items"] = arr
+    q["archive"] = archive[-ARCHIVE_MAX:]
+    q["archive_total"] = int(q.get("archive_total") or 0) + archived_now
+    q["archived_this_run"] = archived_now
+    q["skipped_by_guard"] = skipped[:20]
     q["count"] = len(arr)
     q["pending"] = sum(1 for x in arr if x.get("status") == "대기")
     q["done"] = sum(1 for x in arr if x.get("status") == "완료")
     q["new_this_run"] = made
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
-                 "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다.")
+                 "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "
+                 "플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.")
     _write(q)
+    try:
+        G.write_state(q)                              # 대시보드(data/platform-guard.json)도 같이 갱신
+    except Exception as exc:                          # noqa: BLE001 - 화면 파일 실패로 회차를 멈추지 않는다
+        print(f"[pending] 플랫폼 한도 화면 파일 갱신 실패(계속): {type(exc).__name__}: {exc}")
     return q
 
 
@@ -293,6 +533,14 @@ def mark_done(pid: str, url: str, note: str = "") -> dict:
     q["done"] = sum(1 for x in q["items"] if x.get("status") == "완료")
     q["updated_at"] = hit["done_at"]
     _write(q)
+    # 플랫폼 한도 장부에 '오늘 실제로 올라간 1건'을 기록 — 다음 카드부터 상한·간격이 걸린다.
+    try:
+        G.record(hit.get("platform_key") or hit.get("platform") or "admin",
+                 hit.get("id", ""), hit.get("title", ""), hit.get("body", ""), url,
+                 source=hit.get("source", ""))
+        G.write_state(q)
+    except Exception as exc:                             # noqa: BLE001 - 기록 실패로 완료 처리를 되돌리지 않는다
+        print(f"[pending] 플랫폼 한도 기록 실패(계속): {type(exc).__name__}: {exc}")
     _record_daily(hit)
     print(f"✅ 완료 기록 · {hit['platform']} · {hit['title'][:50]} · {url}")
     return hit
@@ -396,7 +644,8 @@ def main() -> int:
 
     if args.build:
         q = build()
-        print(f"대기열 {q['count']}건(대기 {q['pending']} · 완료 {q['done']} · 이번 신규 {q['new_this_run']})")
+        print(f"대기열 {q['count']}건(대기 {q['pending']} · 완료 {q['done']} · 이번 신규 {q['new_this_run']}"
+              f" · 보관 {q.get('archived_this_run', 0)}건/누적 {q.get('archive_total', 0)}건)")
         return 0
     if args.done:
         if not args.url:
@@ -411,6 +660,10 @@ def main() -> int:
         return 0
     q = load_queue()
     print(f"대기열 {q.get('count', 0)}건 · 대기 {q.get('pending', 0)} · 완료 {q.get('done', 0)} · 갱신 {q.get('updated_at', '')}")
+    if q.get("archived_this_run"):
+        print(f"  이번 회차 보관 {q['archived_this_run']}건(누적 {q.get('archive_total', 0)}건) — 이유는 data/pending-publish.json archive")
+    if q.get("skipped_by_guard"):
+        print(f"  플랫폼 한도로 걸러진 카드 {len(q['skipped_by_guard'])}건 — 상한·간격·중복 문구")
     for x in q["items"][:40]:
         mark = "✅" if x.get("status") == "완료" else ("⏸" if x.get("status") == "보류" else "•")
         print(f"{mark} [{x['id']}] {x['platform']:>8} · {x['title'][:60]}")

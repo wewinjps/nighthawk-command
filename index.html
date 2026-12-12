@@ -296,6 +296,7 @@ try {
     <div class="subnav" role="group" aria-label="수익 실행 안에서 이동">
       <button class="subnav-b is-on" type="button" data-scroll="revGrid">💼 수익화 트랙</button>
       <button class="subnav-b" type="button" data-scroll="view-contests">🏆 공모전·마감</button>
+      <button class="subnav-b" type="button" data-scroll="guardBlock">🚦 플랫폼 한도</button>
       <button class="subnav-b" type="button" data-scroll="prodBlock">🦅 무인 생산 33건</button>
       <button class="subnav-b" type="button" data-scroll="trackAddBlock">🧩 가동 요소 <span class="subnav-n" id="trackAddNav"></span></button>
     </div>
@@ -349,6 +350,21 @@ try {
       <b>🛒 쿠팡파트너스 2트랙 — 한동안 최대 비중으로</b>
       <p class="hint">① 국내 직구는 인스타 @hamster.711739 · 틱톡 @user4879720395752 (인스타 1~2/일 · 틱톡 2~3/일), ② 해외 K-상품은 페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그(2~4/일)에 올립니다. 자동화는 문안·순서까지만, <b>게시 버튼은 사람이</b> 누릅니다. 회차 33건 중 8건이 쿠팡입니다.</p>
     </div>
+    <!-- 🚦 플랫폼 안전 한도 · 4분류 현황 (2026-12-12) — 사이트 제재 없이 돌리기 위한 실행 기준 -->
+    <section class="block" id="guardBlock">
+      <div class="block-head">
+        <h3>🚦 플랫폼 안전 한도 <span class="muted">하루 상한 · 최소 간격 · 같은 문구 중복 차단</span></h3>
+        <div class="head-tools">
+          <span class="block-note" id="guardWhen">—</span>
+          <button class="btn-mini icon" id="guardRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
+        </div>
+      </div>
+      <p class="hint" id="guardSum">—</p>
+      <div class="stat-grid guard-fams" id="guardTracks"></div>
+      <div class="aff-table-wrap guard-table-wrap"><table class="aff-table guard-table" id="guardTable"></table></div>
+      <p class="hint legal-line" id="guardNote">—</p>
+    </section>
+
     <!-- 🧩 가동 요소 추가·확장 (#31012) -->
     <section class="block" id="trackAddBlock">
       <div class="block-head">
@@ -979,6 +995,7 @@ try {
 <script src="progress.js?v=3.2.0"></script>
 <script src="dock.js?v=3.2.0"></script>
 <script src="results.js?v=3.2.0"></script>
+<script src="guard.js?v=20261212a"></script>
 <script src="tracks.js?v=3.2.0"></script>
 <script src="app.js?v=3.2.0"></script>
 <script>

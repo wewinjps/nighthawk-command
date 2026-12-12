@@ -7,7 +7,8 @@
 원칙(대표 확정)
   · 0원 — 무료 티어 API 만. 유료 결제·부스트 0건.
   · 키는 환경변수(GitHub Secrets)에서만 읽는다. 저장소·화면·로그에 값 0건.
-  · 채널별 **하루 1건** 상한(도배 금지). 같은 글을 여러 채널에 동시에 뿌리지 않는다.
+  · 채널별 **하루 상한**은 scripts/platform_rate_guard.py 한 곳에서 온다(Blogger 2 · Hashnode 1 · DEV.to 1).
+    같은 글을 여러 채널에 동시에 뿌리지 않고, 오늘 이미 같은 문구를 올렸으면 보내지 않는다.
   · 품질 게이트: 600자 미만·상투어·실명/연락처가 있으면 보내지 않는다(허접·위험 0건).
   · 실패해도 회차는 계속된다(조용히 죽지 않고 data/external-publish.json 에 이유를 남긴다).
 
@@ -28,6 +29,8 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+
+import platform_rate_guard as G  # noqa: E402 - 채널별 하루 상한·간격·문구 지문(제재 방지)
 
 KST = timezone(timedelta(hours=9))
 CONTENT = os.path.join(ROOT, "data", "auto-content.json")
@@ -152,6 +155,11 @@ def sync_blogger() -> dict:
         item = {"id": f["url"].rstrip("/").split("/")[-1], "title": f["title"], "body": "x" * 700}
         add_live(item, "blogger", f["url"])
         record_done(item, "blogger", f["url"])
+        # 메일 게시로 실제 올라간 글도 한도 장부에 잡아 둔다 — 오늘 몇 건 나갔는지가 상한 계산에 쓰인다.
+        try:
+            G.record("blogger", item["id"], f["title"], f["title"], f["url"], source=f["url"])
+        except Exception:                                  # noqa: BLE001
+            pass
         seen.add(f["url"])
     st["seen"] = list(seen)[-200:]
     st["updated_at"] = now().isoformat(timespec="seconds")
@@ -253,8 +261,11 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
         if not ready.get(ch):
             res["skipped"].append({"channel": ch, "why": "키 미연결(Secrets)"})
             continue
-        if _sent_today(d, ch) >= per_channel:
-            res["skipped"].append({"channel": ch, "why": "오늘 몫 이미 발행(채널별 하루 1건 상한)"})
+        # 하루 상한은 플랫폼 안전 한도표에서 가져온다(인자로 더 낮출 수만 있다).
+        limit = int(G.cap(ch).get("daily") or per_channel)
+        limit = max(1, min(int(per_channel), limit))
+        if _sent_today(d, ch) >= limit:
+            res["skipped"].append({"channel": ch, "why": f"오늘 몫 이미 발행({_sent_today(d, ch)}/{limit}건 상한)"})
             continue
         while idx < len(posts):
             item = posts[idx]
@@ -262,6 +273,10 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
             ok, why = quality(item["body"])
             if not ok:
                 res["skipped"].append({"channel": ch, "id": item["id"], "why": why})
+                continue
+            verdict = G.check(ch, item["title"], item["body"], source=item["id"])
+            if not verdict.get("ok"):
+                res["skipped"].append({"channel": ch, "id": item["id"], "why": verdict.get("reason", "")})
                 continue
             if dry:
                 res["sent"].append({"channel": ch, "id": item["id"], "dry": True})
@@ -278,6 +293,11 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                 days = d.setdefault("days", {})
                 days.setdefault(day, {})
                 days[day][ch] = int(days[day].get(ch, 0) or 0) + 1
+                # 플랫폼 한도 장부에도 기록 — 다음 실행부터 상한·간격이 걸린다.
+                try:
+                    G.record(ch, item["id"], item["title"], item["body"], out.get("url", ""), source=item["id"])
+                except Exception as exc:                   # noqa: BLE001
+                    print(f"[ext] 한도 장부 기록 실패(계속): {type(exc).__name__}: {exc}")
                 add_live(item, ch, out.get("url", ""))
                 record_done(item, ch, out.get("url", ""))
                 res["sent"].append({"channel": ch, "id": item["id"], "url": out.get("url", "")})
@@ -302,6 +322,7 @@ def status() -> dict:
     for a in PA.status().get("adapters", []):
         ch = a["key"]
         rows.append({"channel": ch, "label": a["label"], "ready": a["ready"], "state": a["state"],
+                     "cap": G.cap(ch).get("daily"),
                      "today": _sent_today(d, ch) if ch in CHANNELS else None})
     recent = [i for i in d.get("items", []) if i.get("ok")][:10]
     return {"ok": True, "updated_at": d.get("updated_at", ""), "channels": rows, "recent": recent,
@@ -309,10 +330,11 @@ def status() -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="외부 채널 실제 발행(0원·채널별 하루 1건)")
+    ap = argparse.ArgumentParser(description="외부 채널 실제 발행(0원·채널별 하루 상한)")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--run", action="store_true")
     ap.add_argument("--channel", default="")
+    ap.add_argument("--per-channel", type=int, default=1, help="한 회차에 채널당 몇 건(상한표보다 높이지 못함)")
     ap.add_argument("--dry", action="store_true")
     args = ap.parse_args()
     if args.status or not args.run:
@@ -323,7 +345,7 @@ def main() -> int:
             flag = "O" if r["ready"] else " "
             print(f"  [{flag}] {r['label']:<16} {r['state']:<14} {today}")
         return 0
-    res = run(args.channel, dry=args.dry)
+    res = run(args.channel, per_channel=args.per_channel, dry=args.dry)
     print(json.dumps(res, ensure_ascii=False, indent=1)[:2000])
     return 0
 

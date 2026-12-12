@@ -1526,3 +1526,17 @@ body.sheet-open{overflow:hidden}
 .eng-badge.on{background:rgba(124,224,185,.16);color:#9ff0cf;border:1px solid rgba(124,224,185,.35)}
 .eng-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .eng-stamp{margin-top:8px;font-size:10.5px}
+/* 🚦 플랫폼 안전 한도 · 4분류 현황 (2026-12-12) — 사이트 제재 방지 실행 기준 */
+.guard-fams{grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.guard-fam .stat-label{font-size:10.5px}
+.guard-fam strong{font-family:var(--mono);font-size:clamp(18px,4.8vw,22px);font-weight:900;line-height:1.15}
+.guard-fam.is-empty{opacity:.66}
+.guard-table-wrap{border:1px solid var(--line);border-radius:12px}
+.guard-table th{background:rgba(255,255,255,.04);font-size:10.5px}
+.guard-table td{font-size:11px;white-space:nowrap}
+.guard-table td:nth-child(3),.guard-table td:nth-child(4){font-variant-numeric:tabular-nums}
+.guard-table tr.is-blocked td{background:rgba(255,120,120,.06)}
+.guard-why{display:block;color:var(--ink-mute);font-size:9.5px;font-weight:600;white-space:normal;max-width:240px;line-height:1.4;margin-top:2px}
+.guard-ok{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(124,224,185,.16);color:#9ff0cf;border:1px solid rgba(124,224,185,.34)}
+.guard-bad{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(255,120,120,.16);color:#ffb4b4;border:1px solid rgba(255,120,120,.34);margin-right:4px}
+@media (min-width:760px){ .guard-fams{grid-template-columns:repeat(4,1fr)} }

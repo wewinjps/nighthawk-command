@@ -1075,6 +1075,127 @@ $9, 가계부 트래커와 $14 번들. 구매자는 '엑셀 초보'가 많으니
             {"label": "마트 업무 자료", "url": "https://wewinjps.github.io/nighthawk-command/"},
         ],
     },
+    # ── 판매 연결(2026-12-12) — '만들었다'에서 끝나지 않고 '올렸다·판다'까지 가는 카드 ──
+    #    대표 지시: "전자책·굿즈·번역본 판매·번역 업무까지 팔 수 있는 것들을 모두 제대로 돌리게".
+    #    구분: 만든 원고(c17·c18·c34) → 이 카드들로 '등록·가격·정산'을 한 번에 마감한다.
+    {
+        "id": "c40-ebook-sell",
+        "kind": "전자책 판매 연결",
+        "title": "전자책 4채널 동시 등록 — 크티·검로드·Gumroad·Google Play 북스 체크리스트",
+        "tags": ["전자책", "판매", "검로드", "크티", "Gumroad"],
+        "est_min": 60,
+        "body": """**목표** 원고·표지가 끝난 책을 4개 스토어에 같은 날 올리고, 가격과 소개를 통일합니다. 4곳을 한 번에 올리면 '어디서 팔릴지'를 기다리지 않아도 됩니다.
+
+**0단계 — 올리기 전 공통 준비(20분)**
+- 파일 3종: 표지 PNG(1600×2400) · 본문 PDF(A4, 폰트 포함) · 미리보기 3장(표지·목차·첫 장).
+- 저작권 표기: 표지 다음 장에 '지은이·옮긴이·발행일·판본'을 넣습니다. 퍼블릭 도메인 원문이면 원전 출처와 판본 연도를 함께 적습니다.
+- 소개글 3종 길이: 한 줄(20자) · 세 문단(300자) · 상세(800자). 같은 문장을 4곳에 그대로 쓰지 말고 순서만 바꿉니다.
+
+**1단계 — 크티(ctee.kr)**
+- 판매자 센터 > 상품 등록 > 카테고리(자기계발>재테크) > 제목·소개 > 가격 9,900원 > 미리보기 3장 > 심사 요청.
+- 심사 기준: 표지에 타인 이미지 금지, 미리보기 필수, 환불 정책 문구. 보통 1~2일.
+
+**2단계 — 검로드(gumroad.com)**
+- New product > Digital product > 파일 업로드 > 가격 $9(원화 병기) > 'Discover' 노출 켜기 > 커버 3장.
+- 검로드는 즉시 공개입니다. 배포 파일에 워터마크(이메일·구매일 각인)를 넣어 재배포를 막습니다.
+
+**3단계 — Gumroad 영문판 / Google Play 북스**
+- 영문판은 같은 원고를 새로 번역한 경우에만 올립니다(기계 번역 그대로는 반려·환불 사유).
+- Play 북스: Play 북스 파트너 센터 > 도서 추가 > EPUB 업로드 > 가격 책정(자동 가격 또는 직접) > 세금 프로필·정산 계좌 일치 확인.
+
+**4단계 — 가격·링크 통일과 기록**
+- 가격표: 국내 9,900원 / 해외 $9. 같은 책을 채널마다 다르게 팔면 환불 분쟁이 생깁니다.
+- 등록이 끝나면 4개 상품 URL을 한 곳에 적습니다(표 한 장). 이 표가 다음 책의 등록 순서를 30분으로 줄입니다.
+
+**점검(다음 날 10분)**
+- 4곳 모두 '판매 중'인지 · 미리보기가 실제로 열리는지 · 환불 문의가 왔는지.
+- 조회수는 첫 주에만 봅니다. 안 팔리면 가격이 아니라 제목·첫 문단을 바꿉니다.
+
+**0원·권리 원칙** 표지·도안·삽화는 자체 제작, 폰트는 상업 이용 허용 폰트만. 원고·표지·판매권은 전부 창작자 본인 귀속.""",
+        "cta": [
+            {"label": "크티 판매자 센터", "url": "https://ctee.kr"},
+            {"label": "검로드(내 상점)", "url": "https://moneyarchivelab.gumroad.com"},
+            {"label": "Google Play 북스 파트너", "url": "https://play.google.com/books/publish/"},
+        ],
+    },
+    {
+        "id": "c41-tr-outsource",
+        "kind": "번역 외주 상품",
+        "title": "번역 외주 상품 등록 — 크몽·돌파구·Fiverr 3곳에 같은 서비스, 다른 문장으로",
+        "tags": ["번역", "외주", "크몽", "돌파구", "Fiverr"],
+        "est_min": 55,
+        "body": """**파는 것** '퍼블릭 도메인 명저 완역·해설'과 '영문 비즈니스 문서 한영/영한 번역' 두 가지입니다. 둘 다 자체 작업물만 쓰므로 저작권 문제가 0건입니다.
+
+**가격 3단(2026-12-12 기준 자체 설정)**
+- 기본: 영문 1,000단어 한영 번역 + 교정 1회 = 3만원(납기 3일)
+- 표준: 2,000단어 + 용어집 + 2차 교정 = 6만원(납기 5일)
+- 고급: 명저 완역 1장(해설 포함) = 12만원(납기 7일) — 해설은 별도 창작물이라 가격을 따로 받습니다.
+
+**샘플 3편(먼저 만들어 둔다)**
+1. 영문 기사 300단어 → 한국어(전문 용어 표기 유지)
+2. 퍼블릭 도메인 원문 1문단 → 번역 + 해설 2문장
+3. 한국어 안내문 300자 → 영문(비즈니스 톤)
+샘플은 '내가 쓴 것'만. 남의 번역을 예시로 올리면 표절 신고 대상입니다.
+
+**크몽 등록 순서**
+- 서비스 > 번역·통역 > 한영/영한 > 제목: '퍼블릭 도메인 명저 완역·해설 | 비즈니스 문서 번역'
+- 설명 첫 3줄에 '납기·수정 횟수·파일 형식'을 숫자로 씁니다(문의를 줄이는 가장 빠른 방법).
+- 금지 표현: '최고', '1위', '무제한 수정', '외부 링크' — 크몽 비승인 사유입니다.
+
+**돌파구·Fiverr**
+- 돌파구: 같은 서비스를 '제안' 형태로 올리고, 첫 제안은 2만원대(리뷰 확보용)로 낮춰 시작.
+- Fiverr: 영문 기가 'I will translate Korean to English with native-level editing' — 샘플 3편 첨부, 납기 표기 필수. 외부 연락처·링크는 금지.
+
+**계약·권리 조항(모든 판매글에 3줄로 명시)**
+- 번역 결과물의 저작권은 의뢰인에게 이전, 내가 만든 해설·주석의 저작권은 창작자에게 유보.
+- 원문 저작권 보증은 의뢰인이 합니다(불법 자료 번역 의뢰는 거절).
+- 납품 후 2회 무료 수정, 그 뒤에는 유료.
+
+**점검(주 1회)**
+- 문의→견적→수주 전환을 세어 봅니다. 문의만 많고 수주가 없으면 가격이 아니라 '설명 첫 3줄'을 고칩니다.""",
+        "cta": [
+            {"label": "크몽 판매자 센터", "url": "https://kmong.com"},
+            {"label": "돌파구", "url": "https://dolpagu.com"},
+            {"label": "Fiverr 판매자", "url": "https://www.fiverr.com"},
+        ],
+    },
+    {
+        "id": "c42-goods-sell",
+        "kind": "굿즈 판매 연결",
+        "title": "무재고 굿즈 3채널 등록 — Spreadshirt·Printful·마플샵 판매가·수수료·정산",
+        "tags": ["굿즈", "Spreadshirt", "Printful", "마플샵", "무재고"],
+        "est_min": 50,
+        "body": """**왜 무재고인가** 재고를 사면 팔리지 않을 때 손실이 내 몫입니다. 인쇄·배송을 플랫폼이 하면 수익은 적지만 손실이 0원입니다. 시작은 무재고로 하고, 실제로 팔리는 도안만 나중에 직접 발주합니다.
+
+**도안 원칙(저작권 0건)**
+- 글자만 쓴 문구 12종·자체 드로잉 캐릭터만. 유명 브랜드·캐릭터·연예인·명언 인용은 금지.
+- 폰트는 상업 이용 허용(SIL OFL 등)만. 사용 폰트 이름을 상품 메모에 남깁니다.
+- SVG 원본을 보관합니다. 목업은 플랫폼이 만들어 주는 것을 쓰고, 남의 사진 목업은 쓰지 않습니다.
+
+**1단계 — Spreadshirt**
+- 디자인 업로드 > 상품 선택(티셔츠·후디·머그) > 인쇄 크기·색 수 제한 확인 > 판매가 설정.
+- 수수료: 상품별 '내 몫'이 정해져 있습니다. 판매가를 올리면 내 몫이 늘지만 전환은 떨어집니다 → 같은 도안을 3개 상품에만 먼저 올려 반응을 봅니다.
+
+**2단계 — Printful**
+- Account > Stores > 수동 주문용으로 시작하거나 Etsy·Shopify 연동. 목업 생성 → 판매가 = 원가 + 배송 + 30~40% 마진.
+- 원가·배송비는 국가별로 다릅니다. 한국 배송 원가를 기준으로 잡고, 해외 주문은 플랫폼 계산값을 그대로 씁니다.
+
+**3단계 — 마플샵**
+- 디자인 등록 > 상품 선택 > 태그(한국어·영문 각 10개) > 공개. 국내 배송이 빨라 국내 전환이 가장 잘 나오는 채널입니다.
+
+**정산·세무 체크**
+- 세 채널 모두 정산 계좌·사업자(또는 개인) 정보가 판매자 정보와 같아야 지급이 보류되지 않습니다.
+- 해외 채널 정산은 달러 → 원화 환전 수수료가 붙습니다. 월 1회 묶어 정산받습니다.
+- 매출이 잡히면 종합소득세 신고 대상입니다. 월별 판매 내역 CSV를 같은 폴더에 모아 둡니다.
+
+**다음 날 10분 점검**
+- 등록 3곳이 '판매 중'인지 · 목업이 실제 상품과 같은지 · 첫 주문이 오면 배송 추적을 직접 확인.""",
+        "cta": [
+            {"label": "Spreadshirt 판매자", "url": "https://www.spreadshirt.com"},
+            {"label": "Printful", "url": "https://www.printful.com"},
+            {"label": "마플샵", "url": "https://marpple.shop"},
+        ],
+    },
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -5273,7 +5394,10 @@ CONTENT_TRACKS = [
     ("AI 프롬프트", ["c30-prompt-pack-blog", "c31-prompt-pack-shop"]),
     ("블로그 유입", ["c01-yearend", "c05-blog-jeonse", "c09-blog-en-budget", "c32-blog-naver-daegu"]),
     ("핀 유입", ["c02-pin-budget3", "c06-pin-jeonse", "c10-pin-en-freelance", "c33-pin-etsy-en"]),
-    ("전자책 장", ["c03-ebook-automation", "c07-ebook-cheongyak", "c34-ebook-mart-display"]),
+    ("전자책 판매", ["c40-ebook-sell", "c41-tr-outsource", "c03-ebook-automation", "c07-ebook-cheongyak",
+                  "c34-ebook-mart-display"]),
+    ("번역 외주 판매", ["c41-tr-outsource", "c40-ebook-sell"]),
+    ("굿즈 판매", ["c42-goods-sell", "c19-good-spreadshirt", "c20-good-printful"]),
     ("상품 카피·기획", ["c04-copy-tracker", "c08-copy-bundle", "c11-newsletter",
                     "c12-idea-mart-waste", "c14-title-test", "c15-cover-copy", "c16-affiliate-flow"]),
 ]
@@ -5327,15 +5451,26 @@ def _pick(bank: list, count: int, seed: int, salt: str = "") -> list:
     return [bank[i] for i in order[:count]]
 
 
-def _cover(tracks: list, bank_by_id: dict, seed: int) -> tuple[list, list]:
-    """분야(track)마다 최소 1건씩 뽑는다.
+def _cover(tracks: list, bank_by_id: dict, seed: int, limit: int | None = None) -> tuple[list, list]:
+    """분야(track)마다 최소 1건씩 뽑는다 — 그리고 **회차마다 분야 순서를 돌린다**.
 
     tracks 는 [(분야 이름, [후보 id...]), ...] 이고, 회차(seed)에 따라 후보 안에서
     하나씩 돌아가며 고른다. 그래서 매 회차 모든 분야가 빠짐없이 나오면서,
     같은 분야라도 회차마다 다른 결과물이 나온다.
+
+    2026-12-12 수정: 앞에서부터 limit 개만 잘라 쓰면 뒤쪽 분야(전자책·굿즈 판매, 그린마트,
+    진주 국시집, B2B)가 영원히 안 나왔다. 회차마다 시작점을 돌려(seed % 분야 수) 모든 분야가
+    하루 안에 몇 번씩은 돌게 한다.
     """
+    n = len(tracks)
+    if not n:
+        return [], set()
+    off = seed % n
+    rotated = tracks[off:] + tracks[:off]
+    if limit:
+        rotated = rotated[:limit]
     picked, chosen = [], set()
-    for i, (track, ids) in enumerate(tracks):
+    for i, (track, ids) in enumerate(rotated):
         oid = ids[(seed + i) % len(ids)]
         o = bank_by_id.get(oid)
         if o is None:
@@ -6148,8 +6283,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         by_id = {o["id"]: o for o in bank}
         # 성장 칸은 은행 3 + 피클 친구추천 1 + 글로벌 무인자동화 발굴 1 = 5칸이다.
         need_n = CATEGORY_COUNT[cat] - (2 if cat == "growth" else 0)
-        covered, chosen = _cover(tracks, by_id, slot)
-        covered = covered[:need_n]
+        # 회차마다 분야 순서를 돌려(limit) 뒤쪽 분야도 반드시 나오게 한다.
+        covered, chosen = _cover(tracks, by_id, slot, need_n)
         if cat == "contest":
             # 마감 임박·대표 지시 공모전(해양안전 12/15 · 아르콘 12/31 · 천안 1/2 · 데이콘 1/4)을 앞세운다.
             covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)

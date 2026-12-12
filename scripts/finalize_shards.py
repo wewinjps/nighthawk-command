@@ -462,8 +462,11 @@ def main() -> int:
     status["pending"] = {
         "count": queue.get("count", 0), "pending": queue.get("pending", 0),
         "done": queue.get("done", 0), "new_this_run": queue.get("new_this_run", 0),
+        "archived": queue.get("archived_this_run", 0), "archive_total": queue.get("archive_total", 0),
+        "guard_skipped": len(queue.get("skipped_by_guard") or []),
         "updated_at": queue.get("updated_at", ""),
-        "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json).",
+        "note": ("외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수"
+                 "(data/pending-publish.json). 플랫폼별 하루 상한×2일치까지만 쌓고, 초과·중복·오래된 카드는 archive 로 보냅니다."),
     }
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
@@ -483,7 +486,9 @@ def main() -> int:
           f"POP {lp.get('by_type', {}).get('pop', 0)}) · 카탈로그 {(live.get('catalog') or {}).get('count', 0)}종 · "
           f"오늘 {lp.get('today_pages', 0)}/{lp.get('daily_cap', 0)} · HTTP 검증 {len(live.get('verified') or [])}건 · "
           f"git {(live.get('git') or {}).get('pushed')}")
-    print(f"[finalize] 📮 발행 대기열 {queue.get('pending', 0)}건 대기(전체 {queue.get('count', 0)}건 · 이번 신규 {queue.get('new_this_run', 0)}건)")
+    print(f"[finalize] 📮 발행 대기열 {queue.get('pending', 0)}건 대기(전체 {queue.get('count', 0)}건 · 이번 신규 {queue.get('new_this_run', 0)}건"
+          f" · 보관 {queue.get('archived_this_run', 0)}건/누적 {queue.get('archive_total', 0)}건"
+          f" · 한도로 걸러짐 {len(queue.get('skipped_by_guard') or [])}건)")
     print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
 
     if args.summary:
