@@ -64,6 +64,12 @@ def now_kst() -> datetime:
     return datetime.now(KST)
 
 
+def _badge(actor: str, stage: str = "발행", engine: str = "") -> str:
+    """[피클]/[캡틴]/[나이트] + 단계 + 엔진 — 모든 결과물에 붙는 동일 규격."""
+    chain = "두뇌→필터→발행" if stage == "발행" else ("두뇌→필터" if stage == "필터" else "두뇌")
+    return f"[{actor}] {chain}" + (f" · {engine}" if engine else "")
+
+
 def _load(path: str, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -1073,6 +1079,9 @@ def registry() -> dict:
             "probe_ok": bool(h.get("probe_ok")), "health": h.get("state", ""),
             "score": float(h.get("score", 0) or 0), "rank": int(h.get("rank", 0) or 0),
             "speed_ms": int(e.get("speed_ms", 0) or 0),
+            # ── 실행 주체 배지(2026-12-13 "누가 했는지 무조건 표시") ──
+            "actor": "나이트", "made_by": "나이트", "stage": "두뇌",
+            "badge": _badge("나이트", "두뇌", e["model"]),
         })
     pub = ["github_pages", "feeds", "seo_pages", "blogger", "devto", "hashnode", "youtube", "cloudflare_pages"]
     return {
@@ -1090,6 +1099,21 @@ def registry() -> dict:
         "ai_count": len(ai),
         "publish_count": len(pub),
     }
+
+
+def _attribution_block() -> dict:
+    """누가 했는지 — 모든 카드·로그에 배지를 강제하고, 미표기 건수를 함께 공개한다."""
+    try:
+        import attribution as AT
+        a = AT.audit()
+        missing = int(a.get("missing", 0))
+        sample = a.get("items", [])[:5]
+    except Exception as exc:                              # noqa: BLE001
+        missing, sample = -1, [{"error": f"{type(exc).__name__}: {exc}"[:120]}]
+    return {"schema": 1, "actors": ["피클", "캡틴", "나이트"],
+            "stages": ["두뇌", "필터", "발행"],
+            "missing": missing, "sample": sample,
+            "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"}
 
 
 def _self_heal_block(regdata: dict) -> dict:
@@ -1205,6 +1229,7 @@ def status(content: dict | None = None, reg: dict | None = None, root: str = ROO
                "routing": _routing_block(regdata)},
         "premium": _premium_block(regdata),
         "self_heal": _self_heal_block(regdata),
+        "attribution": _attribution_block(),
         "publish": {"count": len(pub) + 3, "engines": pub,
                     "adapters": adapters.get("adapters") or [],
                     "github_actions": gh, "github_pages": live},

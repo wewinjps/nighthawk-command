@@ -47,7 +47,8 @@
       return "<tr><td><b>" + esc(e.provider) + "</b><br><small>" + esc(e.region) + "</small></td>" +
         "<td>" + (e.rank ? "<b class=\"rk\">" + esc(e.rank) + "</b> " : "") + esc(e.label) +
         "<br><small>" + esc(e.model) + "</small></td>" +
-        "<td>" + badge(e.state) + (e.probe_ok ? ' <span class="eng-badge on">검증</span>' : "") + "</td>" +
+        "<td><small class=\"eng-who\">" + esc(e.badge || ("[" + (e.actor || "나이트") + "] 두뇌")) + "</small><br>" +
+        badge(e.state) + (e.probe_ok ? ' <span class="eng-badge on">검증</span>' : "") + "</td>" +
         "<td class=\"num\">" + esc(ms(e.avg_ms)) + "</td>" +
         "<td class=\"num\">" + esc(rt2) + "</td>" +
         "<td class=\"num\">" + esc(okN) + "/" + esc(failN) + "</td>" +
@@ -68,13 +69,19 @@
         '<div class="eng-kpi"><b>' + esc(rt.healthy || ai.ready || 0) + "</b><small>건강 엔진</small></div>" +
         '<div class="eng-kpi"><b>' + esc(rate(rt.avg_success_rate || 0)) + "</b><small>평균 성공률</small></div>" +
         '<div class="eng-kpi"><b>' + (fastest ? esc(ms(fastest.ms)) : "—") + "</b><small>가장 빠른 엔진</small></div>" +
+        '<div class="eng-kpi"><b>' + esc((((d.attribution || {}).missing) === 0 ? "0" : (((d.attribution || {}).missing) ?? "—"))) + "</b><small>배지 미표기</small></div>" +
+      "</div>" +
+      '<div class="eng-livebar">🏷 <b>누가 했는지</b> — ' +
+        esc(((((d.attribution || {}).actors) || ["피클", "캡틴", "나이트"]).join(" · "))) +
+        " · 단계 " + esc(((((d.attribution || {}).stages) || ["두뇌", "필터", "발행"]).join(" → "))) +
+        " · 미표기 " + esc(String((((d.attribution || {}).missing) ?? "—"))) + "건" +
       "</div>" +
       '<div class="eng-rules">' + rules + "</div>" +
       '<div class="eng-livebar">🟢 <b>실시간</b> · 15초마다 자동 갱신 · 동적 라우팅 <b>' + esc(rt.mode || "dynamic-speed-quality") + "</b>" +
         (rt.cooling && rt.cooling.length ? " · 쿨다운 " + esc(rt.cooling.length) + "개" : "") +
         " · 마지막 반영 " + esc((d.updated_at || "").replace("T", " ").slice(11, 19)) + "</div>" +
       '<h5 class="eng-h">🤖 무료 AI 엔진 — 성공률·지연으로 매 회차 순위를 다시 매깁니다(속전속결)</h5>' +
-      '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>제공사</th><th>모델(순위)</th><th>상태</th><th>평균 응답</th><th>성공률</th><th>성공/실패</th><th>최근 성공</th></tr></thead><tbody>' +
+      '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>제공사</th><th>모델(순위)</th><th>실행 주체 · 상태</th><th>평균 응답</th><th>성공률</th><th>성공/실패</th><th>최근 성공</th></tr></thead><tbody>' +
       (aiRows || '<tr><td colspan="7" class="hint">엔진 목록 없음</td></tr>') + "</tbody></table></div>" +
       '<p class="hint">동적 순서: ' + esc((ai.order || []).slice(0, 6).join(" → ") || "—") +
         " · 429·지연·빈약한 출력이면 <b>기다리지 않고(0ms) 즉시 다음 엔진</b>으로 넘어갑니다. 품질 게이트 미달 결과는 버립니다." +

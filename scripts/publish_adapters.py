@@ -41,6 +41,11 @@ DISCLOSURE_KO = "이 글은 제휴 링크를 포함할 수 있으며, 구매 시
 DISCLOSURE_EN = "This post may contain affiliate links; we may earn a commission at no extra cost to you."
 
 
+def _badge(actor: str, stage: str = "발행", engine: str = "") -> str:
+    chain = "두뇌→필터→발행" if stage == "발행" else ("두뇌→필터" if stage == "필터" else "두뇌")
+    return f"[{actor}] {chain}" + (f" · {engine}" if engine else "")
+
+
 def _env(*names: str) -> str:
     for n in names:
         v = (os.environ.get(n) or "").strip()
@@ -489,6 +494,8 @@ def status() -> dict:
             "requires": a["requires"], "ready": ready,
             "state": "가동" if (a["requires"] and ready) else ("즉시 가동(키 불필요)" if not a["requires"] else "대기(키 필요)"),
             "how": a["how"], "note": a["note"],
+            "actor": "나이트", "made_by": "나이트", "stage": "발행",
+            "badge": _badge("나이트", "발행", key),
         })
     out = {"schema": 1, "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
            "count": len(rows), "ready": sum(1 for r in rows if r["ready"]),

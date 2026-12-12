@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:07:13+09:00",
+  "updated_at": "2026-12-13T07:07:05+09:00",
   "count": 12,
-  "ready": 4,
+  "ready": 5,
   "adapters": [
     {
       "key": "github_pages",
@@ -13,7 +13,11 @@
       "ready": true,
       "state": "즉시 가동(키 불필요)",
       "how": "회차마다 live_publish 가 페이지를 만들고 git push — 이미 24시간 자동",
-      "note": "웹툴·가이드·SEO 비교 페이지·피드가 여기로 나간다(로그인 불필요)"
+      "note": "웹툴·가이드·SEO 비교 페이지·피드가 여기로 나간다(로그인 불필요)",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · github_pages"
     },
     {
       "key": "feeds",
@@ -24,7 +28,11 @@
       "ready": true,
       "state": "즉시 가동(키 불필요)",
       "how": "feed.xml · atom.xml · feed.json — 검색엔진·외부 리더가 자동 수집",
-      "note": "발행할 때마다 자동 갱신(사람 손 0)"
+      "note": "발행할 때마다 자동 갱신(사람 손 0)",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · feeds"
     },
     {
       "key": "blogger",
@@ -38,7 +46,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-      "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다"
+      "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · blogger"
     },
     {
       "key": "blogger_mail",
@@ -49,7 +61,11 @@
       "ready": true,
       "state": "즉시 가동(키 불필요)",
       "how": "mail-to-blogger 주소로 글을 보내면 즉시 게시 · 회차마다 공개 피드를 읽어 실제 게시 완료 카운트를 올린다",
-      "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com"
+      "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · blogger_mail"
     },
     {
       "key": "devto",
@@ -62,7 +78,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
-      "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개"
+      "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · devto"
     },
     {
       "key": "hashnode",
@@ -76,7 +96,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Account settings → Developer → 토큰 발급",
-      "note": "커스텀 도메인 블로그 운영 가능(무료)"
+      "note": "커스텀 도메인 블로그 운영 가능(무료)",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · hashnode"
     },
     {
       "key": "youtube",
@@ -89,7 +113,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Google Cloud → YouTube Data API v3 사용 설정 → OAuth 토큰 → Secrets",
-      "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인"
+      "note": "기본 업로드는 비공개(private). 공개 전환은 사람이 확인",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · youtube"
     },
     {
       "key": "cloudflare_pages",
@@ -103,7 +131,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
-      "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)"
+      "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · cloudflare_pages"
     },
     {
       "key": "telegraph",
@@ -113,10 +145,14 @@
       "requires": [
         "TELEGRAPH_ACCESS_TOKEN"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
+      "ready": true,
+      "state": "가동",
       "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
-      "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한"
+      "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · telegraph"
     },
     {
       "key": "indexnow",
@@ -127,7 +163,11 @@
       "ready": true,
       "state": "즉시 가동(키 불필요)",
       "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
-      "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)"
+      "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · indexnow"
     },
     {
       "key": "pinterest",
@@ -141,7 +181,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
-      "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로"
+      "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · pinterest"
     },
     {
       "key": "instagram",
@@ -155,7 +199,11 @@
       "ready": false,
       "state": "대기(키 필요)",
       "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
-      "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입"
+      "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · instagram"
     }
   ],
   "rule": "키는 환경변수(Secrets)에만. 저장소 파일·화면에는 절대 쓰지 않는다. 1회 1건·채널별 하루 상한.",

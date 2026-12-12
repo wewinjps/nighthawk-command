@@ -229,6 +229,11 @@ def collect():
             "category": it.get("category"), "actor": it.get("actor"), "made_by": it.get("made_by"),
             "status": it.get("status"), "score": sc, "missing": miss,
             "security_ok": bool(sec["ok"]), "security": sec["items"],
+            # 실행 주체 배지 — 검수/필터 내역에도 누가 했는지 남긴다
+            "actor": it.get("actor") or ("피클" if needs_external(it) else "나이트"),
+            "stage": "필터",
+            "badge": "[%s] 두뇌→필터%s" % (it.get("actor") or ("피클" if needs_external(it) else "나이트"),
+                                          " · 보안차단" if not sec["ok"] else ""),
             "url": it.get("platform_url") or it.get("url") or "",
         }
         scored += 1
