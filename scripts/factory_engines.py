@@ -183,6 +183,12 @@ AI_ENGINES: list[dict] = [
     {"key": "openrouter-flint", "label": "OpenRouter · Recursive Flint 1.1 (free)", "provider": "OpenRouter", "region": "미국",
      "model": "recursive/flint-v1.1:free", "tier": 3, "speed_ms": 17098, "env": ["OPENROUTER_API_KEY"],
      "endpoint": "https://openrouter.ai/api/v1/chat/completions", "style": "openai", "class": "heavy"},
+    # ── Cohere — 캐나다/미국 · Command A (2026-12-13 GitHub OAuth 가입·200 OK 실측) ──
+    #   ⚠️ 무료 Trial 키는 '상업적 사용 금지' 조항이 있다 → 기본은 발행 경로에서 제외하고,
+    #      상업용 Production 키를 받은 뒤 NH_COHERE_COMMERCIAL=1 로 켠다(법적 책임 0건 원칙).
+    {"key": "cohere-command-a", "label": "Cohere · Command A (218B, trial)", "provider": "Cohere", "region": "캐나다/미국",
+     "model": "command-a-03-2025", "tier": 2, "speed_ms": 3200, "env": ["COHERE_API_KEY"], "class": "heavy",
+     "endpoint": "https://api.cohere.com/v2/chat", "style": "cohere", "noncommercial": True},
     # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
     {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
      "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
@@ -386,6 +392,9 @@ def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> lis
         if any(h in (e["model"] + e["key"]).lower() for h in BLOCKED_HINTS):
             continue                                      # 중국계 차단(이중 안전장치)
         if not _readiness(e):
+            continue
+        # 비상업 라이선스(Trial) 엔진은 상업 발행 경로에서 기본 제외 — 명시적으로 켤 때만 쓴다.
+        if e.get("noncommercial") and os.environ.get("NH_COHERE_COMMERCIAL", "0") != "1":
             continue
         cls = engine_class(e)
         # 계층형 두뇌 라우팅(2026-12-13 대표 지시) — 초소형 모델은 핵심 산출물에 쓰지 않는다.
@@ -1361,7 +1370,8 @@ def registry() -> dict:
         ai.append({
             "key": e["key"], "label": e["label"], "provider": e["provider"], "region": e["region"],
             "model": e["model"], "tier": e["tier"], "class": engine_class(e),
-            "state": ("가동" if ready and not e["env"] else "연결됨" if ready else "대기(키 필요)"),
+            "state": ("가동" if ready and not e["env"] else
+                      ("대기(상업용 키 필요)" if ready and e.get("noncommercial") else "연결됨") if ready else "대기(키 필요)"),
             "key_source": ("키 불필요" if not e["env"] else ("Secrets/환경변수" if ready else "미설정")),
             "env": e["env"], "avg_ms": int(s.get("avg_ms", 0) or 0),
             "ok": int(s.get("ok", 0) or 0), "fail": int(s.get("fail", 0) or 0),
