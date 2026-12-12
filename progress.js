@@ -293,9 +293,11 @@
 
     var html = "";
     var A = window.NH_ACTOR;
+    var offMap = (window.NH_TRACKS && window.NH_TRACKS.coreOff) ? window.NH_TRACKS.coreOff() : {};
     for (var r = 0; r < rows.length; r++) {
       var x = rows[r];
-      html += '<div class="pb-tr">' +
+      if (offMap[x.key] && !live) { x.state = "꺼짐"; x.cls = "idle"; }
+      html += '<div class="pb-tr' + (offMap[x.key] ? " is-off" : "") + '">' +
         '<span class="pb-tr-act">' + (A ? A.icon(x.actor || "night", { title: (x.name || "") + " · " + A.label(x.actor || "night") }) : "") + '</span>' +
         '<span class="pb-tr-name">' + esc(x.name) + '</span>' +
         '<span class="pb-tr-bar"><i class="' + x.cls + '" style="width:' + Math.max(0, Math.min(100, x.pct)) + '%"></i></span>' +
@@ -364,6 +366,23 @@
     el.textContent = msg;
     el.className = "hint" + (tone ? " " + tone : "");
   }
+  /* 토큰 권한이 막혔을 때 바로 해결할 수 있는 1클릭 링크 (#31012) */
+  function tokHelp() {
+    return '<span class="tok-help">' +
+      '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=Nighthawk-Command" target="_blank" rel="noopener">🔑 repo·workflow 체크된 토큰 만들기</a>' +
+      '<a href="https://github.com/wewinjps/nighthawk-command/actions/workflows/autopilot.yml" target="_blank" rel="noopener">▶ GitHub Actions 직접 열기</a>' +
+      '</span>';
+  }
+  function setOutRich(msg, tone, help) {
+    var el = $("#pbSetOut");
+    if (!el) return;
+    el.innerHTML = esc(msg) + (help ? tokHelp() : "");
+    el.className = "hint" + (tone ? " " + tone : "");
+  }
+  function isPermDenied(why) {
+    var w = String(why || "").toLowerCase();
+    return w.indexOf("not accessible") >= 0 || w.indexOf("actions:write") >= 0 || w.indexOf("resource not") >= 0 || w.indexOf("forbidden") >= 0;
+  }
 
   /* ── 저장소 설정 파일(data/autopilot-settings.json) 쓰기 — 토큰 있을 때만 ── */
   function pushSettingsFile() {
@@ -400,7 +419,7 @@
   function dispatch() {
     var token = (lsGet(PAT_KEY) || "").trim();
     if (!token) {
-      setOut("GitHub 토큰이 없어 여기서 실행을 걸 수 없습니다. [오토파일럿] 탭 3번 항목의 GitHub PAT 칸에 토큰을 넣으면 이 버튼이 바로 회차를 띄웁니다. 지금은 GitHub Actions 페이지에서 Run workflow 로 실행할 수 있습니다.", "warn");
+      setOutRich("GitHub 토큰이 없어 여기서 실행을 걸 수 없습니다. ⚙️ 설정 → 3번 GitHub PAT 칸에 토큰(repo·workflow)을 넣으면 이 버튼이 바로 회차를 띄웁니다. 지금은 GitHub Actions에서 Run workflow 로 실행할 수 있습니다.", "warn", true);
       return Promise.resolve(false);
     }
     setOut("회차를 띄우는 중…");
@@ -420,14 +439,15 @@
       }
       return res.json().then(function (j) {
         var msg = (j && j.message) || ("HTTP " + res.status);
-        if (res.status === 404 || res.status === 403) {
-          msg += " — 토큰에 actions:write(워크플로 실행) 권한이 필요합니다. GitHub에서 토큰 권한을 확인해 주세요.";
+        if (res.status === 404 || res.status === 403 || isPermDenied(msg)) {
+          setOutRich("실행 요청이 거절됐습니다: " + msg + " — 토큰에 repo + workflow(actions:write) 권한이 필요합니다. 아래 링크로 바로 만들거나, Actions에서 직접 실행하세요.", "warn", true);
+        } else {
+          setOut("실행 요청이 거절됐습니다: " + msg, "warn");
         }
-        setOut("실행 요청이 거절됐습니다: " + msg, "warn");
         return false;
       });
     }).catch(function (e) {
-      setOut("실행 요청 실패: " + String((e && e.message) || e), "warn");
+      setOutRich("실행 요청 실패: " + String((e && e.message) || e), "warn", true);
       return false;
     });
   }
@@ -529,12 +549,20 @@
 
     var sv = $("#pbSave");
     if (sv) sv.addEventListener("click", function () {
+      /* 1) 먼저 이 기기에 저장하고 화면에 바로 적용한다 — 토큰이 없어도 버튼이 '실패'처럼 보이지 않게. */
       saveSettings();
-      setOut("저장 중…");
+      renderSettingsForm();
+      setOut("✅ 이 기기에 저장했고 화면에 바로 적용했습니다 — " + speedLabel(state.settings.speed_mode) + " · " + state.settings.max_parallel + "트랙. 저장소에도 남기는 중…");
+      if (!(lsGet(PAT_KEY) || "").trim()) {
+        setOutRich("이 기기에 저장·적용했습니다. 다른 기기·다음 자동 실행까지 맞추려면 GitHub PAT가 필요합니다(권한 repo·workflow).", "warn", true);
+        return;
+      }
+      /* 2) 토큰이 있으면 저장소 설정 파일에도 남긴다(실패해도 위 로컬 적용은 그대로). */
       pushSettingsFile().then(function (r) {
         if (r.ok) setOut("✅ 이 기기 + 저장소에 저장했습니다. 다음 자동 실행부터 " + speedLabel(state.settings.speed_mode) + " · " + state.settings.max_parallel + "트랙으로 돕니다.");
-        else if (r.why === "no-token") setOut("이 기기에만 저장했습니다. GitHub 토큰을 넣으면 저장소에도 남아 다음 자동 실행에 적용됩니다.", "warn");
-        else setOut("이 기기에는 저장했지만 저장소 반영은 실패했습니다: " + r.why, "warn");
+        else if (r.why === "no-token") setOutRich("이 기기에 저장·적용했습니다. GitHub PAT를 넣으면 저장소에도 남습니다.", "warn", true);
+        else if (isPermDenied(r.why)) setOutRich("이 기기에는 저장·적용했습니다. 저장소 반영은 토큰 권한 때문에 막혔습니다 — " + r.why + " (repo + workflow 권한이 필요합니다)", "warn", true);
+        else setOutRich("이 기기에는 저장·적용했습니다. 저장소 반영만 실패: " + r.why, "warn", false);
       });
     });
 
@@ -560,6 +588,8 @@
       if (Date.now() - state.lastApiAt > (state.live ? 60000 : 300000)) refreshApi();
     }, 60000);
   }
+
+  window.NH_PROGRESS = { render: render, state: state };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

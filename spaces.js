@@ -733,7 +733,12 @@
       }
     });
   }
-  window.NH_SPACES = { priority: runPriority, instruct: runAppAsk, render: renderRevenue, reports: renderReports, today: kstToday, affiliate: renderAffiliate };
+  function setReportTab(tab) {
+    REP.tab = tab === "all" ? "all" : "today";
+    $$("[data-rep]").forEach(function (x) { x.classList.toggle("is-on", x.getAttribute("data-rep") === REP.tab); });
+    renderReports();
+  }
+  window.NH_SPACES = { priority: runPriority, instruct: runAppAsk, render: renderRevenue, reports: renderReports, today: kstToday, affiliate: renderAffiliate, setReportTab: setReportTab };
   window.NH_SPACES_COPY = function (text) { copyText(text, "링크를 복사했습니다"); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

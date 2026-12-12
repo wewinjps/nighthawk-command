@@ -379,9 +379,39 @@
     return Promise.all(jobs);
   }
 
+  /* KPI 카드 → 상세로 이동 (#31012). 누르면 바로 그 목록이 보이게 탭·필터·스크롤을 함께 움직인다. */
+  function goDetail(kind) {
+    var ui = window.NH_UI || {};
+    function scrollTo(id, delay) {
+      setTimeout(function () {
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, delay || 60);
+    }
+    if (kind === "percent") {
+      if (state.collapsed) { state.collapsed = false; lsSet(COLLAPSE_KEY, "0"); applyCollapse(); }
+      if (ui.showView) ui.showView("main");
+      scrollTo("progressBoard");
+      return;
+    }
+    if (kind === "total") {
+      if (ui.showView) ui.showView("reports");
+      if (window.NH_SPACES && window.NH_SPACES.setReportTab) window.NH_SPACES.setReportTab("all");
+      scrollTo("repAll", 140);
+      return;
+    }
+    if (ui.showView) ui.showView("main");
+    if (window.NH_RESULTS && window.NH_RESULTS.setFilter) window.NH_RESULTS.setFilter(kind === "posted" ? "피클" : "나이트");
+    scrollTo("resultBlock", 140);
+  }
+
   function init() {
     if (!$("#liveTopDock")) return;
     applyCollapse();
+    var kp = document.querySelectorAll("[data-kpi]");
+    for (var k = 0; k < kp.length; k++) {
+      kp[k].addEventListener("click", function () { goDetail(this.getAttribute("data-kpi")); });
+    }
     var btn = $("#ldToggle");
     if (btn) btn.addEventListener("click", function () {
       state.collapsed = !state.collapsed;

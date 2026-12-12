@@ -62,11 +62,19 @@
       <span class="ld-state" id="ldState">불러오는 중…</span>
       <button class="ld-toggle" id="ldToggle" type="button" aria-expanded="true" aria-controls="ldCollapse">접기</button>
     </div>
-    <div class="ld-kpis" id="ldKpis" role="group" aria-label="오늘 실적 요약">
-      <div class="ld-kpi tone-live"><small>🌐 라이브 배포 (오늘)</small><b id="ldLive">—</b><em id="ldLiveSub">이번 회차 —</em></div>
-      <div class="ld-kpi tone-done"><small>📮 실제 게시 완료</small><b id="ldPosted">—</b><em id="ldPostedSub">업로드·제출 —</em></div>
-      <div class="ld-kpi tone-total"><small>누적 성과</small><b id="ldTotal">—</b><em id="ldTotalSub">일자별 합계</em></div>
-      <div class="ld-kpi"><small>회차 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em></div>
+    <div class="ld-kpis" id="ldKpis" role="group" aria-label="오늘 실적 요약 — 누르면 상세로 이동">
+      <button type="button" class="ld-kpi tone-live" data-kpi="live" aria-label="라이브 배포 목록 열기">
+        <small>🌐 라이브 배포 (오늘)</small><b id="ldLive">—</b><em id="ldLiveSub">이번 회차 —</em><i class="ld-go" aria-hidden="true">→</i>
+      </button>
+      <button type="button" class="ld-kpi tone-done" data-kpi="posted" aria-label="오늘 실제 게시·제출 완료 목록 열기">
+        <small>📮 실제 게시 완료</small><b id="ldPosted">—</b><em id="ldPostedSub">업로드·제출 —</em><i class="ld-go" aria-hidden="true">→</i>
+      </button>
+      <button type="button" class="ld-kpi tone-total" data-kpi="total" aria-label="일자별 누적 보고 열기">
+        <small>누적 성과</small><b id="ldTotal">—</b><em id="ldTotalSub">일자별 합계</em><i class="ld-go" aria-hidden="true">→</i>
+      </button>
+      <button type="button" class="ld-kpi" data-kpi="percent" aria-label="실시간 트랙·회차 기록 열기">
+        <small>회차 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em><i class="ld-go" aria-hidden="true">→</i>
+      </button>
     </div>
     <div class="ld-bar" id="ldBarWrap"><i id="ldBar"></i></div>
     <div class="ld-ticker">
@@ -239,6 +247,7 @@
       <button class="subnav-b is-on" type="button" data-scroll="revGrid">💼 수익화 트랙</button>
       <button class="subnav-b" type="button" data-scroll="view-contests">🏆 공모전·마감</button>
       <button class="subnav-b" type="button" data-scroll="prodBlock">🦅 무인 생산 33건</button>
+      <button class="subnav-b" type="button" data-scroll="trackAddBlock">🧩 가동 요소 <span class="subnav-n" id="trackAddNav"></span></button>
     </div>
 
     <div class="hero-grid">
@@ -290,6 +299,22 @@
       <b>🛒 쿠팡파트너스 2트랙 — 한동안 최대 비중으로</b>
       <p class="hint">① 국내 직구는 인스타 @hamster.711739 · 틱톡 @user4879720395752 (인스타 1~2/일 · 틱톡 2~3/일), ② 해외 K-상품은 페이스북 Ps Jang · 스레드 @ps._.1982 · X @jangpyeongse2 · 영문 블로그(2~4/일)에 올립니다. 자동화는 문안·순서까지만, <b>게시 버튼은 사람이</b> 누릅니다. 회차 33건 중 8건이 쿠팡입니다.</p>
     </div>
+    <!-- 🧩 가동 요소 추가·확장 (#31012) -->
+    <section class="block" id="trackAddBlock">
+      <div class="block-head">
+        <h3>🧩 가동 요소 추가·확장 <span class="muted">기본 8트랙 밖에 새 요소를 켜고, 캡틴 AI에게 바로 지시</span></h3>
+        <span class="block-note" id="trackAddNote">—</span>
+      </div>
+      <div class="tk-legend">ON/OFF 는 <b>화면 표시와 캡틴 AI 지시서</b>에 적용됩니다. 실제 무인 실행은 GitHub Actions(autopilot.yml)가 돌립니다.</div>
+      <div class="tk-sec"><h4>기본 가동 트랙 <span class="muted">🦅 나이트가 실행</span></h4><div class="tk-list" id="trackCores"></div></div>
+      <div class="tk-sec"><h4>새 가동 요소 <span class="muted">🤖 캡틴 기획·검수 → 🦅 나이트 제작 → 🥒 피클 업로드</span></h4><div class="tk-grid" id="trackExtra"></div></div>
+      <form class="tk-add" id="trackAddForm" autocomplete="off">
+        <input id="trackAddInput" type="text" maxlength="40" placeholder="내 가동 요소 추가 — 예: 반찬 코너 POP·가격표 세트">
+        <button class="btn-mini accent" type="submit">＋ 추가</button>
+      </form>
+      <p class="hint" id="trackAddOut">추가한 요소는 이 기기에 저장되고, GitHub PAT가 있으면 저장소에도 남습니다.</p>
+    </section>
+
     <div class="rev-grid" id="revGrid"></div>
 
     <div class="block">
@@ -450,6 +475,7 @@
     <div class="subnav" role="group" aria-label="설정 안에서 이동">
       <button class="subnav-b is-on" type="button" data-scroll="pbSetCard">⚡ 동시 실행·속도</button>
       <button class="subnav-b" type="button" data-scroll="apIntro">🤖 키·PAT·자동화</button>
+      <button class="subnav-b" type="button" data-scroll="trackAddBlock">🧩 가동 요소</button>
       <button class="subnav-b" type="button" data-scroll="view-monitor">📡 모니터링</button>
       <button class="subnav-b" type="button" data-scroll="view-desk">📝 명령·메모</button>
     </div>
@@ -474,6 +500,11 @@
         <button class="btn-mini accent" id="pbTurbo" type="button">⚡ 최대속도 동시 실행</button>
       </div>
       <p class="hint" id="pbSetOut">GitHub Free 는 동시 20잡까지 돌 수 있습니다. 지금은 <b>트랙 8개 + 합치기 1잡</b>입니다. 설정은 이 기기에 저장되고, GitHub PAT가 있으면 저장소 설정 파일에도 남아 다음 자동 실행부터 적용됩니다.</p>
+      <p class="hint tok-line">토큰 권한이 부족하면 →
+        <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=Nighthawk-Command" target="_blank" rel="noopener">🔑 repo·workflow 체크된 토큰 만들기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/wewinjps/nighthawk-command/actions/workflows/autopilot.yml" target="_blank" rel="noopener">▶ Actions에서 직접 실행</a>
+      </p>
     </div>
 
     <article class="ap-intro card" id="apIntro">
@@ -570,9 +601,14 @@
           <div class="keystate" id="ghState">확인 중…</div>
           <div class="keyrow">
             <label for="kPat">GitHub PAT</label>
-            <input id="kPat" type="password" spellcheck="false" autocomplete="off" placeholder="ghp_… 또는 github_pat_… (repo + models) — 발행 + ChatGPT">
+            <input id="kPat" type="password" spellcheck="false" autocomplete="off" placeholder="ghp_… 또는 github_pat_… (repo + workflow)">
             <button class="btn-mini" id="kPatSave" type="button">저장</button>
           </div>
+          <p class="hint tok-line">권한 <b>repo + workflow</b>가 필요합니다 —
+            <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=Nighthawk-Command" target="_blank" rel="noopener">🔑 체크된 토큰 만들기</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/wewinjps/nighthawk-command/actions/workflows/autopilot.yml" target="_blank" rel="noopener">▶ Actions 직접 열기</a>
+          </p>
           <div class="keyrow foot">
             <p class="hint">토큰 하나로 <b>웹 발행</b>과 <b>ChatGPT(GitHub Models 무료)</b>가 동시에 켜집니다(캡틴 AI와 공유). 토큰은 이 기기 브라우저에만 저장됩니다. 없으면 6시간 자동 발행(Actions)이 계속 돌고, 수동 실행은 Actions 탭의 workflow_dispatch로 합니다.</p>
             <button class="btn-ghost" id="kPatClear" type="button">토큰 삭제</button>
@@ -862,6 +898,7 @@
 <script src="progress.js?v=3.2.0"></script>
 <script src="dock.js?v=3.2.0"></script>
 <script src="results.js?v=3.2.0"></script>
+<script src="tracks.js?v=3.2.0"></script>
 <script src="app.js?v=3.2.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════

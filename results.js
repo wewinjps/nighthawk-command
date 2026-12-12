@@ -229,7 +229,15 @@
     });
   }
 
-  window.NH_RESULTS = { reload: load, state: state };
+  window.NH_RESULTS = {
+    reload: load,
+    state: state,
+    setFilter: function (name) {
+      var m = { "피클": "피클", "캡틴": "캡틴", "나이트": "나이트", "전체": "전체" };
+      state.filter = m[String(name || "").trim()] || "전체";
+      renderList();
+    }
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
