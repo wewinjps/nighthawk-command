@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T05:27:13+09:00",
+  "updated_at": "2026-12-13T05:37:13+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -1356,6 +1356,39 @@
         "⑧ 글로벌 무인자동화 발굴": 1,
         "⑨ 해외 제휴·광고수익 무인화": 2
       }
+    },
+    {
+      "at": "2026-12-13T05:37:13+09:00",
+      "slot": 337,
+      "runner": "github-actions",
+      "items": 33,
+      "counts": {
+        "brief": 2,
+        "content": 6,
+        "storefront": 3,
+        "contest": 4,
+        "growth": 5,
+        "youtube": 3,
+        "coupang": 8,
+        "affiliate": 2,
+        "total": 33
+      },
+      "quality": {
+        "scored": 31,
+        "passed": 31,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 8,
+        "② 블로그·티스토리·영문블로그": 6,
+        "③ 유튜브 3채널": 3,
+        "④ 전자책·디지털스토어": 3,
+        "⑤ 고상금 공모전": 4,
+        "⑥ 영업·제휴·B2B": 4,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 2
+      }
     }
   ],
   "done": [
@@ -1898,6 +1931,18 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-13:catalog:337",
+      "at": "2026-12-13T05:37:13+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -2392,31 +2437,23 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49022259937",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-13T05:37:13+09:00",
+      "key": "round:2026-12-13:337",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #337 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49023276508",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-13T05:26:55+09:00",
-      "category": "coupang",
-      "track": "국내 직구",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 닥터스베스트 비타민 D3 5000 IU 소프트젤, 360정 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
-      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
-      "proof": "게시물 URL + 리틀리 링크",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2건",
-        "gap": "최소 30분",
-        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
-        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:59+09:00",
       "category": "contest",
       "track": "국내 지자체",
       "title": "천안시 AI 기본사회 아이디어 경진대회 — 대상 150만원 기획서 패키지",
@@ -2426,12 +2463,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:59+09:00",
       "category": "contest",
       "track": "해외 소셜임팩트",
       "title": "Hult Prize ($1M) — 1등 패키지 (10원 기부의 증식 구조)",
@@ -2441,12 +2478,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:59+09:00",
       "category": "contest",
       "track": "데이터 분석",
       "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
@@ -2456,12 +2493,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:59+09:00",
       "category": "contest",
       "track": "데이터 분석",
       "title": "데이터 경진대회(Kaggle 등) — 상위권 제출 패키지",
@@ -2471,12 +2508,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "블로그 유입",
       "title": "EN blog — How to Build a 2027 Budget That Survives February",
@@ -2491,12 +2528,12 @@
         "legal": "대가성 표기(제휴·체험), 광고성 문구는 본문 상단 표시"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "핀 유입",
       "title": "핀터레스트 영문 핀 3장 — budget template·teacher planner 보드",
@@ -2511,12 +2548,12 @@
         "legal": "대가성 표기(제휴·체험), 광고성 문구는 본문 상단 표시"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "전자책 판매",
       "title": "6호 청약 4장 — 3년 로드맵 표 한 장",
@@ -2531,12 +2568,12 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "번역 외주 판매",
       "title": "전자책 4채널 동시 등록 — 크티·검로드·Gumroad·Google Play 북스 체크리스트",
@@ -2551,12 +2588,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "storefront",
       "track": "마플샵 입구",
       "title": "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검",
@@ -2571,12 +2608,12 @@
         "legal": "상표·캐릭터 침해 0건(자체 캐릭터만)"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "굿즈 판매",
       "title": "무재고 굿즈 3채널 등록 — Spreadshirt·Printful·마플샵 판매가·수수료·정산",
@@ -2591,12 +2628,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "storefront",
       "track": "그로블 입구",
       "title": "그로블 4종 — 9,900원 사다리와 번들·쿠폰 동선",
@@ -2611,12 +2648,12 @@
         "legal": "정산 계좌·사업자 정보 일치"
       },
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "content",
       "track": "상품 카피·기획",
       "title": "무료 계산기 → 전자책 전환 글 (제휴 고지 포함)",
@@ -2631,12 +2668,12 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:58+09:00",
       "category": "storefront",
       "track": "돌파구 입구",
       "title": "돌파구 판매자 페이지 — 첫 주문을 부르는 제안 문구·패키지 구성",
@@ -2651,12 +2688,32 @@
         "legal": "표준 계약·저작권 귀속 조항 확인"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 닥터스베스트 비타민 D3 5000 IU 소프트젤, 360정 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "growth",
       "track": "온달맛집",
       "title": "온달맛집(버섯재배사) — 지역 식당·급식 소분 납품 제안서",
@@ -2671,12 +2728,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "growth",
       "track": "그린마트",
       "title": "그린마트 — 어린이집·학교 간식 소분 납품 제안",
@@ -2691,12 +2748,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "growth",
       "track": "진주 국시집",
       "title": "진주 국시집 — 배달앱 메뉴판·사진 개선",
@@ -2711,12 +2768,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "growth",
       "track": "피클 친구추천",
       "title": "피클 친구추천 — 블로그·프로필 하단 고정 문구",
@@ -2731,12 +2788,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:54+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "growth",
       "track": "🌐 글로벌 무인자동화",
       "title": "🌐 글로벌 무인자동화 발굴 — Etsy: Etsy 디지털 플래너·트래커 — 검색 수요 확인 후 1종",
@@ -2751,7 +2808,7 @@
         "legal": "디지털 상품 정책, 상표·폰트 라이선스 확인"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3116,67 +3173,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:56+09:00",
-      "category": "youtube",
-      "track": "해피트리Music",
-      "title": "해피트리Music 숏츠 — 「눈 내리는 골목」 후렴 15초 클립",
-      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
-      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
-      "proof": "영상 URL + 조회·구독",
-      "score": 90,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T05:26:56+09:00",
-      "category": "youtube",
-      "track": "Elysian Healing Music",
-      "title": "Elysian 롱폼 — 「너의 계절」 듣기 좋은 음악 1시간 (pop)",
-      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
-      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
-      "proof": "영상 URL + 조회·구독",
-      "score": 90,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T05:26:56+09:00",
-      "category": "youtube",
-      "track": "마음백과",
-      "title": "마음백과 롱폼 — 「칭찬을 못 받는 사람」 10분 심리 해설",
-      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
-      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
-      "proof": "영상 URL + 조회·구독",
-      "score": 90,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 릴스 20초 — 센트룸 실버 우먼 50+ 멀티비타민, 200정 (미국 직구)",
@@ -3191,12 +3188,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 5채널 복붙 — 센트룸 실버 우먼 50+ 멀티비타민, 200정 (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -3211,12 +3208,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 닥터스베스트 비타민 D3 5000 IU 소프트젤, 360정",
@@ -3231,12 +3228,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트 — 선크림 SPF50+ (X·스레드·페북·영문 블로그)",
@@ -3251,12 +3248,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 제휴 경로 — 선크림 SPF50+ (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -3271,12 +3268,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 배송·통관·정산 점검 — 선크림 SPF50+",
@@ -3291,12 +3288,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트(2차 상품) — 약산성 클렌저 150ml (X·스레드·페북)",
@@ -3311,12 +3308,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "affiliate",
       "track": "추가 판매 사이트",
       "title": "추가 판매·유입 사이트 — Medium·Substack·Lemon8·Reddit·Quora·Shorts 온보딩",
@@ -3331,7 +3328,67 @@
         "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T05:36:53+09:00",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "title": "해피트리Music 숏츠 — 「눈 내리는 골목」 후렴 15초 클립",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T05:36:53+09:00",
+      "category": "youtube",
+      "track": "Elysian Healing Music",
+      "title": "Elysian 롱폼 — 「너의 계절」 듣기 좋은 음악 1시간 (pop)",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T05:36:53+09:00",
+      "category": "youtube",
+      "track": "마음백과",
+      "title": "마음백과 롱폼 — 「칭찬을 못 받는 사람」 10분 심리 해설",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3736,7 +3793,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:26:55+09:00",
+      "at": "2026-12-13T05:36:54+09:00",
       "category": "affiliate",
       "track": "광고수익",
       "title": "광고수익 — AdSense 신청·배치·정책 점검(영문 블로그 우선)",
@@ -3751,7 +3808,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3776,7 +3833,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:27:13+09:00",
+      "at": "2026-12-13T05:37:13+09:00",
       "category": "brief",
       "track": "",
       "title": "$1 = 1,325원 — 해외 판매 가격 원화 환산",
@@ -3786,12 +3843,12 @@
       "score": 0,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:27:13+09:00",
+      "at": "2026-12-13T05:37:13+09:00",
       "category": "brief",
       "track": "",
       "title": "이번 회차 마트 POP 틀 3종",
@@ -3801,12 +3858,12 @@
       "score": 0,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T05:27:13+09:00",
+      "at": "2026-12-13T05:37:13+09:00",
       "category": "growth",
       "track": "🥒 피클 홍보",
       "title": "🥒 피클 홍보 — 틱톡: 피클 틱톡 — 15초 훅 '일이 나를 기다리는 동안'",
@@ -3816,7 +3873,7 @@
       "score": 0,
       "safety": "같은 영상을 그대로 재업로드하되 자막 위치만 다르게. 하루 2~3건·2시간 간격",
       "status": "업로드 대기",
-      "rounds": 30,
+      "rounds": 31,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3912,13 +3969,13 @@
     }
   ],
   "totals": {
-    "runs": 41,
-    "done": 45,
+    "runs": 42,
+    "done": 46,
     "done_exec": 1,
-    "done_auto": 41,
+    "done_auto": 42,
     "queued": 80,
     "produced": 80,
-    "produced_rounds": 1353,
+    "produced_rounds": 1386,
     "quality_pass": 71
   }
 }
