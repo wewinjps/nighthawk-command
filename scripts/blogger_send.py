@@ -120,8 +120,17 @@ def send_one(item: dict, target_addr: str, target_lang: str, log: dict, today: s
     body_path = os.path.join(tmpdir, "blogger_body.html")
     with open(body_path, "w", encoding="utf-8") as f:
         f.write(html)
+    # 2026-12-14 수정: HTML 본문을 평문(--body-file)으로만 보내면 Blogger 가 태그를
+    # 이스케이프해 글에 <p> 같은 문자열이 그대로 찍힌다. HTML 파트를 함께 보내야
+    # Blogger 가 서식대로 렌더링한다. 평문 파트는 태그를 걷어낸 대체본으로 채운다.
+    text_path = os.path.join(tmpdir, "blogger_body.txt")
+    plain = re.sub(r"<[^>]+>", "", html)
+    plain = re.sub(r"\n{3,}", "\n\n", plain).strip()
+    with open(text_path, "w", encoding="utf-8") as f:
+        f.write(plain)
     to = f"wewinjps.{target_addr}@blogger.com"
-    r = subprocess.run(["gog", "gmail", "send", "--to", to, "--subject", title, "--body-file", body_path],
+    r = subprocess.run(["gog", "gmail", "send", "--to", to, "--subject", title,
+                        "--body-file", text_path, "--body-html-file", body_path],
                        capture_output=True, text=True, timeout=120)
     ok = r.returncode == 0 and '"ok": true' in (r.stdout or "")
     log.setdefault("items", []).insert(0, {"at": now().isoformat(timespec="seconds"), "id": item.get("id"),
