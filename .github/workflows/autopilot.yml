@@ -299,6 +299,11 @@ jobs:
           SPEED_MODE: ${{ needs.gate.outputs.speed_mode }}
           MAX_PARALLEL: ${{ needs.gate.outputs.max_parallel }}
         run: python scripts/finalize_shards.py --event "$GITHUB_EVENT_NAME" --speed-mode "$SPEED_MODE" --max-parallel "$MAX_PARALLEL" --summary "$GITHUB_STEP_SUMMARY"
+      # 발행 한도로 '대기' 중인 카드를 놀리지 않는다 — 슈퍼컴 2단계(현실성 → 전환 카피)로
+      # 다시 검수해 통과분만 `ready` 로 승격한다(2026-12-13 대표 지시).
+      - name: 대기열 2단계 재검증 (슈퍼컴 → ready 승격)
+        run: python scripts/queue_reverify.py --limit 2
+        continue-on-error: true
       - name: 커밋 · 푸시 (최대 5회 재시도)
         run: |
           set -u

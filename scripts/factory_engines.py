@@ -418,6 +418,33 @@ VERIFY_SYS = ("너는 발행 전 최종 심사자다. 아래 100점 기준으로
               "원금·수익·1등·완치 보장 표현은 감점한다. 비밀키·개인정보·스크립트 삽입이 보이면 0점.\n"
               '설명 없이 JSON 하나만: {"score":0~100,"pass":true|false,"issues":["고칠 점"],"security":"ok|risk"}')
 
+# ── 2·3차 현실성 교차검수 (2026-12-13 대표 지시: 엉뚱한 주제·구매자 없는 상품·과장 제거) ──
+REALITY_SYS = (
+    "너는 '이걸 지금 실제로 돈 내고 살 사람이 있는가'를 심사하는 현실성 검수자다. 아래 7개만 본다.\n"
+    "1) 실제 구매자 — 살 불특정 다수(직장인·프리랜서·초보 투자자 등)가 구체적으로 있는가.\n"
+    "2) 수요 근거 — 베스트셀러·판매 순위·검색·조회·판매 화면 같은 확인된 근거가 있는가(지어낸 숫자는 risk).\n"
+    "3) 상품 적합성 — 우리가 파는 것(재테크 전자책·엑셀/노션 트래커·AI 프롬프트·번역 고전·쿠팡/K-뷰티 제휴)과 맞는가.\n"
+    "   소설·요리·육아·화장품 자체제작, 개인 사업장(마트·국수집·버섯재배) 사연 상품은 off_catalog.\n"
+    "4) 전환 경로 — 결제(전자책·템플릿 구매 링크)나 제휴 클릭(쿠팡·아마존 비교 링크)으로 이어지는가.\n"
+    "5) 실행 가능성 — 돈 0원·지금 있는 계정으로 적힌 단계를 그대로 할 수 있는가.\n"
+    "6) 과장·허구 — 가입만으로 수익, 수익/원금 보장, 1등 보장, 확인되지 않은 매출·수수료 숫자가 있으면 hype risk.\n"
+    "7) 주제 일관성 — 제목의 주제와 본문이 같은 이야기인가(복붙 템플릿이면 감점).\n"
+    '설명 없이 JSON 하나만: {"reality":0~100,"demand":"있음|불확실|없음","buyer":"명시|불명",'
+    '"fit":"ok|off_catalog","conversion":"ok|없음","executable":"ok|허구","hype":"ok|risk","absurd":"ok|risk",'
+    '"issues":["한 줄"],"fix":"한 문장"}'
+)
+
+
+def reality_rule_check(title: str, text: str) -> dict:
+    """규칙 기반 2차 현실성 검사(초안 단계) — reality_gate 모듈 공용."""
+    try:
+        import reality_gate as RG
+        return RG.check_text(title, text)
+    except Exception as exc:                              # noqa: BLE001 - 게이트가 없으면 통과시키지 않는다
+        return {"ok": False, "level": "block",
+                "findings": [{"severity": "block", "code": "gate_missing",
+                              "why": f"현실성 게이트 로드 실패: {type(exc).__name__}"}]}
+
 
 def _json_score(text: str) -> dict:
     import re as _re
@@ -563,9 +590,13 @@ def _draft_one(e: dict, prompt: str, system: str, max_tokens: int, min_chars: in
         return row
     ok, why = quality_check(text, min_chars)
     sec = SG.scan(text)
-    row.update({"quality": why, "security_ok": bool(sec["ok"])})
-    if not ok or not sec["ok"]:
-        row["err"] = why if not ok else "보안 위반:" + ",".join(f["kind"] for f in sec["findings"][:3])
+    rt = reality_rule_check("", text or "")
+    row.update({"quality": why, "security_ok": bool(sec["ok"]), "reality_ok": bool(rt.get("ok"))})
+    if not ok or not sec["ok"] or not rt.get("ok"):
+        codes = ",".join(f["code"] for f in rt.get("findings", []) if f.get("severity") == "block")
+        row["err"] = (why if not ok else
+                      ("보안 위반:" + ",".join(f["kind"] for f in sec["findings"][:3]) if not sec["ok"]
+                       else f"현실성 미달:{codes}"))
         _record(e["key"], False, ms, row["err"], why)
         return row
     row.update({"ok": True, "text": text.strip()})
@@ -709,12 +740,48 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
                           "err": "" if score is not None else str(verr or "JSON 아님")[:80]})
             _record(verifier["key"], score is not None, vms, "" if score is not None else str(verr or "JSON 아님")[:80])
         sec_t = SG.scan(text)
-        passed = bool(text) and sec_t["ok"] and (v["score"] is None or
+        # ③-2 현실성 교차검수(3차) — 규칙 + 융합·검증과 다른 제공사의 '실제 구매자·수요·전환·허구' 판정
+        rt_rule = reality_rule_check("", text)
+        real = {"engine": None, "provider": None, "reality": None, "demand": "", "buyer": "", "fit": "ok",
+                "conversion": "ok", "executable": "ok", "hype": "ok", "absurd": "ok", "issues": [],
+                "rule": rt_rule["level"]}
+        auditor = next((e for e in heavy_all
+                        if e["key"] != eng["key"] and e["key"] != (verifier or {}).get("key", "")), None)
+        if auditor:
+            pt0 = time.time()
+            ptext, perr = _call(auditor, "[요청]\n" + prompt[:1500] + "\n\n[검수할 최종안]\n" + text[:6000],
+                                REALITY_SYS, 600)
+            pms = int((time.time() - pt0) * 1000)
+            verify_ms_total += pms
+            pj = _json_score(ptext)
+            try:
+                reality = int(pj.get("reality")) if str(pj.get("reality", "")).strip().isdigit() else None
+            except Exception:                            # noqa: BLE001
+                reality = None
+            real.update({"engine": auditor["key"], "provider": auditor["provider"], "model": auditor["model"],
+                         "reality": reality, "demand": str(pj.get("demand") or ""), "buyer": str(pj.get("buyer") or ""),
+                         "fit": str(pj.get("fit") or "ok"), "conversion": str(pj.get("conversion") or "ok"),
+                         "executable": str(pj.get("executable") or "ok"), "hype": str(pj.get("hype") or "ok"),
+                         "absurd": str(pj.get("absurd") or "ok"),
+                         "issues": [str(x)[:200] for x in (pj.get("issues") or [])][:6],
+                         "fix": str(pj.get("fix") or "")[:300], "ms": pms})
+            tried.append({"stage": "reality" if round_i == 0 else "reality-repair", "key": auditor["key"],
+                          "round": round_i + 1, "ok": reality is not None, "score": reality, "ms": pms,
+                          "err": "" if reality is not None else str(perr or "JSON 아님")[:80]})
+            _record(auditor["key"], reality is not None, pms, "" if reality is not None else str(perr or "JSON 아님")[:80])
+        reality_bad = (not rt_rule["ok"]) or real["fit"] == "off_catalog" or real["absurd"] == "risk" \
+            or real["hype"] == "risk" or real["executable"] == "허구" or real["demand"] == "없음" \
+            or real["conversion"] == "없음" \
+            or (real["reality"] is not None and real["reality"] < pass_line)
+        passed = bool(text) and sec_t["ok"] and not reality_bad and (v["score"] is None or
                                                  (v["score"] >= pass_line and v["security"] != "risk"))
         fused, fused_text, verify, sec_final = eng, text, v, sec_t
         if passed:
             break
-        issues = v["issues"] or ["구체적 수치·절차·확인 방법을 보강한다"]
+        issues = (v["issues"] or ["구체적 수치·절차·확인 방법을 보강한다"])
+        if reality_bad:
+            issues = ["현실성: " + (real.get("fix") or "; ".join(real["issues"][:3]) or
+                                  ",".join(f["code"] for f in rt_rule.get("findings", [])))] + issues
     stage2_ms = fuse_ms_total
     stage3_ms = verify_ms_total
     if not fused:
@@ -734,9 +801,11 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
         "fused_by": {"key": fused["key"], "provider": fused["provider"], "model": fused["model"]},
         "verify": verify, "verify_score": verify.get("score"), "security": {"ok": sec_final["ok"],
                                                                         "findings": [f["kind"] for f in sec_final["findings"][:5]]},
+        "reality": real, "reality_score": real.get("reality"),
         "stage_ms": {"draft": stage1_ms, "fuse": stage2_ms, "verify": stage3_ms}, "ms": total_ms,
         "chars": len(fused_text), "tried": tried,
-        "note": "" if passed else f"검수 {verify.get('score')}점/보안 {sec_final['ok']} — 기준({pass_line}점) 미달로 발행 보류",
+        "note": "" if passed else (f"검수 {verify.get('score')}점 · 현실성 {real.get('reality')}점 · 보안 {sec_final['ok']}"
+                                    f" — 기준({pass_line}점) 미달로 발행 보류"),
         "at": now_kst().isoformat(timespec="seconds"),
     }
     _record_super(res)
@@ -750,7 +819,7 @@ def _record_super(res: dict) -> None:
         hist = cur.get("history") if isinstance(cur, dict) else []
         hist = [h for h in (hist or []) if isinstance(h, dict)][:19]
         row = {k: res.get(k) for k in ("at", "ok", "mode", "brain_count", "pool_count", "fused_by", "verify_score",
-                                       "ms", "chars", "note")}
+                                       "reality_score", "ms", "chars", "note")}
         row["brains"] = [{"provider": b.get("provider"), "model": b.get("model"), "ms": b.get("ms")} for b in (res.get("brains") or [])[:4]]
         hist.insert(0, row)
         _save(SUPER_FILE, {"schema": 1, "updated_at": now_kst().isoformat(timespec="seconds"),

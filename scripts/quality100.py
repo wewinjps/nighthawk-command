@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import security_gate as SG  # noqa: E402 - 보안 게이트(필수 통과 항목)
+import reality_gate as RG  # noqa: E402 - 현실성 게이트(2·3차 교차검수)
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 KST = timezone(timedelta(hours=9))
@@ -209,6 +210,7 @@ def collect():
     scored = 0
     closed = []
     sec_blocked: list = []
+    reality_blocked: list = []
     for it in items:
         sc, miss = score100(it)
         # ── 보안 게이트(필수) — 2026-12-13 대표 지시: 하나라도 걸리면 점수 0 · 즉시 폐기 ──
@@ -224,12 +226,26 @@ def collect():
             sec_blocked.append({"id": it.get("id"), "title": str(it.get("title") or "")[:80],
                                 "platform": it.get("platform"), "items": sec["items"],
                                 "findings": [f["kind"] for f in sec["findings"]][:4]})
+        # ── 현실성 게이트(필수) — 엉뚱한 주제·구매자 없는 상품·과장은 폐기(2026-12-13 대표 지시) ──
+        terminal = str(it.get("status") or "") in SKIP_STATUS
+        rt = RG.check(it)
+        if not rt["ok"] and not terminal:
+            sc = 0
+            codes = [f["code"] for f in rt["findings"] if f["severity"] == "block"]
+            miss = ["현실성:" + c for c in codes][:4]
+            it["status"] = "폐기"
+            it["reality_blocked"] = codes
+            reality_blocked.append({"id": it.get("id"), "title": str(it.get("title") or "")[:80],
+                                    "platform": it.get("platform"), "codes": codes,
+                                    "why": [f["why"] for f in rt["findings"] if f["severity"] == "block"][:3]})
         rec = {
             "id": it.get("id"), "title": it.get("title"), "platform": it.get("platform"),
             "platform_key": it.get("platform_key") or it.get("category"),
             "category": it.get("category"), "actor": it.get("actor"), "made_by": it.get("made_by"),
             "status": it.get("status"), "score": sc, "missing": miss,
             "security_ok": bool(sec["ok"]), "security": sec["items"],
+            "reality_ok": bool(rt["ok"]), "reality": rt["level"],
+            "reality_findings": [f["code"] for f in rt["findings"]],
             # 실행 주체 배지 — 검수/필터 내역에도 누가 했는지 남긴다
             "actor": it.get("actor") or ("피클" if needs_external(it) else "나이트"),
             "stage": "필터",
@@ -238,8 +254,8 @@ def collect():
             "url": it.get("platform_url") or it.get("url") or "",
         }
         scored += 1
-        if not sec["ok"]:
-            continue                              # 보안 폐기 — 발행·재생성 대상 아님(점수 0)
+        if not sec["ok"] or (not rt["ok"] and not terminal):
+            continue                              # 보안·현실성 폐기 — 발행·재생성 대상 아님(점수 0)
         if str(it.get("status") or "") in SKIP_STATUS:
             continue                              # 완료·종결·중복 — 돌파 대기 아님
         cm = next((c for c in CLOSED_CONTESTS if c["match"] in str(it.get("title") or "")), None)
@@ -278,6 +294,10 @@ def collect():
         "pass_line": PASS_LINE,
         "review_line": REVIEW_LINE,
         "rubric": [{"item": a, "point": b} for a, b in RUBRIC],
+        "cross_gate": [
+            "2차 현실성 — 우리 상품군 적합·구매자/수요 근거·실행 가능·과장/허구 없음(reality_gate 규칙)",
+            "3차 교차검수 — 다른 두뇌가 실제 구매 수요·적합성·전환 경로·허구 여부를 재판정(factory_engines·captain-ai)",
+        ],
         "rule": "100점만 발행 · 80~99점은 캡틴 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle",
         "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
         "stages": [
@@ -299,18 +319,29 @@ def collect():
             "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
             "scanned": scored, "blocked": len(sec_blocked), "items": sec_blocked[:20],
         },
+        "reality": {
+            "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·"
+                    "수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
+            "scanned": scored, "blocked": len(reality_blocked), "items": reality_blocked[:20],
+            "codes": {"shell": "본문 450자 미만 껍데기", "title_body_mismatch": "제목·본문 다른 주제",
+                      "template_mismatch": "온라인 주제에 매장 영업 복붙", "off_catalog": "우리 상품군 밖 상품 기획",
+                      "no_buyer": "구매자 미확인", "no_demand": "수요 근거 없음", "no_conversion": "전환 경로 없음",
+                      "overpromise": "과장·보증 표현", "broken_text": "깨진 문자", "internal_only": "내부 운영 문구"},
+        },
     }
-    if sec_blocked:
-        # 보안 폐기 카드는 다시 발행되지 않도록 상태를 남긴다(본문은 그대로 두고 상태만).
+    if sec_blocked or reality_blocked:
+        # 보안·현실성 폐기 카드는 다시 발행되지 않도록 상태를 남긴다(본문은 그대로 두고 상태만).
         try:
             pend2 = load("pending-publish.json", {})
             changed = False
+            sec_ids = {b.get("id") for b in sec_blocked}
+            real_ids = {b.get("id") for b in reality_blocked}
             for x in (pend2.get("items") or []):
                 if str(x.get("status") or "") == "폐기":
                     continue
-                if any(b.get("id") and b["id"] == x.get("id") for b in sec_blocked):
+                if x.get("id") in sec_ids or x.get("id") in real_ids:
                     x["status"] = "폐기"
-                    x["security_blocked"] = "보안 게이트"
+                    x["security_blocked" if x.get("id") in sec_ids else "reality_blocked"] = "게이트"
                     changed = True
             if changed:
                 save("pending-publish.json", pend2)
@@ -375,6 +406,7 @@ def main(argv=None):
         c = gate["counts"]
         print(f"검수 {c['scored']}건 · 100점 발행 {c['perfect']} · 재생성 {c['regenerate']} · "
               f"보류 {c['hold']} · 피클 돌파 대기 {c['blocked']}")
+        print(f"  현실성 폐기 {gate['reality']['blocked']}건 · 보안 폐기 {gate['security']['blocked']}건")
         for it in gate["regen"][:5]:
             print(f"  ↻ 재생성 {it['score']}점 · {it['title']} ({', '.join(it['missing'])})")
     return 0

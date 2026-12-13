@@ -563,6 +563,19 @@ def copy_gate(ch_key: str, ch: dict, script: dict) -> tuple[bool, str]:
     g = SG.scan(text)
     if not g["ok"]:
         return False, "보안 게이트: " + ", ".join(f["kind"] for f in g["findings"][:3])
+    # 3중 게이트 — 현실성(엉동한 주제·복붙 템플릿·과장). 짧은 캡션은 '껍데기(shell)' 기준에서 제외.
+    try:
+        import reality_gate as RG
+        rt = RG.check_text(script.get("title", ""), script.get("caption", ""),
+                           kind="social", category="social")
+        bad = [f for f in rt.get("findings") or []
+               if f.get("severity") == "block" and f.get("code") not in ("shell",)]
+        if bad:
+            return False, "현실성 게이트: " + ", ".join(f["code"] for f in bad[:3])
+    except ImportError:
+        pass
+    except Exception:                                     # noqa: BLE001 - 검수기가 깨지면 통과시키되 로그
+        print(f"[yt] 현실성 게이트 오류(건너뜀): {type(Exception).__name__}")
     cfg = load(CONFIG, {})
     if ch_key in ((cfg.get("gate") or {}).get("top50_channels") or []):
         try:

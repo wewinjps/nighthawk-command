@@ -394,7 +394,7 @@ def main() -> int:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--live", action="store_true")
-    ap.add_argument("--only", default="facebook,threads")
+    ap.add_argument("--only", default="facebook,threads,instagram")
     ap.add_argument("--max", type=int, default=1)
     a = ap.parse_args()
     only = tuple(x.strip() for x in a.only.split(",") if x.strip())

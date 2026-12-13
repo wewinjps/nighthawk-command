@@ -5,22 +5,25 @@
 2026-12-13 대표 지시
   "고품질의 제품으로 2번.3번 검수하게 해서 완벽한 상품을 찍게 만들어.
    특히 엉뚱한 주제로 현실성없는 내용의 무언가를 만들어 팔고있는거 다 골라내서 지워라."
+  "온달맛집 아까 책 같은 아무도 해당없는 그런상품 찍어대고있어서 화가난다."
+  "실제 결제(전자책·템플릿) 또는 제휴 클릭 전환이 잘 일어나는 고전환 주제를 최우선으로."
 
 왜 필요한가
   기존 게이트(quality100·security_gate)는 '형식'과 '보안'만 본다. 글자 수·링크·태그가 채워지면
   통과하므로, 우리가 실제로 파는 상품군(재테크 전자책·엑셀/노션 트래커·AI 프롬프트·번역 고전·
-  쿠팡/K-뷰티 제휴)과 상관없는 주제(소설·요리·육아 상품 기획)나, 제목은 제휴인데 본문은
+  쿠팡/K-뷰티 제휴)과 무관한 주제(소설·요리·육아 상품 기획)나, 제목은 제휴인데 본문은
   동네 매장 방문 영업 문안인 복붙 카드가 그대로 공개 페이지가 된다.
 
 3단 검수
   ① 형식(기존 quality100 100점) — 글자 수·CTA·태그·업로드처·실행/점검·증빙
   ② 현실성(this) — ⑴ 우리 상품군에 실제로 파는 물건인가(주제 적합)
-                    ⑵ 실제 구매 수요·근거가 있는가(TOP50/판매 화면 근거)
-                    ⑶ 그대로 실행 가능한가(허구의 단계·확인 불가 수치 없음)
-                    ⑷ 과장·보증 표현이 없는가
+                    ⑵ 불특정 다수 구매자가 있는가 · 수요 근거가 있는가
+                    ⑶ 결제·제휴 클릭 전환 경로가 있는가
+                    ⑷ 그대로 실행 가능한가(허구의 단계·확인 불가 수치 없음)
+                    ⑸ 과장·보증 표현이 없는가
   ③ 교차(this + 다른 두뇌) — ②의 판정을 규칙으로 먼저 내리고, LLM 두뇌가 '실제로 돈 내고 살
      사람이 있는가'를 다시 본다(factory_engines.reality_review / captain-ai 교차검증).
-     규칙에서 막힌 것은 LLM 판정과 무관하게 폐기한다(LLM은 통과분의 재확인용).
+     규칙에서 막힌 것은 LLM 판정과 무관하게 폐기한다.
 
 판정 등급
   block  — 만들지도 팔지도 않는다(폐기). 공개 페이지면 내린다.
@@ -48,7 +51,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 # ── ① 우리가 실제로 파는 상품군 (products/ebook-catalog.md · money-pipelines/docs/products.md) ──
-#     여기에 없는 테마로 '새 상품을 만들어 판다'는 카드는 현실성 없음으로 본다.
 CATALOG = {
     "money": "재테크·가계부·지원금·보험·대출·연금·청약·주식",
     "selfhelp": "자기계발·고전 완역·습관",
@@ -112,6 +114,15 @@ INTERNAL = re.compile(r"이번\s*회차|다음\s*회차|대표\s*지시|발굴\s
 
 BROKEN = re.compile(r"\ufffd|Ã[\x80-\xbf]|â€|ï¼|\\\\u[0-9a-f]{4}|\?{4,}")
 
+# ── ⑤ 실제 구매자·수요 근거·전환 경로 (2026-12-13 추가 지시) ────────────────────
+#   "불특정 다수 실제 구매자가 없으면 0점" · "결제나 제휴 클릭 전환이 일어나는 주제만"
+BUYER = re.compile(r"구매자|고객|수요자|독자|구독자|수강생|직장인|사회초년생|1인가구|자영업자|소상공인|"
+                   r"프리랜서|사장님|점장|주부|학생|초보|투자자|사는 사람")
+DEMAND_EVIDENCE = re.compile(r"TOP\s*\d+|베스트셀러|판매\s*순위|랭킹|급상승|검색량|검색어|트렌드|실제\s*판매|판매\s*중|"
+                             r"조회|구매\s*수|리뷰|판매\s*화면|시장\s*가격|경쟁\s*상품|수요가\s*확인", re.I)
+CONVERSION = re.compile(r"구매|결제|다운로드|장바구니|제휴\s*링크|상품\s*링크|구매\s*링크|판매\s*페이지|"
+                        r"스토어|검로드|gumroad|크티|마플샵|부크크|itch\.io|쿠팡|아마존|리틀리|litt\.ly", re.I)
+
 SHELL_MIN = 450          # 공백 제외 글자 수 — 이보다 짧으면 '껍데기'
 BODY_MIN = 900           # 100점 기준 본문
 
@@ -141,12 +152,18 @@ def themes_of(text: str) -> list[str]:
 
 
 def is_product_card(item: dict) -> bool:
-    """'새 상품을 만들어 판다'는 카드인지 — 상품 기획·디지털 상품·전자책·템플릿 제작."""
+    """'상품을 만들어 판다'는 카드인지 — 상품 기획·디지털 상품·전자책·템플릿 제작."""
     tag = " ".join(str(item.get(k) or "") for k in ("kind", "category", "track", "title"))
     body = str(item.get("body") or "")
     if re.search(r"상품\s*(기획|1종|출시)|디지털\s*상품|전자책|템플릿|워크북|체크리스트\s*(제작|만들)", tag + body[:600]):
         return True
     return bool(re.search(r"만들\s*것|만들어\s*(판|팔)|판매용", body[:800]))
+
+
+def is_new_product_idea(item: dict) -> bool:
+    """'지금 없던 새 상품을 기획해 팔자'는 카드 — 구매자·수요·전환 경로를 반드시 요구한다."""
+    tag = " ".join(str(item.get(k) or "") for k in ("kind", "track", "title"))
+    return bool(re.search(r"상품\s*기획|디지털\s*상품|새\s*상품|상품\s*1종|수요\s*→", tag))
 
 
 def check_text(title: str, body: str, *, kind: str = "", category: str = "",
@@ -161,10 +178,11 @@ def check_text(title: str, body: str, *, kind: str = "", category: str = "",
     def add(sev: str, code: str, why: str) -> None:
         findings.append({"severity": sev, "code": code, "why": why})
 
-    # ②-1 형식 최소선 — 껍데기 (요약·브리핑 카드는 짧은 것이 정상이라 제외)
     brief = str(kind or "") in ("brief", "summary", "run-summary") or \
         str(category or "") in ("brief", "summary", "run-summary") or \
         bool(re.search(r"요약|브리핑", f"{kind} {category}"))
+
+    # ②-1 형식 최소선 — 껍데기 (요약·브리핑 카드는 짧은 것이 정상이라 제외)
     if n < SHELL_MIN and not brief:
         add("block", "shell", f"본문 {n}자 — 껍데기(최소 {SHELL_MIN}자)")
     elif n < BODY_MIN and not brief:
@@ -172,7 +190,7 @@ def check_text(title: str, body: str, *, kind: str = "", category: str = "",
 
     # ②-2 제목·본문 불일치
     tt, bt = _tokens(title), _tokens(body)
-    if tt and bt:
+    if tt and bt and not brief:
         overlap = len(tt & bt) / max(1, len(tt))
         if overlap < 0.34:
             add("block", "title_body_mismatch",
@@ -194,15 +212,30 @@ def check_text(title: str, body: str, *, kind: str = "", category: str = "",
             add("block", "overpromise", f"과장·보증 표현({label}): '{m.group(0)[:30]}'")
             break
 
-    # ②-5 상품군 밖 테마로 새 상품을 만들려는 카드
+    # ②-5 상품 기획 카드 — 상품군 적합 · 구매자 · 수요 근거 · 전환 경로
     item = {"title": title, "body": body, "kind": kind, "category": category}
-    if is_product_card(item):
+    product = is_product_card(item)
+    idea = is_new_product_idea(item)
+    if product:
         mine = themes_of(txt)
         off = [t for t in mine if t in OFF_CATALOG]
         fit = [t for t in mine if t in CATALOG]
         if off and not fit:
             add("block", "off_catalog", "우리 상품군 밖 주제로 새 상품 기획 — "
                 + ", ".join(OFF_CATALOG[t] for t in off))
+        if idea and not BUYER.search(txt):
+            add("block", "no_buyer", "누가 사는지(구매자)가 본문에 없다 — 불특정 다수 구매자 미확인 상품")
+        elif idea and not DEMAND_EVIDENCE.search(txt):
+            add("block", "no_demand", "수요 근거(순위·판매 화면·검색·조회)가 없다 — 팔릴 이유 미확인")
+        elif idea and not CONVERSION.search(txt) and not re.search(r"https?://", txt):
+            add("block", "no_conversion", "구매·제휴 클릭 경로가 없다 — 전환과 무관한 뜬구름 주제")
+        elif not BUYER.search(txt):
+            add("warn", "buyer_unstated", "구매자(누가 사는지)가 명시되지 않았다")
+
+    # ②-5d 공개 페이지가 우리 상품군 밖 테마(TOP50 소설·요리·육아 등)를 제목에 내건 경우
+    if page and re.search(r"TOP\s*\d+", title) and any(
+            re.search(k, title, re.I) for t in OFF_CATALOG for k in THEME_KW[t][:6]):
+        add("block", "off_catalog_page", "우리 상품군 밖 테마(TOP50) 페이지 — 팔 상품이 없는 주제")
 
     # ②-6 공개 페이지에 내부 운영 문구
     if page and INTERNAL.search(txt):
@@ -322,7 +355,7 @@ def main() -> int:
         with open(a.file, encoding="utf-8") as f:
             raw = f.read()
         title, body = html_text(raw) if raw.lstrip().startswith("<") else ("", raw)
-        res = check_text(title, body)
+        res = check_text(title, body, page=raw.lstrip().startswith("<"))
     else:
         res = check_text("", text)
     print(json.dumps(res, ensure_ascii=False, indent=1))
