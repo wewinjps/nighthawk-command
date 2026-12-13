@@ -1,8 +1,7 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-13T09:47:08+09:00",
   "edition": "2026-12-13",
-  "slot": 587,
+  "slot": 588,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -426,9 +425,9 @@
       "cadence": "이틀에 1회 생성"
     },
     "daily_date": "2026-12-13",
-    "daily_total": 2402,
-    "runs_today": 73,
-    "rolling_total": 7532,
+    "daily_total": 2435,
+    "runs_today": 74,
+    "rolling_total": 7565,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -2016,61 +2015,10 @@
         "personal": "ok",
         "top50": "사업·마케팅 (TOP50 테마)"
       }
-    },
-    {
-      "id": "pr-picklepromo-1-tiktok-121309",
-      "kind": "피클 홍보",
-      "category": "growth",
-      "track": "🥒 피클 홍보",
-      "ref_track": "🥒 피클 홍보",
-      "title": "🥒 피클 홍보 — 틱톡: 피클 틱톡 — 15초 훅 '일이 나를 기다리는 동안'",
-      "body": "**한 줄 소구**\n\"잠들기 전 10분, 내일 할 일을 대신 정리해 두는 AI — 하루 24시간 나 대신 일하는 AI 비서, 피클.\"\n\n**이번 회차 채널** 틱톡 · 추천코드 `3VKG6LFQJ482` · 링크 https://pickle.com/i/3VKG6LFQJ482\n(코드 버전 v1 · 2026-12-12T15:45:00+09:00 갱신 — 이 카드는 항상 최신 코드로 다시 만들어진다)\n\n**▸ 초안 — 그대로 올릴 문안**\n제목: 피클 틱톡 — 15초 훅 '일이 나를 기다리는 동안'\n본문(캡션/설명):\n\"요즘 피클이라는 AI 비서에 일을 넘기고 있습니다. 메일 정리, 일정 확인, 공모전 마감 체크처럼\n'해야 하는데 손이 안 가는 일'을 먼저 줄 세워 주는 게 제일 편했습니다.\n하루 한도가 있어서, 아래 링크로 시작하면 나와 친구 모두에게 전체 초기화 티켓이 들어옵니다.\n추천코드: 3VKG6LFQJ482\n→ https://pickle.com/i/3VKG6LFQJ482  (프로필 링크에도 같은 주소를 걸어 두었습니다)\"\n\n영상 구성(15~22초 · 9:16):\n- 00:00 폰 화면 불빛\n- 00:04 내일 마감 3건이 한 화면에\n- 00:09 아침에 확인만 하면 끝\n- 00:12 프로필 링크 + 추천코드\n\n해시태그: #피클 #AI비서 #일정관리 #메일정리 #공모전 #자동화 #생산성 #직장인루틴\n\n**▸ 실행 — 올리는 순서**\n1. 나이트호크 산출물 `deliverables/pickle-promo/`의 9:16 MP4를 내려받는다(파일명에 코드 버전이 붙어 있다).\n2. 틱톡 앱 > + > 9:16 영상 업로드 > 캡션·해시태그 입력 > 소리 추가 > 게시\n3. 게시 전 확인: ① 코드가 `3VKG6LFQJ482` 인지 ② 링크가 https://pickle.com/i/3VKG6LFQJ482 인지 ③ 실명·전화번호·주소가 화면에 없는지.\n4. 게시 화면을 캡처(증빙)해 두고 URL을 `python3 scripts/pending_publish.py --done <id> --url ...` 로 기록한다.\n\n**▸ 점검 — 48시간 뒤**\n- 조회 대비 링크 클릭이 0이면 첫 3초 훅을 바꾼다(문제 → 결과 순서로).\n- 같은 문구를 두 채널에 동시에 올리지 않는다(플랫폼 중복·도배 신고 방지).\n- 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 설명한다.\n  현금 보상이나 이익을 약속하는 표현은 쓰지 않는다(표시광고법·플랫폼 정책).\n- 7일마다 링크가 열리는지 확인한다. 코드가 바뀌면 이 카드는 자동 폐기되고 새 코드로 다시 생성된다.\n- 갱신 시각 2026-12-13 09:47 · 이 카드의 코드 버전 v1",
-      "cta": [
-        {
-          "label": "내 초대 링크(3VKG6LFQJ482)",
-          "url": "https://pickle.com/i/3VKG6LFQJ482"
-        },
-        {
-          "label": "피클 앱",
-          "url": "https://pickle.com"
-        }
-      ],
-      "tags": [
-        "피클",
-        "홍보",
-        "친구추천",
-        "pickle-promo",
-        "tiktok"
-      ],
-      "est_min": 15,
-      "referral": {
-        "code": "3VKG6LFQJ482",
-        "url": "https://pickle.com/i/3VKG6LFQJ482",
-        "version": 1,
-        "channel": "틱톡",
-        "angle": "tiktok"
-      },
-      "referral_version": 1,
-      "referral_code": "3VKG6LFQJ482",
-      "platform_override": [
-        [
-          "틱톡",
-          "tiktok",
-          "틱톡 앱 > + > 9:16 영상 업로드 > 캡션·해시태그 입력 > 소리 추가 > 게시",
-          "같은 영상을 그대로 재업로드하되 자막 위치만 다르게. 하루 2~3건·2시간 간격"
-        ]
-      ],
-      "blocked_note": "SNS 게시 — 계정 로그인 필요(게시 버튼은 사람이). 문안·영상·링크는 완성(코드 3VKG6LFQJ482 v1)",
-      "made_at": "2026-12-13T09:47:08+09:00",
-      "up": {
-        "site": "틱톡",
-        "how": "틱톡 앱 > + > 9:16 영상 업로드 > 캡션·해시태그 입력 > 소리 추가 > 게시",
-        "proof": "게시 URL + 조회·클릭 수",
-        "safety": "같은 영상을 그대로 재업로드하되 자막 위치만 다르게. 하루 2~3건·2시간 간격"
-      }
     }
   ],
   "pop_templates": [],
+  "generated_at": "2026-12-13T09:48:38+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -2090,51 +2038,6 @@
   },
   "global_radar": [
     {
-      "at": "2026-12-13T08:57:23+09:00",
-      "domain": "제휴",
-      "angle": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
-      "first_step": "제휴",
-      "why_free": "0원·자체 창작",
-      "where": "https://moneyarchivelab.blogspot.com",
-      "status": "제안"
-    },
-    {
-      "at": "2026-12-13T08:57:23+09:00",
-      "domain": "B2B 외주",
-      "angle": "사업계획서 1:1 첨삭 — 건당 3만원",
-      "first_step": "외주",
-      "why_free": "0원·자체 창작",
-      "where": "https://kmong.com",
-      "status": "제안"
-    },
-    {
-      "at": "2026-12-13T08:57:23+09:00",
-      "domain": "친구추천 팩",
-      "angle": "피클 친구추천 — 단골·지인에게 부담 없이 보내는 문장",
-      "first_step": "피클",
-      "why_free": "0원·자체 창작",
-      "where": "https://pickle.com/i/3VKG6LFQJ482",
-      "status": "제안"
-    },
-    {
-      "at": "2026-12-13T08:57:23+09:00",
-      "domain": "글로벌 발굴",
-      "angle": "🌐 글로벌 무인자동화 발굴 — PartnerStack: SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
-      "first_step": "글로벌",
-      "why_free": "0원·자체 창작",
-      "where": "https://partnerstack.com",
-      "status": "제안"
-    },
-    {
-      "at": "2026-12-13T08:57:23+09:00",
-      "domain": "TOP50 영업",
-      "angle": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
-      "first_step": "소설·스토리",
-      "why_free": "0원·자체 창작",
-      "where": "https://wewinjps.github.io/moneytools/",
-      "status": "제안"
-    },
-    {
       "at": "2026-12-13T09:07:23+09:00",
       "domain": "제휴",
       "angle": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
@@ -2352,6 +2255,51 @@
     },
     {
       "at": "2026-12-13T09:47:08+09:00",
+      "domain": "TOP50 영업",
+      "angle": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
+      "first_step": "소설·스토리",
+      "why_free": "0원·자체 창작",
+      "where": "https://wewinjps.github.io/moneytools/",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-13T09:48:38+09:00",
+      "domain": "제휴",
+      "angle": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
+      "first_step": "제휴",
+      "why_free": "0원·자체 창작",
+      "where": "https://moneyarchivelab.blogspot.com",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-13T09:48:38+09:00",
+      "domain": "B2B 외주",
+      "angle": "사업계획서 1:1 첨삭 — 건당 3만원",
+      "first_step": "외주",
+      "why_free": "0원·자체 창작",
+      "where": "https://kmong.com",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-13T09:48:38+09:00",
+      "domain": "친구추천 팩",
+      "angle": "피클 친구추천 — 단골·지인에게 부담 없이 보내는 문장",
+      "first_step": "피클",
+      "why_free": "0원·자체 창작",
+      "where": "https://pickle.com/i/3VKG6LFQJ482",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-13T09:48:38+09:00",
+      "domain": "글로벌 발굴",
+      "angle": "🌐 글로벌 무인자동화 발굴 — PartnerStack: SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
+      "first_step": "글로벌",
+      "why_free": "0원·자체 창작",
+      "where": "https://partnerstack.com",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-13T09:48:38+09:00",
       "domain": "TOP50 영업",
       "angle": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
       "first_step": "소설·스토리",
@@ -2360,11 +2308,11 @@
       "status": "제안"
     }
   ],
-  "global_radar_count": 189,
+  "global_radar_count": 194,
   "reports_index": [
     {
       "date": "2026-12-13",
-      "done": 90,
+      "done": 91,
       "done_exec": 3,
       "done_auto": 60,
       "queued": 97,
@@ -2372,7 +2320,7 @@
       "produced_rounds": 1577,
       "runs": 48,
       "quality_pass": 97,
-      "updated_at": "2026-12-13T09:47:08+09:00"
+      "updated_at": "2026-12-13T09:48:38+09:00"
     },
     {
       "date": "2026-12-12",
@@ -2401,10 +2349,10 @@
   ],
   "daily_report": {
     "date": "2026-12-13",
-    "updated_at": "2026-12-13T09:47:08+09:00",
+    "updated_at": "2026-12-13T09:48:38+09:00",
     "totals": {
       "runs": 48,
-      "done": 90,
+      "done": 91,
       "done_exec": 3,
       "done_auto": 60,
       "queued": 97,
@@ -2415,18 +2363,6 @@
       "quality_pass": 97
     },
     "done": [
-      {
-        "key": "live:2026-12-13:catalog:367",
-        "at": "2026-12-13T06:07:16+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-13:catalog:377",
         "at": "2026-12-13T06:17:06+09:00",
@@ -2940,21 +2876,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-13T08:17:13+09:00",
-        "key": "round:2026-12-13:497",
+        "key": "live:2026-12-13:catalog:588",
+        "at": "2026-12-13T09:48:38+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #497 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49039178234",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-13T08:25:01+09:00",
         "key": "round:2026-12-13:505",
@@ -3086,6 +3024,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49047483195",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-13T09:48:38+09:00",
+        "key": "round:2026-12-13:588",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #588 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49047601951",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -3105,7 +3055,7 @@
           "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 26,
+        "rounds": 27,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -3125,7 +3075,7 @@
           "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "틱톡",
@@ -3147,7 +3097,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -3169,7 +3119,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 26,
+        "rounds": 27,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -3191,7 +3141,7 @@
           "legal": "금지 업종·표현(1위·최저가·무제한·외부 링크) 금지"
         },
         "status": "로그인 필요",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -3213,7 +3163,7 @@
           "legal": "프로그램 약관·표시 광고 규정 준수"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -3235,11 +3185,11 @@
           "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
         },
         "status": "배포 완료",
-        "rounds": 73,
+        "rounds": 74,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c07-ebook-cheongyak-121222.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3258,11 +3208,11 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 73,
+        "rounds": 74,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://moneyarchivelab.blogspot.com/2026/12/4-gumroadgoogle-play.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3281,7 +3231,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 57,
+        "rounds": 58,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c42-goods-sell-121306.html",
@@ -3304,11 +3254,11 @@
           "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
         },
         "status": "배포 완료",
-        "rounds": 42,
+        "rounds": 43,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c16-affiliate-flow-121306.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3327,13 +3277,13 @@
           "legal": "표준 계약·저작권 귀속 조항 확인"
         },
         "status": "배포 완료",
-        "rounds": 42,
+        "rounds": 43,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "스마트스토어",
         "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-s06-dolpagu-offer-121306.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3352,11 +3302,11 @@
           "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
         },
         "status": "배포 완료",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c17-tr-pd-24hours-121209.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3375,11 +3325,11 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-s14-bookk-entry-121222.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:47:34+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3398,7 +3348,7 @@
           "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
         },
         "status": "배포 완료",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "스마트스토어",
@@ -3423,11 +3373,11 @@
           "legal": "상표·유명인·문구 침해 0건"
         },
         "status": "배포 완료",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c20-good-printful-121209.html",
-        "done_at": "2026-12-13T09:27:45+09:00",
+        "done_at": "2026-12-13T09:37:13+09:00",
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
@@ -3441,7 +3391,7 @@
         "score": 100,
         "safety": {},
         "status": "로그인 필요",
-        "rounds": 42,
+        "rounds": 43,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "공모전 접수",
@@ -3458,7 +3408,7 @@
         "score": 100,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 43,
+        "rounds": 44,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -3473,7 +3423,7 @@
         "score": 100,
         "safety": {},
         "status": "로그인 필요",
-        "rounds": 27,
+        "rounds": 28,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "공모전 접수",
@@ -3490,7 +3440,7 @@
         "score": 100,
         "safety": {},
         "status": "로그인 필요",
-        "rounds": 42,
+        "rounds": 43,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "공모전 접수",
@@ -4011,7 +3961,7 @@
           "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
         },
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -4031,7 +3981,7 @@
           "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "티스토리",
@@ -4053,7 +4003,7 @@
           "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
@@ -4075,7 +4025,7 @@
           "legal": "대가성 표기, 개인 계정 노출 최소화"
         },
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -4095,7 +4045,7 @@
           "legal": "대가성 표기, 개인 계정 노출 최소화"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "핀터레스트",
@@ -4117,7 +4067,7 @@
           "legal": "대가성 표기, 개인 계정 노출 최소화"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "핀터레스트",
@@ -4139,7 +4089,7 @@
           "legal": "대가성 표기, 개인 계정 노출 최소화"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "핀터레스트",
@@ -4161,7 +4111,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -4181,7 +4131,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -4201,7 +4151,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -5049,7 +4999,7 @@
           "legal": "세금 정보(W-8BEN) 미제출 시 지급 보류 · 광고주별 트래픽 기준 있음"
         },
         "status": "업로드 대기",
-        "rounds": 26,
+        "rounds": 27,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -5089,14 +5039,14 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
         "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
       },
       {
-        "at": "2026-12-13T09:47:08+09:00",
+        "at": "2026-12-13T09:48:38+09:00",
         "category": "brief",
         "track": "",
         "title": "이번 회차 생산 구성 요약",
@@ -5106,12 +5056,12 @@
         "score": 0,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트"
       },
       {
-        "at": "2026-12-13T09:47:08+09:00",
+        "at": "2026-12-13T09:48:38+09:00",
         "category": "brief",
         "track": "",
         "title": "$1 = 1,326원 — 해외 판매 가격 원화 환산",
@@ -5121,7 +5071,7 @@
         "score": 0,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 5,
+        "rounds": 6,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -5293,39 +5243,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-13T08:17:13+09:00",
-        "slot": 497,
-        "runner": "github-actions",
-        "items": 32,
-        "counts": {
-          "brief": 2,
-          "content": 6,
-          "storefront": 3,
-          "contest": 4,
-          "growth": 4,
-          "youtube": 3,
-          "coupang": 8,
-          "affiliate": 2,
-          "total": 32
-        },
-        "quality": {
-          "scored": 29,
-          "passed": 29,
-          "rate": 100
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 8,
-          "② 블로그·티스토리·영문블로그": 6,
-          "③ 유튜브 3채널": 3,
-          "④ 전자책·디지털스토어": 3,
-          "⑤ 고상금 공모전": 4,
-          "⑥ 영업·제휴·B2B": 3,
-          "⑦ 피클 친구추천": 1,
-          "⑧ 글로벌 무인자동화 발굴": 1,
-          "⑨ 해외 제휴·광고수익 무인화": 2
-        }
-      },
       {
         "at": "2026-12-13T08:25:01+09:00",
         "slot": 505,
@@ -5659,6 +5576,39 @@
       {
         "at": "2026-12-13T09:47:08+09:00",
         "slot": 587,
+        "runner": "github-actions",
+        "items": 33,
+        "counts": {
+          "brief": 2,
+          "content": 6,
+          "storefront": 3,
+          "contest": 4,
+          "growth": 5,
+          "youtube": 3,
+          "coupang": 8,
+          "affiliate": 2,
+          "total": 33
+        },
+        "quality": {
+          "scored": 31,
+          "passed": 30,
+          "rate": 97
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 8,
+          "② 블로그·티스토리·영문블로그": 6,
+          "③ 유튜브 3채널": 3,
+          "④ 전자책·디지털스토어": 3,
+          "⑤ 고상금 공모전": 4,
+          "⑥ 영업·제휴·B2B": 4,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑨ 해외 제휴·광고수익 무인화": 2
+        }
+      },
+      {
+        "at": "2026-12-13T09:48:38+09:00",
+        "slot": 588,
         "runner": "github-actions",
         "items": 33,
         "counts": {
