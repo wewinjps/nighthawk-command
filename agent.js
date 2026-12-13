@@ -2290,6 +2290,13 @@
   var UI = (function () {
     var root = null, built = false;
     var running = false, pendingGate = null, lastRun = null, lastSum = null;
+
+    /* HTML 이스케이프 — 에이전트 화면에서 만드는 모든 문자열은 이 함수를 거친다. */
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
     var refs = {};
 
     function svg(paths, size) {
@@ -2396,7 +2403,7 @@
       ah.appendChild(el("em", "ag-aff-tag", "주력 1순위"));
       aff.appendChild(ah);
       aff.appendChild(el("div", "ag-aff-lead",
-        "상품 URL이나 키워드만 넣으면 <b>인스타 캡션·카드 · 릴스 30초 대본 · 블로그 리뷰 · X/스레드 훅 5개 · 리틀리 구매 동선 · 공정위 대가성 고지</b>를 한 번에 만듭니다. 만들고 바로 복사하거나 📦 완제품으로 저장하세요."));
+        "상품 URL이나 키워드만 넣으면 인스타 캡션·카드 · 릴스 30초 대본 · 블로그 리뷰 · X/스레드 훅 5개 · 리틀리 구매 동선 · 공정위 대가성 고지를 한 번에 만듭니다. 만들고 바로 복사하거나 📦 완제품으로 저장하세요."));
       var ar1 = el("div", "ag-aff-in");
       refs.affInput = el("input", "ag-aff-url");
       refs.affInput.id = "agAffInput";
@@ -2420,8 +2427,14 @@
         ar2.appendChild(b);
       });
       aff.appendChild(ar2);
+      var ar3 = el("div", "ag-aff-chips");
+      var affDemoBtn = el("button", "ag-chip", "예시로 보기(형식 확인)");
+      affDemoBtn.type = "button"; affDemoBtn.id = "agAffDemo";
+      ar3.appendChild(affDemoBtn);
+      aff.appendChild(ar3);
       refs.affMsg = el("div", "ag-aff-msg", "");
       aff.appendChild(refs.affMsg);
+      affDemoBtn.addEventListener("click", openAffSample);
       body.appendChild(aff);
 
       /* 빠른 답변 — 6단계를 돌리지 않는 인사·짧은 질문 */
@@ -2699,13 +2712,7 @@
       pk.appendChild(pkwrap);
       document.body.appendChild(pk);
 
-      function esc(s) {
-      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-      });
-    }
-
-    /* 🛒 제휴 풀패키지 보기 — 채널별 복사 */
+      /* 🛒 제휴 풀패키지 보기 — 채널별 복사 */
       var af = el("section", "agpng");
       af.id = "agAff"; af.hidden = true;
       var afbar = el("div", "agr-bar");
@@ -3425,26 +3432,34 @@
         "\n[요청] 위 채널에 바로 올릴 수 있는 '고전환 제휴 풀패키지'를 JSON 하나로 만든다. " +
         "구매자가 3초 안에 멈추는 첫 문장, 실제 사용 장면, 구매 전 확인할 점, 그리고 결제로 이어지는 동선을 구체적으로 쓴다. " +
         "가격·할인·재고는 확인된 값이 아니면 [확인 필요]로 남긴다.";
-      var got = null, issues = [];
+      var got = null, issues = [], lastErr = "";
       for (var attempt = 0; attempt < 2 && !got; attempt++) {
         var r = null;
         var sys = AFF_SYS + (issues.length ? "\n[이전 검수 지적 — 반드시 고친다] " + issues.join(" / ") : "");
         var pr = attempt ? prompt + "\n\n[이전 지적] " + issues.join(" / ") : prompt;
+        var b = bridge();
+        /* 순서: ① 단일 heavy 엔진(빠름) → ② askAuto(쿨다운 무시하고 다음 엔진) → ③ 슈퍼컴 앙상블(품질)
+           — 무료 한도·일시 장애에서도 '주력 버튼'이 실패하지 않게 3중으로 시도한다. */
         try {
-          var b = bridge();
-          if (b && typeof b.ask === "function" && moaWanted({ task: pr }, { instruction: "" })) {
+          var c = await aiCall({ system: sys, messages: [{ role: "user", content: pr }], maxTokens: 3000, timeoutMs: 55000, heavy: true, budget: 3 }, { run: null });
+          r = { ok: true, text: c.text, provider: c.provider, model: c.model };
+        } catch (e) { lastErr = (e && e.message) || "엔진 응답 없음"; }
+        if (!r && b && typeof b.askAuto === "function") {
+          try {
+            var av = (typeof b.available === "function" ? b.available() : []) || [];
+            var au = await b.askAuto({ id: "aff", provider: av[0] || "gemini", messages: [{ role: "user", content: pr }], system: sys, max_tokens: 2800, timeout_ms: 55000 });
+            if (au && au.ok && String(au.text || "").trim()) r = { ok: true, text: au.text, provider: au.provider || av[0], model: au.model || "" };
+            else lastErr = (au && au.detail) || lastErr;
+          } catch (e) { lastErr = (e && e.message) || lastErr; }
+        }
+        if (!r && moaWanted({ task: pr }, { instruction: "" })) {
+          try {
             var moa = await superCompute({ system: sys, prompt: pr, maxTokens: 3000 }, { run: null }, 3).catch(function () { return null; });
             if (moa && moa.text) r = { ok: true, text: moa.text, provider: moa.fusedBy.provider, model: moa.fusedBy.model };
-          }
-        } catch (e) { r = null; }
-        if (!r) {
-          try {
-            var c = await aiCall({ system: sys, messages: [{ role: "user", content: pr }], maxTokens: 3000, timeoutMs: 60000, heavy: true, budget: 3 }, { run: null });
-            r = { ok: true, text: c.text, provider: c.provider, model: c.model };
-          } catch (e) { r = null; }
+          } catch (e) { lastErr = (e && e.message) || lastErr; }
         }
         if (!r || !r.ok || !String(r.text || "").trim()) {
-          issues = ["엔진 응답 없음"];
+          issues = ["엔진 응답 없음" + (lastErr ? "(" + String(lastErr).slice(0, 60) + ")" : "")];
           continue;
         }
         var j = pickJson(String(r.text));
@@ -3460,7 +3475,8 @@
       }
       refs.affGo.disabled = false;
       if (!got) {
-        refs.affMsg.textContent = "만들지 못했습니다 — " + (issues.join(" / ") || "엔진 응답 없음") + ". 잠시 뒤 다시 눌러 주세요.";
+        refs.affMsg.textContent = "지금은 만들지 못했습니다 — " + (issues.join(" / ") || "무료 엔진이 응답하지 않음") +
+          ". 1~2분 뒤 다시 눌러 주세요(무료 한도는 시간이 지나면 풀립니다). 채널을 줄이면 더 빨리 됩니다.";
         return;
       }
       refs.affMsg.textContent = "완성 — " + engineName(got.engine.provider) + " · 채널별 복사 또는 📦 완제품";
@@ -3524,6 +3540,45 @@
         refs.affBody.appendChild(affSection("🔗 리틀리 구매 동선", ft));
       }
       refs.affBody.appendChild(affSection("⚖️ 공정위 고지 · 준수", DIS + "\n" + (j.compliance || []).map(function (x) { return "· " + x; }).join("\n")));
+    }
+
+    /* 무료 엔진 한도(429)로 지금 만들 수 없을 때도 **형식·화면을 확인**할 수 있는 예시.
+       실제 발행에는 쓰지 않는다 — 문구는 예시이며 상품 정보는 [확인 필요]로 둔다. */
+    function affSample() {
+      var j = {
+        product: "무선 미니 가습기 (예시)", audience: "사무실·원룸에서 건조함을 느끼는 직장인", angle: "콘센트 없이 책상 위에서 조용히",
+        insta: {
+          caption: "겨울 사무실, 코가 건조해서 집중이 안 될 때\n책상 위에 올려두는 작은 가습기 하나로 바뀝니다.\n소리·물통·청소 난이도까지 확인하고 고르세요.\n\n[확인 필요: 가격·배터리 시간·물통 용량]",
+          hashtags: ["#사무실가습기", "#미니가습기", "#원룸살림", "#건조한겨울", "#책상위템", "#직장인살림", "#가습기추천", "#쿠팡파트너스"],
+          card_lines: ["건조한 사무실 책상 위", "콘센트 없이, 소리 없이", "물통·소음·청소 3가지만 확인", "가격은 판매처 화면에서"]
+        },
+        reels: {
+          hook: "사무실에서 코가 건조해 집중이 안 된다면",
+          scenes: [
+            { t: "0-3s", say: "책상 위가 건조하면 집중이 먼저 무너집니다.", sub: "건조 = 집중력 -" },
+            { t: "3-15s", say: "물통 용량, 소리, 청소 난이도 — 이 세 가지만 보세요.", sub: "체크 3가지" },
+            { t: "15-30s", say: "가격과 배터리는 판매처 화면에서 확인하고 고르세요.", sub: "가격은 판매처 확인" }
+          ],
+          cta: "프로필 링크에서 3가지 체크리스트를 보고 고르세요"
+        },
+        blog: {
+          title: "사무실 미니 가습기, 사기 전에 3가지만 확인하세요",
+          body: "건조한 사무실에서 가습기를 고를 때 가장 먼저 보는 것은 크기가 아니라 물통입니다. 물통이 작으면 하루에 두세 번 물을 채워야 하고, 그 반복이 결국 안 쓰게 만듭니다.\n\n두 번째는 소리입니다. 무소음이라고 적혀 있어도 물이 끓는 소리나 모터 소리가 있는 제품이 있습니다. 후기에서 '사무실에서 쓸 정도'라는 말을 찾아보세요.\n\n세 번째는 청소입니다. 입구가 좁으면 손이 들어가지 않아 곰팡이가 생깁니다. 넓게 열리는 제품이 오래 씁니다.\n\n장점: 콘센트 없이 쓸 수 있는 제품은 자리 이동이 자유롭습니다. 단점: 배터리형은 물통이 작고, 하루 종일 쓰기엔 부족할 수 있습니다. 이런 사람에게 맞습니다 — 하루 4~6시간 책상에서 일하고, 물을 자주 채울 수 있는 분. 구매 전 확인: 물통 용량(L), 사용 시간, 소음(dB), 세척 입구, [확인 필요: 가격·재고]."
+        },
+        sns: { x: ["건조한 사무실, 가습기보다 물통 크기가 먼저입니다.", "무소음 광고보다 후기 한 줄이 정확합니다.", "입구 좁은 가습기는 3주 뒤 곰팡이입니다.", "배터리형은 편하지만 물통이 작습니다.", "가격은 판매처 화면이 우선입니다."],
+               threads: ["사무실 가습기 3가지 체크: 물통·소음·청소", "배터리형의 진실: 편하지만 하루 종일은 어렵습니다", "후기에서 찾을 말: '사무실에서 쓸 정도'"] },
+        funnel: { steps: ["1. 인스타 카드에서 3가지 체크리스트 보여주기", "2. 프로필 링크(리틀리)에서 비교표 열기", "3. 판매처 화면에서 가격·재고 확인 후 구매", "4. 7일 뒤 사용 후기 한 줄 남기기"], utm: "utm_source=instagram&utm_medium=social&utm_campaign=humidifier" },
+        compliance: ["표시광고법 준수", "허위 후기 금지", "가격·재고는 판매처 화면 우선"],
+        disclosure: "이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+      };
+      return j;
+    }
+    function openAffSample() {
+      AFF_LAST = { json: affSample(), raw: "", engine: { provider: "sample", model: "예시" } };
+      paintAffiliate(AFF_LAST, ["insta", "reels", "blog", "sns", "funnel"], "무선 미니 가습기 (예시)");
+      var n = document.getElementById("agAff");
+      if (n) { n.hidden = false; n.classList.add("on"); }
+      toast("예시 패키지입니다 — 형식 확인용(실제 발행 문구는 새로 생성하세요)");
     }
 
     function affToRun() {
@@ -4080,13 +4135,13 @@
     }
     function isOpen() { return !!(root && !root.hidden); }
 
-    return { build: build, open: open, close: closePanel, isOpen: isOpen, start: start, refs: refs, _log: log, showReport: showReport, showCard: showCard, showPackage: openPackage, buildPackage: buildPackage, printReport: printReport, chat: toChat };
+    return { build: build, open: open, close: closePanel, isOpen: isOpen, start: start, refs: refs, _log: log, showReport: showReport, showCard: showCard, showPackage: openPackage, buildPackage: buildPackage, showAffSample: openAffSample, printReport: printReport, chat: toChat };
   })();
 
   /* ═══════════════════════════ 7. 부트 — 이 앱을 열면 곧바로 에이전트가 기본 화면 ═══════════════════════════ */
   function boot() {
     /* 나이트호크 콘솔에서는 화면을 가리지 않는다 — 버튼(🤖)을 누를 때만 연다.
-       (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면) */
+       (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면 = 주체) */
     UI.build();
     var btn = document.getElementById("agentBtn");
     if (btn) {
@@ -4120,6 +4175,7 @@
     card: function (run, text) { return cardModel(run, text); },
     openPackage: function (run) { return UI.showPackage(run); },
     package: function (run) { return UI.buildPackage(run); },
+    affSample: function () { return UI.showAffSample(); },
     gh: function (step) { return ghParse(step); },
     githubReady: function () { return ghReady(); },
     openReport: function (run) { UI.showReport(run); },
