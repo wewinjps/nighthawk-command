@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T19:53:19+09:00",
+  "updated_at": "2026-12-13T19:57:30+09:00",
   "run": {
-    "id": "49100109932",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49100109932",
-    "event": "schedule",
+    "id": "49100587897",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49100587897",
+    "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
   },
@@ -30,7 +30,7 @@
       "ok": true,
       "count": 6,
       "target": 6,
-      "last_at": "2026-12-13T19:52:23+09:00",
+      "last_at": "2026-12-13T19:57:02+09:00",
       "note": "6건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-13T19:52:23+09:00",
+      "last_at": "2026-12-13T19:57:02+09:00",
       "note": "3건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -58,11 +58,11 @@
       "owner": "나이트",
       "stage": "track:contests → 발행 대기열(접수는 피클)",
       "track": "contests",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 4,
       "target": 4,
-      "last_at": "2026-12-13T19:52:27+09:00",
+      "last_at": "2026-12-13T19:57:10+09:00",
       "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 10,
       "target": 10,
-      "last_at": "2026-12-13T19:52:07+09:00",
+      "last_at": "2026-12-13T19:57:03+09:00",
       "note": "10건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-13T19:52:28+09:00",
+      "last_at": "2026-12-13T19:57:02+09:00",
       "note": "3건",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -126,7 +126,7 @@
       "ok": true,
       "count": 1,
       "target": 1,
-      "last_at": "2026-12-13T19:52:05+09:00",
+      "last_at": "2026-12-13T19:57:02+09:00",
       "note": "지원금·정책 카드 1건: 지원금 탐색 — K-Startup 접수 중 공고",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -134,18 +134,18 @@
   ],
   "pipeline": {
     "produced_this_round": 33,
-    "live_pages_this_round": 3,
+    "live_pages_this_round": 5,
     "live_pages_by_type": {
       "tool": 0,
       "guide": 0,
       "pop": 0,
       "seo": 3
     },
-    "queued_external": 47,
-    "queued_needs_login": 47,
+    "queued_external": 45,
+    "queued_needs_login": 45,
     "blocked_for_pickle": 5,
     "posted_today": 17,
-    "done_queue_today": 177,
+    "done_queue_today": 180,
     "direct_live_today": 15,
     "sns_posted_today": 3,
     "pop_cadence": "주 1회",
@@ -153,24 +153,16 @@
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
-  "gaps": [
-    {
-      "key": "contest",
-      "type": "track_failed",
-      "owner": "나이트",
-      "why": "SystemExit: [autopilot] 생산량 부족 — {'content': 6, 'storefront': 3, 'contest': 4, 'growth': 0, 'youtube': 3, 'coupang': 8, 'affiliate': 2, 'brief': 2, 'total': 28}",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track contests 로 재현"
-    }
-  ],
+  "gaps": [],
   "next": {
-    "key": "contest",
-    "owner": "나이트",
-    "why": "4건"
+    "key": "",
+    "owner": "",
+    "why": "이번 회차 전 분야 정상"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-13T19:53:19+09:00",
+    "last_round_at": "2026-12-13T19:57:30+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 18.8,
     "avg_gap_min": 9.3,
