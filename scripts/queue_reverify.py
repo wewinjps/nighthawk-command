@@ -33,6 +33,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -144,6 +145,11 @@ def _accept(item: dict, text: str) -> tuple[bool, str]:
     return True, "ok"
 
 
+# 시간 예산 — 무료 엔진은 4두뇌×2단계면 6분까지 걸린다. finalize(8분) 안에서 끝나도록
+#   회차당 예산을 넘기면 '다음 회차'로 넘긴다(2026-12-13: 이 단계가 잡을 붙잡아 회차가 멈춘 사례).
+BUDGET_S = int(os.environ.get("QR_BUDGET_S", "150"))
+
+
 def reverify(pend: dict, limit: int = 2, dry: bool = False) -> dict:
     rows = []
     picked = candidates(pend, limit)
@@ -157,15 +163,28 @@ def reverify(pend: dict, limit: int = 2, dry: bool = False) -> dict:
         import factory_engines as FE
     except Exception as exc:                               # noqa: BLE001
         return {"picked": len(picked), "rows": [], "note": f"엔진 모듈 로드 실패: {type(exc).__name__}"}
+    deadline = time.monotonic() + BUDGET_S
+    skipped_by_budget = 0
     for it in picked:
         row = {"id": it.get("id"), "title": str(it.get("title") or "")[:80], "ok": False, "why": "", "at": _now().isoformat(timespec="seconds")}
-        s1 = FE.supercompute(prompt_for(it, 1), system=S1_SYS, task="content", min_chars=600, pass_line=PASS_LINE)
+        if time.monotonic() > deadline:
+            skipped_by_budget += 1
+            row["why"] = "시간 예산 초과 — 다음 회차에 다시 검증"
+            rows.append(row)
+            continue
+        s1 = FE.supercompute(prompt_for(it, 1), system=S1_SYS, task="content", min_chars=600,
+                             pass_line=PASS_LINE, brains=2)
         if not s1.get("ok") or not s1.get("text"):
             row["why"] = f"1차 미달 — {str(s1.get('note') or '엔진 없음')[:120]}"
             rows.append(row)
             continue
+        if time.monotonic() > deadline:
+            row["why"] = "시간 예산 초과(1차까지만) — 다음 회차에 마무리"
+            rows.append(row)
+            skipped_by_budget += 1
+            continue
         s2 = FE.supercompute(prompt_for(it, 2, s1["text"]), system=S2_SYS, task="content",
-                             min_chars=600, pass_line=PASS_LINE)
+                             min_chars=600, pass_line=PASS_LINE, brains=2)
         final = s2.get("text") if s2.get("ok") and s2.get("text") else s1["text"]
         ok, why = _accept(it, final)
         row.update({"stage1": {"score": (s1.get("verify") or {}).get("score"),
