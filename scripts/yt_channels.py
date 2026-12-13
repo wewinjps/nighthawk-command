@@ -45,6 +45,7 @@ KST = timezone(timedelta(hours=9))
 CONFIG = os.path.join(ROOT, "data", "youtube-channels.json")
 STATUS = os.path.join(ROOT, "data", "youtube-channels-status.json")
 LEDGER = os.path.join(ROOT, "data", "yt-channels-publish.json")
+RENDERED = os.path.join(ROOT, "data", "yt-rendered.json")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 OUT = os.path.join(ROOT, "data", "_outbox", "yt")
 
@@ -1241,6 +1242,17 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
            "ink": v["ink"], "verify": ver, "audio": aud, "durs": durs,
            "narration": ({"voice": nar.get("voice"), "rate": nar.get("rate"), "lang": nar.get("lang")} if nar else None),
            "frame_png": v["png"], **( _meta(ch, script))}
+    # 렌더 장부 — 업로드가 막혀도 다음 회차가 같은 문안을 반복하지 않게(2026-12-13).
+    try:
+        rec = load(RENDERED, {})
+        items = [x for x in (rec.get("items") or []) if x.get("script") != script.get("id")]
+        items.append({"at": _iso(), "channel": ch_key, "script": script.get("id"), "ok": True,
+                      "video": mp4, "seconds": built["seconds"], "title": out.get("title")})
+        rec["items"] = items[-300:]
+        rec["updated_at"] = _iso()
+        save(RENDERED, rec)
+    except Exception:                                      # noqa: BLE001 - 장부 실패가 영상을 되돌리지 않는다
+        pass
     if not keep:
         for p in v["png"] + v["bg"]:
             try:
@@ -1319,12 +1331,18 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
 
 
 def next_script(ch_key: str, ch: dict) -> dict:
-    """아직 안 올린 문안 중 첫 번째. 전부 올렸으면 가장 오래된 것부터 다시(주기 순환)."""
+    """아직 안 올린 문안 중 첫 번째. 전부 올렸으면 가장 오래된 것부터 다시(주기 순환).
+
+    업로드가 막혀(토큰 없음) 장부가 안 쌓이는 동안에도 회차가 제자리걸음하지 않도록,
+    '이미 렌더·검증된 문안'(data/yt-rendered.json)은 건너뛴다.
+    """
     done = [i.get("script") for i in (_ledger().get("items") or [])
             if i.get("channel") == ch_key and i.get("ok")]
+    rendered = [i.get("script") for i in ((load(RENDERED, {}) or {}).get("items") or [])
+                if i.get("channel") == ch_key and i.get("ok")]
     scripts = ch.get("scripts") or []
     for s in scripts:
-        if s.get("id") not in done:
+        if s.get("id") not in done and s.get("id") not in rendered:
             return s
     return scripts[0] if scripts else {}
 
