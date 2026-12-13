@@ -2665,30 +2665,6 @@
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     },
     {
-      "key": "pending:pp-20261212-1166-grow-0-ls121219",
-      "at": "2026-12-13T09:36:56+09:00",
-      "bundle": "📮 실제 게시 · 인스타 릴스",
-      "title": "🥒 피클 홍보 — 인스타그램 릴스: 피클 릴스 캡션 — 저장각 20초 루틴",
-      "status": "게시 완료",
-      "link": "https://www.instagram.com/p/Dg3m0SHladd/",
-      "evidence": "pending-publish pp-20261212-1166-grow-0-ls121219 → 실제 발행 URL 기록",
-      "kind": "실행",
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "key": "pending:pp-20261212-1205-grow-0-ts121220",
-      "at": "2026-12-13T09:37:11+09:00",
-      "bundle": "📮 실제 게시 · 유튜브 쇼츠",
-      "title": "🥒 피클 홍보 — 유튜브 쇼츠: 피클 쇼츠 — 20초에 보여주는 '나 대신 일하는 AI 비서'",
-      "status": "게시 완료",
-      "link": "https://youtu.be/Jhs_VY57d1Y",
-      "evidence": "pending-publish pp-20261212-1205-grow-0-ts121220 → 실제 발행 URL 기록",
-      "kind": "실행",
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
       "key": "live:2026-12-13:catalog:576",
       "at": "2026-12-13T09:36:23+09:00",
       "kind": "자동",
@@ -5673,8 +5649,8 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 92,
-    "done_exec": 3,
+    "done": 90,
+    "done_exec": 1,
     "done_auto": 60,
     "queued": 97,
     "direct_live": 13,
@@ -5682,5 +5658,35 @@
     "produced": 110,
     "produced_rounds": 1577,
     "quality_pass": 97
-  }
+  },
+  "retracted": [
+    {
+      "key": "pending:pp-20261212-1166-grow-0-ls121219",
+      "at": "2026-12-13T09:36:56+09:00",
+      "bundle": "📮 실제 게시 · 인스타 릴스",
+      "title": "🥒 피클 홍보 — 인스타그램 릴스: 피클 릴스 캡션 — 저장각 20초 루틴",
+      "status": "게시 완료",
+      "link": "https://www.instagram.com/p/Dg3m0SHladd/",
+      "evidence": "pending-publish pp-20261212-1166-grow-0-ls121219 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트",
+      "retracted_at": "2026-12-13T09:52:00+09:00",
+      "reason": "대표 지시 — 피클 홍보 게시물 삭제(인스타·유튜브)"
+    },
+    {
+      "key": "pending:pp-20261212-1205-grow-0-ts121220",
+      "at": "2026-12-13T09:37:11+09:00",
+      "bundle": "📮 실제 게시 · 유튜브 쇼츠",
+      "title": "🥒 피클 홍보 — 유튜브 쇼츠: 피클 쇼츠 — 20초에 보여주는 '나 대신 일하는 AI 비서'",
+      "status": "게시 완료",
+      "link": "https://youtu.be/Jhs_VY57d1Y",
+      "evidence": "pending-publish pp-20261212-1205-grow-0-ts121220 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트",
+      "retracted_at": "2026-12-13T09:52:00+09:00",
+      "reason": "대표 지시 — 피클 홍보 게시물 삭제(인스타·유튜브)"
+    }
+  ]
 }
