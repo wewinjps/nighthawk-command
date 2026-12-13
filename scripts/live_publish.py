@@ -38,6 +38,9 @@ from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import seo_global as SEO                      # noqa: E402 - 글로벌 머리말(OG·Twitter·JSON-LD·hreflang)
 
 SITE = "https://wewinjps.github.io/nighthawk-command"
 DEALS = SITE + "/deals.html"
@@ -66,7 +69,9 @@ HUB_PATH = os.path.join(TOOL_DIR, "index.html")
 SITEMAP_PATH = os.path.join(ROOT, "sitemap.xml")
 ROBOTS_PATH = os.path.join(ROOT, "robots.txt")
 
-GIT_PATHS = ["live-tools", "guides", "pop-templates", "pop-catalog.html", "sitemap.xml", "robots.txt"]
+EN_DIR = os.path.join(ROOT, "en")
+EN_HUB_PATH = os.path.join(EN_DIR, "index.html")
+GIT_PATHS = ["live-tools", "guides", "pop-templates", "pop-catalog.html", "sitemap.xml", "robots.txt", "en"]
 
 # ── 개인정보·금칙 표현 정리 ──────────────────────────────────────────────────
 SCRUB = [
@@ -201,9 +206,23 @@ NAV = {
 }
 
 
-def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str = "", kind: str = "웹페이지") -> str:
+def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str = "", kind: str = "웹페이지",
+           seo_kind: str = "web", lang: str = "ko", kw: str = "", tags=None, slug: str = "",
+           faq=None, breadcrumbs=None, published: str = "", en_url: str = "", extra_ld=None,
+           image: str = "", og_type: str = "") -> str:
+    """페이지 틀. 머리말(OG·Twitter·JSON-LD·keywords·hreflang)은 seo_global 이 한 곳에서 만든다.
+
+    ld 는 예전 호출과의 호환용 — 넘어오면 구조화 데이터로 그대로 덧붙인다.
+    """
+    seo = SEO.head_block(title=title, desc=desc, canonical=canonical, kind=seo_kind, lang=lang,
+                        kw=kw, tags=tags, slug=slug, faq=faq, breadcrumbs=breadcrumbs,
+                        published=published, en_url=en_url, extra_ld=extra_ld, image=image,
+                        og_type=og_type)
+    if ld:
+        seo = seo + "\n" + ld
+    notice = SEO.lang_notice_html(en_url=en_url or SEO.EN_HUB) if lang == "ko" else ""
     tpl = """<!doctype html>
-<html lang="ko">
+<html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -212,21 +231,20 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
 <link rel="canonical" href="{{canonical}}">
 <link rel="alternate" type="application/rss+xml" title="MoneyArchiveLab RSS" href="https://wewinjps.github.io/nighthawk-command/feed.xml">
 <link rel="alternate" type="application/feed+json" title="MoneyArchiveLab JSON Feed" href="https://wewinjps.github.io/nighthawk-command/feed.json">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{{title}}">
-<meta property="og:description" content="{{desc}}">
-<meta property="og:url" content="{{canonical}}">
-<meta name="robots" content="index,follow">
+{{seo}}
+<meta name="robots" content="index,follow,max-image-preview:large">
 <style>{{css}}</style>
 {{ld}}
 </head>
 <body>
+{{notice}}
 <header class="top"><div class="wrap">
   <a class="brand" href="{{up}}index.html">나이트호크 <span>무인 작업소</span></a>
   <nav class="hub">
     <a href="{{up}}live-tools/index.html">무료 웹툴</a>
     <a href="{{up}}pop-catalog.html">POP 카탈로그</a>
     <a href="{{up}}deals.html">상품 허브</a>
+    <a href="{{up}}en/index.html">EN</a>
     <a href="{{up}}index.html">현황판</a>
   </nav>
 </div></header>
@@ -238,13 +256,15 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
   <p>{{amazon}}</p>
   <p>이 페이지는 자동 발행 · 자동 검증되는 무료 자료입니다. 개인정보(이름·연락처·주소·메일)는 넣지 않습니다.
      숫자와 계산 결과는 입력값에 따른 참고값이며, 실제 결제·정산 금액은 각 서비스 화면이 우선합니다.</p>
-  <p>© 2026 Nighthawk Tools · {{kind}} · 발행 {{today}}</p>
+  <p>© 2026 Nighthawk Tools · {{kind}} · 발행 {{today}} · <a href="{{en_url}}">English hub</a></p>
 </div></footer>
 </body>
 </html>
 """
     return _render(tpl, title=_esc(title), desc=_esc(desc), canonical=_esc(canonical), css=CSS,
-                   ld=ld, body=body, up=up, coupang=COUPANG_DISCLOSURE, amazon=AMAZON_DISCLOSURE,
+                   seo=seo, ld="", body=body, up=up, lang=lang, notice=notice,
+                   coupang=COUPANG_DISCLOSURE, amazon=AMAZON_DISCLOSURE,
+                   en_url=SEO.EN_HUB,
                    kind=kind, today=_now().strftime("%Y-%m-%d"))
 
 
@@ -826,7 +846,10 @@ def _tool_page(tool: dict, related: list[dict]) -> str:
 <div class="list">{rel}</div>
 """
     return _shell(title=f"{tool['title']} | 나이트호크 무료 웹툴", desc=tool["lead"],
-                  canonical=f"{SITE}/live-tools/{tool['slug']}.html", body=body, up="../", ld=ld, kind="무료 웹툴")
+                  canonical=f"{SITE}/live-tools/{tool['slug']}.html", body=body, up="../", ld=ld,
+                  kind="무료 웹툴", seo_kind="tool", slug=tool["slug"], kw=tool.get("kw", ""),
+                  tags=[tool.get("tag", ""), "무료 웹툴"], faq=tool.get("faq"),
+                  breadcrumbs=[("무료 웹툴", f"{SITE}/live-tools/index.html"), (tool["title"], f"{SITE}/live-tools/{tool['slug']}.html")])
 
 
 TOOL_JS = """
@@ -960,7 +983,12 @@ def _guide_page(item: dict, related_tools: list[dict]) -> str:
 <p class="ok">이 글은 매 회차 새로 만들어지는 실무 카드에서 자동 발행됩니다. 개인정보·외부 이미지·남의 글은 쓰지 않습니다.</p>
 """
     return _shell(title=f"{title} | 나이트호크 실전 가이드", desc=desc,
-                  canonical=f"{SITE}/guides/{_guide_slug(item)}.html", body=body, up="../", ld=ld, kind="실전 가이드")
+                  canonical=f"{SITE}/guides/{_guide_slug(item)}.html", body=body, up="../", ld=ld,
+                  kind="실전 가이드", seo_kind="guide", tags=tags, published=(
+                      _now().strftime("%Y-%m-%dT%H:%M:%S+09:00")),
+                  kw=" ".join(tags),
+                  breadcrumbs=[("실전 가이드", f"{SITE}/live-tools/index.html#guides"),
+                               (title, f"{SITE}/guides/{_guide_slug(item)}.html")])
 
 
 # ── POP 틀 상세 · 카탈로그 ───────────────────────────────────────────────────
@@ -1025,7 +1053,12 @@ def _pop_page(pop: dict) -> str:
 <p class="ok">이 틀은 매 회차 자동 생성되어 창고에 쌓입니다. 사진은 넣지 않습니다(직접 촬영한 상품 사진만 사용).</p>
 """
     return _shell(title=f"{title} | 나이트호크 POP 카탈로그", desc=f"{pop.get('industry')} · {pop.get('type')} POP 틀 규격과 문구 슬롯",
-                  canonical=f"{SITE}/pop-templates/{_pop_slug(pop)}.html", body=body, up="../", kind="POP 틀")
+                  canonical=f"{SITE}/pop-templates/{_pop_slug(pop)}.html", body=body, up="../",
+                  kind="POP 틀", seo_kind="pop", slug=_pop_slug(pop),
+                  tags=[pop.get("type") or "", pop.get("industry") or "", pop.get("season") or ""],
+                  kw=f"POP 틀, {pop.get('industry') or ''}, {pop.get('type') or ''}, 매장 POP, 인쇄",
+                  breadcrumbs=[("POP 카탈로그", f"{SITE}/pop-catalog.html"),
+                               (title, f"{SITE}/pop-templates/{_pop_slug(pop)}.html")])
 
 
 def _catalog_page(pops: list[dict], now_iso: str) -> str:
@@ -1073,7 +1106,10 @@ def _catalog_page(pops: list[dict], now_iso: str) -> str:
 <a class="cta" href="deals.html"><b>POP에 쓸 상품 실제 가격 확인 →</b><small>상품 허브에서 오늘 조건의 가격을 봅니다.</small></a>
 """
     return _shell(title=f"POP 틀 카탈로그 {len(pops)}종 | 나이트호크", desc=f"마트·매장 POP 틀 {len(pops)}종 — 규격·색·문구 슬롯 자동 누적 카탈로그",
-                  canonical=f"{SITE}/pop-catalog.html", body=body, up="", kind="POP 카탈로그")
+                  canonical=f"{SITE}/pop-catalog.html", body=body, up="", kind="POP 카탈로그",
+                  seo_kind="catalog", kw="POP 틀, 매장 POP, 인쇄용 POP, 마트 매대, 가격표",
+                  tags=["POP 카탈로그", "POP 틀"],
+                  breadcrumbs=[("홈", f"{SITE}/"), ("POP 카탈로그", f"{SITE}/pop-catalog.html")])
 
 
 def _hub_page(reg: dict, tools: list[dict], guides: list[dict], pops_count: int) -> str:
@@ -1098,7 +1134,10 @@ def _hub_page(reg: dict, tools: list[dict], guides: list[dict], pops_count: int)
 <div class="list">{guide_cards}</div>
 """
     return _shell(title="무료 웹툴 · 실전 가이드 | 나이트호크", desc="마트·소상공인용 무료 계산기와 실전 가이드 — 설치 없이 바로 계산",
-                  canonical=f"{SITE}/live-tools/index.html", body=body, up="../", kind="웹툴 허브")
+                  canonical=f"{SITE}/live-tools/index.html", body=body, up="../", kind="웹툴 허브",
+                  seo_kind="hub", kw="무료 계산기, 마진 계산기, 부가세 계산기, 마트 계산기, 소상공인 계산기",
+                  tags=["무료 웹툴", "실전 가이드"], en_url=SEO.EN_HUB,
+                  breadcrumbs=[("홈", f"{SITE}/"), ("무료 웹툴", f"{SITE}/live-tools/index.html")])
 
 
 # ── 대장(registry) ───────────────────────────────────────────────────────────
@@ -1228,7 +1267,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
     """회차마다 실제 라이브 페이지를 만들고 배포한다. 어떤 실패도 회차를 멈추지 않는다."""
     t0 = _now()
     out = {"ok": False, "pages": [], "catalog": None, "verified": [], "git": {}, "error": "",
-           "counts": {}, "done_entries": [], "recent": [], "backlog": []}
+           "counts": {}, "done_entries": [], "recent": [], "backlog": [], "en_hub": None}
     try:
         for d in (TOOL_DIR, GUIDE_DIR, POP_DIR):
             if not dry_run:
@@ -1352,11 +1391,18 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                         for kind, obj, rel, url, page, title in rendered if kind == "guide"]
         guides_done = sorted(guides_done, key=lambda g: g.get("at") or "", reverse=True)
         hub_html = _hub_page(reg, tools_done, guides_done, len(pop_all))
+        # ── 영문 진입 페이지(글로벌 유입) — 매 회차 같은 도구 목록으로 다시 만든다 ──
+        en_html = SEO.en_hub_html(TOOL_BANK, guides_count=reg.get("by_type", {}).get("guide", 0),
+                                  pops_count=len(pop_all), updated=_iso()[:10])
         if not dry_run:
             with open(CATALOG_PATH, "w", encoding="utf-8") as f:
                 f.write(catalog_html)
             with open(HUB_PATH, "w", encoding="utf-8") as f:
                 f.write(hub_html)
+            os.makedirs(EN_DIR, exist_ok=True)
+            with open(EN_HUB_PATH, "w", encoding="utf-8") as f:
+                f.write(en_html)
+            out["en_hub"] = {"url": SEO.EN_HUB, "audit": SEO.audit(en_html)}
 
         # 적체 소진분 → 대기열 완료 기록(다음 회차에 다시 쌓이지 않는다)
         back_done = 0
@@ -1405,7 +1451,9 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         if not dry_run:
             try:
                 import publish_adapters as PA
-                ping_urls = [p["url"] for p in out["pages"]] + [f"{SITE}/deals/index.html", f"{SITE}/pop-catalog.html"]
+                ping_urls = [p["url"] for p in out["pages"]] + [
+                    f"{SITE}/deals/index.html", f"{SITE}/pop-catalog.html",
+                    f"{SITE}/live-tools/index.html", SEO.EN_HUB]
                 out["indexnow"] = PA.indexnow_ping(sorted(set(ping_urls)))
             except Exception as exc:                     # noqa: BLE001 - 핑 실패가 회차를 멈추지 않는다
                 out["indexnow"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:160]}
@@ -1580,25 +1628,31 @@ def _related_tools(tool: dict | None, n: int = 3) -> list[dict]:
 
 
 def _write_sitemap(reg: dict, pops: list[dict]) -> None:
-    urls = [((SITE + "/"), _now().strftime("%Y-%m-%d"), "daily", "1.0"),
-            ((DEALS), _now().strftime("%Y-%m-%d"), "weekly", "0.9"),
-            ((SITE + "/pop-catalog.html"), _now().strftime("%Y-%m-%d"), "daily", "0.8"),
-            ((SITE + "/live-tools/index.html"), _now().strftime("%Y-%m-%d"), "daily", "0.9")]
+    """sitemap — 모든 URL 에 hreflang 대체 링크(xhtml:link)를 함께 쓴다(글로벌 색인)."""
+    today = _now().strftime("%Y-%m-%d")
+    hub_ko = SITE + "/live-tools/index.html"
+    hub_en = SEO.EN_HUB
+    rows = [SEO.sitemap_row(SITE + "/", today, "daily", "1.0"),
+            SEO.sitemap_row(DEALS, today, "weekly", "0.9"),
+            SEO.sitemap_row(SITE + "/pop-catalog.html", today, "daily", "0.8"),
+            SEO.sitemap_row(hub_ko, today, "daily", "0.9",
+                            alternates=[("ko", hub_ko), ("en", hub_en), ("x-default", hub_en)]),
+            SEO.sitemap_row(hub_en, today, "daily", "0.9",
+                            alternates=[("en", hub_en), ("ko", hub_ko), ("x-default", hub_en)])]
+    seen = {SITE + "/", DEALS, SITE + "/pop-catalog.html", hub_ko, hub_en}
     for x in sorted(reg["items"], key=lambda i: i.get("at") or "", reverse=True):
         url = x.get("url") or ""
-        if not url or url.rstrip("/") == SITE:
-            continue
-        kind = x.get("type")
-        pr = {"tool": "0.8", "guide": "0.7", "pop": "0.6", "catalog": "0.8"}.get(kind, "0.5")
-        urls.append((url, (x.get("at") or "")[:10] or _now().strftime("%Y-%m-%d"), "weekly", pr))
-    seen, rows = set(), []
-    for url, lm, cf, pr in urls:
-        if url in seen:
+        if not url or url.rstrip("/") == SITE or url in seen:
             continue
         seen.add(url)
-        rows.append(f"<url><loc>{_esc(url)}</loc><lastmod>{lm}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority></url>")
+        kind = x.get("type")
+        pr = {"tool": "0.8", "guide": "0.7", "pop": "0.6", "catalog": "0.8"}.get(kind, "0.5")
+        # 영문판이 실제로 있는 페이지는 허브 한 쌍뿐이다 — 없는 영어판 hreflang 은 쓰지 않는다.
+        alts = [("ko", url), ("x-default", url)]
+        rows.append(SEO.sitemap_row(url, (x.get("at") or "")[:10] or today, "weekly", pr, alternates=alts))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+           '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
            + "\n".join(rows) + "\n</urlset>\n")
     with open(SITEMAP_PATH, "w", encoding="utf-8") as f:
         f.write(xml)

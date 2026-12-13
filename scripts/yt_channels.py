@@ -48,6 +48,10 @@ LEDGER = os.path.join(ROOT, "data", "yt-channels-publish.json")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 OUT = os.path.join(ROOT, "data", "_outbox", "yt")
 
+# 해외 결제·제휴 허브 — 글로벌 타겟 영상 설명란 하단에 항상 같은 주소를 붙인다(2026-12-13 대표 지시).
+HUB_GUMROAD = "https://moneyarchivelab.gumroad.com"
+HUB_LINKTREE = "https://litt.ly/moneyarchivelab"
+
 SLIDE_SEC = 5.0            # 장면당 초
 MIN_SLIDE_INK = 0.005      # PNG 글자 픽셀 ≥ 0.5%
 MIN_FRAME_INK = 0.004      # 인코딩 프레임 글자 픽셀 ≥ 0.4%
@@ -211,14 +215,19 @@ def render_slide(ch: dict, slide: dict, path: str, *, with_text: bool = True,
 
     head = str(slide.get("head") or "")
     sub = str(slide.get("sub") or "")
+    en = str(slide.get("en") or "")
     hf = font(92, head_font)
     sf = font(42, body_font)
+    ef = font(36, body_font)
     head_lines = _wrap(d, head, hf, W - m * 2)[:6]
     sub_lines = _wrap(d, sub, sf, W - m * 2)[:4] if sub else []
+    en_lines = _wrap(d, en, ef, W - m * 2)[:3] if en else []
 
     top_limit = 210 + chip_h + 120
     bottom_limit = H - 560
-    block = len(head_lines) * int(hf.size * 1.24) + (44 + len(sub_lines) * int(sf.size * 1.5) if sub_lines else 0)
+    block = (len(head_lines) * int(hf.size * 1.24)
+             + (44 + len(sub_lines) * int(sf.size * 1.5) if sub_lines else 0)
+             + (26 + len(en_lines) * int(ef.size * 1.5) if en_lines else 0))
     y = max(top_limit, top_limit + (bottom_limit - top_limit - block) // 2)
 
     # 머리글 아래 짧은 강조선 — 빈 공간을 잡아준다.
@@ -233,6 +242,14 @@ def render_slide(ch: dict, slide: dict, path: str, *, with_text: bool = True,
             for line in sub_lines:
                 d.text((m, y), line, font=sf, fill=ink_sub)
                 y += int(sf.size * 1.5)
+        if en_lines:
+            # 영문 병기 — 전세계 시청자가 화면만으로 뜻을 읽게 한다(이중언어 화면 키워드).
+            y += 26
+            d.rounded_rectangle([m, y - 4, m + 58, y + 2], radius=3, fill=accent)
+            y += 18
+            for line in en_lines:
+                d.text((m, y), line, font=ef, fill=accent)
+                y += int(ef.size * 1.5)
 
     # 꼬리 — 채널 핸들 + 장면 번호
     foot = str(ch.get("handle") or "")
@@ -273,11 +290,12 @@ def verify_slides(ch: dict, script: dict, workdir: str) -> dict:
         bg = os.path.join(workdir, f"s{i}_bg.png")
         render_slide(ch, sl, png, with_text=True, index=i, total=len(slides))
         render_slide(ch, sl, bg, with_text=False, index=i, total=len(slides))
-        text = f"{sl.get('kicker', '')}{sl.get('head', '')}{sl.get('sub', '')}"
+        text = f"{sl.get('kicker', '')}{sl.get('head', '')}{sl.get('sub', '')}{sl.get('en', '')}"
         if len(re.sub(r"\s", "", text)) < 6:
             problems.append(f"장면{i + 1}: 글자가 6자 미만")
-        miss_head = font_coverage(sl.get("head", "") + sl.get("kicker", ""), th.get("font_head", "NanumGothic-Bold"))
-        miss_body = font_coverage(sl.get("sub", ""), th.get("font_body", "NanumGothic-Regular"))
+        miss_head = font_coverage(sl.get("head", "") + sl.get("kicker", "") + sl.get("en", ""),
+                                  th.get("font_head", "NanumGothic-Bold"))
+        miss_body = font_coverage(sl.get("sub", "") + sl.get("en", ""), th.get("font_body", "NanumGothic-Regular"))
         if miss_head or miss_body:
             problems.append(f"장면{i + 1}: 폰트에 없는 글자 {''.join(miss_head + miss_body)[:12]}")
         r = ink_ratio(png, bg)
@@ -555,8 +573,13 @@ def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: floa
 def copy_gate(ch_key: str, ch: dict, script: dict) -> tuple[bool, str]:
     import content_policy as CP
     import security_gate as SG
-    text = "\n".join([script.get("title", ""), script.get("caption", "")] +
-                     [f"{s.get('kicker', '')} {s.get('head', '')} {s.get('sub', '')}" for s in script.get("slides") or []])
+    i18n_text = " ".join(
+        f"{v.get('title', '')} {v.get('description', '')}"
+        for v in (script.get("i18n") or {}).values() if isinstance(v, dict))
+    text = "\n".join([script.get("title", ""), script.get("caption", ""),
+                     script.get("title_en", ""), script.get("caption_en", ""), i18n_text] +
+                     [f"{s.get('kicker', '')} {s.get('head', '')} {s.get('sub', '')} {s.get('en', '')}"
+                      for s in script.get("slides") or []])
     ok, why = CP.promo_block(text)
     if not ok:
         return False, why
@@ -654,15 +677,143 @@ def _ledger() -> dict:
     return d
 
 
+def _hash_tags(ch: dict, limit: int = 7) -> list[str]:
+    """설명란 해시태그 — 채널 태그 + #Shorts, 5~8개 유지(2026-12-13 대표 지시 '매번 해시태그')."""
+    tags = [str(t).strip() for t in (ch.get("hashtags") or []) if str(t).strip()]
+    if not any(t.lower() == "#shorts" for t in tags):
+        tags.append("#Shorts")
+    seen, out = set(), []
+    for t in tags:
+        t = t if t.startswith("#") else "#" + t.lstrip("#")
+        t = re.sub(r"\s+", "", t)
+        if t.lower() in seen:
+            continue
+        seen.add(t.lower())
+        out.append(t)
+    out = out[:limit]
+    while len(out) < 5:                                   # 5개 미만이면 주제 태그로 메운다
+        out.append({0: "#money", 1: "#tips", 2: "#life", 3: "#howto"}[len(out)])
+    return out
+
+
+def _search_tags(ch: dict, script: dict, limit: int = 15) -> list[str]:
+    """검색용 태그 — 영문+한국어 10개 이상(YouTube tags)."""
+    g = ch.get("global") or {}
+    tags: list[str] = []
+    for t in (g.get("tags_en") or []):
+        tags.append(str(t))
+    for t in (ch.get("hashtags") or []):
+        tags.append(str(t).lstrip("#"))
+    title_en = str(script.get("title_en") or "")
+    if title_en:
+        tags.append(title_en[:60])
+    tags += [str(script.get("title") or "")[:60], "shorts", "숏츠"]
+    seen, out = set(), []
+    for t in tags:
+        t = t.strip()
+        if not t or t.lower() in seen:
+            continue
+        seen.add(t.lower())
+        out.append(t[:100])
+    # 10개 미만이면 채널 주제로 채운다(빈 태그 배열 금지).
+    filler = ["free tools", "daily tips", "korean", "how to", "money", "productivity",
+              "calm", "shorts video", "self improvement", "life tips"]
+    i = 0
+    while len(out) < 10 and i < len(filler):
+        if filler[i].lower() not in seen:
+            out.append(filler[i])
+            seen.add(filler[i].lower())
+        i += 1
+    return out[:limit]
+
+
+def _cta(lang: str) -> str:
+    label = {"en": "Free calculators & digital downloads",
+             "ko": "무료 계산기 · 디지털 자료",
+             "ja": "無料ツール・ダウンロード",
+             "es": "Calculadoras y descargas gratis"}.get(lang, "Free calculators & digital downloads")
+    return f"{label}:\n• {HUB_GUMROAD}\n• {HUB_LINKTREE}"
+
+
+def caption_srt(ch: dict, script: dict, lang: str = "") -> str:
+    """장면 문안을 자막(.srt)으로. lang='en' 이면 영문 줄(없으면 문안 그대로)을 쓴다."""
+    def ts(sec: float) -> str:
+        h, rem = divmod(int(sec), 3600)
+        m, s = divmod(rem, 60)
+        ms = int(round((sec - int(sec)) * 1000))
+        return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+    rows = []
+    for i, sl in enumerate(script.get("slides") or []):
+        t0, t1 = i * SLIDE_SEC + 0.2, (i + 1) * SLIDE_SEC - 0.2
+        head = re.sub(r"\s+", " ", str(sl.get("head") or "")).strip()
+        sub = re.sub(r"\s+", " ", str(sl.get("sub") or "")).strip()
+        en = re.sub(r"\s+", " ", str(sl.get("en") or "")).strip()
+        if lang == "en":
+            text = en
+            if not text:
+                continue                      # 영문 줄이 없으면 영어 자막을 만들지 않는다(빈 자막 금지)
+        else:
+            text = " — ".join(x for x in (head, sub) if x)
+        rows.append(f"{len(rows) + 1}\n{ts(t0)} --> {ts(t1)}\n{text}\n")
+    return "\n".join(rows)
+
+
+def _strip_hash_lines(text: str) -> str:
+    """문안 끝에 붙은 #해시태그 줄을 걷어낸다 — 설명란 해시태그는 _hash_tags 로 한 번만 붙인다."""
+    keep = []
+    for line in str(text or "").splitlines():
+        toks = line.split()
+        if toks and sum(1 for t in toks if t.startswith("#")) >= max(1, len(toks) - 1):
+            continue
+        keep.append(line)
+    return "\n".join(keep).strip()
+
+
 def _meta(ch: dict, script: dict) -> dict:
-    seen: list[str] = []
-    for t in list(ch.get("hashtags") or []) + ["#Shorts"]:
-        tag = t.lstrip("#").strip()
-        if tag and tag.lower() not in [s.lower() for s in seen]:
-            seen.append(tag)
-    caption = str(script.get("caption") or "").strip()
-    desc = caption + "\n\n" + " ".join(ch.get("hashtags") or []) + "\n" + str(ch.get("handle") or "")
-    return {"title": str(script.get("title") or "")[:95], "desc": desc[:4800], "tags": seen[:15]}
+    """업로드 머리말 — 제목(한/영 병기)·설명(요약+링크+#해시태그)·태그 10개 이상·현지화.
+
+    2026-12-13 대표 지시: "올릴때 영상설명이나 이런것도 매번해라 · 국제설정 자기나라위주로".
+    """
+    g = ch.get("global") or {}
+    mode = g.get("mode") or ("english" if ch.get("language") == "en" else "bilingual")
+    lang = g.get("primary") or ch.get("language") or "ko"
+    title_ko = str(script.get("title") or "").strip()
+    title_en = str(script.get("title_en") or "").strip()
+    if mode == "bilingual" and title_en:
+        title = f"{title_ko} | {title_en}"[:95]
+    else:
+        title = (title_ko or title_en)[:95]
+
+    hashtags = _hash_tags(ch)
+    tagline = " ".join(hashtags)
+    caption = _strip_hash_lines(script.get("caption"))
+    caption_en = _strip_hash_lines(script.get("caption_en"))
+    parts = [caption]
+    if caption_en and caption_en not in caption and mode == "bilingual":
+        parts.append("— In English —\n" + caption_en)
+    desc = "\n\n".join(p for p in parts if p)
+    desc += "\n\n" + tagline + "\n" + str(ch.get("handle") or "")
+    desc += "\n\n" + _cta(lang if lang in ("ko", "en") else "en")
+    desc = desc.strip()[:4800]
+
+    # 현지화 — 자기 나라 언어로 보이게(기준 언어는 제외, YouTube 규칙).
+    locs: dict[str, dict] = {}
+    for code in (g.get("locales") or []):
+        it = (script.get("i18n") or {}).get(code)
+        if not it:
+            continue
+        t = str(it.get("title") or "").strip()
+        d = str(it.get("description") or "").strip()
+        if not t and not d:
+            continue
+        locs[code] = {"title": t[:95], "description": (d + "\n\n" + tagline + "\n" + _cta(code))[:4800]}
+
+    return {"title": title, "desc": desc, "tags": _search_tags(ch, script),
+            "hashtags": hashtags, "localizations": locs,
+            "default_language": g.get("defaultLanguage") or ("en-US" if lang == "en" else "ko-KR"),
+            "default_audio_language": g.get("defaultAudioLanguage") or ("en-US" if lang == "en" else "ko-KR"),
+            "mode": mode, "primary": lang}
 
 
 def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
@@ -713,13 +864,39 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
     import social_publish as SP
     r = SP.youtube_upload(made["video"], made["title"], made["desc"],
                           privacy=(os.environ.get("YT_PRIVACY") or ch.get("privacy") or "private"),
-                          tags=made["tags"], token_env=ch.get("token_env") or "YOUTUBE_REFRESH_TOKEN")
+                          tags=made["tags"], token_env=ch.get("token_env") or "YOUTUBE_REFRESH_TOKEN",
+                          localizations=made.get("localizations"),
+                          default_language=made.get("default_language") or "",
+                          default_audio_language=made.get("default_audio_language") or "")
+    # ── 자막 트랙(이중언어) — 영상은 이미 살아 있다. 자막 실패는 기록만 하고 계속한다. ──
+    caps: dict = {}
+    if r.get("ok") and r.get("video_id"):
+        vid = r["video_id"]
+        primary = made.get("primary") or "ko"
+        tracks = [(primary, "한국어" if primary == "ko" else "English")]
+        if made.get("mode") == "bilingual" and primary != "en":
+            tracks.append(("en", "English"))
+        for i, (code, name) in enumerate(tracks):
+            srt = caption_srt(ch, script, "en" if code == "en" else "")
+            if not srt.strip():
+                caps[code] = {"ok": False, "skipped": "자막 문안 없음"}
+                continue
+            try:
+                caps[code] = SP.youtube_caption_upload(
+                    vid, srt, language=code, name=name, is_draft=(i > 0),
+                    token_env=ch.get("token_env") or "YOUTUBE_REFRESH_TOKEN")
+            except Exception as exc:                      # noqa: BLE001 - 자막 오류가 업로드를 되돌리지 않는다
+                caps[code] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:160]}
     ledger = _ledger()
     ledger["items"] = (ledger.get("items") or []) + [{
         "at": _iso(), "channel": ch_key, "script": script.get("id"), "title": made["title"],
         "ok": bool(r.get("ok")), "url": r.get("url") or "", "video_id": r.get("video_id") or "",
         "privacy": r.get("privacy") or "", "error": r.get("error") or r.get("skipped") or "",
         "seconds": made["seconds"], "verify": made["verify"],
+        "tags": made["tags"], "hashtags": made["hashtags"],
+        "localizations": sorted((made.get("localizations") or {}).keys()),
+        "default_language": made.get("default_language"), "captions": caps,
+        "desc_len": len(made["desc"]),
     }]
     ledger["items"] = ledger["items"][-200:]
     ledger["updated_at"] = _iso()
@@ -732,7 +909,8 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
         pass
     return {"ok": True, "url": r.get("url"), "video_id": r.get("video_id"),
             "privacy": r.get("privacy"), "title": made["title"], "seconds": made["seconds"],
-            "verify": made["verify"]}
+            "verify": made["verify"], "localizations": r.get("localizations"),
+            "captions": caps, "tags": len(made["tags"]), "hashtags": made["hashtags"]}
 
 
 def next_script(ch_key: str, ch: dict) -> dict:

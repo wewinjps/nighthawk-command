@@ -130,23 +130,26 @@ def candidates(channel: str, ledger: dict) -> list[dict]:
 
 # ── 문안 ────────────────────────────────────────────────────────────────────
 def _base(item: dict) -> tuple[str, str]:
-    """(제목, 본문 캡션). 대기열 카드의 '캡션 초안'을 그대로 쓴다."""
+    """(제목, 본문 캡션 원문). 글로벌 캡션 조립은 global_social 한 곳에서만 한다(이중 포장 금지)."""
     import social_dispatch as SD
-    return SD._clean_title(item.get("title") or ""), SD._caption(item)
+    body = str(item.get("body") or "")
+    m = re.search(r"본문\(캡션/설명\):\s*\n\"(.+?)\"\s*\n", body, re.S)
+    caption = m.group(1).strip() if m else ""
+    if not caption:
+        caption = " ".join(x for x in SD._hook(item) if x) or SD._clean_title(item.get("title") or "")
+    return SD._clean_title(item.get("title") or ""), caption
 
 
 def caption_for(channel: str, item: dict, card_url: str = "") -> str:
-    """채널별로 문장을 다르게 다듬는다(같은 문구 복사는 도배 신호)."""
+    """채널별 글로벌 캡션 — 2줄 훅 + 핵심 요약 + 영문 한 줄 + 글로벌 해시태그."""
+    import global_social as GS
+    import social_dispatch as SD
     title, body = _base(item)
-    if channel == "facebook":
-        head = f"{title}\n\n" if title else ""
-        tail = f"\n\n자세히 보기 → {DEALS}"
-        return (head + body + tail)[:4900]
-    # threads: 500자 제한 — 첫 두 문단 + 링크
-    short = re.sub(r"\s+", " ", body).strip()
-    short = short[:380].rsplit(" ", 1)[0] if len(short) > 380 else short
-    head = f"{title}\n" if title else ""
-    return (head + short + f"\n\n{DEALS}")[:500]
+    extra = []
+    m = re.search(r"해시태그:\s*(.+)", str(item.get("body") or ""))
+    if m:
+        extra = [t for t in re.split(r"[\s,]+", m.group(1)) if t.startswith("#")]
+    return GS.caption(channel, title=title, body=body, link=DEALS, extra_tags=extra)
 
 
 # ── 컨셉 카드(대기열이 비었을 때) ──────────────────────────────────────
@@ -198,7 +201,11 @@ def publish_concept(channel: str, key: str, ch: dict, script: dict, dry: bool = 
     Image.open(png).convert("RGB").save(path, "JPEG", quality=92, optimize=True)
     rel = f"assets/social/{os.path.basename(path)}"
     caption = script.get("caption") or ""
-    tail = "\n\n" + " ".join(ch.get("hashtags") or [])
+    import global_social as GS
+    extra = [t for t in (ch.get("hashtags") or [])]
+    caption = GS.caption(channel, title=str(script.get("title") or ""), body=caption,
+                         link=DEALS, extra_tags=extra)
+    tail = ""
     if dry:
         return {"ok": True, "dry": True, "asset": rel, "ink": round(ratio, 4),
                 "caption": (caption + tail)[:200]}

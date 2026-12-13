@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T10:32:05+09:00",
+  "updated_at": "2026-12-13T10:33:53+09:00",
   "count": 12,
   "ready": 5,
   "adapters": [
@@ -112,8 +112,8 @@
         "YOUTUBE_CLIENT_SECRET",
         "YOUTUBE_REFRESH_TOKEN"
       ],
-      "ready": true,
-      "state": "가동",
+      "ready": false,
+      "state": "대기(키 필요)",
       "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
       "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
       "actor": "나이트",
@@ -147,8 +147,8 @@
       "requires": [
         "TELEGRAPH_ACCESS_TOKEN"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
+      "ready": true,
+      "state": "가동",
       "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
       "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
       "actor": "나이트",

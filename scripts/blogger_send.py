@@ -82,6 +82,20 @@ def html_of(md: str) -> str:
     return "\n".join(out)
 
 
+def hangul_ratio(text: str) -> float:
+    """한글 글자 비율 — 영문 블로그에 한국어 글이 섞이는 것을 막는 기준(2026-12-13 지시)."""
+    chars = [c for c in str(text or "") if not c.isspace()]
+    if not chars:
+        return 0.0
+    ko = sum(1 for c in chars if "가" <= c <= "힣")
+    return ko / len(chars)
+
+
+def is_english(text: str, limit: float = 0.06) -> bool:
+    """영문 전용 기준 — 한글 비율 6% 미만이면 영어 글. (제목·소제목 정도의 한글은 허용하지 않는다)"""
+    return hangul_ratio(text) < limit
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
@@ -91,6 +105,7 @@ def main() -> int:
     if not addr:
         print("BLOGGER_POST_EMAIL 없음(vault 값) — 중단", file=sys.stderr)
         return 2
+    addr_ko = (os.environ.get("BLOGGER_POST_EMAIL_KO") or "").strip()   # 한국어 전용 블로그(있으면)
 
     log = load(LOG, {"schema": 1, "days": {}, "items": []})
     today = now().strftime("%Y-%m-%d")
@@ -106,7 +121,23 @@ def main() -> int:
     if not cands:
         print("발행감 없음(이미 다 나갔거나 본문이 짧음)")
         return 0
-    item = cands[0]
+    # ── 언어별 분리 발행(2026-12-13 대표 지시) ────────────────────────────────
+    #   영문 블로그(moneyarchivelab.blogspot.com)에는 100% 영문 글만. 한국어 글은 한국어 블로그
+    #   (BLOGGER_POST_EMAIL_KO)로 보내고, 그 주소가 없으면 발행하지 않고 사유를 남긴다.
+    eng = [x for x in cands if is_english(f"{x.get('title', '')} {x.get('body', '')}")]
+    kor = [x for x in cands if not is_english(f"{x.get('title', '')} {x.get('body', '')}")]
+    if eng:
+        item, target_addr, target_lang = eng[0], addr, "en"
+    elif addr_ko:
+        item, target_addr, target_lang = kor[0], addr_ko, "ko"
+    else:
+        skipped = [{"id": x.get("id"), "title": (x.get("title") or "")[:60],
+                    "why": "한국어 글 — 영문 블로그 발행 금지(한국어 블로그 주소 미설정)"} for x in kor[:5]]
+        log["skipped"] = (log.get("skipped") or [])[-50:] + skipped
+        log["updated_at"] = now().isoformat(timespec="seconds")
+        save(LOG, log)
+        print(f"발행감 없음 — 영문 글 0건 · 한국어 글 {len(kor)}건은 영문 블로그에 보내지 않음(사유 기록)")
+        return 0
 
     import publish_adapters as PA
     post = PA.finalize(item["body"], item.get("title", ""), PA.DEALS)
@@ -114,7 +145,7 @@ def main() -> int:
     title = post["title"][:150]
 
     print(f"제목: {title}")
-    print(f"본문: {len(post['body'])}자 · 받는 곳: {addr[:6]}…@blogger.com")
+    print(f"언어: {target_lang} · 본문: {len(post['body'])}자 · 받는 곳: {target_addr[:6]}…@blogger.com")
     if args.dry:
         return 0
 
@@ -123,12 +154,14 @@ def main() -> int:
     body_path = os.path.join(tmpdir, "blogger_body.html")
     with open(body_path, "w", encoding="utf-8") as f:
         f.write(html)
-    to = f"wewinjps.{addr}@blogger.com"
+    to = f"wewinjps.{target_addr}@blogger.com"
     r = subprocess.run(["gog", "gmail", "send", "--to", to, "--subject", title, "--body-file", body_path],
                        capture_output=True, text=True, timeout=120)
     ok = r.returncode == 0 and '"ok": true' in (r.stdout or "")
     log.setdefault("items", []).insert(0, {"at": now().isoformat(timespec="seconds"), "id": item.get("id"),
-                                          "title": title, "ok": ok, "error": (r.stderr or r.stdout or "")[:200]})
+                                          "title": title, "ok": ok, "lang": target_lang,
+                                          "hangul": round(hangul_ratio(f"{item.get('title','')} {item.get('body','')}"), 3),
+                                          "error": (r.stderr or r.stdout or "")[:200]})
     log["items"] = log["items"][:200]
     if ok:
         log.setdefault("days", {})[today] = int((log.get("days") or {}).get(today, 0)) + 1

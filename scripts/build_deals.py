@@ -21,6 +21,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
 OUT = os.path.join(ROOT, "deals.html")
 
 DEALS_HUB = "https://wewinjps.github.io/nighthawk-command/deals.html"
@@ -360,8 +361,33 @@ def build() -> str:
 """
 
 
+def _with_seo(page: str) -> str:
+    """글로벌 머리말(OG·Twitter·JSON-LD·keywords·hreflang)을 deals.html 에 일관되게 박는다.
+
+    페이지 본문은 그대로 두고 <head> 의 옛 OG 4줄만 seo_global 결과로 바꿉니다.
+    (본문 f-string 의 중괄호와 부딪히지 않게 만든 뒤에 치환)
+    """
+    import seo_global as SEO
+    seo = SEO.head_block(
+        title="오늘 볼 만한 직구·K-뷰티 — MoneyArchiveLab Deals",
+        desc=("로켓직구 18종과 해외 K-뷰티·아마존 제휴 링크를 한 페이지에 모았습니다. "
+              "브라우저 언어·시간대로 순서만 바뀌고 링크는 직접 눌러야 열립니다. 대가성 고지 표시."),
+        canonical=DEALS_HUB, kind="deals", kw="직구, K-뷰티, 아마존, 쿠팡 제휴, 해외 직구, deals",
+        tags=["deals"], en_url=SEO.EN_HUB,
+        breadcrumbs=[("홈", "https://wewinjps.github.io/nighthawk-command/"),
+                     ("상품 허브", DEALS_HUB)])
+    old = re.search(r'<meta property="og:type"[^>]*>.*?<meta property="og:url"[^>]*>', page, re.S)
+    if old:
+        page = page[:old.start()] + seo + page[old.end():]
+    else:
+        page = page.replace("<style>", seo + "<style>", 1)
+    page = page.replace("<meta name=\"robots\" content=\"index,follow\">",
+                        "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">", 1)
+    return page.replace("<body>", "<body>\n" + SEO.lang_notice_html(), 1)
+
+
 def main() -> None:
-    page = build()
+    page = _with_seo(build())
     if "--check" in sys.argv:
         try:
             cur = open(OUT, encoding="utf-8").read()

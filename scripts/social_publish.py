@@ -54,6 +54,10 @@ STATUS_PATH = os.path.join(ROOT, "data", "social-api-status.json")
 GOOGLE_TOKEN = "https://oauth2.googleapis.com/token"
 YT_UPLOAD = ("https://www.googleapis.com/upload/youtube/v3/videos"
              "?uploadType=resumable&part=snippet,status")
+# localizations(언어별 제목·설명)를 싣을 때는 part 에 localizations 를 반드시 포함해야 한다.
+YT_UPLOAD_LOC = ("https://www.googleapis.com/upload/youtube/v3/videos"
+                 "?uploadType=resumable&part=snippet,status,localizations")
+YT_CAPTIONS = "https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart"
 YT_CHANNELS = "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true"
 PIN_API = "https://api.pinterest.com/v5"
 GRAPH = "https://graph.facebook.com/v21.0"
@@ -162,40 +166,116 @@ def youtube_access_token(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> tuple[str,
 
 def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "private",
                    tags: list[str] | None = None, category_id: str = "22",
-                   token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
-    """영상 1편 업로드. privacy: private|unlisted|public. token_env 로 채널을 고른다."""
+                   token_env: str = "YOUTUBE_REFRESH_TOKEN",
+                   *, localizations: dict | None = None, default_language: str = "",
+                   default_audio_language: str = "") -> dict:
+    """영상 1편 업로드. privacy: private|unlisted|public. token_env 로 채널을 고른다.
+
+    2026-12-13 대표 지시 — "올릴때 영상설명이나 이런것도 매번해라 · 국제설정 자기나라위주로":
+      · `localizations` (en·ko·ja·es …) 를 함께 보내면 시청자 언어 설정에 맞춰 제목·설명이 그 언어로 보인다.
+      · `default_language`/`default_audio_language` 는 영상의 기준 언어(검색·자막 정렬에 쓰인다).
+      · 설명이 비어 있으면 업로드하지 않는다(빈 설명 금지).
+    """
     token, err = youtube_access_token(token_env)
     if err:
         return {"ok": False, "skipped": err}
     if not path or not os.path.exists(path):
         return {"ok": False, "skipped": f"영상 파일 없음({path})"}
-    meta = {"snippet": {"title": title[:95], "description": (desc or "")[:4900],
-                        "categoryId": category_id, "tags": (tags or [])[:15]},
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+    if not str(desc or "").strip():
+        return {"ok": False, "skipped": "설명(description) 비어 있음 — 매 영상 설명 필수"}
+    snippet = {"title": title[:95], "description": (desc or "")[:4900],
+               "categoryId": category_id, "tags": (tags or [])[:15]}
+    if default_language:
+        snippet["defaultLanguage"] = default_language
+    if default_audio_language:
+        snippet["defaultAudioLanguage"] = default_audio_language
+    meta: dict = {"snippet": snippet,
+                  "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+    loc = {k: v for k, v in (localizations or {}).items()
+           if isinstance(v, dict) and (v.get("title") or v.get("description"))}
+    if loc:
+        meta["localizations"] = {k: {"title": str(v.get("title") or "")[:95],
+                                      "description": str(v.get("description") or "")[:4900]}
+                                  for k, v in list(loc.items())[:20]}
+    url = YT_UPLOAD_LOC if loc else YT_UPLOAD
     st, body, headers, s_tries = call_retry(
-        lambda: req(YT_UPLOAD, method="POST",
+        lambda: req(url, method="POST",
                     headers={"Authorization": "Bearer " + token,
                              "Content-Type": "application/json; charset=UTF-8",
                              "X-Upload-Content-Type": "video/mp4"},
                     body=meta),
         tries=3, base=4.0, cap=30.0)
+    # 현지화가 거절되면(400) 현지화 없이 한 번 다시 — 영상은 반드시 나가야 한다.
+    if loc and st not in (200,) and 400 <= int(st or 0) < 500:
+        meta.pop("localizations", None)
+        st, body, headers, s_tries = call_retry(
+            lambda: req(YT_UPLOAD, method="POST",
+                        headers={"Authorization": "Bearer " + token,
+                                 "Content-Type": "application/json; charset=UTF-8",
+                                 "X-Upload-Content-Type": "video/mp4"},
+                        body=meta),
+            tries=2, base=3.0, cap=15.0)
+        if st == 200 and headers.get("Location"):
+            print(f"[yt] 현지화 거절({str(body)[:80]}) → 현지화 없이 업로드")
     if st != 200 or not headers.get("Location"):
         return {"ok": False, "error": f"업로드 세션 실패 HTTP {st} {str(body)[:200]}",
                 "error_kind": classify(st, body), "attempts": s_tries}
-    loc = headers["Location"]
+    loc_url = headers["Location"]
     payload = open(path, "rb").read()
     st2, body2, _h2, p_tries = call_retry(
-        lambda: req(loc, method="PUT", headers={"Content-Type": "video/mp4",
-                                                "Content-Length": str(len(payload))},
+        lambda: req(loc_url, method="PUT", headers={"Content-Type": "video/mp4",
+                                                     "Content-Length": str(len(payload))},
                     body=payload, timeout=300),
         tries=3, base=6.0, cap=60.0)
     if st2 in (200, 201) and isinstance(body2, dict) and body2.get("id"):
         vid = body2["id"]
         return {"ok": True, "video_id": vid, "url": "https://youtu.be/" + vid,
                 "privacy": (body2.get("status") or {}).get("privacyStatus", ""),
+                "localizations": sorted(meta.get("localizations", {}).keys()),
+                "default_language": default_language or "",
                 "attempts": s_tries + p_tries}
     return {"ok": False, "error": f"업로드 실패 HTTP {st2} {str(body2)[:200]}",
             "error_kind": classify(st2, body2), "attempts": s_tries + p_tries}
+
+
+def _multipart(parts: list[tuple[str, str, bytes]]) -> tuple[bytes, str]:
+    """multipart/related 본문을 직접 만든다(외부 라이브러리 0)."""
+    b = "===nighthawk" + str(int(time.time() * 1000))
+    out = b""
+    for ctype, disp, data in parts:
+        out += f"--{b}\r\nContent-Type: {ctype}\r\n".encode()
+        if disp:
+            out += f"Content-Disposition: {disp}\r\n".encode()
+        out += b"\r\n" + data + b"\r\n"
+    out += f"--{b}--\r\n".encode()
+    return out, f"multipart/related; boundary={b}"
+
+
+def youtube_caption_upload(video_id: str, srt_text: str, *, language: str = "en",
+                           name: str = "English", token_env: str = "YOUTUBE_REFRESH_TOKEN",
+                           is_draft: bool = False) -> dict:
+    """자막 트랙 1개 업로드 (captions.insert, multipart).
+
+    실패해도 영상은 그대로 살아 있어야 하므로 호출부는 결과를 기록만 하고 계속 간다.
+    범위(scope)가 없으면 403 이 온다 — 그때는 '자막은 화면·설명의 이중언어로 대신한다'로 남긴다.
+    """
+    token, err = youtube_access_token(token_env)
+    if err:
+        return {"ok": False, "skipped": err}
+    if not video_id or not (srt_text or "").strip():
+        return {"ok": False, "skipped": "자막 본문 없음"}
+    snippet = {"videoId": video_id, "language": language, "name": name[:150], "isDraft": bool(is_draft)}
+    body, ctype = _multipart([("application/json; charset=UTF-8", "", json.dumps(snippet).encode("utf-8")),
+                              ("application/octet-stream", 'form-data; name="file"; filename="caption.srt"',
+                               srt_text.encode("utf-8"))])
+    st, res, _hd, tries = call_retry(
+        lambda: req(YT_CAPTIONS, method="POST",
+                    headers={"Authorization": "Bearer " + token, "Content-Type": ctype}, body=body),
+        tries=2, base=3.0, cap=15.0)
+    if st in (200, 201) and isinstance(res, dict) and res.get("id"):
+        return {"ok": True, "caption_id": res["id"], "language": language, "name": name}
+    msg = res.get("error", {}).get("message") if isinstance(res, dict) and isinstance(res.get("error"), dict) else str(res)[:200]
+    return {"ok": False, "error": f"자막 업로드 HTTP {st} {msg}", "attempts": tries}
 
 
 def youtube_probe(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:

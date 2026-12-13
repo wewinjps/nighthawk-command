@@ -248,8 +248,13 @@ def _hook(item: dict) -> tuple[str, str]:
     return line.rstrip(" ."), ""
 
 
-def _caption(item: dict) -> str:
-    """본문 '본문(캡션/설명)' 인용문 + 해시태그 → 그대로 올릴 캡션."""
+def _caption(item: dict, channel: str = "instagram") -> str:
+    """본문 '본문(캡션/설명)' 인용문 + 해시태그 → 글로벌 캡션(2줄 훅 + 영문 요약 + 글로벌 태그).
+
+    2026-12-13 대표 지시 — "전세계인이 내꺼 잘 볼수있는 자체설계": 캡션 맨 위 두 줄은 훅,
+    아래에 영문 검색 요약과 글로벌 해시태그를 붙인다(스크롤을 멈추게 하는 순서).
+    """
+    import global_social as GS
     body = str(item.get("body") or "")
     m = re.search(r"본문\(캡션/설명\):\s*\n\"(.+?)\"\s*\n", body, re.S)
     caption = m.group(1).strip() if m else ""
@@ -257,11 +262,11 @@ def _caption(item: dict) -> str:
         hook = _hook(item)
         caption = " ".join(x for x in hook if x) or _clean_title(item.get("title") or "")
     tags = re.search(r"해시태그:\s*(.+)", body)
-    if tags:
-        caption = caption + "\n\n" + tags.group(1).strip()
-    elif item.get("tags"):
-        caption = caption + "\n\n" + " ".join(f"#{t}" for t in item["tags"][:8])
-    return caption[:2180]
+    extra = [t.strip() for t in re.split(r"[\s,]+", tags.group(1)) if t.strip().startswith("#")] if tags else []
+    if not extra and item.get("tags"):
+        extra = [f"#{t}" for t in item["tags"][:6]]
+    return GS.caption(channel, title=_clean_title(item.get("title") or ""), body=caption,
+                      link=f"{SITE}/live-tools/index.html", extra_tags=extra)
 
 
 def _clean_title(title: str) -> str:
@@ -716,6 +721,16 @@ def _trim_assets() -> None:
         pass
 
 
+# ── 글로벌 피크타임 슬롯 ───────────────────────────────────────────────────
+def _slot() -> dict:
+    """지금이 US·EU·KR 피크인지(기록용). 피크가 아니어도 발행은 막지 않는다."""
+    try:
+        import global_social as GS
+        return GS.peak_slot()
+    except Exception:                                     # noqa: BLE001
+        return {"slot": ""}
+
+
 # ── 후보 고르기 ──────────────────────────────────────────────────────────────
 def _published_ids(ledger: dict) -> set[str]:
     keys = set()
@@ -797,7 +812,7 @@ def _guarded(channel: str, item: dict) -> dict:
 def publish_instagram(item: dict, dry: bool = False) -> dict:
     import social_publish as SP
     plan = _plan_for(item)
-    caption = _caption(item)
+    caption = _caption(item, "instagram")
     slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "card").lower())[:50] or "card"
     path = os.path.join(ASSET_DIR, f"ig-{slug}.jpg")
     os.makedirs(ASSET_DIR, exist_ok=True)
@@ -822,6 +837,7 @@ def publish_instagram(item: dict, dry: bool = False) -> dict:
 
 def publish_youtube(item: dict, dry: bool = False) -> dict:
     import social_publish as SP
+    import global_social as GS
     plan = _plan_for(item)
     os.makedirs(WORK, exist_ok=True)
     slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "short").lower())[:50] or "short"
@@ -829,17 +845,26 @@ def publish_youtube(item: dict, dry: bool = False) -> dict:
     built = build_short(plan, item, mp4)
     if not built.get("ok"):
         return {"ok": False, "error": built.get("error")}
-    title = _clean_title(_draft_title(item) or plan["headline"])[:95] or "피클 쇼츠"
-    desc = _caption(item) + "\n\n#Shorts"
+    title = _clean_title(_draft_title(item) or plan["headline"])[:95] or "3분 점검"
+    desc = _caption(item, "youtube")
+    # 현지화(en) — 한국어 카드라도 영어 설정 시청자에게 영어 제목·설명이 보이게 한다.
+    text = f"{item.get('title', '')} {item.get('body', '')}"
+    locs = {"en": {"title": GS.en_topic(text),
+                    "description": (GS.en_line(text) + "\n\nFree calculators & downloads → "
+                                    + GS.GUMROAD + "\nAll links → " + GS.LINKTREE)}}
+    tags_yt = [t.lstrip("#") for t in GS.tags(text, "youtube")] + ["shorts", "숏츠"]
     if dry:
         return {"ok": True, "dry": True, "video": mp4, "title": title, "bytes": built["bytes"],
-                "seconds": built["seconds"]}
-    res = SP.youtube_upload(mp4, title, desc, privacy="public",
-                            tags=["AI비서", "생산성", "자동화", "Shorts"])
+                "seconds": built["seconds"], "localizations": list(locs), "tags": tags_yt,
+                "desc_len": len(desc)}
+    res = SP.youtube_upload(mp4, title, desc, privacy="public", tags=tags_yt[:15],
+                            localizations=locs, default_language="ko-KR",
+                            default_audio_language="ko-KR")
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "video": mp4}
     return {"ok": True, "url": res.get("url"), "video_id": res.get("video_id"),
-            "privacy": res.get("privacy"), "title": title, "seconds": built["seconds"]}
+            "privacy": res.get("privacy"), "title": title, "seconds": built["seconds"],
+            "localizations": res.get("localizations"), "tags": len(tags_yt)}
 
 
 def _draft_title(item: dict) -> str:
@@ -941,6 +966,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                    "url": res.get("url") or "", "error": res.get("error") or "",
                    "error_kind": res.get("error_kind") or ("" if res.get("ok") else "unknown"),
                    "attempts": res.get("attempts") or [],
+                   "slot": _slot().get("slot"), "localizations": res.get("localizations") or [],
                    "asset": res.get("asset") or res.get("video") or ""}
             ledger["items"] = (ledger.get("items") or []) + [rec]
             if res.get("ok") and not dry:
@@ -1113,17 +1139,27 @@ def publish_top50_short(privacy: str = "public", dry: bool = False) -> dict:
     if not rc.get("ok"):
         return {"ok": False, "stage": "검수", "error": "3중 검수 실패", "checks": rc["checks"]}
     plan, item = short["plan"], short["item"]
+    import global_social as GS
     title = "구독료, 1년이면 얼마일까? — 새는 돈 3분 점검"[:95]
     desc = ("구독료는 달마다 작아 보여도 1년으로 보면 큽니다.\n"
             "월 2만 9천원이면 1년 34만 8천원, 안 쓰는 1개만 정리해도 1년에 8만 7천원이 남습니다.\n\n"
             "확인 순서: 카드 명세서 정기결제 → 한 달 안에 안 연 서비스 표시 → 해지 전 일시정지 확인\n"
             "계산은 무료 계산기로 1분: " + SITE + "/live-tools/subs-annual.html\n\n"
-            "#새는돈 #구독료 #구독정리 #가계부 #재테크 #돈관리 #Shorts")
+            + GS.en_line("구독료 구독 정리 가계부") + "\n"
+            + "무료 계산기 · 디지털 자료: " + GS.GUMROAD + " · " + GS.LINKTREE + "\n\n"
+            + " ".join(["#새는돈", "#구독료", "#구독정리", *GS.tags("구독료 가계부", "youtube")[:4]]))
+    tags_t50 = ["구독료", "구독정리", "가계부", "재테크", "subscription cost", "budget",
+                "moneytips", "savemoney", "shorts", "숏츠", "fixed costs", "구독 취소"]
+    locs = {"en": {"title": "Subscription cost, what it adds up to in a year — 3-minute check",
+                    "description": (GS.en_line("구독료 구독 정리 가계부") + "\n\nFree subscription calculator: "
+                                    + SITE + "/live-tools/subs-annual.html\n" + GS.GUMROAD + "\n" + GS.LINKTREE)}}
     if dry:
-        return {"ok": True, "dry": True, "checks": rc["checks"], "title": title, "video": short["path"]}
+        return {"ok": True, "dry": True, "checks": rc["checks"], "title": title, "video": short["path"],
+                "desc_len": len(desc), "tags": len(tags_t50), "localizations": list(locs)}
     import social_publish as SP
     up = SP.youtube_upload(short["path"], title, desc, privacy=privacy,
-                           tags=["구독료", "구독정리", "가계부", "재테크", "Shorts"])
+                           tags=tags_t50, localizations=locs,
+                           default_language="ko-KR", default_audio_language="ko-KR")
     rec = {"at": _iso(), "channel": "youtube", "id": "top50-subs-check", "source": "top50:money:subs",
            "title": title, "ok": bool(up.get("ok")), "url": up.get("url") or "",
            "error": up.get("error") or up.get("skipped") or "", "asset": short["path"],
