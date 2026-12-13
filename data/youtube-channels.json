@@ -1,0 +1,657 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-13T09:50:00+09:00",
+  "rule": "유튜브 4채널 맞춤 자동화 — 채널별 컨셉·색·폰트·오디오를 고정한다. 생성물은 이 파일의 컨셉 안에서만 만든다.",
+  "gate": {
+    "content_policy": "피클 앱·AI 비서·친추/추천코드 홍보는 생성·발행 금지(content_policy.promo_block)",
+    "security_gate": "개인정보·실명·개인 생활 키워드 0건(security_gate.scan)",
+    "top50_channels": [
+      "haebom_studio"
+    ],
+    "render": "저장소 assets/fonts 의 한글 TTF 로 Pillow 렌더 → 글자 픽셀 검증 통과 필수",
+    "audio": "ffmpeg 합성 오디오 스트림 필수 — 무음·정적 영상은 업로드 금지",
+    "video": "ffprobe 로 영상(h264 1080×1920)+오디오(aac) 스트림·길이·프레임 글자 픽셀 확인 후에만 업로드"
+  },
+  "channels": {
+    "haebom_studio": {
+      "name": "Haebom Studio",
+      "handle": "@haebom.studio",
+      "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
+      "account": "wewinjps@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN",
+      "concept": "글로벌 TOP50 기반 재테크·생산성·AI 도구 숏폼",
+      "language": "ko",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "12:30",
+        "gap_min": 240
+      },
+      "theme": {
+        "bg_top": "#0d1f1a",
+        "bg_bottom": "#07130f",
+        "accent": "#7ce8b0",
+        "accent_ink": "#0b2b21",
+        "ink": "#f5faf7",
+        "ink_sub": "#b0c8be",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "IBMPlexSansKR-Regular",
+        "kicker": "HAEBOM · TOP50"
+      },
+      "audio": {
+        "style": "soft_focus",
+        "gain_db": -9
+      },
+      "hashtags": [
+        "#생산성",
+        "#자기계발",
+        "#시간관리",
+        "#Shorts"
+      ],
+      "scripts": [
+        {
+          "id": "hb-01",
+          "title": "하루 30분을 되찾는 3가지",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 생산성",
+              "head": "하루 30분을\n되찾는 3가지",
+              "sub": "더 하기보다 먼저 줄이는 것"
+            },
+            {
+              "kicker": "1 · 알림",
+              "head": "알림은 3개만\n남깁니다",
+              "sub": "나머지는 앱 안에서만 확인"
+            },
+            {
+              "kicker": "2 · 아침",
+              "head": "첫 30분엔\n메신저를 안 엽니다",
+              "sub": "대화가 하루를 끌고 가지 않게"
+            },
+            {
+              "kicker": "3 · 퇴근 전",
+              "head": "내일 할 일\n3개만 적기",
+              "sub": "적어두면 아침이 가벼워집니다"
+            }
+          ],
+          "caption": "하루가 길게 느껴질 때는 새로 더 하기보다 먼저 줄이는 쪽이 빠릅니다.\n\n① 알림은 3개만 남기기\n② 아침 첫 30분은 메신저 없이\n③ 퇴근 전 내일 할 일 3개 적기\n\n오늘 하나만 골라 3일만 해보세요.",
+          "themes": [
+            "productivity"
+          ]
+        },
+        {
+          "id": "hb-02",
+          "title": "앱 3개로 끝내는 정리",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 정리",
+              "head": "앱 3개로\n끝내는 정리",
+              "sub": "메모 · 일정 · 할 일"
+            },
+            {
+              "kicker": "1",
+              "head": "적는 곳은\n한 곳으로",
+              "sub": "메모가 흩어지면 다시 안 봅니다"
+            },
+            {
+              "kicker": "2",
+              "head": "일정에\n집중 블록 넣기",
+              "sub": "회의 사이 빈 시간을 먼저 막아둡니다"
+            },
+            {
+              "kicker": "3",
+              "head": "주 1회\n15분 정리",
+              "sub": "안 쓴 앱·안 본 목록을 지웁니다"
+            }
+          ],
+          "caption": "정리가 안 되는 이유는 도구가 없어서가 아니라 도구가 많아서인 경우가 많습니다.\n\n· 적는 곳은 한 곳\n· 일정에는 집중 블록을 먼저\n· 주 1회 15분, 안 쓰는 것 지우기\n\n도구를 늘리지 말고 한 곳으로 모아보세요.",
+          "themes": [
+            "productivity"
+          ]
+        },
+        {
+          "id": "hb-03",
+          "title": "AI 도구, 시간을 줄이는 순서",
+          "slides": [
+            {
+              "kicker": "HAEBOM · AI 도구",
+              "head": "AI 도구,\n이 순서로 씁니다",
+              "sub": "요약 → 초안 → 검토"
+            },
+            {
+              "kicker": "1 · 요약",
+              "head": "긴 글은\n먼저 요약",
+              "sub": "읽을지 말지 3줄로 판단"
+            },
+            {
+              "kicker": "2 · 초안",
+              "head": "초안은 맡기고\n다듬기는 내가",
+              "sub": "보내기 전 문장은 직접 확인"
+            },
+            {
+              "kicker": "3 · 검토",
+              "head": "결과는\n반드시 내가 확인",
+              "sub": "숫자·사실은 원문 대조"
+            }
+          ],
+          "caption": "AI 도구는 많이 쓸수록 빨라지는 게 아니라, 순서가 맞을 때 빨라집니다.\n\n① 긴 글은 3줄 요약으로 먼저 판단\n② 초안은 맡기고 다듬기는 내가\n③ 숫자와 사실은 원문으로 확인\n\n도구보다 순서를 먼저 바꿔보세요.",
+          "themes": [
+            "ai",
+            "productivity"
+          ]
+        },
+        {
+          "id": "hb-04",
+          "title": "구독료 새는 곳 15분 점검",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 고정비",
+              "head": "구독료 새는 곳\n15분 점검",
+              "sub": "쓰지 않는 결제부터"
+            },
+            {
+              "kicker": "1",
+              "head": "결제 내역\n3개월 보기",
+              "sub": "매달 같은 날 빠져나간 것"
+            },
+            {
+              "kicker": "2",
+              "head": "안 쓴 것\n하나 해지",
+              "sub": "한 번에 다 하지 않아도 됩니다"
+            },
+            {
+              "kicker": "3",
+              "head": "자주 쓰는 건\n연간 결제로",
+              "sub": "월 결제보다 총액이 낮은 경우가 있습니다"
+            }
+          ],
+          "caption": "고정비는 한 번만 정리해도 매달 되돌아옵니다.\n\n① 최근 3개월 결제 내역 보기\n② 안 쓴 구독 하나 해지\n③ 계속 쓸 건 연간 결제와 비교\n\n15분이면 끝납니다. 오늘 하나만 해보세요.",
+          "themes": [
+            "money"
+          ]
+        }
+      ]
+    },
+    "happytree_music": {
+      "name": "해피트리Music",
+      "handle": "@해피트리music",
+      "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
+      "account": "wewinjps100458@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_HAPPYTREE",
+      "concept": "수면·집중·명상용 앰비언트/로파이 오디오+비주얼 숏폼 (무음 금지, 합성 오디오 필수)",
+      "language": "ko",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "21:30",
+        "gap_min": 240
+      },
+      "theme": {
+        "bg_top": "#0b1026",
+        "bg_bottom": "#04060f",
+        "accent": "#ffcf8a",
+        "accent_ink": "#2b1e08",
+        "ink": "#f2f4ff",
+        "ink_sub": "#a8b0d0",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "NanumGothic-Regular",
+        "kicker": "HAPPYTREE · 수면"
+      },
+      "audio": {
+        "style": "ambient_night",
+        "gain_db": -2
+      },
+      "hashtags": [
+        "#수면음악",
+        "#힐링음악",
+        "#잠잘오는음악",
+        "#Shorts"
+      ],
+      "scripts": [
+        {
+          "id": "ht-01",
+          "title": "새벽 세 시의 방 — 잠이 안 오는 밤",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 수면",
+              "head": "새벽 세 시,\n눈이 말똥말똥",
+              "sub": "불을 다 끄고 소리만 남겨요"
+            },
+            {
+              "kicker": "",
+              "head": "숨을 네 번\n천천히",
+              "sub": "들이쉬고 — 조금 더 길게 내쉬기"
+            },
+            {
+              "kicker": "",
+              "head": "생각은\n내일로 미뤄도 됩니다",
+              "sub": "지금 떠오른 건 메모 한 줄로"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "오늘은 여기까지\n해도 괜찮아요",
+              "sub": "3분만 그대로 있어보기"
+            }
+          ],
+          "caption": "잠이 안 오는 밤에 트는 짧은 음악. 소리를 조금만 올려 주세요.\n\n불을 끄고, 숨을 네 번 천천히. 지금 떠오른 생각은 메모 한 줄로 내려놓으면 됩니다.\n\n#수면음악 #힐링 #잠잘오는음악",
+          "themes": [
+            "health"
+          ]
+        },
+        {
+          "id": "ht-02",
+          "title": "비가 그친 뒤의 골목",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 새벽",
+              "head": "비가 그친 뒤의\n골목",
+              "sub": "젖은 냄새만 남은 시간"
+            },
+            {
+              "kicker": "",
+              "head": "우산을 접고\n잠깐 서 있기",
+              "sub": "집에 가는 길을 조금 늦춰도"
+            },
+            {
+              "kicker": "",
+              "head": "오늘 하루도\n지나갔습니다",
+              "sub": "잘한 것 하나만 떠올려 보기"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "천천히 걸어도\n늦지 않아요",
+              "sub": "이 20초는 당신 것입니다"
+            }
+          ],
+          "caption": "비가 그친 뒤의 골목 같은 20초. 불을 낮추고 들러 주세요.\n\n우산을 접고 잠깐 서 있기. 오늘 잘한 것 하나만 떠올려 보기.\n\n#새벽감성 #힐링음악 #수면음악",
+          "themes": [
+            "health"
+          ]
+        },
+        {
+          "id": "ht-03",
+          "title": "집중이 필요할 때 — 20초 숨 고르기",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 집중",
+              "head": "집중이 필요할 때\n20초",
+              "sub": "일 시작 전에 한 번"
+            },
+            {
+              "kicker": "",
+              "head": "창문을 열고\n공기부터",
+              "sub": "몸이 먼저 깨어나야 합니다"
+            },
+            {
+              "kicker": "",
+              "head": "할 일 하나만\n크게 적기",
+              "sub": "목록 말고 한 문장"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "그 한 문장만\n20분",
+              "sub": "나머지는 그다음에"
+            }
+          ],
+          "caption": "일이 손에 안 잡힐 때, 20초만 준비하는 음악입니다.\n\n창문 열기 → 할 일 한 문장으로 적기 → 그 한 문장만 20분.\n\n#집중 #공부음악 #로파이 #Shorts",
+          "themes": [
+            "health",
+            "productivity"
+          ]
+        },
+        {
+          "id": "ht-04",
+          "title": "아무것도 안 해도 되는 밤",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 밤",
+              "head": "아무것도 안 해도\n되는 밤",
+              "sub": "핸드폰은 조금 멀리"
+            },
+            {
+              "kicker": "",
+              "head": "이불 속에서\n어깨를 내리기",
+              "sub": "힘들면 힘들다고 인정하고"
+            },
+            {
+              "kicker": "",
+              "head": "내일의 나에게\n맡겨두기",
+              "sub": "오늘 다 끝내지 않아도 됩니다"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "잘 자요,\n오늘도 수고했어요",
+              "sub": "다음 밤에 또 봐요"
+            }
+          ],
+          "caption": "잠들기 전 20초. 이불 속에서 어깨를 내리고 숨만 고르세요.\n\n오늘 다 끝내지 않아도 됩니다. 내일의 나에게 맡겨두기.\n\n#수면음악 #밤 #힐링",
+          "themes": [
+            "health"
+          ]
+        }
+      ]
+    },
+    "elysian": {
+      "name": "Elysian Healing Music",
+      "handle": "@elysian1004music",
+      "channel_id": "UCJdK5nlAcw4nQr6YFQuXjeQ",
+      "account": "vudtpvudtp@naver.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_ELYSIAN",
+      "concept": "영문 글로벌 감성·자기계발 숏폼 (감성 피아노·어쿠스틱·로파이)",
+      "language": "en",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "19:00",
+        "gap_min": 240
+      },
+      "theme": {
+        "bg_top": "#1b1430",
+        "bg_bottom": "#0a0713",
+        "accent": "#e8b4a0",
+        "accent_ink": "#2b1712",
+        "ink": "#f7f3ff",
+        "ink_sub": "#bdb2d6",
+        "font_head": "IBMPlexSansKR-Bold",
+        "font_body": "IBMPlexSansKR-Regular",
+        "kicker": "ELYSIAN · CALM"
+      },
+      "audio": {
+        "style": "lofi_piano",
+        "gain_db": -3
+      },
+      "hashtags": [
+        "#lofi",
+        "#calm",
+        "#selfcare",
+        "#Shorts"
+      ],
+      "scripts": [
+        {
+          "id": "el-01",
+          "title": "You don't have to be fast",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "You don't have\nto be fast.",
+              "sub": "Just steady."
+            },
+            {
+              "kicker": "",
+              "head": "One small thing.\nThen one more.",
+              "sub": "That is how a week changes."
+            },
+            {
+              "kicker": "",
+              "head": "Put the phone\ndown for 20 seconds.",
+              "sub": "Look at something far away."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Breathe out\nlonger than you breathe in.",
+              "sub": "Then begin again."
+            }
+          ],
+          "caption": "You don't have to be fast. Just steady.\n\nOne small thing. Then one more. That is how a week changes.\n\n#calm #selfcare #lofi",
+          "themes": [
+            "selfhelp"
+          ]
+        },
+        {
+          "id": "el-02",
+          "title": "The quiet hour",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "The quiet hour\nthat changes your day",
+              "sub": "Not the busiest one."
+            },
+            {
+              "kicker": "",
+              "head": "Wake up 20 minutes\nbefore the noise.",
+              "sub": "No feed. No messages."
+            },
+            {
+              "kicker": "",
+              "head": "Write one sentence:\nwhat matters today.",
+              "sub": "One is enough."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Protect that hour\nlike an appointment.",
+              "sub": "It is one."
+            }
+          ],
+          "caption": "The quiet hour that changes your day is not the busiest one.\n\nWake up 20 minutes before the noise. No feed. No messages. Write one sentence about what matters today.\n\n#morningroutine #calm #focus",
+          "themes": [
+            "selfhelp",
+            "productivity"
+          ]
+        },
+        {
+          "id": "el-03",
+          "title": "Say less, mean more",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "Say less.\nMean more.",
+              "sub": "A quiet kind of confidence."
+            },
+            {
+              "kicker": "",
+              "head": "Pause before\nyou answer.",
+              "sub": "Two seconds is allowed."
+            },
+            {
+              "kicker": "",
+              "head": "Ask one real\nquestion.",
+              "sub": "Instead of a compliment."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "People remember\nhow you listened.",
+              "sub": "Not how fast you spoke."
+            }
+          ],
+          "caption": "Say less. Mean more.\n\nPause before you answer. Ask one real question. People remember how you listened, not how fast you spoke.\n\n#confidence #calm #relationships",
+          "themes": [
+            "selfhelp"
+          ]
+        },
+        {
+          "id": "el-04",
+          "title": "Small rooms, big calm",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "Small rooms,\nbig calm",
+              "sub": "You do not need more space."
+            },
+            {
+              "kicker": "",
+              "head": "Clear one surface.",
+              "sub": "Just one. Tonight."
+            },
+            {
+              "kicker": "",
+              "head": "Warm one light.",
+              "sub": "Turn the big one off."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Stay there\nfor a minute.",
+              "sub": "That is the whole ritual."
+            }
+          ],
+          "caption": "Small rooms, big calm. You do not need more space.\n\nClear one surface. Warm one light. Stay there for a minute.\n\n#slowliving #calm #home",
+          "themes": [
+            "home",
+            "selfhelp"
+          ]
+        }
+      ]
+    },
+    "maeum": {
+      "name": "마음백과",
+      "handle": "@maeumbaekgwa",
+      "channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw",
+      "account": "wewinjps1@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_MAEUM",
+      "concept": "심리·인간관계·위로 명언 숏폼 (진단·치료 단정 금지, 사례는 가상)",
+      "language": "ko",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "19:00",
+        "gap_min": 240
+      },
+      "theme": {
+        "bg_top": "#2a211c",
+        "bg_bottom": "#120d0a",
+        "accent": "#e5c9a8",
+        "accent_ink": "#2a1d10",
+        "ink": "#fbf6f0",
+        "ink_sub": "#cbbba8",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "NanumGothic-Regular",
+        "kicker": "마음백과"
+      },
+      "audio": {
+        "style": "warm_calm",
+        "gain_db": -7
+      },
+      "hashtags": [
+        "#심리",
+        "#인간관계",
+        "#위로",
+        "#Shorts"
+      ],
+      "scripts": [
+        {
+          "id": "mb-01",
+          "title": "약속을 자꾸 미루는 사람",
+          "slides": [
+            {
+              "kicker": "마음백과 · 관계",
+              "head": "약속을 자꾸\n미루는 사람",
+              "sub": "게으름만은 아닐 수 있습니다"
+            },
+            {
+              "kicker": "",
+              "head": "미루기는\n감정을 피하는\n방식에 가깝다고\n설명됩니다",
+              "sub": "부담스러운 감정을 잠시 밀어내는 것"
+            },
+            {
+              "kicker": "오늘 연습",
+              "head": "한 문장으로\n먼저 말해보기",
+              "sub": "\"이번 주는 어려울 것 같아\""
+            },
+            {
+              "kicker": "마음백과",
+              "head": "당신은 어느 쪽에\n가깝나요?",
+              "sub": "미루는 사람 · 기다리는 사람"
+            }
+          ],
+          "caption": "약속을 자꾸 미루는 사람. 미루는 건 게으름보다 감정을 피하는 방식에 가깝다고 설명됩니다.\n\n오늘 연습은 한 문장입니다. \"이번 주는 어려울 것 같아.\" 미루는 대신 먼저 말해보세요.\n\n#인간관계 #심리 #약속 #Shorts",
+          "themes": [
+            "selfhelp"
+          ]
+        },
+        {
+          "id": "mb-02",
+          "title": "거절을 한 문장으로",
+          "slides": [
+            {
+              "kicker": "마음백과 · 경계",
+              "head": "거절을\n한 문장으로",
+              "sub": "설명을 길게 붙이지 않기"
+            },
+            {
+              "kicker": "",
+              "head": "\"지금은\n어려워요.\"",
+              "sub": "이유를 다 말하지 않아도 됩니다"
+            },
+            {
+              "kicker": "",
+              "head": "상대의 반응을\n해석하지 않기",
+              "sub": "서운함은 상대의 몫입니다"
+            },
+            {
+              "kicker": "마음백과",
+              "head": "오늘은\n한 번만 연습",
+              "sub": "작은 부탁부터"
+            }
+          ],
+          "caption": "\"지금은 어려워요.\" 거절은 이 한 문장으로 충분한 경우가 많습니다.\n\n이유를 길게 설명하면 대신 협상할 거리를 내주게 됩니다. 오늘은 작은 부탁 하나로 연습해보세요.\n\n#거절 #인간관계 #자존감",
+          "themes": [
+            "selfhelp"
+          ]
+        },
+        {
+          "id": "mb-03",
+          "title": "연락이 뜸해진 친구에게",
+          "slides": [
+            {
+              "kicker": "마음백과 · 관계",
+              "head": "연락이 뜸해진\n친구에게",
+              "sub": "안부는 짧을수록 좋습니다"
+            },
+            {
+              "kicker": "",
+              "head": "\"요즘 어떻게\n지내?\"",
+              "sub": "이 한 줄이면 충분"
+            },
+            {
+              "kicker": "",
+              "head": "답이 늦어도\n괜찮습니다",
+              "sub": "연락은 시험이 아닙니다"
+            },
+            {
+              "kicker": "마음백과",
+              "head": "오늘 한 명에게만\n보내보기",
+              "sub": "관계는 한 번의 연락으로 이어집니다"
+            }
+          ],
+          "caption": "연락이 뜸해진 친구에게는 \"요즘 어떻게 지내?\" 한 줄이면 충분합니다.\n\n답이 늦어도 괜찮습니다. 연락은 시험이 아니라 안부입니다.\n\n#친구 #인간관계 #안부",
+          "themes": [
+            "selfhelp"
+          ]
+        },
+        {
+          "id": "mb-04",
+          "title": "칭찬을 못 받아들이는 사람",
+          "slides": [
+            {
+              "kicker": "마음백과 · 자존감",
+              "head": "칭찬을 못\n받아들이는 사람",
+              "sub": "\"아니에요\"가 먼저 나온다면"
+            },
+            {
+              "kicker": "",
+              "head": "칭찬은\n평가가 아닙니다",
+              "sub": "상대가 느낀 것을 말한 것"
+            },
+            {
+              "kicker": "",
+              "head": "\"고마워요\"\n한마디로",
+              "sub": "부정하지 않아도 됩니다"
+            },
+            {
+              "kicker": "마음백과",
+              "head": "오늘 칭찬 하나는\n그냥 받아보기",
+              "sub": "설명은 다음에"
+            }
+          ],
+          "caption": "칭찬을 못 받아들이는 사람은 대개 \"아니에요\"가 먼저 나옵니다.\n\n칭찬은 평가가 아니라 상대가 느낀 것의 표현입니다. 오늘 하나는 \"고마워요\"로 받아보세요.\n\n#자존감 #칭찬 #인간관계",
+          "themes": [
+            "selfhelp"
+          ]
+        }
+      ]
+    }
+  }
+}
