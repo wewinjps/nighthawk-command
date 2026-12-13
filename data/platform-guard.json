@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T09:37:13+09:00",
+ "updated_at": "2026-12-13T09:47:34+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -9,12 +9,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 1,
+   "used": 2,
    "remain": 0,
    "queued": 1,
    "queue_cap": 2,
    "next_at": "내일",
-   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+   "blocked": "오늘 상한 도달(2/1건) — 내일 다시",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"
   },
   {
@@ -35,12 +35,12 @@
    "label": "인스타그램(릴스)",
    "daily": 2,
    "gap_min": 120,
-   "used": 1,
-   "remain": 1,
+   "used": 2,
+   "remain": 0,
    "queued": 3,
    "queue_cap": 4,
-   "next_at": "11:36",
-   "blocked": "간격 대기 — 11:36 이후 가능(최소 120분)",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(2/2건) — 내일 다시",
    "why": "중점 기간에도 상한 2건 · 같은 캡션·해시태그 세트 반복 금지"
   },
   {
@@ -76,7 +76,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 3,
+   "queued": 4,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -289,12 +289,12 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 33,
-  "done": 24,
+  "pending": 34,
+  "done": 23,
   "archived": 632,
   "archived_this_run": 0
  },
- "today_used": 4,
+ "today_used": 6,
  "today_cap": 53,
  "channels": 19,
  "admin_used": 0,
