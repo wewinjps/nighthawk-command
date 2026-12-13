@@ -19,13 +19,13 @@
     "last_error": "빈 응답(reasoning만 소모)"
   },
   "groq-gptoss-120b": {
-    "ok": 19,
-    "fail": 19,
-    "avg_ms": 2164,
-    "last_ok_at": "2026-12-13T11:19:45+09:00",
-    "success_rate": 0.5,
-    "last_at": "2026-12-13T11:20:30+09:00",
-    "last_error": "같은 구절 되풀이",
+    "ok": 23,
+    "fail": 22,
+    "avg_ms": 2125,
+    "last_ok_at": "2026-12-13T11:29:21+09:00",
+    "success_rate": 0.511,
+    "last_at": "2026-12-13T11:29:26+09:00",
+    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de",
     "quality": "같은 구절 되풀이"
   },
   "groq-allam-2-7b": {
@@ -67,22 +67,23 @@
   },
   "gemini-36-flash": {
     "ok": 12,
-    "fail": 34,
+    "fail": 41,
     "avg_ms": 8217,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.261,
-    "last_at": "2026-12-13T11:20:27+09:00",
+    "success_rate": 0.226,
+    "last_at": "2026-12-13T11:29:26+09:00",
     "last_ok_at": "2026-12-13T11:19:36+09:00",
     "quality": "같은 구절 되풀이"
   },
   "gemini-flash-latest": {
-    "ok": 7,
-    "fail": 13,
-    "avg_ms": 17112,
+    "ok": 9,
+    "fail": 16,
+    "avg_ms": 18294,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.35,
-    "last_at": "2026-12-13T11:18:20+09:00",
-    "last_ok_at": "2026-12-13T11:18:20+09:00"
+    "success_rate": 0.36,
+    "last_at": "2026-12-13T11:29:26+09:00",
+    "last_ok_at": "2026-12-13T11:29:17+09:00",
+    "quality": "ok"
   },
   "gemini-38-flash": {
     "ok": 5,
@@ -96,21 +97,21 @@
   },
   "gemini-37-flash": {
     "ok": 7,
-    "fail": 6,
+    "fail": 8,
     "avg_ms": 21298,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.538,
-    "last_at": "2026-12-13T11:20:27+09:00",
+    "success_rate": 0.467,
+    "last_at": "2026-12-13T11:29:26+09:00",
     "last_ok_at": "2026-12-13T11:19:04+09:00",
     "quality": "ok"
   },
   "gemini-gemma-4-26b": {
-    "ok": 3,
+    "ok": 4,
     "fail": 3,
-    "avg_ms": 19183,
-    "last_ok_at": "2026-12-13T11:08:44+09:00",
-    "success_rate": 0.5,
-    "last_at": "2026-12-13T11:08:44+09:00",
+    "avg_ms": 22948,
+    "last_ok_at": "2026-12-13T11:28:40+09:00",
+    "success_rate": 0.571,
+    "last_at": "2026-12-13T11:28:40+09:00",
     "last_error": "같은 구절 되풀이",
     "quality": "같은 구절 되풀이"
   },
@@ -167,12 +168,12 @@
     "quality": "너무 짧음(186자)"
   },
   "openrouter-muse-ember": {
-    "ok": 33,
-    "fail": 14,
-    "avg_ms": 6659,
-    "last_ok_at": "2026-12-13T11:19:54+09:00",
-    "success_rate": 0.702,
-    "last_at": "2026-12-13T11:20:40+09:00",
+    "ok": 38,
+    "fail": 16,
+    "avg_ms": 6578,
+    "last_ok_at": "2026-12-13T11:29:25+09:00",
+    "success_rate": 0.704,
+    "last_at": "2026-12-13T11:29:37+09:00",
     "quality": "같은 구절 되풀이",
     "last_error": "같은 구절 되풀이"
   },
@@ -186,11 +187,11 @@
   },
   "openrouter-flint": {
     "ok": 4,
-    "fail": 3,
+    "fail": 4,
     "avg_ms": 16273,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.571,
-    "last_at": "2026-12-13T11:07:42+09:00",
+    "success_rate": 0.5,
+    "last_at": "2026-12-13T11:29:26+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
   },
   "pollinations-openai": {
