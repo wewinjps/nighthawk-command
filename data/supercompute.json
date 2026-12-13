@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T11:09:24+09:00",
+  "updated_at": "2026-12-13T11:20:40+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
   "last": {
@@ -12,19 +12,19 @@
     "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 7079,
+    "ms": 12897,
     "chars": null,
     "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
     "brains": [
       {
-        "provider": "OpenRouter",
-        "model": "meta/muse-ember-1.1:free",
-        "ms": 7075
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b",
+        "ms": 2750
       },
       {
-        "provider": "Google",
-        "model": "gemini-3.6-flash",
-        "ms": 81
+        "provider": "OpenRouter",
+        "model": "meta/muse-ember-1.1:free",
+        "ms": 12888
       },
       {
         "provider": "?",
@@ -34,11 +34,140 @@
       {
         "provider": "Google",
         "model": "gemini-flash-latest",
-        "ms": 81
+        "ms": 119
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (4개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 12897,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 2750
+        },
+        {
+          "provider": "OpenRouter",
+          "model": "meta/muse-ember-1.1:free",
+          "ms": 12888
+        },
+        {
+          "provider": "?",
+          "model": "?",
+          "ms": 0
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-flash-latest",
+          "ms": 119
+        }
+      ]
+    },
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (3개 두뇌 융합·합성 실패)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 45418,
+      "chars": null,
+      "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)",
+      "brains": [
+        {
+          "provider": "OpenRouter",
+          "model": "meta/muse-ember-1.1:free",
+          "ms": 12008
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 3262
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.6-flash",
+          "ms": 123
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.8-flash",
+          "ms": 44975
+        }
+      ]
+    },
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (4개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 5597,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": [
+        {
+          "provider": "OpenRouter",
+          "model": "meta/muse-ember-1.1:free",
+          "ms": 5588
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1891
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.6-flash",
+          "ms": 108
+        },
+        {
+          "provider": "OpenRouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "ms": 88
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T11:19:36+09:00",
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
+      "pool_count": 4,
+      "fused_by": {
+        "key": "gemini-37-flash",
+        "provider": "Google",
+        "model": "gemini-3.7-flash"
+      },
+      "verify_score": 58,
+      "reality_score": 85,
+      "ms": 121532,
+      "chars": 2717,
+      "note": "검수 58점 · 현실성 85점 · 보안 True — 기준(85점) 미달로 발행 보류",
+      "brains": [
+        {
+          "provider": "OpenRouter",
+          "model": "meta/muse-ember-1.1:free",
+          "ms": 11805
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -535,127 +664,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
           "ms": 3397
-        }
-      ]
-    },
-    {
-      "at": "2026-12-13T10:19:19+09:00",
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": 1,
-      "pool_count": 4,
-      "fused_by": {
-        "key": "gemini-flash-latest",
-        "provider": "Google",
-        "model": "gemini-flash-latest"
-      },
-      "verify_score": 68,
-      "reality_score": 45,
-      "ms": 71517,
-      "chars": 1723,
-      "note": "검수 68점 · 현실성 45점 · 보안 True — 기준(85점) 미달로 발행 보류",
-      "brains": [
-        {
-          "provider": "OpenRouter",
-          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "ms": 42641
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (3개 두뇌 융합·합성 실패)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 23441,
-      "chars": null,
-      "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)",
-      "brains": [
-        {
-          "provider": "OpenRouter",
-          "model": "meta/muse-ember-1.1:free",
-          "ms": 6805
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 2503
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.6-flash",
-          "ms": 99
-        },
-        {
-          "provider": "OpenRouter",
-          "model": "nvidia/nemotron-3.5-super-vl:free",
-          "ms": 23100
-        }
-      ]
-    },
-    {
-      "at": "2026-12-13T07:38:05+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
-      "brain_count": 3,
-      "pool_count": 3,
-      "fused_by": {
-        "key": "gemini-37-flash",
-        "provider": "Google",
-        "model": "gemini-3.7-flash"
-      },
-      "verify_score": 92,
-      "ms": 63394,
-      "chars": 2697,
-      "note": "",
-      "brains": [
-        {
-          "provider": "OpenRouter",
-          "model": "meta/muse-ember-1.1:free",
-          "ms": 12509
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.6-flash",
-          "ms": 25084
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 4664
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (3개 두뇌 융합·합성 실패)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "ms": 34249,
-      "chars": null,
-      "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)",
-      "brains": [
-        {
-          "provider": "OpenRouter",
-          "model": "meta/muse-ember-1.1:free",
-          "ms": 14087
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.6-flash",
-          "ms": 7979
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 4105
         }
       ]
     }
