@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T22:39:21+09:00",
+ "generated_at": "2026-12-13T22:49:32+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,19 +16,22 @@
    "engine": "chromium",
    "status": 200,
    "title": "나이트호크 AI 커맨드 센터",
-   "text_len": 3619,
-   "hangul": 1589,
-   "hangul_ratio": 0.4391,
+   "text_len": 3647,
+   "hangul": 1625,
+   "hangul_ratio": 0.4456,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261213-223914-page.png",
+   "console_errors": [
+    "error: Failed to load resource: the server responded with a status of 403 ()",
+    "error: Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "screenshot": "browser/verify/20261213-224924-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 37.19,
-    "mean": 24.5
+    "stddev": 37.26,
+    "mean": 24.0
    },
    "overflow_mobile": 13,
    "checks": {
@@ -59,10 +62,10 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-223916-AI.png",
+   "screenshot": "browser/verify/20261213-224927-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.59,
+    "stddev": 11.66,
     "mean": 253.5
    },
    "overflow_mobile": 0,
@@ -94,7 +97,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-223917-2027-12-1-7.png",
+   "screenshot": "browser/verify/20261213-224928-2027-12-1-7.png",
    "pixels": {
     "ok": true,
     "stddev": 37.53,
@@ -129,7 +132,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-223919-3-Gutenberg-30-24.png",
+   "screenshot": "browser/verify/20261213-224930-3-Gutenberg-30-24.png",
    "pixels": {
     "ok": true,
     "stddev": 37.44,
@@ -164,7 +167,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-223921-3-Spreadshirt-Printful.png",
+   "screenshot": "browser/verify/20261213-224931-3-Spreadshirt-Printful.png",
    "pixels": {
     "ok": true,
     "stddev": 36.31,
@@ -185,7 +188,7 @@
    "failed": []
   }
  ],
- "elapsed_ms": 9837,
+ "elapsed_ms": 9945,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
