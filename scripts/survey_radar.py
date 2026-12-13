@@ -47,6 +47,7 @@ DATA = os.path.join(ROOT, "data")
 OUT_FULL = os.path.join(DATA, "survey-radar.json")
 OUT_TODAY = os.path.join(DATA, "survey-radar-today.json")
 OUT_DIR = os.path.join(DATA, "survey-radar")
+SUB_FILE = os.path.join(DATA, "survey-radar-submitted.json")   # 이미 응모한 건(1인 1회 — 다시 권하지 않는다)
 UA = "Mozilla/5.0 (compatible; NighthawkAutopilot/1.0; +https://wewinjps.github.io/nighthawk-command/)"
 
 # ── 설문 패널 실측표 (2026-12-13 공식 안내·헬프센터·스토어 설명 기준) ────────────
@@ -299,6 +300,39 @@ def parse_nalmada(html: str, base: str) -> list[dict]:
 PARSERS = {"freeticket": parse_freeticket, "ssulbox": parse_ssulbox, "nalmada": parse_nalmada}
 
 
+def _norm_key(e: dict) -> str:
+    """응모 이력 대조용 키 — 주최+제목을 공백·기호 없이."""
+    raw = f"{e.get('host', '')}|{e.get('title', '')}"
+    return re.sub(r"[\s\W]+", "", raw).lower()[:80]
+
+
+def load_submitted() -> set[str]:
+    try:
+        with open(SUB_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+        return {x.get("key", "") for x in (d.get("items") or []) if isinstance(x, dict)}
+    except Exception:                                          # noqa: BLE001
+        return set()
+
+
+def mark_submitted(host: str, title: str, *, channel: str = "구글폼", result: str = "", at: str = "") -> dict:
+    """이미 응모한 건을 기록한다. 레이더는 이 건을 '오늘 넣을 목록'에서 빼고 다시 권하지 않는다."""
+    at = at or datetime.now(KST).strftime("%Y-%m-%dT%H:%M:%S+09:00")
+    key = _norm_key({"host": host, "title": title})
+    try:
+        with open(SUB_FILE, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:                                          # noqa: BLE001
+        d = {"schema": 1, "items": []}
+    items = [x for x in (d.get("items") or []) if isinstance(x, dict) and x.get("key") != key]
+    items.append({"key": key, "host": host, "title": title, "channel": channel, "result": result, "at": at})
+    d.update({"schema": 1, "updated_at": at, "items": items[-200:]})
+    with open(SUB_FILE, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    return {"key": key, "count": len(d["items"])}
+
+
 # ── 수집·정렬 ────────────────────────────────────────────────────────────────
 def collect(now: datetime | None = None) -> dict:
     now = now or datetime.now(KST)
@@ -321,8 +355,9 @@ def collect(now: datetime | None = None) -> dict:
         sources.append({"key": w["key"], "label": w["label"], "url": w["url"], "ok": bool(body),
                         "error": err, "found": 0, "watch_only": True})
 
-    # 마감 지난 것·중복·위험 공고 정리
-    seen, keep = set(), []
+    # 마감 지난 것·중복·위험 공고·이미 응모한 건 정리
+    done_keys = load_submitted()
+    seen, keep, already = set(), [], []
     for e in events:
         dl = parse_dt(e.get("deadline", "")) if e.get("deadline") else None
         if dl and dl < now:
@@ -337,6 +372,11 @@ def collect(now: datetime | None = None) -> dict:
         e["deadline"] = dl.isoformat() if dl else e.get("deadline", "")
         e["days_left"] = (dl.date() - now.date()).days if dl else None
         e["prize_value"] = prize_value(e.get("reward", ""), e.get("title", ""))
+        if _norm_key(e) in done_keys:
+            e["submitted"] = True
+            already.append(e)
+            seen.add(key)
+            continue                                            # 1인 1회 — 이미 응모한 건은 다시 넣지 않는다
         wr = (e["winners"] / e["participants"]) if (e.get("winners") and e.get("participants")
                                                      and e["participants"] >= e["winners"] > 0) else 0.0
         e["win_rate"] = round(min(1.0, wr), 4)
@@ -361,6 +401,7 @@ def collect(now: datetime | None = None) -> dict:
         "sources": sources,
         "panels": PANELS,
         "events": keep,
+        "submitted": already,
         "stats": {
             "total_open": len(keep),
             "no_login": sum(1 for e in keep if e.get("no_login")),
