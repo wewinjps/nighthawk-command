@@ -13,7 +13,7 @@
   if (window.__CAPTAIN_AGENT__) return;
   window.__CAPTAIN_AGENT__ = "2.1.0";
 
-  var VERSION = "3.1";
+  var VERSION = "3.2";
   var NS = "mas.agent.";
   var K = { prefs: NS + "prefs", last: NS + "last", hooks: NS + "hooks", hist: NS + "hist", screen: NS + "screen" };
   var RUN_LABEL = "바로 실행";      // 인사는 바로 답하고, 작업은 6단계로 — 버튼 하나로 둘 다
@@ -2326,7 +2326,7 @@
       close.appendChild(svg("M15 5l-7 7 7 7"));
       var tt = el("div", "ag-tt");
       tt.appendChild(el("b", null, "캡틴 AI"));
-      refs.sub = el("span", null, "자율 에이전트 3.1 · 말하면 6단계로 끝까지 · 0원");
+      refs.sub = el("span", null, "자율 에이전트 3.2 · 말하면 6단계로 끝까지 · 0원");
       tt.appendChild(refs.sub);
       var ver = el("span", "ag-ver", "AGENT v" + VERSION);
       top.appendChild(close); top.appendChild(tt); top.appendChild(ver);
@@ -2385,6 +2385,44 @@
       var tHint = el("div", "ag-qhint", "👋 인사·짧은 질문은 바로 답하고, 일을 맡기면 6단계로 끝까지 처리합니다.");
       task.appendChild(tHint);
       body.appendChild(task);
+
+      /* 🛒 쿠팡파트너스 · 제휴 풀패키지 — 대표 지시(2026-12-13)로 **주력 1순위**.
+         상품 URL·키워드만 넣으면 인스타 카드·릴스 대본·블로그 리뷰·X/스레드 훅·구매 동선·공정위 고지까지
+         한 번에 만들고, 채널별 복사 + 📦 완제품(DOCX·HTML)·카드 PNG 로 바로 발행할 수 있게 한다. */
+      var aff = el("div", "ag-card ag-aff");
+      aff.id = "agAffCard";
+      var ah = el("div", "ag-h");
+      ah.appendChild(el("b", null, "🛒 쿠팡파트너스 · 제휴 풀패키지"));
+      ah.appendChild(el("em", "ag-aff-tag", "주력 1순위"));
+      aff.appendChild(ah);
+      aff.appendChild(el("div", "ag-aff-lead",
+        "상품 URL이나 키워드만 넣으면 <b>인스타 캡션·카드 · 릴스 30초 대본 · 블로그 리뷰 · X/스레드 훅 5개 · 리틀리 구매 동선 · 공정위 대가성 고지</b>를 한 번에 만듭니다. 만들고 바로 복사하거나 📦 완제품으로 저장하세요."));
+      var ar1 = el("div", "ag-aff-in");
+      refs.affInput = el("input", "ag-aff-url");
+      refs.affInput.id = "agAffInput";
+      refs.affInput.placeholder = "상품 URL 또는 키워드 (예: 무선 미니 가습기 · 쿠팡 링크)";
+      refs.affInput.setAttribute("aria-label", "제휴 상품 URL 또는 키워드");
+      refs.affGo = el("button", "btn primary", "풀패키지 만들기");
+      refs.affGo.type = "button"; refs.affGo.id = "agAffGo";
+      ar1.appendChild(refs.affInput); ar1.appendChild(refs.affGo);
+      aff.appendChild(ar1);
+      var ar2 = el("div", "ag-aff-chips");
+      refs.affCh = {};
+      [["insta", "📸 인스타 카드·캡션"], ["reels", "🎬 릴스 대본"], ["blog", "📝 블로그 리뷰"],
+       ["sns", "🐦 X·스레드 훅"], ["funnel", "🔗 리틀리 동선"]].forEach(function (x) {
+        var b = el("button", "ag-chip on", x[1]);
+        b.type = "button"; b.setAttribute("data-ch", x[0]); b.setAttribute("aria-pressed", "true");
+        b.addEventListener("click", function () {
+          var on = b.classList.toggle("on");
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        refs.affCh[x[0]] = b;
+        ar2.appendChild(b);
+      });
+      aff.appendChild(ar2);
+      refs.affMsg = el("div", "ag-aff-msg", "");
+      aff.appendChild(refs.affMsg);
+      body.appendChild(aff);
 
       /* 빠른 답변 — 6단계를 돌리지 않는 인사·짧은 질문 */
       var quick = el("div", "ag-card ag-quick");
@@ -2661,6 +2699,27 @@
       pk.appendChild(pkwrap);
       document.body.appendChild(pk);
 
+      function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    /* 🛒 제휴 풀패키지 보기 — 채널별 복사 */
+      var af = el("section", "agpng");
+      af.id = "agAff"; af.hidden = true;
+      var afbar = el("div", "agr-bar");
+      afbar.appendChild(el("span", "agr-bar-t", "🛒 쿠팡·제휴 풀패키지"));
+      refs.affPack = el("button", "btn primary sm", "📦 완제품");
+      refs.affPack.type = "button"; refs.affPack.id = "agAffPack";
+      var afClose = el("button", "btn sm", "닫기"); afClose.type = "button"; afClose.id = "agAffClose";
+      afbar.appendChild(refs.affPack); afbar.appendChild(afClose);
+      af.appendChild(afbar);
+      var afwrap = el("div", "agpkg");
+      refs.affBody = el("div", "ag-pack-list"); refs.affBody.id = "agAffBody";
+      afwrap.appendChild(refs.affBody); af.appendChild(afwrap);
+      document.body.appendChild(af);
+
       /* 이벤트 */
       close.addEventListener("click", closePanel);
       refs.chat.addEventListener("click", toChat);
@@ -2696,6 +2755,17 @@
       opdf.addEventListener("click", function () { showReport(lastRun); });
       opng.addEventListener("click", function () { showCard(lastRun); });
       opack.addEventListener("click", function () { openPackage(lastRun); });
+      refs.affGo.addEventListener("click", function () { buildAffiliate(); });
+      refs.affInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); buildAffiliate(); }
+      });
+      refs.affPack.addEventListener("click", function () {
+        var r = affToRun();
+        if (!r) { toast("먼저 풀패키지를 만들어 주세요"); return; }
+        hideOverlay("agAff");
+        openPackage(r);
+      });
+      document.getElementById("agAffClose").addEventListener("click", function () { hideOverlay("agAff"); });
       suDiag.addEventListener("click", function () {
         var dg = SU.analyze();
         paintSu(dg);
@@ -3309,6 +3379,169 @@
         g.textAlign = "left";
       }
     }
+    /* ══════════ 🛒 쿠팡파트너스 · 제휴 풀패키지 (주력 1순위) ══════════
+       상품 URL·키워드 → ① 인스타 카드·캡션 ② 릴스 30초 대본 ③ 블로그 리뷰
+       ④ X·스레드 훅 5개 ⑤ 리틀리 구매 동선 ⑥ 공정위 대가성 고지(고정)
+       · 무료 엔진(슈퍼컴 있으면 융합)으로 쓰고, 보안·법적 게이트를 통과해야 보여 준다.
+       · 확인되지 않은 가격·성능·후기는 쓰지 않는다([확인 필요]로 남김) — 허위 후기 금지.
+       · 바로 발행/복사 + 📦 완제품(DOCX·HTML·MD·PNG)으로 저장. */
+    var AFF_SYS = [
+      "너는 '쿠팡파트너스·제휴 마케팅' 전환 카피라이터다. 실제로 클릭과 구매가 일어나는 문장을 쓴다.",
+      "규칙:",
+      "1) 확인하지 않은 가격·할인율·성능·후기·순위를 지어내지 않는다. 모르면 [확인 필요: …]로 둔다.",
+      "2) '원금 보장·확정 수익·1등·완치·최저가 보장' 같은 보증·과장 표현 금지.",
+      "3) 개인정보(실명·전화·메일·주소·계좌)와 비밀키를 쓰지 않는다.",
+      "4) 각 채널의 형식을 지킨다(인스타 캡션 3~5줄+해시태그 8개, 릴스 30초 3장면, 블로그 1200자 이상).",
+      "5) 공정위 대가성 문구는 반드시 포함한다: '이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'",
+      "6) 결과는 아래 JSON 하나만 출력한다(설명·코드펜스 없음).",
+      '{"product":"상품명(확인 가능한 범위)","audience":"누가 사는가","angle":"한 줄 판매 각도",',
+      '"insta":{"caption":"…","hashtags":["#…"],"card_lines":["카드에 넣을 짧은 줄 3~5"]},',
+      '"reels":{"hook":"첫 3초 훅","scenes":[{"t":"0-3s","say":"나레이션","sub":"자막"},{"t":"3-15s","say":"","sub":""},{"t":"15-30s","say":"","sub":""}],"cta":"마지막 CTA"},',
+      '"blog":{"title":"제목","body":"1200자 이상 본문(장점·단점·이런 사람에게 맞음·구매 전 확인)"},',
+      '"sns":{"x":[5개 훅],"threads":[3개 훅]},',
+      '"funnel":{"steps":["1. …","2. …","3. …"],"utm":"utm_source=…&utm_medium=…&utm_campaign=…"},',
+      '"compliance":["표시광고법 준수","허위 후기 금지","가격·재고는 판매처 화면 우선"],"disclosure":"공정위 문구"}'
+    ].join("\n");
+
+    var AFF_LAST = null;
+
+    function affChannels() {
+      var on = [];
+      Object.keys(refs.affCh || {}).forEach(function (k) { if (refs.affCh[k].classList.contains("on")) on.push(k); });
+      return on;
+    }
+
+    async function buildAffiliate() {
+      var q = String(refs.affInput && refs.affInput.value || "").trim();
+      if (!q) { toast("상품 URL이나 키워드를 먼저 넣어 주세요"); if (refs.affInput) refs.affInput.focus(); return; }
+      var chs = affChannels();
+      if (!chs.length) { toast("채널을 하나 이상 골라 주세요"); return; }
+      if (running) { toast("다른 작업이 실행 중입니다 — 끝난 뒤 눌러 주세요"); return; }
+      refs.affGo.disabled = true;
+      refs.affMsg.textContent = "만드는 중… (무료 엔진 · 30초~2분)";
+      var chanKo = { insta: "인스타 캡션·카드", reels: "릴스 30초 대본", blog: "블로그 리뷰", sns: "X·스레드 훅", funnel: "리틀리 구매 동선" };
+      var prompt = "[상품] " + clip(q, 400) +
+        "\n[만들 채널] " + chs.map(function (c) { return chanKo[c]; }).join(", ") +
+        "\n[요청] 위 채널에 바로 올릴 수 있는 '고전환 제휴 풀패키지'를 JSON 하나로 만든다. " +
+        "구매자가 3초 안에 멈추는 첫 문장, 실제 사용 장면, 구매 전 확인할 점, 그리고 결제로 이어지는 동선을 구체적으로 쓴다. " +
+        "가격·할인·재고는 확인된 값이 아니면 [확인 필요]로 남긴다.";
+      var got = null, issues = [];
+      for (var attempt = 0; attempt < 2 && !got; attempt++) {
+        var r = null;
+        var sys = AFF_SYS + (issues.length ? "\n[이전 검수 지적 — 반드시 고친다] " + issues.join(" / ") : "");
+        var pr = attempt ? prompt + "\n\n[이전 지적] " + issues.join(" / ") : prompt;
+        try {
+          var b = bridge();
+          if (b && typeof b.ask === "function" && moaWanted({ task: pr }, { instruction: "" })) {
+            var moa = await superCompute({ system: sys, prompt: pr, maxTokens: 3000 }, { run: null }, 3).catch(function () { return null; });
+            if (moa && moa.text) r = { ok: true, text: moa.text, provider: moa.fusedBy.provider, model: moa.fusedBy.model };
+          }
+        } catch (e) { r = null; }
+        if (!r) {
+          try {
+            var c = await aiCall({ system: sys, messages: [{ role: "user", content: pr }], maxTokens: 3000, timeoutMs: 60000, heavy: true, budget: 3 }, { run: null });
+            r = { ok: true, text: c.text, provider: c.provider, model: c.model };
+          } catch (e) { r = null; }
+        }
+        if (!r || !r.ok || !String(r.text || "").trim()) {
+          issues = ["엔진 응답 없음"];
+          continue;
+        }
+        var j = pickJson(String(r.text));
+        if (!j || !(j.insta || j.blog || j.reels)) {
+          issues = ["JSON 형식 아님 — 아래 JSON 형식 하나만 출력"];
+          continue;
+        }
+        var flat = JSON.stringify(j);
+        var sec = secGate(flat, { appManage: false });
+        if (!sec.ok) { issues = ["보안: " + sec.hits.slice(0, 3).join(", ")]; continue; }
+        if (HYPE_RX.test(flat)) { issues = ["법적 위험 표현(보장·확정) 제거"]; continue; }
+        got = { json: j, raw: String(r.text), engine: { provider: r.provider, model: r.model } };
+      }
+      refs.affGo.disabled = false;
+      if (!got) {
+        refs.affMsg.textContent = "만들지 못했습니다 — " + (issues.join(" / ") || "엔진 응답 없음") + ". 잠시 뒤 다시 눌러 주세요.";
+        return;
+      }
+      refs.affMsg.textContent = "완성 — " + engineName(got.engine.provider) + " · 채널별 복사 또는 📦 완제품";
+      AFF_LAST = got;
+      paintAffiliate(got, chs, q);
+      var n = document.getElementById("agAff");
+      if (n) { n.hidden = false; n.classList.add("on"); }
+      toast("🛒 제휴 풀패키지를 만들었습니다 — 채널별로 복사하세요");
+    }
+
+    function affSection(title, text) {
+      var card = el("div", "ag-aff-sec");
+      var h = el("div", "ag-aff-sech");
+      h.appendChild(el("b", null, title));
+      var cp = el("button", "btn sm", "복사"); cp.type = "button";
+      cp.addEventListener("click", function () { copyText(text, title + " 복사 완료"); });
+      h.appendChild(cp);
+      card.appendChild(h);
+      var pre = el("pre", "ag-aff-pre", esc(text));
+      card.appendChild(pre);
+      return card;
+    }
+    function paintAffiliate(got, chs, q) {
+      var j = got.json;
+      refs.affBody.replaceChildren();
+      var top = el("div", "ag-aff-sec");
+      top.appendChild(el("div", "ag-aff-sech", "<b>🛒 " + esc(j.product || q) + "</b>"));
+      top.appendChild(el("div", "ag-aff-meta",
+        "구매자: " + esc(j.audience || "[확인 필요]") + " · 각도: " + esc(j.angle || "") +
+        " · 엔진: " + esc(engineName(got.engine.provider))));
+      refs.affBody.appendChild(top);
+      var DIS = "이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+      if (chs.indexOf("insta") >= 0 && j.insta) {
+        var cap = String(j.insta.caption || "");
+        var tags = (j.insta.hashtags || []).join(" ");
+        refs.affBody.appendChild(affSection("📸 인스타 캡션", cap + (tags ? "\n\n" + tags : "") + "\n\n" + DIS));
+        refs.affBody.appendChild(affSection("📸 카드 문구(1080×1350)", (j.insta.card_lines || []).join("\n")));
+      }
+      if (chs.indexOf("reels") >= 0 && j.reels) {
+        var lines = ["[훅 0-3초] " + (j.reels.hook || "")];
+        (j.reels.scenes || []).forEach(function (sc) {
+          lines.push("[" + (sc.t || "") + "] 나레이션: " + (sc.say || "") + "\n          자막: " + (sc.sub || ""));
+        });
+        lines.push("[CTA] " + (j.reels.cta || ""));
+        lines.push("", DIS);
+        refs.affBody.appendChild(affSection("🎬 릴스 30초 대본", lines.join("\n")));
+      }
+      if (chs.indexOf("blog") >= 0 && j.blog) {
+        refs.affBody.appendChild(affSection("📝 블로그 — " + (j.blog.title || ""),
+          String(j.blog.body || "") + "\n\n" + DIS));
+      }
+      if (chs.indexOf("sns") >= 0 && (j.sns || j.threads)) {
+        var s = j.sns || {};
+        var xs = (s.x || []).map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
+        var th = (s.threads || []).map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
+        refs.affBody.appendChild(affSection("🐦 X 훅 5개", xs + (th ? "\n\n[스레드]\n" + th : "")));
+      }
+      if (chs.indexOf("funnel") >= 0) {
+        var f = j.funnel || {};
+        var ft = (f.steps || []).join("\n") + (f.utm ? "\n\n[UTM] " + f.utm : "");
+        refs.affBody.appendChild(affSection("🔗 리틀리 구매 동선", ft));
+      }
+      refs.affBody.appendChild(affSection("⚖️ 공정위 고지 · 준수", DIS + "\n" + (j.compliance || []).map(function (x) { return "· " + x; }).join("\n")));
+    }
+
+    function affToRun() {
+      if (!AFF_LAST) return null;
+      var j = AFF_LAST.json;
+      var res = [];
+      if (j.insta) res.push({ title: "인스타 캡션·카드", text: (j.insta.caption || "") + "\n\n" + (j.insta.hashtags || []).join(" ") + "\n\n" + (j.insta.card_lines || []).join("\n"), score: 88, engine: AFF_LAST.engine });
+      if (j.reels) res.push({ title: "릴스 30초 대본", text: JSON.stringify(j.reels, null, 1).replace(/[{}"]/g, "").replace(/,/g, "\n"), score: 88, engine: AFF_LAST.engine });
+      if (j.blog) res.push({ title: "블로그 리뷰", text: (j.blog.title || "") + "\n\n" + (j.blog.body || ""), score: 90, engine: AFF_LAST.engine });
+      if (j.sns) res.push({ title: "X·스레드 훅", text: (j.sns.x || []).concat(j.sns.threads || []).join("\n"), score: 86, engine: AFF_LAST.engine });
+      if (j.funnel) res.push({ title: "구매 동선·공정위 고지", text: (j.funnel.steps || []).join("\n") + "\n\n" + (j.disclosure || ""), score: 86, engine: AFF_LAST.engine });
+      return {
+        task: "쿠팡·제휴 풀패키지 — " + (j.product || ""), understanding: { goal: "제휴 고전환 풀패키지", deliverable: "채널별 발행 세트" },
+        results: res, summary: { done: res.length, steps: res.length, engines: [engineName(AFF_LAST.engine.provider)], score: 88 },
+        audit: { ok: true, hits: [] }
+      };
+    }
+
     /* ⚙️ 자가 업글 화면 — 엔진 순위·성과·기준·최근 기록 */
     function paintSu(diag) {
       if (!refs.suBody) return;
@@ -3852,8 +4085,8 @@
 
   /* ═══════════════════════════ 7. 부트 — 이 앱을 열면 곧바로 에이전트가 기본 화면 ═══════════════════════════ */
   function boot() {
-    /* 나이트호크 콘솔에서는 화면을 가리지 않는다 — 대시보드 위에 에이전트를 자동으로 열지 않고,
-       버튼(🤖)을 누를 때만 연다. (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면) */
+    /* 나이트호크 콘솔에서는 화면을 가리지 않는다 — 버튼(🤖)을 누를 때만 연다.
+       (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면) */
     UI.build();
     var btn = document.getElementById("agentBtn");
     if (btn) {

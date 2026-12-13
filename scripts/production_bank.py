@@ -5148,8 +5148,9 @@ CATEGORY_LABEL = {
     "brief": "오늘의 계산 브리핑",
 }
 
+# 2026-12-13 대표 지시: "쿠팡파트너스와 동종 제휴 업계를 주력으로 최대치로" — 제휴 비중을 10→16건으로 올린다.
 CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
-                  "youtube": 3, "coupang": 8, "affiliate": 2, "brief": 2}
+                  "youtube": 3, "coupang": 12, "affiliate": 4, "brief": 2}
 RUNS_PER_DAY = 12                     # 2시간 주기 12회
 PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 28건/회차 — '핵심 묶음'
 PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 336건/일 상한
