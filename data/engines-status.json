@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T16:23:03+09:00",
+  "updated_at": "2026-12-13T16:31:33+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -94,8 +94,8 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -2921.2,
+        "health": "불안정",
+        "score": -2321.2,
         "rank": 23,
         "speed_ms": 455,
         "actor": "나이트",
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 7735,
         "ok": 14,
-        "fail": 207,
+        "fail": 212,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.063,
+        "success_rate": 0.062,
         "last_ok_at": "2026-12-13T12:28:39+09:00",
-        "last_at": "2026-12-13T16:18:40+09:00",
+        "last_at": "2026-12-13T16:23:55+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -323.4,
+        "score": -324.8,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -288,16 +288,16 @@
         ],
         "avg_ms": 21360,
         "ok": 12,
-        "fail": 108,
+        "fail": 113,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.1,
+        "success_rate": 0.096,
         "last_ok_at": "2026-12-13T16:08:31+09:00",
-        "last_at": "2026-12-13T16:18:40+09:00",
+        "last_at": "2026-12-13T16:23:55+09:00",
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -968.0,
+        "score": -972.0,
         "rank": 16,
         "speed_ms": 10329,
         "actor": "나이트",
@@ -322,16 +322,16 @@
         ],
         "avg_ms": 20875,
         "ok": 6,
-        "fail": 43,
+        "fail": 47,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.122,
+        "success_rate": 0.113,
         "last_ok_at": "2026-12-13T16:08:21+09:00",
-        "last_at": "2026-12-13T16:18:40+09:00",
+        "last_at": "2026-12-13T16:23:55+09:00",
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -921.3,
+        "score": -930.5,
         "rank": 15,
         "speed_ms": 13434,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 8430,
-        "ok": 82,
-        "fail": 108,
+        "avg_ms": 8458,
+        "ok": 83,
+        "fail": 111,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.432,
-        "last_ok_at": "2026-12-13T16:18:40+09:00",
-        "last_at": "2026-12-13T16:18:40+09:00",
+        "success_rate": 0.428,
+        "last_ok_at": "2026-12-13T16:23:44+09:00",
+        "last_at": "2026-12-13T16:24:04+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 10.1,
+        "score": 4.9,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -781,7 +781,8 @@
       "openrouter-nemotron35-vl",
       "openrouter-nemotron3-ultra",
       "openrouter-flint",
-      "gemini-gemma-4-31b"
+      "gemini-gemma-4-31b",
+      "groq-gptoss-120b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -811,9 +812,7 @@
         "gemini-gemma-4-31b",
         "groq-gptoss-120b"
       ],
-      "cooling": [
-        "groq-gptoss-120b"
-      ],
+      "cooling": [],
       "tiers": {
         "3": [
           "groq-allam-2-7b",
@@ -879,8 +878,8 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.564,
-      "healthy": 21,
+      "avg_success_rate": 0.563,
+      "healthy": 22,
       "live": 22,
       "top5": [
         {
@@ -918,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T16:23:03+09:00",
+    "updated_at": "2026-12-13T16:31:33+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -957,10 +956,11 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 10,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
+    "heavy_brains": 11,
     "providers": [
       "Google",
+      "Groq",
       "OpenRouter"
     ],
     "max_brains": 4,
@@ -974,35 +974,35 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
+      "mode": "🧠 슈퍼컴 앙상블 (4개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 10313,
+      "ms": 9647,
       "chars": null,
-      "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)",
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 10025
+          "ms": 9640
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 95
+          "ms": 93
         },
         {
           "provider": "Google",
           "model": "gemini-3.8-flash",
-          "ms": 65
+          "ms": 90
         },
         {
           "provider": "Google",
           "model": "gemini-flash-latest",
-          "ms": 127
+          "ms": 151
         }
       ]
     },
@@ -1151,7 +1151,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-13T16:23:03+09:00",
+    "at": "2026-12-13T16:31:33+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1184,32 +1184,32 @@
       "필터",
       "발행"
     ],
-    "missing": 112,
+    "missing": 131,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "Two Ledgers, One Wallet: Splitting Business and Household Mo"
+        "title": "The Friday 25: A Weekly Review That Fits in a Coffee Break"
       },
       {
         "file": "live-published.json",
         "index": 1,
+        "title": "Two Ledgers, One Wallet: Splitting Business and Household Mo"
+      },
+      {
+        "file": "live-published.json",
+        "index": 2,
         "title": "The January Price Reset: A 12-Line Checklist for Solo Seller"
       },
       {
         "file": "live-published.json",
-        "index": 52,
+        "index": 53,
         "title": "돌파구 판매자 페이지 — 첫 주문을 부르는 제안 문구·패키지 구성"
       },
       {
         "file": "live-published.json",
-        "index": 53,
-        "title": "그로블 4종 — 9,900원 사다리와 번들·쿠폰 동선"
-      },
-      {
-        "file": "live-published.json",
         "index": 54,
-        "title": "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검"
+        "title": "그로블 4종 — 9,900원 사다리와 번들·쿠폰 동선"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1444,7 +1444,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 64,
+      "pages": 65,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
