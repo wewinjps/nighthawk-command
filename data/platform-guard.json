@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T09:47:34+09:00",
+ "updated_at": "2026-12-13T09:47:50+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -76,7 +76,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 4,
+   "queued": 1,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -102,24 +102,11 @@
    "gap_min": 120,
    "used": 0,
    "remain": 3,
-   "queued": 3,
+   "queued": 2,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
    "why": "상한 3건 · 타 계정 영상 재업로드 금지"
-  },
-  {
-   "key": "sns",
-   "label": "스레드·X·페이스북",
-   "daily": 4,
-   "gap_min": 60,
-   "used": 0,
-   "remain": 4,
-   "queued": 1,
-   "queue_cap": 8,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"
   },
   {
    "key": "contest",
@@ -200,6 +187,19 @@
    "why": "1일 2~4건"
   },
   {
+   "key": "sns",
+   "label": "스레드·X·페이스북",
+   "daily": 4,
+   "gap_min": 60,
+   "used": 0,
+   "remain": 4,
+   "queued": 0,
+   "queue_cap": 8,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"
+  },
+  {
    "key": "store",
    "label": "전자책·굿즈·번역 상품 등록",
    "daily": 4,
@@ -274,12 +274,12 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 2
+   "queued": 1
   },
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 23
+   "queued": 24
   },
   {
    "key": "digital",
@@ -289,8 +289,8 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 34,
-  "done": 23,
+  "pending": 29,
+  "done": 20,
   "archived": 632,
   "archived_this_run": 0
  },
