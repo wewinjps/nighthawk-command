@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T17:00:52+09:00",
+  "updated_at": "2026-12-13T17:14:05+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,31 +47,31 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 0,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 24,
+      "count": 20,
       "hint": "100점 통과 · 무인 배포"
     },
     {
       "key": "blocked",
       "label": "처리불능·피클 돌파 대기",
       "role": "피클",
-      "count": 3,
+      "count": 5,
       "hint": "로그인·캡차·접수 — 24시간 상시 돌파"
     }
   ],
   "counts": {
     "scored": 60,
-    "perfect": 24,
-    "regenerate": 0,
-    "hold": 32,
-    "blocked": 3,
-    "done": 1,
+    "perfect": 20,
+    "regenerate": 1,
+    "hold": 33,
+    "blocked": 5,
+    "done": 2,
     "closed": 1
   },
   "closed": [
@@ -81,7 +81,36 @@
       "why": "모집 종료 — 26-2학기 사회혁신가 모집 마감 2026-07-19, 9~12월 진행 중(2026-12-13 확인)"
     }
   ],
-  "regen": [],
+  "regen": [
+    {
+      "id": "pp-20261213-1033-grow-0-17121317",
+      "title": "🌐 글로벌 무인자동화 발굴 — Fiverr: Fiverr·Upwork 자동화 외주 — 달러 단가 상품",
+      "platform": "제안 메일",
+      "platform_key": "email",
+      "category": "growth",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 90,
+      "missing": [
+        "증빙 없음"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    }
+  ],
   "hold": [
     {
       "id": "pp-20261212-1205-coup-1-12121220",
@@ -667,23 +696,8 @@
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
     "scanned": 60,
-    "blocked": 10,
+    "blocked": 9,
     "items": [
-      {
-        "id": "pp-20261213-0632-grow-0-ng121309",
-        "title": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
-        "platform": "제안 메일",
-        "items": {
-          "비밀키": 0,
-          "개인정보": 0,
-          "개인생활": 0,
-          "실행코드": 0,
-          "의심URL": 1
-        },
-        "findings": [
-          "의심 URL · 단축 URL"
-        ]
-      },
       {
         "id": "pp-20261212-0988-cont-0-ea121216",
         "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
@@ -834,64 +848,8 @@
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
     "scanned": 60,
-    "blocked": 5,
-    "items": [
-      {
-        "id": "pp-20261213-0737-grow-0-g3121312",
-        "title": "TOP50 자기계발·습관 — 판매처·제휴 3곳 접촉 카드",
-        "platform": "제안 메일",
-        "codes": [
-          "shell"
-        ],
-        "why": [
-          "본문 435자 — 껍데기(최소 450자)"
-        ]
-      },
-      {
-        "id": "pp-20261213-0696-grow-0-g1121311",
-        "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
-        "platform": "제안 메일",
-        "codes": [
-          "shell"
-        ],
-        "why": [
-          "본문 433자 — 껍데기(최소 450자)"
-        ]
-      },
-      {
-        "id": "pp-20261213-0696-grow-0-g2121311",
-        "title": "TOP50 AI·프롬프트 — 판매처·제휴 3곳 접촉 카드",
-        "platform": "제안 메일",
-        "codes": [
-          "shell"
-        ],
-        "why": [
-          "본문 435자 — 껍데기(최소 450자)"
-        ]
-      },
-      {
-        "id": "pp-20261213-0617-grow-0-09121309",
-        "title": "🌐 글로벌 무인자동화 발굴 — PartnerStack: SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
-        "platform": "제안 메일",
-        "codes": [
-          "template_mismatch"
-        ],
-        "why": [
-          "제목은 온라인·제휴인데 본문은 매장 방문 영업 문안 — 복붙 템플릿 불일치"
-        ]
-      },
-      {
-        "id": "pp-20261213-0617-grow-0-g1121309",
-        "title": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
-        "platform": "제안 메일",
-        "codes": [
-          "shell"
-        ],
-        "why": [
-          "본문 434자 — 껍데기(최소 450자)"
-        ]
-      }
-    ],
+    "blocked": 0,
+    "items": [],
     "codes": {
       "shell": "본문 450자 미만 껍데기",
       "title_body_mismatch": "제목·본문 다른 주제",
