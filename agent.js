@@ -13,7 +13,7 @@
   if (window.__CAPTAIN_AGENT__) return;
   window.__CAPTAIN_AGENT__ = "2.1.0";
 
-  var VERSION = "3.0";
+  var VERSION = "3.1";
   var NS = "mas.agent.";
   var K = { prefs: NS + "prefs", last: NS + "last", hooks: NS + "hooks", hist: NS + "hist", screen: NS + "screen" };
   var RUN_LABEL = "바로 실행";      // 인사는 바로 답하고, 작업은 6단계로 — 버튼 하나로 둘 다
@@ -894,6 +894,152 @@
     return "무료 엔진이 한도(429)·권한(401/402)으로 막혀 잠시 쉬는 중입니다" + (left < 999 ? " — 약 " + left + "초 뒤 다시 되거나, 왼쪽 ☰ > 설정에서 Gemini 무료 키 하나를 넣으면 바로 돕니다" : "") + ".";
   }
 
+  /* ═══════════════ ⚙️ 자가 업글 (Self-Upgrade) 엔진 ═══════════════
+     대표 지시(2026-12-13): "상용화 버전은 자가 업글을 할 수 있게, 에이전트 역할을 최대한."
+     · 엔진별 **응답률·속도·품질 점수**를 이 기기에서 실시간 집계한다(키·내용은 저장하지 않는다).
+     · 느리거나 자주 실패하는 엔진은 **자동 강등**(순서 뒤로), 잘 되는 엔진은 **우선**.
+     · 품질 게이트(통과 기준)를 통과율·평균점을 보고 **±1~2점** 안에서 스스로 조정한다(급격한 변경 금지).
+     · 모든 변경은 **Self-Upgrade Log** 에 남고, 화면에서 한 번에 '진단 → 자가 튜닝 적용'이 가능하다.
+     · 중국계 모델은 등록하지 않는다(0건) — 이 모듈도 목록을 바꾸지 않는다.
+     저장: localStorage `cap.su.v1` (이 기기 전용)  */
+  var SU_KEY = "cap.su.v1";
+  var SU_DEF = {
+    schema: 1, updated_at: "", 
+    settings: { gateScore: 78, modelsPerProv: 2, budget: 4, preferFast: false },
+    engines: {}, log: [], runs: 0
+  };
+  var SU = (function () {
+    var d = lsGet(SU_KEY, null);
+    if (!d || typeof d !== "object" || d.schema !== 1) d = JSON.parse(JSON.stringify(SU_DEF));
+    d.settings = Object.assign({}, SU_DEF.settings, d.settings || {});
+    if (!d.engines || typeof d.engines !== "object") d.engines = {};
+    if (!Array.isArray(d.log)) d.log = [];
+    function save() {
+      d.updated_at = new Date().toISOString();
+      lsSet(SU_KEY, d);
+      try { GATE_SCORE = Math.max(70, Math.min(90, Number(d.settings.gateScore) || 78)); } catch (e) {}
+      return d;
+    }
+    function row(provider, model) {
+      var k = String(provider || "?") + "|" + String(model || "?");
+      var r = d.engines[k];
+      if (!r) r = d.engines[k] = { calls: 0, ok: 0, ms: 0, scoreN: 0, scoreSum: 0,
+        fails: { quota: 0, server: 0, timeout: 0, auth: 0, other: 0 }, last: "" };
+      return r;
+    }
+    /* 한 번의 호출 결과를 기록 — provider/model 단위. 실패 종류는 원인 분석에만 쓴다. */
+    function record(provider, model, ok, ms, score, failKind) {
+      if (!provider) return;
+      var r = row(provider, model);
+      r.calls++; r.ms += Math.max(0, +ms || 0); r.last = new Date().toISOString();
+      if (ok) {
+        r.ok++;
+        if (typeof score === "number" && score > 0) { r.scoreN++; r.scoreSum += score; }
+      } else {
+        var k = failKind && r.fails[failKind] != null ? failKind : "other";
+        r.fails[k]++;
+      }
+      save();
+    }
+    /* 엔진 점수(0~100) — 성공률 60 + 속도 25 + 품질 15, 실패 종류별 약한 감점. 표본 적으면 중립(50). */
+    function engineScore(provider) {
+      var tot = 0, ok = 0, ms = 0, sn = 0, ss = 0, q = 0, sv = 0;
+      Object.keys(d.engines).forEach(function (k) {
+        if (k.split("|")[0] !== provider) return;
+        var r = d.engines[k];
+        tot += r.calls; ok += r.ok; ms += r.ms; sn += r.scoreN; ss += r.scoreSum;
+        q += (r.fails.quota || 0); sv += (r.fails.server || 0);
+      });
+      if (tot < 3) return 50;
+      var rate = ok / tot;
+      var avgMs = ok ? (ms / Math.max(1, tot)) : 30000;
+      var speed = avgMs <= 2500 ? 25 : avgMs <= 6000 ? 20 : avgMs <= 12000 ? 14 : avgMs <= 25000 ? 8 : 3;
+      var qual = sn ? Math.max(0, Math.min(15, Math.round((ss / sn - 60) / 40 * 15))) : 7;
+      var pen = Math.min(12, q * 2 + sv);
+      return Math.max(0, Math.min(100, Math.round(rate * 60 + speed + qual - pen)));
+    }
+    /* 사용 가능 엔진 순서 재정렬 — 표본이 3회 미만인 엔진은 원래 순서를 유지(중립). */
+    function rank(providers) {
+      var list = (providers || []).slice();
+      return list.map(function (p, i) { return { p: p, i: i, s: engineScore(p) }; })
+        .sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); })
+        .map(function (x) { return x.p; });
+    }
+    /* 진단 — 지금 데이터로 '무엇을 바꿀지' 제안만 만든다(적용은 apply). */
+    function analyze() {
+      var findings = [], changes = [];
+      var per = {};
+      Object.keys(d.engines).forEach(function (k) {
+        var p = k.split("|")[0], r = d.engines[k];
+        var o = per[p] || (per[p] = { calls: 0, ok: 0, ms: 0, quota: 0, server: 0, timeout: 0, auth: 0 });
+        o.calls += r.calls; o.ok += r.ok; o.ms += r.ms;
+        o.quota += r.fails.quota || 0; o.server += r.fails.server || 0;
+        o.timeout += r.fails.timeout || 0; o.auth += r.fails.auth || 0;
+      });
+      Object.keys(per).forEach(function (p) {
+        var o = per[p];
+        if (o.calls < 3) return;
+        var rate = Math.round(100 * o.ok / o.calls);
+        var avg = Math.round(o.ms / Math.max(1, o.calls));
+        if (rate < 40) findings.push({ p: p, kind: "강등", note: engineName(p) + " 성공률 " + rate + "% — 우선순위 뒤로" });
+        else if (rate >= 85 && avg <= 8000) findings.push({ p: p, kind: "우선", note: engineName(p) + " 성공률 " + rate + "% · 평균 " + (avg / 1000).toFixed(1) + "초 — 앞으로" });
+        if (o.auth > 0) findings.push({ p: p, kind: "키 확인", note: engineName(p) + " 키 거부 " + o.auth + "회 — 설정에서 키 확인" });
+      });
+      /* 품질 게이트 자동 조정 — 표본 20건 이상일 때만, 한 번에 1점. */
+      var runs = d.runs || 0;
+      if (runs >= 20) {
+        var passRate = (d.passCount || 0) / Math.max(1, runs);
+        if (passRate < 0.55 && d.settings.gateScore > 72) {
+          changes.push({ key: "gateScore", from: d.settings.gateScore, to: d.settings.gateScore - 1,
+            why: "통과율 " + Math.round(passRate * 100) + "% — 기준을 1점 낮춰 재작성을 줄인다" });
+        } else if (passRate > 0.93 && d.settings.gateScore < 86) {
+          changes.push({ key: "gateScore", from: d.settings.gateScore, to: d.settings.gateScore + 1,
+            why: "통과율 " + Math.round(passRate * 100) + "% — 기준을 1점 올려 품질을 더 높인다" });
+        }
+      }
+      return { findings: findings, changes: changes, settings: Object.assign({}, d.settings), runs: runs };
+    }
+    function apply(changes, why) {
+      if (!Array.isArray(changes) || !changes.length) return null;
+      var before = Object.assign({}, d.settings);
+      changes.forEach(function (c) {
+        if (!c || !c.key) return;
+        if (c.key === "gateScore") d.settings.gateScore = Math.max(70, Math.min(90, Math.round(+c.to) || d.settings.gateScore));
+        else if (c.key === "modelsPerProv") d.settings.modelsPerProv = Math.max(1, Math.min(3, Math.round(+c.to) || 2));
+        else if (c.key === "budget") d.settings.budget = Math.max(2, Math.min(6, Math.round(+c.to) || 4));
+        else if (c.key === "preferFast") d.settings.preferFast = !!c.to;
+      });
+      d.log.unshift({ at: new Date().toISOString(), kind: "tune", why: String(why || "").slice(0, 120),
+        before: before, after: Object.assign({}, d.settings) });
+      d.log = d.log.slice(0, 40);
+      save();
+      return d.settings;
+    }
+    /* 실행 시작 시 자동 진단·적용(보수적) — 기록만 남기고 조용히 넘어간다. */
+    function auto() {
+      try {
+        var a = analyze();
+        if (a.changes.length) {
+          apply(a.changes, "자동 — " + a.changes.map(function (c) { return c.key + " " + c.from + "→" + c.to; }).join(", "));
+          d.log[0].kind = "auto";
+          save();
+        }
+        return a;
+      } catch (e) { return { findings: [], changes: [] }; }
+    }
+    function noteRun(pass) {
+      d.runs = (d.runs || 0) + 1;
+      if (pass) d.passCount = (d.passCount || 0) + 1;
+      save();
+    }
+    function reset() { d = JSON.parse(JSON.stringify(SU_DEF)); save(); return d; }
+    function all() { return d; }
+    return { record: record, rank: rank, engineScore: engineScore, analyze: analyze, apply: apply,
+             auto: auto, noteRun: noteRun, settings: function () { return d.settings; },
+             log: function () { return d.log; }, all: all, reset: reset, save: save };
+  })();
+  try { GATE_SCORE = Math.max(70, Math.min(90, Number(SU.settings().gateScore) || 78)); } catch (e) {}
+
   /* 엔진이 막혀 다음 엔진으로 넘어간 사실을 남긴다(사용자 화면에는 '복구 N회'). */
   function run_recovered(ctx, provider) {
     try {
@@ -911,11 +1057,12 @@
     }
     var provs = ((typeof b.available === "function" ? b.available() : []) || []).filter(function (p) { return !cooling(p); });
     if (!provs.length) throw fail("cooling", coolingMsg());
-    var order = provs.slice();
+    var order = SU.rank(provs.slice());                  // ⚙️ 자가 업글 — 성과 좋은 엔진 먼저
     if (opts.prefer && order.indexOf(opts.prefer) >= 0) {
       order = [opts.prefer].concat(order.filter(function (p) { return p !== opts.prefer; }));
     }
-    var budget = Math.max(1, opts.budget || 4);
+    var suSet = SU.settings();
+    var budget = Math.max(1, opts.budget || suSet.budget || 4);
     var tries = [];
     var lastDetail = "";
     for (var i = 0; i < order.length; i++) {
@@ -926,7 +1073,7 @@
         var hv = (HEAVY_MODELS[p] || []).filter(function (m) { return models.indexOf(m) >= 0; });
         if (hv.length) pool = hv.concat(models.filter(function (m) { return hv.indexOf(m) < 0; }));
       }
-      var list = pool.slice(0, opts.modelsPerProv || 2);
+      var list = pool.slice(0, opts.modelsPerProv || suSet.modelsPerProv || 2);
       for (var j = 0; j < list.length; j++) {
         if (tries.length >= budget) break;
         if (ctx && ctx.run && ctx.run.stop) throw abortErr();
@@ -941,6 +1088,11 @@
         var ms = Date.now() - t0;
         var ok = !!(r && r.ok && String(r.text || "").trim());
         tries.push({ provider: p, model: list[j], ok: ok, ms: ms, detail: (r && r.detail) || "", status: r && r.status });
+        /* ⚙️ 자가 업글 — 엔진별 응답률·속도·품질을 기록(키·내용은 저장하지 않는다). */
+        var st0 = r && r.status;
+        var fk = st0 === 429 ? "quota" : (st0 >= 500 ? "server" : (st0 === 401 || st0 === 403 || st0 === 402 ? "auth"
+                 : (/시간 초과|timeout|연결 실패|network/i.test(String((r && r.detail) || "")) ? "timeout" : "other")));
+        SU.record(p, (r && r.model) || list[j], ok, ms, ok ? scoreAnswer(String(r.text)).score : 0, fk);
         if (ok) return { text: String(r.text).trim(), provider: p, model: (r.model || list[j]), ms: ms, tries: tries };
         lastDetail = (r && (r.detail || (r.status ? "HTTP " + r.status : ""))) || "응답 없음";
         /* 무인 엔진 자동 폴백 — 한도(429)·키(401/402/403)·서버(5xx)·시간초과는
@@ -1670,6 +1822,10 @@
     run.started = Date.now();
     run.log = []; run.results = []; run.repairs = 0; run.engines = []; run.cross = [];
     run.understanding = null; run.plan = null; run.score = 0; run.stop = false; run.halted = "";
+    /* ⚙️ 자가 업글 — 이번 실행 전에 엔진 성과를 진단하고 품질 기준을 보수적으로 맞춘다. */
+    var suPlan = SU.auto();
+    run.su = { gate: GATE_SCORE, tuned: (suPlan && suPlan.changes ? suPlan.changes.length : 0),
+               findings: (suPlan && suPlan.findings ? suPlan.findings.slice(0, 3) : []) };
     if (!run.task) throw fail("empty", "맡길 일을 먼저 적어 주세요.");
     var t0 = Date.now();
     run.appManage = appScopeOf(run.task);          // 대표의 앱 관리 업무는 개인 생활 차단 예외
@@ -1857,6 +2013,10 @@
     view.progress(100);
     if (view.finish) view.finish(avg >= GATE_SCORE); else view.phase(5);
     logRun(run, view, 5, "done", "마무리 — " + sum.done + "/" + sum.steps + "단계 완료 · 평균 " + avg + "점", "복구 " + run.repairs + "회 · " + dur(sum.ms), avg >= GATE_SCORE ? "ok" : "warn");
+    sum.su = { gate: GATE_SCORE, tuned: run.su ? run.su.tuned : 0,
+               engines: SU.all().engines ? Object.keys(SU.all().engines).length : 0,
+               logN: SU.log().length };
+    try { SU.noteRun(avg >= GATE_SCORE); } catch (e) {}
     run.summary = sum;
     run.finalText = finalText;
     view.output(finalText, sum);
@@ -2166,7 +2326,7 @@
       close.appendChild(svg("M15 5l-7 7 7 7"));
       var tt = el("div", "ag-tt");
       tt.appendChild(el("b", null, "캡틴 AI"));
-      refs.sub = el("span", null, "자율 에이전트 2.1 · 말하면 6단계로 끝까지 · 0원");
+      refs.sub = el("span", null, "자율 에이전트 3.1 · 말하면 6단계로 끝까지 · 0원");
       tt.appendChild(refs.sub);
       var ver = el("span", "ag-ver", "AGENT v" + VERSION);
       top.appendChild(close); top.appendChild(tt); top.appendChild(ver);
@@ -2175,6 +2335,15 @@
       refs.chat.type = "button"; refs.chat.id = "agChat";
       refs.chat.setAttribute("title", "일반 대화 화면으로 바꿉니다 · 상단 🤖 버튼으로 언제든 돌아옵니다");
       top.appendChild(refs.chat);
+      /* 🦅 나이트호크 별도 공간 — 에이전트(주체) 화면에서도 바로 들어간다(잠금은 그 공간이 판단). */
+      var nhBtn = el("button", "ag-mode", "🦅 나이트호크");
+      nhBtn.type = "button"; nhBtn.id = "agNh";
+      nhBtn.setAttribute("title", "캡틴과 별개로 도는 무인 자동화 공간 (Pro · 잠금)");
+      nhBtn.addEventListener("click", function () {
+        if (window.NHSPACE && typeof window.NHSPACE.open === "function") window.NHSPACE.open();
+        else toast("나이트호크 공간을 불러오지 못했습니다 — 새로고침해 주세요");
+      });
+      top.appendChild(nhBtn);
       root.appendChild(top);
 
       /* 본문 */
@@ -2373,6 +2542,24 @@
       body.appendChild(outCard);
 
       /* 작업 히스토리 — 계획·로그·결과물을 남기고 1클릭 재실행 */
+      /* ⚙️ 자가 업글 — 엔진 성과 · 품질 기준 · 업그레이드 기록 */
+      var suc = el("div", "ag-card ag-su");
+      suc.id = "agSuCard";
+      var such = el("div", "ag-h");
+      such.appendChild(el("b", null, "⚙️ 자가 업글"));
+      refs.suMeta = el("em", null, "");
+      such.appendChild(refs.suMeta);
+      var suchb = el("div", "ag-hb");
+      var suDiag = el("button", null, "진단"); suDiag.type = "button"; suDiag.id = "agSuDiag";
+      var suApply = el("button", null, "자가 튜닝 적용"); suApply.type = "button"; suApply.id = "agSuApply";
+      suchb.appendChild(suDiag); suchb.appendChild(suApply);
+      such.appendChild(suchb);
+      suc.appendChild(such);
+      refs.suBody = el("div", "ag-su-body");
+      refs.suBody.id = "agSuBody";
+      suc.appendChild(refs.suBody);
+      body.appendChild(suc);
+
       var hist = el("div", "ag-card ag-hist");
       hist.id = "agHistCard"; hist.hidden = true;
       var hh = el("div", "ag-h");
@@ -2497,6 +2684,7 @@
       refs.stop.addEventListener("click", stopRun);
       refs.patSave.addEventListener("click", patConnect);
       refs.patDel.addEventListener("click", function () { patSet(""); refs.patInput.value = ""; paintPat(); toast("원격 실행 연결을 해제했습니다"); });
+      try { paintSu(null); } catch (e) {}
       histClearBtn.addEventListener("click", function () {
         if (running) { toast("실행 중에는 비울 수 없습니다"); return; }
         histClear(); renderHist(); toast("히스토리를 비웠습니다");
@@ -2508,6 +2696,18 @@
       opdf.addEventListener("click", function () { showReport(lastRun); });
       opng.addEventListener("click", function () { showCard(lastRun); });
       opack.addEventListener("click", function () { openPackage(lastRun); });
+      suDiag.addEventListener("click", function () {
+        var dg = SU.analyze();
+        paintSu(dg);
+        toast(dg.changes.length ? "진단 — 적용할 조정 " + dg.changes.length + "건" : "진단 완료 — 지금은 조정 없음");
+      });
+      suApply.addEventListener("click", function () {
+        var dg = SU.analyze();
+        if (!dg.changes.length) { toast("지금은 적용할 조정이 없습니다"); return; }
+        SU.apply(dg.changes, "수동 — " + dg.changes.map(function (c) { return c.key + " " + c.from + "→" + c.to; }).join(", "));
+        paintSu(SU.analyze());
+        toast("자가 튜닝 적용 — 기준 " + GATE_SCORE + "점");
+      });
       pkClose.addEventListener("click", function () { hideOverlay("agPack"); });
       refs.repPrint.addEventListener("click", printReport);
       refs.repClose.addEventListener("click", function () { hideOverlay("agReport"); });
@@ -3107,6 +3307,53 @@
         g.fillStyle = GOLD; g.font = "700 22px " + FONT_KR; g.textAlign = "center";
         g.fillText("QUALITY " + m.score, bx + 107, by + 17);
         g.textAlign = "left";
+      }
+    }
+    /* ⚙️ 자가 업글 화면 — 엔진 순위·성과·기준·최근 기록 */
+    function paintSu(diag) {
+      if (!refs.suBody) return;
+      var d = SU.all();
+      var st = SU.settings();
+      refs.suMeta.textContent = " · 기준 " + GATE_SCORE + "점 · 기록 " + (d.log || []).length + "건";
+      refs.suBody.replaceChildren();
+      var head = el("div", "ag-su-row ag-su-head");
+      ["엔진", "점수", "성공", "평균", "품질"].forEach(function (t) { head.appendChild(el("span", "h", t)); });
+      refs.suBody.appendChild(head);
+      var per = {};
+      Object.keys(d.engines || {}).forEach(function (k) {
+        var p = k.split("|")[0], r = d.engines[k];
+        var o = per[p] || (per[p] = { calls: 0, ok: 0, ms: 0, sn: 0, ss: 0 });
+        o.calls += r.calls; o.ok += r.ok; o.ms += r.ms; o.sn += r.scoreN; o.ss += r.scoreSum;
+      });
+      var provs = Object.keys(per);
+      if (!provs.length) {
+        refs.suBody.appendChild(el("div", "ag-su-empty", "아직 엔진 기록이 없습니다 — 작업을 한 번 실행하면 자동으로 쌓입니다."));
+      }
+      provs.sort(function (a, b) { return SU.engineScore(b) - SU.engineScore(a); }).forEach(function (p) {
+        var o = per[p];
+        var row = el("div", "ag-su-row");
+        row.appendChild(el("span", "n", engineName(p)));
+        row.appendChild(el("span", "s", String(SU.engineScore(p))));
+        row.appendChild(el("span", "", Math.round(100 * o.ok / Math.max(1, o.calls)) + "%"));
+        row.appendChild(el("span", "", o.ok ? (o.ms / Math.max(1, o.calls) / 1000).toFixed(1) + "초" : "—"));
+        row.appendChild(el("span", "", o.sn ? Math.round(o.ss / o.sn) + "점" : "—"));
+        refs.suBody.appendChild(row);
+      });
+      if (diag) {
+        refs.suBody.appendChild(el("div", "ag-su-sec", "진단"));
+        if (!diag.findings.length && !diag.changes.length) refs.suBody.appendChild(el("div", "ag-su-empty", "지금은 바꿀 것이 없습니다(표본이 쌓이면 자동으로 판단합니다)."));
+        diag.findings.slice(0, 4).forEach(function (f) { refs.suBody.appendChild(el("div", "ag-su-find", "· " + f.note)); });
+        diag.changes.forEach(function (c) { refs.suBody.appendChild(el("div", "ag-su-change", "→ " + c.key + " " + c.from + " → " + c.to + " · " + c.why)); });
+      }
+      var logs = (d.log || []).slice(0, 3);
+      if (logs.length) {
+        refs.suBody.appendChild(el("div", "ag-su-sec", "자가 업글 기록"));
+        logs.forEach(function (l) {
+          var t = new Date(l.at);
+          refs.suBody.appendChild(el("div", "ag-su-log",
+            (l.kind === "auto" ? "자동" : "수동") + " · " + (isNaN(t.getTime()) ? "" : (pad2(t.getMonth() + 1) + "/" + pad2(t.getDate()) + " " + hhmm(t))) +
+            " — " + (l.why || "") + "  (기준 " + l.before.gateScore + "→" + l.after.gateScore + ")"));
+        });
       }
     }
     function showCard(run) {

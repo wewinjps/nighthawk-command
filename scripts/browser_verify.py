@@ -173,9 +173,14 @@ def verify_playwright(t: dict, browser, shot_dir: str) -> dict:
         res["hangul"] = len(HANGUL.findall(text))
         res["hangul_ratio"] = round(res["hangul"] / max(1, len(text.strip())), 4)
         res["replacement_chars"] = text.count(REPLACEMENT)
+        # src 가 없는 <img>(대기 중 아바타 등)와 data: URI 는 '깨진 이미지'가 아니다 — 실제 http(s) 자산만 센다.
         res["broken_images"] = page.evaluate(
-            "() => Array.from(document.images).filter(i => i.complete && i.naturalWidth === 0).length")
-        res["images"] = page.evaluate("() => document.images.length")
+            "() => Array.from(document.images).filter(i => {"
+            "  const s = i.currentSrc || i.src || '';"
+            "  return /^https?:/i.test(s) && i.complete && i.naturalWidth === 0;"
+            "}).length")
+        res["images"] = page.evaluate(
+            "() => Array.from(document.images).filter(i => /^https?:/i.test(i.currentSrc || i.src || '')).length")
         res["overflow"] = page.evaluate(
             "() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
         res["console_errors"] = console[:8]
