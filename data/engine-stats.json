@@ -19,14 +19,14 @@
     "last_error": "빈 응답(reasoning만 소모)"
   },
   "groq-gptoss-120b": {
-    "ok": 15,
-    "fail": 6,
-    "avg_ms": 1983,
-    "last_ok_at": "2026-12-13T10:21:37+09:00",
-    "success_rate": 0.714,
-    "last_at": "2026-12-13T10:21:37+09:00",
-    "last_error": "너무 짧음(536자)",
-    "quality": "ok"
+    "ok": 17,
+    "fail": 10,
+    "avg_ms": 2011,
+    "last_ok_at": "2026-12-13T10:33:34+09:00",
+    "success_rate": 0.63,
+    "last_at": "2026-12-13T10:34:11+09:00",
+    "last_error": "같은 구절 되풀이",
+    "quality": "같은 구절 되풀이"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -67,40 +67,42 @@
   },
   "gemini-36-flash": {
     "ok": 8,
-    "fail": 10,
+    "fail": 14,
     "avg_ms": 7780,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.444,
-    "last_at": "2026-12-13T10:21:59+09:00",
+    "success_rate": 0.364,
+    "last_at": "2026-12-13T10:34:09+09:00",
     "last_ok_at": "2026-12-13T07:37:27+09:00",
     "quality": "ok"
   },
   "gemini-flash-latest": {
-    "ok": 4,
+    "ok": 5,
     "fail": 5,
-    "avg_ms": 8400,
+    "avg_ms": 12636,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.444,
-    "last_at": "2026-12-13T10:21:59+09:00",
-    "last_ok_at": "2026-12-13T10:19:14+09:00"
+    "success_rate": 0.5,
+    "last_at": "2026-12-13T10:33:15+09:00",
+    "last_ok_at": "2026-12-13T10:33:15+09:00"
   },
   "gemini-38-flash": {
-    "ok": 2,
+    "ok": 3,
     "fail": 5,
-    "avg_ms": 5803,
+    "avg_ms": 12596,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.286,
-    "last_at": "2026-12-13T10:21:59+09:00",
-    "last_ok_at": "2026-12-13T07:15:16+09:00"
+    "success_rate": 0.375,
+    "last_at": "2026-12-13T10:33:58+09:00",
+    "last_ok_at": "2026-12-13T10:33:58+09:00",
+    "quality": "ok"
   },
   "gemini-37-flash": {
-    "ok": 4,
-    "fail": 2,
-    "avg_ms": 13489,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.667,
-    "last_at": "2026-12-13T10:21:34+09:00",
-    "last_ok_at": "2026-12-13T07:38:01+09:00"
+    "ok": 5,
+    "fail": 3,
+    "avg_ms": 16803,
+    "last_error": "같은 구절 되풀이",
+    "success_rate": 0.625,
+    "last_at": "2026-12-13T10:34:55+09:00",
+    "last_ok_at": "2026-12-13T10:34:02+09:00",
+    "quality": "같은 구절 되풀이"
   },
   "gemini-gemma-4-26b": {
     "ok": 2,
@@ -145,33 +147,33 @@
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
-    "fail": 3,
+    "fail": 4,
     "avg_ms": 12370,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
-    "success_rate": 0.625,
-    "last_at": "2026-12-13T10:18:50+09:00",
+    "success_rate": 0.556,
+    "last_at": "2026-12-13T10:33:22+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
     "quality": "ok"
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
-    "fail": 7,
+    "fail": 9,
     "avg_ms": 6371,
     "last_ok_at": "2026-12-13T10:18:07+09:00",
-    "success_rate": 0.417,
-    "last_at": "2026-12-13T10:21:59+09:00",
-    "last_error": "빈 응답(reasoning만 소모)",
+    "success_rate": 0.357,
+    "last_at": "2026-12-13T10:34:09+09:00",
+    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
     "quality": "너무 짧음(186자)"
   },
   "openrouter-muse-ember": {
-    "ok": 18,
-    "fail": 2,
-    "avg_ms": 6256,
-    "last_ok_at": "2026-12-13T10:21:45+09:00",
-    "success_rate": 0.9,
-    "last_at": "2026-12-13T10:21:45+09:00",
-    "quality": "ok",
-    "last_error": "현실성 미달:overpromise"
+    "ok": 21,
+    "fail": 6,
+    "avg_ms": 6002,
+    "last_ok_at": "2026-12-13T10:33:21+09:00",
+    "success_rate": 0.778,
+    "last_at": "2026-12-13T10:34:21+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이"
   },
   "openrouter-nemotron35-lightning": {
     "ok": 4,
@@ -183,12 +185,12 @@
   },
   "openrouter-flint": {
     "ok": 4,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 16273,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.8,
-    "last_at": "2026-12-13T10:21:05+09:00",
-    "last_error": "빈 응답(reasoning만 소모)"
+    "success_rate": 0.667,
+    "last_at": "2026-12-13T10:34:09+09:00",
+    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
   },
   "pollinations-openai": {
     "ok": 4,
