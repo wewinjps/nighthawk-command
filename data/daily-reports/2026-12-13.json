@@ -1,42 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T09:37:11+09:00",
+  "updated_at": "2026-12-13T09:36:23+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-13T02:57:14+09:00",
-      "slot": 177,
-      "runner": "github-actions",
-      "items": 33,
-      "counts": {
-        "brief": 2,
-        "content": 6,
-        "storefront": 3,
-        "contest": 4,
-        "growth": 5,
-        "youtube": 3,
-        "coupang": 8,
-        "affiliate": 2,
-        "total": 33
-      },
-      "quality": {
-        "scored": 31,
-        "passed": 31,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 8,
-        "② 블로그·티스토리·영문블로그": 6,
-        "③ 유튜브 3채널": 3,
-        "④ 전자책·디지털스토어": 3,
-        "⑤ 고상금 공모전": 4,
-        "⑥ 영업·제휴·B2B": 4,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 2
-      }
-    },
     {
       "at": "2026-12-13T03:07:29+09:00",
       "slot": 187,
@@ -1587,6 +1554,39 @@
         "⑧ 글로벌 무인자동화 발굴": 1,
         "⑨ 해외 제휴·광고수익 무인화": 2
       }
+    },
+    {
+      "at": "2026-12-13T09:36:23+09:00",
+      "slot": 576,
+      "runner": "github-actions",
+      "items": 33,
+      "counts": {
+        "brief": 2,
+        "content": 6,
+        "storefront": 3,
+        "contest": 4,
+        "growth": 5,
+        "youtube": 3,
+        "coupang": 8,
+        "affiliate": 2,
+        "total": 33
+      },
+      "quality": {
+        "scored": 31,
+        "passed": 30,
+        "rate": 97
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 8,
+        "② 블로그·티스토리·영문블로그": 6,
+        "③ 유튜브 3채널": 3,
+        "④ 전자책·디지털스토어": 3,
+        "⑤ 고상금 공모전": 4,
+        "⑥ 영업·제휴·B2B": 4,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 2
+      }
     }
   ],
   "done": [
@@ -2687,21 +2687,23 @@
       "kind": "실행",
       "actor": "피클",
       "made_by": "나이트"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-13T01:37:31+09:00",
-      "key": "round:2026-12-13:97",
+      "key": "live:2026-12-13:catalog:576",
+      "at": "2026-12-13T09:36:23+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #97 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/48998589724",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-13T01:41:16+09:00",
       "key": "round:2026-12-13:101",
@@ -3409,53 +3411,23 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49045658109",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-13T09:36:23+09:00",
+      "key": "round:2026-12-13:576",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #576 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49046514715",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-13T09:26:58+09:00",
-      "category": "affiliate",
-      "track": "K-뷰티 제휴",
-      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
-      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
-      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
-      "proof": "승인 화면 + 링크 클릭",
-      "score": 100,
-      "safety": {
-        "daily": "신청 1회",
-        "gap": "-",
-        "dedupe": "-",
-        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 24,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T09:26:58+09:00",
-      "category": "coupang",
-      "track": "국내 직구",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 바세린인텐시브케어 코코아 래디언트 바디로션, 600ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
-      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
-      "proof": "게시물 URL + 리틀리 링크",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2건",
-        "gap": "최소 30분",
-        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
-        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
-      },
-      "status": "로그인 필요",
-      "rounds": 9,
-      "actor": "피클",
-      "made_by": "나이트",
-      "blocked": "틱톡",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
-    },
-    {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:10+09:00",
       "category": "growth",
       "track": "B2B·지역영업",
       "title": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
@@ -3470,14 +3442,14 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:10+09:00",
       "category": "growth",
       "track": "피클 친구추천",
       "title": "피클 친구추천 — 단골·지인에게 부담 없이 보내는 문장",
@@ -3492,14 +3464,14 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 24,
+      "rounds": 25,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:10+09:00",
       "category": "growth",
       "track": "크몽 외주",
       "title": "사업계획서 1:1 첨삭 — 건당 3만원",
@@ -3514,14 +3486,14 @@
         "legal": "금지 업종·표현(1위·최저가·무제한·외부 링크) 금지"
       },
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:10+09:00",
       "category": "growth",
       "track": "🌐 글로벌 무인자동화",
       "title": "🌐 글로벌 무인자동화 발굴 — PartnerStack: SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
@@ -3536,14 +3508,56 @@
         "legal": "프로그램 약관·표시 광고 규정 준수"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
+      "category": "affiliate",
+      "track": "K-뷰티 제휴",
+      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
+      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
+      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
+      "proof": "승인 화면 + 링크 클릭",
+      "score": 100,
+      "safety": {
+        "daily": "신청 1회",
+        "gap": "-",
+        "dedupe": "-",
+        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 25,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T09:36:09+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 바세린인텐시브케어 코코아 래디언트 바디로션, 600ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "로그인 필요",
+      "rounds": 10,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "틱톡",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "전자책 판매",
       "title": "6호 청약 4장 — 3년 로드맵 표 한 장",
@@ -3558,7 +3572,7 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 71,
+      "rounds": 72,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c07-ebook-cheongyak-121222.html",
@@ -3566,7 +3580,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "번역 외주 판매",
       "title": "전자책 4채널 동시 등록 — 크티·검로드·Gumroad·Google Play 북스 체크리스트",
@@ -3581,15 +3595,15 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 71,
+      "rounds": 72,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://moneyarchivelab.blogspot.com/2026/12/4-gumroadgoogle-play.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "굿즈 판매",
       "title": "무재고 굿즈 3채널 등록 — Spreadshirt·Printful·마플샵 판매가·수수료·정산",
@@ -3604,7 +3618,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 55,
+      "rounds": 56,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c42-goods-sell-121306.html",
@@ -3612,7 +3626,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "상품 카피·기획",
       "title": "무료 계산기 → 전자책 전환 글 (제휴 고지 포함)",
@@ -3627,15 +3641,15 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 40,
+      "rounds": 41,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c16-affiliate-flow-121306.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "storefront",
       "track": "돌파구 입구",
       "title": "돌파구 판매자 페이지 — 첫 주문을 부르는 제안 문구·패키지 구성",
@@ -3650,17 +3664,17 @@
         "legal": "표준 계약·저작권 귀속 조항 확인"
       },
       "status": "배포 완료",
-      "rounds": 40,
+      "rounds": 41,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-s06-dolpagu-offer-121306.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "번역 명저",
       "title": "『하루 24시간을 쓰는 법』(1908, 퍼블릭 도메인) 해설판 3장 — 오늘 30분을 되찾는 법",
@@ -3675,15 +3689,15 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c17-tr-pd-24hours-121209.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "storefront",
       "track": "공통 동선·종이책",
       "title": "부크크·플레이북스 입구 — 종이책에서 전자책으로 잇기",
@@ -3698,15 +3712,15 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-s14-bookk-entry-121222.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "storefront",
       "track": "검로드 입구",
       "title": "검로드 프로필 입구 — 첫 화면 3초 카피 + 바이오 재설계",
@@ -3721,7 +3735,7 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -3731,7 +3745,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "content",
       "track": "해외 굿즈",
       "title": "Printful 무재고 5종 — 자체 도안 SVG·인쇄 크기·색 수 제한표",
@@ -3746,15 +3760,15 @@
         "legal": "상표·유명인·문구 침해 0건"
       },
       "status": "배포 완료",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c20-good-printful-121209.html",
-      "done_at": "2026-12-13T09:07:26+09:00",
+      "done_at": "2026-12-13T09:17:23+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "contest",
       "track": "데이터 분석",
       "title": "데이터 경진대회(Kaggle 등) — 상위권 제출 패키지",
@@ -3764,14 +3778,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 40,
+      "rounds": 41,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "contest",
       "track": "국내 공공·데이터",
       "title": "해양안전 마일리지앱 서비스 기획 공모전 — 대상 200만원 패키지",
@@ -3781,12 +3795,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 41,
+      "rounds": 42,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "contest",
       "track": "창업지원",
       "title": "2027 초기창업패키지 — 10쪽 사업계획서 뼈대",
@@ -3796,14 +3810,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "contest",
       "track": "해외 브랜드·아이디어",
       "title": "아르콘의 AI디어 어워즈(컴투스) — 1,000만원 9:16 작품 패키지",
@@ -3813,7 +3827,7 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 40,
+      "rounds": 41,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
@@ -4319,7 +4333,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 릴스 20초 — 솔가 마그네슘 비타민 B6 포함 타블렛, 100정 (미국 직구)",
@@ -4334,12 +4348,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 5채널 복붙 — 솔가 마그네슘 비타민 B6 포함 타블렛, 100정 (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -4354,14 +4368,14 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "티스토리",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 바세린인텐시브케어 코코아 래디언트 바디로션, 600ml",
@@ -4376,14 +4390,14 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트 — 라면·스낵 묶음 (X·스레드·페북·영문 블로그)",
@@ -4398,12 +4412,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 제휴 경로 — 라면·스낵 묶음 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -4418,14 +4432,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "핀터레스트",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 배송·통관·정산 점검 — 라면·스낵 묶음",
@@ -4440,14 +4454,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "핀터레스트",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트(2차 상품) — 주방·문구 세트 (X·스레드·페북)",
@@ -4462,14 +4476,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "핀터레스트",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "youtube",
       "track": "해피트리Music",
       "title": "해피트리Music 싱글 — 「바닷가 밤」 후렴 설계·가사·코드 진행",
@@ -4484,12 +4498,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "youtube",
       "track": "Elysian Healing Music",
       "title": "Elysian 숏츠 — 「여름 저녁 산책」 킬링파트 15초",
@@ -4504,12 +4518,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:08+09:00",
       "category": "youtube",
       "track": "마음백과",
       "title": "마음백과 롱폼 — 「약속을 자꾸 미루는 사람」 10분 심리 해설",
@@ -4524,7 +4538,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5357,7 +5371,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:58+09:00",
+      "at": "2026-12-13T09:36:09+09:00",
       "category": "affiliate",
       "track": "제휴 네트워크",
       "title": "Rakuten Advertising·Impact.com — 퍼블리셔 등록 준비(세금정보·프로퍼티 검증)",
@@ -5372,7 +5386,7 @@
         "legal": "세금 정보(W-8BEN) 미제출 시 지급 보류 · 광고주별 트래픽 기준 있음"
       },
       "status": "업로드 대기",
-      "rounds": 24,
+      "rounds": 25,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5397,7 +5411,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T09:26:57+09:00",
+      "at": "2026-12-13T09:36:10+09:00",
       "category": "growth",
       "track": "TOP50 · 소설·스토리 판로",
       "title": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
@@ -5412,14 +5426,14 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:27:43+09:00",
+      "at": "2026-12-13T09:36:23+09:00",
       "category": "brief",
       "track": "",
       "title": "이번 회차 생산 구성 요약",
@@ -5429,9 +5443,44 @@
       "score": 0,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 9,
+      "rounds": 10,
       "actor": "피클",
       "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T09:36:23+09:00",
+      "category": "brief",
+      "track": "",
+      "title": "$1 = 1,326원 — 해외 판매 가격 원화 환산",
+      "site": "",
+      "how": "",
+      "proof": "",
+      "score": 0,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 4,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-13T09:36:23+09:00",
+      "category": "growth",
+      "track": "🥒 피클 홍보",
+      "title": "🥒 피클 홍보 — 인스타그램 릴스: 피클 릴스 캡션 — 저장각 20초 루틴",
+      "site": "인스타그램 릴스",
+      "how": "인스타그램 > 릴스 > 9:16 영상 선택 > 캡션 붙여넣기 > 해시태그 > 공유",
+      "proof": "게시 URL + 조회·클릭 수",
+      "score": 0,
+      "safety": "캡션 3줄 + 해시태그 8개. 링크는 프로필에 두고 캡션에는 '프로필 링크'로만 안내(외부 링크 미지원)",
+      "status": "배포 완료",
+      "rounds": 5,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "인스타 릴스",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://www.instagram.com/p/Dg3m0SHladd/",
+      "done_at": "2026-12-13T09:36:56+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-13T09:27:43+09:00",
@@ -5451,21 +5500,6 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T09:27:43+09:00",
-      "category": "brief",
-      "track": "",
-      "title": "$1 = 1,326원 — 해외 판매 가격 원화 환산",
-      "site": "",
-      "how": "",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 3,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
       "at": "2026-12-13T08:57:23+09:00",
       "category": "brief",
       "track": "",
@@ -5479,23 +5513,6 @@
       "rounds": 68,
       "actor": "피클",
       "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-13T08:56:09+09:00",
-      "category": "growth",
-      "track": "🥒 피클 홍보",
-      "title": "🥒 피클 홍보 — 인스타그램 릴스: 피클 릴스 캡션 — 저장각 20초 루틴",
-      "site": "인스타그램 릴스",
-      "how": "인스타그램 > 릴스 > 9:16 영상 선택 > 캡션 붙여넣기 > 해시태그 > 공유",
-      "proof": "게시 URL + 조회·클릭 수",
-      "score": 0,
-      "safety": "캡션 3줄 + 해시태그 8개. 링크는 프로필에 두고 캡션에는 '프로필 링크'로만 안내(외부 링크 미지원)",
-      "status": "로그인 필요",
-      "rounds": 4,
-      "actor": "피클",
-      "made_by": "나이트",
-      "blocked": "인스타 릴스",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
       "at": "2026-12-13T08:38:32+09:00",
@@ -5524,12 +5541,15 @@
       "proof": "게시 URL + 조회·클릭 수",
       "score": 0,
       "safety": "제목 40자 안, 설명 첫 2줄에 링크. 고정 댓글은 채널당 1개만 남기고 오래된 것은 내린다",
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 5,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "유튜브 쇼츠",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://youtu.be/Jhs_VY57d1Y",
+      "done_at": "2026-12-13T09:37:11+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-13T08:17:13+09:00",
@@ -5611,12 +5631,12 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 88,
+    "done": 89,
     "done_exec": 3,
     "done_auto": 60,
-    "queued": 99,
-    "direct_live": 11,
-    "blocked_login": 30,
+    "queued": 97,
+    "direct_live": 13,
+    "blocked_login": 28,
     "produced": 110,
     "produced_rounds": 1577,
     "quality_pass": 97
