@@ -516,6 +516,20 @@ def main() -> int:
           f" · 한도로 걸러짐 {len(queue.get('skipped_by_guard') or [])}건)")
     print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
 
+    # ── 대기열 2단계 재검증 (2026-12-13 대표 지시) ──────────────────────────────
+    #   발행 한도로 '대기' 중인 카드를 놀리지 않는다 — 슈퍼컴 2단계(현실성 → 전환 카피)로
+    #   다시 검수해 통과분만 `ready` 로 승격한다. 엔진이 없거나 미달이면 본문을 건드리지 않는다.
+    try:
+        import queue_reverify as QR
+
+        pend = QR.load()
+        rv = QR.reverify(pend, limit=2)
+        if rv.get("picked"):
+            QR.save(pend)
+        print(f"[finalize] 🔁 대기열 2단계 재검증 — 대상 {rv.get('picked', 0)}건 · ready 승격 {rv.get('promoted', 0)}건")
+    except Exception as exc:                              # noqa: BLE001 - 재검증 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 대기열 재검증 생략({type(exc).__name__}: {exc})")
+
     if args.summary:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
