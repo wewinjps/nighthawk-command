@@ -168,7 +168,7 @@ def caption_en(book: dict) -> str:
     facts = book.get("facts") or []
     points = " ".join(_t(f, 2).strip().rstrip(".") + "." for f in facts[:3])
     return (f"{video_title_en(book)}\n\n{points}\n\nBook: {book.get('title_en') or book.get('title')} "
-            f"by {book.get('author')}. Purchase link in the description and the pinned comment.").strip()
+            f"by {book.get('author_en') or book.get('author')}. Purchase link in the description and the pinned comment.").strip()
 
 
 def i18n(book: dict) -> dict:
@@ -365,7 +365,7 @@ def platform_copy(script: dict, made: dict) -> dict:
     }
 
 
-def package(script_id: str, out_root: str = "") -> dict:
+def package(script_id: str, out_root: str = "", folder: str = "") -> dict:
     """이미 만든 영상을 발행 패키지로 묶는다 — 영상·썸네일·자막 4개·플랫폼별 문안·대본."""
     import yt_channels as Y
     cfg = load(CONFIG, {})
@@ -379,8 +379,11 @@ def package(script_id: str, out_root: str = "") -> dict:
         return {"ok": False, "error": f"영상 없음: {mp4}"}
     side = load(os.path.join(workdir, "meta.json"), {}) or {}
     meta = Y._meta(ch, script)
-    made = {**meta, **{k: v for k, v in side.items() if v},
-            "video": mp4, "seconds": side.get("seconds") or Y.media_seconds(mp4)}
+    # 최신 문안(meta)이 우선 — 사이드카는 영상 실측값(초·검증·내레이션)만 덮어쓴다.
+    made = {k: v for k, v in side.items() if k in ("seconds", "narration", "verify", "durs")}
+    made.update(meta)
+    made["video"] = mp4
+    made["seconds"] = side.get("seconds") or Y.media_seconds(mp4)
     made.setdefault("title", meta.get("title"))
     made.setdefault("comment", meta.get("comment"))
     srt = write_srt(script, made)
@@ -390,8 +393,9 @@ def package(script_id: str, out_root: str = "") -> dict:
     pend = add_pending(pending_item(script, made, q))
 
     out_root = out_root or os.path.join(ROOT, "deliverables", f"book-shorts-{now():%Y-%m-%d}")
-    idx = 1 + len([d for d in os.listdir(out_root) if os.path.isdir(os.path.join(out_root, d))]) if os.path.isdir(out_root) else 1
-    folder = os.path.join(out_root, f"{idx:02d}-{script['book_id'].replace('bk-', '')}")
+    if not folder:
+        idx = 1 + len([d for d in os.listdir(out_root) if os.path.isdir(os.path.join(out_root, d))]) if os.path.isdir(out_root) else 1
+        folder = os.path.join(out_root, f"{idx:02d}-{script['book_id'].replace('bk-', '')}")
     os.makedirs(os.path.join(folder, "captions"), exist_ok=True)
     shutil.copy2(mp4, os.path.join(folder, "video.mp4"))
     for code, p in srt.items():
@@ -524,7 +528,8 @@ def pending_item(script: dict, made: dict, queue: dict) -> dict:
 
 def add_pending(item: dict) -> dict:
     q = load(PENDING, {"schema": 1, "items": []})
-    items = [x for x in (q.get("items") or []) if x.get("id") != item["id"]]
+    items = [x for x in (q.get("items") or [])
+             if x.get("id") != item["id"] and x.get("source") != item.get("source")]
     items.insert(0, item)
     q["items"] = items
     q["count"] = len(items)
@@ -584,6 +589,7 @@ def main() -> int:
     ap.add_argument("--install", type=int, default=0)
     ap.add_argument("--render", default="")
     ap.add_argument("--package", default="")
+    ap.add_argument("--folder", default="", help="패키지 폴더(있으면 그 자리에서 갱신)")
     ap.add_argument("--produce", type=int, default=0)
     ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args()
@@ -613,7 +619,7 @@ def main() -> int:
                          ensure_ascii=False, indent=1)[:3000])
         return 0 if r.get("ok") else 1
     if a.package:
-        r = package(a.package)
+        r = package(a.package, folder=a.folder)
         print(json.dumps(r, ensure_ascii=False, indent=1)[:3000])
         return 0 if r.get("ok") else 1
     if a.produce:

@@ -1032,6 +1032,10 @@ def _search_tags(ch: dict, script: dict, limit: int = 15) -> list[str]:
 
 
 def _cta(lang: str, ch: dict | None = None) -> str:
+    ch = ch or {}
+    # 책 소개 채널은 구입 경로 한 줄만 남긴다 — 계산기·디지털 자료 허브는 책 영상과 결이 다르다.
+    if str(ch.get("format") or "") == "book_fact_20s" and (ch.get("book") or {}):
+        return _book_cta(lang, ch).strip()
     label = {"en": "Free calculators & digital downloads",
              "ko": "무료 계산기 · 디지털 자료",
              "ja": "無料ツール・ダウンロード",
@@ -1120,6 +1124,19 @@ def _strip_hash_lines(text: str) -> str:
     return "\n".join(keep).strip()
 
 
+def _trim(text: str, limit: int) -> str:
+    """제목 자르기 — 단어 중간에서 끊지 않는다(쇼킹한 반토막 제목 방지)."""
+    t = str(text or "").strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    for sep in (" | ", " — ", " – ", " ", ","):
+        i = cut.rfind(sep)
+        if i >= limit * 0.55:
+            return cut[:i].rstrip(" |—–,")
+    return cut.rstrip()
+
+
 def _meta(ch: dict, script: dict) -> dict:
     """업로드 머리말 — 제목(한/영 병기)·설명(요약+링크+#해시태그)·태그 10개 이상·현지화.
 
@@ -1131,9 +1148,9 @@ def _meta(ch: dict, script: dict) -> dict:
     title_ko = str(script.get("title") or "").strip()
     title_en = str(script.get("title_en") or "").strip()
     if mode == "bilingual" and title_en:
-        title = f"{title_ko} | {title_en}"[:95]
+        title = _trim(f"{title_ko} | {title_en}", 95)
     else:
-        title = (title_ko or title_en)[:95]
+        title = _trim(title_ko or title_en, 95)
 
     hashtags = _hash_tags(ch)
     tagline = " ".join(hashtags)
