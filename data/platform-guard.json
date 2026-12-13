@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T23:47:59+09:00",
- "day": "2026-12-13",
+ "updated_at": "2026-12-14T00:08:03+09:00",
+ "day": "2026-12-14",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
   {
@@ -11,7 +11,7 @@
    "gap_min": 240,
    "used": 1,
    "remain": 0,
-   "queued": 1,
+   "queued": 4,
    "queue_cap": 2,
    "next_at": "내일",
    "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
@@ -48,12 +48,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 3,
-   "remain": 0,
+   "used": 0,
+   "remain": 3,
    "queued": 2,
    "queue_cap": 6,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(3/3건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"
   },
   {
@@ -87,12 +87,12 @@
    "label": "Blogspot(영문)",
    "daily": 4,
    "gap_min": 60,
-   "used": 4,
-   "remain": 0,
+   "used": 0,
+   "remain": 4,
    "queued": 1,
    "queue_cap": 8,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(4/4건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)"
   },
   {
@@ -100,8 +100,8 @@
    "label": "공모전 접수",
    "daily": 6,
    "gap_min": 0,
-   "used": 2,
-   "remain": 4,
+   "used": 0,
+   "remain": 6,
    "queued": 7,
    "queue_cap": 12,
    "next_at": "지금",
@@ -217,8 +217,8 @@
    "label": "스레드·X·페이스북",
    "daily": 4,
    "gap_min": 60,
-   "used": 2,
-   "remain": 2,
+   "used": 0,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 8,
    "next_at": "지금",
@@ -269,8 +269,8 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 4,
-   "remain": 1,
+   "used": 0,
+   "remain": 5,
    "queued": 0,
    "queue_cap": 10,
    "next_at": "지금",
@@ -282,8 +282,8 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 60,
-   "used": 5,
-   "remain": 1,
+   "used": 0,
+   "remain": 6,
    "queued": 0,
    "queue_cap": 12,
    "next_at": "지금",
@@ -313,7 +313,7 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 1
+   "queued": 4
   },
   {
    "key": "commerce",
@@ -327,17 +327,23 @@
   }
  ],
  "queue": {
-  "count": 60,
-  "pending": 47,
+  "count": 63,
+  "pending": 50,
   "done": 2,
   "archived": 707,
   "archived_this_run": 0
  },
- "today_used": 21,
+ "today_used": 1,
  "today_cap": 62,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-14T00:08:03+09:00",
+   "key": "youtube",
+   "id": "top50-subs-check",
+   "url": "https://youtu.be/T_j-PKueqaE"
+  },
   {
    "at": "2026-12-13T16:23:05+09:00",
    "key": "blogger",
@@ -403,12 +409,6 @@
    "key": "youtube",
    "id": "pp-20261212-1205-grow-0-ts121220",
    "url": "https://youtu.be/Jhs_VY57d1Y"
-  },
-  {
-   "at": "2026-12-13T09:36:56+09:00",
-   "key": "instagram",
-   "id": "pp-20261212-1166-grow-0-ls121219",
-   "url": "https://www.instagram.com/p/Dg3m0SHladd/"
   }
  ]
 }
