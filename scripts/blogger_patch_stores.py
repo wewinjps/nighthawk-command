@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -72,7 +73,19 @@ def main() -> int:
                         {"content": content + BLOCK})
         out.append({"path": path, "post_id": pid, "status": st2,
                     "ok": st2 == 200, "error": "" if st2 == 200 else str(res)[:200]})
-    print(json.dumps({"ok": all(x.get("ok") for x in out), "results": out}, ensure_ascii=False, indent=1))
+    summary = {"ok": all(x.get("ok") for x in out), "results": out}
+    # 결과를 data/ 에 남긴다 — 다음 회차·피클이 '무엇이 붙었는지'를 로그 없이도 확인한다.
+    try:
+        import os as _os
+        _path = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))),
+                              "data", "blogger-patch.json")
+        with open(_path, "w", encoding="utf-8") as f:
+            json.dump({**summary, "patched_at": datetime.now(timezone(timedelta(hours=9))).isoformat(timespec="seconds")},
+                      f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    except Exception:                                      # noqa: BLE001
+        pass
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
     return 0
 
 

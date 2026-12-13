@@ -508,6 +508,17 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 큐 갱신 실패가 회차를 멈추지 않는다
         print(f"[finalize] 피클 돌파 큐 갱신 생략({type(exc).__name__}: {exc})")
 
+    # ── 4-C-3. 영문 Blogger 3편 스토어 블록 패치 (2026-12-13 대표 지시) ──────────
+    #   이미 올라간 글에 결제·스토어 링크 블록이 없으면 뒤에 붙인다(주소·색인 유지).
+    #   키(BLOGGER_BLOG_ID·GOOGLE_OAUTH_TOKEN)는 Actions Secrets 로만 들어온다 — 없으면 아무 것도 하지 않는다.
+    #   스크립트가 '이미 링크 있음'을 확인하면 건너뛰므로 매 회차 불러도 중복이 생기지 않는다.
+    try:
+        import blogger_patch_stores as BP  # noqa: E402
+
+        BP.main()
+    except Exception as exc:                              # noqa: BLE001 - 패치 실패가 회차를 멈추지 않는다
+        print(f"[finalize] Blogger 스토어 패치 생략({type(exc).__name__}: {exc})")
+
     # ── 4-D. 분야 연쇄(2026-12-13 대표 지시) ──────────────────────────────────
     #   콘텐츠·스토어·공모전·제휴/쿠팡·유튜브·SNS·지원금 탐색·부동산/국시집 모니터링을
     #   정해진 순서로 세우고, '생산 → 합치기 → 라이브 → 외부 대기 → SNS' 흐름이 끊긴 곳을
