@@ -1,6 +1,6 @@
-/* 🧩 가동 요소 추가·확장 — 8개 기본 트랙 밖에 새 가동 요소를 켜고 끄고, 캡틴 AI에게 바로 지시한다.
+/* 🧩 가동 요소 추가·확장 — 8개 기본 트랙 밖에 새 가동 요소를 켜고 끄고, 믿음AI에게 바로 지시한다.
    저장: 이 기기(localStorage) + GitHub PAT가 있으면 data/autopilot-settings.json 에도 남겨 다른 기기에서도 같게 본다.
-   원칙: 여기서 켜고 끄는 것은 '화면 표시 + 캡틴 AI 지시서에 넣을 요소'다.
+   원칙: 여기서 켜고 끄는 것은 '화면 표시 + 믿음AI 지시서에 넣을 요소'다.
         실제 무인 실행은 GitHub Actions(autopilot.yml)가 하므로, 실행 자체를 멈춘다고 말하지 않는다. */
 (function () {
   "use strict";
@@ -102,7 +102,7 @@
           '<p class="tk-desc">' + esc(x.desc) + "</p>" +
           '<div class="tk-card-foot">' +
             '<span class="tk-who">' + (A ? A.badge("night", { xs: true }) : "🦅") + '<span class="tk-arrow" aria-hidden="true">→</span>' + (A ? A.badge("pickle", { xs: true }) : "🥒") + "</span>" +
-            '<button type="button" class="btn-mini accent tk-go" data-send="' + esc(x.id) + '">🤖 캡틴에게 지시</button>' +
+            '<button type="button" class="btn-mini accent tk-go" data-send="' + esc(x.id) + '">🤖 믿음에게 지시</button>' +
             (x.custom ? '<button type="button" class="btn-mini tk-del" data-del="' + esc(x.id) + '">삭제</button>' : "") +
           "</div></div>";
       }).join("");
@@ -157,21 +157,21 @@
     return null;
   }
 
-  /* 캡틴 AI에게 새 가동 요소를 지시 — 실제로 만드는 건 캡틴(기획·검수) → 나이트(제작·배포) → 피클(업로드) */
+  /* 믿음AI에게 새 가동 요소를 지시 — 실제로 만드는 건 믿음(기획·검수) → 새벽(제작·배포) → 피클(업로드) */
   function instruct(id) {
     var x = findExtra(id);
     if (!x) return;
     var msg = "가동 요소를 하나 추가해줘 — 「" + x.title + "」. " +
       (x.desc ? "설명: " + x.desc + " " : "") +
       "조건: 0원·자체 창작만(남의 이미지·글 사용 금지), 개인정보·실명 0건, 법적 위험 표현 0건. " +
-      "결과는 오늘 올릴 카드로 만들어 나이트 대기열에 넣고, 실제 배포 URL과 함께 오늘 업무 보고에 🥒 피클 마무리로 남겨줘.";
+      "결과는 오늘 올릴 카드로 만들어 새벽 대기열에 넣고, 실제 배포 URL과 함께 오늘 업무 보고에 🥒 피클 마무리로 남겨줘.";
     if (window.NH_CHAT && window.NH_CHAT.open) {
       window.NH_CHAT.open();
       if (window.NH_CHAT.send) { window.NH_CHAT.send(msg); return; }
     }
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(msg).then(function () {
-        if (window.NH_UI && window.NH_UI.toast) window.NH_UI.toast("지시문을 복사했습니다 — 캡틴 AI에 붙여넣으세요");
+        if (window.NH_UI && window.NH_UI.toast) window.NH_UI.toast("지시문을 복사했습니다 — 믿음AI에 붙여넣으세요");
       }).catch(function () {});
     }
   }
@@ -195,7 +195,7 @@
           extra_on: st.on,
           extra: st.extras.map(function (x) { return { id: x.id, title: x.title, on: x.on }; }),
           updated_at: new Date().toISOString(),
-          note: "가동 요소 화면 설정. 실제 무인 실행은 autopilot.yml 이 하며, 이 값은 캡틴 지시서·화면 표시에 쓰입니다."
+          note: "가동 요소 화면 설정. 실제 무인 실행은 autopilot.yml 이 하며, 이 값은 믿음 지시서·화면 표시에 쓰입니다."
         };
         var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 2) + "\n")));
         var payload = { message: "chore(tracks): 가동 요소 설정 — ON " + st.on.length + " · OFF " + st.off.length, content: b64, branch: "main" };
@@ -222,7 +222,7 @@
       cur.extra.push({ id: id, title: v.slice(0, 40), desc: "내가 추가한 가동 요소", emoji: "🧩" });
       cur.on.push(id);
       write(cur); inp.value = ""; render();
-      if (window.NH_UI && window.NH_UI.toast) window.NH_UI.toast("가동 요소를 추가했습니다 — 캡틴에게 지시를 누르세요");
+      if (window.NH_UI && window.NH_UI.toast) window.NH_UI.toast("가동 요소를 추가했습니다 — 믿음에게 지시를 누르세요");
       pushToRepo();
     });
   }

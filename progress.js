@@ -1,4 +1,4 @@
-/* 나이트호크 — 🛰 실시간 작업 현황판 (진행률 % · 트랙별 상태 · 최근 기록 · 동시 실행/속도 설정)
+/* 새벽엔진 — 🛰 실시간 작업 현황판 (진행률 % · 트랙별 상태 · 최근 기록 · 동시 실행/속도 설정)
    읽는 것: data/runs-status.json(합치기 잡이 남긴 최종 기록) + GitHub 공개 API(실행 중 잡·단계)
    0원 원칙: GitHub 공개 API 인증 없이 읽는다. 토큰은 '실행 버튼'을 누를 때만, 이 기기에 저장된 것만 쓴다. */
 (function () {
@@ -202,10 +202,10 @@
         " · 📮 올릴 준비 " + (pend.pending || 0) + "건";
       if (live) {
         var doneJ = live.jobs.filter(function (j) { return j.status === "completed"; }).length;
-        counts.textContent = pubBits + " · 잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료 · 🦅 나이트 가동";
+        counts.textContent = pubBits + " · 잡 " + doneJ + "/" + (live.jobs.length || 9) + " 완료 · 🦅 새벽 가동";
       } else if (o.state) {
         counts.textContent = pubBits + " · 품질 " + (o.quality || 0) + "% · 트랙 " +
-          (o.tracks_done || 0) + "/" + (o.tracks_total || 0) + " 정상 · 🦅 나이트 완료";
+          (o.tracks_done || 0) + "/" + (o.tracks_total || 0) + " 정상 · 🦅 새벽 완료";
       } else {
         counts.textContent = "—";
       }

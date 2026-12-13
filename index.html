@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나이트호크 AI 커맨드 센터</title>
+<title>새벽엔진 AI 커맨드 센터</title>
 <script>
 /* 📲 설치 부트스트랩 (2026-12-12d) — 매니페스트·서비스워커·설치 프롬프트를 문서 맨 앞에서 먼저 잡습니다.
    스크립트를 늦게 읽어 beforeinstallprompt 를 놓치는 경우와, 서비스워커 등록 전이라 설치 조건이 늦게 차는 경우를 없앱니다. */
@@ -22,11 +22,11 @@ try {
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="나이트호크">
+<meta name="apple-mobile-web-app-title" content="새벽엔진">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css?v=3.2.0">
-<!-- 🤖 자율 에이전트 V2 — 캡틴 AI(captain-ai)와 같은 agent.css 를 쓰고, 호스트 차이는 agent-host.css 에서만 -->
-<link rel="stylesheet" href="agent.css?v=20261212v2">
+<!-- 🤖 자율 에이전트 V2 — 믿음AI(captain-ai)와 같은 agent.css 를 쓰고, 호스트 차이는 agent-host.css 에서만 -->
+<link rel="stylesheet" href="agent.css?v=20261213v3">
 <link rel="stylesheet" href="agent-host.css?v=20261212v2">
 <link rel="manifest" href="manifest.json?v=20261212d">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212c">
@@ -43,7 +43,7 @@ try {
   <div class="brand">
     <img class="brand-mark" src="icons/icon-192.png?v=20261212c" alt="" width="42" height="42">
     <div class="brand-text">
-      <h1>나이트호크 <span>AI 커맨드 센터</span></h1>
+      <h1>새벽엔진 <span>AI 커맨드 센터</span></h1>
       <p class="brand-sub"><span class="dot" id="liveDot" aria-hidden="true"></span><span id="liveText">SYSTEM ONLINE</span> · MoneyArchiveLab · 선행</p>
     </div>
   </div>
@@ -130,7 +130,7 @@ try {
       <p>맨 위 <b>실시간 가동</b>이 지금 누가 몇 %로 돌고 있는지, 그 아래는 <b>오늘 실제로 나온 결과물</b>입니다. 결과를 만드는 일이 언제나 1순위입니다.</p>
     </div>
 
-    <!-- 🔁 4단계 협업 파이프라인 — 피클 지시·100점 검수 → 캡틴 100점 생성 → 나이트 발행 → 처리불능 피클 돌파 (24시간 상시) -->
+    <!-- 🔁 4단계 협업 파이프라인 — 피클 지시·100점 검수 → 믿음 100점 생성 → 새벽 발행 → 처리불능 피클 돌파 (24시간 상시) -->
     <section class="pipe-band" id="pipeBand" aria-label="4단계 협업 파이프라인">
       <div class="pipe-head">
         <b>🔁 4단계 협업 파이프라인</b>
@@ -139,35 +139,35 @@ try {
       <div class="pipe-row">
         <div class="pipe-step" data-stage="brief"><span class="pipe-no">1</span><b>피클 지시·100점 검수</b><em id="pipeBrief">—</em><small>오늘 지시·검수 카드</small></div>
         <span class="pipe-arrow" aria-hidden="true">→</span>
-        <div class="pipe-step" data-stage="generate"><span class="pipe-no">2</span><b>캡틴 100점 생성</b><em id="pipeGen">—</em><small>80~99점 → 재생성</small></div>
+        <div class="pipe-step" data-stage="generate"><span class="pipe-no">2</span><b>믿음 100점 생성</b><em id="pipeGen">—</em><small>80~99점 → 재생성</small></div>
         <span class="pipe-arrow" aria-hidden="true">→</span>
-        <div class="pipe-step" data-stage="publish"><span class="pipe-no">3</span><b>나이트 결과물 발행</b><em id="pipePub">—</em><small>100점만 발행</small></div>
+        <div class="pipe-step" data-stage="publish"><span class="pipe-no">3</span><b>새벽 결과물 발행</b><em id="pipePub">—</em><small>100점만 발행</small></div>
         <span class="pipe-arrow" aria-hidden="true">→</span>
         <div class="pipe-step" data-stage="blocked"><span class="pipe-no">4</span><b>처리불능·피클 돌파 대기</b><em id="pipeBlk">—</em><small>로그인·캡차·접수 → 즉시</small></div>
       </div>
       <details class="pipe-rule">
-        <summary>100점 품질 검수 기준 — 미달 시 캡틴 재생성 / 외부 로그인·캡차·접수 불가 건만 '피클 처리 대기' 큐로 자동 분리</summary>
+        <summary>100점 품질 검수 기준 — 미달 시 믿음 재생성 / 외부 로그인·캡차·접수 불가 건만 '피클 처리 대기' 큐로 자동 분리</summary>
         <ul>
           <li>본문 900자 25 · 판매·유입 링크 20 · 태그 3개 15 · 업로드할 곳·순서 15 · 실행·점검 15 · 증빙 10 = <b>100점</b></li>
-          <li><b>100점</b>만 발행 · <b>80~99점</b>은 캡틴이 다시 생성 · <b>80점 미만</b>은 자동 보류</li>
+          <li><b>100점</b>만 발행 · <b>80~99점</b>은 믿음이 다시 생성 · <b>80점 미만</b>은 자동 보류</li>
           <li>외부 로그인·캡차·본인인증·접수 사이트가 있어야 끝나는 건은 점수와 무관하게 <b>피클 돌파 대기</b>로 자동 분리(원인 + 1줄 복사 명령 첨부)</li>
           <li>아침 1회 몰아서가 아니라 <b>24시간 상시</b> 감시 — 막힘이 생기면 그 회차에 바로 큐에 뜹니다. <span id="pipeWhen" class="muted">—</span></li>
         </ul>
         <div class="pipe-blocked" id="pipeBlockedList"></div>
-        <p class="hint" id="pipeRule">100점만 발행 · 80~99점은 캡틴 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle</p>
+        <p class="hint" id="pipeRule">100점만 발행 · 80~99점은 믿음 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle</p>
       </details>
     </section>
 
-    <!-- 🤖🦅🥒 3단 프리미엄 구조 — 캡틴이 기획·검수, 나이트가 24시간 제작·배포, 피클이 외부 마무리 -->
-    <section class="tier-band" id="tierBand" aria-label="캡틴·나이트·피클 3단 구조">
+    <!-- 🤖🦅🥒 3단 프리미엄 구조 — 믿음이 기획·검수, 새벽이 24시간 제작·배포, 피클이 외부 마무리 -->
+    <section class="tier-band" id="tierBand" aria-label="믿음·새벽·피클 3단 구조">
       <div class="tier-card a-captain">
-        <div class="tier-top"><span class="tier-role">🤖 캡틴 AI</span><span class="tier-k">기획·검수</span></div>
+        <div class="tier-top"><span class="tier-role">🤖 믿음AI</span><span class="tier-k">기획·검수</span></div>
         <b class="tier-v" id="tierCapin">—</b>
         <small id="tierCapinSub">심사 공략·전환 카피·품질 80점 미만 탈락</small>
       </div>
       <span class="tier-arrow" aria-hidden="true">→</span>
       <div class="tier-card a-night">
-        <div class="tier-top"><span class="tier-role">🦅 나이트</span><span class="tier-k">24시간 제작·배포</span></div>
+        <div class="tier-top"><span class="tier-role">🦅 새벽</span><span class="tier-k">24시간 제작·배포</span></div>
         <b class="tier-v" id="tierNight">—</b>
         <small id="tierNightSub">8트랙 병렬 · 라이브 웹툴·가이드·POP</small>
       </div>
@@ -213,20 +213,20 @@ try {
       <div class="block-head">
         <h3>✅ 오늘 실제로 나온 결과물 <span class="muted" id="resWhen">—</span></h3>
         <div class="head-tools">
-          <span class="actor-legend" aria-hidden="true">🥒 피클 · 🤖 캡틴 · 🦅 나이트</span>
+          <span class="actor-legend" aria-hidden="true">🥒 피클 · 🤖 믿음 · 🦅 새벽</span>
           <button class="btn-mini icon" id="resRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
         </div>
       </div>
       <div class="res-counts" id="resCounts"></div>
       <div class="res-list" id="resList"></div>
-      <p class="hint">무인 제작·라이브 배포는 <b>🦅 나이트</b>, 외부 로그인·게시·제출은 <b>🥒 피클</b>, 기획·검수는 <b>🤖 캡틴</b>입니다. 링크는 실제로 열리는 주소만 답니다.</p>
+      <p class="hint">무인 제작·라이브 배포는 <b>🦅 새벽</b>, 외부 로그인·게시·제출은 <b>🥒 피클</b>, 기획·검수는 <b>🤖 믿음</b>입니다. 링크는 실제로 열리는 주소만 답니다.</p>
     </section>
 
     <!-- 핵심 지표 4칸 -->
     <div class="stat-grid kpi4" id="kpiRow">
       <article class="stat card tone-done">
         <span class="stat-label">✅ 오늘 실제 완료</span>
-        <strong id="kDone">—</strong><small id="kDoneSub">피클 게시 + 나이트 배포</small>
+        <strong id="kDone">—</strong><small id="kDoneSub">피클 게시 + 새벽 배포</small>
       </article>
       <article class="stat card tone-live">
         <span class="stat-label">🌐 라이브 배포 (오늘)</span>
@@ -280,7 +280,7 @@ try {
       <div class="card spaceform">
         <label for="appPick">앱</label>
         <select id="appPick"></select>
-        <textarea id="appAsk" rows="4" placeholder="예: 캡틴 AI 설정 화면에서 모델 순서를 Gemini → Groq → GitHub 순으로 바꾸고 안내 문구도 함께 고쳐줘"></textarea>
+        <textarea id="appAsk" rows="4" placeholder="예: 믿음AI 설정 화면에서 모델 순서를 Gemini → Groq → GitHub 순으로 바꾸고 안내 문구도 함께 고쳐줘"></textarea>
         <button class="btn-primary" id="appRun" type="button">▶ 즉시 적용안 만들기</button>
         <p class="hint">결과는 화면·파일 위치와 바뀐 문구·코드 원문으로 나옵니다. 실제 배포는 [피클에게 넘기기]로 넘기면 피클이 저장소에 적용합니다.</p>
       </div>
@@ -368,12 +368,12 @@ try {
     <!-- 🧩 가동 요소 추가·확장 (#31012) -->
     <section class="block" id="trackAddBlock">
       <div class="block-head">
-        <h3>🧩 가동 요소 추가·확장 <span class="muted">기본 8트랙 밖에 새 요소를 켜고, 캡틴 AI에게 바로 지시</span></h3>
+        <h3>🧩 가동 요소 추가·확장 <span class="muted">기본 8트랙 밖에 새 요소를 켜고, 믿음AI에게 바로 지시</span></h3>
         <span class="block-note" id="trackAddNote">—</span>
       </div>
-      <div class="tk-legend">ON/OFF 는 <b>화면 표시와 캡틴 AI 지시서</b>에 적용됩니다. 실제 무인 실행은 GitHub Actions(autopilot.yml)가 돌립니다.</div>
-      <div class="tk-sec"><h4>기본 가동 트랙 <span class="muted">🦅 나이트가 실행</span></h4><div class="tk-list" id="trackCores"></div></div>
-      <div class="tk-sec"><h4>새 가동 요소 <span class="muted">🤖 캡틴 기획·검수 → 🦅 나이트 제작 → 🥒 피클 업로드</span></h4><div class="tk-grid" id="trackExtra"></div></div>
+      <div class="tk-legend">ON/OFF 는 <b>화면 표시와 믿음AI 지시서</b>에 적용됩니다. 실제 무인 실행은 GitHub Actions(autopilot.yml)가 돌립니다.</div>
+      <div class="tk-sec"><h4>기본 가동 트랙 <span class="muted">🦅 새벽이 실행</span></h4><div class="tk-list" id="trackCores"></div></div>
+      <div class="tk-sec"><h4>새 가동 요소 <span class="muted">🤖 믿음 기획·검수 → 🦅 새벽 제작 → 🥒 피클 업로드</span></h4><div class="tk-grid" id="trackExtra"></div></div>
       <form class="tk-add" id="trackAddForm" autocomplete="off">
         <input id="trackAddInput" type="text" maxlength="40" placeholder="내 가동 요소 추가 — 예: 반찬 코너 POP·가격표 세트">
         <button class="btn-mini accent" type="submit">＋ 추가</button>
@@ -411,7 +411,7 @@ try {
     <!-- 🦅 무인 생산 라인 — 회차마다 핵심 묶음 33건. 카드마다 제작 주체와 마무리 주체를 붙인다. -->
     <section class="block" id="prodBlock">
       <div class="block-head">
-        <h3>🦅 무인 생산 라인 <span class="muted">회차 33건 · 🤖 캡틴 기획 · 🦅 나이트 제작 → 🥒 피클 업로드</span></h3>
+        <h3>🦅 무인 생산 라인 <span class="muted">회차 33건 · 🤖 믿음 기획 · 🦅 새벽 제작 → 🥒 피클 업로드</span></h3>
         <div class="head-tools">
           <span class="block-note" id="contentWhen">—</span>
           <button class="btn-mini icon" id="prodRefresh" type="button" title="지금 다시 읽기" aria-label="지금 다시 읽기">↻</button>
@@ -428,7 +428,7 @@ try {
   <section class="view" id="view-reports">
     <div class="view-head">
       <h2>📋 보고·일정</h2>
-      <p>누가(🥒 피클 · 🤖 캡틴 · 🦅 나이트) 무엇을 끝냈는지를 날짜별로 남깁니다. 아래 <b>통합 일정·업무</b>에서 앞으로 할 일을 같이 봅니다.</p>
+      <p>누가(🥒 피클 · 🤖 믿음 · 🦅 새벽) 무엇을 끝냈는지를 날짜별로 남깁니다. 아래 <b>통합 일정·업무</b>에서 앞으로 할 일을 같이 봅니다.</p>
     </div>
     <div class="subnav" role="group" aria-label="보고·일정 안에서 이동">
       <button class="subnav-b is-on" type="button" data-scroll="repToday">📋 오늘 보고</button>
@@ -442,14 +442,14 @@ try {
       <span class="rep-flt-label">주체</span>
       <button type="button" class="btn-mini is-on" data-actor-filter="전체">전체</button>
       <button type="button" class="btn-mini" data-actor-filter="피클">🥒 피클</button>
-      <button type="button" class="btn-mini" data-actor-filter="캡틴">🤖 캡틴</button>
-      <button type="button" class="btn-mini" data-actor-filter="나이트">🦅 나이트</button>
+      <button type="button" class="btn-mini" data-actor-filter="캡틴">🤖 믿음</button>
+      <button type="button" class="btn-mini" data-actor-filter="나이트">🦅 새벽</button>
     </div>
     <section class="block" id="repToday"></section>
     <section class="block" id="repAll" hidden></section>
     <section class="block" id="pbLogBlock">
       <div class="block-head">
-        <h3>🛰 최근 회차 기록 <span class="muted" id="pbLogNote">🦅 나이트 · 실시간 가동판 상세</span></h3>
+        <h3>🛰 최근 회차 기록 <span class="muted" id="pbLogNote">🦅 새벽 · 실시간 가동판 상세</span></h3>
       </div>
       <div class="pb-cols only-log">
         <div class="card pb-log">
@@ -464,7 +464,7 @@ try {
   <section class="view" id="view-contests">
     <div class="view-head">
       <h2>🏆 공모전·마감</h2>
-      <p>마감이 가까운 순서입니다. 🦅 나이트가 패키지를 만들고 🥒 피클이 최종 제출을 맡습니다 — 마감일·상금은 공고 원문이 우선입니다.</p>
+      <p>마감이 가까운 순서입니다. 🦅 새벽이 패키지를 만들고 🥒 피클이 최종 제출을 맡습니다 — 마감일·상금은 공고 원문이 우선입니다.</p>
     </div>
     <div class="block" style="margin-top:0">
       <div class="block-head">
@@ -496,14 +496,14 @@ try {
   <section class="view" id="view-ops">
     <div class="view-head">
       <h2>📅 통합 일정·업무</h2>
-      <p>피클·캡틴·나이트가 처리하는 일을 한 목록에 모았습니다. 카드를 누르면 담당·주기·상세·체크리스트·즉시 명령이 열립니다.</p>
+      <p>피클·믿음·새벽이 처리하는 일을 한 목록에 모았습니다. 카드를 누르면 담당·주기·상세·체크리스트·즉시 명령이 열립니다.</p>
     </div>
     <div class="ops-top card">
       <div class="ops-filters">
         <button class="btn-mini is-on" type="button" data-ops-filter="전체">전체</button>
         <button class="btn-mini" type="button" data-ops-filter="피클">🥒 피클</button>
-        <button class="btn-mini" type="button" data-ops-filter="캡틴 AI">🤖 캡틴</button>
-        <button class="btn-mini" type="button" data-ops-filter="나이트">🦅 나이트</button>
+        <button class="btn-mini" type="button" data-ops-filter="캡틴 AI">🤖 믿음</button>
+        <button class="btn-mini" type="button" data-ops-filter="나이트">🦅 새벽</button>
         <button class="btn-mini" type="button" data-ops-filter="공동">공동</button>
       </div>
       <span class="ops-sum" id="opsSummary">—</span>
@@ -516,7 +516,7 @@ try {
         <div class="keyrow"><label for="opsTitle">할 일</label><input id="opsTitle" type="text" placeholder="예: 크몽 승인 확인하고 홍보글 올리기"></div>
         <div class="keyrow"><label for="opsWhen">날짜·시간</label><input id="opsWhen" type="datetime-local"></div>
         <div class="keyrow"><label for="opsOwner">담당</label>
-          <select id="opsOwner"><option>피클</option><option>캡틴 AI</option><option>공동</option></select></div>
+          <select id="opsOwner"><option>피클</option><option value="믿음AI">믿음AI</option><option>공동</option></select></div>
         <div class="keyrow"><label for="opsMemo">메모</label><input id="opsMemo" type="text" placeholder="상세 내용·링크 (선택)"></div>
         <button class="btn-primary big" id="opsAdd" type="button">＋ 일정 추가</button>
         <p class="hint">추가한 일정도 카드를 누르면 상세 드로어에서 명령을 실행하고 보고를 쌓을 수 있습니다. 체크(○)를 누르면 완료로 바뀝니다.</p>
@@ -536,7 +536,7 @@ try {
   <section class="view" id="view-autopilot">
     <div class="view-head">
       <h2>⚙️ 설정·자동화</h2>
-      <p>동시 실행·속도, 캡틴 AI 무료 키·PAT, 캡틴 자동 업데이트 모듈, 모니터링, 메모를 한곳에 모았습니다. 평소엔 건드릴 필요 없습니다.</p>
+      <p>동시 실행·속도, 믿음AI 무료 키·PAT, 믿음 자동 업데이트 모듈, 모니터링, 메모를 한곳에 모았습니다. 평소엔 건드릴 필요 없습니다.</p>
     </div>
     <div class="subnav" role="group" aria-label="설정 안에서 이동">
       <button class="subnav-b is-on" type="button" data-scroll="pbSetCard">⚡ 동시 실행·속도</button>
@@ -576,11 +576,11 @@ try {
     </div>
 
     <!-- 🔗 피클 친구추천 코드·링크 관리 + 전체 리셋 (2026-12-12 대표 지시 #31839)
-         코드를 바꾸면 이 화면의 홍보 문안·CTA·공유 링크와 나이트호크 pickle-promo 대기 카드가 한 번에 새 코드로 리셋된다. -->
+         코드를 바꾸면 이 화면의 홍보 문안·CTA·공유 링크와 새벽엔진 pickle-promo 대기 카드가 한 번에 새 코드로 리셋된다. -->
     <section class="card ref-admin" id="refAdminCard">
       <h4>🔗 피클 친구추천 코드·링크 관리 + 전체 리셋</h4>
       <p class="hint">여기서 코드를 바꾸면 <b>모든 홍보물(쇼츠·릴스·틱톡·블로그·스레드 문안, CTA, 공유 링크, deals.html 배너)</b>이 같은 값으로 즉시 바뀝니다.
-        저장소 <b>data/referral-config.json</b> 한 파일이 단일 진실 원천이고, <b>version</b>이 올라가면 나이트가 옛 코드 홍보 카드를 폐기하고 새로 만듭니다.</p>
+        저장소 <b>data/referral-config.json</b> 한 파일이 단일 진실 원천이고, <b>version</b>이 올라가면 새벽이 옛 코드 홍보 카드를 폐기하고 새로 만듭니다.</p>
       <div id="refAdminPanel"><p class="hint">불러오는 중…</p></div>
       <div id="refPacks" class="ref-packs"></div>
     </section>
@@ -597,7 +597,7 @@ try {
     <article class="ap-intro card" id="apIntro">
       <div class="ap-intro-txt">
         <span class="eyebrow">CAPTAIN AI AUTOPILOT</span>
-        <h2>이 화면 안에서 캡틴 AI가 스스로 이어서 일합니다</h2>
+        <h2>이 화면 안에서 믿음AI가 스스로 이어서 일합니다</h2>
         <p>무료 키 하나로 여러 단계를 연속 생성해 <b>돈이 되는 결과물</b>을 만들고, 이 기기에 보관·내려받기까지 합니다.
           로그인·캡차·결제가 필요한 실제 제출은 이 화면에서 하지 않고 <b>피클(메인)에 넘길 지시서</b>로 만들어 드립니다.</p>
       </div>
@@ -612,7 +612,7 @@ try {
       <section class="block">
         <div class="block-head">
           <h3>1. 키 연결</h3>
-          <span class="block-note">캡틴 AI와 같은 저장소(mas.*)</span>
+          <span class="block-note">믿음AI와 같은 저장소(mas.*)</span>
         </div>
         <div class="card keybox">
           <div class="keystate" id="keyState">확인 중…</div>
@@ -638,7 +638,7 @@ try {
           </div>
           <div class="keyrow foot">
             <p class="hint" id="keyHint">키는 이 기기 브라우저에만 저장됩니다.</p>
-            <button class="btn-ghost" id="keyPull" type="button">캡틴 AI 키 다시 읽기</button>
+            <button class="btn-ghost" id="keyPull" type="button">믿음AI 키 다시 읽기</button>
           </div>
           <div class="keyrow foot">
             <p class="hint" id="agentAdmState">일반 화면 · GitHub 쓰기 카드는 숨겨져 있습니다</p>
@@ -705,7 +705,7 @@ try {
             <a href="https://github.com/wewinjps/nighthawk-command/actions/workflows/autopilot.yml" target="_blank" rel="noopener">▶ Actions 직접 열기</a>
           </p>
           <div class="keyrow foot">
-            <p class="hint">토큰 하나로 <b>웹 발행</b>과 <b>ChatGPT(GitHub Models 무료)</b>가 동시에 켜집니다(캡틴 AI와 공유). 토큰은 이 기기 브라우저에만 저장됩니다. 없으면 6시간 자동 발행(Actions)이 계속 돌고, 수동 실행은 Actions 탭의 workflow_dispatch로 합니다.</p>
+            <p class="hint">토큰 하나로 <b>웹 발행</b>과 <b>ChatGPT(GitHub Models 무료)</b>가 동시에 켜집니다(믿음AI와 공유). 토큰은 이 기기 브라우저에만 저장됩니다. 없으면 6시간 자동 발행(Actions)이 계속 돌고, 수동 실행은 Actions 탭의 workflow_dispatch로 합니다.</p>
             <button class="btn-ghost" id="kPatClear" type="button">토큰 삭제</button>
           </div>
           <button class="btn-primary big" id="pubBtn" type="button">📤 결과를 웹에 발행 (posts/)</button>
@@ -734,11 +734,11 @@ try {
 
     <section class="block" id="upBlock" data-adm-only>
       <div class="block-head">
-        <h3>5. 나이트호크 셀프 업데이트 — 캡틴 AI가 직접 고칩니다</h3>
+        <h3>5. 새벽엔진 셀프 업데이트 — 믿음AI가 직접 고칩니다</h3>
         <span class="block-note" id="upBadge">확인 후 반영</span>
       </div>
       <div class="card keybox">
-        <div class="keystate" id="upState">바꾸고 싶은 것을 적으면 캡틴 AI가 이 화면의 실제 파일에서 고칠 곳을 찾아 패치안을 만듭니다. 마음에 들 때만 반영하세요.</div>
+        <div class="keystate" id="upState">바꾸고 싶은 것을 적으면 믿음AI가 이 화면의 실제 파일에서 고칠 곳을 찾아 패치안을 만듭니다. 마음에 들 때만 반영하세요.</div>
         <div class="keyrow">
           <label for="upFile">대상 파일</label>
           <select id="upFile"></select>
@@ -776,18 +776,18 @@ try {
       </div>
     </section>
 
-    <!-- 🔄 캡틴 AI 자동 업데이트 모듈 -->
+    <!-- 🔄 믿음AI 자동 업데이트 모듈 -->
     <section class="block" id="modBlock" data-adm-only>
       <div class="block-head">
-        <h3>🔄 캡틴 AI 자동 업데이트 <span class="muted">모듈은 캡틴 AI가 만들고, 화면이 스스로 받아 붙입니다</span></h3>
+        <h3>🔄 믿음AI 자동 업데이트 <span class="muted">모듈은 믿음AI가 만들고, 화면이 스스로 받아 붙입니다</span></h3>
         <div class="head-tools">
           <button class="btn-mini icon" id="modRefresh" type="button" title="파일 다시 읽기" aria-label="파일 다시 읽기">↻</button>
           <button class="btn-mini accent" id="modUpdate" type="button">🔄 지금 업데이트</button>
         </div>
       </div>
       <div class="mod card" id="autoModules"></div>
-      <div class="hint" id="modOut">캡틴 AI가 0원·자체 창작 조건으로 새 수익 파이프라인을 만들어 이 카드에 바로 붙입니다. GitHub 토큰이 있으면 영구 저장, 없으면 이 기기에만.</div>
-      <p class="hint">카드의 <b>▶ 실행</b>을 누르면 그 모듈의 지시가 직통 대화로 들어가 캡틴 AI가 바로 결과물을 만듭니다. 새 모듈이 파일에 올라오면 <b>새로고침 없이</b> 다음에 화면을 열 때 자동으로 나타납니다.</p>
+      <div class="hint" id="modOut">믿음AI가 0원·자체 창작 조건으로 새 수익 파이프라인을 만들어 이 카드에 바로 붙입니다. GitHub 토큰이 있으면 영구 저장, 없으면 이 기기에만.</div>
+      <p class="hint">카드의 <b>▶ 실행</b>을 누르면 그 모듈의 지시가 직통 대화로 들어가 믿음AI가 바로 결과물을 만듭니다. 새 모듈이 파일에 올라오면 <b>새로고침 없이</b> 다음에 화면을 열 때 자동으로 나타납니다.</p>
     </section>
   </section>
 
@@ -833,16 +833,16 @@ try {
   <section class="view" id="view-desk">
     <div class="view-head">
       <h2>📝 명령·메모</h2>
-      <p>자주 쓰는 명령을 복사해 캡틴 AI에 붙여넣고, 작업 메모와 보고함을 한곳에 둡니다.</p>
+      <p>자주 쓰는 명령을 복사해 믿음AI에 붙여넣고, 작업 메모와 보고함을 한곳에 둡니다.</p>
     </div>
     <div class="desk-grid">
       <section class="block">
         <div class="block-head">
           <h3>퀵 커맨드</h3>
-          <span class="block-note">눌러서 복사 → 캡틴 AI에 붙여넣기</span>
+          <span class="block-note">눌러서 복사 → 믿음AI에 붙여넣기</span>
         </div>
         <div class="cmd-list" id="cmdList"></div>
-        <a class="btn-primary" href="https://wewinjps.github.io/captain-ai/" target="_blank" rel="noopener">캡틴 AI 열기 ↗</a>
+        <a class="btn-primary" href="https://wewinjps.github.io/captain-ai/" target="_blank" rel="noopener">믿음AI 열기 ↗</a>
       </section>
 
       <section class="block">
@@ -880,10 +880,10 @@ try {
   </section>
 </main>
 
-<!-- 어느 탭에서든 바로 명령하는 캡틴 AI 빠른 명령 버 — 데스크톱은 하단, 모바일은 엄지 위치 -->
+<!-- 어느 탭에서든 바로 명령하는 믿음AI 빠른 명령 버 — 데스크톱은 하단, 모바일은 엄지 위치 -->
 <form class="cmdbar" id="cmdBar" autocomplete="off">
   <span class="cmdbar-ico" aria-hidden="true">⚡</span>
-  <input id="cmdBarInput" type="text" placeholder="캡틴 AI에게 바로 명령 — 예: 아침 브리핑 / 돈줄 API 왜 빨간불?" aria-label="캡틴 AI 빠른 명령">
+  <input id="cmdBarInput" type="text" placeholder="믿음AI에게 바로 명령 — 예: 아침 브리핑 / 돈줄 API 왜 빨간불?" aria-label="믿음AI 빠른 명령">
   <button id="cmdBarSend" type="submit">전송</button>
 </form>
 
@@ -898,16 +898,16 @@ try {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 캡틴 AI 직통 대화 -->
+<!-- 믿음AI 직통 대화 -->
 <button id="chatFab" class="chat-fab" type="button" aria-controls="chatPane" aria-expanded="false">
   <span class="chat-fab-ico" aria-hidden="true">💬</span>
   <span class="chat-fab-txt">AI 대화</span>
 </button>
 
-<section class="chatpane" id="chatPane" hidden aria-label="캡틴 AI 직통 대화">
+<section class="chatpane" id="chatPane" hidden aria-label="믿음AI 직통 대화">
   <header class="chat-head">
     <div class="chat-head-txt">
-      <b>캡틴 AI 직통 대화</b>
+      <b>믿음AI 직통 대화</b>
       <small id="chatEngineState">엔진 확인 중…</small>
     </div>
     <div class="chat-head-btns">
@@ -1007,7 +1007,7 @@ try {
      · 15분 무동작 → 자동 잠금(재인증) · 탭을 닫으면 메모리 토큰 즉시 파기 · 패널 동작마다 서명 토큰 재검증
        (개발자 도구로 DOM·localStorage 를 고쳐 관리자 창만 띄우는 시도는 즉시 잠금).
      · 채팅·명령·AI 응답은 모두 이스케이프해 넣는다(XSS·인젝션 차단).
-     ① 캡틴 AI 실시간 명령·제어  ② 실시간 앱 업데이트(동적 설정 · 패치안 · GitHub 커밋 · 피클 인계)
+     ① 믿음AI 실시간 명령·제어  ② 실시간 앱 업데이트(동적 설정 · 패치안 · GitHub 커밋 · 피클 인계)
      ③ 무료 AI 키 설정·점검 */
   var NHADM = (function () {
     /* 앱마다 다른 솔트. 해시는 init 에서 받는다(솔트+반복 해시) — 평문 없음 */
@@ -1255,7 +1255,7 @@ function sha256(ascii) {
       } catch (e) {}
     }
 
-    /* ═════════ 나이트호크 관리자 모드 UI ═════════
+    /* ═════════ 새벽엔진 관리자 모드 UI ═════════
        · 일반 화면(공개 현황판)에는 관리자 표시가 없다. 로고 5회 연속 탭 또는 ?adm=1 로만 연다.
        · 관리자 전용 블록(자동 업데이트 모듈·일정 추가·셀프 업데이트)은 인증 전 화면에서 숨긴다. */
 
@@ -1372,7 +1372,7 @@ function sha256(ascii) {
       var n = 0;
       try { n = Object.keys(localStorage).length; } catch (e) {}
       p.innerHTML =
-        '<div class="nh-phead"><b>🔐 관리자 제어</b><span>나이트호크 · 평세 전용</span></div>' +
+        '<div class="nh-phead"><b>🔐 관리자 제어</b><span>새벽엔진 · 평세 전용</span></div>' +
         '<section class="nh-card"><h3>보안</h3>' +
         '<div class="nh-kv"><span>세션</span><b>' + esc(clock(SESS.exp - nowMs())) + "</b></div>" +
         '<div class="nh-kv"><span>시도</span><b>' + esc(lockLeft() > 0 ? "잠금 " + clock(lockLeft()) : "실패 " + failsNow() + "/" + MAXFAIL) + "</b></div>" +
@@ -1517,7 +1517,7 @@ function sha256(ascii) {
 
     function init(o) {
       A = o || {};
-      A.app = A.app || "나이트호크";
+      A.app = A.app || "새벽엔진";
       A.key = A.key || "nighthawk";
       SALT = String(A.salt || ("ccv2." + A.key + ".7c1f9a4e5b8d2036"));
       HASHPBK = String(A.hash || "");
@@ -1543,7 +1543,7 @@ function sha256(ascii) {
 
   /* 로고 5회 연속 탭 또는 ?adm=1 → 암호 인증 → 🛡️ ADMIN MODE */
   NHADM.init({
-    app: "나이트호크",
+    app: "새벽엔진",
     key: "nighthawk",
     targets: [".brand h1", ".brand-mark"],
     salt: "ccv2.nighthawk.7c1f9a4e5b8d2036",
@@ -1552,8 +1552,12 @@ function sha256(ascii) {
   });
 </script>
 <script src="pipe.js?v=20261212c" defer></script>
-<script src="captain-bridge.js?v=20261212v2" defer></script>
-<script src="agent.js?v=20261212v2" defer></script>
+<script>
+/* 🏷️ 화면 브랜드 — 이 한 줄로 에이전트(agent.js, 두 앱이 같은 파일)의 이름이 바뀝니다. */
+window.AGENT_BRAND = { ai: "믿음AI", aiShort: "믿음", sys: "새벽엔진", sysFull: "새벽엔진 AI 커맨드 센터", prod: "새벽" };
+</script>
+<script src="captain-bridge.js?v=20261213v3" defer></script>
+<script src="agent.js?v=20261213v3" defer></script>
 <script src="icon-install.js?v=20261212d" defer></script>
 </body>
 </html>

@@ -43,6 +43,28 @@ QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
 LEDGER = os.path.join(ROOT, "data", "social-crosspost.json")
 PAUSE = os.path.join(ROOT, "data", "social-upload-pause.json")
 DEALS = "https://wewinjps.github.io/nighthawk-command/deals.html"
+LITTLY = "https://litt.ly/moneyarchivelab"
+# 2026-12-13 대표 지시: 인스타 @hamster.711739 · 페이스북 머니아카이브랩은 **쿠팡·동종 제휴(직구/K-상품) 전용**.
+AFFILIATE_ONLY_CHANNELS = ("facebook", "instagram")
+AFFILIATE_CATS = ("coupang", "affiliate")
+
+
+def _aff_link(item: dict) -> str:
+    """카드 안에서 실제로 눌리는 첫 링크(제휴 상품 링크 → 허브 순)."""
+    for t in [item.get("link"), item.get("url"), " ".join(str(c.get("url") or "") for c in (item.get("cta") or []) if isinstance(c, dict)), item.get("body")]:
+        for m in re.finditer(r"https?://[^\s)\]\"'<>]+", str(t or "")):
+            u = m.group(0).rstrip(".,;")
+            if "partners.coupang.com" in u:
+                continue
+            return u
+    return LITTLY
+
+
+def _comment_link(item: dict) -> str:
+    """댓글창에 그대로 붙는 문장 — 링크가 댓글에서 바로 눌린다."""
+    u = _aff_link(item)
+    return ("🔗 구입·자세히 보기: " + u + "\n가격·배송은 상품 페이지 기준입니다.\n"
+            "이 글은 제휴(쿠팡파트너스·동종 제휴) 링크를 포함하며, 구매 시 일정 수수료를 받을 수 있습니다.")
 
 CHANNELS = ("facebook", "threads", "instagram")
 CONFIG = os.path.join(ROOT, "data", "youtube-channels.json")
@@ -213,11 +235,13 @@ def publish_concept(channel: str, key: str, ch: dict, script: dict, dry: bool = 
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
     if channel == "facebook":
-        res = SP.facebook_publish((caption + tail)[:4900], link=DEALS, image=pub["url"])
+        # 페북은 쿠팡·제휴 전용 — 컨셉(책·음악) 카드는 올리지 않는다.
+        return {"ok": False, "skipped": "페이스북은 쿠팡·동종 제휴 전용 채널입니다(컨셉 카드 미게시)"}
     elif channel == "threads":
-        res = SP.threads_publish((caption + tail)[:500], image=pub["url"])
+        res = SP.threads_publish((caption + tail)[:500], image=pub["url"], reply="🔗 " + DEALS)
     else:
-        res = SP.instagram_publish(pub["url"], (caption + tail)[:2180])
+        res = SP.instagram_publish(pub["url"], (caption + tail)[:2180],
+                                   comment="🔗 구입·자세히 보기: " + DEALS + "\n" + "이 글은 제휴 링크를 포함합니다.")
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "asset": pub["url"]}
     url = res.get("url") or res.get("permalink") or ""
@@ -240,7 +264,8 @@ def publish_facebook(item: dict, dry: bool = False) -> dict:
     pub = SD.publish_asset(rel)
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
-    res = SP.facebook_publish(caption_for("facebook", item), link=DEALS, image=pub["url"])
+    res = SP.facebook_publish(caption_for("facebook", item), link=_aff_link(item), image=pub["url"],
+                              comment=_comment_link(item))
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "asset": pub["url"]}
     return {"ok": True, "url": res.get("url"), "post_id": res.get("post_id"), "asset": pub["url"]}
@@ -260,7 +285,8 @@ def publish_threads(item: dict, dry: bool = False) -> dict:
     pub = SD.publish_asset(rel)
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
-    res = SP.threads_publish(caption_for("threads", item), image=pub["url"])
+    res = SP.threads_publish(caption_for("threads", item), image=pub["url"],
+                             reply="🔗 " + _aff_link(item))
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "asset": pub["url"]}
     return {"ok": True, "url": res.get("url"), "media_id": res.get("media_id"), "asset": pub["url"]}
@@ -280,8 +306,18 @@ def _key_ready(channel: str) -> tuple[bool, str]:
 
 
 def _lane_candidates(channel: str, ledger: dict) -> list[dict]:
-    """인스타는 대기열 레인(social_dispatch)과 같은 카드를 두 번 올리지 않도록 컨셉 카드만 쓴다."""
-    return [] if channel == "instagram" else candidates(channel, ledger)
+    """인스타는 대기열 레인(social_dispatch)과 같은 카드를 두 번 올리지 않도록 컨셉 카드만 쓴다.
+
+    페이스북·인스타는 쿠팡·동종 제휴 전용 — 다른 주제(책·음악·일반 콘텐츠)는 이 두 채널에 올리지 않는다.
+    """
+    if channel == "instagram":
+        return []
+    items = candidates(channel, ledger)
+    if channel in AFFILIATE_ONLY_CHANNELS:
+        items = [it for it in items
+                 if str(it.get("category") or "") in AFFILIATE_CATS
+                 or re.search(r"쿠팡|제휴|직구|K-상품", str(it.get("platform") or "") + str(it.get("track") or "") + str(it.get("title") or ""))]
+    return items
 
 
 def status() -> dict:

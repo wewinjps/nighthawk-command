@@ -1,4 +1,4 @@
-/* ⚡ 나이트호크 — 젤 첫 상단 '실시간 가동' 별도공간 (모든 탭에서 보임)
+/* ⚡ 새벽엔진 — 젤 첫 상단 '실시간 가동' 별도공간 (모든 탭에서 보임)
    읽는 것: data/runs-status.json(트랙 %·상태·오늘 실적) · data/daily-reports/{오늘}.json(실제 완료)
             data/reports-index.json(누적 성과) · data/live-status.json(자체 사이트 점검) · GitHub 공개 API(실행 중 잡 %)
    원칙: 숫자를 지어내지 않는다. 없으면 '—'. 0원(공개 API만, 토큰 없음). 30초 자동 갱신, 실행 중일 때만 20초. */
@@ -233,7 +233,7 @@
       var fp = liveJobs["finalize"];
       if (fp != null) {
         html += '<div class="ld-tr is-final">' +
-          '<span class="ld-tr-act">' + (A ? A.icon("night", { title: "마무리 합치기 · 나이트" }) : "") + '</span>' +
+          '<span class="ld-tr-act">' + (A ? A.icon("night", { title: "마무리 합치기 · 새벽" }) : "") + '</span>' +
           '<span class="ld-tr-name">마무리 합치기</span>' +
           '<span class="ld-tr-bar"><i class="' + (fp >= 100 ? "done" : "live") + '" style="width:' + fp + '%"></i></span>' +
           '<span class="ld-tr-pct">' + fp + '%</span>' +
@@ -286,9 +286,9 @@
 
     var st = $("#ldState");
     if (st) {
-      if (running) st.innerHTML = '<b>' + esc(state.api.current) + '</b> 진행 중 · 🦅 나이트 8트랙';
+      if (running) st.innerHTML = '<b>' + esc(state.api.current) + '</b> 진행 중 · 🦅 새벽 8트랙';
       else if (!state.status) st.textContent = "기록 불러오는 중…";
-      else if (o.state) st.textContent = "마지막 회차 " + o.state + " · " + hhmm(s.generated_at) + " 시작 · 🦅 나이트";
+      else if (o.state) st.textContent = "마지막 회차 " + o.state + " · " + hhmm(s.generated_at) + " 시작 · 🦅 새벽";
       else st.textContent = "첫 회차를 기다리는 중";
     }
 
@@ -407,7 +407,7 @@
       return;
     }
     if (ui.showView) ui.showView("main");
-    if (window.NH_RESULTS && window.NH_RESULTS.setFilter) window.NH_RESULTS.setFilter(kind === "posted" ? "피클" : "나이트");
+    if (window.NH_RESULTS && window.NH_RESULTS.setFilter) window.NH_RESULTS.setFilter(kind === "posted" ? "피클" : "새벽");
     scrollTo("resultBlock", 140);
   }
 

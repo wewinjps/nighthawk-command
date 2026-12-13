@@ -1,5 +1,5 @@
-/* 캡틴 AI 오토파일럿 — 무료 키(Gemini·Groq·OpenRouter)로 여러 단계를 스스로 이어 쓰는 실행기.
-   키는 캡틴 AI와 같은 저장소(mas.keys / mas.groqKey / mas.orKey)를 쓴다. 같은 주소라 그대로 공유된다.
+/* 믿음AI 오토파일럿 — 무료 키(Gemini·Groq·OpenRouter)로 여러 단계를 스스로 이어 쓰는 실행기.
+   키는 믿음AI와 같은 저장소(mas.keys / mas.groqKey / mas.orKey)를 쓴다. 같은 주소라 그대로 공유된다.
    원칙: 0원(무료 키만) · 법적 위험 표현 차단 · 실명 미노출 · 로그인/결제는 피클이 처리. */
 (function () {
   "use strict";
@@ -40,7 +40,7 @@
   var DISCLAIMER = "\n\n---\n\n> **법적 안내** — 이 글은 AI가 만든 초안입니다. 숫자·일정·가격은 원문 공고나 정산 화면으로 확인한 뒤 쓰세요. " +
     "실명·계좌번호·주민등록번호는 넣지 않았고 브랜드명(머니아카이브랩)만 씁니다. 투자·세무 판단은 전문가 상담이 필요하며, 이 문서는 매매 판단이나 수익을 약속하지 않습니다.\n";
 
-  /* ── 키 (캡틴 AI 호환) ── */
+  /* ── 키 (믿음AI 호환) ── */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function geminiKeys() {
@@ -227,7 +227,7 @@
     return tryEngine(0);
   }
 
-  /* ── 4축 병렬 초안 → 교차검증 → 통합 (캡틴 AI와 같은 방식) ──
+  /* ── 4축 병렬 초안 → 교차검증 → 통합 (믿음AI와 같은 방식) ──
      키가 2개 이상이면 성격이 다른 두 엔진이 동시에 답하고, 주 엔진이 하나로 합친다.
      키가 1개면 그 엔진으로 즉답(추가 지연 0). 보조 초안은 12초에서 끊는다. */
   var ENS_MS = 12000;
@@ -246,7 +246,7 @@
       var A = pair[0], B = pair[1];
       if (!A.ok && !B.ok) {
         /* 키 엔진이 모두 막혔을 때(키 만료·지역 차단·한도)에도 답이 나오게 무키 백업까지 내린다.
-           캡틴 AI의 0원 원칙: 유료 결제 없이도 이 화면의 초안은 나와야 한다. */
+           믿음AI의 0원 원칙: 유료 결제 없이도 이 화면의 초안은 나와야 한다. */
         return callAI(system, user, opts).catch(function () { return Promise.reject(A.e); });
       }
       if (!A.ok) return B.r;
@@ -333,7 +333,7 @@
   }
 
   /* ── 자동 점검 상세 — 빨간불(응답 없음)의 실제 코드·사유를 그대로 프롬프트에 넣는다.
-     캡틴 AI가 '환율·잔액' 같은 다른 항목을 추측하지 않게 하는 근거가 된다. ── */
+     믿음AI가 '환율·잔액' 같은 다른 항목을 추측하지 않게 하는 근거가 된다. ── */
   function liveWhen(iso) {
     try {
       return new Intl.DateTimeFormat("ko-KR", {
@@ -429,7 +429,7 @@
 
   /* ── 지적재산권·법적 승계권 보호 원칙 (2026-12-11 대표 지시) ──
      대표 원문: "공모전할 때 모든 지적재산권이나 아이디어 법적 상속권 같은 내 것임을 증명하는 내용을 꼭 포함하라.
-                공모전에 써서 뺏기는 거면 나에게 묻고 실행해야 한다는 거 캡틴에게 꼭 심어둬"
+                공모전에 써서 뺏기는 거면 나에게 묻고 실행해야 한다는 거 믿음에게 꼭 심어둬"
      문구 원본은 data.js 의 window.NH.ipPolicy 하나이다. 없으면 아래 기본 문구를 쓴다. */
   var IPP = (window.NH && window.NH.ipPolicy) || {};
   var IP_NOTICE = IPP.notice ||
@@ -715,8 +715,8 @@
     var hint = $("#keyHint");
     if (hint) {
       hint.textContent = ready
-        ? "이 기기에 저장된 키로만 호출합니다. 캡틴 AI와 같은 저장소(mas.*)라 두 앱이 함께 씁니다."
-        : "키가 없어도 무키 백업(Pollinations)으로 답합니다. 캡틴 AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다.";
+        ? "이 기기에 저장된 키로만 호출합니다. 믿음AI와 같은 저장소(mas.*)라 두 앱이 함께 씁니다."
+        : "키가 없어도 무키 백업(Pollinations)으로 답합니다. 믿음AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다.";
     }
   }
 
@@ -731,7 +731,7 @@
         lsSet("mas.keys", JSON.stringify(cur));
         lsSet("mas.key", cur[0] || "");
         inp.value = "";
-        toast("Gemini 키 " + cur.length + "개 저장 — 캡틴 AI와 공유됩니다");
+        toast("Gemini 키 " + cur.length + "개 저장 — 믿음AI와 공유됩니다");
       } else if (which === "groq") {
         var g = ($("#kGroq").value || "").trim();
         if (!g) { toast("Groq 키를 넣어 주세요"); return; }
@@ -764,7 +764,7 @@
     var pull = $("#keyPull");
     if (pull) pull.addEventListener("click", function () {
       renderKeyState();
-      toast("캡틴 AI 저장소(mas.*)를 다시 읽었습니다");
+      toast("믿음AI 저장소(mas.*)를 다시 읽었습니다");
     });
   }
 
@@ -793,8 +793,8 @@
       timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
       hour: "2-digit", minute: "2-digit", hour12: false
     }).format(new Date());
-    return "# 나이트호크 오토파일럿 — " + (label || "실행 기록") + "\n\n- 실행 시각: " + d + " (KST)\n" +
-      "- 만든 곳: 나이트호크 AI 커맨드 센터 (무료 키로 이 기기에서 직접 호출)\n" +
+    return "# 새벽엔진 오토파일럿 — " + (label || "실행 기록") + "\n\n- 실행 시각: " + d + " (KST)\n" +
+      "- 만든 곳: 새벽엔진 AI 커맨드 센터 (무료 키로 이 기기에서 직접 호출)\n" +
       "- 주의: AI 초안입니다. 숫자·일정·가격은 원문 공고로 확인한 뒤 쓰세요.\n";
   }
   function stamp() {
@@ -849,7 +849,7 @@
       });
       var dl = el("button", "btn-mini", "내려받기");
       dl.type = "button";
-      dl.addEventListener("click", function () { download("나이트호크-오토파일럿-" + stamp() + ".md", r.md); });
+      dl.addEventListener("click", function () { download("새벽엔진-오토파일럿-" + stamp() + ".md", r.md); });
       right.appendChild(open);
       right.appendChild(dl);
       row.appendChild(right);
@@ -955,7 +955,7 @@
           return "- [" + (s.title || s.url) + "](" + s.url + ")" + (s.meta ? " — " + s.meta : "");
         }).join("\n") + "\n";
       }
-      md += "\n---\n\n_나이트호크 오토파일럿 · " + Math.round((Date.now() - started) / 1000) + "초 · " + okSteps + "/" + allSteps + "단계";
+      md += "\n---\n\n_새벽엔진 오토파일럿 · " + Math.round((Date.now() - started) / 1000) + "초 · " + okSteps + "/" + allSteps + "단계";
       md += sanitized ? " · 위험 표현 " + sanitized + "건 자동 교정_" : "_";
       md += DISCLAIMER;
       lastResult.md = md;
@@ -964,7 +964,7 @@
       var tools = el("div", "res-tools");
       var dl = el("button", "btn-primary", "⬇ .md 내려받기");
       dl.type = "button";
-      dl.addEventListener("click", function () { download("나이트호크-오토파일럿-" + stamp() + ".md", md); });
+      dl.addEventListener("click", function () { download("새벽엔진-오토파일럿-" + stamp() + ".md", md); });
       var cp = el("button", "btn-ghost", "복사");
       cp.type = "button";
       cp.addEventListener("click", function () {
@@ -994,7 +994,7 @@
       out.appendChild(tools);
       saveRun(picks.map(function (p) { return p.name; }).join(" · "), md);
       state.textContent = "완료 " + okSteps + "/" + allSteps;
-      download("나이트호크-오토파일럿-" + stamp() + ".md", md);
+      download("새벽엔진-오토파일럿-" + stamp() + ".md", md);
     }).catch(function (err) {
       out.innerHTML = '<p class="hint">중단됐습니다: ' + esc(String((err && err.message) || err)) +
         "</p><p class=\"hint\">키·한도를 확인하고 다시 눌러 주세요.</p>";
@@ -1067,7 +1067,7 @@
         var text = it.name + " — 첫 단계: " + (it.first || "") + "\n예상 단가: " + (it.price || "확인 필요") +
           "\n진입: " + (it.entry || "") + "\n유입: " + (it.traffic || "");
         (navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(text) : Promise.reject())
-          .then(function () { toast("복사했습니다 — 캡틴 AI에 붙여넣으세요"); })
+          .then(function () { toast("복사했습니다 — 믿음AI에 붙여넣으세요"); })
           .catch(function () { toast("복사가 막혔습니다"); });
       });
       var del = el("button", "btn-mini", "삭제");
@@ -1260,7 +1260,7 @@
       '<a class="p" href="https://www.groble.im/products/kWwmFx" target="_blank" rel="noopener">전자책 4종 보기 ↗</a>' +
       '<a href="https://ctee.kr/place/moneyarchivelab" target="_blank" rel="noopener">크티 전자책 13종</a>' +
       '<a href="https://wewinjps.github.io/moneytools/" target="_blank" rel="noopener">무료 계산기 10종</a>' +
-      '<a href="https://wewinjps.github.io/nighthawk-command/" target="_blank" rel="noopener">나이트호크 커맨드 센터</a>' +
+      '<a href="https://wewinjps.github.io/nighthawk-command/" target="_blank" rel="noopener">새벽엔진 AI 커맨드 센터</a>' +
       "</div>" +
       "<footer>이 글은 AI가 만든 초안을 사람이 확인해 발행한 것입니다. 숫자·일정·가격은 원문으로 확인하세요. " +
       "실명·계좌번호 등 민감정보는 넣지 않았습니다. 투자·세무 판단은 전문가 상담이 필요하며 이 글은 매매 판단이나 수익을 약속하지 않습니다.</footer>" +
@@ -1334,7 +1334,7 @@
     var list = (D.contests || []).slice().sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
     var near = list.filter(function (c) { return new Date(c.date).getTime() > Date.now(); }).slice(0, 2);
     var lines = [
-      "[실행 브리프] 나이트호크 커맨드 센터",
+      "[실행 브리프] 새벽엔진 AI 커맨드 센터",
       "",
       "· 요청: 아래 일을 실제로 끝까지 실행해줘. 로그인·캡차·결제가 필요한 단계도 네가 이어서 처리해.",
       "· 이번 과제: " + (picks.length ? picks.join(", ") : "오늘 브리핑"),
@@ -1384,7 +1384,7 @@
       copyBtn.type = "button";
       copyBtn.addEventListener("click", function () {
         var text = [
-          "[제출용 원고 · 나이트호크]",
+          "[제출용 원고 · 새벽엔진]",
           "제목: " + (it.draftTitle || it.title),
           "요약: " + (it.draftSummary || ""),
           "본문: " + (it.draftBody || ""),
@@ -1473,7 +1473,7 @@
     renderPosts();
   }
 
-  /* ── 같은 엔진을 직통 대화·항목 명령도 쓰도록 내보낸다 (캡틴 AI 키 저장소 공유) ── */
+  /* ── 같은 엔진을 직통 대화·항목 명령도 쓰도록 내보낸다 (믿음AI 키 저장소 공유) ── */
   window.NH_AI = {
     engines: engines,
     callAI: callAI,

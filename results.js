@@ -1,4 +1,4 @@
-/* ✅ 실시간·결과 — 1) 캡틴·나이트·피클 3단 프리미엄 구조 수치 2) 오늘 실제로 나온 결과물(URL) 목록
+/* ✅ 실시간·결과 — 1) 믿음·새벽·피클 3단 프리미엄 구조 수치 2) 오늘 실제로 나온 결과물(URL) 목록
    읽는 것: data/daily-reports/{오늘}.json(완료·무인 반영) · data/runs-status.json(라이브·대기) ·
             data/pending-publish.json(외부 발행 대기) · data/live-published.json(라이브 페이지)
    원칙: 링크는 실제로 열리는 주소만. 숫자를 지어내지 않고, 없으면 '—'. 0원(공개 파일만). */
@@ -116,7 +116,7 @@
     all.forEach(function (x) { counts[x.actor] = (counts[x.actor] || 0) + 1; });
     var cbox = $("#resCounts");
     if (cbox) {
-      var flt = [["전체", all.length], ["피클", counts.pickle], ["캡틴", counts.captain], ["나이트", counts.night]];
+      var flt = [["전체", all.length], ["피클", counts.pickle], ["캡틴", counts.captain], ["새벽", counts.night]];
       cbox.innerHTML =
         '<span class="res-total"><b>' + all.length + "</b>건</span>" +
         flt.map(function (f) {
@@ -154,14 +154,14 @@
     if (!pick.length) {
       html = '<p class="hint">이 주체의 결과물이 아직 없습니다. 필터를 <b>전체</b>로 바꾸면 다른 주체의 결과를 볼 수 있습니다.</p>';
     }
-    /* 캡틴은 기획·검수라 '게시 URL'이 없다 — 오늘 검수 결과를 한 줄로 남겨 빈칸으로 두지 않는다 */
+    /* 믿음은 기획·검수라 '게시 URL'이 없다 — 오늘 검수 결과를 한 줄로 남겨 빈칸으로 두지 않는다 */
     if ((state.filter === "전체" || state.filter === "캡틴") && counts.captain === 0) {
       var t2 = (state.today && state.today.totals) || {};
       if (t2.produced != null) {
         html = '<div class="res-row is-plan"><span class="res-badges">' + A.badge("captain", { xs: true }) +
           '<span class="res-nolink">기획·검수</span></span>' +
           '<span class="res-main"><b>오늘 카드 ' + esc(t2.produced) + '건 기획·검수 — 품질 80점 미만 탈락</b>' +
-          '<small>검수 통과 ' + esc(t2.quality_pass != null ? t2.quality_pass : "—") + '건 · 결과물은 🦅 나이트가 배포, 🥒 피클이 외부 업로드</small></span>' +
+          '<small>검수 통과 ' + esc(t2.quality_pass != null ? t2.quality_pass : "—") + '건 · 결과물은 🦅 새벽이 배포, 🥒 피클이 외부 업로드</small></span>' +
           '<span class="res-nolink">검수</span></div>' + html;
       }
     }
@@ -233,7 +233,7 @@
     reload: load,
     state: state,
     setFilter: function (name) {
-      var m = { "피클": "피클", "캡틴": "캡틴", "나이트": "나이트", "전체": "전체" };
+      var m = { "피클": "피클", "캡틴": "캡틴", "믿음": "캡틴", "나이트": "새벽", "새벽": "새벽", "전체": "전체" };
       state.filter = m[String(name || "").trim()] || "전체";
       renderList();
     }

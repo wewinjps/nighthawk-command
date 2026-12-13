@@ -811,8 +811,29 @@ def _guarded(channel: str, item: dict) -> dict:
 
 
 # ── 채널 발행 ────────────────────────────────────────────────────────────────
+def _is_affiliate(item: dict) -> bool:
+    """쿠팡파트너스 + 동종 제휴(아마존·알리·링크프라이스·리틀리) 카드인가."""
+    hay = " ".join(str(item.get(k) or "") for k in ("category", "platform", "track", "kind", "title"))
+    return bool(re.search(r"쿠팡|제휴|직구|K-상품|affiliate|coupang", hay, re.I))
+
+
+def _item_link(item: dict) -> str:
+    for t in [item.get("link"), item.get("url"), item.get("publish_url"),
+              " ".join(str(c.get("url") or "") for c in (item.get("cta") or []) if isinstance(c, dict)),
+              item.get("body")]:
+        for m in re.finditer(r"https?://[^\s)\]\"'<>]+", str(t or "")):
+            u = m.group(0).rstrip(".,;")
+            if "partners.coupang.com" in u:
+                continue
+            return u
+    return "https://litt.ly/moneyarchivelab"
+
+
 def publish_instagram(item: dict, dry: bool = False) -> dict:
     import social_publish as SP
+    # 인스타 @hamster.711739 는 쿠팡·동종 제휴 전용 — 다른 주제는 올리지 않는다(2026-12-13 대표 지시).
+    if not _is_affiliate(item):
+        return {"ok": False, "skipped": "인스타는 쿠팡·동종 제휴 전용 채널입니다"}
     plan = _plan_for(item)
     caption = _caption(item, "instagram")
     slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "card").lower())[:50] or "card"
@@ -829,7 +850,11 @@ def publish_instagram(item: dict, dry: bool = False) -> dict:
     pub = publish_asset(rel)
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
-    res = SP.instagram_publish(pub["url"], caption)
+    link = _item_link(item)
+    caption = caption + "\n\n🔗 구입·자세히 보기: " + link
+    res = SP.instagram_publish(pub["url"], caption,
+                               comment="🔗 구입·자세히 보기: " + link + "\n가격·배송은 상품 페이지 기준입니다."
+                                       "\n이 글은 제휴 링크를 포함하며 구매 시 일정 수수료를 받을 수 있습니다.")
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "asset": pub["url"]}
     url = res.get("permalink") or f"https://www.instagram.com/{res.get('media_id', '')}"

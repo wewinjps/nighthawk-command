@@ -1,6 +1,6 @@
-/* 🔄 캡틴 AI 자동 업데이트 — 나이트호크가 캡틴 AI가 만든 새 모듈을 스스로 받아 붙인다.
+/* 🔄 믿음AI 자동 업데이트 — 새벽엔진가 믿음AI가 만든 새 모듈을 스스로 받아 붙인다.
    · data/custom-modules.json 을 읽어 대시보드에 '자동화 모듈' 카드로 그린다(새로고침 없이 다시 그린다).
-   · [🔄 지금 업데이트] → 캡틴 AI가 새 모듈 2~3개를 JSON으로 만든다 → 바로 카드로 붙는다(이 기기).
+   · [🔄 지금 업데이트] → 믿음AI가 새 모듈 2~3개를 JSON으로 만든다 → 바로 카드로 붙는다(이 기기).
    · GitHub 토큰이 있으면 data/custom-modules.json 에 커밋해 영구 반영(다음 방문에도 유지).
    · 소스 구조까지 바꿔야 하면 🤖 피클에게 코드 반영을 맡긴다.
    원칙: 0원 · 자체 창작 · 금칙어 0건 · 실명/토큰 하드코딩 금지. */
@@ -98,8 +98,8 @@
 
   function sysPrompt() {
     return [
-      "너는 '나이트호크 AI 커맨드 센터'의 수익 자동화 설계자다. 새 자동화 모듈(파이프라인)을 JSON으로 만든다.",
-      "[규칙] 1. JSON 하나만 출력: {\"modules\":[{\"id\":\"m-영문슬러그\",\"title\":\"...\",\"kind\":\"pipeline\",\"tag\":\"...\",\"desc\":\"...\",\"steps\":[\"5개 이내\"],\"prompt\":\"캡틴 AI에게 시킬 한 문단\",\"where\":\"관련 링크(없으면 빈 문자열)\"}]}",
+      "너는 '새벽엔진 AI 커맨드 센터'의 수익 자동화 설계자다. 새 자동화 모듈(파이프라인)을 JSON으로 만든다.",
+      "[규칙] 1. JSON 하나만 출력: {\"modules\":[{\"id\":\"m-영문슬러그\",\"title\":\"...\",\"kind\":\"pipeline\",\"tag\":\"...\",\"desc\":\"...\",\"steps\":[\"5개 이내\"],\"prompt\":\"믿음AI에게 시킬 한 문단\",\"where\":\"관련 링크(없으면 빈 문자열)\"}]}",
       "2. 0원으로 시작 가능하고, 남의 저작물을 쓰지 않으며, 참가비·구독·카드 등록이 필요한 것은 만들지 않는다.",
       "3. 금칙어 금지: 매수 매도 수익보장 원금보장 목표가 손절 익절 투자권유.",
       "4. 이미 있는 모듈과 겹치지 않게, 실제로 오늘 시작할 수 있는 것만.",
@@ -114,7 +114,7 @@
     S.busy = true;
     var btn = $("#modUpdate"), out = $("#modOut");
     if (btn) { btn.disabled = true; btn.textContent = "만드는 중…"; }
-    if (out) out.innerHTML = "캡틴 AI가 지금 현황을 보고 새 모듈을 설계하는 중…";
+    if (out) out.innerHTML = "믿음AI가 지금 현황을 보고 새 모듈을 설계하는 중…";
     var have = merged().map(function (m) { return "- " + m.title + " (" + (m.tag || "") + ")"; }).join("\n");
     var user = "[지금 있는 모듈]\n" + have + "\n\n[현황]\n" + (function () { try { return AI.factsBlock(); } catch (e) { return ""; } })() +
       "\n\n[요청] 겹치지 않는 새 모듈 2~3개를 만들어 줘. 특히 글로벌(해외 판매·해외 공모전·다국어) 쪽을 1개 이상 넣어 줘.";
@@ -126,7 +126,7 @@
       var mods = (j.modules || []).filter(function (m) { return m && m.title && m.prompt; }).slice(0, 3);
       if (!mods.length) throw new Error("새 모듈이 없습니다");
       S.preview = mods.map(function (m, i) {
-        return Object.assign({}, m, { id: m.id || ("m-new-" + Date.now().toString(36) + i), kind: "pipeline", tag: m.tag || "캡틴 제안" });
+        return Object.assign({}, m, { id: m.id || ("m-new-" + Date.now().toString(36) + i), kind: "pipeline", tag: m.tag || "믿음 제안" });
       });
       if (out) {
         out.innerHTML = '<div class="mod-preview"><b>새 모듈 ' + S.preview.length + "개 제안</b>" +
@@ -170,7 +170,7 @@
     var payload = {
       schema: 1,
       updated_at: new Date().toISOString(),
-      by: "캡틴 AI",
+      by: "믿음AI",
       note: S.base.note || "무인 자동화 파이프라인 모듈. 0원·자체 창작·금칙어 0건 원칙.",
       modules: merged().concat(S.preview)
     };
@@ -184,7 +184,7 @@
         return fetch(url, {
           method: "PUT", headers: headers,
           body: JSON.stringify({
-            message: "feat(modules): 캡틴 AI 자동 업데이트 — 새 모듈 " + S.preview.length + "개",
+            message: "feat(modules): 믿음AI 자동 업데이트 — 새 모듈 " + S.preview.length + "개",
             content: b64utf8(JSON.stringify(payload, null, 2) + "\n"),
             sha: g.j.sha, branch: BRANCH
           })
@@ -206,7 +206,7 @@
   function handoff() {
     var list = (S.preview.length ? S.preview : merged()).slice(0, 5);
     var text = [
-      "[피클에게 — 나이트호크 자동 업데이트]",
+      "[피클에게 — 새벽엔진 자동 업데이트]",
       "· 파일: deliverables/pages-nighthawk-command/data/custom-modules.json",
       "· 요청: 아래 모듈을 파일에 넣고, 화면(대시보드) 카드로 바로 보이게 해줘. 새 모듈을 실제 파이프라인으로 실행할 수 있게 필요하면 modules.js도 고쳐 줘.",
       "· 모듈:",

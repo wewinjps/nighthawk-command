@@ -47,7 +47,7 @@
       return "<tr><td><b>" + esc(e.provider) + "</b><br><small>" + esc(e.region) + "</small></td>" +
         "<td>" + (e.rank ? "<b class=\"rk\">" + esc(e.rank) + "</b> " : "") + esc(e.label) +
         "<br><small>" + esc(e.model) + "</small></td>" +
-        "<td><small class=\"eng-who\">" + esc(e.badge || ("[" + (e.actor || "나이트") + "] 두뇌")) + "</small><br>" +
+        "<td><small class=\"eng-who\">" + esc(e.badge || ("[" + (e.actor || "새벽") + "] 두뇌")) + "</small><br>" +
         badge(e.state) + (e.probe_ok ? ' <span class="eng-badge on">검증</span>' : "") + "</td>" +
         "<td class=\"num\">" + esc(ms(e.avg_ms)) + "</td>" +
         "<td class=\"num\">" + esc(rt2) + "</td>" +
@@ -81,7 +81,7 @@
         '<div class="eng-kpi"><b>' + esc(t50.count || 0) + "</b><small>🌍 TOP50 주제</small></div>" +
       "</div>" +
       '<div class="eng-livebar">🏷 <b>누가 했는지</b> — ' +
-        esc(((((d.attribution || {}).actors) || ["피클", "캡틴", "나이트"]).join(" · "))) +
+        esc(((((d.attribution || {}).actors) || ["피클", "믿음", "새벽"]).join(" · "))) +
         " · 단계 " + esc(((((d.attribution || {}).stages) || ["두뇌", "필터", "발행"]).join(" → "))) +
         " · 미표기 " + esc(String((((d.attribution || {}).missing) ?? "—"))) + "건" +
       "</div>" +

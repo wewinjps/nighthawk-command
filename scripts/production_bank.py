@@ -4011,6 +4011,49 @@ CU_EXAMPLE_LINK = "https://link.coupang.com/a/jn8UDHEk5k"   # 2026-12-11 실제 
 CU_FREE_SHIP_LINE = "29,800원 이상 무료배송, 그 외 2,500원"   # 로켓직구 상품 페이지 표기
 CU_PRICE_DATE = "2026-12-11 쿠팡 화면 기준"
 
+# ── 🔗 제휴 링크 2곳 필수 (2026-12-13 대표 지시) ─────────────────────────────
+# "쿠팡은 앞으로 올릴 때 본문, 댓글창에 이동경로가 작동되는 링크를 필수로 띄워라."
+#   · 쿠팡 = 쿠팡파트너스 + 동종 제휴(아마존·알리·링크프라이스·리틀리 등 같은 수익 구조) 통칭.
+#   · 문구만 있고 주소가 없으면 클릭이 0이다 → **본문 1곳 + 댓글창 1곳**에 https 주소를 글자로 넣는다.
+#   · 인스타·틱톡은 본문 링크가 눌리지 않으므로 프로필(리틀리) + 첫 댓글 두 곳으로 만든다.
+AFF_LINK_RULE = (
+    "제휴 링크는 본문과 댓글창 두 곳에 https 주소 그대로 넣는다(본문 1개 · 첫 댓글/고정 댓글 1개). "
+    "댓글에는 '가격·배송은 상품 페이지 기준' 한 줄을 붙인다. 본문 링크가 눌리지 않는 채널(인스타·틱톡)은 "
+    "프로필 링크(리틀리) + 댓글 링크 두 곳으로 만든다. 같은 상품 링크를 여러 계정에 동시에 도배하지 않는다."
+)
+AFF_LINK_MARK_KO = "**🔗 링크 2곳 필수"
+AFF_LINK_MARK_EN = "**Link in two places"
+
+
+def aff_link_pair(link: str, en: bool = False) -> str:
+    """본문 + 댓글창에 넣는 클릭 작동 링크 블록(카드 본문에 그대로 붙는다)."""
+    link = (link or CU_LITTLY).strip()
+    if en:
+        return ("\n\n" + AFF_LINK_MARK_EN + " (both clickable https — body + comment)**\n"
+                f"· Body: {link}\n"
+                f"· First / pinned comment: {link}\n"
+                "· Put the disclosure line right above each link; prices and shipping come from the store page on the day.\n"
+                "· Where a body link is not clickable (Instagram, TikTok), use the profile link ("
+                + CU_LITTLY + ") + the comment link.")
+    return ("\n\n" + AFF_LINK_MARK_KO + " — 본문 + 댓글창(둘 다 눌리는 https 주소)**\n"
+            f"· 본문 링크: {link}\n"
+            f"· 댓글창 링크(첫 댓글·고정 댓글): {link}\n"
+            "· 댓글에는 '가격·배송은 상품 페이지 기준' 한 줄을 붙이고, 본문과 댓글에 같은 주소를 씁니다.\n"
+            "· 인스타·틱톡처럼 본문 링크가 눌리지 않으면 프로필(리틀리 " + CU_LITTLY + ") + 댓글 링크 두 곳으로 만듭니다.\n"
+            "· " + AFF_LINK_RULE)
+
+
+def aff_first_link(*texts) -> str:
+    """카드 안에서 실제로 눌리는 첫 https 링크 — 없으면 리틀리 허브."""
+    for t in texts:
+        for m in re.finditer(r"https?://[^\s)\]\"'<>]+", str(t or "")):
+            u = m.group(0).rstrip(".,;")
+            if "partners.coupang.com" in u:      # 파트너스 관리 화면 주소는 상품 링크가 아니다
+                continue
+            return u
+    return CU_LITTLY
+
+
 # ── 🌐 국가별 통합 상품 허브 (2026-12-12 대표 지시 #30496) ─────────────────
 #  국내(로켓직구 18종)·해외(아마존·K-뷰티) 상품 입구를 한 페이지로 모은다.
 #  접속 언어·시간대로 '섹션 순서'만 바꾸고 자동 리디렉션은 하지 않는다
@@ -4069,12 +4112,12 @@ COUPANG_FOCUS = {
 # 채널별 하루 게시 상한 — '자동화에 걸리지 않는 선'의 우리 쪽 보수 운영선.
 # (트랙, 채널, 하루 상한, 최소 간격, 메모)
 COUPANG_DAILY_QUOTA = [
-    ("① 국내 직구", "인스타그램 @hamster.711739", "1~2건", "2시간", "릴스 1 + 캐러셀 1"),
+    ("① 국내 직구", "인스타그램 @hamster.711739", "1~2건", "2시간", "쿠팡·동종 제휴 전용 · 릴스 1 + 캐러셀 1"),
     ("① 국내 직구", "틱톡 @user4879720395752", "2~3건", "2시간", "같은 9:16을 재업로드(자막만 다르게)"),
     ("① 국내 직구", "네이버 블로그", "1~2건", "30분", "색인 먼저 · 본문 1,800자"),
     ("① 국내 직구", "티스토리", "1~2건", "30분", "네이버와 제목·첫 문단 다르게"),
     ("① 국내 직구", "핀터레스트", "3장 이내", "20분", "세로 1000×1500"),
-    ("② 해외 K-상품", "페이스북 Ps Jang", "2~4건", "1시간", "영문 · 제휴 고지"),
+    ("② 해외 K-상품", "페이스북 머니아카이브랩", "2~4건", "1시간", "쿠팡·동종 제휴 전용 · 영문 · 본문+댓글 링크"),
     ("② 해외 K-상품", "스레드 @ps._.1982", "2~4건", "1시간", "짧은 글 연속 금지"),
     ("② 해외 K-상품", "X @jangpyeongse2", "2~4건", "1시간", "링크는 첫 답글"),
     ("② 해외 K-상품", "영문 블로그", "1건", "1시간", "검색 색인용 장문"),
@@ -4489,6 +4532,7 @@ def _cu_funnel(p: dict) -> str:
         "4. 릴스·틱톡은 고정 댓글 1개, 스토리는 링크 스티커로 같은 주소\n"
         "**첫 2초**에 숫자 하나(1개당·100g당 단가 또는 할인율)를 말하고, 마지막 2초에 "
         "'리틀리에 정리해뒀습니다'로 닫습니다. 클릭 0이면 상품을 바꾸지 말고 이 두 문장을 먼저 바꿉니다."
+        + aff_link_pair(link)
     )
 
 
@@ -4508,7 +4552,7 @@ def _cu_gl_footer() -> str:
             "\n\n**지키는 선** Do not describe an item as tested unless it was. Write about what to check "
             "(label lines, price per unit, shipping weight), not about results. Prices and stock come from the "
             "store page on the day of posting, so always add 'as of <date>' and 'check the product page'.") \
-        + deals_hub_block(en=True)
+        + aff_link_pair(DEALS_HUB, en=True) + deals_hub_block(en=True)
 
 
 # ── 국내 직구 트랙 ① 릴스 20초 대본 ─────────────────────────────────────────
@@ -5398,6 +5442,13 @@ def quality_of(it: dict) -> dict:
         missing.append("업로드 대상·순서")
     if ("▸ 실행" in body and "▸ 점검" in body) or it.get("category") in ("brief", "contest"):
         score += 10
+    # 🔗 제휴는 본문 + 댓글창 링크가 둘 다 있어야 통과 — 없으면 무엇이 빠졌는지 남긴다.
+    if str(it.get("category") or "") in ("coupang", "affiliate"):
+        has = (AFF_LINK_MARK_KO in body) or (AFF_LINK_MARK_EN in body)
+        if has and len(re.findall(r"https?://", body)) >= 2:
+            score = min(100, score + 5)
+        else:
+            missing.append("본문 + 댓글창 제휴 링크(클릭 작동 https)")
     else:
         missing.append("실행·점검 단계")
     return {"score": score, "pass": score >= QUALITY_PASS, "missing": missing,
@@ -6462,6 +6513,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                 label = ("▸ 실행", "▸ 점검")[w - 2]
                 parts.append(label + "\n" + piece)
         body = "\n\n".join(parts)
+        # 🔗 제휴 카드는 본문·댓글창 링크가 없으면 자동으로 붙인다(대표 지시 2026-12-13).
+        if category in ("coupang", "affiliate") and AFF_LINK_MARK_KO not in body and AFF_LINK_MARK_EN not in body:
+            body += aff_link_pair(aff_first_link(o.get("title"), body), en=(category == "affiliate"))
         row = {
             "id": f"pr-{o['id']}-{stamp}",
             "kind": kind or o.get("kind") or "초안",
@@ -6549,6 +6603,18 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
         items.append(it)
+    # 🔗 마지막 링크 관문 — 쿠팡·동종 제휴 카드는 **본문 + 댓글창** 클릭 링크가 둘 다 있어야 나간다.
+    #    (대표 지시 2026-12-13: "쿠팡은 올릴 때 본문, 댓글창에 이동경로가 작동되는 링크를 필수로")
+    for it in items:
+        if str(it.get("category") or "") not in ("coupang", "affiliate"):
+            continue
+        body = str(it.get("body") or "")
+        if AFF_LINK_MARK_KO in body or AFF_LINK_MARK_EN in body:
+            continue
+        link = aff_first_link(it.get("title"), body, " ".join(
+            str(c.get("url") or "") for c in (it.get("cta") or []) if isinstance(c, dict)))
+        it["body"] = body + aff_link_pair(link, en=(it.get("category") == "affiliate"))
+        it["quality"] = quality_of(it)
     # 마지막 관문 — 개인 생활 상업화 0건 · TOP50 주제만 (2026-12-13 대표 지시)
     items = apply_universe_gate(items, slot=slot, now=now)
     return items

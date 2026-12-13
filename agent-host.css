@@ -1,6 +1,6 @@
-/* 🎛️ 캡틴 AI 자율 에이전트 — 나이트호크 테마 맞춤(호스트 CSS)
-   agent.css(캡틴 AI와 같은 파일)는 앱 공통 변수·버튼·마크다운 스타일을 앱에서 받는다.
-   나이트호크에는 그 공통분이 없으므로, 이 파일이 **에이전트 화면 안에서만** 그 부분을 채운다.
+/* 🎛️ 믿음AI 자율 에이전트 — 새벽엔진 테마 맞춤(호스트 CSS)
+   agent.css(믿음AI와 같은 파일)는 앱 공통 변수·버튼·마크다운 스타일을 앱에서 받는다.
+   새벽엔진에는 그 공통분이 없으므로, 이 파일이 **에이전트 화면 안에서만** 그 부분을 채운다.
    → agent.js / agent.css 는 두 저장소에서 같은 파일로 유지하고, 호스트 차이는 여기서만 흡수한다. */
 
 #agentPanel, #agReport, #agPng {
@@ -17,9 +17,10 @@
   --ag-ok-soft: rgba(79, 224, 176, .12);
   --ag-bad: #ff8fa3;
   --ag-bad-soft: rgba(255, 143, 163, .12);
+  --ag-link: #7cc4ff;   /* 📎 첨부·링크 강조색(다크 테마) */
 }
 
-/* ── 버튼·입력 (캡틴 AI 앱의 공통 클래스를 나이트호크 톤으로) ── */
+/* ── 버튼·입력 (믿음AI 앱의 공통 클래스를 새벽엔진 톤으로) ── */
 #agentPanel .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   height: 36px; padding: 0 13px; border-radius: 10px;
@@ -65,7 +66,7 @@
 /* ── 관리자 표시 카드(.ag-adm)는 body.adm-ok 일 때만 ── */
 body:not(.adm-ok) .ag-adm { display: none; }
 
-/* ── 상단 🤖 버튼 — 캡틴 AI와 같은 점 표시 ── */
+/* ── 상단 🤖 버튼 — 믿음AI와 같은 점 표시 ── */
 #agentBtn.ag-new::after {
   content: ""; position: absolute; top: 7px; right: 8px; width: 5px; height: 5px; border-radius: 50%;
   background: var(--mint, #4fe0b0); box-shadow: 0 0 0 2px var(--bg, #05080f);

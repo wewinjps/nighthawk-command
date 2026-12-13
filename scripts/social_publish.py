@@ -168,7 +168,7 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
                    tags: list[str] | None = None, category_id: str = "22",
                    token_env: str = "YOUTUBE_REFRESH_TOKEN",
                    *, localizations: dict | None = None, default_language: str = "",
-                   default_audio_language: str = "") -> dict:
+                   default_audio_language: str = "", comment: str = "") -> dict:
     """영상 1편 업로드. privacy: private|unlisted|public. token_env 로 채널을 고른다.
 
     2026-12-13 대표 지시 — "올릴때 영상설명이나 이런것도 매번해라 · 국제설정 자기나라위주로":
@@ -229,7 +229,9 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
         tries=3, base=6.0, cap=60.0)
     if st2 in (200, 201) and isinstance(body2, dict) and body2.get("id"):
         vid = body2["id"]
-        return {"ok": True, "video_id": vid, "url": "https://youtu.be/" + vid,
+        # 🔗 제휴 링크는 설명란 + 댓글창 두 곳 — 설명에 넣었어도 첫 댓글을 자동으로 남긴다.
+        cmt = youtube_comment(vid, comment, token_env) if str(comment or "").strip() else {}
+        return {"ok": True, "video_id": vid, "url": "https://youtu.be/" + vid, "comment": cmt,
                 "privacy": (body2.get("status") or {}).get("privacyStatus", ""),
                 "localizations": sorted(meta.get("localizations", {}).keys()),
                 "default_language": default_language or "",
@@ -292,6 +294,29 @@ def youtube_probe(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
 
 
 # ── 핀터레스트 ────────────────────────────────────────────────────────────────
+def youtube_comment(video_id: str, text: str, token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
+    """내 영상에 첫 댓글 1개 — 제휴 링크는 설명란과 **댓글창** 두 곳에 둔다(2026-12-13 대표 지시).
+
+    commentThreads.insert 는 youtube.force-ssl 범위가 필요하다. 범위가 없으면 403 이 오는데,
+    그때는 실패로 회차를 멈추지 않고 '설명란에 링크 있음 · 댓글 권한 필요'로 기록만 남긴다.
+    """
+    token, err = youtube_access_token(token_env)
+    if err:
+        return {"ok": False, "skipped": err}
+    if not video_id or not str(text or "").strip():
+        return {"ok": False, "skipped": "댓글 문안 없음"}
+    body = {"snippet": {"videoId": video_id,
+                        "topLevelComment": {"snippet": {"textOriginal": str(text)[:9000]}}}}
+    st, res, _h = req("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet",
+                      method="POST", headers={"Authorization": "Bearer " + token,
+                                              "Content-Type": "application/json"}, body=body)
+    if st == 200 and isinstance(res, dict) and res.get("id"):
+        return {"ok": True, "comment_id": res["id"]}
+    msg = res.get("error", {}).get("message") if isinstance(res, dict) and isinstance(res.get("error"), dict) else str(res)[:200]
+    return {"ok": False, "error": f"댓글 HTTP {st} {msg}",
+            "hint": "youtube.force-ssl 범위가 필요합니다" if st in (401, 403) else ""}
+
+
 def pinterest_token() -> tuple[str, str]:
     tok = env("PINTEREST_ACCESS_TOKEN")
     if tok:
@@ -364,7 +389,7 @@ def instagram_wait(container_id: str, tok: str, ig: str, timeout: int = 90) -> t
     return False, f"컨테이너 처리 대기 초과({timeout}초) 마지막 상태 {last}"
 
 
-def instagram_publish(image: str, caption: str) -> dict:
+def instagram_publish(image: str, caption: str, comment: str = "") -> dict:
     """공개 이미지 URL 1장을 인스타 피드로 게시(2단계: 컨테이너 → 처리 대기 → 게시)."""
     tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
     if not (tok and ig):
@@ -390,7 +415,10 @@ def instagram_publish(image: str, caption: str) -> dict:
                             body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
         if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
             mid = body2["id"]
-            return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig)}
+            # 🔗 인스타는 본문 링크가 안 눌린다 — 첫 댓글에 링크를 남긴다(대표 지시 2026-12-13).
+            cmt = instagram_comment(mid, comment) if str(comment or "").strip() else {}
+            return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig),
+                    "comment": cmt}
         last = f"게시 실패 HTTP {st2} {str(body2)[:200]}"
         # 9007(아직 준비 안 됨)은 몇 초 기다리면 풀린다 — 3회까지 다시 시도한다.
         kind = classify(st2, body2)
@@ -399,6 +427,21 @@ def instagram_publish(image: str, caption: str) -> dict:
         time.sleep(min(30, 6 * attempt))
     return {"ok": False, "error": last, "error_kind": classify(st2, body2), "container_id": cid,
             "attempts": c_tries}
+
+
+def instagram_comment(media_id: str, message: str) -> dict:
+    """내 인스타 게시물 첫 댓글 — 본문에 없는 클릭 경로를 댓글에 둔다."""
+    tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
+    if not (tok and ig):
+        return {"ok": False, "skipped": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"}
+    st, body, _ = req(f"{GRAPH}/{media_id}/comments", method="POST",
+                      headers={"Content-Type": "application/x-www-form-urlencoded"},
+                      body=urllib.parse.urlencode({"message": str(message)[:2200],
+                                                   "access_token": tok}).encode())
+    if st == 200 and isinstance(body, dict) and body.get("id"):
+        return {"ok": True, "comment_id": body["id"]}
+    msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:160]
+    return {"ok": False, "error": f"댓글 HTTP {st} {msg}"}
 
 
 def instagram_permalink(media_id: str, tok: str = "", ig: str = "") -> str:
@@ -444,7 +487,7 @@ def facebook_page_token() -> tuple[str, str, str]:
     return "", page_id, f"페이지 토큰 발급 실패 HTTP {st} {msg}"
 
 
-def facebook_publish(message: str, link: str = "", image: str = "") -> dict:
+def facebook_publish(message: str, link: str = "", image: str = "", comment: str = "") -> dict:
     """페이지에 글 1건 — 이미지가 있으면 사진 게시, 없으면 링크/텍스트 게시."""
     ptok, page_id, err = facebook_page_token()
     if err:
@@ -463,12 +506,33 @@ def facebook_publish(message: str, link: str = "", image: str = "") -> dict:
                           body=urllib.parse.urlencode(payload).encode())
     if st == 200 and isinstance(body, dict) and (body.get("id") or body.get("post_id")):
         pid = body.get("post_id") or body.get("id")
+        # 🔗 본문 + 댓글창 링크 — 포스트 직후 같은 주소를 첫 댓글로 남긴다(대표 지시 2026-12-13).
+        cmt_text = (comment or (link and ("구매·자세히 보기: " + link)) or "").strip()
+        cmt = facebook_comment(pid, cmt_text, ptok if not link else ptok) if cmt_text else {}
         return {"ok": True, "post_id": pid, "url": f"https://www.facebook.com/{pid}",
-                "page_id": page_id}
+                "page_id": page_id, "comment": cmt}
     msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:200]
     code = body.get("error", {}).get("code") if isinstance(body, dict) else ""
     return {"ok": False, "error": f"게시 실패 HTTP {st} ({code}) {(msg or '')[:220]}",
             "hint": "페이지 게시는 pages_manage_posts + pages_read_engagement 가 모두 필요"}
+
+
+def facebook_comment(post_id: str, message: str, ptok: str = "") -> dict:
+    """내 페이지 글에 첫 댓글 — 링크가 댓글창에서 바로 눌린다."""
+    if not str(message or "").strip():
+        return {"ok": False, "skipped": "댓글 문안 없음"}
+    if not ptok:
+        ptok, _pid, err = facebook_page_token()
+        if err:
+            return {"ok": False, "skipped": err}
+    st, body, _ = req(f"{GRAPH}/{post_id}/comments", method="POST",
+                      headers={"Content-Type": "application/x-www-form-urlencoded"},
+                      body=urllib.parse.urlencode({"message": str(message)[:8000],
+                                                   "access_token": ptok}).encode())
+    if st == 200 and isinstance(body, dict) and body.get("id"):
+        return {"ok": True, "comment_id": body["id"]}
+    msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:160]
+    return {"ok": False, "error": f"댓글 HTTP {st} {msg}"}
 
 
 def facebook_probe() -> dict:
@@ -495,7 +559,7 @@ def facebook_probe() -> dict:
 
 
 # ── 스레드(Threads) ──────────────────────────────────────────────────────────
-def threads_publish(text: str, image: str = "") -> dict:
+def threads_publish(text: str, image: str = "", reply: str = "") -> dict:
     """스레드 글 1건 — 이미지가 있으면 IMAGE, 없으면 TEXT. (컨테이너 → 게시 2단계)"""
     tok = env("THREADS_ACCESS_TOKEN")
     user = env("THREADS_USER_ID") or "me"
@@ -520,13 +584,38 @@ def threads_publish(text: str, image: str = "") -> dict:
                             body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
         if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
             mid = body2["id"]
-            return {"ok": True, "media_id": mid,
+            rep = threads_reply(mid, reply) if str(reply or "").strip() else {}
+            return {"ok": True, "media_id": mid, "reply": rep,
                     "url": threads_permalink(mid, tok, user) or f"https://www.threads.net/@me/post/{mid}"}
         if attempt == 3:
             msg = body2.get("error", {}).get("message") if isinstance(body2, dict) else str(body2)[:200]
             return {"ok": False, "error": f"게시 실패 HTTP {st2} {msg}", "container_id": cid}
         time.sleep(8 * attempt)
     return {"ok": False, "error": "게시 실패"}
+
+
+def threads_reply(post_id: str, text: str) -> dict:
+    """내 스레드 글에 답글 1개 — 링크는 첫 답글에 둔다."""
+    tok = env("THREADS_ACCESS_TOKEN")
+    user = env("THREADS_USER_ID") or "me"
+    if not tok:
+        return {"ok": False, "skipped": "키 없음(THREADS_ACCESS_TOKEN)"}
+    payload = {"access_token": tok, "media_type": "TEXT", "text": str(text)[:500],
+               "reply_to_id": str(post_id)}
+    st, body, _ = req(f"{THREADS_GRAPH}/{user}/threads", method="POST",
+                      headers={"Content-Type": "application/x-www-form-urlencoded"},
+                      body=urllib.parse.urlencode(payload).encode())
+    if st != 200 or not isinstance(body, dict) or not body.get("id"):
+        msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:160]
+        return {"ok": False, "error": f"답글 컨테이너 HTTP {st} {msg}"}
+    cid = body["id"]
+    time.sleep(10)
+    st2, body2, _ = req(f"{THREADS_GRAPH}/{user}/threads_publish", method="POST",
+                        headers={"Content-Type": "application/x-www-form-urlencoded"},
+                        body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
+    if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
+        return {"ok": True, "reply_id": body2["id"]}
+    return {"ok": False, "error": f"답글 게시 HTTP {st2}"}
 
 
 def threads_permalink(media_id: str, tok: str = "", user: str = "me") -> str:

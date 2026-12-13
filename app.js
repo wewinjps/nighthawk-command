@@ -1,4 +1,4 @@
-/* 나이트호크 AI 커맨드 센터 — 화면 로직 (의존성 0) */
+/* 새벽엔진 AI 커맨드 센터 — 화면 로직 (의존성 0) */
 (function () {
   "use strict";
   // 점검용: 화면에서 난 오류를 세어 두면 ?debug=1 이나 외부 점검 페이지에서 바로 확인할 수 있다.
@@ -190,7 +190,7 @@
         (p.gate || []).map(function (g) { return "<li>" + esc2(g) + "</li>"; }).join("") +
         "</ul><p class=\"hint\">" + esc2(p.ask || "") + "</p>" +
         "<p class=\"hint\">판정 표기: " + esc2((p.statuses || []).join(" · ")) + "</p></div></div>" +
-      '<p class="hint">이 원칙은 화면뿐 아니라 캡틴 AI(직통 대화·항목 명령)·오토파일럿 프롬프트·2시간 무인 생산 라인(공모전 12건)에 같은 문구로 들어가 있습니다.</p>';
+      '<p class="hint">이 원칙은 화면뿐 아니라 믿음AI(직통 대화·항목 명령)·오토파일럿 프롬프트·2시간 무인 생산 라인(공모전 12건)에 같은 문구로 들어가 있습니다.</p>';
     var btn = $("#ipCopy");
     if (btn) {
       btn.addEventListener("click", function () {
@@ -401,7 +401,7 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
       b.addEventListener("click", function () {
         copyText(c).then(function () {
-          toast("복사됨 — 캡틴 AI에 붙여넣으세요");
+          toast("복사됨 — 믿음AI에 붙여넣으세요");
         }).catch(function () {
           toast("복사가 막혔습니다. 길게 눌러 직접 복사해 주세요");
         });
@@ -467,7 +467,7 @@
     main: "지금 누가 몇 %로 돌고 무엇이 실제로 나왔는지 — 결과가 1순위인 화면입니다.",
     revenue: "지금 바로 결과를 내는 일 — 수익화 트랙 · 마감 임박 공모전 · 무인 생산 33건.",
     apps: "앱 10개의 주소·관리자모드·POP 카탈로그를 복사해 바로 엽니다.",
-    reports: "누가(피클·캡틴·나이트) 무엇을 끝냈는지 날짜별로 보고, 앞으로 할 일을 봅니다.",
+    reports: "누가(피클·믿음·새벽) 무엇을 끝냈는지 날짜별로 보고, 앞으로 할 일을 봅니다.",
     settings: "동시 실행·속도, AI 키·PAT, 모니터링, 메모 — 평소엔 건드리지 않습니다."
   };
   function showView(name) {
@@ -675,7 +675,7 @@
     var now = new Date();
     var stamp = new Intl.DateTimeFormat("ko-KR", { timeZone: KST, dateStyle: "full", timeStyle: "short" }).format(now);
     var L = [];
-    L.push("# 나이트호크 현황 보고서", "", "- 기준: " + stamp + " (KST)", "- 브랜드: 머니아카이브랩 · 선행", "");
+    L.push("# 새벽엔진 현황 보고서", "", "- 기준: " + stamp + " (KST)", "- 브랜드: 머니아카이브랩 · 선행", "");
     L.push("## 1. 수익·자산", "");
     L.push("- 판매처 " + cat.channels + "곳 · 등록 상품 " + cat.listings + "건 · 전자책 " + cat.titles + "권");
     L.push("- 지금까지 판매 수익: " + cat.revenue + " · 포인트 적립: " + cat.points + "(링크프라이스 · 출금 전)");
@@ -713,7 +713,7 @@
     L.push("");
     L.push("## 4. 오늘 할 일", "");
     (tasks || []).forEach(function (t) { L.push("- [" + (t.done ? "x" : " ") + "] " + t.text + (t.due ? " (" + t.due + ")" : "")); });
-    L.push("", "---", "_나이트호크 AI 커맨드 센터 · 이 기기에서 만든 보고서. 금액·일정은 각 사이트 원문이 우선입니다._");
+    L.push("", "---", "_새벽엔진 AI 커맨드 센터 · 이 기기에서 만든 보고서. 금액·일정은 각 사이트 원문이 우선입니다._");
     return L.join("\n");
   }
   function exportReport() {
@@ -722,7 +722,7 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "나이트호크-현황-" + kstToday().replace(/-/g, "") + ".md";
+    a.download = "새벽엔진-현황-" + kstToday().replace(/-/g, "") + ".md";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);

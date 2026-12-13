@@ -1,5 +1,5 @@
-/* 💬 캡틴 AI 직통 대화 · 항목별 상세/명령 · 보고함
-   엔진은 오토파일럿이 내보낸 window.NH_AI 를 그대로 쓴다(캡틴 AI와 같은 키 저장소 mas.*).
+/* 💬 믿음AI 직통 대화 · 항목별 상세/명령 · 보고함
+   엔진은 오토파일럿이 내보낸 window.NH_AI 를 그대로 쓴다(믿음AI와 같은 키 저장소 mas.*).
    저장: 대화 nh.chat.v1 / 보고 nh.reports.v1 — 둘 다 이 기기 브라우저에만 남는다. */
 (function () {
   "use strict";
@@ -526,7 +526,7 @@
       entry.text,
       "",
       "---",
-      "_나이트호크 AI 커맨드 센터 · AI 초안입니다. 숫자·일정·가격은 원문으로 확인하세요. 실명·계좌번호 등 민감정보는 넣지 않았습니다._"
+      "_새벽엔진 AI 커맨드 센터 · AI 초안입니다. 숫자·일정·가격은 원문으로 확인하세요. 실명·계좌번호 등 민감정보는 넣지 않았습니다._"
     ].join("\n");
   }
   function downloadText(name, text) {
@@ -590,7 +590,7 @@
     var dl = document.createElement("button");
     dl.type = "button"; dl.className = "btn-mini"; dl.textContent = "⬇ .md";
     dl.addEventListener("click", function () {
-      downloadText("나이트호크-보고-" + String(e.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(e));
+      downloadText("새벽엔진-보고-" + String(e.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(e));
     });
     var del = document.createElement("button");
     del.type = "button"; del.className = "btn-mini"; del.textContent = "삭제";
@@ -650,7 +650,7 @@
     AI && AI.SYS ? AI.SYS : "너는 한국 1인 사업가의 실무를 대신하는 기획자다.",
     "",
     "[이 화면에서의 역할]",
-    "- 사용자는 나이트호크 AI 커맨드 센터에서 지금 보고 있는 항목 하나를 너에게 맡겼다.",
+    "- 사용자는 새벽엔진 AI 커맨드 센터에서 지금 보고 있는 항목 하나를 너에게 맡겼다.",
     "- 항목 정보(이름·상태·링크·수치)를 근거로, 바로 복사해 쓸 수 있는 결과물을 낸다.",
     "- 화면을 대신 조작했다고 말하지 않는다. 실제 제출·로그인·결제는 사람이 한다.",
     "- 모르는 값은 '확인 필요'로 두고, 지어내지 않는다.",
@@ -750,7 +750,7 @@
       var msg = String((err && err.message) || err);
       out.innerHTML = '<div class="d-err"><b>실행 실패</b><span>' + esc(msg).replace(/\n/g, "<br>") + "</span>" +
         errActionsHtml("drawer", !!current.url) + "</div>";
-      bindErrActions(out, msg, p, { target: "나이트호크 항목 · " + current.title, url: current.url || "" });
+      bindErrActions(out, msg, p, { target: "새벽엔진 항목 · " + current.title, url: current.url || "" });
     }).then(function () {
       cmdBusy = false;
       if (btn) { btn.disabled = false; btn.textContent = "▶ 실행"; }
@@ -760,17 +760,17 @@
     var pk = $("#dPickle");
     if (pk) pk.addEventListener("click", function () {
       var extra = {
-        target: "나이트호크 항목 · " + (entry.title || ""),
+        target: "새벽엔진 항목 · " + (entry.title || ""),
         url: (entry.itemSnapshot && entry.itemSnapshot.url) || ""
       };
-      var text = pickleDirective("캡틴 AI 결과를 실제로 제출·실행하는 단계가 필요함", entry.prompt || entry.title, extra);
+      var text = pickleDirective("믿음AI 결과를 실제로 제출·실행하는 단계가 필요함", entry.prompt || entry.title, extra);
       copyText(text, "피클에 넘길 3줄 요청을 복사했습니다 — 채팅에 붙여넣으세요");
     });
     var cp = $("#dCopy");
     if (cp) cp.addEventListener("click", function () { copyText(entry.text, "결과를 복사했습니다"); });
     var dl = $("#dDl");
     if (dl) dl.addEventListener("click", function () {
-      downloadText("나이트호크-보고-" + String(entry.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(entry));
+      downloadText("새벽엔진-보고-" + String(entry.title || "항목").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 24) + "-" + fileStamp() + ".md", reportMarkdown(entry));
     });
   }
 
@@ -808,20 +808,20 @@
     "- 실사 사진이 필요한 요청(마트 POP·상품 사진 등)에는 가짜 SVG·이모티콘 그림을 그리지 않고, 실사 이미지 주소(https://image.pollinations.ai/prompt/<영문 장면 설명>?model=flux&nologo=true)를 한 줄로 낸다. 요청에 없는 '구매링크 클릭'·'바로가기' 버튼은 넣지 않는다.",
     "",
     "[이 화면에서의 역할]",
-    "- 너는 나이트호크 AI 커맨드 센터에 내장된 '캡틴 AI 직통 대화'다. 사용자는 마트 점장이면서 온라인 판매·공모전을 병행하는 1인 사업자다.",
+    "- 너는 새벽엔진 AI 커맨드 센터에 내장된 '믿음AI 직통 대화'다. 사용자는 마트 점장이면서 온라인 판매·공모전을 병행하는 1인 사업자다.",
     "- 질문에는 먼저 결론을 2~4줄로 말하고, 필요하면 목록·표로 정리한다.",
     "- 시키면 결과물을 바로 완성해 준다. 길게 설명하지 않는다.",
     "- 너는 화면을 직접 누르지 않는다. 로그인·결제·제출은 사용자나 피클이 한다.",
     "- 현황에 없는 사실은 지어내지 말고 '확인 필요'라고 한다.",
     "- 상태·빨간불·오류를 묻거나 진단을 시키면 [자동 점검 상세]의 실제 값(HTTP 코드·응답시간·사유·주소)만 근거로 짚는다. '환율·잔액·트래픽' 같은 다른 항목으로 원인을 추측하지 않는다. 사유가 없으면 '점검 파일에 사유가 없다'고 말하고, 503·타임아웃이고 주소가 onrender.com이면 Render 무료 티어 슬립(15분 미사용 → 첫 요청 20~45초)을 원인으로 제시한다.",
     "- 빨간불이면 '무엇이 / 몇 초에 / 어떤 코드로 / 왜(상세의 사유)' 4가지를 먼저 1줄씩 쓰고, 그다음 고칠 방법(재시도·타임아웃 늘리기·링크 수정)을 쓴다.",
-    "- 이 화면에는 '5. 셀프 업데이트'가 있다. 내가 기능 추가·수정을 시키면 먼저 대상 파일과 바꿀 곳을 정해 주고, 화면의 [① 패치안 만들기]로 넘기면 캡틴 AI가 실제 파일을 고쳐 GitHub에 반영한다.",
+    "- 이 화면에는 '5. 셀프 업데이트'가 있다. 내가 기능 추가·수정을 시키면 먼저 대상 파일과 바꿀 곳을 정해 주고, 화면의 [① 패치안 만들기]로 넘기면 믿음AI가 실제 파일을 고쳐 GitHub에 반영한다.",
     "- 엔진은 Gemini · Groq · ChatGPT(GitHub Models) · OpenRouter · 무키 백업(Pollinations) 순으로 쓴다. 키가 없으면 무키 백업으로 답한다고 밝힌다.",
     "- 공모전·지원사업 아이디어·출품작을 물으면 1등 기준으로 답한다: ① 첫눈에 이해되는 현실성(난해한 비유·뜬금없는 설정 금지) ② 심사 배점표 구조(문제 정의·차별성·실현 가능성·파급효과) ③ 실제 수치·일정·0원 예산 ④ 산출물 끝에 '권리 고지' 문단(지적재산권·아이디어·사업권·법적 승계권 100% 창작자 장평세(대표)·㈜선행 귀속) 필수 ⑤ 주최 측에 권리가 넘어가는 권리 이전·독점·2차 이용 조항이 있으면 제출·접수·메일 발송을 멈추고 대표에게 먼저 묻고 승인 뒤에만 실행.",
     "- 위 ④⑤는 공모전·지원사업 산출물에만 적용한다(2026-12-11 절대 원칙). 일반 대화·앱·업무 지시에서는 지적재산권 문구를 꺼내지 않는다."
   ].join("\n");
   function sysChat(text) {
-    // 캡틴 AI 5.5.0 개선 프롬프트(NH.captainRules)를 먼저 깔고, 이 화면 규칙을 뒤에 붙인다.
+    // 믿음AI 5.5.0 개선 프롬프트(NH.captainRules)를 먼저 깔고, 이 화면 규칙을 뒤에 붙인다.
     var R = (window.NH && window.NH.captainRules) || {};
     return [(R.base || ""), (R.agent || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
       .filter(Boolean).join("\n\n");
@@ -855,7 +855,7 @@
       bub.innerHTML = mdToHtml(m.text);
       var meta = document.createElement("div");
       meta.className = "chat-meta";
-      meta.innerHTML = '<span>' + esc(m.engine || "캡틴 AI") + " · " + esc(kstWhen(m.at)) + "</span>" +
+      meta.innerHTML = '<span>' + esc(m.engine || "믿음AI") + " · " + esc(kstWhen(m.at)) + "</span>" +
         '<button type="button" class="chat-copy" aria-label="복사">복사</button>' +
         '<button type="button" class="chat-copy" data-pk="ans" aria-label="피클에게 처리 요청">🤖 피클</button>';
       meta.querySelector(".chat-copy").addEventListener("click", function () { copyText(m.text, "복사했습니다"); });
@@ -863,7 +863,7 @@
       if (pkb) pkb.addEventListener("click", function () {
         var q = "";
         for (var i = chat.length - 1; i >= 0; i--) { if (chat[i] === m || chat[i].text === m.text) { q = i > 0 ? chat[i - 1].text : ""; break; } }
-        var text = pickleDirective("답은 나왔지만 실제 제출·로그인·배포 단계가 필요함", q || m.text, { target: "나이트호크 직통 대화", url: firstUrl(q) });
+        var text = pickleDirective("답은 나왔지만 실제 제출·로그인·배포 단계가 필요함", q || m.text, { target: "새벽엔진 직통 대화", url: firstUrl(q) });
         copyText(text, "피클에 넘길 3줄 요청을 복사했습니다 — 채팅에 붙여넣으세요");
       });
       bub.appendChild(meta);
@@ -901,7 +901,7 @@
     var row = document.createElement("div");
     row.className = "chat-row ai";
     row.id = "chatTyping";
-    row.innerHTML = '<div class="chat-bubble is-typing"><i></i><i></i><i></i><span>캡틴 AI가 쓰는 중…</span></div>';
+    row.innerHTML = '<div class="chat-bubble is-typing"><i></i><i></i><i></i><span>믿음AI가 쓰는 중…</span></div>';
     return row;
   }
   function engineState() {
@@ -1034,7 +1034,7 @@
   }
   /* 피클 채팅에 붙여넣기만 하면 바로 실행되는 3줄 요청 — 대상 / 막힘 / 부탁 */
   function pickleDirective(cause, question, extra) {
-    var target = (extra && extra.target) || "나이트호크";
+    var target = (extra && extra.target) || "새벽엔진";
     var url = (extra && extra.url) || firstUrl(question) || "";
     return [
       "[피클] " + target + " — " + (oneLine(question, 120) || "지금 막힌 것 바로 처리해줘"),
@@ -1119,7 +1119,7 @@
       r.innerHTML = '<div class="chat-bubble is-err"><b>답을 받지 못했습니다</b><span>' +
         esc(msg).replace(/\n/g, "<br>") + "</span><small>오토파일럿 → 1. 키 연결에서 엔진 상태를 확인하거나, 바로 피클에게 넘기세요.</small>" +
         errActionsHtml("chat", !!url) + "</div>";
-      bindErrActions(r, msg, text, { target: "나이트호크 직통 대화", url: url });
+      bindErrActions(r, msg, text, { target: "새벽엔진 직통 대화", url: url });
       log.appendChild(r);
       scrollChat();
     }).then(function () {
@@ -1275,7 +1275,7 @@
     openChat();
     if (echo !== false) appendChat({ role: "user", at: new Date().toISOString(), text: "🌅 아침 브리핑 — 12/1부터 지금까지 전부 정리해줘" });
     appendChat({
-      role: "ai", at: new Date().toISOString(), engine: "캡틴 AI 브리핑 · 자동 집계",
+      role: "ai", at: new Date().toISOString(), engine: "믿음AI 브리핑 · 자동 집계",
       text: morningBriefing()
     });
   }
@@ -1341,11 +1341,11 @@
     if (all) all.addEventListener("click", function () {
       var list = allReports();
       if (!list.length) { toast("아직 보고가 없습니다"); return; }
-      var md = "# 나이트호크 보고함 — 전체\n\n- 내려받은 시각: " + kstFull(new Date().toISOString()) + " (KST)\n";
+      var md = "# 새벽엔진 보고함 — 전체\n\n- 내려받은 시각: " + kstFull(new Date().toISOString()) + " (KST)\n";
       list.forEach(function (e) {
         md += "\n---\n\n" + reportMarkdown(e) + "\n";
       });
-      downloadText("나이트호크-보고함-전체-" + fileStamp() + ".md", md);
+      downloadText("새벽엔진-보고함-전체-" + fileStamp() + ".md", md);
     });
   }
 

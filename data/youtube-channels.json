@@ -1,1202 +1,1254 @@
 {
- "schema": 1,
- "updated_at": "2026-12-13T10:40:00+09:00",
- "rule": "유튜브 4채널 맞춤 자동화 — 채널별 컨셉·색·폰트·오디오를 고정한다. 생성물은 이 파일의 컨셉 안에서만 만든다. 업로드 시 매 영상 설명(핵심 요약 + 수익/제휴 링크 + 해시태그 5~8개)·태그 10개 이상·현지화(en·ko·ja·es)를 반드시 함께 보낸다. ELYSIAN·힐링트리는 100% 영문·비주얼.",
- "gate": {
-  "content_policy": "피클 앱·AI 비서·친추/추천코드 홍보는 생성·발행 금지(content_policy.promo_block)",
-  "security_gate": "개인정보·실명·개인 생활 키워드 0건(security_gate.scan)",
-  "top50_channels": [
-   "haebom_studio"
-  ],
-  "render": "저장소 assets/fonts 의 한글 TTF 로 Pillow 렌더 → 글자 픽셀 검증 통과 필수",
-  "audio": "ffmpeg 합성 오디오 스트림 필수 — 무음·정적 영상은 업로드 금지",
-  "video": "ffprobe 로 영상(h264 1080×1920)+오디오(aac) 스트림·길이·프레임 글자 픽셀 확인 후에만 업로드"
- },
- "channels": {
-  "haebom_studio": {
-   "name": "Haebom Studio",
-   "handle": "@haebom.studio",
-   "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
-   "account": "wewinjps@gmail.com",
-   "token_env": "YOUTUBE_REFRESH_TOKEN",
-   "concept": "글로벌 TOP50 기반 재테크·생산성·AI 도구 숏폼",
-   "language": "ko",
-   "enabled": true,
-   "privacy": "public",
-   "schedule": {
-    "daily": 1,
-    "at": "12:30",
-    "gap_min": 240
-   },
-   "theme": {
-    "bg_top": "#0d1f1a",
-    "bg_bottom": "#07130f",
-    "accent": "#7ce8b0",
-    "accent_ink": "#0b2b21",
-    "ink": "#f5faf7",
-    "ink_sub": "#b0c8be",
-    "font_head": "NanumGothic-Bold",
-    "font_body": "IBMPlexSansKR-Regular",
-    "kicker": "HAEBOM · TOP50"
-   },
-   "audio": {
-    "style": "soft_focus",
-    "gain_db": -9
-   },
-   "hashtags": [
-    "#생산성",
-    "#자기계발",
-    "#시간관리",
-    "#Shorts",
-    "#productivity",
-    "#selfimprovement",
-    "#timemanagement",
-    "#moneytips",
-    "#shorts"
-   ],
-   "scripts": [
-    {
-     "id": "hb-01",
-     "title": "하루 30분을 되찾는 3가지",
-     "slides": [
-      {
-       "kicker": "HAEBOM · 생산성",
-       "head": "하루 30분을\n되찾는 3가지",
-       "sub": "더 하기보다 먼저 줄이는 것",
-       "en": "Reclaim 30 minutes a day"
-      },
-      {
-       "kicker": "1 · 알림",
-       "head": "알림은 3개만\n남깁니다",
-       "sub": "나머지는 앱 안에서만 확인",
-       "en": "Keep only 3 notifications"
-      },
-      {
-       "kicker": "2 · 아침",
-       "head": "첫 30분엔\n메신저를 안 엽니다",
-       "sub": "대화가 하루를 끌고 가지 않게",
-       "en": "No messenger for the first 30 minutes"
-      },
-      {
-       "kicker": "3 · 퇴근 전",
-       "head": "내일 할 일\n3개만 적기",
-       "sub": "적어두면 아침이 가벼워집니다",
-       "en": "Write tomorrow's 3 tasks"
-      }
-     ],
-     "caption": "하루 30분을 되찾는 3가지. 새로 더 하기보다 먼저 줄이는 쪽이 빠릅니다.\n\n① 알림은 3개만 남기기\n② 아침 첫 30분은 메신저 없이\n③ 퇴근 전 내일 할 일 3개 적기\n\n오늘 하나만 골라 3일만 해보세요.",
-     "themes": [
-      "productivity"
-     ],
-     "title_en": "Reclaim 30 Minutes a Day — 3 Steps",
-     "caption_en": "Reclaim 30 minutes a day — subtract before you add.\n\n1. Keep only 3 notifications\n2. No messenger in your first 30 minutes\n3. Before you leave, write tomorrow's 3 tasks\n\nPick one and try it for 3 days.",
-     "i18n": {
-      "en": {
-       "title": "Reclaim 30 Minutes a Day — 3 Steps",
-       "description": "Reclaim 30 minutes a day — subtract before you add.\n1. Keep only 3 notifications 2. No messenger in your first 30 minutes 3. Write tomorrow's 3 tasks before you leave. Pick one and try it for 3 days."
-      },
-      "ja": {
-       "title": "1日30分を取り戻す3つの方法",
-       "description": "30分を取り戻す近道は、足すことより先に減らすこと。\n① 通知は3つだけ残す ② 朝の最初の30分はメッセンジャーを開かない ③ 帰る前に明日やることを3つ書く。一つ選んで3日だけ試してみてください。"
-      },
-      "es": {
-       "title": "Recupera 30 minutos al día — 3 pasos",
-       "description": "Recuperar 30 minutos al día empieza por quitar, no por añadir.\n1. Deja solo 3 notificaciones 2. Sin mensajería en los primeros 30 minutos 3. Antes de salir, escribe las 3 tareas de mañana. Elige una y pruébala 3 días."
-      }
-     }
-    },
-    {
-     "id": "hb-02",
-     "title": "앱 3개로 끝내는 정리",
-     "slides": [
-      {
-       "kicker": "HAEBOM · 정리",
-       "head": "앱 3개로\n끝내는 정리",
-       "sub": "메모 · 일정 · 할 일",
-       "en": "3 apps are enough"
-      },
-      {
-       "kicker": "1",
-       "head": "적는 곳은\n한 곳으로",
-       "sub": "메모가 흩어지면 다시 안 봅니다",
-       "en": "Capture in one place"
-      },
-      {
-       "kicker": "2",
-       "head": "일정에\n집중 블록 넣기",
-       "sub": "회의 사이 빈 시간을 먼저 막아둡니다",
-       "en": "Block focus time first"
-      },
-      {
-       "kicker": "3",
-       "head": "주 1회\n15분 정리",
-       "sub": "안 쓴 앱·안 본 목록을 지웁니다",
-       "en": "15 minutes a week to clear"
-      }
-     ],
-     "caption": "앱 3개로 끝내는 정리. 정리가 안 되는 건 도구가 많아서인 경우가 많습니다.\n\n· 적는 곳은 한 곳\n· 일정에는 집중 블록을 먼저\n· 주 1회 15분, 안 쓰는 것 지우기\n\n도구를 늘리지 말고 한 곳으로 모아보세요.",
-     "themes": [
-      "productivity"
-     ],
-     "title_en": "Organize with Just 3 Apps",
-     "caption_en": "Organizing fails when you have too many tools, not too few.\n\n· Capture in one place\n· Put focus blocks in the calendar first\n· 15 minutes a week: delete what you never open\n\nStop adding tools — bring everything into one place.",
-     "i18n": {
-      "en": {
-       "title": "Organize with Just 3 Apps",
-       "description": "Organizing fails when you have too many tools, not too few. Capture in one place, put focus blocks in the calendar first, and spend 15 minutes a week deleting what you never open."
-      },
-      "ja": {
-       "title": "アプリ3つで終わる整理",
-       "description": "整理ができないのは道具が多いから。書く場所は一つに、予定には集中ブロックを先に入れる、週1回15分で使っていないものを消す。道具を増やさず一か所にまとめてください。"
-      },
-      "es": {
-       "title": "Organízate con solo 3 apps",
-       "description": "Organizar falla por tener demasiadas herramientas, no pocas. Captura todo en un solo lugar, bloquea tiempo de foco primero y dedica 15 minutos por semana a borrar lo que nunca abres."
-      }
-     }
-    },
-    {
-     "id": "hb-03",
-     "title": "AI 도구, 시간을 줄이는 순서",
-     "slides": [
-      {
-       "kicker": "HAEBOM · AI 도구",
-       "head": "AI 도구,\n이 순서로 씁니다",
-       "sub": "요약 → 초안 → 검토",
-       "en": "The order matters"
-      },
-      {
-       "kicker": "1 · 요약",
-       "head": "긴 글은\n먼저 요약",
-       "sub": "읽을지 말지 3줄로 판단",
-       "en": "Summarize long text first"
-      },
-      {
-       "kicker": "2 · 초안",
-       "head": "초안은 맡기고\n다듬기는 내가",
-       "sub": "보내기 전 문장은 직접 확인",
-       "en": "AI drafts, you edit"
-      },
-      {
-       "kicker": "3 · 검토",
-       "head": "결과는\n반드시 내가 확인",
-       "sub": "숫자·사실은 원문 대조",
-       "en": "Check numbers against the source"
-      }
-     ],
-     "caption": "AI 도구는 순서가 맞을 때 시간을 줄여줍니다.\n\n① 긴 글은 3줄 요약으로 먼저 판단\n② 초안은 맡기고 다듬기는 내가\n③ 숫자와 사실은 원문으로 확인\n\n도구보다 순서를 먼저 바꿔보세요.",
-     "themes": [
-      "ai",
-      "productivity"
-     ],
-     "title_en": "AI Tools — the Order That Saves Time",
-     "caption_en": "AI tools save time only when the order is right.\n\n1. Summarize long text into 3 lines first\n2. Let AI draft — you edit\n3. Check numbers and facts against the original\n\nChange the order before changing the tool.",
-     "i18n": {
-      "en": {
-       "title": "AI Tools — the Order That Saves Time",
-       "description": "AI tools save time only when the order is right: summarize long text into 3 lines first, let AI draft and edit it yourself, then check numbers and facts against the original."
-      },
-      "ja": {
-       "title": "AIツール、時間を減らす順番",
-       "description": "AIツールは順番が合っているときだけ時間を減らします。長い文章はまず3行に要約、下書きは任せて仕上げは自分、数字と事実は原文で確認。"
-      },
-      "es": {
-       "title": "Herramientas de IA: el orden que ahorra tiempo",
-       "description": "La IA ahorra tiempo solo cuando el orden es correcto: resume un texto largo en 3 líneas, deja que la IA haga el borrador y edítalo tú, y comprueba las cifras con el original."
-      }
-     }
-    },
-    {
-     "id": "hb-04",
-     "title": "구독료 새는 곳 15분 점검",
-     "slides": [
-      {
-       "kicker": "HAEBOM · 고정비",
-       "head": "구독료 새는 곳\n15분 점검",
-       "sub": "쓰지 않는 결제부터",
-       "en": "A 15-minute check"
-      },
-      {
-       "kicker": "1",
-       "head": "결제 내역\n3개월 보기",
-       "sub": "매달 같은 날 빠져나간 것",
-       "en": "Look at 3 months of payments"
-      },
-      {
-       "kicker": "2",
-       "head": "안 쓴 것\n하나 해지",
-       "sub": "한 번에 다 하지 않아도 됩니다",
-       "en": "Cancel one you never use"
-      },
-      {
-       "kicker": "3",
-       "head": "자주 쓰는 건\n연간 결제로",
-       "sub": "월 결제보다 총액이 낮은 경우가 있습니다",
-       "en": "Compare the annual price"
-      }
-     ],
-     "caption": "구독료 새는 곳 15분 점검. 고정비는 한 번만 정리해도 매달 되돌아옵니다.\n\n① 최근 3개월 결제 내역 보기\n② 안 쓴 구독 하나 해지\n③ 계속 쓸 건 연간 결제와 비교\n\n15분이면 끝납니다.",
-     "themes": [
-      "money"
-     ],
-     "title_en": "15-Minute Subscription Leak Check",
-     "caption_en": "Fixed costs come back every month — 15 minutes of checking pays you back 12 times.\n\n1. Look at the last 3 months of card payments\n2. Cancel one subscription you never use\n3. For the ones you keep, compare the annual price\n\n15 minutes is enough.",
-     "i18n": {
-      "en": {
-       "title": "15-Minute Subscription Leak Check",
-       "description": "Fixed costs come back every month. Look at 3 months of card payments, cancel one subscription you never use, and compare the annual price for what you keep."
-      },
-      "ja": {
-       "title": "サブスクの無駄を15分で点検",
-       "description": "固定費は一度整理すれば毎月戻ってきます。直近3か月の決済履歴を見て、使っていないサブスクを一つ解約、使い続けるものは年払いと比較。15分で終わります。"
-      },
-      "es": {
-       "title": "Revisión de 15 minutos de suscripciones",
-       "description": "Los gastos fijos vuelven cada mes: mira 3 meses de pagos, cancela una suscripción que no uses y compara el precio anual de las que mantienes."
-      }
-     }
-    }
-   ],
-   "global": {
-    "mode": "bilingual",
-    "primary": "ko",
-    "defaultLanguage": "ko-KR",
-    "defaultAudioLanguage": "ko-KR",
-    "locales": [
-     "en",
-     "ja",
-     "es"
+  "schema": 1,
+  "updated_at": "2026-12-13T23:30:00+09:00",
+  "rule": "유튜브 4채널 맞춤 자동화 — 채널별 컨셉·색·폰트·오디오를 고정한다. 생성물은 이 파일의 컨셉 안에서만 만든다. 업로드 시 매 영상 설명(핵심 요약 + 수익/제휴 링크 + 해시태그 5~8개)·태그 10개 이상·현지화(en·ko·ja·es)를 반드시 함께 보낸다. ELYSIAN·힐링트리는 100% 영문·비주얼. 마음백과는 '책 팩트 20초 → 여운 → 책 소개' 전용 — 원문 복제 금지, 요약·해설 자체 작성, 설명란+첫 댓글에 구입 링크(쿠팡 도서·동종 제휴) 필수.",
+  "gate": {
+    "content_policy": "피클 앱·AI 비서·친추/추천코드 홍보는 생성·발행 금지(content_policy.promo_block)",
+    "security_gate": "개인정보·실명·개인 생활 키워드 0건(security_gate.scan)",
+    "top50_channels": [
+      "haebom_studio"
     ],
-    "tags_en": [
-     "productivity",
-     "time management",
-     "self improvement",
-     "money tips",
-     "subscription cost",
-     "ai tools",
-     "korean shorts"
-    ],
-    "hashtags_en": [
-     "#productivity",
-     "#selfimprovement",
-     "#timemanagement",
-     "#moneytips",
-     "#shorts"
-    ]
-   },
-   "cta_i18n": {
-    "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
-   }
+    "render": "저장소 assets/fonts 의 한글 TTF 로 Pillow 렌더 → 글자 픽셀 검증 통과 필수",
+    "audio": "ffmpeg 합성 오디오 스트림 필수 — 무음·정적 영상은 업로드 금지",
+    "video": "ffprobe 로 영상(h264 1080×1920)+오디오(aac) 스트림·길이·프레임 글자 픽셀 확인 후에만 업로드"
   },
-  "happytree_music": {
-   "name": "해피트리Music",
-   "handle": "@해피트리music",
-   "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
-   "account": "wewinjps100458@gmail.com",
-   "token_env": "YOUTUBE_REFRESH_TOKEN_HAPPYTREE",
-   "concept": "수면·집중·명상 앰비언트/로파이 — 100% 글로벌 영문·비주얼 숏폼 (무음 금지)",
-   "language": "en",
-   "enabled": true,
-   "privacy": "public",
-   "schedule": {
-    "daily": 1,
-    "at": "21:30",
-    "gap_min": 240
-   },
-   "theme": {
-    "bg_top": "#0b1026",
-    "bg_bottom": "#04060f",
-    "accent": "#ffcf8a",
-    "accent_ink": "#2b1e08",
-    "ink": "#f2f4ff",
-    "ink_sub": "#a8b0d0",
-    "font_head": "NanumGothic-Bold",
-    "font_body": "NanumGothic-Regular",
-    "kicker": "HAPPYTREE · SLEEP"
-   },
-   "audio": {
-    "style": "ambient_night",
-    "gain_db": -2
-   },
-   "hashtags": [
-    "#sleepmusic",
-    "#ambient",
-    "#calmmusic",
-    "#focusmusic",
-    "#healing",
-    "#shorts"
-   ],
-   "scripts": [
-    {
-     "id": "ht-01",
-     "title": "3 a.m. — When Sleep Won't Come",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · 3AM",
-       "head": "3 a.m.\nWide awake",
-       "sub": "Lights off — keep only the sound"
+  "channels": {
+    "haebom_studio": {
+      "name": "Haebom Studio",
+      "handle": "@haebom.studio",
+      "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
+      "account": "wewinjps@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN",
+      "concept": "글로벌 TOP50 기반 재테크·생산성·AI 도구 숏폼",
+      "language": "ko",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "12:30",
+        "gap_min": 240
       },
-      {
-       "kicker": "",
-       "head": "Breathe in\nfour slow times",
-       "sub": "In… and a little longer out"
+      "theme": {
+        "bg_top": "#0d1f1a",
+        "bg_bottom": "#07130f",
+        "accent": "#7ce8b0",
+        "accent_ink": "#0b2b21",
+        "ink": "#f5faf7",
+        "ink_sub": "#b0c8be",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "IBMPlexSansKR-Regular",
+        "kicker": "HAEBOM · TOP50"
       },
-      {
-       "kicker": "",
-       "head": "Let tomorrow\nhold your thoughts",
-       "sub": "Write one line, then let it go"
+      "audio": {
+        "style": "soft_focus",
+        "gain_db": -9
       },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "It's okay to\nstop here tonight",
-       "sub": "Stay like this for 3 minutes"
+      "hashtags": [
+        "#생산성",
+        "#자기계발",
+        "#시간관리",
+        "#Shorts",
+        "#productivity",
+        "#selfimprovement",
+        "#timemanagement",
+        "#moneytips",
+        "#shorts"
+      ],
+      "scripts": [
+        {
+          "id": "hb-01",
+          "title": "하루 30분을 되찾는 3가지",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 생산성",
+              "head": "하루 30분을\n되찾는 3가지",
+              "sub": "더 하기보다 먼저 줄이는 것",
+              "en": "Reclaim 30 minutes a day"
+            },
+            {
+              "kicker": "1 · 알림",
+              "head": "알림은 3개만\n남깁니다",
+              "sub": "나머지는 앱 안에서만 확인",
+              "en": "Keep only 3 notifications"
+            },
+            {
+              "kicker": "2 · 아침",
+              "head": "첫 30분엔\n메신저를 안 엽니다",
+              "sub": "대화가 하루를 끌고 가지 않게",
+              "en": "No messenger for the first 30 minutes"
+            },
+            {
+              "kicker": "3 · 퇴근 전",
+              "head": "내일 할 일\n3개만 적기",
+              "sub": "적어두면 아침이 가벼워집니다",
+              "en": "Write tomorrow's 3 tasks"
+            }
+          ],
+          "caption": "하루 30분을 되찾는 3가지. 새로 더 하기보다 먼저 줄이는 쪽이 빠릅니다.\n\n① 알림은 3개만 남기기\n② 아침 첫 30분은 메신저 없이\n③ 퇴근 전 내일 할 일 3개 적기\n\n오늘 하나만 골라 3일만 해보세요.",
+          "themes": [
+            "productivity"
+          ],
+          "title_en": "Reclaim 30 Minutes a Day — 3 Steps",
+          "caption_en": "Reclaim 30 minutes a day — subtract before you add.\n\n1. Keep only 3 notifications\n2. No messenger in your first 30 minutes\n3. Before you leave, write tomorrow's 3 tasks\n\nPick one and try it for 3 days.",
+          "i18n": {
+            "en": {
+              "title": "Reclaim 30 Minutes a Day — 3 Steps",
+              "description": "Reclaim 30 minutes a day — subtract before you add.\n1. Keep only 3 notifications 2. No messenger in your first 30 minutes 3. Write tomorrow's 3 tasks before you leave. Pick one and try it for 3 days."
+            },
+            "ja": {
+              "title": "1日30分を取り戻す3つの方法",
+              "description": "30分を取り戻す近道は、足すことより先に減らすこと。\n① 通知は3つだけ残す ② 朝の最初の30分はメッセンジャーを開かない ③ 帰る前に明日やることを3つ書く。一つ選んで3日だけ試してみてください。"
+            },
+            "es": {
+              "title": "Recupera 30 minutos al día — 3 pasos",
+              "description": "Recuperar 30 minutos al día empieza por quitar, no por añadir.\n1. Deja solo 3 notificaciones 2. Sin mensajería en los primeros 30 minutos 3. Antes de salir, escribe las 3 tareas de mañana. Elige una y pruébala 3 días."
+            }
+          }
+        },
+        {
+          "id": "hb-02",
+          "title": "앱 3개로 끝내는 정리",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 정리",
+              "head": "앱 3개로\n끝내는 정리",
+              "sub": "메모 · 일정 · 할 일",
+              "en": "3 apps are enough"
+            },
+            {
+              "kicker": "1",
+              "head": "적는 곳은\n한 곳으로",
+              "sub": "메모가 흩어지면 다시 안 봅니다",
+              "en": "Capture in one place"
+            },
+            {
+              "kicker": "2",
+              "head": "일정에\n집중 블록 넣기",
+              "sub": "회의 사이 빈 시간을 먼저 막아둡니다",
+              "en": "Block focus time first"
+            },
+            {
+              "kicker": "3",
+              "head": "주 1회\n15분 정리",
+              "sub": "안 쓴 앱·안 본 목록을 지웁니다",
+              "en": "15 minutes a week to clear"
+            }
+          ],
+          "caption": "앱 3개로 끝내는 정리. 정리가 안 되는 건 도구가 많아서인 경우가 많습니다.\n\n· 적는 곳은 한 곳\n· 일정에는 집중 블록을 먼저\n· 주 1회 15분, 안 쓰는 것 지우기\n\n도구를 늘리지 말고 한 곳으로 모아보세요.",
+          "themes": [
+            "productivity"
+          ],
+          "title_en": "Organize with Just 3 Apps",
+          "caption_en": "Organizing fails when you have too many tools, not too few.\n\n· Capture in one place\n· Put focus blocks in the calendar first\n· 15 minutes a week: delete what you never open\n\nStop adding tools — bring everything into one place.",
+          "i18n": {
+            "en": {
+              "title": "Organize with Just 3 Apps",
+              "description": "Organizing fails when you have too many tools, not too few. Capture in one place, put focus blocks in the calendar first, and spend 15 minutes a week deleting what you never open."
+            },
+            "ja": {
+              "title": "アプリ3つで終わる整理",
+              "description": "整理ができないのは道具が多いから。書く場所は一つに、予定には集中ブロックを先に入れる、週1回15分で使っていないものを消す。道具を増やさず一か所にまとめてください。"
+            },
+            "es": {
+              "title": "Organízate con solo 3 apps",
+              "description": "Organizar falla por tener demasiadas herramientas, no pocas. Captura todo en un solo lugar, bloquea tiempo de foco primero y dedica 15 minutos por semana a borrar lo que nunca abres."
+            }
+          }
+        },
+        {
+          "id": "hb-03",
+          "title": "AI 도구, 시간을 줄이는 순서",
+          "slides": [
+            {
+              "kicker": "HAEBOM · AI 도구",
+              "head": "AI 도구,\n이 순서로 씁니다",
+              "sub": "요약 → 초안 → 검토",
+              "en": "The order matters"
+            },
+            {
+              "kicker": "1 · 요약",
+              "head": "긴 글은\n먼저 요약",
+              "sub": "읽을지 말지 3줄로 판단",
+              "en": "Summarize long text first"
+            },
+            {
+              "kicker": "2 · 초안",
+              "head": "초안은 맡기고\n다듬기는 내가",
+              "sub": "보내기 전 문장은 직접 확인",
+              "en": "AI drafts, you edit"
+            },
+            {
+              "kicker": "3 · 검토",
+              "head": "결과는\n반드시 내가 확인",
+              "sub": "숫자·사실은 원문 대조",
+              "en": "Check numbers against the source"
+            }
+          ],
+          "caption": "AI 도구는 순서가 맞을 때 시간을 줄여줍니다.\n\n① 긴 글은 3줄 요약으로 먼저 판단\n② 초안은 맡기고 다듬기는 내가\n③ 숫자와 사실은 원문으로 확인\n\n도구보다 순서를 먼저 바꿔보세요.",
+          "themes": [
+            "ai",
+            "productivity"
+          ],
+          "title_en": "AI Tools — the Order That Saves Time",
+          "caption_en": "AI tools save time only when the order is right.\n\n1. Summarize long text into 3 lines first\n2. Let AI draft — you edit\n3. Check numbers and facts against the original\n\nChange the order before changing the tool.",
+          "i18n": {
+            "en": {
+              "title": "AI Tools — the Order That Saves Time",
+              "description": "AI tools save time only when the order is right: summarize long text into 3 lines first, let AI draft and edit it yourself, then check numbers and facts against the original."
+            },
+            "ja": {
+              "title": "AIツール、時間を減らす順番",
+              "description": "AIツールは順番が合っているときだけ時間を減らします。長い文章はまず3行に要約、下書きは任せて仕上げは自分、数字と事実は原文で確認。"
+            },
+            "es": {
+              "title": "Herramientas de IA: el orden que ahorra tiempo",
+              "description": "La IA ahorra tiempo solo cuando el orden es correcto: resume un texto largo en 3 líneas, deja que la IA haga el borrador y edítalo tú, y comprueba las cifras con el original."
+            }
+          }
+        },
+        {
+          "id": "hb-04",
+          "title": "구독료 새는 곳 15분 점검",
+          "slides": [
+            {
+              "kicker": "HAEBOM · 고정비",
+              "head": "구독료 새는 곳\n15분 점검",
+              "sub": "쓰지 않는 결제부터",
+              "en": "A 15-minute check"
+            },
+            {
+              "kicker": "1",
+              "head": "결제 내역\n3개월 보기",
+              "sub": "매달 같은 날 빠져나간 것",
+              "en": "Look at 3 months of payments"
+            },
+            {
+              "kicker": "2",
+              "head": "안 쓴 것\n하나 해지",
+              "sub": "한 번에 다 하지 않아도 됩니다",
+              "en": "Cancel one you never use"
+            },
+            {
+              "kicker": "3",
+              "head": "자주 쓰는 건\n연간 결제로",
+              "sub": "월 결제보다 총액이 낮은 경우가 있습니다",
+              "en": "Compare the annual price"
+            }
+          ],
+          "caption": "구독료 새는 곳 15분 점검. 고정비는 한 번만 정리해도 매달 되돌아옵니다.\n\n① 최근 3개월 결제 내역 보기\n② 안 쓴 구독 하나 해지\n③ 계속 쓸 건 연간 결제와 비교\n\n15분이면 끝납니다.",
+          "themes": [
+            "money"
+          ],
+          "title_en": "15-Minute Subscription Leak Check",
+          "caption_en": "Fixed costs come back every month — 15 minutes of checking pays you back 12 times.\n\n1. Look at the last 3 months of card payments\n2. Cancel one subscription you never use\n3. For the ones you keep, compare the annual price\n\n15 minutes is enough.",
+          "i18n": {
+            "en": {
+              "title": "15-Minute Subscription Leak Check",
+              "description": "Fixed costs come back every month. Look at 3 months of card payments, cancel one subscription you never use, and compare the annual price for what you keep."
+            },
+            "ja": {
+              "title": "サブスクの無駄を15分で点検",
+              "description": "固定費は一度整理すれば毎月戻ってきます。直近3か月の決済履歴を見て、使っていないサブスクを一つ解約、使い続けるものは年払いと比較。15分で終わります。"
+            },
+            "es": {
+              "title": "Revisión de 15 minutos de suscripciones",
+              "description": "Los gastos fijos vuelven cada mes: mira 3 meses de pagos, cancela una suscripción que no uses y compara el precio anual de las que mantienes."
+            }
+          }
+        }
+      ],
+      "global": {
+        "mode": "bilingual",
+        "primary": "ko",
+        "defaultLanguage": "ko-KR",
+        "defaultAudioLanguage": "ko-KR",
+        "locales": [
+          "en",
+          "ja",
+          "es"
+        ],
+        "tags_en": [
+          "productivity",
+          "time management",
+          "self improvement",
+          "money tips",
+          "subscription cost",
+          "ai tools",
+          "korean shorts"
+        ],
+        "hashtags_en": [
+          "#productivity",
+          "#selfimprovement",
+          "#timemanagement",
+          "#moneytips",
+          "#shorts"
+        ]
+      },
+      "cta_i18n": {
+        "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
       }
-     ],
-     "caption": "A short piece for a night when sleep won't come. Turn the volume up just a little.\n\nLights off. Four slow breaths. Put the thought that shows up on one line of paper.\n\n#sleepmusic #ambient #calm #night",
-     "themes": [
-      "health"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "새벽 세 시의 방 — 잠이 안 오는 밤",
-       "description": "잠이 안 오는 밤에 트는 짧은 음악. 소리를 조금만 올려 주세요.\n불을 끄고 숨을 네 번 천천히. 지금 떠오른 생각은 메모 한 줄로 내려놓으면 됩니다."
-      },
-      "ja": {
-       "title": "午前三時の部屋 — 眠れない夜",
-       "description": "眠れない夜のための短い音楽。音量を少しだけ上げてください。\n明かりを消して、ゆっくり四回の呼吸。浮かんだ考えは一行のメモに。"
-      },
-      "es": {
-       "title": "3 de la mañana — cuando no llega el sueño",
-       "description": "Una pieza corta para una noche sin sueño. Sube un poco el volumen.\nLuces apagadas. Cuatro respiraciones lentas. La idea que aparezca, en una línea de papel."
-      }
-     }
     },
-    {
-     "id": "ht-02",
-     "title": "The Alley After the Rain",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · AFTER RAIN",
-       "head": "The alley\nafter the rain",
-       "sub": "Only the wet smell is left"
+    "happytree_music": {
+      "name": "해피트리Music",
+      "handle": "@해피트리music",
+      "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
+      "account": "wewinjps100458@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_HAPPYTREE",
+      "concept": "수면·집중·명상 앰비언트/로파이 — 100% 글로벌 영문·비주얼 숏폼 (무음 금지)",
+      "language": "en",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "21:30",
+        "gap_min": 240
       },
-      {
-       "kicker": "",
-       "head": "Close the umbrella\nand stand a while",
-       "sub": "It's fine to walk home slower"
+      "theme": {
+        "bg_top": "#0b1026",
+        "bg_bottom": "#04060f",
+        "accent": "#ffcf8a",
+        "accent_ink": "#2b1e08",
+        "ink": "#f2f4ff",
+        "ink_sub": "#a8b0d0",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "NanumGothic-Regular",
+        "kicker": "HAPPYTREE · SLEEP"
       },
-      {
-       "kicker": "",
-       "head": "Today\nhas passed too",
-       "sub": "Think of one thing you did well"
+      "audio": {
+        "style": "ambient_night",
+        "gain_db": -2
       },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "Walking slowly\nis not late",
-       "sub": "These 20 seconds are yours"
-      }
-     ],
-     "caption": "Twenty seconds in an alley after the rain. Turn the lights down and stay.\n\nClose the umbrella. Stand a moment. Think of one thing you did well today.\n\n#rainambient #calm #sleepmusic #slowliving",
-     "themes": [
-      "health"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "비가 그친 뒤의 골목",
-       "description": "비가 그친 뒤의 골목 같은 20초. 불을 낮추고 들러 주세요.\n우산을 접고 잠깐 서 있기. 오늘 잘한 것 하나만 떠올려 보기."
+      "hashtags": [
+        "#sleepmusic",
+        "#ambient",
+        "#calmmusic",
+        "#focusmusic",
+        "#healing",
+        "#shorts"
+      ],
+      "scripts": [
+        {
+          "id": "ht-01",
+          "title": "3 a.m. — When Sleep Won't Come",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 3AM",
+              "head": "3 a.m.\nWide awake",
+              "sub": "Lights off — keep only the sound"
+            },
+            {
+              "kicker": "",
+              "head": "Breathe in\nfour slow times",
+              "sub": "In… and a little longer out"
+            },
+            {
+              "kicker": "",
+              "head": "Let tomorrow\nhold your thoughts",
+              "sub": "Write one line, then let it go"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "It's okay to\nstop here tonight",
+              "sub": "Stay like this for 3 minutes"
+            }
+          ],
+          "caption": "A short piece for a night when sleep won't come. Turn the volume up just a little.\n\nLights off. Four slow breaths. Put the thought that shows up on one line of paper.\n\n#sleepmusic #ambient #calm #night",
+          "themes": [
+            "health"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "새벽 세 시의 방 — 잠이 안 오는 밤",
+              "description": "잠이 안 오는 밤에 트는 짧은 음악. 소리를 조금만 올려 주세요.\n불을 끄고 숨을 네 번 천천히. 지금 떠오른 생각은 메모 한 줄로 내려놓으면 됩니다."
+            },
+            "ja": {
+              "title": "午前三時の部屋 — 眠れない夜",
+              "description": "眠れない夜のための短い音楽。音量を少しだけ上げてください。\n明かりを消して、ゆっくり四回の呼吸。浮かんだ考えは一行のメモに。"
+            },
+            "es": {
+              "title": "3 de la mañana — cuando no llega el sueño",
+              "description": "Una pieza corta para una noche sin sueño. Sube un poco el volumen.\nLuces apagadas. Cuatro respiraciones lentas. La idea que aparezca, en una línea de papel."
+            }
+          }
+        },
+        {
+          "id": "ht-02",
+          "title": "The Alley After the Rain",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · AFTER RAIN",
+              "head": "The alley\nafter the rain",
+              "sub": "Only the wet smell is left"
+            },
+            {
+              "kicker": "",
+              "head": "Close the umbrella\nand stand a while",
+              "sub": "It's fine to walk home slower"
+            },
+            {
+              "kicker": "",
+              "head": "Today\nhas passed too",
+              "sub": "Think of one thing you did well"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "Walking slowly\nis not late",
+              "sub": "These 20 seconds are yours"
+            }
+          ],
+          "caption": "Twenty seconds in an alley after the rain. Turn the lights down and stay.\n\nClose the umbrella. Stand a moment. Think of one thing you did well today.\n\n#rainambient #calm #sleepmusic #slowliving",
+          "themes": [
+            "health"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "비가 그친 뒤의 골목",
+              "description": "비가 그친 뒤의 골목 같은 20초. 불을 낮추고 들러 주세요.\n우산을 접고 잠깐 서 있기. 오늘 잘한 것 하나만 떠올려 보기."
+            },
+            "ja": {
+              "title": "雨上がりの路地",
+              "description": "雨上がりの路地のような20秒。明かりを落として寄ってみてください。\n傘をたたんで少し立つ。今日うまくできたことを一つだけ。"
+            },
+            "es": {
+              "title": "El callejón después de la lluvia",
+              "description": "Veinte segundos en un callejón tras la lluvia. Baja las luces y quédate.\nCierra el paraguas. Quédate un momento. Piensa en algo que hiciste bien hoy."
+            }
+          }
+        },
+        {
+          "id": "ht-03",
+          "title": "Can't Focus? Start with 20 Seconds",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · FOCUS",
+              "head": "Can't focus?\nGive it 20 seconds",
+              "sub": "Before you start the work"
+            },
+            {
+              "kicker": "",
+              "head": "Open the window\nand let air in",
+              "sub": "The body wakes first"
+            },
+            {
+              "kicker": "",
+              "head": "Write one task\nin big letters",
+              "sub": "Not a list — one sentence"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "That one sentence\nfor 20 minutes",
+              "sub": "Everything else after"
+            }
+          ],
+          "caption": "When work won't start, give it 20 seconds of preparation.\n\nOpen the window. Write the task as one sentence. Then do only that for 20 minutes.\n\n#focusmusic #study #lofi #ambient",
+          "themes": [
+            "health",
+            "productivity"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "집중이 필요할 때 — 20초 숨 고르기",
+              "description": "일이 손에 안 잡힐 때, 20초만 준비하는 음악입니다.\n창문 열기 → 할 일 한 문장으로 적기 → 그 한 문장만 20분."
+            },
+            "ja": {
+              "title": "集中したいときに — 20秒の準備",
+              "description": "仕事が始まらないときの20秒。\n窓を開ける → やることを一文で書く → その一文だけ20分。"
+            },
+            "es": {
+              "title": "¿No puedes concentrarte? 20 segundos primero",
+              "description": "Cuando el trabajo no arranca, dale 20 segundos de preparación.\nAbre la ventana. Escribe la tarea en una frase. Haz solo eso 20 minutos."
+            }
+          }
+        },
+        {
+          "id": "ht-04",
+          "title": "A Night You Don't Have to Do Anything",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · NIGHT",
+              "head": "A night where\nyou don't have to do anything",
+              "sub": "Put the phone a little further"
+            },
+            {
+              "kicker": "",
+              "head": "Under the blanket,\nlet your shoulders drop",
+              "sub": "If it's hard, admit it's hard"
+            },
+            {
+              "kicker": "",
+              "head": "Leave it\nto tomorrow's you",
+              "sub": "You don't have to finish today"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "Sleep well —\nyou did enough today",
+              "sub": "See you next night"
+            }
+          ],
+          "caption": "Twenty seconds before sleep. Drop your shoulders and just breathe.\n\nYou don't have to finish everything today. Leave it to tomorrow's you.\n\n#sleepmusic #nightambient #calm #breathe",
+          "themes": [
+            "health"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "아무것도 안 해도 되는 밤",
+              "description": "잠들기 전 20초. 이불 속에서 어깨를 내리고 숨만 고르세요.\n오늘 다 끝내지 않아도 됩니다. 내일의 나에게 맡겨두기."
+            },
+            "ja": {
+              "title": "何もしなくていい夜",
+              "description": "眠る前の20秒。布団の中で肩を下げて、呼吸だけ整えてください。\n今日すべて終わらせなくても大丈夫。明日の自分に任せましょう。"
+            },
+            "es": {
+              "title": "Una noche en la que no tienes que hacer nada",
+              "description": "Veinte segundos antes de dormir. Baja los hombros y solo respira.\nNo tienes que terminar todo hoy. Déjalo para el tú de mañana."
+            }
+          }
+        }
+      ],
+      "global": {
+        "mode": "english",
+        "primary": "en",
+        "defaultLanguage": "en-US",
+        "defaultAudioLanguage": "en-US",
+        "locales": [
+          "ko",
+          "ja",
+          "es"
+        ],
+        "tags_en": [
+          "sleep music",
+          "ambient",
+          "night music",
+          "focus music",
+          "relaxing",
+          "calm",
+          "healing",
+          "shorts"
+        ],
+        "hashtags_en": [
+          "#sleepmusic",
+          "#ambient",
+          "#calmmusic",
+          "#focusmusic",
+          "#healing",
+          "#shorts"
+        ]
       },
-      "ja": {
-       "title": "雨上がりの路地",
-       "description": "雨上がりの路地のような20秒。明かりを落として寄ってみてください。\n傘をたたんで少し立つ。今日うまくできたことを一つだけ。"
+      "cta_i18n": {
+        "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
       },
-      "es": {
-       "title": "El callejón después de la lluvia",
-       "description": "Veinte segundos en un callejón tras la lluvia. Baja las luces y quédate.\nCierra el paraguas. Quédate un momento. Piensa en algo que hiciste bien hoy."
-      }
-     }
+      "scripts_ko": [
+        {
+          "id": "ht-01",
+          "title": "새벽 세 시의 방 — 잠이 안 오는 밤",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 수면",
+              "head": "새벽 세 시,\n눈이 말똥말똥",
+              "sub": "불을 다 끄고 소리만 남겨요"
+            },
+            {
+              "kicker": "",
+              "head": "숨을 네 번\n천천히",
+              "sub": "들이쉬고 — 조금 더 길게 내쉬기"
+            },
+            {
+              "kicker": "",
+              "head": "생각은\n내일로 미뤄도 됩니다",
+              "sub": "지금 떠오른 건 메모 한 줄로"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "오늘은 여기까지\n해도 괜찮아요",
+              "sub": "3분만 그대로 있어보기"
+            }
+          ],
+          "caption": "잠이 안 오는 밤에 트는 짧은 음악. 소리를 조금만 올려 주세요.\n\n불을 끄고, 숨을 네 번 천천히. 지금 떠오른 생각은 메모 한 줄로 내려놓으면 됩니다.\n\n#수면음악 #힐링 #잠잘오는음악",
+          "themes": [
+            "health"
+          ]
+        },
+        {
+          "id": "ht-02",
+          "title": "비가 그친 뒤의 골목",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 새벽",
+              "head": "비가 그친 뒤의\n골목",
+              "sub": "젖은 냄새만 남은 시간"
+            },
+            {
+              "kicker": "",
+              "head": "우산을 접고\n잠깐 서 있기",
+              "sub": "집에 가는 길을 조금 늦춰도"
+            },
+            {
+              "kicker": "",
+              "head": "오늘 하루도\n지나갔습니다",
+              "sub": "잘한 것 하나만 떠올려 보기"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "천천히 걸어도\n늦지 않아요",
+              "sub": "이 20초는 당신 것입니다"
+            }
+          ],
+          "caption": "비가 그친 뒤의 골목 같은 20초. 불을 낮추고 들러 주세요.\n\n우산을 접고 잠깐 서 있기. 오늘 잘한 것 하나만 떠올려 보기.\n\n#새벽감성 #힐링음악 #수면음악",
+          "themes": [
+            "health"
+          ]
+        },
+        {
+          "id": "ht-03",
+          "title": "집중이 필요할 때 — 20초 숨 고르기",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 집중",
+              "head": "집중이 필요할 때\n20초",
+              "sub": "일 시작 전에 한 번"
+            },
+            {
+              "kicker": "",
+              "head": "창문을 열고\n공기부터",
+              "sub": "몸이 먼저 깨어나야 합니다"
+            },
+            {
+              "kicker": "",
+              "head": "할 일 하나만\n크게 적기",
+              "sub": "목록 말고 한 문장"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "그 한 문장만\n20분",
+              "sub": "나머지는 그다음에"
+            }
+          ],
+          "caption": "일이 손에 안 잡힐 때, 20초만 준비하는 음악입니다.\n\n창문 열기 → 할 일 한 문장으로 적기 → 그 한 문장만 20분.\n\n#집중 #공부음악 #로파이 #Shorts",
+          "themes": [
+            "health",
+            "productivity"
+          ]
+        },
+        {
+          "id": "ht-04",
+          "title": "아무것도 안 해도 되는 밤",
+          "slides": [
+            {
+              "kicker": "HAPPYTREE · 밤",
+              "head": "아무것도 안 해도\n되는 밤",
+              "sub": "핸드폰은 조금 멀리"
+            },
+            {
+              "kicker": "",
+              "head": "이불 속에서\n어깨를 내리기",
+              "sub": "힘들면 힘들다고 인정하고"
+            },
+            {
+              "kicker": "",
+              "head": "내일의 나에게\n맡겨두기",
+              "sub": "오늘 다 끝내지 않아도 됩니다"
+            },
+            {
+              "kicker": "HAPPYTREE",
+              "head": "잘 자요,\n오늘도 수고했어요",
+              "sub": "다음 밤에 또 봐요"
+            }
+          ],
+          "caption": "잠들기 전 20초. 이불 속에서 어깨를 내리고 숨만 고르세요.\n\n오늘 다 끝내지 않아도 됩니다. 내일의 나에게 맡겨두기.\n\n#수면음악 #밤 #힐링",
+          "themes": [
+            "health"
+          ]
+        }
+      ]
     },
-    {
-     "id": "ht-03",
-     "title": "Can't Focus? Start with 20 Seconds",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · FOCUS",
-       "head": "Can't focus?\nGive it 20 seconds",
-       "sub": "Before you start the work"
+    "elysian": {
+      "name": "Elysian Healing Music",
+      "handle": "@elysian1004music",
+      "channel_id": "UCJdK5nlAcw4nQr6YFQuXjeQ",
+      "account": "vudtpvudtp@naver.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_ELYSIAN",
+      "concept": "영문 글로벌 감성·자기계발 숏폼 (감성 피아노·어쿠스틱·로파이)",
+      "language": "en",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "19:00",
+        "gap_min": 240
       },
-      {
-       "kicker": "",
-       "head": "Open the window\nand let air in",
-       "sub": "The body wakes first"
+      "theme": {
+        "bg_top": "#1b1430",
+        "bg_bottom": "#0a0713",
+        "accent": "#e8b4a0",
+        "accent_ink": "#2b1712",
+        "ink": "#f7f3ff",
+        "ink_sub": "#bdb2d6",
+        "font_head": "IBMPlexSansKR-Bold",
+        "font_body": "IBMPlexSansKR-Regular",
+        "kicker": "ELYSIAN · CALM"
       },
-      {
-       "kicker": "",
-       "head": "Write one task\nin big letters",
-       "sub": "Not a list — one sentence"
+      "audio": {
+        "style": "lofi_piano",
+        "gain_db": -3
       },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "That one sentence\nfor 20 minutes",
-       "sub": "Everything else after"
+      "hashtags": [
+        "#lofi",
+        "#calm",
+        "#selfcare",
+        "#Shorts",
+        "#ambient",
+        "#study",
+        "#shorts"
+      ],
+      "scripts": [
+        {
+          "id": "el-01",
+          "title": "You don't have to be fast",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "You don't have\nto be fast.",
+              "sub": "Just steady."
+            },
+            {
+              "kicker": "",
+              "head": "One small thing.\nThen one more.",
+              "sub": "That is how a week changes."
+            },
+            {
+              "kicker": "",
+              "head": "Put the phone\ndown for 20 seconds.",
+              "sub": "Look at something far away."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Breathe out\nlonger than you breathe in.",
+              "sub": "Then begin again."
+            }
+          ],
+          "caption": "You don't have to be fast. Just steady.\n\nOne small thing. Then one more. That is how a week changes.\n\n#calm #selfcare #lofi",
+          "themes": [
+            "selfhelp"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "빠르지 않아도 됩니다",
+              "description": "빠르지 않아도 됩니다. 꾸준하면 됩니다.\n작은 일 하나, 그리고 또 하나. 한 주가 그렇게 바뀝니다.\n20초만 폰을 내려놓고 먼 곳을 보세요. 숨은 들이쉬는 것보다 길게 내쉬세요."
+            },
+            "ja": {
+              "title": "急がなくていい",
+              "description": "急がなくていい。ただ、続ければいい。\n小さなことを一つ、また一つ。一週間はそうやって変わります。\n20秒だけスマホを置いて遠くを見てください。息は吸うより長く吐いて。"
+            },
+            "es": {
+              "title": "No tienes que ir rápido",
+              "description": "No hace falta ir rápido. Basta con ser constante.\nUna cosa pequeña. Luego otra. Así cambia una semana.\nDeja el teléfono 20 segundos y mira algo lejos. Exhala más largo de lo que inhalas."
+            }
+          }
+        },
+        {
+          "id": "el-02",
+          "title": "The quiet hour",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "The quiet hour\nthat changes your day",
+              "sub": "Not the busiest one."
+            },
+            {
+              "kicker": "",
+              "head": "Wake up 20 minutes\nbefore the noise.",
+              "sub": "No feed. No messages."
+            },
+            {
+              "kicker": "",
+              "head": "Write one sentence:\nwhat matters today.",
+              "sub": "One is enough."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Protect that hour\nlike an appointment.",
+              "sub": "It is one."
+            }
+          ],
+          "caption": "The quiet hour that changes your day is not the busiest one.\n\nWake up 20 minutes before the noise. No feed. No messages. Write one sentence about what matters today.\n\n#morningroutine #calm #focus",
+          "themes": [
+            "selfhelp",
+            "productivity"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "하루를 바꾸는 조용한 한 시간",
+              "description": "하루를 바꾸는 건 가장 바쁜 시간이 아니라 조용한 한 시간입니다.\n소음보다 20분 먼저 일어나세요. 피드도, 메시지도 없이.\n오늘 중요한 것 한 문장만 적으세요. 한 문장이면 충분합니다."
+            },
+            "ja": {
+              "title": "一日を変える静かな一時間",
+              "description": "一日を変えるのは、一番忙しい時間ではなく静かな一時間です。\n騒がしくなる20分前に起きてください。フィードもメッセージも見ないで。\n今日大切なことを一文だけ書く。一文で十分です。"
+            },
+            "es": {
+              "title": "La hora tranquila que cambia tu día",
+              "description": "La hora que cambia tu día no es la más ocupada.\nLevántate 20 minutos antes del ruido. Sin feeds, sin mensajes.\nEscribe una frase sobre lo que importa hoy. Con una basta."
+            }
+          }
+        },
+        {
+          "id": "el-03",
+          "title": "Say less, mean more",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "Say less.\nMean more.",
+              "sub": "A quiet kind of confidence."
+            },
+            {
+              "kicker": "",
+              "head": "Pause before\nyou answer.",
+              "sub": "Two seconds is allowed."
+            },
+            {
+              "kicker": "",
+              "head": "Ask one real\nquestion.",
+              "sub": "Instead of a compliment."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "People remember\nhow you listened.",
+              "sub": "Not how fast you spoke."
+            }
+          ],
+          "caption": "Say less. Mean more.\n\nPause before you answer. Ask one real question. People remember how you listened, not how fast you spoke.\n\n#confidence #calm #relationships",
+          "themes": [
+            "selfhelp"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "말은 줄이고 뜻은 깊게",
+              "description": "말은 줄이고 뜻은 깊게 — 조용한 자신감입니다.\n대답하기 전에 두 초만 멈추세요. 허락된 시간입니다.\n칭찬 대신 진짜 질문 하나를 하세요. 사람은 말의 속도가 아니라 듣는 방식을 기억합니다."
+            },
+            "ja": {
+              "title": "言葉を減らし、意味を深く",
+              "description": "言葉を減らし、意味を深く。静かな自信です。\n答える前に二秒待つ。それでいいのです。\nお世辞の代わりに本当の質問を一つ。人は話す速さではなく聞き方を覚えています。"
+            },
+            "es": {
+              "title": "Di menos, significa más",
+              "description": "Di menos y significa más: una confianza silenciosa.\nHaz una pausa de dos segundos antes de responder. Es válido.\nHaz una pregunta real en lugar de un cumplido. La gente recuerda cómo escuchaste."
+            }
+          }
+        },
+        {
+          "id": "el-04",
+          "title": "Small rooms, big calm",
+          "slides": [
+            {
+              "kicker": "ELYSIAN",
+              "head": "Small rooms,\nbig calm",
+              "sub": "You do not need more space."
+            },
+            {
+              "kicker": "",
+              "head": "Clear one surface.",
+              "sub": "Just one. Tonight."
+            },
+            {
+              "kicker": "",
+              "head": "Warm one light.",
+              "sub": "Turn the big one off."
+            },
+            {
+              "kicker": "ELYSIAN",
+              "head": "Stay there\nfor a minute.",
+              "sub": "That is the whole ritual."
+            }
+          ],
+          "caption": "Small rooms, big calm. You do not need more space.\n\nClear one surface. Warm one light. Stay there for a minute.\n\n#slowliving #calm #home",
+          "themes": [
+            "home",
+            "selfhelp"
+          ],
+          "i18n": {
+            "ko": {
+              "title": "좁은 방에도 큰 고요",
+              "description": "좁은 방에도 큰 고요가 있습니다. 더 넓은 공간이 필요하진 않습니다.\n표면 하나만 비우세요. 딱 하나, 오늘 밤.\n조명 하나만 켜세요. 큰 불은 끄고요. 그 자리에 1분만 머무르세요."
+            },
+            "ja": {
+              "title": "小さな部屋に大きな静けさ",
+              "description": "小さな部屋にも大きな静けさはあります。もっと広い空間はいりません。\n面を一つだけ片づける。今夜、一つだけで。\n明かりを一つだけ点ける。大きな照明は消して。そこで一分だけ過ごしてください。"
+            },
+            "es": {
+              "title": "Cuartos pequeños, calma grande",
+              "description": "No necesitas más espacio para tener calma.\nDespeja una superficie. Solo una. Esta noche.\nEnciende una luz cálida y apaga la grande. Quédate ahí un minuto."
+            }
+          }
+        }
+      ],
+      "global": {
+        "mode": "english",
+        "primary": "en",
+        "defaultLanguage": "en-US",
+        "defaultAudioLanguage": "en-US",
+        "locales": [
+          "ko",
+          "ja",
+          "es"
+        ],
+        "tags_en": [
+          "lofi",
+          "calm music",
+          "ambient",
+          "self care",
+          "study music",
+          "relaxing piano",
+          "mindful",
+          "shorts"
+        ],
+        "hashtags_en": [
+          "#lofi",
+          "#calm",
+          "#selfcare",
+          "#ambient",
+          "#study",
+          "#shorts"
+        ]
+      },
+      "cta_i18n": {
+        "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
+        "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
       }
-     ],
-     "caption": "When work won't start, give it 20 seconds of preparation.\n\nOpen the window. Write the task as one sentence. Then do only that for 20 minutes.\n\n#focusmusic #study #lofi #ambient",
-     "themes": [
-      "health",
-      "productivity"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "집중이 필요할 때 — 20초 숨 고르기",
-       "description": "일이 손에 안 잡힐 때, 20초만 준비하는 음악입니다.\n창문 열기 → 할 일 한 문장으로 적기 → 그 한 문장만 20분."
-      },
-      "ja": {
-       "title": "集中したいときに — 20秒の準備",
-       "description": "仕事が始まらないときの20秒。\n窓を開ける → やることを一文で書く → その一文だけ20分。"
-      },
-      "es": {
-       "title": "¿No puedes concentrarte? 20 segundos primero",
-       "description": "Cuando el trabajo no arranca, dale 20 segundos de preparación.\nAbre la ventana. Escribe la tarea en una frase. Haz solo eso 20 minutos."
-      }
-     }
     },
-    {
-     "id": "ht-04",
-     "title": "A Night You Don't Have to Do Anything",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · NIGHT",
-       "head": "A night where\nyou don't have to do anything",
-       "sub": "Put the phone a little further"
+    "maeum": {
+      "name": "마음백과",
+      "handle": "@maeumbaekgwa",
+      "channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw",
+      "account": "wewinjps1@gmail.com",
+      "token_env": "YOUTUBE_REFRESH_TOKEN_MAEUM",
+      "concept": "책 속 팩트·와닿는 문장을 20초 안에 던지고 → 한 줄 여운 → 책 소개로 닫는 숏폼. 핵심은 우리 말로 요약·해설(원문 복제 0, 인용은 짧게) · 다국어 자막·설명(en·ja·es) · 설명란과 첫 댓글에 눌리는 구입 경로(쿠팡 도서·동종 제휴 수수료).",
+      "language": "ko",
+      "enabled": true,
+      "privacy": "public",
+      "schedule": {
+        "daily": 1,
+        "at": "19:00",
+        "gap_min": 240
       },
-      {
-       "kicker": "",
-       "head": "Under the blanket,\nlet your shoulders drop",
-       "sub": "If it's hard, admit it's hard"
+      "theme": {
+        "bg_top": "#2a211c",
+        "bg_bottom": "#120d0a",
+        "accent": "#e5c9a8",
+        "accent_ink": "#2a1d10",
+        "ink": "#fbf6f0",
+        "ink_sub": "#cbbba8",
+        "font_head": "NanumGothic-Bold",
+        "font_body": "NanumGothic-Regular",
+        "kicker": "마음백과"
       },
-      {
-       "kicker": "",
-       "head": "Leave it\nto tomorrow's you",
-       "sub": "You don't have to finish today"
+      "audio": {
+        "style": "warm_calm",
+        "gain_db": -7
       },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "Sleep well —\nyou did enough today",
-       "sub": "See you next night"
+      "hashtags": [
+        "#책추천",
+        "#북스타그램",
+        "#독서",
+        "#자기계발",
+        "#책요약",
+        "#마음백과",
+        "#booktok",
+        "#bookrecommendations",
+        "#Shorts",
+        "#reading"
+      ],
+      "scripts": [
+        {
+          "id": "mb-book-01",
+          "book_title": "아주 작은 습관의 힘",
+          "book_author": "제임스 클리어",
+          "title": "1%가 쌓이면 37배가 됩니다 — 아주 작은 습관의 힘",
+          "title_en": "1% Better Every Day Adds Up to 37x — Atomic Habits",
+          "slides": [
+            {
+              "kicker": "책 한 권 · 1",
+              "head": "하루 1%면\n1년에 37배",
+              "sub": "큰 결심보다 작은 반복",
+              "en": "1% a day compounds to 37x a year"
+            },
+            {
+              "kicker": "책 한 권 · 2",
+              "head": "목표보다\n정체성",
+              "sub": "'운동을 한다'가 아니라 '운동하는 사람'",
+              "en": "Identity beats goals"
+            },
+            {
+              "kicker": "책 한 권 · 3",
+              "head": "의지 말고\n환경을 바꿉니다",
+              "sub": "눈에 보이면 하고, 안 보이면 안 합니다",
+              "en": "Design the environment, not willpower"
+            },
+            {
+              "kicker": "여운",
+              "head": "오늘 하나만\n바꾼다면",
+              "sub": "책상 위에 두는 것 하나",
+              "en": "Change one thing on your desk today"
+            },
+            {
+              "kicker": "책 소개",
+              "head": "아주 작은\n습관의 힘",
+              "sub": "제임스 클리어 · 구입 경로는 설명란·댓글",
+              "en": "Atomic Habits — James Clear"
+            }
+          ],
+          "caption": "하루 1%가 1년이면 37배가 됩니다. 이건 의지의 문제가 아니라 설계의 문제라는 게 이 책의 핵심입니다.\n\n① 목표보다 '어떤 사람이 될지'를 먼저 정하기\n② 의지 대신 환경 바꾸기 — 눈에 보이면 하게 됩니다\n③ 오늘 책상 위에 두는 것 하나만 바꾸기\n\n책 제목: 아주 작은 습관의 힘 (제임스 클리어).구입 경로는 설명란과 첫 댓글에 있습니다.",
+          "caption_en": "1% a day compounds to 37 times in a year. The book's point is that this is design, not willpower.\n\n1. Choose the person you want to become, not the goal\n2. Change the environment instead of relying on willpower\n3. Change one thing on your desk today\n\nBook: Atomic Habits by James Clear. Purchase link in the description and first comment.",
+          "i18n": {
+            "en": {
+              "title": "1% Better Every Day Adds Up to 37x — Atomic Habits",
+              "description": "1% a day compounds to 37 times a year. Design beats willpower. Book: Atomic Habits by James Clear."
+            },
+            "ja": {
+              "title": "毎日1%の積み重ねが1年で37倍に — 『複利で伸びる1つの習慣』",
+              "description": "毎日1%は1年で37倍。意志より設計。書籍: 『複利で伸びる1つの習慣』ジェームズ・クリアー。"
+            },
+            "es": {
+              "title": "1% al día se convierte en 37 veces al año — Hábitos atómicos",
+              "description": "Un 1% diario compone 37 veces en un año. El diseño vence a la fuerza de voluntad. Libro: Hábitos atómicos, James Clear."
+            }
+          },
+          "book_search": "https://www.coupang.com/np/search?q=%EC%95%84%EC%A3%BC%20%EC%9E%91%EC%9D%80%20%EC%8A%B5%EA%B4%80%EC%9D%98%20%ED%9E%98",
+          "themes": [
+            "books",
+            "selfhelp"
+          ],
+          "book_link": "https://litt.ly/moneyarchivelab"
+        },
+        {
+          "id": "mb-book-02",
+          "book_title": "미움받을 용기",
+          "book_author": "기시미 이치로·고가 후미타케",
+          "title": "남의 과제까지 지고 있었나요 — 미움받을 용기",
+          "title_en": "Whose Task Is It? — The Courage to Be Disliked",
+          "slides": [
+            {
+              "kicker": "책 한 권 · 1",
+              "head": "남의 과제까지\n지고 있진 않나요",
+              "sub": "결과를 결정하는 건 그 사람",
+              "en": "Are you carrying someone else's task?"
+            },
+            {
+              "kicker": "책 한 권 · 2",
+              "head": "과제를\n나눕니다",
+              "sub": "내가 할 일과 남이 할 일을 가르기",
+              "en": "Separate your task from theirs"
+            },
+            {
+              "kicker": "책 한 권 · 3",
+              "head": "칭찬보다\n감사",
+              "sub": "평가하지 않고 고마움을 말하기",
+              "en": "Gratitude instead of judgment"
+            },
+            {
+              "kicker": "여운",
+              "head": "오늘 한 번\n물어보세요",
+              "sub": "'이건 누구의 과제인가'",
+              "en": "Ask: whose task is this?"
+            },
+            {
+              "kicker": "책 소개",
+              "head": "미움받을\n용기",
+              "sub": "기시미 이치로 · 구입 경로는 설명란·댓글",
+              "en": "The Courage to Be Disliked"
+            }
+          ],
+          "caption": "남의 기대를 다 지고 가면 내 몫이 남지 않습니다. 이 책이 던지는 질문은 '이건 누구의 과제인가'입니다.\n\n① 결과의 책임이 그 사람에게 있으면 그건 그 사람의 과제\n② 나는 내 과제에만 최선을 다하기\n③ 평가 대신 감사 한마디\n\n책: 미움받을 용기 (기시미 이치로·고가 후미타케). 구입 경로는 설명란·첫 댓글.",
+          "caption_en": "If you carry everyone's expectations, nothing is left for you. The question this book asks is: whose task is this?\n\n1. If the outcome belongs to them, it is their task\n2. Do your best on your own task only\n3. Say thank you instead of judging\n\nBook: The Courage to Be Disliked. Link in the description and first comment.",
+          "i18n": {
+            "en": {
+              "title": "Whose Task Is It? — The Courage to Be Disliked",
+              "description": "Carrying everyone's expectations leaves nothing for you. Ask: whose task is this? Book: The Courage to Be Disliked."
+            },
+            "ja": {
+              "title": "その課題は誰のものか — 『嫌われる勇気』",
+              "description": "他人の期待を全部背負うと自分の分が残りません。「これは誰の課題か」を問う一冊。"
+            },
+            "es": {
+              "title": "¿De quién es esa tarea? — El coraje de ser despreciado",
+              "description": "Cargar con las expectativas de todos no deja nada para ti. Pregunta: ¿de quién es esta tarea?"
+            }
+          },
+          "book_search": "https://www.coupang.com/np/search?q=%EB%AF%B8%EC%9B%80%EB%B0%9B%EC%9D%84%20%EC%9A%A9%EA%B8%B0",
+          "themes": [
+            "books",
+            "selfhelp"
+          ],
+          "book_link": "https://litt.ly/moneyarchivelab"
+        },
+        {
+          "id": "mb-book-03",
+          "book_title": "부자 아빠 가난한 아빠",
+          "book_author": "로버트 기요사키",
+          "title": "월급이 남지 않는 이유 — 부자 아빠 가난한 아빠",
+          "title_en": "Why Your Salary Never Stays — Rich Dad Poor Dad",
+          "slides": [
+            {
+              "kicker": "책 한 권 · 1",
+              "head": "내 집은\n자산일까요",
+              "sub": "돈이 들어오면 자산, 나가면 부채",
+              "en": "Does your house put money in your pocket?"
+            },
+            {
+              "kicker": "책 한 권 · 2",
+              "head": "월급이 오면\n지출도 온다",
+              "sub": "소득이 늘면 부채도 같이 늘어납니다",
+              "en": "Income up, expenses up"
+            },
+            {
+              "kicker": "책 한 권 · 3",
+              "head": "현금흐름을\n먼저 봅니다",
+              "sub": "얼마 버는지보다 어디로 나가는지",
+              "en": "Watch the cash flow first"
+            },
+            {
+              "kicker": "여운",
+              "head": "이번 달\n한 줄만",
+              "sub": "돈이 나가는 항목 하나 정리",
+              "en": "Clean up one outgoing line this month"
+            },
+            {
+              "kicker": "책 소개",
+              "head": "부자 아빠\n가난한 아빠",
+              "sub": "로버트 기요사키 · 구입 경로는 설명란·댓글",
+              "en": "Rich Dad Poor Dad"
+            }
+          ],
+          "caption": "월급이 남지 않는 이유는 버는 돈이 적어서만이 아닙니다. 이 책은 '자산'과 '부채'를 현금흐름으로 다시 정의합니다.\n\n① 내 주머니에 돈을 넣으면 자산, 빼가면 부채\n② 소득이 늘면 지출도 같이 늘어나는 구조를 먼저 보기\n③ 이번 달 돈이 나가는 항목 하나만 정리\n\n책: 부자 아빠 가난한 아빠 (로버트 기요사키). 구입 경로는 설명란·첫 댓글.",
+          "caption_en": "Your salary does not stay because of cash flow, not only because it is small. This book redefines assets and liabilities by cash flow.\n\n1. If it puts money in your pocket, it is an asset; if it takes money out, a liability\n2. Notice how income growth pulls expenses up\n3. Clean up one outgoing line this month\n\nBook: Rich Dad Poor Dad. Link in the description and first comment.",
+          "i18n": {
+            "en": {
+              "title": "Why Your Salary Never Stays — Rich Dad Poor Dad",
+              "description": "Cash flow decides whether money stays. If it puts money in your pocket it is an asset; if it takes money out, a liability."
+            },
+            "ja": {
+              "title": "給料が残らない理由 — 『金持ち父さん 貧乏父さん』",
+              "description": "お金が残るかどうかはキャッシュフローで決まります。ポケットにお金を入れるものが資産、出ていくものが負債。"
+            },
+            "es": {
+              "title": "Por qué tu sueldo no se queda — Padre Rico, Padre Pobre",
+              "description": "El flujo de efectivo decide si el dinero se queda. Si mete dinero en tu bolsillo es un activo; si lo saca, un pasivo."
+            }
+          },
+          "book_search": "https://www.coupang.com/np/search?q=%EB%B6%80%EC%9E%90%20%EC%95%84%EB%B9%A0%20%EA%B0%80%EB%82%9C%ED%95%9C%20%EC%95%84%EB%B9%A0",
+          "themes": [
+            "books",
+            "selfhelp"
+          ],
+          "book_link": "https://litt.ly/moneyarchivelab"
+        },
+        {
+          "id": "mb-book-04",
+          "book_title": "원씽",
+          "book_author": "게리 켈러·제이 파파산",
+          "title": "다 잘하려다 다 놓쳤다면 — 원씽",
+          "title_en": "The One Thing — When Doing Everything Means Nothing Lands",
+          "slides": [
+            {
+              "kicker": "책 한 권 · 1",
+              "head": "다 잘하려다\n다 놓칩니다",
+              "sub": "동시에 여러 개는 평균으로 수렴",
+              "en": "Doing everything lands you in the average"
+            },
+            {
+              "kicker": "책 한 권 · 2",
+              "head": "하나를 고르면\n나머지가 쉬워집니다",
+              "sub": "도미노처럼 쓰러지는 첫 조각",
+              "en": "One domino knocks down the rest"
+            },
+            {
+              "kicker": "책 한 권 · 3",
+              "head": "질문 하나",
+              "sub": "'지금 할 수 있는 단 하나는?'",
+              "en": "What is the one thing I can do now?"
+            },
+            {
+              "kicker": "여운",
+              "head": "오늘의\n첫 조각",
+              "sub": "가장 작은 도미노 하나",
+              "en": "Pick the smallest first domino"
+            },
+            {
+              "kicker": "책 소개",
+              "head": "원씽",
+              "sub": "게리 켈러 · 구입 경로는 설명란·댓글",
+              "en": "The One Thing"
+            }
+          ],
+          "caption": "다 잘하려다 다 놓쳤다면, 원씽이 던지는 질문은 하나입니다. 여러 개를 동시에 잘하려면 결국 평균이 됩니다.\n\n① 지금 할 수 있는 '단 하나'를 질문으로 찾기\n② 그 하나가 나머지를 쉽게 만드는지 확인\n③ 오늘 가장 작은 첫 조각 하나만 움직이기\n\n책: 원씽 (게리 켈러·제이 파파산). 구입 경로는 설명란·첫 댓글.",
+          "caption_en": "If doing everything left you with nothing, The One Thing asks a single question. Trying to do everything lands you at the average.\n\n1. Ask what is the one thing you can do now\n2. Check whether that one makes the rest easier\n3. Move the smallest first piece today\n\nBook: The One Thing. Link in the description and first comment.",
+          "i18n": {
+            "en": {
+              "title": "The One Thing — When Doing Everything Means Nothing Lands",
+              "description": "Trying to do everything lands you at the average. Pick one domino and push it."
+            },
+            "ja": {
+              "title": "全部やろうとして全部逃したなら — 『ONE THING』",
+              "description": "全部を同時にやろうとすると平均に落ち着きます。一つを選び、ドミノを倒す。"
+            },
+            "es": {
+              "title": "La única cosa — cuando hacerlo todo no logra nada",
+              "description": "Intentar hacerlo todo te deja en el promedio. Elige un dominó y empújalo."
+            }
+          },
+          "book_search": "https://www.coupang.com/np/search?q=%EC%9B%90%EC%94%BD",
+          "themes": [
+            "books",
+            "selfhelp"
+          ],
+          "book_link": "https://litt.ly/moneyarchivelab"
+        }
+      ],
+      "global": {
+        "mode": "bilingual",
+        "primary": "ko",
+        "defaultLanguage": "ko-KR",
+        "defaultAudioLanguage": "ko-KR",
+        "locales": [
+          "en",
+          "ja",
+          "es"
+        ],
+        "tags_en": [
+          "psychology",
+          "relationships",
+          "boundaries",
+          "self esteem",
+          "communication",
+          "korean shorts"
+        ],
+        "hashtags_en": [
+          "#psychology",
+          "#relationships",
+          "#selfesteem",
+          "#boundaries",
+          "#shorts"
+        ]
+      },
+      "cta_i18n": {
+        "ko": "📚 책 구입 경로는 설명란과 첫 댓글에 있습니다.",
+        "en": "📚 Purchase link is in the description and the first comment.",
+        "ja": "📚 購入リンクは説明欄と最初のコメントにあります。",
+        "es": "📚 El enlace de compra está en la descripción y en el primer comentario."
+      },
+      "format": "book_fact_20s",
+      "book": {
+        "link": "https://litt.ly/moneyarchivelab",
+        "search": "https://www.coupang.com/np/search?q=%EC%B1%85",
+        "rule": "책별 쿠팡파트너스 단축 링크가 발급되면 book.link(또는 스크립트의 book_link)에 그 주소를 넣는다 — 설명란과 첫 댓글이 같은 값으로 자동 갱신된다. 본문 복제 금지 · 요약·해설은 자체 작성 · 인용은 1~2문장.",
+        "disclosure": "이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다."
       }
-     ],
-     "caption": "Twenty seconds before sleep. Drop your shoulders and just breathe.\n\nYou don't have to finish everything today. Leave it to tomorrow's you.\n\n#sleepmusic #nightambient #calm #breathe",
-     "themes": [
-      "health"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "아무것도 안 해도 되는 밤",
-       "description": "잠들기 전 20초. 이불 속에서 어깨를 내리고 숨만 고르세요.\n오늘 다 끝내지 않아도 됩니다. 내일의 나에게 맡겨두기."
-      },
-      "ja": {
-       "title": "何もしなくていい夜",
-       "description": "眠る前の20秒。布団の中で肩を下げて、呼吸だけ整えてください。\n今日すべて終わらせなくても大丈夫。明日の自分に任せましょう。"
-      },
-      "es": {
-       "title": "Una noche en la que no tienes que hacer nada",
-       "description": "Veinte segundos antes de dormir. Baja los hombros y solo respira.\nNo tienes que terminar todo hoy. Déjalo para el tú de mañana."
-      }
-     }
     }
-   ],
-   "global": {
-    "mode": "english",
-    "primary": "en",
-    "defaultLanguage": "en-US",
-    "defaultAudioLanguage": "en-US",
-    "locales": [
-     "ko",
-     "ja",
-     "es"
-    ],
-    "tags_en": [
-     "sleep music",
-     "ambient",
-     "night music",
-     "focus music",
-     "relaxing",
-     "calm",
-     "healing",
-     "shorts"
-    ],
-    "hashtags_en": [
-     "#sleepmusic",
-     "#ambient",
-     "#calmmusic",
-     "#focusmusic",
-     "#healing",
-     "#shorts"
-    ]
-   },
-   "cta_i18n": {
-    "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
-   },
-   "scripts_ko": [
-    {
-     "id": "ht-01",
-     "title": "새벽 세 시의 방 — 잠이 안 오는 밤",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · 수면",
-       "head": "새벽 세 시,\n눈이 말똥말똥",
-       "sub": "불을 다 끄고 소리만 남겨요"
-      },
-      {
-       "kicker": "",
-       "head": "숨을 네 번\n천천히",
-       "sub": "들이쉬고 — 조금 더 길게 내쉬기"
-      },
-      {
-       "kicker": "",
-       "head": "생각은\n내일로 미뤄도 됩니다",
-       "sub": "지금 떠오른 건 메모 한 줄로"
-      },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "오늘은 여기까지\n해도 괜찮아요",
-       "sub": "3분만 그대로 있어보기"
-      }
-     ],
-     "caption": "잠이 안 오는 밤에 트는 짧은 음악. 소리를 조금만 올려 주세요.\n\n불을 끄고, 숨을 네 번 천천히. 지금 떠오른 생각은 메모 한 줄로 내려놓으면 됩니다.\n\n#수면음악 #힐링 #잠잘오는음악",
-     "themes": [
-      "health"
-     ]
-    },
-    {
-     "id": "ht-02",
-     "title": "비가 그친 뒤의 골목",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · 새벽",
-       "head": "비가 그친 뒤의\n골목",
-       "sub": "젖은 냄새만 남은 시간"
-      },
-      {
-       "kicker": "",
-       "head": "우산을 접고\n잠깐 서 있기",
-       "sub": "집에 가는 길을 조금 늦춰도"
-      },
-      {
-       "kicker": "",
-       "head": "오늘 하루도\n지나갔습니다",
-       "sub": "잘한 것 하나만 떠올려 보기"
-      },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "천천히 걸어도\n늦지 않아요",
-       "sub": "이 20초는 당신 것입니다"
-      }
-     ],
-     "caption": "비가 그친 뒤의 골목 같은 20초. 불을 낮추고 들러 주세요.\n\n우산을 접고 잠깐 서 있기. 오늘 잘한 것 하나만 떠올려 보기.\n\n#새벽감성 #힐링음악 #수면음악",
-     "themes": [
-      "health"
-     ]
-    },
-    {
-     "id": "ht-03",
-     "title": "집중이 필요할 때 — 20초 숨 고르기",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · 집중",
-       "head": "집중이 필요할 때\n20초",
-       "sub": "일 시작 전에 한 번"
-      },
-      {
-       "kicker": "",
-       "head": "창문을 열고\n공기부터",
-       "sub": "몸이 먼저 깨어나야 합니다"
-      },
-      {
-       "kicker": "",
-       "head": "할 일 하나만\n크게 적기",
-       "sub": "목록 말고 한 문장"
-      },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "그 한 문장만\n20분",
-       "sub": "나머지는 그다음에"
-      }
-     ],
-     "caption": "일이 손에 안 잡힐 때, 20초만 준비하는 음악입니다.\n\n창문 열기 → 할 일 한 문장으로 적기 → 그 한 문장만 20분.\n\n#집중 #공부음악 #로파이 #Shorts",
-     "themes": [
-      "health",
-      "productivity"
-     ]
-    },
-    {
-     "id": "ht-04",
-     "title": "아무것도 안 해도 되는 밤",
-     "slides": [
-      {
-       "kicker": "HAPPYTREE · 밤",
-       "head": "아무것도 안 해도\n되는 밤",
-       "sub": "핸드폰은 조금 멀리"
-      },
-      {
-       "kicker": "",
-       "head": "이불 속에서\n어깨를 내리기",
-       "sub": "힘들면 힘들다고 인정하고"
-      },
-      {
-       "kicker": "",
-       "head": "내일의 나에게\n맡겨두기",
-       "sub": "오늘 다 끝내지 않아도 됩니다"
-      },
-      {
-       "kicker": "HAPPYTREE",
-       "head": "잘 자요,\n오늘도 수고했어요",
-       "sub": "다음 밤에 또 봐요"
-      }
-     ],
-     "caption": "잠들기 전 20초. 이불 속에서 어깨를 내리고 숨만 고르세요.\n\n오늘 다 끝내지 않아도 됩니다. 내일의 나에게 맡겨두기.\n\n#수면음악 #밤 #힐링",
-     "themes": [
-      "health"
-     ]
-    }
-   ]
-  },
-  "elysian": {
-   "name": "Elysian Healing Music",
-   "handle": "@elysian1004music",
-   "channel_id": "UCJdK5nlAcw4nQr6YFQuXjeQ",
-   "account": "vudtpvudtp@naver.com",
-   "token_env": "YOUTUBE_REFRESH_TOKEN_ELYSIAN",
-   "concept": "영문 글로벌 감성·자기계발 숏폼 (감성 피아노·어쿠스틱·로파이)",
-   "language": "en",
-   "enabled": true,
-   "privacy": "public",
-   "schedule": {
-    "daily": 1,
-    "at": "19:00",
-    "gap_min": 240
-   },
-   "theme": {
-    "bg_top": "#1b1430",
-    "bg_bottom": "#0a0713",
-    "accent": "#e8b4a0",
-    "accent_ink": "#2b1712",
-    "ink": "#f7f3ff",
-    "ink_sub": "#bdb2d6",
-    "font_head": "IBMPlexSansKR-Bold",
-    "font_body": "IBMPlexSansKR-Regular",
-    "kicker": "ELYSIAN · CALM"
-   },
-   "audio": {
-    "style": "lofi_piano",
-    "gain_db": -3
-   },
-   "hashtags": [
-    "#lofi",
-    "#calm",
-    "#selfcare",
-    "#Shorts",
-    "#ambient",
-    "#study",
-    "#shorts"
-   ],
-   "scripts": [
-    {
-     "id": "el-01",
-     "title": "You don't have to be fast",
-     "slides": [
-      {
-       "kicker": "ELYSIAN",
-       "head": "You don't have\nto be fast.",
-       "sub": "Just steady."
-      },
-      {
-       "kicker": "",
-       "head": "One small thing.\nThen one more.",
-       "sub": "That is how a week changes."
-      },
-      {
-       "kicker": "",
-       "head": "Put the phone\ndown for 20 seconds.",
-       "sub": "Look at something far away."
-      },
-      {
-       "kicker": "ELYSIAN",
-       "head": "Breathe out\nlonger than you breathe in.",
-       "sub": "Then begin again."
-      }
-     ],
-     "caption": "You don't have to be fast. Just steady.\n\nOne small thing. Then one more. That is how a week changes.\n\n#calm #selfcare #lofi",
-     "themes": [
-      "selfhelp"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "빠르지 않아도 됩니다",
-       "description": "빠르지 않아도 됩니다. 꾸준하면 됩니다.\n작은 일 하나, 그리고 또 하나. 한 주가 그렇게 바뀝니다.\n20초만 폰을 내려놓고 먼 곳을 보세요. 숨은 들이쉬는 것보다 길게 내쉬세요."
-      },
-      "ja": {
-       "title": "急がなくていい",
-       "description": "急がなくていい。ただ、続ければいい。\n小さなことを一つ、また一つ。一週間はそうやって変わります。\n20秒だけスマホを置いて遠くを見てください。息は吸うより長く吐いて。"
-      },
-      "es": {
-       "title": "No tienes que ir rápido",
-       "description": "No hace falta ir rápido. Basta con ser constante.\nUna cosa pequeña. Luego otra. Así cambia una semana.\nDeja el teléfono 20 segundos y mira algo lejos. Exhala más largo de lo que inhalas."
-      }
-     }
-    },
-    {
-     "id": "el-02",
-     "title": "The quiet hour",
-     "slides": [
-      {
-       "kicker": "ELYSIAN",
-       "head": "The quiet hour\nthat changes your day",
-       "sub": "Not the busiest one."
-      },
-      {
-       "kicker": "",
-       "head": "Wake up 20 minutes\nbefore the noise.",
-       "sub": "No feed. No messages."
-      },
-      {
-       "kicker": "",
-       "head": "Write one sentence:\nwhat matters today.",
-       "sub": "One is enough."
-      },
-      {
-       "kicker": "ELYSIAN",
-       "head": "Protect that hour\nlike an appointment.",
-       "sub": "It is one."
-      }
-     ],
-     "caption": "The quiet hour that changes your day is not the busiest one.\n\nWake up 20 minutes before the noise. No feed. No messages. Write one sentence about what matters today.\n\n#morningroutine #calm #focus",
-     "themes": [
-      "selfhelp",
-      "productivity"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "하루를 바꾸는 조용한 한 시간",
-       "description": "하루를 바꾸는 건 가장 바쁜 시간이 아니라 조용한 한 시간입니다.\n소음보다 20분 먼저 일어나세요. 피드도, 메시지도 없이.\n오늘 중요한 것 한 문장만 적으세요. 한 문장이면 충분합니다."
-      },
-      "ja": {
-       "title": "一日を変える静かな一時間",
-       "description": "一日を変えるのは、一番忙しい時間ではなく静かな一時間です。\n騒がしくなる20分前に起きてください。フィードもメッセージも見ないで。\n今日大切なことを一文だけ書く。一文で十分です。"
-      },
-      "es": {
-       "title": "La hora tranquila que cambia tu día",
-       "description": "La hora que cambia tu día no es la más ocupada.\nLevántate 20 minutos antes del ruido. Sin feeds, sin mensajes.\nEscribe una frase sobre lo que importa hoy. Con una basta."
-      }
-     }
-    },
-    {
-     "id": "el-03",
-     "title": "Say less, mean more",
-     "slides": [
-      {
-       "kicker": "ELYSIAN",
-       "head": "Say less.\nMean more.",
-       "sub": "A quiet kind of confidence."
-      },
-      {
-       "kicker": "",
-       "head": "Pause before\nyou answer.",
-       "sub": "Two seconds is allowed."
-      },
-      {
-       "kicker": "",
-       "head": "Ask one real\nquestion.",
-       "sub": "Instead of a compliment."
-      },
-      {
-       "kicker": "ELYSIAN",
-       "head": "People remember\nhow you listened.",
-       "sub": "Not how fast you spoke."
-      }
-     ],
-     "caption": "Say less. Mean more.\n\nPause before you answer. Ask one real question. People remember how you listened, not how fast you spoke.\n\n#confidence #calm #relationships",
-     "themes": [
-      "selfhelp"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "말은 줄이고 뜻은 깊게",
-       "description": "말은 줄이고 뜻은 깊게 — 조용한 자신감입니다.\n대답하기 전에 두 초만 멈추세요. 허락된 시간입니다.\n칭찬 대신 진짜 질문 하나를 하세요. 사람은 말의 속도가 아니라 듣는 방식을 기억합니다."
-      },
-      "ja": {
-       "title": "言葉を減らし、意味を深く",
-       "description": "言葉を減らし、意味を深く。静かな自信です。\n答える前に二秒待つ。それでいいのです。\nお世辞の代わりに本当の質問を一つ。人は話す速さではなく聞き方を覚えています。"
-      },
-      "es": {
-       "title": "Di menos, significa más",
-       "description": "Di menos y significa más: una confianza silenciosa.\nHaz una pausa de dos segundos antes de responder. Es válido.\nHaz una pregunta real en lugar de un cumplido. La gente recuerda cómo escuchaste."
-      }
-     }
-    },
-    {
-     "id": "el-04",
-     "title": "Small rooms, big calm",
-     "slides": [
-      {
-       "kicker": "ELYSIAN",
-       "head": "Small rooms,\nbig calm",
-       "sub": "You do not need more space."
-      },
-      {
-       "kicker": "",
-       "head": "Clear one surface.",
-       "sub": "Just one. Tonight."
-      },
-      {
-       "kicker": "",
-       "head": "Warm one light.",
-       "sub": "Turn the big one off."
-      },
-      {
-       "kicker": "ELYSIAN",
-       "head": "Stay there\nfor a minute.",
-       "sub": "That is the whole ritual."
-      }
-     ],
-     "caption": "Small rooms, big calm. You do not need more space.\n\nClear one surface. Warm one light. Stay there for a minute.\n\n#slowliving #calm #home",
-     "themes": [
-      "home",
-      "selfhelp"
-     ],
-     "i18n": {
-      "ko": {
-       "title": "좁은 방에도 큰 고요",
-       "description": "좁은 방에도 큰 고요가 있습니다. 더 넓은 공간이 필요하진 않습니다.\n표면 하나만 비우세요. 딱 하나, 오늘 밤.\n조명 하나만 켜세요. 큰 불은 끄고요. 그 자리에 1분만 머무르세요."
-      },
-      "ja": {
-       "title": "小さな部屋に大きな静けさ",
-       "description": "小さな部屋にも大きな静けさはあります。もっと広い空間はいりません。\n面を一つだけ片づける。今夜、一つだけで。\n明かりを一つだけ点ける。大きな照明は消して。そこで一分だけ過ごしてください。"
-      },
-      "es": {
-       "title": "Cuartos pequeños, calma grande",
-       "description": "No necesitas más espacio para tener calma.\nDespeja una superficie. Solo una. Esta noche.\nEnciende una luz cálida y apaga la grande. Quédate ahí un minuto."
-      }
-     }
-    }
-   ],
-   "global": {
-    "mode": "english",
-    "primary": "en",
-    "defaultLanguage": "en-US",
-    "defaultAudioLanguage": "en-US",
-    "locales": [
-     "ko",
-     "ja",
-     "es"
-    ],
-    "tags_en": [
-     "lofi",
-     "calm music",
-     "ambient",
-     "self care",
-     "study music",
-     "relaxing piano",
-     "mindful",
-     "shorts"
-    ],
-    "hashtags_en": [
-     "#lofi",
-     "#calm",
-     "#selfcare",
-     "#ambient",
-     "#study",
-     "#shorts"
-    ]
-   },
-   "cta_i18n": {
-    "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
-   }
-  },
-  "maeum": {
-   "name": "마음백과",
-   "handle": "@maeumbaekgwa",
-   "channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw",
-   "account": "wewinjps1@gmail.com",
-   "token_env": "YOUTUBE_REFRESH_TOKEN_MAEUM",
-   "concept": "심리·인간관계·위로 명언 숏폼 (진단·치료 단정 금지, 사례는 가상)",
-   "language": "ko",
-   "enabled": true,
-   "privacy": "public",
-   "schedule": {
-    "daily": 1,
-    "at": "19:00",
-    "gap_min": 240
-   },
-   "theme": {
-    "bg_top": "#2a211c",
-    "bg_bottom": "#120d0a",
-    "accent": "#e5c9a8",
-    "accent_ink": "#2a1d10",
-    "ink": "#fbf6f0",
-    "ink_sub": "#cbbba8",
-    "font_head": "NanumGothic-Bold",
-    "font_body": "NanumGothic-Regular",
-    "kicker": "마음백과"
-   },
-   "audio": {
-    "style": "warm_calm",
-    "gain_db": -7
-   },
-   "hashtags": [
-    "#심리",
-    "#인간관계",
-    "#위로",
-    "#Shorts",
-    "#psychology",
-    "#relationships",
-    "#selfesteem",
-    "#boundaries",
-    "#shorts"
-   ],
-   "scripts": [
-    {
-     "id": "mb-01",
-     "title": "약속을 자꾸 미루는 사람",
-     "slides": [
-      {
-       "kicker": "마음백과 · 관계",
-       "head": "약속을 자꾸\n미루는 사람",
-       "sub": "게으름만은 아닐 수 있습니다",
-       "en": "Not just laziness"
-      },
-      {
-       "kicker": "",
-       "head": "미루기는\n감정을 피하는\n방식에 가깝다고\n설명됩니다",
-       "sub": "부담스러운 감정을 잠시 밀어내는 것",
-       "en": "Putting things off can be avoiding a feeling"
-      },
-      {
-       "kicker": "오늘 연습",
-       "head": "한 문장으로\n먼저 말해보기",
-       "sub": "\"이번 주는 어려울 것 같아\"",
-       "en": "Say it in one sentence"
-      },
-      {
-       "kicker": "마음백과",
-       "head": "당신은 어느 쪽에\n가깝나요?",
-       "sub": "미루는 사람 · 기다리는 사람",
-       "en": "Which side are you on?"
-      }
-     ],
-     "caption": "약속을 자꾸 미루는 사람. 미루는 건 게으름보다 감정을 피하는 방식에 가깝다고 설명됩니다.\n\n오늘 연습은 한 문장입니다. \"이번 주는 어려울 것 같아.\" 미루는 대신 먼저 말해보세요.\n\n#인간관계 #심리 #약속 #Shorts",
-     "themes": [
-      "selfhelp"
-     ],
-     "title_en": "People Who Keep Postponing Plans",
-     "caption_en": "Postponing plans is often less about laziness and more about avoiding an uncomfortable feeling.\n\nPractice today: one sentence — \"This week is hard for me.\" Say it early instead of postponing.\n\nGeneral information, not a diagnosis or treatment.",
-     "i18n": {
-      "en": {
-       "title": "People Who Keep Postponing Plans",
-       "description": "Postponing plans is often closer to avoiding an uncomfortable feeling than to laziness. Practice one sentence today: \"This week is hard for me.\" General information, not a diagnosis."
-      },
-      "ja": {
-       "title": "約束を先延ばしにする人",
-       "description": "先延ばしは怠けよりも、不快な感情を避ける方法に近いと説明されます。今日の練習は一文です。「今週は難しそうです」と先に伝えてみてください。※診断・治療ではありません。"
-      },
-      "es": {
-       "title": "Quienes siempre posponen los planes",
-       "description": "Posponer suele parecerse más a evitar una emoción incómoda que a pereza. Práctica de hoy: una frase, «Esta semana me cuesta». Información general, no un diagnóstico."
-      }
-     }
-    },
-    {
-     "id": "mb-02",
-     "title": "거절을 한 문장으로",
-     "slides": [
-      {
-       "kicker": "마음백과 · 경계",
-       "head": "거절을\n한 문장으로",
-       "sub": "설명을 길게 붙이지 않기",
-       "en": "One sentence is enough"
-      },
-      {
-       "kicker": "",
-       "head": "\"지금은\n어려워요.\"",
-       "sub": "이유를 다 말하지 않아도 됩니다",
-       "en": "\"Now is difficult.\""
-      },
-      {
-       "kicker": "",
-       "head": "상대의 반응을\n해석하지 않기",
-       "sub": "서운함은 상대의 몫입니다",
-       "en": "Don't interpret their reaction"
-      },
-      {
-       "kicker": "마음백과",
-       "head": "오늘은\n한 번만 연습",
-       "sub": "작은 부탁부터",
-       "en": "Practice once today"
-      }
-     ],
-     "caption": "\"지금은 어려워요.\" 거절은 이 한 문장으로 충분한 경우가 많습니다.\n\n이유를 길게 설명하면 대신 협상할 거리를 내주게 됩니다. 오늘은 작은 부탁 하나로 연습해보세요.\n\n#거절 #인간관계 #자존감",
-     "themes": [
-      "selfhelp"
-     ],
-     "title_en": "Say No in One Sentence",
-     "caption_en": "\"Now is difficult.\" For many requests, one sentence is enough.\n\nLong explanations give the other person something to negotiate with. Practice today with a small request.\n\nGeneral information, not a diagnosis or treatment.",
-     "i18n": {
-      "en": {
-       "title": "Say No in One Sentence",
-       "description": "\"Now is difficult.\" For many requests one sentence is enough. Long explanations give the other person something to negotiate with."
-      },
-      "ja": {
-       "title": "断りは一文で",
-       "description": "「今は難しいです」。断りはこの一文で足りる場合が多くあります。理由を長く説明すると交渉の材料を渡してしまいます。今日は小さなお願いで練習を。"
-      },
-      "es": {
-       "title": "Di que no en una frase",
-       "description": "«Ahora me resulta difícil». Para muchas peticiones una frase basta. Explicar demasiado da a la otra persona algo que negociar."
-      }
-     }
-    },
-    {
-     "id": "mb-03",
-     "title": "연락이 뜸해진 친구에게",
-     "slides": [
-      {
-       "kicker": "마음백과 · 관계",
-       "head": "연락이 뜸해진\n친구에게",
-       "sub": "안부는 짧을수록 좋습니다",
-       "en": "Short is better"
-      },
-      {
-       "kicker": "",
-       "head": "\"요즘 어떻게\n지내?\"",
-       "sub": "이 한 줄이면 충분",
-       "en": "\"How have you been?\""
-      },
-      {
-       "kicker": "",
-       "head": "답이 늦어도\n괜찮습니다",
-       "sub": "연락은 시험이 아닙니다",
-       "en": "A late reply is fine"
-      },
-      {
-       "kicker": "마음백과",
-       "head": "오늘 한 명에게만\n보내보기",
-       "sub": "관계는 한 번의 연락으로 이어집니다",
-       "en": "Send it to one person today"
-      }
-     ],
-     "caption": "연락이 뜸해진 친구에게는 \"요즘 어떻게 지내?\" 한 줄이면 충분합니다.\n\n답이 늦어도 괜찮습니다. 연락은 시험이 아니라 안부입니다.\n\n#친구 #인간관계 #안부",
-     "themes": [
-      "selfhelp"
-     ],
-     "title_en": "To a Friend You Haven't Texted",
-     "caption_en": "\"How have you been?\" — one line is enough for a friend you haven't contacted in a while.\n\nA late reply is fine. Reaching out is not a test.\n\nGeneral information, not a diagnosis or treatment.",
-     "i18n": {
-      "en": {
-       "title": "To a Friend You Haven't Texted",
-       "description": "\"How have you been?\" One line is enough for a friend you haven't contacted in a while. A late reply is fine — reaching out is not a test."
-      },
-      "ja": {
-       "title": "連絡が途絶えた友達に",
-       "description": "「最近どうしてる？」の一行で十分です。返事が遅れても大丈夫。連絡は試験ではありません。"
-      },
-      "es": {
-       "title": "A un amigo con el que perdiste contacto",
-       "description": "«¿Cómo has estado?» basta para un amigo al que no escribes hace tiempo. Que responda tarde está bien: escribir no es un examen."
-      }
-     }
-    },
-    {
-     "id": "mb-04",
-     "title": "칭찬을 못 받아들이는 사람",
-     "slides": [
-      {
-       "kicker": "마음백과 · 자존감",
-       "head": "칭찬을 못\n받아들이는 사람",
-       "sub": "\"아니에요\"가 먼저 나온다면",
-       "en": "\"No, not really\" comes first"
-      },
-      {
-       "kicker": "",
-       "head": "칭찬은\n평가가 아닙니다",
-       "sub": "상대가 느낀 것을 말한 것",
-       "en": "A compliment is not a rating"
-      },
-      {
-       "kicker": "",
-       "head": "\"고마워요\"\n한마디로",
-       "sub": "부정하지 않아도 됩니다",
-       "en": "Just say thank you"
-      },
-      {
-       "kicker": "마음백과",
-       "head": "오늘 칭찬 하나는\n그냥 받아보기",
-       "sub": "설명은 다음에",
-       "en": "Accept one today"
-      }
-     ],
-     "caption": "칭찬을 못 받아들이는 사람은 대개 \"아니에요\"가 먼저 나옵니다.\n\n칭찬은 평가가 아니라 상대가 느낀 것의 표현입니다. 오늘 하나는 \"고마워요\"로 받아보세요.\n\n#자존감 #칭찬 #인간관계",
-     "themes": [
-      "selfhelp"
-     ],
-     "title_en": "When Compliments Are Hard to Accept",
-     "caption_en": "If \"no, not really\" comes out first, a compliment can feel like an evaluation.\n\nIt is not. It is what the other person felt. Today, accept one with \"thank you.\"\n\nGeneral information, not a diagnosis or treatment.",
-     "i18n": {
-      "en": {
-       "title": "When Compliments Are Hard to Accept",
-       "description": "If \"no, not really\" comes out first, a compliment can feel like an evaluation. It is not — it is what the other person felt. Accept one today with \"thank you.\""
-      },
-      "ja": {
-       "title": "褒め言葉を受け取れない人",
-       "description": "「いえいえ」が先に出るなら、褒め言葉を評価のように感じているのかもしれません。褒め言葉は評価ではなく相手が感じたこと。今日は一つだけ「ありがとう」で受け取ってください。"
-      },
-      "es": {
-       "title": "Cuando cuesta aceptar un cumplido",
-       "description": "Si lo primero que dices es «no, nada que ver», un cumplido puede sentirse como una evaluación. No lo es: es lo que la otra persona sintió. Hoy acepta uno con «gracias»."
-      }
-     }
-    }
-   ],
-   "global": {
-    "mode": "bilingual",
-    "primary": "ko",
-    "defaultLanguage": "ko-KR",
-    "defaultAudioLanguage": "ko-KR",
-    "locales": [
-     "en",
-     "ja",
-     "es"
-    ],
-    "tags_en": [
-     "psychology",
-     "relationships",
-     "boundaries",
-     "self esteem",
-     "communication",
-     "korean shorts"
-    ],
-    "hashtags_en": [
-     "#psychology",
-     "#relationships",
-     "#selfesteem",
-     "#boundaries",
-     "#shorts"
-    ]
-   },
-   "cta_i18n": {
-    "en": "Free calculators & digital downloads:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
-    "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
-   }
   }
- }
 }

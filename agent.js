@@ -22,12 +22,44 @@
   var MAX_REPAIR = 3;           // 단계별 재시도 상한
   var MAX_STEPS = 5;
 
+  /* ── 브랜드 ────────────────────────────────────────────────────────────────
+     이 파일 하나를 두 앱이 같이 쓴다(캡틴 AI · 새벽엔진 믿음AI).
+     화면 이름은 호스트 페이지가 window.AGENT_BRAND 로 정한다 — 파일은 그대로 둔다.
+       캡틴 AI  : (설정 없음)            → 캡틴 AI · 나이트호크
+       새벽엔진 : {ai:"믿음AI", …}       → 믿음AI · 새벽엔진 */
+  var BRAND = (function () {
+    var b = (window.AGENT_BRAND && typeof window.AGENT_BRAND === "object") ? window.AGENT_BRAND : {};
+    return {
+      ai: b.ai || "캡틴 AI",
+      aiShort: b.aiShort || (b.ai ? b.ai.replace(/\s*AI$/i, "") : "캡틴"),
+      sys: b.sys || "나이트호크",
+      sysFull: b.sysFull || ((b.sys || "나이트호크") + " AI 커맨드 센터"),
+      prod: b.prod || "나이트"
+    };
+  })();
+  /* 화면·프롬프트에 나가는 문자열의 이름만 바꾼다(데이터 키·저장소 키는 건드리지 않는다). */
+  function bn(s) {
+    return String(s == null ? "" : s)
+      .replace(/나이트호크 AI 커맨드 센터/g, BRAND.sysFull)
+      .replace(/나이트호크/g, BRAND.sys)
+      .replace(/캡틴 AI/g, BRAND.ai)
+      .replace(/캡틴/g, BRAND.aiShort)
+      .replace(/나이트/g, BRAND.prod);
+  }
+  function bnMessages(msgs) {
+    return (msgs || []).map(function (m) {
+      return { role: m.role, content: bn(m.content) };
+    });
+  }
+  /* 첨부 사진의 inlineData — 회차 1단계(이해)에서만 실어 보낸다(비용·지연 0원 유지). */
+  var RUN_IMAGES = [];
+
   /* ═══════════════════════════ 0. 작은 도구 ═══════════════════════════ */
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
-    if (txt != null) n.textContent = String(txt);
+    if (txt != null) n.textContent = bn(String(txt));
     return n;
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -1081,7 +1113,8 @@
         try {
           r = await b.ask({
             id: "agent-" + (ctx && ctx.step ? ctx.step.idx : 0),
-            provider: p, model: list[j], system: opts.system, messages: opts.messages,
+            provider: p, model: list[j], system: bn(opts.system), messages: bnMessages(opts.messages),
+            images: opts.images || null,
             max_tokens: opts.maxTokens || 1400, timeout_ms: opts.timeoutMs || 22000
           });
         } catch (e) { r = { ok: false, detail: (e && e.message) || "연결 실패" }; }
@@ -1677,6 +1710,7 @@
       var r = await aiCall({
         system: SYS_UNDERSTAND,
         messages: [{ role: "user", content: ask }],
+        images: (RUN_IMAGES && RUN_IMAGES.length) ? RUN_IMAGES.slice() : null,
         maxTokens: 700, timeoutMs: 20000, budget: 3, modelsPerProv: 1
       }, { run: run, step: null });
       last = r;
@@ -2299,6 +2333,421 @@
     }
     var refs = {};
 
+    /* ═════════ 📎 멀티모달 첨부 — 사진 · 동영상 · 파일을 실제로 읽고 분석한다 ═════════
+       대표 지시(2026-12-13): "보통 AI처럼 사진·동영상·파일을 올리고 그걸로 분석도 되야 한다".
+       · 사진  : 미리보기 + 해상도·용량·색/밝기 로컬 분석 → Gemini 멀티모달(inlineData) 실제 분석
+       · 동영상: <video>+<canvas>로 대표 프레임 3~4장 자동 추출 → 프레임을 멀티모달로 분석
+       · 파일  : TXT/MD/CSV/JSON/HTML 즉시 파싱 · PDF/DOCX 브라우저 안 경량 텍스트 추출
+       · 키가 없거나 한도면 메타데이터+로컬 분석을 반드시 보여 준다(빈손으로 끝내지 않는다).
+       · 중국계 모델 0건: 멀티모달도 Gemini 무료 키로만 부른다. */
+    var ATT = [], ATT_MAX = 6, ATT_MAX_BYTES = 25 * 1024 * 1024, ATT_TEXT_MAX = 60000;
+    var IMG_RE = /\.(jpe?g|png|webp|gif|bmp|avif)$/i, VID_RE = /\.(mp4|webm|mov|m4v|ogv)$/i;
+    var DOC_RE = /\.(pdf|docx|pptx|xlsx|txt|md|markdown|csv|tsv|json|jsonl|html?|css|js|ts|jsx|tsx|py|ya?ml|xml|log|srt|vtt|ini|conf)$/i;
+
+    function attExt(name) { var m = /\.([A-Za-z0-9]{1,6})$/.exec(String(name || "")); return m ? m[1].toLowerCase() : ""; }
+    function attSize(n) { n = +n || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + "MB" : n >= 1024 ? Math.round(n / 1024) + "KB" : n + "B"; }
+    function attDur(s) { s = Math.max(0, +s || 0); var m = Math.floor(s / 60), r = Math.round(s % 60); return (m ? m + "분 " : "") + r + "초"; }
+    function attKind(f) {
+      var n = f.name || "", t = f.type || "";
+      if (/^image\//.test(t) || IMG_RE.test(n)) return "image";
+      if (/^video\//.test(t) || VID_RE.test(n)) return "video";
+      if (/^(text\/|application\/(pdf|json|xml|csv|msword|vnd\.))/.test(t) || DOC_RE.test(n)) return "file";
+      return "";
+    }
+
+    function attFiles(list) {
+      var files = Array.prototype.slice.call(list || []);
+      if (!files.length) return;
+      var room = ATT_MAX - ATT.length;
+      if (room <= 0) { toast("첨부는 한 번에 " + ATT_MAX + "건까지입니다"); return; }
+      files.slice(0, room).forEach(function (f) {
+        if (!f || !f.size) return;
+        if (f.size > ATT_MAX_BYTES) { toast((f.name || "파일") + " — 25MB 이하만 올릴 수 있어요"); return; }
+        var kind = attKind(f);
+        if (!kind) { toast((f.name || "파일") + " — 사진·동영상·문서만 올릴 수 있어요"); return; }
+        var it = { id: "at" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                   file: f, name: f.name || ("첨부-" + (ATT.length + 1)), kind: kind,
+                   mime: f.type || "", size: f.size, meta: attSize(f.size), status: "읽는 중…",
+                   text: "", analysis: "", local: "", engine: "", thumb: "", frames: [], b64: "" };
+        ATT.push(it);
+        attRender();
+        if (kind === "image") attReadImage(it);
+        else if (kind === "video") attReadVideo(it);
+        else attReadDoc(it);
+      });
+      if (refs.attHint) refs.attHint.textContent = ATT.length + "건 첨부 · 보내면 이 자료로 분석합니다";
+    }
+
+    function attRender() {
+      if (!refs.attList) return;
+      refs.attList.replaceChildren();
+      if (!ATT.length) { refs.attList.hidden = true; return; }
+      refs.attList.hidden = false;
+      ATT.forEach(function (it) {
+        var chip = el("div", "ag-att");
+        var pic = el("div", "ag-att-pic");
+        if (it.thumb) { var im = document.createElement("img"); im.alt = it.name; im.src = it.thumb; pic.appendChild(im); }
+        else pic.appendChild(el("span", null, it.kind === "video" ? "🎬" : it.kind === "image" ? "📷" : "📄"));
+        chip.appendChild(pic);
+        var body = el("div", "ag-att-b");
+        body.appendChild(el("b", null, it.name));
+        body.appendChild(el("small", null, [({ image: "사진", video: "동영상", file: "파일" })[it.kind], it.meta, it.status].filter(Boolean).join(" · ")));
+        if (it.analysis) {
+          var det = el("details", "ag-att-an");
+          det.appendChild(el("summary", null, "분석 결과 보기" + (it.engine ? " · " + it.engine : "")));
+          det.appendChild(el("p", null, it.analysis));
+          body.appendChild(det);
+        } else if (it.local && it.status !== "읽는 중…") {
+          body.appendChild(el("p", "ag-att-local", it.local));
+        }
+        if (it.frames && it.frames.length > 1) {
+          var strip = el("div", "ag-att-frames");
+          it.frames.forEach(function (d, i) { var im2 = document.createElement("img"); im2.alt = "대표 프레임 " + (i + 1); im2.src = d; strip.appendChild(im2); });
+          body.appendChild(strip);
+        }
+        chip.appendChild(body);
+        var x = el("button", "ag-att-x", "✕"); x.type = "button";
+        x.setAttribute("aria-label", it.name + " 첨부 취소");
+        x.addEventListener("click", function () { attRemove(it.id); });
+        chip.appendChild(x);
+        refs.attList.appendChild(chip);
+      });
+    }
+
+    function attRemove(id) {
+      ATT = ATT.filter(function (x) { return x.id !== id; });
+      if (refs.attHint) refs.attHint.textContent = ATT.length ? ATT.length + "건 첨부 · 보내면 이 자료로 분석합니다" : "📎 사진·동영상·파일을 올리면 내용을 읽고 분석합니다 · 끌어놓기·붙여넣기도 됩니다";
+      attRender();
+    }
+    function attClear() {
+      ATT = [];
+      if (refs.attHint) refs.attHint.textContent = "📎 사진·동영상·파일을 올리면 내용을 읽고 분석합니다 · 끌어놓기·붙여넣기도 됩니다";
+      attRender();
+    }
+
+    /* ── 사진 ── */
+    function attShrink(img, maxSide, q) {
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var sc = Math.min(1, maxSide / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        return c.toDataURL("image/jpeg", q);
+      } catch (e) { return ""; }
+    }
+    function attLocalImage(img, it) {
+      try {
+        var c = document.createElement("canvas");
+        c.width = 32; c.height = 32;
+        var g = c.getContext("2d");
+        g.drawImage(img, 0, 0, 32, 32);
+        var px = g.getImageData(0, 0, 32, 32).data, r = 0, gr = 0, b = 0, n = 0, dark = 0;
+        for (var i = 0; i < px.length; i += 4) {
+          r += px[i]; gr += px[i + 1]; b += px[i + 2]; n++;
+          if ((px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114) < 48) dark++;
+        }
+        r = Math.round(r / n); gr = Math.round(gr / n); b = Math.round(b / n);
+        var lum = Math.round(r * 0.299 + gr * 0.587 + b * 0.114);
+        var tone = lum > 205 ? "아주 밝은(흰 배경일 수 있음)" : lum > 160 ? "밝은" : lum > 100 ? "중간 밝기" : lum > 55 ? "어두운" : "매우 어두운";
+        var ratio = (it.w && it.h) ? (it.w / it.h) : 0;
+        var shape = !ratio ? "" : ratio > 1.6 ? "가로로 긴" : ratio > 1.15 ? "가로형" : ratio < 0.62 ? "세로로 긴" : ratio < 0.87 ? "세로형" : "정사각에 가까운";
+        return "로컬 분석 — " + (shape ? shape + " " : "") + it.w + "×" + it.h + " 사진입니다. 평균 밝기 " + lum + "/255(" + tone + "), 평균 색 rgb(" + r + "," + gr + "," + b + "), 어두운 영역 " + Math.round(dark / n * 100) + "%.";
+      } catch (e) { return ""; }
+    }
+    function attReadImage(it) {
+      var fr = new FileReader();
+      fr.onerror = function () { it.status = "읽지 못함"; attRender(); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () { it.status = "읽지 못함"; it.meta = attSize(it.size); attRender(); };
+        img.onload = function () {
+          it.w = img.naturalWidth || img.width; it.h = img.naturalHeight || img.height;
+          it.meta = it.w + "×" + it.h + " · " + attSize(it.size) + " · " + (attExt(it.name) || "사진").toUpperCase();
+          it.thumb = attShrink(img, 520, 0.72);
+          it.b64 = String(attShrink(img, 1100, 0.82) || "").replace(/^data:[^,]*,/, "");
+          it.mime = "image/jpeg";
+          it.local = attLocalImage(img, it);
+          it.status = "로컬 분석";
+          attRender();
+          attAnalyze(it);
+        };
+        img.src = String(fr.result || "");
+      };
+      fr.readAsDataURL(it.file);
+    }
+
+    /* ── 동영상 — 대표 프레임 3~4장 ── */
+    function attSeek(v, t) {
+      return new Promise(function (res) {
+        var done = false;
+        function fin() { if (done) return; done = true; try { v.removeEventListener("seeked", fin); } catch (e) {} res(); }
+        try { v.addEventListener("seeked", fin); } catch (e) {}
+        try { v.currentTime = t; } catch (e) { fin(); }
+        setTimeout(fin, 4000);
+      });
+    }
+    async function attFrames(it, v, url) {
+      var d = it.dur || 0;
+      var picks = d > 1 ? [d * 0.05, d * 0.35, d * 0.65, Math.max(0, d - 0.15)] : [0];
+      var frames = [];
+      try {
+        var c = document.createElement("canvas");
+        for (var i = 0; i < picks.length && i < 4; i++) {
+          await attSeek(v, Math.min(picks[i], Math.max(0, d - 0.05)));
+          var w = v.videoWidth || it.w || 0, h = v.videoHeight || it.h || 0;
+          if (!w || !h) continue;
+          var sc = Math.min(1, 720 / Math.max(w, h));
+          c.width = Math.round(w * sc); c.height = Math.round(h * sc);
+          c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+          var durl = c.toDataURL("image/jpeg", 0.75);
+          if (durl && durl.length > 2000) frames.push(durl);
+        }
+      } catch (e) {}
+      it.frames = frames;
+      if (frames.length) it.thumb = frames[0];
+      it.meta += " · 대표 프레임 " + frames.length + "장";
+      it.local = "로컬 분석 — " + attDur(d) + " 동영상 · " + (it.w && it.h ? it.w + "×" + it.h : "해상도 확인 필요") + ". 시작·중간·끝 대표 프레임 " + frames.length + "장을 뽑았습니다.";
+      it.status = "로컬 분석"; attRender();
+      attAnalyze(it);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }
+    function attVideoMeta(it, v, url) {
+      it.dur = isFinite(v.duration) ? v.duration : 0;
+      it.w = v.videoWidth || 0; it.h = v.videoHeight || 0;
+      it.meta = attDur(it.dur) + " · " + (it.w && it.h ? it.w + "×" + it.h : "해상도 확인 필요") + " · " + attSize(it.size) + " · " + (attExt(it.name) || "동영상").toUpperCase();
+      attRender();
+      attFrames(it, v, url);
+    }
+    function attReadVideo(it) {
+      var url = "";
+      try { url = URL.createObjectURL(it.file); } catch (e) {}
+      var v = document.createElement("video");
+      v.preload = "metadata"; v.muted = true; v.playsInline = true;
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; attVideoMeta(it, v, url); } }, 8000);
+      v.onloadedmetadata = function () { if (done) return; done = true; clearTimeout(timer); attVideoMeta(it, v, url); };
+      v.onerror = function () {
+        if (done) return; done = true; clearTimeout(timer);
+        it.status = "읽지 못함"; it.meta = attSize(it.size) + " · 브라우저가 이 형식을 재생하지 못함"; attRender();
+      };
+      v.src = url;
+    }
+
+    /* ── 파일 — 텍스트 즉시 파싱 · PDF/DOCX 경량 추출 ── */
+    function attLocalText(text, kind) {
+      var s = String(text || "").replace(/\r\n?/g, "\n");
+      var lines = s.split("\n"), chars = s.replace(/\s+/g, "").length;
+      var words = s.split(/[\s,;:.·()\[\]{}"'“”‘’<>|/\\-]+/).filter(function (w) { return w && w.length >= 2; });
+      var freq = {}, stop = { "그리고": 1, "있습니다": 1, "합니다": 1, "하는": 1, "되는": 1, "위해": 1, "때문에": 1, "대한": 1, "에서": 1, "으로": 1, "하고": 1, "같은": 1, "이번": 1, "또는": 1, "the": 1, "and": 1, "for": 1 };
+      words.forEach(function (w) { if (stop[w] || /^[0-9.%-]+$/.test(w)) return; freq[w] = (freq[w] || 0) + 1; });
+      var top = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 8);
+      var nums = (s.match(/\d{2,}/g) || []).length;
+      var filled = lines.filter(function (l) { return l.trim(); }).length;
+      return "로컬 분석 — " + kind + " 본문 " + chars.toLocaleString() + "자 · " + lines.length + "줄(내용 있는 줄 " + filled + ") · 숫자 " + nums + "개. " +
+        (top.length ? "자주 나온 낱말: " + top.join(" · ") + ". " : "") +
+        "앞부분: \"" + s.replace(/\s+/g, " ").trim().slice(0, 160) + (s.length > 160 ? "…" : "") + "\"";
+    }
+    function attLatin1(u8) {
+      var s = "", CH = 0x8000;
+      for (var i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, Math.min(i + CH, u8.length)));
+      return s;
+    }
+    async function attInflate(u8, fmt) {
+      if (typeof DecompressionStream === "undefined") throw new Error("no-decompress");
+      var st = new Blob([u8]).stream().pipeThrough(new DecompressionStream(fmt));
+      var ab = await new Response(st).arrayBuffer();
+      return attLatin1(new Uint8Array(ab));
+    }
+    function attPdfUnescape(s) {
+      return String(s).replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, function (m, c) {
+        if (c === "n") return "\n"; if (c === "r") return "\r"; if (c === "t") return "\t";
+        if (c === "b") return "\b"; if (c === "f") return "\f";
+        if (/^[0-7]+$/.test(c)) return String.fromCharCode(parseInt(c, 8));
+        return c;
+      }).replace(/\\\r?\n/g, "");
+    }
+    function attPdfHex(h) {
+      h = String(h).replace(/[^0-9A-Fa-f]/g, "");
+      if (h.length % 2) h += "0";
+      var out = "", i;
+      if (/^FEFF/i.test(h)) { for (i = 4; i < h.length; i += 4) out += String.fromCharCode(parseInt(h.substr(i, 4), 16)); }
+      else { for (i = 0; i < h.length; i += 2) out += String.fromCharCode(parseInt(h.substr(i, 2), 16)); }
+      return out;
+    }
+    function attPdfStrings(src) {
+      var out = [], re = /\[[^\]]*\]\s*TJ|\((?:\\.|[^\\()])*\)\s*Tj|<\s*[0-9A-Fa-f\s]+>\s*Tj/g, m;
+      while ((m = re.exec(src))) {
+        var seg = m[0], txt = "";
+        if (/TJ$/.test(seg)) {
+          var sre = /\((?:\\.|[^\\()])*\)/g, sm;
+          while ((sm = sre.exec(seg))) txt += attPdfUnescape(sm[0].slice(1, -1));
+        } else if (seg.charAt(0) === "<") { txt = attPdfHex(seg.replace(/\s*Tj$/, "")); }
+        else { txt = attPdfUnescape(seg.slice(seg.indexOf("(") + 1, seg.lastIndexOf(")"))); }
+        if (txt) out.push(txt);
+      }
+      return out.join(" ").replace(/\s{2,}/g, " ").trim();
+    }
+    async function attPdfText(buf) {
+      var u8 = new Uint8Array(buf), s = attLatin1(u8);
+      var pages = (s.match(/\/Type\s*\/Page[^s]/g) || []).length;
+      var parts = [], re = /stream\r?\n?/g, m, guard = 0;
+      while ((m = re.exec(s)) && parts.length < 60 && guard++ < 4000) {
+        var start = m.index + m[0].length;
+        var end = s.indexOf("endstream", start);
+        if (end < 0) break;
+        var chunk = u8.subarray(start, end);
+        var body = null;
+        try { body = await attInflate(chunk, "deflate"); } catch (e) { try { body = await attInflate(chunk, "deflate-raw"); } catch (e2) { body = null; } }
+        if (body == null) body = attLatin1(chunk.subarray(0, 200000));
+        if (/\bTj\b|\bTJ\b/.test(body)) {
+          var t = attPdfStrings(body);
+          if (t && t.length > 1) parts.push(t);
+        }
+        re.lastIndex = end + 9;
+      }
+      return { text: parts.join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, ATT_TEXT_MAX), pages: pages || 0 };
+    }
+    function attXmlText(xml) {
+      return String(xml || "")
+        .replace(/<w:tab[^>]*\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n")
+        .replace(/<\/a:p>/g, "\n").replace(/<[^>]+>/g, " ")
+        .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&apos;/g, "'")
+        .replace(/&#x([0-9a-fA-F]+);/g, function (m, h) { return String.fromCharCode(parseInt(h, 16)); })
+        .replace(/&#(\d+);/g, function (m, d) { return String.fromCharCode(+d); })
+        .replace(/&amp;/g, "&")
+        .replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n");
+    }
+    async function attZipText(buf, name) {
+      var u8 = new Uint8Array(buf), dv = new DataView(buf), eocd = -1, i;
+      for (i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) {
+        if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error("zip");
+      var n = dv.getUint16(eocd + 10, true), p = dv.getUint32(eocd + 16, true);
+      var want = /\.pptx$/.test(name) ? /^ppt\/slides\/slide\d+\.xml$/
+               : /\.xlsx$/.test(name) ? /^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/
+               : /^word\/document\.xml$/;
+      var chunks = [];
+      for (var k = 0; k < n && k < 4000; k++) {
+        if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50) break;
+        var method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+        var nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), cmtLen = dv.getUint16(p + 32, true);
+        var lho = dv.getUint32(p + 42, true);
+        var nm = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nameLen));
+        p += 46 + nameLen + extraLen + cmtLen;
+        if (!want.test(nm) || !csize) continue;
+        var lName = dv.getUint16(lho + 26, true), lExtra = dv.getUint16(lho + 28, true);
+        var ds = lho + 30 + lName + lExtra;
+        var data = u8.subarray(ds, ds + csize);
+        var xml = "";
+        if (method === 0) xml = new TextDecoder().decode(data);
+        else { try { xml = await attInflate(data, "deflate-raw"); } catch (e) { try { xml = await attInflate(data, "deflate"); } catch (e2) { continue; } } }
+        chunks.push(attXmlText(xml));
+        if (chunks.join("").length > ATT_TEXT_MAX) break;
+      }
+      return chunks.join("\n").replace(/\n{3,}/g, "\n\n").trim().slice(0, ATT_TEXT_MAX);
+    }
+    function attReadDoc(it) {
+      var name = String(it.name || "").toLowerCase();
+      var fr = new FileReader();
+      fr.onerror = function () { it.status = "읽지 못함"; attRender(); };
+      if (/\.pdf$/.test(name) || it.mime === "application/pdf") {
+        fr.onload = async function () {
+          it.meta = attSize(it.size) + " · PDF";
+          try {
+            var out = await attPdfText(fr.result);
+            it.text = out.text || "";
+            if (out.pages) it.meta += " · " + out.pages + "쪽";
+            it.local = it.text ? attLocalText(it.text, "PDF") : "PDF에서 글자를 찾지 못했습니다(스캔 이미지 PDF일 수 있습니다).";
+          } catch (e) { it.local = "PDF 본문을 읽지 못했습니다 — 파일 정보만 표시합니다."; }
+          it.status = "로컬 분석"; attRender(); attAnalyze(it);
+        };
+        fr.readAsArrayBuffer(it.file); return;
+      }
+      if (/\.(docx|pptx|xlsx)$/.test(name)) {
+        fr.onload = async function () {
+          it.meta = attSize(it.size) + " · " + attExt(it.name).toUpperCase();
+          try {
+            var txt = await attZipText(fr.result, name);
+            it.text = txt || "";
+            it.local = txt ? attLocalText(txt, attExt(it.name).toUpperCase()) : "문서 안에서 글자를 찾지 못했습니다.";
+          } catch (e) { it.local = "이 문서 형식의 본문을 읽지 못했습니다 — 파일 정보만 표시합니다."; }
+          it.status = "로컬 분석"; attRender(); attAnalyze(it);
+        };
+        fr.readAsArrayBuffer(it.file); return;
+      }
+      fr.onload = function () {
+        it.meta = attSize(it.size) + " · " + (attExt(it.name) || "파일").toUpperCase();
+        var txt = "";
+        try {
+          var u8 = new Uint8Array(fr.result || new ArrayBuffer(0));
+          txt = new TextDecoder("utf-8").decode(u8);
+          var bad = (txt.match(/\uFFFD/g) || []).length;
+          if (bad > Math.max(3, txt.length * 0.005)) { try { txt = new TextDecoder("euc-kr").decode(u8); } catch (e) {} }
+        } catch (e) {}
+        it.text = String(txt || "").slice(0, ATT_TEXT_MAX);
+        it.local = it.text.trim() ? attLocalText(it.text, attExt(it.name).toUpperCase()) : "빈 파일입니다.";
+        it.status = "로컬 분석"; attRender(); attAnalyze(it);
+      };
+      fr.readAsArrayBuffer(it.file);
+    }
+
+    /* ── 실제 분석 — Gemini 멀티모달(inlineData). 키·한도가 막히면 로컬 분석을 남긴다 ── */
+    function attPrompt(it) {
+      if (it.kind === "image") return "사진 1장을 실제 내용으로 분석한다. ① 무엇이 보이는지(사물·사람·상품·배경) ② 사진 안에 보이는 글자(읽히는 그대로) ③ 상품·매장·홍보물이면 상태와 개선점 ④ 품질·용도 판단 ⑤ 이 사진으로 바로 할 수 있는 일 3가지. 보이지 않는 것은 지어내지 말고 '확인 필요'라고 쓴다. 한국어로 항목별로 간결하게.";
+      if (it.kind === "video") return "동영상에서 뽑은 대표 프레임 " + (it.frames.length || 0) + "장과 정보(" + it.meta + ")를 본다. ① 장면 구성과 순서 ② 프레임에 보이는 글자·자막 ③ 화질·구도·흔들림 ④ 용도(홍보·기록·숏폼) 판단 ⑤ 바로 할 수 있는 일 3가지. 프레임에 없는 소리·내용은 '확인 필요'로 둔다. 한국어로 항목별로.";
+      return "첨부한 " + (attExt(it.name).toUpperCase() || "문서") + " 파일(" + it.meta + ")의 본문을 읽고 분석한다. ① 3줄 요약 ② 핵심 항목·숫자 ③ 빠졌거나 확인이 필요한 부분 ④ 이 문서로 바로 할 수 있는 일 3가지. 본문에 없는 내용은 지어내지 않는다. 한국어로 항목별로.";
+    }
+    async function attAnalyze(it) {
+      var b = bridge();
+      var imgs = [];
+      if (it.kind === "image" && it.b64) imgs = [{ mimeType: "image/jpeg", data: it.b64, label: it.name }];
+      else if (it.kind === "video") imgs = (it.frames || []).slice(0, 4).map(function (d, i) { return { mimeType: "image/jpeg", data: String(d).replace(/^data:[^,]*,/, ""), label: "frame" + (i + 1) }; });
+      it.engine = "";
+      if (!b || typeof b.vision !== "function") { it.status = it.local ? "로컬 분석 · 멀티모달 키 필요" : "메타데이터만"; attRender(); return; }
+      if (!imgs.length && !String(it.text || "").trim()) { it.status = "메타데이터만"; attRender(); return; }
+      it.status = "분석 중…";
+      attRender();
+      try {
+        var r = await b.vision({ prompt: attPrompt(it), images: imgs, text: String(it.text || "").slice(0, 14000), maxTokens: 1200, timeout_ms: 50000 });
+        if (r && r.ok && String(r.text || "").trim()) {
+          it.analysis = String(r.text).trim();
+          it.engine = r.label || r.model || "Gemini";
+          it.status = "분석 완료 · " + it.engine;
+        } else {
+          it.analysis = it.local || "";
+          it.status = "로컬 분석 · " + (r && r.detail ? String(r.detail).slice(0, 40) : "엔진 응답 없음");
+        }
+      } catch (e) {
+        it.analysis = it.local || "";
+        it.status = "로컬 분석 · 연결 실패";
+      }
+      attRender();
+    }
+
+    /* 작업 지시에 붙일 첨부 요약 — 첨부가 없으면 빈 문자열 */
+    function attDigest() {
+      if (!ATT.length) return "";
+      var L = ["[첨부 자료 " + ATT.length + "건 — 앱이 실제로 읽고 분석한 결과]"];
+      ATT.forEach(function (it, i) {
+        L.push((i + 1) + ") " + ({ image: "사진", video: "동영상", file: "파일" })[it.kind] + ": " + it.name +
+          " (" + (it.mime || it.kind) + " · " + (it.meta || "") + ")");
+        if (it.analysis) L.push("   · 분석: " + String(it.analysis).replace(/\s+/g, " ").slice(0, 1400));
+        if (it.kind === "file" && it.text) L.push("   · 본문 발췌(앞 3500자): " + String(it.text).replace(/\s+/g, " ").slice(0, 3500));
+      });
+      L.push("[요청] 아래 사용자 지시를 위 첨부 자료에 근거해 처리한다. 첨부에 없는 값은 '확인 필요'로 둔다.");
+      return L.join("\n");
+    }
+    function attImages() {
+      var out = [];
+      ATT.forEach(function (it) {
+        if (it.kind === "image" && it.b64) out.push({ mimeType: "image/jpeg", data: it.b64 });
+        else if (it.kind === "video") (it.frames || []).slice(0, 2).forEach(function (d) { out.push({ mimeType: "image/jpeg", data: String(d).replace(/^data:[^,]*,/, "") }); });
+      });
+      return out.slice(0, 4);
+    }
+
     function svg(paths, size) {
       var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       s.setAttribute("viewBox", "0 0 24 24");
@@ -2343,12 +2792,13 @@
       refs.chat.setAttribute("title", "일반 대화 화면으로 바꿉니다 · 상단 🤖 버튼으로 언제든 돌아옵니다");
       top.appendChild(refs.chat);
       /* 🦅 나이트호크 별도 공간 — 에이전트(주체) 화면에서도 바로 들어간다(잠금은 그 공간이 판단). */
-      var nhBtn = el("button", "ag-mode", "🦅 나이트호크");
+      var nhBtn = el("button", "ag-mode", "🦅 " + BRAND.sys);
       nhBtn.type = "button"; nhBtn.id = "agNh";
-      nhBtn.setAttribute("title", "캡틴과 별개로 도는 무인 자동화 공간 (Pro · 잠금)");
+      nhBtn.setAttribute("title", BRAND.aiShort + "과 별개로 도는 무인 자동화 공간 (Pro · 잠금)");
+      if (!window.NHSPACE) nhBtn.hidden = true;   /* 새벽엔진처럼 전체 화면이 그 공간이면 버튼을 두지 않는다 */
       nhBtn.addEventListener("click", function () {
         if (window.NHSPACE && typeof window.NHSPACE.open === "function") window.NHSPACE.open();
-        else toast("나이트호크 공간을 불러오지 못했습니다 — 새로고침해 주세요");
+        else toast(BRAND.sys + " 공간을 불러오지 못했습니다 — 새로고침해 주세요");
       });
       top.appendChild(nhBtn);
       root.appendChild(top);
@@ -2369,6 +2819,40 @@
       refs.input.maxLength = 1200;
       refs.input.setAttribute("placeholder", "예) 세계 TOP50 주제로 전자책 1종 기획하고 판매 문안까지 만들어줘");
       task.appendChild(refs.input);
+
+      /* 📎 사진 · 동영상 · 파일 첨부 — 올리면 실제로 읽고 분석한다(끌어놓기·붙여넣기 포함) */
+      var atBar = el("div", "ag-attbar");
+      refs.attBtn = el("button", "ag-attbtn", "📎 사진 · 동영상 · 파일");
+      refs.attBtn.type = "button"; refs.attBtn.id = "agAttach";
+      refs.attBtn.setAttribute("title", "사진(JPG·PNG·WEBP·GIF) · 동영상(MP4·WEBM·MOV) · 문서(PDF·DOCX·TXT·MD·CSV·JSON·HTML)");
+      refs.attInput = document.createElement("input");
+      refs.attInput.type = "file"; refs.attInput.multiple = true; refs.attInput.hidden = true;
+      refs.attInput.id = "agAttachFile";
+      refs.attInput.accept = "image/*,video/*,.pdf,.docx,.pptx,.xlsx,.txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.html,.htm,.xml,.log,.srt,.vtt,.yml,.yaml";
+      refs.attHint = el("span", "ag-atthint", "📎 사진·동영상·파일을 올리면 내용을 읽고 분석합니다 · 끌어놓기·붙여넣기도 됩니다");
+      refs.attList = el("div", "ag-attlist");
+      refs.attList.id = "agAttachList";
+      refs.attList.hidden = true;
+      atBar.appendChild(refs.attBtn); atBar.appendChild(refs.attHint);
+      atBar.appendChild(refs.attInput);
+      task.appendChild(atBar);
+      task.appendChild(refs.attList);
+      refs.attBtn.addEventListener("click", function () { refs.attInput.click(); });
+      refs.attInput.addEventListener("change", function () { attFiles(refs.attInput.files); refs.attInput.value = ""; });
+      refs.input.addEventListener("paste", function (e) {
+        var items = (e.clipboardData && e.clipboardData.files) || [];
+        if (!items || !items.length) return;
+        e.preventDefault(); attFiles(items);
+      });
+      ["dragenter", "dragover"].forEach(function (t) {
+        task.addEventListener(t, function (e) { e.preventDefault(); task.classList.add("ag-drop"); });
+      });
+      task.addEventListener("dragleave", function (e) { if (e.target === task) task.classList.remove("ag-drop"); });
+      task.addEventListener("drop", function (e) {
+        e.preventDefault(); task.classList.remove("ag-drop");
+        var dt = e.dataTransfer;
+        if (dt && dt.files && dt.files.length) attFiles(dt.files);
+      });
       var chips = el("div", "ag-chips");
       EXAMPLES.forEach(function (ex) {
         var c = el("button", "ag-chip", ex);
@@ -2963,9 +3447,18 @@
         task = gp.under.goal;
         refs.input.value = task;
       } else {
-        if (!task) { refs.input.focus(); toast("맡길 일을 적어 주세요"); return; }
-        /* 스마트 분기 — 인사·짧은 질문은 6단계 없이 바로 답한다 */
-        if (isLight(task)) { await quickAnswer(task); return; }
+        if (!task && !ATT.length) { refs.input.focus(); toast("맡길 일을 적어 주세요 — 사진·파일만 올렸다면 무엇을 할지 한 줄 적어 주세요"); return; }
+        /* 스마트 분기 — 인사·짧은 질문은 6단계 없이 바로 답한다(첨부가 있으면 항상 6단계) */
+        if (!ATT.length && isLight(task)) { await quickAnswer(task); return; }
+      }
+      /* 📎 첨부 자료 — 실제 분석 결과를 작업 지시에 붙이고, 사진·프레임은 1단계 이해에 inlineData 로도 보낸다 */
+      if (ATT.length) {
+        var adig = attDigest();
+        var ask = task || "첨부한 자료를 분석해 요약·개선점·다음 할 일을 정리해줘";
+        task = (adig ? adig + "\n\n" : "") + "[사용자 지시] " + ask;
+        RUN_IMAGES = attImages();
+      } else {
+        RUN_IMAGES = [];
       }
       var b = bridge();
       if (!b || typeof b.ask !== "function") {
@@ -2988,6 +3481,8 @@
         lastRun = res.run; lastSum = res.summary;
         saveLast(res.run, res.text, res.summary, mode);
         lastRun = res.run;
+        RUN_IMAGES = [];
+        if (ATT.length) attClear();
         if (res.run && res.run.export) {
           if (res.run.export.kind === "pdf") { try { showReport(res.run); } catch (e) {} }
           else if (res.run.export.kind === "png") { try { showCard(res.run); } catch (e) {} }
@@ -3400,8 +3895,10 @@
       "3) 개인정보(실명·전화·메일·주소·계좌)와 비밀키를 쓰지 않는다.",
       "4) 각 채널의 형식을 지킨다(인스타 캡션 3~5줄+해시태그 8개, 릴스 30초 3장면, 블로그 1200자 이상).",
       "5) 공정위 대가성 문구는 반드시 포함한다: '이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'",
-      "6) 결과는 아래 JSON 하나만 출력한다(설명·코드펜스 없음).",
-      '{"product":"상품명(확인 가능한 범위)","audience":"누가 사는가","angle":"한 줄 판매 각도",',
+      "6) 🔗 링크는 본문과 댓글창 **두 곳**에 넣는다. 확인된 상품·제휴 https 주소가 있으면 link에 그대로 쓰고, 없으면 link에 '[확인 필요: 링크]'를 쓴다. 댓글 문장(comment)에는 **같은 링크를 글자로** 넣는다(인스타·틱톡은 본문 링크가 눌리지 않아 댓글이 유일한 클릭 경로다).",
+      "7) 댓글에는 '가격·배송은 판매처 기준' 한 줄과 대가성 고지를 넣는다. 링크 없는 제휴 글은 만들지 않는다.",
+      "8) 결과는 아래 JSON 하나만 출력한다(설명·코드펜스 없음).",
+      '{"product":"상품명(확인 가능한 범위)","audience":"누가 사는가","angle":"한 줄 판매 각도","link":"https://…(확인된 상품·제휴 링크, 없으면 [확인 필요: 링크])","comment":"댓글창에 그대로 붙일 문장 — 같은 링크 포함",',
       '"insta":{"caption":"…","hashtags":["#…"],"card_lines":["카드에 넣을 짧은 줄 3~5"]},',
       '"reels":{"hook":"첫 3초 훅","scenes":[{"t":"0-3s","say":"나레이션","sub":"자막"},{"t":"3-15s","say":"","sub":""},{"t":"15-30s","say":"","sub":""}],"cta":"마지막 CTA"},',
       '"blog":{"title":"제목","body":"1200자 이상 본문(장점·단점·이런 사람에게 맞음·구매 전 확인)"},',
@@ -3431,7 +3928,9 @@
         "\n[만들 채널] " + chs.map(function (c) { return chanKo[c]; }).join(", ") +
         "\n[요청] 위 채널에 바로 올릴 수 있는 '고전환 제휴 풀패키지'를 JSON 하나로 만든다. " +
         "구매자가 3초 안에 멈추는 첫 문장, 실제 사용 장면, 구매 전 확인할 점, 그리고 결제로 이어지는 동선을 구체적으로 쓴다. " +
-        "가격·할인·재고는 확인된 값이 아니면 [확인 필요]로 남긴다.";
+        "가격·할인·재고는 확인된 값이 아니면 [확인 필요]로 남긴다. " +
+        (/^https?:\/\//.test(q) ? ("상품 링크는 이 주소를 그대로 씁니다: " + q + " — 본문과 댓글 두 곳에 같은 주소를 넣습니다. ") : "") +
+        "링크는 본문·댓글창 두 곳에 넣고, 댓글(comment)에는 링크와 '가격·배송은 판매처 기준' 한 줄을 포함한다.";
       var got = null, issues = [], lastErr = "";
       for (var attempt = 0; attempt < 2 && !got; attempt++) {
         var r = null;
@@ -3501,6 +4000,16 @@
     }
     function paintAffiliate(got, chs, q) {
       var j = got.json;
+      /* 🔗 링크 2곳(본문 + 댓글창) — 모델이 링크를 안 주면 입력 URL → 리틀리 허브 순서로 채우고,
+         댓글 문장도 우리가 만든다. 링크 없는 제휴 글은 내보내지 않는다. */
+      var LINK_HUB = "https://litt.ly/moneyarchivelab";
+      var link = /^https?:\/\//.test(String(j.link || "")) ? String(j.link).trim()
+               : (/^https?:\/\//.test(String(q || "")) ? String(q).trim() : LINK_HUB);
+      var comment = String(j.comment || "").trim();
+      if (!comment || comment.indexOf(link) < 0) {
+        comment = "🔗 구입·자세히 보기: " + link + "\n가격·배송은 판매처 화면 기준입니다.\n" +
+          "이 글은 쿠팡파트너스·동종 제휴 링크를 포함하며, 구매 시 일정액의 수수료를 받을 수 있습니다.";
+      }
       refs.affBody.replaceChildren();
       var top = el("div", "ag-aff-sec");
       var th = el("div", "ag-aff-sech");
@@ -3511,11 +4020,18 @@
         " · 엔진: " + esc(engineName(got.engine.provider))));
       refs.affBody.appendChild(top);
       var DIS = "이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+      var LINK_NOTE = (link === LINK_HUB && /확인 필요/.test(String(j.link || "")))
+        ? "\n(상품 전용 단축 링크는 [확인 필요] — 지금은 리틀리 허브로 연결합니다. 파트너스에서 링크를 발급받으면 이 주소만 바꿉니다.)"
+        : "";
+      refs.affBody.appendChild(affSection("🔗 본문 + 댓글창 링크 (클릭 작동) — 필수",
+        "본문에 넣는 링크:\n" + link + "\n\n댓글창(첫 댓글·고정 댓글)에 붙이는 문장:\n" + comment + "\n\n" + DIS + LINK_NOTE));
       if (chs.indexOf("insta") >= 0 && j.insta) {
         var cap = String(j.insta.caption || "");
         var tags = (j.insta.hashtags || []).join(" ");
-        refs.affBody.appendChild(affSection("📸 인스타 캡션", cap + (tags ? "\n\n" + tags : "") + "\n\n" + DIS));
+        refs.affBody.appendChild(affSection("📸 인스타 캡션", cap + (tags ? "\n\n" + tags : "") +
+          "\n\n🔗 " + link + "\n\n" + DIS));
         refs.affBody.appendChild(affSection("📸 카드 문구(1080×1350)", (j.insta.card_lines || []).join("\n")));
+        refs.affBody.appendChild(affSection("💬 인스타 첫 댓글(링크 포함)", comment));
       }
       if (chs.indexOf("reels") >= 0 && j.reels) {
         var lines = ["[훅 0-3초] " + (j.reels.hook || "")];
@@ -3523,22 +4039,24 @@
           lines.push("[" + (sc.t || "") + "] 나레이션: " + (sc.say || "") + "\n          자막: " + (sc.sub || ""));
         });
         lines.push("[CTA] " + (j.reels.cta || ""));
-        lines.push("", DIS);
+        lines.push("", "🔗 본문·설명란 링크: " + link, "💬 고정 댓글: " + comment, "", DIS);
         refs.affBody.appendChild(affSection("🎬 릴스 30초 대본", lines.join("\n")));
       }
       if (chs.indexOf("blog") >= 0 && j.blog) {
         refs.affBody.appendChild(affSection("📝 블로그 — " + (j.blog.title || ""),
-          String(j.blog.body || "") + "\n\n" + DIS));
+          String(j.blog.body || "") + "\n\n🔗 구입 링크: " + link + "\n\n" + DIS));
       }
       if (chs.indexOf("sns") >= 0 && (j.sns || j.threads)) {
         var s = j.sns || {};
         var xs = (s.x || []).map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
         var th = (s.threads || []).map(function (x, i) { return (i + 1) + ". " + x; }).join("\n");
-        refs.affBody.appendChild(affSection("🐦 X 훅 5개", xs + (th ? "\n\n[스레드]\n" + th : "")));
+        refs.affBody.appendChild(affSection("🐦 X 훅 5개", xs + (th ? "\n\n[스레드]\n" + th : "") +
+          "\n\n🔗 링크는 첫 답글·첫 댓글에: " + link));
       }
       if (chs.indexOf("funnel") >= 0) {
         var f = j.funnel || {};
-        var ft = (f.steps || []).join("\n") + (f.utm ? "\n\n[UTM] " + f.utm : "");
+        var ft = (f.steps || []).join("\n") + (f.utm ? "\n\n[UTM] " + f.utm : "") +
+          "\n\n🔗 본문 링크: " + link + "\n💬 댓글 링크: " + link;
         refs.affBody.appendChild(affSection("🔗 리틀리 구매 동선", ft));
       }
       refs.affBody.appendChild(affSection("⚖️ 공정위 고지 · 준수", DIS + "\n" + (j.compliance || []).map(function (x) { return "· " + x; }).join("\n")));
@@ -3549,6 +4067,8 @@
     function affSample() {
       var j = {
         product: "무선 미니 가습기 (예시)", audience: "사무실·원룸에서 건조함을 느끼는 직장인", angle: "콘센트 없이 책상 위에서 조용히",
+        link: "https://litt.ly/moneyarchivelab",
+        comment: "🔗 구입·자세히 보기: https://litt.ly/moneyarchivelab\n가격·배송은 판매처 화면 기준입니다.\n이 글은 쿠팡파트너스·동종 제휴 링크를 포함하며, 구매 시 일정액의 수수료를 받을 수 있습니다.",
         insta: {
           caption: "겨울 사무실, 코가 건조해서 집중이 안 될 때\n책상 위에 올려두는 작은 가습기 하나로 바뀝니다.\n소리·물통·청소 난이도까지 확인하고 고르세요.\n\n[확인 필요: 가격·배터리 시간·물통 용량]",
           hashtags: ["#사무실가습기", "#미니가습기", "#원룸살림", "#건조한겨울", "#책상위템", "#직장인살림", "#가습기추천", "#쿠팡파트너스"],
@@ -3592,6 +4112,8 @@
       if (j.blog) res.push({ title: "블로그 리뷰", text: (j.blog.title || "") + "\n\n" + (j.blog.body || ""), score: 90, engine: AFF_LAST.engine });
       if (j.sns) res.push({ title: "X·스레드 훅", text: (j.sns.x || []).concat(j.sns.threads || []).join("\n"), score: 86, engine: AFF_LAST.engine });
       if (j.funnel) res.push({ title: "구매 동선·공정위 고지", text: (j.funnel.steps || []).join("\n") + "\n\n" + (j.disclosure || ""), score: 86, engine: AFF_LAST.engine });
+      var affLink = /^https?:\/\//.test(String((j && j.link) || "")) ? String(j.link) : "https://litt.ly/moneyarchivelab";
+      res.push({ title: "본문 + 댓글창 링크(클릭 작동)", text: "본문: " + affLink + "\n댓글창: " + affLink + "\n\n" + String((j && j.comment) || "🔗 구입·자세히 보기: " + affLink), score: 90, engine: AFF_LAST.engine });
       return {
         task: "쿠팡·제휴 풀패키지 — " + (j.product || ""), understanding: { goal: "제휴 고전환 풀패키지", deliverable: "채널별 발행 세트" },
         results: res, summary: { done: res.length, steps: res.length, engines: [engineName(AFF_LAST.engine.provider)], score: 88 },
@@ -4142,14 +4664,16 @@
 
   /* ═══════════════════════════ 7. 부트 — 이 앱을 열면 곧바로 에이전트가 기본 화면 ═══════════════════════════ */
   function boot() {
-    /* 나이트호크 콘솔에서는 화면을 가리지 않는다 — 버튼(🤖)을 누를 때만 연다.
-       (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면 = 주체) */
     UI.build();
     var btn = document.getElementById("agentBtn");
     if (btn) {
-      if (!lsGet(NS + "seen", false)) btn.classList.add("ag-new");
+      btn.classList.remove("ag-new");
       btn.addEventListener("click", function () { UI.isOpen() ? UI.close() : UI.open(); });
     }
+    /* 기본 진입 = 자율 에이전트 (2026-12-13 대표 지시: "앱을 열면 무조건 에이전트 창이 주체").
+       이전 세션에서 대화 화면을 봤더라도 앱을 새로 열면 항상 에이전트로 시작한다.
+       대화는 상단 '💬 일반 대화'로 전환하고, 그 선택은 이번 실행 동안만 유지된다. */
+    setTimeout(function () { try { if (!UI.isOpen()) UI.open({ focus: false }); } catch (e) {} }, 60);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

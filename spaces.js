@@ -1,9 +1,9 @@
-/* 나이트호크 커맨드 센터 — 공간 로직 (2026-12-12 개편)
+/* 새벽엔진 AI 커맨드 센터 — 공간 로직 (2026-12-12 개편)
    ┌ 📱 내 앱 : 앱은 '지시한 것만' 움직인다. 앱별 지시 → 그 앱의 수정안/코드/문구.
    ├ 💼 수익 업무 : 8개 구성 카드. ▶ 지금 우선 실행 = 그 구성만 집중한 지시 + 우선 큐 기록.
    ├ 📋 업무 보고 : 당일(완료·업로드 대기) / 🗂️ 전체(일자별) — data/daily-reports/*.json
    └ 🎁 피클 친구추천 : 링크 저장 슬롯(앱에서 발급) — 이 기기에만 저장.
-   의존성 0. AI는 window.NH_AI(캡틴 AI와 같은 키 저장소)를 쓴다. */
+   의존성 0. AI는 window.NH_AI(믿음AI와 같은 키 저장소)를 쓴다. */
 (function () {
   "use strict";
   var D = window.NH || {};
@@ -83,10 +83,10 @@
       "· 주최 측에 권리 귀속·양도·독점·2차 이용·출품만으로 이전 조항이 있으면 제출·접수·서명·메일을 진행하지 말고 대표에게 먼저 묻습니다.";
   }
   function spaceSystem(spaceId, spaceLabel, spaceRule) {
-    // 캡틴 AI 5.5.0 과 같은 프롬프트(NH.captainRules)를 그대로 쓰고, 그 뒤에 이 공간의 규칙만 덧붙인다.
+    // 믿음AI 5.5.0 과 같은 프롬프트(NH.captainRules)를 그대로 쓰고, 그 뒤에 이 공간의 규칙만 덧붙인다.
     var R = (D.captainRules) || {};
     return [
-      R.base || "당신은 '캡틴 AI'입니다. 한 사람의 일과 아이디어를 함께 키우고 끝까지 처리하는 AI 비서입니다.",
+      R.base || "당신은 '믿음AI'입니다. 한 사람의 일과 아이디어를 함께 키우고 끝까지 처리하는 AI 비서입니다.",
       "[지금 업무 공간] " + spaceLabel,
       spaceRule ? "[이 공간의 규칙] " + spaceRule : "",
       R.agent || "",
@@ -99,14 +99,14 @@
   }
   function ask(title, system, user, onDone) {
     var A = ai();
-    if (!A) { toast("캡틴 AI 엔진이 아직 준비되지 않았습니다"); return; }
+    if (!A) { toast("믿음AI 엔진이 아직 준비되지 않았습니다"); return; }
     if (!A.engines().length) {
       openSheet(title, '<p class="hint">무료 AI 키가 없습니다. <b>오토파일럿 → 1. 키 연결</b>에서 Gemini·Groq·OpenRouter 중 하나를 넣으면 바로 답합니다.</p>', []);
       return;
     }
     if (busy) { toast("아직 생성 중입니다"); return; }
     busy = true;
-    openSheet(title, '<div class="d-run"><i class="sdot run"></i><span>캡틴 AI가 만드는 중…</span></div>', []);
+    openSheet(title, '<div class="d-run"><i class="sdot run"></i><span>믿음AI가 만드는 중…</span></div>', []);
     (A.callEnsemble || A.callAI)(system, user).then(function (res) {
       var clean = A.sanitize ? A.sanitize(res.text) : { text: res.text, hits: 0 };
       busy = false;
@@ -125,9 +125,9 @@
     });
   }
   function pickleLine(title, text) {
-    return "[피클] 나이트호크 · " + title + "\n" +
+    return "[피클] 새벽엔진 · " + title + "\n" +
       "· 지금 상태: " + String(text || "").replace(/\s+/g, " ").slice(0, 300) + "\n" +
-      "· 부탁: 위 결과로 실제 사이트에 올리고(또는 캡틴 수정안을 적용하고) 결과 링크만 정리해줘. 조건 0원·전화 금지·권리는 대표 유지.";
+      "· 부탁: 위 결과로 실제 사이트에 올리고(또는 믿음 수정안을 적용하고) 결과 링크만 정리해줘. 조건 0원·전화 금지·권리는 대표 유지.";
   }
 
   /* 아주 작은 마크다운 → HTML (chat.js와 같은 규칙의 축소판) */
@@ -390,7 +390,7 @@
         '① 아래 요청을 복사해 피클에게 보내면 피클이 <b>autopilot.yml</b>을 바로 돌립니다.<br>' +
         '② 또는 토큰을 넣으면 이 버튼이 직접 실행합니다(저장소 Actions 쓰기 권한 필요).</p>',
         [{ label: "🤖 피클에게 넘기기", fn: function () {
-          copyText("[피클] 나이트호크 autopilot.yml 지금 1회 실행해줘 — wewinjps/nighthawk-command, workflow_dispatch(ref: main). 실행 뒤 data/daily-reports·auto-content.json 반영 확인해서 결과만 알려줘.", "복사했습니다");
+          copyText("[피클] 새벽엔진 autopilot.yml 지금 1회 실행해줘 — wewinjps/nighthawk-command, workflow_dispatch(ref: main). 실행 뒤 data/daily-reports·auto-content.json 반영 확인해서 결과만 알려줘.", "복사했습니다");
         } }]);
       return;
     }

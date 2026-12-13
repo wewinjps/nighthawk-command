@@ -1,6 +1,6 @@
-/*! 🌉 캡틴 AI 자율 에이전트(agent.js) ↔ 나이트호크 엔진 다리 (2026-12-12 · V2)
+/*! 🌉 믿음AI 자율 에이전트(agent.js) ↔ 새벽엔진 엔진 다리 (2026-12-12 · V2)
  *  · agent.js 는 captain-ai 저장소와 **같은 파일**을 그대로 쓴다(엔진 하나, 화면 둘). 기능을 고칠 때는
- *    captain-ai/agent.js 를 고쳐 이 파일로 복사한다. 이 파일만 나이트호크 사정(엔진·PAT·관리자 표시)을 안다.
+ *    captain-ai/agent.js 를 고쳐 이 파일로 복사한다. 이 파일만 새벽엔진 사정(엔진·PAT·관리자 표시)을 안다.
  *  · 엔진 호출: 이미 이 화면이 쓰는 window.NH_AI 를 그대로 통과시킨다. 키는 이 파일을 거치지 않는다.
  *  · GitHub 쓰기(PAT): 이미 연결한 토큰(nh.gh.pat · mas.ghKey)을 **이 탭의 sessionStorage 로만** 옮겨 쓴다.
  *    저장소·경로·커밋 메시지는 실행 전 🛡️ 승인 게이트에서 다시 보여 주고, 승인 없이는 아무것도 올리지 않는다.
@@ -29,7 +29,7 @@
     try { return A.engines() || []; } catch (e) { return []; }
   }
   function engineLabels() {
-    var o = { nh: "나이트호크 엔진", pollinations: "무키 백업", gemini: "Gemini", groq: "Groq", github: "GitHub Models", openrouter: "OpenRouter" };
+    var o = { nh: "새벽엔진 엔진", pollinations: "무키 백업", gemini: "Gemini", groq: "Groq", github: "GitHub Models", openrouter: "OpenRouter" };
     engines().forEach(function (e) { if (e && e.id) o[e.id] = e.label || e.id; });
     return o;
   }
@@ -99,11 +99,60 @@
     providers: function () { return ["nh"]; },
     available: function () { return engines().length ? ["nh"] : []; },
     models: function (p) { return p === "nh" ? ["auto"] : []; },
+    /* 📎 멀티모달 — 사진·동영상 프레임·문서 본문을 Gemini 무료 키로 실제 분석(agent.js 전용).
+       키는 이 함수 밖으로 나가지 않는다 · Gemini 전용(inlineData) · 중국계 모델 0건. */
+    vision: function (req) {
+      var out = { ok: false, text: "", provider: "gemini", model: "", label: "", detail: "" };
+      var A = ai(), keys = [];
+      try { keys = (A && typeof A.geminiKeys === "function" ? A.geminiKeys() : []) || []; } catch (e) { keys = []; }
+      if (!keys.length) { out.detail = "Gemini 키 없음"; return Promise.resolve(out); }
+      var imgs = (req && Array.isArray(req.images) ? req.images : [])
+        .filter(function (x) { return x && typeof x.data === "string" && x.data.length > 32; })
+        .slice(0, 4)
+        .map(function (x) { return { inlineData: { mimeType: /^image\//.test(String(x.mimeType || "")) ? String(x.mimeType) : "image/jpeg", data: x.data } }; });
+      var text = String((req && req.text) || "").slice(0, 16000);
+      var prompt = String((req && req.prompt) || "이 자료를 분석한다.") + (text.trim() ? "\n\n[자료 본문]\n" + text : "");
+      if (!imgs.length && !text.trim()) { out.detail = "보낼 자료 없음"; return Promise.resolve(out); }
+      var models = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-flash-latest"];
+      var wait = Math.max(8000, Math.min(60000, +((req || {}).timeout_ms) || 45000));
+      var maxTok = Math.max(600, Math.min(2000, +((req || {}).maxTokens) || 1200));
+      function one(ki, mi) {
+        if (ki >= keys.length) return Promise.resolve(out);
+        if (mi >= models.length) return one(ki + 1, 0);
+        var ctl = new AbortController();
+        var timer = setTimeout(function () { ctl.abort(); }, wait);
+        var url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(models[mi]) +
+          ":generateContent?key=" + encodeURIComponent(keys[ki]);
+        return fetch(url, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl.signal,
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }].concat(imgs) }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: maxTok } })
+        }).then(function (r) {
+          clearTimeout(timer);
+          if (r.status === 200) {
+            return r.json().catch(function () { return null; }).then(function (j) {
+              var cand = ((j && j.candidates) || [])[0] || {};
+              var txt = (((cand.content || {}).parts) || []).map(function (x) { return (x && typeof x.text === "string") ? x.text : ""; }).join("").trim();
+              if (txt) { out.ok = true; out.text = txt; out.model = models[mi]; out.label = "Gemini"; return out; }
+              out.detail = "빈 응답"; return one(ki, mi + 1);
+            });
+          }
+          out.status = r.status; out.detail = "HTTP " + r.status;
+          if (r.status === 400 || r.status === 404) return one(ki, mi + 1);   // 이미지 미지원 모델 → 다음 모델
+          return one(ki + 1, 0);                                              // 401·403·429 → 다음 키
+        }, function (e) {
+          clearTimeout(timer);
+          out.detail = (e && e.name === "AbortError") ? "응답 시간 초과" : "연결 실패";
+          return one(ki, mi + 1);
+        });
+      }
+      return one(0, 0);
+    },
     ask: function (o) {
       var A = ai();
       var t0 = Date.now();
       if (!A || typeof A.callAI !== "function") {
-        return Promise.resolve({ ok: false, detail: "나이트호크 엔진이 아직 준비되지 않았습니다", provider: "nh" });
+        return Promise.resolve({ ok: false, detail: "새벽엔진 엔진이 아직 준비되지 않았습니다", provider: "nh" });
       }
       var system = o.system || "";
       var user = "";

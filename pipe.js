@@ -1,5 +1,5 @@
-/* 나이트호크 — 4단계 협업 파이프라인 상태바 (2026-12-12c)
-   피클 지시·100점 검수 → 캡틴 100점 생성 → 나이트 결과물 발행 → 처리불능·피클 돌파 대기
+/* 새벽엔진 — 4단계 협업 파이프라인 상태바 (2026-12-12c)
+   피클 지시·100점 검수 → 믿음 100점 생성 → 새벽 결과물 발행 → 처리불능·피클 돌파 대기
    data/quality-gate.json 을 그대로 읽어 숫자를 채운다. 24시간 상시 — 60초마다 다시 읽는다. */
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
     var box = $('#pipeBlockedList');
     if (!box) return;
     var items = (g.regen || []).slice(0, 3).map(function (r) {
-      return '<li class="pipe-regen">↻ 캡틴 재생성 ' + esc(r.score) + '점 · ' + esc(r.title) +
+      return '<li class="pipe-regen">↻ 믿음 재생성 ' + esc(r.score) + '점 · ' + esc(r.title) +
         '<small>' + esc((r.missing || []).join(' · ')) + '</small></li>';
     });
     fetch('data/blocked-for-pickle.json?t=' + Date.now(), { cache: 'no-store' })

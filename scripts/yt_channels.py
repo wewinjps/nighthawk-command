@@ -727,12 +727,53 @@ def _search_tags(ch: dict, script: dict, limit: int = 15) -> list[str]:
     return out[:limit]
 
 
-def _cta(lang: str) -> str:
+def _cta(lang: str, ch: dict | None = None) -> str:
     label = {"en": "Free calculators & digital downloads",
              "ko": "무료 계산기 · 디지털 자료",
              "ja": "無料ツール・ダウンロード",
              "es": "Calculadoras y descargas gratis"}.get(lang, "Free calculators & digital downloads")
-    return f"{label}:\n• {HUB_GUMROAD}\n• {HUB_LINKTREE}"
+    out = f"{label}:\n• {HUB_GUMROAD}\n• {HUB_LINKTREE}"
+    return out + _book_cta(lang, ch or {})
+
+
+# ── 📚 책 소개 채널(마음백과) — 설명란·댓글창에 '눌리는' 구입 경로 (2026-12-13 대표 지시) ──
+#   · 책 핵심 팩트는 우리 말로 요약·해설한다(본문 복제 0). 인용은 짧게, 출처는 책 제목·저자.
+#   · 구입 링크는 data/youtube-channels.json 의 book 블록에서 온다(단일 출처).
+#     책별 제휴 단축 링크가 발급되면 book.littly/book.link 값만 바꾸면 설명·댓글이 함께 바뀐다.
+BOOK_DISCLOSURE_KO = "이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다. 가격·배송은 판매 페이지 기준입니다."
+BOOK_DISCLOSURE_EN = "Purchase links are affiliate links (Coupang Books / partner stores); I may earn a commission at no extra cost to you. Prices and shipping come from the store page."
+
+
+def _book_cta(lang: str, ch: dict) -> str:
+    b = ch.get("book") or {}
+    if not b:
+        return ""
+    link = str(b.get("link") or HUB_LINKTREE)
+    search = str(b.get("search") or "")
+    if lang == "en":
+        tail = f"Get the book: {link}" + (f"\nFind it on Coupang Books: {search}" if search else "")
+        return "\n\n📚 " + tail + "\n" + BOOK_DISCLOSURE_EN
+    if lang == "ja":
+        return f"\n\n📚 書籍はこちら: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_KO
+    if lang == "es":
+        return f"\n\n📚 Consigue el libro: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_EN
+    return (f"\n\n📚 책 구입 경로: {link}" + (f"\n· 쿠팡 도서 검색: {search}" if search else "")
+            + "\n" + BOOK_DISCLOSURE_KO)
+
+
+def book_comment(ch: dict) -> str:
+    """영상 첫 댓글용 — 설명란과 같은 구입 링크를 댓글창에도 남긴다(클릭 작동)."""
+    b = ch.get("book") or {}
+    if not b:
+        return ""
+    link = str(b.get("link") or HUB_LINKTREE)
+    search = str(b.get("search") or "")
+    lines = ["📚 오늘 소개한 책, 더 알아보기", f"• 구입·목록: {link}"]
+    if search:
+        lines.append(f"• 쿠팡 도서: {search}")
+    lines.append("가격·배송은 판매 페이지 기준입니다.")
+    lines.append(BOOK_DISCLOSURE_KO)
+    return "\n".join(lines)
 
 
 def caption_srt(ch: dict, script: dict, lang: str = "") -> str:
@@ -794,7 +835,16 @@ def _meta(ch: dict, script: dict) -> dict:
         parts.append("— In English —\n" + caption_en)
     desc = "\n\n".join(p for p in parts if p)
     desc += "\n\n" + tagline + "\n" + str(ch.get("handle") or "")
-    desc += "\n\n" + _cta(lang if lang in ("ko", "en") else "en")
+    # 책 소개 채널이면 이 영상이 다룬 책의 검색 주소를 구입 블록에 넣는다(책별 단축 링크가 있으면 그 값 우선).
+    ch_book = ch
+    if str(ch.get("format") or "") == "book_fact_20s":
+        bk = dict(ch.get("book") or {})
+        if script.get("book_search"):
+            bk["search"] = str(script["book_search"])
+        if script.get("book_title"):
+            bk["title"] = str(script["book_title"])
+        ch_book = dict(ch, book=bk)
+    desc += "\n\n" + _cta(lang if lang in ("ko", "en") else "en", ch_book)
     desc = desc.strip()[:4800]
 
     # 현지화 — 자기 나라 언어로 보이게(기준 언어는 제외, YouTube 규칙).
@@ -807,7 +857,7 @@ def _meta(ch: dict, script: dict) -> dict:
         d = str(it.get("description") or "").strip()
         if not t and not d:
             continue
-        locs[code] = {"title": t[:95], "description": (d + "\n\n" + tagline + "\n" + _cta(code))[:4800]}
+        locs[code] = {"title": t[:95], "description": (d + "\n\n" + tagline + "\n" + _cta(code, ch_book))[:4800]}
 
     return {"title": title, "desc": desc, "tags": _search_tags(ch, script),
             "hashtags": hashtags, "localizations": locs,
@@ -867,7 +917,10 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
                           tags=made["tags"], token_env=ch.get("token_env") or "YOUTUBE_REFRESH_TOKEN",
                           localizations=made.get("localizations"),
                           default_language=made.get("default_language") or "",
-                          default_audio_language=made.get("default_audio_language") or "")
+                          default_audio_language=made.get("default_audio_language") or "",
+                          comment=book_comment(dict(ch, book=dict(ch.get("book") or {},
+                                                                   search=script.get("book_search") or (ch.get("book") or {}).get("search", ""),
+                                                                   title=script.get("book_title") or (ch.get("book") or {}).get("title", "")))))
     # ── 자막 트랙(이중언어) — 영상은 이미 살아 있다. 자막 실패는 기록만 하고 계속한다. ──
     caps: dict = {}
     if r.get("ok") and r.get("video_id"):

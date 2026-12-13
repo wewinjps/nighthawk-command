@@ -2,7 +2,7 @@
    ─ 단일 진실 원천: 저장소의 data/referral-config.json
      · 사용자가 새 코드(또는 전체 URL)를 넣고 [저장 · 전체 리셋]을 누르면
        ① 이 기기(localStorage)에 즉시 반영 → 대시보드의 모든 홍보 문구·CTA·공유 링크가 새 코드로 바뀐다
-       ② GitHub PAT 가 있으면 data/referral-config.json 을 version+1 로 커밋 → 다음 회차부터 나이트가 새 코드로 생산
+       ② GitHub PAT 가 있으면 data/referral-config.json 을 version+1 로 커밋 → 다음 회차부터 새벽이 새 코드로 생산
        ③ PAT 가 없으면 같은 JSON 을 내려받기/복사해서 저장소에 올리면 된다(즉시 프리뷰는 이 기기에서 계속 동작)
    ─ 문자 그대로의 규칙: 실명·전화번호·주소 0건. 보상은 '친구가 초대 링크로 가입을 마치면 양쪽에 전체 초기화 티켓'으로만 쓴다. */
 (function () {
@@ -94,7 +94,7 @@
     var next = {
       code: norm.code,
       url: norm.url,
-      version: parseInt(cur.version || 1, 10) + 1,   // 버전을 올려야 나이트가 자동 리셋한다
+      version: parseInt(cur.version || 1, 10) + 1,   // 버전을 올려야 새벽이 자동 리셋한다
       updated_at: new Date().toISOString(),
       previous: { code: cur.code, url: cur.url, version: cur.version },
       source: "dashboard"
@@ -114,7 +114,7 @@
       });
     } else {
       if (out) out.innerHTML = '✅ 이 기기에 저장 · 전체 리셋 완료 — 새 코드 <b>' + esc(next.code) + '</b> (v' + next.version + ')<br>' +
-        '<span class="hint">GitHub 토큰이 없어 저장소 파일은 커밋하지 않았습니다. [JSON 복사]로 내용을 복사해 저장소 <b>' + PATH + '</b> 에 붙여 넣으면 나이트도 새 코드로 생산합니다.</span>';
+        '<span class="hint">GitHub 토큰이 없어 저장소 파일은 커밋하지 않았습니다. [JSON 복사]로 내용을 복사해 저장소 <b>' + PATH + '</b> 에 붙여 넣으면 새벽도 새 코드로 생산합니다.</span>';
       toast("이 기기에서 새 코드로 리셋했습니다");
     }
     return { ok: true, cfg: next };
@@ -129,7 +129,7 @@
     return JSON.stringify({
       schema: 1, code: cfg.code, url: cfg.url, version: cfg.version,
       updated_at: cfg.updated_at || new Date().toISOString(), source: "dashboard",
-      note: "피클 친구추천 단일 진실 원천. code·url 을 바꾸고 version 을 올리면 나이트호크의 모든 홍보물이 자동 리셋됩니다."
+      note: "피클 친구추천 단일 진실 원천. code·url 을 바꾸고 version 을 올리면 새벽엔진의 모든 홍보물이 자동 리셋됩니다."
     }, null, 2) + "\n";
   }
   function pushRepo(cfg) {
@@ -150,7 +150,7 @@
       })
       .then(function (r) {
         if (!r.ok) return r.json().then(function (e) { throw new Error((e && e.message) || ("HTTP " + r.status)); });
-        return "저장소 커밋 완료 — 다음 회차부터 나이트가 새 코드로 홍보 카드·대기열을 다시 만듭니다(1~2분 뒤 반영).";
+        return "저장소 커밋 완료 — 다음 회차부터 새벽이 새 코드로 홍보 카드·대기열을 다시 만듭니다(1~2분 뒤 반영).";
       });
   }
 
@@ -275,7 +275,7 @@
         '<button type="button" class="btn-mini" id="refAdminDlJson">⬇️ JSON 내려받기</button>' +
       '</div>' +
       '<p class="hint">' + esc(cycleLine()) + '<br>' +
-        '리셋하면 이 대시보드의 홍보 문안·CTA·공유 링크와 나이트호크 <b>pickle-promo</b> 대기 카드가 새 코드로 다시 만들어집니다. ' +
+        '리셋하면 이 대시보드의 홍보 문안·CTA·공유 링크와 새벽엔진 <b>pickle-promo</b> 대기 카드가 새 코드로 다시 만들어집니다. ' +
         'GitHub PAT가 있으면 저장소 <b>' + PATH + '</b> 까지 원클릭 커밋, 없으면 내려받은 JSON을 그 경로에 올리면 됩니다.</p>' +
       '<p class="hint" id="refAdminOut">코드를 바꾸면 옛 코드로 만든 홍보물은 폐기되고(기록은 pickle-promo-archive.json) 새 카드가 생성됩니다.</p>';
 
