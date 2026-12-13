@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T01:47:27+09:00",
+  "updated_at": "2026-12-14T02:00:35+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 508,
+        "fail": 513,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.058,
+        "success_rate": 0.057,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-14T01:43:03+09:00",
+        "last_at": "2026-12-14T01:49:23+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -263.2,
+        "score": -263.8,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -356,16 +356,16 @@
         ],
         "avg_ms": 22010,
         "ok": 15,
-        "fail": 204,
+        "fail": 205,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
         "success_rate": 0.068,
         "last_ok_at": "2026-12-13T18:06:17+09:00",
-        "last_at": "2026-12-14T00:48:30+09:00",
+        "last_at": "2026-12-14T01:49:03+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1032.0,
+        "score": -1032.3,
         "rank": 16,
         "speed_ms": 22076,
         "actor": "나이트",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 24562,
         "ok": 31,
-        "fail": 97,
-        "last_error": "같은 구절 되풀이",
-        "success_rate": 0.242,
+        "fail": 98,
+        "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+        "success_rate": 0.24,
         "last_ok_at": "2026-12-14T00:48:24+09:00",
-        "last_at": "2026-12-14T00:48:24+09:00",
+        "last_at": "2026-12-14T01:49:03+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -985.9,
+        "score": -987.8,
         "rank": 15,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 7927,
-        "ok": 130,
-        "fail": 361,
+        "avg_ms": 7951,
+        "ok": 131,
+        "fail": 364,
         "last_error": "같은 구절 되풀이",
         "success_rate": 0.265,
-        "last_ok_at": "2026-12-14T00:48:29+09:00",
-        "last_at": "2026-12-14T01:43:14+09:00",
+        "last_ok_at": "2026-12-14T01:48:02+09:00",
+        "last_at": "2026-12-14T01:49:44+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -131.6,
+        "score": -132.9,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -878,7 +878,7 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.545,
+      "avg_success_rate": 0.544,
       "healthy": 22,
       "live": 22,
       "top5": [
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-14T01:47:27+09:00",
+    "updated_at": "2026-12-14T02:00:35+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -980,19 +980,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 10321,
+      "ms": 21197,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 10312
+          "ms": 21186
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 84
+          "ms": 85
         }
       ]
     },
@@ -1003,20 +1003,20 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-13T19:50:02+09:00",
+    "updated_at": "2026-12-14T02:00:35+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
-      "apple_books_jp": 12,
+      "apple_books_jp": 0,
       "apple_books_kr": 0,
       "google_trends_us": 10,
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 20,
-      "amazon_business": 20,
-      "amazon_selfhelp": 20,
-      "amazon_cooking": 20,
+      "amazon_books": 0,
+      "amazon_business": 0,
+      "amazon_selfhelp": 0,
+      "amazon_cooking": 0,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1028,40 +1028,40 @@
         "rank": 1
       },
       {
+        "id": "money",
+        "ko": "돈·재테크",
+        "count": 0,
+        "rank": 2
+      },
+      {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 8,
-        "rank": 2
+        "count": 0,
+        "rank": 3
+      },
+      {
+        "id": "productivity",
+        "ko": "생산성·시간관리",
+        "count": 0,
+        "rank": 4
       },
       {
         "id": "business",
         "ko": "사업·마케팅",
-        "count": 6,
-        "rank": 3
-      },
-      {
-        "id": "cooking",
-        "ko": "요리·레시피",
-        "count": 5,
-        "rank": 4
-      },
-      {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 1,
+        "count": 0,
         "rank": 5
       },
       {
-        "id": "language",
-        "ko": "언어·학습",
-        "count": 1,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 0,
         "rank": 6
       }
     ],
     "top10": [
       {
         "rank": 1,
-        "title": "Run, Rose, Run",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1077,7 +1077,7 @@
       },
       {
         "rank": 3,
-        "title": "The Calamity Club",
+        "title": "Run, Rose, Run",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1123,7 +1123,7 @@
       },
       {
         "rank": 9,
-        "title": "The Murder Trial",
+        "title": "The French Illusion",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1131,15 +1131,17 @@
       },
       {
         "rank": 10,
-        "title": "One Good Deed",
+        "title": "Everything was Beautiful and Nothing Hurt",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-14T01:47:27+09:00",
+    "at": "2026-12-14T02:00:35+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
