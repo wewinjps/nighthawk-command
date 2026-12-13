@@ -1,0 +1,719 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""SNS 무인 발행 배관 — 대기열 카드를 **실제 인스타·유튜브 계정**으로 내보낸다.
+
+왜 만들었나(2026-12-13 대표 지시 #31910 · #31921)
+  나이트호크가 만든 카드 37건이 '올릴 준비'로만 쌓여 있었다. 이유는 하나였다 —
+  `scripts/social_publish.py`(공식 API 커넥터)와 `scripts/pending_publish.py`(대기열·하루 보고)가
+  이미 있는데, 그 둘을 부르는 **배관이 없었다**. 이 파일이 그 배관이다.
+
+무엇을 하나(채널 1건씩 · 회차마다)
+  ① 대기열(`data/pending-publish.json`)의 '대기' 카드 중 오늘 차례인 것 1건을 고른다
+     — 플랫폼 안전 한도(`platform_rate_guard`)·보안 게이트·TOP50·중복 발행 장부를 먼저 본다.
+  ② 인스타: Pillow 로 1080×1350 JPEG 카드를 만들어 `assets/social/` 에 커밋·푸시하고
+     공개 URL(Pages → 안 되면 raw)이 살아 있는지 확인한 뒤 Instagram Graph API 로 게시한다.
+  ③ 유튜브: Pillow 장면 + ffmpeg 로 9:16 · 20초 쇼츠 MP4 를 만들어 YouTube Data API 로 `public` 업로드.
+  ④ 성공하면 `pending_publish.mark_done` 으로 `완료` + 실제 URL 을 기록한다 →
+     오늘 업무 보고(`data/daily-reports/{오늘}.json`)의 `kind:"실행"` 건수(대시보드 `게시·제출 완료`)가 오른다.
+  ⑤ 실패·차단은 조용히 넘기지 않고 `data/social-publish.json` 에 이유를 남긴다.
+
+원칙
+  · 공식 API 만. 로그인·매크로·세션 복제 없음. 키는 환경변수(Secrets)·vault 에만.
+  · 0원 — Pillow·ffmpeg·GitHub Pages·각 사 무료 API.
+  · 개인정보 0건 · 개인 생활 상업화 0건(`security_gate`) · 상업 주제는 TOP50 안(`top50`).
+  · 하루 상한은 `platform_rate_guard.CAPS` 를 그대로 따른다(인스타 2 · 유튜브 1 · 블로그 2).
+
+사용
+    python3 scripts/social_dispatch.py --make-assets     # 로컬: 카드·쇼츠만 만들어 미리보기(발행 없음)
+    python3 scripts/social_dispatch.py --dry-run         # 고를 카드·문안만 확인
+    python3 scripts/social_dispatch.py --live            # 실제 발행(Actions 안에서만)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+KST = timezone(timedelta(hours=9))
+SITE = "https://wewinjps.github.io/nighthawk-command"
+RAW = "https://raw.githubusercontent.com/wewinjps/nighthawk-command/main"
+REPO = "wewinjps/nighthawk-command"
+
+QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
+LEDGER = os.path.join(ROOT, "data", "social-publish.json")
+ASSET_DIR = os.path.join(ROOT, "assets", "social")
+WORK = os.path.join(ROOT, "data", "_outbox", "social")
+KEEP_ASSETS = 60            # assets/social 에 남기는 최근 파일 수(리포 비대 방지)
+
+CHANNELS = ("instagram", "youtube")
+
+
+# ── 공통 ─────────────────────────────────────────────────────────────────────
+def now() -> datetime:
+    return datetime.now(KST)
+
+
+def _iso(dt: datetime | None = None) -> str:
+    return (dt or now()).isoformat(timespec="seconds")
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:                                     # noqa: BLE001
+        return default
+
+
+def save(path, obj) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def load_ledger() -> dict:
+    d = load(LEDGER, {})
+    if not isinstance(d, dict):
+        d = {}
+    d.setdefault("schema", 1)
+    d.setdefault("items", [])
+    d.setdefault("days", {})
+    d.setdefault("blocked", [])
+    return d
+
+
+# ── 폰트 ─────────────────────────────────────────────────────────────────────
+FONT_BOLD = [
+    "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
+    "/workspace/fonts/Pretendard-Bold.otf",
+    "/workspace/fonts/NanumGothic-Bold.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+FONT_REG = [
+    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/workspace/fonts/Pretendard-Regular.otf",
+    "/workspace/fonts/NanumGothic-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+]
+
+
+def _font_path(bold: bool = True) -> str:
+    env = os.environ.get("NH_FONT_BOLD" if bold else "NH_FONT_REG", "")
+    for p in ([env] if env else []) + (FONT_BOLD if bold else FONT_REG):
+        if p and os.path.exists(p):
+            return p
+    # 마지막 수단: 시스템에서 한국어 폰트를 찾는다(없으면 글자가 깨지므로 발행 중단).
+    try:
+        out = subprocess.run(["fc-list", ":lang=ko", "file"], capture_output=True, text=True, timeout=20).stdout
+        for line in out.splitlines():
+            p = line.split(":")[0].strip()
+            if p and os.path.exists(p):
+                return p
+    except Exception:                                     # noqa: BLE001
+        pass
+    return ""
+
+
+def font(size: int, bold: bool = True):
+    from PIL import ImageFont
+    p = _font_path(bold)
+    if not p:
+        raise RuntimeError("한국어 폰트 없음 — 폰트 설치(fonts-nanum) 필요")
+    return ImageFont.truetype(p, size)
+
+
+# ── 카드 문안(상품별 설계) ────────────────────────────────────────────────────
+#  대기열 카드 본문에서 뽑아 쓴다. 확인하지 않은 수치·효과는 쓰지 않는다.
+PLANS = {
+    "pickle": {
+        "match": ("pickle.com", "3VKG6LFQJ482"),
+        "kicker": "PICKLE · AI 비서",
+        "headline": "퇴근 후 '두 번째 출근'을 없애는 방법",
+        "sub": "하루 24시간, 나 대신 일하는 AI 비서",
+        "bullets": ["밀린 메일 정리", "일정·마감 체크", "내가 안 시켜도 굴러가는 일"],
+        "quote": "'해야 하는데 손이 안 가는 일'을 먼저 줄 세워 주는 게 제일 편했습니다",
+        "scene3_head": "내가 안 시켜도 굴러가는 일",
+        "scene3_sub": "메일·일정·공모전 마감을 한 줄로",
+        "cta_head": "내일 할 일은 미리 줄 세워 둡니다",
+        "cta": "프로필 링크에서 시작",
+        "handle": "pickle.com",
+    },
+}
+DEFAULT_PLAN = {
+    "kicker": "MONEYARCHIVELAB",
+    "headline": "",
+    "sub": "",
+    "bullets": [],
+    "quote": "",
+    "scene3_head": "고를 때 확인할 것",
+    "scene3_sub": "가격 · 용량 · 배송 조건",
+    "cta": "자세한 내용은 프로필 링크",
+    "handle": "moneyarchivelab.blogspot.com",
+}
+
+
+def _plan_for(item: dict) -> dict:
+    blob = f"{item.get('body', '')} {item.get('link', '')}"
+    for key, plan in PLANS.items():
+        if any(m in blob for m in plan["match"]):
+            return dict(plan, key=key)
+    p = dict(DEFAULT_PLAN, key="generic")
+    p["headline"] = _hook(item)[0] or _clean_title(item.get("title") or "")
+    # 본문의 '·' 목록을 3줄까지(시각 코드는 걷어낸다)
+    bullets = []
+    for line in str(item.get("body") or "").splitlines():
+        s = line.strip()
+        if not s.startswith("·"):
+            continue
+        s = re.sub(r"^·\s*", "", s)
+        s = re.sub(r"^\d{1,2}:\d{2}\s*", "", s)
+        s = re.sub(r"\s*\([^)]*\)\s*$", "", s)
+        if 4 <= len(s) <= 34:
+            bullets.append(s)
+        if len(bullets) >= 3:
+            break
+    p["bullets"] = bullets or ["가격·용량 비교", "배송·결제 조건", "실제 후기 확인"]
+    return p
+
+
+def _hook(item: dict) -> tuple[str, str]:
+    """본문 '한 줄 소구' 인용문 → (앞 절, 뒷 절). 없으면 제목."""
+    body = str(item.get("body") or "")
+    m = re.search(r"한 줄 소구\s*\n\"([^\"]{6,200})\"", body)
+    if not m:
+        return "", ""
+    line = m.group(1).strip()
+    for sep in (" — ", " – ", " - "):
+        if sep in line:
+            a, b = line.split(sep, 1)
+            return a.strip(" ."), b.strip(" .")
+    return line.rstrip(" ."), ""
+
+
+def _caption(item: dict) -> str:
+    """본문 '본문(캡션/설명)' 인용문 + 해시태그 → 그대로 올릴 캡션."""
+    body = str(item.get("body") or "")
+    m = re.search(r"본문\(캡션/설명\):\s*\n\"(.+?)\"\s*\n", body, re.S)
+    caption = m.group(1).strip() if m else ""
+    if not caption:
+        hook = _hook(item)
+        caption = " ".join(x for x in hook if x) or _clean_title(item.get("title") or "")
+    tags = re.search(r"해시태그:\s*(.+)", body)
+    if tags:
+        caption = caption + "\n\n" + tags.group(1).strip()
+    elif item.get("tags"):
+        caption = caption + "\n\n" + " ".join(f"#{t}" for t in item["tags"][:8])
+    return caption[:2180]
+
+
+def _clean_title(title: str) -> str:
+    t = re.sub(r"^[^\w가-힣]+", "", str(title or "")).strip()
+    t = re.sub(r"^피클\s*홍보\s*[—\-:]\s*", "", t)
+    t = re.sub(r"^(인스타그램\s*릴스|유튜브\s*쇼츠|유튜브\s*업로드|틱톡|스레드·X)\s*:\s*", "", t)
+    t = re.sub(r"^피클\s*(릴스\s*캡션|쇼츠|틱톡)\s*[—\-]\s*", "", t)
+    return t.strip()[:95]
+
+
+# ── 이미지 그리기 ─────────────────────────────────────────────────────────────
+BG_TOP = (16, 44, 36)
+BG_BOT = (7, 19, 15)
+INK = (245, 250, 247)
+INK_SUB = (176, 200, 190)
+ACCENT = (124, 232, 176)
+ACCENT_DARK = (11, 43, 33)
+
+
+def _gradient(w: int, h: int):
+    from PIL import Image
+    img = Image.new("RGB", (w, h), BG_BOT)
+    px = img.load()
+    for y in range(h):
+        t = y / max(1, h - 1)
+        col = tuple(int(BG_TOP[i] + (BG_BOT[i] - BG_TOP[i]) * t) for i in range(3))
+        for x in range(w):
+            px[x, y] = col
+    return img
+
+
+def _wrap(draw, text: str, fnt, maxw: int) -> list[str]:
+    lines, cur = [], ""
+    for ch in str(text):
+        trial = cur + ch
+        if draw.textlength(trial, font=fnt) <= maxw or not cur:
+            cur = trial
+        else:
+            # 단어 경계에서 끊는다(한국어는 공백 기준).
+            if " " in cur[-(len(ch) + 12):] and ch != " ":
+                cut = cur.rfind(" ")
+                if cut > len(cur) * 0.5:
+                    lines.append(cur[:cut])
+                    cur = cur[cut + 1:] + ch
+                    continue
+            lines.append(cur)
+            cur = ch
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _chip(draw, xy, text, fnt, fg=ACCENT_DARK, bg=ACCENT, pad=(18, 9)):
+    x, y = xy
+    w = draw.textlength(text, font=fnt)
+    h = fnt.size + pad[1] * 2
+    draw.rounded_rectangle([x, y, x + w + pad[0] * 2, y + h], radius=h / 2, fill=bg)
+    draw.text((x + pad[0], y + pad[1] - 2), text, font=fnt, fill=fg)
+    return x + w + pad[0] * 2, y + h
+
+
+def draw_card(plan: dict, item: dict, path: str, size=(1080, 1350)) -> str:
+    """인스타 피드용 1080×1350 카드 — 제목·요점 3줄·추천코드."""
+    from PIL import ImageDraw
+    W, H = size
+    img = _gradient(W, H)
+    d = ImageDraw.Draw(img)
+    # 장식(부드러운 원)
+    d.ellipse([W - 300, -220, W + 260, 340], fill=(23, 66, 51))
+    d.ellipse([-240, H - 260, 300, H + 280], fill=(20, 58, 45))
+
+    m = 84
+    kicker = font(30, True)
+    chip_bottom = 96 + kicker.size + 18
+    _chip(d, (m, 96), plan["kicker"], kicker)
+
+    # 내용 블록을 먼저 재고(chip 아래 ~ CTA 위) 세로 가운데로 배치한다.
+    head, sub, bl = font(70, True), font(38, False), font(42, True)
+    qf = font(33, False)
+    head_lines = _wrap(d, plan["headline"], head, W - m * 2)[:4]
+    sub_lines = _wrap(d, plan["sub"], sub, W - m * 2)[:3] if plan.get("sub") else []
+    bullets = list(plan.get("bullets") or [])[:3]
+    quote_lines = _wrap(d, plan.get("quote") or "", qf, W - m * 2 - 76)[:3]
+
+    box_h = 196
+    by = H - box_h - 84
+    top_limit, bottom_limit = chip_bottom + 40, by - 56
+    total = (len(head_lines) * int(head.size * 1.28)
+             + (24 + len(sub_lines) * int(sub.size * 1.42) if sub_lines else 0)
+             + (38 + len(bullets) * 68 if bullets else 0)
+             + (44 + len(quote_lines) * int(qf.size * 1.55) + 56 if quote_lines else 0))
+    y = top_limit + max(0, (bottom_limit - top_limit - total) // 2)
+
+    for line in head_lines:
+        d.text((m, y), line, font=head, fill=INK)
+        y += int(head.size * 1.28)
+    if sub_lines:
+        y += 24
+        for line in sub_lines:
+            d.text((m, y), line, font=sub, fill=INK_SUB)
+            y += int(sub.size * 1.42)
+    if bullets:
+        y += 38
+        for b in bullets:
+            d.rounded_rectangle([m, y + 14, m + 18, y + 32], radius=5, fill=ACCENT)
+            d.text((m + 38, y), b, font=bl, fill=INK)
+            y += 68
+    if quote_lines:
+        y += 44
+        qh = len(quote_lines) * int(qf.size * 1.55) + 52
+        d.rounded_rectangle([m, y, W - m, y + qh], radius=22, fill=(21, 59, 46))
+        d.rounded_rectangle([m, y, m + 7, y + qh], radius=4, fill=ACCENT)
+        ty = y + 26
+        for line in quote_lines:
+            d.text((m + 38, ty), line, font=qf, fill=(214, 232, 224))
+            ty += int(qf.size * 1.55)
+        y += qh
+
+    # 아래 CTA 띠
+    d.rounded_rectangle([m, by, W - m, by + box_h], radius=30, fill=ACCENT)
+    code = str(item.get("referral_code") or "").strip()
+    l1 = font(31, True)
+    d.text((m + 36, by + 34), plan.get("cta") or "프로필 링크", font=l1, fill=ACCENT_DARK)
+    if code:
+        l2 = font(56, True)
+        d.text((m + 36, by + 84), f"추천코드 {code}", font=l2, fill=ACCENT_DARK)
+    else:
+        l2 = font(40, True)
+        d.text((m + 36, by + 92), plan.get("handle", ""), font=l2, fill=ACCENT_DARK)
+    l3 = font(27, False)
+    d.text((m + 36, by + box_h - 46), plan.get("handle", ""), font=l3, fill=(15, 62, 46))
+
+    d.text((m, H - 62), "24시간 무인 작업소 · NIGHTHAWK", font=font(24, False), fill=(120, 150, 138))
+    img.save(path, "JPEG", quality=92, optimize=True, progressive=True)
+    return path
+
+
+def draw_scene(path: str, *, kicker: str, head: str, sub: str = "", bullets=None,
+               foot: str = "", code: str = "", size=(1080, 1920)) -> str:
+    """쇼츠 한 장면 — 안전 영역(위 200·아래 420)을 비우고 크게."""
+    from PIL import ImageDraw
+    W, H = size
+    img = _gradient(W, H)
+    d = ImageDraw.Draw(img)
+    d.ellipse([W - 340, -260, W + 300, 360], fill=(23, 66, 51))
+    d.ellipse([-280, H - 420, 340, H + 260], fill=(20, 58, 45))
+
+    m = 96
+    kf = font(34, True)
+    hf, sf, bf, cf = font(96, True), font(46, False), font(48, True), font(52, True)
+    head_lines = _wrap(d, head, hf, W - m * 2)[:6]
+    sub_lines = _wrap(d, sub, sf, W - m * 2)[:4] if sub else []
+    bullets = list(bullets or [])[:4]
+
+    # 안전 영역(위 200 · 아래 1450) 안에서 세로 가운데 — 칩은 내용 바로 위에 붙인다.
+    top_limit, bottom_limit = 240, 1450
+    total = (len(head_lines) * int(hf.size * 1.22)
+             + (30 + len(sub_lines) * int(sf.size * 1.42) if sub_lines else 0)
+             + (34 + len(bullets) * int(bf.size * 1.72) if bullets else 0)
+             + (150 if code else 0))
+    y = top_limit + max(0, (bottom_limit - top_limit - total) // 2)
+    _chip(d, (m, max(206, y - kf.size - 52)), kicker, kf)
+
+    for line in head_lines:
+        d.text((m, y), line, font=hf, fill=INK)
+        y += int(hf.size * 1.22)
+    if sub_lines:
+        y += 30
+        for line in sub_lines:
+            d.text((m, y), line, font=sf, fill=INK_SUB)
+            y += int(sf.size * 1.42)
+    if bullets:
+        y += 34
+        for b in bullets:
+            d.rounded_rectangle([m, y + 14, m + 19, y + 33], radius=6, fill=ACCENT)
+            d.text((m + 40, y), b, font=bf, fill=INK)
+            y += int(bf.size * 1.72)
+    if code:
+        y += 24
+        cw = d.textlength(f"추천코드 {code}", font=cf) + 72
+        d.rounded_rectangle([m, y + 24, m + cw, y + 128], radius=26, fill=ACCENT)
+        d.text((m + 36, y + 52), f"추천코드 {code}", font=cf, fill=ACCENT_DARK)
+        y += 150
+
+    if foot:
+        d.text((m, H - 300), foot, font=font(34, False), fill=(150, 180, 168))
+    d.text((m, H - 232), "NIGHTHAWK · 24시간 무인 작업소", font=font(26, False), fill=(110, 140, 128))
+    img.save(path, "PNG")
+    return path
+
+
+# ── 쇼츠 영상 ────────────────────────────────────────────────────────────────
+def _ffmpeg() -> str:
+    for c in (shutil.which("ffmpeg"), "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
+        if c and os.path.exists(c):
+            return c
+    return ""
+
+
+def build_short(plan: dict, item: dict, out_path: str, sec_per_scene: float = 5.0) -> dict:
+    """9:16 · 20초 쇼츠 MP4 (장면 4개 · 페이드 · 무음 트랙)."""
+    ff = _ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    os.makedirs(WORK, exist_ok=True)
+    code = str(item.get("referral_code") or "").strip()
+    hook_a, hook_b = _hook(item)
+    scenes = [
+        dict(kicker=plan["kicker"], head=hook_a or plan["headline"], sub=hook_b or plan.get("sub", "")),
+        dict(kicker="무엇을 맡기나", head=plan.get("bullets_head") or "먼저 줄 세우는 세 가지",
+             bullets=plan.get("bullets") or []),
+        dict(kicker="달라지는 것", head=plan.get("scene3_head", ""), sub=plan.get("scene3_sub", "")),
+        dict(kicker=plan["kicker"], head=plan.get("cta_head") or "내일의 일은 내일 열지 않아도 됩니다",
+             sub=plan.get("cta") or "", foot=plan.get("handle", ""), code=code),
+    ]
+    clips = []
+    for i, sc in enumerate(scenes):
+        png = os.path.join(WORK, f"scene{i}.png")
+        draw_scene(png, **sc)
+        clip = os.path.join(WORK, f"clip{i}.mp4")
+        cmd = [ff, "-y", "-loop", "1", "-i", png, "-t", f"{sec_per_scene}", "-r", "30",
+               "-vf", (f"scale=1080:1920,format=yuv420p,"
+                       f"fade=t=in:st=0:d=0.35,fade=t=out:st={sec_per_scene - 0.35:.2f}:d=0.35"),
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", clip]
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+        if r.returncode != 0:
+            return {"ok": False, "error": f"장면 {i} 인코딩 실패: {r.stderr[-200:]}"}
+        clips.append(clip)
+
+    lst = os.path.join(WORK, "list.txt")
+    with open(lst, "w", encoding="utf-8") as f:
+        for c in clips:
+            f.write(f"file '{c}'\n")
+    cmd = [ff, "-y", "-f", "concat", "-safe", "0", "-i", lst,
+           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", out_path]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"합치기 실패: {r.stderr[-200:]}"}
+    dur = sec_per_scene * len(scenes)
+    return {"ok": True, "path": out_path, "seconds": dur,
+            "bytes": os.path.getsize(out_path) if os.path.exists(out_path) else 0}
+
+
+# ── 공개 URL 만들기(커밋·푸시 → 확인) ────────────────────────────────────────
+def _http(url: str, timeout: int = 12) -> tuple[int, str]:
+    try:
+        req = urllib.request.Request(url, method="GET", headers={"User-Agent": "nighthawk-social/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            r.read(2048)
+            return int(r.status), (r.headers.get("Content-Type") or "")
+    except urllib.error.HTTPError as e:
+        return int(e.code), ""
+    except Exception:                                     # noqa: BLE001
+        return 0, ""
+
+
+def publish_asset(path_rel: str, timeout: int = 210) -> dict:
+    """assets/... 를 커밋·푸시하고 공개 URL 이 실제로 열릴 때까지 기다린다."""
+    import live_publish as LP
+    git = LP._git(["assets/social"], f"chore(social): 발행 카드 이미지 {os.path.basename(path_rel)}")
+    if not git.get("pushed") and "새 파일 없음" not in str(git.get("why") or ""):
+        # 푸시가 안 됐으면 공개 URL 은 없다 — 210초를 버리지 않고 바로 이유를 남긴다.
+        return {"ok": False, "error": f"이미지 푸시 실패({git.get('why') or '알 수 없음'})", "git": git}
+    pages = f"{SITE}/{path_rel}"
+    raw = f"{RAW}/{path_rel}"
+    deadline = time.time() + timeout
+    pages_code = 0
+    while time.time() < deadline:
+        pages_code, ct = _http(pages)
+        if pages_code == 200 and "image" in ct:
+            return {"ok": True, "url": pages, "via": "pages", "git": git, "raw": raw}
+        time.sleep(10)
+    # Pages 반영이 늦으면 raw 로(푸시 직후 바로 열린다)
+    for _ in range(6):
+        code, ct = _http(raw)
+        if code == 200 and "image" in ct:
+            return {"ok": True, "url": raw, "via": "raw", "git": git, "pages_code": pages_code}
+        time.sleep(5)
+    return {"ok": False, "error": f"공개 URL 미확인(pages {pages_code})", "git": git}
+
+
+def _trim_assets() -> None:
+    try:
+        files = sorted((os.path.join(ASSET_DIR, f) for f in os.listdir(ASSET_DIR)),
+                       key=lambda p: os.path.getmtime(p))
+        for p in files[:-KEEP_ASSETS]:
+            os.remove(p)
+    except Exception:                                     # noqa: BLE001
+        pass
+
+
+# ── 후보 고르기 ──────────────────────────────────────────────────────────────
+def _published_ids(ledger: dict) -> set[str]:
+    keys = set()
+    for it in ledger.get("items") or []:
+        if it.get("ok"):
+            keys.add(it.get("id") or "")
+            keys.add(it.get("source") or "")
+    return {k for k in keys if k}
+
+
+def candidates(channel: str, ledger: dict) -> list[dict]:
+    import security_gate as SG
+    done = _published_ids(ledger)
+    out = []
+    for it in (load(QUEUE, {}) or {}).get("items") or []:
+        if not isinstance(it, dict) or it.get("status") != "대기":
+            continue
+        if it.get("platform_key") != channel:
+            continue
+        if (it.get("id") in done) or (it.get("source") in done):
+            continue
+        text = f"{it.get('title', '')}\n{it.get('body', '')}"
+        if len(text) < 200:
+            continue
+        if not SG.scan(text)["ok"]:
+            continue
+        out.append(it)
+    out.sort(key=lambda x: (0 if x.get("urgent") else 1, int(x.get("priority") or 9),
+                            str(x.get("created_at") or "")))
+    return out
+
+
+def _guarded(channel: str, item: dict) -> dict:
+    import platform_rate_guard as G
+    chk = G.check(channel, item.get("title") or "", item.get("body") or "", source=item.get("source") or "")
+    if not chk.get("ok"):
+        return {"ok": False, "why": chk.get("reason") or "한도"}
+    try:
+        import top50 as T50
+        ok_topic, why = T50.allowed(f"{item.get('title', '')} {item.get('body', '')}")
+        if not ok_topic:
+            return {"ok": False, "why": f"TOP50 밖 주제 — {why}"}
+    except Exception:                                     # noqa: BLE001
+        why = ""
+    return {"ok": True, "why": why, "cap": chk}
+
+
+# ── 채널 발행 ────────────────────────────────────────────────────────────────
+def publish_instagram(item: dict, dry: bool = False) -> dict:
+    import social_publish as SP
+    plan = _plan_for(item)
+    caption = _caption(item)
+    slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "card").lower())[:50] or "card"
+    path = os.path.join(ASSET_DIR, f"ig-{slug}.jpg")
+    os.makedirs(ASSET_DIR, exist_ok=True)
+    _trim_assets()
+    draw_card(plan, item, path)
+    rel = f"assets/social/{os.path.basename(path)}"
+    if dry:
+        return {"ok": True, "dry": True, "asset": rel, "caption": caption[:300]}
+    pub = publish_asset(rel)
+    if not pub.get("ok"):
+        return {"ok": False, "error": pub.get("error"), "asset": rel}
+    res = SP.instagram_publish(pub["url"], caption)
+    if not res.get("ok"):
+        return {"ok": False, "error": res.get("error") or res.get("skipped"), "asset": pub["url"]}
+    url = res.get("permalink") or f"https://www.instagram.com/{res.get('media_id', '')}"
+    return {"ok": True, "url": url, "media_id": res.get("media_id"), "asset": pub["url"],
+            "via": pub.get("via"), "caption": caption}
+
+
+def publish_youtube(item: dict, dry: bool = False) -> dict:
+    import social_publish as SP
+    plan = _plan_for(item)
+    os.makedirs(WORK, exist_ok=True)
+    slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "short").lower())[:50] or "short"
+    mp4 = os.path.join(WORK, f"yt-{slug}.mp4")
+    built = build_short(plan, item, mp4)
+    if not built.get("ok"):
+        return {"ok": False, "error": built.get("error")}
+    title = _clean_title(_draft_title(item) or plan["headline"])[:95] or "피클 쇼츠"
+    desc = _caption(item) + "\n\n#Shorts"
+    if dry:
+        return {"ok": True, "dry": True, "video": mp4, "title": title, "bytes": built["bytes"],
+                "seconds": built["seconds"]}
+    res = SP.youtube_upload(mp4, title, desc, privacy="public",
+                            tags=["AI비서", "생산성", "자동화", "Shorts"])
+    if not res.get("ok"):
+        return {"ok": False, "error": res.get("error") or res.get("skipped"), "video": mp4}
+    return {"ok": True, "url": res.get("url"), "video_id": res.get("video_id"),
+            "privacy": res.get("privacy"), "title": title, "seconds": built["seconds"]}
+
+
+def _draft_title(item: dict) -> str:
+    m = re.search(r"^제목:\s*(.+)$", str(item.get("body") or ""), re.M)
+    return m.group(1).strip() if m else ""
+
+
+# ── 실행 ─────────────────────────────────────────────────────────────────────
+def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
+        max_items: int = 1) -> dict:
+    out = {"ok": True, "at": _iso(), "sent": [], "skipped": [], "dry": dry}
+    ledger = load_ledger()
+    for ch in only:
+        made = 0
+        for item in candidates(ch, ledger)[:6]:
+            if made >= max_items:
+                break
+            gate = _guarded(ch, item)
+            if not gate.get("ok"):
+                out["skipped"].append({"channel": ch, "id": item.get("id"), "why": gate["why"]})
+                print(f"[social] 건너뜀({ch}) {gate['why']} · {item.get('title', '')[:40]}")
+                continue
+            try:
+                res = (publish_instagram if ch == "instagram" else publish_youtube)(item, dry=dry)
+            except Exception as exc:                      # noqa: BLE001 - 한 채널 실패가 회차를 멈추지 않는다
+                res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:240]}
+            rec = {"at": _iso(), "channel": ch, "id": item.get("id"), "source": item.get("source"),
+                   "title": item.get("title"), "ok": bool(res.get("ok")),
+                   "url": res.get("url") or "", "error": res.get("error") or "",
+                   "asset": res.get("asset") or res.get("video") or ""}
+            ledger["items"] = (ledger.get("items") or []) + [rec]
+            if res.get("ok") and not dry:
+                day_key = now().strftime("%Y-%m-%d")
+                ledger["days"][day_key] = int((ledger.get("days") or {}).get(day_key, 0)) + 1
+                try:
+                    import pending_publish as PP
+                    PP.mark_done(item["id"], res["url"],
+                                 note=f"{ch} 공식 API 무인 발행 · 카드 자동 생성 · {_iso()}")
+                except Exception as exc:                  # noqa: BLE001
+                    print(f"[social] 완료 기록 실패(계속): {type(exc).__name__}: {exc}")
+                out["sent"].append(rec)
+                made += 1
+                print(f"[social] ✅ {ch} 실제 게시 · {res['url']} · {item.get('title', '')[:40]}")
+            elif res.get("ok") and dry:
+                out["sent"].append(dict(rec, dry=True))
+                made += 1
+                print(f"[social] 시험 생성 {ch} · {res.get('asset') or res.get('video')} · {item.get('id')}")
+            else:
+                out["skipped"].append({"channel": ch, "id": item.get("id"),
+                                       "why": (res.get("error") or "실패")[:200]})
+                print(f"[social] 실패 {ch} · {res.get('error')}")
+        # 오늘 남은 몫 안내
+        try:
+            import platform_rate_guard as G
+            c = G.check(ch)
+            print(f"[social] {c['label']} 오늘 {c['used']}/{c['cap']} · 남은 {c['remain']}")
+        except Exception:                                 # noqa: BLE001
+            pass
+
+    ledger["items"] = (ledger.get("items") or [])[-300:]
+    ledger["blocked"] = (ledger.get("blocked") or [])[-200:]
+    ledger["updated_at"] = _iso()
+    ledger["note"] = ("대기열 카드를 공식 API 로 실제 발행한 기록 — 카드 생성 → 공개 URL 확인 → 게시 → "
+                      "pending_publish 완료 처리(하루 보고 kind:실행 반영).")
+    if not dry:
+        save(LEDGER, ledger)
+    if not out["sent"] and out["skipped"]:
+        out["ok"] = True   # 후보가 없거나 한도면 정상 종료(회차를 멈추지 않는다)
+    return out
+
+
+def make_assets() -> dict:
+    """로컬 미리보기 — 대기열 후보의 카드·쇼츠를 만들어 경로만 돌려준다(발행·커밋 없음)."""
+    ledger = load_ledger()
+    made = []
+    for ch in CHANNELS:
+        items = candidates(ch, ledger)
+        if not items:
+            continue
+        it = items[0]
+        res = (publish_instagram if ch == "instagram" else publish_youtube)(it, dry=True)
+        made.append({"channel": ch, "id": it.get("id"), "title": it.get("title"), **res})
+    return {"ok": True, "made": made}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="SNS 무인 발행 배관(인스타·유튜브)")
+    ap.add_argument("--live", action="store_true", help="실제 발행(Actions 안에서만)")
+    ap.add_argument("--dry-run", action="store_true", help="고를 카드·문안만 확인")
+    ap.add_argument("--make-assets", action="store_true", help="로컬 미리보기 카드·쇼츠 생성")
+    ap.add_argument("--only", default="instagram,youtube")
+    ap.add_argument("--max", type=int, default=1, help="채널당 이번 실행 최대 건수")
+    a = ap.parse_args()
+
+    only = tuple(x.strip() for x in a.only.split(",") if x.strip())
+    if a.make_assets:
+        print(json.dumps(make_assets(), ensure_ascii=False, indent=1)[:4000])
+        return 0
+    if not a.live and not a.dry_run:
+        print("발행은 --live, 확인은 --dry-run, 미리보기는 --make-assets")
+        return 0
+    res = run(only=only, dry=a.dry_run, live=a.live, max_items=max(1, a.max))
+    print(json.dumps({k: res[k] for k in ("ok", "sent", "skipped")}, ensure_ascii=False, indent=1)[:4000])
+    return 0 if res["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -211,8 +211,23 @@ def instagram_publish(image: str, caption: str) -> dict:
                         headers={"Content-Type": "application/x-www-form-urlencoded"},
                         body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
     if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
-        return {"ok": True, "media_id": body2["id"]}
+        mid = body2["id"]
+        return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig)}
     return {"ok": False, "error": f"게시 실패 HTTP {st2} {str(body2)[:200]}"}
+
+
+def instagram_permalink(media_id: str, tok: str = "", ig: str = "") -> str:
+    """게시물의 실제 공개 주소(permalink) — 증빙·대시보드 링크로 쓴다."""
+    tok = tok or env("META_ACCESS_TOKEN")
+    ig = ig or env("IG_USER_ID")
+    if not (tok and ig and media_id):
+        return ""
+    st, body, _ = req(f"{GRAPH}/{ig}/media?fields=id,permalink&limit=12&access_token={tok}")
+    if st == 200 and isinstance(body, dict):
+        for m in body.get("data") or []:
+            if str(m.get("id")) == str(media_id):
+                return m.get("permalink") or ""
+    return ""
 
 
 def instagram_probe() -> dict:
