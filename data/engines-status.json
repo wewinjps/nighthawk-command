@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T22:03:04+09:00",
+  "updated_at": "2026-12-13T22:07:21+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 395,
+        "fail": 399,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.073,
+        "success_rate": 0.072,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-13T21:58:14+09:00",
+        "last_at": "2026-12-13T22:03:53+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -248.0,
+        "score": -248.7,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -616,16 +616,16 @@
         ],
         "avg_ms": 7949,
         "ok": 125,
-        "fail": 255,
+        "fail": 259,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.329,
+        "success_rate": 0.326,
         "last_ok_at": "2026-12-13T21:28:19+09:00",
-        "last_at": "2026-12-13T21:58:20+09:00",
+        "last_at": "2026-12-13T22:03:58+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -68.5,
+        "score": -71.9,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -878,7 +878,7 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.548,
+      "avg_success_rate": 0.547,
       "healthy": 22,
       "live": 22,
       "top5": [
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T22:03:04+09:00",
+    "updated_at": "2026-12-13T22:07:21+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -980,19 +980,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 6153,
+      "ms": 5442,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 6145
+          "ms": 5434
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 110
+          "ms": 96
         }
       ]
     },
@@ -1139,7 +1139,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-13T22:03:04+09:00",
+    "at": "2026-12-13T22:07:21+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1147,12 +1147,12 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 3,
-      "waiting_login": 46,
+      "direct_live": 1,
+      "waiting_login": 48,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 6,
+    "blocked_login": 7,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
@@ -1172,7 +1172,7 @@
       "필터",
       "발행"
     ],
-    "missing": 223,
+    "missing": 224,
     "sample": [
       {
         "file": "live-published.json",
@@ -1432,7 +1432,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 74,
+      "pages": 75,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
