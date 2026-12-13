@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T15:07:16+09:00",
+  "updated_at": "2026-12-13T15:17:22+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -94,8 +94,8 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1978.4,
+        "health": "불안정",
+        "score": -1378.4,
         "rank": 22,
         "speed_ms": 455,
         "actor": "나이트",
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 7735,
         "ok": 14,
-        "fail": 169,
+        "fail": 172,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.077,
+        "success_rate": 0.075,
         "last_ok_at": "2026-12-13T12:28:39+09:00",
-        "last_at": "2026-12-13T14:59:13+09:00",
+        "last_at": "2026-12-13T15:07:57+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -310.2,
+        "score": -311.5,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -288,16 +288,16 @@
         ],
         "avg_ms": 22414,
         "ok": 11,
-        "fail": 87,
+        "fail": 90,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.112,
+        "success_rate": 0.109,
         "last_ok_at": "2026-12-13T12:39:02+09:00",
-        "last_at": "2026-12-13T14:59:13+09:00",
+        "last_at": "2026-12-13T15:07:57+09:00",
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1008.5,
+        "score": -1011.8,
         "rank": 17,
         "speed_ms": 10329,
         "actor": "나이트",
@@ -322,16 +322,16 @@
         ],
         "avg_ms": 22863,
         "ok": 5,
-        "fail": 32,
+        "fail": 33,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.135,
+        "success_rate": 0.132,
         "last_ok_at": "2026-12-13T11:20:27+09:00",
-        "last_at": "2026-12-13T14:47:57+09:00",
+        "last_at": "2026-12-13T15:07:40+09:00",
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1008.0,
+        "score": -1011.6,
         "rank": 16,
         "speed_ms": 13434,
         "actor": "나이트",
@@ -356,16 +356,16 @@
         ],
         "avg_ms": 21298,
         "ok": 7,
-        "fail": 109,
+        "fail": 113,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.06,
+        "success_rate": 0.058,
         "last_ok_at": "2026-12-13T11:19:04+09:00",
-        "last_at": "2026-12-13T14:59:13+09:00",
+        "last_at": "2026-12-13T15:07:57+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1004.6,
+        "score": -1006.6,
         "rank": 15,
         "speed_ms": 22076,
         "actor": "나이트",
@@ -616,16 +616,16 @@
         ],
         "avg_ms": 8328,
         "ok": 73,
-        "fail": 83,
+        "fail": 87,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.468,
+        "success_rate": 0.456,
         "last_ok_at": "2026-12-13T14:48:05+09:00",
-        "last_at": "2026-12-13T14:59:24+09:00",
+        "last_at": "2026-12-13T15:08:03+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 51.5,
+        "score": 39.9,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -781,6 +781,7 @@
       "openrouter-nemotron35-vl",
       "openrouter-nemotron3-ultra",
       "openrouter-flint",
+      "groq-gptoss-120b",
       "gemini-gemma-4-31b"
     ],
     "routing": {
@@ -811,9 +812,7 @@
         "groq-gptoss-120b",
         "gemini-gemma-4-31b"
       ],
-      "cooling": [
-        "groq-gptoss-120b"
-      ],
+      "cooling": [],
       "tiers": {
         "3": [
           "groq-allam-2-7b",
@@ -879,8 +878,8 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.569,
-      "healthy": 21,
+      "avg_success_rate": 0.568,
+      "healthy": 22,
       "live": 22,
       "top5": [
         {
@@ -918,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T15:07:16+09:00",
+    "updated_at": "2026-12-13T15:17:22+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -957,10 +956,11 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 10,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
+    "heavy_brains": 11,
     "providers": [
       "Google",
+      "Groq",
       "OpenRouter"
     ],
     "max_brains": 4,
@@ -980,29 +980,29 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 10840,
+      "ms": 5867,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 10835
+          "ms": 5861
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 126
+          "ms": 84
         },
         {
           "provider": "Google",
           "model": "gemini-3.7-flash",
-          "ms": 115
+          "ms": 95
         },
         {
           "provider": "Google",
           "model": "gemini-flash-latest",
-          "ms": 175
+          "ms": 82
         }
       ]
     },
@@ -1151,7 +1151,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-13T15:07:16+09:00",
+    "at": "2026-12-13T15:17:22+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1184,7 +1184,7 @@
       "필터",
       "발행"
     ],
-    "missing": 104,
+    "missing": 119,
     "sample": [
       {
         "file": "live-published.json",
