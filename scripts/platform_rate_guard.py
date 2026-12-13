@@ -84,7 +84,9 @@ CAPS: dict[str, dict] = {
             "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"},
     "x": {"label": "X(트위터)", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns", "why": "1일 2~4건"},
     "threads": {"label": "스레드", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns", "why": "1일 2~4건"},
-    "facebook": {"label": "페이스북", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns", "why": "1일 2~4건"},
+    # 2026-12-13 대표 지시 "오늘 가능한 건 다 올려라" → 페이스북 4 → 6 (60분 간격 유지)
+    "facebook": {"label": "페이스북", "daily": 6, "gap_min": 60, "per_source": False, "group": "sns",
+                 "why": "1일 6건(대표 승인 2026-12-13) · 60분 간격 · 같은 문구 복사 금지"},
     # ── 판매·스토어 ──
     "smartstore": {"label": "스마트스토어", "daily": 2, "gap_min": 30, "per_source": True, "group": "store",
                    "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"},
@@ -96,7 +98,8 @@ CAPS: dict[str, dict] = {
     "email": {"label": "제안·회신 메일", "daily": 3, "gap_min": 30, "per_source": True, "group": "mail",
               "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"},
     # ── 0원 공식 API 발행(2026-12-13) ──
-    "telegraph": {"label": "Telegraph(무료 공개)", "daily": 4, "gap_min": 20, "per_source": True, "group": "blog",
+    # 2026-12-13 대표 지시로 4 → 5 (20분 간격 유지, 같은 원고 1회)
+    "telegraph": {"label": "Telegraph(무료 공개)", "daily": 5, "gap_min": 20, "per_source": True, "group": "blog",
                   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"},
     "indexnow": {"label": "IndexNow(색인 핑)", "daily": None, "gap_min": 0, "per_source": True, "group": "index",
                  "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"},
