@@ -63,6 +63,38 @@ PERSONAL_PATTERNS = [
 # 실명은 '상업 배포물'에서는 차단, 공모전·제출 서류(scope="submission")에서만 허용한다.
 NAME_PATTERN = re.compile(r"장평세|김하늘")
 
+# ── 피클 홍보·친구추천 — 영구 발행 금지 (2026-12-13 대표 지시) ───────────────
+#   "피클홍보영상 내가 쓰지말랬자나" — 이 캠페인 문구가 들어간 것은 페이지·카드·영상 전부 발행하지 않는다.
+#   판단 기준: '피클/pickle' 언급 + 홍보 문맥(홍보·친구추천·추천코드·초대링크·초기화 티켓).
+#   또는 캠페인 전용 문구(나 대신 일하는 AI / 피클 릴스 / 피클 쇼츠)가 있으면 무조건 차단.
+PROMO_WORDS = re.compile(r"피클|pickle", re.I)
+PROMO_CONTEXT = [
+    ("홍보", re.compile(r"홍보", re.I)),
+    ("친구추천", re.compile(r"친구\s*추천|추천인|추천\s*코드", re.I)),
+    ("초대·티켓", re.compile(r"초대\s*링크|초기화\s*티켓|전체\s*초기화", re.I)),
+]
+PROMO_PHRASES = [
+    ("캠페인 문구", re.compile(r"나\s*대신\s*일하는\s*AI", re.I)),
+    ("캠페인 문구", re.compile(r"피클\s*(릴스|쇼츠|틱톡|홍보)", re.I)),
+]
+
+
+def promo_blocked(text: str) -> list[dict]:
+    """피클 홍보·친구추천 문구 차단 — 걸리면 발행 0건(영구 규칙)."""
+    t = str(text or "")
+    hits: list[dict] = []
+    for label, rx in PROMO_PHRASES:
+        m = rx.search(t)
+        if m:
+            hits.append({"kind": "피클 홍보 금지 · " + label, "sample": m.group(0)[:14]})
+    if PROMO_WORDS.search(t):
+        for label, rx in PROMO_CONTEXT:
+            m = rx.search(t)
+            if m:
+                hits.append({"kind": "피클 홍보 금지 · " + label, "sample": m.group(0)[:14]})
+                break
+    return hits
+
 
 XSS_PATTERNS = [
     ("script 태그", re.compile(r"<\s*script\b", re.I)),
@@ -95,6 +127,7 @@ def personal(text: str, scope: str = "commercial") -> list[dict]:
             hits.append({"kind": "개인 생활 상업화 · " + label, "sample": raw[:4] + "…"})
     if scope != "submission" and NAME_PATTERN.search(t):
         hits.append({"kind": "개인 생활 상업화 · 실명", "sample": "장…"})
+    hits += promo_blocked(t)          # 피클 홍보·친구추천 — 모든 scope 에서 금지
     return hits
 
 

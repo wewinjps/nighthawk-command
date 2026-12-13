@@ -354,6 +354,31 @@ def _sort_key(x: dict):
             -_ts(x.get("created_at")))
 
 
+def _promo_text(text: str) -> bool:
+    """피클 홍보·친구추천 문구인가(발행 금지 규칙)."""
+    try:
+        import security_gate as SG
+        return bool(SG.promo_blocked(text))
+    except Exception:                                     # noqa: BLE001
+        import re as _re
+        return bool(_re.search(r"피클\s*홍보|pickle\.com|친구\s*추천", text or ""))
+
+
+def purge_promo(old: dict, now: datetime) -> int:
+    """대기열의 피클 홍보·친구추천 카드를 '종결'로 확정한다(다시 되살아나지 않는다)."""
+    n = 0
+    for x in (old or {}).values():
+        if x.get("status") == "종결":
+            continue
+        blob = f"{x.get('title') or ''}\n{x.get('body') or ''}"
+        if x.get("referral_code") or _promo_text(blob):
+            x["status"] = "종결"
+            x["closed_at"] = now.isoformat(timespec="seconds")
+            x["blocked_note"] = "피클 홍보·친구추천 — 대표 지시로 영구 종결(2026-12-13)"
+            n += 1
+    return n
+
+
 def build(content: dict | None = None) -> dict:
     """이번 회차 카드에서 '바로 올릴 수 있는' 대기 항목을 만든다(이미 있는 id 는 상태 보존).
 
@@ -408,13 +433,19 @@ def build(content: dict | None = None) -> dict:
                      f"플랫폼 대기 상한({q_cap}건 = 하루 {c['daily']}건×{G.QUEUE_DAYS}일)", now)
             archived_now += 1
 
+    # 피클 홍보·친구추천 카드 영구 종결 (2026-12-13 대표 지시 "피클홍보영상 내가 쓰지말랬자나")
+    closed = purge_promo(old, now)
+    if closed:
+        print(f"[pending] 🚫 피클 홍보·친구추천 카드 {closed}건 영구 종결(대표 지시)")
+
     items = [it for it in (content.get("items") or [])
              if (it.get("category") in PLATFORMS or it.get("platform_override"))
-             and len(str(it.get("body") or "")) > 200]
-    # 마감 임박·대표 지시 공모전(focus)과 피클 홍보(referral_code)는 큐 앞으로 당긴다.
-    # (우선순위가 밀려 마감을 놓치거나 추천코드 카드가 사라지는 일을 막는다)
-    urgent = [it for it in items if it.get("focus") is True or it.get("referral_code")]
-    rest = [it for it in items if not (it.get("focus") is True or it.get("referral_code"))]
+             and len(str(it.get("body") or "")) > 200
+             and not it.get("referral_code")          # 추천코드(피클 홍보) 카드는 다시 만들지 않는다
+             and not _promo_text(f"{it.get('title') or ''} {it.get('body') or ''}")]
+    # 마감 임박·대표 지시 공모전(focus)은 큐 앞으로 당긴다.
+    urgent = [it for it in items if it.get("focus") is True]
+    rest = [it for it in items if not (it.get("focus") is True)]
     # 분류를 번갈아 배치 — 한 분류가 회차 물량을 다 먹지 않게(공모전·숏폼·쿠팡·전자책·굿즈·번역이 매일 같이 돈다).
     order = ["contest", "coupang", "content", "affiliate", "storefront", "youtube", "growth"]
     buckets: dict[str, list] = {c: [] for c in order}

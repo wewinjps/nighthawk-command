@@ -248,7 +248,17 @@ def _promo_body(a: dict, cfg: dict, now: datetime) -> str:
 
 
 def promo_items(slot: int = 0, now: datetime | None = None, count: int = 1) -> list[dict]:
-    """이번 회차 피클 홍보 카드 — 항상 referral-config.json 의 현재 코드로 만든다(0원)."""
+    """[중단] 피클 홍보 카드 생성 — 2026-12-13 대표 지시로 영구 중단.
+
+    "피클홍보영상 내가 쓰지말랬자나" — 이 캠페인 카드는 다시 만들지 않는다.
+    기존 카드도 대기열·발행 단계에서 security_gate.promo_blocked 가 막는다.
+    함수는 남겨 두는 이유: finalize 가 이 함수를 부르므로 빈 목록을 돌려줘 회차는 계속 돈다.
+    """
+    return []
+
+
+def _promo_items_disabled(slot: int = 0, now: datetime | None = None, count: int = 1) -> list[dict]:
+    """(보관) 중단 전 구현 — 참고용으로 남긴다."""
     now = now or now_kst()
     cfg = load_config()
     stamp = now.strftime("%m%d%H")

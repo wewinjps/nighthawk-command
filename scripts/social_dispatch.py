@@ -97,49 +97,61 @@ def load_ledger() -> dict:
     return d
 
 
-# ── 폰트 ─────────────────────────────────────────────────────────────────────
-FONT_BOLD = [
-    "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
-    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
-    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
-    "/usr/share/fonts/truetype/noto/NotoSansCJK-Bold.ttc",
-    "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc",
-    "/workspace/fonts/Pretendard-Bold.otf",
-    "/workspace/fonts/NanumGothic-Bold.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-]
-FONT_REG = [
-    "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
-    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
-    "/workspace/fonts/Pretendard-Regular.otf",
-    "/workspace/fonts/NanumGothic-Regular.ttf",
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-]
+# ── 폰트 — 저장소 번들만 쓴다(OS 폰트 의존 금지) ────────────────────────────────
+#   2026-12-13 대표 지적: 러너에 한글 폰트가 없어 글자가 두부(□)로 나갔다.
+#   → assets/fonts/ 의 실제 한글 TTF 만 쓰고, 없거나 한글 글리프가 없으면 **발행을 중단**한다.
+BUNDLED_FONTS = os.path.join(ROOT, "assets", "fonts")
+FONT_BOLD_FILES = ["NanumGothic-Bold.ttf", "IBMPlexSansKR-Bold.ttf"]
+FONT_REG_FILES = ["NanumGothic-Regular.ttf", "IBMPlexSansKR-Regular.ttf"]
+_FONT_CACHE: dict[tuple, str] = {}
 
 
 def _font_path(bold: bool = True) -> str:
-    env = os.environ.get("NH_FONT_BOLD" if bold else "NH_FONT_REG", "")
-    for p in ([env] if env else []) + (FONT_BOLD if bold else FONT_REG):
-        if p and os.path.exists(p):
+    key = (bold,)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
+    for name in (FONT_BOLD_FILES if bold else FONT_REG_FILES):
+        p = os.path.join(BUNDLED_FONTS, name)
+        if os.path.exists(p) and _glyphs_ok(p):
+            _FONT_CACHE[key] = p
             return p
-    # 마지막 수단: 시스템에서 한국어 폰트를 찾는다(없으면 글자가 깨지므로 발행 중단).
-    try:
-        out = subprocess.run(["fc-list", ":lang=ko", "file"], capture_output=True, text=True, timeout=20).stdout
-        for line in out.splitlines():
-            p = line.split(":")[0].strip()
-            if p and os.path.exists(p):
-                return p
-    except Exception:                                     # noqa: BLE001
-        pass
+    # 개발용 예외 — 저장소 폰트가 없을 때만 시스템 한글 폰트(러너에는 없으므로 번들이 정답)
+    for p in ("/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+              "/workspace/fonts/NanumGothic-Bold.ttf"):
+        if bold and os.path.exists(p) and _glyphs_ok(p):
+            _FONT_CACHE[key] = p
+            return p
+    _FONT_CACHE[key] = ""
     return ""
+
+
+def _glyphs_ok(path: str, size: int = 64) -> bool:
+    """이 폰트가 한글을 **서로 다른 글자로** 그리는가(두부·빈 글리프 차단).
+
+    같은 글자판(□)으로만 그리면 서로 다른 글자의 비트맵이 같아진다 — 그때는 못 쓰는 폰트다.
+    """
+    try:
+        import hashlib
+        from PIL import Image, ImageDraw, ImageFont
+        f = ImageFont.truetype(path, size)
+        sigs = set()
+        for ch in "가각힣한국":
+            im = Image.new("L", (size * 2, size * 2), 0)
+            ImageDraw.Draw(im).text((4, 4), ch, font=f, fill=255)
+            ink = sum(im.getdata())
+            if ink <= 0:
+                return False
+            sigs.add(hashlib.sha1(im.tobytes()).hexdigest())
+        return len(sigs) >= 4          # 한글 6자 중 최소 4가지 모양이 나와야 진짜 글리프가 있다
+    except Exception:                                     # noqa: BLE001
+        return False
 
 
 def font(size: int, bold: bool = True):
     from PIL import ImageFont
     p = _font_path(bold)
     if not p:
-        raise RuntimeError("한국어 폰트 없음 — 폰트 설치(fonts-nanum) 필요")
+        raise RuntimeError("한글 폰트 없음 — assets/fonts/ 번들 폰트 필요")
     return ImageFont.truetype(p, size)
 
 
@@ -151,10 +163,8 @@ def ensure_pillow() -> str:
     except Exception:                                     # noqa: BLE001
         pass
     try:
-        r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
-                            "Pillow"], capture_output=True, text=True, timeout=180)
-        import importlib
-        importlib.invalidate_caches()
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
+                        "Pillow"], capture_output=True, text=True, timeout=180, check=False)
         import PIL  # noqa: F401
         return ""
     except Exception as exc:                              # noqa: BLE001
@@ -162,16 +172,10 @@ def ensure_pillow() -> str:
 
 
 def ensure_font() -> str:
-    """한국어 폰트가 없으면 fonts-nanum 을 설치한다(러너 sudo). 오류문구를 돌려준다."""
+    """저장소 번들 폰트로 한글 렌더링이 가능한지 확인한다(설치·다운로드 없음)."""
     if _font_path(True):
         return ""
-    try:
-        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"], capture_output=True, timeout=120)
-        subprocess.run(["sudo", "-n", "apt-get", "install", "-y", "-qq", "fonts-nanum"],
-                       capture_output=True, timeout=180)
-    except Exception as exc:                              # noqa: BLE001
-        return f"폰트 설치 실패: {type(exc).__name__}: {exc}"[:160]
-    return "" if _font_path(True) else "한국어 폰트 없음(fonts-nanum 미설치)"
+    return ("저장소 번들 한글 폰트 없음/무효 — assets/fonts/NanumGothic-Bold.ttf 필요")
 
 
 def ensure_ffmpeg() -> str:
@@ -179,9 +183,9 @@ def ensure_ffmpeg() -> str:
     if _ffmpeg():
         return ""
     try:
-        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"], capture_output=True, timeout=120)
+        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"], capture_output=True, timeout=120, check=False)
         subprocess.run(["sudo", "-n", "apt-get", "install", "-y", "-qq", "ffmpeg"],
-                       capture_output=True, timeout=300)
+                       capture_output=True, timeout=300, check=False)
     except Exception as exc:                              # noqa: BLE001
         return f"ffmpeg 설치 실패: {type(exc).__name__}: {exc}"[:160]
     return "" if _ffmpeg() else "ffmpeg 없음 — 유튜브 건너뜀"
@@ -189,21 +193,8 @@ def ensure_ffmpeg() -> str:
 
 # ── 카드 문안(상품별 설계) ────────────────────────────────────────────────────
 #  대기열 카드 본문에서 뽑아 쓴다. 확인하지 않은 수치·효과는 쓰지 않는다.
-PLANS = {
-    "pickle": {
-        "match": ("pickle.com", "3VKG6LFQJ482"),
-        "kicker": "PICKLE · AI 비서",
-        "headline": "퇴근 후 '두 번째 출근'을 없애는 방법",
-        "sub": "하루 24시간, 나 대신 일하는 AI 비서",
-        "bullets": ["밀린 메일 정리", "일정·마감 체크", "내가 안 시켜도 굴러가는 일"],
-        "quote": "'해야 하는데 손이 안 가는 일'을 먼저 줄 세워 주는 게 제일 편했습니다",
-        "scene3_head": "내가 안 시켜도 굴러가는 일",
-        "scene3_sub": "메일·일정·공모전 마감을 한 줄로",
-        "cta_head": "내일 할 일은 미리 줄 세워 둡니다",
-        "cta": "프로필 링크에서 시작",
-        "handle": "pickle.com",
-    },
-}
+#  ※ 피클 홍보 캠페인 문구는 2026-12-13 대표 지시로 영구 제외 — PLANS 에 등록하지 않는다.
+PLANS = {}
 DEFAULT_PLAN = {
     "kicker": "MONEYARCHIVELAB",
     "headline": "",
@@ -418,8 +409,17 @@ def draw_scene(path: str, *, kicker: str, head: str, sub: str = "", bullets=None
 
     m = 96
     kf = font(34, True)
-    hf, sf, bf, cf = font(96, True), font(46, False), font(48, True), font(52, True)
-    head_lines = _wrap(d, head, hf, W - m * 2)[:6]
+    # 제목은 한 단어만 다음 줄로 떨어지지 않게 크기를 자동으로 줄인다.
+    hf, head_lines = font(96, True), []
+    for size in (96, 88, 80, 74, 68):
+        hf = font(size, True)
+        lines = _wrap(d, head, hf, W - m * 2)
+        if len(lines) <= 2 and min(len(x) for x in lines) >= max(4, len(head) * 0.22):
+            head_lines = lines
+            break
+        head_lines = lines
+    head_lines = head_lines[:6]
+    sf, bf, cf = font(46, False), font(48, True), font(52, True)
     sub_lines = _wrap(d, sub, sf, W - m * 2)[:4] if sub else []
     bullets = list(bullets or [])[:4]
 
@@ -454,10 +454,120 @@ def draw_scene(path: str, *, kicker: str, head: str, sub: str = "", bullets=None
         y += 150
 
     if foot:
-        d.text((m, H - 300), foot, font=font(34, False), fill=(150, 180, 168))
+        ff = font(32, False)
+        fy = H - 300
+        for line in _wrap(d, foot, ff, W - m * 2)[:2]:
+            d.text((m, fy), line, font=ff, fill=(150, 180, 168))
+            fy += int(ff.size * 1.35)
     d.text((m, H - 232), "NIGHTHAWK · 24시간 무인 작업소", font=font(26, False), fill=(110, 140, 128))
     img.save(path, "PNG")
     return path
+
+
+# ── 렌더 검증(픽셀·오디오) — 통과 못 하면 발행하지 않는다 ─────────────────
+def _ffprobe() -> str:
+    for c in (shutil.which("ffprobe"), "/usr/local/bin/ffprobe", "/usr/bin/ffprobe"):
+        if c and os.path.exists(c):
+            return c
+    return ""
+
+
+def verify_image(path: str, want=(1080, 1920)) -> dict:
+    """그림이 실제로 '그림답게' 그려졌는지 본다 — 빈 화면·단색·무텍스트 차단.
+
+    배경이 그라데이션이라 '단색 배경'을 기준으로 잡으면 안 된다. 그래서
+    ① 크기 ② 밝기 중간값에서 크게 벗어난 픽셀(글자·도형) 비율 0.4~45%
+    ③ 양자화 색 가짓수 8개 이상 ④ 상단 60%에도 그런 픽셀이 있는지를 본다.
+    (두부 문자는 폰트 글리프 검사(_glyphs_ok)가 먼저 막는다)
+    """
+    from collections import Counter
+    from PIL import Image
+    try:
+        im = Image.open(path).convert("RGB")
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "why": f"이미지 열기 실패: {type(exc).__name__}"}
+    w, h = im.size
+    if want and (w, h) != tuple(want):
+        return {"ok": False, "why": f"크기 불일치 {w}×{h}(기준 {want[0]}×{want[1]})"}
+
+    def _stats(box):
+        g = im.crop(box).convert("L")
+        g = g.resize((max(1, g.size[0] // 4), max(1, g.size[1] // 4)))
+        vals = list(g.getdata())
+        vals.sort()
+        med = vals[len(vals) // 2]
+        n = max(1, len(vals))
+        far = sum(1 for v in vals if abs(v - med) > 35) / n
+        return far, med
+
+    far_all, med = _stats((0, 0, w, h))
+    far_top, _ = _stats((0, 0, w, int(h * 0.6)))
+    q = im.resize((max(1, w // 4), max(1, h // 4))).convert("P", palette=Image.Palette.ADAPTIVE, colors=32)
+    colors = len(set(q.getdata()))
+    ok = (0.004 <= far_all <= 0.55) and colors >= 8 and far_top >= 0.003
+    why = "" if ok else (f"픽셀 검증 실패(글자·도형 픽셀 {far_all:.3f} · 색 {colors} · 상단 {far_top:.3f})")
+    return {"ok": ok, "why": why, "detail_px": round(far_all, 4), "colors": colors,
+            "top_px": round(far_top, 4), "median_lum": med}
+
+
+def _audio_stats(ff: str, path: str) -> dict:
+    """오디오가 실제로 들리는지(무음 금지) — volumedetect 로 평균·최대 음량을 본다."""
+    r = subprocess.run([ff, "-hide_banner", "-nostdin", "-i", path, "-af", "volumedetect",
+                        "-f", "null", "-"], capture_output=True, text=True, timeout=180)
+    out = (r.stderr or "") + (r.stdout or "")
+    mean = max_ = None
+    for line in out.splitlines():
+        if "mean_volume:" in line:
+            try:
+                mean = float(line.split("mean_volume:")[1].split("dB")[0])
+            except Exception:                             # noqa: BLE001
+                pass
+        if "max_volume:" in line:
+            try:
+                max_ = float(line.split("max_volume:")[1].split("dB")[0])
+            except Exception:                             # noqa: BLE001
+                pass
+    ok = (mean is not None and max_ is not None and mean > -42 and max_ > -20)
+    return {"ok": ok, "mean_db": mean, "max_db": max_, "raw": "" if ok else out[-200:]}
+
+
+def verify_video(path: str) -> dict:
+    """최종 MP4 검증 — 해상도·길이·오디오 스트림·소리 크기 + 추출 프레임 픽셀 검증."""
+    ff, fp = _ffmpeg(), _ffprobe()
+    if not (ff and fp):
+        return {"ok": False, "why": "ffmpeg/ffprobe 없음"}
+    r = subprocess.run([fp, "-v", "error", "-show_entries",
+                        "stream=codec_type,width,height,codec_name:format=duration",
+                        "-of", "json", path], capture_output=True, text=True, timeout=120)
+    if r.returncode != 0:
+        return {"ok": False, "why": f"ffprobe 실패: {r.stderr[-160:]}"}
+    try:
+        meta = json.loads(r.stdout or "{}")
+    except Exception:                                     # noqa: BLE001
+        return {"ok": False, "why": "ffprobe JSON 해석 실패"}
+    streams = meta.get("streams") or []
+    v = next((s for s in streams if s.get("codec_type") == "video"), None)
+    a = next((s for s in streams if s.get("codec_type") == "audio"), None)
+    dur = float((meta.get("format") or {}).get("duration") or 0)
+    if not v:
+        return {"ok": False, "why": "비디오 스트림 없음"}
+    if (v.get("width"), v.get("height")) != (1080, 1920):
+        return {"ok": False, "why": f"해상도 {v.get('width')}×{v.get('height')} — 1080×1920 필요"}
+    if dur < 8:
+        return {"ok": False, "why": f"길이 {dur:.1f}초 — 8초 미만"}
+    if not a:
+        return {"ok": False, "why": "오디오 스트림 없음(무음 영상 금지)"}
+    aud = _audio_stats(ff, path)
+    if not aud["ok"]:
+        return {"ok": False, "why": f"오디오 무음/약함(mean {aud['mean_db']} / max {aud['max_db']} dB)"}
+    frame = os.path.join(WORK, "verify_frame.png")
+    subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{dur * 0.55:.2f}",
+                    "-i", path, "-frames:v", "1", frame], capture_output=True, timeout=120, check=False)
+    img = verify_image(frame, want=(1080, 1920))
+    if not img["ok"]:
+        return {"ok": False, "why": f"프레임 {img['why']}"}
+    return {"ok": True, "duration": round(dur, 2), "audio": {"mean_db": aud["mean_db"], "max_db": aud["max_db"]},
+            "frame": img, "bytes": os.path.getsize(path)}
 
 
 # ── 쇼츠 영상 ────────────────────────────────────────────────────────────────
@@ -468,28 +578,59 @@ def _ffmpeg() -> str:
     return ""
 
 
+def _ambient_track(ff: str, seconds: float, out_path: str) -> dict:
+    """저작권 0원 앰비언트 톤 — 무음 금지(2026-12-13 대표 지시).
+
+    sine 두 개(196Hz·293.66Hz)·트레몰로·저역 통과·페이드인/아웃으로 부드러운 지속음를 만든다.
+    """
+    dur = float(seconds)
+    fc = ("[0:a]volume=0.42,tremolo=f=0.12:d=0.75,lowpass=f=1400[a1];"
+          "[1:a]volume=0.26,tremolo=f=0.15:d=0.6,lowpass=f=1800[a2];"
+          "[a1][a2]amix=inputs=2:duration=longest:normalize=0,volume=9dB,"
+          f"afade=t=in:st=0:d=1.6,afade=t=out:st={max(0.1, dur - 1.8):.2f}:d=1.8,"
+          "alimiter=limit=0.85[aout]")
+    cmd = [ff, "-y", "-hide_banner", "-loglevel", "error",
+           "-f", "lavfi", "-i", f"sine=frequency=196:duration={dur:.2f}:sample_rate=44100",
+           "-f", "lavfi", "-i", f"sine=frequency=293.66:duration={dur:.2f}:sample_rate=44100",
+           "-filter_complex", fc, "-map", "[aout]", "-c:a", "aac", "-b:a", "96k", "-ar", "44100", out_path]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"오디오 생성 실패: {r.stderr[-200:]}"}
+    stats = _audio_stats(ff, out_path)
+    if not stats["ok"]:
+        return {"ok": False, "error": f"오디오 무음/약함(mean {stats['mean_db']} / max {stats['max_db']} dB)"}
+    return {"ok": True, "path": out_path, "mean_db": stats["mean_db"], "max_db": stats["max_db"]}
+
+
 def build_short(plan: dict, item: dict, out_path: str, sec_per_scene: float = 5.0) -> dict:
-    """9:16 · 20초 쇼츠 MP4 (장면 4개 · 페이드 · 무음 트랙)."""
+    """9:16 쇼츠 MP4 — 검증된 PNG 4장 + 실제 앰비언트 오디오 → 최종 프레임·오디오 재검증."""
     ff = _ffmpeg()
     if not ff:
         return {"ok": False, "error": "ffmpeg 없음"}
+    if not _font_path(True):
+        return {"ok": False, "error": "한글 폰트 없음(assets/fonts 번들 필요)"}
     os.makedirs(WORK, exist_ok=True)
     code = str(item.get("referral_code") or "").strip()
     hook_a, hook_b = _hook(item)
     scenes = [
         dict(kicker=plan["kicker"], head=hook_a or plan["headline"], sub=hook_b or plan.get("sub", "")),
-        dict(kicker="무엇을 맡기나", head=plan.get("bullets_head") or "먼저 줄 세우는 세 가지",
+        dict(kicker="지금 확인할 것", head=plan.get("bullets_head") or "세 가지만 보면 됩니다",
              bullets=plan.get("bullets") or []),
-        dict(kicker="달라지는 것", head=plan.get("scene3_head", ""), sub=plan.get("scene3_sub", "")),
-        dict(kicker=plan["kicker"], head=plan.get("cta_head") or "내일의 일은 내일 열지 않아도 됩니다",
+        dict(kicker="기준", head=plan.get("scene3_head", ""), sub=plan.get("scene3_sub", "")),
+        dict(kicker=plan["kicker"], head=plan.get("cta_head") or "오늘 값으로 직접 계산해 보세요",
              sub=plan.get("cta") or "", foot=plan.get("handle", ""), code=code),
     ]
-    clips = []
+    clips, shots = [], []
     for i, sc in enumerate(scenes):
         png = os.path.join(WORK, f"scene{i}.png")
         draw_scene(png, **sc)
+        chk = verify_image(png, want=(1080, 1920))         # 슬라이드 픽셀 검증(빈 화면·두부 차단)
+        if not chk["ok"]:
+            return {"ok": False, "error": f"슬라이드 {i} {chk['why']}", "scene": i, "check": chk}
+        shots.append(chk)
         clip = os.path.join(WORK, f"clip{i}.mp4")
-        cmd = [ff, "-y", "-loop", "1", "-i", png, "-t", f"{sec_per_scene}", "-r", "30",
+        cmd = [ff, "-y", "-hide_banner", "-loglevel", "error", "-loop", "1", "-i", png,
+               "-t", f"{sec_per_scene}", "-r", "30",
                "-vf", (f"scale=1080:1920,format=yuv420p,"
                        f"fade=t=in:st=0:d=0.35,fade=t=out:st={sec_per_scene - 0.35:.2f}:d=0.35"),
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", clip]
@@ -498,20 +639,29 @@ def build_short(plan: dict, item: dict, out_path: str, sec_per_scene: float = 5.
             return {"ok": False, "error": f"장면 {i} 인코딩 실패: {r.stderr[-200:]}"}
         clips.append(clip)
 
+    dur = sec_per_scene * len(scenes)
+    audio = _ambient_track(ff, dur, os.path.join(WORK, "ambient.m4a"))
+    if not audio.get("ok"):
+        return {"ok": False, "error": audio.get("error") or "오디오 생성 실패"}
+
     lst = os.path.join(WORK, "list.txt")
     with open(lst, "w", encoding="utf-8") as f:
         for c in clips:
             f.write(f"file '{c}'\n")
-    cmd = [ff, "-y", "-f", "concat", "-safe", "0", "-i", lst,
-           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+    cmd = [ff, "-y", "-hide_banner", "-loglevel", "error",
+           "-f", "concat", "-safe", "0", "-i", lst, "-i", audio["path"],
+           "-map", "0:v:0", "-map", "1:a:0",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "64k", "-shortest", "-movflags", "+faststart", out_path]
+           "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out_path]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         return {"ok": False, "error": f"합치기 실패: {r.stderr[-200:]}"}
-    dur = sec_per_scene * len(scenes)
-    return {"ok": True, "path": out_path, "seconds": dur,
-            "bytes": os.path.getsize(out_path) if os.path.exists(out_path) else 0}
+
+    verify = verify_video(out_path)                        # 최종 MP4 재검증(해상도·길이·오디오·프레임)
+    if not verify.get("ok"):
+        return {"ok": False, "error": f"최종 영상 검증 실패: {verify.get('why')}", "check": verify}
+    return {"ok": True, "path": out_path, "seconds": round(dur, 2), "bytes": os.path.getsize(out_path),
+            "scenes": shots, "verify": verify, "audio": {"mean_db": audio["mean_db"], "max_db": audio["max_db"]}}
 
 
 # ── 공개 URL 만들기(커밋·푸시 → 확인) ────────────────────────────────────────
@@ -579,6 +729,13 @@ def _public_ready(item: dict) -> tuple[bool, str]:
     제목이 내부 문구로 보이고 카드가 깨져 보인다. 문안이 완성된 카드만 무인 발행한다.
     """
     body = str(item.get("body") or "")
+    body = str(item.get("title") or "") + "\n" + str(item.get("body") or "")
+    try:
+        import security_gate as SG
+        if SG.promo_blocked(body):
+            return False, "피클 홍보·친구추천 문구 — 영구 발행 금지"
+    except Exception:                                     # noqa: BLE001
+        pass
     title = str(item.get("title") or "")
     has_caption = bool(re.search(r"본문\(캡션/설명\):", body))
     if not has_caption:
@@ -642,9 +799,12 @@ def publish_instagram(item: dict, dry: bool = False) -> dict:
     os.makedirs(ASSET_DIR, exist_ok=True)
     _trim_assets()
     draw_card(plan, item, path)
+    chk = verify_image(path, want=(1080, 1350))            # 카드 픽셀 검증(빈 화면·두부 차단)
+    if not chk["ok"]:
+        return {"ok": False, "error": f"카드 {chk['why']}", "check": chk}
     rel = f"assets/social/{os.path.basename(path)}"
     if dry:
-        return {"ok": True, "dry": True, "asset": rel, "caption": caption[:300]}
+        return {"ok": True, "dry": True, "asset": rel, "check": chk, "caption": caption[:300]}
     pub = publish_asset(rel)
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
@@ -716,6 +876,12 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         out["ok"] = True
         out["skipped"].append({"channel": "all", "why": f"생성 도구 없음 — {deps['pillow'] or deps['font']}"})
         print(f"[social] 생성 도구 없음 — 건너뜀: {deps['pillow'] or deps['font']}")
+        return out
+    if not dry and os.path.exists(PAUSE):
+        # 2026-12-13 사고 이후: 대표가 직접 보고 승인하기 전에는 무인 업로드를 하지 않는다.
+        why = (load(PAUSE, {}) or {}).get("note") or "업로드 일시중지(data/social-upload-pause.json)"
+        out["skipped"].append({"channel": "all", "why": why})
+        print(f"[social] ⏸ 업로드 일시중지 — {why}")
         return out
     ledger = load_ledger()
     for ch in only:
@@ -797,16 +963,55 @@ def make_assets() -> dict:
     return {"ok": True, "made": made}
 
 
+def make_top50_short(out_path: str = "", theme: str = "money") -> dict:
+    """TOP50 테마 쇼츠 1건 생성(업로드 없음) — 피클 홍보 금지·실제 수치만.
+
+    주제: 새는 돈 막기(구독료 점검). 숫자는 산수로 확인되는 값만 쓴다(29,000×12=348,000 · 7,250×12=87,000).
+    """
+    try:
+        import top50 as T50
+        ok, why = T50.allowed("새는 돈 막기 구독료 점검 재테크 저축")
+    except Exception:                                     # noqa: BLE001
+        ok, why = True, "TOP50 레이더 없음"
+    item = {
+        "id": "top50-subs-check",
+        "title": "새는 돈 막는 3분 점검 — 구독료",
+        "body": ("한 줄 소구\n"
+                 '"월 2만 9천원 구독료, 1년이면 34만 8천원입니다 — 안 쓰는 1개만 정리해도 1년에 8만 7천원이 남습니다."\n'),
+    }
+    plan = {
+        "kicker": "MONEYARCHIVELAB",
+        "headline": "새는 돈 막는 3분 점검",
+        "sub": "구독료부터 보세요",
+        "bullets": ["카드 명세서의 정기결제 확인", "한 달 안에 안 연 서비스 표시", "해지 전 일시정지 가능한지 확인"],
+        "scene3_head": "명세서 → 표시 → 정리",
+        "scene3_sub": "3분이면 끝납니다 · 계산은 계산기로",
+        "cta_head": "무료 계산기로 1분에 확인",
+        "cta": "구독·멤버십 연간 비용 계산기 · 무료",
+        "handle": "wewinjps.github.io/nighthawk-command",
+    }
+    os.makedirs(WORK, exist_ok=True)
+    out_path = out_path or os.path.join(WORK, "top50-subs-check.mp4")
+    res = build_short(plan, item, out_path)
+    res.update({"plan": plan, "item": item, "top50": {"ok": ok, "why": why}, "theme": theme})
+    return res
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="SNS 무인 발행 배관(인스타·유튜브)")
     ap.add_argument("--live", action="store_true", help="실제 발행(Actions 안에서만)")
     ap.add_argument("--dry-run", action="store_true", help="고를 카드·문안만 확인")
     ap.add_argument("--make-assets", action="store_true", help="로컬 미리보기 카드·쇼츠 생성")
+    ap.add_argument("--top50-short", action="store_true", help="TOP50 쇼츠 1건 생성(업로드 없음)")
     ap.add_argument("--only", default="instagram,youtube")
     ap.add_argument("--max", type=int, default=1, help="채널당 이번 실행 최대 건수")
     a = ap.parse_args()
 
     only = tuple(x.strip() for x in a.only.split(",") if x.strip())
+    if a.top50_short:
+        r = make_top50_short()
+        print(json.dumps(r, ensure_ascii=False, indent=1)[:3000])
+        return 0 if r.get("ok") else 1
     if a.make_assets:
         print(json.dumps(make_assets(), ensure_ascii=False, indent=1)[:4000])
         return 0

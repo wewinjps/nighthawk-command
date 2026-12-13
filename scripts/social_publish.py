@@ -14,6 +14,9 @@
 
 환경변수
   유튜브   YOUTUBE_CLIENT_ID · YOUTUBE_CLIENT_SECRET · YOUTUBE_REFRESH_TOKEN
+           (채널별: YOUTUBE_REFRESH_TOKEN_HAEBOM · _HAPPYTREE · _ELYSIAN · _MAEUM — scripts/yt_channels.py 참고)
+  페이스북 META_ACCESS_TOKEN (페이지 권한 pages_manage_posts 필요) · FACEBOOK_PAGE_ID
+  스레드   THREADS_ACCESS_TOKEN (threads_basic · threads_content_publish)
            (OAuth 클라이언트: 웹 애플리케이션, 리디렉션 https://developers.google.com/oauthplayground)
            스코프: https://www.googleapis.com/auth/youtube.upload (+ youtube.readonly)
            → 액세스 토큰은 실행할 때마다 refresh token 으로 새로 발급한다(1시간 만료 대응).
@@ -28,6 +31,8 @@
   python3 scripts/social_publish.py --youtube video.mp4 --title "제목" --desc "설명" --privacy private
   python3 scripts/social_publish.py --pinterest --board-id 123 --image https://.../a.jpg --title "핀 제목" --link https://...
   python3 scripts/social_publish.py --instagram --image https://.../a.jpg --caption "문구"
+  python3 scripts/social_publish.py --facebook --message "문구" --link https://...
+  python3 scripts/social_publish.py --threads --caption "문구"
 """
 from __future__ import annotations
 
@@ -52,6 +57,8 @@ YT_UPLOAD = ("https://www.googleapis.com/upload/youtube/v3/videos"
 YT_CHANNELS = "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true"
 PIN_API = "https://api.pinterest.com/v5"
 GRAPH = "https://graph.facebook.com/v21.0"
+THREADS_GRAPH = "https://graph.threads.net/v1.0"
+DEFAULT_PAGE_ID = "1507113559152434"        # 머니아카이브랩
 
 
 def env(*names: str) -> str:
@@ -82,11 +89,15 @@ def req(url: str, *, method="GET", headers=None, body=None, timeout=60):
 
 
 # ── 유튜브 ────────────────────────────────────────────────────────────────────
-def youtube_access_token() -> tuple[str, str]:
-    """refresh token 으로 액세스 토큰 발급. (토큰, 오류문구) 를 돌려준다."""
-    cid, csec, rt = env("YOUTUBE_CLIENT_ID"), env("YOUTUBE_CLIENT_SECRET"), env("YOUTUBE_REFRESH_TOKEN")
+def youtube_access_token(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> tuple[str, str]:
+    """refresh token 으로 액세스 토큰 발급. (토큰, 오류문구) 를 돌려준다.
+
+    token_env — 채널별 refresh token 환경변수 이름(기본: Haebom Studio).
+    구글 계정이 다른 채널은 각 계정으로 OAuth 동의를 한 번 받아 그 토큰을 따로 넣어야 한다.
+    """
+    cid, csec, rt = env("YOUTUBE_CLIENT_ID"), env("YOUTUBE_CLIENT_SECRET"), env(token_env)
     missing = [n for n, v in (("YOUTUBE_CLIENT_ID", cid), ("YOUTUBE_CLIENT_SECRET", csec),
-                              ("YOUTUBE_REFRESH_TOKEN", rt)) if not v]
+                              (token_env, rt)) if not v]
     if missing:
         return "", "키 없음(" + "·".join(missing) + ")"
     st, body, _ = req(GOOGLE_TOKEN, method="POST",
@@ -100,9 +111,10 @@ def youtube_access_token() -> tuple[str, str]:
 
 
 def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "private",
-                   tags: list[str] | None = None, category_id: str = "22") -> dict:
-    """영상 1편 업로드. privacy: private|unlisted|public."""
-    token, err = youtube_access_token()
+                   tags: list[str] | None = None, category_id: str = "22",
+                   token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
+    """영상 1편 업로드. privacy: private|unlisted|public. token_env 로 채널을 고른다."""
+    token, err = youtube_access_token(token_env)
     if err:
         return {"ok": False, "skipped": err}
     if not path or not os.path.exists(path):
@@ -129,8 +141,8 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
     return {"ok": False, "error": f"업로드 실패 HTTP {st2} {str(body2)[:200]}"}
 
 
-def youtube_probe() -> dict:
-    token, err = youtube_access_token()
+def youtube_probe(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
+    token, err = youtube_access_token(token_env)
     if err:
         return {"ready": False, "error": err}
     st, body, _ = req(YT_CHANNELS, headers={"Authorization": "Bearer " + token})
@@ -139,7 +151,7 @@ def youtube_probe() -> dict:
     it = body["items"][0]
     return {"ready": True, "channel_id": it["id"], "title": it["snippet"]["title"],
             "subscribers": it["statistics"].get("subscriberCount"),
-            "videos": it["statistics"].get("videoCount")}
+            "videos": it["statistics"].get("videoCount"), "token_env": token_env}
 
 
 # ── 핀터레스트 ────────────────────────────────────────────────────────────────
@@ -273,6 +285,129 @@ def instagram_probe() -> dict:
     return {"ready": False, "error": f"HTTP {st} {msg}"}
 
 
+# ── 페이스북 페이지 ──────────────────────────────────────────────────────────
+def facebook_page_token() -> tuple[str, str, str]:
+    """(페이지 토큰, 페이지 ID, 오류). 사용자 토큰은 pages_show_list 로 페이지 토큰을 받아 쓴다."""
+    page_id = env("FACEBOOK_PAGE_ID", "META_PAGE_ID") or DEFAULT_PAGE_ID
+    direct = env("FACEBOOK_PAGE_TOKEN")
+    if direct:
+        return direct, page_id, ""
+    tok = env("META_ACCESS_TOKEN")
+    if not tok:
+        return "", page_id, "키 없음(META_ACCESS_TOKEN)"
+    st, body, _ = req(f"{GRAPH}/{page_id}?fields=access_token&access_token={tok}")
+    if st == 200 and isinstance(body, dict) and body.get("access_token"):
+        return body["access_token"], page_id, ""
+    msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:160]
+    return "", page_id, f"페이지 토큰 발급 실패 HTTP {st} {msg}"
+
+
+def facebook_publish(message: str, link: str = "", image: str = "") -> dict:
+    """페이지에 글 1건 — 이미지가 있으면 사진 게시, 없으면 링크/텍스트 게시."""
+    ptok, page_id, err = facebook_page_token()
+    if err:
+        return {"ok": False, "skipped": err}
+    if image and str(image).startswith("https://"):
+        st, body, _ = req(f"{GRAPH}/{page_id}/photos", method="POST",
+                          headers={"Content-Type": "application/x-www-form-urlencoded"},
+                          body=urllib.parse.urlencode({"url": image, "caption": (message or "")[:5000],
+                                                       "access_token": ptok}).encode())
+    else:
+        payload = {"message": (message or "")[:5000], "access_token": ptok}
+        if link:
+            payload["link"] = link
+        st, body, _ = req(f"{GRAPH}/{page_id}/feed", method="POST",
+                          headers={"Content-Type": "application/x-www-form-urlencoded"},
+                          body=urllib.parse.urlencode(payload).encode())
+    if st == 200 and isinstance(body, dict) and (body.get("id") or body.get("post_id")):
+        pid = body.get("post_id") or body.get("id")
+        return {"ok": True, "post_id": pid, "url": f"https://www.facebook.com/{pid}",
+                "page_id": page_id}
+    msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:200]
+    code = body.get("error", {}).get("code") if isinstance(body, dict) else ""
+    return {"ok": False, "error": f"게시 실패 HTTP {st} ({code}) {(msg or '')[:220]}",
+            "hint": "페이지 게시는 pages_manage_posts + pages_read_engagement 가 모두 필요"}
+
+
+def facebook_probe() -> dict:
+    """페이지 연결 상태 — 실제 게시 없이 '지금 올릴 수 있는 권한인지'까지 본다."""
+    ptok, page_id, err = facebook_page_token()
+    if err:
+        return {"ready": False, "error": err}
+    st, page, _ = req(f"{GRAPH}/{page_id}?fields=id,name,fan_count,followers_count&access_token={ptok}")
+    if st != 200 or not isinstance(page, dict) or not page.get("id"):
+        msg = page.get("error", {}).get("message") if isinstance(page, dict) else str(page)[:160]
+        return {"ready": False, "error": f"페이지 조회 HTTP {st} {msg}"}
+    scopes: list[str] = []
+    tok = env("META_ACCESS_TOKEN")
+    if tok:
+        st2, perms, _ = req(f"{GRAPH}/me/permissions?access_token={tok}")
+        if st2 == 200 and isinstance(perms, dict):
+            scopes = [p.get("permission") for p in perms.get("data") or [] if p.get("status") == "granted"]
+    need = ["pages_manage_posts", "pages_read_engagement"]
+    missing = [s for s in need if scopes and s not in scopes]
+    return {"ready": bool(scopes) and not missing, "page_id": page_id, "page_name": page.get("name"),
+            "followers": page.get("followers_count"), "scopes": scopes, "missing": missing,
+            "hint": "" if not missing else ("토큰에 " + "·".join(missing) + " 없음 — "
+                                            "Meta 앱 권한 추가 후 시스템 사용자 토큰을 다시 발급해야 게시 가능")}
+
+
+# ── 스레드(Threads) ──────────────────────────────────────────────────────────
+def threads_publish(text: str, image: str = "") -> dict:
+    """스레드 글 1건 — 이미지가 있으면 IMAGE, 없으면 TEXT. (컨테이너 → 게시 2단계)"""
+    tok = env("THREADS_ACCESS_TOKEN")
+    user = env("THREADS_USER_ID") or "me"
+    if not tok:
+        return {"ok": False, "skipped": "키 없음(THREADS_ACCESS_TOKEN)"}
+    payload = {"access_token": tok, "text": (text or "")[:500]}
+    if image and str(image).startswith("https://"):
+        payload.update({"media_type": "IMAGE", "image_url": image})
+    else:
+        payload["media_type"] = "TEXT"
+    st, body, _ = req(f"{THREADS_GRAPH}/{user}/threads", method="POST",
+                      headers={"Content-Type": "application/x-www-form-urlencoded"},
+                      body=urllib.parse.urlencode(payload).encode())
+    if st != 200 or not isinstance(body, dict) or not body.get("id"):
+        msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:200]
+        return {"ok": False, "error": f"컨테이너 생성 HTTP {st} {msg}"}
+    cid = body["id"]
+    time.sleep(12)                                        # 처리 대기(짧으면 4279009)
+    for attempt in range(1, 4):
+        st2, body2, _ = req(f"{THREADS_GRAPH}/{user}/threads_publish", method="POST",
+                            headers={"Content-Type": "application/x-www-form-urlencoded"},
+                            body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
+        if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
+            mid = body2["id"]
+            return {"ok": True, "media_id": mid,
+                    "url": threads_permalink(mid, tok, user) or f"https://www.threads.net/@me/post/{mid}"}
+        if attempt == 3:
+            msg = body2.get("error", {}).get("message") if isinstance(body2, dict) else str(body2)[:200]
+            return {"ok": False, "error": f"게시 실패 HTTP {st2} {msg}", "container_id": cid}
+        time.sleep(8 * attempt)
+    return {"ok": False, "error": "게시 실패"}
+
+
+def threads_permalink(media_id: str, tok: str = "", user: str = "me") -> str:
+    tok = tok or env("THREADS_ACCESS_TOKEN")
+    if not (tok and media_id):
+        return ""
+    st, body, _ = req(f"{THREADS_GRAPH}/{media_id}?fields=permalink&access_token={tok}")
+    if st == 200 and isinstance(body, dict):
+        return body.get("permalink") or ""
+    return ""
+
+
+def threads_probe() -> dict:
+    tok = env("THREADS_ACCESS_TOKEN")
+    if not tok:
+        return {"ready": False, "error": "키 없음(THREADS_ACCESS_TOKEN)"}
+    st, body, _ = req(f"{THREADS_GRAPH}/me?fields=id,username,threads_profile_picture_url&access_token={tok}")
+    if st == 200 and isinstance(body, dict) and body.get("id"):
+        return {"ready": True, "user_id": body["id"], "username": body.get("username")}
+    msg = body.get("error", {}).get("message") if isinstance(body, dict) else str(body)[:160]
+    return {"ready": False, "error": f"HTTP {st} {msg}"}
+
+
 # ── 상태 ──────────────────────────────────────────────────────────────────────
 def status(write: bool = True) -> dict:
     out = {
@@ -287,6 +422,12 @@ def status(write: bool = True) -> dict:
                           "scopes": ["instagram_basic", "instagram_content_publish",
                                     "pages_show_list", "pages_read_engagement"],
                           "cost": "0원", **instagram_probe()},
+            "facebook": {"label": "Facebook (머니아카이브랩 페이지)", "api": "Graph API v21.0",
+                         "scopes": ["pages_manage_posts", "pages_read_engagement", "pages_show_list"],
+                         "cost": "0원", **facebook_probe()},
+            "threads": {"label": "Threads (@hamster.711739)", "api": "Threads API v1.0",
+                        "scopes": ["threads_basic", "threads_content_publish"],
+                        "cost": "0원", **threads_probe()},
         },
         "rule": "공식 API만. 키는 Secrets·vault 에만. 1회 1건·채널별 하루 상한.",
     }
@@ -314,14 +455,24 @@ def main() -> int:
     ap.add_argument("--link", default="")
     ap.add_argument("--instagram", action="store_true")
     ap.add_argument("--caption", default="")
+    ap.add_argument("--facebook", action="store_true")
+    ap.add_argument("--message", default="")
+    ap.add_argument("--threads", action="store_true")
+    ap.add_argument("--yt-token-env", default="YOUTUBE_REFRESH_TOKEN",
+                    help="채널별 refresh token 환경변수 이름")
     a = ap.parse_args()
 
     if a.youtube:
-        res = youtube_upload(a.youtube, a.title or os.path.basename(a.youtube), a.desc, a.privacy)
+        res = youtube_upload(a.youtube, a.title or os.path.basename(a.youtube), a.desc, a.privacy,
+                             token_env=a.yt_token_env)
     elif a.pinterest:
         res = pinterest_pin(a.board_id, a.image, a.title or "MoneyArchiveLab", a.desc, a.link)
     elif a.instagram:
         res = instagram_publish(a.image, a.caption)
+    elif a.facebook:
+        res = facebook_publish(a.message or a.caption, a.link, a.image)
+    elif a.threads:
+        res = threads_publish(a.caption or a.message, a.image)
     else:
         res = status()
     print(json.dumps(res, ensure_ascii=False, indent=2))

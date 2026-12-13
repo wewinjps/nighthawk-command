@@ -80,8 +80,11 @@ SCRUB = [
     (re.compile(r"서대구로\s*\d+[^\s,.]*"), "도로명 주소는 넣지 않습니다"),
 ]
 # 발행 전 최종 검사 — 하나라도 남으면 그 페이지만 발행하지 않는다.
+#   2026-12-13 대표 지시 "피클홍보영상 내가 쓰지말랬자나" — 피클 홍보·친구추천 문구는 페이지 발행도 영구 금지.
 FORBIDDEN = [r"장평세", r"김하늘", r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", r"\b01\d[-.\s]?\d{3,4}[-.\s]?\d{4}\b",
-             r"대구광역시 서구"]
+             r"대구광역시 서구",
+             r"피클\s*홍보", r"pickle\.com", r"나\s*대신\s*일하는\s*AI",
+             r"친구\s*추천", r"초기화\s*티켓"]
 
 COUPANG_DISCLOSURE = "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 AMAZON_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
