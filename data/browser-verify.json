@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T22:09:15+09:00",
+ "generated_at": "2026-12-13T22:21:16+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,18 +16,18 @@
    "engine": "chromium",
    "status": 200,
    "title": "나이트호크 AI 커맨드 센터",
-   "text_len": 3623,
-   "hangul": 1567,
-   "hangul_ratio": 0.4325,
+   "text_len": 3619,
+   "hangul": 1589,
+   "hangul_ratio": 0.4391,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-220907-page.png",
+   "screenshot": "browser/verify/20261213-222108-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 37.21,
+    "stddev": 37.19,
     "mean": 24.5
    },
    "overflow_mobile": 13,
@@ -59,11 +59,46 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-220910-AI.png",
+   "screenshot": "browser/verify/20261213-222110-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.63,
+    "stddev": 11.65,
     "mean": 253.5
+   },
+   "overflow_mobile": 0,
+   "checks": {
+    "status_ok": true,
+    "text": true,
+    "korean": true,
+    "no_console_fatal": true,
+    "no_broken_images": true,
+    "layout": true,
+    "not_blank": true,
+    "assets": true
+   },
+   "ok": true,
+   "failed": []
+  },
+  {
+   "name": "2027 연말정산, 12월에 해두면 1월이 편해지는 7가지",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c01-yearend-121322.html",
+   "kind": "guide",
+   "engine": "chromium",
+   "status": 200,
+   "title": "2027 연말정산, 12월에 해두면 1월이 편해지는 7가지 | 나이트호크 실전 가이드",
+   "text_len": 3699,
+   "hangul": 2021,
+   "hangul_ratio": 0.5464,
+   "replacement_chars": 0,
+   "broken_images": 0,
+   "images": 0,
+   "overflow": 0,
+   "console_errors": [],
+   "screenshot": "browser/verify/20261213-222112-2027-12-1-7.png",
+   "pixels": {
+    "ok": true,
+    "stddev": 37.53,
+    "mean": 245.0
    },
    "overflow_mobile": 0,
    "checks": {
@@ -94,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-220911-3-Gutenberg-30-24.png",
+   "screenshot": "browser/verify/20261213-222114-3-Gutenberg-30-24.png",
    "pixels": {
     "ok": true,
     "stddev": 37.44,
@@ -129,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-220913-3-Spreadshirt-Printful.png",
+   "screenshot": "browser/verify/20261213-222115-3-Spreadshirt-Printful.png",
    "pixels": {
     "ok": true,
     "stddev": 36.31,
@@ -148,44 +183,9 @@
    },
    "ok": true,
    "failed": []
-  },
-  {
-   "name": "무료 계산기 → 전자책 전환 글 (제휴 고지 포함)",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c16-affiliate-flow-121306.html",
-   "kind": "guide",
-   "engine": "chromium",
-   "status": 200,
-   "title": "무료 계산기 → 전자책 전환 글 (제휴 고지 포함) | 나이트호크 실전 가이드",
-   "text_len": 3469,
-   "hangul": 1869,
-   "hangul_ratio": 0.5388,
-   "replacement_chars": 0,
-   "broken_images": 0,
-   "images": 0,
-   "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261213-220915-page.png",
-   "pixels": {
-    "ok": true,
-    "stddev": 36.89,
-    "mean": 245.3
-   },
-   "overflow_mobile": 0,
-   "checks": {
-    "status_ok": true,
-    "text": true,
-    "korean": true,
-    "no_console_fatal": true,
-    "no_broken_images": true,
-    "layout": true,
-    "not_blank": true,
-    "assets": true
-   },
-   "ok": true,
-   "failed": []
   }
  ],
- "elapsed_ms": 10122,
+ "elapsed_ms": 10528,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
