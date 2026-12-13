@@ -304,7 +304,8 @@ def render(script_id: str) -> dict:
         try:
             save(os.path.join(os.path.dirname(r["video"]), "meta.json"),
                  {k: r.get(k) for k in ("title", "seconds", "durs", "narration", "comment",
-                                        "tags", "hashtags", "desc", "verify", "book_title", "book_author")})
+                                        "tags", "hashtags", "desc", "verify", "book_title", "book_author",
+                                        "slides")})
         except Exception:                                  # noqa: BLE001
             pass
     return r
@@ -379,6 +380,9 @@ def package(script_id: str, out_root: str = "", folder: str = "") -> dict:
         return {"ok": False, "error": f"영상 없음: {mp4}"}
     side = load(os.path.join(workdir, "meta.json"), {}) or {}
     meta = Y._meta(ch, script)
+    # 렌더 때 내레이션 길이에 맞춰 줄어든 장면이 있으면 그 장면으로 대본을 쓴다.
+    if side.get("slides"):
+        script = dict(script, slides=side["slides"])
     # 최신 문안(meta)이 우선 — 사이드카는 영상 실측값(초·검증·내레이션)만 덮어쓴다.
     made = {k: v for k, v in side.items() if k in ("seconds", "narration", "verify", "durs")}
     made.update(meta)
@@ -402,7 +406,15 @@ def package(script_id: str, out_root: str = "", folder: str = "") -> dict:
         shutil.copy2(p, os.path.join(folder, "captions", f"{code}.srt"))
     # 썸네일 — 훅 장면과 책 카드 장면
     thumbs = {}
-    for label, at in (("thumb_hook", 0.6), ("thumb_cover", max(0.6, float(made.get("seconds") or 45) - 9))):
+    # 책 카드 장면의 시작 시각을 장면 목록에서 계산(대충 뒤에서 자르면 CTA가 잡힌다).
+    cover_at, tt = max(0.6, float(made.get("seconds") or 45) - 9), 0.0
+    for i, sl in enumerate(script.get("slides") or []):
+        dd = float((made.get("durs") or [])[i]) if i < len(made.get("durs") or []) else float(sl.get("sec") or SEC["fact"])
+        if sl.get("kind") == "cover":
+            cover_at = tt + dd * 0.55
+            break
+        tt += dd
+    for label, at in (("thumb_hook", 0.6), ("thumb_cover", cover_at)):
         p = os.path.join(folder, f"{label}.png")
         subprocess.run([Y.ffmpeg(), "-v", "quiet", "-y", "-ss", f"{at:.2f}", "-i", mp4, "-frames:v", "1", p],
                        capture_output=True, timeout=120)
@@ -411,8 +423,9 @@ def package(script_id: str, out_root: str = "", folder: str = "") -> dict:
 
     lines = []
     t = 0.0
-    for sl in script.get("slides") or []:
-        d = float(sl.get("sec") or SEC["fact"])
+    durs = made.get("durs") or []
+    for i, sl in enumerate(script.get("slides") or []):
+        d = float(durs[i]) if i < len(durs) else float(sl.get("sec") or SEC["fact"])
         head = re.sub(r"\s*\n\s*", " ", str(sl.get("head") or ""))
         say = Y.narration_text(sl) or "(침묵)"
         lines.append(f"{t:05.1f}~{t + d:05.1f} | {head}" + (f" / {sl.get('sub')}" if sl.get("sub") else "")
@@ -489,9 +502,10 @@ def pending_item(script: dict, made: dict, queue: dict) -> dict:
     t = 0.0
     for s in script.get("slides") or []:
         d = float(s.get("sec") or SEC["fact"])
+        head = re.sub(r"\s*\n\s*", " ", str(s.get("head") or "")).strip()
+        sub = re.sub(r"\s*\n\s*", " ", str(s.get("sub") or "")).strip()
         rows.append(f"{int(t) // 60}:{int(t) % 60:02d}~{int(t + d) // 60}:{int(t + d) % 60:02d}  "
-                    f"{re.sub(r'\\s*\\n\\s*', ' ', str(s.get('head') or ''))}"
-                    + (f" / {s.get('sub')}" if s.get("sub") else ""))
+                    + head + (f" / {sub}" if sub else ""))
         t += d
     body = "\n".join([
         f"**책** {script.get('book_title')} · {script.get('book_author')}",

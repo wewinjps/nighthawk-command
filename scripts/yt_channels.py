@@ -1267,7 +1267,7 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     out = {"ok": True, "video": mp4, "seconds": built["seconds"], "bytes": built["bytes"],
            "ink": v["ink"], "verify": ver, "audio": aud, "durs": durs,
            "narration": ({"voice": nar.get("voice"), "rate": nar.get("rate"), "lang": nar.get("lang")} if nar else None),
-           "frame_png": v["png"], **( _meta(ch, script))}
+           "frame_png": v["png"], "slides": script.get("slides"), **( _meta(ch, script))}
     # 렌더 장부 — 업로드가 막혀도 다음 회차가 같은 문안을 반복하지 않게(2026-12-13).
     try:
         rec = load(RENDERED, {})
