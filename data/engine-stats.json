@@ -19,14 +19,14 @@
     "last_error": "빈 응답(reasoning만 소모)"
   },
   "groq-gptoss-120b": {
-    "ok": 36,
-    "fail": 90,
-    "avg_ms": 2134,
-    "last_ok_at": "2026-12-14T05:00:15+09:00",
-    "success_rate": 0.286,
-    "last_at": "2026-12-14T05:00:16+09:00",
+    "ok": 37,
+    "fail": 92,
+    "avg_ms": 2132,
+    "last_ok_at": "2026-12-14T05:28:14+09:00",
+    "success_rate": 0.287,
+    "last_at": "2026-12-14T05:28:15+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de",
-    "quality": "같은 구절 되풀이"
+    "quality": "ok"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -67,11 +67,11 @@
   },
   "gemini-36-flash": {
     "ok": 31,
-    "fail": 654,
+    "fail": 659,
     "avg_ms": 6415,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
     "success_rate": 0.045,
-    "last_at": "2026-12-14T05:18:51+09:00",
+    "last_at": "2026-12-14T05:28:15+09:00",
     "last_ok_at": "2026-12-13T18:06:07+09:00",
     "quality": "같은 구절 되풀이"
   },
@@ -97,22 +97,22 @@
   },
   "gemini-37-flash": {
     "ok": 15,
-    "fail": 221,
+    "fail": 222,
     "avg_ms": 22010,
     "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-    "success_rate": 0.064,
-    "last_at": "2026-12-14T04:56:13+09:00",
+    "success_rate": 0.063,
+    "last_at": "2026-12-14T05:28:15+09:00",
     "last_ok_at": "2026-12-13T18:06:17+09:00",
     "quality": "같은 구절 되풀이"
   },
   "gemini-gemma-4-26b": {
     "ok": 43,
-    "fail": 107,
+    "fail": 108,
     "avg_ms": 24291,
     "last_ok_at": "2026-12-14T04:49:25+09:00",
-    "success_rate": 0.287,
-    "last_at": "2026-12-14T05:10:35+09:00",
-    "last_error": "같은 구절 되풀이",
+    "success_rate": 0.285,
+    "last_at": "2026-12-14T05:28:15+09:00",
+    "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
     "quality": "같은 구절 되풀이"
   },
   "gemini-gemma-4-31b": {
@@ -170,13 +170,13 @@
   },
   "openrouter-muse-ember": {
     "ok": 160,
-    "fail": 447,
+    "fail": 448,
     "avg_ms": 7971,
     "last_ok_at": "2026-12-14T05:00:12+09:00",
-    "success_rate": 0.264,
-    "last_at": "2026-12-14T05:18:59+09:00",
+    "success_rate": 0.263,
+    "last_at": "2026-12-14T05:28:12+09:00",
     "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이"
+    "last_error": "HTTP 429 {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"meta/muse-ember-1.1:free is temporarily rate-limited upstream. P"
   },
   "openrouter-nemotron35-lightning": {
     "ok": 4,
