@@ -396,8 +396,10 @@ def draw_card(plan: dict, item: dict, path: str, size=(1080, 1350)) -> str:
     else:
         l2 = font(40, True)
         d.text((m + 36, by + 92), plan.get("handle", ""), font=l2, fill=ACCENT_DARK)
-    l3 = font(27, False)
-    d.text((m + 36, by + box_h - 46), plan.get("handle", ""), font=l3, fill=(15, 62, 46))
+    # 같은 문구를 두 번 쓰면 카드가 고장 나 보인다 — 코드가 있을 때만 아래 작은 줄에 핸들을 둔다.
+    if code and plan.get("handle"):
+        l3 = font(27, False)
+        d.text((m + 36, by + box_h - 46), plan.get("handle", ""), font=l3, fill=(15, 62, 46))
 
     d.text((m, H - 62), "24시간 무인 작업소 · NIGHTHAWK", font=font(24, False), fill=(120, 150, 138))
     img.save(path, "JPEG", quality=92, optimize=True, progressive=True)

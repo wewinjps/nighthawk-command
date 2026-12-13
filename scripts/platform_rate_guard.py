@@ -54,8 +54,9 @@ CAPS: dict[str, dict] = {
                    "why": "1일 1~2건 · 같은 글 재게시·복붙은 저품질 판정"},
     "tistory": {"label": "티스토리", "daily": 2, "gap_min": 30, "per_source": False, "group": "blog",
                 "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게"},
-    "blogger": {"label": "Blogspot(영문)", "daily": 2, "gap_min": 60, "per_source": False, "group": "blog",
-                "why": "영문 원문만 · 기계 번역 그대로 올리면 AdSense 심사에서 걸린다"},
+    # 2026-12-13 대표 선택: Blogger 상한 2 → 4 (영문 원문만 · 하루 4편까지)
+    "blogger": {"label": "Blogspot(영문)", "daily": 4, "gap_min": 60, "per_source": False, "group": "blog",
+                "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)"},
     "hashnode": {"label": "Hashnode", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
                  "why": "개발 글 커뮤니티 — 하루 1편, 원문 재작성·캐노니컬"},
     "devto": {"label": "DEV.to", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
@@ -63,8 +64,9 @@ CAPS: dict[str, dict] = {
     "medium": {"label": "Medium", "daily": 1, "gap_min": 60, "per_source": False, "group": "blog",
                "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"},
     # ── 숏폼·SNS ──
-    "instagram": {"label": "인스타그램(릴스)", "daily": 2, "gap_min": 120, "per_source": False, "group": "shortform",
-                  "why": "중점 기간에도 상한 2건 · 같은 캡션·해시태그 세트 반복 금지"},
+    # 2026-12-13 대표 선택: 인스타 상한 2 → 3 (같은 캡션·해시태그 세트 반복은 계속 금지)
+    "instagram": {"label": "인스타그램(릴스)", "daily": 3, "gap_min": 120, "per_source": False, "group": "shortform",
+                  "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"},
     "tiktok": {"label": "틱톡", "daily": 3, "gap_min": 120, "per_source": False, "group": "shortform",
                "why": "상한 3건 · 타 계정 영상 재업로드 금지"},
     "youtube": {"label": "유튜브(쇼츠 포함)", "daily": 1, "gap_min": 240, "per_source": False, "group": "video",
@@ -285,7 +287,11 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
 
 def record(key: str, item_id: str = "", title: str = "", text: str = "", url: str = "",
            source: str = "", d: dict | None = None) -> dict:
-    """실제로 올라간 1건을 장부에 남긴다(--done · 외부 발행 성공 시)."""
+    """실제로 올라간 1건을 장부에 남긴다(--done · 외부 발행 성공 시).
+
+    같은 URL 을 두 번 기록하면(발행 기록 + 보고 백필) 개수는 한 번만 올린다 —
+    예전에는 같은 글이 2건으로 잡혀 '오늘 상한' 판단이 실제보다 빨리 막혔다.
+    """
     d = d if isinstance(d, dict) else load_ledger()
     c = cap(key)
     day = today()
@@ -296,6 +302,22 @@ def record(key: str, item_id: str = "", title: str = "", text: str = "", url: st
     entry = {"id": str(item_id or "")[:60], "title": str(title or "")[:90],
              "at": now().isoformat(timespec="seconds"), "url": str(url or "")[:300],
              "fp": fp(title, text), "source": str(source or "")[:80]}
+    url_key = str(url or "").strip()
+    title_key = str(title or "").strip()[:90]
+    for i in row.get("items") or []:
+        if not isinstance(i, dict):
+            continue
+        i_url = str(i.get("url") or "").strip()
+        i_title = str(i.get("title") or "").strip()[:90]
+        same_url = bool(url_key) and i_url == url_key
+        # 같은 제목 + (한쪽 URL 비어 있음) = 보낸 기록과 피드 확인이 같은 글을 가리키는 경우
+        same_pending = bool(title_key) and i_title == title_key and (not url_key or not i_url)
+        if same_url or same_pending:
+            # 이미 오늘 올라간 같은 글 — 개수는 올리지 않고 시각·URL·제목만 채운다
+            i.update({"at": entry["at"], "title": entry["title"] or i.get("title", ""),
+                      "url": url_key or i_url})
+            save_ledger(d)
+            return i
     row["items"] = ([entry] + [i for i in (row.get("items") or []) if i.get("fp") != entry["fp"]])[:40]
     row["count"] = int(row.get("count") or 0) + 1
     d.setdefault("log", []).insert(0, {"at": entry["at"], "key": ck, "id": entry["id"], "url": entry["url"]})
@@ -351,7 +373,9 @@ def backfill_from_reports(day: str | None = None, repo_root: str = ROOT) -> dict
         at = str(x.get("at") or "")[:16]
         rid = f"report:{key}:{at}:{title[:30]}"
         rows = ((d.get("days") or {}).get(day) or {}).get(key) or {}
-        if any(str(i.get("id")) == rid for i in (rows.get("items") or [])):
+        link = str(x.get("link") or "").strip()
+        if any(str(i.get("id")) == rid for i in (rows.get("items") or [])) or \
+                (link and any(str(i.get("url") or "").strip() == link for i in (rows.get("items") or []))):
             skipped += 1
             continue
         days = d.setdefault("days", {})
@@ -365,6 +389,37 @@ def backfill_from_reports(day: str | None = None, repo_root: str = ROOT) -> dict
     if added:
         save_ledger(d)
     return {"ok": True, "day": day, "added": added, "skipped": skipped}
+
+
+def dedupe_day(day: str | None = None) -> dict:
+    """같은 글을 두 번 센 장부를 바로잡는다 — 같은 URL·같은 제목이면 1건으로 합친다.
+
+    왜: 발행 기록(pending_publish·sync_blogger)과 보고 백필이 같은 글을 각각 남겨
+    Blogger 1편이 2/2 로, 인스타 1건이 2/2 로 잡혔다. 그 상태로는 실제보다 먼저 상한이 막힌다.
+    """
+    day = day or today()
+    d = load_ledger()
+    removed: list[dict] = []
+    for k, row in ((d.get("days") or {}).get(day) or {}).items():
+        items = [i for i in (row.get("items") or []) if isinstance(i, dict)]
+        seen: set = set()
+        keep: list[dict] = []
+        for i in items:
+            u = str(i.get("url") or "").strip()
+            t = str(i.get("title") or "").strip()[:90]
+            key = (u, t) if u else None
+            if key is not None and key in seen:
+                removed.append({"channel": k, "id": i.get("id"), "url": u})
+                continue
+            if key is not None:
+                seen.add(key)
+            keep.append(i)
+        if len(keep) != len(items):
+            row["items"] = keep
+            row["count"] = max(0, int(row.get("count") or 0) - (len(items) - len(keep)))
+    if removed:
+        save_ledger(d)
+    return {"ok": True, "day": day, "removed": removed, "count": len(removed)}
 
 
 def _next_slot(c: dict, u: dict) -> str:
@@ -499,8 +554,12 @@ def main() -> int:
     ap.add_argument("--url", default="")
     ap.add_argument("--source", default="")
     ap.add_argument("--backfill", action="store_true", help="오늘 업무 보고의 실제 게시·제출을 장부에 한 번 채워 넣기")
+    ap.add_argument("--dedupe", action="store_true", help="같은 글을 두 번 센 오늘 장부를 1건으로 합치기")
     args = ap.parse_args()
 
+    if args.dedupe:
+        print(json.dumps(dedupe_day(), ensure_ascii=False, indent=1))
+        return 0
     if args.backfill:
         print(json.dumps(backfill_from_reports(), ensure_ascii=False, indent=1))
         return 0
