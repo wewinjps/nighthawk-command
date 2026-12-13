@@ -28,6 +28,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 import zipfile
@@ -264,6 +265,25 @@ def build_md(d: Doc) -> str:
 
 # ── PDF (reportlab) ──────────────────────────────────────────────────────────
 def build_pdf(d: Doc, path: str) -> dict:
+    def _ensure(pkg: str) -> bool:
+        """PDF 라이브러리가 없으면 **스스로 설치**한다(Actions 러너·네트워크 있을 때만).
+        install 단계에서 빠져 있어도 완제품이 조용히 빠지지 않게 하는 자가 복구."""
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            return False
+        try:
+            subprocess.run([sys.executable, "-m", "pip", "install", "--quiet",
+                            "--disable-pip-version-check", pkg],
+                           capture_output=True, timeout=180)
+            return True
+        except Exception:                                # noqa: BLE001
+            return False
+
+    try:
+        import reportlab  # noqa: F401
+    except Exception:                                    # noqa: BLE001
+        if _ensure("reportlab"):
+            import importlib
+            importlib.invalidate_caches()
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.styles import ParagraphStyle
