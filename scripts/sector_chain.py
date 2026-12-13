@@ -3,9 +3,14 @@
 """분야 연쇄(sector chain) — 24시간 풀가동이 '분야 순서대로, 끊김 없이' 돌았는지 한 파일에 남긴다.
 
 2026-12-13 대표 지시
-  "매일 정기적으로 돌릴 분야(콘텐츠·스토어·공모전·제휴/쿠팡·유튜브·SNS·지원금 탐색·
-   부동산/국시집 허용 범위 모니터링)를 나이트호크 안에서 순서별로, 한 섹터가 끝나면
-   다음 큐로 바로 이어지는 연쇄 구조가 막힘없이 돌게 해라."
+  "매일 정기적으로 돌릴 분야(콘텐츠·스토어·공모전·제휴/쿠팡·유튜브·SNS·지원금 탐색)를
+   나이트호크 안에서 순서별로, 한 섹터가 끝나면 다음 큐로 바로 이어지는 연쇄 구조가
+   막힘없이 돌게 해라."
+
+2026-12-13 대표 지시(추가)
+  "부동산·국시집은 일주일 1번 정도로 횟수 줄이고 24시 풀가동에는 넣지마."
+  → 24시간 연쇄(chain)는 **온라인 수익·지원금 7분야**로만 돈다. 부동산·국시집은
+    이 파일·연쇄에서 빠지고(0건), 주 1회 별도 예약 액션(🏡 부동산·🍜 국시집)이 맡는다.
 
 무엇을 하나
   ① 분야를 **정해진 순서**로 나열하고, 분야마다 담당 단계(트랙·발행 단계)를 못 박는다.
@@ -19,7 +24,8 @@
 원칙
   · 숫자를 지어내지 않는다 — 확인한 파일·기록만 쓴다.
   · 이 스크립트는 회차를 실패시키지 않는다(자료가 없으면 '확인 실패'로 남긴다).
-  · 개인 생활(그린마트·국시집·온달맛집·부동산·가족 채무)은 **모니터링만** 한다.
+  · 개인 생활(그린마트·국시집·온달맛집·부동산·가족 채무)은 **모니터링만** 하고,
+    24시간 연쇄 분야에는 넣지 않는다(주 1회 별도 예약 액션 몫).
     상업 산출물로는 security_gate 가 commercial scope 로 막는다(이 파일에 개인 상세를 쓰지 않는다).
 
 사용
@@ -59,9 +65,9 @@ SECTORS: list[dict] = [
      "track": "", "cats": [], "stage": "finalize(social_dispatch) → crosspost(페이스북·스레드·인스타)"},
     {"key": "funding", "order": 7, "name": "지원금 탐색", "owner": "나이트",
      "track": "discovery", "cats": ["growth"], "stage": "track:discovery(지원금·정책 카드) + 피클 예약 액션(공고 확인)"},
-    {"key": "care", "order": 8, "name": "부동산·국시집 허용 범위 모니터링", "owner": "피클",
-     "track": "", "cats": [], "stage": "피클 예약 액션(🏡 부동산·🍜 국시집) — 모니터링만, 상업화 금지"},
 ]
+# 부동산·국시집은 24시간 연쇄에서 제외한다(2026-12-13 대표 지시 — 주 1회 별도 예약 액션 몫).
+#   이 목록에 다시 넣지 않는다: 연쇄는 '온라인 수익·지원금 7분야'만 돈다.
 FUNDING_WORDS = ("지원금", "지원사업", "공고", "정책", "보조금", "바우처", "정부지원")
 
 
@@ -277,12 +283,6 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
             if not funding:
                 gaps.append({"key": key, "type": "no_output", "owner": "피클",
                              "why": "지원금·정책 카드 0건", "how": "💎 돈 되는 지원금·이벤트 자동 탐색 결과를 이번 회차 카드로 편입"})
-        elif key == "care":
-            count = 0
-            target = 0
-            ok = True
-            state = "외부 실행"
-            note = "모니터링만 — 상업 산출물·유튜브·블로그에 섞이지 않음(security_gate commercial 차단)"
         else:
             target = _cat_target(sec["cats"]) or int(tr.get("target") or 0)
             if not track:
@@ -343,7 +343,7 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
         "updated_at": now.isoformat(timespec="seconds"),
         "run": (status.get("run") or {}),
         "order": [s["key"] for s in sectors],
-        "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복)",
+        "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복) · 연쇄 분야 7(부동산·국시집 제외)",
         "sectors": sectors,
         "pipeline": pipeline,
         "gaps": gaps,
@@ -353,7 +353,8 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
         "health": health,
         "guards": _puny_guard(items),
         "note": ("분야 순서·연쇄 상태는 이 파일 하나로 본다. 외부 로그인·본인인증이 필요한 건만 "
-                 "blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활은 모니터링만 한다."),
+                 "blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활(부동산·국시집)은 "
+                 "이 연쇄에서 빼고 주 1회 별도 예약 액션이 본다."),
     }
     if write:
         try:

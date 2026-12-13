@@ -653,10 +653,9 @@
       "affiliate",
       "youtube",
       "sns",
-      "funding",
-      "care"
+      "funding"
     ],
-    "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복)",
+    "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복) · 연쇄 분야 7(부동산·국시집 제외)",
     "pipeline": {
       "produced_this_round": 33,
       "live_pages_this_round": 3,
@@ -701,7 +700,7 @@
       "samples": [],
       "rule": "개인 생활 상업화·피클 홍보는 문구가 있으면 발행 0건(security_gate · commercial scope)"
     },
-    "note": "분야 순서·연쇄 상태는 이 파일 하나로 본다. 외부 로그인·본인인증이 필요한 건만 blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활은 모니터링만 한다.",
+    "note": "분야 순서·연쇄 상태는 data/sector-chain.json 하나로 본다. 외부 로그인·본인인증이 필요한 건만 blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활(부동산·국시집)은 이 연쇄에서 빼고 주 1회 별도 예약 액션이 본다.",
     "sectors": [
       {
         "key": "content",
@@ -785,18 +784,6 @@
         "target": 1,
         "last_at": "2026-12-13T18:01:01+09:00",
         "note": "지원금·정책 카드 1건: 지원금 탐색 — K-Startup 접수 중 공고",
-        "next": "care"
-      },
-      {
-        "key": "care",
-        "order": 8,
-        "name": "부동산·국시집 허용 범위 모니터링",
-        "owner": "피클",
-        "state": "외부 실행",
-        "count": 0,
-        "target": 0,
-        "last_at": "",
-        "note": "모니터링만 — 상업 산출물·유튜브·블로그에 섞이지 않음(security_gate commercial 차단)",
         "next": ""
       }
     ]
