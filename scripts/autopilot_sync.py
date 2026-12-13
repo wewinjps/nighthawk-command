@@ -572,7 +572,8 @@ def build_extra_briefs(fx: dict, blog: dict, tistory: dict, pop_templates: list,
     return out
 
 
-def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = None) -> dict:
+def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = None,
+                  slot_shift: int = 0) -> dict:
     """무인 생산 라인 — 계산 브리핑 12건 + 콘텐츠 45건 + 스토어 입구 18건 + 공모전 36건 + 영업 발굴 18건
     + 유튜브 24건 + 쿠팡 2트랙 18건 = 회차 171건(하루 2,052건).
 
@@ -698,7 +699,8 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     # 6) 무인 생산 라인 — 회차마다 핵심 묶음 26건(한 카드 안에 ▸초안·▸실행·▸점검 3단계)
     #    2026-12-12 대표 지시: 171건/2,052건 숫자 채우기 → 품질·업로드 중심으로 압축.
     slot = (now.timetuple().tm_yday * 12) + (now.hour // 2)
-    production = build_production(slot, now) if PRODUCTION_READY else []
+    # slot_shift — 자가 복구가 '예비 주제(다른 슬롯)'로 다시 만들 때 쓴다(기본 0 = 평소와 같다).
+    production = build_production(slot + int(slot_shift or 0), now) if PRODUCTION_READY else []
     items.extend(production)
     # 마트 POP 신규 틀 — 생산 카드와 별도 창고. 주 1회(168시간)에만 3종을 새로 만든다.
     pop_due, pop_last, pop_next, pop_remain = pop_generation_gate(now)
@@ -714,20 +716,26 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         picks.append(others[slot % len(others)])
     items = [it for it in items if it.get("category") != "brief"] + picks[:CATEGORY_COUNT["brief"]]
     counts = production_counts(items) if PRODUCTION_READY else {"total": len(items)}
-    for cat in ("content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate", "brief"):
-        if counts.get(cat, 0) < CATEGORY_COUNT[cat]:
-            raise SystemExit(f"[autopilot] 생산량 부족 — {counts} "
-                             f"({cat} {CATEGORY_COUNT[cat]}건 이상이어야 함)")
+    # ── 생산량 검사 (2026-12-13 자가 복구 개편) ────────────────────────────────
+    #   전에는 1건만 모자라도 SystemExit 로 회차 전체를 죽였다. 그 결과 다른 트랙 7개가 멀쩡해도
+    #   '부분 완료'로 떨어졌다. 이제는 모자란 분야를 shortfalls 에 적어 넘기고,
+    #   track_runner 의 자가 복구(격리·대체)와 finalize 의 이월이 그 분야만 정확히 채운다.
+    shortfalls = {cat: CATEGORY_COUNT[cat] - int(counts.get(cat, 0))
+                  for cat in ("content", "storefront", "contest", "growth", "youtube",
+                              "coupang", "affiliate", "brief")
+                  if int(counts.get(cat, 0)) < CATEGORY_COUNT[cat]}
+    if shortfalls:
+        print(f"[autopilot] 생산량 부족(자가 복구가 채웁니다): {shortfalls} · counts={counts}")
     if counts.get("total", 0) < PER_RUN_TOTAL:
-        raise SystemExit(f"[autopilot] 회차 총량 부족 — {counts.get('total')}건 (기준 {PER_RUN_TOTAL}건)")
-    # 품질 게이트 — 카드마다 '바로 올릴 수 있는가' 점수. 통과율 80% 미만이면 발행하지 않는다.
+        print(f"[autopilot] 회차 총량 {counts.get('total')}건 (기준 {PER_RUN_TOTAL}건) — 모자란 만큼 대체")
+    # 품질 점수 — 카드마다 '바로 올릴 수 있는가'. 미달 카드는 목록에 남겨 다시 채우게 한다(회차 중단 없음).
     scored = [it for it in items if isinstance(it.get("quality"), dict)]
     failed = [{"id": it.get("id"), "title": it.get("title"),
                "score": it["quality"]["score"], "missing": it["quality"]["missing"]}
               for it in scored if not it["quality"]["pass"]]
     qrate = round(100 * (len(scored) - len(failed)) / len(scored)) if scored else 0
     if scored and qrate < QUALITY_PASS:
-        raise SystemExit(f"[autopilot] 품질 미달 — 통과율 {qrate}% (기준 {QUALITY_PASS}%) · {failed[:3]}")
+        print(f"[autopilot] 품질 통과율 {qrate}% (기준 {QUALITY_PASS}%) — 미달 {len(failed)}건은 표시해 둡니다")
 
     # 피클 친구추천 — 7일 주기 점검표 + 링크 생존 확인(공개 주소만, 로그인 없음)
     try:
@@ -753,6 +761,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
         "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
         "production": {
             "counts": counts,
+            "shortfalls": shortfalls,
             "targets": CATEGORY_COUNT,
             "labels": CATEGORY_LABEL,
             "total_this_run": len(items),

@@ -37,6 +37,16 @@ try:
 except Exception as _exc:                                 # noqa: BLE001
     PP = None
     print(f"[finalize] 발행 대기열을 불러오지 못했습니다(회차는 계속): {_exc}")
+try:
+    import nh_selfheal as SH  # noqa: E402 - 항목 격리 원장(쓰기는 여기 한 곳에서만)
+except Exception as _exc:                                 # noqa: BLE001
+    SH = None
+    print(f"[finalize] 자가 복구 원장을 불러오지 못했습니다(회차는 계속): {_exc}")
+try:
+    import context_memory as CM  # noqa: E402 - 지난 회차 기억(중복·성과·실패)
+except Exception as _exc:                                 # noqa: BLE001
+    CM = None
+    print(f"[finalize] 맥락 기억을 불러오지 못했습니다(회차는 계속): {_exc}")
 
 KST = A.KST
 SHARD_DIR = os.path.join(ROOT, "data", "shards")
@@ -45,6 +55,7 @@ LIVE_OUT = os.path.join(ROOT, "data", "live-status.json")
 STATUS_OUT = os.path.join(ROOT, "data", "runs-status.json")
 SETTINGS_OUT = os.path.join(ROOT, "data", "autopilot-settings.json")
 RADAR_OUT = os.path.join(ROOT, "data", "global-radar.json")
+DATA_DIR = os.path.join(ROOT, "data")
 
 SPEED_LABEL = {"always": "무조건 매 회차(최대)", "standard": "표준 30분", "fast": "고속 15분", "turbo": "최대 10분"}
 
@@ -557,6 +568,77 @@ def main() -> int:
                                        "next": s["next"]} for s in (chain.get("sectors") or [])]
     except Exception as exc:                              # noqa: BLE001 - 연쇄 기록 실패가 회차를 멈추지 않는다
         print(f"[finalize] 분야 연쇄 계산 생략({type(exc).__name__}: {exc})")
+
+    # ── 4-E. 자가 복구 원장 — 트랙이 보고한 격리·대체를 이 파일 하나에 모아 남긴다.
+    #   여기서만 쓰는 이유: 트랙 잡은 각자 다른 러너라 원장을 동시에 쓰면 서로 덮어쓴다.
+    heal_summary = {}
+    if SH is not None:
+        try:
+            ledger = SH.load()
+            rejected_n = replaced_n = 0
+            for key, doc in shards.items():
+                he = (doc or {}).get("selfheal") or {}
+                for r in (he.get("rejected") or []):
+                    SH.quarantine(ledger, {"category": r.get("category"), "title": r.get("title")},
+                                  str(r.get("why") or "정적 검사"), key)
+                    rejected_n += 1
+                for f_ in (he.get("filled") or []):
+                    replaced_n += int(f_.get("from_prev") or 0) + int(f_.get("from_reserve") or 0)
+                for it in (doc.get("items") or []):          # 이번에 통과한 항목은 격리 해제
+                    SH.release(ledger, it)
+                if doc.get("error"):
+                    SH.record_track_error(ledger, key, doc["error"])
+            ledger.setdefault("stats", {})["last_run"] = {
+                "at": content["generated_at"], "rejected": rejected_n, "replaced": replaced_n,
+                "tracks_recovered": len([d for d in shards.values() if (d or {}).get("fallback")]),
+            }
+            SH.save(ledger)
+            heal_summary = SH.summary(ledger)
+            heal_summary.update({"rejected_this_run": rejected_n, "replaced_this_run": replaced_n})
+            if rejected_n or replaced_n:
+                print(f"[finalize] 🧯 자가 복구 — 격리 {rejected_n}건 · 대체 {replaced_n}건 · "
+                      f"열린 격리 {heal_summary.get('quarantine', 0)}건")
+        except Exception as exc:                          # noqa: BLE001
+            print(f"[finalize] 자가 복구 원장 기록 실패(회차는 계속): {type(exc).__name__}: {exc}")
+    status["selfheal"] = heal_summary
+
+    # ── 4-F. 맥락 기억 갱신 — 다음 회차가 '무엇이 팔렸고 무엇이 막혔는지'를 알고 시작한다.
+    try:
+        if CM is not None:
+            mem = CM.update()
+            sec = sorted((mem.get("sectors") or {}).items(), key=lambda kv: -float(kv[1].get("weight") or 1))
+            status["memory"] = {
+                "updated_at": mem.get("updated_at", ""),
+                "published": (mem.get("published") or {}).get("total", 0),
+                "verified": (mem.get("published") or {}).get("verified", 0),
+                "top_sectors": [{"key": k, "weight": v.get("weight")} for k, v in sec[:4]],
+                "failures": (mem.get("failures") or [])[:3],
+                "runs": mem.get("runs") or {},
+                "note": "확인된 발행물·검증 코드·실패 원인만 기억합니다(추정 점수 없음).",
+            }
+            content["context_memory"] = {"advice": CM.advice(mem)[:5], "updated_at": mem.get("updated_at", "")}
+            print("[finalize] 🧠 맥락 기억 갱신 — " + " / ".join(CM.advice(mem)[:3]))
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[finalize] 맥락 기억 갱신 생략({type(exc).__name__}: {exc})")
+
+    # ── 4-G. 앞 단계 결과(preflight·브라우저·완제품)를 상태에 함께 남긴다(화면이 한 파일로 본다).
+    for key, fname in (("preflight", "preflight.json"), ("browser", "browser-verify.json"),
+                       ("deliverables", "deliverables.json")):
+        doc = load_json(os.path.join(DATA_DIR, fname), None)
+        if isinstance(doc, dict):
+            status[key] = {
+                "at": doc.get("generated_at", ""),
+                "ok": doc.get("ok", (doc.get("summary") or {}).get("fail", 1) == 0),
+                "note": ("마지막으로 기록된 결과입니다(해당 잡이 finalize 뒤에 돕니다)."
+                         if key in ("browser", "deliverables") else ""),
+            }
+            if key == "browser":
+                status[key]["pass"] = (doc.get("summary") or {}).get("pass", 0)
+                status[key]["checked"] = (doc.get("summary") or {}).get("checked", 0)
+                status[key]["engine"] = doc.get("engine", "")
+            if key == "deliverables":
+                status[key]["files"] = len(doc.get("files") or [])
+                status[key]["dir"] = doc.get("dir", "")
 
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")

@@ -3732,7 +3732,7 @@ def _yt_playlist_body(ch: dict, t: tuple, salt: int) -> str:
     hours = "1시간"
     chorus = LYRIC_CHORUS[salt % len(LYRIC_CHORUS)]
     return (
-        f"**채널** {ch['name']} (`{ch['account']}`) · **형식** 롱폼 플레이리스트 {hours} · 8트랙 · **테마** 「{name}」\n"
+        f"**채널** {ch['name']} ({ch.get('handle') or '채널'}) · **형식** 롱폼 플레이리스트 {hours} · 8트랙 · **테마** 「{name}」\n"
         f"**듣는 상황** {when} · **BPM·조성** {bpm} BPM / {key_name} · **편성** {instr}\n\n"
         f"**이 플레이리스트의 약속** 잠들기 전에 화면을 보지 않아도 되는 음악. 광고음악·기존곡 샘플 없이 "
         f"전부 새로 만든다(저작권 0건). 곡마다 후렴이 있어 흘려듣다가도 한 번은 귀에 걸린다.\n\n"
@@ -5866,8 +5866,8 @@ def _contest_submit_body(o: dict, slot: int, track: str, now: datetime) -> str:
         "| 6 | 권리 고지문 | 본문 맨 끝 | 글자 그대로 넣기 |",
         "",
         "**파일명 규칙(공고에 규칙이 있으면 공고가 우선)**",
-        "- 기획서: 공모전명_기획서_장평세_제출일.pdf",
-        "- 요약: 공모전명_요약1장_장평세.pdf",
+        "- 기획서: 공모전명_기획서_[이름]_제출일.pdf",
+        "- 요약: 공모전명_요약1장_[이름].pdf",
         "- 캡처: 공모전명_시연_01.png (번호 두 자리)",
         "- 한글 파일명이 거부되면 영문으로 바꾸고, 본문 첫 장에 한글 제목을 적습니다.",
         "",

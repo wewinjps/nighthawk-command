@@ -35,6 +35,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import autopilot_sync as A  # noqa: E402 - 같은 폴더의 함수·상수를 그대로 쓴다
+import nh_selfheal as SH  # noqa: E402 - 항목 1건 격리·대체(8/8 유지)
+import context_memory as CM  # noqa: E402 - 지난 회차 기억(중복 회피·가중치)
 
 KST = A.KST
 SHARD_DIR = os.path.join(ROOT, "data", "shards")
@@ -68,8 +70,11 @@ def target_of(track: str) -> int:
     return sum(int(counts.get(c, 0)) for c in cat)
 
 
-def _build(real_market: bool) -> dict:
-    """생산 모듈을 한 번 돌려 이번 회차 결과 전체를 받는다(트랙별로 필요한 조각만 샤드에 담는다)."""
+def _build(real_market: bool, slot_shift: int = 0) -> dict:
+    """생산 모듈을 한 번 돌려 이번 회차 결과 전체를 받는다(트랙별로 필요한 조각만 샤드에 담는다).
+
+    slot_shift>0 은 '예비 주제'다 — 같은 회차가 실패했을 때 다른 슬롯의 카드로 다시 만든다.
+    """
     if not getattr(A, "PRODUCTION_READY", False):
         raise RuntimeError("production_bank 를 불러오지 못했습니다")
     if real_market:
@@ -80,7 +85,38 @@ def _build(real_market: bool) -> dict:
             fx, ts = fx_f.result(), ts_f.result()
     else:
         fx = blog = ts = {"ok": False, "note": "이 트랙은 시장 데이터가 필요 없어 조회하지 않았습니다"}
-    return A.build_content(fx, blog, ts, A.load_pop_signatures())
+    return A.build_content(fx, blog, ts, A.load_pop_signatures(), slot_shift=slot_shift)
+
+
+def build_with_fallback(real_market: bool) -> tuple[dict, int, list]:
+    """생산을 끝까지 시도한다 — 실패하면 예비 슬롯(1·2)으로 다시 만든다(자가 복구).
+
+    반환: (content, 사용한 slot_shift, 시도 기록)
+    """
+    tries = []
+    for shift in (0, 1, 2):
+        try:
+            content = _build(real_market=real_market, slot_shift=shift)
+            tries.append({"slot_shift": shift, "ok": True})
+            return content, shift, tries
+        except BaseException as exc:                   # noqa: BLE001 - 다음 슬롯으로 넘어간다
+            tries.append({"slot_shift": shift, "ok": False, "error": f"{type(exc).__name__}: {exc}"[:200]})
+            print(f"[track] 생산 실패(slot+{shift}) → 예비 슬롯 시도: {tries[-1]['error']}")
+            time.sleep(0.5)
+    raise RuntimeError("생산 3회(기본+예비2) 모두 실패: " + str(tries[-1].get("error"))[:200])
+
+
+def prev_items() -> list:
+    """이전 회차 카드(대체 재료). 없으면 빈 목록."""
+    try:
+        with open(os.path.join(ROOT, "data", "auto-content.json"), encoding="utf-8") as f:
+            return [x for x in (json.load(f).get("items") or []) if isinstance(x, dict)]
+    except Exception:                                  # noqa: BLE001
+        return []
+
+
+def counts_cfg() -> dict:
+    return dict(getattr(A, "CATEGORY_COUNT", {}) or {})
 
 
 def monitor_payload() -> dict:
@@ -135,7 +171,8 @@ def run_track(track: str) -> dict:
             shard["done"] = payload["summary"]["up"]
             shard["target"] = payload["summary"]["total"] or shard["target"]
         elif track == "pop":
-            content = _build(real_market=False)
+            content, _shift, tries = build_with_fallback(real_market=False)
+            shard["recovery"] = tries
             pops = content.get("pop_templates") or []
             cad = content.get("pop") or {}
             shard["pop_templates"] = pops
@@ -149,13 +186,32 @@ def run_track(track: str) -> dict:
                 shard["note"] = "주 1회 생성 주기 — 새로 만들지 않음 (다음 생성 %s)" % (cad.get("next_pop_gen_at") or "미정")
         else:
             # 브리핑은 환율·블로그·티스토리 실측이 필요하다. 나머지는 정적 자료에서 나온다.
-            content = _build(real_market=(track == "brief"))
+            content, shift, tries = build_with_fallback(real_market=(track == "brief"))
             cats = TRACKS[track]["categories"]
             items = [it for it in (content.get("items") or []) if it.get("category") in cats]
-            items.sort(key=lambda it: CATEGORY_ORDER.index(it.get("category"))
-                       if it.get("category") in CATEGORY_ORDER else 99)
+            # ── 자가 복구 1단계: 항목별 정적 검사(보안·금칙·개인정보·중복·분량) → 걸린 1건만 격리
+            banned = list(getattr(A, "BANNED", []) or [])
+            ledger = SH.load()
+            clean, rejected = SH.scan(items, banned=banned, doc=ledger)
+            # ── 자가 복구 2단계: 모자란 카테고리만 이전 회차 → 예비 슬롯 순으로 채워 목표 건수 유지
+            healed = SH.heal_categories(clean, cats, counts=counts_cfg(), prev_items=prev_items(),
+                                        banned=banned, doc=ledger)
+            # ── 기억: 이미 발행한 주제는 뒤로, 잘 되는 분야·새 주제를 앞으로(같은 카테고리 안에서만)
+            mem = CM.load()
+            items = sorted(healed["items"], key=lambda it: (
+                CATEGORY_ORDER.index(it.get("category")) if it.get("category") in CATEGORY_ORDER else 99,
+                -CM.freshness(it, mem), -CM.sector_weight(str(it.get("category") or ""), mem)))
             shard["items"] = items
             shard["done"] = len(items)
+            shard["selfheal"] = {
+                "rejected": rejected[:12], "rejected_count": len(rejected),
+                "filled": healed["filled"], "short": healed["short"],
+                "slot_shift": shift, "tries": tries,
+            }
+            if rejected or healed["filled"] or shift:
+                shard["note"] = (f"자가 복구 — 격리 {len(rejected)}건 · "
+                                 f"대체 {sum(f['from_prev'] + f['from_reserve'] for f in healed['filled'])}건 · "
+                                 f"예비 슬롯 {shift}")
             counts = {}
             for it in items:
                 counts[it.get("category")] = counts.get(it.get("category"), 0) + 1
