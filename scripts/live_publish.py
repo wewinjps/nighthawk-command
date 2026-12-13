@@ -1310,6 +1310,19 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                         obj["top50"] = why_topic
                     except Exception:                    # noqa: BLE001 - 레이더가 없으면 기존 규칙으로
                         pass
+                    # 현실성 게이트(2·3차) — 공개 페이지로 내보내기 전에 한 번 더(2026-12-13 대표 지시)
+                    try:
+                        import reality_gate as RG
+                        rt = RG.check_text(title, str(obj.get("body") or ""),
+                                           kind=str(obj.get("kind") or ""),
+                                           category=str(obj.get("category") or ""), page=True)
+                        if not rt["ok"]:
+                            codes = ",".join(f["code"] for f in rt["findings"] if f["severity"] == "block")
+                            print(f"[live] 건너뜀(현실성 미달 — {codes}) {rel}")
+                            continue
+                    except Exception as exc:            # noqa: BLE001 - 게이트 로드 실패면 발행하지 않는다
+                        print(f"[live] 건너뜀(현실성 게이트 오류 {type(exc).__name__}) {rel}")
+                        continue
                 bad = unsafe(page, "submission" if kind == "pop" else "commercial")
                 if bad:
                     print(f"[live] 건너뜀(개인정보·개인 생활·금칙 표현 {bad}) {rel}")
