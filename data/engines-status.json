@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T07:57:54+09:00",
+  "updated_at": "2026-12-14T08:09:51+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -94,9 +94,9 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1637.3,
-        "rank": 19,
+        "health": "불안정",
+        "score": -1037.3,
+        "rank": 16,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 742,
+        "fail": 746,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
         "success_rate": 0.04,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-14T07:50:59+09:00",
+        "last_at": "2026-12-14T07:58:58+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -280.6,
+        "score": -280.9,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -298,7 +298,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1136.4,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -332,7 +332,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1139.5,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 13434,
         "actor": "나이트",
         "made_by": "나이트",
@@ -366,7 +366,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1038.0,
-        "rank": 16,
+        "rank": 17,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -616,16 +616,16 @@
         ],
         "avg_ms": 8012,
         "ok": 162,
-        "fail": 497,
+        "fail": 501,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.246,
+        "success_rate": 0.244,
         "last_ok_at": "2026-12-14T07:50:18+09:00",
-        "last_at": "2026-12-14T07:51:12+09:00",
+        "last_at": "2026-12-14T07:59:03+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -154.8,
+        "score": -156.3,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -775,6 +775,7 @@
       "openrouter-muse-ember",
       "gemini-36-flash",
       "gemini-gemma-4-26b",
+      "groq-gptoss-120b",
       "gemini-37-flash",
       "gemini-flash-latest",
       "gemini-38-flash",
@@ -802,18 +803,16 @@
         "openrouter-muse-ember",
         "gemini-36-flash",
         "gemini-gemma-4-26b",
+        "groq-gptoss-120b",
         "gemini-37-flash",
         "gemini-flash-latest",
         "gemini-38-flash",
-        "groq-gptoss-120b",
         "openrouter-nemotron3-ultra",
         "openrouter-flint",
         "openrouter-nemotron35-vl",
         "gemini-gemma-4-31b"
       ],
-      "cooling": [
-        "groq-gptoss-120b"
-      ],
+      "cooling": [],
       "tiers": {
         "3": [
           "groq-allam-2-7b",
@@ -838,8 +837,8 @@
           "openrouter-auto-free",
           "openrouter-muse-ember",
           "gemini-36-flash",
-          "gemini-flash-latest",
           "groq-gptoss-120b",
+          "gemini-flash-latest",
           "openrouter-nemotron3-ultra",
           "openrouter-nemotron35-vl"
         ]
@@ -849,10 +848,10 @@
           "openrouter-muse-ember",
           "gemini-36-flash",
           "gemini-gemma-4-26b",
+          "groq-gptoss-120b",
           "gemini-37-flash",
           "gemini-flash-latest",
           "gemini-38-flash",
-          "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
           "openrouter-flint",
           "openrouter-nemotron35-vl",
@@ -880,7 +879,7 @@
         "ms": 414
       },
       "avg_success_rate": 0.539,
-      "healthy": 21,
+      "healthy": 22,
       "live": 22,
       "top5": [
         {
@@ -918,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-14T07:57:54+09:00",
+    "updated_at": "2026-12-14T08:09:51+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -957,10 +956,11 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 10,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
+    "heavy_brains": 11,
     "providers": [
       "Google",
+      "Groq",
       "OpenRouter"
     ],
     "max_brains": 4,
@@ -980,19 +980,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 13242,
+      "ms": 5101,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 13234
+          "ms": 5096
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 85
+          "ms": 69
         }
       ]
     },
@@ -1003,11 +1003,11 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-14T02:00:35+09:00",
+    "updated_at": "2026-12-14T08:09:51+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
-      "apple_books_jp": 0,
+      "apple_books_jp": 12,
       "apple_books_kr": 0,
       "google_trends_us": 10,
       "google_trends_gb": 10,
@@ -1016,8 +1016,8 @@
       "amazon_books": 0,
       "amazon_business": 0,
       "amazon_selfhelp": 0,
-      "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_cooking": 20,
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
@@ -1028,32 +1028,32 @@
         "rank": 1
       },
       {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 0,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 6,
         "rank": 2
+      },
+      {
+        "id": "cooking",
+        "ko": "요리·레시피",
+        "count": 6,
+        "rank": 3
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 0,
-        "rank": 3
-      },
-      {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 0,
+        "count": 1,
         "rank": 4
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
+        "id": "money",
+        "ko": "돈·재테크",
         "count": 0,
         "rank": 5
       },
       {
-        "id": "ai",
-        "ko": "AI·프롬프트",
+        "id": "productivity",
+        "ko": "생산성·시간관리",
         "count": 0,
         "rank": 6
       }
@@ -1061,7 +1061,7 @@
     "top10": [
       {
         "rank": 1,
-        "title": "The Calamity Club",
+        "title": "Theo of Golden",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1077,7 +1077,7 @@
       },
       {
         "rank": 3,
-        "title": "Run, Rose, Run",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1085,7 +1085,7 @@
       },
       {
         "rank": 4,
-        "title": "We Tell Lies",
+        "title": "Gray Mountain",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1093,7 +1093,7 @@
       },
       {
         "rank": 5,
-        "title": "In Every Future, It's Us: Reese's Book Club",
+        "title": "Run, Rose, Run",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1101,7 +1101,7 @@
       },
       {
         "rank": 6,
-        "title": "Stations",
+        "title": "We Tell Lies",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1109,7 +1109,7 @@
       },
       {
         "rank": 7,
-        "title": "Sunrise on the Reaping (The Hunger Games)",
+        "title": "In Every Future, It's Us: Reese's Book Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1117,13 +1117,15 @@
       },
       {
         "rank": 8,
-        "title": "Christmas at The Ritz",
+        "title": "Stations",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 9,
-        "title": "The French Illusion",
+        "title": "Sunrise on the Reaping (The Hunger Games)",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1131,17 +1133,15 @@
       },
       {
         "rank": 10,
-        "title": "Everything was Beautiful and Nothing Hurt",
+        "title": "Christmas at The Ritz",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-14T07:57:54+09:00",
+    "at": "2026-12-14T08:09:51+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
