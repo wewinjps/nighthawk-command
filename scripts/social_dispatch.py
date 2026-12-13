@@ -53,6 +53,8 @@ REPO = "wewinjps/nighthawk-command"
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
 LEDGER = os.path.join(ROOT, "data", "social-publish.json")
+# 업로드 일시중지 스위치 — 이 파일이 있으면 어떤 채널도 실제 게시하지 않는다(대표 승인 뒤 파일 삭제).
+PAUSE = os.path.join(ROOT, "data", "social-upload-pause.json")
 ASSET_DIR = os.path.join(ROOT, "assets", "social")
 WORK = os.path.join(ROOT, "data", "_outbox", "social")
 KEEP_ASSETS = 60            # assets/social 에 남기는 최근 파일 수(리포 비대 방지)
@@ -862,6 +864,12 @@ def _commit_data(channel: str) -> None:
 def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         max_items: int = 1) -> dict:
     out = {"ok": True, "at": _iso(), "sent": [], "skipped": [], "dry": dry}
+    # 업로드 일시중지 — 가장 먼저 본다(대표 승인 전 무인 게시 금지).
+    if not dry and os.path.exists(PAUSE):
+        why = (load(PAUSE, {}) or {}).get("note") or "업로드 일시중지(data/social-upload-pause.json)"
+        out["skipped"].append({"channel": "all", "why": why})
+        print(f"[social] ⏸ 업로드 일시중지 — {why}")
+        return out
     # 실제 게시는 Actions 안에서만 — 로컬 실행이 계정에 글을 올리지 않게 막는다.
     if not dry and not live and os.environ.get("GITHUB_ACTIONS") != "true":
         out["skipped"].append({"channel": "all", "why": "로컬 실행 — 실제 게시는 GitHub Actions 에서만"})
@@ -876,12 +884,6 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         out["ok"] = True
         out["skipped"].append({"channel": "all", "why": f"생성 도구 없음 — {deps['pillow'] or deps['font']}"})
         print(f"[social] 생성 도구 없음 — 건너뜀: {deps['pillow'] or deps['font']}")
-        return out
-    if not dry and os.path.exists(PAUSE):
-        # 2026-12-13 사고 이후: 대표가 직접 보고 승인하기 전에는 무인 업로드를 하지 않는다.
-        why = (load(PAUSE, {}) or {}).get("note") or "업로드 일시중지(data/social-upload-pause.json)"
-        out["skipped"].append({"channel": "all", "why": why})
-        print(f"[social] ⏸ 업로드 일시중지 — {why}")
         return out
     ledger = load_ledger()
     for ch in only:
