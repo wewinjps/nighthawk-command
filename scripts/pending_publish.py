@@ -158,6 +158,11 @@ def _platforms_for(it: dict) -> list:
                      "웹툴 주소를 본문 2번째 문단에 · 스크린샷 1장")]
     if cat == "storefront":
         return PLATFORMS["storefront"]
+    if cat == "growth" and ("지원금" in track or "지원금" in kind):
+        # 지원금 탐색 카드는 '제안 메일'이 아니라 공고 확인 글(블로그)로 올린다 — 금액·마감은 원문 표기만.
+        return [("네이버 블로그", "naver_blog",
+                 "blog.naver.com > 글쓰기 > 제목·본문 붙여넣기 > 태그 > 발행 > 주소 복사",
+                 "금액·마감은 공고 원문 표기만 · 확인일과 공고번호를 남깁니다")]
     return PLATFORMS.get(cat) or []
 
 
