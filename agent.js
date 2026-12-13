@@ -3503,7 +3503,9 @@
       var j = got.json;
       refs.affBody.replaceChildren();
       var top = el("div", "ag-aff-sec");
-      top.appendChild(el("div", "ag-aff-sech", "<b>🛒 " + esc(j.product || q) + "</b>"));
+      var th = el("div", "ag-aff-sech");
+      th.appendChild(el("b", null, "🛒 " + (j.product || q)));
+      top.appendChild(th);
       top.appendChild(el("div", "ag-aff-meta",
         "구매자: " + esc(j.audience || "[확인 필요]") + " · 각도: " + esc(j.angle || "") +
         " · 엔진: " + esc(engineName(got.engine.provider))));
