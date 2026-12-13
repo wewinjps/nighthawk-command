@@ -28,6 +28,19 @@
   var EMOJI = { content: "✍️", storefront: "🛒", contest: "🏆", growth: "🚀", youtube: "🎬", coupang: "🛒", affiliate: "🛍️", brief: "🧮" };
   var $ = function (s) { return document.querySelector(s); };
 
+  /* POP 틀 생성 주기 표기 — 서버가 보낸 cadence_label 을 먼저 쓰고, 없으면 시간으로 계산한다.
+     (2026-12-13 대표 지시: POP 신규 틀은 주 1회. 화면에 '이틀' 같은 옛 표기를 남기지 않는다) */
+  function popCadence(info) {
+    info = info || {};
+    if (info.cadence === "이번 회차에 새로 생성") return "이번 회차 생성";
+    if (info.cadence_label) return info.cadence_label;
+    var h = Number(info.interval_hours || 0);
+    if (!h) return "—";
+    if (h % 168 === 0) return "주 " + (h / 168) + "회";
+    if (h % 24 === 0) return (h / 24) + "일에 1회";
+    return h + "시간에 1회";
+  }
+
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function esc(s) {
@@ -199,7 +212,7 @@
     if (p.pop) {
       var pc = p.pop;
       chips.push(["POP 틀", (pc.count_this_run || 0) + "건"]);
-      chips.push(["POP 주기", pc.interval_hours ? "이틀에 1회" : "—"]);
+      chips.push(["POP 주기", popCadence(pc)]);
       chips.push(["POP 창고", (pc.queue_total || 0) + "종"]);
       if (pc.next_pop_gen_at) chips.push(["POP 다음 생성", fmtKST(pc.next_pop_gen_at), "is-mute"]);
     }
@@ -284,7 +297,7 @@
       sec.appendChild(feed);
       box.appendChild(sec);
     });
-    // 마트 POP 틀 — 이틀에 1회 3종(2026-12-12). 만드는 회차가 아니면 '다음 생성 시각'만 보여 준다.
+    // 마트 POP 틀 — 주 1회 3종(2026-12-13 지시). 만드는 회차가 아니면 '다음 생성 시각'만 보여 준다.
     var pops = d.pop_templates || [];
     var popInfo = (d.production && d.production.pop) || d.pop || {};
     if (pops.length || popInfo.interval_hours) {
@@ -293,7 +306,7 @@
       psec.className = "prod-group";
       var head = pops.length
         ? pops.length + "건 새로 생성" + (q ? " · 창고 " + q + "종" : "")
-        : "이틀에 1회 생성 주기 — 이번 회차는 새로 만들지 않음" +
+        : popCadence(popInfo) + " 생성 주기 — 이번 회차는 새로 만들지 않음" +
           (popInfo.next_pop_gen_at ? " · 다음 " + fmtKST(popInfo.next_pop_gen_at) : "") +
           (q ? " · 창고 " + q + "종" : "");
       psec.innerHTML = '<div class="prod-group-head"><h4>🖼️ 마트 POP 틀</h4>' + whoLine("pop") + "<span>" + esc(head) + "</span></div>";

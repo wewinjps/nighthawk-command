@@ -56,7 +56,9 @@ AMAZON_SHELVES = [
 # ── 12개 상업 테마 (미국·유럽·일본·한국 시장에서 실제로 팔리는 축) ──────────────
 THEMES: dict[str, dict] = {
     "money": {"ko": "돈·재테크", "kw": ["money", "finance", "invest", "wealth", "rich", "budget", "saving",
-                                        "돈", "재테크", "투자", "부자", "가계부", "저축", "연금", "주식", "부업"]},
+                                        "돈", "재테크", "투자", "부자", "가계부", "저축", "연금", "주식", "부업",
+                                        # 2026-12-13: 지원금·정책자금은 한국 시장에서 실제로 가장 잘 팔리는 '돈' 주제다.
+                                        "지원금", "지원사업", "정책자금", "소상공인", "보조금", "정부지원"]},
     "selfhelp": {"ko": "자기계발·습관", "kw": ["habit", "atomic", "mind", "think", "psychology", "confidence",
                                             "습관", "습관", "마인드", "자존감", "심리", "긍정", "성장"]},
     "productivity": {"ko": "생산성·시간관리", "kw": ["productivity", "focus", "time", "deep work", "routine", "plan",
@@ -253,6 +255,138 @@ def collect(limit: int = 50) -> dict:
             "themes": [{"id": t, "ko": THEMES[t]["ko"], "count": themes.get(t, 0),
                         "rank": i + 1} for i, t in enumerate(order)],
             "rule": "상업용 콘텐츠·상품 주제는 이 TOP50(실시간 베스트셀러·급상승 검색) 안에서만 고른다."}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# 고전 완역·상품 주제의 '현시점 실수요·인기순' (2026-12-13 대표 지시)
+#   "아무 고전/아무 주제"가 아니라, 지금 실제로 읽히고 팔리는 고전부터 고른다 —
+#   역주행·스테디셀러 고전 + 현재 잘 팔리는 섹터.
+#   근거는 Project Gutenberg 공개 인기 목록(최근 30일 다운로드)과 이 TOP50 실시간 피드다.
+#   숫자를 지어내지 않는다: 확인한 순위·다운로드 수·수집 시각만 적는다.
+# ════════════════════════════════════════════════════════════════════════════
+GUTENBERG_TOP = "https://www.gutenberg.org/browse/scores/top"
+CLASSICS_OUT = os.path.join(DATA, "classics.json")
+CLASSICS_TTL_HOURS = 6
+
+# 우리가 파는 상품군(돈·자기계발·생산성·사업·언어)에 닿는 퍼블릭 도메인 고전.
+# gid = Project Gutenberg 번호(퍼블릭 도메인 원문), ko = 우리 판 제목, theme = 판매 테마.
+CLASSIC_BANK = [
+    {"gid": 2680, "en": "Meditations", "ko": "명상록", "author": "마르쿠스 아우렐리우스", "year": "180년경", "theme": "selfhelp"},
+    {"gid": 132, "en": "The Art of War", "ko": "손자병법", "author": "손자", "year": "기원전 5세기", "theme": "business"},
+    {"gid": 1232, "en": "The Prince", "ko": "군주론", "author": "니콜로 마키아벨리", "year": "1532", "theme": "business"},
+    {"gid": 3300, "en": "The Wealth of Nations", "ko": "국부론", "author": "애덤 스미스", "year": "1776", "theme": "money"},
+    {"gid": 20203, "en": "Autobiography of Benjamin Franklin", "ko": "프랭클린 자서전", "author": "벤저민 프랭클린", "year": "1791", "theme": "selfhelp"},
+    {"gid": 205, "en": "Walden", "ko": "월든", "author": "헨리 데이비드 소로", "year": "1854", "theme": "home"},
+    {"gid": 2273, "en": "How to Live on 24 Hours a Day", "ko": "하루 24시간을 쓰는 법", "author": "아놀드 베넷", "year": "1908", "theme": "productivity"},
+    {"gid": 4507, "en": "As a Man Thinketh", "ko": "생각하는 대로", "author": "제임스 앨런", "year": "1903", "theme": "selfhelp"},
+    {"gid": 216, "en": "Tao Te Ching", "ko": "도덕경", "author": "노자", "year": "기원전 4세기", "theme": "selfhelp"},
+    {"gid": 58585, "en": "The Prophet", "ko": "예언자", "author": "칼릴 지브란", "year": "1923", "theme": "selfhelp"},
+]
+FIT_CLASSIC_THEMES = ("money", "selfhelp", "productivity", "business", "language", "home")
+
+
+def _gutenberg_top(limit: int = 100) -> list[dict]:
+    """Project Gutenberg 'Top 100 EBooks last 30 days' — 실제 다운로드 순위(공개 페이지)."""
+    raw = _get(GUTENBERG_TOP, timeout=25)
+    if not raw:
+        return []
+    part = raw
+    m = re.search(r"Top 100 EBooks last 30 days(.+?)(?:<h2|$)", raw, re.S)
+    if m:
+        part = m.group(1)
+    out = []
+    for i, mm in enumerate(re.finditer(r'<li>\s*<a href="/ebooks/(\d+)">([^<]+)</a>', part), 1):
+        text = re.sub(r"\s+", " ", mm.group(2)).strip()
+        cm = re.search(r"\((\d[\d,]*)\)\s*$", text)
+        downloads = int(cm.group(1).replace(",", "")) if cm else 0
+        core = re.sub(r"\s*\(\d[\d,]*\)\s*$", "", text).strip()
+        if " by " in core:
+            title, author = core.rsplit(" by ", 1)
+        else:
+            title, author = core, ""
+        out.append({"gid": int(mm.group(1)), "en": title.strip(), "author": author.strip(),
+                    "rank": i, "downloads": downloads})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def collect_classics() -> dict:
+    """고전 인기순 — Gutenberg 순위 + 이 TOP50 피드에 지금 올라온 고전(역주행) 표시."""
+    top = _gutenberg_top()
+    feed = load() if os.path.exists(OUT) else {}
+    feed_titles = [{"title": str(it.get("title") or ""), "rank": it.get("rank"),
+                    "source": it.get("source")} for it in (feed.get("items") or [])]
+    rows, seen = [], set()
+    by_gid = {t["gid"]: t for t in top}
+    for b in CLASSIC_BANK:
+        if b["gid"] in seen:
+            continue
+        seen.add(b["gid"])
+        g = by_gid.get(b["gid"])
+        now_sell = ""
+        low = b["en"].lower()
+        for f in feed_titles:
+            ft = f["title"].lower()
+            if low and (low in ft or ft in low) and len(ft) > 6:
+                now_sell = f"{f['source']} {f['rank']}위 (TOP50 피드)"
+                break
+        rows.append({**b, "rank": g["rank"] if g else None,
+                     "downloads": g["downloads"] if g else None,
+                     "gt_title": (g or {}).get("en") or b["en"],
+                     "in_bestseller": now_sell,
+                     "theme_fit": b["theme"] in FIT_CLASSIC_THEMES})
+    ranked = sorted(rows, key=lambda r: (0 if r["in_bestseller"] else 1,
+                                         0 if r["rank"] else 1, r["rank"] or 999,
+                                         -(r["downloads"] or 0)))
+    return {
+        "schema": 1,
+        "updated_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "source": "Project Gutenberg Top 100(last 30 days) + 이 TOP50 피드",
+        "checked": len(top),
+        "items": ranked,
+        "count": len(ranked),
+        "rule": ("고전 완역·전자책 주제는 인기순으로 고른다 — ① 지금 피드에서 팔리는(역주행) 고전 "
+                 "② Gutenberg 최근 30일 다운로드 순위 ③ 순위권 밖이면 스테디셀러 후보로만 둔다. "
+                 "모든 원문은 퍼블릭 도메인(Gutenberg)만 쓴다."),
+    }
+
+
+def classics(force: bool = False, limit: int = 6) -> dict:
+    """인기순 고전 목록(캐시 6시간). 피드가 죽으면 마지막 저장본 → 내장 순서로 내려간다."""
+    cur = {}
+    try:
+        with open(CLASSICS_OUT, encoding="utf-8") as f:
+            cur = json.load(f)
+    except Exception:                                        # noqa: BLE001
+        cur = {}
+    fresh = False
+    at = cur.get("updated_at") or ""
+    if at:
+        try:
+            fresh = (datetime.now(KST) - datetime.fromisoformat(at)).total_seconds() < CLASSICS_TTL_HOURS * 3600
+        except Exception:                                    # noqa: BLE001
+            fresh = False
+    if fresh and not force and cur.get("count"):
+        doc = cur
+    else:
+        doc = collect_classics()
+        if doc.get("checked"):
+            try:
+                os.makedirs(DATA, exist_ok=True)
+                tmp = CLASSICS_OUT + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(doc, f, ensure_ascii=False, indent=2)
+                    f.write("\n")
+                os.replace(tmp, CLASSICS_OUT)
+            except Exception:                                # noqa: BLE001
+                pass
+        elif cur.get("count"):
+            cur["stale"] = True
+            doc = cur
+    doc = dict(doc)
+    doc["items"] = (doc.get("items") or [])[:limit]
+    return doc
 
 
 def load(force: bool = False) -> dict:

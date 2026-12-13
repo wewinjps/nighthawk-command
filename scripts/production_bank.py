@@ -6168,6 +6168,160 @@ def build_global_discovery(slot: int, now: datetime) -> dict:
     }
 
 
+# ── 지원금 탐색 (2026-12-13 대표 지시: 연쇄 분야에 '지원금 탐색' 포함) ──────────
+#   공고 금액·마감을 지어내지 않는다. 확인할 공식 창구와 확인 항목만 카드로 만든다.
+#   실제 신청·접수는 외부 로그인·본인인증이 필요하므로 피클(blocked-for-pickle) 몫이다.
+FUNDING_PORTALS = [
+    ("기업마당", "https://www.bizinfo.go.kr", "지원사업 공고 — 소상공인·중소기업·1인 창업"),
+    ("K-Startup", "https://www.k-startup.go.kr", "창업지원사업 공고 — 사업화·멘토링·보육"),
+    ("소상공인24", "https://www.sbiz24.kr", "소상공인 정책자금·경영지원"),
+    ("대구광역시", "https://www.daegu.go.kr", "지역 지원사업·보조금 공고"),
+]
+
+
+# ── 고전 완역 — '현시점 실수요·인기순' 선택 (2026-12-13 대표 지시) ────────────────
+#   아무 고전이 아니라 ① 지금 팔리는(역주행) 고전 ② Gutenberg 최근 30일 다운로드 순위
+#   순으로 고른다. 근거(순위·다운로드 수·수집 시각)를 카드 본문에 그대로 적는다.
+CLASSIC_FALLBACK = [
+    {"ko": "하루 24시간을 쓰는 법", "en": "How to Live on 24 Hours a Day", "author": "아놀드 베넷",
+     "year": "1908", "gid": 2273, "rank": None, "downloads": None, "in_bestseller": ""},
+    {"ko": "생각하는 대로", "en": "As a Man Thinketh", "author": "제임스 앨런",
+     "year": "1903", "gid": 4507, "rank": None, "downloads": None, "in_bestseller": ""},
+]
+
+
+def classic_demand(now: datetime | None = None) -> dict:
+    """인기순 고전 목록을 읽는다(없거나 실패하면 내장 목록 — 숫자 없이)."""
+    try:
+        import top50 as T50
+        doc = T50.classics(limit=8)
+        if doc.get("items"):
+            return doc
+    except Exception:                                     # noqa: BLE001
+        pass
+    return {"updated_at": "", "source": "내장 목록(피드 미확인)", "items": list(CLASSIC_FALLBACK)}
+
+
+def build_classic_demand(slot: int, now: datetime) -> list[dict]:
+    """회차마다 인기순 상위 고전 2종으로 '번역·해설 3장' 생산 카드를 만든다."""
+    doc = classic_demand(now)
+    pool = doc.get("items") or []
+    ranked = [c for c in pool if c.get("rank")]
+    pick_pool = ranked or pool
+    if not pick_pool:
+        return []
+    out = []
+    for k in range(min(2, len(pick_pool))):
+        c = pick_pool[(slot + k) % len(pick_pool)]
+        ko = str(c.get("ko") or c.get("en") or "고전")
+        author = str(c.get("author") or "지은이 미상")
+        year = str(c.get("year") or "")
+        gid = c.get("gid")
+        rank, dl = c.get("rank"), c.get("downloads")
+        basis = []
+        if rank:
+            basis.append("Project Gutenberg 최근 30일 다운로드 **%d위**(%s회)" % (rank, format(dl or 0, ",")))
+        if c.get("in_bestseller"):
+            basis.append("지금 TOP50 피드에서 판매 중 — %s" % c["in_bestseller"])
+        if not basis:
+            basis.append("순위권 밖 스테디셀러 후보 — 다음 회차에 순위 재확인")
+        why = " · ".join(basis)
+        body = "\n".join([
+            "**원저 정보(퍼블릭 도메인)**",
+            "· 『%s』(%s, %s) — Project Gutenberg #%s" % (c.get("gt_title") or c.get("en") or ko, author, year or "연도 미상", gid),
+            "· 선정 근거(현시점 실수요·인기순): %s · 확인 %s" % (why, (doc.get("updated_at") or "")[:10] or "이번 회차"),
+            "· 원문·번역 상태: 원문은 퍼블릭 도메인. 번역·해설·예시·표는 전부 이번에 새로 만든다(남의 번역문 사용 금지).",
+            "",
+            "**이번 상품(3장 구성안)**",
+            "1. 1장 **핵심 개념 3개** — 원문에서 오늘 독자가 바로 쓸 수 있는 문장만 골라 우리말로 옮기고, 한 문장씩 해설을 붙인다.",
+            "2. 2장 **오늘 적용 3단계** — 독자가 오늘 30분 안에 해 볼 수 있는 행동으로 바꾼다(예: 기록표 1장, 체크 3개).",
+            "3. 3장 **표·체크리스트** — 7일 기록표와 자주 막히는 지점 3가지와 대응.",
+            "",
+            "**번역 원칙**",
+            "· 직역을 기본으로 하되 지금 쓰는 생활 어휘로 바꾼다(시대가 지난 예시는 같은 뜻의 현대 사례로).",
+            "· 원문 인용은 장마다 3문장 이내, 해설을 더 길게 둔다. 인용한 판본·출처를 표지 다음 장에 적는다.",
+            "· 애매한 문장은 의역임을 밝히고 원문을 함께 적는다(독자가 확인할 수 있게).",
+            "",
+            "**저작권 검증**",
+            "· 원저자 사망 후 70년이 지난 퍼블릭 도메인 원문만 쓴다(Gutenberg 판본 연도 표기).",
+            "· 표지·삽화·예시는 자체 제작(외부 이미지 0건). '공식 해설판 아님'을 표지에 명시한다.",
+            "",
+            "▸ 실행",
+            "- 1장 초안(원문 3문장 + 해설 300자) → 2장 행동 3단계 → 3장 7일 표 → 표지·목차 → 검로드·크티 업로드",
+            "▸ 점검",
+            "- 7일 뒤 조회·클릭·구매를 표로 남기고, 팔린 문장·안 팔린 문장을 한 줄씩 기록해 다음 권 구성에 반영한다.",
+        ])
+        out.append({
+            "id": "cd-%s-%s" % (gid or "x", now.strftime('%m%d%H')),
+            "kind": "번역·해설 장",
+            "category": "content",
+            "track": "번역 명저",
+            "title": "고전 완역 — 『%s』(%s) 3장 해설판%s" % (
+                ko, author, (" · Gutenberg 30일 %d위" % rank) if rank else " · 스테디셀러 후보"),
+            "body": body,
+            "cta": [{"label": "검로드 번역 명저", "url": "https://moneyarchivelab.gumroad.com"},
+                    {"label": "크티 전자책 전체", "url": "https://ctee.kr/place/moneyarchivelab"}],
+            "tags": ["번역", "퍼블릭도메인", "고전", ko],
+            "est_min": 70,
+            "made_at": now.isoformat(timespec="seconds"),
+            "demand": {"rank": rank, "downloads": dl, "in_bestseller": c.get("in_bestseller") or "",
+                       "source": doc.get("source") or "", "checked_at": doc.get("updated_at") or ""},
+            "up": upload_plan("content", "번역 명저"),
+        })
+    return out
+
+
+def build_funding_scan(slot: int, now: datetime) -> dict:
+    """회차마다 지원금·정책 공고 확인 카드 1건 — 확인 창구를 돌아가며 앞세운다.
+
+    금액·마감일은 적지 않는다(확인 전 단정 금지). 대신 '무엇을 보고 무엇을 남기는지'를
+    정해 두어, 다음 회차에 같은 공고를 다시 조사하는 일이 없게 한다.
+    """
+    stamp = now.strftime('%m%d%H')
+    order = [FUNDING_PORTALS[(slot + i) % len(FUNDING_PORTALS)] for i in range(len(FUNDING_PORTALS))]
+    focus = order[0]
+    rows = "\n".join(f"| {name} | {url} | {what} |" for name, url, what in order)
+    body = "\n".join([
+        "▸ 시작",
+        f"이번 회차 확인 창구: **{focus[0]}** — {focus[2]}",
+        "",
+        "**확인 창구 4곳(순서대로)**",
+        "| 창구 | 주소 | 무엇을 보나 |",
+        "|---|---|---|",
+        rows,
+        "",
+        "▸ 실행 (오늘 20분)",
+        f"1. {focus[1]} 를 열어 '지원사업 공고' 목록에서 오늘 기준 **접수 중**인 것만 본다.",
+        "2. 조건 4개를 표로 적는다: ① 지원 대상(업종·규모·지역) ② 지원 내용 ③ 접수 기간 ④ 제출 서류.",
+        "3. 우리 상황(1인 사업·온라인 판매·콘텐츠 제작)에 맞는 것 0~2건만 남긴다 — 안 맞으면 버린다.",
+        "4. 남긴 건은 제목·마감일·공고 주소를 그대로 저장한다(금액은 공고 원문 표기만 인용).",
+        "5. 신청·접수는 로그인·본인인증이 필요하므로 자동으로 누르지 않고 대기열로 넘긴다.",
+        "",
+        "▸ 점검",
+        "· 같은 공고를 다시 조사하지 않도록 '확인일·공고번호·결론(대상/비대상)'을 남긴다.",
+        "· 마감 7일 전 공고는 최우선으로 올리고, 지난 공고는 목록에서 지운다.",
+        "· 금액·자격은 공고 원문에 적힌 값만 쓴다 — 요약 블로그·카페 값은 근거로 쓰지 않는다.",
+        "· 지원금은 '받는 돈'이 아니라 '쓰는 계획'으로 심사된다 — 신청서에는 항목별 단가 근거를 붙인다.",
+    ])
+    return {
+        "id": f"pr-funding-{stamp}",
+        "kind": "지원금 탐색",
+        "category": "growth",
+        "track": "지원금·정책 공고",
+        "title": f"지원금 탐색 — {focus[0]} 접수 중 공고 확인 + 대상 판정표",
+        "body": body,
+        "cta": [{"label": "기업마당 공고 열기", "url": "https://www.bizinfo.go.kr"},
+                {"label": "지원금·연말정산 가이드", "url": "https://www.groble.im/products/kWwmFx"}],
+        "tags": ["지원금", "정책자금", "소상공인", "공고확인"],
+        "est_min": 20,
+        "made_at": now.isoformat(timespec="seconds"),
+        "up": {"site": focus[0],
+               "how": f"{focus[1]} 열기 → 접수 중 공고 확인 → 대상·기간·서류 표 작성 → 로그인 필요 건은 대기열로",
+               "proof": "공고번호·마감일·공고 URL",
+               "safety": safety_for("공모전 공식 접수 페이지")},
+    }
+
+
 def referral_cycle(now: datetime | None = None) -> dict:
     """피클 친구추천 링크의 7일 점검 주기를 계산한다(2026-12-12 대표 지시 #30104).
 
@@ -6308,13 +6462,16 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         # 통과 필드 — 공모전 자격·마감 사유와 피클 홍보 코드 버전을 대기열까지 가지고 간다.
         # (pending_publish → quality100 이 이 값을 그대로 blocked_note·referral_version 으로 쓴다)
         for k in ("blocked_note", "referral", "referral_version", "referral_code",
-                  "platform_override", "ref_track", "deadline_iso", "eligibility", "focus"):
+                  "platform_override", "ref_track", "deadline_iso", "eligibility", "focus", "demand"):
             if k in o:
                 row[k] = o[k]
         row.update(extra)
         row["quality"] = quality_of(row)
         items.append(row)
 
+    # 고전 완역 — 이번 회차 인기순 상위 고전 2종(2026-12-13 지시). 실패하면 기존 고정 카드로 내려간다.
+    classic_cards = build_classic_demand(slot, now)
+    classic_switch = {"c17-tr-pd-24hours": 0, "c18-tr-pd-wealth-workbook": 1}
     for cat, bank, tracks, salt in (
         ("content", CONTENT, CONTENT_TRACKS, "content"),
         ("storefront", STOREFRONT, STOREFRONT_TRACKS, "storefront"),
@@ -6331,12 +6488,17 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
             chosen = {o["id"] for _, o in covered}
         for track, o in covered:
+            if cat == "content" and o.get("id") in classic_switch and classic_cards:
+                card = classic_cards[classic_switch[o["id"]] % len(classic_cards)]
+                add(track, card, cat, card.get("kind"))
+                continue
             add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
         for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
             add(_track_of(o, tracks), o, cat)
         if cat == "growth":
             add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
             add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")
+            add("지원금·정책 공고", build_funding_scan(slot, now), "growth", "지원금 탐색")
             # 피클 홍보 영상/카드 생성 비활성화 (2026-12-12 #32039 대표 지시)
 
     # 유튜브 — 회차마다 3건, 3채널 각 1건(그 채널의 대표 상품을 회차에 맞춰 돌린다).
@@ -6401,8 +6563,11 @@ def _top50_growth_cards(n: int, t50: dict, now: datetime) -> list:
             f"**할 일 (3곳부터)**\n1. {ko} 상품을 이미 파는 사이트·스토어 3곳을 찾아 링크를 저장한다.\n"
             f"2. 각 곳의 입점·제휴 안내 페이지에서 조건(수수료·정산·심사)을 확인해 표로 적는다.\n"
             f"3. 1곳에 보낼 3문장 제안: 무엇을(상품 1종) · 왜 여기(그 카테고리 취급) · 다음 단계(샘플 1개).\n\n"
+            f"**오늘 여는 곳**\n- 1차: 크몽·검로드·Payhip·Etsy 중 우리 상품군과 맞는 곳 1곳(무료 등록)\n"
+            f"- 2차: 그 카테고리를 이미 파는 블로그·뉴스레터 2곳(제휴·기고 문의)\n\n"
             f"**확인 필요**\n- 수수료·정산 주기·최소 판매량은 사이트 화면에서 확인한 값만 적는다.\n"
-            f"- 확인 전에는 매출·수익을 단정하지 않는다.\n\n"
+            f"- 확인 전에는 매출·수익을 단정하지 않는다.\n"
+            f"- 남의 상품·문구·이미지를 복제하지 않는다(자체 제작만).\n\n"
             f"▸ 실행\n- 후보 3곳 표 작성 → 1곳에 제안 문안 복사·발송 → 답장·거절 사유 기록\n"
             f"▸ 점검\n- 7일 뒤 답장률·계약 여부를 표로 남기고, 안 되면 다음 3곳으로 넘어간다"
         )

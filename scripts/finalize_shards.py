@@ -493,6 +493,40 @@ def main() -> int:
         "note": ("외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수"
                  "(data/pending-publish.json). 플랫폼별 하루 상한×2일치까지만 쌓고, 초과·중복·오래된 카드는 archive 로 보냅니다."),
     }
+    # ── 4-C-2. 피클 돌파 큐 갱신 (2026-12-13 대표 지시) ────────────────────────
+    #   나이트호크가 못 뚫는 '외부 로그인·본인인증·접수'만 data/blocked-for-pickle.json 으로 내보낸다.
+    #   피클 1시간 감시(🦅 나이트호크 24시간 무인 감시·돌파)가 이 파일만 보고 바로 처리한다.
+    #   이 단계가 finalize 안에 있어야 회차마다 큐가 새로 갱신된다(멈춘 큐를 피클이 들여다보는 일 0).
+    try:
+        import quality100 as Q100  # noqa: E402
+
+        qg = Q100.collect()
+        qq = (qg.get("counts") or {}) if isinstance(qg, dict) else {}
+        print(f"[finalize] 🥒 피클 돌파 큐 갱신 — 대기 {qq.get('blocked', 0)}건 · "
+              f"재생성 {qq.get('regenerate', 0)}건 · 보류 {qq.get('hold', 0)}건 · "
+              f"보안폐기 {(qg.get('security') or {}).get('blocked', 0)}건")
+    except Exception as exc:                              # noqa: BLE001 - 큐 갱신 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 피클 돌파 큐 갱신 생략({type(exc).__name__}: {exc})")
+
+    # ── 4-D. 분야 연쇄(2026-12-13 대표 지시) ──────────────────────────────────
+    #   콘텐츠·스토어·공모전·제휴/쿠팡·유튜브·SNS·지원금 탐색·부동산/국시집 모니터링을
+    #   정해진 순서로 세우고, '생산 → 합치기 → 라이브 → 외부 대기 → SNS' 흐름이 끊긴 곳을
+    #   data/sector-chain.json 과 runs-status.json(chain) 에 남긴다. 실패해도 회차는 계속된다.
+    chain = {}
+    try:
+        import sector_chain as SC  # noqa: E402
+
+        chain = SC.build(ROOT, status=status, content=content, shards=shards,
+                         queue=queue, live=live, now=now)
+        status["chain"] = {k: chain.get(k) for k in ("updated_at", "order", "mode", "pipeline", "gaps",
+                                                     "next", "health", "guards", "note")}
+        status["chain"]["sectors"] = [{"key": s["key"], "order": s["order"], "name": s["name"],
+                                       "owner": s["owner"], "state": s["state"], "count": s["count"],
+                                       "target": s["target"], "last_at": s["last_at"], "note": s["note"],
+                                       "next": s["next"]} for s in (chain.get("sectors") or [])]
+    except Exception as exc:                              # noqa: BLE001 - 연쇄 기록 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 분야 연쇄 계산 생략({type(exc).__name__}: {exc})")
+
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
@@ -515,6 +549,13 @@ def main() -> int:
           f" · 보관 {queue.get('archived_this_run', 0)}건/누적 {queue.get('archive_total', 0)}건"
           f" · 한도로 걸러짐 {len(queue.get('skipped_by_guard') or [])}건)")
     print(f"[finalize] 속도 {SPEED_LABEL.get(args.speed_mode, args.speed_mode)} · 동시 실행 {max_parallel_n}트랙")
+    if chain:
+        try:
+            import sector_chain as SC2  # noqa: E402
+
+            SC2.report(chain)
+        except Exception:                                 # noqa: BLE001
+            pass
 
     # ── 대기열 2단계 재검증 (2026-12-13 대표 지시) ──────────────────────────────
     #   발행 한도로 '대기' 중인 카드를 놀리지 않는다 — 슈퍼컴 2단계(현실성 → 전환 카피)로

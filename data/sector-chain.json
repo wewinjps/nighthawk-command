@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-13T16:59:24+09:00",
+  "run": {
+    "id": "49081982283",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49081982283",
+    "event": "workflow_dispatch",
+    "speed_mode": "turbo",
+    "max_parallel": 8
+  },
+  "order": [
+    "content",
+    "store",
+    "contest",
+    "affiliate",
+    "youtube",
+    "sns",
+    "funding",
+    "care"
+  ],
+  "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복)",
+  "sectors": [
+    {
+      "key": "content",
+      "order": 1,
+      "name": "콘텐츠",
+      "owner": "나이트",
+      "stage": "track:content",
+      "track": "content",
+      "state": "완료",
+      "ok": true,
+      "count": 6,
+      "target": 6,
+      "last_at": "2026-12-13T16:55:55+09:00",
+      "note": "6건",
+      "next": "store",
+      "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "store",
+      "order": 2,
+      "name": "스토어",
+      "owner": "나이트",
+      "stage": "track:content → live_publish(가이드·상세)",
+      "track": "content",
+      "state": "완료",
+      "ok": true,
+      "count": 3,
+      "target": 3,
+      "last_at": "2026-12-13T16:55:55+09:00",
+      "note": "3건",
+      "next": "contest",
+      "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "contest",
+      "order": 3,
+      "name": "공모전",
+      "owner": "나이트",
+      "stage": "track:contests → 발행 대기열(접수는 피클)",
+      "track": "contests",
+      "state": "완료",
+      "ok": true,
+      "count": 4,
+      "target": 4,
+      "last_at": "2026-12-12T21:28:03+09:00",
+      "note": "4건",
+      "next": "affiliate",
+      "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "affiliate",
+      "order": 4,
+      "name": "제휴·쿠팡",
+      "owner": "나이트",
+      "stage": "track:affiliate",
+      "track": "affiliate",
+      "state": "이월",
+      "ok": true,
+      "count": 9,
+      "target": 10,
+      "last_at": "2026-12-12T21:28:03+09:00",
+      "note": "9/10건",
+      "next": "youtube",
+      "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "youtube",
+      "order": 5,
+      "name": "유튜브",
+      "owner": "나이트",
+      "stage": "track:youtube → social_dispatch",
+      "track": "youtube",
+      "state": "완료",
+      "ok": true,
+      "count": 3,
+      "target": 3,
+      "last_at": "2026-12-12T21:28:04+09:00",
+      "note": "3건",
+      "next": "sns",
+      "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "sns",
+      "order": 6,
+      "name": "SNS",
+      "owner": "나이트",
+      "stage": "finalize(social_dispatch) → crosspost(페이스북·스레드·인스타)",
+      "track": "",
+      "state": "완료",
+      "ok": true,
+      "count": 3,
+      "target": 1,
+      "last_at": "2026-12-13T14:24:30+09:00",
+      "note": "오늘 게시 3건 (facebook 2, instagram 1)",
+      "next": "funding",
+      "handoff": "병렬 동시 실행 — funding와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "funding",
+      "order": 7,
+      "name": "지원금 탐색",
+      "owner": "나이트",
+      "stage": "track:discovery(지원금·정책 카드) + 피클 예약 액션(공고 확인)",
+      "track": "discovery",
+      "state": "완료",
+      "ok": true,
+      "count": 1,
+      "target": 1,
+      "last_at": "2026-12-13T16:55:56+09:00",
+      "note": "지원금·정책 카드 1건: 지원금 탐색 — 기업마당 접수 중 공고 확인 +",
+      "next": "care",
+      "handoff": "병렬 동시 실행 — care와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
+    },
+    {
+      "key": "care",
+      "order": 8,
+      "name": "부동산·국시집 허용 범위 모니터링",
+      "owner": "피클",
+      "stage": "피클 예약 액션(🏡 부동산·🍜 국시집) — 모니터링만, 상업화 금지",
+      "track": "",
+      "state": "외부 실행",
+      "ok": true,
+      "count": 0,
+      "target": 0,
+      "last_at": "",
+      "note": "모니터링만 — 상업 산출물·유튜브·블로그에 섞이지 않음(security_gate commercial 차단)",
+      "next": "",
+      "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
+    }
+  ],
+  "pipeline": {
+    "produced_this_round": 32,
+    "live_pages_this_round": 0,
+    "live_pages_by_type": {},
+    "queued_external": 48,
+    "queued_needs_login": 48,
+    "blocked_for_pickle": 4,
+    "posted_today": 19,
+    "done_queue_today": 152,
+    "direct_live_today": 14,
+    "sns_posted_today": 3,
+    "pop_cadence": "주 1회",
+    "pop_next_gen_at": "2026-12-14T10:06:53+09:00",
+    "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
+    "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
+  },
+  "gaps": [
+    {
+      "key": "affiliate",
+      "type": "no_output",
+      "owner": "나이트",
+      "why": "이번 회차 9/10건",
+      "how": "생산 모듈 게이트(TOP50·개인 차단)에서 걸렸는지 finalize 로그 확인"
+    }
+  ],
+  "next": {
+    "key": "affiliate",
+    "owner": "나이트",
+    "why": "9/10건"
+  },
+  "health": {
+    "runs_24h": 20,
+    "rounds_recorded": 20,
+    "last_round_at": "2026-12-13T16:31:32+09:00",
+    "minutes_since_last": 27.9,
+    "max_gap_min": 11.0,
+    "avg_gap_min": 9.1,
+    "stall": false,
+    "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
+  },
+  "guards": {
+    "checked": 32,
+    "personal_leaks": 1,
+    "promo_leaks": 0,
+    "samples": [
+      {
+        "id": "rights",
+        "kind": "개인 생활 상업화 · 실명"
+      }
+    ],
+    "rule": "개인 생활 상업화·피클 홍보는 문구가 있으면 발행 0건(security_gate · commercial scope)"
+  },
+  "note": "분야 순서·연쇄 상태는 이 파일 하나로 본다. 외부 로그인·본인인증이 필요한 건만 blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활은 모니터링만 한다."
+}

@@ -1280,13 +1280,29 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
         used_today = int(reg["days"].get(today, 0))
         budget = max(0, DAILY_PAGE_CAP - used_today)
 
-        # 1) 웹툴(고유 주제) — 아직 발행하지 않은 도구부터
+        # 1) 웹툴(고유 주제) — 아직 발행하지 않은 도구부터, '지금 수요(TOP50 테마)'가 닿는 것 먼저.
+        #    2026-12-13 대표 지시: 주제는 인기순으로 고른다(감으로 고르지 않는다).
         new_tools = [t for t in TOOL_BANK if f"live-tools/{t['slug']}.html" not in published_slugs]
+        try:
+            import top50 as _T50
+            _t50 = _T50.load()
+            _tops = set(_T50.theme_ids(_t50, 8))
+
+            def _demand_key(t: dict):
+                txt = " ".join(str(t.get(k) or "") for k in ("title", "lead", "kw", "tag"))
+                hits = [x for x in _T50.topic_themes(txt) if x in _tops]
+                return (-len(hits), 0 if hits else 1, str(t.get("slug")))
+            new_tools.sort(key=_demand_key)
+        except Exception as _exc:                      # noqa: BLE001 - 레이더가 없어도 발행은 계속
+            print(f"[live] 웹툴 인기순 정렬 생략({type(_exc).__name__})")
         # 2) 가이드 — 이번 회차 카드 중 실전에 쓸 수 있는 것
         items = [it for it in (content.get("items") or [])
                  if it.get("category") in ("content", "storefront", "growth")
                  and len(str(it.get("body") or "")) >= 400]
         new_guides = [it for it in items if f"guides/{_guide_slug(it)}.html" not in published_slugs]
+        # 인기순 근거(demand)가 붙은 카드(역주행·스테디셀러 고전 등)를 먼저 발행한다.
+        new_guides.sort(key=lambda it: (0 if isinstance(it.get("demand"), dict) and it["demand"].get("rank") else 1,
+                                        str(it.get("id"))))
         # 3) POP 틀 상세 — 이번 회차 신규 3종
         pops = [p for p in (content.get("pop_templates") or [])
                 if f"pop-templates/{_pop_slug(p)}.html" not in published_slugs]
