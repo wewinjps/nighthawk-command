@@ -864,7 +864,7 @@ def _commit_data(channel: str) -> None:
 
 
 def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
-        max_items: int = 1) -> dict:
+        max_items: int = 2) -> dict:
     out = {"ok": True, "at": _iso(), "sent": [], "skipped": [], "dry": dry}
     # 업로드 일시중지 — 가장 먼저 본다(대표 승인 전 무인 게시 금지).
     if not dry and os.path.exists(PAUSE):
@@ -888,10 +888,40 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         print(f"[social] 생성 도구 없음 — 건너뜀: {deps['pillow'] or deps['font']}")
         return out
     ledger = load_ledger()
+    # ── TOP50 쇼츠 자동 업로드 (2026-12-13 대표 지시 — 검수 통과하면 묻지 말고 바로 올린다) ──
+    if "youtube" in only and not dry:
+        try:
+            import platform_rate_guard as G
+            chk = G.check("youtube")
+            if chk.get("ok") and not any(s.get("channel") == "youtube" for s in out["sent"]):
+                top = publish_top50_short()
+                if top.get("ok"):
+                    out["sent"].append({"at": _iso(), "channel": "youtube", "id": "top50-subs-check",
+                                        "title": top.get("title"), "url": top.get("url"), "ok": True,
+                                        "asset": top.get("video"), "checks": top.get("checks")})
+                else:
+                    out["skipped"].append({"channel": "youtube(top50)", "why": str(top.get("error"))[:200]})
+                    print(f"[social] TOP50 쇼츠 미발행 — {top.get('error')}")
+            elif not chk.get("ok"):
+                out["skipped"].append({"channel": "youtube(top50)", "why": chk.get("reason")})
+        except Exception as exc:                          # noqa: BLE001
+            out["skipped"].append({"channel": "youtube(top50)", "why": f"{type(exc).__name__}: {exc}"[:160]})
+            print(f"[social] TOP50 쇼츠 실패(회차는 계속): {type(exc).__name__}: {exc}")
+        ledger = load_ledger()          # TOP50 업로드가 저장한 장부를 다시 읽는다(덮어쓰기 방지)
+
     for ch in only:
         made = 0
+        # 남은 한도만큼 이번 회차에 채운다(검증 통과 카드가 대기에 머무르지 않게).
+        per_ch = max_items
+        try:
+            import platform_rate_guard as G
+            _c = G.check(ch)
+            if _c.get("remain") is not None:
+                per_ch = max(0, min(int(_c["remain"]), max_items))
+        except Exception:                                 # noqa: BLE001
+            pass
         for item in candidates(ch, ledger)[:6]:
-            if made >= max_items:
+            if made >= per_ch:
                 break
             gate = _guarded(ch, item)
             if not gate.get("ok"):
@@ -909,6 +939,8 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             rec = {"at": _iso(), "channel": ch, "id": item.get("id"), "source": item.get("source"),
                    "title": item.get("title"), "ok": bool(res.get("ok")),
                    "url": res.get("url") or "", "error": res.get("error") or "",
+                   "error_kind": res.get("error_kind") or ("" if res.get("ok") else "unknown"),
+                   "attempts": res.get("attempts") or [],
                    "asset": res.get("asset") or res.get("video") or ""}
             ledger["items"] = (ledger.get("items") or []) + [rec]
             if res.get("ok") and not dry:
@@ -940,26 +972,6 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             print(f"[social] {c['label']} 오늘 {c['used']}/{c['cap']} · 남은 {c['remain']}")
         except Exception:                                 # noqa: BLE001
             pass
-
-    # ── TOP50 쇼츠 자동 업로드 (2026-12-13 대표 지시 — 검수 통과하면 묻지 말고 바로 올린다) ──
-    if "youtube" in only and not dry:
-        try:
-            import platform_rate_guard as G
-            chk = G.check("youtube")
-            if chk.get("ok") and not any(s.get("channel") == "youtube" for s in out["sent"]):
-                top = publish_top50_short()
-                if top.get("ok"):
-                    out["sent"].append({"at": _iso(), "channel": "youtube", "id": "top50-subs-check",
-                                        "title": top.get("title"), "url": top.get("url"), "ok": True,
-                                        "asset": top.get("video"), "checks": top.get("checks")})
-                else:
-                    out["skipped"].append({"channel": "youtube(top50)", "why": str(top.get("error"))[:200]})
-                    print(f"[social] TOP50 쇼츠 미발행 — {top.get('error')}")
-            elif not chk.get("ok"):
-                out["skipped"].append({"channel": "youtube(top50)", "why": chk.get("reason")})
-        except Exception as exc:                          # noqa: BLE001
-            out["skipped"].append({"channel": "youtube(top50)", "why": f"{type(exc).__name__}: {exc}"[:160]})
-            print(f"[social] TOP50 쇼츠 실패(회차는 계속): {type(exc).__name__}: {exc}")
 
     ledger["items"] = (ledger.get("items") or [])[-300:]
     ledger["blocked"] = (ledger.get("blocked") or [])[-200:]
@@ -1065,11 +1077,35 @@ def realism_check(short: dict) -> dict:
     return {"ok": ok, "checks": checks}
 
 
+def _remote_published_today(source: str) -> str:
+    """다른 회차가 이미 같은 원천으로 오늘 올렸는지 원격 장부(raw)로 확인한다.
+
+    같은 오늘이면 재업로드하지 않는다(동시 실행 회차가 같은 영상을 두 번 올리는 사고 방지).
+    """
+    today = now().strftime("%Y-%m-%d")
+    try:
+        req = urllib.request.Request(f"{RAW}/data/social-publish.json?t={int(time.time())}",
+                                     headers={"User-Agent": "nighthawk-social/1.0", "Cache-Control": "no-cache"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.loads(r.read().decode("utf-8", "ignore"))
+        for it in reversed(d.get("items") or []):
+            if (it.get("ok") and not it.get("retracted") and it.get("source") == source
+                    and str(it.get("at") or "").startswith(today)):
+                return it.get("url") or "이미 게시됨"
+    except Exception:                                     # noqa: BLE001
+        return ""
+    return ""
+
+
 def publish_top50_short(privacy: str = "public", dry: bool = False) -> dict:
     """TOP50 쇼츠 1건을 생성 → 3중 검수 → 통과하면 **바로 실제 업로드**한다.
 
     실패하면 업로드하지 않고 이유만 남긴다(자동 폐기).
     """
+    done = _remote_published_today("top50:money:subs")
+    if done:
+        print(f"[social] TOP50 쇼츠 오늘 이미 게시됨 — 건너뜀({done})")
+        return {"ok": True, "skipped": True, "url": done, "why": "오늘 이미 게시(중복 방지)"}
     short = make_top50_short()
     if not short.get("ok"):
         return {"ok": False, "stage": "생성", "error": short.get("error")}
@@ -1129,7 +1165,7 @@ def main() -> int:
     ap.add_argument("--top50-short", action="store_true", help="TOP50 쇼츠 1건 생성(업로드 없음)")
     ap.add_argument("--top50-publish", action="store_true", help="TOP50 쇼츠 생성→3중 검수→실제 업로드")
     ap.add_argument("--only", default="instagram,youtube")
-    ap.add_argument("--max", type=int, default=1, help="채널당 이번 실행 최대 건수")
+    ap.add_argument("--max", type=int, default=2, help="채널당 이번 실행 최대 건수(한도 내)")
     a = ap.parse_args()
 
     only = tuple(x.strip() for x in a.only.split(",") if x.strip())

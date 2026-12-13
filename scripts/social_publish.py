@@ -88,6 +88,54 @@ def req(url: str, *, method="GET", headers=None, body=None, timeout=60):
         return 0, f"{type(exc).__name__}: {exc}", {}
 
 
+
+# ── 실패 분류·자동 재시도 (2026-12-13 대표 지시 "업로드가 막히는 것을 실시간 개선") ──
+import random as _random
+
+RETRYABLE = {408, 425, 429, 500, 502, 503, 504}
+
+
+def classify(st: int, body) -> str:
+    """실패 원인을 구조화한다 — 재시도할 것과 아닌 것을 가른다."""
+    txt = str(body or "")
+    if st == 0:
+        return "network"                      # 연결·타임아웃 → 재시도
+    if st == 429:
+        return "rate"                         # 호출 한도 → 대기 후 재시도
+    if st in RETRYABLE:
+        return "transient"                    # 서버 일시 오류 → 재시도
+    if st in (200, 201):
+        return "ok"
+    if "9007" in txt or "is not available" in txt:
+        return "not_ready"                    # 컨테이너 처리 지연 → 재시도
+    if st == 401:
+        return "auth"                         # 토큰 만료·무효 → 재발급/사람 필요
+    if st == 403:
+        return "perm"                         # 권한·심사 필요
+    return "unknown"
+
+
+def call_retry(fn, *, tries: int = 3, base: float = 3.0, cap: float = 45.0):
+    """fn() -> (status, body, headers) 를 원인별로 재시도한다(지수 백오프 + 지터).
+
+    돌려주는 값: (status, body, headers, attempts[list])
+    """
+    attempts: list[dict] = []
+    st, body, headers = 0, "", {}
+    for i in range(max(1, tries)):
+        st, body, headers = fn()
+        kind = classify(st, body)
+        attempts.append({"try": i + 1, "http": st, "kind": kind,
+                         "at": datetime.now(KST).isoformat(timespec="seconds")})
+        if kind in ("ok", "auth", "perm", "unknown"):
+            break
+        if i + 1 >= tries:
+            break
+        wait = min(cap, base * (2 ** i)) * (0.7 + _random.random() * 0.6)
+        time.sleep(wait)
+    return st, body, headers, attempts
+
+
 # ── 유튜브 ────────────────────────────────────────────────────────────────────
 def youtube_access_token(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> tuple[str, str]:
     """refresh token 으로 액세스 토큰 발급. (토큰, 오류문구) 를 돌려준다.
@@ -100,14 +148,16 @@ def youtube_access_token(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> tuple[str,
                               (token_env, rt)) if not v]
     if missing:
         return "", "키 없음(" + "·".join(missing) + ")"
-    st, body, _ = req(GOOGLE_TOKEN, method="POST",
-                      headers={"Content-Type": "application/x-www-form-urlencoded"},
-                      body=urllib.parse.urlencode({"client_id": cid, "client_secret": csec,
-                                                   "refresh_token": rt, "grant_type": "refresh_token"}).encode())
+    st, body, _hd, tries = call_retry(
+        lambda: req(GOOGLE_TOKEN, method="POST",
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                    body=urllib.parse.urlencode({"client_id": cid, "client_secret": csec,
+                                                 "refresh_token": rt, "grant_type": "refresh_token"}).encode()),
+        tries=3, base=2.0, cap=12.0)
     if st == 200 and isinstance(body, dict) and body.get("access_token"):
         return body["access_token"], ""
     msg = body.get("error_description") or body.get("error") if isinstance(body, dict) else str(body)[:200]
-    return "", f"토큰 발급 실패 HTTP {st} {msg}"
+    return "", f"토큰 발급 실패 HTTP {st} {msg} (시도 {len(tries)}회, {tries[-1]['kind'] if tries else '-'})"
 
 
 def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "private",
@@ -122,23 +172,30 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
     meta = {"snippet": {"title": title[:95], "description": (desc or "")[:4900],
                         "categoryId": category_id, "tags": (tags or [])[:15]},
             "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
-    st, body, headers = req(YT_UPLOAD, method="POST",
-                            headers={"Authorization": "Bearer " + token,
-                                     "Content-Type": "application/json; charset=UTF-8",
-                                     "X-Upload-Content-Type": "video/mp4"},
-                            body=meta)
+    st, body, headers, s_tries = call_retry(
+        lambda: req(YT_UPLOAD, method="POST",
+                    headers={"Authorization": "Bearer " + token,
+                             "Content-Type": "application/json; charset=UTF-8",
+                             "X-Upload-Content-Type": "video/mp4"},
+                    body=meta),
+        tries=3, base=4.0, cap=30.0)
     if st != 200 or not headers.get("Location"):
-        return {"ok": False, "error": f"업로드 세션 실패 HTTP {st} {str(body)[:200]}"}
+        return {"ok": False, "error": f"업로드 세션 실패 HTTP {st} {str(body)[:200]}",
+                "error_kind": classify(st, body), "attempts": s_tries}
     loc = headers["Location"]
     payload = open(path, "rb").read()
-    st2, body2, _ = req(loc, method="PUT", headers={"Content-Type": "video/mp4",
-                                                    "Content-Length": str(len(payload))},
-                        body=payload, timeout=300)
+    st2, body2, _h2, p_tries = call_retry(
+        lambda: req(loc, method="PUT", headers={"Content-Type": "video/mp4",
+                                                "Content-Length": str(len(payload))},
+                    body=payload, timeout=300),
+        tries=3, base=6.0, cap=60.0)
     if st2 in (200, 201) and isinstance(body2, dict) and body2.get("id"):
         vid = body2["id"]
         return {"ok": True, "video_id": vid, "url": "https://youtu.be/" + vid,
-                "privacy": (body2.get("status") or {}).get("privacyStatus", "")}
-    return {"ok": False, "error": f"업로드 실패 HTTP {st2} {str(body2)[:200]}"}
+                "privacy": (body2.get("status") or {}).get("privacyStatus", ""),
+                "attempts": s_tries + p_tries}
+    return {"ok": False, "error": f"업로드 실패 HTTP {st2} {str(body2)[:200]}",
+            "error_kind": classify(st2, body2), "attempts": s_tries + p_tries}
 
 
 def youtube_probe(token_env: str = "YOUTUBE_REFRESH_TOKEN") -> dict:
@@ -232,16 +289,20 @@ def instagram_publish(image: str, caption: str) -> dict:
     tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
     if not (tok and ig):
         return {"ok": False, "skipped": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"}
-    st, body, _ = req(f"{GRAPH}/{ig}/media", method="POST",
-                      headers={"Content-Type": "application/x-www-form-urlencoded"},
-                      body=urllib.parse.urlencode({"image_url": image, "caption": caption[:2200],
-                                                   "access_token": tok}).encode())
+    st, body, _h, c_tries = call_retry(
+        lambda: req(f"{GRAPH}/{ig}/media", method="POST",
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                    body=urllib.parse.urlencode({"image_url": image, "caption": caption[:2200],
+                                                 "access_token": tok}).encode()),
+        tries=3, base=4.0, cap=30.0)
     if st != 200 or not isinstance(body, dict) or not body.get("id"):
-        return {"ok": False, "error": f"컨테이너 생성 HTTP {st} {str(body)[:200]}"}
+        return {"ok": False, "error": f"컨테이너 생성 HTTP {st} {str(body)[:200]}",
+                "error_kind": classify(st, body), "attempts": c_tries}
     cid = body["id"]
     ready, why = instagram_wait(cid, tok, ig)
     if not ready:
-        return {"ok": False, "error": why, "container_id": cid}
+        return {"ok": False, "error": why, "error_kind": "not_ready", "container_id": cid,
+                "attempts": c_tries}
     last = ""
     for attempt in range(1, 4):
         st2, body2, _ = req(f"{GRAPH}/{ig}/media_publish", method="POST",
@@ -252,11 +313,12 @@ def instagram_publish(image: str, caption: str) -> dict:
             return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig)}
         last = f"게시 실패 HTTP {st2} {str(body2)[:200]}"
         # 9007(아직 준비 안 됨)은 몇 초 기다리면 풀린다 — 3회까지 다시 시도한다.
-        err = str(body2)
-        if "9007" not in err and "is not available" not in err:
+        kind = classify(st2, body2)
+        if kind not in ("not_ready", "transient", "rate", "network"):
             break
-        time.sleep(6 * attempt)
-    return {"ok": False, "error": last, "container_id": cid}
+        time.sleep(min(30, 6 * attempt))
+    return {"ok": False, "error": last, "error_kind": classify(st2, body2), "container_id": cid,
+            "attempts": c_tries}
 
 
 def instagram_permalink(media_id: str, tok: str = "", ig: str = "") -> str:
