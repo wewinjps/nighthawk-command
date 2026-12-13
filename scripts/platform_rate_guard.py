@@ -69,6 +69,13 @@ CAPS: dict[str, dict] = {
                "why": "상한 3건 · 타 계정 영상 재업로드 금지"},
     "youtube": {"label": "유튜브(쇼츠 포함)", "daily": 1, "gap_min": 240, "per_source": False, "group": "video",
                 "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"},
+    # ── 유튜브 4채널 컨셉 자동화(scripts/yt_channels.py) — 채널별 1일 1편 ──
+    "youtube_happytree_music": {"label": "유튜브(해피트리Music)", "daily": 1, "gap_min": 240, "per_source": False,
+                                "group": "video", "why": "채널당 1일 1편 · 수면·힐링 앰비언트 숏폼"},
+    "youtube_elysian": {"label": "유튜브(Elysian)", "daily": 1, "gap_min": 240, "per_source": False,
+                        "group": "video", "why": "채널당 1일 1편 · 영문 감성 숏폼"},
+    "youtube_maeum": {"label": "유튜브(마음백과)", "daily": 1, "gap_min": 240, "per_source": False,
+                      "group": "video", "why": "채널당 1일 1편 · 심리·관계 숏폼"},
     "pinterest": {"label": "핀터레스트", "daily": 3, "gap_min": 20, "per_source": False, "group": "pin",
                   "why": "1일 3장 이내 · 같은 이미지 반복 핀은 스팸 판정"},
     "sns": {"label": "스레드·X·페이스북", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns",
