@@ -629,6 +629,8 @@ def build_short(plan: dict, item: dict, out_path: str, sec_per_scene: float = 5.
         chk = verify_image(png, want=(1080, 1920))         # 슬라이드 픽셀 검증(빈 화면·두부 차단)
         if not chk["ok"]:
             return {"ok": False, "error": f"슬라이드 {i} {chk['why']}", "scene": i, "check": chk}
+        import hashlib as _h
+        chk = dict(chk, png_sha=_h.sha1(open(png, "rb").read()).hexdigest()[:16])
         shots.append(chk)
         clip = os.path.join(WORK, f"clip{i}.mp4")
         cmd = [ff, "-y", "-hide_banner", "-loglevel", "error", "-loop", "1", "-i", png,
@@ -939,6 +941,26 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         except Exception:                                 # noqa: BLE001
             pass
 
+    # ── TOP50 쇼츠 자동 업로드 (2026-12-13 대표 지시 — 검수 통과하면 묻지 말고 바로 올린다) ──
+    if "youtube" in only and not dry:
+        try:
+            import platform_rate_guard as G
+            chk = G.check("youtube")
+            if chk.get("ok") and not any(s.get("channel") == "youtube" for s in out["sent"]):
+                top = publish_top50_short()
+                if top.get("ok"):
+                    out["sent"].append({"at": _iso(), "channel": "youtube", "id": "top50-subs-check",
+                                        "title": top.get("title"), "url": top.get("url"), "ok": True,
+                                        "asset": top.get("video"), "checks": top.get("checks")})
+                else:
+                    out["skipped"].append({"channel": "youtube(top50)", "why": str(top.get("error"))[:200]})
+                    print(f"[social] TOP50 쇼츠 미발행 — {top.get('error')}")
+            elif not chk.get("ok"):
+                out["skipped"].append({"channel": "youtube(top50)", "why": chk.get("reason")})
+        except Exception as exc:                          # noqa: BLE001
+            out["skipped"].append({"channel": "youtube(top50)", "why": f"{type(exc).__name__}: {exc}"[:160]})
+            print(f"[social] TOP50 쇼츠 실패(회차는 계속): {type(exc).__name__}: {exc}")
+
     ledger["items"] = (ledger.get("items") or [])[-300:]
     ledger["blocked"] = (ledger.get("blocked") or [])[-200:]
     ledger["updated_at"] = _iso()
@@ -999,17 +1021,122 @@ def make_top50_short(out_path: str = "", theme: str = "money") -> dict:
     return res
 
 
+def realism_check(short: dict) -> dict:
+    """2~3중 현실성 검수 — 전부 통과해야만 업로드한다(하나라도 실패하면 자동 폐기).
+
+    ① 렌더: 저장소 번들 폰트로 그린 슬라이드의 픽셀(빈 화면·단색·무텍스트 차단) + 장면 중복 없음
+    ② 영상: 1080×1920 · 8초 이상 · 오디오 스트림 존재 · 무음 아님 · 추출 프레임 픽셀
+    ③ 문안·주제: 피클 홍보·개인정보·비밀키 0건 · TOP50 주제 안 · 장면 문구가 실제로 채워짐
+    """
+    checks: list[dict] = []
+    item, plan = short.get("item") or {}, short.get("plan") or {}
+    # ① 렌더
+    scenes = short.get("scenes") or []
+    hashes = [x.get("png_sha") for x in scenes if x.get("png_sha")]
+    render_ok = bool(scenes) and all(x.get("ok") for x in scenes)
+    dup = len(set(hashes)) != len(hashes) if hashes else False
+    checks.append({"layer": "① 렌더·픽셀", "ok": render_ok and not dup,
+                   "why": "슬라이드 " + ("픽셀 통과" if render_ok else "픽셀 실패") + (" · 장면 중복!" if dup else " · 장면 고유")})
+    # ② 영상
+    v = short.get("verify") or {}
+    checks.append({"layer": "② 영상·오디오", "ok": bool(v.get("ok")),
+                   "why": (f"1080×1920 · {v.get('duration')}초 · 오디오 mean {((v.get('audio') or {}).get('mean_db'))}dB"
+                           if v.get("ok") else str(v.get("why") or "영상 검증 실패"))})
+    # ③ 문안·주제
+    text = " ".join([str(item.get("title") or ""), str(item.get("body") or ""),
+                     str(plan.get("headline") or ""), str(plan.get("sub") or ""),
+                     " ".join(plan.get("bullets") or []), str(plan.get("scene3_head") or ""),
+                     str(plan.get("scene3_sub") or ""), str(plan.get("cta_head") or ""),
+                     str(plan.get("cta") or "")])
+    bad: list[str] = []
+    try:
+        import security_gate as SG
+        sec = SG.scan(text)
+        bad += [f["kind"] for f in sec.get("findings") or []]
+    except Exception as exc:                              # noqa: BLE001
+        bad.append(f"보안 게이트 오류 {type(exc).__name__}")
+    t50 = short.get("top50") or {}
+    if not t50.get("ok"):
+        bad.append(f"TOP50 밖 주제({t50.get('why')})")
+    if len(str(plan.get("headline") or "")) < 6:
+        bad.append("제목 문구 없음")
+    checks.append({"layer": "③ 문안·주제", "ok": not bad, "why": "금칙 0건 · TOP50 안" if not bad else " / ".join(bad[:3])})
+    ok = all(c["ok"] for c in checks)
+    return {"ok": ok, "checks": checks}
+
+
+def publish_top50_short(privacy: str = "public", dry: bool = False) -> dict:
+    """TOP50 쇼츠 1건을 생성 → 3중 검수 → 통과하면 **바로 실제 업로드**한다.
+
+    실패하면 업로드하지 않고 이유만 남긴다(자동 폐기).
+    """
+    short = make_top50_short()
+    if not short.get("ok"):
+        return {"ok": False, "stage": "생성", "error": short.get("error")}
+    rc = realism_check(short)
+    if not rc.get("ok"):
+        return {"ok": False, "stage": "검수", "error": "3중 검수 실패", "checks": rc["checks"]}
+    plan, item = short["plan"], short["item"]
+    title = "구독료, 1년이면 얼마일까? — 새는 돈 3분 점검"[:95]
+    desc = ("구독료는 달마다 작아 보여도 1년으로 보면 큽니다.\n"
+            "월 2만 9천원이면 1년 34만 8천원, 안 쓰는 1개만 정리해도 1년에 8만 7천원이 남습니다.\n\n"
+            "확인 순서: 카드 명세서 정기결제 → 한 달 안에 안 연 서비스 표시 → 해지 전 일시정지 확인\n"
+            "계산은 무료 계산기로 1분: " + SITE + "/live-tools/subs-annual.html\n\n"
+            "#새는돈 #구독료 #구독정리 #가계부 #재테크 #돈관리 #Shorts")
+    if dry:
+        return {"ok": True, "dry": True, "checks": rc["checks"], "title": title, "video": short["path"]}
+    import social_publish as SP
+    up = SP.youtube_upload(short["path"], title, desc, privacy=privacy,
+                           tags=["구독료", "구독정리", "가계부", "재테크", "Shorts"])
+    rec = {"at": _iso(), "channel": "youtube", "id": "top50-subs-check", "source": "top50:money:subs",
+           "title": title, "ok": bool(up.get("ok")), "url": up.get("url") or "",
+           "error": up.get("error") or up.get("skipped") or "", "asset": short["path"],
+           "checks": rc["checks"], "privacy": up.get("privacy")}
+    ledger = load_ledger()
+    ledger["items"] = (ledger.get("items") or []) + [rec]
+    if up.get("ok"):
+        day_key = now().strftime("%Y-%m-%d")
+        ledger["days"][day_key] = int((ledger.get("days") or {}).get(day_key, 0)) + 1
+    ledger["updated_at"] = _iso()
+    save(LEDGER, ledger)
+    if not up.get("ok"):
+        return {"ok": False, "stage": "업로드", "error": rec["error"], "checks": rc["checks"]}
+    # 하루 보고(kind:실행) + 한도 장부 기록 — 대시보드 게시·제출 완료가 오른다.
+    try:
+        import pending_publish as PP
+        PP._record_daily({"id": "top50-subs-check", "platform": "유튜브 쇼츠(TOP50)",
+                          "title": title, "publish_url": up.get("url"),
+                          "actor": "피클", "made_by": "나이트", "done_at": _iso()})
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[social] 오늘 보고 기록 실패(계속): {type(exc).__name__}: {exc}")
+    try:
+        import platform_rate_guard as G
+        G.record("youtube", "top50-subs-check", title, desc, up.get("url"), source="top50:money:subs")
+        G.write_state(load(QUEUE, {}) or {})
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[social] 한도 장부 기록 실패(계속): {type(exc).__name__}: {exc}")
+    _commit_data("youtube")
+    print(f"[social] ✅ TOP50 쇼츠 실제 업로드 · {up.get('url')} · 검수 3중 통과")
+    return {"ok": True, "url": up.get("url"), "video_id": up.get("video_id"), "privacy": up.get("privacy"),
+            "title": title, "checks": rc["checks"], "video": short["path"], "frames": short.get("scenes")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="SNS 무인 발행 배관(인스타·유튜브)")
     ap.add_argument("--live", action="store_true", help="실제 발행(Actions 안에서만)")
     ap.add_argument("--dry-run", action="store_true", help="고를 카드·문안만 확인")
     ap.add_argument("--make-assets", action="store_true", help="로컬 미리보기 카드·쇼츠 생성")
     ap.add_argument("--top50-short", action="store_true", help="TOP50 쇼츠 1건 생성(업로드 없음)")
+    ap.add_argument("--top50-publish", action="store_true", help="TOP50 쇼츠 생성→3중 검수→실제 업로드")
     ap.add_argument("--only", default="instagram,youtube")
     ap.add_argument("--max", type=int, default=1, help="채널당 이번 실행 최대 건수")
     a = ap.parse_args()
 
     only = tuple(x.strip() for x in a.only.split(",") if x.strip())
+    if a.top50_publish:
+        r = publish_top50_short(dry=a.dry_run)
+        print(json.dumps(r, ensure_ascii=False, indent=1)[:3000])
+        return 0 if r.get("ok") else 1
     if a.top50_short:
         r = make_top50_short()
         print(json.dumps(r, ensure_ascii=False, indent=1)[:3000])
