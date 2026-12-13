@@ -3605,18 +3605,14 @@
 
   /* ═══════════════════════════ 7. 부트 — 이 앱을 열면 곧바로 에이전트가 기본 화면 ═══════════════════════════ */
   function boot() {
+    /* 나이트호크 콘솔에서는 화면을 가리지 않는다 — 대시보드 위에 에이전트를 자동으로 열지 않고,
+       버튼(🤖)을 누를 때만 연다. (캡틴 AI 독립 앱은 앱을 열면 에이전트가 기본 화면) */
     UI.build();
     var btn = document.getElementById("agentBtn");
     if (btn) {
-      btn.classList.remove("ag-new");
+      if (!lsGet(NS + "seen", false)) btn.classList.add("ag-new");
       btn.addEventListener("click", function () { UI.isOpen() ? UI.close() : UI.open(); });
     }
-    /* 기본 진입 = 자율 에이전트. 이번 세션에서 '💬 일반 대화'를 고를 때만 그 선택을 존중하고,
-       앱을 새로 열면 다시 에이전트가 기본이 된다. */
-    var stayChat = false;
-    try { stayChat = sessionStorage.getItem(K.screen) === "chat"; } catch (e) {}
-    if (stayChat) return;
-    setTimeout(function () { try { if (!UI.isOpen()) UI.open({ focus: false }); } catch (e) {} }, 60);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
