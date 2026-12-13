@@ -6375,7 +6375,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
 #   ② 대표의 개인 생활(가족 사업·근무 매장·부동산·계좌·실명)은 상업화하지 않는다 — 무조건 폐기.
 #   공모전·제출 서류(contest)는 실명이 필요한 제출물이라 personal(scope="submission")로 이름만 허용한다.
 # ════════════════════════════════════════════════════════════════════════════
-GATED_CATEGORIES = ("content", "storefront", "growth", "affiliate", "coupang")
+GATED_CATEGORIES = ("content", "growth")
 # 우리가 실제로 파는 상품군과 맞는 테마만 영업·상품 카드로 만든다.
 # 소설·요리·육아·뷰티(자체제작)·홈·건강은 판매 상품이 없으므로 카드를 만들지 않는다
 # (2026-12-13 대표 지시: "엉뚱한 주제로 현실성없는 무언가를 만들어 파는 것" 제거).
