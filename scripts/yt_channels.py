@@ -582,6 +582,29 @@ TTS_RATES = ("-12%", "-6%", "+0%", "+8%")
 TTS_PITCH = "-8Hz"
 
 
+def ensure_tts() -> bool:
+    """edge-tts 가 없으면 한 번 설치한다(CI 의존성 목록을 건드리지 않아도 되게).
+
+    워크플로 파일 수정은 저장소 권한(workflows)이 필요해 자동 배포가 막힐 수 있다.
+    대신 실행 시점에 한 번만 설치하고, 실패하면 명확한 사유를 남긴다(조용한 무음 영상 금지).
+    """
+    try:
+        import edge_tts  # noqa: F401
+        return True
+    except ImportError:
+        pass
+    try:
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet",
+                            "--disable-pip-version-check", "edge-tts"],
+                           capture_output=True, text=True, timeout=180)
+        if r.returncode != 0:
+            return False
+        import edge_tts  # noqa: F401
+        return True
+    except Exception:                                      # noqa: BLE001
+        return False
+
+
 def narration_text(sl: dict) -> str:
     """한 장면에서 읽을 한 문장. say 가 있으면 그걸, say 가 빈 문자열이면 침묵(호흡), 없으면 head.
 
@@ -628,6 +651,9 @@ def media_seconds(path: str) -> float:
 def plan_narration(script: dict, ch: dict, workdir: str) -> dict:
     """장면별 내레이션 음성·길이 계획. 합이 50초를 넘으면 속도를 올리거나 팩트 장면을 줄인다."""
     lang = str(((ch.get("global") or {}).get("primary")) or ch.get("language") or "ko")
+    if not ensure_tts():
+        return {"ok": False, "error": "내레이션 엔진(edge-tts) 없음 — `pip install edge-tts` 필요",
+                "clips": [], "durs": [], "seconds": 0}
     slides = list(script.get("slides") or [])
     last_error = ""
     for rate in TTS_RATES:
