@@ -3,11 +3,11 @@ name: YouTube 4-Channel Concept Automation
 # 유튜브 4채널 맞춤 자동화 (2026-12-13)
 #   Haebom Studio(TOP50 생산성) · 해피트리Music(수면·힐링) · Elysian(영문 감성) · 마음백과(심리·위로)
 #
-# 안전 스위치 (둘 다 통과해야 실제 업로드)
-#   ① 저장소 변수 YT4_LIVE = true            (Settings → Variables → Actions → YT4_LIVE)
-#   ② data/social-upload-pause.json 이 없을 것 (대표 승인 표시 — 있으면 아무 것도 안 올림)
-#   ③ 채널별 refresh token Secrets 가 있을 것 (없는 촌널은 '무엇이 필요한지'만 로그에 남김)
-#   위 조건이 하나라도 빠지면 --dry-run 만 돌린다: 영상은 만들고 검증하지만 업로드는 하지 않는다.
+# 안전 스위치 (둘 중 하나만 아니면 실제 업로드)
+#   ① data/social-upload-pause.json 이 없을 것 (전채널 정지 스위치)
+#   ② data/yt4-live.off 가 없을 것 (유튜브만 정지하는 스위치 — 만들면 검증만 돈다)
+#   ③ 채널별 refresh token Secrets 가 있을 것 (없는 채널은 '무엇이 필요한지'만 로그에 남김)
+#   기본값은 **실제 업로드**다(2026-12-13 대표 지시: 검증 통과분은 묻지 않고 상품화).
 #
 # 업로드 전 필수 검증(scripts/yt_channels.py)
 #   번들 한글 폰트 글자 커버리지 → 글자 픽셀(PNG·인코딩 프레임) → 오디오 스트림·무음 아님 → h264 1080×1920·길이
@@ -67,11 +67,13 @@ jobs:
         id: mode
         env:
           IN_MODE: ${{ github.event.inputs.mode }}
-          YT4_LIVE: ${{ vars.YT4_LIVE }}
         run: |
-          MODE="dry-run"
-          if [ "$IN_MODE" = "live" ] && [ "$YT4_LIVE" = "true" ]; then MODE="live"; fi
-          if [ -f data/social-upload-pause.json ]; then MODE="dry-run"; echo "⏸ 업로드 일시중지 파일이 있어 검증만 합니다."; fi
+          # 기본은 실제 업로드(2026-12-13 대표 지시: 검증 통과분은 묻지 않고 상품화).
+          # 오프 스위치는 파일 두 개 — data/social-upload-pause.json(전채널 정지) · data/yt4-live.off(유튜브 정지).
+          MODE="live"
+          if [ "$IN_MODE" = "dry-run" ]; then MODE="dry-run"; fi
+          if [ -f data/social-upload-pause.json ]; then MODE="dry-run"; echo "⏸ data/social-upload-pause.json — 검증만 합니다."; fi
+          if [ -f data/yt4-live.off ]; then MODE="dry-run"; echo "⏸ data/yt4-live.off — 유튜브 업로드 정지 중(검증만)."; fi
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
           echo "실행 모드: $MODE"
       - name: 4채널 생성 · 검증( · 업로드)
