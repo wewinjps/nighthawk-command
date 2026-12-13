@@ -226,7 +226,6 @@ def head_block(*, title: str, desc: str, canonical: str, kind: str = "web", lang
     kwline = keywords(title=title, kw=kw, tags=tags, extra=EN_KW.get(kind, ""))
     img = image or DEFAULT_IMAGE
     typ = og_type or {"guide": "article", "tool": "website", "deals": "website"}.get(kind, "website")
-    published = published or _iso()
     rows = [
         f'<meta name="keywords" content="{esc(kwline)}">',
         f'<meta name="author" content="{esc(BRAND_FULL)}">',
@@ -256,8 +255,10 @@ def head_block(*, title: str, desc: str, canonical: str, kind: str = "web", lang
             "description": desc, "inLanguage": lang if lang != "ko" else "ko-KR",
             "isPartOf": {"@id": SITE + "/#website"}, "publisher": {"@id": SITE + "/#org"},
             "primaryImageOfPage": {"@type": "ImageObject", "url": img},
-            "datePublished": published, "dateModified": published,
             "alternateName": en[:120]}
+    if published:                      # 날짜는 넘겨받았을 때만 쓴다(같은 페이지가 회차마다 바뀌지 않게)
+        page["datePublished"] = published
+        page["dateModified"] = published
     nodes = [org_ld(), website_ld(), page]
     if breadcrumbs:
         nodes.append(breadcrumb_ld(breadcrumbs))

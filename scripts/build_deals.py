@@ -373,7 +373,7 @@ def _with_seo(page: str) -> str:
         desc=("로켓직구 18종과 해외 K-뷰티·아마존 제휴 링크를 한 페이지에 모았습니다. "
               "브라우저 언어·시간대로 순서만 바뀌고 링크는 직접 눌러야 열립니다. 대가성 고지 표시."),
         canonical=DEALS_HUB, kind="deals", kw="직구, K-뷰티, 아마존, 쿠팡 제휴, 해외 직구, deals",
-        tags=["deals"], en_url=SEO.EN_HUB,
+        tags=["deals"], en_url=SEO.EN_HUB, published=UPDATED + "T09:00:00+09:00",
         breadcrumbs=[("홈", "https://wewinjps.github.io/nighthawk-command/"),
                      ("상품 허브", DEALS_HUB)])
     old = re.search(r'<meta property="og:type"[^>]*>.*?<meta property="og:url"[^>]*>', page, re.S)

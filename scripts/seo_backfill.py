@@ -25,6 +25,7 @@ import html as H
 import os
 import re
 import sys
+from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -69,29 +70,34 @@ def _slug_for(path: str) -> str:
 
 
 HEAD_TOKEN = re.compile(
-    r'<meta property="og:(?P<og>[a-z:_]+)"[^>]*>'
-    r'|<meta name="twitter:(?P<tw>[a-z:_]+)"[^>]*>'
-    r'|<meta name="keywords"[^>]*>'
-    r'|<link rel="alternate" hreflang="(?P<hl>[a-zA-Z\-]+)"[^>]*>', re.S)
+    r'<meta (?P<attr>name|property)="(?P<key>(?:og|twitter|article):[a-z:_]+)"[^>]*>\n?'
+    r'|<meta name="(?P<key2>keywords|author|rating)"[^>]*>\n?'
+    r'|<link rel="alternate" hreflang="(?P<key3>[a-zA-Z\-]+)"[^>]*>\n?', re.S)
 
 
 def _dedupe_head(page: str) -> str:
-    """같은 og/twitter/hreflang/keywords 가 두 번 들어간 페이지에서 **앞의 것만** 남긴다.
-
-    (이전 백필이 옛 OG 줄을 남겨 중복이 생긴 경우의 대증 — 머리말은 페이지당 한 번).
-    """
+    """같은 og/twitter/article/keywords/hreflang 이 여러 번 들어간 페이지에서 **앞의 것만** 남긴다."""
     seen: set[str] = set()
 
     def _sub(m: re.Match) -> str:
-        key = "og:" + (m.group("og") or "") if m.group("og") else \
-              ("tw:" + m.group("tw") if m.group("tw") else
-               ("kw" if "keywords" in m.group(0) else "hl:" + (m.group("hl") or "")))
+        key = m.group("key") or m.group("key2") or ("hreflang:" + (m.group("key3") or ""))
         if key in seen:
             return ""
         seen.add(key)
         return m.group(0)
 
     return HEAD_TOKEN.sub(_sub, page)
+
+
+SEO_GRAPH = re.compile(r'<script type="application/ld\+json">\s*\{"@context":"https://schema.org","@graph":.*?</script>\n?', re.S)
+
+
+def _strip_seo_graph(page: str) -> str:
+    """이 파일이 넣은 구조화 데이터(@graph)만 걷어낸다 — 다시 넣을 때 두 벌이 되지 않게.
+
+    페이지 고유의 JSON-LD(WebApplication · Article)는 건드리지 않는다.
+    """
+    return SEO_GRAPH.sub("", page)
 
 
 def _tool_info(slug: str) -> dict:
@@ -107,57 +113,48 @@ def _tool_info(slug: str) -> dict:
 
 
 def backfill(page: str, path: str) -> tuple[str, bool]:
-    """페이지 하나를 글로벌 머리말로 맞춘다. (새 페이지, 바뀌었는지)"""
+    """페이지 하나를 글로벌 머리말로 맞춘다. (머리말을 **통째로 다시 만든다** — 중복 0건·반복 실행 안전)
+
+    순서: ① 우리가 넣은 구조화 데이터(@graph) 제거 → ② 옛 og/twitter/keywords/hreflang 줄 제거
+          → ③ 같은 자리에 새 머리말 삽입 → ④ robots·언어 안내 보강.
+    발행일은 페이지에 적힌 값을 쓰므로 몇 번을 돌려도 같은 결과가 나온다.
+    """
     title, desc = _title(page), _meta(page, "description")
     canonical = _canonical(page) or f"{SEO.SITE}/{os.path.relpath(path, ROOT).replace(os.sep, '/')}"
     kind = _kind_for(path, "guide")
     slug = _slug_for(path)
     tool = _tool_info(slug) if kind == "tool" else {}
+    m = (re.search(r'property="article:published_time" content="([^"]+)"', page)
+         or re.search(r'"datePublished":"([^"]+)"', page))
+    if m:
+        published = m.group(1)
+    else:                                       # 처음 다는 페이지는 파일 날짜로 고정(반복 실행해도 안 바뀜)
+        published = datetime.fromtimestamp(os.path.getmtime(path)).strftime("%Y-%m-%dT%H:%M:%S+09:00")
     seo = SEO.head_block(title=title or "MoneyArchiveLab", desc=desc or "", canonical=canonical,
                          kind=kind, slug=slug, kw=tool.get("kw") or title,
                          tags=([tool.get("tag", "")] if tool else []),
-                         faq=tool.get("faq"),
+                         faq=tool.get("faq"), published=published,
                          en_url=SEO.EN_HUB if kind == "hub" else "")
-    new = page
-    # 0) 이전 백필이 남긴 이중 이스케이프(&amp;#x27;)를 바로잡는다.
-    if "&amp;#" in new:
-        new = re.sub(r"&amp;(#x?[0-9a-fA-F]+;)", r"&\1", new)
-        changed = True
-    else:
-        changed = False
-    # 1) 이미 새 머리말이면 중복만 정리한다. (계산기 페이지는 FAQ 구조화 데이터까지 있어야 완료)
-    complete = ('property="og:site_name"' in new and 'name="keywords"' in new and "hreflang" in new
-                and not (tool.get("faq") and "FAQPage" not in new))
-    if complete:
-        deduped = _dedupe_head(new)
-        if deduped != new:
-            new = deduped
-            changed = True
-    else:
-        # 옛 머리말(og/twitter/keywords/hreflang)을 **線 단위**로 걷어내고 → 같은 자리에 새 머리말을 넣는다.
-        #  (lazy 정규식으로 og:type 한 줄만 자우면 옛 og:title 이 남아 중복된다.)
-        lines = new.splitlines(keepends=True)
-        keep, insert_at, blocked = [], None, False
-        for line in lines:
-            if HEAD_TOKEN.search(line):
-                if insert_at is None:
-                    insert_at = len(keep)
-                    blocked = True
-                continue
-            keep.append(line)
-        if insert_at is None:
-            insert_at = next((i for i, ln in enumerate(keep) if "</head>" in ln), len(keep))
-        new = "".join(keep[:insert_at]) + seo + "\n" + "".join(keep[insert_at:])
-        changed = True
-        _ = blocked
-    # 2) robots 에 큰 이미지 미리보기 허용
+    new = _strip_seo_graph(page)
+    new = re.sub(r"&amp;(#x?[0-9a-fA-F]+;)", r"&\1", new)     # 이중 이스케이프 교정
+    lines = new.splitlines(keepends=True)
+    keep, insert_at = [], None
+    for line in lines:
+        if HEAD_TOKEN.search(line):
+            if insert_at is None:
+                insert_at = len(keep)
+            continue
+        keep.append(line)
+    if insert_at is None:
+        insert_at = next((i for i, ln in enumerate(keep) if "</head>" in ln), len(keep))
+    new = "".join(keep[:insert_at]) + seo + "\n" + "".join(keep[insert_at:])
+    # robots 에 큰 이미지 미리보기 허용
     new = new.replace('<meta name="robots" content="index,follow">',
                       '<meta name="robots" content="index,follow,max-image-preview:large">', 1)
-    # 3) 방문자 언어 안내(한국어 페이지에만 · 이미 있으면 건너뜀)
+    # 방문자 언어 안내(한국어 페이지에만 · 이미 있으면 건너뜀)
     if 'id="langNotice"' not in new and '<html lang="ko"' in new and "<body>" in new:
         new = new.replace("<body>", "<body>\n" + SEO.lang_notice_html(), 1)
-        changed = True
-    return new, changed
+    return new, new != page
 
 
 def main() -> int:
@@ -168,9 +165,11 @@ def main() -> int:
     for pattern, kind in TARGETS:
         for f in sorted(glob.glob(os.path.join(ROOT, pattern))):
             files.append((f, kind))
-    files.append((os.path.join(ROOT, "pop-catalog.html"), "catalog"))
-    files.append((os.path.join(ROOT, "deals.html"), "deals"))
-    files.append((os.path.join(ROOT, "en", "index.html"), "hub"))
+    # pop-catalog.html · deals.html · en/index.html 은 생성기(live_publish · build_deals · seo_global)가
+    # 이미 같은 머리말을 넣는다 — 여기서 건드리면 생성기와 어긋나 '최신 아님' 검사가 깨진다.
+    for extra in ("pop-catalog.html",):
+        p = os.path.join(ROOT, extra)
+        files.append((p, "catalog"))
     missing, fixed = [], 0
     for path, _kind in files:
         if not os.path.exists(path):
