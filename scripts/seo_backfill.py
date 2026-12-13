@@ -94,14 +94,29 @@ def _dedupe_head(page: str) -> str:
     return HEAD_TOKEN.sub(_sub, page)
 
 
+def _tool_info(slug: str) -> dict:
+    """live-tools 페이지면 TOOL_BANK 의 kw·태그·FAQ 를 그대로 쓴다(FAQ 리치 결과)."""
+    try:
+        import live_publish as LP
+        for t in LP.TOOL_BANK:
+            if t.get("slug") == slug:
+                return t
+    except Exception:                                     # noqa: BLE001
+        pass
+    return {}
+
+
 def backfill(page: str, path: str) -> tuple[str, bool]:
     """페이지 하나를 글로벌 머리말로 맞춘다. (새 페이지, 바뀌었는지)"""
     title, desc = _title(page), _meta(page, "description")
     canonical = _canonical(page) or f"{SEO.SITE}/{os.path.relpath(path, ROOT).replace(os.sep, '/')}"
     kind = _kind_for(path, "guide")
     slug = _slug_for(path)
+    tool = _tool_info(slug) if kind == "tool" else {}
     seo = SEO.head_block(title=title or "MoneyArchiveLab", desc=desc or "", canonical=canonical,
-                         kind=kind, slug=slug, kw=title, tags=[],
+                         kind=kind, slug=slug, kw=tool.get("kw") or title,
+                         tags=([tool.get("tag", "")] if tool else []),
+                         faq=tool.get("faq"),
                          en_url=SEO.EN_HUB if kind == "hub" else "")
     new = page
     # 0) 이전 백필이 남긴 이중 이스케이프(&amp;#x27;)를 바로잡는다.
@@ -110,8 +125,10 @@ def backfill(page: str, path: str) -> tuple[str, bool]:
         changed = True
     else:
         changed = False
-    # 1) 이미 새 머리말이면 중복만 정리한다.
-    if 'property="og:site_name"' in new and 'name="keywords"' in new and "hreflang" in new:
+    # 1) 이미 새 머리말이면 중복만 정리한다. (계산기 페이지는 FAQ 구조화 데이터까지 있어야 완료)
+    complete = ('property="og:site_name"' in new and 'name="keywords"' in new and "hreflang" in new
+                and not (tool.get("faq") and "FAQPage" not in new))
+    if complete:
         deduped = _dedupe_head(new)
         if deduped != new:
             new = deduped
@@ -122,7 +139,7 @@ def backfill(page: str, path: str) -> tuple[str, bool]:
         lines = new.splitlines(keepends=True)
         keep, insert_at, blocked = [], None, False
         for line in lines:
-            if HEAD_TOKEN.search(line) and "og:image" not in line:
+            if HEAD_TOKEN.search(line):
                 if insert_at is None:
                     insert_at = len(keep)
                     blocked = True

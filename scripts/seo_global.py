@@ -352,13 +352,14 @@ def en_hub_html(tools: list[dict], *, guides_count: int = 0, pops_count: int = 0
                      f'<small>{esc(line)}</small><br><span class="pill">no sign-up</span>'
                      f'<span class="pill">free</span><span class="pill">runs in your browser</span></div>')
     tools_html = "\n".join(items)
-    title = "Free store & money calculators (18) — MoneyArchiveLab"
+    n = len(tools)
+    title = f"Free store & money calculators ({n}) — MoneyArchiveLab"
     desc = ("Free browser calculators for price per unit, margin, VAT, break-even, inventory, labor cost and "
             "subscriptions. No sign-up. Digital downloads and deals on Gumroad.")
     body = f"""
 <p class="pill">English hub</p>
 <h1>Free calculators &amp; deals for small shops and online sellers</h1>
-<p class="lead">18 free calculators that run in your browser — no account, nothing sent to a server.
+<p class="lead">{n} free calculators that run in your browser — no account, nothing sent to a server.
 The calculator screens are in Korean, but every input is a number and every result is a number, so they work
 the same in any language. Product guides below are in Korean.</p>
 

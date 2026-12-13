@@ -27,10 +27,10 @@
     '무인 파이프라인'으로 설계한 카드 2건을 매 회차 낸다(0원 · 로그인은 사람 · 확인한 값만).
   · 같은 내용이 매회 반복되지 않도록 회차(slot)에 따라 시작 위치를 옮겨 뽑는다.
 """
-import re
 from __future__ import annotations
 
 import os
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 
