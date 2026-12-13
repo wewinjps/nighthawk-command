@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T07:17:34+09:00",
+  "updated_at": "2026-12-14T07:27:59+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2116,
         "ok": 40,
-        "fail": 103,
+        "fail": 105,
         "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de",
-        "success_rate": 0.28,
+        "success_rate": 0.276,
         "last_ok_at": "2026-12-14T06:28:26+09:00",
-        "last_at": "2026-12-14T06:59:00+09:00",
+        "last_at": "2026-12-14T07:17:51+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -426.1,
+        "score": -579.9,
         "rank": 14,
         "speed_ms": 455,
         "actor": "나이트",
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 720,
+        "fail": 724,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
         "success_rate": 0.041,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-14T07:08:41+09:00",
+        "last_at": "2026-12-14T07:18:02+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -279.5,
+        "score": -279.7,
         "rank": 13,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -616,16 +616,16 @@
         ],
         "avg_ms": 7971,
         "ok": 160,
-        "fail": 484,
+        "fail": 486,
         "last_error": "같은 구절 되풀이",
         "success_rate": 0.248,
         "last_ok_at": "2026-12-14T05:00:12+09:00",
-        "last_at": "2026-12-14T07:08:47+09:00",
+        "last_at": "2026-12-14T07:18:14+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -750.1,
+        "score": -750.9,
         "rank": 15,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -878,7 +878,7 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.54,
+      "avg_success_rate": 0.539,
       "healthy": 22,
       "live": 22,
       "top5": [
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-14T07:17:34+09:00",
+    "updated_at": "2026-12-14T07:27:59+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -980,19 +980,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 5873,
+      "ms": 11858,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 117
+          "ms": 114
         },
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 5866
+          "ms": 11852
         }
       ]
     },
@@ -1141,7 +1141,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-14T07:17:34+09:00",
+    "at": "2026-12-14T07:27:59+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
