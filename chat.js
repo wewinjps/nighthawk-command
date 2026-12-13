@@ -662,12 +662,14 @@
     return it.kind === "공모전" || it.category === "contest" || /공모전|지원사업|출품/.test(String(it.kind || "") + String(it.title || ""));
   }
   function sysCmd(it) {
-    if (!isContestItem(it)) return SYS_CMD_BASE;
-    return SYS_CMD_BASE + "\n\n[공모전 항목 — 1등 퀄리티 기준]\n" +
+    var V = ((window.NH || {}).captainRules || {}).voice || "";   // 화법 지침(캡틴 AI 와 같은 문장)
+    if (!isContestItem(it)) return [V, SYS_CMD_BASE].filter(Boolean).join("\n\n");
+    return [V, SYS_CMD_BASE, "[공모전 항목 — 1등 퀄리티 기준]\n" +
       (AI && AI.CONTEST_STD ? AI.CONTEST_STD :
-        "① 첫눈에 이해되는 현실성(난해한 설정 금지) ② 심사 배점표 구조 ③ 실제 수치·일정·0원 예산 ④ 권리 고지 문단 필수 ⑤ 권리 이전형은 대표 승인 전 진행 금지") +
-      "\n\n[지적재산권 — 공모전·지원사업 산출물에만 적용]\n" +
-      (AI && AI.IP_GUARD ? AI.IP_GUARD : "출품작·기획서에 권리 고지 문단을 넣고, 주최 측 귀속·독점 조항이 있으면 대표 승인 전 제출하지 않는다.");
+        "① 첫눈에 이해되는 현실성(난해한 설정 금지) ② 심사 배점표 구조 ③ 실제 수치·일정·0원 예산 ④ 권리 고지 문단 필수 ⑤ 권리 이전형은 대표 승인 전 진행 금지"),
+      "[지적재산권 — 공모전·지원사업 산출물에만 적용]\n" +
+      (AI && AI.IP_GUARD ? AI.IP_GUARD : "출품작·기획서에 권리 고지 문단을 넣고, 주최 측 귀속·독점 조항이 있으면 대표 승인 전 제출하지 않는다.")]
+      .filter(Boolean).join("\n\n");
   }
 
   function ctxBlock(it) {
@@ -719,7 +721,10 @@
       "\n\n[출력 조건]\n- 한국어 마크다운\n- 바로 복사해 쓸 수 있는 완성본(인사말·설명 빼고)\n" +
       "- 숫자·일정·가격은 '확인 필요' 표시\n- 요청받지 않은 '다음에 할 일'·추가 제안은 붙이지 않는다\n";
     (AI.callEnsemble || AI.callAI)(sysCmd(current), user).then(function (res) {
-      var clean = AI.sanitize(res.text);
+      return (AI.polish ? AI.polish(sysCmd(current), user, res && res.text) : Promise.resolve(null))
+        .catch(function () { return null; })
+        .then(function (pol) {
+      var clean = AI.sanitize(pol ? pol.text : res.text);
       var entry = {
         id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
         at: new Date().toISOString(),
@@ -728,7 +733,7 @@
         title: current.title,
         prompt: p,
         text: clean.text,
-        engine: res.engine || "",
+        engine: (res.engine || "") + (pol ? " · ✍️ 문체 정제" : ""),
         model: res.model || "",
         hits: clean.hits || 0,
         itemSnapshot: {
@@ -738,7 +743,7 @@
       };
       addReport(entry);
       out.innerHTML = '<div class="d-result"><div class="d-result-head"><b>결과</b><span>' +
-        esc(res.engine || "") + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</span></div>" +
+        esc((res.engine || "") + (pol ? " · ✍️ 문체 정제" : "")) + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</span></div>" +
         '<div class="rep-md">' + mdToHtml(clean.text) + "</div>" +
         '<div class="rep-tools"><button type="button" class="btn-mini" id="dCopy">복사</button>' +
         '<button type="button" class="btn-mini" id="dDl">⬇ .md</button>' +
@@ -746,6 +751,7 @@
         (current.url ? '<a class="btn-mini" href="' + esc(current.url) + '" target="_blank" rel="noopener">🌐 직접 인증 열기</a>' : '') +
         '</div></div>';
       bindResultTools(entry);
+        });
     }).catch(function (err) {
       var msg = String((err && err.message) || err);
       out.innerHTML = '<div class="d-err"><b>실행 실패</b><span>' + esc(msg).replace(/\n/g, "<br>") + "</span>" +
@@ -822,8 +828,9 @@
   ].join("\n");
   function sysChat(text) {
     // 믿음AI 5.5.0 개선 프롬프트(NH.captainRules)를 먼저 깔고, 이 화면 규칙을 뒤에 붙인다.
+    // 2026-12-13: 화법 지침(voice)을 캡틴 AI 와 같은 문장으로 추가.
     var R = (window.NH && window.NH.captainRules) || {};
-    return [(R.base || ""), (R.agent || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
+    return [(R.base || ""), (R.agent || ""), (R.voice || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
       .filter(Boolean).join("\n\n");
   }
 
@@ -1112,12 +1119,17 @@
     ].join("\n");
 
     (AI.callEnsemble || AI.callAI)(sysChat(text), user).then(function (res) {
-      var clean = AI.sanitize(res.text);
-      typing.remove();
-      appendChat({
-        role: "ai", at: new Date().toISOString(), text: clean.text,
-        engine: (res.engine || "AI") + (clean.hits ? " · 교정 " + clean.hits : "")
-      });
+      // ✨ 2단 추론·문체 정제 — 1차 답을 최상위 무료 모델이 한 번 더 다듬는다(실패하면 1차 그대로).
+      return (AI.polish ? AI.polish(sysChat(text), user, res && res.text) : Promise.resolve(null))
+        .catch(function () { return null; })
+        .then(function (pol) {
+          var clean = AI.sanitize(pol ? pol.text : res.text);
+          typing.remove();
+          appendChat({
+            role: "ai", at: new Date().toISOString(), text: clean.text,
+            engine: (res.engine || "AI") + (pol ? " · ✍️ 문체 정제" : "") + (clean.hits ? " · 교정 " + clean.hits : "")
+          });
+        });
     }).catch(function (err) {
       typing.remove();
       var msg = String((err && err.message) || err);

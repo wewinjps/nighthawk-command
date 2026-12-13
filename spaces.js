@@ -108,15 +108,20 @@
     busy = true;
     openSheet(title, '<div class="d-run"><i class="sdot run"></i><span>믿음AI가 만드는 중…</span></div>', []);
     (A.callEnsemble || A.callAI)(system, user).then(function (res) {
-      var clean = A.sanitize ? A.sanitize(res.text) : { text: res.text, hits: 0 };
+      // ✨ 2단 추론·문체 정제 — 1차 답을 최상위 무료 모델이 한 번 더 다듬는다.
+      return (A.polish ? A.polish(system, user, res && res.text) : Promise.resolve(null))
+        .catch(function () { return null; })
+        .then(function (pol) {
+      var clean = A.sanitize ? A.sanitize(pol ? pol.text : res.text) : { text: (pol ? pol.text : res.text), hits: 0 };
       busy = false;
       var body = '<div class="rep-md">' + mdToHtml(clean.text) + '</div>' +
-        '<p class="hint">' + esc(res.engine || "AI") + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</p>";
+        '<p class="hint">' + esc((res.engine || "AI") + (pol ? " · ✍️ 문체 정제" : "")) + (clean.hits ? " · 위험 표현 " + clean.hits + "건 자동 교정" : "") + "</p>";
       openSheet(title, body, [
         { label: "복사", fn: function () { copyText(clean.text, "결과를 복사했습니다"); } },
         { label: "🤖 피클에게 넘기기", fn: function () { copyText(pickleLine(title, clean.text), "피클에 보낼 요청을 복사했습니다"); } }
       ], clean.text);
       if (onDone) onDone(clean.text);
+        });
     }).catch(function (err) {
       busy = false;
       openSheet(title, '<div class="d-err"><b>실패</b><span>' + esc(String((err && err.message) || err)).replace(/\n/g, "<br>") + "</span></div>", [
