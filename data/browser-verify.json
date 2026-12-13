@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T02:39:37+09:00",
+ "generated_at": "2026-12-14T02:43:36+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,21 +16,26 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 4184,
-   "hangul": 1904,
-   "hangul_ratio": 0.4551,
+   "text_len": 2867,
+   "hangul": 1450,
+   "hangul_ratio": 0.5058,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-023930-page.png",
+   "console_errors": [
+    "error: Access to fetch at 'https://api.github.com/repos/wewinjps/nighthawk-command/actions/workflows/autopilot.yml/runs?per_page=2' from origin 'https://wewinjps.githu",
+    "error: Failed to load resource: net::ERR_FAILED",
+    "error: Access to fetch at 'https://api.github.com/repos/wewinjps/nighthawk-command/actions/workflows/autopilot.yml/runs?per_page=3' from origin 'https://wewinjps.githu",
+    "error: Failed to load resource: net::ERR_FAILED"
+   ],
+   "screenshot": "browser/verify/20261214-024328-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 36.26,
-    "mean": 21.9
+    "stddev": 32.79,
+    "mean": 20.0
    },
-   "overflow_mobile": 7,
+   "overflow_mobile": 0,
    "checks": {
     "status_ok": true,
     "text": true,
@@ -59,10 +64,10 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-023932-AI.png",
+   "screenshot": "browser/verify/20261214-024330-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.61,
+    "stddev": 11.66,
     "mean": 253.5
    },
    "overflow_mobile": 0,
@@ -94,7 +99,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-023934-5-AI-3-4.png",
+   "screenshot": "browser/verify/20261214-024332-5-AI-3-4.png",
    "pixels": {
     "ok": true,
     "stddev": 36.25,
@@ -129,7 +134,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-023935-1-5.png",
+   "screenshot": "browser/verify/20261214-024333-1-5.png",
    "pixels": {
     "ok": true,
     "stddev": 35.9,
@@ -164,7 +169,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-023937-2027-12-1-7.png",
+   "screenshot": "browser/verify/20261214-024335-2027-12-1-7.png",
    "pixels": {
     "ok": true,
     "stddev": 37.53,
@@ -185,7 +190,7 @@
    "failed": []
   }
  ],
- "elapsed_ms": 10131,
+ "elapsed_ms": 14224,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
