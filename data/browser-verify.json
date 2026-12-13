@@ -1,14 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T20:19:27+09:00",
+ "generated_at": "2026-12-13T20:23:57+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
-  "pass": 4,
-  "fail": 1,
-  "failed_urls": [
-   "https://wewinjps.github.io/captain-ai/"
-  ]
+  "pass": 5,
+  "fail": 0,
+  "failed_urls": []
  },
  "targets": [
   {
@@ -18,19 +16,19 @@
    "engine": "chromium",
    "status": 200,
    "title": "나이트호크 AI 커맨드 센터",
-   "text_len": 3501,
-   "hangul": 1505,
-   "hangul_ratio": 0.4299,
+   "text_len": 3529,
+   "hangul": 1499,
+   "hangul_ratio": 0.4248,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-201919-page.png",
+   "screenshot": "browser/verify/20261213-202350-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 36.36,
-    "mean": 24.1
+    "stddev": 36.52,
+    "mean": 24.2
    },
    "overflow_mobile": 13,
    "checks": {
@@ -57,11 +55,11 @@
    "hangul": 363,
    "hangul_ratio": 0.5238,
    "replacement_chars": 0,
-   "broken_images": 1,
-   "images": 1,
+   "broken_images": 0,
+   "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-201921-AI.png",
+   "screenshot": "browser/verify/20261213-202352-AI.png",
    "pixels": {
     "ok": true,
     "stddev": 11.61,
@@ -73,15 +71,13 @@
     "text": true,
     "korean": true,
     "no_console_fatal": true,
-    "no_broken_images": false,
+    "no_broken_images": true,
     "layout": true,
     "not_blank": true,
     "assets": true
    },
-   "ok": false,
-   "failed": [
-    "no_broken_images"
-   ]
+   "ok": true,
+   "failed": []
   },
   {
    "name": "고전 완역 — 『군주론』(니콜로 마키아벨리) 3장 해설판 · Gutenberg 30일 24위",
@@ -98,7 +94,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-201923-3-Gutenberg-30-24.png",
+   "screenshot": "browser/verify/20261213-202353-3-Gutenberg-30-24.png",
    "pixels": {
     "ok": true,
     "stddev": 37.44,
@@ -133,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-201924-3-Spreadshirt-Printful.png",
+   "screenshot": "browser/verify/20261213-202355-3-Spreadshirt-Printful.png",
    "pixels": {
     "ok": true,
     "stddev": 36.31,
@@ -168,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261213-201926-page.png",
+   "screenshot": "browser/verify/20261213-202357-page.png",
    "pixels": {
     "ok": true,
     "stddev": 36.89,
@@ -189,7 +185,7 @@
    "failed": []
   }
  ],
- "elapsed_ms": 10722,
+ "elapsed_ms": 9068,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
