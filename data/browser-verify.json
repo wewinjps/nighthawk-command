@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T00:15:52+09:00",
+ "generated_at": "2026-12-14T00:19:27+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,22 +16,19 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 3896,
-   "hangul": 1842,
-   "hangul_ratio": 0.4728,
+   "text_len": 4200,
+   "hangul": 1941,
+   "hangul_ratio": 0.4621,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
-   "console_errors": [
-    "error: Failed to load resource: the server responded with a status of 403 ()",
-    "error: Failed to load resource: the server responded with a status of 403 ()"
-   ],
-   "screenshot": "browser/verify/20261214-001545-page.png",
+   "console_errors": [],
+   "screenshot": "browser/verify/20261214-001919-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 37.09,
-    "mean": 22.0
+    "stddev": 36.53,
+    "mean": 22.1
    },
    "overflow_mobile": 1,
    "checks": {
@@ -62,11 +59,46 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-001547-AI.png",
+   "screenshot": "browser/verify/20261214-001921-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.61,
+    "stddev": 11.63,
     "mean": 253.5
+   },
+   "overflow_mobile": 0,
+   "checks": {
+    "status_ok": true,
+    "text": true,
+    "korean": true,
+    "no_console_fatal": true,
+    "no_broken_images": true,
+    "layout": true,
+    "not_blank": true,
+    "assets": true
+   },
+   "ok": true,
+   "failed": []
+  },
+  {
+   "name": "핀 1장 — 「계약금 보내기 전 5분 체크」",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c06-pin-jeonse-121400.html",
+   "kind": "guide",
+   "engine": "chromium",
+   "status": 200,
+   "title": "핀 1장 — 「계약금 보내기 전 5분 체크」 | 나이트호크 실전 가이드",
+   "text_len": 3205,
+   "hangul": 1726,
+   "hangul_ratio": 0.5385,
+   "replacement_chars": 0,
+   "broken_images": 0,
+   "images": 0,
+   "overflow": 0,
+   "console_errors": [],
+   "screenshot": "browser/verify/20261214-001923-1-5.png",
+   "pixels": {
+    "ok": true,
+    "stddev": 35.9,
+    "mean": 245.8
    },
    "overflow_mobile": 0,
    "checks": {
@@ -97,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-001548-2027-12-1-7.png",
+   "screenshot": "browser/verify/20261214-001924-2027-12-1-7.png",
    "pixels": {
     "ok": true,
     "stddev": 37.53,
@@ -132,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-001550-3-Gutenberg-30-24.png",
+   "screenshot": "browser/verify/20261214-001926-3-Gutenberg-30-24.png",
    "pixels": {
     "ok": true,
     "stddev": 37.44,
@@ -151,44 +183,9 @@
    },
    "ok": true,
    "failed": []
-  },
-  {
-   "name": "무재고 굿즈 3채널 등록 — Spreadshirt·Printful·마플샵 판매가·수수료·정산",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c42-goods-sell-121306.html",
-   "kind": "guide",
-   "engine": "chromium",
-   "status": 200,
-   "title": "무재고 굿즈 3채널 등록 — Spreadshirt·Printful·마플샵 판매가·수수료·정산 | 나이트호크 실전 가이드",
-   "text_len": 3985,
-   "hangul": 2146,
-   "hangul_ratio": 0.5385,
-   "replacement_chars": 0,
-   "broken_images": 0,
-   "images": 0,
-   "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-001551-3-Spreadshirt-Printful.png",
-   "pixels": {
-    "ok": true,
-    "stddev": 36.31,
-    "mean": 245.7
-   },
-   "overflow_mobile": 0,
-   "checks": {
-    "status_ok": true,
-    "text": true,
-    "korean": true,
-    "no_console_fatal": true,
-    "no_broken_images": true,
-    "layout": true,
-    "not_blank": true,
-    "assets": true
-   },
-   "ok": true,
-   "failed": []
   }
  ],
- "elapsed_ms": 9850,
+ "elapsed_ms": 9865,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
