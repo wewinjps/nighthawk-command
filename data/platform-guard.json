@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T14:47:29+09:00",
+ "updated_at": "2026-12-13T14:58:01+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -213,19 +213,6 @@
    "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"
   },
   {
-   "key": "facebook",
-   "label": "페이스북",
-   "daily": 4,
-   "gap_min": 60,
-   "used": 3,
-   "remain": 1,
-   "queued": 0,
-   "queue_cap": 8,
-   "next_at": "15:23",
-   "blocked": "간격 대기 — 15:23 이후 가능(최소 60분)",
-   "why": "1일 2~4건"
-  },
-  {
    "key": "sns",
    "label": "스레드·X·페이스북",
    "daily": 4,
@@ -252,19 +239,6 @@
    "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회"
   },
   {
-   "key": "telegraph",
-   "label": "Telegraph(무료 공개)",
-   "daily": 4,
-   "gap_min": 20,
-   "used": 1,
-   "remain": 3,
-   "queued": 0,
-   "queue_cap": 8,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
-  },
-  {
    "key": "threads",
    "label": "스레드",
    "daily": 4,
@@ -289,6 +263,32 @@
    "next_at": "지금",
    "blocked": "",
    "why": "1일 2~4건"
+  },
+  {
+   "key": "telegraph",
+   "label": "Telegraph(무료 공개)",
+   "daily": 5,
+   "gap_min": 20,
+   "used": 2,
+   "remain": 3,
+   "queued": 0,
+   "queue_cap": 10,
+   "next_at": "15:03",
+   "blocked": "간격 대기 — 15:03 이후 가능(최소 20분)",
+   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
+  },
+  {
+   "key": "facebook",
+   "label": "페이스북",
+   "daily": 6,
+   "gap_min": 60,
+   "used": 3,
+   "remain": 3,
+   "queued": 0,
+   "queue_cap": 12,
+   "next_at": "15:23",
+   "blocked": "간격 대기 — 15:23 이후 가능(최소 60분)",
+   "why": "1일 6건(대표 승인 2026-12-13) · 60분 간격 · 같은 문구 복사 금지"
   },
   {
    "key": "indexnow",
@@ -330,11 +330,11 @@
   "count": 60,
   "pending": 48,
   "done": 1,
-  "archived": 655,
+  "archived": 656,
   "archived_this_run": 1
  },
- "today_used": 12,
- "today_cap": 59,
+ "today_used": 13,
+ "today_cap": 62,
  "channels": 22,
  "admin_used": 0,
  "log": [
