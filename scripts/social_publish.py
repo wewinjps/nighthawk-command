@@ -35,6 +35,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -195,8 +196,27 @@ def pinterest_probe() -> dict:
 
 
 # ── 인스타그램 ────────────────────────────────────────────────────────────────
+def instagram_wait(container_id: str, tok: str, ig: str, timeout: int = 90) -> tuple[bool, str]:
+    """컨테이너가 '?너무 이르면' 게시가 9007(Media ID is not available)로 실패한다.
+
+    그래서 처리 상태(status_code)가 FINISHED 가 될 때까지 기다렸다가 게시한다.
+    """
+    deadline = time.time() + timeout
+    last = ""
+    while time.time() < deadline:
+        st, body, _ = req(f"{GRAPH}/{container_id}?fields=status_code&access_token={tok}")
+        code = body.get("status_code") if isinstance(body, dict) else ""
+        last = str(code or body)[:160]
+        if code == "FINISHED":
+            return True, ""
+        if code == "ERROR":
+            return False, f"컨테이너 처리 실패 HTTP {st} {last}"
+        time.sleep(4)
+    return False, f"컨테이너 처리 대기 초과({timeout}초) 마지막 상태 {last}"
+
+
 def instagram_publish(image: str, caption: str) -> dict:
-    """공개 이미지 URL 1장을 인스타 피드로 게시(2단계: 컨테이너 → 게시)."""
+    """공개 이미지 URL 1장을 인스타 피드로 게시(2단계: 컨테이너 → 처리 대기 → 게시)."""
     tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
     if not (tok and ig):
         return {"ok": False, "skipped": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"}
@@ -207,13 +227,24 @@ def instagram_publish(image: str, caption: str) -> dict:
     if st != 200 or not isinstance(body, dict) or not body.get("id"):
         return {"ok": False, "error": f"컨테이너 생성 HTTP {st} {str(body)[:200]}"}
     cid = body["id"]
-    st2, body2, _ = req(f"{GRAPH}/{ig}/media_publish", method="POST",
-                        headers={"Content-Type": "application/x-www-form-urlencoded"},
-                        body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
-    if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
-        mid = body2["id"]
-        return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig)}
-    return {"ok": False, "error": f"게시 실패 HTTP {st2} {str(body2)[:200]}"}
+    ready, why = instagram_wait(cid, tok, ig)
+    if not ready:
+        return {"ok": False, "error": why, "container_id": cid}
+    last = ""
+    for attempt in range(1, 4):
+        st2, body2, _ = req(f"{GRAPH}/{ig}/media_publish", method="POST",
+                            headers={"Content-Type": "application/x-www-form-urlencoded"},
+                            body=urllib.parse.urlencode({"creation_id": cid, "access_token": tok}).encode())
+        if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
+            mid = body2["id"]
+            return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig)}
+        last = f"게시 실패 HTTP {st2} {str(body2)[:200]}"
+        # 9007(아직 준비 안 됨)은 몇 초 기다리면 풀린다 — 3회까지 다시 시도한다.
+        err = str(body2)
+        if "9007" not in err and "is not available" not in err:
+            break
+        time.sleep(6 * attempt)
+    return {"ok": False, "error": last, "container_id": cid}
 
 
 def instagram_permalink(media_id: str, tok: str = "", ig: str = "") -> str:

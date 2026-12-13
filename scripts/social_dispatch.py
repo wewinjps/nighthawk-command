@@ -572,6 +572,26 @@ def _published_ids(ledger: dict) -> set[str]:
     return {k for k in keys if k}
 
 
+def _public_ready(item: dict) -> tuple[bool, str]:
+    """공개로 나가도 되는 카드인가 — 캡션·설명 문안이 다 써진 카드만.
+
+    2026-12-13 시행착오: 내부 작업 메모(요율표·점검표·구성안)를 그대로 카드에 올리면
+    제목이 내부 문구로 보이고 카드가 깨져 보인다. 문안이 완성된 카드만 무인 발행한다.
+    """
+    body = str(item.get("body") or "")
+    title = str(item.get("title") or "")
+    has_caption = bool(re.search(r"본문\(캡션/설명\):", body))
+    if not has_caption:
+        return False, "공개 문안 미완성(캡션 초안 없음) — 사람 검토 대상"
+    hook, _ = _hook(item)
+    head = hook or title
+    if len(head) > 60:
+        return False, f"제목이 너무 김({len(head)}자) — 카드 문구로 쓰기 어려움"
+    if re.search(r"[①②③④⑤]|요율표|점검표|구성안|트랙", head):
+        return False, "내부 작업 제목(요율표·점검표 등) — 공개 카드에 안 맞춤"
+    return True, ""
+
+
 def candidates(channel: str, ledger: dict) -> list[dict]:
     import security_gate as SG
     done = _published_ids(ledger)
@@ -587,6 +607,9 @@ def candidates(channel: str, ledger: dict) -> list[dict]:
         if len(text) < 200:
             continue
         if not SG.scan(text)["ok"]:
+            continue
+        ready, _why = _public_ready(it)
+        if not ready:
             continue
         out.append(it)
     out.sort(key=lambda x: (0 if x.get("urgent") else 1, int(x.get("priority") or 9),
@@ -661,6 +684,21 @@ def _draft_title(item: dict) -> str:
 
 
 # ── 실행 ─────────────────────────────────────────────────────────────────────
+def _commit_data(channel: str) -> None:
+    """발행 직후 대기열·오늘 보고·장부를 바로 커밋·푸시한다.
+
+    finalize 의 마지막 커밋 단계까지 기다리면, 동시에 도는 다른 회차가 먼저 푸시해
+    이번 회차의 기록이 리베이스 충돌로 사라질 수 있다(2026-12-13 실제 발생).
+    """
+    try:
+        import live_publish as LP
+        LP._git(["data/pending-publish.json", "data/daily-reports", "data/reports-index.json",
+                 "data/social-publish.json", "data/platform-rate-guard.json", "data/platform-guard.json"],
+               f"chore(social): {channel} 실제 게시 기록(대기열·오늘 보고·장부)")
+    except Exception as exc:                              # noqa: BLE001 - 기록 실패가 게시를 되돌리지 않는다
+        print(f"[social] 발행 기록 커밋 실패(계속): {type(exc).__name__}: {exc}")
+
+
 def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         max_items: int = 1) -> dict:
     out = {"ok": True, "at": _iso(), "sent": [], "skipped": [], "dry": dry}
@@ -715,6 +753,8 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                 out["sent"].append(rec)
                 made += 1
                 print(f"[social] ✅ {ch} 실제 게시 · {res['url']} · {item.get('title', '')[:40]}")
+                # 게시 사실은 즉시 원격에 남긴다(다른 회차가 같은 카드를 또 올리지 않게).
+                _commit_data(ch)
             elif res.get("ok") and dry:
                 out["sent"].append(dict(rec, dry=True))
                 made += 1
