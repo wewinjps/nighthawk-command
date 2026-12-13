@@ -441,8 +441,17 @@ def package(script_id: str, out_root: str = "", folder: str = "") -> dict:
 
 
 def queue_item(script: dict, made: dict, idx: int = 0) -> dict:
-    publish_at = (now().replace(hour=0, minute=10, second=0, microsecond=0)
-                  + timedelta(days=1 if now().hour >= 0 else 0) + timedelta(minutes=250 * idx))
+    """예약 시각 — 자정(00:10)부터 250분 간격(채널 최소 간격 240분 + 여유).
+
+    같은 문안을 다시 패키징해도 예약 시각이 밀리지 않게 기존 값을 먼저 본다.
+    """
+    prev = next((x for x in (load(QUEUE, {"items": []}).get("items") or [])
+                 if x.get("id") == script["id"]), None)
+    base = (now() + timedelta(days=1)).replace(hour=0, minute=10, second=0, microsecond=0)
+    if now().hour < 1:                                  # 이미 자정 직후 회차면 오늘 새벽 슬롯
+        base = now().replace(hour=0, minute=10, second=0, microsecond=0)
+    publish_at = (prev.get("publish_at") if prev and prev.get("publish_at")
+                  else (base + timedelta(minutes=250 * idx)).isoformat(timespec="seconds"))
     return {
         "schema": 1,
         "id": script["id"],
@@ -452,7 +461,7 @@ def queue_item(script: dict, made: dict, idx: int = 0) -> dict:
         "ink": made.get("verify", {}).get("frame_ink"),
         "narration": made.get("narration"),
         "srt": made.get("srt_files") or {},
-        "publish_at": publish_at.isoformat(timespec="seconds"),
+        "publish_at": publish_at if isinstance(publish_at, str) else publish_at.isoformat(timespec="seconds"),
         "status": "영상 완성 · 업로드 대기",
         "blocked": "채널 OAuth 토큰(YOUTUBE_REFRESH_TOKEN_MAEUM) 없으면 자동 업로드 불가 — 업로드 전 검증(dry-run)만 돈다",
         "links": {"book": BOOK_LINK, "search": script.get("book_search")},
