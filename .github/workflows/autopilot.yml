@@ -342,6 +342,12 @@ jobs:
       - name: 대기열 2단계 재검증 (슈퍼컴 → ready 승격)
         run: python scripts/queue_reverify.py --limit 2
         continue-on-error: true
+      # 쌀먹 레이더 — 매일 0원 이벤트(설문·기프티콘·현금성) 공개 목록을 수집해
+      # 오늘 응모 가능한 것만 마감·당첨 인원·경쟁률로 정렬한다(2026-12-13 대표 지시).
+      # 0원·본인 1계정·1인 1회. 수집·정렬까지만 하고 제출은 사람이 1건씩 한다.
+      - name: 쌀먹 레이더 (0원 이벤트·설문 패널 수집)
+        run: python scripts/survey_radar.py --daily
+        continue-on-error: true
       - name: 커밋 · 푸시 (최대 5회 재시도)
         run: |
           set -u
