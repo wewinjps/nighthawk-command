@@ -99,10 +99,42 @@ jobs:
           IN_MAX_PARALLEL: ${{ github.event.inputs.max_parallel }}
         run: python scripts/speed_gate.py
 
+  # ── 실행 전 정적 검증 게이트 (2026-12-13 신설) ────────────────────────────────
+  #   문법·import·핵심 JSON·보안(중국계 0·개인정보 0·금칙 0)·7분야 연쇄를 먼저 본다.
+  #   하나라도 깨지면 여기서 멈춘다 → NameError 같은 코드 장애가 라이브에 닿지 않는다.
+  #   깨진 data JSON 은 git HEAD 에서 스스로 복구하고, 기록은 finalize 가 커밋한다.
+  preflight:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 (Pillow · pypdf — 완제품·검증기와 같은 버전)
+        run: python -m pip install --quiet --disable-pip-version-check pillow pypdf
+      - name: 정적 검증 게이트
+        run: python scripts/preflight_check.py --summary "$GITHUB_STEP_SUMMARY"
+      - name: 자가 복구 엔진 자체 점검
+        if: always()
+        run: python scripts/test_selfheal.py
+      - name: 검증 기록 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preflight
+          path: data/preflight.json
+          if-no-files-found: warn
+          retention-days: 3
+
   # ── 병렬 트랙 8개 (GitHub Free 동시 20잡 안전선 안에서 최대 8+1잡) ──
   track-monitor:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'monitor')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'monitor')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -122,8 +154,8 @@ jobs:
           retention-days: 3
 
   track-content:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'content')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'content')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -143,8 +175,8 @@ jobs:
           retention-days: 3
 
   track-brief:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'brief')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'brief')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -164,8 +196,8 @@ jobs:
           retention-days: 3
 
   track-affiliate:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'affiliate')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'affiliate')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -185,8 +217,8 @@ jobs:
           retention-days: 3
 
   track-youtube:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'youtube')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'youtube')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -210,8 +242,8 @@ jobs:
           retention-days: 3
 
   track-contests:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'contests')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'contests')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -231,8 +263,8 @@ jobs:
           retention-days: 3
 
   track-discovery:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'discovery')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'discovery')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -252,8 +284,8 @@ jobs:
           retention-days: 3
 
   track-pop:
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && contains(fromJSON(needs.gate.outputs.tracks_json), 'pop')
+    needs: [gate, preflight]
+    if: needs.gate.outputs.run == 'true' && needs.preflight.result == 'success' && contains(fromJSON(needs.gate.outputs.tracks_json), 'pop')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -274,9 +306,9 @@ jobs:
 
   # ── 합치기 — 트랙이 하나도 못 남겨도 항상 돌아 100% 기록을 남긴다 ──
   finalize:
-    needs: [gate, track-monitor, track-content, track-brief, track-affiliate,
+    needs: [gate, preflight, track-monitor, track-content, track-brief, track-affiliate,
             track-youtube, track-contests, track-discovery, track-pop]
-    if: always() && needs.gate.outputs.run == 'true'
+    if: always() && needs.gate.outputs.run == 'true' && needs.preflight.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -292,6 +324,12 @@ jobs:
           pattern: shard-*
           path: data/shards
           merge-multiple: true
+      - name: preflight 결과 받기 (상태판에 함께 기록)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: preflight
+          path: data
       - name: 샤드 확인
         run: ls -la data/shards || true
       - name: 합치기(자율 완결)
@@ -336,7 +374,7 @@ jobs:
   #   · 금지 문구(피클·AI비서·친추/추천코드) 0건 · 개인정보·실명 0건
   #   · data/social-upload-pause.json 이 있으면 아무 것도 올리지 않는다
   crosspost:
-    needs: finalize
+    needs: [gate, finalize]
     if: always() && needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -372,3 +410,66 @@ jobs:
             sleep $((i * 3))
           done
           echo "::warning::기록 푸시 실패 — 다음 회차에 다시 기록"
+
+  # ── 헤드리스 브라우저 실제 렌더링 검증 + 완제품(PDF·HTML·DOCX·MD·PNG) 생성 (2026-12-13 신설) ──
+  #   finalize 뒤에 돈다. 배포된 자사 앱·최근 라이브 페이지를 Chromium 으로 실제로 열어
+  #   응답·제목·본문·한글·콘솔오류·깨진 이미지·가로넘침·빈 화면을 확인하고 캡처를 남긴다.
+  #   이어서 이번 회차 결과를 배포 가능한 완제품으로 만들어 3중(구조·텍스트·시각) 검수한다.
+  #   실패해도 다음 회차·다른 잡을 막지 않는다(검증 결과만 남긴다).
+  verify:
+    needs: [gate, finalize]
+    if: always() && needs.gate.outputs.run == 'true' && needs.finalize.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 (Pillow · pypdf · Playwright/Chromium)
+        run: |
+          python -m pip install --quiet --disable-pip-version-check pillow pypdf
+          python -m pip install --quiet --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: 헤드리스 브라우저 실제 렌더링 검증
+        run: python scripts/browser_verify.py --limit 5 --summary "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - name: 완제품 생성 + 3중 검수
+        run: python scripts/deliverables.py --summary "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - name: 캡처·완제품 업로드 (7일 보관)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-and-products
+          path: |
+            browser/verify
+            deliverables
+          if-no-files-found: warn
+          retention-days: 7
+      - name: 결과 기록 커밋
+        if: always()
+        run: |
+          set -u
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A data/browser-verify.json data/deliverables.json data/context-memory.json data/preflight.json deliverables 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "바뀐 기록 없음"
+            exit 0
+          fi
+          git commit -m "chore(verify): 브라우저 검증 + 완제품 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "푸시 성공 (시도 ${i})"
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 3))
+          done
+          echo "::warning::검증 기록 푸시 실패 — 다음 회차에 다시 남깁니다"
