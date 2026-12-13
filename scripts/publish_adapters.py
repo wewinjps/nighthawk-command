@@ -198,21 +198,21 @@ def _tg_nodes(md: str) -> list:
             continue
         lines = b.split("\n")
         if b.startswith("### "):
-            nodes.append({"tag": "h4", "children": [_tg_inline(b[4:])]})
+            nodes.append({"tag": "h4", "children": _tg_inline(b[4:])})
         elif b.startswith("## "):
-            nodes.append({"tag": "h3", "children": [_tg_inline(b[3:])]})
+            nodes.append({"tag": "h3", "children": _tg_inline(b[3:])})
         elif b.startswith("# "):
-            nodes.append({"tag": "h3", "children": [_tg_inline(b[2:])]})
+            nodes.append({"tag": "h3", "children": _tg_inline(b[2:])})
         elif all(_re.match(r"^[-*·]\s+", ln) for ln in lines if ln.strip()):
             nodes.append({"tag": "ul", "children": [
-                {"tag": "li", "children": [_tg_inline(_re.sub(r"^[-*·]\s+", "", ln))]} for ln in lines if ln.strip()]})
+                {"tag": "li", "children": _tg_inline(_re.sub(r"^[-*·]\s+", "", ln))} for ln in lines if ln.strip()]})
         elif all(_re.match(r"^\d+[.)]\s+", ln) for ln in lines if ln.strip()):
             nodes.append({"tag": "ol", "children": [
-                {"tag": "li", "children": [_tg_inline(_re.sub(r"^\d+[.)]\s+", "", ln))]} for ln in lines if ln.strip()]})
+                {"tag": "li", "children": _tg_inline(_re.sub(r"^\d+[.)]\s+", "", ln))} for ln in lines if ln.strip()]})
         elif b.startswith(">"):
-            nodes.append({"tag": "blockquote", "children": [_tg_inline(_re.sub(r"^>\s?", "", b, flags=_re.M))]})
+            nodes.append({"tag": "blockquote", "children": _tg_inline(_re.sub(r"^>\s?", "", b, flags=_re.M))})
         else:
-            nodes.append({"tag": "p", "children": [_tg_inline(" ".join(ln.strip() for ln in lines))]})
+            nodes.append({"tag": "p", "children": _tg_inline(" ".join(ln.strip() for ln in lines))})
     return nodes[:180]                                     # 64KB 제한 대비
 
 
