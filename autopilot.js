@@ -1473,11 +1473,90 @@
     renderPosts();
   }
 
+  /* ══ ✨ 2단 추론·문체 정제 (Deep Think Polish) ═════════════════════════════
+     1차 초안(교차검증·통합) 뒤에 최상위 무료 모델이 한 번 더 다듬는다.
+      ① 한국어 문체 자연스러움 ② 구체적 수치·실행력 ③ 빈말·과장 제거
+     · 240자 미만 짧은 답은 건너뛴다(속도·0원 원칙).
+     · 정제 실패·분량 급감·오류 문구면 1차 답을 그대로 올린다(무중단).
+     · 캡틴 AI(index.html ensPolish)·에이전트(agent.js polish)와 같은 기준 문장을 쓴다. */
+  var POLISH_SYS = [
+    "너는 한국어 최종 윤문 편집자다. 앞사람이 쓴 답안을 '그대로 보낼 수 있는 최종 답'으로 다듬는다.",
+    "다듬는 기준(우선순위 순):",
+    "1) 첫 줄이 결론·핵심이 되게 고친다. 인사·서론·'물론입니다'·'도움이 되셨길 바랍니다'·'아래와 같습니다'·'~에 대해 안내드립니다'·'결론적으로' 같은 상투적 표현은 지운다.",
+    "1-1) 나쁜 예: '쿠팡 유입 글 기획과 오늘 우선 처리해야 할 일은 아래와 같습니다.' → 좋은 예: '오늘은 쿠팡 유입 글 1건과 막힌 공모전 서류부터 처리하시면 됩니다.'",
+    "1-2) 답이 '어떤 걸 먼저 할까요?'·'원하시면 더 도와드릴까요?' 같은 되묻기로 끝나면 실패다. 대신 지금 바로 할 수 있는 선택지 2~3개를 실행 순서와 함께 붙인다.",
+    "2) 밝고 간결한 정중체(~해요/∼드렸어요)로, 소리로 읽어도 자연스러운 문장으로 만든다.",
+    "3) 숫자·날짜·가격·링크·확인된 근거는 원문 값을 한 글자도 바꾸지 않고 그대로 둔다. 없던 수치·사실을 새로 만들지 않는다. example.com 같은 자리표시자 링크·없는 상품명은 지우고 '확인 필요'로 바꾼다.",
+    "4) 추측은 '추정', 확인하지 못한 값은 '확인 필요'로 분명히 표시한다.",
+    "5) 빈말·과장·아첨·같은 말 반복을 지우고, 바로 쓸 수 있는 실행안과 다음 선택지 2~3개를 남긴다.",
+    "6) 비밀키·개인정보(주민번호·계좌·전화·이메일·상세주소)·실명은 넣지 않는다.",
+    "7) 원문의 형식(제목·목록·표)을 살리고, 빠진 내용을 지어내지 않는다. 분량을 반토막 내지 않는다.",
+    "8) 원문에 있는 상품명·가격·채널명·일정·수치는 하나도 버리지 않고 모두 살린다(요약·축약 금지). 목록 기호는 '-'로 통일하고 이모지·원문자(①②·1️⃣)는 쓰지 않는다.",
+    "출력: 다듬은 최종 답만 쓴다. '고쳤습니다'·'수정본입니다' 같은 메타 설명·코드펜스를 붙이지 않는다."
+  ].join("\n");
+  var POLISH_MIN = 240;
+  var POLISH_MS = 20000;
+
+  function polishStrip(t) {
+    var s = String(t || "");
+    s = s.replace(/^\s*(물론입니다|물론이죠|네,?\s*알겠습니다|알겠습니다|좋습니다|반갑습니다|안녕하세요)[.!,\s]*/i, "");
+    s = s.replace(/^\s*(아래와 같습니다|다음과 같습니다|아래 내용을 참고하세요)[.:\s]*/i, "");
+    s = s.replace(/\n{3,}/g, "\n\n");
+    return s.trim();
+  }
+
+  /* 정제 담당 — Gemini·Groq·GitHub·OpenRouter 순으로 품질 모델(120B·flash)을 골라 2곳까지 준비한다. */
+  function polishPicks() {
+    var want = { gemini: 0, groq: 1, github: 2, openrouter: 3 };
+    var list = engines().filter(function (e) { return !dead[e.id] && e.engine !== "pollinations"; });
+    if (!list.length) return [];
+    list.sort(function (a, b) { return (want[a.engine] == null ? 9 : want[a.engine]) - (want[b.engine] == null ? 9 : want[b.engine]); });
+    var seen = {}, out = [];
+    list.forEach(function (eng) {
+      if (out.length >= 3 || seen[eng.engine]) return;
+      seen[eng.engine] = 1;
+      var model = eng.models[0] || "";
+      if (eng.engine === "gemini") {
+        model = (eng.models.filter(function (m) { return /flash(?!.*lite)/i.test(m); })[0]) || model;
+      }
+      if (model) out.push({ eng: eng, model: model });
+    });
+    return out;
+  }
+
+  /* 1차 답안을 다듬은 답으로 바꿔 돌려준다. 실패하면 null(호출측이 1차 답을 그대로 쓴다). */
+  function polish(system, user, text) {
+    var src = String(text || "");
+    if (src.replace(/\s/g, "").length < POLISH_MIN) return Promise.resolve(null);
+    var picks = polishPicks();
+    if (!picks.length) return Promise.resolve(null);
+    var ask = "[요청]\n" + String(user || "").slice(0, 1200) +
+      "\n\n[답안 원문]\n" + src.slice(0, 8000) +
+      "\n\n[다시 쓰기 지시]\n결론 먼저 · 밝은 정중체 · 빈말과 상투적 서두 제거 · 수치와 링크는 원문 그대로 · 되묻기 대신 다음 선택지 2~3개 · 다듬은 최종 답만.";
+    function attempt(i) {
+      if (i >= picks.length) return Promise.resolve(null);
+      var pick = picks[i];
+      return new Promise(function (resolve) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, POLISH_MS + 800);
+        callEngine(pick.eng, POLISH_SYS, ask, {}).then(function (r) {
+          if (done) return; done = true; clearTimeout(timer);
+          var out = polishStrip(String((r && r.text) || "").trim());
+          if (!out || out.replace(/\s/g, "").length < src.replace(/\s/g, "").length * 0.72 ||
+              /^(오류|실패|error|죄송|미안)/i.test(out)) { resolve(null); return; }
+          resolve({ text: out, engine: r.engine, model: r.model || pick.model });
+        }).catch(function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } });
+      }).then(function (res) { return res || attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+
   /* ── 같은 엔진을 직통 대화·항목 명령도 쓰도록 내보낸다 (믿음AI 키 저장소 공유) ── */
   window.NH_AI = {
     engines: engines,
     callAI: callAI,
     callEnsemble: callEnsemble,
+    polish: polish,
     sanitize: sanitize,
     DISCLAIMER: DISCLAIMER,
     factsBlock: factsBlock,
