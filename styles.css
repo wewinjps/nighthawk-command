@@ -565,6 +565,11 @@ body.no-scroll{overflow:hidden}
 .chat-empty b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
 .chat-row{display:flex;max-width:100%}
 .chat-row.me{justify-content:flex-end}
+/* 질문 말풍선 바로 아래에 답변이 붙게(간격 최소) */
+.chat-row{margin:0 0 6px}
+.chat-row.me{margin-bottom:2px}
+.chat-row.ai{margin-top:0}
+.chat-empty{margin:0}
 .chat-bubble{
   max-width:92%;min-width:0;padding:10px 12px;border-radius:14px;font-size:12.8px;line-height:1.62;
   overflow-wrap:anywhere;word-break:break-word;

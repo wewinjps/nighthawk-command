@@ -883,9 +883,17 @@
     chat.forEach(function (m) { log.appendChild(chatRow(m)); });
     scrollChat();
   }
+  /* 2026-12-13 대표 지시: "AI 답변은 질문 바로 밑에서부터" —
+     마지막 질문 말풍선을 화면 위쪽에 고정하고, 답변은 그 직하단에서 자라게 본다(긴 답변도 시선이 이어진다). */
   function scrollChat() {
     var log = $("#chatLog");
-    if (log) log.scrollTop = log.scrollHeight;
+    if (!log) return;
+    var me = null, rows = log.querySelectorAll(".chat-row.me");
+    if (rows.length) me = rows[rows.length - 1];
+    if (!me) { log.scrollTop = log.scrollHeight; return; }
+    var target = me.offsetTop - 8;
+    var max = Math.max(0, log.scrollHeight - log.clientHeight);
+    log.scrollTop = Math.max(0, Math.min(max, target));
   }
   function appendChat(m) {
     chat.push(m);

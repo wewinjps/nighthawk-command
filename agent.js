@@ -3898,8 +3898,17 @@
       refs.sum.appendChild(r);
       var n = el("div", "ag-rights", "결과물의 권리는 창작자(장평세 / MoneyArchiveLab)에게 있습니다. 0원·무료 엔진만 사용했습니다.");
       refs.sum.appendChild(n);
-      document.getElementById("agOutCard").hidden = false;
-      if (!quiet) { try { document.getElementById("agOutCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+      var oc = document.getElementById("agOutCard");
+      oc.hidden = false;
+      /* 2026-12-13 대표 지시: "AI 답변은 질문 바로 밑에서부터" —
+         결과 카드를 입력(질문) 카드 바로 아래로 옮겨, 폰에서도 입력 → 답변이 한 화면에 이어진다. */
+      try {
+        var taskCard = root && root.querySelector ? root.querySelector(".ag-task") : null;
+        if (taskCard && taskCard.parentNode && taskCard.nextElementSibling !== oc) {
+          taskCard.parentNode.insertBefore(oc, taskCard.nextElementSibling);
+        }
+      } catch (e) {}
+      if (!quiet) { try { oc.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
     }
 
     function note(msg, show) {
