@@ -395,6 +395,24 @@ def main() -> int:
                   f"{(ext.get('skipped') or ext.get('note') or '')}"[:180])
     except Exception as exc:                            # noqa: BLE001
         print(f"[finalize] 외부 발행 실패(회차는 계속): {type(exc).__name__}: {exc}")
+    # ── 4-B-3. SNS 무인 발행 배관 (2026-12-13) ──
+    #   대기열 카드 1건을 골라 카드(Pillow)·쇼츠(ffmpeg)를 만들고 공개 URL 을 확보한 뒤
+    #   공식 API(인스타 Graph·유튜브 Data v3)로 **실제로 게시**한다.
+    #   하루 상한(platform_rate_guard: 인스타 2 · 유튜브 1)·보안 게이트·TOP50 을 먼저 통과해야 한다.
+    #   성공하면 pending_publish.mark_done 이 대기열 '완료' + 실제 URL 을 남기고,
+    #   하루 보고의 kind:"실행"(대시보드 게시·제출 완료)이 올라간다. 실패해도 회차는 계속된다.
+    soc = {"ok": False, "sent": [], "skipped": []}
+    try:
+        import social_dispatch as SD  # noqa: E402
+        soc = SD.run(only=("instagram", "youtube"), max_items=1)
+        if soc.get("sent"):
+            print(f"[finalize] 📮 SNS 실제 게시 {len(soc['sent'])}건 · " +
+                  ", ".join(f"{s.get('channel')}→{s.get('url')}" for s in soc["sent"]))
+        else:
+            why = (soc.get("skipped") or [{}])[0].get("why") or "후보 없음"
+            print(f"[finalize] SNS 게시 0건 — {why}"[:220])
+    except Exception as exc:                            # noqa: BLE001
+        print(f"[finalize] SNS 발행 실패(회차는 계속): {type(exc).__name__}: {exc}")
     # ── 4-C. 피클 추천코드 자동 리셋 (2026-12-12 대표 지시 #31839) ──
     #   코드/버전이 바뀌었으면 대기열의 '구코드 홍보물'을 폐기하고, 이번 회차 카드도 새 코드로 다시 만든다.
     #   바뀐 게 없으면 아무것도 쓰지 않는다(불필요한 커밋·크레딧 0).

@@ -143,6 +143,50 @@ def font(size: int, bold: bool = True):
     return ImageFont.truetype(p, size)
 
 
+def ensure_pillow() -> str:
+    """Pillow 없으면 이 실행 환경에 설치한다(0원·러너 안에서만). 오류문구를 돌려준다."""
+    try:
+        import PIL  # noqa: F401
+        return ""
+    except Exception:                                     # noqa: BLE001
+        pass
+    try:
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
+                            "Pillow"], capture_output=True, text=True, timeout=180)
+        import importlib
+        importlib.invalidate_caches()
+        import PIL  # noqa: F401
+        return ""
+    except Exception as exc:                              # noqa: BLE001
+        return f"Pillow 설치 실패: {type(exc).__name__}: {exc}"[:160]
+
+
+def ensure_font() -> str:
+    """한국어 폰트가 없으면 fonts-nanum 을 설치한다(러너 sudo). 오류문구를 돌려준다."""
+    if _font_path(True):
+        return ""
+    try:
+        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"], capture_output=True, timeout=120)
+        subprocess.run(["sudo", "-n", "apt-get", "install", "-y", "-qq", "fonts-nanum"],
+                       capture_output=True, timeout=180)
+    except Exception as exc:                              # noqa: BLE001
+        return f"폰트 설치 실패: {type(exc).__name__}: {exc}"[:160]
+    return "" if _font_path(True) else "한국어 폰트 없음(fonts-nanum 미설치)"
+
+
+def ensure_ffmpeg() -> str:
+    """ffmpeg 가 없으면 설치한다. 그래도 없으면 유튜브는 건너뛴다."""
+    if _ffmpeg():
+        return ""
+    try:
+        subprocess.run(["sudo", "-n", "apt-get", "update", "-qq"], capture_output=True, timeout=120)
+        subprocess.run(["sudo", "-n", "apt-get", "install", "-y", "-qq", "ffmpeg"],
+                       capture_output=True, timeout=300)
+    except Exception as exc:                              # noqa: BLE001
+        return f"ffmpeg 설치 실패: {type(exc).__name__}: {exc}"[:160]
+    return "" if _ffmpeg() else "ffmpeg 없음 — 유튜브 건너뜀"
+
+
 # ── 카드 문안(상품별 설계) ────────────────────────────────────────────────────
 #  대기열 카드 본문에서 뽑아 쓴다. 확인하지 않은 수치·효과는 쓰지 않는다.
 PLANS = {
@@ -483,7 +527,7 @@ def _http(url: str, timeout: int = 12) -> tuple[int, str]:
         return 0, ""
 
 
-def publish_asset(path_rel: str, timeout: int = 210) -> dict:
+def publish_asset(path_rel: str, timeout: int = 120) -> dict:
     """assets/... 를 커밋·푸시하고 공개 URL 이 실제로 열릴 때까지 기다린다."""
     import live_publish as LP
     git = LP._git(["assets/social"], f"chore(social): 발행 카드 이미지 {os.path.basename(path_rel)}")
@@ -620,6 +664,21 @@ def _draft_title(item: dict) -> str:
 def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         max_items: int = 1) -> dict:
     out = {"ok": True, "at": _iso(), "sent": [], "skipped": [], "dry": dry}
+    # 실제 게시는 Actions 안에서만 — 로컬 실행이 계정에 글을 올리지 않게 막는다.
+    if not dry and not live and os.environ.get("GITHUB_ACTIONS") != "true":
+        out["skipped"].append({"channel": "all", "why": "로컬 실행 — 실제 게시는 GitHub Actions 에서만"})
+        return out
+    if not dry and os.environ.get("GITHUB_ACTIONS") != "true" and os.environ.get("NH_SOCIAL_ALLOW_LOCAL") != "1":
+        out["skipped"].append({"channel": "all", "why": "러너 밖 — 실제 게시 안 함(NH_SOCIAL_ALLOW_LOCAL=1 이면 예외)"})
+        return out
+    # 생성 도구는 필요할 때만 설치한다(0원).
+    deps = {"pillow": ensure_pillow(), "font": ensure_font(), "ffmpeg": ensure_ffmpeg()}
+    out["deps"] = deps
+    if deps["pillow"] or deps["font"]:
+        out["ok"] = True
+        out["skipped"].append({"channel": "all", "why": f"생성 도구 없음 — {deps['pillow'] or deps['font']}"})
+        print(f"[social] 생성 도구 없음 — 건너뜀: {deps['pillow'] or deps['font']}")
+        return out
     ledger = load_ledger()
     for ch in only:
         made = 0
@@ -632,6 +691,10 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                 print(f"[social] 건너뜀({ch}) {gate['why']} · {item.get('title', '')[:40]}")
                 continue
             try:
+                if ch == "youtube" and not _ffmpeg():
+                    out["skipped"].append({"channel": ch, "id": item.get("id"), "why": "ffmpeg 없음"})
+                    print("[social] 건너뜀(유튜브) ffmpeg 없음")
+                    continue
                 res = (publish_instagram if ch == "instagram" else publish_youtube)(item, dry=dry)
             except Exception as exc:                      # noqa: BLE001 - 한 채널 실패가 회차를 멈추지 않는다
                 res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:240]}
