@@ -52,11 +52,14 @@ OUT = os.path.join(ROOT, "data", "_outbox", "yt")
 HUB_GUMROAD = "https://moneyarchivelab.gumroad.com"
 HUB_LINKTREE = "https://litt.ly/moneyarchivelab"
 
-SLIDE_SEC = 5.0            # 장면당 초
+SLIDE_SEC = 5.0            # 장면당 초(기본)
+BOOK_SLIDE_SEC = 2.8       # 책 소개 숏폼 기본 컷 길이 — 2~3초 리듬(2026-12-13 대표 지시 '다른 이들 영상 참고')
 MIN_SLIDE_INK = 0.005      # PNG 글자 픽셀 ≥ 0.5%
 MIN_FRAME_INK = 0.004      # 인코딩 프레임 글자 픽셀 ≥ 0.4%
 MIN_SECONDS = 15
 MAX_SECONDS = 61
+LANGS = ("ko", "en", "ja", "es")
+LANG_NAME = {"ko": "한국어", "en": "English", "ja": "日本語", "es": "Español"}
 
 
 def now() -> datetime:
@@ -107,6 +110,27 @@ def font(size: int, name: str = "NanumGothic-Bold"):
     f = ImageFont.truetype(p, size)
     _FONT_CACHE[key] = f
     return f
+
+
+def slide_seconds(script: dict) -> list[float]:
+    """장면별 길이(초). script['slide_sec'] 또는 장면별 'sec' 로 컷 리듬을 정한다.
+
+    책 소개 숏폼은 2~3초 컷이 기본(벤치마킹: 인기 책 요약 쇼츠는 2~3초에 한 줄씩 넘긴다).
+    장면마다 'sec' 를 주면 후킹 1.5초·여운 3초처럼 감정선에 따라 늘리고 줄일 수 있다.
+    """
+    base = script.get("slide_sec")
+    try:
+        base = float(base) if base else (BOOK_SLIDE_SEC if script.get("format") == "book_fact_20s" else SLIDE_SEC)
+    except (TypeError, ValueError):
+        base = SLIDE_SEC
+    out: list[float] = []
+    for sl in script.get("slides") or []:
+        try:
+            s = float(sl.get("sec") or base)
+        except (TypeError, ValueError):
+            s = base
+        out.append(max(0.8, min(8.0, s)))
+    return out
 
 
 def font_coverage(text: str, name: str) -> list[str]:
@@ -160,6 +184,12 @@ def _gradient(w: int, h: int, top, bottom):
         col = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
         for x in range(w):
             px[x, y] = col
+    # 다크 그라데이션 밴딩 방지 — 아주 약한 노이즈 디더(인코딩 후 제이층이 보이지 않게).
+    try:
+        noise = Image.effect_noise((w, h), 22).convert("RGB")
+        img = Image.blend(img, noise, 0.035)
+    except Exception:                                      # noqa: BLE001 - 디더 실패는 치명적이지 않음
+        pass
     return img
 
 
@@ -184,11 +214,124 @@ def _wrap(draw, text: str, fnt, maxw: int) -> list[str]:
     return [ln for ln in out if ln.strip()] or [""]
 
 
+def _fit_head(d, text: str, font_name: str, maxw: int, sizes=(124, 112, 100, 90, 80), max_lines: int = 3):
+    """굵고 짧은 중앙 자막 — 줄 수에 맞는 가장 큰 글씨를 고른다(12~24자 기준)."""
+    for size in sizes:
+        fnt = font(size, font_name)
+        lines = _wrap(d, text, fnt, maxw)
+        if len(lines) <= max_lines:
+            return fnt, lines, size
+    fnt = font(sizes[-1], font_name)
+    return fnt, _wrap(d, text, fnt, maxw)[:max_lines], sizes[-1]
+
+
+def render_book_slide(ch: dict, slide: dict, path: str, *, with_text: bool = True,
+                      size=(1080, 1920), index: int = 0, total: int = 4) -> str:
+    """책 소개 숏폼 전용 장면 — 화면 중앙에 굵고 짧은 자막, 마지막은 책 표지형 엔딩 카드.
+
+    벤치마킹(2026-12-13): 인기 책 요약・BookTok 쇼츠는 ① 왼쪽 정렬 문단이 아니라 중앙 한 줄,
+    ② 2~3초에 한 번씩 문장이 바뀌고, ③ 감정선 피크에서 책 제목 카드로 넘어가며,
+    ④ 마지막에 '더 보려면 설명란・고정 댓글 링크'로 닫는다. 그 문법만 가져오고 문안은 100% 자체 작성이다.
+    """
+    from PIL import ImageDraw
+    th = ch.get("theme") or {}
+    W, H = size
+    top, bot = _hex(th.get("bg_top"), (42, 33, 28)), _hex(th.get("bg_bottom"), (18, 13, 10))
+    accent, accent_ink = _hex(th.get("accent"), (229, 201, 168)), _hex(th.get("accent_ink"), (42, 29, 16))
+    ink, ink_sub = _hex(th.get("ink"), (251, 246, 240)), _hex(th.get("ink_sub"), (203, 187, 168))
+    head_font, body_font = th.get("font_head", "NanumGothic-Bold"), th.get("font_body", "NanumGothic-Regular")
+
+    img = _gradient(W, H, top, bot)
+    d = ImageDraw.Draw(img)
+    dark = tuple(max(0, min(255, int(c * 1.5) + 8)) for c in top)
+    d.ellipse([W - 300, -240, W + 320, 340], fill=dark)
+    d.ellipse([-280, H - 640, 320, H - 40], fill=dark)
+
+    m = 96
+    cx = W // 2
+    kicker = str(slide.get("kicker") or "").strip()
+    y = 176
+    if kicker:
+        kf = font(32, body_font)
+        kw = d.textlength(kicker, font=kf)
+        d.rounded_rectangle([cx - kw / 2 - 22, y, cx + kw / 2 + 22, y + 52], radius=26, fill=accent)
+        if with_text:
+            d.text((cx, y + 26), kicker, font=kf, fill=accent_ink, anchor="mm")
+        y += 84
+
+    head = str(slide.get("head") or "")
+    sub = str(slide.get("sub") or "")
+    en = str(slide.get("en") or "")
+    kind = str(slide.get("kind") or "")
+
+    if kind == "cover":
+        # 책 표지형 엔딩 카드 — 실제 표지 이미지는 쓰지 않고(저작권) 제목으로 만든 카드.
+        box = [m + 60, 470, W - m - 60, 1380]
+        d.rounded_rectangle(box, radius=18, fill=tuple(min(255, c + 14) for c in top), outline=accent, width=4)
+        inner = [box[0] + 40, box[1] + 44, box[2] - 40, box[3] - 44]
+        d.rounded_rectangle(inner, radius=10, outline=accent, width=1)
+        hf, head_lines, _sz = _fit_head(d, head, head_font, box[2] - box[0] - 120, sizes=(96, 88, 78, 70), max_lines=4)
+        line_h = int(hf.size * 1.26)
+        ty = box[1] + (box[3] - box[1] - line_h * len(head_lines)) // 2 - 40
+        if with_text:
+            for line in head_lines:
+                d.text((cx, ty + line_h // 2), line, font=hf, fill=ink, anchor="mm")
+                ty += line_h
+            d.rounded_rectangle([cx - 60, ty + 26, cx + 60, ty + 30], radius=2, fill=accent)
+            ty += 44
+            if sub:
+                d.text((cx, ty + 24), sub, font=font(38, body_font), fill=ink_sub, anchor="mm")
+        if with_text:
+            d.text((cx, box[3] + 74), en or "구매 링크 · 설명란 & 고정 댓글",
+                   font=font(34, body_font), fill=accent, anchor="mm")
+    else:
+        maxw = W - m * 2
+        hf, head_lines, _sz = _fit_head(d, head, head_font, maxw)
+        sf = font(44, body_font)
+        sub_lines = _wrap(d, sub, sf, maxw)[:2] if sub else []
+        ef = font(34, body_font)
+        en_lines = _wrap(d, en, ef, maxw)[:2] if en else []
+        line_h = int(hf.size * 1.22)
+        block = len(head_lines) * line_h + (34 + len(sub_lines) * 64 if sub_lines else 0) + (28 + len(en_lines) * 48 if en_lines else 0)
+        ty = int(H * 0.47 - block / 2)
+        # 중심 축 — 글자 왼쪽에 짧은 강조선(중앙 정렬의 넋을 잃지 않게)
+        d.rounded_rectangle([cx - 34, ty - 52, cx + 34, ty - 45], radius=3, fill=accent)
+        if with_text:
+            for line in head_lines:
+                d.text((cx, ty + line_h // 2), line, font=hf, fill=ink, anchor="mm")
+                ty += line_h
+            if sub_lines:
+                ty += 34
+                for line in sub_lines:
+                    d.text((cx, ty + 26), line, font=sf, fill=ink_sub, anchor="mm")
+                    ty += 64
+            if en_lines:
+                ty += 28
+                for line in en_lines:
+                    d.text((cx, ty + 20), line, font=ef, fill=accent, anchor="mm")
+                    ty += 48
+
+    foot = str(ch.get("handle") or "")
+    if with_text and foot:
+        d.text((cx, H - 300), foot, font=font(28, body_font), fill=ink_sub, anchor="mm")
+        d.text((cx, H - 258), str(ch.get("name") or ""), font=font(22, body_font), fill=(130, 118, 104), anchor="mm")
+        dots_x = cx - (total - 1) * 13
+        for i in range(total):
+            dx = dots_x + i * 26
+            col = accent if i == index else (88, 78, 68)
+            d.ellipse([dx, H - 210, dx + 12, H - 198], fill=col)
+
+    img.save(path, "PNG", optimize=True)
+    return path
+
+
 def render_slide(ch: dict, slide: dict, path: str, *, with_text: bool = True,
                  size=(1080, 1920), index: int = 0, total: int = 4) -> str:
     """한 장면. with_text=False 는 '글자만 뺀 배경' — 글자 픽셀 검증의 기준 이미지."""
     from PIL import ImageDraw
     th = ch.get("theme") or {}
+    if str(th.get("layout") or "") == "center":
+        return render_book_slide(ch, slide, path, with_text=with_text, size=size, index=index, total=total)
     W, H = size
     top, bot = _hex(th.get("bg_top"), (13, 31, 26)), _hex(th.get("bg_bottom"), (7, 19, 15))
     accent, accent_ink = _hex(th.get("accent"), (124, 232, 176)), _hex(th.get("accent_ink"), (11, 43, 33))
@@ -427,6 +570,155 @@ def synth_audio(style: str, seconds: float, out_wav: str, *, sr: int = 44100,
 
 
 # ════════════════════════════════════════════════════════════════════════════
+# 3-b. 내레이션 (edge-tts · 0원) — 중저음·느린 호흡 45초
+#   벤치마킹(철학하루 2026-12-13): 속사포가 아니라 낮게 깔리는 중저음, 한 문장마다
+#   반 박자 쉼이 있는 읽기. 그래서 rate -12% · pitch -8Hz 로 잡고, 문장 사이에 0.3~0.4초를 둔다.
+#   기계식 TTS 금지 원칙은 '자연스럽지 않은 TTS'를 막는 것이다 — 신경망 음성 + 낮은 톤 + 느린 속도만 쓴다.
+# ════════════════════════════════════════════════════════════════════════════
+VOICE = {"ko": "ko-KR-InJoonNeural", "en": "en-US-AndrewNeural",
+         "ja": "ja-JP-KeitaNeural", "es": "es-ES-AlvaroNeural"}
+TTS_RATES = ("-12%", "-6%", "+0%", "+8%")
+TTS_PITCH = "-8Hz"
+
+
+def narration_text(sl: dict) -> str:
+    """한 장면에서 읽을 한 문장. say 가 있으면 그걸, say 가 빈 문자열이면 침묵(호흡), 없으면 head.
+
+    화면 자막(head·sub)과 입으로 읽는 말(say)을 따로 둔다 — 자막은 길어도 되지만
+    내레이는 한 문장 8~15자여야 45초 안에 무게감 있게 들어간다(철학하루 톤).
+    """
+    if "say" in sl:
+        t = str(sl.get("say") or "").strip()
+    else:
+        t = str(sl.get("head") or "").strip()
+    t = re.sub(r"\s*\n\s*", " ", t)
+    t = re.sub(r"[—–]", ",", t)
+    return t.strip()
+
+
+def tts_clip(text: str, out_mp3: str, *, lang: str = "ko", rate: str = TTS_RATES[0]) -> dict:
+    """edge-tts 로 한 문장을 mp3 로 만든다(로컬 파일 캐시 — 같은 문장은 다시 만들지 않는다)."""
+    if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1200:
+        return {"ok": True, "path": out_mp3, "cached": True}
+    voice = VOICE.get(lang, VOICE["ko"])
+    cmd = [sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate}",
+           f"--pitch={TTS_PITCH}", "--text", text, "--write-media", out_mp3]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+    except Exception as exc:                                  # noqa: BLE001
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+    if r.returncode != 0 or not os.path.exists(out_mp3) or os.path.getsize(out_mp3) < 1200:
+        return {"ok": False, "error": (r.stderr or r.stdout or "")[-200:]}
+    return {"ok": True, "path": out_mp3}
+
+
+def media_seconds(path: str) -> float:
+    fp = ffprobe()
+    if not fp:
+        return 0.0
+    r = subprocess.run([fp, "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                       capture_output=True, text=True, timeout=60)
+    try:
+        return float((r.stdout or "0").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def plan_narration(script: dict, ch: dict, workdir: str) -> dict:
+    """장면별 내레이션 음성·길이 계획. 합이 50초를 넘으면 속도를 올리거나 팩트 장면을 줄인다."""
+    lang = str(((ch.get("global") or {}).get("primary")) or ch.get("language") or "ko")
+    slides = list(script.get("slides") or [])
+    last_error = ""
+    for rate in TTS_RATES:
+        while True:
+            clips, durs = [], []
+            planned = slide_seconds(script)
+            for i, sl in enumerate(slides):
+                text = narration_text(sl)
+                if not text:
+                    clips.append("")
+                    durs.append(float(planned[min(i, len(planned) - 1)]))
+                    continue
+                c = tts_clip(text, os.path.join(workdir, f"n{i}-{abs(hash(text)) % 99999}-{rate.replace('%', '').replace('+', 'p').replace('-', 'm')}.mp3"), lang=lang, rate=rate)
+                if not c.get("ok"):
+                    last_error = c.get("error") or ""
+                    clips.append("")
+                    durs.append(float(planned[min(i, len(planned) - 1)]))
+                    continue
+                d = media_seconds(c["path"])
+                clips.append(c["path"])
+                durs.append(round(max(1.2, d + 0.26), 2))
+            total = round(sum(durs), 2)
+            if total <= 49.0:
+                if not any(clips):
+                    return {"ok": False, "error": "내레이션 음성을 하나도 만들지 못했어요 — " + (last_error or "edge-tts 실패"),
+                            "clips": [], "durs": [], "seconds": 0}
+                return {"ok": True, "clips": clips, "durs": durs, "seconds": total, "rate": rate,
+                        "lang": lang, "voice": VOICE.get(lang), "slides": slides}
+            # 49초 초과 — 팩트 장면을 하나 줄여 다시 시도(마지막 팩트부터).
+            fact_idx = [i for i, s in enumerate(slides) if str(s.get("kicker") or "").startswith("팩트")]
+            if len(fact_idx) > 3:
+                drop = fact_idx[-1]
+                slides = [s for j, s in enumerate(slides) if j != drop]
+                script = dict(script, slides=slides)
+                continue
+            break
+    return {"ok": False, "error": "내레이션 길이를 49초 안으로 맞추지 못했어요 — " + (last_error or "문장이 너무 깁니다"),
+            "clips": [], "durs": [], "seconds": 0}
+
+
+def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, *, sr: int = 44100) -> dict:
+    """문장 음성을 장면 시작점에 놓아 하나의 트랙으로 만든다(무음 구간은 계획된 길이)."""
+    import numpy as np
+    total = float(sum(durs))
+    buf = np.zeros(int(round(total * sr)) + sr, dtype=np.float32)
+    ff = ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    t = 0.0
+    for clip, d in zip(clips, durs):
+        if clip and os.path.exists(clip):
+            r = subprocess.run([ff, "-v", "quiet", "-i", clip, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+                               capture_output=True, timeout=120)
+            if r.returncode == 0 and r.stdout:
+                pcm = np.frombuffer(r.stdout, dtype="<f4").copy()
+                fade = int(0.03 * sr)
+                if len(pcm) > fade * 2:
+                    pcm[:fade] *= np.linspace(0, 1, fade)
+                    pcm[-fade:] *= np.linspace(1, 0, fade)
+                i0 = int(round(t * sr))
+                i1 = min(len(buf), i0 + len(pcm))
+                buf[i0:i1] += pcm[:i1 - i0]
+        t += d
+    peak = float(np.max(np.abs(buf))) or 1.0
+    buf = buf / peak * 0.72          # 내레이션 피크 -3dB 정도
+    pcm16 = np.clip(buf * 32767, -32768, 32767).astype("<i2")
+    with wave.open(out_wav, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm16.tobytes())
+    return {"ok": True, "path": out_wav, "seconds": round(total, 2)}
+
+
+def mix_bgm(bgm_wav: str, narration_wav: str, out_wav: str, *, bgm_gain: float = 0.16) -> dict:
+    """배경음은 낮게 깔고 내레이션을 앞으로 — 사람이 말하는 영상처럼 들리게."""
+    ff = ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    if not (os.path.exists(bgm_wav) and os.path.exists(narration_wav)):
+        return {"ok": False, "error": "음원 없음"}
+    cmd = [ff, "-y", "-i", bgm_wav, "-i", narration_wav, "-filter_complex",
+           f"[0:a]volume={bgm_gain}[b];[1:a]volume=1.0[n];[b][n]amix=inputs=2:duration=longest:normalize=0,"
+           f"loudnorm=I=-14:TP=-1.5:LRA=11[out]",
+           "-map", "[out]", "-ar", "44100", "-ac", "2", out_wav]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"믹스 실패: {r.stderr[-180:]}"}
+    return {"ok": True, "path": out_wav}
+
+
+# ════════════════════════════════════════════════════════════════════════════
 # 4. 영상 조립 + 검증 (ffmpeg / ffprobe)
 # ════════════════════════════════════════════════════════════════════════════
 def ffmpeg() -> str:
@@ -443,20 +735,27 @@ def ffprobe() -> str:
     return ""
 
 
-def build_video(pngs: list[str], wav: str, out_mp4: str, workdir: str, sec: float = SLIDE_SEC) -> dict:
-    """장면 PNG + WAV → 9:16 MP4(h264+aac). 무음이면 여기서 실패한다."""
+def build_video(pngs: list[str], wav: str, out_mp4: str, workdir: str,
+                sec: float | list[float] = SLIDE_SEC, fade: float = 0.18) -> dict:
+    """장면 PNG + WAV → 9:16 MP4(h264+aac). 무음이면 여기서 실패한다.
+
+    sec 에 장면별 길이 리스트를 주면 컷마다 다른 길이로 붙는다(책 숏폼 2~3초 리듬).
+    """
     ff = ffmpeg()
     if not ff:
         return {"ok": False, "error": "ffmpeg 없음"}
     if not pngs:
         return {"ok": False, "error": "장면 없음"}
+    durs = list(sec) if isinstance(sec, (list, tuple)) else [float(sec)] * len(pngs)
+    durs = [max(0.8, float(x)) for x in durs[:len(pngs)]] + [SLIDE_SEC] * max(0, len(pngs) - len(durs))
     clips = []
     for i, png in enumerate(pngs):
+        d = durs[i]
         clip = os.path.join(workdir, f"c{i}.mp4")
-        cmd = [ff, "-y", "-loop", "1", "-i", png, "-t", f"{sec}", "-r", "30",
+        cmd = [ff, "-y", "-loop", "1", "-i", png, "-t", f"{d}", "-r", "30",
                "-vf", (f"scale=1080:1920,format=yuv420p,"
-                       f"fade=t=in:st=0:d=0.4,fade=t=out:st={sec - 0.4:.2f}:d=0.4"),
-               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", clip]
+                       + (f"fade=t=in:st=0:d={fade},fade=t=out:st={max(0, d - fade):.2f}:d={fade}" if fade else "setsar=1")),
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", clip]
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
             return {"ok": False, "error": f"장면 {i} 인코딩 실패: {r.stderr[-180:]}"}
@@ -472,7 +771,7 @@ def build_video(pngs: list[str], wav: str, out_mp4: str, workdir: str, sec: floa
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         return {"ok": False, "error": f"합치기 실패: {r.stderr[-180:]}"}
-    return {"ok": True, "path": out_mp4, "seconds": round(sec * len(pngs), 2),
+    return {"ok": True, "path": out_mp4, "seconds": round(sum(durs), 2), "durs": durs,
             "bytes": os.path.getsize(out_mp4) if os.path.exists(out_mp4) else 0}
 
 
@@ -524,7 +823,8 @@ def frame_ink(mp4: str, at: float, bg_png: str, workdir: str) -> float:
     return sum(hist[31:]) / max(1, a.size[0] * a.size[1])
 
 
-def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: float) -> dict:
+def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: float,
+                 durs: list[float] | None = None) -> dict:
     """영상·오디오 스트림 + 프레임 글자 픽셀 + 무음 여부 — 업로드 전 마지막 관문."""
     problems: list[str] = []
     p = probe_video(mp4)
@@ -556,8 +856,11 @@ def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: floa
             problems.append(f"평균 음량 너무 낮음({lv.get('mean_db')}dB)")
 
     inks = []
+    t0 = 0.0
     for i, bg in enumerate(bgs):
-        at = i * SLIDE_SEC + SLIDE_SEC / 2
+        d = (durs[i] if durs and i < len(durs) else SLIDE_SEC)
+        at = t0 + d / 2
+        t0 += d
         r = frame_ink(mp4, at, bg, workdir)
         inks.append(round(r, 4))
         if r < MIN_FRAME_INK:
@@ -578,7 +881,8 @@ def copy_gate(ch_key: str, ch: dict, script: dict) -> tuple[bool, str]:
         for v in (script.get("i18n") or {}).values() if isinstance(v, dict))
     text = "\n".join([script.get("title", ""), script.get("caption", ""),
                      script.get("title_en", ""), script.get("caption_en", ""), i18n_text] +
-                     [f"{s.get('kicker', '')} {s.get('head', '')} {s.get('sub', '')} {s.get('en', '')}"
+                     [f"{s.get('kicker', '')} {s.get('head', '')} {s.get('sub', '')} {s.get('en', '')} "
+                      f"{s.get('ja', '')} {s.get('es', '')}"
                       for s in script.get("slides") or []])
     ok, why = CP.promo_block(text)
     if not ok:
@@ -777,7 +1081,10 @@ def book_comment(ch: dict) -> str:
 
 
 def caption_srt(ch: dict, script: dict, lang: str = "") -> str:
-    """장면 문안을 자막(.srt)으로. lang='en' 이면 영문 줄(없으면 문안 그대로)을 쓴다."""
+    """장면 문안을 자막(.srt)으로. lang: ko(기본)·en·ja·es — 장면별 현지어 줄을 쓴다.
+
+    타이밍은 장면별 길이(slide_seconds)를 누적해 잡는다 — 2~3초 컷에서도 자막이 어긋나지 않는다.
+    """
     def ts(sec: float) -> str:
         h, rem = divmod(int(sec), 3600)
         m, s = divmod(rem, 60)
@@ -785,15 +1092,17 @@ def caption_srt(ch: dict, script: dict, lang: str = "") -> str:
         return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
     rows = []
+    t = 0.0
     for i, sl in enumerate(script.get("slides") or []):
-        t0, t1 = i * SLIDE_SEC + 0.2, (i + 1) * SLIDE_SEC - 0.2
+        d = (slide_seconds(script)[i] if i < len(slide_seconds(script)) else SLIDE_SEC)
+        t0, t1 = t + min(0.15, d / 6), t + d - min(0.1, d / 12)
+        t += d
         head = re.sub(r"\s+", " ", str(sl.get("head") or "")).strip()
         sub = re.sub(r"\s+", " ", str(sl.get("sub") or "")).strip()
-        en = re.sub(r"\s+", " ", str(sl.get("en") or "")).strip()
-        if lang == "en":
-            text = en
+        if lang and lang != "ko":
+            text = re.sub(r"\s+", " ", str(sl.get(lang) or sl.get("en") or "")).strip()
             if not text:
-                continue                      # 영문 줄이 없으면 영어 자막을 만들지 않는다(빈 자막 금지)
+                text = " — ".join(x for x in (head, sub) if x)
         else:
             text = " — ".join(x for x in (head, sub) if x)
         rows.append(f"{len(rows) + 1}\n{ts(t0)} --> {ts(t1)}\n{text}\n")
@@ -846,6 +1155,7 @@ def _meta(ch: dict, script: dict) -> dict:
         ch_book = dict(ch, book=bk)
     desc += "\n\n" + _cta(lang if lang in ("ko", "en") else "en", ch_book)
     desc = desc.strip()[:4800]
+    comment = book_comment(ch_book) if (ch_book.get("book") or {}) else ""
 
     # 현지화 — 자기 나라 언어로 보이게(기준 언어는 제외, YouTube 규칙).
     locs: dict[str, dict] = {}
@@ -861,6 +1171,8 @@ def _meta(ch: dict, script: dict) -> dict:
 
     return {"title": title, "desc": desc, "tags": _search_tags(ch, script),
             "hashtags": hashtags, "localizations": locs,
+            "comment": comment, "book_title": script.get("book_title") or (ch.get("book") or {}).get("title", ""),
+            "book_author": script.get("book_author") or (ch.get("book") or {}).get("author", ""),
             "default_language": g.get("defaultLanguage") or ("en-US" if lang == "en" else "ko-KR"),
             "default_audio_language": g.get("defaultAudioLanguage") or ("en-US" if lang == "en" else "ko-KR"),
             "mode": mode, "primary": lang}
@@ -870,25 +1182,48 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     """영상 1편 생성 + 검증. 업로드는 하지 않는다."""
     workdir = os.path.join(OUT, ch_key, str(script.get("id") or "x"))
     os.makedirs(workdir, exist_ok=True)
+    # 내레이션(중저음·느린 호흡) — 길이를 먼저 정하고, 그 길이에 맞춰 장면을 자른다.
+    nar = None
+    if (ch.get("audio") or {}).get("narration") and script.get("narration", True):
+        nar = plan_narration(script, ch, workdir)
+        if not nar.get("ok"):
+            return {"ok": False, "stage": "내레이션", "error": nar.get("error")}
+        if len(nar["slides"]) != len(script.get("slides") or []):
+            script = dict(script, slides=nar["slides"])
     ok, why = copy_gate(ch_key, ch, script)
     if not ok:
         return {"ok": False, "stage": "문안 게이트", "error": why}
     v = verify_slides(ch, script, workdir)
     if not v["ok"]:
         return {"ok": False, "stage": "장면 검증", "error": "; ".join(v["problems"][:4]), "ink": v["ink"]}
-    seconds = SLIDE_SEC * len(script.get("slides") or [])
-    wav = os.path.join(workdir, "audio.wav")
-    aud = synth_audio((ch.get("audio") or {}).get("style", "ambient_night"), seconds, wav,
+    durs = (nar["durs"] if nar and nar.get("ok") else slide_seconds(script))
+    seconds = round(sum(durs), 2)
+    bgm_wav = os.path.join(workdir, "bgm.wav")
+    aud = synth_audio((ch.get("audio") or {}).get("style", "ambient_night"), seconds, bgm_wav,
                       gain_db=float((ch.get("audio") or {}).get("gain_db", -3)))
+    wav = bgm_wav
+    if nar and nar.get("ok"):
+        narr_wav = os.path.join(workdir, "narration.wav")
+        bn = build_narration_wav(nar["clips"], durs, narr_wav)
+        if not bn.get("ok"):
+            return {"ok": False, "stage": "내레이션 합성", "error": bn.get("error")}
+        mixed = os.path.join(workdir, "audio.wav")
+        mx = mix_bgm(bgm_wav, narr_wav, mixed, bgm_gain=float((ch.get("audio") or {}).get("bgm_gain", 0.16)))
+        if not mx.get("ok"):
+            return {"ok": False, "stage": "오디오 믹스", "error": mx.get("error")}
+        wav = mixed
     mp4 = os.path.join(workdir, f"{ch_key}-{script.get('id')}.mp4")
-    built = build_video(v["png"], wav, mp4, workdir)
+    fade = 0.0 if str((ch.get("theme") or {}).get("layout") or "") == "center" else 0.18
+    built = build_video(v["png"], wav, mp4, workdir, durs, fade=fade)
     if not built.get("ok"):
         return {"ok": False, "stage": "영상 조립", "error": built.get("error")}
-    ver = verify_video(mp4, v["bg"], workdir, expect_seconds=seconds)
+    ver = verify_video(mp4, v["bg"], workdir, expect_seconds=seconds, durs=durs)
     if not ver["ok"]:
         return {"ok": False, "stage": "영상 검증", "error": "; ".join(ver["problems"][:5]), "verify": ver}
     out = {"ok": True, "video": mp4, "seconds": built["seconds"], "bytes": built["bytes"],
-           "ink": v["ink"], "verify": ver, "audio": aud, **(_meta(ch, script))}
+           "ink": v["ink"], "verify": ver, "audio": aud, "durs": durs,
+           "narration": ({"voice": nar.get("voice"), "rate": nar.get("rate"), "lang": nar.get("lang")} if nar else None),
+           "frame_png": v["png"], **( _meta(ch, script))}
     if not keep:
         for p in v["png"] + v["bg"]:
             try:
@@ -926,20 +1261,20 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
     if r.get("ok") and r.get("video_id"):
         vid = r["video_id"]
         primary = made.get("primary") or "ko"
-        tracks = [(primary, "한국어" if primary == "ko" else "English")]
-        if made.get("mode") == "bilingual" and primary != "en":
-            tracks.append(("en", "English"))
-        for i, (code, name) in enumerate(tracks):
-            srt = caption_srt(ch, script, "en" if code == "en" else "")
+        order = [primary] + [c for c in ("en", "ja", "es") if c != primary]
+        i = 0
+        for code in order:
+            srt = caption_srt(ch, script, "" if code == primary else code)
             if not srt.strip():
                 caps[code] = {"ok": False, "skipped": "자막 문안 없음"}
                 continue
             try:
                 caps[code] = SP.youtube_caption_upload(
-                    vid, srt, language=code, name=name, is_draft=(i > 0),
+                    vid, srt, language=code, name=LANG_NAME.get(code, code), is_draft=(i > 0),
                     token_env=ch.get("token_env") or "YOUTUBE_REFRESH_TOKEN")
             except Exception as exc:                      # noqa: BLE001 - 자막 오류가 업로드를 되돌리지 않는다
                 caps[code] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:160]}
+            i += 1
     ledger = _ledger()
     ledger["items"] = (ledger.get("items") or []) + [{
         "at": _iso(), "channel": ch_key, "script": script.get("id"), "title": made["title"],

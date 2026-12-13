@@ -164,6 +164,29 @@
 
 **저작권·인물 기준** — 샘플·기존곡·타 작품 인용 0건, 멜로디·가사 자체 창작, 특정 가수 모창 금지. 심리 채널은 사례를 가상 인물로만 쓰고, 진단·치료 단정과 실명·실제 인물을 넣지 않습니다. 내레이션은 Typecast 등 자연스러운 음성만 쓰고 기계식 TTS는 쓰지 않습니다.
 
+### 📚 1.5.1 영상 라인 영구 기본 테마 — 베스트셀러 팩트 → 책 소개 + 구입 링크 (2026-12-13 대표 지시)
+
+"유튜브라 하면 동종업계(틱톡·릴스·페북 릴스)까지" + "계속 만들어서 나이트는 그 관련 업무에 집중" + "다른 이들 영상 참고" + "철학하루 스타일 중저음·45초 호흡" 지시를 코드로 고정했습니다.
+
+| 구성 | 파일 | 하는 일 |
+|---|---|---|
+| 책 풀(단일 출처) | `data/book-bank.json` | 6분류(관계·부자·심리·자기·철학·뇌) 18권. 책마다 훅·팩트·반전·여운·읽는 이유·닫는 문장·읽는 말(say)까지 |
+| 문안 생산기 | `scripts/book_shorts.py` | 회차마다 **안 쓴 책**을 분류 돌아가며 뽑아 45초 문안 생성 → 채널 설정·대기열 등록 (`--produce/--render/--package`) |
+| 렌더·검증 | `scripts/yt_channels.py` | 1080×1920 Pillow 렌더(중앙 굵은 자막) + **중저음 내레이션**(edge-tts `ko-KR-InJoonNeural`, pitch -8Hz, rate -12~-6%) + 자체 합성 앰비언트 BGM + loudnorm -14 LUFS + 글자픽셀·오디오·길이 검증 + 자막 ko/en/ja/es |
+| 진입점(래퍼) | `scripts/youtube_shorts_generator.py` | `--status / --next / --produce / --render / --package` |
+| 회차 연결 | `scripts/production_bank.py` `_yt_book_items()` | 30분 회차마다 마음백과 항목을 **책 숏츠 1 + 책 10분 해설 1**로 생산(책 풀이 비면 기존 심리 주제로 폴백) |
+
+**포맷(벤치마킹 결과)** — ① 0~1.5초 훅(결론의 절반) ② 2~3초 컷의 중앙 굵은 자막 ③ 감정선 피크에서 책 제목 카드 전환 ④ "더 자세한 문장은 고정 댓글 링크"로 닫기. 참고 채널: 철학하루(틱톡 46초·좋아요 2,421), 훔친책(쇼츠 39편·구독 12.9만), BookTok 책 요약. **문안은 100% 자체 작성**(원문 복제 0, 직접 인용 1문장 이내).
+
+**링크** — 설명란과 고정 댓글에 같은 주소를 넣습니다(리틀리 허브 `https://litt.ly/moneyarchivelab` + 쿠팡 도서 검색). 책별 제휴 단축 링크가 나오면 `data/youtube-channels.json` 의 `book.link` 한 곳만 바꾸면 됩니다.
+
+```bash
+python3 scripts/youtube_shorts_generator.py --status          # 책 풀·채널·대기열
+python3 scripts/book_shorts.py --produce 1                    # 문안+영상+대기열 한 번에
+python3 scripts/yt_channels.py --dry-run --channel maeum      # 검증만
+python3 scripts/yt_channels.py --live --channel maeum         # 토큰 있으면 업로드(자막 4개·고정 댓글 포함)
+```
+
 ---
 
 ## 1.5.1 🛡️ 공모전 지적재산권·법적 승계권 보호 원칙 (v2.4.0 · 2026-12-11 대표 지시)

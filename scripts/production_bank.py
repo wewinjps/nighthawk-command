@@ -3932,6 +3932,91 @@ def _yt_mind_short_body(t: tuple, salt: int) -> str:
     )
 
 
+def _yt_book_items(ch: dict, slot: int, wave: int, stamp: str, now: datetime, limit: int = 40) -> list:
+    """영구 기본 테마 — 베스트셀러·명저 핵심 팩트 → 책 소개 + 구입 링크 (2026-12-13 대표 지시).
+
+    매 회차(기본 30분)마다 data/book-bank.json 에서 아직 안 쓴 책을 뽑아
+    ① 45초 숏츠 문안을 만들어 data/youtube-channels.json 에 넣고(다음 yt-channels 회차가 렌더·업로드)
+    ② 같은 책으로 10분 해설 롱폼 개요 카드를 만든다.
+    책 풀이 비었거나 모듈이 없으면 빈 목록 — 호출부가 기존 심리 주제로 폴백한다.
+    """
+    try:
+        import book_shorts as BS                       # 같은 scripts/ 폴더
+    except Exception:                                  # noqa: BLE001 - 책 모듈이 없으면 기존 방식 유지
+        return []
+    books = BS.pick(2)
+    if not books:
+        return []
+    out: list = []
+    main = books[0]
+    script = BS.build_script(main)
+    installed = False
+    try:
+        cfg = BS.load(BS.CONFIG, {})
+        ch_cfg = (cfg.get("channels") or {}).get(BS.CHANNEL) or {}
+        if len(ch_cfg.get("scripts") or []) < limit:
+            BS.install(script)
+            installed = True
+    except Exception:                                  # noqa: BLE001
+        installed = False
+    facts = main.get("facts") or []
+    rows = "\n".join(f"{i + 1}. " + re.sub(r"\\s*\\n\\s*", " ", str(f[0])) + (" — " + str(f[1]) if len(f) > 1 and f[1] else "")
+                     for i, f in enumerate(facts[:3]))
+    body = "\n".join([
+        f"**책** {main.get('title')} · {main.get('author')} · {main.get('year')}",
+        f"**한 줄** {main.get('one_line')}",
+        "",
+        "**구성** 훅 1.5초 → 핵심 팩트 20초(2~3초 컷) → 반전 → 여운 → 책 제목 카드 → CTA",
+        f"**길이** {BS.script_seconds(script)}초 · 9:16 1080×1920 · 중저음 내레이션(rate -12%, pitch -8Hz)",
+        "",
+        "**핵심 팩트**",
+        rows,
+        "",
+        "**구입 경로(설명란 + 고정 댓글 같은 주소)**",
+        f"· {BS.BOOK_LINK}",
+        f"· 쿠팡 도서 검색: {script.get('book_search')}",
+        "· 고지: 이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다.",
+        "",
+        (f"**이번 회차 처리** 숏츠 문안 `{script['id']}` 를 채널 설정에 넣었습니다 — 다음 유튜브 회차가 렌더·검증 후 업로드합니다."
+         if installed else "**이번 회차 처리** 대기 문안이 상한(40건)에 가까워 문안 추가는 건너뛰고 카드만 만들었습니다."),
+        f"**본문 복제 0건** — 요약·해설은 자체 작성, 직접 인용은 짧게(1문장 이내).",
+    ])
+    out.append({
+        "id": f"yt-w{wave}-book-1-{stamp}", "kind": "책 소개 숏츠", "category": "youtube",
+        "track": ch["name"], "channel": ch["name"], "wave": wave, "wave_label": WAVE_LABEL[wave - 1],
+        "title": f"마음백과 숏츠 — {script['title'][:70]}", "body": body,
+        "cta": [{"label": "책 구입 경로(리틀리)", "url": BS.BOOK_LINK}],
+        "tags": ["유튜브", "숏츠", "책추천", main.get("category") or ""], "est_min": 25,
+        "made_at": now.isoformat(timespec="seconds"),
+        "book_id": main.get("id"), "script_id": script["id"],
+    })
+    if len(books) > 1:
+        b2 = books[1]
+        f2 = b2.get("facts") or []
+        outline = "\n".join(f"{i + 1}장 · " + re.sub(r"\\s*\\n\\s*", " ", str(f[0])) + " — 해설 3분"
+                            for i, f in enumerate(f2[:5]))
+        body2 = "\n".join([
+            f"**책** {b2.get('title')} · {b2.get('author')}",
+            f"**형식** 10분 해설 롱폼(9:16 세로 또는 16:9) · 도입 1분 → 5장 해설 → 마무리 1분",
+            "", "**5장 구성**", outline or "1장 · 책의 핵심 개념 — 해설 3분",
+            "", "**도입 1분 대본** 이 책이 던지는 질문 하나로 시작한다: "
+            + re.sub(r"\\s*\\n\\s*", " ", str((f2[0] if f2 else [""])[0])),
+            "**마무리 1분** 오늘 바로 해볼 한 가지 행동으로 닫고, 구입 경로와 재생목록을 안내한다.",
+            "",
+            f"**구입 경로** {BS.BOOK_LINK}",
+            "· 고지: 제휴 링크이며 구매 시 일정 수수료를 받을 수 있습니다.",
+        ])
+        out.append({
+            "id": f"yt-w{wave}-book-2-{stamp}", "kind": "책 해설 롱폼", "category": "youtube",
+            "track": ch["name"], "channel": ch["name"], "wave": wave, "wave_label": WAVE_LABEL[wave - 1],
+            "title": f"마음백과 롱폼 — 「{b2.get('title')}」 10분 해설", "body": body2,
+            "cta": [{"label": "책 구입 경로(리틀리)", "url": BS.BOOK_LINK}],
+            "tags": ["유튜브", "롱폼", "책해설", b2.get("category") or ""], "est_min": 45,
+            "made_at": now.isoformat(timespec="seconds"),
+        })
+    return out
+
+
 def build_youtube_packages(slot: int, now: datetime | None = None, wave: int = 1) -> list:
     """유튜브 3채널(해피트리·엘리시안·마음백과) 자동 제작 패키지 8건(한 겹).
 
@@ -3983,10 +4068,14 @@ def build_youtube_packages(slot: int, now: datetime | None = None, wave: int = 1
         _yt_music_short_body(ely, el, slot + 5), ["유튜브", "숏츠", el[1]], 20, "유튜브 스튜디오 열기")
 
     mt = _yt(MIND_TOPICS, slot + 11)
-    add(mind, "롱폼 해설", f"마음백과 롱폼 — 「{mt[0]}」 10분 심리 해설",
-        _yt_mind_long_body(mt, slot), ["유튜브", "롱폼", "심리", "인간관계"], 40, "유튜브 스튜디오 열기")
-    add(mind, "숏츠 대본", f"마음백과 숏츠 — 「{mt[0]}」 45초 대본",
-        _yt_mind_short_body(mt, slot), ["유튜브", "숏츠", "심리"], 20, "유튜브 스튜디오 열기")
+    book_items = _yt_book_items(mind, slot, wave, stamp, now)
+    if book_items:
+        items.extend(book_items)
+    else:                                              # 책 풀이 비었을 때만 기존 심리 주제로 폴백
+        add(mind, "롱폼 해설", f"마음백과 롱폼 — 「{mt[0]}」 10분 심리 해설",
+            _yt_mind_long_body(mt, slot), ["유튜브", "롱폼", "심리", "인간관계"], 40, "유튜브 스튜디오 열기")
+        add(mind, "숏츠 대본", f"마음백과 숏츠 — 「{mt[0]}」 45초 대본",
+            _yt_mind_short_body(mt, slot), ["유튜브", "숏츠", "심리"], 20, "유튜브 스튜디오 열기")
     return items
 
 
