@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T23:07:47+09:00",
+  "updated_at": "2026-12-13T23:10:35+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 419,
+        "fail": 423,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.069,
+        "success_rate": 0.068,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-13T22:48:16+09:00",
+        "last_at": "2026-12-13T23:08:42+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -251.9,
+        "score": -252.5,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 905.2,
-        "rank": 3,
+        "rank": 2,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -616,16 +616,16 @@
         ],
         "avg_ms": 7949,
         "ok": 125,
-        "fail": 279,
+        "fail": 283,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.309,
+        "success_rate": 0.306,
         "last_ok_at": "2026-12-13T21:28:19+09:00",
-        "last_at": "2026-12-13T22:48:30+09:00",
+        "last_at": "2026-12-13T23:08:56+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -88.0,
+        "score": -91.1,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -740,19 +740,19 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 1861,
-        "ok": 4,
+        "avg_ms": 3057,
+        "ok": 5,
         "fail": 0,
         "last_error": "",
         "success_rate": 1.0,
-        "last_ok_at": "2026-12-13T07:15:32+09:00",
-        "last_at": "2026-12-13T07:15:32+09:00",
+        "last_ok_at": "2026-12-13T23:02:36+09:00",
+        "last_at": "2026-12-13T23:02:36+09:00",
         "probe_ms": 251,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 907.0,
-        "rank": 2,
+        "score": 847.1,
+        "rank": 3,
         "speed_ms": 462,
         "actor": "나이트",
         "made_by": "나이트",
@@ -762,8 +762,8 @@
     ],
     "order": [
       "groq-allam-2-7b",
-      "pollinations-openai",
       "openrouter-lfm3",
+      "pollinations-openai",
       "groq-gptoss-20b",
       "groq-gptoss-safeguard",
       "openrouter-nemotron3-nano",
@@ -790,8 +790,8 @@
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
         "groq-allam-2-7b",
-        "pollinations-openai",
         "openrouter-lfm3",
+        "pollinations-openai",
         "groq-gptoss-20b",
         "groq-gptoss-safeguard",
         "openrouter-nemotron3-nano",
@@ -859,8 +859,8 @@
         ],
         "light": [
           "groq-allam-2-7b",
-          "pollinations-openai",
           "openrouter-lfm3",
+          "pollinations-openai",
           "groq-gptoss-20b",
           "groq-gptoss-safeguard",
           "openrouter-nemotron3-nano",
@@ -889,15 +889,15 @@
           "rate": 1.0
         },
         {
-          "key": "pollinations-openai",
-          "score": 907.0,
-          "ms": 1861,
-          "rate": 1.0
-        },
-        {
           "key": "openrouter-lfm3",
           "score": 905.2,
           "ms": 1896,
+          "rate": 1.0
+        },
+        {
+          "key": "pollinations-openai",
+          "score": 847.1,
+          "ms": 3057,
           "rate": 1.0
         },
         {
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-13T23:07:47+09:00",
+    "updated_at": "2026-12-13T23:10:35+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -980,14 +980,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 14572,
+      "ms": 14232,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 14561
+          "ms": 14222
         },
         {
           "provider": "Google",
@@ -1139,7 +1139,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-13T23:07:47+09:00",
+    "at": "2026-12-13T23:10:35+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
