@@ -72,6 +72,12 @@ def html_of(md: str) -> str:
             continue
         if b.startswith("**") and b.endswith("**") and b.count("**") == 2:
             out.append("<h3>" + b.strip("*") + "</h3>")
+        elif b == "---":
+            out.append("<hr style='border:0;border-top:1px solid #ddd;margin:28px 0'>")
+        elif b.startswith(">"):
+            # 제휴 고지 같은 인용 블록 — '>' 를 그대로 찍지 않고 작은 글씨로 내보낸다.
+            quote = " ".join(line.lstrip("> ").strip() for line in b.splitlines() if line.strip())
+            out.append("<p style='font-size:13px;color:#777'>" + quote + "</p>")
         elif b.startswith("|"):
             rows = [r for r in b.splitlines() if r.strip().startswith("|")]
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
