@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -46,6 +47,23 @@ SETTINGS_OUT = os.path.join(ROOT, "data", "autopilot-settings.json")
 RADAR_OUT = os.path.join(ROOT, "data", "global-radar.json")
 
 SPEED_LABEL = {"always": "무조건 매 회차(최대)", "standard": "표준 30분", "fast": "고속 15분", "turbo": "최대 10분"}
+
+
+def sync_base() -> str:
+    """쓰기 전에 최신 main 으로 맞춘다 — 큐에서 기다린 회차가 옛 커밋 위에서 쓰면
+    커밋·푸시 단계가 data JSON 충돌로 5회 재시도 끝에 실패한다(2026-12-13 확인).
+    fast-forward 만 한다(내용이 갈라지면 손대지 않고 그대로 진행 — 회차는 멈추지 않는다).
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return "로컬 실행 — pull 생략"
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "pull", "--ff-only", "--autostash", "origin", branch],
+                           capture_output=True, text=True, timeout=90)
+        msg = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+        return msg[-1][:160] if msg else ""
+    except Exception as exc:                                  # noqa: BLE001
+        return f"pull 생략({type(exc).__name__})"
 
 
 def load_json(path, default):
@@ -106,6 +124,7 @@ def main() -> int:
     args = ap.parse_args()
 
     t0 = time.perf_counter()
+    print(f"[finalize] 기준 동기화 — {sync_base()}")
     now = datetime.now(KST)
     shards = load_shards()
     prev = load_json(CONTENT_OUT, {})
