@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T09:51:19+09:00",
+  "updated_at": "2026-12-13T09:57:32+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -2719,6 +2719,18 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:top50-subs-check",
+      "at": "2026-12-13T09:57:32+09:00",
+      "bundle": "📮 실제 게시 · 유튜브 쇼츠(TOP50)",
+      "title": "구독료, 1년이면 얼마일까? — 새는 돈 3분 점검",
+      "status": "게시 완료",
+      "link": "https://youtu.be/-W6gKit5OH0",
+      "evidence": "pending-publish top50-subs-check → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "나이트"
     }
   ],
   "auto": [
@@ -5649,8 +5661,8 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 90,
-    "done_exec": 1,
+    "done": 91,
+    "done_exec": 2,
     "done_auto": 60,
     "queued": 97,
     "direct_live": 13,
