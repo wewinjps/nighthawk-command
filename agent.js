@@ -54,6 +54,128 @@
   /* 첨부 사진의 inlineData — 회차 1단계(이해)에서만 실어 보낸다(비용·지연 0원 유지). */
   var RUN_IMAGES = [];
 
+  /* ═════════ 🧠 영구 장기 기억 긁고 (Persistent Memory Vault) ═════════
+     대표 지시(2026-12-13): “주요 결정·필수사항을 긁어 두고 새 창에서도 자동 주입.”
+     · 저장: localStorage `cap.vault.v1` (이 기기 전용 · 키·개인정보 저장 안 함)
+     · 주입: 모든 AI 호출의 system 앞에 [긁고 규칙] + 최근 결정 요약을 붙인다.
+     · 12대 필수사항은 사용자가 지우지 않는 한 항상 남는다(공개 화면용 일반 규칙). */
+  var VAULT_KEY = "cap.vault.v1";
+  var VAULT_RULES = [
+    "쿠팡(쿠팡파트너스+동종 제휴) 긁은 본문과 댓글창 둘 다에 클릭되는 https 링크를 넣는다.",
+    "상품·주제는 실수요·판매 인기순으로 고른다(확인된 순위만, 추측 금지).",
+    "개인 생활(가족 사업·근무 매장·부동산·계좌·실명)의 상업화 0건.",
+    "공개 산출물에 피클 홍보·친구추천 문구 0건.",
+    "중국계 AI 모델 0건 — 미국·유럽 무료 모델만 쓴다.",
+    "0원 원칙 — 결제·구독 없이 끝낸다.",
+    "저작권 안전 — 남의 글·이미지 복제 금지, 인용은 짧게.",
+    "결과물의 권리는 창작자(장평세·법인)에게 100% 귀속.",
+    "근거 없는 숫자·일정·가격은 '확인 필요'로 둔다.",
+    "공모전·지원사업 권리 이전형 조항이면 대표 승인 전 제출·서명 금지.",
+    "앱 밖 실행(로그인·결제·발행·전화)은 직접 하지 않고 인계 지시서로 넘긴다.",
+    "공개 화면에는 실명 대신 가명(김하늘)을 쓴다."
+  ];
+  var Vault = (function () {
+    var d = lsGet(VAULT_KEY, null);
+    if (!d || typeof d !== "object" || !Array.isArray(d.rules)) {
+      d = { schema: 1, rules: VAULT_RULES.slice(), decisions: [], learned: [], updated_at: "" };
+    }
+    if (!Array.isArray(d.decisions)) d.decisions = [];
+    if (!Array.isArray(d.learned)) d.learned = [];
+    function save() { d.updated_at = new Date().toISOString(); lsSet(VAULT_KEY, d); }
+    function addDecision(dec) {
+      var g = clip(plain(dec && dec.goal || ""), 120);
+      if (!g) return;
+      d.decisions = ([{ goal: g, deliverable: clip(plain(dec.deliverable || ""), 60), score: dec.score || null, at: new Date().toISOString() }]
+        .concat(d.decisions.filter(function (x) { return x.goal !== g; }))).slice(0, 24);
+      save();
+    }
+    function learn(rule) {
+      var r = clip(plain(rule || ""), 160);
+      if (!r || r.length < 6) return false;
+      if (d.learned.some(function (x) { return x.rule === r; })) return false;
+      d.learned = [{ rule: r, at: new Date().toISOString() }].concat(d.learned).slice(0, 20);
+      save(); return true;
+    }
+    return { all: function () { return d; }, rules: function () { return d.rules.slice(); },
+             decisions: function () { return d.decisions.slice(); }, learned: function () { return d.learned.slice(); },
+             addDecision: addDecision, learn: learn, save: save,
+             clear: function () { d = { schema: 1, rules: VAULT_RULES.slice(), decisions: [], learned: [], updated_at: new Date().toISOString() }; lsSet(VAULT_KEY, d); } };
+  })();
+  function vaultBlock() {
+    var L = ["[장기 기억 긁고 — 항상 지킨다]"];
+    Vault.rules().slice(0, 12).forEach(function (r, i) { L.push((i + 1) + ". " + r); });
+    var dec = Vault.decisions().slice(0, 5);
+    if (dec.length) L.push("[최근 확정 결정] " + dec.map(function (x) { return x.goal; }).join(" / "));
+    var lr = Vault.learned().slice(0, 5);
+    if (lr.length) L.push("[사용자가 알려준 규칙] " + lr.map(function (x) { return x.rule; }).join(" / "));
+    return L.join("\n");
+  }
+
+  /* ═════════ 💰 전환율·컴플라이언스 자동 부스터 ═════════
+     결과물을 내보내기 직전에 후킹 첫 문장·본문+댓글 링크·공정위 문구·다국어 해시태그·
+     개인생활 0건 검사를 자동 적용한다(수익·제휴·SNS 결과물). 작성 품질은 건드리지 않고 빠진 것만 채운다. */
+  var AFF_RX = /(쿠팡|파트너스|제휴|어필리에이트|아마존|알리|직구|K-상품|리틀리|제휴\s*링크)/;
+  var FTC_KO = "이 글은 쿠팡파트너스·동종 제휴 활동의 일환으로, 구매 시 일정액의 수수료를 받을 수 있습니다.";
+  var PERSONAL_RX = /(그린마트|진주면사무소|국시집|국수집|서대구로|위즈덤\s*501|349-0206-1524|7000-1858-7209|010-?9101-?3262)/;
+  var PICKLE_PROMO_RX = /(피클\s*(추천|초대|친구)|pickle\.com\/i\/|3VKG6LFQJ482)/i;
+  function boostCompliance(text, ctx) {
+    var s = String(text == null ? "" : text);
+    var hay = String((ctx && ctx.task) || "") + " " + String((ctx && ctx.step) || "") + " " + s.slice(0, 600);
+    var notes = [];
+    if (PERSONAL_RX.test(s)) {
+      s = s.replace(new RegExp(PERSONAL_RX.source, "g"), "[개인 생활 정보 삭제됨]");
+      notes.push("개인생활 상업화 문구 제거");
+    }
+    if (PICKLE_PROMO_RX.test(s)) {
+      s = s.replace(new RegExp(PICKLE_PROMO_RX.source, "gi"), "[홍보 문구 삭제됨]");
+      notes.push("피클 홍보 문구 제거");
+    }
+    if (AFF_RX.test(hay)) {
+      if (FTC_KO.indexOf("일정액") >= 0 && !/쿠팡\s*파트너스.*수수료|제휴.*수수료/.test(s)) {
+        s = s.trimEnd() + "\n\n> " + FTC_KO;
+        notes.push("공정위 고지 추가");
+      }
+      var links = s.match(/https?:\/\/[^\s)\]\"'<>]+/g) || [];
+      if (links.length < 2 || !/댓글|comment/i.test(s)) {
+        var link = links[0] || (ctx && ctx.link) || "https://litt.ly/moneyarchivelab";
+        s = s.trimEnd() + "\n\n🔗 본문 링크: " + link + "\n💬 댓글창 링크(첫 댓글·고정 댓글): " + link +
+          "\n(가격·배송은 상품 페이지 기준)";
+        notes.push("본문+댓글 링크 추가");
+      }
+      if (!/#\S+/.test(s)) {
+        s = s.trimEnd() + "\n\n#쿠팡파트너스 #K상품 #직구 #온라인쇼핑 #쿠팡추천 #affiliate #kbeauty #shorts";
+        notes.push("다국어 해시태그 추가");
+      }
+    }
+    if (notes.length && ctx && ctx.run) { try { ctx.run.boost = notes; } catch (e) {} }
+    return { text: s, notes: notes };
+  }
+
+  /* ═════════ 🛠️ ReAct 10항목 자체 채점 (Plan → Search → Verify → Package) ═════════
+     통과 기준(품질 게이트)과 별개로, 결과물이 '나가도 되는 상태'인지 10가지를 본다. */
+  function checklist10(text, ctx) {
+    var s = String(text == null ? "" : text);
+    var task = String((ctx && ctx.task) || "");
+    var items = [];
+    function put(label, ok, note) { items.push({ label: label, ok: !!ok, note: note || "" }); }
+    var words = task.replace(/[^\w가-힣\s]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 2; }).slice(0, 12);
+    var hit = words.filter(function (w) { return s.indexOf(w) >= 0; }).length;
+    put("요구 충족", !words.length || hit >= Math.max(1, Math.ceil(words.length * 0.4)), hit + "/" + words.length);
+    put("분량·구체성", s.replace(/\s/g, "").length >= 220, s.replace(/\s/g, "").length + "자");
+    put("구조", /(^|\n)\s*(#{1,3}\s|[-*•]\s|\d+[.)]\s|\|)/.test(s));
+    put("실행 가능성", /(단계|순서|방법|지금|오늘|클릭|눌러|넣기|올리기)/.test(s));
+    put("근거·출처", /(출처|https?:\/\/|확인 필요|기준|공식)/.test(s));
+    var aff = AFF_RX.test(task + " " + s.slice(0, 400));
+    put("전환 경로", aff ? (s.match(/https?:\/\//g) || []).length >= 2 : /(https?:\/\/|다운로드|구매|신청)/.test(s));
+    put("법적·공정위", !BANNED.some(function (b) { return b.re.test(s); }) && (!aff || /수수료|고지/.test(s)));
+    put("개인정보·비밀", !SECRETS.some(function (p) { return has(p.re, s); }) && !PIIS.some(function (p) { return has(p.re, s); }));
+    put("개인생활·피클홍보 0건", !PERSONAL_RX.test(s) && !PICKLE_PROMO_RX.test(s));
+    put("문장 품질", repeatScore(s) >= 4 && !HOLLOW.some(function (re) { return re.test(s); }));
+    var pass = items.filter(function (x) { return x.ok; }).length;
+    return { pass: pass, total: items.length, items: items };
+  }
+
+
   /* ═══════════════════════════ 0. 작은 도구 ═══════════════════════════ */
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) {
@@ -1082,6 +1204,73 @@
     } catch (e) {}
   }
 
+  /* ════ ⚡ Race-to-First 초고속 병렬 레이스 ════
+     여러 무료 엔진을 동시에 찌고 **가장 빠른 성공**을 먼저 돌려준다. 이어서 graceMs 동안
+     나머지 레인을 기다려 더 높은 점수의 초안이 오면 조용히 갈아끼운다(빠름 → 품질).
+     · 낭비 없게 최대 4레인 · 각 무료 엔진의 1순위 모델만 출발.
+     · 실패·한도는 그 레인만 버리고, 한 레인이라도 살면 답이 나간다. */
+  async function raceCall(opts, ctx) {
+    var b = bridge();
+    if (!b || typeof b.ask !== "function") throw fail("no_bridge", "앱 엔진 연결을 찾지 못했어요. 페이지를 새로고침해 주세요.");
+    var provs = ((typeof b.available === "function" ? b.available() : []) || []).filter(function (p) { return !cooling(p); });
+    if (!provs.length) throw fail("cooling", coolingMsg());
+    var order = SU.rank(provs.slice());
+    if (opts.prefer && order.indexOf(opts.prefer) >= 0) order = [opts.prefer].concat(order.filter(function (p) { return p !== opts.prefer; }));
+    var lanes = [];
+    order.forEach(function (p) {
+      var models = (typeof b.models === "function" ? b.models(p) : []) || [];
+      if (models[0]) lanes.push({ provider: p, model: models[0] });
+    });
+    lanes = lanes.slice(0, 4);
+    if (!lanes.length) throw fail("no_lane", "무료 엔진이 없습니다 — 설정에서 키를 확인해 주세요.");
+    var started = Date.now();
+    function lane(l) {
+      var t0 = Date.now();
+      return b.ask({ id: "race-" + l.provider, provider: l.provider, model: l.model,
+        system: bn(opts.system) + "\n\n" + vaultBlock(), messages: bnMessages(opts.messages),
+        images: opts.images || null, max_tokens: opts.maxTokens || 1400,
+        timeout_ms: opts.timeoutMs || 22000 })
+        .then(function (r) {
+          var ok = !!(r && r.ok && String(r.text || "").trim());
+          SU.record(l.provider, (r && r.model) || l.model, ok, Date.now() - t0,
+                    ok ? scoreAnswer(String(r.text)).score : 0, ok ? "" : "other");
+          return ok ? { ok: true, text: String(r.text).trim(), provider: l.provider, model: (r && r.model) || l.model, ms: Date.now() - t0 } : { ok: false, provider: l.provider, detail: (r && r.detail) || "" };
+        })
+        .catch(function (e) { return { ok: false, provider: l.provider, detail: (e && e.message) || "연결 실패" }; });
+    }
+    var ps = lanes.map(lane);
+    var first = await new Promise(function (resolve, reject) {
+      var done = false, fails = 0;
+      ps.forEach(function (pr) {
+        pr.then(function (r) {
+          if (r.ok && !done) { done = true; resolve(r); }
+          else if (!r.ok) { fails++; if (!done && fails === ps.length) reject(fail("no_engine", "모든 무료 엔진이 응답하지 않았습니다. 1~2분 뒤 다시 실행해 주세요.", { lanes: fails })); }
+        });
+      });
+      setTimeout(function () { if (!done) { done = true; reject(fail("timeout", "레이스 시간 초과 — 잠시 뒤 다시 실행해 주세요.")); } }, (opts.timeoutMs || 22000) + 800);
+    });
+    first.first_ms = Date.now() - started;
+    var grace = opts.graceMs || 2200;
+    var upgraded = null;
+    if (ps.length > 1) {
+      var best = first;
+      await new Promise(function (res) {
+        var left = ps.length, ended = false;
+        function fin() { if (!ended) { ended = true; res(); } }
+        ps.forEach(function (pr) {
+          pr.then(function (r) {
+            if (r.ok && r !== first && scoreAnswer(r.text).score > scoreAnswer(best.text).score + 2) best = r;
+          }).then(function () { if (--left === 0) fin(); });
+        });
+        setTimeout(fin, grace + 50);
+      });
+      if (best !== first) upgraded = { text: best.text, provider: best.provider, model: best.model, ms: Date.now() - started };
+    }
+    return { text: (upgraded || first).text, provider: (upgraded || first).provider, model: (upgraded || first).model,
+             ms: (upgraded || first).ms, first_ms: first.first_ms,
+             upgraded: upgraded ? { provider: upgraded.provider, ms: upgraded.ms } : null, tries: [] };
+  }
+
   async function aiCall(opts, ctx) {
     var b = bridge();
     if (!b || typeof b.ask !== "function") {
@@ -1113,7 +1302,7 @@
         try {
           r = await b.ask({
             id: "agent-" + (ctx && ctx.step ? ctx.step.idx : 0),
-            provider: p, model: list[j], system: bn(opts.system), messages: bnMessages(opts.messages),
+            provider: p, model: list[j], system: bn(opts.system) + "\n\n" + vaultBlock(), messages: bnMessages(opts.messages),
             images: opts.images || null,
             max_tokens: opts.maxTokens || 1400, timeout_ms: opts.timeoutMs || 22000
           });
@@ -1702,10 +1891,35 @@
     return { steps: steps };
   }
 
+  /* 🌐 실시간 웹 그라운딩 — 사실·가격·일정·공고가 걸린 작업은 추측 전에 실제 출처를 읽는다. */
+  var FACT_RX = /(가격|시세|환율|금리|일정|마감|공고|지원금|뉴스|최신|순위|인기|출시|정책|제도|20[0-9]{2}|요금|수수료|조건|비교)/;
+  async function groundTask(run) {
+    var b = bridge();
+    if (!b || typeof b.search !== "function") return null;
+    if (!FACT_RX.test(String((run && run.task) || ""))) return null;
+    try {
+      var q = String(run.task || "").replace(/\s+/g, " ").slice(0, 140);
+      var r = await b.search({ query: q, limit: 5 });
+      if (r && r.ok && (r.results || []).length) {
+        run.grounding = (r.results || []).slice(0, 5).map(function (x) {
+          return { title: String(x.title || "").slice(0, 90), url: x.url, snippet: String(x.snippet || "").slice(0, 240) };
+        });
+        return run.grounding;
+      }
+    } catch (e) {}
+    return null;
+  }
+
   async function phaseUnderstand(run) {
     var last = null;
+    var ground = await groundTask(run);
+    var gBlock = "";
+    if (ground && ground.length) {
+      gBlock = "\n\n[실시간 근거 — 아래 출처에 있는 내용만 사실로 쓴다. 없는 값은 '확인 필요']\n" +
+        ground.map(function (x, i) { return (i + 1) + ". " + x.title + " — " + x.snippet + " / " + x.url; }).join("\n");
+    }
     for (var i = 0; i < 2; i++) {
-      var ask = "작업 요청: " + run.task;
+      var ask = "작업 요청: " + run.task + gBlock;
       if (i) ask += "\n\n(앞선 답이 JSON 형식이 아니었다. 아래 형식의 JSON 객체 하나만, 다른 글자 없이 출력한다.)";
       var r = await aiCall({
         system: SYS_UNDERSTAND,
@@ -1809,13 +2023,37 @@
           /* 융합 실패는 회차를 멈추지 않는다 — 단일 경로로 계속 */
         }
       }
-      var r = await aiCall({
-        system: sys,
-        messages: [{ role: "user", content: prm }],
-        maxTokens: 2200, timeoutMs: 26000, budget: 4, modelsPerProv: 2,
-        heavy: true, prefer: ctx.prefer
-      }, ctx);
-      return { text: r.text, engine: { provider: r.provider, model: r.model, label: engineName(r.provider), ms: r.ms }, tries: r.tries, verified: true, failmsg: "" };
+      /* ⚡ Race-to-First — 무료 엔진을 동시에 찌고 가장 빠른 초안을 먼저 띄운 뒤,
+         graceMs 안에 더 좋은 초안이 오면 갈아끼운다. 막히면 기존 순차 경로로 내려간다. */
+      var r = null, raced = false;
+      if (!opts_no_race) {
+        try {
+          r = await raceCall({
+            system: sys, messages: [{ role: "user", content: prm }],
+            images: (RUN_IMAGES && RUN_IMAGES.length) ? RUN_IMAGES.slice() : null,
+            maxTokens: 2200, timeoutMs: 26000, graceMs: 2400, prefer: ctx.prefer
+          }, ctx);
+          raced = true;
+        } catch (e) {
+          if (e && e.kind === "aborted") throw e;
+          r = null;
+        }
+      }
+      if (!r) {
+        r = await aiCall({
+          system: sys,
+          messages: [{ role: "user", content: prm }],
+          maxTokens: 2200, timeoutMs: 26000, budget: 4, modelsPerProv: 2,
+          heavy: true, prefer: ctx.prefer
+        }, ctx);
+      }
+      /* 💰 전환·컴플라이언스 — 빠진 링크·고지·해시태그·개인생활 문구를 내보내기 전에 바로잡는다. */
+      var boosted = boostCompliance(r.text, { run: ctx.run, step: ctx.step && ctx.step.title, task: ctx.run && ctx.run.task });
+      var ms = r.ms || (r.first_ms || 0);
+      return { text: boosted.text, engine: { provider: r.provider, model: r.model,
+                 label: engineName(r.provider) + (raced ? " ⚡" : ""), ms: ms,
+                 first_ms: r.first_ms, upgraded: r.upgraded ? engineName(r.upgraded.provider) : "" },
+               tries: r.tries || [], verified: true, failmsg: "" };
     }
   };
   Adapters.register(REGEN);
@@ -2042,6 +2280,9 @@
       recovered: run.recovered || 0,
       recoveredFrom: (run.recoveredFrom || []).map(engineName),
       audit: run.audit ? { ok: !!run.audit.ok, hits: (run.audit.hits || []).slice(0, 4), fixed: !!run.audit.fixed, fixedBy: run.audit.fixedBy ? engineName(run.audit.fixedBy) : "" } : null,
+      ground: (run.grounding || []).length,
+      boost: run.boost || [],
+      check10: checklist10(finalText, { task: run.task }),
       ms: Date.now() - run.started
     };
     view.progress(100);
@@ -3095,6 +3336,46 @@
       suc.appendChild(refs.suBody);
       body.appendChild(suc);
 
+      /* 🧠 장기 기억 금고 — 새 창에서도 시스템에 자동 주입되는 규칙·결정 */
+      var vc = el("div", "ag-card ag-vault");
+      var vh = el("div", "ag-h");
+      vh.appendChild(el("b", null, "🧠 장기 기억 금고"));
+      refs.vaultMeta = el("em", null, "");
+      vh.appendChild(refs.vaultMeta);
+      var vOpen = el("button", null, "보기"); vOpen.type = "button"; vOpen.id = "agVaultOpen";
+      var vClear = el("button", null, "이 기기에서 지우기"); vClear.type = "button"; vClear.id = "agVaultClear";
+      var vhb = el("div", "ag-hb"); vhb.appendChild(vOpen); vhb.appendChild(vClear); vh.appendChild(vhb);
+      vc.appendChild(vh);
+      refs.vaultBody = el("div", "ag-vault-body");
+      refs.vaultBody.id = "agVaultBody";
+      refs.vaultBody.hidden = true;
+      vc.appendChild(refs.vaultBody);
+      vc.appendChild(el("p", "ag-hint", "필수 12규칙과 최근 확정 결정이 모든 AI 호출의 시스템 지시에 자동으로 붙습니다(이 기기 전용 · 키·개인정보 저장 0건)."));
+      body.appendChild(vc);
+      function paintVault() {
+        var v = Vault.all();
+        if (refs.vaultMeta) refs.vaultMeta.textContent = "규칙 " + v.rules.length + " · 결정 " + v.decisions.length + " · 학습 " + v.learned.length;
+        if (!refs.vaultBody || refs.vaultBody.hidden) return;
+        refs.vaultBody.replaceChildren();
+        v.rules.forEach(function (r, i) { refs.vaultBody.appendChild(el("div", "ag-vault-row", (i + 1) + ". " + r)); });
+        if (v.learned.length) {
+          refs.vaultBody.appendChild(el("b", "ag-vault-sec", "사용자가 알려준 규칙"));
+          v.learned.forEach(function (x) { refs.vaultBody.appendChild(el("div", "ag-vault-row", "· " + x.rule)); });
+        }
+        if (v.decisions.length) {
+          refs.vaultBody.appendChild(el("b", "ag-vault-sec", "최근 확정 결정"));
+          v.decisions.slice(0, 8).forEach(function (x) {
+            refs.vaultBody.appendChild(el("div", "ag-vault-row", "· " + x.goal + (x.score != null ? " (" + x.score + "점)" : "")));
+          });
+        }
+      }
+      refs.vaultOpen = vOpen; refs.vaultClear = vClear;
+      vOpen.addEventListener("click", function () { refs.vaultBody.hidden = !refs.vaultBody.hidden; paintVault(); });
+      vClear.addEventListener("click", function () {
+        Vault.clear(); paintVault(); toast("장기 기억을 초기화했습니다 — 필수 12규칙은 그대로 남습니다");
+      });
+      paintVault();
+
       var hist = el("div", "ag-card ag-hist");
       hist.id = "agHistCard"; hist.hidden = true;
       var hh = el("div", "ag-h");
@@ -3480,6 +3761,13 @@
         var res = await runAgent(task, view, runningRef, preset);
         lastRun = res.run; lastSum = res.summary;
         saveLast(res.run, res.text, res.summary, mode);
+        try {
+          Vault.addDecision({ goal: res.run && res.run.task, deliverable: res.summary && res.summary.goal, score: res.summary && res.summary.score });
+          /* "앞으로 ~해라 / 항상 ~" 같은 사용자 규칙은 금고에 학습해 다음 호출부터 지킨다. */
+          var ut = String((res.run && res.run.task) || "");
+          if (/(앞으로|항상|반드시|규칙|필수)/.test(ut) && ut.length <= 160) Vault.learn(ut);
+          paintVault();
+        } catch (e) {}
         lastRun = res.run;
         RUN_IMAGES = [];
         if (ATT.length) attClear();
@@ -3603,6 +3891,9 @@
       var r = el("div", "r");
       (sum.engines.length ? sum.engines : ["엔진 없음"]).forEach(function (n) { r.appendChild(el("span", "pill", n)); });
       if (sum.ensemble) r.appendChild(el("span", "pill", "🧠 슈퍼컴 앙상블 " + sum.ensemble + "개 두뇌 융합"));
+      if (sum.ground) r.appendChild(el("span", "pill", "🌐 실시간 근거 " + sum.ground + "건"));
+      if (sum.check10) r.appendChild(el("span", "pill", "🛠 자체 채점 " + sum.check10.pass + "/" + sum.check10.total));
+      if (sum.boost && sum.boost.length) r.appendChild(el("span", "pill", "💰 보정 " + sum.boost.join(" · ")));
       r.appendChild(el("span", "pill", "비용 0원"));
       refs.sum.appendChild(r);
       var n = el("div", "ag-rights", "결과물의 권리는 창작자(장평세 / MoneyArchiveLab)에게 있습니다. 0원·무료 엔진만 사용했습니다.");
@@ -3909,6 +4200,139 @@
 
     var AFF_LAST = null;
 
+    /* ═════════ 🧩 원클릭 채우기 — 스마트 클립보드 + 북마클릿 (2026-12-13 대표 지시) ═════════
+       사용자가 이미 로그인해 둔 브라우저 탭(네이버·티스토리·블로그·인스타 웹 등)에서
+       북마클릿을 한 번 누르면 제목·본문·태그·링크·댓글 문장을 찾아 채운다(전송은 사람이 직접).
+       · 페이로드는 클립보드로 건네고, 클립보드 읽기가 막힌 브라우저는 붙여넣기 창을 띄운다.
+       · 비밀번호·쿠키·결제는 건드리지 않는다 — 입력킸에 글자만 넣는다. */
+    function afPageFill(p) {
+      /* 이 함수의 소스가 북마클릿 안으로 그대로 들어간다(동일 코드 검증 가능). */
+      function score(el, rx, wantTag) {
+        var hay = [el.name, el.id, el.placeholder, el.getAttribute("aria-label"), el.className]
+          .filter(function (x) { return typeof x === "string"; }).join(" ");
+        try {
+          if (el.labels && el.labels.length) hay += " " + el.labels[0].innerText;
+        } catch (e) {}
+        var s = 0;
+        if (rx.test(hay)) s += 3;
+        if (wantTag && el.tagName.toLowerCase() === wantTag) s += 2;
+        if (el.type === "hidden" || el.disabled || el.readOnly) s -= 9;
+        if (el.type === "password" || el.type === "file" || el.type === "checkbox" || el.type === "radio") s -= 9;
+        return s;
+      }
+      function setVal(el, v) {
+        var tag = el.tagName.toLowerCase();
+        if (tag === "input" || tag === "textarea") {
+          var proto = tag === "textarea" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+          var d = Object.getOwnPropertyDescriptor(proto, "value");
+          if (d && d.set) d.set.call(el, v); else el.value = v;
+        } else if (el.isContentEditable) {
+          el.innerText = v;
+        } else { return false; }
+        ["input", "change", "blur"].forEach(function (t) { try { el.dispatchEvent(new Event(t, { bubbles: true })); } catch (e) {} });
+        try { el.focus(); } catch (e) {}
+        return true;
+      }
+      var els = Array.prototype.slice.call(document.querySelectorAll("input,textarea,[contenteditable=true]")).slice(0, 400);
+      var spec = [
+        ["title", /제목|title|subject|headline|heading/i, "input"],
+        ["body", /본문|내용|content|body|description|설명|caption|캐션|에세이|post/i, "textarea"],
+        ["tags", /태그|tag|keyword|키워드|해시/i, "input"],
+        ["link", /링크|link|url|주소|구매|affiliate/i, "input"],
+        ["comment", /댓글|comment|답글|reply|response/i, "textarea"]
+      ];
+      var used = [], out = [];
+      spec.forEach(function (sp) {
+        var v = p[sp[0]];
+        if (!v) return;
+        var best = null, bs = 0;
+        els.forEach(function (el) {
+          if (used.indexOf(el) >= 0) return;
+          var s = score(el, sp[1], sp[2]);
+          if (s > bs) { bs = s; best = el; }
+        });
+        if (best && bs >= 3 && setVal(best, String(v))) {
+          used.push(best);
+          out.push({ k: sp[0], n: (best.name || best.id || best.tagName.toLowerCase()) });
+        }
+      });
+      /* 링크를 넣을 칸이 없으면 본문 끝에 붙인다(링크는 반드시 살아 있게). */
+      if (p.link && !out.some(function (x) { return x.k === "link"; })) {
+        var bodyEl = null;
+        els.forEach(function (el) { if (bodyEl) return; if (score(el, /본문|내용|content|body|description|설명/i, "textarea") >= 3) bodyEl = el; });
+        if (bodyEl && !/[\s\S]{0,40}https?:\/\//.test(String(bodyEl.value || bodyEl.innerText || "").slice(0, 4000))) {
+          var cur = String(bodyEl.value != null ? bodyEl.value : bodyEl.innerText);
+          setVal(bodyEl, (cur ? cur + "\n\n" : "") + "🔗 " + p.link);
+          out.push({ k: "link→본문", n: "appended" });
+        }
+      }
+      return out;
+    }
+    function afBookmarklet() {
+      var src = "function F(p){" +
+        ("var fn=" + afPageFill.toString() + ";return fn(p);") +
+        "}\nvar P=null;\n" +
+        "function go(t){try{P=JSON.parse(t||'')}catch(e){}\n" +
+        " if(!P){var s=prompt('원클릭 채우기 — 앱에서 복사한 데이터를 붙여넣으세요(=a타 시작)');" +
+        " try{P=JSON.parse(s||'')}catch(e){}}\n" +
+        " if(!P){alert('데이터가 없습니다. 앱에서 [복사 + 북마클릿]을 다시 누르세요');return}\n" +
+        " var r=F(P);alert(r&&r.length?('채웠습니다: '+r.map(function(x){return x.k}).join(', ')+' — 전송은 직접 확인하세요'):'입력킸을 찾지 못했습니다. 본문 접근면을 직접 클릭한 뒤 다시 눌러 보세요');}\n" +
+        "var t='';try{if(navigator.clipboard&&navigator.clipboard.readText){navigator.clipboard.readText().then(go,function(){go('')});}else go('');}catch(e){go('')}";
+      return "javascript:(function(){" + src + "})();";
+    }
+    function affPayload(j, q) {
+      var LINK_HUB = "https://litt.ly/moneyarchivelab";
+      var link = /^https?:\/\//.test(String((j && j.link) || "")) ? String(j.link).trim()
+               : (/^https?:\/\//.test(String(q || "")) ? String(q).trim() : LINK_HUB);
+      return {
+        title: String((j && ((j.blog && j.blog.title) || j.product) || q || "")).slice(0, 90),
+        body: String((j && ((j.blog && j.blog.body) || (j.insta && j.insta.caption))) || "").slice(0, 8000),
+        tags: (j && j.insta && (j.insta.hashtags || []).join(" ")) || "#쿠팡파트너스",
+        link: link,
+        comment: String((j && j.comment) || ("🔗 구입·자세히 보기: " + link))
+      };
+    }
+    function openAutofill(p) {
+      var old = document.getElementById("agFill");
+      if (old) old.remove();
+      var box = el("section", "ag ag-fill");
+      box.id = "agFill";
+      box.setAttribute("role", "dialog");
+      var head = el("div", "ag-fill-h");
+      head.appendChild(el("b", null, "🧩 원클릭 채우기 — 스마트 클립보드 + 북마클릿"));
+      var x = el("button", "btn sm", "닫기"); x.type = "button";
+      x.addEventListener("click", function () { box.remove(); });
+      head.appendChild(x);
+      box.appendChild(head);
+      box.appendChild(el("p", "ag-fill-p", "링크를 이미 열어 둔 사이트(네이버·티스토리·블로그·인스타 웹 등)에서 — 모두 10초 — ① 아래 [책갈피에 끌어다 놓기]를 북마크바에 두기 ② [복사 + 북마클릿] 누르기 ③ 그 사이트에서 북마클릿 클릭. 전송은 사람이 확인하고 누릅니다(비번·쿠키·결제 안 건드림)."));
+      var row = el("div", "ag-fill-row");
+      var cp = el("button", "btn primary sm", "📋 복사 + 북마클릿"); cp.type = "button";
+      cp.addEventListener("click", function () {
+        copyText(JSON.stringify(p), "채우기 데이터를 복사했습니다 — 해당 사이트에서 북마클릿을 누르세요");
+      });
+      var code = afBookmarklet();
+      var bm = document.createElement("a");
+      bm.className = "btn sm";
+      bm.textContent = "🧩 채우기";
+      bm.href = code;
+      bm.title = "이 버튼을 북마크바로 끌어다 놓으세요";
+      bm.addEventListener("click", function (e) {
+        /* 미리보기 창에서 눌렀을 때는 클립보드를 먼저 복사하고, 이동되지 않게 한다. */
+        if (box.contains(bm)) { e.preventDefault(); copyText(JSON.stringify(p), "채우기 데이터를 복사했습니다"); toast("문서에 떨어뜨리려면 이 버튼을 북마크바로 끌어다 놓으세요"); }
+      });
+      row.appendChild(cp); row.appendChild(bm);
+      var cpCode = el("button", "btn sm", "북마클릿 코드 복사"); cpCode.type = "button";
+      cpCode.addEventListener("click", function () { copyText(code, "북마클릿 코드를 복사했습니다 — 새 북마크의 주소킸에 붙여넣으세요"); });
+      row.appendChild(cpCode);
+      box.appendChild(row);
+      var ta = el("textarea", "ag-inp ag-fill-ta");
+      ta.value = JSON.stringify(p, null, 1);
+      ta.rows = 8;
+      box.appendChild(ta);
+      box.appendChild(el("small", "ag-fill-note", "링크가 없는 글은 제출되지 않습니다(제휴 링크는 본문과 댓글 둘 다)."));
+      document.body.appendChild(box);
+    }
+
     function affChannels() {
       var on = [];
       Object.keys(refs.affCh || {}).forEach(function (k) { if (refs.affCh[k].classList.contains("on")) on.push(k); });
@@ -4018,6 +4442,16 @@
       top.appendChild(el("div", "ag-aff-meta",
         "구매자: " + esc(j.audience || "[확인 필요]") + " · 각도: " + esc(j.angle || "") +
         " · 엔진: " + esc(engineName(got.engine.provider))));
+      var fillBtn = el("button", "btn sm primary", "🧩 원클릭 채우기 (북마클릿)");
+      fillBtn.type = "button";
+      fillBtn.addEventListener("click", function () {
+        openAutofill(affPayload(j, q));
+        toast("채우기 데이터를 클립보드에 복사했습니다");
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(JSON.stringify(affPayload(j, q)));
+        } catch (e) {}
+      });
+      top.appendChild(fillBtn);
       refs.affBody.appendChild(top);
       var DIS = "이 글은 쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
       var LINK_NOTE = (link === LINK_HUB && /확인 필요/.test(String(j.link || "")))

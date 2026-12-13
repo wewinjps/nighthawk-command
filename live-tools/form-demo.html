@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폼 자동화 연습장 · 새벽엔진</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;background:#0b1424;color:#eaf0ff}
+label{display:block;margin:14px 0 6px;font-size:13px;color:#9fb0cf}input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid #2a3a58;background:#0f1b30;color:#eaf0ff}
+button{margin-top:16px;padding:10px 16px;border-radius:10px;border:0;background:#56c4ff;color:#06121f;font-weight:700}
+.ok{margin-top:16px;color:#4fe0b0}</style></head>
+<body>
+<h1>폼 자동화 연습장</h1>
+<p>새벽엔진 Playwright 워커 · 원클릭 채우기 북마클릿 검증용 페이지입니다(로그인 없음).</p>
+<form id="f" onsubmit="event.preventDefault();document.getElementById('ok').textContent='제출 확인: '+document.getElementById('title').value;">
+  <label for="title">제목</label><input id="title" name="title" placeholder="글 제목">
+  <label for="tag">태그</label><input id="tag" name="tags" placeholder="태그 (쉼표)">
+  <label for="link">링크</label><input id="link" name="link" placeholder="https://">
+  <label for="body">본문</label><textarea id="body" name="body" rows="6" placeholder="본문"></textarea>
+  <label for="comment">댓글</label><textarea id="comment" name="comment" rows="2" placeholder="댓글창"></textarea>
+  <button type="submit">제출</button>
+</form>
+<p class="ok" id="ok"></p>
+</body></html>

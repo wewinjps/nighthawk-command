@@ -46,6 +46,25 @@ html[data-theme="dark"]{
   border:1px solid var(--line); border-radius:999px; padding:4px 8px; color:var(--ink-2);
   background:var(--surface-2); white-space:nowrap;
 }
+/* 💬 일반 대화 — 보조 전환 버튼(기본 화면은 에이전트) */
+.ag-mode{
+  flex:0 0 auto; font-size:11.5px; font-weight:700; letter-spacing:-.01em;
+  border:1px solid var(--line); border-radius:999px; padding:6px 10px; color:var(--ink-2);
+  background:var(--surface); white-space:nowrap; line-height:1.2;
+}
+.ag-mode:hover{ border-color:var(--ink-3); color:var(--ink); }
+@media (max-width:430px){
+  .ag-ver{ display:none; }
+  .ag-mode{ font-size:11px; padding:5px 9px; }
+}
+/* 입력창 아래 한 줄 안내 */
+.ag-qhint{
+  margin-top:9px; font-size:11.5px; line-height:1.45; color:var(--ink-3);
+}
+/* 빠른 답변(인사·짧은 질문) 카드 */
+.ag-quick .ag-md{ font-size:14px; line-height:1.65; }
+.ag-quick .ag-md p{ margin:0 0 8px; }
+.ag-quick .ag-md p:last-child{ margin-bottom:0; }
 
 /* ---------- 본문 ---------- */
 .ag-body{
@@ -296,11 +315,11 @@ body.body-ag .nil-bar{ display:none !important; }
    앱 테마와 섞이지 않도록 본문 바로 아래(별도 오버레이)에 두고, 인쇄에서는
    보고서만 남기고 종이 서식을 그대로 쓴다.
    ══════════════════════════════════════════════════════════════════ */
-#agReport, #agPng, #agPack{
+#agReport, #agPng, #agPack, #agAff{
   position:fixed; inset:0; z-index:97; display:none; flex-direction:column;
   background:#F1F2F4; color:#16233A;
 }
-#agReport.on, #agPng.on, #agPack.on{ display:flex; }
+#agReport.on, #agPng.on, #agPack.on, #agAff.on{ display:flex; }
 .agr-bar{
   flex:0 0 auto; display:flex; align-items:center; gap:7px; flex-wrap:wrap;
   padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
@@ -392,6 +411,12 @@ body.body-ag .nil-bar{ display:none !important; }
 }
 
 
+/* 2026-12-13 실행 주체 배지 — 로그 한 줄마다 [주체] 두뇌→필터→발행 */
+.ag-row .who{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;
+  background:rgba(124,224,185,.14);color:#4fae8b;letter-spacing:-.2px;white-space:nowrap}
+.ag-row.bad .who{background:rgba(220,80,80,.12);color:#B4232A}
+
+
 /* ═══════════════════════════════════════════════════════════════════
    V3 · 완제품 패키지 (HTML · DOCX · MD 내려받기 + 자체 검수)
    ══════════════════════════════════════════════════════════════════ */
@@ -409,6 +434,23 @@ body.body-ag .nil-bar{ display:none !important; }
 .ag-pack-chk{ font-size:12px; color:#4A5568; }
 .ag-pack-chk.ok{ color:#14603A; }
 .ag-pack-chk.bad{ color:#9B1C1C; font-weight:700; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   V3.1 · ⚙️ 자가 업글 카드 (엔진 성과 · 품질 기준 · 업그레이드 기록)
+   ══════════════════════════════════════════════════════════════════ */
+.ag-su .ag-h em{ font-size:11px; color:var(--muted,#6B7385); font-style:normal; margin-left:6px; }
+.ag-su-body{ display:flex; flex-direction:column; gap:4px; padding:4px 2px 2px; }
+.ag-su-row{ display:grid; grid-template-columns:1.4fr .5fr .5fr .6fr .5fr; gap:6px; align-items:center;
+  font-size:12px; padding:5px 8px; border-radius:8px; }
+.ag-su-row:nth-child(odd){ background:rgba(0,0,0,.03); }
+.ag-su-row .h{ font-size:10.5px; color:#6B7385; font-weight:700; }
+.ag-su-row .n{ font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ag-su-row .s{ color:#A8802A; font-weight:800; }
+.ag-su-sec{ margin-top:8px; font-size:11px; font-weight:800; color:#6B7385; letter-spacing:.06em; }
+.ag-su-find{ font-size:12px; color:#4A5568; }
+.ag-su-change{ font-size:12px; color:#1D4ED8; }
+.ag-su-log{ font-size:11.5px; color:#4A5568; }
+.ag-su-empty{ font-size:12px; color:#6B7385; padding:4px 8px; }
 
 /* ═══════════════════════════════════════════════════════════════════
    V3.2 · 🛒 쿠팡·제휴 풀패키지 (주력 1순위 카드 + 채널별 복사 화면)
@@ -457,3 +499,22 @@ body.body-ag .nil-bar{ display:none !important; }
   color:var(--ink-3,#6B7385); font-size:12px; cursor:pointer; line-height:24px; padding:0; }
 .ag-att-x:hover{ color:var(--ink,#16233A); }
 .ag-card.ag-drop{ outline:2px dashed var(--ag-link,#1D4ED8); outline-offset:3px; }
+
+/* 🧩 원클릭 채우기 (스마트 클립보드 + 북마클릿) */
+.ag-fill{ position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:1200;
+  width:min(720px, 94vw); max-height:86vh; overflow:auto; background:var(--bg,#fff); color:var(--ink,#16233A);
+  border:1px solid var(--line,#E3E6EF); border-radius:16px; padding:14px 16px; box-shadow:0 24px 80px rgba(0,0,0,.35); }
+.ag-fill-h{ display:flex; align-items:center; gap:8px; justify-content:space-between; margin-bottom:6px; }
+.ag-fill-h b{ font-size:14px; }
+.ag-fill-p{ font-size:12px; line-height:1.6; color:var(--ink-2,#4A5568); margin:2px 0 10px; }
+.ag-fill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+.ag-fill-row .btn, .ag-fill-row a.btn{ text-decoration:none; }
+.ag-fill-ta{ width:100%; font-family:ui-monospace,monospace; font-size:11.5px; line-height:1.5; }
+.ag-fill-note{ display:block; font-size:11.5px; color:var(--ink-3,#6B7385); margin-top:6px; }
+
+/* 🧠 장기 기억 금고 */
+.ag-vault .ag-h em{ font-size:11px; color:var(--ink-3,#6B7385); font-style:normal; }
+.ag-vault-body{ display:flex; flex-direction:column; gap:3px; padding:4px 2px 2px; max-height:260px; overflow:auto; }
+.ag-vault-row{ font-size:12px; line-height:1.55; color:var(--ink-2,#4A5568); }
+.ag-vault-sec{ font-size:11px; color:var(--ink-3,#6B7385); margin-top:6px; letter-spacing:.04em; }
+.ag-hint{ font-size:11.5px; color:var(--ink-3,#6B7385); margin:6px 0 0; line-height:1.5; }

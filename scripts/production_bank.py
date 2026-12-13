@@ -6225,6 +6225,14 @@ def build_global_discovery(slot: int, now: datetime) -> dict:
         "· 남의 상품·문구·이미지를 복제하지 않는다(저작권 0건). 가격·수수료는 확인한 값만 적는다.",
         "· 결제·구독이 필요한 단계는 하지 않는다(0원 원칙).",
     ])
+    # 🌐 실시간 근거 — 추측 대신 오늘 열리는 기사·공고 링크를 카드에 붙인다(캐시 60분, 실패하면 생략).
+    try:
+        import web_grounding as WG
+        g = WG.cached_brief(f"{market} {title}", limit=4)
+        if g:
+            body += g
+    except Exception:                             # noqa: BLE001 - 근거 수집 실패가 카드 생성을 막지 않는다
+        pass
     return {
         "id": f"pr-global-{stamp}",
         "kind": "글로벌 발굴",

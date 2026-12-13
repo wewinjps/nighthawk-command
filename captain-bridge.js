@@ -170,6 +170,65 @@
           return { ok: false, provider: "nh", detail: String((e && e.message) || e).slice(0, 180), ms: Date.now() - t0 };
         });
     },
+    /* 🌐 실시간 웹 그라운딩 — 추측 전에 공개 출처를 읽는다(위키·DDG·구글뉴스 RSS). */
+    search: function (q) {
+      var query = String((q && q.query) || q || "").trim();
+      if (!query) return Promise.resolve({ ok: false, results: [], detail: "검색어 없음" });
+      var strip = function (s) { return String(s || "").replace(/<[^>]*>/g, " ").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ").trim(); };
+      var out = [];
+      function wiki(lang, base) {
+        return fetch(base + "?action=query&format=json&origin=*&list=search&srlimit=4&srsearch=" + encodeURIComponent(query))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            var hits = ((j && j.query || {}).search) || [];
+            hits.forEach(function (h) {
+              out.push({ title: h.title, url: base.replace("/w/api.php", "/wiki/") + encodeURIComponent(String(h.title).replace(/ /g, "_")), snippet: strip(h.snippet), source: "wikipedia-" + lang });
+            });
+          }).catch(function () {});
+      }
+      return wiki("ko", "https://ko.wikipedia.org/w/api.php")
+        .then(function () { return out.length ? null : wiki("en", "https://en.wikipedia.org/w/api.php"); })
+        .then(function () {
+          return fetch("https://api.duckduckgo.com/?no_html=1&skip_disambig=1&format=json&q=" + encodeURIComponent(query))
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+              if (j && j.AbstractText && j.AbstractURL) out.push({ title: j.Heading || query, url: j.AbstractURL, snippet: strip(j.AbstractText).slice(0, 240), source: "duckduckgo" });
+            }).catch(function () {});
+        })
+        .then(function () {
+          var feed = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=ko&gl=KR&ceid=KR:ko";
+          return fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent(feed))
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (xml) {
+              (String(xml || "").match(/<item>[\s\S]*?<\/item>/g) || []).slice(0, 4).forEach(function (it) {
+                var t = (it.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
+                var l = (it.match(/<link>([\s\S]*?)<\/link>/) || [])[1] || "";
+                var d = (it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1] || "";
+                if (l) out.push({ title: strip(t).slice(0, 120), url: strip(l), snippet: strip(d).slice(0, 80), published: strip(d), source: "google-news" });
+              });
+            }).catch(function () {});
+        })
+        .then(function () {
+          var uniq = [], seen = {};
+          out.forEach(function (x) { if (x.url && !seen[x.url]) { seen[x.url] = 1; uniq.push(x); } });
+          return { ok: uniq.length > 0, query: query, results: uniq.slice(0, 6), sources: uniq.map(function (x) { return x.source; }) };
+        });
+    },
+    read: function (u, n) {
+      var url = String(u || "").trim();
+      if (!/^https?:\/\//i.test(url)) return Promise.resolve({ ok: false, error: "주소 오류" });
+      var strip = function (s) { return String(s || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(); };
+      var chain = ["https://api.allorigins.win/raw?url=" + encodeURIComponent(url), "https://r.jina.ai/" + url];
+      function one(i) {
+        if (i >= chain.length) return Promise.resolve({ ok: false, error: "본문을 읽지 못했습니다(차단·프록시 제한)" });
+        return fetch(chain[i]).then(function (r) { return r.ok ? r.text() : ""; }).then(function (raw) {
+          var text = strip(raw).slice(0, Math.max(1000, Math.min(8000, +n || 6000)));
+          if (text && text.length > 80) return { ok: true, url: url, chars: text.length, text: text };
+          return one(i + 1);
+        }).catch(function () { return one(i + 1); });
+      }
+      return one(0);
+    },
     md: function (s) { return mdToHtml(s); }
   };
   try {
