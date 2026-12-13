@@ -1,42 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T15:27:20+09:00",
+  "updated_at": "2026-12-13T15:37:08+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-13T08:25:01+09:00",
-      "slot": 505,
-      "runner": "github-actions",
-      "items": 33,
-      "counts": {
-        "brief": 2,
-        "content": 6,
-        "storefront": 3,
-        "contest": 4,
-        "growth": 5,
-        "youtube": 3,
-        "coupang": 8,
-        "affiliate": 2,
-        "total": 33
-      },
-      "quality": {
-        "scored": 31,
-        "passed": 30,
-        "rate": 97
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 8,
-        "② 블로그·티스토리·영문블로그": 6,
-        "③ 유튜브 3채널": 3,
-        "④ 전자책·디지털스토어": 3,
-        "⑤ 고상금 공모전": 4,
-        "⑥ 영업·제휴·B2B": 4,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 2
-      }
-    },
     {
       "at": "2026-12-13T08:27:20+09:00",
       "slot": 507,
@@ -1558,6 +1525,39 @@
     {
       "at": "2026-12-13T15:27:20+09:00",
       "slot": 927,
+      "runner": "github-actions",
+      "items": 33,
+      "counts": {
+        "brief": 2,
+        "content": 6,
+        "storefront": 3,
+        "contest": 4,
+        "growth": 5,
+        "youtube": 3,
+        "coupang": 8,
+        "affiliate": 2,
+        "total": 33
+      },
+      "quality": {
+        "scored": 31,
+        "passed": 27,
+        "rate": 87
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 8,
+        "② 블로그·티스토리·영문블로그": 6,
+        "③ 유튜브 3채널": 3,
+        "④ 전자책·디지털스토어": 3,
+        "⑤ 고상금 공모전": 4,
+        "⑥ 영업·제휴·B2B": 4,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 2
+      }
+    },
+    {
+      "at": "2026-12-13T15:37:08+09:00",
+      "slot": 937,
       "runner": "github-actions",
       "items": 33,
       "counts": {
@@ -3357,21 +3357,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-13T06:47:12+09:00",
-      "key": "round:2026-12-13:407",
+      "key": "live:2026-12-13:catalog:937",
+      "at": "2026-12-13T15:37:08+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #407 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49030329678",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-13T06:58:31+09:00",
       "key": "round:2026-12-13:418",
@@ -4079,11 +4081,23 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49076659876",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-13T15:37:08+09:00",
+      "key": "round:2026-12-13:937",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #937 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49077519534",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-13T15:27:05+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "growth",
       "track": "🌐 글로벌 무인자동화",
       "title": "🌐 글로벌 무인자동화 발굴 — Amazon KDP: Amazon KDP 로우콘텐츠 — 자체 편집 저작물",
@@ -4098,56 +4112,12 @@
         "legal": "표지·내지 저작권, AI 생성 표기 정책"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
-      "category": "affiliate",
-      "track": "K-뷰티 제휴",
-      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
-      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
-      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
-      "proof": "승인 화면 + 링크 클릭",
-      "score": 100,
-      "safety": {
-        "daily": "신청 1회",
-        "gap": "-",
-        "dedupe": "-",
-        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
-      },
-      "status": "로그인 필요",
-      "rounds": 47,
-      "actor": "피클",
-      "made_by": "나이트",
-      "blocked": "블로그·SNS",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
-    },
-    {
-      "at": "2026-12-13T15:27:04+09:00",
-      "category": "coupang",
-      "track": "국내 직구",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 일본과자 메이지 초콜릿 카카오 72% 대용량팩, 225g (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
-      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
-      "proof": "게시물 URL + 리틀리 링크",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2건",
-        "gap": "최소 30분",
-        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
-        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
-      },
-      "status": "로그인 필요",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트",
-      "blocked": "틱톡",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
-    },
-    {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "상품 카피·기획",
       "title": "무료 계산기 → 전자책 전환 글 (제휴 고지 포함)",
@@ -4162,15 +4132,15 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 79,
+      "rounds": 80,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c16-affiliate-flow-121306.html",
-      "done_at": "2026-12-13T15:27:39+09:00",
+      "done_at": "2026-12-13T15:37:25+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "번역 명저",
       "title": "『하루 24시간을 쓰는 법』(1908, 퍼블릭 도메인) 해설판 3장 — 오늘 30분을 되찾는 법",
@@ -4185,7 +4155,7 @@
         "legal": "자체 제작·퍼블릭 도메인만, 표지에 타인 이미지 금지"
       },
       "status": "배포 완료",
-      "rounds": 64,
+      "rounds": 65,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c17-tr-pd-24hours-121209.html",
@@ -4193,7 +4163,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "해외 굿즈",
       "title": "Printful 무재고 5종 — 자체 도안 SVG·인쇄 크기·색 수 제한표",
@@ -4208,7 +4178,7 @@
         "legal": "상표·유명인·문구 침해 0건"
       },
       "status": "배포 완료",
-      "rounds": 48,
+      "rounds": 49,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c20-good-printful-121209.html",
@@ -4216,7 +4186,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "storefront",
       "track": "크티 입구",
       "title": "크티 상세 첫 3줄 — 목차 미리보기와 가격 표기 정리",
@@ -4231,7 +4201,7 @@
         "legal": "심사 규정(표지·미리보기·환불) 준수"
       },
       "status": "배포 완료",
-      "rounds": 57,
+      "rounds": 58,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-s10-ctee-detail-121209.html",
@@ -4239,7 +4209,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "이모티콘",
       "title": "콩몽이 시즌2 24컷 — 표정 12 + 동작 12 컨셉표(카카오 규격 체크)",
@@ -4254,7 +4224,7 @@
         "legal": "자체 캐릭터만, 표정·동작 규격 준수"
       },
       "status": "배포 완료",
-      "rounds": 26,
+      "rounds": 27,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c21-emoji-concepts-121209.html",
@@ -4262,7 +4232,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "storefront",
       "track": "마플샵 입구",
       "title": "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검",
@@ -4277,7 +4247,7 @@
         "legal": "상표·캐릭터 침해 0건(자체 캐릭터만)"
       },
       "status": "배포 완료",
-      "rounds": 69,
+      "rounds": 70,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -4287,7 +4257,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "어도비 스톡",
       "title": "어도비 스톡 시리즈 「동네 가게의 하루」 6컷 — 초상권 0건 구성",
@@ -4302,7 +4272,7 @@
         "legal": "초상권·재산권 릴리스, AI 생성 표기 정책"
       },
       "status": "배포 완료",
-      "rounds": 23,
+      "rounds": 24,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pr-c24-stock-series-121209.html",
@@ -4310,7 +4280,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "storefront",
       "track": "그로블 입구",
       "title": "그로블 4종 — 9,900원 사다리와 번들·쿠폰 동선",
@@ -4325,7 +4295,7 @@
         "legal": "정산 계좌·사업자 정보 일치"
       },
       "status": "배포 완료",
-      "rounds": 56,
+      "rounds": 57,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -4335,7 +4305,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:55+09:00",
       "category": "content",
       "track": "숏폼 대본",
       "title": "30초 숏폼 — 「가계부 3칸」 (촬영 없이 화면 녹화)",
@@ -4350,12 +4320,56 @@
         "legal": "대가성 표기, 상표·로고 노출 주의"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
+      "category": "affiliate",
+      "track": "K-뷰티 제휴",
+      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
+      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
+      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
+      "proof": "승인 화면 + 링크 클릭",
+      "score": 100,
+      "safety": {
+        "daily": "신청 1회",
+        "gap": "-",
+        "dedupe": "-",
+        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 48,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "블로그·SNS",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-13T15:36:54+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 일본과자 메이지 초콜릿 카카오 72% 대용량팩, 225g (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "site": "인스타 @hamster.711739 · 틱톡 @user4879720395752 · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "로그인 필요",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "틱톡",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-13T15:36:53+09:00",
       "category": "contest",
       "track": "데이터 분석",
       "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
@@ -4365,14 +4379,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 54,
+      "rounds": 55,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:53+09:00",
       "category": "contest",
       "track": "국내 기업·캐릭터",
       "title": "테크포임팩트(카카오임팩트) — 「GACHI ON」 1등 패키지",
@@ -4382,14 +4396,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 23,
+      "rounds": 24,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:53+09:00",
       "category": "contest",
       "track": "국내 공공·데이터",
       "title": "해양안전 마일리지앱 서비스 기획 공모전 — 대상 200만원 패키지",
@@ -4399,12 +4413,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 64,
+      "rounds": 65,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:53+09:00",
       "category": "contest",
       "track": "해외 해커톤",
       "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
@@ -4414,7 +4428,7 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -5239,7 +5253,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트 — 마스크팩 10매 세트 (X·스레드·페북·영문 블로그)",
@@ -5254,12 +5268,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 제휴 경로 — 마스크팩 10매 세트 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -5274,14 +5288,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 배송·통관·정산 점검 — 마스크팩 10매 세트",
@@ -5296,14 +5310,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트(2차 상품) — 선크림 SPF50+ (X·스레드·페북)",
@@ -5318,12 +5332,12 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "업로드 대기",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 릴스 20초 — 리세스 피넛 버터 컵 밀크 초콜릿, 297g (미국 직구)",
@@ -5338,14 +5352,14 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "인스타 릴스",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 5채널 복붙 — 리세스 피넛 버터 컵 밀크 초콜릿, 297g (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -5360,12 +5374,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:04+09:00",
+      "at": "2026-12-13T15:36:54+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 일본과자 메이지 초콜릿 카카오 72% 대용량팩, 225g",
@@ -5380,14 +5394,14 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:52+09:00",
       "category": "youtube",
       "track": "해피트리Music",
       "title": "해피트리Music 싱글 — 「캠핑 불멍」 후렴 설계·가사·코드 진행",
@@ -5402,12 +5416,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:52+09:00",
       "category": "youtube",
       "track": "Elysian Healing Music",
       "title": "Elysian 숏츠 — 「새벽 카페의 재즈」 킬링파트 15초",
@@ -5422,12 +5436,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-13T15:27:03+09:00",
+      "at": "2026-12-13T15:36:52+09:00",
       "category": "youtube",
       "track": "마음백과",
       "title": "마음백과 숏츠 — 「거절을 못 하는 사람」 45초 대본",
@@ -5442,7 +5456,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 10,
+      "rounds": 11,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -6561,7 +6575,7 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 137,
+    "done": 138,
     "done_exec": 11,
     "done_auto": 60,
     "queued": 106,
