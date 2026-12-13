@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T10:04:48+09:00",
+  "updated_at": "2026-12-13T17:00:52+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,94 +47,42 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 1,
+      "count": 0,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 34,
+      "count": 24,
       "hint": "100점 통과 · 무인 배포"
     },
     {
       "key": "blocked",
       "label": "처리불능·피클 돌파 대기",
       "role": "피클",
-      "count": 4,
+      "count": 3,
       "hint": "로그인·캡차·접수 — 24시간 상시 돌파"
     }
   ],
   "counts": {
     "scored": 60,
-    "perfect": 34,
-    "regenerate": 1,
-    "hold": 21,
-    "blocked": 4,
-    "done": 20,
-    "closed": 0
+    "perfect": 24,
+    "regenerate": 0,
+    "hold": 32,
+    "blocked": 3,
+    "done": 1,
+    "closed": 1
   },
-  "closed": [],
-  "regen": [
+  "closed": [
     {
-      "id": "pp-20261213-0428-affi-0-a0121307",
-      "title": "아마존 어소시에이트 — 승인 조건·정산 수단 점검(한국 계좌 송금 불가 확인)",
-      "platform": "블로그·SNS",
-      "platform_key": "naver_blog",
-      "category": "affiliate",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 90,
-      "missing": [
-        "증빙 없음"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
+      "id": "pp-20261213-0727-cont-0-ct121312",
+      "title": "테크포임팩트(카카오임팩트) — 「GACHI ON」 1등 패키지",
+      "why": "모집 종료 — 26-2학기 사회혁신가 모집 마감 2026-07-19, 9~12월 진행 중(2026-12-13 확인)"
     }
   ],
+  "regen": [],
   "hold": [
-    {
-      "id": "pp-20261212-1205-coup-1-11121220",
-      "title": "①국내 직구 릴스 20초 — 네스카페 골드 디럭스 오리지널 커피, 200g (일본 직구)",
-      "platform": "핀터레스트",
-      "platform_key": "pinterest",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 75,
-      "missing": [
-        "실행·점검 단계 없음",
-        "증빙 없음"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "pp-20261212-1205-coup-1-12121220",
       "title": "①국내 직구 5채널 복붙 — 네스카페 골드 디럭스 오리지널 커피, 200g (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -685,6 +633,35 @@
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
+    },
+    {
+      "id": "pp-20261213-0587-coup-0-12121309",
+      "title": "①국내 직구 5채널 복붙 — 솔가 마그네슘 비타민 B6 포함 타블렛, 100정 (네이버·티스토리·핀터레스트·인스타·틱톡)",
+      "platform": "네이버 블로그",
+      "platform_key": "naver_blog",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 75,
+      "missing": [
+        "실행·점검 단계 없음",
+        "증빙 없음"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
     }
   ],
   "security": {
@@ -693,7 +670,7 @@
     "blocked": 10,
     "items": [
       {
-        "id": "pp-20261213-0587-grow-0-ng121309",
+        "id": "pp-20261213-0632-grow-0-ng121309",
         "title": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
         "platform": "제안 메일",
         "items": {
@@ -857,8 +834,64 @@
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
     "scanned": 60,
-    "blocked": 0,
-    "items": [],
+    "blocked": 5,
+    "items": [
+      {
+        "id": "pp-20261213-0737-grow-0-g3121312",
+        "title": "TOP50 자기계발·습관 — 판매처·제휴 3곳 접촉 카드",
+        "platform": "제안 메일",
+        "codes": [
+          "shell"
+        ],
+        "why": [
+          "본문 435자 — 껍데기(최소 450자)"
+        ]
+      },
+      {
+        "id": "pp-20261213-0696-grow-0-g1121311",
+        "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
+        "platform": "제안 메일",
+        "codes": [
+          "shell"
+        ],
+        "why": [
+          "본문 433자 — 껍데기(최소 450자)"
+        ]
+      },
+      {
+        "id": "pp-20261213-0696-grow-0-g2121311",
+        "title": "TOP50 AI·프롬프트 — 판매처·제휴 3곳 접촉 카드",
+        "platform": "제안 메일",
+        "codes": [
+          "shell"
+        ],
+        "why": [
+          "본문 435자 — 껍데기(최소 450자)"
+        ]
+      },
+      {
+        "id": "pp-20261213-0617-grow-0-09121309",
+        "title": "🌐 글로벌 무인자동화 발굴 — PartnerStack: SaaS 제휴 프로그램 — PartnerStack·Impact 등록 후보 2곳",
+        "platform": "제안 메일",
+        "codes": [
+          "template_mismatch"
+        ],
+        "why": [
+          "제목은 온라인·제휴인데 본문은 매장 방문 영업 문안 — 복붙 템플릿 불일치"
+        ]
+      },
+      {
+        "id": "pp-20261213-0617-grow-0-g1121309",
+        "title": "TOP50 소설·스토리 — 판매처·제휴 3곳 접촉 카드",
+        "platform": "제안 메일",
+        "codes": [
+          "shell"
+        ],
+        "why": [
+          "본문 434자 — 껍데기(최소 450자)"
+        ]
+      }
+    ],
     "codes": {
       "shell": "본문 450자 미만 껍데기",
       "title_body_mismatch": "제목·본문 다른 주제",

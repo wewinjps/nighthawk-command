@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T16:59:24+09:00",
+  "updated_at": "2026-12-13T17:00:20+09:00",
   "run": {
-    "id": "49081982283",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49081982283",
+    "id": "49084662516",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49084662516",
     "event": "workflow_dispatch",
-    "speed_mode": "turbo",
+    "speed_mode": "standard",
     "max_parallel": 8
   },
   "order": [
@@ -31,7 +31,7 @@
       "ok": true,
       "count": 6,
       "target": 6,
-      "last_at": "2026-12-13T16:55:55+09:00",
+      "last_at": "2026-12-13T16:59:58+09:00",
       "note": "6건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -47,7 +47,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-13T16:55:55+09:00",
+      "last_at": "2026-12-13T16:59:58+09:00",
       "note": "3건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -63,7 +63,7 @@
       "ok": true,
       "count": 4,
       "target": 4,
-      "last_at": "2026-12-12T21:28:03+09:00",
+      "last_at": "2026-12-13T16:59:59+09:00",
       "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -75,12 +75,12 @@
       "owner": "나이트",
       "stage": "track:affiliate",
       "track": "affiliate",
-      "state": "이월",
+      "state": "완료",
       "ok": true,
-      "count": 9,
+      "count": 10,
       "target": 10,
-      "last_at": "2026-12-12T21:28:03+09:00",
-      "note": "9/10건",
+      "last_at": "2026-12-13T16:59:58+09:00",
+      "note": "10건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -95,7 +95,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-12T21:28:04+09:00",
+      "last_at": "2026-12-13T16:59:58+09:00",
       "note": "3건",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -127,7 +127,7 @@
       "ok": true,
       "count": 1,
       "target": 1,
-      "last_at": "2026-12-13T16:55:56+09:00",
+      "last_at": "2026-12-13T16:59:58+09:00",
       "note": "지원금·정책 카드 1건: 지원금 탐색 — 기업마당 접수 중 공고 확인 +",
       "next": "care",
       "handoff": "병렬 동시 실행 — care와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -150,55 +150,47 @@
     }
   ],
   "pipeline": {
-    "produced_this_round": 32,
-    "live_pages_this_round": 0,
-    "live_pages_by_type": {},
+    "produced_this_round": 33,
+    "live_pages_this_round": 4,
+    "live_pages_by_type": {
+      "tool": 0,
+      "guide": 1,
+      "pop": 0,
+      "seo": 3
+    },
     "queued_external": 48,
     "queued_needs_login": 48,
-    "blocked_for_pickle": 4,
-    "posted_today": 19,
-    "done_queue_today": 152,
-    "direct_live_today": 14,
+    "blocked_for_pickle": 3,
+    "posted_today": 17,
+    "done_queue_today": 155,
+    "direct_live_today": 15,
     "sns_posted_today": 3,
     "pop_cadence": "주 1회",
-    "pop_next_gen_at": "2026-12-14T10:06:53+09:00",
+    "pop_next_gen_at": "2026-12-19T10:06:53+09:00",
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
-  "gaps": [
-    {
-      "key": "affiliate",
-      "type": "no_output",
-      "owner": "나이트",
-      "why": "이번 회차 9/10건",
-      "how": "생산 모듈 게이트(TOP50·개인 차단)에서 걸렸는지 finalize 로그 확인"
-    }
-  ],
+  "gaps": [],
   "next": {
-    "key": "affiliate",
-    "owner": "나이트",
-    "why": "9/10건"
+    "key": "",
+    "owner": "",
+    "why": "이번 회차 전 분야 정상"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-13T16:31:32+09:00",
-    "minutes_since_last": 27.9,
-    "max_gap_min": 11.0,
-    "avg_gap_min": 9.1,
+    "last_round_at": "2026-12-13T17:00:20+09:00",
+    "minutes_since_last": 0.0,
+    "max_gap_min": 10.6,
+    "avg_gap_min": 8.6,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
   "guards": {
-    "checked": 32,
-    "personal_leaks": 1,
+    "checked": 33,
+    "personal_leaks": 0,
     "promo_leaks": 0,
-    "samples": [
-      {
-        "id": "rights",
-        "kind": "개인 생활 상업화 · 실명"
-      }
-    ],
+    "samples": [],
     "rule": "개인 생활 상업화·피클 홍보는 문구가 있으면 발행 0건(security_gate · commercial scope)"
   },
   "note": "분야 순서·연쇄 상태는 이 파일 하나로 본다. 외부 로그인·본인인증이 필요한 건만 blocked-for-pickle.json(피클 1시간 감시)으로 넘어간다. 개인 생활은 모니터링만 한다."
