@@ -33,6 +33,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -150,6 +151,29 @@ def _accept(item: dict, text: str) -> tuple[bool, str]:
 BUDGET_S = int(os.environ.get("QR_BUDGET_S", "150"))
 
 
+def _bounded(fn, timeout_s: float, default: dict) -> dict:
+    """한 번의 엔진 호출에 **벽시계 상한**을 건다.
+
+    무료 엔진은 4두뇌 융합이 한 번에 3분까지 걸린다(내부 타임아웃 45~60초 × 단계).
+    스크립트가 그 한 호출에 붙잡히면 finalize(8분) 전체가 멈춘다 — 데몬 스레드로 띄우고
+    제한 시간이 지나면 그 호출은 버린 채 다음으로 넘어간다(프로세스가 끝나면 함께 정리된다).
+    """
+    box: dict = {}
+    def run():
+        try:
+            box["v"] = fn()
+        except BaseException as exc:                     # noqa: BLE001
+            box["e"] = f"{type(exc).__name__}: {exc}"
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(timeout_s)
+    if t.is_alive():
+        return {"ok": False, "text": "", "note": f"시간 초과({int(timeout_s)}초) — 다음 회차"}
+    if "e" in box:
+        return {"ok": False, "text": "", "note": f"오류: {box['e']}"[:160]}
+    return box.get("v") or default
+
+
 def reverify(pend: dict, limit: int = 2, dry: bool = False) -> dict:
     rows = []
     picked = candidates(pend, limit)
@@ -172,8 +196,9 @@ def reverify(pend: dict, limit: int = 2, dry: bool = False) -> dict:
             row["why"] = "시간 예산 초과 — 다음 회차에 다시 검증"
             rows.append(row)
             continue
-        s1 = FE.supercompute(prompt_for(it, 1), system=S1_SYS, task="content", min_chars=600,
-                             pass_line=PASS_LINE, brains=2)
+        s1 = _bounded(lambda: FE.supercompute(prompt_for(it, 1), system=S1_SYS, task="content",
+                                              min_chars=600, pass_line=PASS_LINE, brains=2),
+                      min(90, max(20, deadline - time.monotonic())), {"ok": False, "text": "", "note": "엔진 없음"})
         if not s1.get("ok") or not s1.get("text"):
             row["why"] = f"1차 미달 — {str(s1.get('note') or '엔진 없음')[:120]}"
             rows.append(row)
@@ -183,8 +208,9 @@ def reverify(pend: dict, limit: int = 2, dry: bool = False) -> dict:
             rows.append(row)
             skipped_by_budget += 1
             continue
-        s2 = FE.supercompute(prompt_for(it, 2, s1["text"]), system=S2_SYS, task="content",
-                             min_chars=600, pass_line=PASS_LINE, brains=2)
+        s2 = _bounded(lambda: FE.supercompute(prompt_for(it, 2, s1["text"]), system=S2_SYS, task="content",
+                                              min_chars=600, pass_line=PASS_LINE, brains=2),
+                      min(90, max(20, deadline - time.monotonic())), {"ok": False, "text": "", "note": "엔진 없음"})
         final = s2.get("text") if s2.get("ok") and s2.get("text") else s1["text"]
         ok, why = _accept(it, final)
         row.update({"stage1": {"score": (s1.get("verify") or {}).get("score"),
