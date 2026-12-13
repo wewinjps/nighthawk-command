@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T09:36:56+09:00",
+ "updated_at": "2026-12-13T09:37:11+09:00",
  "day": "2026-12-13",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -9,12 +9,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 0,
-   "remain": 1,
-   "queued": 2,
+   "used": 1,
+   "remain": 0,
+   "queued": 1,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"
   },
   {
@@ -274,7 +274,7 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 3
+   "queued": 2
   },
   {
    "key": "commerce",
@@ -289,16 +289,22 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 34,
-  "done": 22,
+  "pending": 33,
+  "done": 23,
   "archived": 632,
   "archived_this_run": 0
  },
- "today_used": 3,
+ "today_used": 4,
  "today_cap": 53,
  "channels": 19,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-13T09:37:11+09:00",
+   "key": "youtube",
+   "id": "pp-20261212-1205-grow-0-ts121220",
+   "url": "https://youtu.be/Jhs_VY57d1Y"
+  },
   {
    "at": "2026-12-13T09:36:56+09:00",
    "key": "instagram",
