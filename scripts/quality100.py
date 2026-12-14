@@ -280,6 +280,7 @@ def collect():
     except Exception as exc:                              # noqa: BLE001 - 보완 실패가 채점을 멈추지 않는다
         print(f"[quality100] 카드 보완 생략({type(exc).__name__}: {exc})")
     discarded = 0
+    perfect_n = 0
     for it in items:
         # 이미 닫힌 카드(종결·폐기·중복)는 품질 비율에서 뺀다 — 다시 만들거나 팔지 않기로 한 건이다.
         # (피클 홍보 카드처럼 '영구 종결'된 것이 매 회차 0점으로 분모를 키우면 실제 품질이 가려진다.)
@@ -344,7 +345,8 @@ def collect():
             rec.pop("missing", None)
             queue.append(rec)
         elif sc >= PASS_LINE:
-            continue                              # 발행 대상 — 목록에 남기지 않는다
+            perfect_n += 1                        # 발행 대상(100점) — 개수를 정확히 센다
+            continue                              # 목록에 남기지 않는다
         elif sc >= REGEN_LINE:
             regen.append(rec)
         else:
@@ -354,7 +356,8 @@ def collect():
     hold.sort(key=lambda r: (-r["score"], str(r["id"])))
     queue.sort(key=lambda r: (str(r.get("platform_key")), str(r["id"])))
     done = [it for it in items if str(it.get("status") or "") in ("완료", "게시완료", "접수완료")]
-    published = max(0, len(items) - len(queue) - len(regen) - len(hold) - len(closed))
+    # 100점 발행 대상은 실제 채점으로 센다(2026-12-15: 뺄셈 추정에서 perfect 가 scored 보다 커지던 off-by-one).
+    published = perfect_n
     blocked = load("blocked-for-pickle.json", {})
     prev = {str(x.get("id")): x for x in (blocked.get("items") or []) if isinstance(x, dict)}
     stamp = now_kst().isoformat(timespec="seconds")

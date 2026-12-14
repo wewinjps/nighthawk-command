@@ -189,6 +189,41 @@ AI_ENGINES: list[dict] = [
     {"key": "cohere-command-a", "label": "Cohere · Command A (218B, trial)", "provider": "Cohere", "region": "캐나다/미국",
      "model": "command-a-03-2025", "tier": 2, "speed_ms": 3200, "env": ["COHERE_API_KEY"], "class": "heavy",
      "endpoint": "https://api.cohere.com/v2/chat", "style": "cohere", "noncommercial": True},
+    # ── 2026-12-15 대표 지시: "가장 빠른 녀석을 더 많이 설치" ────────────────────
+    #   이미 Secrets 에 키가 있는데 엔진으로 등록되지 않아 놀고 있던 제공사를 먼저 깨운다.
+    #   (MISTRAL_API_KEY · HF_TOKEN · CLOUDFLARE_API_TOKEN/ACCOUNT_ID 는 워크플로 env 에 이미 있다)
+    #   미국·유럽·캐나다만. 중국계 모델은 어떤 이름으로도 0건(금지).
+    {"key": "groq-llama-8b-instant", "label": "Groq · Llama 3.1 8B Instant (초고속)", "provider": "Groq", "region": "미국",
+     "model": "llama-3.1-8b-instant", "tier": 1, "speed_ms": 210, "env": ["GROQ_API_KEY"],
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light"},
+    {"key": "groq-llama-70b", "label": "Groq · Llama 3.3 70B Versatile", "provider": "Groq", "region": "미국",
+     "model": "llama-3.3-70b-versatile", "tier": 2, "speed_ms": 480, "env": ["GROQ_API_KEY"],
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "heavy"},
+    {"key": "mistral-small", "label": "Mistral · Small (유럽·무료 티어)", "provider": "Mistral", "region": "프랑스",
+     "model": "mistral-small-latest", "tier": 1, "speed_ms": 900, "env": ["MISTRAL_API_KEY"],
+     "endpoint": "https://api.mistral.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
+    {"key": "mistral-nemo", "label": "Mistral · Nemo 12B (유럽·초고속)", "provider": "Mistral", "region": "프랑스",
+     "model": "open-mistral-nemo", "tier": 1, "speed_ms": 620, "env": ["MISTRAL_API_KEY"],
+     "endpoint": "https://api.mistral.ai/v1/chat/completions", "style": "openai", "class": "light"},
+    {"key": "cf-llama33-70b", "label": "Cloudflare · Llama 3.3 70B (무료 하루 한도)", "provider": "Cloudflare", "region": "미국",
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "tier": 2, "speed_ms": 1100, "env": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
+     "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}", "style": "cf", "class": "heavy"},
+    {"key": "cf-llama31-8b", "label": "Cloudflare · Llama 3.1 8B Fast", "provider": "Cloudflare", "region": "미국",
+     "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast", "tier": 1, "speed_ms": 520, "env": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"],
+     "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}", "style": "cf", "class": "light"},
+    {"key": "hf-router-llama70b", "label": "HuggingFace Router · Llama 3.3 70B (무료 한도)", "provider": "HuggingFace", "region": "미국/유럽",
+     "model": "meta-llama/Llama-3.3-70B-Instruct", "tier": 3, "speed_ms": 2400, "env": ["HF_TOKEN"],
+     "endpoint": "https://router.huggingface.co/v1/chat/completions", "style": "openai", "class": "heavy"},
+    # ── 가입만 하면 즉시 쓸 수 있는 초고속(키가 Secrets 에 들어오는 순간 자동으로 순서에 편입) ──
+    {"key": "cerebras-llama-8b", "label": "Cerebras · Llama 3.1 8B (초고속 2,000tok/s)", "provider": "Cerebras", "region": "미국",
+     "model": "llama3.1-8b", "tier": 1, "speed_ms": 160, "env": ["CEREBRAS_API_KEY"],
+     "endpoint": "https://api.cerebras.ai/v1/chat/completions", "style": "openai", "class": "light"},
+    {"key": "cerebras-llama-70b", "label": "Cerebras · Llama 3.3 70B", "provider": "Cerebras", "region": "미국",
+     "model": "llama-3.3-70b", "tier": 2, "speed_ms": 420, "env": ["CEREBRAS_API_KEY"],
+     "endpoint": "https://api.cerebras.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
+    {"key": "sambanova-llama70b", "label": "SambaNova · Llama 3.3 70B (무료 티어)", "provider": "SambaNova", "region": "미국",
+     "model": "Meta-Llama-3.3-70B-Instruct", "tier": 2, "speed_ms": 700, "env": ["SAMBANOVA_API_KEY"],
+     "endpoint": "https://api.sambanova.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
     # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
     {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
      "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
@@ -386,6 +421,9 @@ def engine_class(e: dict) -> str:
     return base
 
 
+_RR = {"n": 0}          # 라운드로빈 시작점(프로세스 메모리)
+
+
 def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> list[dict]:
     """지금 이 순간 '가장 빠르고 건강한' 엔진부터 세운다(동적 속도·품질 라우팅).
 
@@ -412,7 +450,16 @@ def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> lis
             continue
         rows.append((hh["score"], hh["avg_ms"], e["tier"], e))
     rows.sort(key=lambda r: (-r[0], r[1], r[2]))
-    return [r[3] for r in rows]
+    out = [r[3] for r in rows]
+    # ── 다중 슬롯 라운드로빈 (2026-12-15 대표 지시: "가장 빠른 녀석을 더 많이 설치") ──
+    #   빠른 상위 3개를 회차마다 돌려 시작한다 — 한 모델에만 몰리면 무료 분당 한도(429)에 먼저 걸린다.
+    #   본문·검수(heavy)는 품질 우선이라 그대로 두고, 보조·요약·분류·일반 호출에만 적용한다.
+    if out and (purpose in LIGHT_TASKS or purpose == "any"):
+        top = min(3, len(out))
+        k = _RR["n"] % top
+        _RR["n"] = (_RR["n"] + 1) % 100000
+        out = out[k:] + out[:k]
+    return out
 
 
 # ── 최종 검수(다른 대형 엔진의 100점 교차검증) ──────────────────────────────
@@ -486,6 +533,19 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
     if not heavies:
         return {"ok": False, "text": "", "tried": [], "note": "대형(heavy) 무료 엔진 없음 — 키 확인"}
     tried: list[dict] = []
+    # ── 병렬 헤지(2026-12-15) — 대형 엔진이 2개 이상이면 직렬 낭비 대신 동시에 출발한다.
+    #   품질·보안 게이트는 그대로 통과해야 하고, 통과한 첫 결과만 쓴다.
+    if len(heavies) >= 2:
+        hg = hedged_generate(heavies, prompt, system, max_tokens, min_chars=min_chars)
+        tried.extend([{"stage": "hedge", **t} for t in (hg.get("tried") or [])])
+        if hg.get("ok"):
+            _sec = SG.scan(hg["text"])
+            if _sec["ok"]:
+                return {"ok": True, "engine": hg["engine"], "text": hg["text"], "ms": hg.get("ms", 0),
+                        "verified": False, "mode": "hedge", "security": _sec, "tried": tried,
+                        "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"}
+            tried.append({"stage": "hedge-security", "ok": False,
+                          "findings": [f["kind"] for f in _sec["findings"]][:3]})
     for gen in heavies[:max(1, attempts)]:
         t0 = time.time()
         text, err = _call(gen, prompt, system, max_tokens)
@@ -1086,6 +1146,69 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         return text, ""
     except Exception:                                     # noqa: BLE001
         return "", "응답 형식 오류"
+
+
+HEDGE_DELAY_S = 1.4          # 1순위가 이 시간 안에 못 끝내면 다음 엔진을 동시에 발사
+HEDGE_LANES = 3              # 동시에 달리는 엔진 수 상한
+
+
+def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: int,
+                    min_chars: int = 400, delay: float = HEDGE_DELAY_S, lanes: int = HEDGE_LANES) -> dict:
+    """병렬 헤지 레이싱 — 1순위를 쏘고 `delay` 안에 답이 없으면 다음 엔진을 **동시에** 쏜다.
+
+    가장 먼저 품질 게이트를 통과한 응답을 채택한다(2026-12-15 대표 지시: 무료 API 하이브리드 가속).
+    실패·429 엔진은 기존 `_mark_cooldown`(서킷 브레이커)으로 격리되어 다음 순서에서 빠진다.
+    """
+    import queue as _q
+    import threading as _th
+    pool = [e for e in engines if not _health_row(e["key"]).get("cooldown_until", 0) > time.time()][:max(1, lanes)]
+    if not pool:
+        return {"ok": False, "text": "", "tried": [], "note": "쿨다운 중이 아닌 엔진이 없습니다"}
+    out = _q.Queue()
+    tried: list[dict] = []
+    t_start = time.time()
+
+    def run(e: dict):
+        t0 = time.time()
+        text, err = _call(e, prompt, system, max_tokens)
+        ms = int((time.time() - t0) * 1000)
+        if err:
+            _record(e["key"], False, ms, err)
+            out.put(("err", e, err, ms))
+            return
+        ok, why = quality_check(text, min_chars)
+        _record(e["key"], ok, ms, "" if ok else why, why)
+        if ok:
+            _mark_ok(e["key"], ms)
+            out.put(("ok", e, text, ms))
+        else:
+            out.put(("bad", e, why, ms))
+
+    started, idx, next_at = [], 0, time.time()
+    while idx < len(pool) or started:
+        now_ = time.time()
+        while idx < len(pool) and now_ >= next_at and len(started) < lanes:
+            e = pool[idx]
+            idx += 1
+            started.append(e["key"])
+            _th.Thread(target=run, args=(e,), daemon=True).start()
+            next_at = now_ + delay
+        try:
+            kind, e, payload, ms = out.get(timeout=0.2)
+        except _q.Empty:
+            if time.time() - t_start > 75:
+                break
+            continue
+        started = [k for k in started if k != e["key"]]
+        if kind == "ok":
+            return {"ok": True, "engine": e, "text": payload, "ms": ms,
+                    "first_ms": int((time.time() - t_start) * 1000),
+                    "mode": "hedged", "lanes": len(pool), "tried": tried}
+        tried.append({"engine": e["key"], "ok": False, "ms": ms, "why": str(payload)[:100]})
+        if kind == "err":
+            _mark_cooldown(e["key"])
+    return {"ok": False, "text": "", "tried": tried, "mode": "hedged",
+            "note": "동시에 태운 무료 엔진이 모두 실패·품질 미달 → 발행하지 않음"}
 
 
 def quality_check(text: str, min_chars: int = 240) -> tuple[bool, str]:

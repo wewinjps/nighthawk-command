@@ -830,6 +830,7 @@ def main() -> int:
 
     _consume("upgrade-request.json", _upgrade_req)
     _consume("hold-retry-request.json", _retry_req)
+    _run("collision_audit.py")            # 4종(캡틴·나이트·믿음·새벽) localStorage·SW·API 충돌 감사
     _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 

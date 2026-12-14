@@ -327,6 +327,44 @@ def _email_body_repair(item: dict) -> bool:
     return True
 
 
+VIDEO_BRIEF = (
+    "\n\n▸ 연출 지시(찍기 전 1분 — 창작 최상 기준)\n"
+    "- 0~2초: 제품을 손에 쐔 **클로즈업 + 측광(창가 자연광)**. 자막은 질문 한 줄, 소리는 무음 0.5초 뒤 현장음.\n"
+    "- 3~11초: 컷마다 **와이드 → 미디엄 → 클로즈업**으로 화면 크기를 바꿉니다(같은 화면 4초 초과 금지).\n"
+    "- 12~18초: **증거 컷** — 단가·용량·개수를 손으로 가리키며 숫자 하나만 크게.\n"
+    "- 색보정: 따뜻한 톤(5600K) · 채도 -5 · 그림자 살리기.\n"
+    "- 감정선: **불편(지금 쓰는 것의 번거로움) → 발견(대안) → 증거(숫자) → 여운(한 문장)**. 마지막 0.5초는 자막 없이 빈 화면으로 닫습니다.\n"
+    "- 금지: '안녕하세요'로 시작, 같은 자막 반복, 확인 안 된 수치·후기."
+)
+
+
+def _video_brief_repair(item: dict) -> bool:
+    """창작 점수가 낮은 영상 카드에 **연출 지시(구도·조명·색·감정선)** 를 붙인다.
+
+    2026-12-15: 기존 대기열의 릴스·핀 카드가 '장면은 있는데 연출 지시가 없어' 창작 63점에 머물렀다.
+    새로 생성되는 카드에는 이미 들어가 있으므로, 기존 카드만 같은 블록을 받는다.
+    """
+    if "연출 지시" in str(item.get("body") or ""):
+        return False
+    try:
+        import creative_director as CD
+    except Exception:                                   # noqa: BLE001
+        return False
+    dom = CD.domain_of(item)
+    if dom != "video":
+        return False
+    body = str(item.get("body") or "")
+    if not body.strip():
+        return False
+    if CD.score(CD.creative_core(body), dom)["score"] >= CD.CREATIVE_PASS:
+        return False
+    try:
+        item["body"] = CD.insert_before_tail(body, VIDEO_BRIEF)
+    except Exception:                                   # noqa: BLE001
+        item["body"] = body.rstrip() + VIDEO_BRIEF
+    return True
+
+
 def complete(item: dict) -> bool:
     """카드에 실행 순서·점검·증빙을 붙인다. 바뀌었으면 True."""
     if not isinstance(item, dict):
@@ -337,6 +375,8 @@ def complete(item: dict) -> bool:
     if _listing_repair(item):
         changed = True
     if _email_body_repair(item):
+        changed = True
+    if _video_brief_repair(item):
         changed = True
     if not has_completion(item):
         item["guide"] = build_guide(item)

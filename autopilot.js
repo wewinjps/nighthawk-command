@@ -1473,7 +1473,9 @@
     });
     var pcl = $("#kPatClear");
     if (pcl) pcl.addEventListener("click", function () {
-      try { localStorage.removeItem(PAT_KEY); localStorage.removeItem("mas.ghKey"); } catch (e) {}
+      // 4종 공통 토큰 키를 함께 지운다 — 한 앱에서 '연결 해제'했는데 다른 앱이 옛 토큰을
+      // 계속 들고 있으면 401 이 반복되고 원인을 찾기 어렵다(2026-12-15 충돌 감사).
+      try { [PAT_KEY, "mas.ghKey", "mas.gh.pat", "cap.gh.pat"].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
       renderPatState();
       renderKeyState();
       toast("토큰을 지웠습니다");

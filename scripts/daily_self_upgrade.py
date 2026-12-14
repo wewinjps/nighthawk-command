@@ -187,6 +187,146 @@ def tune_engines(m: dict, actions: list) -> list:
     return out
 
 
+# ════════════════════════════════════════════════════════════════════════════
+#  6대 축 — 매일 점수화 + 개선 후보 (2026-12-15 대표 지시)
+#    "매일 1회 업글에 4종은 속도·처리능력·기능·자아발전·에이전트기능향상·그 외 전세계 최상이 되는 방법을
+#     강구하고 계속 업글해라."
+#  점수는 '측정된 값'으로만 낸다. 근거가 없으면 0점이 아니라 '미측정'으로 두고 후보에 적는다.
+# ════════════════════════════════════════════════════════════════════════════
+AXIS_LABEL = {
+    "speed": "속도", "throughput": "처리능력", "function": "기능",
+    "selfdev": "자아발전", "agent": "에이전트", "creative": "창작수준",
+}
+AXIS_WEIGHT = {"speed": 0.18, "throughput": 0.20, "function": 0.15,
+               "selfdev": 0.17, "agent": 0.15, "creative": 0.15}
+
+
+def measure_axes(m: dict) -> dict:
+    """6대 축 점수(0~100) + 근거. 실패해도 예외를 올리지 않는다(회차 중단 0건)."""
+    ax: dict[str, dict] = {}
+
+    # ① 속도 — 최근 실제 호출 중앙 지연 + 2초 안에 온 비율(병렬 레이싱 적중률)
+    med = int(m["speed"].get("median_ms") or 0)
+    quick = 0
+    try:
+        import factory_engines as FE
+        log = FE._load(FE.LOG_FILE, {"items": []})
+        rows = [x for x in (log.get("items") or []) if isinstance(x, dict) and x.get("ok")
+                and str(x.get("stage") or "gen") != "probe"][:40]
+        if rows:
+            quick = sum(1 for x in rows if int(x.get("ms") or 99999) <= 2000) / len(rows)
+    except Exception:                                     # noqa: BLE001
+        pass
+    if not med:
+        sc = 0
+    else:
+        sc = 100 if med < 1500 else 90 if med < 3000 else 75 if med < 6000 else 55 if med < 10000 else 30
+    ax["speed"] = {"score": int(round(sc * 0.7 + quick * 100 * 0.3)), "median_ms": med,
+                   "fast_ratio": round(quick, 3),
+                   "why": f"중앙 {med}ms · 2초 내 응답 {quick:.0%}"}
+
+    # ② 처리능력 — 오늘 유효 생산 + 엔진 성공률 + 동시성
+    try:
+        rs = load("runs-status.json", {}) or {}
+        produced = int(num((rs.get("today") or {}).get("produced")))
+        done = int(num((rs.get("today") or {}).get("done")))
+    except Exception:                                     # noqa: BLE001
+        produced, done = 0, 0
+    rate = min(1.0, float(m["engines"].get("rate") or 0))
+    vol = min(1.0, produced / 200) if produced else 0
+    ax["throughput"] = {"score": int(round(vol * 55 + rate * 45)), "produced": produced, "done": done,
+                        "engine_rate": round(rate, 3),
+                        "why": f"오늘 생산 {produced}건 · 완료 {done}건 · 엔진 성공률 {rate:.0%}"}
+
+    # ③ 기능 — 라이브 가동 + 핵심 모듈 존재(도구·연동·UI)
+    feats = ["scripts/card_completion.py", "scripts/creative_director.py",
+             "scripts/collision_audit.py", "scripts/three_gate.py", "scripts/quality100.py",
+             "faith-lite.js", "pwa-install.js"]
+    have = sum(1 for f in feats if os.path.exists(os.path.join(ROOT, f)))
+    up, total = m["live"].get("up") or 0, m["live"].get("total") or 0
+    uptime = (up / total) if total else 0
+    ax["function"] = {"score": int(round(have / len(feats) * 45 + uptime * 55)), "modules": f"{have}/{len(feats)}",
+                      "live": f"{up}/{total}", "why": f"핵심 모듈 {have}/{len(feats)} · 라이브 {up}/{total}"}
+
+    # ④ 자아발전 — 보류 0 · 재생성 최소 · 같은 오류 반복 0건
+    hold = int(m["quality"].get("hold") or 0)
+    regen = int(m["quality"].get("retry") or 0)
+    repeated = 0
+    try:
+        st = load("engine-stats.json", {}) or {}
+        errs = [str(v.get("last_error") or "")[:40] for v in st.values()
+                if isinstance(v, dict) and v.get("last_error")]
+        repeated = max(0, len(errs) - len(set(errs)))
+    except Exception:                                     # noqa: BLE001
+        pass
+    sc4 = 100 - min(45, hold * 3) - min(30, regen * 6) - min(25, repeated * 5)
+    ax["selfdev"] = {"score": max(0, sc4), "hold": hold, "regen": regen, "repeated_errors": repeated,
+                     "why": f"보류 {hold} · 재생성 {regen} · 반복 오류 {repeated}"}
+
+    # ⑤ 에이전트 — 자율 복구·검증 가드가 실제로 돌았는가
+    tg = load("three-gate.json", {}) or {}
+    rr = m.get("repair") or {}
+    retried = int(num((tg.get("counts") or {}).get("retry")))
+    sec_blocked = int(num((tg.get("counts") or {}).get("security_blocked")))
+    open_issues = int(num(rr.get("open")))
+    sc5 = 60 + (10 if retried else 0) + (15 if not open_issues else 0) + (15 if not sec_blocked else 0)
+    ax["agent"] = {"score": min(100, sc5), "retry_loop": retried, "security_blocked": sec_blocked,
+                   "open_issues": open_issues,
+                   "why": f"재시도 루프 {retried}건 · 보안 차단 {sec_blocked} · 수리실 미해결 {open_issues}"}
+
+    # ⑥ 창작 수준 — 창작물 100점 게이트 통과율
+    try:
+        import creative_director as CD
+        items = (load("pending-publish.json", {}) or {}).get("items") or []
+        marks = []
+        for it in items:
+            if not isinstance(it, dict) or str(it.get("status") or "") in ("종결", "폐기", "중복"):
+                continue
+            dom = CD.domain_of(it)
+            if not dom:
+                continue
+            marks.append(CD.score(CD.creative_core(str(it.get("body") or "")), dom)["score"])
+        passed = sum(1 for x in marks if x >= CD.CREATIVE_PASS)
+        ratio = (passed / len(marks)) if marks else 0
+        ax["creative"] = {"score": int(round(ratio * 100)) if marks else 0,
+                          "cards": len(marks), "passed": passed, "line": CD.CREATIVE_PASS,
+                          "why": f"창작 카드 {passed}/{len(marks)} 통과(기준 {CD.CREATIVE_PASS}점)"}
+    except Exception as exc:                              # noqa: BLE001
+        ax["creative"] = {"score": 0, "why": "측정 실패: " + type(exc).__name__}
+    return ax
+
+
+def axis_total(ax: dict) -> int:
+    num_ = den_ = 0.0
+    for k, w in AXIS_WEIGHT.items():
+        if k in ax:
+            num_ += float(ax[k].get("score") or 0) * w
+            den_ += w
+    return int(round(num_ / den_)) if den_ else 0
+
+
+def axis_candidates(ax: dict) -> list:
+    """축별 개선 후보 — 점수가 낮은 축부터, 실제로 할 수 있는 문장으로."""
+    out = []
+    low = sorted(((v.get("score") or 0, k) for k, v in ax.items()))[:3]
+    for sc, k in low:
+        if sc >= 90:
+            continue
+        if k == "speed":
+            out.append(f"속도 {sc}점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: {ax[k].get('why')})")
+        elif k == "throughput":
+            out.append(f"처리능력 {sc}점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: {ax[k].get('why')})")
+        elif k == "function":
+            out.append(f"기능 {sc}점 — 끊긴 연동·죽은 링크를 먼저 고친다(근거: {ax[k].get('why')})")
+        elif k == "selfdev":
+            out.append(f"자아발전 {sc}점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: {ax[k].get('why')})")
+        elif k == "agent":
+            out.append(f"에이전트 {sc}점 — 미해결 수리·보안 차단 건을 자동 재시도 큐로 돌린다(근거: {ax[k].get('why')})")
+        elif k == "creative":
+            out.append(f"창작 {sc}점 — 창작 1회 리라이팅을 켜고 연출 지시(구도·감정선)를 생성 단계에 넣는다(근거: {ax[k].get('why')})")
+    return out
+
+
 def score_of(m: dict) -> int:
     q = min(100, m["quality"]["score"] or 0)
     e = int(min(1, m["engines"]["rate"]) * 100)
@@ -234,7 +374,11 @@ def main() -> int:
     actions: list[dict] = []
     integ = integrity_fix(actions)
     tuned = tune_engines(m, actions)
-    score = score_of(m)
+    # 6대 축 — 매일 점수화하고, 점수가 낮은 축에서 실제 개선 후보를 뽑는다(2026-12-15 대표 지시).
+    axes = measure_axes(m)
+    score = axis_total(axes) or score_of(m)
+    for a in axis_candidates(axes):
+        actions.append({"kind": "축 후보", "what": a})
     prev = days[-1]["score"] if days else None
 
     entry = {
@@ -246,8 +390,10 @@ def main() -> int:
             "live": m["live"], "seo": m["seo"], "repair": m["repair"],
             "progress": m["progress"], "run_id": (m["run"] or {}).get("id") or "",
             "integrity": integ, "tuned": tuned,
+            "axes": axes, "axis_total": score,
         },
-        "next": candidates(m),
+        "next": candidates(m) + axis_candidates(axes),
+        "axes": {k: {"score": v.get("score"), "why": v.get("why")} for k, v in axes.items()},
     }
     days = [d for d in days if d.get("date") != today]
     days.append(entry)
@@ -266,6 +412,8 @@ def main() -> int:
             with open(args.summary, "a", encoding="utf-8") as f:
                 f.write("\n### 하루 1회 자가 업그레이드\n")
                 f.write(f"- 점수 {score} (이전 {prev if prev is not None else '—'})\n")
+                for k, v in axes.items():
+                    f.write(f"  · {AXIS_LABEL.get(k, k)} {v.get('score')}점 — {v.get('why')}\n")
                 for a in entry["actions"]:
                     f.write(f"- {a['kind']} · {a['what']}\n")
         except Exception:
