@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T12:17:26+09:00",
+  "updated_at": "2026-12-14T12:26:34+09:00",
   "run": {
     "id": "49204199151",
     "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49204199151",
@@ -23,14 +23,14 @@
       "key": "content",
       "order": 1,
       "name": "콘텐츠",
-      "owner": "나이트",
+      "owner": "새벽",
       "stage": "track:content",
       "track": "content",
       "state": "완료",
       "ok": true,
       "count": 6,
       "target": 6,
-      "last_at": "2026-12-14T12:17:12+09:00",
+      "last_at": "2026-12-13T19:48:38+09:00",
       "note": "6건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-14T12:17:12+09:00",
+      "last_at": "2026-12-13T19:48:38+09:00",
       "note": "3건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -55,14 +55,14 @@
       "key": "contest",
       "order": 3,
       "name": "공모전",
-      "owner": "나이트",
+      "owner": "캡틴",
       "stage": "track:contests → 발행 대기열(접수는 피클)",
       "track": "contests",
       "state": "완료",
       "ok": true,
       "count": 4,
       "target": 4,
-      "last_at": "2026-12-14T12:17:11+09:00",
+      "last_at": "2026-12-14T10:19:25+09:00",
       "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 16,
       "target": 16,
-      "last_at": "2026-12-14T12:17:13+09:00",
+      "last_at": "2026-12-13T20:37:37+09:00",
       "note": "16건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -87,14 +87,14 @@
       "key": "youtube",
       "order": 5,
       "name": "유튜브",
-      "owner": "나이트",
+      "owner": "새벽",
       "stage": "track:youtube → social_dispatch",
       "track": "youtube",
       "state": "완료",
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-14T12:17:11+09:00",
+      "last_at": "2026-12-13T19:48:41+09:00",
       "note": "3건",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -119,28 +119,81 @@
       "key": "funding",
       "order": 7,
       "name": "지원금 탐색",
-      "owner": "나이트",
+      "owner": "캡틴",
       "stage": "track:discovery(지원금·정책 카드) + 피클 예약 액션(공고 확인)",
       "track": "discovery",
       "state": "대기",
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-14T12:17:12+09:00",
+      "last_at": "2026-12-13T19:48:41+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
     }
   ],
+  "division": {
+    "owners": {
+      "content": "새벽",
+      "store": "나이트",
+      "contest": "캡틴",
+      "affiliate": "나이트",
+      "youtube": "새벽",
+      "sns": "나이트",
+      "funding": "캡틴"
+    },
+    "subsectors": [
+      {
+        "key": "sub-kbeauty",
+        "name": "해외 K-상품·K-뷰티/직구 비교 섹터",
+        "owner": "나이트",
+        "emoji": "🛰",
+        "cadence": "주 3회",
+        "kpi": "비교표 1건/회 · 승인 전 제휴 링크 0건 · 가격은 확인 날짜 표기",
+        "do": "Jolse·StyleKorean·YesStyle·아마존에서 K-뷰티·K-푸드 상품을 골라 3종 비교표(가격·배송·성분·후기 수)를 만들고 deals 허브 섹션을 갱신한다."
+      },
+      {
+        "key": "sub-seo-tools",
+        "name": "무료 SEO 웹툴·계산기 리드마그넷 섹터",
+        "owner": "새벽",
+        "emoji": "🦅",
+        "cadence": "주 2개",
+        "kpi": "주 2개 추가 · 모바일 390px 깨짐 0 · 색인 핑 성공",
+        "do": "검색 수요가 있는 계산기·변환기·체크리스트를 주 2개씩 live-tools 에 추가하고 sitemap·IndexNow 로 색인을 건다."
+      },
+      {
+        "key": "sub-bundle-upsell",
+        "name": "무료→유료 번들 업셀 섹터",
+        "owner": "나이트",
+        "emoji": "🛰",
+        "cadence": "주 2회",
+        "kpi": "무료 페이지당 업셀 링크 1개 · 같은 상품 채널별 1회 등록",
+        "do": "무료 웹툴·가이드마다 \"다음 단계 유료 번들\"(템플릿·전자책·자동화 세트)을 1개 붙이고, 스토어 등록 문구를 전환 기준으로 고친다."
+      },
+      {
+        "key": "sub-b2b-pop",
+        "name": "B2B 매장 AI·POP/크몽 자동화 패키지 섹터",
+        "owner": "캡틴",
+        "emoji": "🦸",
+        "cadence": "주 2건",
+        "kpi": "제안서 2건/주 · 가격표·납품 범위 명시 · 전화 0건",
+        "do": "동네 매장(마트·식당·카페)용 POP 세트·인수인계·발주 자동화 패키지를 상품화해 크몽·숨고 제안서와 견적서를 만든다."
+      },
+      {
+        "key": "sub-survey-queue",
+        "name": "0원 경품·이벤트·설문 레이더 일일 자동 큐",
+        "owner": "새벽",
+        "emoji": "🦅",
+        "cadence": "매일 1회",
+        "kpi": "큐 5건 이상/일 · 중복 응모 0 · 추천인 미션·지인 공유 요구 건 제외",
+        "do": "매일 0원 이벤트를 모아 마감·경쟁률 순으로 큐에 넣고, 응모 이력(survey-radar-submitted.json)으로 중복을 막는다."
+      }
+    ]
+  },
   "pipeline": {
     "produced_this_round": 39,
-    "live_pages_this_round": 3,
-    "live_pages_by_type": {
-      "tool": 0,
-      "guide": 0,
-      "pop": 0,
-      "seo": 3
-    },
+    "live_pages_this_round": 0,
+    "live_pages_by_type": {},
     "queued_external": 46,
     "queued_needs_login": 46,
     "blocked_for_pickle": 4,
@@ -157,21 +210,21 @@
     {
       "key": "funding",
       "type": "no_output",
-      "owner": "피클",
+      "owner": "캡틴",
       "why": "지원금·정책 카드 0건",
       "how": "💎 돈 되는 지원금·이벤트 자동 탐색 결과를 이번 회차 카드로 편입"
     }
   ],
   "next": {
     "key": "funding",
-    "owner": "나이트",
+    "owner": "캡틴",
     "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
     "last_round_at": "2026-12-14T12:17:26+09:00",
-    "minutes_since_last": 0.0,
+    "minutes_since_last": 9.1,
     "max_gap_min": 10.2,
     "avg_gap_min": 8.1,
     "stall": false,
