@@ -26,7 +26,7 @@ try {
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css?v=3.2.1">
 <!-- 🤖 자율 에이전트 V2 — 믿음AI(captain-ai)와 같은 agent.css 를 쓰고, 호스트 차이는 agent-host.css 에서만 -->
-<link rel="stylesheet" href="agent.css?v=20261213v4">
+<link rel="stylesheet" href="agent.css?v=20261214a">
 <link rel="stylesheet" href="agent-host.css?v=20261212v2">
 <link rel="manifest" href="manifest.json?v=20261212d">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg?v=20261212c">
@@ -79,41 +79,11 @@ try {
 </nav>
 <p class="tab-guide" id="tabGuide">지금 누가 몇 %로 돌고 무엇이 실제로 나왔는지 — 결과가 나오는 화면입니다.</p>
 
-<!-- ⚡ 젤 첫 상단 — 어느 탭에서나 보이는 실시간 가동 별도공간 (탭 바보다 위) -->
-<section class="live-dock" id="liveTopDock" aria-label="실시간 가동 현황">
-  <div class="ld-card" id="ldCard">
-    <div class="ld-head">
-      <span class="ld-live"><i class="ld-dot" aria-hidden="true"></i>실시간 가동</span>
-      <span class="ld-state" id="ldState">불러오는 중…</span>
-      <button class="ld-toggle" id="ldToggle" type="button" aria-expanded="true" aria-controls="ldCollapse">접기</button>
-    </div>
-    <div class="ld-kpis" id="ldKpis" role="group" aria-label="오늘 실적 요약 — 누르면 상세로 이동">
-      <button type="button" class="ld-kpi tone-live" data-kpi="live" aria-label="라이브 배포 목록 열기">
-        <small>🌐 라이브 배포 (오늘)</small><b id="ldLive">—</b><em id="ldLiveSub">이번 회차 —</em><i class="ld-go" aria-hidden="true">→</i>
-      </button>
-      <button type="button" class="ld-kpi tone-done" data-kpi="posted" aria-label="오늘 실제 게시·제출 완료 목록 열기">
-        <small>📮 실제 게시 완료</small><b id="ldPosted">—</b><em id="ldPostedSub">업로드·제출 —</em><i class="ld-go" aria-hidden="true">→</i>
-      </button>
-      <button type="button" class="ld-kpi tone-total" data-kpi="total" aria-label="일자별 누적 보고 열기">
-        <small>누적 성과</small><b id="ldTotal">—</b><em id="ldTotalSub">일자별 합계</em><i class="ld-go" aria-hidden="true">→</i>
-      </button>
-      <button type="button" class="ld-kpi" data-kpi="percent" aria-label="실시간 트랙·회차 기록 열기">
-        <small>회차 진행률</small><b id="ldPercent">—</b><em id="ldPercentSub">트랙 —</em><i class="ld-go" aria-hidden="true">→</i>
-      </button>
-    </div>
-    <div class="ld-bar" id="ldBarWrap"><i id="ldBar"></i></div>
-    <div class="ld-ticker">
-      <span id="ldTick">실시간 감시 준비 중…</span>
-      <span id="ldNext">다음 회차 —</span>
-    </div>
-    <div class="ld-links" id="ldLinks" aria-label="방금 배포된 라이브 페이지"></div>
-    <div class="ld-collapse" id="ldCollapse">
-      <div class="ld-tracks" id="ldTracks"></div>
-      <p class="ld-foot" id="ldFoot"></p>
-    </div>
-  </div>
-</section>
-
+<!-- 🛰 실시간 관제판 (2026-12-14) — 어느 탭에서나 맨 위에 뜨는 실시간 모니터링.
+     버튼 없이 바로: 이중 감시모드 · 지금 도는 트랙/섹터 · 최근 실적/상태 · 4대 공간(지시·가동·결과·수리) 탭 · ⚡ 수동 요청.
+     기본은 100% 자동(무인 회차·자가복구·상한 확인)이고, 수동은 예외만.
+     캡틴 AI의 🦅 나이트호크 공간과 같은 파일(hub.js)이 그리므로 두 앱의 창이 같다. -->
+<section class="board-host" id="boardHost" aria-label="실시간 관제판"></section>
 
 <div class="findbar">
   <label class="find-wrap" for="nhSearch">
@@ -1018,7 +988,20 @@ try {
 <script src="guard.js?v=20261214a"></script>
 <script src="tracks.js?v=3.2.0"></script>
 <script src="ledger-view.js?v=20261214a"></script>
-<script src="hub.js?v=20261214b"></script>
+<script src="hub.js?v=20261214c"></script>
+<script>
+/* 🛰 관제판 마운트 — 새벽엔진 메인 첫 화면에 허브(관제 탭)를 그대로 붙인다.
+   캡틴 AI의 🦅 나이트호크 공간과 같은 hub.js 를 쓰므로 화면·기능이 같다. */
+(function () {
+  function mount() {
+    var host = document.getElementById('boardHost');
+    if (!host || !window.HUB || !window.HUB.embedInline) return;
+    try { window.HUB.embedInline(host, { app: 'dawn', tab: 'dash' }); } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+</script>
 <script src="app.js?v=3.2.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════
@@ -1579,7 +1562,7 @@ function sha256(ascii) {
 window.AGENT_BRAND = { ai: "믿음AI", aiShort: "믿음", sys: "새벽엔진", sysFull: "새벽엔진 AI 커맨드 센터", prod: "새벽" };
 </script>
 <script src="captain-bridge.js?v=20261213v4" defer></script>
-<script src="agent.js?v=20261213v5" defer></script>
+<script src="agent.js?v=20261214a" defer></script>
 <script src="icon-install.js?v=20261212d" defer></script>
 </body>
 </html>

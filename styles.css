@@ -1154,6 +1154,15 @@ body.sheet-open{overflow:hidden}
 /* ══════════ ⚡ 젤 첫 상단 — 실시간 가동 별도공간 (v3.0.0) ══════════ */
 [hidden]{display:none!important}
 .live-dock{position:relative;z-index:25;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad) 8px}
+/* 🛰 실시간 관제판 — 2026-12-14: 첫 화면부터 허브(관제)를 그대로 붙인다(캡틴의 나이트 공간과 같은 화면) */
+.board-host{position:relative;z-index:25;max-width:var(--maxw);margin:0 auto;padding:10px var(--pad) 4px;border-radius:18px}
+.board-host .hub.embed.inline{background:transparent}
+.board-host .hub.embed .hub-bar{display:none}
+.board-host .hub.embed .hub-tabs{padding-top:2px;gap:5px}
+.board-host .hub.embed .hub-tab{background:#101a2b;border-color:rgba(255,255,255,.1)}
+.board-host .hub.embed .hub-tab.on{background:#17233a;border-color:rgba(86,196,255,.45);color:#fff}
+.board-host .hub.embed .hub-body{padding-top:10px}
+@media (max-width:760px){ .board-host{padding:8px var(--pad) 2px} .board-host .hub.embed .hub-tabs{position:static} }
 .ld-card{position:relative;overflow:hidden;border-radius:16px;border:1px solid rgba(86,196,255,.28);
   background:linear-gradient(160deg,rgba(20,32,58,.92),rgba(8,13,24,.95));
   box-shadow:0 18px 40px -28px #000,inset 0 1px 0 rgba(255,255,255,.05);padding:10px 12px 9px}

@@ -88,6 +88,13 @@ html[data-theme="dark"]{
 .ag-inp:focus{ border-color:var(--ink-3); background:var(--surface); }
 .ag-inp::placeholder{ color:var(--ink-3); }
 .ag-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+/* ⚡ 기본 자동화 · 수동 요청(예외) 바 — 2026-12-14 */
+.ag-mnbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(124,232,176,.07); border:1px solid rgba(124,232,176,.22); }
+.ag-mnpill{ font-size:11.5px; font-weight:700; color:#7FE0A8; }
+.ag-mnhint{ font-size:11px; color:#8FA0B8; }
+.ag-mnbtn{ margin-left:auto; font-size:12px; font-weight:800; height:30px; padding:0 11px; border-radius:999px; border:1px solid rgba(231,198,106,.5); background:rgba(231,198,106,.14); color:#E7C66A; cursor:pointer; }
+.ag-mnbtn:hover{ background:rgba(231,198,106,.24); }
+@media (max-width:520px){ .ag-mnhint{ display:none; } .ag-mnbtn{ margin-left:auto; } }
 .ag-chip{
   font-size:11.5px; color:var(--ink-2); border:1px solid var(--line); background:var(--surface);
   border-radius:999px; padding:6px 10px; line-height:1.2; text-align:left; max-width:100%;

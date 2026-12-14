@@ -3155,6 +3155,23 @@
         if (dt && dt.files && dt.files.length) attFiles(dt.files);
       });
       var chips = el("div", "ag-chips");
+      /* ⚡ 수동 요청 — 2026-12-14 대표 지시: "기능이 기본 자동화가 다 되는 형식이고 예외로 내가 수동요청기능도 추가하라"
+         기본은 무인 회차·자가복구·상한 확인이 자동으로 돈다. 이 버튼은 대표가 직접 넣는 예외 요청용 틀을 채운다. */
+      var mnBar = el("div", "ag-mnbar");
+      var mnPill = el("span", "ag-mnpill");
+      mnPill.innerHTML = "🤖 기본 자동화 가동중";
+      var mnHint = el("span", "ag-mnhint", "자동으로 돌고 있습니다 — 예외만 ⚡ 수동 요청");
+      var mnBtn = el("button", "ag-mnbtn", "⚡ 수동 요청");
+      mnBtn.type = "button"; mnBtn.id = "agManual";
+      mnBtn.setAttribute("title", "기본 자동화는 그대로 두고, 이 건만 지금 처리하도록 요청합니다");
+      mnBtn.addEventListener("click", function () {
+        var tpl = "⚡ 수동 요청(예외) — 기본 자동화는 그대로 두고 이 건만 지금 처리\n· 대상: (트랙·섹터나 앱 이름)\n· 요청 내용: ";
+        refs.input.value = tpl;
+        refs.input.focus();
+        try { refs.input.setSelectionRange(tpl.length, tpl.length); } catch (e) {}
+      });
+      mnBar.appendChild(mnPill); mnBar.appendChild(mnHint); mnBar.appendChild(mnBtn);
+      task.appendChild(mnBar);
       EXAMPLES.forEach(function (ex) {
         var c = el("button", "ag-chip", ex);
         c.type = "button";
@@ -5167,7 +5184,15 @@
     return { build: build, open: open, close: closePanel, isOpen: isOpen, start: start, refs: refs, _log: log, showReport: showReport, showCard: showCard, showPackage: openPackage, buildPackage: buildPackage, showAffSample: openAffSample, printReport: printReport, chat: toChat };
   })();
 
-  /* ═══════════════════════════ 7. 부트 — 이 앱을 열면 곧바로 에이전트가 기본 화면 ═══════════════════════════ */
+  /* ═══════════════════════════ 7. 부트 — 첫 화면은 실시간 관제판, 믿음은 부를 때 ═══════════════════════════ */
+  function viewParam() {
+    try {
+      var u = new URL(location.href);
+      var v = (u.searchParams.get("view") || "").toLowerCase();
+      var h = (u.hash || "").replace("#", "").toLowerCase();
+      return v || h;
+    } catch (e) { return ""; }
+  }
   function boot() {
     UI.build();
     var btn = document.getElementById("agentBtn");
@@ -5175,10 +5200,13 @@
       btn.classList.remove("ag-new");
       btn.addEventListener("click", function () { UI.isOpen() ? UI.close() : UI.open(); });
     }
-    /* 기본 진입 = 자율 에이전트 (2026-12-13 대표 지시: "앱을 열면 무조건 에이전트 창이 주체").
-       이전 세션에서 대화 화면을 봤더라도 앱을 새로 열면 항상 에이전트로 시작한다.
-       대화는 상단 '💬 일반 대화'로 전환하고, 그 선택은 이번 실행 동안만 유지된다. */
-    setTimeout(function () { try { if (!UI.isOpen()) UI.open({ focus: false }); } catch (e) {} }, 60);
+    /* 2026-12-14 대표 지시: "메인화면부터 확실히 실시간 모니터링 되는 화면으로".
+       → 새벽엔진 첫 화면은 🛰 실시간 관제판(hub.js)이다. 에이전트는 부를 때만 연다.
+       믿음 AI 직통 링크(?view=faith · #faith)로 들어오면 곧바로 믿음 AI 창을 연다. */
+    var v = viewParam();
+    if (v === "faith" || v === "mindeum" || v === "agent") {
+      setTimeout(function () { try { if (!UI.isOpen()) UI.open({ focus: false }); } catch (e) {} }, 120);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

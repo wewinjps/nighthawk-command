@@ -19,7 +19,7 @@
   if (window.HUB) return;
 
   var ABS = "https://wewinjps.github.io/nighthawk-command/data/";
-  var CTX = { app: "dawn", base: "", mode: "overlay", tab: "cmd", range: "all", items: [], perf: null, div: null, rs: null, chain: null, guard: null, timer: null, sel: null };
+  var CTX = { app: "dawn", base: "", mode: "overlay", tab: "dash", range: "all", items: [], perf: null, div: null, rs: null, chain: null, guard: null, repair: null, timer: null, tick: null, lastAt: 0, sel: null };
 
   var WHO = { dawn: ["🦅", "새벽"], faith: ["🤖", "믿음"], night: ["🛰", "나이트"], captain: ["🦸", "캡틴"] };
   function whoName(k) { return (WHO[k] || ["", k || "—"])[0] + " " + (WHO[k] || ["", k || "—"])[1]; }
@@ -119,9 +119,52 @@
     + '.hub-item .meta{display:none}.hub-detail .sheet{width:100vw}'
     + '}';
 
+  /* 🛰 2026-12-14 대표 지시 — 첫 화면(관제) · 이중 감시모드 · ⚡ 수동 요청(예외)
+     기본은 100% 자동(무인 회차·자가복구·상한 확인). 손대고 싶을 때만 수동 요청을 쓴다. */
+  var CSS2 = ''
+    + '.hub.embed.inline{height:auto;min-height:0}'
+    + '.hub.embed.inline .hub-body{overflow:visible;padding-bottom:4px}'
+    + '.bd-top{display:flex;flex-direction:column;gap:9px}'
+    + '.bd-live{display:flex;align-items:center;gap:9px;flex-wrap:wrap}'
+    + '.bd-live b{font-size:14.5px}'
+    + '.bd-dot{width:9px;height:9px;border-radius:50%;background:#7CE8B0;box-shadow:0 0 0 4px rgba(124,232,176,.14);animation:bdb 1.6s infinite}'
+    + '@keyframes bdb{0%,100%{opacity:1}50%{opacity:.3}}'
+    + '.bd-flag{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(56,189,120,.16);color:#7FE0A8;border:1px solid rgba(56,189,120,.4)}'
+    + '.bd-flag.man{background:rgba(231,198,106,.16);color:#E7C66A;border-color:rgba(231,198,106,.42)}'
+    + '.bd-note{font-size:11.5px;color:#93A4BD}'
+    + '.bd-clock{margin-left:auto;font-size:11.5px;color:#93A4BD;font-variant-numeric:tabular-nums}'
+    + '.bd-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}'
+    + '.bd-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7CE8B0,#4FB6F8);transition:width .5s}'
+    + '.bd-spaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}'
+    + '.bd-space{border:1px solid rgba(255,255,255,.12);background:#111B2C;border-radius:14px;padding:11px 12px;color:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}'
+    + '.bd-space:hover{border-color:rgba(124,232,176,.5)}'
+    + '.bd-space.on{border-color:rgba(124,232,176,.6);background:#152238}'
+    + '.bd-space b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.bd-space em{font-style:normal;font-size:11px;color:#93A4BD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.bd-space .n{font-size:17px;font-weight:800;line-height:1.2}'
+    + '.bd-lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}'
+    + '.bd-lane{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:3px}'
+    + '.bd-lane b{font-size:12.5px}.bd-lane small{font-size:11px;color:#7E8DA4}'
+    + '.mn-auto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}'
+    + '.mn-auto b{font-size:13px}'
+    + '.mn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:9px}'
+    + '.mn-f{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#93A4BD}'
+    + '.mn-sel{height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#0B1220;color:#E8EEF6;font-size:13px;padding:0 9px;font-family:inherit}'
+    + '.mn-ta{min-height:78px;font-size:14.5px}'
+    + '.mn-queue .hub-row .t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}'
+    + '.hub-tab .ts{display:none}'
+    + '@media (max-width:760px){'
+    + '.bd-spaces{grid-template-columns:repeat(2,minmax(0,1fr))}'
+    + '.bd-live b{font-size:13.5px}.bd-clock{margin-left:0;width:100%}'
+    + '.hub.embed.inline .hub-tabs{position:sticky;top:0;z-index:3;background:#0B1220}'
+    + '.hub-tab .tf{display:none}.hub-tab .ts{display:inline}'
+    + '.hub-tab{min-width:0;font-size:12px;padding:0 4px;flex:1 1 0}'
+    + '.hub-card h3{flex-wrap:wrap}.hub-card h3 small{flex:1 1 100%}'
+    + '}';
+
   function ensureCss() {
     if (document.getElementById("hubCss")) return;
-    var st = el("style"); st.id = "hubCss"; st.textContent = CSS; document.head.appendChild(st);
+    var st = el("style"); st.id = "hubCss"; st.textContent = CSS + CSS2; document.head.appendChild(st);
   }
 
   /* ── 데이터 → 결과물 목록 ─────────────────────────────── */
@@ -175,10 +218,11 @@
       + '<div class="right"><span class="hub-pill" id="hubState">연결 확인</span>'
       + '<button class="hub-x" id="hubClose" type="button">닫기</button></div></div>'
       + '<div class="hub-tabs" role="tablist">'
-      + '<button class="hub-tab on" role="tab" data-tab="cmd" type="button">💬 지시공간</button>'
-      + '<button class="hub-tab" role="tab" data-tab="run" type="button">⚡ 가동공간</button>'
-      + '<button class="hub-tab" role="tab" data-tab="out" type="button">📊 결과공간</button>'
-      + '<button class="hub-tab" role="tab" data-tab="fix" type="button">🛠️ 수리공간</button>'
+      + '<button class="hub-tab on" role="tab" data-tab="dash" type="button"><span class="tf">🛰 실시간 관제</span><span class="ts">🛰 관제</span></button>'
+      + '<button class="hub-tab" role="tab" data-tab="cmd" type="button"><span class="tf">💬 지시공간</span><span class="ts">💬 지시</span></button>'
+      + '<button class="hub-tab" role="tab" data-tab="run" type="button"><span class="tf">⚡ 가동공간</span><span class="ts">⚡ 가동</span></button>'
+      + '<button class="hub-tab" role="tab" data-tab="out" type="button"><span class="tf">📊 결과공간</span><span class="ts">📊 결과</span></button>'
+      + '<button class="hub-tab" role="tab" data-tab="fix" type="button"><span class="tf">🛠️ 수리공간</span><span class="ts">🛠️ 수리</span></button>'
       + '</div>'
       + '<div class="hub-body"><div class="hub-wrap" id="hubWrap"></div></div>';
     var det = el("div", "hub-detail"); det.id = "hubDetail";
@@ -210,10 +254,233 @@
   function render() {
     var wrap = document.getElementById("hubWrap");
     if (!wrap) return;
-    if (CTX.tab === "cmd") renderCmd(wrap);
+    if (CTX.tab === "dash") renderDash(wrap);
+    else if (CTX.tab === "cmd") renderCmd(wrap);
     else if (CTX.tab === "run") renderRun(wrap);
     else if (CTX.tab === "fix") renderFix(wrap);
     else renderOut(wrap);
+  }
+
+  /* 🛰 ① 실시간 관제 — 첫 화면. 눌러야 보이던 것을 처음부터 보이게 한다.
+     기본 자동화(무인 회차·자가복구·상한 확인) + 이중 감시모드 + 4대 공간 탭 + 트랙·섹터 + 최근 실적 + 수동 요청. */
+  function todayKST() { return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }); }
+  function speedMap() {
+    return { standard: ["30분", "표준"], fast: ["15분", "빠름"], turbo: ["10분", "최대속도"], always: ["5분", "상시"] };
+  }
+  function autoState() {
+    var rs = CTX.rs || {}, ov = rs.overall || {};
+    var pct = (ov.percent == null) ? null : Number(ov.percent);
+    var doneWord = (ov.state === "자율 완료" || ov.state === "자동 복구 완료");
+    var running = pct != null && pct < 100 && !doneWord;
+    var sm = (rs.settings || {}).speed_mode || "standard";
+    var sp = speedMap()[sm] || speedMap().standard;
+    return { pct: pct, running: running, state: ov.state || (running ? "가동중" : "대기"), every: sp[0], modeLabel: sp[1], modeKey: sm };
+  }
+  function renderDash(wrap) {
+    var rs = CTX.rs || {}, chain = CTX.chain || {}, guard = CTX.guard || {}, rep = CTX.repair || {};
+    var ov = rs.overall || {}, today = rs.today || {}, a = autoState();
+    var tiers = rep.tiers || {}, t2 = tiers.t2 || {}, t3 = tiers.t3 || {};
+    var t2n = (t2.items || []).length, t3n = (t3.queue || []).length;
+    var gaps = chain.gaps || [];
+    var pct = a.pct == null ? 0 : Math.max(0, Math.min(100, a.pct));
+    var aiName = CTX.app === "night" ? "캡틴 AI" : (CTX.app === "dawn" ? "믿음 AI" : "관리 AI");
+    var center = CTX.app === "night" ? "나이트호크" : (CTX.app === "dawn" ? "새벽엔진" : "커맨드센터");
+    var day = todayKST();
+    var todayItems = (CTX.items || []).filter(function (x) { return String(x.at || "").slice(0, 10) === day; });
+    var queued = (readLS(LOG, []) || []).length;
+    var openFix = t2n + t3n;
+    wrap.innerHTML = ''
+      + '<div class="hub-card bd-top">'
+      +   '<div class="bd-live"><span class="bd-dot" aria-hidden="true"></span><b>🤖 기본 자동화 가동중</b>'
+      +     '<span class="bd-flag">자동화 기본 · ⚡ 수동은 예외</span>'
+      +     '<span class="bd-note">' + esc(a.every + "마다 무인 회차 · 막힘 자동 복구 · 상한 자동 확인 — 24시간 돌고 있습니다") + '</span>'
+      +     '<span class="bd-clock" id="bdClock">불러오는 중…</span></div>'
+      +   '<div class="bd-live"><span class="bd-note">회차 <b style="color:#E8EEF6">' + esc(a.state) + '</b> · ' + esc(pct) + '% · 트랙 ' + num(ov.tracks_done) + '/' + num(ov.tracks_total || 8) + ' · 품질 ' + esc(ov.quality != null ? ov.quality + "%" : "—") + (rs.generated_at ? " · 시작 " + esc(hhmm(rs.generated_at)) : "") + '</span></div>'
+      +   '<div class="bd-bar"><i id="bdBar" style="width:' + pct + '%"></i></div>'
+      + '</div>'
+      + '<div class="bd-spaces" role="tablist" aria-label="4대 공간">'
+      +   '<button class="bd-space" role="tab" type="button" data-space="cmd"><b>💬 지시공간</b><span class="n">' + num(queued) + '</span><em>보낸 지시·응답</em></button>'
+      +   '<button class="bd-space" role="tab" type="button" data-space="run"><b>⚡ 가동공간</b><span class="n">' + num((rs.tracks || []).length || 8) + '</span><em>트랙 · 파이프라인 · 감시</em></button>'
+      +   '<button class="bd-space" role="tab" type="button" data-space="out"><b>📊 결과공간</b><span class="n">' + num(todayItems.length) + '</span><em>오늘 결과물 · 누적</em></button>'
+      +   '<button class="bd-space" role="tab" type="button" data-space="fix"><b>🛠️ 수리공간</b><span class="n">' + num(openFix) + '</span><em>1·2·3차 수리</em></button>'
+      + '</div>'
+      + '<div class="hub-card"><h3>👁 이중 감시모드 <small>바깥(GitHub Actions)과 안(상태 파일)을 동시에 본다 · 30초 자동 갱신</small></h3>'
+      +   '<div class="bd-lanes">'
+      +   '<div class="bd-lane"><b>🛰 감시 A · 실제 회차</b><small>' + esc(rs.run && rs.run.event ? (rs.run.event === "workflow_dispatch" ? "수동 회차" : rs.run.event) : "회차 기록 대기") + (rs.run && rs.run.speed_mode ? " · " + esc(rs.run.speed_mode) : "") + (rs.run && rs.run.id ? " · #" + esc(String(rs.run.id).slice(-6)) : "") + '</small><small>지금 GitHub Actions 잡이 몇 %인지</small></div>'
+      +   '<div class="bd-lane"><b>📄 감시 B · 상태 파일</b><small>' + esc(rs.generated_at ? "기록 " + hhmm(rs.generated_at) + " · " + num((rs.tracks || []).length) + "트랙" : "기록 대기") + '</small><small>runs-status · sector-chain · repair-room</small></div>'
+      +   '<div class="bd-lane"><b>🤖 ' + esc(aiName) + '</b><small>' + esc(t2n ? "1차 보완중 " + t2n + "건" : (gaps.length ? "보완 대기 " + gaps.length + "건" : "감시중 · 막힘 없음")) + '</small><small>지시·검수·1차 우회 재시도</small></div>'
+      +   '<div class="bd-lane"><b>🥒 피클</b><small>' + esc(t3n ? "돌파 대기 " + t3n + "건" : "감시중 · 대기 0") + '</small><small>외부 인증·권한·코드만</small></div>'
+      +   '</div></div>'
+      + '<div class="hub-card"><h3>📊 오늘 숫자 <small>눈으로 바로</small></h3><div class="hub-kpis">'
+      +     kpi("회차 진행", a.pct != null ? a.pct + "%" : "—", a.state)
+      +     kpi("이번 회차 생산", num(ov.done), "목표 " + num(ov.target))
+      +     kpi("오늘 라이브", num(today.direct_live), "배포 페이지")
+      +     kpi("오늘 완료", num(today.done), "게시·제출 " + num(today.done_exec))
+      +     kpi("대기열", num(today.queued), "로그인 필요 " + num(today.blocked_login))
+      +     kpi("오늘 발행", num(guard.today_used), "상한 " + num(guard.today_cap))
+      +   '</div></div>'
+      + '<div class="hub-grid2">'
+      +   '<div class="hub-card"><h3>🛰 지금 도는 트랙 <small>누가 · 몇 %</small></h3><div id="bdTracks"></div></div>'
+      +   '<div class="hub-card"><h3>🔗 분야 섹터 <small>담당 · 건수</small></h3><div id="bdSectors"></div></div>'
+      + '</div>'
+      + '<div class="hub-grid2">'
+      +   '<div class="hub-card"><h3>📡 최근 실적 <small>누르면 상세</small></h3><div class="hub-list" id="bdFeed"></div></div>'
+      +   '<div class="hub-card"><h3>🚧 막힘·돌파 <small>자동 복구 → AI 보완 → 피클</small></h3><div class="hub-list" id="bdBreaks"></div></div>'
+      + '</div>'
+      + manualFormHtml("mnDash");
+
+    wrap.querySelectorAll("[data-space]").forEach(function (b) {
+      b.addEventListener("click", function () { setTab(b.dataset.space); });
+    });
+    var t = wrap.querySelector("#bdTracks");
+    t.innerHTML = (rs.tracks || []).slice(0, 12).map(function (x) {
+      var p = Math.max(0, Math.min(100, Number(x.percent) || 0));
+      var actor = String(x.actor || "").replace("나이트", "dawn").replace("캡틴", "faith").replace("피클", "");
+      var nm = (WHO[actor] ? WHO[actor][0] + " " + WHO[actor][1] : (x.actor || ""));
+      return '<div class="hub-row"><span class="t">' + esc((x.idx ? x.idx + ". " : "") + (x.name || x.key)) + '</span><span class="hub-tag">' + esc(nm) + '</span>'
+        + '<span class="hub-bar2"><i style="width:' + p + '%"></i></span><span style="min-width:38px;text-align:right">' + p + '%</span>'
+        + '<span class="meta" style="font-size:11px;color:#7E8DA4;min-width:44px;text-align:right">' + esc(x.state || "") + '</span></div>';
+    }).join("") || '<div class="hub-hint">트랙 기록을 아직 못 읽었습니다 — 첫 회차가 돌면 채워집니다.</div>';
+    var s = wrap.querySelector("#bdSectors");
+    s.innerHTML = (chain.sectors || []).map(function (x) {
+      return '<div class="hub-row"><span class="t">' + esc(x.order + ". " + x.name) + '</span><span class="hub-tag' + (x.state === "완료" ? "" : " warn") + '">' + esc(x.owner || "") + '</span>'
+        + '<span style="min-width:44px;text-align:right">' + esc(String(x.count != null ? x.count + "건" : "—")) + '</span></div>';
+    }).join("") || '<div class="hub-hint">섹터 연쇄 기록을 아직 못 읽었습니다.</div>';
+    var f = wrap.querySelector("#bdFeed");
+    f.innerHTML = (CTX.items || []).slice(0, 6).map(itemHtml).join("") || '<div class="hub-hint">최근 산출물이 없습니다.</div>';
+    f.querySelectorAll(".hub-item").forEach(bindItem);
+    var br = wrap.querySelector("#bdBreaks");
+    var rows = [];
+    gaps.slice(0, 2).forEach(function (g) { rows.push({ who: "🤖 " + aiName, what: (g.owner ? "[" + g.owner + "] " : "") + (g.why || g.key || ""), st: "1차 보완" }); });
+    (t2.items || []).slice(0, 2).forEach(function (x) { rows.push({ who: "🤖 " + aiName, what: x.diagnosis || x.why || x.id, st: "2차 진단" }); });
+    (t3.queue || []).slice(0, 3).forEach(function (x) { rows.push({ who: "🥒 피클", what: x.title || x.id, st: "3차 돌파 대기" }); });
+    br.innerHTML = rows.length ? rows.slice(0, 5).map(function (r) {
+      return '<div class="hub-row"><span class="hub-tag' + (r.who.indexOf("피클") >= 0 ? ' warn' : '') + '">' + esc(r.who) + '</span><span class="t">' + esc(r.what) + '</span><span class="meta" style="font-size:11px;color:#7E8DA4">' + esc(r.st) + '</span></div>';
+    }).join("") : '<div class="hub-hint">막힌 곳이 없습니다 — 지시한 일이 상한 안에서 그대로 돌고 있습니다.</div>';
+    bindManual(wrap.querySelector("#mnDash"));
+    paintClock();
+  }
+
+  function paintClock() {
+    var box = document.getElementById("bdClock");
+    if (!box) return;
+    if (!CTX.lastAt) { box.textContent = "불러오는 중…"; return; }
+    var d = new Date(CTX.lastAt);
+    var hh = (d.getHours() < 10 ? "0" : "") + d.getHours();
+    var mm = (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+    var ss = (d.getSeconds() < 10 ? "0" : "") + d.getSeconds();
+    var ago = Math.max(0, Math.round((Date.now() - CTX.lastAt) / 1000));
+    box.textContent = "실시간 감시 중 · " + (ago < 5 ? "방금 갱신" : ago + "초 전 갱신") + " · " + hh + ":" + mm + ":" + ss + " KST";
+  }
+
+  /* ── ⚡ 수동 요청 — 기본은 100% 자동. 대표가 직접 개입할 때만 쓰는 예외 통로 ── */
+  var MQ = "hub.manual.v1";
+  function mqRead() { var q = readLS(MQ, []); return Array.isArray(q) ? q : []; }
+  function mqWrite(q) { writeLS(MQ, q.slice(0, 40)); }
+  function ghToken() {
+    try { return (localStorage.getItem("cap.gh.pat") || localStorage.getItem("nh.gh.pat") || localStorage.getItem("mas.ghKey") || "").trim(); }
+    catch (e) { return ""; }
+  }
+  function targetOptions() {
+    var rs = CTX.rs || {}, chain = CTX.chain || {};
+    var out = ['<option value="all">전체 — 지금 회차 전체 트랙</option>'];
+    (rs.tracks || []).forEach(function (t) {
+      out.push('<option value="track:' + esc(t.key) + '">트랙 · ' + esc((t.idx ? t.idx + ". " : "") + (t.name || t.key)) + '</option>');
+    });
+    (chain.sectors || []).forEach(function (s) {
+      out.push('<option value="sector:' + esc(s.key) + '">섹터 · ' + esc(s.order + ". " + s.name) + (s.owner ? " (" + esc(s.owner) + ")" : "") + '</option>');
+    });
+    return out.join("");
+  }
+  function manualFormHtml(id) {
+    var a = autoState();
+    return '<div class="hub-card mn-card" id="' + id + '">'
+      + '<h3>⚡ 수동 요청 <small>기본은 자동 — 이건 대표가 직접 넣는 예외</small></h3>'
+      + '<div class="mn-auto"><span class="bd-dot" aria-hidden="true"></span><b>🤖 기본 자동화 가동중</b>'
+      + '<span class="hub-hint">' + esc(a.every + "마다 무인 회차 · 자가 복구 · 상한 확인은 그대로 돕니다") + '</span>'
+      + '<span class="bd-flag man">예외만 수동</span></div>'
+      + '<div class="mn-grid"><label class="mn-f"><span>대상 — 트랙·섹터</span><select class="mn-sel" data-mn-target>' + targetOptions() + '</select></label>'
+      + '<label class="mn-f"><span>동시 실행</span><select class="mn-sel" data-mn-par><option value="8">8트랙(기본)</option><option value="4">4트랙</option><option value="2">2트랙</option><option value="1">1개만</option></select></label></div>'
+      + '<textarea class="hub-input mn-ta" data-mn-text rows="3" placeholder="예) 쿠팡 제휴 카드 3건만 지금 만들기 · https://... 이 URL로 비교 가이드 1편 · 공모전 접수 서류 점검"></textarea>'
+      + '<div class="hub-actions"><button class="hub-send" type="button" data-mn-run>⚡ 지금 실행 요청</button>'
+      + '<button class="hub-ghost" type="button" data-mn-queue>큐에만 넣기</button>'
+      + '<button class="hub-ghost" type="button" data-mn-copy>피클에게 넘기기(복사)</button>'
+      + '<span class="hub-hint" data-mn-hint>GitHub 토큰이 연결돼 있으면 회차를 바로 띄웁니다. 없으면 복사해 피클에게 넘기면 됩니다.</span></div>'
+      + '<div class="mn-queue" data-mn-queue-list></div></div>';
+  }
+  function dispatchRun(parallel) {
+    var tok = ghToken();
+    if (!tok) return Promise.resolve({ ok: false, why: "no-token" });
+    return fetch("https://api.github.com/repos/wewinjps/nighthawk-command/actions/workflows/autopilot.yml/dispatches", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { max_parallel: String(parallel || 8), speed_mode: "turbo" } })
+    }).then(function (r) { return { ok: (r.status === 204 || r.ok), code: r.status }; })
+      .catch(function (e) { return { ok: false, code: 0, why: String((e && e.message) || "네트워크") }; });
+  }
+  function bindManual(root) {
+    if (!root) return;
+    var sel = root.querySelector("[data-mn-target]");
+    var par = root.querySelector("[data-mn-par]");
+    var ta = root.querySelector("[data-mn-text]");
+    var hintEl = root.querySelector("[data-mn-hint]");
+    var list = root.querySelector("[data-mn-queue-list]");
+    if (!ta) return;
+    function setHint(t) { if (hintEl) hintEl.textContent = t; }
+    function paint() {
+      if (!list) return;
+      var q = mqRead();
+      list.innerHTML = q.length
+        ? '<div class="hub-hint" style="margin:10px 0 2px">최근 수동 요청 — 이 기기에만 저장</div>' + q.slice(0, 8).map(function (x) {
+            return '<div class="hub-row"><span class="hub-tag' + (String(x.status || "").indexOf("실행") === 0 ? "" : " warn") + '">' + esc(x.status || "접수") + '</span>'
+              + '<span class="t">' + esc(x.text || "") + '</span><span class="meta" style="font-size:11px;color:#7E8DA4">' + esc((x.target || "") + " · " + hhmm(x.at)) + '</span></div>';
+          }).join("")
+        : '<div class="hub-hint" style="margin-top:8px">수동 요청 기록이 없습니다 — 지금은 자동화만 돌고 있습니다.</div>';
+    }
+    function label() { return (sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "전체"); }
+    function add(status) {
+      var text = String(ta.value || "").trim();
+      if (!text) { setHint("요청 내용을 먼저 적어 주세요."); ta.focus(); return null; }
+      var item = { id: "m" + Date.now(), at: new Date().toISOString(), target: label(), targetKey: sel ? sel.value : "all", par: par ? par.value : "8", text: text, status: status };
+      var q = mqRead(); q.unshift(item); mqWrite(q); paint(); return item;
+    }
+    function setStatus(id, status) {
+      mqWrite(mqRead().map(function (x) { if (x.id === id) x.status = status; return x; }));
+      paint();
+    }
+    var bRun = root.querySelector("[data-mn-run]");
+    if (bRun) bRun.addEventListener("click", function () {
+      var item = add("요청 접수"); if (!item) return;
+      if (!ghToken()) {
+        setStatus(item.id, "피클 인계 대기");
+        setHint("토큰이 없어 바로 띄우지 못했습니다 — 「피클에게 넘기기(복사)」로 그대로 보내면 바로 실행됩니다.");
+        return;
+      }
+      setHint("실행 요청 중…");
+      dispatchRun(item.par).then(function (r) {
+        setStatus(item.id, r.ok ? "실행 요청됨" : ("실행 실패 " + (r.code || "")));
+        setHint(r.ok ? "접수했습니다 — 1~2분 뒤 위 진행률이 움직입니다."
+                     : "요청이 거부됐습니다(HTTP " + (r.code || "—") + "). 토큰 권한(Actions: write)을 확인하거나 피클에게 넘겨 주세요.");
+        if (r.ok) load();
+      });
+    });
+    var bQ = root.querySelector("[data-mn-queue]");
+    if (bQ) bQ.addEventListener("click", function () {
+      if (add("큐에 넣음")) setHint("이 기기 큐에 넣었습니다 — 피클에게 넘길 때 이 내용이 그대로 갑니다.");
+    });
+    var bC = root.querySelector("[data-mn-copy]");
+    if (bC) bC.addEventListener("click", function () {
+      var text = String(ta.value || "").trim();
+      if (!text) { setHint("요청 내용을 먼저 적어 주세요."); return; }
+      var line = "[피클] 새벽엔진 수동 요청 1건 — " + label() + " · 동시 " + (par ? par.value : 8) + "트랙\n" + text
+        + "\n요청: wewinjps/nighthawk-command autopilot.yml 지금 1회 실행(workflow_dispatch · ref main · turbo)하고 data/runs-status.json 반영 확인해서 결과만 알려줘.";
+      var ok = false;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(line); ok = true; } } catch (e) {}
+      if (!ok) { try { var t = document.createElement("textarea"); t.value = line; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); ok = true; } catch (e) {} }
+      add("피클 인계");
+      setHint(ok ? "복사했습니다 — 피클에게 붙여넣으면 바로 실행됩니다." : "복사가 막혔습니다 — 아래 기록의 내용을 그대로 전달해 주세요.");
+    });
+    paint();
   }
 
   /* 💬 지시공간 */
@@ -226,6 +493,7 @@
       ? ["오늘 남은 상한 안에서 제휴 카드 3건 만들고 인스타·틱톡 순서까지 정해줘", "지금 돌고 있는 회차와 막힌 곳을 정리해줘", "피클 인계함에서 로그인 필요한 건만 뽑아 지시서로 만들어줘"]
       : ["오늘 실적을 주체별(새벽·믿음·나이트·캡틴)로 나눠 요약해줘", "끊긴 분야와 다음 회차에 이어서 할 일을 정리해줘", "상한에 닿은 채널과 남은 여력을 표로 보여줘"];
     wrap.innerHTML = ''
+      + manualFormHtml("mnCmd")
       + '<div class="hub-card"><h3>📝 지시 입력 <small>Ctrl/⌘+Enter 로 보내기 · 초안은 이 기기에 저장</small></h3>'
       + '<div class="hub-chips" id="hubChips"></div>'
       + '<textarea class="hub-input" id="hubInput" placeholder="예) 오늘 남은 상한 안에서 영문 가이드 2편만 올리고, 실적은 주체별로 정리해줘"></textarea>'
@@ -245,6 +513,7 @@
     });
     wrap.querySelector("#hubSend").addEventListener("click", function () { send(false); });
     wrap.querySelector("#hubRun").addEventListener("click", function () { send(true); });
+    bindManual(wrap.querySelector("#mnCmd"));
     paintLog();
   }
 
@@ -447,8 +716,9 @@
       + kpi("1차 · 시스템", num((t1.open != null ? t1.open : 0)), "자동 복구 " + num((t1.fixed || []).length))
       + kpi("2차 · 관리 AI", num((t2.items || []).length), "진단·우회안")
       + kpi("3차 · 피클", num((t3.queue || []).length), "최종 에스컬레이션") + "</div>"
-      + '<div class="hub-actions"><button class="hub-ghost" id="hubFixReload" type="button">↻ 지금 다시 진단</button>'
-      + '<span class="hub-hint">1차에서 되는 것은 사람 손 없이 고칩니다. 1차로 안 되면 내부 관리 AI가 진단하고, 그것으로도 안 되는 것만 피클에게 올립니다.</span></div></div>'
+      + '<div class="hub-actions"><button class="hub-ghost" id="hubFixReload" type="button">🔄 수동 재진단</button>'
+      + '<button class="hub-ghost" id="hubFixManual" type="button">⚡ 수리 수동 요청</button>'
+      + '<span class="hub-hint">기본은 자동 복구입니다 — 1차에서 되는 것은 사람 손 없이 고칩니다. 1차로 안 되면 내부 관리 AI가 진단하고, 그것으로도 안 되는 것만 피클에게 올립니다.</span></div></div>'
       + '<div class="hub-grid2">'
       + '<div class="hub-card"><h3>🔐 보안·상태 점검 <small>HTTP · JSON · 개인정보 · 한도 · 분담</small></h3><div id="hubChecks"></div></div>'
       + '<div class="hub-card"><h3>🧰 1차 수리 <small>시스템 직접 · 자동</small></h3><div id="hubT1"></div></div>'
@@ -491,7 +761,21 @@
     }).join("") : '<div class="hub-hint">피클에게 올릴 건이 없습니다.</div>';
 
     var rl = wrap.querySelector("#hubFixReload");
-    if (rl) rl.addEventListener("click", function () { rl.textContent = "진단 중…"; getJSON("repair-room.json").then(function (d) { CTX.repair = d; render(); }); });
+    if (rl) rl.addEventListener("click", function () {
+      rl.textContent = "진단 중…";
+      Promise.all([getJSON("repair-room.json"), getJSON("runs-status.json")]).then(function (r) {
+        if (r[0]) CTX.repair = r[0];
+        if (r[1]) CTX.rs = r[1];
+        CTX.lastAt = Date.now();
+        render();
+      });
+    });
+    var fm = wrap.querySelector("#hubFixManual");
+    if (fm) fm.addEventListener("click", function () {
+      setTab("cmd");
+      var ta = document.querySelector("#mnCmd [data-mn-text]");
+      if (ta) { ta.value = "수리 요청 — "; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} }
+    });
     wrap.querySelectorAll("[data-fix]").forEach(function (b) {
       b.addEventListener("click", function () {
         var t = b.dataset.fix.split(":"), i = Number(t[1]);
@@ -529,6 +813,7 @@
         CTX.items = buildItems(r[5], reportsReady, r[6], r[2]);
         var st = document.getElementById("hubState");
         if (st) st.textContent = r[0] ? "실시간 연결" : "데이터 대기";
+        CTX.lastAt = Date.now();
         beforeRender();
         return loadReports();
       });
@@ -567,14 +852,25 @@
     CTX.app = (opts && opts.app) || CTX.app;
     CTX.base = (opts && typeof opts.base === "string") ? opts.base : CTX.base;
     if (opts && typeof opts.send === "function") CTX.send = opts.send;
+    if (opts && opts.tab) CTX.tab = opts.tab;
     CTX.mode = "embed";
     var box = document.getElementById("hub");
     box.classList.remove("on"); box.classList.add("embed");
+    box.classList.toggle("inline", !!(opts && opts.inline));
     box.querySelector("#hubClose").style.display = "none";
+    box.querySelectorAll(".hub-tab").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === CTX.tab); });
     host.replaceChildren(box);
     if (!CTX.timer) CTX.timer = setInterval(function () { if (!document.hidden) load(); }, 30000);
+    if (!CTX.tick) CTX.tick = setInterval(paintClock, 1000);
     load();
     return window.HUB;
+  }
+  /* 첫 화면에 그대로 붙이는 판 — 높이를 내용에 맞춘다(새벽엔진 메인) */
+  function embedInline(host, opts) {
+    var o = {};
+    for (var k in (opts || {})) o[k] = opts[k];
+    o.inline = true;
+    return embed(host, o);
   }
   function close() {
     var box = document.getElementById("hub");
@@ -583,12 +879,22 @@
     if (CTX.timer) { clearInterval(CTX.timer); CTX.timer = null; }
   }
 
-  window.HUB = { open: open, embed: embed, close: close, load: load, setTab: setTab, ctx: CTX };
+  window.HUB = { open: open, embed: embed, embedInline: embedInline, close: close, load: load, setTab: setTab, ctx: CTX };
 
-  /* 상단 버튼(새벽엔진) — 있으면 연결한다 */
+  /* 상단 버튼(새벽엔진) — 판이 화면에 붙어 있으면 그리로 데려간다(누를 필요 없이 이미 떠 있다) */
   function boot() {
     var b = document.getElementById("cmdRoomBtn");
-    if (b) b.addEventListener("click", function () { open({ app: "dawn" }); });
+    if (b) b.addEventListener("click", function () {
+      var host = document.getElementById("boardHost");
+      var box = document.getElementById("hub");
+      if (CTX.mode === "embed" && host && box && host.contains(box)) {
+        setTab("cmd");
+        var y = host.getBoundingClientRect().top + window.pageYOffset - 64;
+        try { window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" }); } catch (e) { window.scrollTo(0, y); }
+        return;
+      }
+      open({ app: "dawn" });
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
