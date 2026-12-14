@@ -831,6 +831,14 @@ def main() -> int:
     _consume("upgrade-request.json", _upgrade_req)
     _consume("hold-retry-request.json", _retry_req)
     _run("collision_audit.py")            # 4종(캡틴·나이트·믿음·새벽) localStorage·SW·API 충돌 감사
+    # ── 에이전트 자가 복구 루프 (2026-12-15) ──────────────────────────────
+    #   80~99점 카드를 '다시 만들고 다시 채점'한다. 이 단계가 없으면 재생성 대기 카드가
+    #   아무도 손대지 않은 채 쌓이기만 한다(에이전트 축이 90점에 머물던 실제 원인).
+    #   three_gate 앞에서 돌려, 같은 회차 상태판에 재시도·승격 건수가 잡히게 한다.
+    _run("agent_loop.py", ["--limit", "3", "--budget", "150"])
+    # 무료 이미지 GPU 연결 점검 (2026-12-15) — Cloudflare flux-1-schnell → HF FLUX.1-schnell
+    #   실제로 1장 만들어 봐야 '붙었다'고 본다(키만 확인하고 연결됐다고 쓰지 않는다).
+    _run("image_engine.py", ["--probe"])
     _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 

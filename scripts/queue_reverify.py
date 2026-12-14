@@ -120,6 +120,12 @@ def candidates(pend: dict, limit: int, min_age_min: int = 10) -> list[dict]:
 def prompt_for(item: dict, stage: int, prev: str = "") -> str:
     head = (f"[카드] {item.get('platform') or ''} · {item.get('kind') or ''} · {item.get('title') or ''}\n"
             f"[분야] {item.get('track') or item.get('bundle') or ''}\n")
+    # 기억 가드(2026-12-15) — 지난 회차에 떨어진 이유를 프롬프트에 넣어 같은 실수를 막는다.
+    try:
+        import context_memory as CM
+        head = CM.avoid_block() + head
+    except Exception:                                     # noqa: BLE001 - 기억이 없어도 생성은 한다
+        pass
     body = prev or str(item.get("body") or "")
     if stage == 1:
         return (head + "\n[초안]\n" + body[:6000] +

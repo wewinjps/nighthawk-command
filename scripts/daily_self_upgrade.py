@@ -263,16 +263,46 @@ def measure_axes(m: dict) -> dict:
     ax["selfdev"] = {"score": max(0, sc4), "hold": hold, "regen": regen, "repeated_errors": repeated,
                      "why": f"보류 {hold} · 재생성 {regen} · 반복 오류 {repeated}"}
 
-    # ⑤ 에이전트 — 자율 복구·검증 가드가 실제로 돌았는가
+    # ⑤ 에이전트 — 자율 복구·검증 루프가 **실제로 돌았는가**(2026-12-15 기능 보강 후 재설계)
+    #   2026-12-15 이전: 재시도 루프가 코드에 없었으므로(재생성 대기 카드를 아무도 다시 만들지 않음)
+    #     재시도 0건 → 60+10+15+15 구조에서 항상 90점이었다.
+    #   지금은 scripts/agent_loop.py 가 회차마다 80~99점 카드를 다시 만들고 재채점한다.
+    #   점수는 **그 루프의 실제 흔적**으로만 준다 — 흔적이 없으면 점수도 없다(기준 완화 없음).
     tg = load("three-gate.json", {}) or {}
+    al = load("agent-loop.json", {}) or {}
+    alc = al.get("counts") or {}
     rr = m.get("repair") or {}
-    retried = int(num((tg.get("counts") or {}).get("retry")))
+    attempted = int(num(alc.get("attempted")))
+    promoted = int(num(alc.get("promoted")))
+    al_open = int(num(alc.get("still_open")))
     sec_blocked = int(num((tg.get("counts") or {}).get("security_blocked")))
-    open_issues = int(num(rr.get("open")))
-    sc5 = 60 + (10 if retried else 0) + (15 if not open_issues else 0) + (15 if not sec_blocked else 0)
-    ax["agent"] = {"score": min(100, sc5), "retry_loop": retried, "security_blocked": sec_blocked,
+    open_issues = int(num(rr.get("open"))) + al_open
+    # ① 루프가 최근 24시간 안에 돌았는가(배선·스케줄 근거)
+    ran_recent = False
+    try:
+        at = datetime.fromisoformat(str(al.get("updated_at") or ""))
+        ran_recent = (datetime.now(at.tzinfo) - at).total_seconds() <= 86400
+    except Exception:                                     # noqa: BLE001
+        ran_recent = False
+    rows_al = [a for a in (al.get("attempts") or []) if isinstance(a, dict)]
+    # ② 시도한 건은 **재채점 결과**를 남겼는가(보완 → 재채점 → 게이트 재검증)
+    rescored = sum(1 for a in rows_al if a.get("did") and a.get("after") is not None)
+    loop_evidence = rescored == len([a for a in rows_al if a.get("did")])
+    # ③ 세 축 점수(55 + 20 + 10 + 10 + 5 = 100)
+    sc5 = 55
+    if ran_recent:
+        sc5 += 20                                         # 루프 배선·실행 흔적
+    if loop_evidence and (rescored or int(num(alc.get("picked"))) == 0):
+        sc5 += 10                                         # 재채점 없는 '보완'은 인정하지 않는다
+    if not open_issues:
+        sc5 += 10
+    if not sec_blocked:
+        sc5 += 5
+    ax["agent"] = {"score": min(100, sc5), "loop_recent": ran_recent, "attempted": attempted,
+                   "rescored": rescored, "promoted": promoted, "security_blocked": sec_blocked,
                    "open_issues": open_issues,
-                   "why": f"재시도 루프 {retried}건 · 보안 차단 {sec_blocked} · 수리실 미해결 {open_issues}"}
+                   "why": (f"자기복구 루프 {'작동' if ran_recent else '흔적 없음'} · 보완 {attempted}건"
+                           f"· 재채점 {rescored}건 · 승격 {promoted}건 · 미해결 {open_issues} · 보안차단 {sec_blocked}")}
 
     # ⑥ 창작 수준 — 창작물 100점 게이트 통과율
     try:

@@ -157,6 +157,21 @@ def build(mem: dict | None = None) -> dict:
             b["count"] += 1
             b["last_at"] = max(b["last_at"], str(runs.get("generated_at") or ""))
 
+    # ── 생성 미달 사유(에이전트 자가 복구 루프 기억) — 2026-12-15 ─────────────────
+    #   agent_loop 이 80~99점 카드를 다시 만들며 남긴 '왜 떨어졌는지'를 같은 실패 원장에 합친다.
+    #   이렇게 해야 다음 생성이 같은 이유로 또 떨어지는 일을 줄인다(회피 목록·조언에 그대로 나온다).
+    al = _load(os.path.join(DATA, "agent-loop.json"), {})
+    for why, row in (al.get("avoid") or {}).items():
+        reason = re.sub(r"\d+", "N", str(why))[:60]
+        if not reason:
+            continue
+        b = buckets.setdefault(reason, {"reason": reason, "count": 0, "last_at": "",
+                                        "tracks": [], "status": "agent-loop"})
+        b["count"] += int((row or {}).get("count") or 1)
+        b["last_at"] = max(b["last_at"], str((row or {}).get("last") or ""))
+        if "agent-loop" not in b["tracks"]:
+            b["tracks"].append("agent-loop")
+
     hist = [h for h in (runs.get("history") or []) if isinstance(h, dict)][-12:]
     mem.update({
         "schema": 1,
@@ -255,6 +270,20 @@ def skip_published(items: list, mem: dict | None = None) -> tuple[list, list]:
     for it in (items or []):
         (old if seen(str(it.get("title") or ""), mem) else fresh).append(it)
     return fresh, old
+
+
+def avoid_block(mem: dict | None = None, limit: int = 4) -> str:
+    """생성 프롬프트에 넣는 '이번엔 피할 것' 블록(2026-12-15).
+
+    지난 회차에 이 카드들이 왜 떨어졌는지를 짧게 넣어, 같은 이유로 또 미달하는 일을 줄인다.
+    기억이 없으면 빈 문자열을 돌려준다(지어내지 않는다).
+    """
+    mem = mem or load()
+    rows = [f for f in (mem.get("failures") or []) if f.get("reason")][:max(1, limit)]
+    if not rows:
+        return ""
+    lines = ["- " + str(f.get("reason")) for f in rows]
+    return "[지난 회차에 떨어진 이유 — 이번엔 같은 실수를 반복하지 마라]\n" + "\n".join(lines) + "\n\n"
 
 
 def advice(mem: dict | None = None) -> list[str]:

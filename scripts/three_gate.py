@@ -266,6 +266,21 @@ def main() -> int:
         if isinstance(_it, dict) and _it.get("id"):
             pend_by_id[str(_it["id"])] = _it
     prev = load("three-gate.json", {}) or {}
+    # ── 에이전트 자가 복구 루프 결과 (2026-12-15) ──────────────────────────────
+    #   품질게이트 '재생성 대기(80~99점)' 카드는 agent_loop 이 실제로 다시 만들고 재채점한다.
+    #   그 시도 건수를 ② 1차 검증 단계에 그대로 세운다 — 전에는 이 단계가 늘 0건이었다.
+    al = load("agent-loop.json", {}) or {}
+    al_rows = [a for a in (al.get("attempts") or []) if isinstance(a, dict)]
+    al_tried = [a for a in al_rows if a.get("did")]
+
+    def _int(v) -> int:
+        try:
+            return int(float(v or 0))
+        except Exception:                                 # noqa: BLE001
+            return 0
+
+    al_promoted = _int((al.get("counts") or {}).get("promoted"))
+    al_open = _int((al.get("counts") or {}).get("still_open"))
     archive = load("hold-archive.json", {}) or {"schema": 1, "items": []}
 
     counts = qg.get("counts") or {}
@@ -471,7 +486,8 @@ def main() -> int:
         {"key": "gen", "label": "① 생성", "owner": "나이트·새벽", "n": counts.get("scored") or 0,
          "hint": "이번 회차 생성물"},
         {"key": "check1", "label": "② 캡틴·믿음 1차 검증·보완", "owner": "캡틴·믿음",
-         "n": sum(1 for r in rows if r["state"] == "재시도"), "hint": "100점 미만 재생성·재시도"},
+         "n": sum(1 for r in rows if r["state"] == "재시도") + len(al_tried),
+         "hint": "100점 미만 재생성·재시도 (자가 복구 루프 보완 %d건 · 승격 %d건)" % (len(al_tried), al_promoted)},
         {"key": "check2", "label": "③ 피클 2차 검증(절대기준)", "owner": "피클",
          "n": pub, "hint": "100점 통과분 절대기준 재확인 — 0원·저작권·실사·구매전환·정보유출"},
         {"key": "publish", "label": "④ 100점만 최종 발행", "owner": "나이트·새벽", "n": pub,
@@ -491,7 +507,7 @@ def main() -> int:
         "counts": {
             "scored": counts.get("scored") or 0,
             "perfect": pub,
-            "retry": sum(1 for r in rows if r["state"] == "재시도"),
+            "retry": sum(1 for r in rows if r["state"] == "재시도") + len(al_tried),
             "hold": len(hold_out),
             "pickle_queue": len(pq),
             "security_blocked": (qg.get("security") or {}).get("blocked") or 0,
