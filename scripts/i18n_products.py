@@ -564,7 +564,7 @@ PRODUCT_I18N: dict[str, dict[str, dict]] = {
                             "申請順と準備書類がページ順に並んでいます。"],
                "value": "A4 23ページPDF · 補助金6種＋控除12種"},
         "es": {"title": "Corea 2026–2027: subvenciones y declaración de la renta (edición coreana)",
-               "pain": "Dicen que hay subvenciones, pero no sabes si te corresponden ni dónde pedirlas, así que las dejás pasar.",
+               "pain": "Dicen que hay subvenciones, pero no sabes si te corresponden ni dónde pedirlas, así que las dejas pasar.",
                "outcomes": ["Seis subvenciones que se obtienen solicitándolas, con condiciones.",
                             "Doce deducciones que se recuperan con documentos, en lista.",
                             "El orden de solicitud y los papeles siguen el orden de las páginas."],
