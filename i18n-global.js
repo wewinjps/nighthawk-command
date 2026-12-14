@@ -224,8 +224,10 @@
     if (sPrice) { sPrice.textContent = price; }
     if (sValue && d.value) { setText(sValue, d.value); }
     if (sCta) {
+      var isSticky = scope.className && String(scope.className).indexOf("nhad-sticky") >= 0;
       setHTML(sCta, esc(t("ad_cta", { price: price })) +
-        "<small>" + esc(t("ad_cta_sub", { store: localeStore(store) })) + "</small>");
+        (isSticky ? " <small>→</small>"
+                  : "<small>" + esc(t("ad_cta_sub", { store: localeStore(store) })) + "</small>"));
     }
     if (sAlt) { setText(sAlt, t("ad_alt_prefix")); }
     if (sTrust) {
