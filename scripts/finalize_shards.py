@@ -835,7 +835,8 @@ def main() -> int:
     #   80~99점 카드를 '다시 만들고 다시 채점'한다. 이 단계가 없으면 재생성 대기 카드가
     #   아무도 손대지 않은 채 쌓이기만 한다(에이전트 축이 90점에 머물던 실제 원인).
     #   three_gate 앞에서 돌려, 같은 회차 상태판에 재시도·승격 건수가 잡히게 한다.
-    _run("agent_loop.py", ["--limit", "3", "--budget", "150"])
+    #   회차 시간 보호 — finalize 잡 상한은 8분이다. 이 단계에는 90초만 준다(넘기면 다음 회차로).
+    _run("agent_loop.py", ["--limit", "2", "--budget", "90"])
     # 무료 이미지 GPU 연결 점검 (2026-12-15) — Cloudflare flux-1-schnell → HF FLUX.1-schnell
     #   실제로 1장 만들어 봐야 '붙었다'고 본다(키만 확인하고 연결됐다고 쓰지 않는다).
     _run("image_engine.py", ["--probe"])
