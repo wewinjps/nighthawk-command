@@ -4,9 +4,9 @@
     "probe_at": "2026-12-13T07:15:11+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 0,
-    "cooldown_until": 0,
-    "last_ok_at": "2026-12-15T07:28:41+09:00"
+    "streak_fail": 3,
+    "cooldown_until": 1797289362.6977766,
+    "last_ok_at": "2026-12-15T08:01:50+09:00"
   },
   "groq-gptoss-safeguard": {
     "probe_ms": 335,
@@ -22,9 +22,9 @@
     "probe_at": "2026-12-13T07:15:12+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 22,
-    "cooldown_until": 1797286469.560306,
-    "last_ok_at": "2026-12-14T06:28:26+09:00"
+    "streak_fail": 0,
+    "cooldown_until": 0,
+    "last_ok_at": "2026-12-15T08:01:46+09:00"
   },
   "groq-allam-2-7b": {
     "probe_ms": 1138,
@@ -42,7 +42,7 @@
     "probe_err": "",
     "streak_fail": 0,
     "cooldown_until": 0,
-    "last_ok_at": "2026-12-15T07:23:11+09:00"
+    "last_ok_at": "2026-12-15T08:02:04+09:00"
   },
   "gemini-31-flash-lite": {
     "probe_ms": 663,
@@ -174,8 +174,8 @@
     "probe_at": "2026-12-13T07:15:32+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 1,
-    "cooldown_until": 0,
+    "streak_fail": 3,
+    "cooldown_until": 1797310924.6678166,
     "last_ok_at": "2026-12-13T07:15:32+09:00"
   },
   "openrouter-flint": {
@@ -199,5 +199,11 @@
   "groq-llama-70b": {
     "streak_fail": 4,
     "cooldown_until": 1797282134.575378
+  },
+  "provider:OpenRouter": {
+    "cooldown_until": 1797292800.0,
+    "why": "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식",
+    "at": "2026-12-15T08:02:04+09:00",
+    "resume_at": "2026-12-15T09:00:00+09:00"
   }
 }

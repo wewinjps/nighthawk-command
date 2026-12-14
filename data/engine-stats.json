@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 46,
-    "fail": 24,
-    "avg_ms": 618,
-    "last_at": "2026-12-15T07:28:41+09:00",
+    "ok": 48,
+    "fail": 28,
+    "avg_ms": 658,
+    "last_at": "2026-12-15T08:01:57+09:00",
     "quality": "ok",
-    "last_ok_at": "2026-12-15T07:28:41+09:00",
-    "success_rate": 0.657,
+    "last_ok_at": "2026-12-15T08:01:50+09:00",
+    "success_rate": 0.632,
     "last_error": "",
-    "resolved_error": "같은 구절 되풀이",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2026-12-15T07:15:24+09:00"
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T08:01:57+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -25,14 +25,16 @@
     "resolved_at": "2026-12-15T07:13:54+09:00"
   },
   "groq-gptoss-120b": {
-    "ok": 76,
+    "ok": 77,
     "fail": 132,
-    "avg_ms": 2301,
-    "last_ok_at": "2026-12-15T06:13:24+09:00",
-    "success_rate": 0.365,
-    "last_at": "2026-12-15T07:04:29+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b`",
-    "quality": "같은 구절 되풀이"
+    "avg_ms": 2311,
+    "last_ok_at": "2026-12-15T08:01:46+09:00",
+    "success_rate": 0.368,
+    "last_at": "2026-12-15T08:01:46+09:00",
+    "last_error": "",
+    "quality": "ok",
+    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b`",
+    "resolved": "이후 호출 성공"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -45,12 +47,12 @@
     "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in org"
   },
   "gemini-35-flash-lite": {
-    "ok": 12,
+    "ok": 16,
     "fail": 1,
-    "avg_ms": 2666,
-    "last_ok_at": "2026-12-15T07:59:14+09:00",
-    "success_rate": 0.923,
-    "last_at": "2026-12-15T07:59:14+09:00",
+    "avg_ms": 3028,
+    "last_ok_at": "2026-12-15T08:02:04+09:00",
+    "success_rate": 0.941,
+    "last_at": "2026-12-15T08:02:04+09:00",
     "last_error": "",
     "resolved_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
     "resolved": "이후 호출 성공",
