@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 47,
-    "fail": 27,
-    "avg_ms": 650,
-    "last_at": "2026-12-15T07:28:33+09:00",
+    "ok": 46,
+    "fail": 24,
+    "avg_ms": 618,
+    "last_at": "2026-12-15T07:28:41+09:00",
     "quality": "ok",
-    "last_ok_at": "2026-12-15T07:28:31+09:00",
-    "success_rate": 0.635,
+    "last_ok_at": "2026-12-15T07:28:41+09:00",
+    "success_rate": 0.657,
     "last_error": "",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T07:28:33+09:00"
+    "resolved_error": "같은 구절 되풀이",
+    "resolved": "이후 호출 성공",
+    "resolved_at": "2026-12-15T07:15:24+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -45,12 +45,12 @@
     "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in org"
   },
   "gemini-35-flash-lite": {
-    "ok": 9,
+    "ok": 8,
     "fail": 1,
-    "avg_ms": 3069,
-    "last_ok_at": "2026-12-15T07:28:32+09:00",
-    "success_rate": 0.9,
-    "last_at": "2026-12-15T07:28:32+09:00",
+    "avg_ms": 3335,
+    "last_ok_at": "2026-12-15T07:21:51+09:00",
+    "success_rate": 0.889,
+    "last_at": "2026-12-15T07:21:51+09:00",
     "last_error": "",
     "resolved_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
     "resolved": "이후 호출 성공",
@@ -59,12 +59,12 @@
   "gemini-31-flash-lite": {
     "ok": 10,
     "fail": 3,
-    "avg_ms": 1642,
-    "last_ok_at": "2026-12-15T07:28:32+09:00",
+    "avg_ms": 1808,
+    "last_ok_at": "2026-12-15T07:28:44+09:00",
     "success_rate": 0.769,
-    "last_at": "2026-12-15T07:28:32+09:00",
+    "last_at": "2026-12-15T07:28:44+09:00",
     "last_error": "",
-    "quality": "같은 구절 되풀이",
+    "quality": "ok",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
@@ -216,14 +216,14 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
-    "ok": 816,
+    "ok": 817,
     "fail": 803,
-    "avg_ms": 9761,
-    "last_ok_at": "2026-12-15T07:20:24+09:00",
+    "avg_ms": 9780,
+    "last_ok_at": "2026-12-15T07:29:10+09:00",
     "success_rate": 0.504,
-    "last_at": "2026-12-15T07:22:57+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이",
+    "last_at": "2026-12-15T07:29:10+09:00",
+    "quality": "ok",
+    "last_error": "",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
