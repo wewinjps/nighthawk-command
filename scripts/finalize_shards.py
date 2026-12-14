@@ -595,6 +595,20 @@ def main() -> int:
               f"(이전 {(pdoc.get('baseline') or {}).get('total')} + 오늘부터 {(pdoc.get('since_block') or {}).get('total')})")
     except Exception as exc:                              # noqa: BLE001
         print(f"[finalize] 실적 원장 생략({type(exc).__name__}: {exc})")
+    # ── 4-D-3. 🛠️ 수리공간 — 보안·상태·진단·수리 1·2·3차 (2026-12-14 대표 지시) ────
+    #   1차는 시스템이 직접(JSON 복구·한도 장부 정리·분담표/원장 재생성·HTTP/보안 점검),
+    #   2차는 내부 관리 AI 진단·우회안, 3차는 피클에게 올릴 외부 인증·권한·코드 버그만.
+    rdoc: dict = {}
+    try:
+        import repair_room as RR  # noqa: E402
+
+        rdoc = RR.build(write=True)
+        t = rdoc.get("tiers") or {}
+        print(f"[finalize] 🛠️ 수리공간 — {'정상' if (rdoc.get('health') or {}).get('ok') else '문제 있음'} · "
+              f"1차 남음 {(t.get('t1') or {}).get('open', 0)} · 2차 {(t.get('t2') or {}).get('open', 0)} · "
+              f"3차 {(t.get('t3') or {}).get('open', 0)}")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[finalize] 수리공간 기록 생략({type(exc).__name__}: {exc})")
     # ── 4-E. 자가 복구 원장 — 트랙이 보고한 격리·대체를 이 파일 하나에 모아 남긴다.
     #   여기서만 쓰는 이유: 트랙 잡은 각자 다른 러너라 원장을 동시에 쓰면 서로 덮어쓴다.
     heal_summary = {}
@@ -679,6 +693,15 @@ def main() -> int:
                 "actors": [{k: a.get(k) for k in ("key", "name", "baseline", "since", "today", "total")}
                            for a in (pdoc.get("actors") or [])],
                 "note": "이전 누적(기준선 고정) + 오늘부터 실적 = 총 누적",
+            }
+        if rdoc:
+            status["repair"] = {
+                "ok": (rdoc.get("health") or {}).get("ok"),
+                "open_issues": (rdoc.get("health") or {}).get("open_issues"),
+                "t1": (rdoc.get("tiers") or {}).get("t1", {}).get("open"),
+                "t2": (rdoc.get("tiers") or {}).get("t2", {}).get("open"),
+                "t3": (rdoc.get("tiers") or {}).get("t3", {}).get("open"),
+                "note": "1차 시스템 → 2차 내부 관리 AI → 3차 피클",
             }
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
