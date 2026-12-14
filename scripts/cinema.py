@@ -946,7 +946,9 @@ def humanize_slides(script: dict, ch: dict, workdir: str) -> dict:
         says, source = old["says"], old.get("source", "cache")
         heads = old.get("heads") or []
     else:
-        res = HV.humanize(script, ch, force=True, budget_s=54.0)
+        # force=False — 이미 사람 말로 쓰인 문안(autopilot 이 만든 회차)은 건드리지 않는다.
+        #   CI 렌더 잡에는 LLM 키가 없을 수 있는데, force 로 덮으면 규칙 엔진이 좋은 문장을 망친다.
+        res = HV.humanize(script, ch, force=False, budget_s=54.0)
         says = res.get("says") or []
         heads = res.get("heads") or []
         source = res.get("source") or "none"
