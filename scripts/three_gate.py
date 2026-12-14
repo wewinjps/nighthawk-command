@@ -241,7 +241,7 @@ def main() -> int:
         elif sec_fail or low:
             state = "보류"
             why = ("절대기준 위반 — " + str(checks.get("_info") or "정보유출")) if sec_fail else \
-                  (str(score) + "점 — 발행 기준 100점 미만(게이트 규칙: " + str(review_line) + "점 미만 보류)")
+                  ("100점 미달 — 게이트 규칙(" + str(review_line) + "점 미만은 발행하지 않음)")
         elif retries >= HOLD_MAX_RETRY:
             state = "보류"
             why = "절대기준 위반 — " + str(checks.get("_info") or "정보유출")
