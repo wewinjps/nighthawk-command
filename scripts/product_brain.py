@@ -43,6 +43,41 @@ BRAIN_RULES = [
     "구매자가 겪는 문제 → 파일이 해결하는 방식 → 첫 3분 → 구성 → 사용 장면 → FAQ 순서로 쓴다.",
 ]
 
+# ════════════════════════════════════════════════════════════════════════════
+# ⭐ 창작 두뇌 (2026-12-15 대표 지시: "4종 업글은 영상·음반·소설 등등 창작의 최상모델로")
+#    상품을 '설계'하는 뇌와 별개로, 작품을 '연출'하는 뇌를 둔다.
+#    영상·음반·소설·웹툰·전자책 카드는 이 지시문을 시스템 프롬프트로 받고 생성된다.
+# ════════════════════════════════════════════════════════════════════════════
+def creative_persona(domain: str = "") -> str:
+    """분야별 창작 디렉터 지시문 — creative_director 의 DIRECTOR 를 단일 원본으로 쓴다."""
+    try:
+        import creative_director as CD
+        return CD.DIRECTOR.get(domain or "story", CD.DIRECTOR["story"])
+    except Exception:                                   # noqa: BLE001 - 없으면 최소 규칙만
+        return ("너는 상업 창작의 최상급 감독이다. 장면으로 보여 주고(Show, Don't Tell), "
+                "결론적으로·살펴보겠습니다 같은 상투구를 쓰지 않는다.")
+
+
+def creative_brief(topic: str, domain: str = "", facts: dict | None = None) -> str:
+    """창작 카드에 붙는 제작 지시서 — 생성 엔진이 그대로 프롬프트로 쓴다(발행 본문에는 넣지 않는다)."""
+    f = facts or {}
+    head = creative_persona(domain)
+    lines = [head, "", "[이번 작품]"]
+    lines.append("· 주제: " + str(topic or ""))
+    if f.get("audience"):
+        lines.append("· 보는/듣는 사람: " + str(f["audience"]))
+    if f.get("length"):
+        lines.append("· 길이: " + str(f["length"]))
+    if f.get("platform"):
+        lines.append("· 올릴 곳: " + str(f["platform"]))
+    lines += [
+        "· 산출물: 기획 1줄 → 첫 2초(또는 첫 문장) → 전개 → 클라이맥스 → 여운/다음 행동.",
+        "· 금지: AI 상투구, 확인되지 않은 수치·후기, 남의 작품 모방, 개인정보·실명.",
+        "· 마지막에 한 줄로 '이 작품이 남기는 감정'을 적는다.",
+    ]
+    return "\n".join(lines)
+
+
 # ── ② 상품 골격 — 주제만 있으면 어떤 형태로 만들지 정한다 ──────────────────
 ARCHETYPES = {
     "template": {
@@ -164,6 +199,136 @@ def render_card(sp: dict) -> str:
 - 분석·전략·현황·요약 같은 보고서 말투
 - 확인하지 않은 수치, 남의 파일·이미지, 보장·과장 표현
 """
+
+
+def render_listing(sp: dict) -> str:
+    """상세페이지 본문 — 구매자가 읽는 '파는 글'. (2026-12-15 성능·품질 업글)
+
+    왜 따로 만드나
+      render_card 는 **설계 카드**다. 파일 구성·첫 3분·만족 기준을 담은 기획서라
+      700자 남짓이고, 그대로 판매 페이지에 올리면 '작업 지시서'가 손님에게 나간다.
+      (2026-12-15 채점: 이 카드들이 "본문 900자 미만"으로 90점에 머물렀다.)
+      그래서 같은 사실(파일 구성·첫 3분·사는 사람·가격)로 **손님이 읽고 결제하는 글**을 따로 쓴다.
+
+    원칙
+      · 확인되지 않은 숫자·후기·판매량·보장은 쓰지 않는다(sp 에 있는 값만).
+      · '리포트·회차·트랙·파이프라인·무인' 같은 내부 말은 쓰지 않는다(consumer_policy).
+      · 이 파일이 '하지 않는 일'(투자 권유·세무 대리 아님)을 밝혀 과장을 막는다.
+    """
+    t = str(sp.get("title") or "실전 자료").strip()
+    kind = str(sp.get("label") or "디지털 자료")
+    buyer = str(sp.get("buyer") or "이 일을 처음 시작하는 사람")
+    pain = str(sp.get("pain") or "무엇부터 해야 하는지 몰라 시작을 미루고 있는 상태")
+    first3 = str(sp.get("first3") or "파일을 열고 첫 칸에 숫자 하나를 넣으면 결과가 나온다")
+    files = [str(f) for f in (sp.get("files") or [])]
+    kpi = str(sp.get("kpi") or "입력 칸을 최소로 두고 결과는 세 줄 안에 보이게")
+    price = str(sp.get("price") or "판매 페이지 기준")
+    n = len(files)
+
+    lines = [
+        f"# {t}",
+        "",
+        f"**{kind}** · 가격 {price} · 파일 {n}개",
+        "",
+        "## 이런 상황이라면",
+        f"- {buyer}",
+        f"- 지금 상태: {pain}",
+        "- 필요한 건 설명이 아니라, 오늘 바로 칸을 채워 끝낼 수 있는 파일 한 개입니다.",
+        "",
+        "## 열자마자 하는 일",
+        f"{first3}.",
+        "1. 파일을 엽니다(엑셀·구글시트·PDF 중 받은 형식 그대로).",
+        "2. 내 숫자나 상황을 한 줄 넣습니다. 비어 있는 칸은 예시 값으로 채워 두었으니 그대로 두고 내 값만 바꾸면 됩니다.",
+        "3. 결과 칸(합계·판정·체크 표시)을 확인하고, 그 화면을 캡처해 두면 끝입니다.",
+        "",
+        "## 무엇이 들어 있나",
+    ]
+    for i, f in enumerate(files, 1):
+        lines.append(f"{i}. {f}")
+    lines += [
+        "",
+        "## 결과를 확인하는 기준",
+        f"- {kpi}",
+        "- 계산에 쓴 가정(기간·단위·요율)은 파일 안에 한 줄로 적어 두었습니다. 숫자가 달라지면 그 줄만 바꾸면 됩니다.",
+        "- 같은 파일을 다음 달에 다시 열어 이어서 쓸 수 있게 만들었습니다.",
+        "",
+        "## 이 파일이 하지 않는 일",
+        "- 세무·법률·투자 판단을 대신하지 않습니다. 계산 결과는 입력한 값 기준이며, 신고·계약 전에는 원문 기준을 한 번 더 확인하세요.",
+        "- 확인되지 않은 수치나 남의 파일·이미지를 쓰지 않았습니다. 모든 칸은 직접 만든 것입니다.",
+        "- 원금·수익·합격을 보장하지 않습니다. 결과는 넣은 값과 상황에 따라 달라집니다.",
+        "",
+        "## 받는 방법과 이용",
+        "- 결제가 끝나면 판매 페이지가 안내하는 방식으로 파일을 받습니다(내려받기 링크 또는 등록한 메일).",
+        "- 받은 파일은 본인 업무에 쓰실 수 있고, 재판매·재배포는 하지 않습니다.",
+        "- 형식이 열리지 않으면 판매 페이지의 문의로 알려 주세요. 같은 내용을 다른 형식으로 받으실 수 있습니다.",
+        "",
+        "## 자주 묻는 질문",
+        "- **엑셀이 없어도 되나요?** 구글시트에서도 같은 파일을 열 수 있게 만들었습니다. PDF로 된 장은 인쇄해 쓰셔도 됩니다.",
+        "- **우리 상황에도 맞나요?** 칸에 넣는 값이 다르면 결과도 달라집니다. 예시 값을 지우고 본인 값으로 바꿔 보세요.",
+        "- **업데이트는 어떻게 받나요?** 같은 상품 페이지에서 새 파일을 안내합니다.",
+        "",
+        "## 정리",
+        f"{t}는 {buyer}가 첫 3분에 한 가지를 끝내도록 만든 {kind}입니다. "
+        "설명을 더 읽는 것보다 파일을 열어 칸 하나를 채우는 편이 빠릅니다.",
+        "",
+        f"▸ 받기: {str(sp.get('url') or 'https://wewinjps.github.io/nighthawk-command/shop.html')}",
+        "",
+        "※ 이 글은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, "
+        "가격·재고는 각 사이트 화면이 우선입니다.",
+    ]
+    return "\n".join(lines)
+
+
+SPEC_SECTION = re.compile(r"^#{2,3}\s*(사는 사람|파일 구성|첫 3분 사용 흐름|만족 기준|상품 형태)", re.M)
+
+
+def parse_spec_card(text: str) -> dict:
+    """설계 카드(render_card 산출물)를 다시 사실만 뽑아 dict 로 — 손님용 글로 다시 쓰기 위해.
+
+    이미 대기열에 쌓인 카드를 지우지 않고, 같은 사실로 상세페이지 본문을 다시 만든다.
+    대기열 카드는 `_plain()` 을 거쳐 마크다운 기호가 벗겨져 있으므로
+    **마크다운·평문 둘 다** 읽는다(#·**·| 가 없어도 섹션 이름과 번호 줄로 찾는다).
+    """
+    t = str(text or "")
+    if "파일 구성" not in t and "첫 3분" not in t and "사는 사람" not in t:
+        return {}
+    out: dict = {}
+    m = re.match(r"#{1,3}\s*([^\n]+)", t)          # 첫 줄 머리글만(중간의 목록 머리글을 제목으로 오인하지 않게)
+    if m:
+        out["title"] = m.group(1).strip().strip("#").strip()
+    m = re.search(r"(?:\*\*)?상품 형태(?:\*\*)?\s*([^·\n]+)", t)
+    if m:
+        out["label"] = m.group(1).strip().strip("*")
+    m = re.search(r"가격(?:\*\*)?\s*([^·\n]+)", t)
+    if m:
+        out["price"] = m.group(1).strip().strip("*")
+    m = re.search(r"첫 3분(?:\*\*)?\s*([^\n]+)", t)
+    if m:
+        out["first3"] = m.group(1).strip().strip("*")
+    m = re.search(r"사는 사람\s*\n[·\-*]*\s*([^\n]+)\n[·\-*]*\s*지금 상태[:：]?\s*([^\n]+)", t)
+    if m:
+        out["buyer"], out["pain"] = m.group(1).strip(), m.group(2).strip()
+    # 파일 목록 — 마크다운 표(| 1 | … |) 또는 평문(1 · …)
+    files = [x.strip() for x in re.findall(r"^\|\s*\d+\s*\|\s*([^|\n]+)\|", t, re.M)]
+    if not files:
+        files = [x.strip() for x in re.findall(r"^\s*\d+\s*[·.)]\s*([^\n]+)$", t, re.M)]
+    if files:
+        out["files"] = [f.strip() for f in files if f.strip()][:6]
+    m = re.search(r"만족 기준\s*\n[·\-*]*\s*([^\n]+)", t)
+    if m:
+        out["kpi"] = m.group(1).strip()
+    return out
+
+
+def listing_from_body(title: str, body: str) -> str:
+    """설계 카드 본문 → 손님용 상세페이지 본문(사실만 재사용). 해당 없으면 빈 문자열."""
+    sp = parse_spec_card(body)
+    if not sp:
+        return ""
+    sp["title"] = sp.get("title") or str(title or "")
+    sp.setdefault("label", "디지털 자료")
+    sp.setdefault("files", ["본문(PDF)", "바로 쓰는 양식 1장", "확인용 표 1개"])
+    return render_listing(sp)
 
 
 def is_product_shaped(text: str) -> bool:

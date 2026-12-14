@@ -1,42 +1,44 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T00:04:20+09:00",
+  "updated_at": "2026-12-15T05:06:29+09:00",
   "rule": "하루 1회 자동 실행 · 측정 → 자동 수리 → 자동 조정 → 기록 → 다음 후보. 돈·외부계정 변경 없음.",
   "today": "2026-12-15",
   "latest": {
     "date": "2026-12-15",
-    "at": "2026-12-15T00:04:20+09:00",
-    "score": 54,
-    "prev": 56,
-    "delta": -2,
+    "at": "2026-12-15T05:06:29+09:00",
+    "score": 82,
+    "prev": 54,
+    "delta": 28,
     "actions": [
       {
         "kind": "권고",
-        "what": "11개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+        "what": "10개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
       }
     ],
     "metrics": {
       "quality": {
-        "score": 28,
-        "scored": 60,
-        "perfect": 17,
-        "retry": 0,
-        "hold": 31
+        "score": 96,
+        "scored": 49,
+        "perfect": 47,
+        "retry": 1,
+        "hold": 0
       },
       "speed": {
-        "median_ms": 6371,
+        "median_ms": 12830,
+        "p90_ms": 20265,
+        "samples": 40,
         "engines_used": 22,
-        "run_elapsed_ms": 533
+        "run_elapsed_ms": 176
       },
       "engines": {
-        "rate": 0.547,
+        "rate": 0.55,
         "used": 22,
         "total": 22
       },
       "live": {
         "up": 17.0,
         "total": 17.0,
-        "avg_ms": 371.0
+        "avg_ms": 397.0
       },
       "seo": {
         "pages": 65.0,
@@ -53,7 +55,7 @@
         "tracks_done": 8.0,
         "tracks_total": 8.0
       },
-      "run_id": "49315950223",
+      "run_id": "49371865827",
       "integrity": {
         "bad": [],
         "fixed": []
@@ -61,44 +63,44 @@
       "tuned": [
         {
           "key": "groq-gptoss-120b",
-          "rate": 0.34,
-          "ok": 60,
-          "fail": 118,
+          "rate": 0.38,
+          "ok": 73,
+          "fail": 119,
           "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de"
         },
         {
           "key": "gemini-36-flash",
-          "rate": 0.03,
+          "rate": 0.02,
           "ok": 46,
-          "fail": 1546,
-          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre"
+          "fail": 1837,
+          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
         },
         {
           "key": "gemini-flash-latest",
-          "rate": 0.07,
+          "rate": 0.05,
           "ok": 19,
-          "fail": 271,
+          "fail": 384,
           "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
         },
         {
           "key": "gemini-38-flash",
-          "rate": 0.07,
+          "rate": 0.06,
           "ok": 13,
-          "fail": 165,
+          "fail": 193,
           "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
         },
         {
           "key": "gemini-37-flash",
-          "rate": 0.05,
+          "rate": 0.04,
           "ok": 18,
-          "fail": 364,
+          "fail": 393,
           "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
         },
         {
           "key": "gemini-gemma-4-26b",
-          "rate": 0.34,
-          "ok": 132,
-          "fail": 252,
+          "rate": 0.35,
+          "ok": 175,
+          "fail": 323,
           "why": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl"
         },
         {
@@ -123,13 +125,6 @@
           "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
         },
         {
-          "key": "openrouter-muse-ember",
-          "rate": 0.4,
-          "ok": 498,
-          "fail": 763,
-          "why": "같은 구절 되풀이"
-        },
-        {
           "key": "openrouter-flint",
           "rate": 0.23,
           "ok": 4,
@@ -139,10 +134,9 @@
       ]
     },
     "next": [
-      "품질 28점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
-      "엔진 중앙 응답 6371ms — 초고속 엔진을 1순위로 올린다",
+      "엔진 중앙 응답 12830ms — 초고속 엔진을 1순위로 올린다",
       "엔진 성공률 55% — 실패 엔진 교체·재시도 순서 조정",
-      "보류 31건 — 같은 사유가 반복되면 생성 규칙을 먼저 고친다"
+      "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다"
     ]
   },
   "days": [
@@ -290,38 +284,40 @@
     },
     {
       "date": "2026-12-15",
-      "at": "2026-12-15T00:04:20+09:00",
-      "score": 54,
-      "prev": 56,
-      "delta": -2,
+      "at": "2026-12-15T05:06:29+09:00",
+      "score": 82,
+      "prev": 54,
+      "delta": 28,
       "actions": [
         {
           "kind": "권고",
-          "what": "11개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+          "what": "10개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
         }
       ],
       "metrics": {
         "quality": {
-          "score": 28,
-          "scored": 60,
-          "perfect": 17,
-          "retry": 0,
-          "hold": 31
+          "score": 96,
+          "scored": 49,
+          "perfect": 47,
+          "retry": 1,
+          "hold": 0
         },
         "speed": {
-          "median_ms": 6371,
+          "median_ms": 12830,
+          "p90_ms": 20265,
+          "samples": 40,
           "engines_used": 22,
-          "run_elapsed_ms": 533
+          "run_elapsed_ms": 176
         },
         "engines": {
-          "rate": 0.547,
+          "rate": 0.55,
           "used": 22,
           "total": 22
         },
         "live": {
           "up": 17.0,
           "total": 17.0,
-          "avg_ms": 371.0
+          "avg_ms": 397.0
         },
         "seo": {
           "pages": 65.0,
@@ -338,7 +334,7 @@
           "tracks_done": 8.0,
           "tracks_total": 8.0
         },
-        "run_id": "49315950223",
+        "run_id": "49371865827",
         "integrity": {
           "bad": [],
           "fixed": []
@@ -346,44 +342,44 @@
         "tuned": [
           {
             "key": "groq-gptoss-120b",
-            "rate": 0.34,
-            "ok": 60,
-            "fail": 118,
+            "rate": 0.38,
+            "ok": 73,
+            "fail": 119,
             "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de"
           },
           {
             "key": "gemini-36-flash",
-            "rate": 0.03,
+            "rate": 0.02,
             "ok": 46,
-            "fail": 1546,
-            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre"
+            "fail": 1837,
+            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
           },
           {
             "key": "gemini-flash-latest",
-            "rate": 0.07,
+            "rate": 0.05,
             "ok": 19,
-            "fail": 271,
+            "fail": 384,
             "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
           },
           {
             "key": "gemini-38-flash",
-            "rate": 0.07,
+            "rate": 0.06,
             "ok": 13,
-            "fail": 165,
+            "fail": 193,
             "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
           },
           {
             "key": "gemini-37-flash",
-            "rate": 0.05,
+            "rate": 0.04,
             "ok": 18,
-            "fail": 364,
+            "fail": 393,
             "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
           },
           {
             "key": "gemini-gemma-4-26b",
-            "rate": 0.34,
-            "ok": 132,
-            "fail": 252,
+            "rate": 0.35,
+            "ok": 175,
+            "fail": 323,
             "why": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl"
           },
           {
@@ -408,13 +404,6 @@
             "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
           },
           {
-            "key": "openrouter-muse-ember",
-            "rate": 0.4,
-            "ok": 498,
-            "fail": 763,
-            "why": "같은 구절 되풀이"
-          },
-          {
             "key": "openrouter-flint",
             "rate": 0.23,
             "ok": 4,
@@ -424,10 +413,9 @@
         ]
       },
       "next": [
-        "품질 28점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
-        "엔진 중앙 응답 6371ms — 초고속 엔진을 1순위로 올린다",
+        "엔진 중앙 응답 12830ms — 초고속 엔진을 1순위로 올린다",
         "엔진 성공률 55% — 실패 엔진 교체·재시도 순서 조정",
-        "보류 31건 — 같은 사유가 반복되면 생성 규칙을 먼저 고친다"
+        "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다"
       ]
     }
   ]

@@ -169,7 +169,36 @@ def score100(it):
     else:
         missing.append("증빙 없음")
 
+    # ── 창작 완성도(2026-12-15 대표 지시: "창작의 최상모델") ──────────────────
+    #   영상·음반·소설·웹툰·전자책 결과물은 '정보가 맞는가'가 아니라
+    #   몰입·독창성·상업성·감정선으로 본다. 75점 미만이면 100점이 아니다(재생성 대상).
+    cr = creative_score(it)
+    if cr and int(cr.get("score") or 0) < CREATIVE_LINE:
+        got = min(got, 90)
+        missing.append("창작 완성도 " + str(cr.get("score")) + "점(기준 " + str(CREATIVE_LINE) + ") — " +
+                       (", ".join(cr.get("issues") or [])[:120] or "구성 보완"))
+    elif cr:
+        got = min(100, got + 0)          # 기준을 넘은 창작물은 그대로 100
+
     return int(got), missing
+
+
+CREATIVE_LINE = 75          # 창작물 100점 기준선(미달은 90점 상한 → 재생성)
+
+
+def creative_score(it):
+    """창작물이면 창작 완성도(몰입·독창성·상업성·감정선)를 돌려준다 — 아니면 None."""
+    try:
+        import creative_director as CD
+    except Exception:                                     # noqa: BLE001
+        return None
+    dom = CD.domain_of(it)
+    if not dom:
+        return None
+    core = CD.creative_core(str(it.get("body") or ""))
+    res = CD.score(core, dom)
+    res["domain"] = dom
+    return res
 
 
 def needs_external(it):
@@ -211,7 +240,49 @@ def collect():
     closed = []
     sec_blocked: list = []
     reality_blocked: list = []
+    repaired: list = []
+    rewrites: list = []
+    creative_rewrites = 0
+    # ── ② 캡틴·믿음 1차 검증·보완 — 채점 전에 '실행·점검·증빙'과 본문 형태를 먼저 채운다 ──
+    #   2026-12-15 진단: 75점 보류 28건의 사유가 전부 "실행·점검 단계 없음 + 증빙 없음"이었고,
+    #   원인은 채점이 아니라 **카드가 실행 가능한 형태가 아니었던 것**이다. 기준을 낮추는 대신
+    #   생성물을 채운다(멱등 — 이미 있으면 건드리지 않는다).
+    try:
+        import card_completion as CC
+        for it in items:
+            if str(it.get("status") or "") in ("완료", "종결", "폐기", "게시완료", "접수완료"):
+                continue
+            before = score100(it)[0]
+            changed = CC.complete(it)
+            # ── 창작물 1회 자동 리라이팅(대표 지시: 미달이면 1회 다시 쓰고 검수) ──
+            #   엔진·키가 없으면 시도하지 않고 '재생성'으로 남긴다(지어내지 않는다).
+            if creative_rewrites < 3:
+                try:
+                    cr = creative_score(it)
+                    if cr and int(cr.get("score") or 0) < CREATIVE_LINE:
+                        import creative_director as CD
+                        rw = CD.apply_rewrite(it)
+                        if rw:
+                            creative_rewrites += 1
+                            changed = True
+                            rewrites.append({"id": it.get("id"), "title": str(it.get("title") or "")[:70],
+                                             "domain": rw.get("domain"), "before": rw.get("before"),
+                                             "after": rw.get("after"), "engine": rw.get("engine") or ""})
+                except Exception as exc:                  # noqa: BLE001 - 리라이팅 실패가 채점을 멈추지 않는다
+                    print(f"[quality100] 창작 리라이팅 생략({type(exc).__name__}: {exc})")
+            if changed:
+                after = score100(it)[0]
+                repaired.append({"id": it.get("id"), "title": str(it.get("title") or "")[:80],
+                                 "before": before, "after": after})
+    except Exception as exc:                              # noqa: BLE001 - 보완 실패가 채점을 멈추지 않는다
+        print(f"[quality100] 카드 보완 생략({type(exc).__name__}: {exc})")
+    discarded = 0
     for it in items:
+        # 이미 닫힌 카드(종결·폐기·중복)는 품질 비율에서 뺀다 — 다시 만들거나 팔지 않기로 한 건이다.
+        # (피클 홍보 카드처럼 '영구 종결'된 것이 매 회차 0점으로 분모를 키우면 실제 품질이 가려진다.)
+        if str(it.get("status") or "") in ("종결", "폐기", "중복"):
+            discarded += 1
+            continue
         sc, miss = score100(it)
         # ── 보안 게이트(필수) — 2026-12-13 대표 지시: 하나라도 걸리면 점수 0 · 즉시 폐기 ──
         sec_text = "\n".join([str(it.get("title") or ""), str(it.get("body") or ""),
@@ -311,7 +382,16 @@ def collect():
              "count": len(queue), "hint": "로그인·캡차·접수 — 24시간 상시 돌파"},
         ],
         "counts": {"scored": scored, "perfect": published, "regenerate": len(regen),
-                   "hold": len(hold), "blocked": len(queue), "done": len(done), "closed": len(closed)},
+                   "hold": len(hold), "blocked": len(queue), "done": len(done), "closed": len(closed),
+                   "repaired": len(repaired), "discarded": discarded},
+        "repair": {
+            "rule": ("채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, "
+                     "설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등)."),
+            "completed": len(repaired),
+            "creative_rewrites": len(rewrites), "creative_rw": rewrites[:10],
+            "score_up": sum(1 for r in repaired if r["after"] > r["before"]),
+            "items": repaired[:20],
+        },
         "closed": closed[:20],
         "regen": regen[:20],
         "hold": hold[:20],
@@ -329,22 +409,25 @@ def collect():
                       "overpromise": "과장·보증 표현", "broken_text": "깨진 문자", "internal_only": "내부 운영 문구"},
         },
     }
-    if sec_blocked or reality_blocked:
-        # 보안·현실성 폐기 카드는 다시 발행되지 않도록 상태를 남긴다(본문은 그대로 두고 상태만).
+    if sec_blocked or reality_blocked or repaired:
+        # 보안·현실성 폐기 카드는 다시 발행되지 않도록 상태를 남기고,
+        # 1차 보완(실행·점검·증빙·본문 형태)한 카드는 그 내용을 대기열 파일에 실제로 써 넣는다.
         try:
-            pend2 = load("pending-publish.json", {})
-            changed = False
+            # 주의: 보완·폐기 표시는 **메모리의 카드 객체**(pend)에 이미 적용돼 있다.
+            #   전에는 디스크에서 다시 읽은 pend2 를 저장해서, 방금 채운 실행·증빙·본문이
+            #   저장되지 않고 사라졌다(2026-12-15 발견). 그래서 pend 를 그대로 쓴다.
+            changed = bool(repaired)
             sec_ids = {b.get("id") for b in sec_blocked}
             real_ids = {b.get("id") for b in reality_blocked}
-            for x in (pend2.get("items") or []):
-                if str(x.get("status") or "") == "폐기":
+            for x in (pend.get("items") or []):
+                if not isinstance(x, dict):
                     continue
                 if x.get("id") in sec_ids or x.get("id") in real_ids:
                     x["status"] = "폐기"
                     x["security_blocked" if x.get("id") in sec_ids else "reality_blocked"] = "게이트"
                     changed = True
             if changed:
-                save("pending-publish.json", pend2)
+                save("pending-publish.json", pend)
         except Exception:                                 # noqa: BLE001
             pass
     save("quality-gate.json", gate)

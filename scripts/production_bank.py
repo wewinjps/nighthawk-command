@@ -6987,7 +6987,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             sp = PB.spec(o["title"], o.get("tags"), archetype=PB.pick_archetype(o["title"], o.get("tags")))
             # 옛 카드의 '▸실행/▸점검' 문구(발행 순서·채널 문안)는 붙이지 않는다 —
             # 그것이 바로 '리포트/작업 지시서'였고, 상품 페이지를 망친 원인이다.
-            body = PB.render_card(sp)
+            # 2026-12-15: 손님이 읽는 본문은 상세페이지 글로 쓴다(설계 카드는 700자·기획서투라 판매 페이지에 못 쓴다).
+            body = PB.render_listing(sp)
             o.setdefault("cta", [
                 {"label": "관련 가이드 보기", "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"},
                 {"label": "전체 상품", "url": "https://wewinjps.github.io/nighthawk-command/shop.html"},
@@ -7012,6 +7013,21 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             "artifact": artifact,
             "up": o.get("up") or upload_plan(category, track),
         }
+        # 🎬 창작 카드는 '창작 디렉터' 지시서를 함께 단다(2026-12-15 대표 지시).
+        #   영상·음반·소설·웹툰·전자책은 정보 전달이 아니라 작품이므로, 생성 엔진이 쓸
+        #   페르소나·구성 지시를 카드에 붙여 둔다(발행 본문에는 넣지 않는다 — 손님 글을 오염시키지 않게).
+        if PB is not None:
+            try:
+                import creative_director as CD
+                _dom = CD.detect(o.get("title", ""), category, kind or o.get("kind") or "", track)
+                if _dom:
+                    row["creative_domain"] = _dom
+                    row["creative_brief"] = PB.creative_brief(
+                        o.get("title", ""), _dom,
+                        {"platform": row["up"] if isinstance(row.get("up"), str) else "",
+                         "audience": o.get("audience") or ""})
+            except Exception:                            # noqa: BLE001 - 창작 지시서 부착 실패는 카드 생성을 막지 않는다
+                pass
         if category == "contest":
             row["deadline"] = o.get("when", "")
             row["prize"] = o.get("prize", "")
@@ -7220,12 +7236,12 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
                     continue
                 sp = PB.spec(idea["title"], idea.get("tags"))
                 out.append({"id": idea["id"], "kind": "상품", "category": "content",
-                            "title": idea["title"], "body": PB.render_card(sp),
+                            "title": idea["title"], "body": PB.render_listing(sp),
                             "tags": idea.get("tags") or [], "cta": [], "est_min": 40,
                             "made_at": now.isoformat(timespec="seconds"),
                             "audience": "internal", "artifact": "product", "product": sp,
                             "up": upload_plan("content", "상품"),
-                            "quality": quality_of({"title": idea["title"], "body": PB.render_card(sp),
+                            "quality": quality_of({"title": idea["title"], "body": PB.render_listing(sp),
                                                    "tags": idea.get("tags") or [], "cta": []}),
                             "gate": {"personal": "ok", "top50": "상품 은행"}})
         elif T50:

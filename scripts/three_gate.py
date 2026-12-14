@@ -53,6 +53,7 @@ except Exception:                     # noqa: BLE001 - 게이트 모듈이 없�
 KST = timezone(timedelta(hours=9))
 
 HOLD_MAX_RETRY = 3          # 캡틴·믿음 재시도 상한 — 넘으면 피클 보류함으로
+CREATIVE_LINE = 75          # 창작물 통과선(몰입·독창성·상업성·감정선 100점)
 HOLD_KEEP_DAYS = 7          # 보류함에서 이 기간이 지나면 기록 보관함으로
 
 
@@ -177,6 +178,22 @@ def abs_checks(it: dict, sec_by_id: dict, text: str, page_by_url: dict | None = 
     if com_why:
         out["_com"] = one_line(com_why, 80)
 
+    # 창작성 — 영상·음반·소설·웹툰·전자책은 '정보 정확'이 아니라 몰입·독창성·상업성·감정선으로 본다
+    #   (2026-12-15 대표 지시: "4종 업글은 창작의 최상모델로"). 아니면 na.
+    try:
+        import creative_director as CD
+        dom = CD.domain_of(it)
+    except Exception:                                     # noqa: BLE001
+        dom = ""
+    if dom:
+        cr = CD.score(CD.creative_core(body or text), dom)
+        out["창작성"] = "pass" if int(cr.get("score") or 0) >= CREATIVE_LINE else "fail"
+        out["_creative"] = (dom + " " + str(cr.get("score")) + "점 " +
+                            (", ".join(cr.get("issues") or [])[:70] or "구성 충족"))
+        out["_creative_axes"] = cr.get("axes") or {}
+    else:
+        out["창작성"] = "na"
+
     # 완성도 — 제목·카피가 상품으로 내놓을 수준인가(모호한 카피·빈 제목·치환자 차단)
     title = str(it.get("title") or "").strip()
     low = title.lower()
@@ -244,6 +261,10 @@ def main() -> int:
         if it.get("id"):
             body_by_id[str(it["id"])] = str(it.get("body") or "")
     hold_doc = load("pickle-hold.json", {}) or {}
+    pend_by_id = {}
+    for _it in ((load("pending-publish.json", {}) or {}).get("items") or []):
+        if isinstance(_it, dict) and _it.get("id"):
+            pend_by_id[str(_it["id"])] = _it
     prev = load("three-gate.json", {}) or {}
     archive = load("hold-archive.json", {}) or {"schema": 1, "items": []}
 
@@ -279,22 +300,30 @@ def main() -> int:
         state = "발행"
         why = ""
         low = score is not None and int(score) < review_line
+        fmt_hard = [k for k, v in checks.items()
+                    if not k.startswith("_") and v == "fail" and k in ("정보유출", "상업성", "완성도")]
+        fmt_soft = [k for k, v in checks.items()
+                    if not k.startswith("_") and v == "fail" and k not in fmt_hard]
         if c1_ok and c2_ok:
             state = "발행"
-        elif sec_fail or low:
-            state = "보류"
-            why = ("절대기준 위반 — " + str(checks.get("_info") or "정보유출")) if sec_fail else \
-                  ("100점 미달 — 게이트 규칙(" + str(review_line) + "점 미만은 발행하지 않음)")
-        elif retries >= HOLD_MAX_RETRY:
+        elif sec_fail:
+            # 정보유출은 재시도로 풀릴 문제가 아니다 — 바로 보류(사유 명시)
             state = "보류"
             why = "절대기준 위반 — " + str(checks.get("_info") or "정보유출")
         elif retries >= HOLD_MAX_RETRY:
             state = "보류"
-            why = "1차 재시도 " + str(retries) + "회에도 미달 — " + one_line(" · ".join(map(str, miss)) or "100점 미달", 90)
+            why = ("1차 재시도 " + str(retries) + "회에도 미달 — " +
+                   one_line(" · ".join(map(str, miss)) or "100점 미달", 90))
+            if fmt_soft:
+                why = "재시도 " + str(retries) + "회 뒤에도 " + ", ".join(fmt_soft) + " 미달 — " + why
         else:
+            # 2026-12-15 수정: 전에는 80점 미만이면 재시도 카운트를 올리기 전에 바로 '보류'로 빠져
+            #   재시도가 영구히 0건이었다(중복 elif). 이제 미달은 **재시도 → 상한 도달 시 보류**로 간다.
             state = "재시도"
             retries += 1
-            why = one_line(" · ".join(map(str, miss)) or "100점 미달", 90)
+            why = one_line(" · ".join(map(str, miss)) or (", ".join(fmt_soft) + " 미달") or "100점 미달", 90)
+            if low:
+                why = "100점 미달(" + str(score) + "점) — " + why
         rows.append({
             "id": iid, "title": it.get("title") or iid, "category": it.get("category") or "",
             "platform": it.get("platform") or "", "score1": score, "score2": 100 if (c1_ok and c2_ok) else None,
@@ -364,6 +393,37 @@ def main() -> int:
             created_dt = now()
         if (now() - created_dt).days > HOLD_KEEP_DAYS and old.get("source") != "사람":
             archive.setdefault("items", []).append({**old, "archived_at": iso(), "archive_why": "7일 경과"})
+            continue
+        # 2026-12-15: 이미 보완되어 100점을 넘은 건은 보류함에서 내린다.
+        #   (전에는 같은 사유로 쌓인 옛 보류가 그대로 남아 '보류 40건'으로 보였다.)
+        card = pend_by_id.get(iid)
+        if card is not None:
+            try:
+                import quality100 as Q100
+                sc2, miss2 = Q100.score100(card)
+                if int(sc2) >= 100 and not miss2:
+                    archive.setdefault("items", []).append(
+                        {**old, "archived_at": iso(), "archive_why": "보완 완료 — 100점 통과(자동 해제)"})
+                    continue
+                if int(sc2) >= review_line and not str(iid).startswith(("layout:", "hold-")):
+                    # 80점 이상은 '보류'가 아니라 '재시도(재생성)' 대상이다 —
+                    #   보류함에 두면 아무도 다시 만들지 않고 영원히 마무리 안 된 일로 남는다.
+                    archive.setdefault("items", []).append(
+                        {**old, "archived_at": iso(), "archive_why": "재시도(재생성)로 전환"})
+                    rows.append({"id": iid, "title": card.get("title") or old.get("title") or iid,
+                                 "category": card.get("category") or "", "platform": card.get("platform") or "",
+                                 "score1": int(sc2), "score2": None, "state": "재시도",
+                                 "retries": int(old.get("retries") or 0) + 1,
+                                 "why": one_line(" · ".join(map(str, miss2)) or "100점 미달", 90),
+                                 "absolute": {}})
+                    continue
+            except Exception:                             # noqa: BLE001
+                pass
+        elif old.get("source") != "사람" and not str(iid).startswith(("layout:", "hold-")):
+            # 카드가 대기열에서 이미 정리(36시간 경과·상한 초과·중복)됐다 — 다시 만들 카드가 아니므로
+            # 보류함에 계속 쌓아 두면 '마무리 안 된 일'처럼 보인다. 기록만 보관하고 내린다.
+            archive.setdefault("items", []).append(
+                {**old, "archived_at": iso(), "archive_why": "카드 없음(대기열 정리·보관) — 자동 해제"})
             continue
         hold_out.append(old)
 

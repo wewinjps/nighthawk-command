@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T04:58:42+09:00",
+  "updated_at": "2026-12-15T05:04:22+09:00",
   "run": {
-    "id": "49378685446",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49378685446",
-    "event": "workflow_dispatch",
+    "id": "49371865827",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49371865827",
+    "event": "schedule",
     "speed_mode": "turbo",
     "max_parallel": 8
   },
@@ -18,474 +18,58 @@
       "key": "gen",
       "label": "① 생성",
       "owner": "나이트·새벽",
-      "n": 60,
+      "n": 49,
       "hint": "이번 회차 생성물"
     },
     {
       "key": "check1",
       "label": "② 캡틴·믿음 1차 검증·보완",
       "owner": "캡틴·믿음",
-      "n": 0,
+      "n": 1,
       "hint": "100점 미만 재생성·재시도"
     },
     {
       "key": "check2",
       "label": "③ 피클 2차 검증(절대기준)",
       "owner": "피클",
-      "n": 16,
+      "n": 47,
       "hint": "100점 통과분 절대기준 재확인 — 0원·저작권·실사·구매전환·정보유출"
     },
     {
       "key": "publish",
       "label": "④ 100점만 최종 발행",
       "owner": "나이트·새벽",
-      "n": 16,
+      "n": 47,
       "hint": "두 관문 통과분"
     },
     {
       "key": "hold",
       "label": "⏸️ 피클 보류 업무",
       "owner": "피클",
-      "n": 40,
+      "n": 0,
       "hint": "마무리 안 된 건 — 다른 업무는 계속"
     }
   ],
   "counts": {
-    "scored": 60,
-    "perfect": 16,
-    "retry": 0,
-    "hold": 40,
+    "scored": 49,
+    "perfect": 47,
+    "retry": 1,
+    "hold": 0,
     "pickle_queue": 7,
-    "security_blocked": 9
+    "security_blocked": 0
   },
   "items": [
-    {
-      "id": "pp-20261213-1033-coup-0-13121317",
-      "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 일본롯데 초코파이 진한 말차 9개입, 279g",
-      "category": "coupang",
-      "platform": "사이트 작업",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261213-1048-coup-0-16121317",
-      "title": "②해외 K-상품 제휴 경로 — 선크림 SPF50+ (올리브영 글로벌·Jolse·StyleKorean 요율표)",
-      "category": "coupang",
-      "platform": "사이트 작업",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0007-coup-0-11121400",
-      "title": "①국내 직구 릴스 20초 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (일본 직구)",
-      "category": "coupang",
-      "platform": "인스타 릴스",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0013-coup-0-15121400",
-      "title": "②해외 K-상품 영문 포스트 — 수분 세럼 30ml (X·스레드·페북·영문 블로그)",
-      "category": "coupang",
-      "platform": "Blogspot 영문",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0017-coup-0-18121400",
-      "title": "②해외 K-상품 영문 포스트(2차 상품) — 마스크팩 10매 세트 (X·스레드·페북)",
-      "category": "coupang",
-      "platform": "Blogspot 영문",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0137-coup-0-11121402",
-      "title": "①국내 직구 릴스 20초 — 큐큣토 클리어 주방세제 녹차 향 리필용, 1.25L, 2개 (일본 직구)",
-      "category": "coupang",
-      "platform": "인스타 릴스",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0237-coup-0-11121323",
-      "title": "①국내 직구 릴스 20초 — 파이롯트 키레나 형광펜 5색 세트, 베이직 (일본 직구)",
-      "category": "coupang",
-      "platform": "인스타 릴스",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0387-coup-0-11121405",
-      "title": "①국내 직구 릴스 20초 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (일본 직구)",
-      "category": "coupang",
-      "platform": "인스타 릴스",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-0397-coup-0-11121406",
-      "title": "①국내 직구 릴스 20초 — 네스카페 골드 블랜드 커피, 80g 2개 (일본 직구)",
-      "category": "coupang",
-      "platform": "인스타 릴스",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
     {
       "id": "pp-20261214-0897-coup-0-12121414",
       "title": "①국내 직구 5채널 복붙 — 칼디 포션 커피 무설탕 10개입x2봉, 18g (네이버·티스토리·핀터레스트·인스타·틱톡)",
       "category": "coupang",
       "platform": "네이버 블로그",
-      "score1": 75,
+      "score1": 90,
       "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1089-coup-0-17121418",
-      "title": "②해외 K-상품 배송·통관·정산 점검 — 약산성 클렌저 150ml",
-      "category": "coupang",
-      "platform": "사이트 작업",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1338-cont-1-ax121422",
-      "title": "종합소득세 경비율 계산 시트 — 5월 신고용",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "fail",
-        "_com": "상품 형태 아님 — 파일 구성·첫 3분·숫자가 없습니다",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1338-cont-1-ck121422",
-      "title": "부가세 신고 준비 체크리스트 — 1월 25일 전 18항목",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "pass",
-        "_com": "상품 형태 확인",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1338-cont-1-ee121422",
-      "title": "카드 수수료 실입금 계산 시트 — 우대수수료율 반영",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "fail",
-        "_com": "상품 형태 아님 — 파일 구성·첫 3분·숫자가 없습니다",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1349-cont-1-t3121422",
-      "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "pass",
-        "_com": "상품 형태 확인",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261214-1427-cont-1-ee121423",
-      "title": "배달앱 수수료 정산 시트 — 매출 100만원의 실입금",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "pass",
-        "_com": "상품 형태 확인",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261215-0008-cont-1-fi121500",
-      "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
-      "category": "content",
-      "platform": "티스토리",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "fail",
-        "_com": "상품 형태 아님 — 파일 구성·첫 3분·숫자가 없습니다",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261215-0008-stor-0-ak121423",
-      "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
-      "category": "storefront",
-      "platform": "스마트스토어",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "_com": "상품 형태 확인",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261215-0017-cont-0-fi121500",
-      "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
-      "category": "content",
-      "platform": "네이버 블로그",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "na",
-        "상업성": "fail",
-        "_com": "상품 형태 아님 — 파일 구성·첫 3분·숫자가 없습니다",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
-    },
-    {
-      "id": "pp-20261215-0017-coup-0-13121500",
-      "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 리세스 피넛 버터 컵 밀크 초콜릿, 297g",
-      "category": "coupang",
-      "platform": "사이트 작업",
-      "score1": 75,
-      "score2": null,
-      "state": "보류",
-      "retries": 0,
-      "why": "100점 미달 — 게이트 규칙(80점 미만은 발행하지 않음)",
-      "absolute": {
-        "정보유출": "unknown",
-        "0원": "pass",
-        "저작권": "na",
-        "실사": "na",
-        "구매전환": "unknown",
-        "상업성": "pass",
-        "완성도": "unknown",
-        "줄바꿈": "unknown"
-      }
+      "state": "재시도",
+      "retries": 1,
+      "why": "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 같은 구절이 반복됩니다, 감정선 아크가 없습니다(전환",
+      "absolute": {}
     }
   ],
   "pickle_queue": [
@@ -494,7 +78,7 @@
       "title": "Lexus Design Award — 1등 패키지 (남은 재고를 빛으로 알리는 선반)",
       "platform": "공모전 접수",
       "status": "대기",
-      "waited_min": 1967,
+      "waited_min": 1973,
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "url": ""
     },
@@ -503,7 +87,7 @@
       "title": "Hult Prize ($1M) — 1등 패키지 (10원 기부의 증식 구조)",
       "platform": "공모전 접수",
       "status": "대기",
-      "waited_min": 1854,
+      "waited_min": 1860,
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "url": ""
     },
@@ -512,7 +96,7 @@
       "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
       "platform": "공모전 접수",
       "status": "대기",
-      "waited_min": 1109,
+      "waited_min": 1116,
       "reason": "데이커 회원가입·로그인 후 기획서 PDF(20쪽 이내)를 제출해야 접수됩니다 — 포털 업로드만 남음. 단계: 1차 기획(~1/4 10:00) → UX/UI(~1/",
       "url": ""
     },
@@ -521,7 +105,7 @@
       "title": "AI 영화제(Runway AIFF 등) — 3분 단편 「국수 한 그릇」 패키지",
       "platform": "공모전 접수",
       "status": "대기",
-      "waited_min": 888,
+      "waited_min": 895,
       "reason": "공모전 접수 사이트 · 대표 계정으로 직접 게시/접수",
       "url": ""
     },
@@ -530,7 +114,7 @@
       "title": "2026 지역 중소기업 숏폼 영상 공모전 『우리 지역 알짜 챔피언』 — AI 영상 1편",
       "platform": "공모전 접수",
       "status": "대기",
-      "waited_min": 888,
+      "waited_min": 895,
       "reason": "공고 원문 확인: 접수 2026-12-04~12-24 12:00, 구글폼 https://forms.gle/GpRaZ4nxpKMbaZ5q9. 제출물=신청서·기획안(",
       "url": ""
     },
@@ -539,7 +123,7 @@
       "title": "해피트리Music 롱폼 — 「달빛 정원」 1시간 수면·힐링 8트랙",
       "platform": "유튜브 업로드",
       "status": "대기",
-      "waited_min": 294,
+      "waited_min": 301,
       "reason": "유튜브 스튜디오 · 대표 계정으로 직접 게시/접수",
       "url": ""
     },
@@ -548,7 +132,7 @@
       "title": "Elysian 싱글 — 「비 오는 날의 어쿠스틱」 acoustic (연주)",
       "platform": "유튜브 업로드",
       "status": "대기",
-      "waited_min": 294,
+      "waited_min": 301,
       "reason": "유튜브 스튜디오 · 대표 계정으로 직접 게시/접수",
       "url": ""
     }

@@ -101,8 +101,19 @@ def measure() -> dict:
         })
     eng_used = [e for e in engines if e["total"] > 0]
     eng_rate = (sum(e["rate"] for e in eng_used) / len(eng_used)) if eng_used else 0
+    # 2026-12-15: '지금 실제 호출'의 중앙 지연을 쓴다.
+    #   전에는 누적 평균(avg_ms)의 중앙값이라, 이미 버려진 느린 엔진(gemma 24초·flash 25초)이 섞여
+    #   6,371ms 라는 숫자가 나왔다 — 실제 체감 지연과 달랐다.
+    med, p90, lat_samples = 0, 0, 0
+    try:
+        import factory_engines as FE
+        rl = FE.recent_latency()
+        med, p90, lat_samples = int(rl.get("median_ms") or 0), int(rl.get("p90_ms") or 0), int(rl.get("samples") or 0)
+    except Exception:                                     # noqa: BLE001
+        pass
     lat = sorted(e["avg_ms"] for e in eng_used if e["avg_ms"] > 0)
-    med = lat[len(lat) // 2] if lat else 0
+    if not med and lat:
+        med = int(lat[len(lat) // 2])
 
     live = ls.get("summary") or {}
     return {
@@ -112,8 +123,8 @@ def measure() -> dict:
         "quality": {"score": round(quality), "scored": scored, "perfect": perfect,
                     "retry": int(num((tg.get("counts") or {}).get("retry"))),
                     "hold": int(num((tg.get("counts") or {}).get("hold")) or num(hold.get("count")))},
-        "speed": {"median_ms": int(med), "engines_used": len(eng_used),
-                  "run_elapsed_ms": int(num(rs.get("elapsed_ms")))},
+        "speed": {"median_ms": int(med), "p90_ms": p90, "samples": lat_samples,
+                  "engines_used": len(eng_used), "run_elapsed_ms": int(num(rs.get("elapsed_ms")))},
         "engines": {"rate": round(eng_rate, 3), "used": len(eng_used), "total": len(engines)},
         "live": {"up": num(live.get("up")), "total": num(live.get("total")), "avg_ms": num(live.get("avg_ms"))},
         "seo": {"pages": num(seo.get("pages_scanned")), "offers": num(seo.get("offers_total")),
@@ -193,6 +204,8 @@ def candidates(m: dict) -> list:
         out.append("엔진 중앙 응답 " + str(m["speed"]["median_ms"]) + "ms — 초고속 엔진을 1순위로 올린다")
     if m["engines"]["rate"] < 0.7:
         out.append("엔진 성공률 " + f"{m['engines']['rate']:.0%}" + " — 실패 엔진 교체·재시도 순서 조정")
+    if m["engines"]["rate"] < 0.7:
+        out.append("창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다")
     if m["quality"]["hold"] > 10:
         out.append("보류 " + str(m["quality"]["hold"]) + "건 — 같은 사유가 반복되면 생성 규칙을 먼저 고친다")
     if not m["repair"]["ok"]:

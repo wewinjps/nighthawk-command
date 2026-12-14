@@ -207,7 +207,7 @@ def _stats() -> dict:
     return st if isinstance(st, dict) else {}
 
 
-def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "") -> None:
+def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "", stage: str = "gen") -> None:
     st = _stats()
     row = st.get(key) if isinstance(st.get(key), dict) else {"ok": 0, "fail": 0, "avg_ms": 0}
     n_ok, n_fail = int(row.get("ok", 0)), int(row.get("fail", 0))
@@ -229,7 +229,7 @@ def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "") -> No
     items = log.get("items") if isinstance(log, dict) else []
     items = (items or [])[:199]
     items.insert(0, {"at": row["last_at"], "engine": key, "ok": ok, "ms": ms,
-                     "err": str(err)[:120], "quality": quality})
+                     "err": str(err)[:120], "quality": quality, "stage": stage})
     _save(LOG_FILE, {"schema": 1, "updated_at": row["last_at"], "items": items})
 
 
@@ -303,6 +303,11 @@ def engine_health(e: dict) -> dict:
             "last_at": st.get("last_at", ""), "probe_ms": int(h.get("probe_ms", 0) or 0),
             "probe_at": h.get("probe_at", ""), "probe_ok": bool(h.get("probe_ok")),
             "demoted": bool(tune.get("demoted")), "tune_why": tune.get("why", "")}
+
+
+DAILY_QUOTA_HINTS = ("free-models-per-day", "current quota", "quota exceeded", "exceeded your current quota",
+                     "daily limit", "per-day")
+LONG_COOL = 6 * 3600          # 하루 한도 소진 → 6시간 쉬게(그동안 다른 엔진이 앞)
 
 
 def _mark_cooldown(key: str, seconds: int = COOL_SECONDS) -> None:
@@ -519,8 +524,43 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
                     "verify_score": vscore, "verified": True, "security": sec, "tried": tried,
                     "mode": "heavy+교차검증"}
         _record(gen["key"], False, ms, f"검수 미달({vscore})", "검수 미달")
+    # ── 마지막 폴백: 경량 엔진 1~2개 (2026-12-15) ─────────────────────────────
+    #   대형 엔진이 전부 429·지연이면 전에는 그대로 실패였다(실측 성공률 55%).
+    #   품질·보안 게이트를 그대로 통과한 결과만 쓰고, '경량 폴백'이라고 표시해 남긴다.
+    for e in order_engines(purpose="light")[:2]:
+        if any(t.get("engine") == e["key"] for t in tried):
+            continue
+        t0 = time.time()
+        text, err = _call(e, prompt, system, max_tokens)
+        ms = int((time.time() - t0) * 1000)
+        if err:
+            _record(e["key"], False, ms, err)
+            tried.append({"stage": "light-fallback", "engine": e["key"], "ok": False, "err": err[:100]})
+            continue
+        ok, why = quality_check(text, min_chars)
+        sec = SG.scan(text)
+        tried.append({"stage": "light-fallback", "engine": e["key"], "ok": ok, "ms": ms, "quality": why,
+                      "security_ok": sec["ok"]})
+        if ok and sec["ok"]:
+            _mark_ok(e["key"], ms)
+            return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried, "verified": False,
+                    "mode": "경량 폴백", "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"}
+        _record(e["key"], False, ms, why or "보안 위반", why or "보안 위반")
     return {"ok": False, "text": "", "tried": tried, "mode": "heavy+교차검증",
-            "note": "대형 엔진 결과가 품질·보안·교차검증을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
+            "note": "대형·경량 엔진 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
+
+
+def recent_latency(limit: int = 40) -> dict:
+    """최근 실제 호출의 중앙 응답시간 — 상태판의 '엔진 평균'과 다르다(죽은 엔진이 섞이지 않는다)."""
+    log = _load(LOG_FILE, {"items": []})
+    # 'probe'(상태 점검)는 매 엔진을 일부러 다 찔러 보는 호출이라 지연이 크다 — 빼고 본다.
+    items = [x for x in (log.get("items") or [])
+             if isinstance(x, dict) and x.get("ok") and str(x.get("stage") or "gen") != "probe"][:200]
+    ms = sorted(int(x.get("ms") or 0) for x in items[:limit] if int(x.get("ms") or 0) > 0)
+    if not ms:
+        return {"median_ms": 0, "p90_ms": 0, "samples": 0}
+    return {"median_ms": ms[len(ms) // 2], "p90_ms": ms[min(len(ms) - 1, int(len(ms) * 0.9))],
+            "samples": len(ms)}
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -905,7 +945,7 @@ def probe_parallel(workers: int = 8, keys: list[str] | None = None, timeout: int
                 row["streak_fail"] = int(row.get("streak_fail", 0) or 0) + 1
                 row["cooldown_until"] = time.time() + COOL_SECONDS if row["streak_fail"] >= 2 else 0
             h[r["key"]] = row
-            _record(r["key"], r["ok"], r["ms"], r["err"])
+            _record(r["key"], r["ok"], r["ms"], r["err"], stage="probe")
     _save(HEALTH_FILE, h)
     results.sort(key=lambda r: (not r["ok"], r["ms"]))
     return {"ok": any(r["ok"] for r in results), "probed": len(results),
@@ -968,11 +1008,16 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"maxOutputTokens": max(max_tokens, 1400), "temperature": 0.6,
                                      "thinkingConfig": {"thinkingBudget": 0}}}
-        st, j = _post_json(url, body, {}, timeout=60)     # 대형 Gemini 는 20~40초가 걸린다(2026-12-13 실측)
+        # 2026-12-15: 60초 대기는 회차를 멈추게 했다(실측 flash-latest 25초·gemma 24초).
+        #   대형 모델도 30초면 충분하고, 그보다 느린 엔진은 '죽은 엔진'으로 보고 다음으로 넘긴다(속전속결).
+        st, j = _post_json(url, body, {}, timeout=30)
         if st == 400 and "thinkingConfig" in body.get("generationConfig", {}):
             # 이 모델은 thinkingBudget 을 받지 않는다(gemma·구형) → 빼고 한 번만 다시.
             body["generationConfig"].pop("thinkingConfig", None)
-            st, j = _post_json(url, body, {}, timeout=60)
+            st, j = _post_json(url, body, {}, timeout=30)
+        if st == 429:
+            _blob = str(j)[:400].lower()
+            _mark_cooldown(e["key"], LONG_COOL if any(h in _blob for h in DAILY_QUOTA_HINTS) else 600)
         if st != 200 or not isinstance(j, dict):
             return "", f"HTTP {st} {str(j)[:140]}"
         try:
@@ -1025,9 +1070,12 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
     if "openrouter.ai" in e["endpoint"]:
         headers.setdefault("HTTP-Referer", SITE)
         headers.setdefault("X-Title", "nighthawk-autopilot")
-    st, j = _post_json(e["endpoint"], body, headers, timeout=45)
+    st, j = _post_json(e["endpoint"], body, headers, timeout=28)
     if st == 429:
-        _mark_cooldown(e["key"], 600)                     # 무료 한도 소진 → 10분 뒤로(다른 엔진이 먼저)
+        # 2026-12-15: '하루 무료 한도'와 '분당 제한'을 구분한다. 하루 한도인데 5~10분마다 다시 두드리면
+        #   6,000ms 대기와 실패만 쌓인다(실측: 22개 엔진 중 11개가 429). 하루 한도는 6시간 뒤로 보낸다.
+        _blob = str(j)[:400].lower()
+        _mark_cooldown(e["key"], LONG_COOL if any(h in _blob for h in DAILY_QUOTA_HINTS) else 600)
     if st != 200 or not isinstance(j, dict):
         return "", f"HTTP {st} {str(j)[:140]}"
     try:

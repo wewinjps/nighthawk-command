@@ -179,7 +179,11 @@ def candidates() -> list[dict]:
         if x.get("status") != "대기":
             continue
         body = x.get("body") or ""
-        if len(body) >= 800 and (x.get("platform_key") in ("blog", "content", "email", "none") or
+        # '제안 메일' 카드는 사람이 메일로 보내는 문안이다 — 공개 블로그에 그대로 올리면
+        # 받는 곳·제안 내용이 공개된다. 그래서 외부 발행 후보에서 뺀다(2026-12-15).
+        if x.get("platform_key") == "email" or x.get("category") == "growth":
+            continue
+        if len(body) >= 800 and (x.get("platform_key") in ("blog", "content", "none") or
                                  x.get("category") in ("content", "affiliate", "storefront")):
             out.append({"id": x["id"], "title": x.get("title", ""), "body": body,
                         "tags": x.get("tags") or [], "source": "queue", "priority": x.get("priority", 0)})

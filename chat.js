@@ -851,11 +851,19 @@
     "",
     SYS_COMMERCE
   ].join("\n");
+  /* 창작 요청 판별 — 영상·음악·소설·웹툰·전자책 (2026-12-15 대표 지시: 창작의 최상모델) */
+  var CREATIVE_TRIGGER = /릴스|쇼츠|숏폼|영상|광고\s*영상|대본|스토리보드|음악|작곡|가사|음반|싱글|OST|BGM|멜로디|소설|스토리|웹툰|시나리오|전자책|원고|캐릭터/;
+  function creativeRuleFor(text) {
+    if (!CREATIVE_TRIGGER.test(String(text || ""))) return "";
+    var R = (window.NH && window.NH.captainRules) || {};
+    return R.creative || "";
+  }
   function sysChat(text) {
     // 믿음AI 5.5.0 개선 프롬프트(NH.captainRules)를 먼저 깔고, 이 화면 규칙을 뒤에 붙인다.
     // 2026-12-13: 화법 지침(voice)을 캡틴 AI 와 같은 문장으로 추가.
+    // 2026-12-15: 창작 요청이면 창작 디렉터 규칙을 '앞'에 붙인다(이번 요청에만).
     var R = (window.NH && window.NH.captainRules) || {};
-    return [(R.base || ""), (R.agent || ""), (R.voice || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
+    return [creativeRuleFor(text), (R.base || ""), (R.agent || ""), (R.voice || ""), SYS_CHAT_BASE, spaceLine(), ipGuardFor(text)]
       .filter(Boolean).join("\n\n");
   }
 
