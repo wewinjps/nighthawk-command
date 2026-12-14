@@ -8,8 +8,9 @@
   3. JSON   data/*.json 전부 파싱. 깨진 파일은 `git show HEAD:<path>` 로 **자동 복구**한다.
   4. 스키마  핵심 파일(autopilot-settings·live-published·runs-status·engines)의 필수 키 확인.
   5. 보안   중국계 AI 모델 0건 · 대표 개인정보 0건 · 금칙 표현 0건.
-  6. 연쇄   분야 연쇄 7개 유지 + 부동산·국시집 제외 유지.
-  7. TOP50  현재 카드 주제가 TOP50 테마에 닿는지 dry-run(경고만 — 차단 아님).
+  6. 금칙어 카드 문구에 금칙어가 생기는지 회귀 검사(카드 113장·회차 3슬롯·검사기 작동 — 경고만).
+  7. 연쇄   분야 연쇄 7개 유지 + 부동산·국시집 제외 유지.
+  8. TOP50  현재 카드 주제가 TOP50 테마에 닿는지 dry-run(경고만 — 차단 아님).
 
 종료 코드
   0 = 통과(경고·자동 복구 포함)  1 = 핵심 장애(차단)  2 = 실행 인자 오류
@@ -394,10 +395,33 @@ def check_top50() -> dict:
             "note": f"카드 {len(items[:80])}건 중 TOP50 밖 {len(outside)}건(경고만)"}
 
 
+def check_banned_copy() -> dict:
+    """금칙어 회귀 — 카드 문구에서 금칙어가 다시 생기지 않는지 본다.
+
+    2026-12-14 20:04 KST 카드 두 장('여러 목표가 공유'·'수익 보장·확정 표현 0건') 때문에
+    7개 트랙이 같은 오류로 멈췄다. 검사기 자체는 살아 있어야 하므로 회귀 검사를 매 회차 돌린다.
+    걸린 카드는 생산 단계에서 그 카드만 빠지므로, 여기서는 회차를 막지 않고 경고만 남긴다.
+    """
+    path = os.path.join(HERE, "test_banned_copy.py")
+    if not os.path.exists(path):
+        return {"name": "금칙어 회귀", "ok": True, "warning": True,
+                "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=300)
+    except Exception as e:                               # noqa: BLE001
+        return {"name": "금칙어 회귀", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if ln.strip()]
+    bad = [ln for ln in lines if ln.startswith("✗")]
+    return {"name": "금칙어 회귀", "ok": True, "warning": r.returncode != 0,
+            "note": ("통과" if r.returncode == 0 else f"카드 문구 점검 필요 {len(bad)}건"),
+            "detail": bad[:6]}
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
-              check_security(), check_chain(), check_division(), check_top50()]
+              check_security(), check_banned_copy(), check_chain(), check_division(), check_top50()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

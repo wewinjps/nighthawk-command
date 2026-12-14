@@ -859,12 +859,31 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     }
 
     # 금칙어는 실제 문구에만 검사한다(금칙어 목록 자체는 제외).
-    body_text = (json.dumps(payload["items"], ensure_ascii=False)
-                 + json.dumps(payload.get("pop_templates") or [], ensure_ascii=False)
-                 + payload["notice"] + payload["how"])
-    hits = [w for w in BANNED if w in body_text]
+    #
+    # 검사 단위는 카드 1건이다. 예전에는 회차 전체를 한 덩어리로 봐서, 카드 한 장에
+    # 걸리는 단어가 하나만 있어도 7개 트랙이 전부 같은 오류로 멈췄다(2026-12-14 20:04 KST).
+    # 이제는 걸린 카드만 빼고 나머지 트랙은 그대로 돌린다. 뺀 카드는 legal.blocked 에 남긴다.
+    kept, blocked = [], []
+    for it in payload["items"]:
+        hits = [w for w in BANNED if w in json.dumps(it, ensure_ascii=False)]
+        if hits:
+            blocked.append({"id": it.get("id"), "category": it.get("category"),
+                            "title": it.get("title"), "hits": hits})
+        else:
+            kept.append(it)
+    payload["items"] = kept
+    payload["legal"]["blocked"] = blocked
+    if blocked:
+        print("[autopilot] 금칙어 카드 %d건 제외: %s"
+              % (len(blocked), " · ".join(f"{b['id']}={b['hits']}" for b in blocked)))
+
+    # 팝 틀·공지·사용법은 코드가 직접 쓰는 고정 문구다. 여기서 걸리면 카드가 아니라 코드가
+    # 잘못된 것이므로, 조용히 지나가지 않고 그대로 멈춘다.
+    fixed_text = (json.dumps(payload.get("pop_templates") or [], ensure_ascii=False)
+                  + payload["notice"] + payload["how"])
+    hits = [w for w in BANNED if w in fixed_text]
     if hits:
-        raise SystemExit(f"[autopilot] 금칙어가 생성문에 들어갔습니다: {hits}")
+        raise SystemExit(f"[autopilot] 금칙어가 고정 문구에 들어갔습니다: {hits}")
     return payload
 
 
