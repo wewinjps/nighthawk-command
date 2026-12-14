@@ -251,6 +251,8 @@
         pane.style.cssText = "position:fixed;left:0;right:0;top:0;width:100%;height:48%;max-height:48%;" +
           "border-radius:0;border:0;z-index:88;opacity:1;transform:none;padding-top:env(safe-area-inset-top)";
         deck.style.top = "48%"; deck.style.bottom = "0"; deck.style.height = "auto"; deck.style.maxHeight = "none";
+        /* 넓은 화면에서도 채팅과 같은 폭으로 — 판만 오른쪽에 작게 떠 보이지 않게 */
+        if (window.innerWidth >= 701) { deck.style.left = "12px"; deck.style.right = "12px"; deck.style.width = "auto"; }
       }
     }
     paintTabs(); refresh(false);
@@ -262,6 +264,7 @@
     document.body.classList.remove("hq-on");
     deck.hidden = true;
     deck.style.top = ""; deck.style.bottom = ""; deck.style.height = ""; deck.style.maxHeight = "";
+    deck.style.left = ""; deck.style.right = ""; deck.style.width = "";
     if (CFG.mode === "fixed") {
       var pane = CFG.chatPane && $(CFG.chatPane);
       if (pane && restore.pane != null) { pane.setAttribute("style", restore.pane); restore.pane = null; }
