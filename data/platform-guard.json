@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T00:02:59+09:00",
+ "updated_at": "2026-12-15T00:08:35+09:00",
  "day": "2026-12-15",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -20,6 +20,23 @@
    "owner_name": "새벽",
    "owner_emoji": "🦅",
    "exec": "자동(YouTube API)"
+  },
+  {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 1,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(로그인)"
   },
   {
    "key": "email",
@@ -147,7 +164,7 @@
    "gap_min": 0,
    "used": 0,
    "remain": 6,
-   "queued": 8,
+   "queued": 7,
    "queue_cap": 12,
    "next_at": "지금",
    "blocked": "",
@@ -258,23 +275,6 @@
    "owner_name": "새벽",
    "owner_emoji": "🦅",
    "exec": "자동(YouTube API)"
-  },
-  {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 0,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
-   "owner": "night",
-   "owner_name": "나이트",
-   "owner_emoji": "🛰",
-   "exec": "피클(로그인)"
   },
   {
    "key": "sns",
@@ -400,7 +400,7 @@
   {
    "key": "contest",
    "name": "🏆 공모전",
-   "queued": 8
+   "queued": 7
   },
   {
    "key": "shortform",
@@ -410,12 +410,12 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 24
+   "queued": 23
   },
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 0
+   "queued": 1
   }
  ],
  "by_owner": [
@@ -456,8 +456,8 @@
   "count": 60,
   "pending": 48,
   "done": 1,
-  "archived": 974,
-  "archived_this_run": 9
+  "archived": 980,
+  "archived_this_run": 6
  },
  "today_used": 0,
  "today_cap": 65,
