@@ -707,6 +707,7 @@ def run_build() -> dict:
     state.update({
         "updated_at": _now().isoformat(timespec="seconds"),
         "pages_scanned": len(all_pages()),
+        "pages_with_cta": sum(1 for r in all_pages() if MARK_B in open(os.path.join(ROOT, r), encoding="utf-8").read()),
         "pages_injected": len(touched),
         "product_pages": len(cat["products"]),
         "offers_total": len(cat["products"]) + sum(len(p.get("alt", [])) for p in cat["products"]),
