@@ -324,9 +324,13 @@
         }
         continue;
       }
-      if (ko) { restore(el, "TXT"); continue; }
+      if (ko) {
+        if (el.getAttribute("data-i18n-html")) { restore(el, "HTML"); } else { restore(el, "TXT"); }
+        continue;
+      }
       var v = t(key, vars(el));
-      if (v) { setText(el, localizeWon(v)); }
+      if (!v) { continue; }
+      if (el.getAttribute("data-i18n-html")) { setHTML(el, v); } else { setText(el, localizeWon(v)); }
     }
 
     /* 카테고리·원산지·가격 표기는 사전에서 직접 찾는다(딜 허브 카드) */
@@ -431,13 +435,13 @@
 
   /* ── 우측 상단 언어 선택 ───────────────────────────────────────────────── */
   var CSS = "" +
-    "#nhLang{position:fixed;top:10px;right:10px;z-index:9997;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}" +
+    "#nhLang{display:flex;justify-content:flex-end;position:relative;z-index:60;padding:8px 10px 0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1}" +
     "#nhLang .nhLang-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.96);border:1px solid #d9dee6;" +
     "border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;color:#12161c;cursor:pointer;box-shadow:0 2px 8px rgba(16,24,40,.10);line-height:1}" +
     "#nhLang .nhLang-btn:hover{border-color:#0f6b4f;color:#0f6b4f}" +
     "#nhLang .nhLang-flag{font-size:14px}" +
     "#nhLang .nhLang-caret{font-size:9px;color:#667085}" +
-    "#nhLangMenu{position:absolute;top:38px;right:0;min-width:196px;max-height:64vh;overflow:auto;background:#fff;border:1px solid #e3e7ee;" +
+    "#nhLangMenu{position:absolute;top:100%;right:10px;min-width:196px;max-height:64vh;overflow:auto;background:#fff;border:1px solid #e3e7ee;" +
     "border-radius:12px;box-shadow:0 10px 28px rgba(16,24,40,.16);padding:6px}" +
     "#nhLangMenu[hidden]{display:none}" +
     "#nhLangMenu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;" +
@@ -445,7 +449,7 @@
     "#nhLangMenu button:hover{background:#f2f6f4}" +
     "#nhLangMenu button.is-on{background:#e7f6ee;font-weight:800;color:#0f6b4f}" +
     "#nhLangMenu .nhLang-note{font-size:11px;color:#8b95a1;padding:6px 10px 4px;border-top:1px solid #eef1f5;margin-top:4px}" +
-    "@media (max-width:430px){#nhLang .nhLang-btn{padding:5px 8px;font-size:12px}#nhLang{top:8px;right:8px}}";
+    "@media (max-width:430px){#nhLang .nhLang-btn{padding:5px 8px;font-size:12px}#nhLang{padding:6px 8px 0}}";
 
   function buildSwitcher() {
     if (document.getElementById("nhLang")) { return; }
@@ -513,7 +517,8 @@
 
     wrap.appendChild(btn);
     wrap.appendChild(menu);
-    document.body.appendChild(wrap);
+    if (document.body.firstChild) { document.body.insertBefore(wrap, document.body.firstChild); }
+    else { document.body.appendChild(wrap); }
   }
 
   function updateUrl(code) {
