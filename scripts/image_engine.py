@@ -106,6 +106,35 @@ def _safe_prompt(prompt: str) -> str:
     return text[:1200]
 
 
+
+# ── 표준 라이브러리만 쓴다 ─────────────────────────────────────────────────────
+#   finalize 잡은 pip 설치 없이 돈다(실측: 2026-12-15 image_engine 이 `No module named 'requests'` 로 실패).
+#   그래서 HTTP 는 urllib 으로 직접 보낸다 — 의존성 0.
+def _http(url: str, data: bytes | None = None, headers: dict | None = None,
+          timeout: float = 60.0) -> tuple[int, bytes, dict]:
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, data=data, headers=headers or {}, method="POST" if data else "GET")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read(), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read()
+        except Exception:                                 # noqa: BLE001
+            body = b""
+        return int(e.code), body, dict(e.headers or {})
+    except Exception as exc:                              # noqa: BLE001
+        return 0, ("%s" % type(exc).__name__).encode("utf-8"), {}
+
+
+def _json_of(body: bytes) -> dict:
+    try:
+        return json.loads(body.decode("utf-8", "ignore"))
+    except Exception:                                     # noqa: BLE001
+        return {}
+
+
 def _ext(raw: bytes) -> str:
     """이미지 시그니처로 확장자를 정한다(가짜 파일을 저장하지 않는다)."""
     if raw[:8] == b"\x89PNG\r\n\x1a\n":
@@ -133,27 +162,24 @@ def _save_img(raw: bytes, path: str) -> tuple[bool, str]:
 
 
 def gen_cf(prompt: str, out: str, steps: int = 4, timeout: float = 60.0) -> dict:
-    import requests
     acct = key("CLOUDFLARE_ACCOUNT_ID")
     tok = key("CLOUDFLARE_API_TOKEN")
     if not (acct and tok):
         return {"ok": False, "engine": "cf", "why": "키 없음(CLOUDFLARE_API_TOKEN/ACCOUNT_ID)"}
     t0 = time.time()
-    try:
-        r = requests.post(CF_URL % acct, headers={"Authorization": "Bearer " + tok},
-                          json={"prompt": prompt, "steps": steps}, timeout=timeout)
-    except Exception as exc:                              # noqa: BLE001
-        return {"ok": False, "engine": "cf", "why": "네트워크:" + type(exc).__name__,
-                "ms": int((time.time() - t0) * 1000)}
+    status, body, hdrs = _http(CF_URL % acct,
+                               data=json.dumps({"prompt": prompt, "steps": steps}).encode("utf-8"),
+                               headers={"Authorization": "Bearer " + tok,
+                                        "Content-Type": "application/json"}, timeout=timeout)
     ms = int((time.time() - t0) * 1000)
-    try:
-        doc = r.json()
-    except Exception:                                     # noqa: BLE001
-        doc = {}
-    if r.status_code != 200 or not doc.get("success", True):
+    if status == 0:
+        return {"ok": False, "engine": "cf", "why": "네트워크:" + body.decode("utf-8", "ignore"),
+                "ms": ms}
+    doc = _json_of(body)
+    if status != 200 or not doc.get("success", True):
         errs = doc.get("errors") or []
-        why = str((errs[0] or {}).get("message") if errs else r.text[:120])[:160]
-        return {"ok": False, "engine": "cf", "status": r.status_code, "why": why, "ms": ms}
+        why = str((errs[0] or {}).get("message") if errs else body[:120].decode("utf-8", "ignore"))[:160]
+        return {"ok": False, "engine": "cf", "status": status, "why": why, "ms": ms}
     img = ((doc.get("result") or {}).get("image") if isinstance(doc.get("result"), dict) else None)
     raw = b""
     if img:
@@ -161,8 +187,8 @@ def gen_cf(prompt: str, out: str, steps: int = 4, timeout: float = 60.0) -> dict
             raw = base64.b64decode(img)
         except Exception:                                 # noqa: BLE001
             raw = b""
-    if not raw and r.headers.get("content-type", "").startswith("image/"):
-        raw = r.content
+    if not raw and str(hdrs.get("Content-Type") or hdrs.get("content-type") or "").startswith("image/"):
+        raw = body
     ok, path = _save_img(raw, out)
     if not ok:
         return {"ok": False, "engine": "cf", "why": "이미지 데이터 없음/형식 불일치", "ms": ms}
@@ -170,26 +196,25 @@ def gen_cf(prompt: str, out: str, steps: int = 4, timeout: float = 60.0) -> dict
 
 
 def gen_hf(prompt: str, out: str, timeout: float = 90.0) -> dict:
-    import requests
     tok = key("HF_TOKEN") or key("HUGGINGFACE_API_KEY")
     if not tok:
         return {"ok": False, "engine": "hf", "why": "키 없음(HF_TOKEN)"}
     t0 = time.time()
-    try:
-        r = requests.post(HF_URL, headers={"Authorization": "Bearer " + tok, "Accept": "image/png"},
-                          json={"inputs": prompt, "parameters": {"width": 1024, "height": 1024}},
-                          timeout=timeout)
-    except Exception as exc:                              # noqa: BLE001
-        return {"ok": False, "engine": "hf", "why": "네트워크:" + type(exc).__name__,
-                "ms": int((time.time() - t0) * 1000)}
+    status, body, _ = _http(HF_URL,
+                            data=json.dumps({"inputs": prompt,
+                                             "parameters": {"width": 1024, "height": 1024}}).encode("utf-8"),
+                            headers={"Authorization": "Bearer " + tok, "Accept": "image/png",
+                                     "Content-Type": "application/json"}, timeout=timeout)
     ms = int((time.time() - t0) * 1000)
-    if r.status_code != 200:
-        why = r.text[:140].replace("\n", " ")
-        return {"ok": False, "engine": "hf", "status": r.status_code, "why": why, "ms": ms}
-    ok, path = _save_img(r.content, out)
+    if status == 0:
+        return {"ok": False, "engine": "hf", "why": "네트워크:" + body.decode("utf-8", "ignore"), "ms": ms}
+    if status != 200:
+        return {"ok": False, "engine": "hf", "status": status,
+                "why": body[:140].decode("utf-8", "ignore").replace("\n", " "), "ms": ms}
+    ok, path = _save_img(body, out)
     if not ok:
         return {"ok": False, "engine": "hf", "why": "이미지 아님(모델 로딩 중일 수 있음)", "ms": ms}
-    return {"ok": True, "engine": "hf", "model": HF_MODEL, "ms": ms, "bytes": len(r.content), "out": path}
+    return {"ok": True, "engine": "hf", "model": HF_MODEL, "ms": ms, "bytes": len(body), "out": path}
 
 
 def gen_pollinations(prompt: str, out: str, timeout: float = 90.0, wait: bool = True) -> dict:
@@ -198,32 +223,27 @@ def gen_pollinations(prompt: str, out: str, timeout: float = 90.0, wait: bool = 
     · 0원·카드 없음. 프롬프트를 URL 로 보내 이미지를 받는다.
     · 상업적 사용 조건은 서비스 약관을 따라야 하므로, 자기 키가 생기면 그쪽이 우선이다.
     """
-    import requests
     from urllib.parse import quote
     t0 = time.time()
     url = POLL_URL % quote(prompt[:500]) + "?width=1024&height=1024&nologo=true&model=flux"
-    try:
-        r = requests.get(url, timeout=timeout)
-    except Exception as exc:                              # noqa: BLE001
-        return {"ok": False, "engine": "pollinations", "why": "네트워크:" + type(exc).__name__}
+    status, body, _ = _http(url, headers={"User-Agent": "nighthawk-image/1.0"}, timeout=timeout)
+    if status == 0:
+        return {"ok": False, "engine": "pollinations", "why": "네트워크:" + body.decode("utf-8", "ignore")}
     ms = int((time.time() - t0) * 1000)
     # 무료 한도(45초당 1장)에 걸리면 한 번만 기다렸다 다시 시도한다 — 시간이 남아 있을 때만.
-    if wait and r.status_code in (402, 429) and "FREE_LIMIT" in str(r.text or "") and timeout >= 60:
+    if wait and status in (402, 429) and b"FREE_LIMIT" in body and timeout >= 60:
         time.sleep(46)
-        try:
-            r = requests.get(url, timeout=timeout)
-        except Exception as exc:                          # noqa: BLE001
-            return {"ok": False, "engine": "pollinations", "why": "네트워크:" + type(exc).__name__}
+        status, body, _ = _http(url, headers={"User-Agent": "nighthawk-image/1.0"}, timeout=timeout)
         ms = int((time.time() - t0) * 1000)
-    if r.status_code != 200:
-        body = str(r.text or "")
-        why = "무료 한도(45초당 1장) — 잠시 뒤 재시도" if "FREE_LIMIT" in body else body[:120]
-        return {"ok": False, "engine": "pollinations", "status": r.status_code, "ms": ms, "why": why}
-    ok, path = _save_img(r.content, out)
+    if status != 200:
+        text = body[:140].decode("utf-8", "ignore")
+        why = "무료 한도(45초당 1장) — 잠시 뒤 재시도" if "FREE_LIMIT" in text else text
+        return {"ok": False, "engine": "pollinations", "status": status, "ms": ms, "why": why}
+    ok, path = _save_img(body, out)
     if not ok:
         return {"ok": False, "engine": "pollinations", "why": "이미지 아님", "ms": ms}
     return {"ok": True, "engine": "pollinations", "model": "flux(무료·키없음)", "ms": ms,
-            "bytes": len(r.content), "out": path}
+            "bytes": len(body), "out": path}
 
 
 def generate(prompt: str, out: str, engine: str = "auto", wait: bool = True) -> dict:
