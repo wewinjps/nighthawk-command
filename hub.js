@@ -712,6 +712,15 @@
       + kpi("총 누적", num(t.total), "이전 + 오늘")
       + kpi("목록", num(items.length), range === "today" ? "오늘 나온 것" : "전체") + "</div>"
       + '<p class="out-note">' + esc(ownerLine(perf.actors)) + '</p></div>'
+      /* 🏆 공모전 출품 확인함 — 2026-12-14 로컬본(products/nighthawk-command/hub.js)에만 있던 카드를
+         저장소 본선(명령실 개편본)에 그대로 살린다(2026-12-15 아침 배치). 접수 원문·증빙·발표
+         D-day·결과 보고판을 한 화면(미니앱)으로 넘긴다. */
+      + '<div class="hub-card" id="hubContestVault"><h3>🏆 공모전 출품 확인함 <small>실제 접수 39건 · 증빙 43장 · 제출 원문</small></h3>'
+      + '<div class="hub-hint">접수한 공모전의 실제 제출 원문(기획서·원고·피치덱)과 접수 확인 화면을 한 곳에 모았습니다. 발표 일정·D-day와 결과 보고판(선정·입상·점수·탈락)도 같은 화면에 있습니다.</div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'
+      + '<a class="hub-x" href="pickle://mini-app?id=62611c4f-551c-4f8a-9091-f408fc629d1e" style="text-decoration:none;display:inline-flex;align-items:center">📂 확인함 열기</a>'
+      + '<span class="hub-x" style="opacity:.75;cursor:default">D-day 자동 계산 · 결과 보고판 포함</span>'
+      + '</div></div>'
       + '<div class="hub-card"><h3>🗂 ' + (range === "today" ? "오늘 한 일" : "전체 한 일") + ' <small>'
       + esc(items.length) + '건 · 누르면 상세, 링크는 바로 열립니다</small></h3>'
       + '<div class="out-list" id="hubItems"></div></div>';

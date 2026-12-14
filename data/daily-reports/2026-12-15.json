@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T04:24:23+09:00",
+  "updated_at": "2026-12-15T04:31:01+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -1528,6 +1528,76 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pickle:1215:blogger-en",
+      "at": "2026-12-15T04:31:01+09:00",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "피클",
+      "stage": "발행",
+      "badge": "[피클] 직접 실발행 · 영문블로그",
+      "bundle": "② 블로그·영문블로그",
+      "status": "게시 완료",
+      "title": "영문 Blogger 1편 실발행 — The 90-Minute Year-End Money Audit for Solo Earners",
+      "link": "https://moneyarchivelab.blogspot.com/2026/12/the-90-minute-year-end-money-audit-for.html",
+      "evidence": "공개 피드 게시시각 2026-12-15T04:14:25+09:00 확인 · scripts/blogger_send.py 발행 로그 ok"
+    },
+    {
+      "key": "pickle:1215:gift:사학연금",
+      "at": "2026-12-15T04:31:01+09:00",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "피클",
+      "stage": "응모",
+      "badge": "[피클] 직접 응모 · 기프티콘",
+      "bundle": "🎁 0원 기프티콘 응모",
+      "status": "제출 완료",
+      "title": "사학연금 2026년도 홍보성과측정 종합 설문조사 응모",
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSchg0pcHMCJ8rLQErYIEv589vYx5GoSiDFPvHejoCz1wIy0BQ/viewform",
+      "evidence": "proof/2026-12-15-gifticon/sahak-submitted-2026-12-15-042719.png (응답이 기록되었습니다) · 마감 12-16"
+    },
+    {
+      "key": "pickle:1215:gift:kofice",
+      "at": "2026-12-15T04:31:01+09:00",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "피클",
+      "stage": "응모",
+      "badge": "[피클] 직접 응모 · 기프티콘",
+      "bundle": "🎁 0원 기프티콘 응모",
+      "status": "제출 완료",
+      "title": "KOFICE 홈페이지 이용자 만족도 조사 이벤트 응모",
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSeHh5yNCw_xxuiw2MmbQ1ATjAsjLOcsoMd_7tWxmbJVgi9FXg/viewform",
+      "evidence": "proof/2026-12-15-gifticon/kofice-submitted-2026-12-15-042932.png (응답이 기록되었습니다) · 마감 12-18"
+    },
+    {
+      "key": "pickle:1215:grants",
+      "at": "2026-12-15T04:31:01+09:00",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "피클",
+      "stage": "산출물",
+      "badge": "[피클] 지원금 사업계획서 2건",
+      "bundle": "💰 정부·지자체 지원금",
+      "status": "제작 완료",
+      "title": "오늘 접수 중 순수 지원금 2건 프리미엄 사업계획서(.hwpx+PDF) — 대구 2027 마을기업(예비) / KOTRA 2027 서비스BM 해외진출",
+      "link": "",
+      "evidence": "deliverables/grants-2026-12-15/ (01·02 hwpx+pdf · 공고문·서식 원본 _forms/ · README-공고정보-및-제출안내.md) · 마감 12-28 18:00 / 12-31 18:00"
+    },
+    {
+      "key": "pickle:1215:hub",
+      "at": "2026-12-15T04:31:01+09:00",
+      "kind": "실행",
+      "actor": "피클",
+      "made_by": "피클",
+      "stage": "배포",
+      "badge": "[피클] 지휘실 동기화",
+      "bundle": "🛰 지휘실·3단 검증",
+      "status": "반영 완료",
+      "title": "허브 결과공간에 '🏆 공모전 출품 확인함' 카드 복원(로컬본↔저장소 차이 반영)",
+      "link": "https://wewinjps.github.io/nighthawk-command/",
+      "evidence": "repos/nighthawk-command/hub.js renderOut() 삽입 · 사이트 HTTP 200"
     }
   ],
   "auto": [
@@ -3689,11 +3759,11 @@
   ],
   "totals": {
     "runs": 31,
-    "done": 36,
-    "done_exec": 2,
+    "done": 41,
+    "done_exec": 7,
     "done_auto": 31,
     "queued": 89,
-    "direct_live": 0,
+    "direct_live": 1,
     "blocked_login": 28,
     "produced": 89,
     "produced_rounds": 1209,
