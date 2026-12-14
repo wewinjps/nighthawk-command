@@ -1,7 +1,412 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T04:59:04+09:00",
+  "updated_at": "2026-12-15T05:25:20+09:00",
   "items": [
+    {
+      "at": "2026-12-15T05:25:20+09:00",
+      "engine": "openrouter-flint",
+      "ok": false,
+      "ms": 47,
+      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:25:20+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": false,
+      "ms": 34,
+      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:25:20+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30154,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:50+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 53,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:50+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 3529,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:46+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 2206,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:44+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 330,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:44+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 50,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:44+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 17333,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:27+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 65,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:24:27+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30273,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:56+09:00",
+      "engine": "gemini-38-flash",
+      "ok": false,
+      "ms": 101,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:56+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 190,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:56+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 51,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:56+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 10380,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:46+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 1934,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:44+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 30152,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:13+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 48,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:23:13+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 16044,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:57+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 58,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:55+09:00",
+      "engine": "gemini-flash-latest",
+      "ok": false,
+      "ms": 97,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:55+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 10009,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:45+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 65,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:45+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 18097,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:27+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 50,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:27+09:00",
+      "engine": "gemini-38-flash",
+      "ok": false,
+      "ms": 90,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:27+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 141,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:26+09:00",
+      "engine": "gemini-flash-latest",
+      "ok": false,
+      "ms": 196,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:26+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 59,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:26+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 8812,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:22:17+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": true,
+      "ms": 22055,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:55+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 48,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:55+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 21419,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:34+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 58,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:33+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": false,
+      "ms": 37,
+      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:33+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 73,
+      "err": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"p",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:33+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 64,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:33+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 26489,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:21:06+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 21609,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:48+09:00",
+      "engine": "gemini-36-flash",
+      "ok": false,
+      "ms": 122,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:46+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 78,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:45+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 30230,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:37+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 22293,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:15+09:00",
+      "engine": "gemini-36-flash",
+      "ok": false,
+      "ms": 134,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:20:15+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 101,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T04:59:04+09:00",
       "engine": "openrouter-muse-ember",
@@ -1239,366 +1644,6 @@
       "engine": "gemini-flash-latest",
       "ok": false,
       "ms": 67,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:07:15+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 67,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:07:15+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 9005,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:07:06+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 23540,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:43+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 91,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:43+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 18834,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T04:06:24+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 94,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:24+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 80,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:24+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": false,
-      "ms": 368,
-      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:23+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 87,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:06:23+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 13867,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T04:06:10+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 731,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:20+09:00",
-      "engine": "gemini-38-flash",
-      "ok": false,
-      "ms": 94,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:20+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 105,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:20+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 86,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:19+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 109,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:19+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 6203,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:00:13+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 14328,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:59+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 76,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:59+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 6107,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T03:59:53+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 101,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:53+09:00",
-      "engine": "gemini-38-flash",
-      "ok": false,
-      "ms": 85,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:52+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 106,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:52+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 115,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:52+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 87,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:52+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 5011,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:47+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 12830,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:34+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 104,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:34+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 12482,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T03:59:22+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 121,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:19+09:00",
-      "engine": "gemini-38-flash",
-      "ok": false,
-      "ms": 90,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:19+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 89,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:19+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 101,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:19+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 89,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:19+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 9071,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:59:10+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 11536,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:58+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 88,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:58+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 13087,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 117,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "gemini-38-flash",
-      "ok": false,
-      "ms": 113,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 116,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 120,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 165,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:45+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 6380,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:38+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 9781,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T03:58:29+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 114,
       "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
       "quality": ""
     }

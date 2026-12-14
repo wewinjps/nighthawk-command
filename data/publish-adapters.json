@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T05:19:49+09:00",
+  "updated_at": "2026-12-15T05:19:58+09:00",
   "count": 12,
-  "ready": 4,
+  "ready": 5,
   "adapters": [
     {
       "key": "github_pages",
@@ -112,8 +112,8 @@
         "YOUTUBE_CLIENT_SECRET",
         "YOUTUBE_REFRESH_TOKEN"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
+      "ready": true,
+      "state": "가동",
       "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
       "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
       "actor": "나이트",
