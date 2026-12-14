@@ -1,25 +1,34 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-14T19:57:18+09:00",
+  "generated_at": "2026-12-14T20:04:01+09:00",
   "edition": "2026-12-14",
   "run": {
-    "id": "49270117339",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49270117339",
-    "event": "schedule",
+    "id": "49270225046",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49270225046",
+    "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
   },
   "overall": {
     "percent": 100,
-    "state": "자율 완료",
+    "state": "자동 복구 완료",
     "done": 39,
     "target": 39,
-    "tracks_done": 8,
+    "tracks_done": 1,
     "tracks_total": 8,
     "quality": 97
   },
-  "elapsed_ms": 275,
-  "carried_categories": [],
+  "elapsed_ms": 409,
+  "carried_categories": [
+    "affiliate",
+    "brief",
+    "content",
+    "contest",
+    "coupang",
+    "growth",
+    "storefront",
+    "youtube"
+  ],
   "missing_categories": [],
   "pop_carried": false,
   "tracks": [
@@ -33,7 +42,7 @@
       "percent": 100,
       "done": 17,
       "target": 17,
-      "elapsed_ms": 4520,
+      "elapsed_ms": 4346,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -44,14 +53,14 @@
       "idx": 2,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 9,
+      "done": 0,
       "target": 9,
-      "elapsed_ms": 1436,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 3922,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "brief",
@@ -59,14 +68,14 @@
       "idx": 3,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 2,
+      "done": 0,
       "target": 2,
-      "elapsed_ms": 3844,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 11531,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "affiliate",
@@ -74,14 +83,14 @@
       "idx": 4,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 16,
+      "done": 0,
       "target": 16,
-      "elapsed_ms": 939,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 3269,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "youtube",
@@ -89,14 +98,14 @@
       "idx": 5,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 3,
+      "done": 0,
       "target": 3,
-      "elapsed_ms": 795,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 4022,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "contests",
@@ -104,14 +113,14 @@
       "idx": 6,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 4,
+      "done": 0,
       "target": 4,
-      "elapsed_ms": 1225,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 3930,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "discovery",
@@ -119,14 +128,14 @@
       "idx": 7,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 5,
+      "done": 0,
       "target": 5,
-      "elapsed_ms": 1590,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 3736,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     },
     {
       "key": "pop",
@@ -134,33 +143,17 @@
       "idx": 8,
       "actor": "나이트",
       "enabled": true,
-      "state": "완료",
+      "state": "자동 복구",
       "percent": 100,
-      "done": 3,
+      "done": 0,
       "target": 3,
-      "elapsed_ms": 1587,
-      "ok": true,
-      "auto_recovered": false,
-      "error": ""
+      "elapsed_ms": 3874,
+      "ok": false,
+      "auto_recovered": true,
+      "error": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']"
     }
   ],
   "history": [
-    {
-      "at": "2026-12-14T17:17:56+09:00",
-      "run": "49242600704",
-      "event": "workflow_dispatch",
-      "speed": "turbo",
-      "percent": 100,
-      "state": "자율 완료",
-      "success_rate": 100,
-      "elapsed_s": 28.0,
-      "produced": 39,
-      "quality": 97,
-      "tracks_ok": 8,
-      "tracks_total": 8,
-      "tracks_enabled": 8,
-      "auto_recovered": 0
-    },
     {
       "at": "2026-12-14T17:27:33+09:00",
       "run": "49244167374",
@@ -464,6 +457,22 @@
       "tracks_total": 8,
       "tracks_enabled": 8,
       "auto_recovered": 0
+    },
+    {
+      "at": "2026-12-14T20:04:01+09:00",
+      "run": "49270225046",
+      "event": "workflow_dispatch",
+      "speed": "turbo",
+      "percent": 100,
+      "state": "자동 복구 완료",
+      "success_rate": 12,
+      "elapsed_s": 13.0,
+      "produced": 39,
+      "quality": 97,
+      "tracks_ok": 1,
+      "tracks_total": 8,
+      "tracks_enabled": 8,
+      "auto_recovered": 7
     }
   ],
   "settings": {
@@ -473,7 +482,7 @@
   "note": "이 파일은 병렬 트랙이 끝난 뒤 finalize 잡이 한 번만 씁니다(동시 쓰기 없음). 실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
   "today": {
     "runs": 48,
-    "done": 173,
+    "done": 174,
     "done_exec": 2,
     "done_auto": 60,
     "queued": 110,
@@ -483,22 +492,8 @@
     "produced_rounds": 1872,
     "quality_pass": 120,
     "date": "2026-12-14",
-    "updated_at": "2026-12-14T19:57:18+09:00",
+    "updated_at": "2026-12-14T20:04:01+09:00",
     "done_list": [
-      {
-        "key": "live:2026-12-14:catalog:1178",
-        "at": "2026-12-14T19:38:55+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-14:catalog:1187",
         "at": "2026-12-14T19:47:41+09:00",
@@ -568,11 +563,25 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2026-12-14:catalog:1204",
+        "at": "2026-12-14T20:04:01+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "생성 완료(커밋 대기)",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ]
   },
   "live": {
-    "checked_at": "2026-12-14T19:56:58+09:00",
+    "checked_at": "2026-12-14T20:03:37+09:00",
     "up": 17,
     "total": 17,
     "down_names": []
@@ -585,20 +594,24 @@
       "pop": 0,
       "seo": 3
     },
-    "today": 168,
+    "today": 169,
     "cap": 240,
     "catalog": {
       "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "count": 150,
-      "at": "2026-12-14T19:57:18+09:00"
+      "at": "2026-12-14T20:04:01+09:00"
     },
     "verified": [
       {
-        "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-g01-grant-writing-121419.html",
+        "url": "https://moneyarchivelab.blogspot.com/2026/12/the-side-hustle-back-office-in-2027-90.html",
         "code": 200
       },
       {
-        "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-g25-notion-sheet-bundle-121419.html",
+        "url": "https://moneyarchivelab.blogspot.com/2026/12/spreadshirt-12-0.html",
+        "code": 200
+      },
+      {
+        "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-s06-dolpagu-offer-121306.html",
         "code": 200
       }
     ],
@@ -606,25 +619,25 @@
       {
         "title": "POP 틀 카탈로그 갱신 — 150종",
         "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "at": "2026-12-14T19:57:18+09:00",
+        "at": "2026-12-14T20:04:01+09:00",
         "type": "catalog"
       },
       {
         "title": "주방·생활 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/kitchen-living.html",
-        "at": "2026-12-14T19:57:18+09:00",
+        "at": "2026-12-14T20:04:01+09:00",
         "type": "seo"
       },
       {
         "title": "커피·스낵 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/coffee-snack.html",
-        "at": "2026-12-14T19:57:18+09:00",
+        "at": "2026-12-14T20:04:01+09:00",
         "type": "seo"
       },
       {
         "title": "상품 비교·구매 가이드 3편",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/index.html",
-        "at": "2026-12-14T19:57:18+09:00",
+        "at": "2026-12-14T20:04:01+09:00",
         "type": "seo"
       },
       {
@@ -648,13 +661,13 @@
     "done": 0,
     "new_this_run": 14,
     "archived": 2,
-    "archive_total": 833,
+    "archive_total": 835,
     "guard_skipped": 9,
-    "updated_at": "2026-12-14T19:57:50+09:00",
+    "updated_at": "2026-12-14T20:04:19+09:00",
     "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json). 플랫폼별 하루 상한×2일치까지만 쌓고, 초과·중복·오래된 카드는 archive 로 보냅니다."
   },
   "chain": {
-    "updated_at": "2026-12-14T19:57:18+09:00",
+    "updated_at": "2026-12-14T20:04:01+09:00",
     "order": [
       "content",
       "store",
@@ -678,7 +691,7 @@
       "queued_needs_login": 48,
       "blocked_for_pickle": 5,
       "posted_today": 2,
-      "done_queue_today": 173,
+      "done_queue_today": 174,
       "direct_live_today": 10,
       "sns_posted_today": 2,
       "pop_cadence": "주 1회",
@@ -686,19 +699,55 @@
       "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
       "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
     },
-    "gaps": [],
+    "gaps": [
+      {
+        "key": "content",
+        "type": "track_failed",
+        "owner": "새벽",
+        "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
+        "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
+      },
+      {
+        "key": "store",
+        "type": "track_failed",
+        "owner": "나이트",
+        "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
+        "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
+      },
+      {
+        "key": "contest",
+        "type": "track_failed",
+        "owner": "캡틴",
+        "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
+        "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track contests 로 재현"
+      },
+      {
+        "key": "affiliate",
+        "type": "track_failed",
+        "owner": "나이트",
+        "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
+        "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track affiliate 로 재현"
+      },
+      {
+        "key": "youtube",
+        "type": "track_failed",
+        "owner": "새벽",
+        "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
+        "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track youtube 로 재현"
+      }
+    ],
     "next": {
-      "key": "",
-      "owner": "",
-      "why": "이번 회차 전 분야 정상"
+      "key": "content",
+      "owner": "새벽",
+      "why": "6건"
     },
     "health": {
       "runs_24h": 20,
       "rounds_recorded": 20,
-      "last_round_at": "2026-12-14T19:57:18+09:00",
+      "last_round_at": "2026-12-14T20:04:01+09:00",
       "minutes_since_last": 0.0,
       "max_gap_min": 11.1,
-      "avg_gap_min": 8.4,
+      "avg_gap_min": 8.2,
       "stall": false,
       "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
     },
@@ -716,10 +765,10 @@
         "order": 1,
         "name": "콘텐츠",
         "owner": "새벽",
-        "state": "완료",
+        "state": "막힘",
         "count": 6,
         "target": 6,
-        "last_at": "2026-12-14T19:56:57+09:00",
+        "last_at": "2026-12-14T20:03:36+09:00",
         "note": "6건",
         "next": "store"
       },
@@ -728,10 +777,10 @@
         "order": 2,
         "name": "스토어",
         "owner": "나이트",
-        "state": "완료",
+        "state": "막힘",
         "count": 3,
         "target": 3,
-        "last_at": "2026-12-14T19:56:57+09:00",
+        "last_at": "2026-12-14T20:03:36+09:00",
         "note": "3건",
         "next": "contest"
       },
@@ -740,10 +789,10 @@
         "order": 3,
         "name": "공모전",
         "owner": "캡틴",
-        "state": "완료",
+        "state": "막힘",
         "count": 4,
         "target": 4,
-        "last_at": "2026-12-14T19:56:56+09:00",
+        "last_at": "2026-12-14T20:03:36+09:00",
         "note": "4건",
         "next": "affiliate"
       },
@@ -752,10 +801,10 @@
         "order": 4,
         "name": "제휴·쿠팡",
         "owner": "나이트",
-        "state": "완료",
+        "state": "막힘",
         "count": 16,
         "target": 16,
-        "last_at": "2026-12-14T19:56:55+09:00",
+        "last_at": "2026-12-14T20:03:36+09:00",
         "note": "16건",
         "next": "youtube"
       },
@@ -764,10 +813,10 @@
         "order": 5,
         "name": "유튜브",
         "owner": "새벽",
-        "state": "완료",
+        "state": "막힘",
         "count": 3,
         "target": 3,
-        "last_at": "2026-12-14T19:56:54+09:00",
+        "last_at": "2026-12-14T20:03:45+09:00",
         "note": "3건",
         "next": "sns"
       },
@@ -791,17 +840,21 @@
         "state": "완료",
         "count": 3,
         "target": 1,
-        "last_at": "2026-12-14T19:56:55+09:00",
+        "last_at": "2026-12-14T20:03:36+09:00",
         "note": "지원금·정책 카드 3건: 지원금 탐색 — K-Startup 접수 중 공고, 지원금 탐색 — 기업마당 접수 중 공고 확인 +, 소상공인 정부지원 신청서 대행 — 15만원 상품",
         "next": ""
       }
     ]
   },
   "selfheal": {
-    "tracked": 5,
-    "quarantine": 2,
+    "tracked": 12,
+    "quarantine": 9,
     "released": 3,
     "top_reasons": [
+      {
+        "reason": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: Syste",
+        "count": 7
+      },
       {
         "reason": "본문 118자(최소 120자)",
         "count": 1
@@ -811,12 +864,12 @@
         "count": 1
       }
     ],
-    "updated_at": "2026-12-14T19:57:51+09:00",
-    "rejected_this_run": 1,
-    "replaced_this_run": 7
+    "updated_at": "2026-12-14T20:04:19+09:00",
+    "rejected_this_run": 0,
+    "replaced_this_run": 0
   },
   "memory": {
-    "updated_at": "2026-12-14T19:57:51+09:00",
+    "updated_at": "2026-12-14T20:04:19+09:00",
     "published": 95,
     "verified": 91,
     "top_sectors": [
@@ -871,14 +924,14 @@
       "avg_quality": 97,
       "avg_success": 100,
       "last": {
-        "at": "2026-12-14T19:52:21+09:00",
-        "run": "49268673744",
-        "event": "workflow_dispatch",
+        "at": "2026-12-14T19:57:18+09:00",
+        "run": "49270117339",
+        "event": "schedule",
         "speed": "turbo",
         "percent": 100,
         "state": "자율 완료",
         "success_rate": 100,
-        "elapsed_s": 14.0,
+        "elapsed_s": 5.0,
         "produced": 39,
         "quality": 97,
         "tracks_ok": 8,
@@ -895,7 +948,7 @@
     "note": ""
   },
   "browser": {
-    "at": "2026-12-14T19:51:20+09:00",
+    "at": "2026-12-14T20:02:55+09:00",
     "ok": true,
     "note": "마지막으로 기록된 결과입니다(해당 잡이 finalize 뒤에 돕니다).",
     "pass": 5,
@@ -903,7 +956,7 @@
     "engine": "chromium"
   },
   "deliverables": {
-    "at": "2026-12-14T19:51:22+09:00",
+    "at": "2026-12-14T20:02:58+09:00",
     "ok": true,
     "note": "마지막으로 기록된 결과입니다(해당 잡이 finalize 뒤에 돕니다).",
     "files": 6,
