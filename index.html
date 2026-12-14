@@ -1594,7 +1594,12 @@ window.HQCFG = {
 </script>
 <script src="hq.js?v=20261214a" defer></script>
 <script>
-/* 첫 화면 = 채팅(피클과 같은 형태). 현황판은 '.hq-home' 을 빼면 그대로 나온다. */
+/* 첫 화면 = 채팅(피클과 같은 형태). 현황판은 '.hq-home' 을 빼면 그대로 나온다.
+   📲 예외: ?view=board 로 들어오면(홈 화면 '새벽 지휘실' 아이콘) 채팅을 덮지 않고 현황판을 그대로 보여준다. */
+(function () {
+  var board = false;
+  try { board = (new URL(location.href)).searchParams.get("view") === "board"; } catch (e) {}
+  if (board) { document.documentElement.setAttribute("data-view", "board"); return; }
 document.addEventListener("DOMContentLoaded", function () {
   setTimeout(function () {
     var p = document.getElementById("chatPane");
@@ -1617,6 +1622,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }, 120);
 });
+})();
 </script>
 <script>
 /* 🏷️ 화면 브랜드 — 이 한 줄로 에이전트(agent.js, 두 앱이 같은 파일)의 이름이 바뀝니다. */
@@ -1624,6 +1630,6 @@ window.AGENT_BRAND = { ai: "믿음AI", aiShort: "믿음", sys: "새벽엔진", s
 </script>
 <script src="captain-bridge.js?v=20261213v4" defer></script>
 <script src="agent.js?v=20261214e" defer></script>
-<script src="icon-install.js?v=20261212d" defer></script>
+<script src="pwa-install.js?v=20261214a" data-app="dawn" data-name="새벽 지휘실" defer></script>
 </body>
 </html>

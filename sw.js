@@ -1,10 +1,12 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.6.3-i18n";  // 2026-12-14 · 다국어 자동 전환(i18n-global.js) 캐시 갱신
+const CACHE = "nighthawk-3.7.0-pwa4";  // 2026-12-14 · 4대 앱 독립 설치(manifest-faith · faith.html · pwa-install)
 const SHELL = [
+  "./pwa-install.js",
   "./icon-install.js",
   "./",
   "./index.html",
+  "./faith.html",
   "./styles.css",
   "./data.js",
   "./actors.js",
@@ -32,8 +34,11 @@ const SHELL = [
   "./hq.css",
   "./captain-bridge.js",
   "./manifest.json",
+  "./manifest-faith.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/faith-192.png",
+  "./icons/faith-512.png",
   "./icons/apple-touch-icon-180.png"
 ];
 
@@ -78,7 +83,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((c) => c.put("./index.html", copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match("./index.html")).then((hit) => hit || caches.match("./")))
     );
     return;
   }
