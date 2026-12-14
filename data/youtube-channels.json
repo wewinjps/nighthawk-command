@@ -9189,7 +9189,7 @@
     "disclosure": "이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다.",
     "shop": "https://wewinjps.github.io/nighthawk-command/shop.html"
    },
-   "rule": "영구 기본 테마(2026-12-13 대표 지시): 베스트셀러·명저 핵심 팩트 20초 → 여운 → 책 소개 + 구입 링크(설명란+고정 댓글). 책 풀은 data/book-bank.json 이 단일 출처, 회차마다 scripts/book_shorts.py 가 새 책을 뽑아 문안을 만든다. 내레이션은 중저음·느린 호흡(rate -12%, pitch -8Hz), 화면은 중앙 굵은 자막 2~3초 컷.",
+   "rule": "영구 기본 테마(2026-12-13 대표 지시): 베스트셀러·명저 핵심 팩트 20초 → 여운 → 책 소개 + 구입 링크(설명란+고정 댓글). 책 풀은 data/book-bank.json 이 단일 출처, 회차마다 scripts/book_shorts.py 가 새 책을 뽑아 문안을 만든다. 내레이션은 사람 말(human_voice: 입말 대본 + ko-KR-HyunsuMultilingualNeural + 장면마다 -12~0%·pitch -2Hz·쉼 0.18~0.35초), 화면은 중앙 굵은 자막 2~3초 컷.",
    "scripts_legacy": [
     {
      "id": "mb-book-01",

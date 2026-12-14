@@ -1,22 +1,28 @@
 {
   "groq-gptoss-20b": {
-    "ok": 19,
-    "fail": 13,
-    "avg_ms": 432,
-    "last_at": "2026-12-15T07:04:44+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_ok_at": "2026-12-15T07:01:42+09:00",
-    "success_rate": 0.594,
-    "last_error": "같은 구절 되풀이"
+    "ok": 40,
+    "fail": 18,
+    "avg_ms": 561,
+    "last_at": "2026-12-15T07:15:24+09:00",
+    "quality": "ok",
+    "last_ok_at": "2026-12-15T07:15:23+09:00",
+    "success_rate": 0.69,
+    "last_error": "",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:15:24+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
-    "fail": 2,
+    "fail": 5,
     "avg_ms": 419,
     "last_ok_at": "2026-12-13T07:15:11+09:00",
-    "success_rate": 0.667,
-    "last_at": "2026-12-15T05:47:00+09:00",
-    "last_error": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tie"
+    "success_rate": 0.444,
+    "last_at": "2026-12-15T07:13:54+09:00",
+    "last_error": "",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-saf",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:13:54+09:00"
   },
   "groq-gptoss-120b": {
     "ok": 76,
@@ -30,44 +36,48 @@
   },
   "groq-allam-2-7b": {
     "ok": 5,
-    "fail": 2,
+    "fail": 6,
     "avg_ms": 1149,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.714,
-    "last_at": "2026-12-15T05:47:00+09:00",
+    "success_rate": 0.455,
+    "last_at": "2026-12-15T07:13:59+09:00",
     "quality": "ok",
-    "last_error": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":\"cont"
+    "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in org"
   },
   "gemini-35-flash-lite": {
-    "ok": 4,
+    "ok": 6,
     "fail": 1,
-    "avg_ms": 1943,
-    "last_ok_at": "2026-12-15T07:03:54+09:00",
-    "success_rate": 0.8,
-    "last_at": "2026-12-15T07:03:54+09:00",
+    "avg_ms": 2795,
+    "last_ok_at": "2026-12-15T07:14:59+09:00",
+    "success_rate": 0.857,
+    "last_at": "2026-12-15T07:14:59+09:00",
     "last_error": "",
     "resolved_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
     "resolved": "이후 호출 성공",
     "quality": "ok"
   },
   "gemini-31-flash-lite": {
-    "ok": 4,
+    "ok": 5,
     "fail": 2,
-    "avg_ms": 709,
-    "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.667,
-    "last_at": "2026-12-15T05:58:01+09:00",
-    "last_error": "너무 짧음(763자)",
-    "quality": "너무 짧음(763자)"
+    "avg_ms": 1521,
+    "last_ok_at": "2026-12-15T07:13:59+09:00",
+    "success_rate": 0.714,
+    "last_at": "2026-12-15T07:13:59+09:00",
+    "last_error": "",
+    "quality": "너무 짧음(763자)",
+    "resolved_error": "너무 짧음(763자)",
+    "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 3,
+    "ok": 4,
     "fail": 2,
-    "avg_ms": 1353,
-    "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.6,
-    "last_at": "2026-12-15T07:03:58+09:00",
-    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga"
+    "avg_ms": 3130,
+    "last_ok_at": "2026-12-15T07:14:31+09:00",
+    "success_rate": 0.667,
+    "last_at": "2026-12-15T07:14:31+09:00",
+    "last_error": "",
+    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "resolved": "이후 호출 성공"
   },
   "gemini-36-flash": {
     "ok": 46,
@@ -148,12 +158,15 @@
   },
   "openrouter-lfm3": {
     "ok": 4,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 1896,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.8,
-    "last_at": "2026-12-15T05:21:33+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+    "success_rate": 0.667,
+    "last_at": "2026-12-15T07:14:53+09:00",
+    "last_error": "",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:14:53+09:00"
   },
   "openrouter-nemotron3-nano": {
     "ok": 4,
@@ -169,11 +182,12 @@
   },
   "openrouter-auto-free": {
     "ok": 4,
-    "fail": 0,
+    "fail": 2,
     "avg_ms": 7740,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 1.0,
-    "last_at": "2026-12-13T07:15:32+09:00"
+    "success_rate": 0.667,
+    "last_at": "2026-12-15T07:14:59+09:00",
+    "last_error": "빈 응답(reasoning만 소모)"
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
@@ -202,14 +216,16 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
-    "ok": 806,
+    "ok": 809,
     "fail": 799,
-    "avg_ms": 9637,
-    "last_ok_at": "2026-12-15T07:10:22+09:00",
-    "success_rate": 0.502,
-    "last_at": "2026-12-15T07:11:06+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이"
+    "avg_ms": 9653,
+    "last_ok_at": "2026-12-15T07:14:22+09:00",
+    "success_rate": 0.503,
+    "last_at": "2026-12-15T07:14:22+09:00",
+    "quality": "ok",
+    "last_error": "",
+    "resolved_error": "같은 구절 되풀이",
+    "resolved": "이후 호출 성공"
   },
   "openrouter-nemotron35-lightning": {
     "ok": 4,
@@ -232,21 +248,23 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "pollinations-openai": {
-    "ok": 5,
+    "ok": 6,
     "fail": 1,
-    "avg_ms": 3057,
-    "last_ok_at": "2026-12-13T23:02:36+09:00",
-    "success_rate": 0.833,
-    "last_at": "2026-12-15T05:29:08+09:00",
+    "avg_ms": 4796,
+    "last_ok_at": "2026-12-15T07:13:16+09:00",
+    "success_rate": 0.857,
+    "last_at": "2026-12-15T07:13:16+09:00",
     "quality": "ok",
-    "last_error": "HTTP 503 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now. Retry after 10s, o"
+    "last_error": "",
+    "resolved_error": "HTTP 503 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now. Retry after 10s, o",
+    "resolved": "이후 호출 성공"
   },
   "groq-llama-70b": {
     "ok": 0,
-    "fail": 188,
+    "fail": 186,
     "avg_ms": 0,
     "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
     "success_rate": 0.0,
-    "last_at": "2026-12-15T07:10:59+09:00"
+    "last_at": "2026-12-15T07:10:23+09:00"
   }
 }
