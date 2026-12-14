@@ -924,6 +924,9 @@
     if (opts && typeof opts.send === "function") CTX.send = opts.send;
     CTX.mode = "overlay";
     var box = document.getElementById("hub");
+    /* 인라인으로 붙어 있던 판을 전체 화면으로 띄울 때는 body 로 옮긴다.
+       (안 옮기면 좁은 컨테이너 안에 갇혀 화면에 안 보인다 — 2026-12-14) */
+    if (box.parentNode && box.parentNode !== document.body) document.body.appendChild(box);
     box.classList.remove("embed"); box.classList.add("on");
     document.body.style.overflow = "hidden";
     CTX.timer = setInterval(function () { if (!document.hidden) load(); }, 30000);
