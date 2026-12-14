@@ -241,8 +241,7 @@ def build_script(book: dict) -> dict:
                    "en": "Buy now — link in description & pinned comment" if eb.get("url") else "Instant ebook — link in description",
                    "ja": "購入は説明欄・固定コメントのリンクへ",
                    "es": "Compra ya: enlace en la descripción",
-                   "sec": 2.8, "kind": "cta",
-                   "say": "설명란에서 바로 구매하세요."})
+                   "sec": 2.6, "kind": "cta", "say": ""})
     cl = book.get("close") or ["", "", "", "", ""]
     slides.append({"kicker": KICKER["close"], "head": _t(cl, 0), "sub": _t(cl, 1), "en": _t(cl, 2),
                    "ja": _t(cl, 3), "es": _t(cl, 4), "sec": SEC["close"]})
