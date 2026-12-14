@@ -15,16 +15,16 @@
     "avg_ms": 419,
     "last_ok_at": "2026-12-13T07:15:11+09:00",
     "success_rate": 0.667,
-    "last_at": "2026-12-15T05:47:22+09:00",
+    "last_at": "2026-12-15T05:47:00+09:00",
     "last_error": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tie"
   },
   "groq-gptoss-120b": {
     "ok": 75,
-    "fail": 122,
+    "fail": 123,
     "avg_ms": 2290,
     "last_ok_at": "2026-12-15T05:24:46+09:00",
-    "success_rate": 0.381,
-    "last_at": "2026-12-15T05:48:43+09:00",
+    "success_rate": 0.379,
+    "last_at": "2026-12-15T05:57:04+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de",
     "quality": "같은 구절 되풀이"
   },
@@ -34,7 +34,7 @@
     "avg_ms": 1149,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
     "success_rate": 0.714,
-    "last_at": "2026-12-15T05:47:22+09:00",
+    "last_at": "2026-12-15T05:47:00+09:00",
     "quality": "ok",
     "last_error": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":\"cont"
   },
@@ -53,9 +53,9 @@
     "avg_ms": 709,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
     "success_rate": 0.667,
-    "last_at": "2026-12-15T05:49:52+09:00",
-    "last_error": "너무 짧음(868자)",
-    "quality": "너무 짧음(868자)"
+    "last_at": "2026-12-15T05:58:01+09:00",
+    "last_error": "너무 짧음(763자)",
+    "quality": "너무 짧음(763자)"
   },
   "gemini-flash-lite-latest": {
     "ok": 3,
@@ -108,21 +108,21 @@
   },
   "gemini-gemma-4-26b": {
     "ok": 182,
-    "fail": 341,
+    "fail": 348,
     "avg_ms": 23672,
     "last_ok_at": "2026-12-15T05:22:17+09:00",
-    "success_rate": 0.348,
-    "last_at": "2026-12-15T05:49:22+09:00",
-    "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+    "success_rate": 0.343,
+    "last_at": "2026-12-15T05:57:16+09:00",
+    "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
     "quality": "같은 구절 되풀이"
   },
   "gemini-gemma-4-31b": {
     "ok": 1,
-    "fail": 13,
+    "fail": 21,
     "avg_ms": 55992,
-    "last_error": "HTTP 0 TimeoutError: The read operation timed out",
-    "success_rate": 0.071,
-    "last_at": "2026-12-15T05:51:55+09:00",
+    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+    "success_rate": 0.045,
+    "last_at": "2026-12-15T05:50:11+09:00",
     "last_ok_at": "2026-12-13T18:08:21+09:00"
   },
   "openrouter-lfm3": {
@@ -140,7 +140,7 @@
     "avg_ms": 4597,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
     "success_rate": 0.8,
-    "last_at": "2026-12-15T05:49:46+09:00",
+    "last_at": "2026-12-15T05:57:58+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
   },
   "openrouter-auto-free": {
@@ -167,28 +167,27 @@
     "avg_ms": 6371,
     "last_ok_at": "2026-12-13T10:18:07+09:00",
     "success_rate": 0.179,
-    "last_at": "2026-12-15T05:50:05+09:00",
+    "last_at": "2026-12-15T05:31:55+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
     "quality": "너무 짧음(186자)"
   },
   "openrouter-muse-ember": {
-    "ok": 696,
-    "fail": 787,
-    "avg_ms": 9497,
-    "last_ok_at": "2026-12-15T05:52:35+09:00",
-    "success_rate": 0.469,
-    "last_at": "2026-12-15T05:52:35+09:00",
-    "quality": "ok",
+    "ok": 704,
+    "fail": 784,
+    "avg_ms": 9489,
+    "last_ok_at": "2026-12-15T05:50:11+09:00",
+    "success_rate": 0.473,
+    "last_at": "2026-12-15T05:57:58+09:00",
+    "quality": "같은 구절 되풀이",
     "last_error": "같은 구절 되풀이"
   },
   "openrouter-nemotron35-lightning": {
     "ok": 4,
-    "fail": 1,
+    "fail": 0,
     "avg_ms": 4921,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.8,
-    "last_at": "2026-12-15T05:51:56+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+    "success_rate": 1.0,
+    "last_at": "2026-12-13T07:15:32+09:00"
   },
   "openrouter-flint": {
     "ok": 4,
@@ -211,26 +210,10 @@
   },
   "groq-llama-70b": {
     "ok": 0,
-    "fail": 22,
+    "fail": 23,
     "avg_ms": 0,
-    "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
+    "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
     "success_rate": 0.0,
-    "last_at": "2026-12-15T05:52:36+09:00"
-  },
-  "sambanova-llama70b": {
-    "ok": 0,
-    "fail": 6,
-    "avg_ms": 0,
-    "last_error": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"message\":\"A pa",
-    "success_rate": 0.0,
-    "last_at": "2026-12-15T05:49:46+09:00"
-  },
-  "groq-llama-8b-instant": {
-    "ok": 0,
-    "fail": 1,
-    "avg_ms": 0,
-    "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\"",
-    "success_rate": 0.0,
-    "last_at": "2026-12-15T05:51:56+09:00"
+    "last_at": "2026-12-15T05:57:58+09:00"
   }
 }

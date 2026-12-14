@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T05:45:52+09:00",
+ "updated_at": "2026-12-15T05:57:04+09:00",
  "day": "2026-12-15",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -141,23 +141,6 @@
    "exec": "자동(Blogger API)"
   },
   {
-   "key": "pinterest",
-   "label": "핀터레스트",
-   "daily": 4,
-   "gap_min": 20,
-   "used": 0,
-   "remain": 4,
-   "queued": 1,
-   "queue_cap": 8,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 4건 이내 · 연결 URL 200 확인 후에만 핀 등록 · 같은 이미지 반복 핀은 스팸 판정",
-   "owner": "night",
-   "owner_name": "나이트",
-   "owner_emoji": "🛰",
-   "exec": "자동(API)"
-  },
-  {
    "key": "contest",
    "label": "공모전 접수",
    "daily": 6,
@@ -275,6 +258,23 @@
    "owner_name": "새벽",
    "owner_emoji": "🦅",
    "exec": "자동(YouTube API)"
+  },
+  {
+   "key": "pinterest",
+   "label": "핀터레스트",
+   "daily": 4,
+   "gap_min": 20,
+   "used": 0,
+   "remain": 4,
+   "queued": 0,
+   "queue_cap": 8,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 4건 이내 · 연결 URL 200 확인 후에만 핀 등록 · 같은 이미지 반복 핀은 스팸 판정",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(API)"
   },
   {
    "key": "sns",
@@ -456,8 +456,8 @@
   "count": 60,
   "pending": 48,
   "done": 1,
-  "archived": 1195,
-  "archived_this_run": 11
+  "archived": 1205,
+  "archived_this_run": 10
  },
  "today_used": 4,
  "today_cap": 65,

@@ -1,90 +1,207 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T05:52:36+09:00",
+  "updated_at": "2026-12-15T05:58:01+09:00",
   "items": [
     {
-      "at": "2026-12-15T05:52:36+09:00",
-      "engine": "groq-llama-70b",
+      "at": "2026-12-15T05:58:01+09:00",
+      "engine": "gemini-31-flash-lite",
       "ok": false,
-      "ms": 50,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
-      "quality": "",
+      "ms": 2351,
+      "err": "너무 짧음(763자)",
+      "quality": "너무 짧음(763자)",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:52:35+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 13601,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:52:22+09:00",
-      "engine": "groq-llama-70b",
+      "at": "2026-12-15T05:57:58+09:00",
+      "engine": "openrouter-nemotron3-nano",
       "ok": false,
-      "ms": 47,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:52:22+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 26186,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:51:56+09:00",
-      "engine": "groq-llama-70b",
-      "ok": false,
-      "ms": 52,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:51:56+09:00",
-      "engine": "groq-llama-8b-instant",
-      "ok": false,
-      "ms": 47,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\"",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:51:56+09:00",
-      "engine": "openrouter-nemotron35-lightning",
-      "ok": false,
-      "ms": 59,
+      "ms": 159,
       "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
       "quality": "",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:51:55+09:00",
-      "engine": "gemini-gemma-4-31b",
+      "at": "2026-12-15T05:57:58+09:00",
+      "engine": "groq-llama-70b",
       "ok": false,
-      "ms": 30218,
-      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "ms": 136,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
       "quality": "",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:51:25+09:00",
+      "at": "2026-12-15T05:57:58+09:00",
       "engine": "openrouter-muse-ember",
       "ok": false,
-      "ms": 18595,
+      "ms": 20893,
       "err": "같은 구절 되풀이",
       "quality": "같은 구절 되풀이",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:51:07+09:00",
+      "at": "2026-12-15T05:57:37+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 24435,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:16+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 481,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:14+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 155,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:13+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 8471,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:05+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 660,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:04+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 224,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:57:04+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 212,
+      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:11+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 270,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:11+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 5252,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:06+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 545,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:05+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30209,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:49:50+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 15333,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:49:10+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 8105,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:49:02+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 313,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:49:01+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30231,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:48:55+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 23506,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:48:35+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30162,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:48:05+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 3265,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:48:02+09:00",
       "engine": "gemini-gemma-4-31b",
       "ok": false,
       "ms": 30185,
@@ -93,88 +210,223 @@
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:50:57+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 22018,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:50:35+09:00",
+      "at": "2026-12-15T05:47:31+09:00",
       "engine": "gemini-gemma-4-31b",
       "ok": false,
-      "ms": 30233,
+      "ms": 30164,
       "err": "HTTP 0 TimeoutError: The read operation timed out",
       "quality": "",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:50:12+09:00",
+      "at": "2026-12-15T05:47:10+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 8968,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:47:00+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 52,
+      "err": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"p",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:47:00+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 46,
+      "err": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:47:00+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 40,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:47:00+09:00",
       "engine": "openrouter-muse-ember",
       "ok": false,
-      "ms": 7477,
+      "ms": 25901,
       "err": "같은 구절 되풀이",
       "quality": "같은 구절 되풀이",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:50:05+09:00",
+      "at": "2026-12-15T05:46:34+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 30153,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:46:21+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 19335,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:46:03+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 38,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:46:01+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 8860,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:45:53+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 328,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:45:52+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 83,
+      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:45:52+09:00",
+      "engine": "groq-llama-70b",
+      "ok": false,
+      "ms": 75,
+      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:33:38+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 30202,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:33:21+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 12854,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:33:08+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 375,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:33:07+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 341,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:33:07+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 10862,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:32:56+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30186,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:32:26+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 441,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:32:25+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 30201,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:32:03+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 7847,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:31:55+09:00",
       "engine": "openrouter-nemotron35-vl",
       "ok": false,
-      "ms": 76,
+      "ms": 95,
       "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
       "quality": "",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:49:52+09:00",
-      "engine": "gemini-31-flash-lite",
+      "at": "2026-12-15T05:31:55+09:00",
+      "engine": "gemini-gemma-4-31b",
       "ok": false,
-      "ms": 5572,
-      "err": "너무 짧음(868자)",
-      "quality": "너무 짧음(868자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:49:46+09:00",
-      "engine": "openrouter-nemotron3-nano",
-      "ok": false,
-      "ms": 57,
-      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model request",
+      "ms": 30218,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
       "quality": "",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:49:46+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 101,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:49:46+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 22671,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:49:24+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 34553,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:49:22+09:00",
+      "at": "2026-12-15T05:31:25+09:00",
       "engine": "gemini-gemma-4-26b",
       "ok": false,
       "ms": 30184,
@@ -183,146 +435,20 @@
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:48:51+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 100,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:48:49+09:00",
+      "at": "2026-12-15T05:30:55+09:00",
       "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 6451,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
+      "ok": true,
+      "ms": 16739,
+      "err": "",
+      "quality": "ok",
       "stage": "gen"
     },
     {
-      "at": "2026-12-15T05:48:43+09:00",
+      "at": "2026-12-15T05:30:38+09:00",
       "engine": "gemini-gemma-4-26b",
       "ok": false,
-      "ms": 375,
+      "ms": 388,
       "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:48:43+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 108,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:48:43+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 63,
-      "err": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:47:22+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 61,
-      "err": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"p",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:47:22+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 55,
-      "err": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:47:22+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 101,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:47:22+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 24477,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:57+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 21318,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:39+09:00",
-      "engine": "groq-llama-70b",
-      "ok": false,
-      "ms": 48,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:38+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 97,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:36+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 20110,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:16+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": false,
-      "ms": 342,
-      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:16+09:00",
-      "engine": "sambanova-llama70b",
-      "ok": false,
-      "ms": 209,
-      "err": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_MET",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T05:46:16+09:00",
-      "engine": "groq-llama-70b",
-      "ok": false,
-      "ms": 64,
-      "err": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type",
       "quality": "",
       "stage": "gen"
     },
@@ -1590,118 +1716,6 @@
       "ok": false,
       "ms": 80,
       "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:26+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 74,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:26+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 112,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:26+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 80,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:26+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 6653,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:19+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 12708,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:06+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 102,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:27:06+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 13589,
-      "err": "",
-      "quality": "ok"
-    },
-    {
-      "at": "2026-12-15T04:26:53+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 88,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "gemini-38-flash",
-      "ok": false,
-      "ms": 70,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "gemini-37-flash",
-      "ok": false,
-      "ms": 72,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": false,
-      "ms": 83,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 72,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 17230,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:33+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 31865,
-      "err": "",
       "quality": ""
     }
   ]
