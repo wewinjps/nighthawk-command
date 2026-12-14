@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T14:19:38+09:00",
+  "updated_at": "2026-12-14T14:28:02+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,14 +47,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 1,
+      "count": 2,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 21,
+      "count": 20,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,8 +67,8 @@
   ],
   "counts": {
     "scored": 60,
-    "perfect": 21,
-    "regenerate": 1,
+    "perfect": 20,
+    "regenerate": 2,
     "hold": 29,
     "blocked": 6,
     "done": 0,
@@ -116,6 +116,38 @@
       "reality_ok": true,
       "reality": "ok",
       "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    },
+    {
+      "id": "pp-20261214-0867-grow-0-g1121414",
+      "title": "TOP50 돈·재테크 — 판매처·제휴 3곳 접촉 카드",
+      "platform": "제안 메일",
+      "platform_key": "email",
+      "category": "growth",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 80,
+      "missing": [
+        "본문 900자 미만",
+        "증빙 없음"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "warn",
+      "reality_findings": [
+        "thin",
+        "buyer_unstated"
+      ],
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
@@ -706,23 +738,8 @@
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
     "scanned": 60,
-    "blocked": 11,
+    "blocked": 10,
     "items": [
-      {
-        "id": "pp-20261214-0858-cont-0-nt121414",
-        "title": "Devpost 생성형 AI 해커톤 — 기존 앱 재사용 3일 제출 패키지",
-        "platform": "공모전 접수",
-        "items": {
-          "비밀키": 0,
-          "개인정보": 0,
-          "개인생활": 0,
-          "실행코드": 0,
-          "의심URL": 1
-        },
-        "findings": [
-          "의심 URL · 단축 URL"
-        ]
-      },
       {
         "id": "pp-20261214-0727-cont-0-26121412",
         "title": "Codegeist 2026 — Precedent 심사 대응·보안 설문 마무리",
