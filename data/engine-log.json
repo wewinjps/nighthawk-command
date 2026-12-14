@@ -1,7 +1,52 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T05:49:10+09:00",
+  "updated_at": "2026-12-15T05:50:11+09:00",
   "items": [
+    {
+      "at": "2026-12-15T05:50:11+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 270,
+      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:11+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 5252,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:06+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 545,
+      "err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in dem",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:50:05+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 30209,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T05:49:50+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": true,
+      "ms": 15333,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T05:49:10+09:00",
       "engine": "openrouter-muse-ember",
@@ -1661,46 +1706,6 @@
       "ms": 83,
       "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
       "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 72,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:51+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 17230,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:33+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": true,
-      "ms": 31865,
-      "err": "",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:01+09:00",
-      "engine": "gemini-36-flash",
-      "ok": false,
-      "ms": 85,
-      "err": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and bil",
-      "quality": ""
-    },
-    {
-      "at": "2026-12-15T04:26:01+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 13462,
-      "err": "",
-      "quality": "ok"
     }
   ]
 }
