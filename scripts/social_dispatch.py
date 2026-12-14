@@ -836,6 +836,23 @@ def publish_instagram(item: dict, dry: bool = False) -> dict:
         return {"ok": False, "skipped": "인스타는 쿠팡·동종 제휴 전용 채널입니다"}
     plan = _plan_for(item)
     caption = _caption(item, "instagram")
+    # 2026-12-14: 완성된 릴스 영상이 카드에 붙어 있으면 카드 대신 영상으로 올린다
+    #   (부계정 @hamster.711739 카드형 릴스 — scripts/ig_reels.py 산출물).
+    reel = str(item.get("reel") or item.get("video") or "")
+    if reel.startswith("https://"):
+        link = _item_link(item)
+        cap = caption + "\n\n🔗 구입·자세히 보기: " + link
+        if dry:
+            return {"ok": True, "dry": True, "reel": reel, "caption": cap[:300]}
+        res = SP.instagram_publish_reel(
+            reel, cap,
+            comment="🔗 구입·자세히 보기: " + link + "\n쿠팡파트너스 활동의 일환으로, "
+                    "이에 따른 일정액의 수수료를 제공받습니다.")
+        if not res.get("ok"):
+            return {"ok": False, "error": res.get("error") or res.get("skipped"), "reel": reel}
+        url = res.get("permalink") or f"https://www.instagram.com/{res.get('media_id', '')}"
+        return {"ok": True, "url": url, "media_id": res.get("media_id"), "reel": reel,
+                "via": "reels", "caption": cap}
     slug = re.sub(r"[^a-z0-9\-]+", "-", (item.get("id") or "card").lower())[:50] or "card"
     path = os.path.join(ASSET_DIR, f"ig-{slug}.jpg")
     os.makedirs(ASSET_DIR, exist_ok=True)

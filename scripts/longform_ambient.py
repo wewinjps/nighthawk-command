@@ -77,11 +77,13 @@ def backdrop(path: str, title: str, minutes: int) -> str:
     glow = glow.filter(ImageFilter.GaussianBlur(220))
     img = Image.blend(img, glow, 0.55)
     d = ImageDraw.Draw(img)
-    d.text((W // 2, H // 2 - 40), title.split("—")[0].strip(), font=font("NanumGothic-Bold.ttf", 86),
+    # 글자는 '처음 잘리는 창(1920×1080)'의 중앙에 둔다 — 30분 동안 아주 조금씩 밀린다.
+    cx, cy = 1920 // 2, 1080 // 2
+    d.text((cx, cy - 40), title.split("—")[0].strip(), font=font("NanumGothic-Bold.ttf", 86),
            fill=(242, 244, 255), anchor="mm")
-    d.text((W // 2, H // 2 + 52), f"{minutes} minutes · no ads in the middle", font=font("NanumGothic-Regular.ttf", 36),
+    d.text((cx, cy + 52), f"{minutes} minutes · no ads in the middle", font=font("NanumGothic-Regular.ttf", 36),
            fill=(168, 176, 208), anchor="mm")
-    d.text((W // 2, H - 96), "HAPPYTREE MUSIC · @해피트리music", font=font("NanumGothic-Regular.ttf", 28),
+    d.text((cx, 1080 - 96), "HAPPYTREE MUSIC · @해피트리music", font=font("NanumGothic-Regular.ttf", 28),
            fill=(120, 128, 160), anchor="mm")
     img.save(path)
     return path

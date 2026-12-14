@@ -365,17 +365,25 @@ def pinterest(post: dict) -> dict:
 
 def instagram(post: dict) -> dict:
     """Instagram Graph — 이미지 1장 발행(2단계: media → media_publish). IG_USER_ID·IG_ACCESS_TOKEN 필요."""
-    token = _env("IG_ACCESS_TOKEN")
+    token = _env("IG_ACCESS_TOKEN") or _env("META_ACCESS_TOKEN")
     ig = _env("IG_USER_ID", "INSTAGRAM_USER_ID")
     if not (token and ig):
         return {"ok": False, "skipped": "키 없음(IG_ACCESS_TOKEN·IG_USER_ID)"}
+    video = post.get("video") or ""
     img = post.get("image") or ""
-    if not str(img).startswith("https://"):
-        return {"ok": False, "skipped": "이미지 URL 필요(post.image, https)"}
     caption = (post.get("title") or "") + "\n\n" + (post.get("body") or "") + "\n\n" + DISCLOSURE_KO
-    st, raw = _req(f"https://graph.facebook.com/v21.0/{ig}/media", method="POST",
-                   headers={"Content-Type": "application/json"},
-                   body={"image_url": img, "caption": caption[:2200], "access_token": token})
+    if str(video).startswith("https://"):
+        # 2026-12-14: 부계정(@hamster.711739) 카드형 릴스 — 공개 영상 URL 을 REELS 로 올린다.
+        st, raw = _req(f"https://graph.facebook.com/v21.0/{ig}/media", method="POST",
+                       headers={"Content-Type": "application/json"},
+                       body={"media_type": "REELS", "video_url": video, "caption": caption[:2200],
+                             "share_to_feed": "true", "access_token": token})
+    elif str(img).startswith("https://"):
+        st, raw = _req(f"https://graph.facebook.com/v21.0/{ig}/media", method="POST",
+                       headers={"Content-Type": "application/json"},
+                       body={"image_url": img, "caption": caption[:2200], "access_token": token})
+    else:
+        return {"ok": False, "skipped": "이미지/영상 URL 필요(post.image 또는 post.video, https)"}
     if st != 200:
         return {"ok": False, "error": f"media HTTP {st} {raw[:160]}"}
     try:
