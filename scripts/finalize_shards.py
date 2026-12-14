@@ -586,6 +586,7 @@ def main() -> int:
                   f"채널 {(ddoc.get('totals') or {}).get('platforms')}곳 · 검사 {'통과' if not v else f'위반 {len(v)}건'}")
     except Exception as exc:                              # noqa: BLE001
         print(f"[finalize] 업무 분담 기록 생략({type(exc).__name__}: {exc})")
+    pdoc: dict = {}
     try:
         import performance_ledger as PL  # noqa: E402
 
@@ -594,7 +595,6 @@ def main() -> int:
               f"(이전 {(pdoc.get('baseline') or {}).get('total')} + 오늘부터 {(pdoc.get('since_block') or {}).get('total')})")
     except Exception as exc:                              # noqa: BLE001
         print(f"[finalize] 실적 원장 생략({type(exc).__name__}: {exc})")
-
     # ── 4-E. 자가 복구 원장 — 트랙이 보고한 격리·대체를 이 파일 하나에 모아 남긴다.
     #   여기서만 쓰는 이유: 트랙 잡은 각자 다른 러너라 원장을 동시에 쓰면 서로 덮어쓴다.
     heal_summary = {}
@@ -667,6 +667,19 @@ def main() -> int:
                 status[key]["dir"] = doc.get("dir", "")
 
     with open(STATUS_OUT, "w", encoding="utf-8") as f:
+        # 이전 누적 + 오늘부터 = 총 누적 — 화면이 0으로 초기화하지 않고 그대로 더해 보여 주게 한다(2026-12-14 대표 지시)
+        if pdoc:
+            status["performance"] = {
+                "baseline": (pdoc.get("baseline") or {}).get("total"),
+                "since": (pdoc.get("since_block") or {}).get("total"),
+                "total": (pdoc.get("total") or {}).get("total"),
+                "since_date": pdoc.get("since"),
+                "frozen_at": pdoc.get("frozen_at"),
+                "today": (pdoc.get("since_block") or {}).get("today", {}).get("total"),
+                "actors": [{k: a.get(k) for k in ("key", "name", "baseline", "since", "today", "total")}
+                           for a in (pdoc.get("actors") or [])],
+                "note": "이전 누적(기준선 고정) + 오늘부터 실적 = 총 누적",
+            }
         f.write(json.dumps(status, ensure_ascii=False, indent=2) + "\n")
     with open(SETTINGS_OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(settings, ensure_ascii=False, indent=2) + "\n")
