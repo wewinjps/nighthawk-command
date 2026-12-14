@@ -374,7 +374,7 @@
   }
 
   /* ── ⚡ 수동 요청 — 기본은 100% 자동. 대표가 직접 개입할 때만 쓰는 예외 통로 ── */
-  var MQ = "hub.manual.v1";
+  var MQ = "hub.manual.v1", MN_DRAFT = "hub.manual.draft.v1";
   function mqRead() { var q = readLS(MQ, []); return Array.isArray(q) ? q : []; }
   function mqWrite(q) { writeLS(MQ, q.slice(0, 40)); }
   function ghToken() {
@@ -401,7 +401,7 @@
       + '<span class="bd-flag man">예외만 수동</span></div>'
       + '<div class="mn-grid"><label class="mn-f"><span>대상 — 트랙·섹터</span><select class="mn-sel" data-mn-target>' + targetOptions() + '</select></label>'
       + '<label class="mn-f"><span>동시 실행</span><select class="mn-sel" data-mn-par><option value="8">8트랙(기본)</option><option value="4">4트랙</option><option value="2">2트랙</option><option value="1">1개만</option></select></label></div>'
-      + '<textarea class="hub-input mn-ta" data-mn-text rows="3" placeholder="예) 쿠팡 제휴 카드 3건만 지금 만들기 · https://... 이 URL로 비교 가이드 1편 · 공모전 접수 서류 점검"></textarea>'
+      + '<textarea class="hub-input mn-ta" data-mn-text rows="3" placeholder="예) 쿠팡 제휴 카드 3건만 지금 만들기 · https://... 이 URL로 비교 가이드 1편 · 공모전 접수 서류 점검">' + esc(readLS(MN_DRAFT, "")) + '</textarea>'
       + '<div class="hub-actions"><button class="hub-send" type="button" data-mn-run>⚡ 지금 실행 요청</button>'
       + '<button class="hub-ghost" type="button" data-mn-queue>큐에만 넣기</button>'
       + '<button class="hub-ghost" type="button" data-mn-copy>피클에게 넘기기(복사)</button>'
@@ -426,6 +426,8 @@
     var hintEl = root.querySelector("[data-mn-hint]");
     var list = root.querySelector("[data-mn-queue-list]");
     if (!ta) return;
+    /* 30초 자동 갱신이 화면을 다시 그려도 쓰던 요청이 날아가지 않게 이 기기에 남긴다 */
+    ta.addEventListener("input", function () { writeLS(MN_DRAFT, ta.value); });
     function setHint(t) { if (hintEl) hintEl.textContent = t; }
     function paint() {
       if (!list) return;
@@ -442,7 +444,9 @@
       var text = String(ta.value || "").trim();
       if (!text) { setHint("요청 내용을 먼저 적어 주세요."); ta.focus(); return null; }
       var item = { id: "m" + Date.now(), at: new Date().toISOString(), target: label(), targetKey: sel ? sel.value : "all", par: par ? par.value : "8", text: text, status: status };
-      var q = mqRead(); q.unshift(item); mqWrite(q); paint(); return item;
+      var q = mqRead(); q.unshift(item); mqWrite(q); paint();
+      writeLS(MN_DRAFT, ""); ta.value = "";
+      return item;
     }
     function setStatus(id, status) {
       mqWrite(mqRead().map(function (x) { if (x.id === id) x.status = status; return x; }));
@@ -832,7 +836,14 @@
       beforeRender();
     });
   }
-  function beforeRender() { render(); }
+  function beforeRender() {
+    /* 타이핑 중(수동 요청·지시 입력)에는 다시 그리지 않는다 — 30초 갱신이 쓰던 글을 지우지 않게 */
+    var ae = document.activeElement;
+    try {
+      if (ae && ae.closest && ae.closest("#hubWrap") && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+    } catch (e) {}
+    render();
+  }
 
   function open(opts) {
     ensureCss(); shell();
