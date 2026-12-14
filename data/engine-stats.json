@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
     "ok": 55,
-    "fail": 44,
+    "fail": 46,
     "avg_ms": 664,
-    "last_at": "2026-12-15T08:38:50+09:00",
+    "last_at": "2026-12-15T08:39:40+09:00",
     "quality": "너무 짧음(442자)",
     "last_ok_at": "2026-12-15T08:14:14+09:00",
-    "success_rate": 0.556,
+    "success_rate": 0.545,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T08:38:50+09:00"
+    "resolved_at": "2026-12-15T08:39:40+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -26,16 +26,16 @@
   },
   "groq-gptoss-120b": {
     "ok": 80,
-    "fail": 145,
+    "fail": 146,
     "avg_ms": 2306,
     "last_ok_at": "2026-12-15T08:38:53+09:00",
-    "success_rate": 0.356,
-    "last_at": "2026-12-15T08:39:01+09:00",
+    "success_rate": 0.354,
+    "last_at": "2026-12-15T08:39:48+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T08:39:01+09:00"
+    "resolved_at": "2026-12-15T08:39:48+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -48,27 +48,27 @@
     "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in org"
   },
   "gemini-35-flash-lite": {
-    "ok": 76,
-    "fail": 18,
-    "avg_ms": 2561,
-    "last_ok_at": "2026-12-15T08:39:22+09:00",
-    "success_rate": 0.809,
-    "last_at": "2026-12-15T08:39:22+09:00",
+    "ok": 82,
+    "fail": 20,
+    "avg_ms": 2580,
+    "last_ok_at": "2026-12-15T08:40:08+09:00",
+    "success_rate": 0.804,
+    "last_at": "2026-12-15T08:40:08+09:00",
     "last_error": "",
-    "resolved_error": "너무 짧음(452자)",
+    "resolved_error": "너무 짧음(565자)",
     "resolved": "이후 호출 성공",
     "quality": "ok"
   },
   "gemini-31-flash-lite": {
-    "ok": 67,
-    "fail": 11,
-    "avg_ms": 2510,
-    "last_ok_at": "2026-12-15T08:39:20+09:00",
-    "success_rate": 0.859,
-    "last_at": "2026-12-15T08:39:20+09:00",
+    "ok": 77,
+    "fail": 12,
+    "avg_ms": 2539,
+    "last_ok_at": "2026-12-15T08:40:10+09:00",
+    "success_rate": 0.865,
+    "last_at": "2026-12-15T08:40:10+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "현실성 미달:overpromise",
+    "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
