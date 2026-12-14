@@ -1,35 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-14T12:17:44+09:00",
+ "updated_at": "2026-12-14T12:28:06+09:00",
  "day": "2026-12-14",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
-  {
-   "key": "naver_blog",
-   "label": "네이버 블로그",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 3,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~2건 · 같은 글 재게시·복붙은 저품질 판정"
-  },
-  {
-   "key": "tistory",
-   "label": "티스토리",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 4,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게"
-  },
   {
    "key": "instagram",
    "label": "인스타그램(릴스)",
@@ -41,20 +15,28 @@
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
-   "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"
+   "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(Graph API)"
   },
   {
-   "key": "pinterest",
-   "label": "핀터레스트",
+   "key": "naver_blog",
+   "label": "네이버 블로그",
    "daily": 3,
-   "gap_min": 20,
+   "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 2,
+   "queued": 3,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
-   "why": "1일 3장 이내 · 같은 이미지 반복 핀은 스팸 판정"
+   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "tiktok",
@@ -67,7 +49,28 @@
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
-   "why": "상한 3건 · 타 계정 영상 재업로드 금지"
+   "why": "상한 3건 · 타 계정 영상 재업로드 금지",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(앱)"
+  },
+  {
+   "key": "tistory",
+   "label": "티스토리",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 3,
+   "queued": 4,
+   "queue_cap": 6,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "blogger",
@@ -80,7 +83,28 @@
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
-   "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)"
+   "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(Blogger API)"
+  },
+  {
+   "key": "pinterest",
+   "label": "핀터레스트",
+   "daily": 4,
+   "gap_min": 20,
+   "used": 0,
+   "remain": 4,
+   "queued": 2,
+   "queue_cap": 8,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 4건 이내 · 연결 URL 200 확인 후에만 핀 등록 · 같은 이미지 반복 핀은 스팸 판정",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(API)"
   },
   {
    "key": "contest",
@@ -89,11 +113,15 @@
    "gap_min": 0,
    "used": 0,
    "remain": 6,
-   "queued": 7,
+   "queued": 8,
    "queue_cap": 12,
    "next_at": "지금",
    "blocked": "",
-   "why": "공고당 1회(중복 접수 금지) · 하루 6건까지만 접수(권리 이전형은 대표 승인 뒤)"
+   "why": "공고당 1회(중복 접수 금지) · 하루 6건까지만 접수(권리 이전형은 대표 승인 뒤)",
+   "owner": "captain",
+   "owner_name": "캡틴",
+   "owner_emoji": "🦸",
+   "exec": "피클(접수·서명)"
   },
   {
    "key": "devto",
@@ -106,7 +134,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크"
+   "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(API)"
   },
   {
    "key": "hashnode",
@@ -119,7 +151,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "개발 글 커뮤니티 — 하루 1편, 원문 재작성·캐노니컬"
+   "why": "개발 글 커뮤니티 — 하루 1편, 원문 재작성·캐노니컬",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(API)"
   },
   {
    "key": "medium",
@@ -132,7 +168,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"
+   "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "youtube",
@@ -145,7 +185,11 @@
    "queue_cap": 2,
    "next_at": "내일",
    "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
-   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"
+   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(YouTube API)"
   },
   {
    "key": "youtube_elysian",
@@ -158,7 +202,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "채널당 1일 1편 · 영문 감성 숏폼"
+   "why": "채널당 1일 1편 · 영문 감성 숏폼",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(YouTube API)"
   },
   {
    "key": "youtube_happytree_music",
@@ -171,7 +219,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "채널당 1일 1편 · 수면·힐링 앰비언트 숏폼"
+   "why": "채널당 1일 1편 · 수면·힐링 앰비언트 숏폼",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(YouTube API)"
   },
   {
    "key": "youtube_maeum",
@@ -184,7 +236,11 @@
    "queue_cap": 2,
    "next_at": "지금",
    "blocked": "",
-   "why": "채널당 1일 1편 · 심리·관계 숏폼"
+   "why": "채널당 1일 1편 · 심리·관계 숏폼",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(YouTube API)"
   },
   {
    "key": "smartstore",
@@ -197,7 +253,11 @@
    "queue_cap": 4,
    "next_at": "지금",
    "blocked": "",
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(로그인)"
   },
   {
    "key": "email",
@@ -210,7 +270,11 @@
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
-   "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"
+   "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(승인 뒤)"
   },
   {
    "key": "sns",
@@ -223,7 +287,11 @@
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
-   "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"
+   "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(공식 API)"
   },
   {
    "key": "store",
@@ -236,7 +304,11 @@
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
-   "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회"
+   "why": "검로드·크티·Gumroad·Play 북스·KDP·Spreadshirt·Printful — 채널 합계 4개, 같은 상품은 채널별 1회",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(로그인)"
   },
   {
    "key": "threads",
@@ -249,7 +321,11 @@
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
-   "why": "1일 2~4건"
+   "why": "1일 2~4건",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(토큰 대기)"
   },
   {
    "key": "x",
@@ -262,7 +338,11 @@
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
-   "why": "1일 2~4건"
+   "why": "1일 2~4건",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "피클(로그인)"
   },
   {
    "key": "telegraph",
@@ -275,20 +355,28 @@
    "queue_cap": 10,
    "next_at": "지금",
    "blocked": "",
-   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
+   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(공개 API)"
   },
   {
    "key": "facebook",
    "label": "페이스북",
    "daily": 6,
-   "gap_min": 60,
+   "gap_min": 120,
    "used": 0,
    "remain": 6,
    "queued": 0,
    "queue_cap": 12,
    "next_at": "지금",
    "blocked": "",
-   "why": "1일 6건(대표 승인 2026-12-13) · 60분 간격 · 같은 문구 복사 금지"
+   "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
+   "owner": "night",
+   "owner_name": "나이트",
+   "owner_emoji": "🛰",
+   "exec": "자동(Graph API)"
   },
   {
    "key": "indexnow",
@@ -301,14 +389,18 @@
    "queue_cap": null,
    "next_at": "지금",
    "blocked": "",
-   "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"
+   "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)",
+   "owner": "dawn",
+   "owner_name": "새벽",
+   "owner_emoji": "🦅",
+   "exec": "자동(핑)"
   }
  ],
  "families": [
   {
    "key": "contest",
    "name": "🏆 공모전",
-   "queued": 7
+   "queued": 8
   },
   {
    "key": "shortform",
@@ -326,15 +418,49 @@
    "queued": 0
   }
  ],
+ "by_owner": [
+  {
+   "key": "faith",
+   "name": "믿음",
+   "emoji": "🤖",
+   "channels": 3,
+   "used": 0,
+   "daily": 7
+  },
+  {
+   "key": "dawn",
+   "name": "새벽",
+   "emoji": "🦅",
+   "channels": 9,
+   "used": 2,
+   "daily": 15
+  },
+  {
+   "key": "night",
+   "name": "나이트",
+   "emoji": "🛰",
+   "channels": 10,
+   "used": 1,
+   "daily": 37
+  },
+  {
+   "key": "captain",
+   "name": "캡틴",
+   "emoji": "🦸",
+   "channels": 1,
+   "used": 0,
+   "daily": 6
+  }
+ ],
  "queue": {
   "count": 60,
-  "pending": 46,
-  "done": 2,
+  "pending": 47,
+  "done": 1,
   "archived": 760,
   "archived_this_run": 0
  },
  "today_used": 3,
- "today_cap": 62,
+ "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T12:17:01+09:00",
+ "generated_at": "2026-12-14T12:27:07+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -17,9 +17,9 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 46,
+   "checked": 48,
    "bad": [],
-   "note": "46개 파일 중 문법 오류 0건"
+   "note": "48개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
@@ -30,11 +30,11 @@
   {
    "name": "JSON 파싱·복구",
    "ok": true,
-   "checked": 50,
+   "checked": 53,
    "bad": [],
    "repaired": [],
    "missing": [],
-   "note": "50개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
+   "note": "53개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
   },
   {
    "name": "스키마(필수 키)",
@@ -68,16 +68,24 @@
    "note": "분야 7개 · 제외 위반 0건"
   },
   {
+   "name": "4대 주체 업무 분담",
+   "ok": true,
+   "violations": [],
+   "actors": 4,
+   "platforms": 24,
+   "note": "주체 4 · 채널 24곳 · 위반 0건"
+  },
+  {
    "name": "TOP50 주제 dry-run",
    "ok": true,
    "warning": true,
    "outside": [
     "올해가 17일 남았습니다",
-    "번역 외주 상품 등록 — 크몽·돌파구·Fiverr 3곳에 같은 서비스, 다른 문장으로",
-    "고전 완역 — 『명상록』(마르쿠스 아우렐리우스) 3장 해설판 · Gutenberg 30일 15위",
     "전자책 4채널 동시 등록 — 크티·검로드·Gumroad·Google Play 북스 체크리스트",
     "Printful 무재고 5종 — 자체 도안 SVG·인쇄 크기·색 수 제한표",
     "무료 계산기 → 전자책 전환 글 (제휴 고지 포함)",
+    "고전 완역 — 『명상록』(마르쿠스 아우렐리우스) 3장 해설판 · Gutenberg 30일 15위",
+    "번역 외주 상품 등록 — 크몽·돌파구·Fiverr 3곳에 같은 서비스, 다른 문장으로",
     "크티 상세 첫 3줄 — 목차 미리보기와 가격 표기 정리",
     "마플샵 브랜드 샵 — 샵 소개 + 4호·10호 상세/미리보기 점검"
    ],
@@ -85,6 +93,6 @@
    "note": "카드 39건 중 TOP50 밖 15건(경고만)"
   }
  ],
- "elapsed_ms": 2304,
+ "elapsed_ms": 1880,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
