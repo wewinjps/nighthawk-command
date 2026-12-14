@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T16:19:36+09:00",
+ "generated_at": "2026-12-14T16:30:19+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,18 +16,18 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 4738,
-   "hangul": 1985,
-   "hangul_ratio": 0.419,
+   "text_len": 4787,
+   "hangul": 1990,
+   "hangul_ratio": 0.4157,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-161928-page.png",
+   "screenshot": "browser/verify/20261214-163011-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 31.03,
+    "stddev": 31.02,
     "mean": 23.8
    },
    "overflow_mobile": 2,
@@ -59,11 +59,46 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-161930-AI.png",
+   "screenshot": "browser/verify/20261214-163013-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.59,
+    "stddev": 11.63,
     "mean": 253.5
+   },
+   "overflow_mobile": 0,
+   "checks": {
+    "status_ok": true,
+    "text": true,
+    "korean": true,
+    "no_console_fatal": true,
+    "no_broken_images": true,
+    "layout": true,
+    "not_blank": true,
+    "assets": true
+   },
+   "ok": true,
+   "failed": []
+  },
+  {
+   "name": "이모티콘 움직임 3종 대사 — 눈 깜빡·고개 갸웃·통통",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c22-emoji-motion-121416.html",
+   "kind": "guide",
+   "engine": "chromium",
+   "status": 200,
+   "title": "이모티콘 움직임 3종 대사 — 눈 깜빡·고개 갸웃·통통 | 나이트호크 실전 가이드",
+   "text_len": 3561,
+   "hangul": 1881,
+   "hangul_ratio": 0.5282,
+   "replacement_chars": 0,
+   "broken_images": 0,
+   "images": 0,
+   "overflow": 0,
+   "console_errors": [],
+   "screenshot": "browser/verify/20261214-163015-3.png",
+   "pixels": {
+    "ok": true,
+    "stddev": 42.94,
+    "mean": 241.3
    },
    "overflow_mobile": 0,
    "checks": {
@@ -94,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-161932-3-Gutenberg-30-16.png",
+   "screenshot": "browser/verify/20261214-163016-3-Gutenberg-30-16.png",
    "pixels": {
     "ok": true,
     "stddev": 43.18,
@@ -129,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-161933-3-Gutenberg-30-18.png",
+   "screenshot": "browser/verify/20261214-163018-3-Gutenberg-30-18.png",
    "pixels": {
     "ok": true,
     "stddev": 43.19,
@@ -148,44 +183,9 @@
    },
    "ok": true,
    "failed": []
-  },
-  {
-   "name": "고전 완역 — 『명상록』(마르쿠스 아우렐리우스) 3장 해설판 · Gutenberg 30일 15위",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-cd-2680-121412-121412.html",
-   "kind": "guide",
-   "engine": "chromium",
-   "status": 200,
-   "title": "고전 완역 — 『명상록』(마르쿠스 아우렐리우스) 3장 해설판 · Gutenberg 30일 15위 | 나이트호크 실전 가이드",
-   "text_len": 4025,
-   "hangul": 2089,
-   "hangul_ratio": 0.519,
-   "replacement_chars": 0,
-   "broken_images": 0,
-   "images": 0,
-   "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-161935-3-Gutenberg-30-15.png",
-   "pixels": {
-    "ok": true,
-    "stddev": 43.36,
-    "mean": 241.1
-   },
-   "overflow_mobile": 0,
-   "checks": {
-    "status_ok": true,
-    "text": true,
-    "korean": true,
-    "no_console_fatal": true,
-    "no_broken_images": true,
-    "layout": true,
-    "not_blank": true,
-    "assets": true
-   },
-   "ok": true,
-   "failed": []
   }
  ],
- "elapsed_ms": 9995,
+ "elapsed_ms": 10416,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
