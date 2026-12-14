@@ -834,6 +834,19 @@ def main() -> int:
     _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 
+    # ── 데이터 커밋·푸시를 스크립트가 먼저 끝낸다 (2026-12-15) ────────────────
+    #   워크플로 푸시 스텝에서 `git pull --rebase` 가 data/*.json 충돌로 5회 실패하는 일이 반복됐다.
+    #   .github/workflows 는 'Workflows' 권한이 없어 고칠 수 없으므로, 같은 가드를 스크립트에서 먼저 돌린다.
+    try:
+        if os.environ.get("NH_SKIP_PUSH", "0") != "1":
+            import subprocess as _sp
+            _r = _sp.run(["bash", os.path.join(HERE, "safe_push.sh")], cwd=ROOT,
+                         capture_output=True, text=True, timeout=180)
+            _last = ((_r.stdout or "").strip().splitlines() or [""])[-1]
+            print("[finalize] 데이터 푸시 → " + _last[:200])
+    except Exception as exc:                              # noqa: BLE001 - 푸시 실패는 워크플로 스텝이 이어서 시도한다
+        print(f"[finalize] 데이터 푸시 생략({type(exc).__name__}: {exc})")
+
     if args.summary:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
