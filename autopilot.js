@@ -69,6 +69,27 @@
 
   function ghKey() { return (lsGet("mas.ghKey") || lsGet("nh.gh.pat") || "").trim(); }
 
+  /* ⚡ 초고속 전용 게이트웨이(2026-12-14) — 키는 Render 서버에만 있고 이 페이지에는 없다.
+     대표님 폰에 키가 하나도 없어도 '무키 백업(45초에 1회)' 대신 1초대 엔진으로 돈다. */
+  var PROXY = {
+    url: "https://donjul-api.onrender.com/api/v1/chat/completions",
+    warm: "https://donjul-api.onrender.com/api/ai/warm",
+    token: "FklXY-saxtpIB4tanzAVCmU1",
+    models: ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.6-flash"],
+    lastWarm: 0
+  };
+  function proxyWarm(force) {
+    var t = Date.now();
+    if (!force && t - (PROXY.lastWarm || 0) < 240000) return;
+    PROXY.lastWarm = t;
+    try { fetch(PROXY.warm, { mode: "cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
+  }
+  try {
+    proxyWarm(true);
+    setInterval(function () { if (!document.hidden) proxyWarm(false); }, 240000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) proxyWarm(false); });
+  } catch (e) {}
+
   function engines() {
     var list = [];
     geminiKeys().forEach(function (k, i) {
@@ -77,7 +98,9 @@
     if (groqKey()) list.push({ id: "groq", engine: "groq", label: "Groq", key: groqKey(), models: GROQ_MODELS });
     if (ghKey()) list.push({ id: "github", engine: "github", label: "ChatGPT(GitHub Models)", key: ghKey(), models: GH_MODELS });
     if (orKey()) list.push({ id: "openrouter", engine: "openrouter", label: "OpenRouter", key: orKey(), models: OR_MODELS });
-    /* 키가 하나도 없어도 답할 수 있게 마지막에 둔다(가입·키 불필요, IP당 45초 1회). */
+    /* 키가 하나도 없으면 서버 보관 키로 도는 초고속 엔진을 **맨 앞**에 둔다.
+       (무키 백업은 IP당 45초 1회라 단계마다 멈춘다 — 마지막 구급차로만 남긴다.) */
+    if (!list.length) list.push({ id: "proxy", engine: "proxy", label: "초고속 엔진", key: "", models: PROXY.models });
     list.push({ id: "pollinations", engine: "pollinations", label: "무키 백업", key: "", models: ["openai"] });
     return list;
   }
@@ -147,7 +170,9 @@
   }
 
   function callOpenAI(eng, model, system, user) {
-    var url = eng.engine === "groq"
+    var url = eng.engine === "proxy"
+      ? PROXY.url
+      : eng.engine === "groq"
       ? "https://api.groq.com/openai/v1/chat/completions"
       : eng.engine === "github"
         ? "https://models.github.ai/inference/chat/completions"
@@ -156,6 +181,7 @@
           : "https://openrouter.ai/api/v1/chat/completions";
     var headers = { "Content-Type": "application/json" };
     if (eng.key) headers["Authorization"] = "Bearer " + eng.key;
+    if (eng.engine === "proxy") headers["X-Proxy-Token"] = PROXY.token;   // 키는 서버에만
     if (eng.engine === "openrouter") {
       headers["HTTP-Referer"] = "https://wewinjps.github.io/nighthawk-command/";
       headers["X-Title"] = "Nighthawk Command Center";
@@ -1565,6 +1591,13 @@
     IP_GUARD: IP_GUARD,
     IP_NOTICE: IP_NOTICE,
     geminiKeys: geminiKeys,
+    /* 화면 배지용 — 지금 실제로 어떤 엔진이 잡히는지(키 값은 내보내지 않는다). */
+    engineSummary: function () {
+      var list = engines().filter(function (e) { return !dead[e.id]; });
+      return { count: list.length, ids: list.map(function (e) { return e.engine; }),
+               keyed: !!(geminiKeys().length || groqKey() || orKey() || ghKey()),
+               proxy: list.some(function (e) { return e.engine === "proxy"; }) };
+    },
     groqKey: groqKey,
     orKey: orKey,
     resetDead: function () { dead = {}; },

@@ -5142,7 +5142,16 @@
       if (!av.length) return "무료 엔진 없음";
       var names = av.map(engineName).join(" · ");
       var noKey = av.length === 1 && av[0] === "pollinations";
-      return noKey ? "키 없음 · 무키 백업만 (느림)" : names + " 준비됨";
+      if (noKey) return "키 없음 · 무키 백업만 (느림)";
+      /* 서버 보관 키로 도는 초고속 엔진이 잡히면 '느림' 대신 상태를 보여 준다. */
+      var sum = null;
+      try { sum = (window.NH_AI && typeof window.NH_AI.engineSummary === "function") ? window.NH_AI.engineSummary() : null; } catch (e) { sum = null; }
+      var fast = av.indexOf("proxy") >= 0 || (sum && (sum.keyed || sum.proxy));
+      if (fast) {
+        var others = av.filter(function (p) { return p !== "proxy" && p !== "nh" && p !== "pollinations"; }).length;
+        return "⚡ 초고속 엔진 연결됨" + (others ? " · 보조 " + others + "개" : "");
+      }
+      return names + " 준비됨";
     }
 
     /* 열고 닫기 */
