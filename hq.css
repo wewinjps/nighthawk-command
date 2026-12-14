@@ -4,6 +4,8 @@
 body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 /* 지휘실이 열려 있는 동안 설치 띠가 덮지 않게 */
 body.hq-on .nil-bar,html.hub-on .nil-bar{display:none!important}
+/* 지휘실·허브가 열려 있는 동안 떠 있는 음성·채팅 단추는 목록을 가리지 않게 숨긴다 */
+body.hq-on #voiceFab,body.hq-on .chat-fab,html.hub-on #voiceFab,html.hub-on .chat-fab{display:none!important}
 p,li,dd,dt,td,th,blockquote,figcaption,
 h1,h2,h3,h4,h5,h6,
 .md,.bubble,.msg,.ag-md,.chat-bubble,.hub-detail .prev,.out-t,.out-d,.hq-item .t,.hq-item .m{
