@@ -2220,6 +2220,184 @@ AI는 '추출·요약·누락 후보'까지만, 최종 제출 판단은 참가�
         "cta": [{"label": "데이콘 대회 페이지", "url": "https://teaser.daker.ai/dacon-human-in-the-loop"},
                 {"label": "데이콘", "url": "https://dacon.io"}],
     },
+
+    {
+        "id": "k28-sme-shortform",
+        "title": "2026 지역 중소기업 숏폼 영상 공모전 『우리 지역 알짜 챔피언』 — AI 영상 1편",
+        "when": "2026-12-24T12:00:00+09:00",
+        "prize": "총 6,000만원 · AI 분야 12작품(대상 400만·최우수 300만×2·우수 200만×4·장려 100만×5)",
+        "url": "https://www.tipa.or.kr/s040101/view/id/17931",
+        "state": "접수 진행 · 소재 기업 동의 확인서 대기(남선 공개 이메일 없음 → 대표 결정)",
+        "tags": ["국내", "AI영상", "지역", "숏폼"],
+        "blocked_note": "공고 원문 확인: 접수 2026-12-04~12-24 12:00, 구글폼 https://forms.gle/GpRaZ4nxpKMbaZ5q9. 제출물=신청서·기획안(hwp)·영상 원본(1~2분·9:16·1080x1920↑·mp4)·소재 기업 동의 확인서. 동의서가 없으면 심사 제외 가능. 신청서 양식은 downloads/(신청서)_2026_지역_중소기업_숏폼_영상_공모전_신청서_및_기획안.hwp, 동의서만 뽑은 PDF는 deliverables/contests/2026-지역중소기업-숏폼/01-소재기업-동의확인서.pdf.",
+        "eligibility": "대한민국 국민 누구나(개인 또는 3인 이내 팀). AI 영상 분야는 직접 촬영 없이 AI로 생성한 영상만.",
+        "body": """**한 줄 컨셉**
+"동네 공장이 20년 동안 같은 것을 만들어 온 이유를, 1분 30초 안에 보여 줍니다."
+
+**심사 배점(공고 원문·AI 영상 분야)**
+| 항목 | 배점 | 답안에서 보여줄 것 |
+|---|---|---|
+| 기획·스토리 구성력 | 15 | 첫 3초에 '누가 무엇을 만드는지' |
+| AI 생성물의 자연스러움 | 15 | 인물 얼굴·손·기계 동작의 어색함 0 |
+| 소재 기업 이해도·정보 정확성 | 20 | 설립연도·제품·수출국·직원 수를 화면 자막으로 |
+| 공모 취지·기획 의도 일치 | 10 | '지역 중소기업의 숨은 가치'를 마지막 3초에 |
+| 창의성 | 20 | 다른 출품작이 안 쓰는 시점(제품 1개의 이동 경로 등) |
+| AI 도구 활용의 적절성·난이도 | 20 | 사용 도구 3종과 역할을 엔딩 크레딧에 |
+
+**구성(1분 30초·9:16)**
+0:00 현장음 + 자막 "이 공장은 20년째 같은 것을 만듭니다"
+0:12 제품이 태어나는 3단계(소재→가공→완성)를 AI 컷 3개로
+0:40 숫자 3개(업력·직원 수·수출국)를 큰 글씨로
+1:05 사람 손 클로즈업, "기계가 아니라 사람이 맞춘다"
+1:20 로고 + "대구 ○○, 우리 지역의 알짜 챔피언"
+
+**0원 제작**
+AI 영상 생성 무료 크레딧 + 자체 합성 음악 + 무료 상업용 폰트. 소재 기업 자료는 회사가 준 사실만 사용.
+
+**권리 검증**
+회사 로고·제품 사진은 동의 확인서 범위 안에서만, 타 대회 수상작·타인 영상 0건. 수상작 홍보 활용 조항은 공모전 공통 조건임을 확인.""",
+        "cta": [{"label": "공고 원문(TIPA)", "url": "https://www.tipa.or.kr/s040101/view/id/17931"},
+                {"label": "접수 구글폼", "url": "https://forms.gle/GpRaZ4nxpKMbaZ5q9"}],
+    },
+    {
+        "id": "k29-codegeist-2026",
+        "title": "Codegeist 2026 — Precedent 심사 대응·보안 설문 마무리",
+        "when": "2026-12-22T23:59:00+09:00",
+        "prize": "$120,000 (Devpost) + Marketplace 보너스 $1,500",
+        "url": "https://codegeist2026.devpost.com/",
+        "state": "Devpost 제출 완료 · Atlassian 보안 설문 22/22 제출(2026-12-14 09:46) · Partner Verification 남음",
+        "tags": ["해외", "해커톤", "Atlassian", "Forge"],
+        "eligibility": "개인·팀 누구나, Forge 앱 제출. Marketplace 리스팅은 심사 승인 필요.",
+        "body": """**현재 상태(실측)**
+- Devpost 제출 5/5 완료(앱 `Precedent — Decision Memory for Jira`, 설치 링크·영상·저장소)
+- Marketplace 리스팅 앱 `1511777439` 제출, 심사 티켓 `ECOHELP-193628`
+- 보안 설문: Forge 탭 22/22 응답 후 **Submit for Review 완료**(2026-12-14 09:46:41, "Submission Successful")
+- 남은 것: Partner Verification(`ECOHELP-193629`, 기한 2027-01-04) — 사업자등록번호·Tax ID·대표자 영문명·DOB·주소 제출. 2027-01-02 ㈜선행 설립 후 낼지 결정 필요.
+
+**심사 공략**
+| 항목 | 답안에서 보여줄 것 |
+|---|---|
+| 문제 정의 | 결정이 사라져 같은 논의를 반복하는 팀의 시간 |
+| 차별성 | 이슈 패널에서 '이 결정을 뒤집는가'를 즉시 판정 |
+| 완성도 | 실제 Jira 화면 3장 + 설치 3분 안내 |
+| 확장성 | Rovo 에이전트·MCP로 외부 코딩 에이전트까지 연결 |
+
+**주의**
+보안 설문의 자동 의존성 스캔·취약점 스캔 항목은 사실대로 No로 제출했다. 실제로 도입하면 리스팅 신뢰 등급이 올라가므로 다음 사이클 과제로 둔다.""",
+        "cta": [{"label": "Devpost", "url": "https://codegeist2026.devpost.com/"},
+                {"label": "Marketplace 리스팅", "url": "https://marketplace.atlassian.com/apps/1511777439"}],
+    },
+    {
+        "id": "k30-ewc-2027",
+        "title": "Entrepreneurship World Cup 2027 — 접수 완료 · 파이널 대비",
+        "when": "2027-05-31T23:59:00+09:00",
+        "prize": "$1,000,000 풀 (Idea/Seed/Growth 트랙)",
+        "url": "https://entrepreneurshipworldcup.com/",
+        "state": "접수 완료(2026-12-14) · Idea 트랙 · 피치덱 10장 제출",
+        "tags": ["해외", "창업", "소셜벤처", "피치"],
+        "eligibility": "18세 이상 개인 또는 법인. Idea 트랙은 매출 없이 개념 검증 단계도 가능. 상금은 법인 계좌로만 지급.",
+        "body": """**접수 내용(2026-12-14)**
+- 기업명 `Sunhaeng`, 대표 Pyeongse Jang, 한국 거주, Idea 단계
+- 21문항 전부 작성: 문제(1인 운영의 인건비 한계·수출 통로 부재·불투명한 참여), 해법(자동화 레이어 + 5개 플랫폼), 수익 3원, 경쟁 우위, 성과(7개 라이브 플랫폼), 팀 1인
+- 피치덱: `deliverables/contests/ewc-2026/Sunhaeng-EWC2027-Pitch-Deck.pdf` (10장, 16:9)
+
+**다음 단계**
+- Top 250 → 버추얼 부트캠프 → Top 100 → 리야드 파이널. 선정 시 영어 피치 3분과 재무 가정 검증 자료가 필요하다.
+- 상금 수령은 법인 계좌만 가능 → 2027-01-02 ㈜선행 설립과 일정이 맞물린다.
+
+**준비물(선정 시 즉시 필요)**
+영문 사업계획 1장, 파일럿 10개 점포 계약서, 2027 상반기 실사용 지표.""",
+        "cta": [{"label": "EWC", "url": "https://entrepreneurshipworldcup.com/"},
+                {"label": "규정", "url": "https://entrepreneurshipworldcup.com/rules/"}],
+    },
+    {
+        "id": "k31-aws-amplify-2027",
+        "title": "AWS Amplify Your Ideas Hackathon — 라이브 앱 제출",
+        "when": "2027-01-15T23:59:00+09:00",
+        "prize": "$100,000 (카테고리 챔피언 $15,000×5 · 러너업 $5,000×5)",
+        "url": "https://builder.aws.com/build/hackathons",
+        "state": "참가 등록 완료(@Studio Haebom) · AWS 계정·Amplify 배포·라이브 URL 미완",
+        "tags": ["해외", "해커톤", "AWS", "Amplify"],
+        "blocked_note": "제출 요건 8개 중 3개가 미완: ① AWS Agent Toolkit에 Amplify 스킬 설치 증빙 ② AWS Amplify 무료 티어 배포 ③ 심사 기간 공개 URL. AWS 계정+결제수단 등록이 필요해 대표 결정 사항. 나머지(깃허브 저장소·README, 3분 데모 영상, 500단어 아티클, 카테고리 태그)는 0원으로 준비 가능.",
+        "eligibility": "18세 이상 builder.aws.com 프로필 보유자. 일부 국가 제외.",
+        "body": """**심사 배점(공고 원문·각 25%)**
+| 항목 | 답안에서 보여줄 것 |
+|---|---|
+| 기술 혁신·독창성 | Amplify를 예상 밖 조합으로 쓰는 지점 1개 |
+| 완성도·실행력 | 공개 URL의 응답 속도·에러 처리·README 재현성 |
+| 유용성·임팩트 | 특정 사용자 1명을 이름 붙여 보여주기 |
+| 창의성·스토리텔링 | 아티클·영상에서 '아하' 순간 1개 |
+
+**후보 앱**
+「한 장 정산」 — 소상공인이 영수증 사진 1장을 올리면 품목·금액·부가세를 뽑아 월 장부로 쌓고, 마감일에 맞춰 요약을 보내는 앱. Amplify Hosting + Auth + Data만으로 구현, 서버 0.
+
+**남은 준비(0원)**
+깃허브 저장소·README, 3분 데모 영상, 500단어 아티클(문제·아하 순간·비용), 카테고리 태그 `#workplace-efficiency`.""",
+        "cta": [{"label": "해커톤", "url": "https://builder.aws.com/build/hackathons"}],
+    },
+    {
+        "id": "k32-kaggle-name-that-llm",
+        "title": "Kaggle Name That LLM — 18개 모델 저자 판별",
+        "when": "2027-01-13T23:59:00+09:00",
+        "prize": "$50,000 (1~10위 각 $5,000)",
+        "url": "https://www.kaggle.com/competitions/name-that-llm",
+        "state": "미참가 · 계정 신원인증 필요(대표 1회 인증 후 자동 제출 가능)",
+        "tags": ["해외", "데이터", "Kaggle", "NLP"],
+        "blocked_note": "Kaggle이 이 대회에 신원인증(identity verification)을 요구한다. 계정이 미인증 상태라 참가·데이터 다운로드·노트북 제출이 모두 막힌다(API 403 확인). 인증은 본인만 가능.",
+        "eligibility": "Kaggle 계정 + 신원인증. 팀 최대 인원은 규정 확인 필요.",
+        "body": """**과제**
+40~250단어 지문을 18개 프런티어 모델(OpenAI 5·Google 4·Anthropic 5·Qwen·ZAI 2·Moonshot) 중 어느 것이 썼는지 분류. 평가지표는 클래스별 재현율 평균(Balanced Accuracy).
+
+**베이스라인 설계(CPU)**
+1. 문자 3~5gram TF-IDF + 로지스틱 회귀(다항) → 1차 기준선
+2. 문장부호·줄바꿈·마크다운 습관 등 표층 특징을 수치로 추가
+3. 클래스 불균형 보정(class_weight)과 확률 보정으로 Balanced Accuracy 최적화
+
+**주의**
+test.csv는 상호작용 세션에서 1행만 보이고 제출 시 약 4,000행으로 재실행된다. 인터넷 차단 환경이므로 외부 모델 다운로드 불가.""",
+        "cta": [{"label": "대회", "url": "https://www.kaggle.com/competitions/name-that-llm"}],
+    },
+    {
+        "id": "k33-kaggle-santa-2026",
+        "title": "Kaggle Santa 2026 — The Elf Calculator (최단 산술 프로그램)",
+        "when": "2027-01-28T23:59:00+09:00",
+        "prize": "$50,000 (1위 $12,000 · 2~3위 $10,000 · 4위 $8,000 + 루돌프상 $10,000)",
+        "url": "https://www.kaggle.com/competitions/santa-2026",
+        "state": "미참가 · 계정 신원인증 필요",
+        "tags": ["해외", "데이터", "Kaggle", "최적화"],
+        "blocked_note": "Kaggle 신원인증 필요(참가·다운로드 403). 인증은 본인만 가능.",
+        "eligibility": "Kaggle 계정 + 신원인증.",
+        "body": """**과제**
+1,000개 퍼즐마다 48개 레지스터와 사칙연산만으로 목표 숫자를 만들어야 하고, 점수는 전체 명령 수 합(낮을수록 좋음).
+
+**접근**
+1. 목표값을 인수분해해 곱셈 사슬로 구성(나눗셈은 정확히 나눠질 때만)
+2. 공통 부분식(subexpression)을 레지스터에 남겨 재사용
+3. 남은 목표는 덧셈·뺄셈으로 보정, 명령 수 상한 4,096 준수
+
+**검증**
+제출 전 자체 리플레이어로 전 퍼즐을 재실행해 모든 목표가 한 번 이상 등장하는지 확인(불일치 시 제출 거부).""",
+        "cta": [{"label": "대회", "url": "https://www.kaggle.com/competitions/santa-2026"}],
+    },
+    {
+        "id": "k34-kaggle-nfl-bdb-2027",
+        "title": "Kaggle NFL Big Data Bowl 2027",
+        "when": "2027-01-06T23:59:00+09:00",
+        "prize": "$100,000",
+        "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+        "state": "미참가 · 계정 신원인증 필요 · 데이터 규모 큼(추적 데이터)",
+        "tags": ["해외", "데이터", "Kaggle", "스포츠"],
+        "blocked_note": "Kaggle 신원인증 필요. 또한 추적 데이터 용량이 커서 로컬 학습보다 노트북 실행이 안전하다.",
+        "eligibility": "Kaggle 계정 + 신원인증.",
+        "body": """**접근**
+1. 플레이 단위 집계 특징(속도·가속도·분리 거리·방향 변화) 생성
+2. LightGBM 회귀/분류 베이스라인 → 상위 특징 20개 요약
+3. 리더보드 상위와 차이가 큰 구간을 오차 분석으로 분해
+
+**주의**
+2027 시즌 규정상 제출 형식(노트북 필수 여부)은 참가 후 공지 확인 필요. 과거 회차처럼 피처 설계형이면 노트북 1개로 끝난다.""",
+        "cta": [{"label": "대회", "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"}],
+    },
 ]
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -5578,15 +5756,18 @@ STOREFRONT_TRACKS = [
 
 CONTEST_TRACKS = [
     ("국내 공공·데이터", ["k01-kwater", "k12-data-contest", "k24-mof-safety"]),
-    ("국내 기업·캐릭터", ["k07-maekyung", "k08-creditguarantee", "k09-heritage", "k13-techforimpact"]),
+    ("국내 기업·캐릭터", ["k07-maekyung", "k08-creditguarantee", "k09-heritage", "k13-techforimpact",
+                    "k28-sme-shortform"]),
     ("국내 지자체", ["k14-daegu-livinglab", "k22-local-idea", "k26-cheonan-ai"]),
-    ("해외 해커톤", ["k02-ugreen", "k03-codegeist", "k05-agentic", "k10-cloud9", "k15-devpost-agent"]),
+    ("해외 해커톤", ["k02-ugreen", "k03-codegeist", "k05-agentic", "k10-cloud9", "k15-devpost-agent",
+                    "k29-codegeist-2026", "k31-aws-amplify-2027"]),
     ("해외 AI영상·미디어", ["k04-chroma", "k06-nexmuse", "k16-ai-film"]),
     ("해외 디자인", ["k17-dyson", "k18-lexus"]),
     ("해외 소셜임팩트", ["k19-hult", "k20-mitsolve"]),
     ("해외 브랜드·아이디어", ["k21-fastcompany", "k25-com2us-aidea"]),
-    ("데이터 분석", ["k23-datascience", "k27-dacon-hitl"]),
-    ("창업지원", ["k11-chojangup"]),
+    ("데이터 분석", ["k23-datascience", "k27-dacon-hitl", "k32-kaggle-name-that-llm",
+                  "k33-kaggle-santa-2026", "k34-kaggle-nfl-bdb-2027"]),
+    ("창업지원", ["k11-chojangup", "k30-ewc-2027"]),
 ]
 
 GROWTH_TRACKS = [
