@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-14T12:40:09+09:00",
+ "health": {
+  "ok": true,
+  "open_issues": 0
+ },
+ "checks": {
+  "json": {
+   "ok": true,
+   "bad": 0,
+   "fixed": 0
+  },
+  "http": {
+   "ok": true,
+   "urls": [
+    {
+     "id": "http:https://wewinjps.github.io/nighthawk-command/",
+     "label": "새벽엔진 대시보드",
+     "url": "https://wewinjps.github.io/nighthawk-command/",
+     "code": 200,
+     "ok": true
+    },
+    {
+     "id": "http:https://wewinjps.github.io/captain-ai/",
+     "label": "캡틴 AI 앱",
+     "url": "https://wewinjps.github.io/captain-ai/",
+     "code": 200,
+     "ok": true
+    },
+    {
+     "id": "http:https://wewinjps.github.io/nighthawk-command/data/performance.json",
+     "label": "실적 원장",
+     "url": "https://wewinjps.github.io/nighthawk-command/data/performance.json",
+     "code": 200,
+     "ok": true
+    },
+    {
+     "id": "http:https://wewinjps.github.io/nighthawk-command/data/division-of-labor.json",
+     "label": "분담표",
+     "url": "https://wewinjps.github.io/nighthawk-command/data/division-of-labor.json",
+     "code": 200,
+     "ok": true
+    }
+   ]
+  },
+  "security": {
+   "ok": true,
+   "hits": []
+  },
+  "guard": {
+   "checked": 23,
+   "deduped": 0,
+   "over": []
+  },
+  "division": {
+   "ok": true,
+   "violations": []
+  },
+  "ledger": {
+   "ok": true,
+   "total": 564,
+   "baseline": 348
+  },
+  "preflight": {
+   "ok": true,
+   "at": "2026-12-14T12:27:07+09:00"
+  }
+ },
+ "tiers": {
+  "t1": {
+   "label": "1차 — 시스템 직접(자동)",
+   "fixed": [],
+   "open": 0,
+   "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
+  },
+  "t2": {
+   "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
+   "items": [],
+   "open": 0,
+   "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
+  },
+  "t3": {
+   "label": "3차 — 피클(최종 관리자)",
+   "queue": [
+    {
+     "id": "pp-20261213-0397-cont-0-ce121306",
+     "title": "데이터 경진대회(Kaggle 등) — 상위권 제출 패키지",
+     "why": "외부 로그인·인증 필요",
+     "source": "blocked-for-pickle",
+     "at": ""
+    },
+    {
+     "id": "pp-20261213-1209-cont-0-us121320",
+     "title": "Lexus Design Award — 1등 패키지 (남은 재고를 빛으로 알리는 선반)",
+     "why": "외부 로그인·인증 필요",
+     "source": "blocked-for-pickle",
+     "at": ""
+    },
+    {
+     "id": "pp-20261213-1323-cont-0-lt121322",
+     "title": "Hult Prize ($1M) — 1등 패키지 (10원 기부의 증식 구조)",
+     "why": "외부 로그인·인증 필요",
+     "source": "blocked-for-pickle",
+     "at": ""
+    },
+    {
+     "id": "pp-20261214-0627-cont-0-tl121410",
+     "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
+     "why": "외부 로그인·인증 필요",
+     "source": "blocked-for-pickle",
+     "at": ""
+    }
+   ],
+   "open": 4,
+   "rule": "외부 인증·결제·권한·코드 버그만 올린다. 이력과 상태를 함께 본다"
+  }
+ },
+ "security": {
+  "rule": "실명·개인정보·금칙어 0건이어야 발행. 걸리면 그 산출물은 폐기",
+  "scanned": 4,
+  "hits": 0
+ },
+ "note": "1차에서 되는 것은 사람 손 없이 고친다. 1차로 안 되면 내부 관리 AI가 진단·우회안을 내고, 그것으로도 안 되는 것만 피클에게 올린다."
+}
