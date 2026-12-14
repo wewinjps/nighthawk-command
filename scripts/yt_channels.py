@@ -1266,7 +1266,9 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     os.makedirs(workdir, exist_ok=True)
     # 내레이션(중저음·느린 호흡) — 길이를 먼저 정하고, 그 길이에 맞춰 장면을 자른다.
     nar = None
-    if (ch.get("audio") or {}).get("narration") and script.get("narration", True):
+    _cinema_on = str(os.environ.get("YT_CINEMA", "1")) != "0"
+    if (not _cinema_on) and (ch.get("audio") or {}).get("narration") and script.get("narration", True):
+        # 레거시 경로에서만 여기서 내레이션을 계획한다(시네마 엔진은 병렬 TTS 로 직접 계획).
         nar = plan_narration(script, ch, workdir)
         if not nar.get("ok"):
             return {"ok": False, "stage": "내레이션", "error": nar.get("error")}
@@ -1275,6 +1277,49 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     ok, why = copy_gate(ch_key, ch, script)
     if not ok:
         return {"ok": False, "stage": "문안 게이트", "error": why}
+
+    # ── 시네마 엔진(2026-12-15 대표 지시 "영상.음반.소설 최상모델") ───────────────
+    #   켄번즈 무빙 · 키네틱 타이포 · xfade 전환 · 생성 이미지 배경 · 덕킹 · loudnorm 2패스.
+    #   엔진이 깨지면 아래 레거시(정지 슬라이드) 경로로 내려간다 — 조용한 실패 없음.
+    if _cinema_on:
+        try:
+            import cinema
+            mp4_path = os.path.join(workdir, f"{ch_key}-{script.get('id')}.mp4")
+            want_nar = bool((ch.get("audio") or {}).get("narration")) and script.get("narration", True)
+            cin = cinema.render(
+                ch, script, mp4_path, os.path.join(workdir, "cinema"),
+                size=(1080, 1920), narration=None,
+                with_narration=want_nar,
+                with_images=(os.environ.get("YT_CINEMA_IMAGES", "1") != "0"),
+                max_images=int(os.environ.get("YT_CINEMA_MAX_IMAGES", "2") or 2),
+                ch_key=ch_key)
+            if cin.get("ok"):
+                cv = cin.get("verify") or {}
+                ver = {"ok": True, "problems": [], "frame_ink": cv.get("text_ink"),
+                       "audio": cv.get("loudness"), "motion": cv.get("motion"),
+                       "probe": cv.get("probe")}
+                out = {"ok": True, "video": mp4_path, "seconds": cin["seconds"],
+                       "bytes": cin.get("bytes", 0), "ink": cv.get("text_ink"), "verify": ver,
+                       "audio": cin.get("audio"), "narration": cin.get("narration"),
+                       "frame_png": [], "slides": script.get("slides"),
+                       "engine": "cinema", "visuals": cin.get("visuals"), **_meta(ch, script)}
+                try:
+                    rec = load(RENDERED, {})
+                    items = [x for x in (rec.get("items") or []) if x.get("script") != script.get("id")]
+                    items.append({"at": _iso(), "channel": ch_key, "script": script.get("id"), "ok": True,
+                                  "video": mp4_path, "seconds": cin["seconds"], "title": out.get("title"),
+                                  "engine": "cinema"})
+                    rec["items"] = items[-300:]
+                    rec["updated_at"] = _iso()
+                    save(RENDERED, rec)
+                except Exception:                          # noqa: BLE001
+                    pass
+                return out
+            print(f"[yt] cinema 엔진 실패({cin.get('stage')}) — 레거시 렌더로 내려갑니다: "
+                  f"{str(cin.get('error'))[:160]}")
+        except Exception as exc:                           # noqa: BLE001
+            print(f"[yt] cinema 엔진 오류({type(exc).__name__}: {str(exc)[:120]}) — 레거시 렌더로 내려갑니다")
+
     v = verify_slides(ch, script, workdir)
     if not v["ok"]:
         return {"ok": False, "stage": "장면 검증", "error": "; ".join(v["problems"][:4]), "ink": v["ink"]}

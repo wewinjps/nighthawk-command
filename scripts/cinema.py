@@ -84,7 +84,7 @@ def ffprobe() -> str:
 
 
 def run(cmd: list[str], *, timeout: int = 900) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    return subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout)
 
 
 def hex_rgb(c: str, fallback=(255, 255, 255)) -> tuple[int, int, int]:
@@ -303,7 +303,7 @@ def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker
         kf = font(body_font, max(24, int(W * 0.028)))
         kw = d.textlength(kicker, font=kf)
         kh = int(W * 0.028) + 24
-        top = int(H * 0.155)
+        top = int(H * 0.155) if H >= W else int(H * 0.085)
         if align == "center":
             d.rounded_rectangle([W / 2 - kw / 2 - 22, top, W / 2 + kw / 2 + 22, top + kh],
                                 radius=kh / 2, fill=accent)
@@ -326,7 +326,8 @@ def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker
             en_lines = wrap_keepall(d, en, ef, W - m * 2)[:2]
             block_h += int(ef.size * 1.6) + int(W * 0.022)
 
-        cy = int(block_top) if block_top is not None else int(H * 0.485 - block_h / 2)
+        base = 0.485 if H >= W else 0.45
+        cy = int(block_top) if block_top is not None else int(H * base - block_h / 2)
         y = cy
         dim = tuple(int(c * 0.58 + ink[i] * 0.0) for i, c in enumerate(ink))
         dim = tuple(min(255, int(c * 0.62 + 40)) for c in ink)
@@ -371,22 +372,26 @@ def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker
         name = str(ch.get("name") or "")
         body_font_s = th.get("font_body", "IBMPlexSansKR-Regular")
         if handle:
-            fh = font(body_font_s, max(20, int(W * 0.026)))
+            fsize = max(18, int(min(W, H) * 0.030))
+            fh = font(body_font_s, fsize)
+            nsize = max(15, int(fsize * 0.78))
+            dots_h = 16 if total > 1 else 0
+            block = fsize * 1.30 + nsize * 1.25 + dots_h + fsize * 0.6
+            y0 = H - int(block) - int(min(W, H) * 0.030)
             if align == "center":
-                d.text((W / 2, H - int(H * 0.075)), handle, font=fh, fill=ink_sub, anchor="mm")
-                d.text((W / 2, H - int(H * 0.048)), name,
-                       font=font(body_font_s, max(16, int(W * 0.021))),
-                       fill=(150, 142, 132), anchor="mm")
+                d.text((W / 2, y0 + fsize * 0.6), handle, font=fh, fill=ink_sub, anchor="mm")
+                d.text((W / 2, y0 + fsize * 1.28 + nsize * 0.6), name,
+                       font=font(body_font_s, nsize), fill=(150, 142, 132), anchor="mm")
                 if total > 1:
-                    x0 = W / 2 - (total - 1) * 12
+                    dy = y0 + fsize * 1.28 + nsize * 1.3 + 8
+                    x0 = W / 2 - (total - 1) * 11
                     for i in range(total):
                         col = accent if i == index else (92, 86, 78)
-                        d.ellipse([x0 + i * 24, H - int(H * 0.030), x0 + i * 24 + 11,
-                                   H - int(H * 0.030) + 11], fill=col)
+                        d.ellipse([x0 + i * 22, dy, x0 + i * 22 + 10, dy + 10], fill=col)
             else:
-                d.text((m, H - int(H * 0.070)), handle, font=fh, fill=ink_sub)
-                d.text((m, H - int(H * 0.045)), name,
-                       font(font(body_font_s, max(16, int(W * 0.021))), fill=(150, 142, 132)))
+                d.text((m, y0), handle, font=fh, fill=ink_sub)
+                d.text((m, y0 + fsize * 1.30), name, font=font(body_font_s, nsize),
+                       fill=(150, 142, 132))
 
 
 def paint_text_layer(ch: dict, *, size=(1080, 1920), head: str | None = None,
@@ -506,8 +511,9 @@ def _pan_expr(motion: dict, frames: int) -> tuple[str, str]:
 
 
 def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
-                 dur: float, size=(1080, 1920), tag: str = "s") -> dict:
-    """장면 1개 → 무음 mp4(글자·무빙 포함)."""
+                 dur: float, size=(1080, 1920), tag: str = "s",
+                 bg_image: str = "") -> dict:
+    """장면 1개 → 무음 mp4(글자·무빙 포함). bg_image 가 있으면 생성 이미지를 배경으로 쓴다."""
     ff = ffmpeg()
     if not ff:
         return {"ok": False, "error": "ffmpeg 없음"}
@@ -517,8 +523,17 @@ def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
 
     bw, bh = int(round(W * BG_SUPERSAMPLE)), int(round(H * BG_SUPERSAMPLE))
     bg_path = os.path.join(workdir, f"{tag}{index}_bg.png")
+    bg_source = "paint"
     if not os.path.exists(bg_path):
-        paint_background(ch, size=(bw, bh), index=index, seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
+        if bg_image and os.path.exists(bg_image):
+            try:
+                import cinema_assets as CA
+                CA.prepare_background(bg_image, ch, size=(bw, bh), seed=index).save(bg_path, "PNG")
+                bg_source = "image"
+            except Exception as exc:                                # noqa: BLE001
+                log(f"배경 이미지 사용 실패({type(exc).__name__}) — 그라데이션으로 대체")
+        if bg_source == "paint":
+            paint_background(ch, size=(bw, bh), index=index, seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
 
     align = str((ch.get("theme") or {}).get("layout") or "center")
     align = "center" if align == "center" else "left"
@@ -600,28 +615,26 @@ def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
               f"vignette=angle=PI/4.6,noise=alls=5:allf=t+u,format=yuv420p[vout]")
 
     seg = os.path.join(workdir, f"{tag}{index}.mp4")
+    seg = os.path.join(workdir, f"{tag}{index}.mp4")
+    if os.path.exists(seg) and os.path.getsize(seg) > 20000:
+        return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
+                "phrases": phrases, "motion": motion["kind"], "bg": bg_path,
+                "bg_source": bg_source, "resumed": True}
     cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-t", f"{durs:.3f}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
             "-profile:v", "high", "-movflags", "+faststart", seg]
     r = run(cmd)
     if r.returncode != 0:
         return {"ok": False, "error": f"장면 {index + 1} 인코딩 실패: {(r.stderr or '')[-400:]}"}
     return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
-            "phrases": phrases, "motion": motion["kind"], "bg": bg_path}
+            "phrases": phrases, "motion": motion["kind"], "bg": bg_path, "bg_source": bg_source}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 5. 이어 붙이기 — 하드컷이 아니라 xfade 전환
 # ─────────────────────────────────────────────────────────────────────────────
-def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
-                *, xfade: float = XFADE) -> dict:
+def _join_pass(segments: list[str], durs: list[float], out_mp4: str, *, xfade: float) -> dict:
     ff = ffmpeg()
-    if not ff:
-        return {"ok": False, "error": "ffmpeg 없음"}
-    if len(segments) == 1:
-        r = run([ff, "-y", "-v", "error", "-i", segments[0], "-c", "copy", out_mp4])
-        return {"ok": True, "path": out_mp4} if r.returncode == 0 else {"ok": False, "error": r.stderr[-300:]}
-
     trans = ["fade", "smoothleft", "fadeblack", "smoothup"]
     cmd = [ff, "-y", "-v", "error"]
     for s in segments:
@@ -632,16 +645,54 @@ def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
     for i in range(1, len(segments)):
         offset += durs[i - 1] - xfade
         t = trans[(i - 1) % len(trans)]
-        out = f"[vx{i}]"
-        fc.append(f"{last}[{i}:v]xfade=transition={t}:duration={xfade:.3f}:offset={max(0.0, offset):.3f}{out}")
-        last = out
+        outl = f"[vx{i}]"
+        fc.append(f"{last}[{i}:v]xfade=transition={t}:duration={xfade:.3f}:offset={max(0.0, offset):.3f}{outl}")
+        last = outl
     cmd += ["-filter_complex", ";".join(fc), "-map", last,
-            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-            "-profile:v", "high", "-r", str(FPS), "-movflags", "+faststart", out_mp4]
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-profile:v", "high", "-r", str(FPS), "-threads", "3", "-movflags", "+faststart", out_mp4]
     r = run(cmd)
     if r.returncode != 0:
-        return {"ok": False, "error": f"전환 결합 실패: {(r.stderr or '')[-400:]}"}
-    return {"ok": True, "path": out_mp4, "seconds": round(sum(durs) - xfade * (len(durs) - 1), 2)}
+        return {"ok": False, "error": f"전환 결합 실패: {(r.stderr or '')[-300:]}"}
+    return {"ok": True, "path": out_mp4,
+            "seconds": round(sum(durs) - xfade * max(0, len(durs) - 1), 2)}
+
+
+def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
+                *, xfade: float = XFADE, batch: int = 6, level: int = 0) -> dict:
+    """장면들을 xfade 로 잇는다.
+
+    xfade 를 한 줄에 10개 이상 이으면 필터가 프레임을 쌓아 메모리가 터진다(실측: 8개에서
+    Cannot allocate memory). 그래서 3장씩 끊어 이어 붙이고, 그 결과를 또 이어 붙이는
+    나무 구조로 합친다 — 장면이 몇 개라도 같은 품질로 끝난다.
+    """
+    ff = ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    if len(segments) == 1:
+        r = run([ff, "-y", "-v", "error", "-i", segments[0], "-c", "copy", out_mp4])
+        return {"ok": True, "path": out_mp4} if r.returncode == 0 else {"ok": False, "error": r.stderr[-300:]}
+    if len(segments) <= batch:
+        return _join_pass(segments, durs, out_mp4, xfade=xfade)
+
+    workdir = os.path.dirname(out_mp4) or "."
+    tmp_segs: list[str] = []
+    tmp_durs: list[float] = []
+    for ci in range(0, len(segments), batch):
+        part = segments[ci:ci + batch]
+        pd = list(durs[ci:ci + batch])
+        dst = os.path.join(workdir, f"_join{level}_{ci // batch}.mp4")
+        if len(part) == 1:
+            shutil.copyfile(part[0], dst)
+            tmp_segs.append(dst)
+            tmp_durs.append(pd[0])
+            continue
+        r = _join_pass(part, pd, dst, xfade=xfade)
+        if not r.get("ok"):
+            return r
+        tmp_segs.append(dst)
+        tmp_durs.append(float(r["seconds"]))
+    return join_scenes(tmp_segs, tmp_durs, out_mp4, xfade=xfade, batch=batch, level=level + 1)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -808,6 +859,24 @@ def write_wav(path: str, stereo, sr: int = 44100) -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 # 7. 내레이션 (edge-tts · 신경망 음성) + 덕킹 + 라우드니스 마스터
 # ─────────────────────────────────────────────────────────────────────────────
+def ensure_tts() -> bool:
+    """edge-tts 가 없으면 한 번 설치한다 — 워크플로 파일 수정 없이도 내레이션이 살아 있게."""
+    try:
+        import edge_tts  # noqa: F401
+        return True
+    except ImportError:
+        pass
+    try:
+        r = run([sys.executable, "-m", "pip", "install", "--quiet",
+                 "--disable-pip-version-check", "edge-tts"], timeout=240)
+        if r.returncode != 0:
+            return False
+        import edge_tts  # noqa: F401
+        return True
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
 def _tts_cache_dir(workdir: str) -> str:
     d = os.path.join(workdir, "_tts")
     os.makedirs(d, exist_ok=True)
@@ -848,52 +917,83 @@ def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[floa
     cache = _tts_cache_dir(workdir)
     rates = ("-10%", "-6%", "-2%", "+4%")
     last_err = ""
-    for rate in rates:
+    if not ensure_tts():
+        return {"ok": False, "error": "내레이션 엔진(edge-tts) 없음 — pip install edge-tts 필요"}
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _one(args):
+        i, sl, rate = args
+        txt = str(sl.get("say") if "say" in sl else sl.get("head") or "")
+        txt = re.sub(r"\s*[\n—–]\s*", " ", txt).strip()
+        if not txt:
+            return (i, "", 0.0, "")
+        key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:40]
+        out = os.path.join(cache, f"{lang}-{abs(hash(txt)) % 99999}-{key}-{rate.strip('%+-')}.mp3")
+        c = speak(txt, out, lang=lang, rate=rate)
+        if not c.get("ok"):
+            return (i, "", 0.0, c.get("error") or "")
+        return (i, c["path"], audio_seconds(c["path"]), "")
+
+    for rate in rates[:2]:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            rows = list(pool.map(_one, [(i, sl, rate) for i, sl in enumerate(slides)]))
+        rows.sort(key=lambda r: r[0])
         clips, durs = [], []
         for i, sl in enumerate(slides):
-            txt = str(sl.get("say") if "say" in sl else sl.get("head") or "")
-            txt = re.sub(r"\s*[\n—–]\s*", " ", txt).strip()
-            if not txt:
+            row = rows[i]
+            if not row[1]:
+                if row[3]:
+                    last_err = row[3]
                 clips.append("")
                 durs.append(base_durs[i] if i < len(base_durs) else 4.0)
                 continue
-            key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:40]
-            out = os.path.join(cache, f"{lang}-{abs(hash(txt)) % 99999}-{key}-{rate.strip('%+-')}.mp3")
-            c = speak(txt, out, lang=lang, rate=rate)
-            if not c.get("ok"):
-                last_err = c.get("error") or ""
-                clips.append("")
-                durs.append(base_durs[i] if i < len(base_durs) else 4.0)
-                continue
-            d = audio_seconds(c["path"])
-            clips.append(c["path"])
-            durs.append(round(max(1.8, d + 0.42), 2))
+            clips.append(row[1])
+            durs.append(round(max(1.8, float(row[2]) + 0.42), 2))
         total = sum(durs)
+        if not any(clips):
+            return {"ok": False, "error": "내레이션 음성 0건 — " + (last_err or "edge-tts 실패")}
         if total <= max_total:
-            if not any(clips):
-                return {"ok": False, "error": "내레이션 음성 0건 — " + (last_err or "edge-tts 실패")}
             return {"ok": True, "clips": clips, "durs": durs, "seconds": round(total, 2),
+                    "slides": slides, "lang": lang, "rate": rate, "voice": VOICE.get(lang)}
+
+        # ── 너무 길면 속도를 더 올리는 대신 '장면을 줄인다'. 첫 장면(훅)과 마지막(여운)은 남기고
+        #    가운데 팩트 장면부터 덜어낸다(17장짜리 책 문안이 60초를 넘지 않게).
+        idx = list(range(len(slides)))
+        while len(idx) > 4 and sum(durs[i] for i in idx) > max_total:
+            mid = len(idx) // 2
+            idx.pop(mid)
+        if sum(durs[i] for i in idx) <= max_total:
+            keep = idx
+            return {"ok": True, "clips": [clips[i] for i in keep],
+                    "durs": [durs[i] for i in keep], "slides": [slides[i] for i in keep],
+                    "seconds": round(sum(durs[i] for i in keep), 2), "trimmed": len(slides) - len(keep),
                     "lang": lang, "rate": rate, "voice": VOICE.get(lang)}
     return {"ok": False, "error": f"내레이션이 {max_total}초를 넘습니다 — " + (last_err or "문장이 깁니다")}
 
 
-def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, sr: int = 44100) -> dict:
-    """문장 음성을 장면 시작점에 놓고, 문장 사이에 자연스러운 호흡을 둔다."""
+def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, sr: int = 44100,
+                        starts: list[float] | None = None) -> dict:
+    """문장 음성을 장면 시작점에 놓고, 문장 사이에 자연스러운 호흡을 둔다.
+
+    starts 를 주면 그 시각에 문장을 앉힌다(장면 전환 xfade 로 영상이 짧아진 만큼 보정).
+    """
     import numpy as np
     ff = ffmpeg()
     total = float(sum(durs))
     buf = np.zeros(int(round(total * sr)) + sr, dtype=np.float32)
     t = 0.0
-    for clip, d in zip(clips, durs):
+    for k, (clip, d) in enumerate(zip(clips, durs)):
         if clip and os.path.exists(clip):
-            r = run([ff, "-v", "quiet", "-i", clip, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], timeout=180)
+            r = subprocess.run([ff, "-v", "quiet", "-i", clip, "-f", "f32le", "-ac", "1",
+                                "-ar", str(sr), "-"], capture_output=True, timeout=180)
             if r.returncode == 0 and r.stdout:
                 pcm = np.frombuffer(r.stdout, dtype="<f4").copy()
                 fade = int(0.02 * sr)
                 if len(pcm) > fade * 2:
                     pcm[:fade] *= np.linspace(0, 1, fade)
                     pcm[-fade:] *= np.linspace(1, 0, fade)
-                i0 = int(round((t + 0.10) * sr))
+                at = (starts[k] if starts and k < len(starts) else t) + 0.10
+                i0 = int(round(at * sr))
                 i1 = min(len(buf), i0 + len(pcm))
                 buf[i0:i1] += pcm[:i1 - i0]
         t += d
@@ -1106,7 +1206,9 @@ def scene_durations(script: dict, *, narration: dict | None = None) -> list[floa
 
 def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
            size=(1080, 1920), narration: dict | None = None, with_narration: bool = True,
-           keep: bool = True) -> dict:
+           keep: bool = True, with_images: bool = True, max_images: int = 2,
+           prompts: list[str] | None = None,
+           ch_key: str = "") -> dict:
     """채널·문안 → 시네마틱 mp4. 내레이션은 narration(dict)을 주거나 여기서 만든다."""
     os.makedirs(workdir, exist_ok=True)
     if not ffmpeg():
@@ -1119,11 +1221,49 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
         narration = plan_narration(script, ch, workdir, base_durs=base_durs)
         if not narration.get("ok"):
             return {"ok": False, "stage": "내레이션", "error": narration.get("error")}
+    # 내레이션이 길이 때문에 장면을 덜어냈으면 그 장면들로 렌더한다.
+    if narration and narration.get("slides"):
+        slides = list(narration["slides"])
+        script = dict(script, slides=slides)
+        if prompts:
+            prompts = [prompts[i % len(prompts)] for i in range(len(slides))]
     durs = scene_durations(script, narration=narration)
 
     scenes = []
+    # ── 배경 에셋 — 무료 이미지 생성(Cloudflare/HF/Pollinations) → 실패하면 프로시저럨 ──
+    visuals = []
+    visual_info: dict = {"provider": "paint", "prompts": 0, "errors": []}
+    if with_images:
+        try:
+            import cinema_assets as CA
+            plan = ({"prompts": list(prompts), "source": "given"} if prompts
+                    else CA.plan_prompts(ch, script, slides, ch_key=ch_key, max_images=max_images))
+            idsir = os.path.join(workdir, "img")
+            os.makedirs(idsir, exist_ok=True)
+            got = 0
+            for i, pr in enumerate(plan["prompts"]):
+                dst = os.path.join(idsir, f"i{i}.jpg")
+                r = CA.text_to_image(pr, dst, size=(1080, 1920), seed=1000 + i)
+                if r.get("ok"):
+                    visuals.append(dst)
+                    got += 1
+                    if visual_info["provider"] in ("paint", "cache"):
+                        visual_info["provider"] = r.get("provider")
+                else:
+                    visuals.append("")
+                    visual_info["errors"].append(str(r.get("error"))[:160])
+            visual_info["prompts"] = len(plan["prompts"])
+            visual_info["source"] = plan.get("source")
+            visual_info["ok_count"] = got
+            log(f"배경 이미지 {got}/{len(plan['prompts'])}장 · {visual_info['provider']} · 프롬프트 {plan.get('source')}")
+            if not got:
+                visuals = []
+        except Exception as exc:                                 # noqa: BLE001 - 에셋 없으면 그림 배경으로
+            log(f"이미지 에셋 건너뜀: {type(exc).__name__}: {str(exc)[:120]}")
+            visuals = []
     for i, sl in enumerate(slides):
-        r = render_scene(ch, sl, workdir, index=i, total=len(slides), dur=durs[i], size=size)
+        r = render_scene(ch, sl, workdir, index=i, total=len(slides), dur=durs[i], size=size,
+                         bg_image=(visuals[i] if i < len(visuals) else ""))
         if not r.get("ok"):
             return {"ok": False, "stage": f"장면 {i + 1}", "error": r.get("error")}
         scenes.append(r)
@@ -1142,7 +1282,11 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
     narr_wav = ""
     if narration and narration.get("ok"):
         narr_wav = os.path.join(workdir, "narration.wav")
-        bn = build_narration_wav(narration["clips"], durs, narr_wav)
+        starts, acc = [], 0.0
+        for i, d in enumerate(durs):
+            starts.append(max(0.0, acc - i * XFADE))
+            acc += d
+        bn = build_narration_wav(narration["clips"], durs, narr_wav, starts=starts)
         if not bn.get("ok"):
             return {"ok": False, "stage": "내레이션 합성", "error": bn.get("error")}
     premix = os.path.join(workdir, "premix.wav")
@@ -1163,7 +1307,8 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
     result = {"ok": bool(ver["ok"]), "video": out_mp4, "seconds": round(total, 2),
               "bytes": os.path.getsize(out_mp4) if os.path.exists(out_mp4) else 0,
               "verify": ver, "scenes": [{"motion": s["motion"], "phrases": s["phrases"],
-                                          "seconds": s["seconds"]} for s in scenes],
+                                          "seconds": s["seconds"], "bg": s.get("bg_source")} for s in scenes],
+              "visuals": visual_info,
               "narration": ({"voice": narration.get("voice"), "rate": narration.get("rate"),
                              "lang": narration.get("lang")} if narration and narration.get("ok") else None),
               "audio": {"style": style, "mastered": mt.get("measured")},
@@ -1207,6 +1352,9 @@ def main() -> int:
     ap.add_argument("--no-narration", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--json", default="", help="결과 JSON 저장 경로")
+    ap.add_argument("--workdir", default="", help="중간 산출물 경로(기본 /tmp)")
+    ap.add_argument("--no-images", action="store_true", help="생성 이미지 배경 없이(그라데이션만)")
+    ap.add_argument("--max-images", type=int, default=2, help="이미지 생성 최대 장수")
     a = ap.parse_args()
 
     size = tuple(int(x) for x in a.size.lower().split("x"))  # type: ignore[assignment]
@@ -1224,9 +1372,12 @@ def main() -> int:
         if not script:
             script = (ch.get("scripts") or [{}])[0]
         out = a.out or os.path.join("/tmp", f"{a.channel}-{script.get('id')}.mp4")
-        wd = os.path.join("/tmp", f"cinema_{a.channel}_{script.get('id')}_work")
+        wd = a.workdir or os.path.join("/tmp", f"cinema_{a.channel}_{script.get('id')}_work")
+    if a.workdir:
+        wd = a.workdir
 
-    res = render(ch, script, out, wd, size=size, with_narration=(not a.no_narration))
+    res = render(ch, script, out, wd, size=size, with_narration=(not a.no_narration),
+                 with_images=(not a.no_images), max_images=a.max_images, ch_key=a.channel)
     print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
     if a.json:
         save(a.json, res)
