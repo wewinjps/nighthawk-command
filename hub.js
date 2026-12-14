@@ -110,7 +110,7 @@
     + '.hub-detail .body{flex:1;min-height:0;overflow:auto;padding:16px 18px 28px}'
     + '.hub-detail h2{margin:0 0 6px;font-size:18px;line-height:1.4}'
     + '.hub-detail .dmeta{font-size:12px;color:#93A4BD;margin-bottom:14px}'
-    + '.hub-detail .prev{background:#0B1220;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word;max-height:46vh;overflow:auto}'
+    + '.hub-detail .prev{background:#0B1220;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;max-height:46vh;overflow:auto}'
     + '.hub-detail .link{display:inline-block;margin-top:12px;color:#7CE8B0;font-size:13px;text-decoration:none;word-break:break-all}'
     + '@media (max-width:900px){'
     + '.hub-grid2{grid-template-columns:1fr}.hub-body{padding:12px 12px 16px}.hub.embed .hub-body{padding:10px 0 6px}'
@@ -187,7 +187,7 @@
     + '.out-lnk:hover{background:rgba(124,232,176,.12)}'
     + '.out-lnk.mute{color:#93A4BD;border-color:rgba(255,255,255,.16)}'
     + '@media (max-width:640px){'
-    + '.out-item{grid-template-columns:22px 1fr auto;grid-template-areas:"no who lnk" "no main main";gap:6px 8px;padding:11px 2px}'
+    + '.out-item{grid-template-columns:22px 1fr auto;grid-template-areas:"no who lnk" "no main lnk";gap:4px 8px;padding:11px 2px;align-items:start}'
     + '.out-who{justify-self:start;padding:3px 8px}'
     + '.out-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
     + '.out-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
@@ -917,6 +917,8 @@
 
   function open(opts) {
     ensureCss(); shell();
+    /* 전체 화면 위에 설치 띠가 겹쳐 탭을 가리지 않게 잠시 내린다(2026-12-14) */
+    try { var nb = document.querySelector(".nil-bar"); if (nb) nb.classList.remove("in"); } catch (e) {}
     CTX.app = (opts && opts.app) || CTX.app;
     CTX.base = (opts && typeof opts.base === "string") ? opts.base : CTX.base;
     if (opts && typeof opts.send === "function") CTX.send = opts.send;

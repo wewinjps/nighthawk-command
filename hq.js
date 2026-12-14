@@ -236,6 +236,7 @@
 
   function enter() {
     buildDeck();
+    try { var nb = document.querySelector(".nil-bar"); if (nb) nb.classList.remove("in"); } catch (e) {}
     if (MODE === "hq") return;
     MODE = "hq";
     document.body.classList.add("hq-on");
