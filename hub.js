@@ -21,7 +21,7 @@
   var ABS = "https://wewinjps.github.io/nighthawk-command/data/";
   var CTX = { app: "dawn", base: "", mode: "overlay", tab: "dash", range: "all", items: [], perf: null, div: null, rs: null, chain: null, guard: null, repair: null, timer: null, tick: null, lastAt: 0, sel: null };
 
-  var WHO = { dawn: ["🦅", "새벽"], faith: ["🤖", "믿음"], night: ["🛰", "나이트"], captain: ["🦸", "캡틴"] };
+  var WHO = { dawn: ["🦅", "새벽"], faith: ["🤖", "믿음"], night: ["🛰", "나이트"], captain: ["🦸", "캡틴"], pickle: ["🥒", "피클"] };
   function whoName(k) { return (WHO[k] || ["", k || "—"])[0] + " " + (WHO[k] || ["", k || "—"])[1]; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function el(t, c, h) { var n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; }
@@ -162,9 +162,40 @@
     + '.hub-card h3{flex-wrap:wrap}.hub-card h3 small{flex:1 1 100%}'
     + '}';
 
+  /* 결과공간 — 순번 · 누가 · 업무이름 · 설명 · 링크 (2026-12-14 대표 지시) */
+  var CSS3 = ''
+    + '.out-note{font-size:11.5px;color:#93A4BD;margin:10px 0 0;line-height:1.6}'
+    + '.out-list{display:flex;flex-direction:column}'
+    + '.out-item{display:grid;grid-template-columns:28px 56px 1fr auto;grid-template-areas:"no who main lnk";'
+    + 'gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;text-align:left}'
+    + '.out-item:last-child{border-bottom:0}'
+    + '.out-item:hover{background:rgba(124,232,176,.05)}'
+    + '.out-item:focus-visible{outline:2px solid rgba(124,232,176,.5);outline-offset:2px}'
+    + '.out-no{grid-area:no;font-size:12.5px;font-weight:800;color:#7E8DA4;font-variant-numeric:tabular-nums;text-align:right}'
+    + '.out-who{grid-area:who;font-size:11.5px;font-weight:800;padding:4px 0;border-radius:8px;text-align:center;'
+    + 'white-space:nowrap;border:1px solid rgba(255,255,255,.16);color:#CFE0F0;background:rgba(255,255,255,.04)}'
+    + '.out-who.pickle{color:#FFD9A0;border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.10)}'
+    + '.out-who.captain{color:#BFE8FF;border-color:rgba(86,196,255,.45);background:rgba(86,196,255,.10)}'
+    + '.out-who.faith{color:#CFC6FF;border-color:rgba(155,140,255,.45);background:rgba(155,140,255,.10)}'
+    + '.out-who.night{color:#A8F0D2;border-color:rgba(79,224,176,.45);background:rgba(79,224,176,.10)}'
+    + '.out-who.dawn{color:#FFC9D2;border-color:rgba(255,143,163,.45);background:rgba(255,143,163,.10)}'
+    + '.out-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:3px}'
+    + '.out-t{font-size:13.5px;font-weight:750;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#EAF0FF}'
+    + '.out-d{font-size:11.5px;color:#93A4BD;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.out-lnk{grid-area:lnk;font-size:11.5px;font-weight:750;color:#7CE8B0;text-decoration:none;white-space:nowrap;'
+    + 'padding:6px 10px;border:1px solid rgba(124,232,176,.35);border-radius:9px}'
+    + '.out-lnk:hover{background:rgba(124,232,176,.12)}'
+    + '.out-lnk.mute{color:#93A4BD;border-color:rgba(255,255,255,.16)}'
+    + '@media (max-width:640px){'
+    + '.out-item{grid-template-columns:22px 1fr auto;grid-template-areas:"no who lnk" "no main main";gap:6px 8px;padding:11px 2px}'
+    + '.out-who{justify-self:start;padding:3px 8px}'
+    + '.out-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+    + '.out-d{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+    + '}';
+
   function ensureCss() {
     if (document.getElementById("hubCss")) return;
-    var st = el("style"); st.id = "hubCss"; st.textContent = CSS + CSS2; document.head.appendChild(st);
+    var st = el("style"); st.id = "hubCss"; st.textContent = CSS + CSS2 + CSS3; document.head.appendChild(st);
   }
 
   /* ── 데이터 → 결과물 목록 ─────────────────────────────── */
@@ -635,7 +666,7 @@
 
   /* 📊 결과공간 */
   function renderOut(wrap) {
-    var perf = CTX.perf || {}, div = CTX.div || {};
+    var perf = CTX.perf || {};
     var b = perf.baseline || {}, since = perf.since_block || {}, t = perf.total || {};
     var since_day = perf.since || "2026-12-14";
     var range = CTX.range;
@@ -643,6 +674,9 @@
       if (range === "today") return String(x.at || "").slice(0, 10) >= since_day;
       return true;
     });
+    /* 2026-12-14 대표 지시 — "오늘 한 일 누르면 잡다하게 넘 나오지 말고
+       누가 했는지 · 업무이름 · 약간의 설명 · 링크, 그렇게 순번식으로 나열".
+       그래서 이 목록은 배지·수치·장식을 걷어내고 1,2,3… 4요소만 남긴다. */
     wrap.innerHTML = ''
       + '<div class="hub-card"><h3>📊 결과공간 <small>전체(기존 누적) / 오늘(' + esc(since_day) + '~)</small></h3>'
       + '<div class="hub-seg"><button type="button" data-range="all" class="' + (range === "all" ? "on" : "") + '">전체 · 기존 누적</button>'
@@ -650,33 +684,69 @@
       + '<div class="hub-kpis">' + kpi("이전 한 일", num(b.total), "기준선 고정 " + hhmm(b.frozen_at))
       + kpi("오늘 한 일", num(since.total), since_day + "부터")
       + kpi("총 누적", num(t.total), "이전 + 오늘")
-      + kpi("결과물", num(items.length), range === "today" ? "오늘 나온 것" : "전체 목록") + "</div></div>"
-      + '<div class="hub-card"><h3>👥 주체별 실적 <small>생산·게시·접수·응모·완제품</small></h3>'
-      + '<table class="hub-tbl"><thead><tr><th>주체</th><th>이전</th><th>오늘부터</th><th>오늘</th><th>누적</th><th>지표</th></tr></thead><tbody>'
-      + (perf.actors || []).map(function (a) {
-        var m = a.total_metrics || {}, ks = Object.keys(m).filter(function (k) { return Number(m[k]); });
-        return "<tr><td><b>" + esc(a.emoji + " " + a.name) + "</b></td><td>" + num(a.baseline) + "</td><td>" + num(a.since) + "</td><td>" + num(a.today) + "</td><td><b>" + num(a.total) + "</b></td>"
-          + '<td style="font-size:11.5px;color:#B9C6D8">' + esc(ks.map(function (k) { return k + " " + m[k]; }).join(" · ") || "기록 없음") + "</td></tr>";
-      }).join("") + "</tbody></table></div>"
-      + '<div class="hub-card"><h3>🗂 결과물 <small>누르면 상세(본문·링크)가 열립니다</small></h3>'
-      + '<div class="hub-list" id="hubItems"></div></div>';
+      + kpi("목록", num(items.length), range === "today" ? "오늘 나온 것" : "전체") + "</div>"
+      + '<p class="out-note">' + esc(ownerLine(perf.actors)) + '</p></div>'
+      + '<div class="hub-card"><h3>🗂 ' + (range === "today" ? "오늘 한 일" : "전체 한 일") + ' <small>'
+      + esc(items.length) + '건 · 누르면 상세, 링크는 바로 열립니다</small></h3>'
+      + '<div class="out-list" id="hubItems"></div></div>';
 
     wrap.querySelectorAll("[data-range]").forEach(function (btn) {
       btn.addEventListener("click", function () { CTX.range = btn.dataset.range; render(); });
     });
     var list = wrap.querySelector("#hubItems");
-    list.innerHTML = items.slice(0, 80).map(itemHtml).join("") || '<div class="hub-hint">이 구간에 결과물이 없습니다.</div>';
-    list.querySelectorAll(".hub-item").forEach(bindItem);
+    list.innerHTML = items.slice(0, 120).map(itemHtml).join("") || '<div class="hub-hint">이 구간에 결과물이 없습니다.</div>';
+    list.querySelectorAll(".out-item").forEach(bindItem);
   }
 
-  function itemHtml(x) {
-    return '<button class="hub-item" type="button" data-id="' + esc(x.id) + '">'
-      + '<span class="kind">' + esc(x.kind || "결과") + "</span>"
-      + '<span class="tt">' + esc(x.title || "(제목 없음)") + "</span>"
-      + '<span class="meta">' + esc(whoName(x.actor)) + " · " + esc(hhmm(x.at)) + "</span></button>";
+  /* 주체 이름 — 피클·캡틴·믿음·나이트·새벽 다섯만 쓴다(요청 표기). */
+  var OWNER = { pickle: "피클", captain: "캡틴", faith: "믿음", night: "나이트", dawn: "새벽" };
+  var OWNER_EMOJI = { pickle: "🥒", captain: "🦸", faith: "🤖", night: "🛰", dawn: "🦅" };
+  function ownerOf(k) {
+    var key = String(k || "").trim();
+    if (OWNER[key]) return key;
+    if (key === "피클") return "pickle";
+    if (key === "캡틴") return "captain";
+    if (key === "믿음" || key === "캡틴 AI") return "faith";
+    if (key === "나이트" || key === "나이트호크") return "night";
+    if (key === "새벽" || key === "새벽엔진") return "dawn";
+    return "dawn";
+  }
+  function ownerLine(actors) {
+    if (!actors || !actors.length) return "";
+    return "주체별 누적 — " + actors.map(function (a) {
+      var k = ownerOf(a.key || a.name);
+      var nm = (a.name || OWNER[k] || k);
+      return nm + " " + num(a.total) + (a.today ? "(오늘 " + num(a.today) + ")" : "");
+    }).join(" · ");
+  }
+  /* 설명 1줄 — 마크다운 기호·줄바꿈을 지우고 90자에서 끊는다. */
+  function oneDesc(x) {
+    var s = String(x.preview || x.kind || "").replace(/[#>*`_\[\]|]/g, " ").replace(/\s+/g, " ").trim();
+    if (!s) s = x.src || "결과물";
+    return s.length > 90 ? s.slice(0, 90) + "…" : s;
+  }
+  function itemHtml(x, i) {
+    var k = ownerOf(x.actor);
+    var hasUrl = !!x.url;
+    return '<div class="out-item" data-id="' + esc(x.id) + '" role="button" tabindex="0">'
+      + '<span class="out-no">' + (i + 1) + "</span>"
+      + '<span class="out-who ' + k + '">' + esc(OWNER[k]) + "</span>"
+      + '<span class="out-main"><b class="out-t">' + esc(x.title || "(제목 없음)") + "</b>"
+      + '<span class="out-d">' + esc(oneDesc(x)) + "</span></span>"
+      + (hasUrl
+        ? '<a class="out-lnk" href="' + esc(x.url) + '" target="_blank" rel="noopener">열기 ↗</a>'
+        : '<span class="out-lnk mute">상세</span>')
+      + "</div>";
   }
   function bindItem(b) {
-    b.addEventListener("click", function () { openDetail(b.dataset.id); });
+    b.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest(".out-lnk") : null;
+      if (a && a.tagName === "A") return;          /* 링크는 링크대로 열린다 */
+      openDetail(b.dataset.id);
+    });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDetail(b.dataset.id); }
+    });
   }
 
   function openDetail(id) {

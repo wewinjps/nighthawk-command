@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-14T19:40:00+09:00",
+  "note": "2026-12-14 대표 지시 — '지금 없는 돈 되는 분야를 더 추가해라'. 회차 생산 은행(scripts/production_bank.py GROWTH)에 실제로 넣은 신규 분야만 적는다. 등록비 0원 원칙을 지키는 것만 골랐다.",
+  "sectors": [
+    {
+      "key": "b2b-automation",
+      "name": "해외 B2B 자동화 템플릿",
+      "why": "영문 PDF 12쪽 + 설정 JSON 1세트를 19달러에 반복 판매 · Gumroad 등록비 0원",
+      "first": "내가 실제로 쓰는 자동화 1개를 캡처 6장 + 설정 파일로 만든다",
+      "bank_ids": ["g23-b2b-automation", "g24-edge-extension", "g28-en-newsletter"]
+    },
+    {
+      "key": "edge-extension",
+      "name": "브라우저 확장(Edge Add-ons 무료 등록)",
+      "why": "Chrome 과 달리 등록비 0원 · 권한 2개만 요청해 심사 통과율을 높인다",
+      "first": "manifest v3 + content script 60줄 · 개인정보처리방침 1장(수집 없음)",
+      "bank_ids": ["g24-edge-extension"]
+    },
+    {
+      "key": "notion-sheet-bundle",
+      "name": "노션·구글시트 번들",
+      "why": "시트 2장 + 노션 1장 9,900원 · 전자책보다 반품·문의가 적은 '계속 쓰는' 상품",
+      "first": "내 매장 2주치로 수식을 검증하고 빈 칸 없는 판으로 만든다",
+      "bank_ids": ["g25-notion-sheet-bundle"]
+    },
+    {
+      "key": "ai-grant",
+      "name": "기업·기관 AI 도입 지원사업",
+      "why": "참여기업·수행기관 모집 공고에 '이미 만든 도구로 시연'으로 제안 · 정부·지자체 예산",
+      "first": "공고 원문의 '신청 자격'·'평가지표' 표를 뽑아 소제목으로 그대로 쓴다",
+      "bank_ids": ["g26-ai-grant-proposal"]
+    },
+    {
+      "key": "high-cpa",
+      "name": "고단가 제휴·리드젠",
+      "why": "보험·렌탈·상조·인터넷 CPA 는 건당 단가가 높고 가입비 0원",
+      "first": "가입한 네트워크 단가표를 비교표로 만들고 랜딩 1장에 연결",
+      "bank_ids": ["g27-highcpa-leadgen"]
+    },
+    {
+      "key": "en-newsletter",
+      "name": "영문 뉴스레터 리커링",
+      "why": "무료 8편 → Gumroad 번들 9달러 · Substack 무료 · 검색·구독으로 계속 유입",
+      "first": "1편을 끝까지 써서 발행한다(계획만 세우고 0편인 상태를 만들지 않는다)",
+      "bank_ids": ["g28-en-newsletter"]
+    }
+  ]
+}

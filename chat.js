@@ -1104,6 +1104,24 @@
     if (input && raw == null) { input.value = ""; autoGrow(); }
     appendChat({ role: "user", at: new Date().toISOString(), text: text });
     if (localCommand(text)) return;
+    /* 🛰 지휘실 명령 — 회차 실행·속도·보류 재시도·성능 업글·신규 분야는
+       AI 답변으로 흘리지 않고 실제 실행으로 연결한다(2026-12-14 대표 지시). */
+    if (window.HQ && typeof window.HQ.isCommand === "function" && window.HQ.isCommand(text)) {
+      var q = $("#chatInput");
+      if (q && raw == null) { q.value = ""; autoGrow(); }
+      var log0 = $("#chatLog");
+      var typing0 = typingRow();
+      if (log0) { log0.appendChild(typing0); scrollChat(); }
+      window.HQ.route(text).then(function (ans) {
+        typing0.remove();
+        if (!ans) return;
+        appendChat({ role: "ai", at: new Date().toISOString(), text: ans, engine: "지휘실 · 실제 실행" });
+      }).catch(function (err) {
+        typing0.remove();
+        appendChat({ role: "ai", at: new Date().toISOString(), text: "지휘실 명령을 처리하지 못했습니다 — " + String((err && err.message) || err), engine: "지휘실" });
+      });
+      return;
+    }
     var log = $("#chatLog");
     if (!AI || !AI.engines().length) {
       log.appendChild((function () {
@@ -1402,6 +1420,10 @@
     fromIdea: fromIdea
   };
   window.NH_CHAT = { open: openChat, close: closeChat, send: sendChat, brief: function () { showBriefing(true); }, briefing: morningBriefing };
+  /* 지휘실(HQ)이 결과를 대화에 남기는 연결점 — 지시·관제·실행 결과를 같은 흐름에 붙인다. */
+  window.NH_CHAT_SAY = function (text) {
+    appendChat({ role: "ai", at: new Date().toISOString(), text: String(text == null ? "" : text), engine: "지휘실" });
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.6.1-speed";   // 2026-12-14 · 색인·구매 전환 패널(engines.js) 갱신 포함
+const CACHE = "nighthawk-3.6.2-hq";   // 2026-12-14 · 지휘실(hq.js)·결과공간 순번 목록·3단 검증
 const SHELL = [
   "./icon-install.js",
   "./",
@@ -19,6 +19,7 @@ const SHELL = [
   "./spaces.js",
   "./referral.js",
   "./hub.js",
+  "./hq.js",
   "./engines.js",
   "./progress.js",
   "./dock.js",
@@ -28,6 +29,7 @@ const SHELL = [
   "./agent.js",
   "./agent.css",
   "./agent-host.css",
+  "./hq.css",
   "./captain-bridge.js",
   "./manifest.json",
   "./icons/icon-192.png",

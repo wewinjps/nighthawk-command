@@ -1,0 +1,135 @@
+/* ── 한국어 줄바꿈·타이포 (2026-12-14 대표 지시) ────────────────────────────
+   "폰트나 그 글 줄 적었는 게 딱 그 줄에서 정확하게 떨어져야 되는데, 막 몇 자 적히고 밑으로 내려가 있고"
+   → 어절 단위로 끊고(keep-all), 한 단어가 칸보다 길 때만 글자 단위로 넘긴다(break-word). */
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+p,li,dd,dt,td,th,blockquote,figcaption,
+h1,h2,h3,h4,h5,h6,
+.md,.bubble,.msg,.ag-md,.chat-bubble,.hub-detail .prev,.out-t,.out-d,.hq-item .t,.hq-item .m{
+  word-break:keep-all;overflow-wrap:break-word;line-break:strict;
+}
+h1,h2,h3,h4{text-wrap:balance}
+/* 카드·목록에서 두 줄까지만 — 넘치면 말줄임(레이아웃 고정) */
+.hq-item .t,.out-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 🛰 지휘실 — 캡틴 AI · 믿음 AI 공통 (2026-12-14 대표 지시)
+   채팅창은 그대로 두고, 아래에 관제(이중 감시·4대 공간·3단 검증·보류함·성과·업그레이드)를 붙인다.
+   두 앱이 같은 파일을 쓴다(색은 각 앱의 CSS 변수를 그대로 따른다). */
+
+.hq-go{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:38px;padding:0 15px;border-radius:999px;border:1px solid transparent;
+  background:var(--ink,#0d0d0d);color:var(--bg,#fff);
+  font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14);transition:transform .12s,opacity .12s;
+}
+.hq-go:hover{opacity:.92}
+.hq-go:active{transform:scale(.97)}
+.hq-go .em{font-size:15px;line-height:1}
+@media (max-width:392px){
+  .hq-go{height:36px;padding:0 11px;font-size:12.5px}
+  .hq-go .lbl-long{display:none}
+}
+
+/* ── 덱(관제) — 캡틴은 흐름 안, 믿음은 화면 아래 고정 ── */
+.hq-deck{
+  display:flex;flex-direction:column;min-height:0;
+  background:var(--surface,#fff);color:var(--ink,#111);
+  border-top:1px solid var(--line,#e8e8e8);
+  font-family:inherit;
+}
+.hq-deck[hidden]{display:none}
+.hq-deck-head{display:flex;align-items:center;gap:8px;padding:9px 12px 7px;flex:0 0 auto}
+.hq-deck-head b{font-size:13.5px;font-weight:850;letter-spacing:-.02em}
+.hq-deck-head small{font-size:11px;color:var(--ink-2,#777);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hq-deck-head .sp{margin-left:auto}
+.hq-x{height:28px;padding:0 10px;border-radius:9px;border:1px solid var(--line,#e4e4e4);background:transparent;color:var(--ink-2,#666);font:inherit;font-size:11.5px;cursor:pointer}
+.hq-x:hover{color:var(--ink,#111);border-color:var(--ink-3,#999)}
+
+.hq-tabs{display:flex;gap:5px;padding:0 10px 8px;overflow-x:auto;flex:0 0 auto;scrollbar-width:none}
+.hq-tabs::-webkit-scrollbar{display:none}
+.hq-tab{
+  flex:0 0 auto;height:31px;padding:0 11px;border-radius:999px;border:1px solid var(--line,#e4e4e4);
+  background:transparent;color:var(--ink-2,#666);font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.hq-tab.on{background:var(--ink,#111);color:var(--bg,#fff);border-color:transparent}
+.hq-tab em{font-style:normal;font-size:10.5px;font-weight:800;padding:1px 5px;border-radius:999px;background:rgba(128,128,128,.2)}
+.hq-tab.on em{background:rgba(255,255,255,.22)}
+
+.hq-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 12px 20px;display:flex;flex-direction:column;gap:9px}
+.hq-card{border:1px solid var(--line,#e8e8e8);border-radius:14px;padding:11px 12px;background:var(--surface-2,transparent)}
+.hq-card>h4{margin:0 0 7px;font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hq-card>h4 small{font-weight:600;font-size:10.5px;color:var(--ink-3,#999)}
+
+.hq-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hq-step{border:1px solid var(--line,#e8e8e8);border-radius:12px;padding:8px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;background:transparent}
+.hq-step b{font-size:17px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1.15}
+.hq-step span{font-size:10.5px;color:var(--ink-2,#777);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hq-step.hold b{color:#d9534f}
+.hq-step .ar{font-size:10px;color:var(--ink-3,#aaa)}
+
+.hq-spaces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hq-space{border:1px solid var(--line,#e8e8e8);border-radius:12px;padding:9px;background:transparent;color:inherit;
+  font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;min-width:0}
+.hq-space:hover{border-color:var(--ink-3,#999)}
+.hq-space b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hq-space span{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.hq-space em{font-style:normal;font-size:9.8px;color:var(--ink-3,#999);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hq-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hq-kpi{border-radius:11px;padding:8px 9px;background:var(--surface-2,rgba(128,128,128,.07));display:flex;flex-direction:column;gap:1px;min-width:0}
+.hq-kpi b{font-size:15px;font-weight:850;font-variant-numeric:tabular-nums}
+.hq-kpi small{font-size:9.8px;color:var(--ink-3,#999);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hq-bars{display:flex;flex-direction:column;gap:5px}
+.hq-bar{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:11.5px}
+.hq-bar .tr{height:6px;border-radius:99px;background:rgba(128,128,128,.18);overflow:hidden}
+.hq-bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#4fe0b0,#56c4ff)}
+.hq-bar .n{text-align:right;font-variant-numeric:tabular-nums;font-size:11px;color:var(--ink-2,#777)}
+
+.hq-list{display:flex;flex-direction:column;gap:6px}
+.hq-item{border:1px solid var(--line,#e8e8e8);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hq-item .t{font-size:12.5px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.hq-item .m{font-size:10.8px;color:var(--ink-3,#999);line-height:1.5;overflow-wrap:anywhere}
+.hq-item .acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.hq-btn{height:27px;padding:0 9px;border-radius:8px;border:1px solid var(--line,#e4e4e4);background:transparent;color:inherit;
+  font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.hq-btn:hover{border-color:var(--ink-3,#999)}
+.hq-btn.pri{background:var(--ink,#111);color:var(--bg,#fff);border-color:transparent}
+.hq-empty{font-size:11.5px;color:var(--ink-3,#999);padding:8px 2px;line-height:1.6}
+.hq-chips{display:flex;gap:5px;flex-wrap:wrap}
+.hq-chip{height:29px;padding:0 10px;border-radius:999px;border:1px dashed var(--line,#dcdcdc);background:transparent;color:inherit;
+  font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.hq-chip:hover{border-style:solid;border-color:var(--ink-3,#999)}
+.hq-note{font-size:10.5px;color:var(--ink-3,#999);line-height:1.6;margin:0}
+
+/* 믿음 AI — 화면 아래 고정 덱 */
+.hq-deck.is-fixed{position:fixed;left:0;right:0;bottom:0;z-index:88;height:52vh;max-height:560px;
+  border-radius:18px 18px 0 0;box-shadow:0 -18px 44px -20px rgba(0,0,0,.6);border-top:1px solid var(--line-strong,#243) ;
+  background:var(--bg2,#0a1120)}
+body.hq-on .hq-deck.is-fixed{animation:hqUp .2s ease-out}
+@keyframes hqUp{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:701px){
+  .hq-deck.is-fixed{left:auto;right:12px;width:min(760px,calc(100vw - 24px));bottom:12px;border-radius:18px;height:min(58vh,600px)}
+}
+
+/* ── 채팅 첫 화면 — 피클과 같은 형태(믿음 AI) ── */
+body.hq-home #chatPane{
+  position:fixed;left:0;right:0;top:0;bottom:0;width:100%;height:100%;max-height:100%;
+  border-radius:0;border:0;padding-top:env(safe-area-inset-top);z-index:86;
+}
+body.hq-home #chatFab{display:none}
+body.hq-home{overflow:hidden}
+@media (min-width:701px){
+  body.hq-home #chatPane{
+    left:max(0px,calc(50% - 380px));right:auto;width:min(760px,100vw);
+    border-left:1px solid var(--line);border-right:1px solid var(--line);
+  }
+}
+/* 지휘실로 넘어가는 큰 버튼 — 채팅 상단 */
+.hq-go.block{
+  display:flex;width:100%;height:44px;margin:9px 0 2px;border-radius:13px;font-size:14px;
+  background:linear-gradient(100deg,#4fe0b0,#56c4ff);color:#04121c;border:0;
+  box-shadow:0 6px 18px -8px rgba(79,224,176,.7);
+}
+.hq-go.block .em{font-size:17px}

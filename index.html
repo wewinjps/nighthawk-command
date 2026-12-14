@@ -34,6 +34,8 @@ try {
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261212c">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png?v=20261212c">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png?v=20261212c">
+<!-- 🛰 지휘실 — 채팅창은 그대로, 아래에 관제·보류함·성과·업그레이드 (2026-12-14) -->
+<link rel="stylesheet" href="hq.css?v=20261214a">
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -912,9 +914,15 @@ try {
     </div>
     <div class="chat-head-btns">
       <button class="btn-mini" id="chatNew" type="button">새 대화</button>
+      <button class="btn-mini" id="hqBoard" type="button" title="현황판 전체 보기">현황판</button>
       <button class="btn-mini icon" id="chatClose" type="button" aria-label="대화 닫기">✕</button>
     </div>
   </header>
+  <div style="padding:0 12px 2px">
+    <button class="hq-go block" id="hqGo" type="button" title="새벽(나이트호크)에게 지시하고 실시간 관제·보류함을 함께 봅니다">
+      <span class="em" aria-hidden="true">🦅</span> 새벽 지휘실로 이동 <span style="font-size:11px;font-weight:700;opacity:.72">지시 · 관제 · 보류함</span>
+    </button>
+  </div>
   <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화 내역"></div>
   <div class="chat-chips" id="chatChips" aria-label="빠른 질문"></div>
   <form class="chat-form" id="chatForm">
@@ -988,7 +996,7 @@ try {
 <script src="update.js?v=2.0.0"></script>
 <script src="modules.js?v=2.0.0"></script>
 <script src="ops.js?v=3.2.0"></script>
-<script src="chat.js?v=20261214a"></script>
+<script src="chat.js?v=20261214hq"></script>
 <script src="spaces.js?v=3.2.1"></script>
 <script src="referral.js?v=20261212a"></script>
 <script src="engines.js?v=20261214seo2"></script>
@@ -1567,6 +1575,49 @@ function sha256(ascii) {
   });
 </script>
 <script src="pipe.js?v=20261212c" defer></script>
+<script>
+/* 🛰 지휘실 설정 — 이 앱은 '새벽 지휘실'(🦅)이고, 채팅은 화면 아래 고정 덱으로 붙는다. */
+window.HQCFG = {
+  brand: {
+    hq: "🦅 새벽 지휘실",
+    ai: "믿음 AI",
+    center: "새벽엔진(나이트호크)",
+    app: "dawn",
+    sub: "믿음 AI가 새벽엔진을 직접 지시·감시합니다"
+  },
+  mode: "fixed",
+  chatPane: "#chatPane",
+  repo: "wewinjps/nighthawk-command",
+  base: "https://wewinjps.github.io/nighthawk-command/data/",
+  say: function (text) { if (window.NH_CHAT_SAY) window.NH_CHAT_SAY(text); }
+};
+</script>
+<script src="hq.js?v=20261214a" defer></script>
+<script>
+/* 첫 화면 = 채팅(피클과 같은 형태). 현황판은 '.hq-home' 을 빼면 그대로 나온다. */
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    var p = document.getElementById("chatPane");
+    if (!p || !window.NH_CHAT) return;
+    document.body.classList.add("hq-home");
+    try { window.NH_CHAT.open(); } catch (e) {}
+    var b = document.getElementById("hqBoard");
+    if (b) b.addEventListener("click", function () {
+      document.body.classList.remove("hq-home");
+      if (window.HQ && window.HQ.isOpen()) window.HQ.exit();
+      try { window.NH_CHAT.close(); } catch (e) {}
+      try { window.scrollTo({ top: 0 }); } catch (e) {}
+    });
+    var fab = document.getElementById("chatFab");
+    if (fab) fab.addEventListener("click", function () { document.body.classList.add("hq-home"); });
+    var cl = document.getElementById("chatClose");
+    if (cl) cl.addEventListener("click", function () {
+      document.body.classList.remove("hq-home");
+      if (window.HQ && window.HQ.isOpen()) window.HQ.exit();
+    });
+  }, 120);
+});
+</script>
 <script>
 /* 🏷️ 화면 브랜드 — 이 한 줄로 에이전트(agent.js, 두 앱이 같은 파일)의 이름이 바뀝니다. */
 window.AGENT_BRAND = { ai: "믿음AI", aiShort: "믿음", sys: "새벽엔진", sysFull: "새벽엔진 AI 커맨드 센터", prod: "새벽" };

@@ -151,7 +151,9 @@ CSS = """
 :root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#ffffff;--soft:#f5f8fa;--accent:#0f6b4f;--accent2:#eaf6f1;--warn:#8a4b00}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,h4,p,li,td,th,blockquote{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+h1,h2,h3,h4{text-wrap:balance}
 a{color:#0b5cad;text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:860px;margin:0 auto;padding:0 18px}

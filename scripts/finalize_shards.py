@@ -789,6 +789,47 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 색인 실패가 회차를 멈추지 않는다
         print(f"[finalize] 색인·구매 전환 생략({type(exc).__name__}: {exc})")
 
+    # ── 🛰 지휘실 요청 처리 · 3단 검증 · 하루 1회 자가 업글 (2026-12-14 대표 지시) ──
+    #   워크플로 입력(workflow_dispatch inputs)을 바꾸지 않아도 지휘실에서 누른 일이 실제로 돌게,
+    #   요청은 data/*-request.json 파일로 받는다(지휘실이 GitHub Contents API 로 쓰고, 여기서 소비·삭제).
+    def _run(script, extra=()):
+        try:
+            r = subprocess.run([sys.executable, os.path.join(HERE, script)] + list(extra), cwd=ROOT,
+                               capture_output=True, text=True, timeout=240)
+            print(f"[finalize] {script} → {(r.stdout or '').strip()[:300]}")
+            return r.returncode == 0
+        except Exception as exc:                          # noqa: BLE001 - 회차를 멈추지 않는다
+            print(f"[finalize] {script} 실패(회차는 계속): {exc}")
+            return False
+
+    def _consume(name, handler):
+        path = os.path.join(ROOT, "data", name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                req = json.load(f)
+        except Exception:
+            return
+        try:
+            handler(req)
+        finally:
+            try:
+                os.remove(path)
+            except Exception:
+                pass
+
+    def _upgrade_req(_req):
+        _run("daily_self_upgrade.py", ["--force"])
+
+    def _retry_req(req):
+        ids = req.get("ids") or ([req.get("id")] if req.get("id") else [])
+        for i in ids[:8]:
+            _run("three_gate.py", ["--retry", str(i)])
+
+    _consume("upgrade-request.json", _upgrade_req)
+    _consume("hold-retry-request.json", _retry_req)
+    _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
+    _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
+
     if args.summary:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
