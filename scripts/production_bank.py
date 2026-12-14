@@ -7049,7 +7049,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         # 통과 필드 — 공모전 자격·마감 사유와 피클 홍보 코드 버전을 대기열까지 가지고 간다.
         # (pending_publish → quality100 이 이 값을 그대로 blocked_note·referral_version 으로 쓴다)
         for k in ("blocked_note", "referral", "referral_version", "referral_code",
-                  "platform_override", "ref_track", "deadline_iso", "eligibility", "focus", "demand"):
+                  "platform_override", "ref_track", "deadline_iso", "eligibility", "focus", "demand",
+                  # 💵 달러 틈새 채널 카드의 표식과 조건 — 게이트·화면이 이 값을 그대로 본다(2026-12-15)
+                  "venue", "venue_key", "fee", "verified_at", "needs_human", "risk"):
             if k in o:
                 row[k] = o[k]
         if product_spec:
@@ -7134,6 +7136,15 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
         items.append(it)
+    # 💵 글로벌 달러 틈새(8대 수익 사냥꾼 데스크) — 회차마다 3건을 돌린다 (2026-12-15 대표 지시)
+    #   채널 조건·사람 손 구간·금지 항목의 단일 진실 원천은 scripts/revenue_desk.py 다.
+    #   여기서는 그 채널을 '바로 제출할 수 있는 카드'로 만들어 대기열까지 흐르게만 한다.
+    try:
+        import revenue_desk as RD  # noqa: WPS433
+        for spec in RD.build_venue_cards(slot, now):
+            add(f"💵 달러 틈새 · {spec.get('venue_key')}", spec, "growth", "달러 틈새")
+    except Exception as _exc:                            # noqa: BLE001 - 데스크가 없어도 회차는 돈다
+        print(f"[production] 달러 틈새 카드 건너뜀: {type(_exc).__name__}: {_exc}")
     # 🔗 마지막 링크 관문 — 쿠팡·동종 제휴 카드는 **본문 + 댓글창** 클릭 링크가 둘 다 있어야 나간다.
     #    (대표 지시 2026-12-13: "쿠팡은 올릴 때 본문, 댓글창에 이동경로가 작동되는 링크를 필수로")
     for it in items:
@@ -7225,7 +7236,9 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
             dropped["personal"] += 1
             continue
         # 상품 은행에서 뽑은 카드(artifact=product)는 실수요로 고른 것이라 TOP50 주제 제한을 받지 않는다.
-        if T50 and cat in GATED_CATEGORIES and it.get("artifact") != "product":
+        # 수익 '채널' 카드(venue)도 마찬가지다 — 채널은 주제가 아니고, 그 채널에서 만들 주제는
+        # 데스크가 TOP50 테마에서 고른다(개인 차단 검사는 그대로 받는다).
+        if T50 and cat in GATED_CATEGORIES and it.get("artifact") != "product" and not it.get("venue"):
             ok, why = T50.allowed(text, t50)
             if not ok:
                 dropped["top50"] += 1

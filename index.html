@@ -24,7 +24,7 @@ try {
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="새벽엔진">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="styles.css?v=3.2.1">
+<link rel="stylesheet" href="styles.css?v=3.2.2">
 <!-- 🤖 자율 에이전트 V2 — 믿음AI(captain-ai)와 같은 agent.css 를 쓰고, 호스트 차이는 agent-host.css 에서만 -->
 <link rel="stylesheet" href="agent.css?v=20261214a">
 <link rel="stylesheet" href="agent-host.css?v=20261212v2">
@@ -349,6 +349,18 @@ try {
       <div class="division-grid" id="divisionGrid"></div>
       <p class="hint legal-line" id="divisionNote">—</p>
       <p class="hint">💬 앱·홈피에 넣는 <b>믿음 AI ②(경량 고객센터)</b> 미리보기 — <a href="faith-widget.html">faith-widget.html</a></p>
+    </section>
+
+    <!-- 💵 8대 수익 사냥꾼 데스크 (2026-12-15 대표 지시) — 역할 8개가 찾고·자르고·만들고·올리는 실행표 -->
+    <section class="block" id="revDeskBlock">
+      <div class="block-head">
+        <h3>💵 8대 수익 사냥꾼 데스크 <span class="muted">탐색·리스크·저격·전환·고래·한도·분배·총괄 + 달러 톱새 7곳</span></h3>
+        <span class="block-note" id="deskWhen">—</span>
+      </div>
+      <p class="hint" id="deskSum">—</p>
+      <div class="desk-grid" id="deskGrid"></div>
+      <div id="deskVenues" class="desk-venues"></div>
+      <p class="hint legal-line" id="deskNote">—</p>
     </section>
 
     <!-- 🧩 가동 요소 추가·확장 (#31012) -->
@@ -1003,7 +1015,7 @@ try {
 <script src="progress.js?v=3.2.0"></script>
 <script src="dock.js?v=3.2.0"></script>
 <script src="results.js?v=3.2.0"></script>
-<script src="guard.js?v=20261214a"></script>
+<script src="guard.js?v=20261215desk"></script>
 <script src="tracks.js?v=3.2.0"></script>
 <script src="ledger-view.js?v=20261214a"></script>
 <script src="hub.js?v=20261214d"></script>
@@ -1592,7 +1604,7 @@ window.HQCFG = {
   say: function (text) { if (window.NH_CHAT_SAY) window.NH_CHAT_SAY(text); }
 };
 </script>
-<script src="hq.js?v=20261214a" defer></script>
+<script src="hq.js?v=20261215desk" defer></script>
 <script>
 /* 첫 화면 = 채팅(피클과 같은 형태). 현황판은 '.hq-home' 을 빼면 그대로 나온다.
    📲 예외: ?view=board 로 들어오면(홈 화면 '새벽 지휘실' 아이콘) 채팅을 덮지 않고 현황판을 그대로 보여준다. */

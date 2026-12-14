@@ -101,6 +101,7 @@
       + '    <div class="cr-card"><h3>📊 실행 현황 <small id="crWhen">—</small></h3><div class="cr-kpis" id="crKpis"></div>'
       + '      <div id="crTracks" style="margin-top:10px"></div></div>'
       + '    <div class="cr-card"><h3>👥 주체별 실적 <small>이전 누적 + 오늘부터</small></h3><div id="crActors"></div></div>'
+      + '    <div class="cr-card"><h3>💵 8대 수익 사냥꾼 데스크 <small id="crDeskWhen"></small></h3><div id="crDesk"></div></div>'
       + '    <div class="cr-card"><h3>🔗 분야 연쇄 <small id="crGapNote"></small></h3><div id="crSectors"></div></div>'
       + '  </div>'
       + '</div>'
@@ -180,7 +181,7 @@
   function hint(msg) { var h = document.getElementById("crHint"); if (h) h.textContent = msg; }
 
   function row(html) { return html; }
-  function render(rs, chain, divi, perf, guard) {
+  function render(rs, chain, divi, perf, guard, desk) {
     var box = document.getElementById("crRoom") || document.getElementById("cmdRoom");
     var state = document.getElementById("crState");
     var ok = !!rs;
@@ -243,6 +244,35 @@
           '<span style="min-width:44px;text-align:right;color:' + (s.state === "완료" ? "#7FE0A8" : "#E7C66A") + '">' + esc(s.state) + "</span></div>";
       }).join("") || '<div class="cr-empty">연쇄 기록을 아직 못 읽었습니다.</div>';
     }
+    /* 💵 8대 수익 사냥꾼 데스크 — 역할 8 + 달러 채널 7곳 (data/revenue-desk.json) */
+    var dk = document.getElementById("crDesk");
+    var dkw = document.getElementById("crDeskWhen");
+    if (dk) {
+      if (!desk) {
+        dk.innerHTML = '<div class="cr-empty">데스크 파일(data/revenue-desk.json)을 아직 못 읽었습니다. 무인 회차가 한 번 돌면 채워집니다.</div>';
+      } else {
+        var dt = desk.totals || {}, dh = desk.head || {};
+        dk.innerHTML = '<div class="cr-kpis" style="margin-bottom:8px">' +
+          kpi("확정 액션", num(dt.confirmed), "등록·제출 가능") +
+          kpi("사람 손 필요", num(dt.waiting_human), "지갑·계정") +
+          kpi("달러 채널", num(dt.venues), "이번 회차 " + num(dt.cards_this_run)) +
+          kpi("열린 공모전", num(dt.contests_open), "$5,000+ " + num(dt.whales)) + '</div>' +
+          (desk.roles || []).map(function (r) {
+            return '<div class="cr-row"><span class="t">' + esc(r.emoji + " " + r.name) + "</span>" +
+              '<span style="font-size:11.5px;color:#93A4BD;text-align:right">' + esc(r.now) + '</span></div>';
+          }).join('') +
+          ((dh.confirmed || []).length
+            ? '<div style="margin-top:8px;font-size:11.5px;color:#7FE0A8">' + (dh.confirmed || []).slice(0, 3).map(function (a) {
+                return "✅ " + esc(a.action) + " — " + esc(a.who);
+              }).join("<br>") + '</div>' : '') +
+          ((dh.waiting_human || []).length
+            ? '<div style="margin-top:6px;font-size:11.5px;color:#E7C66A">' + (dh.waiting_human || []).slice(0, 2).map(function (a) {
+                return "⏳ " + esc(a.action) + " — 막힘: " + esc(a.blocked_by);
+              }).join("<br>") + '</div>' : '');
+      }
+      if (dkw) dkw.textContent = desk ? ("갱신 " + String(desk.updated_at || "").slice(5, 16).replace("T", " ") + " · 회차 " + (desk.slot == null ? "—" : desk.slot)) : "—";
+    }
+
     var gap = document.getElementById("crGapNote");
     if (gap) {
       var g = (chain && chain.gaps) || [];
@@ -268,9 +298,10 @@
   function load() {
     return Promise.all([
       fetchJson("runs-status.json"), fetchJson("sector-chain.json"),
-      fetchJson("division-of-labor.json"), fetchJson("performance.json"), fetchJson("platform-guard.json")
+      fetchJson("division-of-labor.json"), fetchJson("performance.json"), fetchJson("platform-guard.json"),
+      fetchJson("revenue-desk.json")
     ]).then(function (r) {
-      render(r[0], r[1], r[2], r[3], r[4]);
+      render(r[0], r[1], r[2], r[3], r[4], r[5]);
       return r;
     });
   }

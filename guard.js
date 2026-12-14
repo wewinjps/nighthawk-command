@@ -123,15 +123,60 @@
     }
   }
 
+  /* 💵 8대 수익 사냥꾼 데스크 — data/revenue-desk.json (역할 8 + 달러 톱새 7곳) */
+  function renderDesk(d) {
+    var box = $("#deskGrid");
+    if (!box) return;
+    var when = $("#deskWhen"), sum = $("#deskSum"), note = $("#deskNote"), venues = $("#deskVenues");
+    if (!d) {
+      box.innerHTML = '<p class="hint">수익 사냥꾼 데스크 파일(data/revenue-desk.json)을 아직 못 읽었습니다. 무인 회차가 한 번 돌면 채워집니다.</p>';
+      return;
+    }
+    var t = d.totals || {};
+    box.innerHTML = (d.roles || []).map(function (r) {
+      return '<article class="dk-card' + (r.state === "warn" ? " is-warn" : "") + '">' +
+        '<header><span>' + esc(r.emoji || "") + '</span><div><b>' + esc(r.name) + '</b>' +
+          '<small>' + esc(r.en || "") + '</small></div>' +
+          '<span class="dk-state">' + (r.state === "warn" ? "확인 필요" : "정상") + '</span></header>' +
+        '<p class="dk-now">' + esc(r.now || "—") + '</p>' +
+        '<p class="dk-rule">' + esc(r.rule || "") + '</p></article>';
+    }).join("");
+    if (venues) {
+      venues.innerHTML = (d.venues || []).map(function (v) {
+        var needs = (v.needs_human || []).slice(0, 2).join(" · ");
+        return '<article class="dk-venue' + (v.this_run ? " on" : "") + '">' +
+          '<header><span>' + esc(v.emoji || "") + '</span><b>' + esc(v.name) + '</b>' +
+            (v.this_run ? '<span class="dk-ok">이번 회차</span>' : '') + '</header>' +
+          '<div class="dk-fee">' + esc(v.kind) + ' · ' + esc(v.fee) + '</div>' +
+          (needs ? '<div class="dk-need">사람: ' + esc(needs) + '</div>' : '') + '</article>';
+      }).join("");
+    }
+    if (sum) {
+      var h = d.head || {};
+      sum.innerHTML = "확정 액션 <b>" + ((h.confirmed || []).length) + '건</b> · 사람 손 필요 <b>' +
+        ((h.waiting_human || []).length) + '건</b> · 달러 채널 <b>' + (t.venues || 0) + '곳</b>(이번 회차 ' +
+        (t.cards_this_run || 0) + ') · 열린 공모전 ' + (t.contests_open || 0) + '건 · $5,000+ ' + (t.whales || 0) + '건';
+    }
+    if (when) when.textContent = "갱신 " + hhmm(d.updated_at) + " KST · 회차 " + (d.slot == null ? "—" : d.slot);
+    if (note) {
+      var ck = d.checks || {};
+      note.textContent = (ck.ok ? "✅ 검사 통과 — 역할 8 · 채널 7 · 금칙 표현 0건"
+        : "⛔ 검사 위반 " + ((ck.violations || []).length) + "건") +
+        " · 가입·등록 0원만 · 지갑·계정·제출 버튼은 사람이 누릅니다 · 확인일 " + ((d.venues || [])[0] || {}).verified_at;
+    }
+  }
+
   function load() {
     return Promise.all([
       fetchJson("data/platform-guard.json").catch(function () { return null; }),
-      fetchJson("data/division-of-labor.json").catch(function () { return null; })
+      fetchJson("data/division-of-labor.json").catch(function () { return null; }),
+      fetchJson("data/revenue-desk.json").catch(function () { return null; })
     ]).then(function (r) {
       state.data = r[0];
       state.at = Date.now();
       render();
       renderDivision(r[1]);
+      renderDesk(r[2]);
     });
   }
 

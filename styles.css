@@ -1590,6 +1590,30 @@ body.sheet-open{overflow:hidden}
   .dv-sectors li{font-size:12px}
 }
 
+/* ══ 💵 8대 수익 사냥꾼 데스크 (2026-12-15) — 역할 8 + 달러 톱새 7곳 ══ */
+.desk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dk-card{background:var(--card,#fff);border:1px solid var(--line,#e6e6e6);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.dk-card.is-warn{border-color:#f0c2c2;background:#fff8f8}
+.dk-card header{display:flex;align-items:center;gap:8px}
+.dk-card header b{font-size:13.5px;display:block}
+.dk-card header small{display:block;font-size:10.5px;color:#8a8f98;letter-spacing:.04em}
+.dk-state{margin-left:auto;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:#eef7f1;color:#1f7a4d;border:1px solid #d6ecdd}
+.dk-card.is-warn .dk-state{background:#fff1f1;color:#a33737;border-color:#f3d2d2}
+.dk-now{font-size:12.5px;line-height:1.5;color:#1a2330}
+.dk-rule{font-size:11px;line-height:1.5;color:#8a8f98}
+.desk-venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.dk-venue{border:1px dashed #d8dbe0;border-radius:12px;padding:11px 12px;background:#fbfcfd}
+.dk-venue.on{border-style:solid;border-color:#b9e3cc;background:#f4fbf7}
+.dk-venue header{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.dk-venue header b{font-size:13px}
+.dk-venue .dk-fee{font-size:11px;color:#4b5563;margin-top:5px;line-height:1.45}
+.dk-venue .dk-need{font-size:10.5px;color:#a33737;margin-top:4px;line-height:1.45}
+.dk-venue .dk-ok{font-size:10px;font-weight:900;color:#1f7a4d;margin-left:auto}
+.dk-act{margin:10px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:6px}
+.dk-act li{font-size:12px;line-height:1.5}
+.dk-act li small{display:block;font-size:10.5px;color:#8a8f98}
+@media (max-width:520px){ .desk-grid,.desk-venues{grid-template-columns:1fr} }
+
 /* ══ 5개 화면 구분 (캡틴·나이트·새벽엔진·믿음①·믿음②) — 2026-12-14 ══ */
 .dv-surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:14px;grid-column:1/-1;align-items:start}
 .dv-surface{border:1px dashed #d8dbe0;border-radius:12px;padding:12px 13px;background:#fbfcfd}

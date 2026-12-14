@@ -720,6 +720,20 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     #   전에는 1건만 모자라도 SystemExit 로 회차 전체를 죽였다. 그 결과 다른 트랙 7개가 멀쩡해도
     #   '부분 완료'로 떨어졌다. 이제는 모자란 분야를 shortfalls 에 적어 넘기고,
     #   track_runner 의 자가 복구(격리·대체)와 finalize 의 이월이 그 분야만 정확히 채운다.
+    # 💵 8대 수익 사냥꾼 데스크 (2026-12-15 대표 지시) — 역할 8개의 오늘 판단 + 달러 채널 7곳.
+    #    역할·채널·금지 규칙의 단일 진실 원천은 scripts/revenue_desk.py 다. 여기서는 회차마다
+    #    '지금 실제로 등록·제출할 수 있는 것'과 '사람 손이 필요한 것'을 갈라 화면에 넘긴다.
+    desk = None
+    try:
+        import revenue_desk as RD          # noqa: WPS433
+        desk = RD.build(slot=slot + int(slot_shift or 0), now=now)
+        _t = desk["totals"]
+        print(f"[autopilot] 💵 수익 사냥꾼 데스크 — 확정 {_t['confirmed']}건 · 사람 손 필요 {_t['waiting_human']}건 · "
+              f"달러 채널 {_t['venues']}곳(이번 회차 {_t['cards_this_run']})")
+    except Exception as _exc:               # noqa: BLE001 - 데스크가 없어도 회차는 돈다
+        print(f"[autopilot] 수익 사냥꾼 데스크 건너뜀: {type(_exc).__name__}: {_exc}")
+    venue_n = sum(1 for it in items if it.get("venue_key"))
+
     shortfalls = {cat: CATEGORY_COUNT[cat] - int(counts.get(cat, 0))
                   for cat in ("content", "storefront", "contest", "growth", "youtube",
                               "coupang", "affiliate", "brief")
@@ -789,12 +803,16 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
                 "③ 유튜브 3채널": {"category": "youtube", "items": counts.get("youtube", 0)},
                 "④ 전자책·디지털스토어": {"category": "content+storefront", "items": counts.get("storefront", 0)},
                 "⑤ 고상금 공모전": {"category": "contest", "items": counts.get("contest", 0)},
-                "⑥ 영업·제휴·B2B": {"category": "growth", "items": counts.get("growth", 0) - 1},
+                "⑥ 영업·제휴·B2B": {"category": "growth", "items": max(0, counts.get("growth", 0) - 1 - venue_n)},
                 "⑦ 피클 친구추천": {"category": "growth", "items": 1,
                                   "link": REFERRAL_LINK,
                                   "note": "실제 초대 링크(2026-12-12 열림 확인)를 문구에 그대로 넣습니다. 7일마다 링크·티켓 지급을 점검합니다."},
                 "⑧ 글로벌 무인자동화 발굴": {"category": "growth", "items": 1,
                                           "note": "회차마다 전 세계 마켓플레이스 12개 각도를 돌아가며 새 수익원 1건을 발굴(0원·자체 제작)."},
+                "⑩ 글로벌 달러 틈새 7곳": {"category": "growth", "items": venue_n,
+                                          "venues": ["make.fun", "dealwork.ai", "Taskmarket", "Framer Marketplace",
+                                                     "AIMarket24", "Diaflow Creator Program", "Microns"],
+                                          "note": "회차마다 3곳을 돌려 '제출 패키지' 카드를 만듭니다(0원 가입·자체 창작). 지갑·계정·제출은 사람이 누릅니다."},
                 "⑨ 해외 제휴·광고수익 무인화": {"category": "affiliate", "items": counts.get("affiliate", 0),
                                           "note": "아마존 어소시에이트·K-뷰티 제휴(StyleKorean·Jolse·YesStyle)·Rakuten/Impact·추가 판매 사이트(Medium·Reddit·Quora·Shorts)·AdSense를 6각도로 돌립니다."},
             },
@@ -849,6 +867,7 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
             "targets": len(TARGETS),
             "note": "앱·채널 헬스체크 15곳은 '모니터링' 화면에서만 봅니다(생산 라인과 분리).",
         },
+        "revenue_desk": desk,
         "items": items,
         "pop_templates": pop_templates,
         "ip_policy": {
@@ -1541,6 +1560,17 @@ def main() -> int:
             # 글로벌 누적(global_radar)·당일 보고(daily_report)까지 들어간 최신 객체를 그대로 쓴다.
             f.write(json.dumps(content, ensure_ascii=False, indent=2) + "\n")
         print(f"[autopilot] 저장 → {os.path.relpath(args.out, ROOT)}, {os.path.relpath(args.content_out, ROOT)}")
+        # 💵 수익 사냥꾼 데스크 — 지휘실·결과공간이 읽는 공개 JSON(회차마다 갱신)
+        _desk = content.get("revenue_desk")
+        if _desk:
+            try:
+                import revenue_desk as RD   # noqa: WPS433
+                RD.write(_desk)
+                print(f"[autopilot] 💵 수익 사냥꾼 데스크 → data/revenue-desk.json "
+                      f"(역할 {_desk['totals']['roles']} · 채널 {_desk['totals']['venues']} · "
+                      f"확정 {_desk['totals']['confirmed']})")
+            except Exception as _exc:       # noqa: BLE001
+                print(f"[autopilot] 데스크 파일 쓰기 건너뜀: {type(_exc).__name__}: {_exc}")
         print(f"[autopilot] {stage_pop_queue()}")
         print(f"[autopilot] 당일 업무 보고 → {rep['path']} "
               f"(완료 {rep['totals']['done']} · 업로드 대기 {rep['totals']['queued']} · 생산 {rep['totals']['produced']}) "
@@ -1555,7 +1585,9 @@ def main() -> int:
         except Exception as e:                            # noqa: BLE001
             print(f"[autopilot] 실적 원장 갱신 건너뜀: {type(e).__name__}: {e}")
         try:
-            sys.path.insert(0, HERE)
+            # 2026-12-15 수정: 이 파일에 HERE 상수가 없어 매 회차 NameError 로 100점 게이트가
+            #   조용히 건너뛰어졌다. 스크립트 폴더를 직접 넣는다(이미 위에서 넣었지만 중복은 무해).
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import quality100  # noqa: WPS433
             g = quality100.collect()
             c = g["counts"]

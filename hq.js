@@ -61,7 +61,7 @@
   }
 
   /* ── 데이터 ─────────────────────────────────────────────── */
-  var D = { at: 0, rs: null, tg: null, hold: null, up: null, perf: null, qg: null, live: null, seo: null };
+  var D = { at: 0, rs: null, tg: null, hold: null, up: null, perf: null, qg: null, live: null, seo: null, desk: null };
   var CACHE = {};
   function getJSON(name, force) {
     if (!force && CACHE[name]) return Promise.resolve(CACHE[name]);
@@ -75,10 +75,11 @@
       getJSON("runs-status.json", force), getJSON("three-gate.json", force),
       getJSON("pickle-hold.json", force), getJSON("upgrade-log.json", force),
       getJSON("performance.json", force), getJSON("quality-gate.json", force),
-      getJSON("live-status.json", force), getJSON("seo-status.json", force)
+      getJSON("live-status.json", force), getJSON("seo-status.json", force),
+      getJSON("revenue-desk.json", force)
     ]).then(function (res) {
       D.rs = res[0]; D.tg = res[1]; D.hold = res[2]; D.up = res[3];
-      D.perf = res[4]; D.qg = res[5]; D.live = res[6]; D.seo = res[7];
+      D.perf = res[4]; D.qg = res[5]; D.live = res[6]; D.seo = res[7]; D.desk = res[8];
       D.at = Date.now();
       paintBadges();
       if (MODE === "hq") render();
@@ -357,6 +358,46 @@
       kpi(fmt(c.pickle_queue), "돌파 대기") +
       kpi(up.score != null ? up.score : "—", "자가 업글 점수")));
     bodyEl.appendChild(k);
+
+    /* 💵 8대 수익 사냥꾼 데스크 (2026-12-15 대표 지시) — 역할 8 + 달러 틈새 7곳 */
+    var dk = D.desk || null;
+    var dcard = card("💵 8대 수익 사냥꾼 데스크", "찾고·자르고·만들고·올리는 8역할 + 달러 채널 7곳");
+    if (!dk) {
+      dcard.appendChild(el("div", "hq-empty", "데스크 파일(data/revenue-desk.json)을 읽는 중입니다 — 무인 회차가 한 번 돌면 채워집니다."));
+    } else {
+      var dt = dk.totals || {}, dh = dk.head || {};
+      dcard.appendChild(el("div", "hq-kpis", "" +
+        kpi(fmt(dt.confirmed), "확정 액션") +
+        kpi(fmt(dt.waiting_human), "사람 손 필요") +
+        kpi(fmt(dt.venues), "달러 채널") +
+        kpi(fmt(dt.cards_this_run), "이번 회차 카드") +
+        kpi(fmt(dt.contests_open), "열린 공모전") +
+        kpi(fmt(dt.whales), "$5,000+")));
+      var dchips = el("div", "hq-chips");
+      dchips.style.marginTop = "8px";
+      (dk.venues || []).forEach(function (v) {
+        var chip = el("span", "hq-chip", (v.this_run ? "★ " : "") + v.emoji + " " + v.name);
+        chip.title = v.kind + " · " + v.fee + " · 확인 " + v.verified_at;
+        dchips.appendChild(chip);
+      });
+      dcard.appendChild(dchips);
+      var acts = el("ul", "hq-note");
+      acts.style.margin = "8px 0 0"; acts.style.paddingLeft = "16px";
+      (dh.confirmed || []).slice(0, 5).forEach(function (a) {
+        var li = document.createElement("li");
+        li.innerHTML = "✅ " + esc(a.action) + ' <small style="opacity:.65">— ' + esc(a.who) + "</small>";
+        acts.appendChild(li);
+      });
+      (dh.waiting_human || []).slice(0, 3).forEach(function (a) {
+        var li = document.createElement("li");
+        li.innerHTML = "⏳ " + esc(a.action) + ' <small style="opacity:.65">— 막힘: ' + esc(a.blocked_by) + "</small>";
+        acts.appendChild(li);
+      });
+      if (acts.children.length) dcard.appendChild(acts);
+      dcard.appendChild(el("p", "hq-note", "가입·등록 0원만 · 지갑·계정·제출 버튼은 사람이 누릅니다 · 확인일 " +
+        ((dk.venues || [])[0] || {}).verified_at));
+    }
+    bodyEl.appendChild(dcard);
 
     /* 빠른 명령 */
     var q = card("⚡ 지휘실 즉시 명령", "채팅창에 말해도 되고, 눌러도 됩니다");

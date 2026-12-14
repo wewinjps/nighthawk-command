@@ -42,7 +42,7 @@ KST = timezone(timedelta(hours=9))
 CORE = ["autopilot_sync", "production_bank", "track_runner", "finalize_shards", "live_publish",
         "pending_publish", "speed_gate", "nh_selfheal", "context_memory", "sector_chain"]
 # 있으면 함께 검사하는 모듈(실패는 경고)
-EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", "top50",
+EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", "top50", "revenue_desk",
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate"]
 
@@ -365,6 +365,34 @@ def check_division() -> dict:
         return {"name": "4대 주체 업무 분담", "ok": False, "note": f"검사 중 오류: {type(exc).__name__}: {exc}"[:160]}
 
 
+def check_revenue_desk() -> dict:
+    """8대 수익 사냥꾼 데스크 검사 — 역할 8 · 달러 채널 7 · 0원 가입 · 금칙 표현 0건 (2026-12-15 대표 지시).
+
+    데스크 파일이 낡았거나 손으로 고쳐졌으면 여기서 잡는다. 회차가 돌면 다시 만들어지므로
+    '데이터 없음'은 차단이 아니라 경고다.
+    """
+    try:
+        sys.path.insert(0, HERE)
+        import revenue_desk as RD
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "8대 수익 사냥꾼 데스크", "ok": True, "warning": True,
+                "note": f"데스크 검사기 사용 불가: {type(exc).__name__}"}
+    try:
+        if not os.path.exists(RD.OUT):
+            return {"name": "8대 수익 사냥꾼 데스크", "ok": True, "warning": True,
+                    "note": "data/revenue-desk.json 없음 — 다음 회차가 만듭니다(차단 아님)"}
+        bad = RD.validate()
+        doc = RD._load(RD.OUT, {}) or {}
+        t = doc.get("totals") or {}
+        return {"name": "8대 수익 사냥꾼 데스크", "ok": not bad, "violations": bad[:8],
+                "roles": t.get("roles"), "venues": t.get("venues"),
+                "note": (f"역할 {t.get('roles')} · 달러 채널 {t.get('venues')}곳 · "
+                         f"이번 회차 카드 {t.get('cards_this_run')} · 위반 {len(bad)}건")}
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "8대 수익 사냥꾼 데스크", "ok": False,
+                "note": f"검사 중 오류: {type(exc).__name__}: {exc}"[:160]}
+
+
 def check_top50() -> dict:
     """현재 카드가 TOP50 테마에 닿는지 — 경고만 남긴다(차단 아님)."""
     try:
@@ -421,7 +449,8 @@ def check_banned_copy() -> dict:
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
-              check_security(), check_banned_copy(), check_chain(), check_division(), check_top50()]
+              check_security(), check_banned_copy(), check_chain(), check_division(),
+              check_revenue_desk(), check_top50()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)
