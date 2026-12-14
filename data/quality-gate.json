@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T17:58:07+09:00",
+  "updated_at": "2026-12-14T18:06:29+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -54,7 +54,7 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 19,
+      "count": 20,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,9 +67,9 @@
   ],
   "counts": {
     "scored": 60,
-    "perfect": 19,
+    "perfect": 20,
     "regenerate": 2,
-    "hold": 30,
+    "hold": 29,
     "blocked": 6,
     "done": 0,
     "closed": 3
@@ -734,8 +734,23 @@
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
     "scanned": 60,
-    "blocked": 10,
+    "blocked": 11,
     "items": [
+      {
+        "id": "pp-20261214-1085-grow-0-ng121418",
+        "title": "쿠팡파트너스 — 계산기 글 3편에 제휴 링크",
+        "platform": "제안 메일",
+        "items": {
+          "비밀키": 0,
+          "개인정보": 0,
+          "개인생활": 0,
+          "실행코드": 0,
+          "의심URL": 1
+        },
+        "findings": [
+          "의심 URL · 단축 URL"
+        ]
+      },
       {
         "id": "pp-20261214-0727-cont-0-26121412",
         "title": "Codegeist 2026 — Precedent 심사 대응·보안 설문 마무리",

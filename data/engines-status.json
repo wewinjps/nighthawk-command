@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T17:57:36+09:00",
+  "updated_at": "2026-12-14T18:05:45+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 7340,
         "ok": 46,
-        "fail": 1224,
+        "fail": 1229,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
         "success_rate": 0.036,
         "last_ok_at": "2026-12-14T17:38:54+09:00",
-        "last_at": "2026-12-14T17:49:16+09:00",
+        "last_at": "2026-12-14T17:59:24+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -330.8,
+        "score": -330.9,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -356,16 +356,16 @@
         ],
         "avg_ms": 24025,
         "ok": 16,
-        "fail": 344,
-        "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+        "fail": 345,
+        "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
         "success_rate": 0.044,
         "last_ok_at": "2026-12-14T17:02:14+09:00",
-        "last_at": "2026-12-14T17:41:17+09:00",
+        "last_at": "2026-12-14T17:59:10+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1156.8,
+        "score": -1156.9,
         "rank": 16,
         "speed_ms": 22076,
         "actor": "나이트",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 26791,
         "ok": 114,
-        "fail": 179,
-        "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently",
-        "success_rate": 0.389,
+        "fail": 180,
+        "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
+        "success_rate": 0.388,
         "last_ok_at": "2026-12-14T17:40:12+09:00",
-        "last_at": "2026-12-14T17:40:12+09:00",
+        "last_at": "2026-12-14T17:59:04+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -950.5,
+        "score": -951.8,
         "rank": 15,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 8779,
-        "ok": 370,
-        "fail": 661,
+        "avg_ms": 8790,
+        "ok": 371,
+        "fail": 664,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.359,
-        "last_ok_at": "2026-12-14T17:41:27+09:00",
-        "last_at": "2026-12-14T17:49:29+09:00",
+        "success_rate": 0.358,
+        "last_ok_at": "2026-12-14T17:58:32+09:00",
+        "last_at": "2026-12-14T17:59:40+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -80.1,
+        "score": -81.0,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-14T17:57:36+09:00",
+    "updated_at": "2026-12-14T18:05:45+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -980,19 +980,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 13065,
+      "ms": 15691,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 13055
+          "ms": 15685
         },
         {
           "provider": "Google",
           "model": "gemini-3.6-flash",
-          "ms": 90
+          "ms": 84
         }
       ]
     },
@@ -1143,7 +1143,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-14T17:57:36+09:00",
+    "at": "2026-12-14T18:05:45+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1436,7 +1436,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 91,
+      "pages": 92,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
