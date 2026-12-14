@@ -582,15 +582,19 @@ def synth_audio(style: str, seconds: float, out_wav: str, *, sr: int = 44100,
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# 3-b. 내레이션 (edge-tts · 0원) — 중저음·느린 호흡 45초
+# 3-b. 내레이션 (edge-tts · 0원) — 낮은 톤 · 사람 호흡 45초
 #   벤치마킹(철학하루 2026-12-13): 속사포가 아니라 낮게 깔리는 중저음, 한 문장마다
-#   반 박자 쉼이 있는 읽기. 그래서 rate -12% · pitch -8Hz 로 잡고, 문장 사이에 0.3~0.4초를 둔다.
-#   기계식 TTS 금지 원칙은 '자연스럽지 않은 TTS'를 막는 것이다 — 신경망 음성 + 낮은 톤 + 느린 속도만 쓴다.
+#   반 박자 쉼이 있는 읽기. 처음엔 rate -12% · pitch -8Hz 로 잡았는데, 그 조합은 기계 낭독처럼
+#   늘어지고(InJoon 무음 43%) 2026-12-15 대표가 "넘 말이 ai답다"고 했다. 지금은 Hyunsu 음성에
+#   rate -8~0% · pitch -2Hz, 문장 뒤 무음은 0.18~0.35초 차등(사람은 같은 박자로 말하지 않는다).
+#   기계식 TTS 금지 원칙은 '자연스럽지 않은 TTS'를 막는 것이다 — 신경망 음성 + 낮은 톤 + 자연스러운 호흡만 쓴다.
 # ════════════════════════════════════════════════════════════════════════════
-VOICE = {"ko": "ko-KR-InJoonNeural", "en": "en-US-AndrewNeural",
+VOICE = {"ko": "ko-KR-HyunsuMultilingualNeural", "en": "en-US-AndrewNeural",
          "ja": "ja-JP-KeitaNeural", "es": "es-ES-AlvaroNeural"}
-TTS_RATES = ("-12%", "-6%", "+0%", "+8%")
-TTS_PITCH = "-8Hz"
+# 2026-12-15 — InJoon 은 문장부호마다 1초 남짓을 비우고 느리게 끌어 '낭독'이 됐다(무음 43%).
+#   Hyunsu 는 같은 세대 다국어 신경망 음성으로 쉼이 짧고(28%) 톤이 낮아 대화에 가깝다.
+TTS_RATES = ("-8%", "-4%", "+0%", "+6%")
+TTS_PITCH = "-2Hz"
 
 
 def ensure_tts() -> bool:
@@ -621,6 +625,8 @@ def narration_text(sl: dict) -> str:
 
     화면 자막(head·sub)과 입으로 읽는 말(say)을 따로 둔다 — 자막은 길어도 되지만
     내레이는 한 문장 8~15자여야 45초 안에 무게감 있게 들어간다(철학하루 톤).
+    2026-12-15: 자막을 그대로 읽으면 `~합니다/~입니다` 낭독이 되므로, say 가 없고 문어체면
+    human_voice 규칙 엔진으로 입말로 내려서 읽는다.
     """
     if "say" in sl:
         t = str(sl.get("say") or "").strip()
@@ -628,7 +634,15 @@ def narration_text(sl: dict) -> str:
         t = str(sl.get("head") or "").strip()
     t = re.sub(r"\s*\n\s*", " ", t)
     t = re.sub(r"[—–]", ",", t)
-    return t.strip()
+    t = t.strip()
+    if t and not str(sl.get("say") or "").strip():
+        try:
+            import human_voice as HV
+            if HV.flags(t):
+                t = HV.rule_spoken(t, role=HV.role_of(sl, 0, 1), mark=False)
+        except Exception:                                  # noqa: BLE001
+            pass
+    return t
 
 
 def tts_clip(text: str, out_mp3: str, *, lang: str = "ko", rate: str = TTS_RATES[0]) -> dict:
@@ -720,6 +734,13 @@ def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, *, sr
                                capture_output=True, timeout=120)
             if r.returncode == 0 and r.stdout:
                 pcm = np.frombuffer(r.stdout, dtype="<f4").copy()
+                # 클립 앞뒤의 TTS 잔여 무음을 걷어낸다(쉼은 durs 가 정한다) — 2026-12-15.
+                if len(pcm):
+                    thr = max(float(np.max(np.abs(pcm))) * 0.01, 1e-5)
+                    idx = np.where(np.abs(pcm) > thr)[0]
+                    if len(idx):
+                        pad = int(0.03 * sr)
+                        pcm = pcm[max(0, int(idx[0]) - pad): min(len(pcm), int(idx[-1]) + pad)]
                 fade = int(0.03 * sr)
                 if len(pcm) > fade * 2:
                     pcm[:fade] *= np.linspace(0, 1, fade)

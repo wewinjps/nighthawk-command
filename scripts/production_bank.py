@@ -4331,7 +4331,7 @@ def _yt_book_items(ch: dict, slot: int, wave: int, stamp: str, now: datetime, li
         f"**한 줄** {main.get('one_line')}",
         "",
         "**구성** 훅 1.5초 → 핵심 팩트 20초(2~3초 컷) → 반전 → 여운 → 책 제목 카드 → CTA",
-        f"**길이** {BS.script_seconds(script)}초 · 9:16 1080×1920 · 중저음 내레이션(rate -12%, pitch -8Hz)",
+        f"**길이** {BS.script_seconds(script)}초 · 9:16 1080×1920 · 사람 말 내레이션(Hyunsu · 장면마다 -12~0%)",
         "",
         "**핵심 팩트**",
         rows,

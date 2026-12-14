@@ -148,7 +148,7 @@ GitHub Actions: `.github/workflows/yt-channels.yml` (12:30 / 19:00 / 21:30 KST 3
 - **같은 단위·같은 카테고리끼리만** 비교한다(주방세제 vs 주방세제). 다른 상품군을 섞어 "N배"라고 말하지 않는다.
 - 정가·할인율이 아니라 **단가**로 결론 낸다. 할인율이 높은데 단가가 비싼 사례가 가장 좋은 첫 소재다.
 - 대가성 고지(쿠팡파트너스)는 **영상 자막 · 설명란 · 소개글 3곳 모두**에 넣는다.
-- 내레이션은 `edge-tts ko-KR-InJoonNeural`(+22% 속도) 같은 자연 음성. **기계식 TTS 금지**. 배경음은 생성 음원을 -20dB 이하로 깔고 음성에 리미터를 건다.
+- 내레이션은 `edge-tts` 의 `ko-KR-HyunsuMultilingualNeural`(pitch -2Hz, 장면마다 rate -12~0%) 을 쓰고, 대본은 `scripts/human_voice.py` 가 입말로 다시 쓴다. **기계식 TTS 금지**(문장부호마다 1초씩 비우는 InJoon 낭독은 2026-12-15 폐기). 배경음은 생성 음원을 -20dB 이하로 깔고 음성에 리미터를 건다.
 - 렌더 뒤 **프레임을 캡처해 자막 겹침·잘림을 눈으로 검수**한 다음 올린다.
 
 **제작 파이프라인** — `deliverables/tiktok-dangahunter/build/`

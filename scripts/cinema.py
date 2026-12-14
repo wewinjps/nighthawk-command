@@ -918,38 +918,118 @@ def audio_seconds(path: str) -> float:
         return 0.0
 
 
+def _tts_text(sl: dict) -> str:
+    """장면에서 입으로 읽을 문장 — say 가 있으면 그걸, 빈 문자열이면 침묵(호흡), 없으면 head."""
+    t = str(sl.get("say") if "say" in sl else sl.get("head") or "")
+    t = re.sub(r"\s*[\n\r—–]\s*", " ", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
+def humanize_slides(script: dict, ch: dict, workdir: str) -> dict:
+    """장면의 `say` 를 사람 말로 다시 쓴다(human_voice) — 같은 문안·같은 결과는 캐시."""
+    if not HUMAN_VOICE:
+        return {"ok": False, "why": "HUMAN_VOICE=0"}
+    try:
+        import human_voice as HV
+    except Exception as exc:                              # noqa: BLE001 - 모듈 없으면 옛 경로
+        log(f"사람 말 엔진 없음: {type(exc).__name__}")
+        return {"ok": False, "why": "no module"}
+    slides_in = list(script.get("slides") or [])
+    if not slides_in:
+        return {"ok": False, "why": "no slides"}
+    cache = os.path.join(workdir, "_voice", "say.json")
+    key = abs(hash(json.dumps([[str(s.get("head") or ""), str(s.get("sub") or ""),
+                               str(s.get("say") if "say" in s else "\u0000")]
+                              for s in slides_in], ensure_ascii=False))) % 10 ** 9
+    old = load(cache, {})
+    if old.get("key") == key and len(old.get("says") or []) == len(slides_in):
+        says, source = old["says"], old.get("source", "cache")
+        heads = old.get("heads") or []
+    else:
+        res = HV.humanize(script, ch, force=True, budget_s=54.0)
+        says = res.get("says") or []
+        heads = res.get("heads") or []
+        source = res.get("source") or "none"
+        if len(says) == len(slides_in):
+            save(cache, {"key": key, "says": says, "heads": heads, "source": source})
+        log(f"사람 말 — {source} · 문어체 {res.get('flags_before')}건 → "
+            f"{res.get('flags_after')}건 · 예상 {res.get('estimate_s')}초")
+    slides = []
+    for i, (sl, say) in enumerate(zip(slides_in, says)):
+        sl2 = dict(sl)
+        sl2["say"] = say
+        if i < len(heads) and str(heads[i] or "").strip():
+            sl2["head"] = heads[i]
+        slides.append(sl2)
+    return {"ok": len(slides) == len(slides_in), "slides": slides, "source": source}
+
+
+def _rate_bump(rate: str, bump: int) -> str:
+    try:
+        v = int(str(rate).strip().replace("%", "").replace("+", ""))
+    except ValueError:
+        v = -6
+    v = max(-14, min(6, v + bump))
+    return f"{v:+d}%"
+
+
 def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[float],
                    max_total: float = 58.0) -> dict:
-    """장면별 문장 → 음성 클립 + 장면 길이. 말이 끝난 뒤 반 박자 호흡을 남긴다."""
+    """장면별 문장 → 음성 클립 + 장면 길이.
+
+    2026-12-15 개편(대표 "넘 말이 ai답다"):
+      ① `say` 가 문어체면 사람 말로 다시 쓴다(human_voice — LLM 1순위, 규칙 폴백).
+      ② 장면마다 속도·음높이를 조금씩 다르게 준다(`HV.pace`) — 같은 속도로 읽으면 낭독이 된다.
+      ③ 문장 뒤 무음을 고정 0.42초에서 0.18~0.35초 차등으로 바꿨다(호흡).
+      ④ 그래도 길면 장면을 지우기 전에 전장을 +3%p씩 빠르게 해 본다(내용이 먼저다).
+    """
     lang = str((ch.get("global") or {}).get("primary") or ch.get("language") or "ko")
     slides = list(script.get("slides") or [])
     cache = _tts_cache_dir(workdir)
-    rates = ("-10%", "-6%", "-2%", "+4%")
-    last_err = ""
     if not ensure_tts():
         return {"ok": False, "error": "내레이션 엔진(edge-tts) 없음 — pip install edge-tts 필요"}
+    hv = humanize_slides(script, ch, workdir)
+    if hv.get("ok"):
+        slides = hv["slides"]
+    try:
+        import human_voice as HV
+    except Exception:                                     # noqa: BLE001
+        HV = None
     from concurrent.futures import ThreadPoolExecutor
+    voice = VOICE.get(lang, VOICE["ko"])
+    last_err = ""
 
-    def _one(args):
-        i, sl, rate = args
-        txt = str(sl.get("say") if "say" in sl else sl.get("head") or "")
-        txt = re.sub(r"\s*[\n—–]\s*", " ", txt).strip()
+    def pace_of(i: int, txt: str) -> dict:
+        if HV:
+            return HV.pace(i, HV.role_of(slides[i], i, len(slides)), txt, base_pitch=int(TTS_PITCH.split("Hz")[0]))
+        return {"rate": "-6%", "pitch": TTS_PITCH, "gap": 0.24}
+
+    def _one(job):
+        i, txt, rate, pitch = job
         if not txt:
             return (i, "", 0.0, "")
-        key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:40]
-        out = os.path.join(cache, f"{lang}-{abs(hash(txt)) % 99999}-{key}-{rate.strip('%+-')}.mp3")
-        c = speak(txt, out, lang=lang, rate=rate)
+        key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:32]
+        tag = re.sub(r"[^0-9A-Za-z]+", "", voice)[-10:]
+        out = os.path.join(cache, f"{lang}-{tag}-{abs(hash(txt)) % 99999}-{key}-"
+                                  f"{rate.strip('%+-')}-{pitch.strip('Hz+-').replace('-', 'm')}.mp3")
+        c = speak(txt, out, lang=lang, rate=rate, pitch=pitch)
         if not c.get("ok"):
             return (i, "", 0.0, c.get("error") or "")
         return (i, c["path"], audio_seconds(c["path"]), "")
 
-    for rate in rates[:2]:
+    for bump in (0, 3, 6):
+        jobs = []
+        for i, sl in enumerate(slides):
+            txt = _tts_text(sl)
+            pc = pace_of(i, txt) if txt else {"rate": "-6%", "pitch": TTS_PITCH, "gap": 0.24}
+            jobs.append((i, txt, _rate_bump(pc["rate"], bump), pc["pitch"]))
         with ThreadPoolExecutor(max_workers=6) as pool:
-            rows = list(pool.map(_one, [(i, sl, rate) for i, sl in enumerate(slides)]))
+            rows = list(pool.map(_one, jobs))
         rows.sort(key=lambda r: r[0])
         clips, durs = [], []
         for i, sl in enumerate(slides):
             row = rows[i]
+            gap = float(pace_of(i, jobs[i][1])["gap"]) if jobs[i][1] else 0.24
             if not row[1]:
                 if row[3]:
                     last_err = row[3]
@@ -957,13 +1037,15 @@ def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[floa
                 durs.append(base_durs[i] if i < len(base_durs) else 4.0)
                 continue
             clips.append(row[1])
-            durs.append(round(max(1.8, float(row[2]) + 0.42), 2))
+            durs.append(round(max(1.6, float(row[2]) + gap), 2))
         total = sum(durs)
         if not any(clips):
             return {"ok": False, "error": "내레이션 음성 0건 — " + (last_err or "edge-tts 실패")}
         if total <= max_total:
             return {"ok": True, "clips": clips, "durs": durs, "seconds": round(total, 2),
-                    "slides": slides, "lang": lang, "rate": rate, "voice": VOICE.get(lang)}
+                    "slides": slides, "lang": lang, "rate": f"{bump:+d}%p", "voice": voice,
+                    "voice_source": hv.get("source"),
+                    "paces": [{"i": j[0], "rate": j[2], "pitch": j[3]} for j in jobs]}
 
         # ── 너무 길면 속도를 더 올리는 대신 '장면을 줄인다'. 첫 장면(훅)과 마지막(여운)은 남기고
         #    가운데 팩트 장면부터 덜어낸다(17장짜리 책 문안이 60초를 넘지 않게).
@@ -976,15 +1058,32 @@ def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[floa
             return {"ok": True, "clips": [clips[i] for i in keep],
                     "durs": [durs[i] for i in keep], "slides": [slides[i] for i in keep],
                     "seconds": round(sum(durs[i] for i in keep), 2), "trimmed": len(slides) - len(keep),
-                    "lang": lang, "rate": rate, "voice": VOICE.get(lang)}
+                    "lang": lang, "rate": f"{bump:+d}%p", "voice": voice,
+                    "voice_source": hv.get("source")}
     return {"ok": False, "error": f"내레이션이 {max_total}초를 넘습니다 — " + (last_err or "문장이 깁니다")}
+
+
+def _trim_silence(pcm, sr: int, thr_db: float = -40.0, pad: float = 0.03):
+    """클립 앞뒤의 무음을 걷어낸다 — TTS 가 남긴 0.2~0.5초 공백 위에 또 끼워 넣으면
+    문장마다 숨이 끊긴 것처럼 들린다(2026-12-15). 쉼은 우리가 간격으로 정한다."""
+    import numpy as np
+    if not len(pcm):
+        return pcm
+    thr = max(float(np.max(np.abs(pcm))) * (10 ** (thr_db / 20.0)), 1e-5)
+    idx = np.where(np.abs(pcm) > thr)[0]
+    if not len(idx):
+        return pcm
+    a = max(0, int(idx[0]) - int(pad * sr))
+    b = min(len(pcm), int(idx[-1]) + int(pad * sr))
+    return pcm[a:b]
 
 
 def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, sr: int = 44100,
                         starts: list[float] | None = None) -> dict:
-    """문장 음성을 장면 시작점에 놓고, 문장 사이에 자연스러운 호흡을 둔다.
+    """문장 음성을 장면 시작점에 놓고, 문장 사이에 사람 정도의 숨을 둔다.
 
     starts 를 주면 그 시각에 문장을 앉힌다(장면 전환 xfade 로 영상이 짧아진 만큼 보정).
+    간격은 `durs - 클립길이` 로 이미 정해져 있다(plan_narration 이 장면마다 0.18~0.35초).
     """
     import numpy as np
     ff = ffmpeg()
@@ -997,11 +1096,14 @@ def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, sr: i
                                 "-ar", str(sr), "-"], capture_output=True, timeout=180)
             if r.returncode == 0 and r.stdout:
                 pcm = np.frombuffer(r.stdout, dtype="<f4").copy()
-                fade = int(0.02 * sr)
+                pcm = _trim_silence(pcm, sr)
+                fade = int(0.015 * sr)
                 if len(pcm) > fade * 2:
                     pcm[:fade] *= np.linspace(0, 1, fade)
                     pcm[-fade:] *= np.linspace(1, 0, fade)
-                at = (starts[k] if starts and k < len(starts) else t) + 0.10
+                # 첫 머리를 0.06~0.13초로 흐들어 기계적으로 같은 박자에 앉는 느낌을 지운다.
+                lead = 0.06 + ((abs(hash(str(k) + str(len(pcm)))) % 8) * 0.01)
+                at = (starts[k] if starts and k < len(starts) else t) + lead
                 i0 = int(round(at * sr))
                 i1 = min(len(buf), i0 + len(pcm))
                 buf[i0:i1] += pcm[:i1 - i0]
@@ -1213,6 +1315,15 @@ def scene_durations(script: dict, *, narration: dict | None = None) -> list[floa
     return durs
 
 
+def _speech_report(script: dict) -> dict:
+    """말투 점검표(문어체 0건이어야 한다) — 결과 JSON 에 남겨 회귀를 잡는다."""
+    try:
+        import human_voice as HV
+        return HV.report(script)
+    except Exception:                                     # noqa: BLE001
+        return {}
+
+
 def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
            size=(1080, 1920), narration: dict | None = None, with_narration: bool = True,
            keep: bool = True, with_images: bool = True, max_images: int = 2,
@@ -1319,7 +1430,10 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
                                           "seconds": s["seconds"], "bg": s.get("bg_source")} for s in scenes],
               "visuals": visual_info,
               "narration": ({"voice": narration.get("voice"), "rate": narration.get("rate"),
-                             "lang": narration.get("lang")} if narration and narration.get("ok") else None),
+                             "lang": narration.get("lang"), "voice_source": narration.get("voice_source"),
+                             "seconds": narration.get("seconds"), "trimmed": narration.get("trimmed")}
+                            if narration and narration.get("ok") else None),
+              "speech": _speech_report(script),
               "audio": {"style": style, "mastered": mt.get("measured")},
               "size": list(size), "at": now().isoformat(timespec="seconds")}
     if not keep:

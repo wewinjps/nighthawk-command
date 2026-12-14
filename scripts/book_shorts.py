@@ -268,7 +268,7 @@ def build_script(book: dict) -> dict:
         if sl.get("say") == "":
             sl["sec"] = 2.2 if str(sl.get("kicker") or "").startswith(KICKER["fact"]) else 2.6
 
-    return {
+    script = {
         "id": sid, "format": "book_fact_20s", "slide_sec": SEC["fact"], "narration": True,
         "book_id": book["id"], "book_title": book.get("title"), "book_author": book.get("author"),
         "book_search": search_url(book), "book_link": BOOK_LINK,
@@ -280,6 +280,25 @@ def build_script(book: dict) -> dict:
         "themes": (book.get("themes") or ["books"]) + ["books"],
         "made_at": now().isoformat(timespec="seconds"),
     }
+    return spoken(script)
+
+
+def spoken(script: dict, ch_key: str = CHANNEL) -> dict:
+    """대본을 태어날 때부터 '사람 말'로 — 화면 자막은 짧은 구절, 읽는 말은 입말(2026-12-15).
+
+    전에는 `say` 를 비워 두고 화면 자막(head)을 그대로 읽어서 `~합니다/~입니다` 낭독이 됐다.
+    LLM(무료 등급)이 1순위, 실패하면 human_voice 규칙 엔진으로 내려간다(둘 다 0원).
+    """
+    try:
+        sys.path.insert(0, HERE)
+        import human_voice as HV
+    except Exception:                                      # noqa: BLE001 - 엔진이 없으면 옛 문안 그대로
+        return script
+    ch = (load(CONFIG, {}).get("channels") or {}).get(ch_key) or {}
+    try:
+        return HV.apply_to_script(script, ch)
+    except Exception:                                      # noqa: BLE001
+        return script
 
 
 def script_seconds(script: dict) -> float:
@@ -527,8 +546,8 @@ def pending_item(script: dict, made: dict, queue: dict) -> dict:
         t += d
     body = "\n".join([
         f"**책** {script.get('book_title')} · {script.get('book_author')}",
-        "**형식** 9:16 세로 1080×1920 · 약 45초 · 중앙 굵은 자막 2~3초 컷 · 중저음 내레이션(ko-KR 남성, "
-        f"rate {(made.get('narration') or {}).get('rate', '-12%')}, pitch -8Hz)",
+        "**형식** 9:16 세로 1080×1920 · 약 45초 · 중앙 굵은 자막 2~3초 컷 · 사람 말 내레이션"
+        f"(ko-KR-HyunsuMultilingualNeural, 장면마다 rate -12~0%, pitch -2Hz, 쉼 0.18~0.35초)",
         "**구성** 훅 1.5초 → 핵심 팩트 → 반전 → 여운 → 책 제목 카드 → CTA(고정 댓글 링크)",
         "",
         "**초 단위 대본**",
