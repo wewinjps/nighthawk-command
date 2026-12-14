@@ -52,6 +52,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import i18n_global as I18N          # 다국어 사전·hreflang·에셋 (2026-12-14 #36808)
+import i18n_products as I18NP
+
 SITE = "https://wewinjps.github.io/nighthawk-command"
 CATALOG = os.path.join(ROOT, "data", "purchase-catalog.json")
 STATUS = os.path.join(ROOT, "data", "seo-status.json")
@@ -120,6 +123,19 @@ def page_url(p: dict) -> str:
     return f"{SITE}/shop/{p['slug']}.html"
 
 
+def alt_urls(url: str) -> dict:
+    """같은 페이지의 언어별 주소(사이트맵 xhtml:link·og 대체 링크용)."""
+    return {l["hreflang"]: I18N.lang_url(url, l["code"]) for l in I18N.LANGS}
+
+
+def i18n_scripts(prefix: str = "") -> str:
+    """문구·상품 사전 → 런타임 순서로 넣는다(defer 는 문서 순서대로 실행된다)."""
+    p = prefix
+    return (f'<script src="{p}data/i18n-strings.js" defer></script>\r\n'
+            f'<script src="{p}data/i18n-catalog.js" defer></script>\r\n'
+            f'<script src="{p}i18n-global.js" defer></script>')
+
+
 # ── 광고 블록 HTML ───────────────────────────────────────────────────────────
 AD_CSS = """
 <style>
@@ -153,33 +169,43 @@ AD_CSS = """
 
 
 def ad_block(p: dict, *, rank: str = "") -> str:
-    """상단 광고형 전환 블록 + 모바일 하단 고정 바."""
+    """상단 광고형 전환 블록 + 모바일 하단 고정 바.
+
+    다국어 슬롯(data-slot)을 달아 두면 i18n-global.js 가 접속 언어로 다시 그린다.
+    자바스크립트가 없어도 한국어 원문 그대로 보인다(점진적 향상).
+    """
     url = p["url"]
+    slug, store = esc(p["slug"]), esc(p.get("store", ""))
+    price = esc(price_txt(p))
     outs = "".join(f'<li>{esc(o)}</li>' for o in p["outcomes"][:3])
-    trust = "".join(f"<li>{esc(t)}</li>" for t in p["trust"][:3])
+    trust = "".join("<li>" + esc(x) + "</li>" for x in (
+        I18N.ui("trust_instant"),
+        I18N.ui("trust_secure").replace("{store}", p.get("store", "")),
+        I18N.ui("trust_refund").replace("{store}", p.get("store", "")),
+    ))
     alts = ""
     if p.get("alt"):
         links = " · ".join(f'<a href="{esc(a["url"])}" target="_blank" rel="noopener sponsored">{esc(a["store"])} {esc(a.get("price_label",""))}</a>'
                            for a in p["alt"][:3])
-        alts = f'<p class="nhad-alt">다른 판매처에서도 구매할 수 있습니다 — {links}</p>'
-    top_rank = f'<b>{esc(rank)}</b>' if rank else "<b>즉시 다운로드</b>"
+        alts = (f'<p class="nhad-alt"><span data-slot="ad-alt-prefix">{esc(I18N.ui("ad_alt_prefix"))}</span> {links}</p>')
+    top_rank = f'<b data-slot="ad-badge">{esc(rank)}</b>' if rank else f'<b data-slot="ad-badge">{esc(I18N.ui("ad_instant"))}</b>'
     return f"""{MARK_B}
 {AD_CSS}
-<section class="nhad" id="nhAd" aria-label="구매 안내">
-  <div class="nhad-top"><span>{esc(p.get('store','판매처'))} 판매 중</span>{top_rank}<span>결제 후 바로 받습니다</span></div>
+<section class="nhad" id="nhAd" aria-label="구매 안내" data-nhad="{slug}" data-store="{store}" data-price="{price}" data-rank="{esc(rank)}">
+  <div class="nhad-top"><span data-slot="ad-store">{store} 판매 중</span>{top_rank}<span data-slot="ad-after">결제 후 바로 받습니다</span></div>
   <div class="nhad-body">
-    <h2 class="nhad-h">{ad_headline(p)}</h2>
-    <ul class="nhad-c">{outs}</ul>
-    <div class="nhad-price"><b>{esc(price_txt(p))}</b><span>{esc(p.get('value',''))}</span></div>
-    <a class="nhad-cta" href="{esc(url)}" target="_blank" rel="noopener sponsored">
-      지금 바로 구매하기 · {esc(price_txt(p))} →
+    <h2 class="nhad-h" data-slot="ad-head">{ad_headline(p)}</h2>
+    <ul class="nhad-c" data-slot="ad-outs">{outs}</ul>
+    <div class="nhad-price"><b data-slot="ad-price">{price}</b><span data-slot="ad-value">{esc(p.get('value',''))}</span></div>
+    <a class="nhad-cta" href="{esc(url)}" target="_blank" rel="noopener sponsored" data-slot="ad-cta">
+      지금 바로 구매하기 · {price} →
       <small>{esc(p.get('store',''))}에서 결제 · 즉시 다운로드</small>
     </a>
     {alts}
-    <ul class="nhad-trust">{trust}</ul>
+    <ul class="nhad-trust" data-slot="ad-trust">{trust}</ul>
   </div>
 </section>
-<div class="nhad-sticky"><a href="{esc(url)}" target="_blank" rel="noopener sponsored">지금 바로 구매하기 · {esc(price_txt(p))} <small>→</small></a></div>
+<div class="nhad-sticky" data-nhad="{slug}" data-store="{store}" data-price="{price}"><a href="{esc(url)}" target="_blank" rel="noopener sponsored" data-slot="ad-cta">지금 바로 구매하기 · {price} <small>→</small></a></div>
 {MARK_E}"""
 
 
@@ -273,7 +299,7 @@ PRODUCT_TPL = """<!doctype html>
 <meta name="keywords" content="{keywords}">
 <meta name="author" content="MoneyArchiveLab">
 <meta property="og:site_name" content="MoneyArchiveLab">
-<meta property="og:locale" content="ko_KR">
+{og_locales}
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{meta_title}">
 <meta property="og:description" content="{meta_desc}">
@@ -283,14 +309,14 @@ PRODUCT_TPL = """<!doctype html>
 <meta name="twitter:title" content="{meta_title}">
 <meta name="twitter:description" content="{meta_desc}">
 <meta name="twitter:image" content="{icon}">
-<link rel="alternate" hreflang="ko" href="{url}">
-<link rel="alternate" hreflang="x-default" href="{url}">
+{hreflang}
 {ld}
+{i18n_head}
 <style>
 body{{margin:0;background:#f6f7f9;color:#12161c;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}}
 .wrap{{max-width:760px;margin:0 auto;padding:18px 16px 40px}}
 a.brand{{display:inline-block;font-weight:900;color:#0f6b4f;text-decoration:none;font-size:14px;margin-bottom:10px}}
-nav.hub{{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}}
+nav.hub{{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-bottom:14px;padding-right:76px}}
 nav.hub a{{color:#475467;text-decoration:none}}
 nav.hub a:hover{{color:#0f6b4f}}
 h1{{font-size:clamp(21px,4.6vw,27px);line-height:1.3;margin:6px 0 8px;letter-spacing:-.02em}}
@@ -306,48 +332,49 @@ footer{{margin-top:24px;font-size:12px;color:#667085;line-height:1.7}}
 footer a{{color:#0f6b4f}}
 </style>
 </head>
-<body>
-<div class="wrap">
-  <a class="brand" href="../index.html">MoneyArchiveLab · 나이트호크</a>
+<body data-nh-page="product" data-ko-title="{meta_title}">
+<div class="wrap" data-nh-product="{slug}" data-price="{price}" data-store="{store}">
+  <a class="brand" href="../index.html" data-i18n="brand">MoneyArchiveLab · 나이트호크</a>
   <nav class="hub">
-    <a href="../shop.html">전체 구매 목록</a>
-    <a href="../deals.html">오늘의 특가</a>
-    <a href="../live-tools/index.html">무료 계산기 19종</a>
-    <a href="../guides/index.html">가이드</a>
+    <a href="../shop.html" data-i18n="nav_shop">전체 구매 목록</a>
+    <a href="../deals.html" data-i18n="nav_deals">오늘의 특가</a>
+    <a href="../live-tools/index.html" data-i18n="nav_tools">무료 계산기 19종</a>
+    <a href="../guides/index.html" data-i18n="nav_guides">가이드</a>
   </nav>
-  <h1>{title}</h1>
-  <p class="lede">{pain}</p>
+  <h1 data-slot="title">{title}</h1>
+  <p class="lede" data-slot="pain">{pain}</p>
 {ad}
   <section class="card">
-    <h2>이 자료에 들어 있는 것</h2>
+    <h2 data-i18n="p_what">이 자료에 들어 있는 것</h2>
     <table>
-      <tr><th>형태</th><td>{value}</td></tr>
-      <tr><th>판매처</th><td>{store}</td></tr>
-      <tr><th>가격</th><td><b>{price}</b></td></tr>
-      <tr><th>받는 방법</th><td>결제 직후 내려받기(배송 없음)</td></tr>
-      <tr><th>확인일</th><td>{verified}</td></tr>
+      <tr><th data-i18n="p_form">형태</th><td data-slot="value">{value}</td></tr>
+      <tr><th data-i18n="p_store">판매처</th><td data-slot="store">{store}</td></tr>
+      <tr><th data-i18n="p_price">가격</th><td><b data-slot="price">{price}</b></td></tr>
+      <tr><th data-i18n="p_how">받는 방법</th><td data-i18n="p_how_val">결제 직후 내려받기(배송 없음)</td></tr>
+      <tr><th data-i18n="p_verified">확인일</th><td>{verified}</td></tr>
     </table>
   </section>
   <section class="card">
-    <h2>누구에게 맞나요</h2>
-    <ul>
+    <h2 data-i18n="p_who">누구에게 맞나요</h2>
+    <ul data-slot="who">
       <li>{pain}</li>
       <li>{out1}</li>
       <li>{out2}</li>
     </ul>
   </section>
   <section class="card">
-    <h2>자주 묻는 질문</h2>
-    <ul>
+    <h2 data-i18n="p_faq">자주 묻는 질문</h2>
+    <ul data-slot="faq">
       <li><b>어디서 결제하나요?</b> {store}에서 결제합니다. 위 버튼을 누르면 그 상품 결제 화면으로 바로 이동합니다.</li>
       <li><b>언제 받나요?</b> 디지털 상품이라 결제 직후 받습니다.</li>
+      <li><b>무엇이 들어 있나요?</b> {value}. 이 페이지의 체크리스트 3줄이 실제로 들어 있는 내용입니다.</li>
       <li><b>환불은?</b> 각 판매처의 환불 정책을 따릅니다.</li>
     </ul>
   </section>
-  <p class="notice">{disclosure}</p>
+  <p class="notice" data-i18n="shop_notice">{disclosure}</p>
   <footer>
-    <p>이 페이지는 자동 발행·자동 검증됩니다. 가격·재고는 판매처 화면이 기준입니다. 개인정보(이름·연락처·주소)는 받지 않습니다.</p>
-    <p>© 2026 MoneyArchiveLab · <a href="../shop.html">전체 상품</a> · <a href="../index.html">현황판</a></p>
+    <p data-i18n="p_footer1">이 페이지는 자동 발행·자동 검증됩니다. 가격·재고는 판매처 화면이 기준입니다. 개인정보(이름·연락처·주소)는 받지 않습니다.</p>
+    <p><span data-i18n="p_footer2">© 2026 MoneyArchiveLab</span> · <a href="../shop.html" data-i18n="nav_shop">전체 상품</a> · <a href="../index.html" data-i18n="nav_status">현황판</a></p>
   </footer>
 </div>
 </body>
@@ -365,9 +392,13 @@ def build_product_page(p: dict) -> str:
         meta_title=esc(p["meta_title"]), meta_desc=esc(p["meta_desc"]), url=page_url(p),
         keywords=esc(", ".join(p.get("tags", []) + [p["title"], "즉시 다운로드", p.get("store", "")])),
         og_type="book" if p.get("type") == "Book" else "product",
-        icon=ICON, ld=ld, title=esc(p["title"]), pain=esc(p["pain"]), ad=ad_block(p),
+        og_locales=I18N.og_locales("ko"),
+        hreflang=I18N.hreflang_links(page_url(p)),
+        i18n_head=i18n_scripts("../"),
+        icon=ICON, ld=ld, slug=esc(p["slug"]), title=esc(p["title"]), pain=esc(p["pain"]), ad=ad_block(p),
         value=esc(p.get("value", "")), store=esc(p.get("store", "")), price=esc(price_txt(p)),
-        verified=esc(p.get("verified", "")), out1=esc(p["outcomes"][0]), out2=esc(p["outcomes"][1] if len(p["outcomes"]) > 1 else ""),
+        verified=esc(p.get("verified", "")),
+        out1=esc(p["outcomes"][0]), out2=esc(p["outcomes"][1] if len(p["outcomes"]) > 1 else ""),
         disclosure=esc(DISCLOSURE))
 
 
@@ -378,13 +409,13 @@ def build_shop(cat: dict) -> str:
         alt = ""
         if p.get("alt"):
             alt = " · " + " / ".join(f'{esc(a["store"])} {esc(a.get("price_label",""))}' for a in p["alt"][:2])
-        cards.append(f"""  <article class="p">
-    <h3><a href="shop/{esc(p['slug'])}.html">{esc(p['title'])}</a></h3>
-    <p class="p-pain">{esc(p['pain'])}</p>
-    <ul>{''.join(f'<li>{esc(o)}</li>' for o in p['outcomes'][:2])}</ul>
-    <div class="p-row"><b>{esc(price_txt(p))}</b><span>{esc(p.get('store',''))}{alt}</span></div>
-    <a class="p-btn" href="{esc(p['url'])}" target="_blank" rel="noopener sponsored">지금 바로 구매하기 · {esc(price_txt(p))} →</a>
-    <a class="p-detail" href="shop/{esc(p['slug'])}.html">자세히 보기</a>
+        cards.append(f"""  <article class="p" data-nh-product="{esc(p['slug'])}" data-price="{esc(price_txt(p))}" data-store="{esc(p.get('store',''))}">
+    <h3><a href="shop/{esc(p['slug'])}.html" data-slot="title">{esc(p['title'])}</a></h3>
+    <p class="p-pain" data-slot="pain">{esc(p['pain'])}</p>
+    <ul data-slot="outs">{''.join(f'<li>{esc(o)}</li>' for o in p['outcomes'][:2])}</ul>
+    <div class="p-row"><b data-slot="price">{esc(price_txt(p))}</b><span data-slot="store">{esc(p.get('store',''))}{alt}</span></div>
+    <a class="p-btn" href="{esc(p['url'])}" target="_blank" rel="noopener sponsored" data-slot="cta">지금 바로 구매하기 · {esc(price_txt(p))} →</a>
+    <a class="p-detail" href="shop/{esc(p['slug'])}.html" data-slot="detail">자세히 보기</a>
   </article>""")
     item_list = {
         "@context": "https://schema.org", "@type": "ItemList",
@@ -394,27 +425,29 @@ def build_shop(cat: dict) -> str:
     }
     cheapest = min(ps, key=lambda x: (x["price"] if x.get("currency") == "USD" else x["price"] / 1300))
     top = ad_block(cheapest, rank=f"최저 {price_txt(cheapest)}")
+    n = len(ps)
     return f"""<!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>바로 구매할 수 있는 자료 전체 — 가계부·전자책·계산서·AI 키트 | MoneyArchiveLab</title>
-<meta name="description" content="결제하면 바로 받는 자료 {len(ps)}종을 한 페이지에. 가계부 엑셀, 배당 트래커, 전자책, 계산서, AI 키트. 가격과 판매처를 그대로 적었습니다.">
+<title>{I18N.ui('shop_title')}</title>
+<meta name="description" content="{esc(I18N.ui('shop_meta').replace('{n}', str(n)))}">
 <link rel="canonical" href="{SITE}/shop.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
+{I18N.og_locales('ko')}
 <meta property="og:type" content="website">
-<meta property="og:title" content="바로 구매할 수 있는 자료 {len(ps)}종 — 가계부·전자책·계산서·AI 키트">
+<meta property="og:title" content="바로 구매할 수 있는 자료 {n}종 — 가계부·전자책·계산서·AI 키트">
 <meta property="og:description" content="결제 즉시 다운로드. 가격·판매처를 그대로 적었습니다. 죽은 링크 없이 판매처로 바로 이동합니다.">
 <meta property="og:url" content="{SITE}/shop.html">
 <meta property="og:image" content="{ICON}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ko" href="{SITE}/shop.html">
-<link rel="alternate" hreflang="x-default" href="{SITE}/shop.html">
+{I18N.hreflang_links(SITE + '/shop.html')}
 {ld_json(item_list)}
+{i18n_scripts("")}
 <style>
 body{{margin:0;background:#f6f7f9;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#12161c}}
 .wrap{{max-width:900px;margin:0 auto;padding:18px 16px 48px}}
 a.brand{{font-weight:900;color:#0f6b4f;text-decoration:none;font-size:14px}}
-h1{{font-size:clamp(22px,4.8vw,30px);margin:8px 0 6px;letter-spacing:-.02em}}
+h1{{font-size:clamp(22px,4.8vw,30px);margin:8px 0 6px;letter-spacing:-.02em;padding-right:76px}}
 .lede{{color:#475467;margin:0 0 16px;line-height:1.6}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}}
 .p{{background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:14px;display:flex;flex-direction:column}}
@@ -428,15 +461,16 @@ h1{{font-size:clamp(22px,4.8vw,30px);margin:8px 0 6px;letter-spacing:-.02em}}
 .p-detail{{display:block;text-align:center;color:#0f6b4f;font-size:12.5px;margin-top:6px;text-decoration:none}}
 .notice{{font-size:12.5px;color:#667085;line-height:1.7;margin-top:20px}}
 </style></head>
-<body><div class="wrap">
-<a class="brand" href="index.html">MoneyArchiveLab · 나이트호크</a>
-<h1>결제하면 바로 받는 자료 {len(ps)}종</h1>
-<p class="lede">가격과 판매처를 그대로 적었습니다. 버튼을 누르면 그 판매처의 결제 화면으로 바로 이동합니다. 준비 중인 상품은 넣지 않았습니다.</p>
+<body data-nh-page="shop" data-vars='{{"n":{n}}}' data-ko-title="{esc(I18N.ui('shop_title'))}">
+<div class="wrap">
+<a class="brand" href="index.html" data-i18n="brand">MoneyArchiveLab · 나이트호크</a>
+<h1 data-slot="shop-h1">{esc(I18N.ui('shop_h1').replace('{n}', str(n)))}</h1>
+<p class="lede" data-slot="shop-lede">{esc(I18N.ui('shop_lede'))}</p>
 {top}
 <div class="grid">
 {chr(10).join(cards)}
 </div>
-<p class="notice">{esc(DISCLOSURE)}</p>
+<p class="notice" data-i18n="shop_notice">{esc(DISCLOSURE)}</p>
 </div></body></html>
 """
 
@@ -452,21 +486,34 @@ def pick_product(cat: dict, rel: str) -> dict | None:
 
 
 def compact_block(p: dict) -> str:
-    """가이드·웹툴·딜 페이지용 압축 블록(같은 CTA · 짧은 문구)."""
+    """가이드·웹툴·딜 페이지용 압축 블록(같은 CTA · 짧은 문구 · 다국어 슬롯)."""
     url = p["url"]
+    slug, store = esc(p["slug"]), esc(p.get("store", ""))
+    price = esc(price_txt(p))
     outs = "".join(f"<li>{esc(o)}</li>" for o in p["outcomes"][:2])
     return f"""{MARK_B}
 {AD_CSS}
-<section class="nhad" id="nhAd" aria-label="바로 구매">
-  <div class="nhad-top"><span>{esc(p.get('store',''))} 판매 중</span><b>즉시 다운로드</b></div>
+<section class="nhad" id="nhAd" aria-label="바로 구매" data-nhad="{slug}" data-store="{store}" data-price="{price}">
+  <div class="nhad-top"><span data-slot="ad-store">{store} 판매 중</span><b data-slot="ad-badge">즉시 다운로드</b></div>
   <div class="nhad-body">
-    <h2 class="nhad-h">{esc(p['pain'].rstrip('.'))} <em>{esc(p['title'])}</em>로 정리하세요.</h2>
-    <ul class="nhad-c">{outs}</ul>
-    <a class="nhad-cta" href="{esc(url)}" target="_blank" rel="noopener sponsored">지금 바로 구매하기 · {esc(price_txt(p))} →<small>{esc(p.get('store',''))} 결제 · 즉시 다운로드</small></a>
+    <h2 class="nhad-h" data-slot="ad-head">{esc(p['pain'].rstrip('.'))} <em>{esc(p['title'])}</em>로 정리하세요.</h2>
+    <ul class="nhad-c" data-slot="ad-outs">{outs}</ul>
+    <a class="nhad-cta" href="{esc(url)}" target="_blank" rel="noopener sponsored" data-slot="ad-cta">지금 바로 구매하기 · {price} →<small>{store} 결제 · 즉시 다운로드</small></a>
   </div>
 </section>
-<div class="nhad-sticky"><a href="{esc(url)}" target="_blank" rel="noopener sponsored">지금 바로 구매하기 · {esc(price_txt(p))} <small>→</small></a></div>
+<div class="nhad-sticky" data-nhad="{slug}" data-store="{store}" data-price="{price}"><a href="{esc(url)}" target="_blank" rel="noopener sponsored" data-slot="ad-cta">지금 바로 구매하기 · {price} <small>→</small></a></div>
 {MARK_E}"""
+
+
+def ensure_i18n(rel_path: str, s: str) -> str:
+    """페이지에 다국어 스크립트가 없으면 <head> 끝에 넣는다(두 번 넣지 않음)."""
+    if "i18n-global.js" in s:
+        return s
+    prefix = "../" if "/" in rel_path else ""
+    m = re.search(r"</head>", s, re.I)
+    if not m:
+        return s
+    return s[:m.start()] + "\n" + i18n_scripts(prefix) + "\n" + s[m.start():]
 
 
 def inject(rel_path: str, block: str) -> bool:
@@ -482,6 +529,7 @@ def inject(rel_path: str, block: str) -> bool:
         if not m:
             return False
         new = s[:m.end()] + "\n" + block + s[m.end():]
+    new = ensure_i18n(rel_path, new)
     if new == s:
         return False
     open(path, "w", encoding="utf-8").write(new)
@@ -533,25 +581,28 @@ def apply_deals_meta(rel: str = "deals.html") -> bool:
 
 
 def deals_block(cat: dict) -> str:
-    """deals.html·deals/*.html 상단 — 국내 특가 + 해외 디지털 상품을 한 번에."""
+    """deals.html·deals/*.html 상단 — 국내 특가 + 해외 디지털 상품을 한 번에(다국어 슬롯)."""
     top = next((p for p in cat["products"] if p["id"] == "gb-budget-tracker"), cat["products"][0])
-    cheapest = min(cat["products"], key=lambda x: (x["price"] if x.get("currency") == "USD" else x["price"] / 1300))
     return f"""{MARK_B}
 {AD_CSS}
 <section class="nhad" id="nhAd" aria-label="바로 구매">
-  <div class="nhad-top"><span>오늘 볼 만한 특가 · 즉시 결제</span><b>쿠팡 · 아마존 · Gumroad</b></div>
+  <div class="nhad-top"><span data-i18n="deals_ad_top">오늘 볼 만한 특가 · 즉시 결제</span><b>쿠팡 · 아마존 · Gumroad</b></div>
   <div class="nhad-body">
-    <h2 class="nhad-h">찾아보는 시간이 아까우면 — <em>오늘 고른 상품</em>에서 바로 결제하세요.</h2>
+    <h2 class="nhad-h" data-i18n="deals_ad_head">찾아보는 시간이 아까우면 — <em>오늘 고른 상품</em>에서 바로 결제하세요.</h2>
     <ul class="nhad-c">
-      <li>국내 직구 18종은 리틀리 한 페이지에서 가격 비교 후 바로 구매</li>
-      <li>해외는 Amazon·Jolse 제휴 링크, 디지털 자료는 Gumroad에서 즉시 다운로드</li>
+      <li data-i18n="deals_ad_b1">국내 직구 18종은 리틀리 한 페이지에서 가격 비교 후 바로 구매</li>
+      <li data-i18n="deals_ad_b2">해외는 Amazon·Jolse 제휴 링크, 디지털 자료는 Gumroad에서 즉시 다운로드</li>
     </ul>
-    <a class="nhad-cta" href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored">국내 최저가로 바로 구매하기 →<small>리틀리에서 18종 가격 비교 · 쿠팡 파트너스</small></a>
-    <p class="nhad-alt">디지털 자료 즉시 다운로드 <a href="{esc(top['url'])}" target="_blank" rel="noopener sponsored">{esc(top['title'])} {esc(price_txt(top))}</a> · <a href="shop.html">전체 구매 목록</a></p>
-    <ul class="nhad-trust"><li>가격은 판매처 화면 기준</li><li>대가성 고지 표시</li><li>죽은 링크 0건 자동 점검</li></ul>
+    <a class="nhad-cta" href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored"><span data-i18n="deals_ad_cta">국내 최저가로 바로 구매하기</span> →<small data-i18n="deals_ad_cta_sub">리틀리에서 18종 가격 비교 · 쿠팡 파트너스</small></a>
+    <p class="nhad-alt"><span data-i18n="deals_ad_alt">디지털 자료 즉시 다운로드</span> <span data-nh-product="{esc(top['slug'])}" data-price="{esc(price_txt(top))}" data-store="{esc(top.get('store',''))}"><a href="{esc(top['url'])}" target="_blank" rel="noopener sponsored"><b data-slot="title">{esc(top['title'])}</b> <span data-slot="price">{esc(price_txt(top))}</span></a></span> · <a href="shop.html" data-i18n="nav_shop">전체 구매 목록</a></p>
+    <ul class="nhad-trust">
+      <li data-i18n="deals_ad_t1">가격은 판매처 화면 기준</li>
+      <li data-i18n="deals_ad_t2">대가성 고지 표시</li>
+      <li data-i18n="deals_ad_t3">죽은 링크 0건 자동 점검</li>
+    </ul>
   </div>
 </section>
-<div class="nhad-sticky"><a href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored">국내 최저가로 바로 구매하기 <small>→</small></a></div>
+<div class="nhad-sticky"><a href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored"><span data-i18n="deals_ad_cta">국내 최저가로 바로 구매하기</span> <small>→</small></a></div>
 {MARK_E}"""
 
 
@@ -579,7 +630,8 @@ def sitemap_entries() -> list[dict]:
     today = _now().strftime("%Y-%m-%d")
     rows = []
 
-    def add(rel: str, prio: str, freq: str, alts: dict | None = None):
+    def add(rel: str, prio: str, freq: str, alts: dict | None = None, *, localized: bool = False):
+        """localized=True 면 7개 언어 ?lang= 주소를 xhtml:link 대체 링크로 함께 넣는다."""
         path = os.path.join(ROOT, rel if rel else "index.html")
         if not os.path.isfile(path):
             return
@@ -588,11 +640,15 @@ def sitemap_entries() -> list[dict]:
         changed = hashes.get(url) not in (None, h)
         lm = today if (url not in prev or changed) else prev[url]
         hashes[url] = h
+        if localized:
+            links = alt_urls(url)
+            links["x-default"] = I18N.lang_url(url, I18N.DEFAULT)
+            alts = links
         rows.append({"loc": url, "lastmod": lm, "changefreq": freq, "priority": prio, "alts": alts or {}})
 
     add("", "1.0", "daily", {"ko": SITE + "/", "x-default": SITE + "/"})
-    add("shop.html", "1.0", "daily", {"ko": SITE + "/shop.html", "x-default": SITE + "/shop.html"})
-    add("deals.html", "0.9", "daily")
+    add("shop.html", "1.0", "daily", localized=True)
+    add("deals.html", "0.9", "daily", localized=True)
     add("pop-catalog.html", "0.8", "daily")
     add("live-tools/index.html", "0.9", "daily", {"ko": SITE + "/live-tools/index.html", "en": SITE + "/en/index.html", "x-default": SITE + "/en/index.html"})
     add("guides/index.html", "0.8", "daily")
@@ -606,7 +662,7 @@ def sitemap_entries() -> list[dict]:
             continue
         for fn in sorted(os.listdir(base)):
             if fn.endswith(".html") and fn != "index.html":
-                add(f"{d}/{fn}", prio, freq)
+                add(f"{d}/{fn}", prio, freq, localized=(d in ("shop", "deals")))
     _save(STATUS, {**state, "page_hashes": hashes})
     return rows
 
@@ -615,8 +671,11 @@ def write_sitemap(rows: list[dict]) -> int:
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for r in rows:
+        links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>'
+                        for h, u in (r.get("alts") or {}).items())
         parts.append(f'  <url><loc>{r["loc"]}</loc><lastmod>{r["lastmod"]}</lastmod>'
-                     f'<changefreq>{r["changefreq"]}</changefreq><priority>{r["priority"]}</priority></url>')
+                     f'<changefreq>{r["changefreq"]}</changefreq><priority>{r["priority"]}</priority>{links}'
+                     f'\n  </url>')
     parts.append("</urlset>")
     xml = "\n".join(parts) + "\n"
     # 깨진 사이트맵을 라이브에 내보내지 않는다 — 쓰기 전에 스스로 파싱해 본다.
@@ -707,10 +766,38 @@ def run_build() -> dict:
     if apply_deals_meta():
         touched.append("deals.html:meta")
 
+    # 다국어 자산(data/i18n-strings.js · data/i18n-catalog.js)을 먼저 새로 만든다.
+    i18n_assets = I18N.write_assets(ROOT)
+    cov = I18NP.coverage([p["slug"] for p in cat["products"]])
+
     rows = sitemap_entries()
     n = write_sitemap(rows)
     state = _load(STATUS, {})
-    changed = [r["loc"] for r in rows if r["lastmod"] == _now().strftime("%Y-%m-%d")]
+    today = _now().strftime("%Y-%m-%d")
+    changed = [r["loc"] for r in rows if r["lastmod"] == today]
+
+    # 다국어 주소까지 색인 요청 — 상품·허브 페이지의 ?lang= 변형(언어판이 실제로 그려지는 주소만)
+    lang_urls = []
+    for r in rows:
+        if r.get("alts"):
+            for code in I18N.CODES:
+                u = I18N.lang_url(r["loc"], code)
+                if u != r["loc"]:
+                    lang_urls.append(u)
+
+    a11y = {}
+    for rel in ("shop.html", "deals.html"):
+        try:
+            a11y[rel] = I18N.audit(open(os.path.join(ROOT, rel), encoding="utf-8").read())
+        except Exception:
+            a11y[rel] = {"ok": False, "missing": ["읽기 실패"]}
+    for p in cat["products"][:3]:
+        rel = f"shop/{p['slug']}.html"
+        try:
+            a11y[rel] = I18N.audit(open(os.path.join(ROOT, rel), encoding="utf-8").read())
+        except Exception:
+            a11y[rel] = {"ok": False, "missing": ["읽기 실패"]}
+
     state["engines"] = _load(ENGINES, state.get("engines", {}))
     state.update({
         "updated_at": _now().isoformat(timespec="seconds"),
@@ -721,10 +808,22 @@ def run_build() -> dict:
         "offers_total": len(cat["products"]) + sum(len(p.get("alt", [])) for p in cat["products"]),
         "sitemap_urls": n,
         "changed_urls": changed[:200],
+        "changed_lang_urls": lang_urls[:400],
         "written": written[:80],
+        "i18n": {
+            "langs": I18N.CODES,
+            "lang_count": len(I18N.CODES),
+            "assets": i18n_assets,
+            "coverage": cov,
+            "audit": a11y,
+            "hreflang_pages": sum(1 for r in rows if r.get("alts")),
+            "urls_total": sum(len(r.get("alts") or {}) for r in rows),
+        },
     })
     _save(STATUS, state)
-    return {"written": len(written), "injected": len(touched), "sitemap": n, "changed": len(changed)}
+    return {"written": len(written), "injected": len(touched), "sitemap": n, "changed": len(changed),
+            "i18n_langs": len(I18N.CODES), "i18n_missing": len(cov["missing"]),
+            "lang_urls": len(lang_urls)}
 
 
 def run_ping() -> dict:
@@ -732,6 +831,8 @@ def run_ping() -> dict:
     urls = state.get("changed_urls") or []
     if not urls:
         urls = [SITE + "/shop.html", SITE + "/deals.html"]
+    # 언어판 주소도 함께 알린다(구글·빙·얀덱스가 언어별 색인을 잡게)
+    urls = list(dict.fromkeys(urls + (state.get("changed_lang_urls") or [])))
     res = indexnow_ping(urls)
     state["indexnow"] = res
     engines = _load(ENGINES, {})

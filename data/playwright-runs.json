@@ -1,0 +1,197 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-13T23:11:25+09:00",
+ "note": "Playwright 워커 실행 기록. 비밀번호·토큰 값은 저장하지 않는다.",
+ "items": [
+  {
+   "at": "2026-12-13T23:11:21+09:00",
+   "id": "form-demo",
+   "start_url": "https://wewinjps.github.io/nighthawk-command/live-tools/form-demo.html",
+   "live": true,
+   "ok": true,
+   "stopped": "",
+   "steps": [
+    {
+     "i": 0,
+     "action": "fill",
+     "target": "#title",
+     "ok": true
+    },
+    {
+     "i": 1,
+     "action": "fill",
+     "target": "#body",
+     "ok": true
+    },
+    {
+     "i": 2,
+     "action": "fill",
+     "target": "#link",
+     "ok": true
+    },
+    {
+     "i": 3,
+     "action": "click",
+     "target": "button[type=submit]",
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "title",
+     "id": "title",
+     "ph": "글 제목",
+     "label": "제목"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "tags",
+     "id": "tag",
+     "ph": "태그 (쉼표)",
+     "label": "태그"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "link",
+     "id": "link",
+     "ph": "https://",
+     "label": "링크"
+    },
+    {
+     "tag": "textarea",
+     "type": "textarea",
+     "name": "body",
+     "id": "body",
+     "ph": "본문",
+     "label": "본문"
+    },
+    {
+     "tag": "textarea",
+     "type": "textarea",
+     "name": "comment",
+     "id": "comment",
+     "ph": "댓글창",
+     "label": "댓글"
+    },
+    {
+     "tag": "button",
+     "type": "submit",
+     "name": "",
+     "id": "",
+     "ph": "",
+     "label": ""
+    }
+   ],
+   "screenshot": "data/_outbox/playwright/form-demo-20261213-231122.png",
+   "title": "폼 자동화 연습장 · 새벽엔진",
+   "final_url": "https://wewinjps.github.io/nighthawk-command/live-tools/form-demo.html",
+   "mode": "live"
+  },
+  {
+   "at": "2026-12-13T23:02:00+09:00",
+   "id": "form-demo",
+   "start_url": "http://127.0.0.1:8790/live-tools/form-demo.html",
+   "live": true,
+   "ok": true,
+   "stopped": "",
+   "steps": [
+    {
+     "i": 0,
+     "action": "fill",
+     "target": "#title",
+     "ok": true
+    },
+    {
+     "i": 1,
+     "action": "fill",
+     "target": "#body",
+     "ok": true
+    },
+    {
+     "i": 2,
+     "action": "fill",
+     "target": "#link",
+     "ok": true
+    },
+    {
+     "i": 3,
+     "action": "click",
+     "target": "button[type=submit]",
+     "ok": true
+    }
+   ],
+   "fields": [
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "title",
+     "id": "title",
+     "ph": "글 제목",
+     "label": "제목"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "tags",
+     "id": "tag",
+     "ph": "태그 (쉼표)",
+     "label": "태그"
+    },
+    {
+     "tag": "input",
+     "type": "text",
+     "name": "link",
+     "id": "link",
+     "ph": "https://",
+     "label": "링크"
+    },
+    {
+     "tag": "textarea",
+     "type": "textarea",
+     "name": "body",
+     "id": "body",
+     "ph": "본문",
+     "label": "본문"
+    },
+    {
+     "tag": "textarea",
+     "type": "textarea",
+     "name": "comment",
+     "id": "comment",
+     "ph": "댓글창",
+     "label": "댓글"
+    },
+    {
+     "tag": "button",
+     "type": "submit",
+     "name": "",
+     "id": "",
+     "ph": "",
+     "label": ""
+    }
+   ],
+   "screenshot": "data/_outbox/playwright/form-demo-20261213-230200.png",
+   "title": "폼 자동화 연습장 · 새벽엔진",
+   "final_url": "http://127.0.0.1:8790/live-tools/form-demo.html",
+   "mode": "live"
+  },
+  {
+   "at": "2026-12-13T23:01:27+09:00",
+   "id": "form-demo",
+   "start_url": "https://wewinjps.github.io/nighthawk-command/live-tools/form-demo.html",
+   "live": true,
+   "ok": false,
+   "stopped": "",
+   "steps": [],
+   "fields": [],
+   "screenshot": "data/_outbox/playwright/form-demo-20261213-230127.png",
+   "title": "Page not found · GitHub Pages",
+   "error": "TimeoutError: Page.fill: Timeout 25000ms exceeded.\nCall log:\n  - waiting for locator(\"#title\")\n",
+   "mode": "live"
+  }
+ ]
+}

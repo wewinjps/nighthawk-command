@@ -67,13 +67,21 @@ def _card(p: dict) -> str:
     crit0 = p["crit"][0] if p.get("crit") else ""
     note = p.get("note")
     note_html = f'\n      <p class="note">{html.escape(note)}</p>' if note else ""
+    was_html = ""
+    if was:
+        m = re.match(r"^(\d+)%\s*·\s*정가\s*([\d,]+원)$", was)
+        if m:
+            was_html = (' <span data-i18n="deals_was" data-vars=\'{"pct":"%s","price":"%s"}\'>%s</span>'
+                        % (m.group(1), m.group(2), html.escape(was)))
+        else:
+            was_html = " <span>%s</span>" % html.escape(was)
     return f"""    <article class="card" id="{p['id']}">
-      <div class="card-top"><span class="chip">{html.escape(p['cat'])}</span><span class="origin">{html.escape(p['origin'])} 직구</span></div>
+      <div class="card-top"><span class="chip" data-nh-cat="{html.escape(p['cat'])}">{html.escape(p['cat'])}</span><span class="origin" data-nh-origin="{html.escape(p['origin'])}">{html.escape(p['origin'])} 직구</span></div>
       <h4>{html.escape(p['name'])}</h4>
-      <p class="price"><strong>{html.escape(now)}</strong>{f' <span>{html.escape(was)}</span>' if was else ''}</p>
-      <p class="hint">고를 때 확인: {html.escape(crit0)}</p>{note_html}
-      <a class="cta" href="{p['link']}" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 보기 <span aria-hidden="true">↗</span></a>
-      <p class="fine">{PRICE_DATE} 쿠팡 화면 기준 · 지금 가격·배송 조건은 링크에서 확인</p>
+      <p class="price"><strong data-nh-price="{html.escape(now)}">{html.escape(now)}</strong>{was_html}</p>
+      <p class="hint"><span data-i18n="deals_hint">고를 때 확인:</span> {html.escape(crit0)}</p>{note_html}
+      <a class="cta" href="{p['link']}" target="_blank" rel="sponsored noopener noreferrer"><span data-i18n="deals_cta">쿠팡에서 보기</span> <span aria-hidden="true">↗</span></a>
+      <p class="fine" data-i18n="deals_fine" data-vars='{{"date":"{PRICE_DATE}"}}'>{PRICE_DATE} 쿠팡 화면 기준 · 지금 가격·배송 조건은 링크에서 확인</p>
     </article>"""
 
 
@@ -87,7 +95,7 @@ def _kr_groups(prods: list[dict]) -> str:
         items = [p for p in prods if p["cat"] == cat]
         cards = "\n".join(_card(p) for p in items)
         out.append(f"""  <section class="group">
-    <h3>{html.escape(cat)} <span class="count">{len(items)}종</span></h3>
+    <h3><span data-nh-cat="{html.escape(cat)}">{html.escape(cat)}</span> <span class="count" data-i18n="deals_count" data-vars='{{"n":{len(items)}}}'>{len(items)}종</span></h3>
     <div class="grid">
 {cards}
     </div>
@@ -97,11 +105,11 @@ def _kr_groups(prods: list[dict]) -> str:
 
 def _pending(title: str, sub: str, status: str) -> str:
     return f"""    <article class="card pending">
-      <div class="card-top"><span class="chip">{html.escape(sub)}</span><span class="badge">승인 대기</span></div>
+      <div class="card-top"><span class="chip">{html.escape(sub)}</span><span class="badge" data-i18n="deals_pending">승인 대기</span></div>
       <h4>{html.escape(title)}</h4>
       <p class="hint">{html.escape(status)}</p>
-      <button class="cta disabled" type="button" disabled>승인되면 버튼이 열립니다</button>
-      <p class="fine">승인 전에는 제휴 링크를 쓰지 않습니다(네트워크 정책).</p>
+      <button class="cta disabled" type="button" disabled><span data-i18n="deals_pending_cta">승인되면 버튼이 열립니다</span></button>
+      <p class="fine" data-i18n="deals_pending_fine">승인 전에는 제휴 링크를 쓰지 않습니다(네트워크 정책).</p>
     </article>"""
 
 
@@ -214,24 +222,24 @@ def build() -> str:
   .en-block {{ font-size:12.5px; color:var(--ink-2); margin:12px 0 0; }}
 </style>
 </head>
-<body>
+<body data-nh-page="deals" data-ko-title="오늘 볼 만한 직구·K-뷰티 — MoneyArchiveLab Deals">
 
 <header class="top">
   <div class="wrap">
-    <p class="eyebrow">MoneyArchiveLab · Deals Hub</p>
-    <h1>오늘 볼 만한 직구·K-뷰티<span>Today's pick — KR·Global</span></h1>
-    <p class="lede">한국에서 접속하시면 로켓직구 {kr_count}종을, 해외에서 접속하시면 아마존·K-뷰티를 먼저 보여 드립니다. <strong>브라우저 언어·시간대로 순서만 바꾸고, 어떤 링크도 자동으로 열리지 않습니다</strong> — 버튼을 직접 누를 때만 이동합니다.</p>
+    <p class="eyebrow" data-i18n="deals_eyebrow">MoneyArchiveLab · Deals Hub</p>
+    <h1><b data-i18n="deals_h1">오늘 볼 만한 직구·K-뷰티</b><span data-i18n="deals_h1_sub">Today's pick — KR·Global</span></h1>
+    <p class="lede" data-i18n="deals_lede">한국에서 접속하시면 로켓직구 {kr_count}종을, 해외에서 접속하시면 아마존·K-뷰티를 먼저 보여 드립니다. 브라우저 언어·시간대로 순서만 바꾸고, 어떤 링크도 자동으로 열리지 않습니다 — 버튼을 직접 누를 때만 이동합니다.</p>
     <p class="lede en">We only reorder the sections based on your browser language and time zone. No link opens by itself — you choose the button.</p>
 
     <div class="disclosure" role="note" aria-label="대가성 고지">
-      <p><strong>대가성 고지</strong> — {COUPANG_DISCLOSURE}</p>
-      <p>{AMAZON_DISCLOSURE}</p>
-      <p>이 페이지의 링크는 각 판매처의 제휴 프로그램을 통해 제공되며, 구매가 이루어지면 일정 수수료를 받습니다. 상품 가격·재고·배송은 판매처 화면이 기준입니다.</p>
+      <p data-i18n="deals_disc1"><strong>대가성 고지</strong> — {COUPANG_DISCLOSURE}</p>
+      <p data-i18n="deals_disc2">{AMAZON_DISCLOSURE}</p>
+      <p data-i18n="deals_disc3">이 페이지의 링크는 각 판매처의 제휴 프로그램을 통해 제공되며, 구매가 이루어지면 일정 수수료를 받습니다. 상품 가격·재고·배송은 판매처 화면이 기준입니다.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="지역 선택">
-      <button class="tab" id="tab-kr" type="button" role="tab" aria-controls="panel-kr" aria-selected="true">🇰🇷 한국 · 로켓직구 {kr_count}종</button>
-      <button class="tab" id="tab-global" type="button" role="tab" aria-controls="panel-global" aria-selected="false">🌍 Global · Amazon &amp; K-beauty</button>
+      <button class="tab" id="tab-kr" type="button" role="tab" aria-controls="panel-kr" aria-selected="true" data-i18n="deals_tab_kr">🇰🇷 한국 · 로켓직구 {kr_count}종</button>
+      <button class="tab" id="tab-global" type="button" role="tab" aria-controls="panel-global" aria-selected="false" data-i18n="deals_tab_global">🌍 Global · Amazon &amp; K-beauty</button>
     </div>
     <p class="pick" id="pickNote" hidden></p>
   </div>
@@ -243,13 +251,13 @@ def build() -> str:
   <div class="panel" id="panel-kr" role="tabpanel" aria-labelledby="tab-kr">
     <div class="lead-cta">
       <div>
-        <h3>전체 상품은 리틀리 한 곳에</h3>
-        <p>인스타·틱톡 프로필에서 연결되는 링크 페이지입니다.</p>
+        <h3 data-i18n="deals_leadcta_title">전체 상품은 리틀리 한 곳에</h3>
+        <p data-i18n="deals_leadcta_p">인스타·틱톡 프로필에서 연결되는 링크 페이지입니다.</p>
       </div>
       <a class="btn-line" href="{LITTLY}" target="_blank" rel="sponsored noopener noreferrer">litt.ly/moneyarchivelab <span aria-hidden="true">↗</span></a>
     </div>
 {_kr_groups(prods)}
-    <p class="fine">가격은 {PRICE_DATE} 쿠팡 화면 표기이며, 지금은 다를 수 있습니다. 배송·반품 조건도 상품 페이지 표기를 따릅니다. 링크는 쿠팡파트너스 단축 링크입니다.</p>
+    <p class="fine" data-i18n="deals_fine" data-vars='{{"date":"{PRICE_DATE}"}}'>가격은 {PRICE_DATE} 쿠팡 화면 표기이며, 지금은 다를 수 있습니다. 배송·반품 조건도 상품 페이지 표기를 따릅니다. 링크는 쿠팡파트너스 단축 링크입니다.</p>
   </div>
 
   <!-- ── 해외 ───────────────────────────────────────────────────────────── -->
@@ -362,12 +370,13 @@ def build() -> str:
 
 
 def _with_seo(page: str) -> str:
-    """글로벌 머리말(OG·Twitter·JSON-LD·keywords·hreflang)을 deals.html 에 일관되게 박는다.
+    """글로벌 머리말(OG·Twitter·JSON-LD·keywords) + 다국어 머리말(hreflang 7개 언어)을 박는다.
 
-    페이지 본문은 그대로 두고 <head> 의 옛 OG 4줄만 seo_global 결과로 바꿉니다.
-    (본문 f-string 의 중괄호와 부딪히지 않게 만든 뒤에 치환)
+    2026-12-14: 다국어 자동 전환(i18n-global.js)을 붙이면서 hreflang·og:locale 을
+    7개 언어로 넓히고, 예전 한국어 안내 배너(langNotice)는 언어 선택 드롭다운이 대신하므로 뺀다.
     """
     import seo_global as SEO
+    import i18n_global as I18N
     seo = SEO.head_block(
         title="오늘 볼 만한 직구·K-뷰티 — MoneyArchiveLab Deals",
         desc=("로켓직구 18종과 해외 K-뷰티·아마존 제휴 링크를 한 페이지에 모았습니다. "
@@ -383,7 +392,19 @@ def _with_seo(page: str) -> str:
         page = page.replace("<style>", seo + "<style>", 1)
     page = page.replace("<meta name=\"robots\" content=\"index,follow\">",
                         "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">", 1)
-    return page.replace("<body>", "<body>\n" + SEO.lang_notice_html(), 1)
+
+    # seo_global 이 넣은 2개 언어 머리말은 7개 언어 머리말로 교체한다(중복 금지).
+    page = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">\s*', "", page)
+    page = re.sub(r'<meta property="og:locale[^"]*" content="[^"]*">\s*', "", page)
+
+    head_extra = "\n".join([
+        I18N.hreflang_links(DEALS_HUB),
+        I18N.og_locales("ko"),
+        '<script src="data/i18n-strings.js" defer></script>',
+        '<script src="data/i18n-catalog.js" defer></script>',
+        '<script src="i18n-global.js" defer></script>',
+    ])
+    return page.replace("</head>", head_extra + "\n</head>", 1)
 
 
 def main() -> None:

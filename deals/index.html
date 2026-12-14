@@ -8,6 +8,10 @@
 .wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}h1{font-size:26px;letter-spacing:-.02em}
 li{margin:10px 0}a{color:#1b4fd8;font-weight:700;text-decoration:none}small{color:#6d7482;margin-left:8px;font-size:11.5px}
 .note{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:12px 14px;font-size:13px;color:#4a5160}</style>
+
+<script src="../data/i18n-strings.js" defer></script>
+<script src="../data/i18n-catalog.js" defer></script>
+<script src="../i18n-global.js" defer></script>
 </head><body>
 <!-- NH-AD:BEGIN -->
 
@@ -40,19 +44,23 @@ li{margin:10px 0}a{color:#1b4fd8;font-weight:700;text-decoration:none}small{colo
 </style>
 
 <section class="nhad" id="nhAd" aria-label="바로 구매">
-  <div class="nhad-top"><span>오늘 볼 만한 특가 · 즉시 결제</span><b>쿠팡 · 아마존 · Gumroad</b></div>
+  <div class="nhad-top"><span data-i18n="deals_ad_top">오늘 볼 만한 특가 · 즉시 결제</span><b>쿠팡 · 아마존 · Gumroad</b></div>
   <div class="nhad-body">
-    <h2 class="nhad-h">찾아보는 시간이 아까우면 — <em>오늘 고른 상품</em>에서 바로 결제하세요.</h2>
+    <h2 class="nhad-h" data-i18n="deals_ad_head">찾아보는 시간이 아까우면 — <em>오늘 고른 상품</em>에서 바로 결제하세요.</h2>
     <ul class="nhad-c">
-      <li>국내 직구 18종은 리틀리 한 페이지에서 가격 비교 후 바로 구매</li>
-      <li>해외는 Amazon·Jolse 제휴 링크, 디지털 자료는 Gumroad에서 즉시 다운로드</li>
+      <li data-i18n="deals_ad_b1">국내 직구 18종은 리틀리 한 페이지에서 가격 비교 후 바로 구매</li>
+      <li data-i18n="deals_ad_b2">해외는 Amazon·Jolse 제휴 링크, 디지털 자료는 Gumroad에서 즉시 다운로드</li>
     </ul>
-    <a class="nhad-cta" href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored">국내 최저가로 바로 구매하기 →<small>리틀리에서 18종 가격 비교 · 쿠팡 파트너스</small></a>
-    <p class="nhad-alt">디지털 자료 즉시 다운로드 <a href="https://moneyarchivelab.gumroad.com/l/budget-tracker-2027" target="_blank" rel="noopener sponsored">2027 스마트 가계 &amp; 지출 트래커 (엑셀) $9</a> · <a href="shop.html">전체 구매 목록</a></p>
-    <ul class="nhad-trust"><li>가격은 판매처 화면 기준</li><li>대가성 고지 표시</li><li>죽은 링크 0건 자동 점검</li></ul>
+    <a class="nhad-cta" href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored"><span data-i18n="deals_ad_cta">국내 최저가로 바로 구매하기</span> →<small data-i18n="deals_ad_cta_sub">리틀리에서 18종 가격 비교 · 쿠팡 파트너스</small></a>
+    <p class="nhad-alt"><span data-i18n="deals_ad_alt">디지털 자료 즉시 다운로드</span> <span data-nh-product="budget-tracker-2027" data-price="$9" data-store="Gumroad"><a href="https://moneyarchivelab.gumroad.com/l/budget-tracker-2027" target="_blank" rel="noopener sponsored"><b data-slot="title">2027 스마트 가계 &amp; 지출 트래커 (엑셀)</b> <span data-slot="price">$9</span></a></span> · <a href="shop.html" data-i18n="nav_shop">전체 구매 목록</a></p>
+    <ul class="nhad-trust">
+      <li data-i18n="deals_ad_t1">가격은 판매처 화면 기준</li>
+      <li data-i18n="deals_ad_t2">대가성 고지 표시</li>
+      <li data-i18n="deals_ad_t3">죽은 링크 0건 자동 점검</li>
+    </ul>
   </div>
 </section>
-<div class="nhad-sticky"><a href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored">국내 최저가로 바로 구매하기 <small>→</small></a></div>
+<div class="nhad-sticky"><a href="https://litt.ly/moneyarchivelab" target="_blank" rel="noopener sponsored"><span data-i18n="deals_ad_cta">국내 최저가로 바로 구매하기</span> <small>→</small></a></div>
 <!-- NH-AD:END --><div class="wrap">
 <h1>상품 비교·구매 가이드</h1>
 <p class="note">가격·재고는 각 사이트 화면이 우선입니다. 이 페이지는 비교 기준만 제공하며 구매를 권유하지 않습니다.
