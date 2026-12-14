@@ -969,9 +969,10 @@ def _draft_one(e: dict, prompt: str, system: str, max_tokens: int, min_chars: in
     row = {"key": e["key"], "provider": e["provider"], "model": e["model"], "ms": 0, "chars": 0,
            "ok": False, "quality": "", "security_ok": False, "err": "", "attempts": 0}
     sysp = _gen_system(system)
+    _retry_prompt = prompt
     for ai in range(tries):
         t0 = time.time()
-        text, err = _call(e, prompt, sysp, max_tokens)
+        text, err = _call(e, _retry_prompt, sysp, max_tokens)
         ms = int((time.time() - t0) * 1000)
         row["ms"] = int(row.get("ms") or 0) + ms
         row["attempts"] = ai + 1
@@ -994,13 +995,21 @@ def _draft_one(e: dict, prompt: str, system: str, max_tokens: int, min_chars: in
             _record(e["key"], False, ms, row["err"], why)
             if ai + 1 < tries:
                 _need = max(0, int(min_chars or 0) - len(text or ""))
-                sysp = (system or "") + (
-                    "\n\n[재작성 지시] 직전 초안이 '%s'으로 반려됐다. 이번에는 "
-                    "① 각 단계마다 숫자 예시·실행 순서·주의점을 덧붙여 **%d자 이상**(직전 %d자)으로 충분히 쓰고 "
-                    "② 같은 소제목·같은 어구를 세 번 이상 되풀이하지 말고 단계마다 표현을 바꾼다."
-                    % (str(why)[:40], int(min_chars or 600), len(text or "")))
-                if _need > 0:
-                    sysp += " 지금 %d자가 부족하다 — 설명을 늘리되 새 사실·가격을 지어내지 않는다." % _need
+                # 2026-12-15: 같은 요청을 다시 던지면 또 짧게 온다(실측). 초안을 붙여 '보강'을 시킨다 —
+                #   글을 버리지 않고 살을 붙이게 하면 통과율이 올라가고, 느린 엔진으로 넘어가는 일이 줄어든다.
+                if "짧" in str(why) and text:
+                    prompt_retry = ("[직전 초안]\n" + text[:5000] +
+                                    "\n\n[보강 지시] 위 초안의 사실과 흐름을 유지한 채, 각 단계마다 실행 예시·수치·주의점을 "
+                                    "덧붙여 **%d자 이상**(직전 %d자)으로 완성해 다시 써라. 새 사실·가격·링크를 지어내지 말고, "
+                                    "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다. 설명 없이 본문만 출력한다."
+                                    % (int(min_chars or 600), len(text or "")))
+                    _retry_prompt = prompt_retry
+                else:
+                    _retry_prompt = prompt
+                    sysp = (system or "") + (
+                        "\n\n[재작성 지시] 직전 초안이 '%s'으로 반려됐다. 같은 소제목·같은 어구를 세 번 이상 "
+                        "되풀이하지 말고 단계마다 표현과 구조를 바꾸어, 요구 분량을 채워 다시 쓴다."
+                        % str(why)[:40])
                 continue
             return row
         row.update({"ok": True, "text": text.strip()})
@@ -1746,19 +1755,24 @@ def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: i
     out = _q.Queue()
     tried: list[dict] = []
     t_start = time.time()
+    decided = _th.Event()          # 이미 채택된 뒤 도착한 '패한 레인' — 성능 통계에 넣지 않는다
 
     def run(e: dict):
         t0 = time.time()
         text, err = _call(e, prompt, system, max_tokens)
         ms = int((time.time() - t0) * 1000)
         if err:
-            _record(e["key"], False, ms, err)
+            _record(e["key"], False, ms, err)          # 실패는 남긴다 — 서킷 브레이커 근거
             out.put(("err", e, err, ms))
             return
         ok, why = quality_check(text, min_chars)
-        _record(e["key"], ok, ms, "" if ok else why, why)
+        # 2026-12-15: 이긴 레인이 이미 나온 뒤 늦게 도착한 결과는 **버려지는 작업**이다.
+        #   그 시간을 '응답 지연'으로 기록하면 실제 체감과 다른 느린 표본이 쌓인다(실측: 14초 표본이 절반).
+        if not decided.is_set():
+            _record(e["key"], ok, ms, "" if ok else why, why)
+            if ok:
+                _mark_ok(e["key"], ms)
         if ok:
-            _mark_ok(e["key"], ms)
             out.put(("ok", e, text, ms))
         else:
             out.put(("bad", e, why, ms))
@@ -1780,6 +1794,7 @@ def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: i
             continue
         started = [k for k in started if k != e["key"]]
         if kind == "ok":
+            decided.set()                             # 이 시점 이후 도착분은 통계에서 뺀다
             return {"ok": True, "engine": e, "text": payload, "ms": ms,
                     "first_ms": int((time.time() - t_start) * 1000),
                     "mode": "hedged", "lanes": len(pool), "tried": tried}
