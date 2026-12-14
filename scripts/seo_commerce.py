@@ -586,7 +586,7 @@ def deals_block(cat: dict) -> str:
     return f"""{MARK_B}
 {AD_CSS}
 <section class="nhad" id="nhAd" aria-label="바로 구매">
-  <div class="nhad-top"><span data-i18n="deals_ad_top">오늘 볼 만한 특가 · 즉시 결제</span><b>쿠팡 · 아마존 · Gumroad</b></div>
+  <div class="nhad-top"><span data-i18n="deals_ad_top">오늘 볼 만한 특가 · 즉시 결제</span><b data-i18n="deals_ad_brands">쿠팡 · 아마존 · Gumroad</b></div>
   <div class="nhad-body">
     <h2 class="nhad-h" data-i18n="deals_ad_head" data-i18n-html="1">찾아보는 시간이 아까우면 — <em>오늘 고른 상품</em>에서 바로 결제하세요.</h2>
     <ul class="nhad-c">
