@@ -29,7 +29,7 @@ LITTLY = "https://litt.ly/moneyarchivelab"
 COUPANG_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 AMAZON_DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 PRICE_DATE = "2026-12-11"
-UPDATED = "2026-12-12"
+UPDATED = "2026-12-14"
 
 AMAZON_TAG = "moneyarchivel-20"
 AMAZON_URL = "https://www.amazon.com/?tag=" + AMAZON_TAG
@@ -65,6 +65,7 @@ def _split_price(p: dict) -> tuple[str, str]:
 def _card(p: dict) -> str:
     now, was = _split_price(p)
     crit0 = p["crit"][0] if p.get("crit") else ""
+    date = p.get("checked", PRICE_DATE)
     note = p.get("note")
     note_html = f'\n      <p class="note">{html.escape(note)}</p>' if note else ""
     was_html = ""
@@ -81,7 +82,7 @@ def _card(p: dict) -> str:
       <p class="price"><strong data-nh-price="{html.escape(now)}">{html.escape(now)}</strong>{was_html}</p>
       <p class="hint"><span data-i18n="deals_hint">고를 때 확인:</span> {html.escape(crit0)}</p>{note_html}
       <a class="cta" href="{p['link']}" target="_blank" rel="sponsored noopener noreferrer"><span data-i18n="deals_cta">쿠팡에서 보기</span> <span aria-hidden="true">↗</span></a>
-      <p class="fine" data-i18n="deals_fine" data-vars='{{"date":"{PRICE_DATE}"}}'>{PRICE_DATE} 쿠팡 화면 기준 · 지금 가격·배송 조건은 링크에서 확인</p>
+      <p class="fine" data-i18n="deals_fine" data-vars='{{"date":"{date}"}}'>{date} 쿠팡 화면 기준 · 지금 가격·배송 조건은 링크에서 확인</p>
     </article>"""
 
 
