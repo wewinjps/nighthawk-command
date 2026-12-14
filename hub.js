@@ -243,6 +243,9 @@
 
   /* ── 화면 ─────────────────────────────── */
   function shell() {
+    /* 같은 화면에 판이 두 번 만들어지면 getElementById 가 엉뚱한 것을 잡는다.
+       (인라인으로 붙은 판 + 전체 화면 판이 공존하던 문제 — 2026-12-14) */
+    document.querySelectorAll("section.hub").forEach(function (n) { if (n.id === "hub") n.remove(); });
     var box = el("section", "hub"); box.id = "hub";
     box.innerHTML = ''
       + '<div class="hub-bar"><b>🧭 작업 허브</b><span class="sub">지시 · 가동 · 결과 — 4곳이 같은 구조</span>'
@@ -927,7 +930,7 @@
     /* 인라인으로 붙어 있던 판을 전체 화면으로 띄울 때는 body 로 옮긴다.
        (안 옮기면 좁은 컨테이너 안에 갇혀 화면에 안 보인다 — 2026-12-14) */
     if (box.parentNode && box.parentNode !== document.body) document.body.appendChild(box);
-    box.classList.remove("embed"); box.classList.add("on");
+    box.classList.remove("embed"); box.classList.remove("inline"); box.classList.add("on");
     document.body.style.overflow = "hidden";
     CTX.timer = setInterval(function () { if (!document.hidden) load(); }, 30000);
     load();
@@ -942,6 +945,7 @@
     CTX.mode = "embed";
     var box = document.getElementById("hub");
     box.classList.remove("on"); box.classList.add("embed");
+    if (!(opts && opts.inline)) box.classList.remove("inline");
     box.classList.toggle("inline", !!(opts && opts.inline));
     box.querySelector("#hubClose").style.display = "none";
     box.querySelectorAll(".hub-tab").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === CTX.tab); });
