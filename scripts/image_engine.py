@@ -13,7 +13,8 @@
      · 실측상 가장 빠른 무료 이미지 경로(1~3초, 1024px)
   ② HuggingFace Inference — `black-forest-labs/FLUX.1-schnell`
      · 무료 크레딧 범위 · 키: HF_TOKEN
-  ③ (그림 생성 실패 시) Pillow 로 '글자 표지' 폴백 — 그림이 없어도 산출물은 나온다.
+  ③ Pollinations — 키·가입 없이 쓰는 무료 경로(FLUX 계열). 자기 키가 없을 때의 마지막 단계.
+  ④ (그림 생성 실패 시) Pillow 로 '글자 표지' 폴백 — 그림이 없어도 산출물은 나온다.
 
 원칙
   · 키는 환경변수/시크릿 파일에서만 읽는다(로그·산출물에 남기지 않는다).
@@ -44,6 +45,7 @@ SECRET_FILES = ("/etc/secrets/ai_keys.env", "/etc/secrets/.ai_keys.env",
                 os.path.join(ROOT, "ai_keys.env"), os.path.join(ROOT, ".ai_keys.env"))
 
 CF_MODEL = "@cf/black-forest-labs/flux-1-schnell"
+POLL_URL = "https://image.pollinations.ai/prompt/%s"      # 키·가입 없이 쓰는 무료 경로(FLUX 계열)
 HF_MODEL = "black-forest-labs/FLUX.1-schnell"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/%s/ai/run/" + CF_MODEL
 HF_URL = "https://api-inference.huggingface.co/models/" + HF_MODEL
@@ -84,7 +86,8 @@ def key(name: str) -> str:
 
 def available() -> dict:
     return {"cf": bool(key("CLOUDFLARE_API_TOKEN") and key("CLOUDFLARE_ACCOUNT_ID")),
-            "hf": bool(key("HF_TOKEN") or key("HUGGINGFACE_API_KEY"))}
+            "hf": bool(key("HF_TOKEN") or key("HUGGINGFACE_API_KEY")),
+            "pollinations": True}                         # 키가 필요 없는 무료 경로
 
 
 def _safe_prompt(prompt: str) -> str:
@@ -103,16 +106,30 @@ def _safe_prompt(prompt: str) -> str:
     return text[:1200]
 
 
-def _save_png(raw: bytes, path: str) -> bool:
+def _ext(raw: bytes) -> str:
+    """이미지 시그니처로 확장자를 정한다(가짜 파일을 저장하지 않는다)."""
+    if raw[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if raw[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WEBP":
+        return ".webp"
+    return ""
+
+
+def _save_img(raw: bytes, path: str) -> tuple[bool, str]:
+    """이미지 파일을 저장한다 — 확장자를 시그니처에 맞춘다(내용과 이름이 다르면 깨진다)."""
     if not raw or len(raw) < 200:
-        return False
-    head = raw[:8]
-    if head[:8] != b"\x89PNG\r\n\x1a\n":
-        return False                                      # PNG 가 아니면 저장하지 않는다
+        return False, path
+    ext = _ext(raw)
+    if not ext:
+        return False, path                                # 이미지가 아니면 저장하지 않는다
+    if ext != os.path.splitext(path)[1].lower():
+        path = os.path.splitext(path)[0] + ext
     os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
     with open(path, "wb") as f:
         f.write(raw)
-    return True
+    return True, path
 
 
 def gen_cf(prompt: str, out: str, steps: int = 4, timeout: float = 60.0) -> dict:
@@ -146,9 +163,10 @@ def gen_cf(prompt: str, out: str, steps: int = 4, timeout: float = 60.0) -> dict
             raw = b""
     if not raw and r.headers.get("content-type", "").startswith("image/"):
         raw = r.content
-    if not _save_png(raw, out):
+    ok, path = _save_img(raw, out)
+    if not ok:
         return {"ok": False, "engine": "cf", "why": "이미지 데이터 없음/형식 불일치", "ms": ms}
-    return {"ok": True, "engine": "cf", "model": CF_MODEL, "ms": ms, "bytes": len(raw), "out": out}
+    return {"ok": True, "engine": "cf", "model": CF_MODEL, "ms": ms, "bytes": len(raw), "out": path}
 
 
 def gen_hf(prompt: str, out: str, timeout: float = 90.0) -> dict:
@@ -168,9 +186,44 @@ def gen_hf(prompt: str, out: str, timeout: float = 90.0) -> dict:
     if r.status_code != 200:
         why = r.text[:140].replace("\n", " ")
         return {"ok": False, "engine": "hf", "status": r.status_code, "why": why, "ms": ms}
-    if not _save_png(r.content, out):
-        return {"ok": False, "engine": "hf", "why": "PNG 아님(모델 로딩 중일 수 있음)", "ms": ms}
-    return {"ok": True, "engine": "hf", "model": HF_MODEL, "ms": ms, "bytes": len(r.content), "out": out}
+    ok, path = _save_img(r.content, out)
+    if not ok:
+        return {"ok": False, "engine": "hf", "why": "이미지 아님(모델 로딩 중일 수 있음)", "ms": ms}
+    return {"ok": True, "engine": "hf", "model": HF_MODEL, "ms": ms, "bytes": len(r.content), "out": path}
+
+
+def gen_pollinations(prompt: str, out: str, timeout: float = 90.0) -> dict:
+    """키·가입 없이 쓰는 무료 경로 — 자기 키(Cloudflare/HF)가 없을 때의 마지막 단계.
+
+    · 0원·카드 없음. 프롬프트를 URL 로 보내 이미지를 받는다.
+    · 상업적 사용 조건은 서비스 약관을 따라야 하므로, 자기 키가 생기면 그쪽이 우선이다.
+    """
+    import requests
+    from urllib.parse import quote
+    t0 = time.time()
+    url = POLL_URL % quote(prompt[:500]) + "?width=1024&height=1024&nologo=true&model=flux"
+    try:
+        r = requests.get(url, timeout=timeout)
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "engine": "pollinations", "why": "네트워크:" + type(exc).__name__}
+    ms = int((time.time() - t0) * 1000)
+    # 무료 한도(45초당 1장)에 걸리면 한 번만 기다렸다 다시 시도한다 — 시간이 남아 있을 때만.
+    if r.status_code in (402, 429) and "FREE_LIMIT" in str(r.text or "") and timeout >= 60:
+        time.sleep(46)
+        try:
+            r = requests.get(url, timeout=timeout)
+        except Exception as exc:                          # noqa: BLE001
+            return {"ok": False, "engine": "pollinations", "why": "네트워크:" + type(exc).__name__}
+        ms = int((time.time() - t0) * 1000)
+    if r.status_code != 200:
+        body = str(r.text or "")
+        why = "무료 한도(45초당 1장) — 잠시 뒤 재시도" if "FREE_LIMIT" in body else body[:120]
+        return {"ok": False, "engine": "pollinations", "status": r.status_code, "ms": ms, "why": why}
+    ok, path = _save_img(r.content, out)
+    if not ok:
+        return {"ok": False, "engine": "pollinations", "why": "이미지 아님", "ms": ms}
+    return {"ok": True, "engine": "pollinations", "model": "flux(무료·키없음)", "ms": ms,
+            "bytes": len(r.content), "out": path}
 
 
 def generate(prompt: str, out: str, engine: str = "auto") -> dict:
@@ -178,10 +231,10 @@ def generate(prompt: str, out: str, engine: str = "auto") -> dict:
     text = _safe_prompt(prompt)
     if not text:
         return {"ok": False, "why": "프롬프트 없음", "tried": []}
-    order = ["cf", "hf"] if engine in ("auto", "") else [engine]
+    order = ["cf", "hf", "pollinations"] if engine in ("auto", "") else [engine]
     tried = []
     for name in order:
-        fn = {"cf": gen_cf, "hf": gen_hf}.get(name)
+        fn = {"cf": gen_cf, "hf": gen_hf, "pollinations": gen_pollinations}.get(name)
         if not fn:
             continue
         res = fn(text, out)
@@ -247,7 +300,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="무료 이미지 엔진(0원 GPU)")
     ap.add_argument("--prompt", default="")
     ap.add_argument("--out", default=os.path.join(DATA, "image.png"))
-    ap.add_argument("--engine", default="auto", choices=["auto", "cf", "hf"])
+    ap.add_argument("--engine", default="auto", choices=["auto", "cf", "hf", "pollinations"])
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--summary", default="")
     a = ap.parse_args()
