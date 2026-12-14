@@ -302,6 +302,22 @@ def record_track_error(doc: dict, track: str, error: str, when: str = "") -> dic
     return rec
 
 
+def release_track_error(doc: dict, track: str, note: str = "") -> bool:
+    """트랙이 다음 회차에 정상 완료되면 '트랙 전체 실패' 기록을 푼다(원장에는 이력만 남긴다).
+
+    record_track_error 는 같은 원인이 반복되는지 보려고 남기는 기록이다. 성공한 회차 뒤에도
+    격리 상태로 남아 있으면 화면에는 '7개 트랙 고장'으로 보이므로, 정상 완료를 확인한 회차에서 푼다.
+    """
+    rec = (doc.get("items") or {}).get(f"track|{track}")
+    if not isinstance(rec, dict) or rec.get("status") != "quarantine":
+        return False
+    rec["status"] = "released"
+    rec["released_at"] = _iso()
+    if note:
+        rec["release_note"] = str(note)[:120]
+    return True
+
+
 def summary(doc: dict) -> dict:
     items = doc.get("items") or {}
     open_q = [v for v in items.values() if isinstance(v, dict) and v.get("status") == "quarantine"]

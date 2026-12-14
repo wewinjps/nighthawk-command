@@ -628,6 +628,9 @@ def main() -> int:
                     SH.release(ledger, it)
                 if doc.get("error"):
                     SH.record_track_error(ledger, key, doc["error"])
+                elif doc.get("ok"):
+                    # 이번 회차에 정상 완료했으면 '트랙 전체 실패' 기록을 푼다(화면에 고장으로 남지 않게).
+                    SH.release_track_error(ledger, key, "정상 완료")
             ledger.setdefault("stats", {})["last_run"] = {
                 "at": content["generated_at"], "rejected": rejected_n, "replaced": replaced_n,
                 "tracks_recovered": len([d for d in shards.values() if (d or {}).get("fallback")]),

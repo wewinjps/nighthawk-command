@@ -87,6 +87,11 @@ def main() -> int:
         again = SH.load(p)
         s = SH.summary(again)
         ok(os.path.exists(p) and s["tracked"] >= 1, f"원장을 쓰고 다시 읽는다(tracked {s['tracked']})")
+        # 트랙 전체 실패 기록은 다음 회차 정상 완료에서 풀린다(화면에 계속 고장으로 남지 않게).
+        SH.record_track_error(again, "content", "테스트 오류")
+        ok(SH.release_track_error(again, "content"), "정상 완료한 트랙의 실패 기록을 푼다")
+        rec = (again.get("items") or {}).get("track|content") or {}
+        ok(rec.get("status") == "released", f"트랙 기록이 released 로 바뀐다({rec.get('status')})")
 
     print()
     if FAILS:
