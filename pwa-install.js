@@ -296,6 +296,7 @@
       card.appendChild(warn);
     } else if (kind === "browser" && !deferred) {
       sub.textContent = "브라우저가 설치 창을 주지 않을 때는 아래 순서로 설치해 주세요.";
+      sub.dataset.fallback = "1";
       card.appendChild(stepsForBrowser());
     } else {
       sub.textContent = "설치하면 홈 화면에 " + NAME + " 아이콘이 생기고, 주소창 없이 앱처럼 열립니다.";
@@ -416,15 +417,20 @@
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     deferred = e;
-    if (sheetEl && !sheetEl.querySelector(".pi-btn.primary")) {
+    if (sheetEl) {
       var acts = sheetEl.querySelector(".pi-acts");
-      if (acts) {
+      if (acts && !acts.querySelector(".pi-btn.primary")) {
         var go = document.createElement("button");
         go.type = "button";
         go.className = "pi-btn primary";
         go.textContent = "📲 지금 설치";
         go.addEventListener("click", function () { closeSheet(); promptInstall(); });
         acts.insertBefore(go, acts.firstChild);
+      }
+      /* 이제 설치 창이 뜨니, ‘⋮ 메뉴로 설치하세요’ 안내는 사실과 달라진다 — 문장을 바꾼다 */
+      var sub = sheetEl.querySelector(".pi-sub");
+      if (sub && sub.dataset.fallback === "1") {
+        sub.textContent = "설치하면 홈 화면에 " + NAME + " 아이콘이 생기고, 주소창 없이 앱처럼 열립니다.";
       }
     }
   });
