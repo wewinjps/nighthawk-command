@@ -511,6 +511,17 @@
       kpi(latest.delta == null ? "—" : (latest.delta > 0 ? "+" + latest.delta : String(latest.delta)), "전일 대비") +
       kpi(days.length ? days.length + "일" : "—", "기록 보관")));
     head.appendChild(el("p", "hq-note", up.rule || "하루 1회만 실행합니다."));
+    // 6대 축 점수 — 대표 지시(2026-12-15) "100%가 되야지"의 진행을 화면에서 바로 본다.
+    var ax = (latest.metrics && latest.metrics.axes) || latest.axes || {};
+    var axOrder = [["function", "기능"], ["agent", "에이전트"], ["creative", "창작"], ["selfdev", "자아발전"], ["throughput", "처리능력"], ["speed", "속도"]];
+    var axWrap = el("div", "hq-kpis");
+    axOrder.forEach(function (pair) {
+      var v = ax[pair[0]];
+      if (!v) return;
+      var sc = (v.score != null ? v.score : v);
+      axWrap.innerHTML += kpi(sc != null ? sc + "점" : "—", pair[1]);
+    });
+    if (axWrap.innerHTML) head.appendChild(axWrap);
     var rb = el("div", "hq-chips"); rb.style.marginTop = "7px";
     var b = el("button", "hq-chip", "지금 업그레이드 실행"); b.type = "button";
     b.addEventListener("click", function () { command("성능 업글 실행"); });
