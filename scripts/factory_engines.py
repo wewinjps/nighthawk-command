@@ -527,10 +527,23 @@ def _judge_candidates(exclude: tuple = ()) -> list[dict]:
             continue
         if _health_row(e["key"]).get("cooldown_until", 0) > time.time():
             continue
-        if engine_class(e) != "heavy" and not e.get("fast_content"):
+        if _tune_row(e["key"]).get("demoted"):
+            continue
+        # 검수는 본문 창작이 아니라 '판정'이다 — 짧은 JSON 이면 충분하므로 초소형·경량도 쓴다.
+        #   단, 최근 성적이 나쁘거나(성공률 40% 미만·표본 4회 이상) 너무 느린 엔진은 뺀다.
+        rc = _recent(e["key"], 12)
+        if rc["samples"] >= 4 and rc["rate"] < 0.4:
+            continue
+        if _speed_ms(e) > 6000:
             continue
         out.append(e)
-    return sorted(out, key=_speed_ms)
+    out.sort(key=_speed_ms)
+    if out:
+        # 같은 속도대만 — 느린 엔진이 검수 한 번에 회차를 잡아먹지 않게.
+        fast = max(4000.0, _speed_ms(out[0]) * 2.5)
+        band = [e for e in out if _speed_ms(e) <= fast]
+        out = band or out
+    return out
 
 
 _RR = {"n": 0}          # 라운드로빈 시작점(프로세스 메모리)
@@ -1018,9 +1031,10 @@ def _fusion_order(drafts: list[dict], exclude: tuple = (), n: int = 4) -> list[d
       초안을 쓴 엔진이라도 그게 유일한 빠른 엔진이면 융합을 맡길 수 있다(융합은 다른 작업이다).
     · 품질·보안·현실성 관문은 융합 결과에도 그대로 적용된다(기준 완화 0건).
     """
-    cands = [e for e in _judge_candidates(exclude=tuple(exclude))]
-    if not cands:
-        cands = [e for e in sorted(_heavy_ready(), key=_speed_ms) if e["key"] not in exclude]
+    cands = [e for e in _judge_candidates(exclude=tuple(exclude))
+             if engine_class(e) == "heavy" or e.get("fast_content")]   # 융합은 '쓸 수 있는 모델'만
+    # 2026-12-15: 느린 엔진 폴백을 없앴다 — 보완 재시도가 14~23초 엔진을 잡으면 카드 한 장이 40초가 됐다.
+    #   빠른 후보가 없으면 융합을 더 돌리지 않고 직전 결과로 판정한다(게이트가 그대로 판단한다).
     if cands:
         fast = max(2500.0, _speed_ms(cands[0]) * 2.5)
         quick = [e for e in cands if _speed_ms(e) <= fast]
@@ -1082,6 +1096,26 @@ def _run_jobs(jobs: dict[str, tuple], budget: float = 45.0) -> dict[str, tuple]:
     for name in jobs:
         got.setdefault(name, ("", "시간 초과", 0))
     return got
+
+
+def _judge_json(role_sys: str, prompt: str, text: str, judges: list[dict],
+                exclude: tuple = (), budget: float = 14.0, maxtok: int = 700) -> tuple:
+    """검수 판정 하나를 JSON 으로 받는다 — 첫 후보가 JSON 을 못 내면 **다음 후보로 한 번 더**.
+
+    짧은 판정은 초소형·경량 엔진도 잘한다. 대신 JSON 이 깨지면 다음 엔진으로 넘겨
+    '검증 없음'으로 흘러가지 않게 한다(2026-12-15).
+    반환: (engine|None, json dict, ms, err)
+    """
+    tried = []
+    for cand in [e for e in judges if e["key"] not in exclude][:2]:
+        got = _run_jobs({"j": (cand, "[요청]\n" + prompt[:1600] + "\n\n[검수할 최종안]\n" + text[:6000],
+                               role_sys, maxtok)}, budget=budget)
+        t, err, ms = got.get("j") or ("", "시간 초과", 0)
+        j = _json_score(t)
+        if j:
+            return cand, j, ms, ""
+        tried.append("%s:%s" % (cand["key"], str(err or "JSON 아님")[:30]))
+    return None, {}, 0, " | ".join(tried)[:120] or "검수 후보 없음"
 
 
 def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
@@ -1150,44 +1184,36 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
     #     그것을 최종안으로 쓴다(기준 완화 0건 — 검증·현실성 두 관문은 그대로다).
     if len(drafts) == 1 and len(pool) >= 2:
         only = drafts[0]
-        # 검증자·검수자는 **다른 모델** + 지금 빠른 순서(짧은 JSON 판정이라 초소형으로도 충분).
         judges0 = _judge_candidates(exclude=(only["key"],))
-        verifier0 = next((e for e in judges0 if e["provider"] != only["provider"]), None) \
-            or next(iter(judges0), None)
-        auditor0 = next((e for e in judges0
-                         if e["key"] not in (only["key"], (verifier0 or {}).get("key", ""))), None)
-        jobs0 = {}
-        if verifier0:
-            jobs0["verify"] = (verifier0, "[요청]\n" + prompt[:1800] + "\n\n[검수할 최종안]\n" + str(only["text"])[:6000], VERIFY_SYS, 700)
-        if auditor0:
-            jobs0["reality"] = (auditor0, "[요청]\n" + prompt[:1500] + "\n\n[검수할 최종안]\n" + str(only["text"])[:6000], REALITY_SYS, 600)
-        judged0 = _run_jobs(jobs0, budget=45.0) if jobs0 else {}
+        veng0, vj0, vms0, verr0 = _judge_json(VERIFY_SYS, prompt, str(only["text"]), judges0,
+                                              exclude=(only["key"],), budget=14.0, maxtok=700)
         vscore0 = None
-        if verifier0:
-            vtext0, verr0, vms0 = judged0.get("verify") or ("", "시간 초과", 0)
-            vj0 = _json_score(vtext0)
-            try:
-                vscore0 = int(vj0.get("score")) if str(vj0.get("score", "")).strip().lstrip("-").isdigit() else None
-            except Exception:                            # noqa: BLE001
-                vscore0 = None
-            tried.append({"stage": "verify(single)", "key": verifier0["key"], "ok": vscore0 is not None,
-                          "score": vscore0, "ms": vms0, "err": "" if vscore0 is not None else str(verr0 or "JSON 아님")[:80]})
-            _record(verifier0["key"], vscore0 is not None, vms0, "" if vscore0 is not None else str(verr0 or "JSON 아님")[:80])
+        try:
+            vscore0 = int(vj0.get("score")) if str(vj0.get("score", "")).strip().lstrip("-").isdigit() else None
+        except Exception:                                # noqa: BLE001
+            vscore0 = None
+        if veng0:
+            tried.append({"stage": "verify(single)", "key": veng0["key"], "ok": vscore0 is not None,
+                          "score": vscore0, "ms": vms0, "err": "" if vscore0 is not None else str(verr0)[:80]})
+            _record(veng0["key"], vscore0 is not None, vms0, "" if vscore0 is not None else str(verr0)[:80])
+        reng0, rj0, rms0, rerr0 = _judge_json(REALITY_SYS, prompt, str(only["text"]),
+                                              _judge_candidates(exclude=(only["key"],)),
+                                              exclude=(only["key"], (veng0 or {}).get("key", "")),
+                                              budget=14.0, maxtok=600)
         real0 = {"reality": None, "fit": "ok", "hype": "ok", "absurd": "ok", "executable": "ok",
                  "conversion": "ok", "demand": ""}
-        if auditor0:
-            ptext0, perr0, pms0 = judged0.get("reality") or ("", "시간 초과", 0)
-            pj0 = _json_score(ptext0)
+        if rj0:
             try:
-                r0 = int(pj0.get("reality")) if str(pj0.get("reality", "")).strip().isdigit() else None
+                r0 = int(rj0.get("reality")) if str(rj0.get("reality", "")).strip().isdigit() else None
             except Exception:                            # noqa: BLE001
                 r0 = None
-            real0 = {"reality": r0, "fit": str(pj0.get("fit") or "ok"), "hype": str(pj0.get("hype") or "ok"),
-                     "absurd": str(pj0.get("absurd") or "ok"), "executable": str(pj0.get("executable") or "ok"),
-                     "conversion": str(pj0.get("conversion") or "ok"), "demand": str(pj0.get("demand") or "")}
-            tried.append({"stage": "reality(single)", "key": auditor0["key"], "ok": r0 is not None, "score": r0, "ms": pms0,
-                          "err": "" if r0 is not None else str(perr0 or "JSON 아님")[:80]})
-            _record(auditor0["key"], r0 is not None, pms0, "" if r0 is not None else str(perr0 or "JSON 아님")[:80])
+            real0 = {"reality": r0, "fit": str(rj0.get("fit") or "ok"), "hype": str(rj0.get("hype") or "ok"),
+                     "absurd": str(rj0.get("absurd") or "ok"), "executable": str(rj0.get("executable") or "ok"),
+                     "conversion": str(rj0.get("conversion") or "ok"), "demand": str(rj0.get("demand") or "")}
+            if reng0:
+                tried.append({"stage": "reality(single)", "key": reng0["key"], "ok": r0 is not None, "score": r0,
+                              "ms": rms0, "err": "" if r0 is not None else str(rerr0)[:80]})
+                _record(reng0["key"], r0 is not None, rms0, "" if r0 is not None else str(rerr0)[:80])
         rt0 = reality_rule_check("", str(only["text"]))
         real_bad0 = (not rt0["ok"]) or real0["fit"] == "off_catalog" or real0["hype"] == "risk" \
             or real0["absurd"] == "risk" or real0["executable"] == "허구" or real0["demand"] == "없음" \
@@ -1200,14 +1226,13 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
                    "brains": [{"key": only["key"], "provider": only["provider"], "model": only["model"],
                                "ms": only["ms"], "chars": only["chars"]}],
                    "brain_count": 1, "pool_count": len(pool), "fused_by": None,
-                   "verify": {"engine": (verifier0 or {}).get("key"), "score": vscore0,
+                   "verify": {"engine": (veng0 or {}).get("key"), "score": vscore0,
                               "security": "ok", "issues": [], "skipped": True},
                    "reality": real0, "security": SG.scan(str(only["text"])), "tried": tried,
                    "stage_ms": {"draft": stage1_ms, "fuse": 0},
                    "ms": total_ms, "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과"}
             _record_super(res)
             return res
-        # 검증이 기준선을 못 넘으면 아래 융합 단계로 계속 진행한다(느리지만 품질 우선).
     # ── ② 슈퍼컴 융합·합성  +  ③ 독립 교차검증·보안 게이트 ───────────────────
     #   융합 → 독립 검증 → (미달이면 검수 지적을 넣어 다시 융합) 을 같은 회차 안에서 끝낸다.
     heavy_all = sorted(_heavy_ready(), key=_speed_ms)        # 검증·현실성 검수자도 빠른 순서 우선(2026-12-15)
@@ -1243,8 +1268,11 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
         eng, text = got
         # ③ 독립 검증 — 융합을 맡지 않은 다른 제공사 우선
         judges = _judge_candidates(exclude=(eng["key"],))
-        verifier = next((e for e in judges if e["provider"] != eng["provider"]), None) \
-            or next(iter(judges), None)
+        verifier = next((e for e in judges if e["key"] != eng["key"]), None)
+        # 다른 모델이 없으면 **자기검증**(같은 엔진·검수 프롬프트)이라도 돌린다 — 검증 없이 통과시키지 않는다.
+        self_verify = False
+        if verifier is None:
+            verifier, self_verify = eng, True
         v = {"engine": None, "score": None, "issues": [], "security": "ok"}
         sec_t = SG.scan(text)
         # ③-2 현실성 교차검수(3차) — 규칙 + 융합·검증과 다른 제공사의 '실제 구매자·수요·전환·허구' 판정
@@ -1275,6 +1303,7 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
                  "security": str(vj.get("security") or "ok"), "ms": vms, "ok": score is not None}
             tried.append({"stage": "verify" if round_i == 0 else "verify-repair", "key": verifier["key"],
                           "round": round_i + 1, "ok": score is not None, "score": score, "ms": vms,
+                          "self": self_verify,
                           "err": "" if score is not None else str(verr or "JSON 아님")[:80]})
             _record(verifier["key"], score is not None, vms, "" if score is not None else str(verr or "JSON 아님")[:80])
         if auditor:
