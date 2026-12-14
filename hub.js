@@ -245,7 +245,7 @@
   function shell() {
     /* 같은 화면에 판이 두 번 만들어지면 getElementById 가 엉뚱한 것을 잡는다.
        (인라인으로 붙은 판 + 전체 화면 판이 공존하던 문제 — 2026-12-14) */
-    document.querySelectorAll("section.hub").forEach(function (n) { if (n.id === "hub") n.remove(); });
+    document.querySelectorAll("section.hub, .hub-detail").forEach(function (n) { n.remove(); });
     var box = el("section", "hub"); box.id = "hub";
     box.innerHTML = ''
       + '<div class="hub-bar"><b>🧭 작업 허브</b><span class="sub">지시 · 가동 · 결과 — 4곳이 같은 구조</span>'
