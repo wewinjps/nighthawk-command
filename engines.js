@@ -141,7 +141,7 @@
       '<div class="eng-top">' +
         '<div class="eng-kpi"><b>' + esc(s.product_pages || 0) + "</b><small>구매 페이지</small></div>" +
         '<div class="eng-kpi"><b>' + esc(s.offers_total || 0) + "</b><small>구매 링크(Offer)</small></div>" +
-        '<div class="eng-kpi"><b>' + esc(s.pages_injected || 0) + "</b><small>광고·CTA 적용 페이지</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(s.pages_with_cta != null ? s.pages_with_cta : (s.pages_injected || 0)) + "</b><small>광고·CTA 적용 페이지</small></div>" +
         '<div class="eng-kpi"><b>' + esc(s.sitemap_urls || 0) + "</b><small>sitemap URL</small></div>" +
         '<div class="eng-kpi"><b>' + esc(links.dead == null ? "—" : links.dead) + "</b><small>죽은 링크</small></div>" +
         '<div class="eng-kpi"><b>' + (ixr.ok ? "✅" : (ixr.at ? "⚠" : "—")) + "</b><small>IndexNow 핑</small></div>" +
