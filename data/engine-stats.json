@@ -11,30 +11,30 @@
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 419,
     "last_ok_at": "2026-12-13T07:15:11+09:00",
-    "success_rate": 0.8,
-    "last_at": "2026-12-13T07:15:11+09:00",
-    "last_error": "빈 응답(reasoning만 소모)"
+    "success_rate": 0.667,
+    "last_at": "2026-12-15T05:47:00+09:00",
+    "last_error": "HTTP 413 {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tie"
   },
   "groq-gptoss-120b": {
     "ok": 75,
-    "fail": 121,
+    "fail": 122,
     "avg_ms": 2290,
     "last_ok_at": "2026-12-15T05:24:46+09:00",
-    "success_rate": 0.383,
-    "last_at": "2026-12-15T05:30:32+09:00",
+    "success_rate": 0.381,
+    "last_at": "2026-12-15T05:45:52+09:00",
     "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de",
     "quality": "같은 구절 되풀이"
   },
   "groq-allam-2-7b": {
     "ok": 5,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 1149,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.833,
-    "last_at": "2026-12-15T05:21:33+09:00",
+    "success_rate": 0.714,
+    "last_at": "2026-12-15T05:47:00+09:00",
     "quality": "ok",
     "last_error": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":\"cont"
   },
@@ -108,21 +108,21 @@
   },
   "gemini-gemma-4-26b": {
     "ok": 182,
-    "fail": 344,
+    "fail": 346,
     "avg_ms": 23672,
     "last_ok_at": "2026-12-15T05:22:17+09:00",
-    "success_rate": 0.346,
-    "last_at": "2026-12-15T05:33:38+09:00",
+    "success_rate": 0.345,
+    "last_at": "2026-12-15T05:46:34+09:00",
     "last_error": "HTTP 0 TimeoutError: The read operation timed out",
     "quality": "같은 구절 되풀이"
   },
   "gemini-gemma-4-31b": {
     "ok": 1,
-    "fail": 13,
+    "fail": 18,
     "avg_ms": 55992,
-    "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently",
-    "success_rate": 0.071,
-    "last_at": "2026-12-15T05:33:08+09:00",
+    "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
+    "success_rate": 0.053,
+    "last_at": "2026-12-15T05:49:02+09:00",
     "last_ok_at": "2026-12-13T18:08:21+09:00"
   },
   "openrouter-lfm3": {
@@ -171,12 +171,12 @@
     "quality": "너무 짧음(186자)"
   },
   "openrouter-muse-ember": {
-    "ok": 698,
-    "fail": 778,
-    "avg_ms": 9480,
-    "last_ok_at": "2026-12-15T05:33:21+09:00",
+    "ok": 702,
+    "fail": 781,
+    "avg_ms": 9488,
+    "last_ok_at": "2026-12-15T05:49:10+09:00",
     "success_rate": 0.473,
-    "last_at": "2026-12-15T05:33:21+09:00",
+    "last_at": "2026-12-15T05:49:10+09:00",
     "quality": "ok",
     "last_error": "같은 구절 되풀이"
   },
@@ -209,10 +209,10 @@
   },
   "groq-llama-70b": {
     "ok": 0,
-    "fail": 17,
+    "fail": 20,
     "avg_ms": 0,
     "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
     "success_rate": 0.0,
-    "last_at": "2026-12-15T05:29:05+09:00"
+    "last_at": "2026-12-15T05:47:00+09:00"
   }
 }
