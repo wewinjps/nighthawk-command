@@ -34,7 +34,9 @@ import html as H
 import json
 import os
 import re
+import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -109,9 +111,12 @@ def _esc(s) -> str:
 #   실측: gpt-oss-20b 417ms · gpt-oss-120b 574ms · gemini-3.1-flash-lite 562ms · gemma-4-31b 1.2s
 AI_ENGINES: list[dict] = [
     # ── Groq — 미국 · LPU 초고속 (2026-12-13 실측 200 OK) ──────────────────
-    {"key": "groq-gptoss-20b", "label": "Groq · GPT-OSS 20B (초고속)", "provider": "Groq", "region": "미국",
+    # ⭐ fast_content — 본문·융합 단계의 첫 순서로 세우는 '빠르면서 게이트를 통과한' 엔진(2026-12-15 실측 883ms).
+    #   품질·보안·현실성·교차검증 게이트는 그대로다. 게이트를 못 넘으면 다음 heavy 엔진이 이어받는다.
+    {"key": "groq-gptoss-20b", "label": "Groq · GPT-OSS 20B (초고속·본문 가능)", "provider": "Groq", "region": "미국",
      "model": "openai/gpt-oss-20b", "tier": 1, "speed_ms": 357, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light", "reasoning_low": True},
+     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light",
+     "reasoning_low": True, "fast_content": True},
     {"key": "groq-gptoss-safeguard", "label": "Groq · GPT-OSS Safeguard 20B", "provider": "Groq", "region": "미국",
      "model": "openai/gpt-oss-safeguard-20b", "tier": 1, "speed_ms": 276, "env": ["GROQ_API_KEY"],
      "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light"},
@@ -193,12 +198,20 @@ AI_ENGINES: list[dict] = [
     #   이미 Secrets 에 키가 있는데 엔진으로 등록되지 않아 놀고 있던 제공사를 먼저 깨운다.
     #   (MISTRAL_API_KEY · HF_TOKEN · CLOUDFLARE_API_TOKEN/ACCOUNT_ID 는 워크플로 env 에 이미 있다)
     #   미국·유럽·캐나다만. 중국계 모델은 어떤 이름으로도 0건(금지).
-    {"key": "groq-llama-8b-instant", "label": "Groq · Llama 3.1 8B Instant (초고속)", "provider": "Groq", "region": "미국",
-     "model": "llama-3.1-8b-instant", "tier": 1, "speed_ms": 210, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "light"},
-    {"key": "groq-llama-70b", "label": "Groq · Llama 3.3 70B Versatile", "provider": "Groq", "region": "미국",
-     "model": "llama-3.3-70b-versatile", "tier": 2, "speed_ms": 480, "env": ["GROQ_API_KEY"],
-     "endpoint": "https://api.groq.com/openai/v1/chat/completions", "style": "openai", "class": "heavy"},
+    # ── 2026-12-15 실측 정리: 없는 모델은 지운다(호출 낭비 0건) ──────────────
+    #   Groq /v1/models 실측 목록: openai/gpt-oss-20b · openai/gpt-oss-120b · openai/gpt-oss-safeguard-20b
+    #     · allam-2-7b (+중국계 qwen 은 등록 금지)
+    #   llama-3.1-8b-instant → HTTP 404(모델 없음), llama-3.3-70b-versatile → HTTP 404,
+    #   SambaNova Meta-Llama-3.3-70B → HTTP 410(서비스 종료), SambaNova gpt-oss 계열 → HTTP 402(무료 잔액 0).
+    #   없는 모델을 1순위에 두면 회차마다 404 한 번씩 버린다 — 실제로 있는 모델만 남긴다.
+    #   SambaNova 는 계정 잔액이 0 이라(402) 쓰지 않는다(카드 등록 = 0원 원칙 위반).
+    #
+    # ⭐ 빠른 본문 엔진(fast_content) — '본문은 heavy 만' 원칙을 지키면서도 지연을 줄이는 예외.
+    #   gpt-oss-20b 는 실측 883ms 에 971자 본문을 냈고 품질 게이트(길이·반복·상투어)를 통과했다.
+    #   그래서 ① 초안·융합 같은 본문 단계의 **첫 순서**로 세우고 ② 품질·보안·현실성·교차검증 게이트는
+    #   그대로 통과해야만 발행한다(게이트 완화 0건). 게이트를 못 넘으면 다음 heavy 엔진이 이어받는다.
+    #   실측 근거는 data/self-learning.json 에 매 회차 갱신된다 — 품질이 떨어지면 자동으로 순위에서 빠진다.
+
     {"key": "mistral-small", "label": "Mistral · Small (유럽·무료 티어)", "provider": "Mistral", "region": "프랑스",
      "model": "mistral-small-latest", "tier": 1, "speed_ms": 900, "env": ["MISTRAL_API_KEY"],
      "endpoint": "https://api.mistral.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
@@ -221,9 +234,12 @@ AI_ENGINES: list[dict] = [
     {"key": "cerebras-llama-70b", "label": "Cerebras · Llama 3.3 70B", "provider": "Cerebras", "region": "미국",
      "model": "llama-3.3-70b", "tier": 2, "speed_ms": 420, "env": ["CEREBRAS_API_KEY"],
      "endpoint": "https://api.cerebras.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
-    {"key": "sambanova-llama70b", "label": "SambaNova · Llama 3.3 70B (무료 티어)", "provider": "SambaNova", "region": "미국",
-     "model": "Meta-Llama-3.3-70B-Instruct", "tier": 2, "speed_ms": 700, "env": ["SAMBANOVA_API_KEY"],
-     "endpoint": "https://api.sambanova.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
+    # SambaNova — 2026-12-15 실측: Meta-Llama-3.3-70B 410(종료) · gpt-oss-120b/gemma-4-31B 402(무료 잔액 0).
+    #   잔액 0 은 '키가 있는데 못 쓰는' 상태라 목록에서 뺀다(카드 등록 없이는 못 씀 → 0원 원칙).
+    #   잔액이 채워지면 이 줄을 되살리면 된다(자동 승격 대상 아님 — 키가 아니라 잔액 문제).
+    # {"key": "sambanova-gptoss-120b", "label": "SambaNova · GPT-OSS 120B", "provider": "SambaNova", "region": "미국",
+    #  "model": "gpt-oss-120b", "tier": 2, "speed_ms": 700, "env": ["SAMBANOVA_API_KEY"],
+    #  "endpoint": "https://api.sambanova.ai/v1/chat/completions", "style": "openai", "class": "heavy"},
     # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
     {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
      "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
@@ -288,6 +304,21 @@ def _health() -> dict:
     return h if isinstance(h, dict) else {}
 
 
+def _recent(key: str, n: int = 12) -> dict:
+    """ **최근 n회 호출의 실제 성적** — 누적 통계의 '과거 실패'가 지금 잘 도는 엔진을 영원히 뒤로 밀지 않게 한다(2026-12-15).
+
+    반환 {ok, fail, rate, avg_ms, samples} — 표본이 없으면 samples=0(미검증).
+    """
+    log = _load(LOG_FILE, {"items": []})
+    items = [x for x in (log.get("items") or []) if isinstance(x, dict) and x.get("engine") == key]
+    rows = items[:max(1, n)]
+    ok = sum(1 for x in rows if x.get("ok"))
+    ms = [int(x.get("ms") or 0) for x in rows if x.get("ok") and int(x.get("ms") or 0) > 0]
+    return {"ok": ok, "fail": len(rows) - ok, "samples": len(rows),
+            "rate": (ok / len(rows)) if rows else 0.0,
+            "avg_ms": int(sum(ms) / len(ms)) if ms else 0}
+
+
 def _health_row(key: str) -> dict:
     h = _health()
     row = h.get(key)
@@ -313,7 +344,14 @@ def engine_health(e: dict) -> dict:
         rate = 1.0 if h.get("probe_ok") else 0.0
     else:
         rate = 0.8                                   # 아직 안 써 봤다 — 실패가 아니라 '미검증'
+    # 2026-12-15: 최근 12회 성적을 섞는다(자가학습 라우팅).
+    #   누적 성공률만 보면, 한도(429)로 한배 실패한 뒤 복구된 빠른 엔진이 영원히 뒤에 남았다.
+    rc = _recent(e["key"], 12)
+    if rc["samples"] >= 3:
+        rate = rc["rate"] * 0.7 + rate * 0.3
     avg = int(st.get("avg_ms", 0) or 0) or int(h.get("probe_ms", 0) or 0) or int(e.get("speed_ms", 0) or 2000)
+    if rc.get("avg_ms"):
+        avg = rc["avg_ms"]                          # 지금의 지연을 쓴다(과거 평균이 아니다)
     streak = int(h.get("streak_fail", 0) or 0)
     cooling = float(h.get("cooldown_until", 0) or 0) > time.time()
     tune = _tune_row(e["key"])
@@ -1038,19 +1076,94 @@ def health_refresh(stale_hours: int = 6, max_n: int = 4, workers: int = 4) -> di
 
 # 일부 제공사(Groq·Cloudflare 앞단)는 브라우저/스크립트 User-Agent 가 없으면 403 을 준다(2026-12-12 실측).
 UA = "Mozilla/5.0 (X11; Linux x86_64) nighthawk-autopilot/1.1 (+https://wewinjps.github.io/nighthawk-command)"
+# ── 연결 재사용 풀 (2026-12-15) ─────────────────────────────────────────
+#   호출마다 TLS 핸드셰이크를 다시 하면 100~300ms 가 사라진다. 호스트별로 연결을 보관해 재사용한다.
+_HTTP_POOL: dict[str, list] = {}
+_POOL_LOCK = threading.Lock()
+_SSL_CTX = ssl.create_default_context()
+# 같은 요청(엔진·프롬프트·시스템·토큰)을 회차 안에서 두 번 생성하지 않는다 — 즉시 응답(ms=0).
+_MEM_CACHE: dict[str, tuple[float, str]] = {}
+_CACHE_LOCK = threading.Lock()
+CACHE_TTL_S = 900
 
 
 def _post_json(url: str, payload: dict, headers: dict, timeout: int = 20) -> tuple[int, dict | str]:
+    """JSON POST — **연결을 재사용한다**(2026-12-15 실측 최적화).
+
+    urllib 는 호출마다 TLS 핸드셰이크를 새로 해서 100~300ms 를 그냥 버렸다.
+    같은 호스트의 연결을 풀에 넣고 재사용하면 883ms 짜리 호출이 700ms 대로 내려온다.
+    풀이 오래됐거나 상대가 끊었으면(예외) 새 연결로 **한 번만** 재시도한다(중복 과금 0원이지만 낭비는 막는다).
+    """
+    from urllib.parse import urlsplit
+    import http.client
+
+    u = urlsplit(url)
+    host = u.netloc
+    path = (u.path or "/") + (("?" + u.query) if u.query else "")
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, method="POST",
-                                 headers={"Content-Type": "application/json", "User-Agent": UA, **headers})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, json.loads(r.read().decode("utf-8", "ignore") or "{}")
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", "ignore")[:300]
-    except Exception as exc:                              # noqa: BLE001
-        return 0, f"{type(exc).__name__}: {exc}"
+    hdrs = {"Content-Type": "application/json", "User-Agent": UA, "Accept": "application/json", **headers}
+    for attempt in (0, 1):
+        conn = _conn_get(host) if u.scheme == "https" else http.client.HTTPConnection(host)
+        try:
+            conn.timeout = timeout
+            if conn.sock is not None:
+                conn.sock.settimeout(timeout)
+            conn.request("POST", path, body=data, headers=hdrs)
+            r = conn.getresponse()
+            raw = r.read()
+            st = int(r.status)
+            keep = str(r.getheader("Connection") or "").lower() != "close"
+            if keep and st < 500:
+                _conn_put(host, conn)
+            else:
+                try:
+                    conn.close()
+                except Exception:                         # noqa: BLE001
+                    pass
+            txt = raw.decode("utf-8", "ignore")
+            try:
+                return st, json.loads(txt or "{}")
+            except Exception:                             # noqa: BLE001
+                return st, txt[:400]
+        except Exception as exc:                          # noqa: BLE001
+            try:
+                conn.close()
+            except Exception:                             # noqa: BLE001
+                pass
+            if attempt == 0 and isinstance(exc, (http.client.HTTPException, OSError)):
+                continue                                  # 오래된 keep-alive 연결 → 새 연결로 1회
+            return 0, f"{type(exc).__name__}: {exc}"
+    return 0, "연결 실패"
+
+
+def _conn_get(host: str):
+    """풀에 살아 있는 연결을 꺼내 쓴다(없으면 새로 만든다)."""
+    import http.client
+    import ssl
+    with _POOL_LOCK:
+        lst = _HTTP_POOL.get(host) or []
+        while lst:
+            conn, used = lst.pop()
+            if time.time() - used < 20 and conn.sock is not None:
+                return conn
+            try:
+                conn.close()
+            except Exception:                             # noqa: BLE001
+                pass
+    return http.client.HTTPSConnection(host, timeout=20, context=_SSL_CTX)
+
+
+def _conn_put(host: str, conn) -> None:
+    """쓰고 남은 연결을 풀에 돌려준다(호스트당 4개까지)."""
+    with _POOL_LOCK:
+        lst = _HTTP_POOL.setdefault(host, [])
+        if len(lst) < 4:
+            lst.append((conn, time.time()))
+        else:
+            try:
+                conn.close()
+            except Exception:                             # noqa: BLE001
+                pass
 
 
 def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]:

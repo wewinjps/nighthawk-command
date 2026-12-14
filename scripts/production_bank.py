@@ -52,6 +52,12 @@ try:
 except Exception:                                     # noqa: BLE001
     RC = None
 
+# 공모전 우선순위 엔진 — 저상금 양치기 대신 '고상금 1등작 4역할 프로듀싱' 순서로 뽑는다(2026-12-15 대표 지시).
+try:
+    import contest_priority as CP
+except Exception:                                     # noqa: BLE001 - 엔진이 없어도 회차는 돈다
+    CP = None
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 무인 수익 콘텐츠·카피 (16종 중 회차마다 10건)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -6025,6 +6031,21 @@ def _cover(tracks: list, bank_by_id: dict, seed: int, limit: int | None = None) 
     return picked, chosen
 
 
+def _expired(o: dict, now: datetime) -> bool:
+    """마감이 지난 공모전 카드는 새 회차에서 뽑지 않는다(2026-12-15 상금몰이 개편).
+
+    날짜를 확인하지 못한 카드('공고 원문 확인')는 다음 회차 대비용이므로 남긴다.
+    """
+    when = str(o.get("when") or o.get("deadline_iso") or "").strip()
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", when)
+    if not m:
+        return False
+    try:
+        return datetime.fromisoformat(m.group(1)).replace(tzinfo=KST) < now
+    except ValueError:
+        return False
+
+
 def _contest_focus(covered: list, bank_by_id: dict, tracks: list, need_n: int,
                    slot: int, now: datetime) -> list:
     """마감이 임박한 '대표 지시 공모전'을 매 회차 최소 1~2건 앞에 세운다.
@@ -6037,7 +6058,8 @@ def _contest_focus(covered: list, bank_by_id: dict, tracks: list, need_n: int,
     flagged = [o for o in flagged if not o.get("when") or str(o["when"]) >= now.isoformat(timespec="seconds")]
     if not flagged:
         return covered
-    flagged.sort(key=lambda o: (str(o.get("when") or ""), str(o.get("id"))))
+    # 2026-12-15: 날짜순이 아니라 '우선순위 점수' 우선(같으면 마감 임박순).
+    flagged.sort(key=lambda o: (-(float(o.get("priority") or 0.0)), str(o.get("when") or ""), str(o.get("id"))))
     take = min(2, need_n, len(flagged))
     start = slot % len(flagged)
     picks = [flagged[(start + i) % len(flagged)] for i in range(take)]
@@ -6128,6 +6150,10 @@ def _contest_body(o: dict, body: str | None = None) -> str:
         body += "\n\n" + RIGHTS_BLOCK
     if "권리 이전형" not in body:
         body += "\n\n" + RIGHTS_GATE
+    # 4종 역할 분배 — 대표 지시(2026-12-15) "4종 역할 분배로 각 업무 풀가동".
+    # 공모전 카드는 누가 무엇을 남기는지 없으면 1등작이 아니라 '아이디어 메모'로 끝나므로 전 카드에 붙인다.
+    if CP is not None and CP.ROLES_MARK not in body:
+        body += "\n\n" + CP.roles_block(o.get("title", ""))
     return body
 
 
@@ -7051,7 +7077,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         for k in ("blocked_note", "referral", "referral_version", "referral_code",
                   "platform_override", "ref_track", "deadline_iso", "eligibility", "focus", "demand",
                   # 💵 달러 틈새 채널 카드의 표식과 조건 — 게이트·화면이 이 값을 그대로 본다(2026-12-15)
-                  "venue", "venue_key", "fee", "verified_at", "needs_human", "risk"):
+                  "venue", "venue_key", "fee", "verified_at", "needs_human", "risk",
+                  # 2026-12-15 상금몰이 — 카드에 티어·우선순위 점수를 실어 화면이 그대로 보여준다
+                  "tier", "priority"):
             if k in o:
                 row[k] = o[k]
         if product_spec:
@@ -7095,17 +7123,43 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                 item = norm.get(o["id"], o)
                 add(item.get("title") or o["title"], item, cat)
             continue
+        if cat == "contest":
+            # 마감 지난 카드는 빼고 고른다. 남는 후보가 없을 때만 원래 은행을 쓴다.
+            live = {oid: o for oid, o in by_id.items() if not _expired(o, now)}
+            if live:
+                by_id = live
+                bank = [o for o in bank if o["id"] in live]
+                tracks = [(name, [i for i in ids if i in live]) for name, ids in tracks]
+                tracks = [(name, ids) for name, ids in tracks if ids]
         # 회차마다 분야 순서를 돌려(limit) 뒤쪽 분야도 반드시 나오게 한다.
         covered, chosen = _cover(tracks, by_id, slot, need_n)
         if cat == "contest":
-            # 마감 임박·대표 지시 공모전(해양안전 12/15 · 아르콘 12/31 · 천안 1/2 · 데이콘 1/4)을 앞세운다.
+            # 상금·마감·자격·권리 점수로 상위 2건을 자동 focus (2026-12-15 상금몰이 개편).
+            if CP is not None:
+                try:
+                    CP.apply_focus(by_id, now, top=2)
+                except Exception:                      # noqa: BLE001 - 계산 실패해도 기존 동작 유지
+                    pass
+            # 마감 임박·대표 지시 공모전을 앞세운다.
             covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
             chosen = {o["id"] for _, o in covered}
         for track, o in covered:
             # 2026-12-14: 고전 수요 카드(TOP1 「…」 수요 → …)는 상품이 아니므로 content 칸에 넣지 않는다.
             add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
-        for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
-            add(_track_of(o, tracks), o, cat)
+        if cat == "contest" and CP is not None and need_n - len(covered) > 0:
+            # 남는 칸도 라운드로빈이 아니라 '고상금 우선' 점수순으로 채운다.
+            try:
+                rest = CP.rank_excluding(bank, now, chosen, need_n - len(covered))
+            except Exception:                          # noqa: BLE001
+                rest = []
+            for o in rest:
+                add(_track_of(o, tracks), o, cat, "공모전 패키지")
+            chosen |= {o["id"] for o in rest}
+            for o in _fill(bank, need_n - len(covered) - len(rest), slot, salt, chosen):
+                add(_track_of(o, tracks), o, cat)
+        else:
+            for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
+                add(_track_of(o, tracks), o, cat)
         if cat == "growth":
             add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
             add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")

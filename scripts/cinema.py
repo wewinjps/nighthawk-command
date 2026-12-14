@@ -54,8 +54,14 @@ FADE = 0.42           # 글자 페이드
 XFADE = 0.5           # 장면 전환
 BG_SUPERSAMPLE = 2.0  # 배경을 2배로 그려 켄번즈 크롭에 여유를 준다
 
-VOICE = {"ko": "ko-KR-InJoonNeural", "en": "en-US-AndrewNeural",
+VOICE = {"ko": "ko-KR-HyunsuMultilingualNeural", "en": "en-US-AndrewNeural",
          "ja": "ja-JP-KeitaNeural", "es": "es-ES-AlvaroNeural"}
+# 2026-12-15 대표 지시("넘 말이 ai답다") 후속 — 음성·속도·호흡을 사람 쪽으로.
+#   ko-KR-InJoonNeural 은 문장부호마다 0.9~1.2초를 비우고 17% 느리게 끌어 '한 문장씩 끊어 읽는'
+#   낭독이 됐다(같은 문장 측정: InJoon 무음 43%·평균 쉼 1.1초 / Hyunsu 무음 28%·평균 0.6초).
+#   Hyunsu 는 같은 세대의 다국어 신경망 음성으로, 낮은 톤(142Hz)에 쉼이 짧아 대화에 가깝다.
+TTS_PITCH = "-2Hz"          # 과하게 내리면 포만트가 어긋나 기계음이 된다 — 0~-4Hz 만 쓴다.
+HUMAN_VOICE = str(os.environ.get("HUMAN_VOICE", "1")) != "0"
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -886,9 +892,9 @@ def _tts_cache_dir(workdir: str) -> str:
     return d
 
 
-def speak(text: str, out_mp3: str, *, lang: str = "ko", rate: str = "-10%",
-          pitch: str = "-6Hz") -> dict:
-    """한 문장을 신경망 음성으로. 같은 문장은 캐시한다(회차 반복 시 비용 0)."""
+def speak(text: str, out_mp3: str, *, lang: str = "ko", rate: str = "-6%",
+          pitch: str = TTS_PITCH) -> dict:
+    """한 문장을 신경망 음성으로. 같은 문장·같은 설정은 캐시한다(회차 반복 시 비용 0)."""
     if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1500:
         return {"ok": True, "path": out_mp3, "cached": True}
     voice = VOICE.get(lang, VOICE["ko"])
