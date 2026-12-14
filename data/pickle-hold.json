@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T19:54:22+09:00",
-  "count": 24,
+  "updated_at": "2026-12-14T19:59:55+09:00",
+  "count": 23,
   "note": "여기는 '끝내지 못한 건'만 모입니다. 파이프라인은 여기서 멈추지 않고 다음 돈 되는 업무로 계속 갑니다. 재시도하면 다음 회차가 다시 만들고, 사람이 마무리하면 닫으면 됩니다.",
   "items": [
     {
@@ -443,23 +443,6 @@
       "source": "자동(3단 검증)",
       "at": "2026-12-14T19:48:39+09:00",
       "next": "재시도 요청 또는 사람이 직접 마무리"
-    },
-    {
-      "id": "layout:https://wewinjps.github.io/nighthawk-command/",
-      "title": "나이트호크 콘솔",
-      "platform": "라이브 페이지",
-      "category": "레이아웃",
-      "score": null,
-      "state": "보류",
-      "why": "레이아웃 깨짐 — 가로 넘침 2 · 콘솔 오류 0건 (줄바꿈·폭 점검 필요)",
-      "checks": {
-        "줄바꿈": "fail"
-      },
-      "retries": 0,
-      "source": "자동(레이아웃 검수)",
-      "at": "2026-12-14T19:54:22+09:00",
-      "url": "https://wewinjps.github.io/nighthawk-command/",
-      "next": "word-break:keep-all · overflow-wrap:break-word 적용 + 폭 조정 후 재배포"
     },
     {
       "id": "pp-20261213-0397-coup-0-16121306",
