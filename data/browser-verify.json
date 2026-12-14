@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T15:49:39+09:00",
+ "generated_at": "2026-12-14T16:00:40+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,19 +16,22 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 4824,
-   "hangul": 2040,
-   "hangul_ratio": 0.4229,
+   "text_len": 4821,
+   "hangul": 2021,
+   "hangul_ratio": 0.4192,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-154931-page.png",
+   "console_errors": [
+    "error: Access to fetch at 'https://api.github.com/repos/wewinjps/nighthawk-command/actions/workflows/autopilot.yml/runs?per_page=3' from origin 'https://wewinjps.githu",
+    "error: Failed to load resource: net::ERR_FAILED"
+   ],
+   "screenshot": "browser/verify/20261214-160031-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 31.11,
-    "mean": 23.8
+    "stddev": 31.21,
+    "mean": 23.7
    },
    "overflow_mobile": 2,
    "checks": {
@@ -59,10 +62,10 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-154933-AI.png",
+   "screenshot": "browser/verify/20261214-160034-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.65,
+    "stddev": 11.61,
     "mean": 253.5
    },
    "overflow_mobile": 0,
@@ -94,7 +97,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-154935-3-Gutenberg-30-16.png",
+   "screenshot": "browser/verify/20261214-160035-3-Gutenberg-30-16.png",
    "pixels": {
     "ok": true,
     "stddev": 43.18,
@@ -129,7 +132,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-154937-3-Gutenberg-30-18.png",
+   "screenshot": "browser/verify/20261214-160037-3-Gutenberg-30-18.png",
    "pixels": {
     "ok": true,
     "stddev": 43.19,
@@ -164,7 +167,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-154938-3-Gutenberg-30-15.png",
+   "screenshot": "browser/verify/20261214-160039-3-Gutenberg-30-15.png",
    "pixels": {
     "ok": true,
     "stddev": 43.36,
@@ -185,7 +188,7 @@
    "failed": []
   }
  ],
- "elapsed_ms": 10605,
+ "elapsed_ms": 10782,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
