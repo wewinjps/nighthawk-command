@@ -72,6 +72,16 @@
     + '.hub-kpi em{display:block;font-style:normal;font-size:11px;color:#93A4BD}'
     + '.hub-kpi strong{display:block;font-size:21px;margin-top:2px}'
     + '.hub-kpi span{font-size:10.5px;color:#7E8DA4}'
+    + '.hub-pipe{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}'
+    + '.hub-step{flex:1 1 150px;min-width:130px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}'
+    + '.hub-step em{display:block;font-style:normal;font-size:11px;color:#93A4BD}'
+    + '.hub-step b{font-size:12.5px;line-height:1.45}'
+    + '.hub-step.on{border-color:rgba(124,232,176,.5);background:rgba(124,232,176,.08)}'
+    + '.hub-step.warn{border-color:rgba(231,198,106,.5);background:rgba(231,198,106,.08)}'
+    + '.hub-arrow{align-self:center;color:#4b5a70;font-size:14px}'
+    + '.hub-watch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}'
+    + '.hub-w{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.03)}'
+    + '.hub-w b{font-size:13px}.hub-w small{font-size:11px;color:#7E8DA4}'
     + '.hub-row{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.08)}'
     + '.hub-row:last-child{border-bottom:none}'
     + '.hub-row .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
@@ -270,21 +280,48 @@
 
   /* ⚡ 가동공간 */
   function renderRun(wrap) {
-    var rs = CTX.rs || {}, chain = CTX.chain || {}, guard = CTX.guard || {};
+    var rs = CTX.rs || {}, chain = CTX.chain || {}, guard = CTX.guard || {}, rep = CTX.repair || {};
     var today = rs.today || {}, ov = rs.overall || {};
+    var tiers = rep.tiers || {}, t2 = (tiers.t2 || {}), t3 = (tiers.t3 || {});
+    var gaps = chain.gaps || [];
+    var t2n = (t2.items || []).length, t3n = (t3.queue || []).length;
+    var aiName = CTX.app === "night" ? "캡틴 AI" : (CTX.app === "dawn" ? "믿음 AI" : "기존 AI");
+    var center = CTX.app === "night" ? "나이트호크" : (CTX.app === "dawn" ? "새벽엔진" : "커맨드센터");
+    var aiState = t2n ? ("1차 AI 보완중 " + t2n + "건") : (gaps.length ? "보완 대기 " + gaps.length + "건" : "감시중 · 막힘 없음");
+    var pkState = t3n ? ("피클 돌파 대기 " + t3n + "건") : "감시중 · 대기 0";
+    var running = (ov.percent != null && ov.percent < 100) || (rs.run && rs.run.id);
     wrap.innerHTML = ''
-      + '<div class="hub-card"><h3>⚡ 지금 돌고 있는 것 <small id="hubRunWhen">' + esc(hhmm(rs.generated_at)) + " 갱신</small></h3>"
-      + '<div class="hub-kpis">' + kpi("회차 진행", ov.percent != null ? ov.percent + "%" : "—", ov.state || "—")
+      + '<div class="hub-card"><h3>⚡ 가동 파이프라인 <small>기존 AI 지시 → 커맨드센터 가동 → 막힘 시 1차 보완 → 피클 돌파</small></h3>'
+      + '<div class="hub-pipe" id="hubPipe"></div>'
+      + '<div class="hub-kpis" style="margin-top:12px">' + kpi("회차 진행", ov.percent != null ? ov.percent + "%" : "—", ov.state || "—")
       + kpi("이번 회차 생산", num(ov.done), "목표 " + num(ov.target))
       + kpi("오늘 라이브", num(today.direct_live), "배포 페이지")
       + kpi("오늘 완료", num(today.done), "게시·제출 " + num(today.done_exec))
       + kpi("대기열", num(today.queued), "로그인 필요 " + num(today.blocked_login))
       + kpi("오늘 발행", num(guard.today_used), "상한 " + num(guard.today_cap)) + "</div></div>"
+      + '<div class="hub-card"><h3>👁 감시모드 <small>기존 AI와 피클이 동시에 본다 · 30초 자동 갱신</small></h3>'
+      + '<div class="hub-watch">'
+      + '<div class="hub-w"><b>🤖 ' + esc(aiName) + '</b><span class="hub-tag' + (t2n ? ' warn' : '') + '">' + esc(aiState) + '</span><small>지시·검수·1차 보완(우회 재시도)</small></div>'
+      + '<div class="hub-w"><b>🥒 피클</b><span class="hub-tag' + (t3n ? ' warn' : '') + '">' + esc(pkState) + '</span><small>최종 차단 건만 돌파(외부 인증·권한·코드)</small></div>'
+      + '<div class="hub-w"><b>🛰 ' + esc(center) + '</b><span class="hub-tag">' + (running ? "가동중" : "대기") + '</span><small>무인 회차 · 상한·중복 확인 뒤 발행</small></div>'
+      + "</div></div>"
       + '<div class="hub-grid2">'
       + '<div class="hub-card"><h3>🛰 트랙 <small>누가·몇 %로</small></h3><div id="hubTracks"></div></div>'
       + '<div class="hub-card"><h3>🔗 분야 연쇄 <small>담당 주체</small></h3><div id="hubSectors"></div></div>'
       + "</div>"
+      + '<div class="hub-card"><h3>🚧 막힘·돌파 로그 <small>1차 AI 보완 → 2차 진단 → 피클</small></h3><div class="hub-list" id="hubBreaks"></div></div>'
       + '<div class="hub-card"><h3>📡 방금 나온 것 <small>최근 8건</small></h3><div class="hub-list" id="hubFeed"></div></div>';
+
+    var steps = [
+      ["1. 지시", (CTX.app === "night" ? "캡틴 AI" : "믿음 AI") + "가 지시", "ok"],
+      ["2. 가동", center + " 무인 회차", running ? "on" : "ok"],
+      ["3. 1차 보완", aiName + " 우회·재시도", t2n || gaps.length ? "warn" : "ok"],
+      ["4. 피클 돌파", "최종 차단 건만", t3n ? "warn" : "ok"]
+    ];
+    wrap.querySelector("#hubPipe").innerHTML = steps.map(function (s) {
+      return '<div class="hub-step ' + s[2] + '"><em>' + esc(s[0]) + "</em><b>" + esc(s[1]) + "</b></div>";
+    }).join('<span class="hub-arrow">→</span>');
+
     var t = wrap.querySelector("#hubTracks");
     t.innerHTML = (rs.tracks || []).slice(0, 12).map(function (x) {
       var p = Math.max(0, Math.min(100, Number(x.percent) || 0));
@@ -297,6 +334,23 @@
         + '<span class="hub-tag' + (x.state === "완료" ? "" : " warn") + '">' + esc(x.owner || "") + "</span>"
         + '<span style="min-width:44px;text-align:right">' + esc(String(x.count != null ? x.count + "건" : "—")) + "</span></div>";
     }).join("") || '<div class="hub-hint">연쇄 기록을 아직 못 읽었습니다.</div>';
+
+    var br = wrap.querySelector("#hubBreaks");
+    var rows = [];
+    gaps.forEach(function (g) {
+      rows.push({ who: "🤖 " + aiName, what: (g.key || "") + " · " + (g.why || ""), how: g.how || "다음 회차에 재시도", st: "1차 보완" });
+    });
+    (t2.items || []).forEach(function (x) {
+      rows.push({ who: "🤖 " + aiName, what: x.why || x.id, how: x.plan || "", st: "1차 AI 진단" });
+    });
+    (t3.queue || []).forEach(function (x) {
+      rows.push({ who: "🥒 피클", what: x.title || x.id, how: x.why || "", st: "피클 돌파 대기" });
+    });
+    br.innerHTML = rows.length ? rows.slice(0, 10).map(function (r) {
+      return '<div class="hub-row"><span class="hub-tag' + (r.who.indexOf("피클") >= 0 ? ' warn' : '') + '">' + esc(r.who) + '</span><span class="t">' + esc(r.what) + '</span><span class="meta" style="font-size:11px;color:#7E8DA4">' + esc(r.st) + '</span></div>';
+    }).join("") + (rows.length > 10 ? '<div class="hub-hint">외 ' + (rows.length - 10) + '건은 수리공간에서</div>' : '')
+      : '<div class="hub-hint">막힌 곳이 없습니다 — 지시한 일이 상한 안에서 그대로 돌고 있습니다.</div>';
+
     var f = wrap.querySelector("#hubFeed");
     f.innerHTML = (CTX.items || []).slice(0, 8).map(itemHtml).join("") || '<div class="hub-hint">최근 산출물이 없습니다.</div>';
     f.querySelectorAll(".hub-item").forEach(bindItem);
