@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T06:40:08+09:00",
+  "updated_at": "2026-12-15T06:46:54+09:00",
   "engines_total": 44,
   "engines_ready": 29,
   "ai": {
@@ -94,8 +94,8 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -3042.5,
+        "health": "불안정",
+        "score": -2442.5,
         "rank": 29,
         "speed_ms": 455,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 9578,
-        "ok": 760,
-        "fail": 789,
-        "last_error": "너무 짧음(500자)",
-        "success_rate": 0.491,
-        "last_ok_at": "2026-12-15T06:37:51+09:00",
-        "last_at": "2026-12-15T06:37:51+09:00",
+        "avg_ms": 9582,
+        "ok": 774,
+        "fail": 790,
+        "last_error": "너무 짧음(540자)",
+        "success_rate": 0.495,
+        "last_ok_at": "2026-12-15T06:42:59+09:00",
+        "last_at": "2026-12-15T06:43:03+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 11.7,
+        "score": 15.8,
         "rank": 22,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -776,11 +776,11 @@
         ],
         "avg_ms": 0,
         "ok": 0,
-        "fail": 110,
-        "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
+        "fail": 132,
+        "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
         "success_rate": 0.0,
         "last_ok_at": "",
-        "last_at": "2026-12-15T06:37:52+09:00",
+        "last_at": "2026-12-15T06:42:59+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
@@ -1096,7 +1096,8 @@
       "openrouter-lfm3",
       "openrouter-nemotron3-nano",
       "openrouter-muse-ember",
-      "groq-llama-70b"
+      "groq-llama-70b",
+      "groq-gptoss-120b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -1134,7 +1135,6 @@
         "gemini-flash-latest",
         "gemini-37-flash",
         "gemini-38-flash",
-        "groq-gptoss-120b",
         "openrouter-nemotron3-ultra",
         "openrouter-nemotron35-vl",
         "openrouter-flint",
@@ -1210,7 +1210,7 @@
         "ms": 210
       },
       "avg_success_rate": 0.481,
-      "healthy": 13,
+      "healthy": 14,
       "live": 24,
       "top5": [
         {
@@ -1248,7 +1248,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T06:40:08+09:00",
+    "updated_at": "2026-12-15T06:46:54+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1287,8 +1287,8 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 2,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "heavy_brains": 3,
     "providers": [
       "Groq",
       "OpenRouter"
@@ -1302,26 +1302,27 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-15T06:37:52+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "openrouter-muse-ember",
-        "provider": "OpenRouter",
-        "model": "meta/muse-ember-1.1:free"
-      },
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 9854,
-      "chars": 932,
-      "note": "",
+      "ms": 3880,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 4479
+          "ms": 3875
+        },
+        {
+          "provider": "Groq",
+          "model": "llama-3.3-70b-versatile",
+          "ms": 106
         }
       ]
     },
@@ -1470,7 +1471,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T06:40:08+09:00",
+    "at": "2026-12-15T06:46:54+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1479,7 +1480,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 44,
+      "waiting_login": 45,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
