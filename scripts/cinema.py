@@ -332,9 +332,11 @@ def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker
         dim = tuple(int(c * 0.58 + ink[i] * 0.0) for i, c in enumerate(ink))
         dim = tuple(min(255, int(c * 0.62 + 40)) for c in ink)
         # 머리 위 짧은 강조선 — 자막 덩이의 중심을 잡아 준다.
+        bar_y = y - int(W * 0.045)
         if align == "center":
-            d.rounded_rectangle([W / 2 - 36, y - int(W * 0.045), W / 2 + 36, y - int(W * 0.045) + 5],
-                                radius=3, fill=accent)
+            if bar_y > (int(H * (0.155 if H >= W else 0.085)) + int(W * 0.028) + 24 + 12):
+                d.rounded_rectangle([W / 2 - 36, bar_y, W / 2 + 36, bar_y + 5],
+                                    radius=3, fill=accent)
             for li, ln in enumerate(head_lines):
                 col = ink if li >= bright_from else dim
                 d.text((W / 2, y + line_h / 2), ln, font=fnt, fill=col, anchor="mm")
@@ -350,8 +352,8 @@ def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker
                     d.text((W / 2, y + ef.size * 0.7), ln, font=ef, fill=accent, anchor="mm")
                     y += int(ef.size * 1.6)
         else:
-            d.rounded_rectangle([m, y - int(W * 0.045), m + 90, y - int(W * 0.045) + 5],
-                                radius=3, fill=accent)
+            if bar_y > (int(H * (0.155 if H >= W else 0.085)) + int(W * 0.028) + 24 + 12):
+                d.rounded_rectangle([m, bar_y, m + 90, bar_y + 5], radius=3, fill=accent)
             for li, ln in enumerate(head_lines):
                 col = ink if li >= bright_from else dim
                 d.text((m, y), ln, font=fnt, fill=col)
@@ -452,7 +454,8 @@ def layout_head(ch: dict, head: str, size=(1080, 1920)) -> dict:
                                prefer_lines=prefer)
     line_h = int(fnt.size * 1.20)
     block_h = line_h * max(1, len(lines))
-    block_top = int(H * 0.485 - block_h / 2)
+    base = 0.485 if H >= W else 0.46
+    block_top = int(H * base - block_h / 2)
     return {"font": fnt, "lines": lines, "line_h": line_h, "block_top": block_top,
             "size": fnt.size, "body_font": body_font, "margin": m}
 
