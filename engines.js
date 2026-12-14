@@ -125,8 +125,8 @@
   function renderSeo(d) {
     var box = $("#seoPanel");
     if (!box) return;
-    var s = (d && d.seo) || {};
-    var eng = (d && d.engines) || {};
+    var s = d || {};
+    var eng = s.engines || {};
     if (!s.updated_at) {
       box.innerHTML = '<p class="hint">색인 상태 파일이 아직 없습니다. 나이트호크 회차가 한 번 돌면 <b>data/seo-status.json</b> 이 생성됩니다.</p>';
       return;
