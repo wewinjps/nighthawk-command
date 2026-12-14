@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T06:35:22+09:00",
+  "updated_at": "2026-12-15T06:40:08+09:00",
   "engines_total": 44,
   "engines_ready": 29,
   "ai": {
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2301,
         "ok": 76,
-        "fail": 126,
+        "fail": 128,
         "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b`",
-        "success_rate": 0.376,
+        "success_rate": 0.373,
         "last_ok_at": "2026-12-15T06:13:24+09:00",
-        "last_at": "2026-12-15T06:25:56+09:00",
+        "last_at": "2026-12-15T06:36:15+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "쿨다운",
-        "score": -2738.8,
+        "score": -3042.5,
         "rank": 29,
         "speed_ms": 455,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 9606,
-        "ok": 746,
-        "fail": 788,
-        "last_error": "같은 구절 되풀이",
-        "success_rate": 0.486,
-        "last_ok_at": "2026-12-15T06:32:57+09:00",
-        "last_at": "2026-12-15T06:33:17+09:00",
+        "avg_ms": 9578,
+        "ok": 760,
+        "fail": 789,
+        "last_error": "너무 짧음(500자)",
+        "success_rate": 0.491,
+        "last_ok_at": "2026-12-15T06:37:51+09:00",
+        "last_at": "2026-12-15T06:37:51+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 6.0,
+        "score": 11.7,
         "rank": 22,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -776,11 +776,11 @@
         ],
         "avg_ms": 0,
         "ok": 0,
-        "fail": 88,
-        "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
+        "fail": 110,
+        "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist",
         "success_rate": 0.0,
         "last_ok_at": "",
-        "last_at": "2026-12-15T06:32:57+09:00",
+        "last_at": "2026-12-15T06:37:52+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
@@ -1248,7 +1248,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T06:35:22+09:00",
+    "updated_at": "2026-12-15T06:40:08+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1287,7 +1287,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 2,
     "providers": [
       "Groq",
@@ -1302,27 +1302,26 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
+      "at": "2026-12-15T06:37:52+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "openrouter-muse-ember",
+        "provider": "OpenRouter",
+        "model": "meta/muse-ember-1.1:free"
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 19319,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 9854,
+      "chars": 932,
+      "note": "",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 19311
-        },
-        {
-          "provider": "Groq",
-          "model": "llama-3.3-70b-versatile",
-          "ms": 43
+          "ms": 4479
         }
       ]
     },
@@ -1471,7 +1470,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T06:35:22+09:00",
+    "at": "2026-12-15T06:40:08+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1480,7 +1479,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 46,
+      "waiting_login": 44,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
