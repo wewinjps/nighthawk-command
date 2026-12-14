@@ -40,6 +40,7 @@
 
   var CSS = ''
     + '.hub{position:fixed;inset:0;z-index:98;display:none;flex-direction:column;background:#0B1220;color:#E8EEF6}'
+    + 'html.hub-on .nil-bar{display:none!important}'
     + '.hub.on{display:flex}'
     + '.hub.embed{position:relative;inset:auto;z-index:auto;display:flex;height:100%;min-height:0;background:transparent;border-radius:0}'
     + '.hub-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#0E1B2E;border-bottom:1px solid rgba(255,255,255,.1)}'
@@ -724,7 +725,8 @@
   }
   /* 설명 1줄 — 마크다운 기호·줄바꿈을 지우고 90자에서 끊는다. */
   function oneDesc(x) {
-    var s = String(x.preview || x.kind || "").replace(/[#>*`_\[\]|]/g, " ").replace(/\s+/g, " ").trim();
+    var s = String(x.preview || x.kind || "").replace(/[#>*`_\[\]|]/g, " ").replace(/\s+/g, " ").trim()
+      .replace(/회차 완제품\s*/g, "완제품 ").replace(/\s*·\s*\d+\s*bytes/g, "").trim();
     if (!s) s = x.src || "결과물";
     return s.length > 90 ? s.slice(0, 90) + "…" : s;
   }
@@ -927,6 +929,7 @@
     if (opts && typeof opts.send === "function") CTX.send = opts.send;
     CTX.mode = "overlay";
     var box = document.getElementById("hub");
+    try { document.documentElement.classList.add("hub-on"); } catch (e) {}
     /* 인라인으로 붙어 있던 판을 전체 화면으로 띄울 때는 body 로 옮긴다.
        (안 옮기면 좁은 컨테이너 안에 갇혀 화면에 안 보인다 — 2026-12-14) */
     if (box.parentNode && box.parentNode !== document.body) document.body.appendChild(box);
@@ -965,6 +968,7 @@
   function close() {
     var box = document.getElementById("hub");
     if (box) box.classList.remove("on");
+    try { document.documentElement.classList.remove("hub-on"); } catch (e) {}
     document.body.style.overflow = "";
     if (CTX.timer) { clearInterval(CTX.timer); CTX.timer = null; }
   }

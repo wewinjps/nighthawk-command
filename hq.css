@@ -2,6 +2,8 @@
    "폰트나 그 글 줄 적었는 게 딱 그 줄에서 정확하게 떨어져야 되는데, 막 몇 자 적히고 밑으로 내려가 있고"
    → 어절 단위로 끊고(keep-all), 한 단어가 칸보다 길 때만 글자 단위로 넘긴다(break-word). */
 body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+/* 지휘실이 열려 있는 동안 설치 띠가 덮지 않게 */
+body.hq-on .nil-bar,html.hub-on .nil-bar{display:none!important}
 p,li,dd,dt,td,th,blockquote,figcaption,
 h1,h2,h3,h4,h5,h6,
 .md,.bubble,.msg,.ag-md,.chat-bubble,.hub-detail .prev,.out-t,.out-d,.hq-item .t,.hq-item .m{
