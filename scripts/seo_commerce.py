@@ -573,7 +573,7 @@ def sitemap_entries() -> list[dict]:
     rows = []
 
     def add(rel: str, prio: str, freq: str, alts: dict | None = None):
-        path = os.path.join(ROOT, rel)
+        path = os.path.join(ROOT, rel if rel else "index.html")
         if not os.path.isfile(path):
             return
         url = f"{SITE}/{rel}" if rel else SITE + "/"
@@ -610,8 +610,12 @@ def write_sitemap(rows: list[dict]) -> int:
     for r in rows:
         parts.append(f'  <url><loc>{r["loc"]}</loc><lastmod>{r["lastmod"]}</lastmod>'
                      f'<changefreq>{r["changefreq"]}</changefreq><priority>{r["priority"]}</priority></url>')
-    parts.append("</urlset>\n")
-    open(SITEMAP, "w", encoding="utf-8").write("\n".join(parts))
+    parts.append("</urlset>")
+    xml = "\n".join(parts) + "\n"
+    # 깨진 사이트맵을 라이브에 내보내지 않는다 — 쓰기 전에 스스로 파싱해 본다.
+    import xml.etree.ElementTree as ET
+    ET.fromstring(xml)
+    open(SITEMAP, "w", encoding="utf-8").write(xml)
     return len(rows)
 
 
