@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T19:33:06+09:00",
+ "generated_at": "2026-12-14T19:42:32+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,19 +16,21 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 4832,
-   "hangul": 2039,
-   "hangul_ratio": 0.422,
+   "text_len": 5129,
+   "hangul": 2261,
+   "hangul_ratio": 0.4408,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-193257-page.png",
+   "console_errors": [
+    "error: Failed to load resource: the server responded with a status of 403 ()"
+   ],
+   "screenshot": "browser/verify/20261214-194224-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 31.04,
-    "mean": 23.8
+    "stddev": 32.01,
+    "mean": 23.1
    },
    "overflow_mobile": 2,
    "checks": {
@@ -51,19 +53,19 @@
    "engine": "chromium",
    "status": 200,
    "title": "캡틴 AI",
-   "text_len": 1027,
-   "hangul": 569,
-   "hangul_ratio": 0.554,
+   "text_len": 206,
+   "hangul": 94,
+   "hangul_ratio": 0.4563,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-193300-AI.png",
+   "screenshot": "browser/verify/20261214-194226-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.63,
-    "mean": 253.5
+    "stddev": 43.18,
+    "mean": 244.4
    },
    "overflow_mobile": 0,
    "checks": {
@@ -94,7 +96,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-193301-3.png",
+   "screenshot": "browser/verify/20261214-194228-3.png",
    "pixels": {
     "ok": true,
     "stddev": 44.13,
@@ -129,7 +131,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-193303-3-Gutenberg-30-54.png",
+   "screenshot": "browser/verify/20261214-194230-3-Gutenberg-30-54.png",
    "pixels": {
     "ok": true,
     "stddev": 43.13,
@@ -164,7 +166,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-193305-3.png",
+   "screenshot": "browser/verify/20261214-194231-3.png",
    "pixels": {
     "ok": true,
     "stddev": 42.94,
@@ -185,7 +187,7 @@
    "failed": []
   }
  ],
- "elapsed_ms": 10098,
+ "elapsed_ms": 10144,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
