@@ -127,6 +127,7 @@ GitHub Actions: `.github/workflows/yt-channels.yml` (12:30 / 19:00 / 21:30 KST 3
 | 표시 이름 | 2026-12-18 쿨다운 뒤 `단가헌터 · PriceCut` 로 변경(그 전에는 기존 이름 유지) |
 | 소개글 | `같은 돈 내고 3배 손해 보지 마세요 🏷️ 최저 단가·직구 링크 👇` / `litt.ly/moneyarchivelab` / `쿠팡파트너스 수수료 받습니다` (77/80자) |
 | 프로필 표지 | `deliverables/tiktok-dangahunter/profile-cover.png` (1080×1080, 영수증·바코드·가격표) |
+| 쿠팡파트너스 채널 | 2026-12-14 `내 정보 관리 → 웹사이트 목록` 에서 옛 `@user4879720395752` 삭제 · `https://www.tiktok.com/@dangahunter_kr` 추가(스크린샷 첨부) 후 저장 완료 |
 | 1호 | <https://www.tiktok.com/@dangahunter_kr/video/7719117486024609044> (29.6초 · 1080×1920 · 2026-12-14 20:18) |
 
 **남은 앱 작업 (대표님 폰, 2026-12-14 부터 대기)**
