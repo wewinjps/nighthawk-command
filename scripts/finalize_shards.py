@@ -569,6 +569,32 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 연쇄 기록 실패가 회차를 멈추지 않는다
         print(f"[finalize] 분야 연쇄 계산 생략({type(exc).__name__}: {exc})")
 
+    # ── 4-D-2. 4대 주체 업무 분담 + 주체별 실적 원장 (2026-12-14 대표 지시) ───────
+    #   · data/division-of-labor.json — 누가 어떤 카테고리·채널을 맏는지(채널 중복 0) + 오늘 상한
+    #   · data/performance.json — 이전 누적(2026-12-14 이전을 한 번 얼려 고정) + 오늘부터 실적
+    #   둘 다 읽기 전용 기록이라 실패해도 회차는 계속된다.
+    try:
+        import division_labor as DL  # noqa: E402
+
+        G2 = DL._guard()
+        div = DL._load(DL.DIV, {}) or {}
+        if div.get("actors"):
+            ddoc = DL.build(div, G2, now=now)
+            DL._save(DL.OUT, ddoc)
+            v = (ddoc.get("checks") or {}).get("violations") or []
+            print(f"[finalize] 👥 업무 분담 — 주체 {len(ddoc.get('actors') or [])} · "
+                  f"채널 {(ddoc.get('totals') or {}).get('platforms')}곳 · 검사 {'통과' if not v else f'위반 {len(v)}건'}")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[finalize] 업무 분담 기록 생략({type(exc).__name__}: {exc})")
+    try:
+        import performance_ledger as PL  # noqa: E402
+
+        pdoc = PL.build(write=True, now=now)
+        print(f"[finalize] 📊 주체별 실적 — 총 누적 {(pdoc.get('total') or {}).get('total')}건 "
+              f"(이전 {(pdoc.get('baseline') or {}).get('total')} + 오늘부터 {(pdoc.get('since_block') or {}).get('total')})")
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[finalize] 실적 원장 생략({type(exc).__name__}: {exc})")
+
     # ── 4-E. 자가 복구 원장 — 트랙이 보고한 격리·대체를 이 파일 하나에 모아 남긴다.
     #   여기서만 쓰는 이유: 트랙 잡은 각자 다른 러너라 원장을 동시에 쓰면 서로 덮어쓴다.
     heal_summary = {}

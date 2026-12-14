@@ -332,6 +332,38 @@ def check_chain() -> dict:
             "excluded_hits": excluded, "note": f"분야 {len(sectors)}개 · 제외 위반 {len(excluded)}건"}
 
 
+def check_division() -> dict:
+    """4대 주체 업무 분담 검사 — 채널 중복·상한 초과·연쇄 담당 누락 (2026-12-14 대표 지시).
+
+    문서로만 적힌 분담은 지켜지지 않는다. 채널 소유권이 겹치면 두 주체가 같은 계정에 올려
+    도배로 잡히고 계정이 죽는다 — 그래서 매 회차 실행 전에 검사한다.
+    """
+    try:
+        sys.path.insert(0, HERE)
+        import division_labor as DL
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "4대 주체 업무 분담", "ok": True, "warning": True,
+                "note": f"분담 검사기 사용 불가: {type(exc).__name__}"}
+    try:
+        G = DL._guard()
+        div = DL._load(DL.DIV, {}) or {}
+        if not div.get("actors"):
+            return {"name": "4대 주체 업무 분담", "ok": True, "warning": True,
+                    "note": "data/division.json 없음 — 분담표를 아직 안 넣었습니다(차단 아님)"}
+        bad = DL.validate(div, G)
+        doc = DL.build(div, G)
+        try:
+            DL._save(DL.OUT, doc)
+        except Exception:                                # noqa: BLE001
+            pass
+        return {"name": "4대 주체 업무 분담", "ok": not bad, "violations": bad[:8],
+                "actors": len(doc.get("actors") or []), "platforms": (doc.get("totals") or {}).get("platforms"),
+                "note": (f"주체 {len(doc.get('actors') or [])} · 채널 {(doc.get('totals') or {}).get('platforms')}곳 · "
+                         f"위반 {len(bad)}건")}
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "4대 주체 업무 분담", "ok": False, "note": f"검사 중 오류: {type(exc).__name__}: {exc}"[:160]}
+
+
 def check_top50() -> dict:
     """현재 카드가 TOP50 테마에 닿는지 — 경고만 남긴다(차단 아님)."""
     try:
@@ -365,7 +397,7 @@ def check_top50() -> dict:
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
-              check_security(), check_chain(), check_top50()]
+              check_security(), check_chain(), check_division(), check_top50()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

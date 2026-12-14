@@ -1557,3 +1557,34 @@ body.sheet-open{overflow:hidden}
 .guard-ok{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(124,224,185,.16);color:#9ff0cf;border:1px solid rgba(124,224,185,.34)}
 .guard-bad{font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;background:rgba(255,120,120,.16);color:#ffb4b4;border:1px solid rgba(255,120,120,.34);margin-right:4px}
 @media (min-width:760px){ .guard-fams{grid-template-columns:repeat(4,1fr)} }
+
+/* ══ 👥 4대 주체 업무 분담 카드 (2026-12-14) — 수익 실행 화면 ══ */
+.division-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.dv-card{background:var(--card,#fff);border:1px solid var(--line,#e6e6e6);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.dv-card header{display:flex;align-items:center;gap:9px}
+.dv-emoji{font-size:20px;line-height:1}
+.dv-card header b{font-size:14px;display:block}
+.dv-card header small{display:block;font-size:11.5px;color:#6b7280;line-height:1.4}
+.dv-cap{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:999px;background:#eef7f1;color:#1f7a4d;white-space:nowrap}
+.dv-sectors{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:7px}
+.dv-sectors li{font-size:12.5px;line-height:1.45}
+.dv-sectors li small{display:block;font-size:11px;color:#8a8f98}
+.dv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dv-chip{font-size:11px;padding:3px 8px;border-radius:8px;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb}
+.dv-chip b{font-weight:700}
+.guard-who{white-space:nowrap;font-size:12px}
+.ledger-table td small{display:block;color:#8a8f98;font-size:11px;margin-top:2px}
+@media (max-width:520px){
+  .division-grid{grid-template-columns:1fr}
+  .dv-sectors li{font-size:12px}
+}
+
+/* ══ 5개 화면 구분 (캡틴·나이트·새벽엔진·믿음①·믿음②) — 2026-12-14 ══ */
+.dv-surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+.dv-surface{border:1px dashed #d8dbe0;border-radius:12px;padding:12px 13px;background:#fbfcfd}
+.dv-surface header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dv-surface header b{font-size:13px;display:block}
+.dv-surface header small{display:block;font-size:11px;color:#1f7a4d}
+.dv-where{margin:0 0 4px;font-size:11px;color:#8a8f98}
+.dv-what{margin:0 0 4px;font-size:12px;line-height:1.55}
+.dv-limit{margin:0;font-size:11px;color:#8a8f98;line-height:1.5}

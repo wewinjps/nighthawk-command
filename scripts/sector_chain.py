@@ -71,6 +71,40 @@ SECTORS: list[dict] = [
 FUNDING_WORDS = ("지원금", "지원사업", "공고", "정책", "보조금", "바우처", "정부지원")
 
 
+def _chain_owners() -> dict:
+    """분야별 담당 주체 — data/division.json 이 원본(2026-12-14 대표 지시).
+
+    예전에는 7분야가 모두 '나이트'로 찍혀 누가 무엇을 맡는지 화면에서 구분되지 않았다.
+    이제 분야마다 한 주체가 붙고(새벽·믿음·나이트·캡틴), 그 이름을 그대로 화면에 쓴다.
+    """
+    try:
+        div = _load(os.path.join(DATA, "division.json"), {}) or {}
+    except Exception:                                        # noqa: BLE001
+        div = {}
+    raw = div.get("chain_sectors") or {}
+    names = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
+    return {k: names.get(str(v), str(v)) for k, v in raw.items()}
+
+
+def _subsectors() -> list[dict]:
+    """추가 섹터 업무 — 분담표의 subsectors 를 화면·보고에 그대로 넘긴다."""
+    try:
+        div = _load(os.path.join(DATA, "division.json"), {}) or {}
+    except Exception:                                        # noqa: BLE001
+        return []
+    names = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
+    emoji = {"dawn": "🦅", "faith": "🤖", "night": "🛰", "captain": "🦸"}
+    out = []
+    for s in (div.get("subsectors") or []):
+        if not isinstance(s, dict):
+            continue
+        o = str(s.get("owner") or "")
+        out.append({"key": s.get("key"), "name": s.get("name"), "owner": names.get(o, o),
+                    "emoji": emoji.get(o, ""), "cadence": s.get("cadence"), "kpi": s.get("kpi"),
+                    "do": s.get("do")})
+    return out
+
+
 def _cat_target(cats: list[str]) -> int:
     """분야 목표 건수 — 생산 모듈의 CATEGORY_COUNT 를 그대로 쓴다(숫자를 두 곳에 두지 않는다)."""
     try:
@@ -251,8 +285,10 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
 
     sectors: list[dict] = []
     gaps: list[dict] = []
+    owners = _chain_owners()
     for sec in SECTORS:
         key, track = sec["key"], sec["track"]
+        owner = owners.get(key) or sec["owner"]
         doc = shards.get(track) or {}
         tr = tracks.get(track) or {}
         ok = bool(doc.get("ok")) if doc else bool(tr.get("ok"))
@@ -271,7 +307,7 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
                 why = (sns["errors"] or [{}])[0].get("error") or "후보·한도 확인"
                 state = "대기"
                 note = "오늘 게시 0건 — %s" % why
-                gaps.append({"key": key, "type": "no_post", "owner": sec["owner"],
+                gaps.append({"key": key, "type": "no_post", "owner": owner,
                              "why": note, "how": "공식 API 토큰·하루 상한·후보를 social_crosspost --status 로 확인"})
         elif key == "funding":
             count = len(funding)
@@ -281,7 +317,7 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
             note = ("지원금·정책 카드 %d건: %s" % (count, ", ".join(f["title"][:26] for f in funding[:3]))
                     if funding else "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫")
             if not funding:
-                gaps.append({"key": key, "type": "no_output", "owner": "피클",
+                gaps.append({"key": key, "type": "no_output", "owner": owner,
                              "why": "지원금·정책 카드 0건", "how": "💎 돈 되는 지원금·이벤트 자동 탐색 결과를 이번 회차 카드로 편입"})
         else:
             target = _cat_target(sec["cats"]) or int(tr.get("target") or 0)
@@ -289,19 +325,19 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
                 state, ok = "확인 실패", False
             elif not ok:
                 state = "막힘"
-                gaps.append({"key": key, "type": "track_failed", "owner": sec["owner"],
+                gaps.append({"key": key, "type": "track_failed", "owner": owner,
                              "why": str(doc.get("error") or tr.get("error") or "트랙 실패")[:160],
                              "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track %s 로 재현" % track})
             elif target and count < target:
                 state = "이월" if count else "산출 0건"
                 note = "%d/%d건" % (count, target)
-                gaps.append({"key": key, "type": "no_output", "owner": sec["owner"],
+                gaps.append({"key": key, "type": "no_output", "owner": owner,
                              "why": "이번 회차 %d/%d건" % (count, target),
                              "how": "생산 모듈 게이트(TOP50·개인 차단)에서 걸렸는지 finalize 로그 확인"})
             if count and not note:
                 note = "%d건" % count
         sectors.append({
-            "key": key, "order": sec["order"], "name": sec["name"], "owner": sec["owner"],
+            "key": key, "order": sec["order"], "name": sec["name"], "owner": owner,
             "stage": sec["stage"], "track": track, "state": state, "ok": ok,
             "count": count, "target": target, "last_at": last_at, "note": note,
             "next": "", "handoff": "",
@@ -345,6 +381,7 @@ def build(root: str | None = None, *, status: dict | None = None, content: dict 
         "order": [s["key"] for s in sectors],
         "mode": "8트랙 병렬 생산 → 합치기(finalize) → 라이브 발행 → 외부 대기열 → SNS 게시 (24시간 반복) · 연쇄 분야 7(부동산·국시집 제외)",
         "sectors": sectors,
+        "division": {"owners": owners, "subsectors": _subsectors()},
         "pipeline": pipeline,
         "gaps": gaps,
         "next": {"key": next_key, "owner": (next((s["owner"] for s in sectors if s["key"] == next_key), "")),
@@ -375,6 +412,8 @@ def report(chain: dict) -> None:
     for s in chain.get("sectors") or []:
         print("  %d. %-26s %-8s %-5s %3s건  %s" % (s["order"], s["name"], s["state"], s["owner"],
                                                     s["count"], (s["note"] or "")[:70]))
+    for s in (chain.get("division") or {}).get("subsectors") or []:
+        print("  ＋ %-26s %-4s %s" % (str(s.get("name"))[:26], s.get("owner"), s.get("cadence") or ""))
     print("[chain] 생산 %s건 → 라이브 %s건 → 외부 대기 %s건(로그인 필요 %s) → 오늘 게시 %s건"
           % (p.get("produced_this_round"), p.get("live_pages_this_round"),
              p.get("queued_external"), p.get("queued_needs_login"), p.get("posted_today")))

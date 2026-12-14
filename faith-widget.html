@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>믿음 AI ② — 앱 내장 고객센터 미리보기</title>
+<style>
+  :root{--ink:#111;--sub:#6b7280;--line:#e5e7eb;--bg:#f7f7f8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  header{padding:22px 20px 10px;max-width:860px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:20px;letter-spacing:-.3px}
+  p.lead{margin:0;color:var(--sub);font-size:13.5px;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:12px 20px 80px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+  .tab{font-size:13px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .tab.on{background:#111;color:#fff;border-color:#111}
+  .phone{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;min-height:320px}
+  .app-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .app-h .logo{width:42px;height:42px;border-radius:12px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .app-h b{font-size:16px}.app-h small{display:block;color:var(--sub);font-size:12px}
+  .mock{display:grid;gap:10px}
+  .mock .row{height:12px;border-radius:6px;background:#f2f3f5}
+  .mock .row.w70{width:70%}.mock .row.w45{width:45%}
+  .note{margin-top:14px;font-size:12px;color:var(--sub);line-height:1.7}
+  .note b{color:var(--ink)}
+  .badge{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:#eef7f1;color:#1f7a4d;margin-left:6px}
+  a{color:#111}
+</style>
+</head>
+<body>
+<header>
+  <h1>💬 믿음 AI ② — 앱·홈피 내장 AI 고객센터</h1>
+  <p class="lead">
+    앱마다 내용에 맞는 <b>AI 고객센터 + 빠른 일반 AI</b>를 넣습니다. 자율 에이전트 루프·툴 호출은 넣지 않아 <b>빠르고 가볍습니다</b>.
+    모르는 것은 지어내지 않고 <b>확인 필요</b>로 두고 사람에게 넘깁니다. 앱 안 결제 유도는 없습니다.
+  </p>
+</header>
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <div class="phone">
+    <div class="app-h"><div class="logo" id="logo">◻</div><div><b id="appName">—</b><small id="appTag">—</small></div></div>
+    <div class="mock">
+      <div class="row w70"></div><div class="row"></div><div class="row w45"></div>
+    </div>
+    <p class="note">
+      오른쪽 아래 <b>💬 믿음 AI</b> 버튼을 눌러 보세요. 위 앱을 바꾸면 그 앱의 FAQ 로 답이 바뀝니다.
+      <span class="badge">0원 · 실명·개인정보 0건</span>
+    </p>
+    <p class="note">
+      앱에 넣는 방법:
+      <br><code>&lt;script src="https://wewinjps.github.io/nighthawk-command/faith-lite.js" defer&gt;&lt;/script&gt;</code>
+      <br><code>FAITH_LITE.mount({ app: "moneyline" });</code>
+      <br>호스트가 자기 모델을 붙이려면 <code>mount({ app:"gachion", endpoint:"/api/faith" })</code> — POST <code>{question, app, history}</code> → <code>{text}</code>.
+    </p>
+  </div>
+</div>
+<script src="faith-lite.js?v=20261214a"></script>
+<script>
+(function () {
+  var LIST = [
+    ["sunhaeng", "선행", "좋은 일을 기록하고 이어가는 곳", "🌱"],
+    ["gachion", "GACHI ON (가치온)", "봉사·선행을 연결하는 앱", "🤝"],
+    ["moneyline", "돈줄스캐너", "새는 돈을 찾아 주는 계산기", "🔎"],
+    ["martpop", "마트팝 프로", "매장 POP를 3분에", "🏷️"],
+    ["jinju", "진주면사무소국시집 AI 매니저", "국수집 운영 도우미", "🍜"],
+    ["thenus", "그때우리", "우리의 그때를 남기는 곳", "📷"]
+  ];
+  var tabs = document.getElementById("tabs");
+  function pick(key) {
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("on", b.dataset.k === key); });
+    var row = LIST.filter(function (x) { return x[0] === key; })[0] || LIST[0];
+    document.getElementById("appName").textContent = row[1];
+    document.getElementById("appTag").textContent = row[2];
+    document.getElementById("logo").textContent = row[3];
+    if (window.FAITH_LITE && FAITH_LITE.mount) {
+      // 다시 마운트(앱 변경) — 기존 패널을 지우고 새로 붙인다
+      document.querySelectorAll(".fl-btn,.fl-panel").forEach(function (n) { n.remove(); });
+      FAITH_LITE.mount({ app: key });
+    }
+  }
+  LIST.forEach(function (x) {
+    var b = document.createElement("button"); b.className = "tab"; b.type = "button"; b.dataset.k = x[0];
+    b.textContent = x[3] + " " + x[1];
+    b.addEventListener("click", function () { pick(x[0]); });
+    tabs.appendChild(b);
+  });
+  window.addEventListener("load", function () { pick("sunhaeng"); });
+})();
+</script>
+</body>
+</html>

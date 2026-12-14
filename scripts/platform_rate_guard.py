@@ -50,9 +50,10 @@ CONTENT = os.path.join(ROOT, "data", "auto-content.json")
 # group     같은 날 '같은 문구 복사'를 막는 묶음(같은 묶음 안에서는 지문 공유).
 CAPS: dict[str, dict] = {
     # ── 블로그·글 ──
-    "naver_blog": {"label": "네이버 블로그", "daily": 2, "gap_min": 30, "per_source": False, "group": "blog",
-                   "why": "1일 1~2건 · 같은 글 재게시·복붙은 저품질 판정"},
-    "tistory": {"label": "티스토리", "daily": 2, "gap_min": 30, "per_source": False, "group": "blog",
+    # 2026-12-14 대표 지시: 네이버·티스토리는 "일 1~3건" 안전 상한 — 하루 3건까지(간격 30분 유지)
+    "naver_blog": {"label": "네이버 블로그", "daily": 3, "gap_min": 30, "per_source": False, "group": "blog",
+                   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건"},
+    "tistory": {"label": "티스토리", "daily": 3, "gap_min": 30, "per_source": False, "group": "blog",
                 "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게"},
     # 2026-12-13 대표 선택: Blogger 상한 2 → 4 (영문 원문만 · 하루 4편까지)
     "blogger": {"label": "Blogspot(영문)", "daily": 4, "gap_min": 60, "per_source": False, "group": "blog",
@@ -78,15 +79,17 @@ CAPS: dict[str, dict] = {
                         "group": "video", "why": "채널당 1일 1편 · 영문 감성 숏폼"},
     "youtube_maeum": {"label": "유튜브(마음백과)", "daily": 1, "gap_min": 240, "per_source": False,
                       "group": "video", "why": "채널당 1일 1편 · 심리·관계 숏폼"},
-    "pinterest": {"label": "핀터레스트", "daily": 3, "gap_min": 20, "per_source": False, "group": "pin",
-                  "why": "1일 3장 이내 · 같은 이미지 반복 핀은 스팸 판정"},
+    # 2026-12-14 대표 지시: 핀은 하루 4건까지 — 단, 연결 URL 이 실제로 200 으로 열릴 때만 등록
+    "pinterest": {"label": "핀터레스트", "daily": 4, "gap_min": 20, "per_source": False, "group": "pin",
+                  "why": "1일 4건 이내 · 연결 URL 200 확인 후에만 핀 등록 · 같은 이미지 반복 핀은 스팸 판정"},
     "sns": {"label": "스레드·X·페이스북", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns",
             "why": "계정당 1일 2~4건 · 동일 문구 반복 트윗 금지"},
     "x": {"label": "X(트위터)", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns", "why": "1일 2~4건"},
     "threads": {"label": "스레드", "daily": 4, "gap_min": 60, "per_source": False, "group": "sns", "why": "1일 2~4건"},
     # 2026-12-13 대표 지시 "오늘 가능한 건 다 올려라" → 페이스북 4 → 6 (60분 간격 유지)
-    "facebook": {"label": "페이스북", "daily": 6, "gap_min": 60, "per_source": False, "group": "sns",
-                 "why": "1일 6건(대표 승인 2026-12-13) · 60분 간격 · 같은 문구 복사 금지"},
+    # 2026-12-14 대표 지시: 페이스북 6건 상한 유지, 간격은 60분 → 120분(최소 2시간+)으로 늘린다.
+    "facebook": {"label": "페이스북", "daily": 6, "gap_min": 120, "per_source": False, "group": "sns",
+                 "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지"},
     # ── 판매·스토어 ──
     "smartstore": {"label": "스마트스토어", "daily": 2, "gap_min": 30, "per_source": True, "group": "store",
                    "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)"},
@@ -108,10 +111,70 @@ CAPS: dict[str, dict] = {
               "why": "게시가 아닌 준비 작업 — 하루 8건까지 묶어서 처리"},
 }
 
+# ── 채널 소유권 — 4대 주체 동종 카테고리 분담 (2026-12-14 대표 지시) ─────────────
+#   "그애들 일을 동종카테고리별로 나눠서 업무분담 시키고 … 제재없도록 각사이트맞게 잘 분배"
+#   한 채널은 한 주체만 쓴다. 두 주체가 같은 계정에 올리면 같은 문구·같은 시간대 도배로
+#   잡혀 계정이 죽는다. 그래서 소유권을 표로 못 박고, check(actor=...) 로 어긋난 발행을
+#   실행 단계에서 막는다(문서 규칙이 아니라 실행 규칙).
+#     dawn    = 🦅 새벽 — 대량 생산·웹 배포·레이더
+#     faith   = 🤖 믿음 — 품질 게이트·주제 선별·장문 칼럼
+#     night   = 🛰 나이트 — 외부 제휴 유입·전환 동선·고단가 외주/펀딩
+#     captain = 🦸 캡틴 — 실전 응대·개별 앱 섹터·기획서 초안
+OWNER: dict[str, str] = {
+    # 새벽 — 생산물을 그대로 내보내는 배포 채널
+    "blogger": "dawn", "telegraph": "dawn", "devto": "dawn", "hashnode": "dawn",
+    "youtube": "dawn", "youtube_happytree_music": "dawn", "youtube_elysian": "dawn",
+    "youtube_maeum": "dawn", "indexnow": "dawn",
+    # 믿음 — 장문 원고를 쓰고 검수하는 글 채널(게시 버튼은 피클)
+    "naver_blog": "faith", "tistory": "faith", "medium": "faith",
+    # 나이트 — 유입·전환·판매 채널
+    "instagram": "night", "tiktok": "night", "facebook": "night", "threads": "night",
+    "x": "night", "sns": "night", "pinterest": "night", "store": "night",
+    "smartstore": "night", "email": "night",
+    # 캡틴 — 접수·기획서·운영
+    "contest": "captain", "admin": "captain",
+}
+
+# 채널별 실행 주체 — '누가 버튼/API 를 실제로 누르는가'. 자동화는 문안·한도까지.
+EXEC: dict[str, str] = {
+    "blogger": "자동(Blogger API)", "telegraph": "자동(공개 API)", "devto": "자동(API)",
+    "hashnode": "자동(API)", "medium": "피클(로그인)", "youtube": "자동(YouTube API)",
+    "youtube_happytree_music": "자동(YouTube API)", "youtube_elysian": "자동(YouTube API)",
+    "youtube_maeum": "자동(YouTube API)", "indexnow": "자동(핑)",
+    "naver_blog": "피클(로그인)", "tistory": "피클(로그인)",
+    "instagram": "자동(Graph API)", "facebook": "자동(Graph API)", "threads": "자동(토큰 대기)",
+    "x": "피클(로그인)", "sns": "자동(공식 API)", "tiktok": "피클(앱)", "pinterest": "자동(API)",
+    "store": "피클(로그인)", "smartstore": "피클(로그인)", "email": "피클(승인 뒤)",
+    "contest": "피클(접수·서명)", "admin": "피클",
+}
+
+OWNER_NAME = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
+OWNER_EMOJI = {"dawn": "🦅", "faith": "🤖", "night": "🛰", "captain": "🦸"}
+
+# 유튜브 4채널 성격 엄격 분리 — 다른 채널의 주제(ban)가 섞이면 그 채널에 올리지 않는다.
+PERSONA: dict[str, dict] = {
+    "youtube": {"channel": "Haebom Studio",
+                "primary": "공모전·출품·수상·도전 (TOP50 생산성·재테크 시리즈는 교체 전까지 허용)",
+                "ban": ["수면 음악", "힐링 앰비언트", "책 요약", "북토크"]},
+    "youtube_happytree_music": {"channel": "해피트리Music",
+                                "primary": "수면·집중·명상 앰비언트 (100% 영문)",
+                                "ban": ["공모전", "지원금", "책 요약", "재테크 수익률"]},
+    "youtube_elysian": {"channel": "Elysian Healing Music",
+                        "primary": "영문 감성 BGM·자기계발 감성 숏폼",
+                        "ban": ["공모전", "지원금", "책 요약", "수면 유도"]},
+    "youtube_maeum": {"channel": "마음백과",
+                      "primary": "생활심리·책 숏츠 (요약·해설 자체 작성, 원문 복제 0)",
+                      "ban": ["수면 음악", "힐링 앰비언트", "감성 BGM", "공모전 접수"]},
+}
+
 # 대기열·외부 발행에서 쓰는 별칭 → CAPS 키
 ALIAS = {
     "blog": "naver_blog", "content": "naver_blog", "none": "admin", "": "admin",
     "affiliate": "naver_blog", "growth": "email", "shortform": "instagram",
+    "youtube_haebom": "youtube", "haebom": "youtube", "youtube_shorts": "youtube",
+    "yt": "youtube", "pin": "pinterest", "fb": "facebook", "ig": "instagram",
+    "yt_happytree": "youtube_happytree_music", "yt_elysian": "youtube_elysian",
+    "yt_maeum": "youtube_maeum", "blogspot": "blogger", "twitter": "x",
     "shorts": "youtube", "reels": "instagram",
 }
 
@@ -168,7 +231,94 @@ def cap(key: str) -> dict:
     out = dict(base)
     out["key"] = k
     out.setdefault("label", DEFAULT["label"])
+    # 담당 주체·실행 주체·채널 성격을 한 번에 보여 준다(대시보드·검사기가 같이 쓴다)
+    out["owner"] = OWNER.get(k, "")
+    out["owner_name"] = OWNER_NAME.get(out["owner"], "")
+    out["owner_emoji"] = OWNER_EMOJI.get(out["owner"], "")
+    out["exec"] = EXEC.get(k, "")
+    if k in PERSONA:
+        out["persona"] = PERSONA[k]
     return out
+
+
+# ── 발행 전 검사 도구 — 사이트별로 다른 제재 사유를 코드로 잡는다 ────────────────
+_PII = [
+    ("휴대폰 번호", re.compile(r"\b01[016789][-\s]?\d{3,4}[-\s]?\d{4}\b")),
+    ("이메일 주소", re.compile(r"\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b")),
+    ("주민등록번호", re.compile(r"\b\d{6}\s?-\s?\d{7}\b")),
+    ("계좌번호", re.compile(r"\b\d{2,6}-\d{2,6}-\d{4,8}\b")),
+    ("실명", re.compile(r"장평세|김하늘")),
+    ("상세주소", re.compile(r"대구광역시\s*\S*구\s*\S*로\s*\d|서대구로\s*8길|위즈덤\s*\d")),
+]
+_BLOCK_TAGS = ("div", "section", "article", "table", "ul", "ol", "blockquote", "figure")
+
+
+def pii_hits(text: str) -> list[str]:
+    """실명·개인정보 0건 검사 — 블로그·장문 채널은 하나라도 있으면 발행하지 않는다."""
+    t = str(text or "")
+    return [kind for kind, rx in _PII if rx.search(t)]
+
+
+def html_lint(text: str) -> tuple[bool, str]:
+    """Blogger HTML 정상 렌더링 검사 — script/이벤트핸들러와 태그 불균형을 잡는다.
+
+    블로그는 HTML 보기로 붙여넣기 때문에 닫히지 않은 <div> 하나로 본문 전체가
+    깨져 보인다. 그 상태로 올리면 '빈 글'로 읽혀 품질이 떨어지고 반복되면 스팸 신호다.
+    """
+    t = str(text or "")
+    low = t.lower()
+    if "<script" in low:
+        return False, "<script> 태그 포함 — Blogger 본문에 넣으면 저장이 막히거나 깨짐"
+    if re.search(r"\son[a-z]+\s*=", low):
+        return False, "on* 이벤트 핸들러 포함 — 본문에서 제거"
+    if "javascript:" in low:
+        return False, "javascript: 링크 포함 — 일반 https 링크로 바꿔야 함"
+    for tag in _BLOCK_TAGS:
+        opens = len(re.findall(rf"<{tag}(?:\s[^>]*)?>", low))
+        closes = len(re.findall(rf"</{tag}\s*>", low))
+        if opens != closes:
+            return False, f"<{tag}> 태그 불균형(열림 {opens} · 닫힘 {closes}) — 렌더링 깨짐"
+    return True, ""
+
+
+def url_status(url: str, timeout: float = 8.0) -> tuple[int, str]:
+    """연결 URL 이 실제로 열리는지 확인한다(핀은 200 만). 외부 라이브러리 없이 urllib."""
+    u = str(url or "").strip()
+    if not re.match(r"^https?://", u):
+        return 0, "http(s) 주소가 아님"
+    try:
+        import urllib.request
+        req = urllib.request.Request(u, method="GET", headers={"User-Agent": "nighthawk-guard/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:      # noqa: S310 - 공개 페이지만
+            return int(getattr(r, "status", 200) or 200), ""
+    except Exception as exc:                                  # noqa: BLE001
+        code = getattr(exc, "code", 0) or 0
+        return int(code), f"{type(exc).__name__}: {exc}"[:120]
+
+
+def persona_verdict(c: dict, title: str, text: str) -> tuple[bool, str]:
+    """유튜브 4채널 성격 분리 — 다른 채널 주제가 섞이면 그 채널엔 올리지 않는다."""
+    p = c.get("persona")
+    if not isinstance(p, dict):
+        return True, ""
+    hay = f"{title} {text}".lower()
+    for word in (p.get("ban") or []):
+        if str(word).lower() in hay:
+            return False, (f"{p.get('channel') or c['label']} 성격과 다름 — '{word}' 주제는 이 채널 것이 아님"
+                           f"(채널별 성격 엄격 분리)")
+    return True, ""
+
+
+def _title_seen(days: dict, title: str, ck: str) -> bool:
+    """최근 30일 같은 제목이 이미 나갔는지 — Blogger 도배 판정 방지."""
+    t = _norm_text(title)[:80]
+    if not t:
+        return False
+    for _day, rows in (days or {}).items():
+        for i in (((rows or {}).get(ck) or {}).get("items") or []):
+            if isinstance(i, dict) and _norm_text(str(i.get("title") or ""))[:80] == t:
+                return True
+    return False
 
 
 def _norm_text(text: str) -> str:
@@ -225,7 +375,8 @@ def _last_at(items: list[dict]) -> datetime | None:
 
 
 def check(key: str, title: str = "", text: str = "", source: str = "",
-          d: dict | None = None) -> dict:
+          d: dict | None = None, *, actor: str = "", category: str = "",
+          url: str = "", verify_url: bool | None = None) -> dict:
     """지금 이 채널에 이 카드를 '올려도 되는가'를 판정한다.
 
     돌려주는 값
@@ -234,21 +385,60 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
       used/cap  오늘 사용량 / 상한
       remain    남은 건수
       next_at   간격 때문에 막혔을 때 다음 가능 시각
+      owner     이 채널 담당 주체(있으면) — actor 를 주면 담당이 아닐 때 막는다
+      rules     이번 판정에서 실제로 돌린 규칙과 결과(증거)
     """
     d = d if isinstance(d, dict) else load_ledger()
     c = cap(key)
     u = usage(d, c["key"])
     out = {"key": c["key"], "label": c["label"], "used": u["count"], "cap": c["daily"],
-           "remain": None, "ok": True, "reason": "", "next_at": ""}
+           "remain": None, "ok": True, "reason": "", "next_at": "",
+           "owner": c.get("owner", ""), "owner_name": c.get("owner_name", ""),
+           "exec": c.get("exec", ""), "rules": [], "warnings": []}
 
+    def stop(rule: str, why: str) -> dict:
+        out["rules"].append({"rule": rule, "ok": False, "why": why})
+        out["ok"] = False
+        out["reason"] = why
+        return out
+
+    # 0) 채널 소유권 — 한 채널은 한 주체만. 담당이 아닌 주체가 올리려 하면 막는다.
+    if actor:
+        want = norm_actor(actor)
+        if c.get("owner") and want and want != c["owner"]:
+            return stop("owner", f"이 채널 담당은 {c.get('owner_name') or c['owner']} — "
+                                 f"{OWNER_NAME.get(want, actor)} 중복 발행 금지(동종 카테고리 분담)")
+        out["rules"].append({"rule": "owner", "ok": True, "why": f"담당 {c.get('owner_name')}"})
+
+    # 1) 하루 상한
     if c["daily"] is not None:
         out["remain"] = max(0, int(c["daily"]) - u["count"])
         if u["count"] >= int(c["daily"]):
-            out["ok"] = False
-            out["reason"] = f"오늘 상한 도달({u['count']}/{c['daily']}건) — 내일 다시"
-            return out
+            return stop("daily_cap", f"오늘 상한 도달({u['count']}/{c['daily']}건) — 내일 다시")
+        out["rules"].append({"rule": "daily_cap", "ok": True, "why": f"{u['count']}/{c['daily']}"})
 
-    # 같은 문구 지문(같은 채널 + 같은 날 다른 채널로의 복사) — 간격보다 먼저 본다(이유가 더 정확)
+    # 2) 유튜브 채널 성격 분리
+    pok, pwhy = persona_verdict(c, title, text)
+    if not pok:
+        return stop("persona", pwhy)
+    if c.get("persona"):
+        out["rules"].append({"rule": "persona", "ok": True, "why": c["persona"].get("channel", "")})
+
+    # 3) 개인정보·실명 0건(글 채널은 필수, 그 외는 경고)
+    hits = pii_hits(f"{title} {text}")
+    if hits:
+        if c["key"] in ("naver_blog", "tistory", "blogger", "medium", "telegraph", "devto", "hashnode"):
+            return stop("pii", f"실명·개인정보 의심 {', '.join(hits)} — 글 채널은 0건이어야 발행")
+        out["warnings"].append(f"개인정보 의심({', '.join(hits)}) — 본문에서 확인")
+
+    # 4) Blogger HTML 렌더링 검사
+    if c["key"] == "blogger" and "<" in str(text or ""):
+        hok, hwhy = html_lint(text)
+        if not hok:
+            return stop("html", hwhy)
+        out["rules"].append({"rule": "html", "ok": True, "why": "태그 균형 정상"})
+
+    # 5) 같은 문구 지문(같은 채널 + 같은 날 다른 채널로의 복사) — 간격보다 먼저 본다(이유가 더 정확)
     f = fp(title, text) if (title or text) else ""
     if f:
         day = (d.get("days") or {}).get(today()) or {}
@@ -257,35 +447,70 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
                 if not isinstance(i, dict) or i.get("fp") != f:
                     continue
                 if norm_key(k) == c["key"]:
-                    out["ok"] = False
-                    out["reason"] = f"같은 문구가 오늘 이 채널에 이미 올라감 — 문구를 바꿔 다시"
-                    return out
+                    return stop("same_text", "같은 문구가 오늘 이 채널에 이미 올라감 — 문구를 바꿔 다시")
                 # 다른 채널이라도 같은 날 '같은 문장 그대로'는 도배 신호 → 막는다.
-                out["ok"] = False
-                out["reason"] = f"같은 문구가 오늘 {cap(k)['label']}에 이미 올라감 — 채널별로 다시 써야 함"
-                return out
+                return stop("same_text", f"같은 문구가 오늘 {cap(k)['label']}에 이미 올라감 — 채널별로 다시 써야 함")
 
-    # 같은 공고·같은 상품 1회
+    # 6) 같은 제목 도배(최근 30일) — 같은 제목에 본문만 바꿔 반복하면 도배로 잡힌다
+    if c["key"] in ("blogger", "naver_blog", "tistory", "telegraph") and title:
+        if _title_seen(d.get("days") or {}, title, c["key"]):
+            return stop("title_repeat", "같은 제목이 이미 나갔음 — 제목을 바꿔 다시(도배 판정 방지)")
+
+    # 7) 같은 공고·같은 상품 1회
     src = str(source or "").strip()
     if c.get("per_source") and src:
         for i in u["items"]:
             if str(i.get("source") or "") == src:
-                out["ok"] = False
-                out["reason"] = f"같은 건({src})은 오늘 이미 처리 — 중복 금지"
-                return out
+                return stop("per_source", f"같은 건({src})은 오늘 이미 처리 — 중복 금지")
 
-    # 최소 간격
+    # 8) 최소 간격
     if c.get("gap_min"):
         last = _last_at(u["items"])
         if last is not None:
             nxt = last + timedelta(minutes=int(c["gap_min"]))
             if now() < nxt:
-                out["ok"] = False
                 out["next_at"] = nxt.isoformat(timespec="minutes")
-                out["reason"] = f"간격 대기 — {nxt.strftime('%H:%M')} 이후 가능(최소 {c['gap_min']}분)"
-                return out
+                return stop("gap", f"간격 대기 — {nxt.strftime('%H:%M')} 이후 가능(최소 {c['gap_min']}분)")
+        out["rules"].append({"rule": "gap", "ok": True, "why": f"최소 {c['gap_min']}분"})
+
+    # 9) 제휴 글은 본문에 눌리는 링크가 있어야 한다(인스타·틱톡 — 링크 없으면 유입이 없다)
+    if c["key"] in ("instagram", "tiktok") and str(category or "").lower() in ("coupang", "affiliate"):
+        if not re.search(r"https?://\S+", f"{title} {text}"):
+            return stop("link", "제휴 글인데 본문에 링크가 없음 — 본문·첫 댓글에 눌리는 https 링크 필요")
+        out["rules"].append({"rule": "link", "ok": True, "why": "제휴 링크 포함"})
+
+    # 10) 핀은 연결 URL 이 실제로 200 으로 열릴 때만
+    if c["key"] == "pinterest" and (verify_url is not False):
+        u0 = str(url or "").strip()
+        if not u0:
+            m = re.search(r"https?://\S+", f"{title} {text}")
+            u0 = m.group(0).rstrip(".,;") if m else ""
+        if u0 and os.environ.get("PINTEREST_URL_CHECK", "1") != "0":
+            code, err = url_status(u0)
+            if not (200 <= int(code) < 400):
+                return stop("url", f"연결 URL 확인 실패(HTTP {code or '—'}) — 200 으로 열리는 주소만 핀 등록 {err}")
+            out["rules"].append({"rule": "url", "ok": True, "why": f"HTTP {code}"})
+
     out["fp"] = f
     return out
+
+
+def norm_actor(v) -> str:
+    """'새벽'·'나이트'·'night' 등을 4대 주체 키로 맞춘다."""
+    s = str(v or "").strip().lower()
+    if not s:
+        return ""
+    if s in OWNER_NAME:
+        return s
+    if "새벽" in s or s in ("night", "nighthawk", "dawn", "auto"):
+        return "dawn"
+    if "믿음" in s or s in ("captain", "cap", "faith"):
+        return "faith"
+    if "나이트" in s:
+        return "night"
+    if "캡틴" in s:
+        return "captain"
+    return ""
 
 
 def record(key: str, item_id: str = "", title: str = "", text: str = "", url: str = "",
@@ -304,7 +529,8 @@ def record(key: str, item_id: str = "", title: str = "", text: str = "", url: st
     row = days[day][ck]
     entry = {"id": str(item_id or "")[:60], "title": str(title or "")[:90],
              "at": now().isoformat(timespec="seconds"), "url": str(url or "")[:300],
-             "fp": fp(title, text), "source": str(source or "")[:80]}
+             "fp": fp(title, text), "source": str(source or "")[:80],
+             "owner": c.get("owner", ""), "owner_name": c.get("owner_name", "")}
     url_key = str(url or "").strip()
     title_key = str(title or "").strip()[:90]
     for i in row.get("items") or []:
@@ -318,7 +544,7 @@ def record(key: str, item_id: str = "", title: str = "", text: str = "", url: st
         if same_url or same_pending:
             # 이미 오늘 올라간 같은 글 — 개수는 올리지 않고 시각·URL·제목만 채운다
             i.update({"at": entry["at"], "title": entry["title"] or i.get("title", ""),
-                      "url": url_key or i_url})
+                      "url": url_key or i_url, "owner": i.get("owner") or entry["owner"]})
             save_ledger(d)
             return i
     row["items"] = ([entry] + [i for i in (row.get("items") or []) if i.get("fp") != entry["fp"]])[:40]
@@ -480,9 +706,11 @@ def state(queue: dict | None = None) -> dict:
     qrows = _queue_rows(queue)
     rows = []
     used_total, cap_total, active_channels = 0, 0, 0
+    by_owner: dict[str, dict] = {}
     for key, c in CAPS.items():
         if key in ("admin",):
             continue                                     # 작업 칸은 표에 따로 두지 않는다
+        c = cap(key)                                     # 담당 주체·실행 주체를 합쳐서 쓴다
         u = usage(d, key)
         verdict = check(key, d=d)
         rows.append({
@@ -493,11 +721,22 @@ def state(queue: dict | None = None) -> dict:
             "next_at": _next_slot(c, u),
             "blocked": "" if verdict.get("ok") else verdict.get("reason", ""),
             "why": c.get("why", ""),
+            # 담당 주체 — 한 채널은 한 주체만 쓴다(2026-12-14 분담)
+            "owner": c.get("owner", ""), "owner_name": c.get("owner_name", ""),
+            "owner_emoji": c.get("owner_emoji", ""), "exec": c.get("exec", ""),
         })
         if c["daily"] is not None:
             used_total += u["count"]
             cap_total += int(c["daily"])
             active_channels += 1
+        ow = c.get("owner") or ""
+        if ow:
+            row = by_owner.setdefault(ow, {"name": OWNER_NAME.get(ow, ow), "emoji": OWNER_EMOJI.get(ow, ""),
+                                            "channels": 0, "used": 0, "daily": 0})
+            row["channels"] += 1
+            row["used"] += int(u["count"])
+            if c["daily"] is not None:
+                row["daily"] += int(c["daily"])
     rows.sort(key=lambda r: (r["queued"] == 0, r["daily"] or 99, r["key"]))
 
     admin = usage(d, "admin")
@@ -514,6 +753,7 @@ def state(queue: dict | None = None) -> dict:
                  "자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다."),
         "platforms": rows,
         "families": fams,
+        "by_owner": [{"key": k, **v} for k, v in by_owner.items()],
         "queue": {"count": q.get("count", 0), "pending": q.get("pending", 0),
                   "done": q.get("done", 0), "archived": q.get("archive_total", len(q.get("archive") or [])),
                   "archived_this_run": q.get("archived_this_run", 0)},
@@ -538,7 +778,8 @@ def status_text() -> str:
     for r in st["platforms"]:
         capv = "공고별 1회" if r["daily"] is None else f"{r['used']}/{r['daily']}"
         flag = "⛔" if r["blocked"] else "✅"
-        lines.append(f"  {flag} {r['label']:<22} {capv:>9} · 대기 {r['queued']:>2}"
+        who = (r.get("owner_emoji") or "") + (r.get("owner_name") or "")
+        lines.append(f"  {flag} {r['label']:<22} {capv:>9} · {(who or '—'):<6} · 대기 {r['queued']:>2}"
                      f" · 다음 {r['next_at']:<5} {r['blocked']}")
     for f in st["families"]:
         lines.append(f"  · {f['name']}: 대기 {f['queued']}건")
@@ -550,6 +791,11 @@ def main() -> int:
     ap.add_argument("--status", action="store_true", help="채널별 오늘 상태")
     ap.add_argument("--json", action="store_true", help="data/platform-guard.json 갱신(대시보드)")
     ap.add_argument("--check", default="", help="채널 키(예: instagram)")
+    ap.add_argument("--actor", default="", help="발행을 시도하는 주체(새벽·믿음·나이트·캡틴) — 담당이 아니면 막는다")
+    ap.add_argument("--category", default="", help="카드 분류(coupang·affiliate 등) — 제휴 링크 검사에 쓴다")
+    ap.add_argument("--owner", default="", help="이 채널 담당 주체 출력")
+    ap.add_argument("--html", default="", help="Blogger HTML 렌더링 검사만")
+    ap.add_argument("--pii", default="", help="실명·개인정보 검사만")
     ap.add_argument("--record", default="", help="실제 발행 기록을 남길 채널 키")
     ap.add_argument("--id", default="")
     ap.add_argument("--title", default="")
@@ -567,8 +813,23 @@ def main() -> int:
         print(json.dumps(backfill_from_reports(), ensure_ascii=False, indent=1))
         return 0
 
+    if args.owner:
+        k = norm_key(args.owner)
+        print(json.dumps({"channel": k, "owner": OWNER.get(k, ""), "owner_name": OWNER_NAME.get(OWNER.get(k, ""), ""),
+                          "exec": EXEC.get(k, ""), "daily": cap(k).get("daily"), "gap_min": cap(k).get("gap_min")},
+                         ensure_ascii=False, indent=1))
+        return 0
+    if args.html:
+        ok, why = html_lint(args.html)
+        print(json.dumps({"ok": ok, "why": why}, ensure_ascii=False, indent=1))
+        return 0
+    if args.pii:
+        print(json.dumps({"hits": pii_hits(args.pii)}, ensure_ascii=False, indent=1))
+        return 0
+
     if args.check:
-        print(json.dumps(check(args.check, args.title, args.text, args.source), ensure_ascii=False, indent=1))
+        print(json.dumps(check(args.check, args.title, args.text, args.source, actor=args.actor,
+                              category=args.category, url=args.url), ensure_ascii=False, indent=1))
         return 0
     if args.record:
         print(json.dumps(record(args.record, args.id, args.title, args.text, args.url, args.source),

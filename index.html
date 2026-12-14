@@ -54,6 +54,9 @@ try {
     </div>
     <button id="briefBtn" class="btn-chat alt" type="button">🌅 아침 브리핑</button>
     <button id="exportBtn" class="btn-chat alt" type="button">📄 현황 보고서</button>
+    <button id="cmdRoomBtn" class="btn-chat alt" type="button" title="믿음이 새벽에게 지시하고 결과를 보는 전체 화면">
+      <span aria-hidden="true">🤖</span>→<span aria-hidden="true">🦅</span> 지시실
+    </button>
     <button id="agentBtn" class="btn-chat alt" type="button" aria-controls="agentPanel" aria-expanded="false" title="자율 에이전트 V2 — PDF·PNG·GitHub">
       <span aria-hidden="true">🤖</span> 자율 에이전트
     </button>
@@ -365,6 +368,17 @@ try {
       <p class="hint legal-line" id="guardNote">—</p>
     </section>
 
+    <!-- 👥 4대 주체 업무 분담 (2026-12-14 대표 지시) — 동종 카테고리별로 나눠 중복 없이 실적을 낸다 -->
+    <section class="block" id="divisionBlock">
+      <div class="block-head">
+        <h3>👥 4대 주체 업무 분담 <span class="muted">새벽·믿음·나이트·캡틴 — 채널당 한 주체</span></h3>
+        <span class="block-note" id="divisionWhen">—</span>
+      </div>
+      <div class="division-grid" id="divisionGrid"></div>
+      <p class="hint legal-line" id="divisionNote">—</p>
+      <p class="hint">💬 앱·홈피에 넣는 <b>믿음 AI ②(경량 고객센터)</b> 미리보기 — <a href="faith-widget.html">faith-widget.html</a></p>
+    </section>
+
     <!-- 🧩 가동 요소 추가·확장 (#31012) -->
     <section class="block" id="trackAddBlock">
       <div class="block-head">
@@ -431,7 +445,8 @@ try {
       <p>누가(🥒 피클 · 🤖 믿음 · 🦅 새벽) 무엇을 끝냈는지를 날짜별로 남깁니다. 아래 <b>통합 일정·업무</b>에서 앞으로 할 일을 같이 봅니다.</p>
     </div>
     <div class="subnav" role="group" aria-label="보고·일정 안에서 이동">
-      <button class="subnav-b is-on" type="button" data-scroll="repToday">📋 오늘 보고</button>
+      <button class="subnav-b is-on" type="button" data-scroll="ledgerBlock">📊 실적(이전/오늘)</button>
+      <button class="subnav-b" type="button" data-scroll="repToday">📋 오늘 보고</button>
       <button class="subnav-b" type="button" data-scroll="repAll">🗂️ 일자별 보고</button>
       <button class="subnav-b" type="button" data-scroll="opsList">📅 일정·업무</button>
     </div>
@@ -445,6 +460,11 @@ try {
       <button type="button" class="btn-mini" data-actor-filter="캡틴">🤖 믿음</button>
       <button type="button" class="btn-mini" data-actor-filter="나이트">🦅 새벽</button>
     </div>
+    <!-- 📊 실적 — 이전 한 일(기존 누적) / 오늘 한 일(2026-12-14부터) / 4대 주체별 (2026-12-14 대표 지시) -->
+    <section class="block" id="ledgerBlock">
+      <div class="block-head"><h3>📊 실적 — 이전 한 일 / 오늘 한 일</h3></div>
+      <p class="hint">실적 원장을 불러오는 중입니다…</p>
+    </section>
     <section class="block" id="repToday"></section>
     <section class="block" id="repAll" hidden></section>
     <section class="block" id="pbLogBlock">
@@ -995,8 +1015,10 @@ try {
 <script src="progress.js?v=3.2.0"></script>
 <script src="dock.js?v=3.2.0"></script>
 <script src="results.js?v=3.2.0"></script>
-<script src="guard.js?v=20261212b"></script>
+<script src="guard.js?v=20261214a"></script>
 <script src="tracks.js?v=3.2.0"></script>
+<script src="ledger-view.js?v=20261214a"></script>
+<script src="command-room.js?v=20261214a"></script>
 <script src="app.js?v=3.2.0"></script>
 <script>
   /* ═════════ NHADM v2 · 관리자 모드 — 상용화 화면과 완전 분리 + 해커 침입 방어 ═════════

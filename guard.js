@@ -46,13 +46,15 @@
     var t = $("#guardTable");
     if (!t) return;
     var rows = d.platforms || [];
-    var head = "<thead><tr><th>채널</th><th>하루 상한</th><th>오늘 발행</th><th>대기</th><th>다음 가능</th><th>상태</th></tr></thead>";
+    var head = "<thead><tr><th>담당</th><th>채널</th><th>하루 상한</th><th>오늘 발행</th><th>대기</th><th>다음 가능</th><th>상태</th></tr></thead>";
     var body = rows.map(function (r) {
       var daily = r.daily == null ? "공고별 1회" : r.daily + "건";
       var used = r.daily == null ? (r.used || 0) + "건" : (r.used || 0) + "/" + r.daily;
       var queued = r.queue_cap ? (r.queued || 0) + "/" + r.queue_cap : (r.queued || 0);
       var blocked = !!r.blocked;
+      var who = (r.owner_emoji || "") + " " + (r.owner_name || "—");
       return "<tr" + (blocked ? ' class="is-blocked"' : "") + ">" +
+        '<td class="guard-who" title="' + esc(r.exec || "") + '">' + esc(who) + "</td>" +
         '<td title="' + esc(r.why || "") + '"><b>' + esc(r.label) + "</b>" +
           (blocked && r.why ? '<small class="guard-why">' + esc(r.why) + "</small>" : "") + "</td>" +
         "<td>" + esc(daily) + "</td>" +
@@ -62,7 +64,7 @@
         "<td>" + (blocked ? '<span class="guard-bad">막힘</span> ' + esc(r.blocked) : '<span class="guard-ok">가능</span>') + "</td>" +
         "</tr>";
     }).join("");
-    t.innerHTML = head + "<tbody>" + (body || '<tr><td colspan="6">한도 파일을 아직 못 읽었습니다.</td></tr>') + "</tbody>";
+    t.innerHTML = head + "<tbody>" + (body || '<tr><td colspan="7">한도 파일을 아직 못 읽었습니다.</td></tr>') + "</tbody>";
   }
 
   function render() {
@@ -83,12 +85,54 @@
     if (note) note.textContent = d.note || "";
   }
 
+  /* 👥 4대 주체 업무 분담 — data/division-of-labor.json (동종 카테고리별 분담) */
+  function renderDivision(d) {
+    var box = $("#divisionGrid");
+    if (!box) return;
+    var when = $("#divisionWhen"), note = $("#divisionNote");
+    if (!d) {
+      box.innerHTML = '<p class="hint">업무 분담 파일(data/division-of-labor.json)을 아직 못 읽었습니다.</p>';
+      return;
+    }
+    var sur = (d.surfaces || []).map(function (s) {
+      return '<article class="dv-surface"><header><span class="dv-emoji">' + esc(s.emoji || "") + "</span>" +
+        "<div><b>" + esc(s.name) + '</b><small>' + esc(s.kind || "") + "</small></div></header>" +
+        '<p class="dv-where">' + esc(s.where || "") + '</p><p class="dv-what">' + esc(s.what || "") + "</p>" +
+        '<p class="dv-limit">' + esc(s.limits || "") + "</p></article>";
+    }).join("");
+    box.innerHTML = (sur ? '<div class="dv-surfaces">' + sur + "</div>" : "")
+      + (d.actors || []).map(function (a) {
+      var ch = (a.platforms || []).map(function (p) {
+        return '<span class="dv-chip" title="' + esc(p.exec || "") + '">' + esc(p.label) +
+          ' <b>' + (p.daily == null ? "공고별" : (p.used || 0) + "/" + p.daily) + "</b></span>";
+      }).join("");
+      var sec = (a.sectors || []).map(function (s) {
+        return '<li><b>' + esc(s.name) + "</b><small>" + esc(s.kpi || "") + " · " + esc(s.cadence || "") + "</small></li>";
+      }).join("");
+      return '<article class="dv-card"><header><span class="dv-emoji">' + esc(a.emoji) + "</span>" +
+        "<div><b>" + esc(a.name) + '</b><small>' + esc(a.role) + "</small></div>" +
+        '<span class="dv-cap">오늘 ' + (a.capacity ? (a.capacity.used + "/" + a.capacity.daily) : "—") + "</span></header>" +
+        '<ul class="dv-sectors">' + (sec || "<li>기록 없음</li>") + "</ul>" +
+        '<div class="dv-chips">' + (ch || '<span class="dv-chip">채널 없음</span>') + "</div></article>";
+    }).join("");
+    if (when) when.textContent = "갱신 " + hhmm(d.updated_at) + " KST · 채널 " + ((d.totals || {}).platforms || 0) + "곳";
+    if (note) {
+      var ck = d.checks || {};
+      note.textContent = (ck.ok ? "✅ 검사 통과 — 채널 중복 0 · 안전 상한 초과 0" : "⛔ 검사 위반 " + (ck.violations || []).length + "건") +
+        " · 하루 상한 합계 " + ((d.totals || {}).daily_capacity || "—") + "건 · 추가 섹터 업무 " + ((d.totals || {}).subsectors || 0) + "개";
+    }
+  }
+
   function load() {
-    return fetchJson("data/platform-guard.json").then(function (d) {
-      state.data = d;
+    return Promise.all([
+      fetchJson("data/platform-guard.json").catch(function () { return null; }),
+      fetchJson("data/division-of-labor.json").catch(function () { return null; })
+    ]).then(function (r) {
+      state.data = r[0];
       state.at = Date.now();
       render();
-    }).catch(function () { render(); });
+      renderDivision(r[1]);
+    });
   }
 
   function init() {
