@@ -652,7 +652,12 @@
     "- 첫 화면 상단에 광고 블록을 넣는다: ① 고민 타격 헤드라인 ② 얻게 되는 결과 3가지(체크리스트) ③ 가격 대비 가치 + 신뢰 3줄.",
     "- 「지금 바로 구매하기 · <가격> →」 1클릭 버튼을 첫 화면 상단과 모바일 하단 고정 바에 둔다. 링크는 확인된 판매처 실주소만(죽은 링크·준비중 금지).",
     "- Schema.org Product/Book/SoftwareApplication + Offer(url·price·priceCurrency·availability InStock) 를 실제 값으로 넣고, sitemap.xml 등록 + IndexNow(api.indexnow.org) 핑까지 마친다.",
-    "- 새 구매 요소는 data/purchase-catalog.json 에 등록한다. 나이트호크 회차가 scripts/seo_commerce.py 로 사이트 전체에 같은 블록·구조화 데이터·사이트맵·IndexNow 를 자동 적용한다."
+    "- 새 구매 요소는 data/purchase-catalog.json 에 등록한다. 나이트호크 회차가 scripts/seo_commerce.py 로 사이트 전체에 같은 블록·구조화 데이터·사이트맵·IndexNow 를 자동 적용한다.",
+    "- 다국어: 접속 언어(브라우저 언어·?lang=)에 따라 제목·광고 카피·혜택 3줄·가격 표기·구매 버튼·안내 문구가 7개 언어(ko·en·ja·es·zh·de·fr)로 바뀌어야 한다. 새 상품은 data/purchase-catalog.json 등록과 함께 scripts/i18n_products.py 에 6개 언어 사본을 넣고, i18n-global.js 슬롯(data-i18n·data-nh-product·data-slot)을 빼먹지 않는다.",
+    "",
+    "[🎯 공모전·경품 — 생성 규칙 (2026-12-14 확인·유지)]",
+    "1) 공모전은 고상금·고품질 심층 기획만 다룬다. 상금 규모·마감을 공고 원문에서 확인한 것만 쓰고, 배점표 구조 + 0원 예산 + 권리 고지까지 갖춘 1등 패키지로 낸다. 저상금 나열·허수 공고·근거 없는 수상 가능성 문구는 만들지 않는다.",
+    "2) 무료 기프티콘·경품은 합법 0원 이벤트를 매일 계속 발굴한다. 지인 공유 강요·추천인 미션·매크로·과도한 개인정보 입력을 요구하는 이벤트는 제외하고, 응모는 사람이 직접 한다(대신 응모하지 않는다)."
   ].join("\n");
 
   var SYS_CMD_BASE = [

@@ -43,6 +43,8 @@ OUTBOX = os.path.join(ROOT, "data", "_outbox", "yt")
 CHANNEL = "maeum"
 BOOK_LINK = "https://litt.ly/moneyarchivelab"      # 리틀리 허브(실제 링크) — 책별 제휴 단축 링크가 나오면 이 값만 바꾼다
 SEARCH_BASE = "https://www.coupang.com/np/search?q="
+SHOP_URL = "https://wewinjps.github.io/nighthawk-command/shop.html"   # 도서·번역 명저 전자책 전체 목록(즉시 구매)
+EBOOK_SHOP = SHOP_URL
 
 # 장면 템포 — 훅 1.5초 → 팩트 → 여운 → 책 카드 → CTA (합계 40~46초)
 SEC = {"hook": 1.6, "hook2": 2.2, "fact": 2.6, "twist": 2.8, "after": 3.4,
@@ -159,8 +161,11 @@ def caption_ko(book: dict) -> str:
     for i, f in enumerate(facts[:3]):
         head = re.sub(r"\s*\n\s*", " ", _t(f, 0)).strip()
         lines.append(f"· {head}")
-    lines += ["", f"책: {book.get('title')} ({book.get('author')}, {book.get('year')})",
-              "구입 경로는 설명란 아래와 고정 댓글에 있습니다."]
+    lines += ["", f"책: {book.get('title')} ({book.get('author')}, {book.get('year')})"]
+    eb = book.get("ebook") or {}
+    if eb.get("title"):
+        lines.append(f"전자책 바로 읽기: {eb.get('title')}")
+    lines.append("구입 경로는 설명란 아래와 고정 댓글에 있습니다.")
     return "\n".join(x for x in lines if x is not None).strip()
 
 
@@ -226,6 +231,18 @@ def build_script(book: dict) -> dict:
     cta = book.get("cta") or ["", "", "", "", ""]
     slides.append({"kicker": KICKER["cta"], "head": _t(cta, 0), "sub": _t(cta, 1), "en": _t(cta, 2),
                    "ja": _t(cta, 3), "es": _t(cta, 4), "sec": SEC["cta"]})
+    # ── 구매 CTA 장면(2026-12-14 대표 지시) ────────────────────────────
+    #   "책하고 연동해서 바로 판매도 이루어질 수 있게" — 영상 안에서 구입 동선을 한 번 더 닫는다.
+    #   자체 전자책(book.ebook)이 있으면 그 상품을, 없으면 전체 전자책 목록(shop.html)을 가리킨다.
+    eb = book.get("ebook") or {}
+    slides.append({"kicker": "바로 구매",
+                   "head": ("전자책으로\n바로 읽기" if eb.get("url") else "전자책으로\n더 읽기"),
+                   "sub": "설명란 · 고정 댓글 링크 ↓",
+                   "en": "Buy now — link in description & pinned comment" if eb.get("url") else "Instant ebook — link in description",
+                   "ja": "購入は説明欄・固定コメントのリンクへ",
+                   "es": "Compra ya: enlace en la descripción",
+                   "sec": 2.8, "kind": "cta",
+                   "say": "설명란에서 바로 구매하세요."})
     cl = book.get("close") or ["", "", "", "", ""]
     slides.append({"kicker": KICKER["close"], "head": _t(cl, 0), "sub": _t(cl, 1), "en": _t(cl, 2),
                    "ja": _t(cl, 3), "es": _t(cl, 4), "sec": SEC["close"]})
@@ -256,6 +273,7 @@ def build_script(book: dict) -> dict:
         "id": sid, "format": "book_fact_20s", "slide_sec": SEC["fact"], "narration": True,
         "book_id": book["id"], "book_title": book.get("title"), "book_author": book.get("author"),
         "book_search": search_url(book), "book_link": BOOK_LINK,
+        "book_ebook": book.get("ebook") or {}, "book_shop": SHOP_URL,
         "series_no": series,
         "title": video_title(book)[:95], "title_en": video_title_en(book)[:95],
         "slides": slides,
@@ -477,7 +495,8 @@ def queue_item(script: dict, made: dict, idx: int = 0) -> dict:
         "publish_at": publish_at if isinstance(publish_at, str) else publish_at.isoformat(timespec="seconds"),
         "status": "영상 완성 · 업로드 대기",
         "blocked": "채널 OAuth 토큰(YOUTUBE_REFRESH_TOKEN_MAEUM) 없으면 자동 업로드 불가 — 업로드 전 검증(dry-run)만 돈다",
-        "links": {"book": BOOK_LINK, "search": script.get("book_search")},
+        "links": {"book": BOOK_LINK, "search": script.get("book_search"),
+                  "ebook": (script.get("book_ebook") or {}).get("url"), "shop": script.get("book_shop") or SHOP_URL},
         "created_at": now().isoformat(timespec="seconds"),
     }
 
@@ -517,6 +536,7 @@ def pending_item(script: dict, made: dict, queue: dict) -> dict:
         *rows,
         "",
         "**설명란에 넣을 구입 경로**",
+        (f"· 전자책 바로 구매: {(script.get('book_ebook') or {}).get('url')}" if (script.get("book_ebook") or {}).get("url") else "· 전자책·도서 전체 목록: " + str(script.get("book_shop") or SHOP_URL)),
         f"· 책 구입·목록: {BOOK_LINK}",
         f"· 쿠팡 도서 검색: {script.get('book_search')}",
         f"· 고지: {Y.BOOK_DISCLOSURE_KO}",
@@ -579,9 +599,11 @@ def write_srt(script: dict, made: dict) -> dict:
     return files
 
 
-def produce(n: int = 1, do_render: bool = True) -> dict:
+def produce(n: int = 1, do_render: bool = True, book_ids: list[str] | None = None) -> dict:
     out = []
-    for i, book in enumerate(pick(n)):
+    pool = bank().get("books") or []
+    chosen = [b for bid in (book_ids or []) for b in pool if b.get("id") == bid]
+    for i, book in enumerate(chosen or pick(n)):
         script = build_script(book)
         ins = install(script)
         rec = {"book": book["id"], "script": script["id"], "install": ins, "seconds": script_seconds(script)}
@@ -614,6 +636,8 @@ def main() -> int:
     ap.add_argument("--package", default="")
     ap.add_argument("--folder", default="", help="패키지 폴더(있으면 그 자리에서 갱신)")
     ap.add_argument("--produce", type=int, default=0)
+    ap.add_argument("--book", action="append", default=[],
+                    help="특정 책 id로 만들기(예: --book bk-shortlife). 여러 번 쓸 수 있다.")
     ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args()
 
@@ -645,8 +669,8 @@ def main() -> int:
         r = package(a.package, folder=a.folder)
         print(json.dumps(r, ensure_ascii=False, indent=1)[:3000])
         return 0 if r.get("ok") else 1
-    if a.produce:
-        return 0 if produce(a.produce, do_render=not a.no_render).get("ok") else 1
+    if a.produce or a.book:
+        return 0 if produce(a.produce or len(a.book), do_render=not a.no_render, book_ids=a.book).get("ok") else 1
     ap.print_help()
     return 0
 

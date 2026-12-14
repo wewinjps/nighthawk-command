@@ -455,3 +455,24 @@ python3 scripts/publish_adapters.py --status  # 외부 발행 어댑터 준비 �
 
 > **비용 0원 · 법적 무결점 · 보안**: 유료 API·호스팅·결제 0건, 실명·연락처 0건, 대가성 고지(한/영) 필수, 외부 링크 `rel="sponsored noopener noreferrer"`, 키 평문 저장 0건, 중국계 모델 0건.
 > 결과물의 저작권·재산권은 100% 창작자에게 귀속됩니다.
+
+---
+
+## 🌍 다국어 자동 전환 (접속국 언어 · 2026-12-14 대표 지시 #36808)
+
+"어느 나라에서 그 국민이 봤을 때 그 나라 언어로 딱 변형돼서 번역돼서 이렇게 출간이 되면 좋겠어.
+나라 설정을 해서 그 나라에서 접속하면 그 나라 언어로 나올 수 있게끔."
+
+| 항목 | 파일 | 내용 |
+|---|---|---|
+| 접속 언어 판정 | `i18n-global.js` | ① `?lang=` ② 이 기기 저장값(`localStorage.nh_lang`) ③ 브라우저 언어 ④ 시간대 ⑤ 한국어 |
+| 페이지 문구 사전 | `scripts/i18n_global.py` | 제목·광고 카피 틀·혜택 3줄 틀·가격 표기·「지금 바로 구매하기」 CTA·표 머리·FAQ·대가성 고지 — 7개 언어 |
+| 상품 사전 | `scripts/i18n_products.py` | 상품 27종의 제목·고객 고민·혜택 3줄·구성(value) — en·ja·es·zh·de·fr |
+| 브라우저용 사전 | `data/i18n-strings.js` · `data/i18n-catalog.js` | 위 두 사전을 fetch 없이 `<script>` 로 읽는 사본(회차마다 자동 생성) |
+| 머리말·사이트맵 | `scripts/seo_commerce.py` | `<link rel="alternate" hreflang>` 7개 언어 + `x-default`, `og:locale` 7종, sitemap `xhtml:link` 대체 링크 |
+
+* 지원 언어: `ko` 한국어 · `en` English · `ja` 日本語 · `es` Español · `zh` 中文(简体, 번체 브라우저도 여기) · `de` Deutsch · `fr` Français
+* 바뀌는 것: 페이지 제목·광고 헤드라인·혜택 3줄·가격 표기($9 → 9 US$ / 9,900원 → ₩9,900)·구매 CTA·안내 문구·표 머리·FAQ·대가성 고지. 딜 허브는 카테고리·원산지·구매 안내까지.
+* 바뀌지 않는 것: 상품 실물 이름(브랜드·SKU), 한국 시장 전용 상품의 매수 안내 문구, 가이드·계산기 본문(구매 블록만 번역). 없는 것을 있는 척하지 않는다 — 번역이 없는 상품은 한국어 원문 그대로 보여 주고 `data/seo-status.json` 의 `i18n.coverage.missing` 에 남긴다.
+* 새 상품을 넣을 때: `data/purchase-catalog.json` 에 등록 → `scripts/i18n_products.py` 에 6개 언어 추가 → `python3 scripts/i18n_global.py && python3 scripts/seo_commerce.py --build`.
+* 검증: `python3 scripts/seo_commerce.py --status` 의 `i18n`(언어 수·커버리지·감사 결과), 라이브는 `shop.html?lang=en|ja|es|de|fr|zh`.

@@ -300,6 +300,8 @@
     return t2;
   }
 
+  function trim1(x) { return String(x || "").split(":")[0].trim(); }
+
   function localizeWon(text) {
     return String(text || "").replace(/([\d,]+)\s*원/g, function (m, n) {
       return fmtPrice(n + "원");
@@ -319,7 +321,8 @@
         if (v0) {
           attr.split(",").forEach(function (pair) {
             var kv = pair.split(":");
-            if (kv.length === 2) { el.setAttribute(kv[0].trim(), v0); }
+            if (kv.length === 2) { el.setAttribute(kv[0].trim(), kv[1].trim() === "@key" ? key : v0); }
+            else if (trim1(pair)) { el.setAttribute(trim1(pair), v0); }
           });
         }
         continue;
@@ -453,6 +456,7 @@
 
   function buildSwitcher() {
     if (document.getElementById("nhLang")) { return; }
+    if (document.body.getAttribute("data-nh-noswitch") === "1") { return; }   /* 앱처럼 자체 설정 안에 언어를 두는 화면 */
     var style = document.createElement("style");
     style.textContent = CSS;
     document.head.appendChild(style);

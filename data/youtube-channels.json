@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T23:30:00+09:00",
+ "updated_at": "2026-12-14T20:20:00+09:00",
  "rule": "유튜브 4채널 맞춤 자동화 — 채널별 컨셉·색·폰트·오디오를 고정한다. 생성물은 이 파일의 컨셉 안에서만 만든다. 업로드 시 매 영상 설명(핵심 요약 + 수익/제휴 링크 + 해시태그 5~8개)·태그 10개 이상·현지화(en·ko·ja·es)를 반드시 함께 보낸다. ELYSIAN·힐링트리는 100% 영문·비주얼. 마음백과는 '책 팩트 20초 → 여운 → 책 소개' 전용 — 원문 복제 금지, 요약·해설 자체 작성, 설명란+첫 댓글에 구입 링크(쿠팡 도서·동종 제휴) 필수.",
  "gate": {
   "content_policy": "피클 앱·AI 비서·친추/추천코드 홍보는 생성·발행 금지(content_policy.promo_block)",
@@ -290,7 +290,9 @@
     "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
     "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
     "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
-   }
+   },
+   "role": "공모전 출품 전용 (공모전·해커톤 제출 영상만)",
+   "contest_only": true
   },
   "happytree_music": {
    "name": "해피트리Music",
@@ -666,7 +668,18 @@
       "health"
      ]
     }
-   ]
+   ],
+   "role": "수면·명상·힐링 롱폼 + 연관 쇼츠",
+   "longform": {
+    "enabled": true,
+    "target_minutes": [
+     30,
+     60,
+     180
+    ],
+    "delivery": "30분 트랙 6편 = '3 Hours' 재생목록",
+    "shorts_per_longform": 2
+   }
   },
   "elysian": {
    "name": "Elysian Healing Music",
@@ -674,7 +687,7 @@
    "channel_id": "UCJdK5nlAcw4nQr6YFQuXjeQ",
    "account": "vudtpvudtp@naver.com",
    "token_env": "YOUTUBE_REFRESH_TOKEN_ELYSIAN",
-   "concept": "영문 글로벌 감성·자기계발 숏폼 (감성 피아노·어쿠스틱·로파이)",
+   "concept": "3~4분 트렌디 창작곡(글로벌 팝·감성) 롱폼 + 같은 곡 훅 쇼츠 — 100% 자체 생성·자체 저작권",
    "language": "en",
    "enabled": true,
    "privacy": "public",
@@ -921,6 +934,14 @@
     "ko": "무료 계산기 · 디지털 자료:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
     "ja": "無料ツール・ダウンロード:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab",
     "es": "Calculadoras y descargas gratis:\n• https://moneyarchivelab.gumroad.com\n• https://litt.ly/moneyarchivelab"
+   },
+   "role": "3~4분 트렌디 창작곡(롱폼) + 훅 쇼츠 — 자체 저작권·상업화 가능",
+   "song": {
+    "min_seconds": 180,
+    "max_seconds": 240,
+    "shorts_cut_sec": 30,
+    "rights": "media-generation `music` 명령으로 100% 새로 생성한 곡만 쓴다(외부 음원·샘플·커버 0). 생성물은 대표(사용자) 귀속으로 등록하고, 유튜브 업로드 시 Content ID 등록은 하지 않는다(직접 상업 이용).",
+    "commercial": "유료 음원 판매·광고·OST 사용 가능. 단 스톡 음원 사이트 재판매(음원 자체 재라이선스)는 생성 서비스 약관 확인 전까지 보류."
    }
   },
   "maeum": {
@@ -1774,6 +1795,213 @@
       "books"
      ],
      "made_at": "2026-12-13T23:36:34+09:00"
+    },
+    {
+     "id": "mb-shortlife-1214-23",
+     "format": "book_fact_20s",
+     "slide_sec": 2.6,
+     "narration": true,
+     "book_id": "bk-shortlife",
+     "book_title": "인생의 짧음에 대하여",
+     "book_author": "세네카",
+     "book_search": "https://www.coupang.com/np/search?q=%EC%9D%B8%EC%83%9D%EC%9D%98%20%EC%A7%A7%EC%9D%8C%EC%97%90%20%EB%8C%80%ED%95%98%EC%97%AC%20%EC%84%B8%EB%84%A4%EC%B9%B4",
+     "book_link": "https://litt.ly/moneyarchivelab",
+     "book_ebook": {
+      "title": "인생은 왜 이렇게 짧은가 — 세네카 완역 (전자책 9,900원)",
+      "url": "https://ctee.kr/item/store/122043",
+      "shop": "https://wewinjps.github.io/nighthawk-command/shop.html",
+      "note": "같은 책의 자체 완역 전자책 — 영상 CTA·설명란·고정 댓글에서 바로 구매"
+     },
+     "book_shop": "https://wewinjps.github.io/nighthawk-command/shop.html",
+     "series_no": 23,
+     "title": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여",
+     "title_en": "On the Shortness of Life — 세네카",
+     "slides": [
+      {
+       "kicker": "오늘의 책",
+       "head": "인생이 짧은 게\n아닙니다",
+       "sub": "",
+       "en": "On the Shortness of Life",
+       "ja": "セネカは逆に言います",
+       "es": "Séneca dice lo contrario",
+       "sec": 1.6,
+       "kind": "hook"
+      },
+      {
+       "kicker": "",
+       "head": "우리가 남에게\n다 써버립니다",
+       "sub": "",
+       "en": "Seneca argues life is long enough",
+       "ja": "短いのは他人に使う時間",
+       "es": "Lo corto es el tiempo ajeno",
+       "sec": 2.2,
+       "kind": "hook"
+      },
+      {
+       "kicker": "팩트 1",
+       "head": "세네카는\n반대로 말합니다",
+       "sub": "인생은 충분히 길다",
+       "en": "Seneca argues life is long enough",
+       "ja": "セネカは逆に言います",
+       "es": "Séneca dice lo contrario",
+       "sec": 2.6
+      },
+      {
+       "kicker": "팩트 2",
+       "head": "짧은 건\n남에게 쓰는 시간입니다",
+       "sub": "남의 일로 채운 하루",
+       "en": "We spend our time on others",
+       "ja": "短いのは他人に使う時間",
+       "es": "Lo corto es el tiempo ajeno",
+       "sec": 2.6
+      },
+      {
+       "kicker": "팩트 3",
+       "head": "그래서 '나중에'를\n경계합니다",
+       "sub": "나중은 오지 않을 수 있습니다",
+       "en": "Beware of later",
+       "ja": "「後で」を警戒する",
+       "es": "Cuidado con el después",
+       "sec": 2.6
+      },
+      {
+       "kicker": "팩트 4",
+       "head": "시간은\n가장 비싼 자산입니다",
+       "sub": "돈은 다시 벌 수 있지만 시간은 아닙니다",
+       "en": "Time is the most expensive asset",
+       "ja": "時間は最も高い資産",
+       "es": "El tiempo es el activo más caro",
+       "sec": 2.2,
+       "say": ""
+      },
+      {
+       "kicker": "팩트 5",
+       "head": "그래서 오늘을\n먼저 씁니다",
+       "sub": "미루지 않고 지금 쓰는 것",
+       "en": "Use today first",
+       "ja": "今日を先に使う",
+       "es": "Usa hoy primero",
+       "sec": 2.2,
+       "say": ""
+      },
+      {
+       "kicker": "반전",
+       "head": "바쁨은\n충만이 아닙니다",
+       "sub": "바쁜 사람이 가장 많이 잃습니다",
+       "en": "Busy is not full",
+       "ja": "忙しさは充実ではない",
+       "es": "Ocupado no es pleno",
+       "sec": 2.8
+      },
+      {
+       "kicker": "여운",
+       "head": "오늘 일정에서\n하나를 빼보세요",
+       "sub": "비워야 내 시간이 생깁니다",
+       "en": "Remove one thing from today",
+       "ja": "今日の予定から一つ外す",
+       "es": "Quita algo de hoy",
+       "sec": 3.4
+      },
+      {
+       "kicker": "여운",
+       "head": "'나중에'를\n오늘로 바꿔보세요",
+       "sub": "하나만 바꿔도 달라집니다",
+       "en": "Turn one later into today",
+       "ja": "「後で」を今日に変える",
+       "es": "Cambia un después por hoy",
+       "sec": 2.6,
+       "say": ""
+      },
+      {
+       "kicker": "여운",
+       "head": "남의 일이 아닌\n내 일을 먼저",
+       "sub": "그 순서가 인생을 길게 합니다",
+       "en": "My work before others'",
+       "ja": "他人の事より自分の事を先に",
+       "es": "Lo mío antes que lo ajeno",
+       "sec": 2.6,
+       "say": ""
+      },
+      {
+       "kicker": "그래서",
+       "head": "그래서 이 책을\n펼칩니다",
+       "sub": "시간을 다시 보게 하는 짧은 편지",
+       "en": "That's why we open this book",
+       "ja": "だからこの本を開きます",
+       "es": "Por eso abrimos este libro",
+       "sec": 2.8
+      },
+      {
+       "kicker": "책 소개",
+       "head": "인생의 짧음에 대하여",
+       "sub": "세네카",
+       "en": "구매 링크 · 설명란 & 고정 댓글",
+       "ja": "購入リンクは説明欄と固定コメント",
+       "es": "Enlace en la descripción y comentario fijado",
+       "kind": "cover",
+       "sec": 3.6
+      },
+      {
+       "kicker": "읽는 이유",
+       "head": "한 시간이면\n읽는 분량입니다",
+       "sub": "짧아서 오히려 오래 남습니다",
+       "en": "Readable in an hour",
+       "ja": "一時間で読める分量",
+       "es": "Se lee en una hora",
+       "sec": 3.2
+      },
+      {
+       "kicker": "구입 경로",
+       "head": "더 자세한 문장은\n고정 댓글 링크에",
+       "sub": "설명란에도 같은 링크가 있습니다",
+       "en": "Full details: link in the pinned comment",
+       "ja": "詳しい文は固定コメントのリンクへ",
+       "es": "Más detalles en el enlace del comentario fijado",
+       "sec": 3.2
+      },
+      {
+       "kicker": "바로 구매",
+       "head": "전자책으로\n바로 읽기",
+       "sub": "설명란 · 고정 댓글 링크 ↓",
+       "en": "Buy now — link in description & pinned comment",
+       "ja": "購入は説明欄・固定コメントのリンクへ",
+       "es": "Compra ya: enlace en la descripción",
+       "sec": 2.8,
+       "kind": "cta",
+       "say": "설명란에서 바로 구매하세요."
+      },
+      {
+       "kicker": "",
+       "head": "오늘 한 시간을\n내 것으로 쓰세요",
+       "sub": "그 한 시간이 인생을 늘립니다",
+       "en": "Spend one hour on yourself today",
+       "ja": "今日一時間を自分のために使う",
+       "es": "Usa una hora para ti hoy",
+       "sec": 2.6
+      }
+     ],
+     "caption": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여\n\n인생은 짧지 않다. 우리가 쓰는 방식이 짧게 만든다.\n\n· 세네카는 반대로 말합니다\n· 짧은 건 남에게 쓰는 시간입니다\n· 그래서 '나중에'를 경계합니다\n\n책: 인생의 짧음에 대하여 (세네카, 49)\n전자책 바로 읽기: 인생은 왜 이렇게 짧은가 — 세네카 완역 (전자책 9,900원)\n구입 경로는 설명란 아래와 고정 댓글에 있습니다.",
+     "caption_en": "On the Shortness of Life — 세네카\n\nSeneca argues life is long enough. We spend our time on others. Beware of later.\n\nBook: On the Shortness of Life by 세네카. Purchase link in the description and the pinned comment.",
+     "i18n": {
+      "en": {
+       "title": "On the Shortness of Life — 세네카",
+       "description": "On the Shortness of Life — 세네카\n\nSeneca argues life is long enough. We spend our time on others. Beware of later.\n\nBook: On the Shortness of Life by 세네카. Purchase link in the description and the pinned comment."
+      },
+      "ja": {
+       "title": "인생의 짧음에 대하여 — 세네카",
+       "description": "セネカは逆に言います。 短いのは他人に使う時間。 「後で」を警戒する。\n\n購入リンクは説明欄と固定コメントにあります。"
+      },
+      "es": {
+       "title": "On the Shortness of Life — 세네카",
+       "description": "Séneca dice lo contrario. Lo corto es el tiempo ajeno. Cuidado con el después.\n\nEl enlace de compra está en la descripción y en el comentario fijado."
+      }
+     },
+     "themes": [
+      "books",
+      "philosophy",
+      "books"
+     ],
+     "made_at": "2026-12-14T20:02:18+09:00"
     }
    ],
    "global": {
@@ -1812,8 +2040,9 @@
    "book": {
     "link": "https://litt.ly/moneyarchivelab",
     "search": "https://www.coupang.com/np/search?q=%EC%B1%85",
-    "rule": "책별 쿠팡파트너스 단축 링크가 발급되면 book.link(또는 스크립트의 book_link)에 그 주소를 넣는다 — 설명란과 첫 댓글이 같은 값으로 자동 갱신된다. 본문 복제 금지 · 요약·해설은 자체 작성 · 인용은 1~2문장.",
-    "disclosure": "이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다."
+    "rule": "책별 쿠팡파트너스 단축 링크가 발급되면 book.link(또는 스크립트의 book_link)에 그 주소를 넣는다 — 설명란과 첫 댓글이 같은 값으로 자동 갱신된다. 자체 전자책이 있는 책은 script.book_ebook.url 로 바로 판매한다. 본문 복제 금지 · 요약·해설은 자체 작성 · 인용은 1~2문장.",
+    "disclosure": "이 영상의 구입 링크는 제휴(쿠팡 도서·동종 제휴)이며, 구매 시 일정 수수료를 받을 수 있습니다.",
+    "shop": "https://wewinjps.github.io/nighthawk-command/shop.html"
    },
    "rule": "영구 기본 테마(2026-12-13 대표 지시): 베스트셀러·명저 핵심 팩트 20초 → 여운 → 책 소개 + 구입 링크(설명란+고정 댓글). 책 풀은 data/book-bank.json 이 단일 출처, 회차마다 scripts/book_shorts.py 가 새 책을 뽑아 문안을 만든다. 내레이션은 중저음·느린 호흡(rate -12%, pitch -8Hz), 화면은 중앙 굵은 자막 2~3초 컷.",
    "scripts_legacy": [
@@ -2061,7 +2290,21 @@
      ],
      "book_link": "https://litt.ly/moneyarchivelab"
     }
-   ]
+   ],
+   "role": "1분 생활심리·명저 인사이트 → 도서·전자책 즉시 구매 연동",
+   "monetize": {
+    "ebook_cta": true,
+    "desc_link": true,
+    "pinned_comment_link": true,
+    "shop": "https://wewinjps.github.io/nighthawk-command/shop.html",
+    "rule": "영상 안 CTA 장면 + 설명란 + 고정 댓글이 같은 구매 링크를 쓴다. 자체 전자책이 있는 책은 그 상품(book.ebook)을, 없으면 shop.html 전체 목록을 가리킨다. 제휴 고지 필수."
+   }
   }
+ },
+ "roles": {
+  "haebom_studio": "공모전 출품작 전용 — 공모전·해커톤 제출 영상만 올린다(일상 콘텐츠 0).",
+  "happytree_music": "수면·명상·힐링 롱폼을 꾸준히 만들고, 롱폼으로 유입을 끄는 연관 쇼츠도 계속 올린다.",
+  "elysian": "3~4분 트렌디 창작곡(롱폼) + 같은 곡의 훅 쇼츠. 곡은 100% 자체 생성·자체 저작권, 상업화 가능한 경로만 쓴다.",
+  "maeum": "1분 생활심리·명저 인사이트 → 도서·전자책 즉시 구매 연동(영상 CTA + 설명란 + 고정 댓글 같은 링크)."
  }
 }

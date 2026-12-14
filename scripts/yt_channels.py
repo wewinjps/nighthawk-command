@@ -312,6 +312,17 @@ def render_book_slide(ch: dict, slide: dict, path: str, *, with_text: bool = Tru
                     d.text((cx, ty + 20), line, font=ef, fill=accent, anchor="mm")
                     ty += 48
 
+    # ── 구매 버튼(2026-12-14 대표 지시) ──
+    #   "책하고 연동해서 바로 판매" — 책 카드·구매 장면에는 누를 곳을 가리키는 버튼을 크게 박는다.
+    if kind in ("cover", "cta"):
+        plabel = "지금 구매 ↓  설명란 · 고정 댓글"
+        pf = font(34, body_font)
+        pw = d.textlength(plabel, font=pf)
+        py = H - 390
+        d.rounded_rectangle([cx - pw / 2 - 34, py - 38, cx + pw / 2 + 34, py + 38], radius=38, fill=accent)
+        if with_text:
+            d.text((cx, py), plabel, font=pf, fill=accent_ink, anchor="mm")
+
     foot = str(ch.get("handle") or "")
     if with_text and foot:
         d.text((cx, H - 300), foot, font=font(28, body_font), fill=ink_sub, anchor="mm")
@@ -1085,25 +1096,48 @@ def _book_cta(lang: str, ch: dict) -> str:
         return ""
     link = str(b.get("link") or HUB_LINKTREE)
     search = str(b.get("search") or "")
+    eb = b.get("ebook") or {}
+    eb_url = str(eb.get("url") or "")
+    eb_title = str(eb.get("title") or "")
+    shop = str(b.get("shop") or "")
     if lang == "en":
-        tail = f"Get the book: {link}" + (f"\nFind it on Coupang Books: {search}" if search else "")
+        tail = (f"Ebook — read it now: {eb_url}" if eb_url else f"Buy the ebook instantly: {shop}") if (eb_url or shop) else ""
+        tail += (("\n" if tail else "") + f"Get the book: {link}")
+        tail += (f"\nFind it on Coupang Books: {search}" if search else "")
         return "\n\n📚 " + tail + "\n" + BOOK_DISCLOSURE_EN
     if lang == "ja":
-        return f"\n\n📚 書籍はこちら: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_KO
+        head = (f"電子書はこちら（すぐ読める）: {eb_url}\n" if eb_url else (f"電子書・書籍一覧: {shop}\n" if shop else ""))
+        return f"\n\n📚 {head}書籍: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_KO
     if lang == "es":
-        return f"\n\n📚 Consigue el libro: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_EN
-    return (f"\n\n📚 책 구입 경로: {link}" + (f"\n· 쿠팡 도서 검색: {search}" if search else "")
+        head = (f"Ebook, léelo ya: {eb_url}\n" if eb_url else (f"Ebooks y libros: {shop}\n" if shop else ""))
+        return f"\n\n📚 {head}Consigue el libro: {link}" + (f"\nCoupang Books: {search}" if search else "") + "\n" + BOOK_DISCLOSURE_EN
+    head = (f"· 전자책 바로 구매: {eb_url}" if eb_url else (f"· 전자책·도서 전체 보기: {shop}" if shop else ""))
+    return (f"\n\n📚 책 구입 경로: {link}" + ("\n" + head if head else "")
+            + (f"\n· 쿠팡 도서 검색: {search}" if search else "")
             + "\n" + BOOK_DISCLOSURE_KO)
 
 
 def book_comment(ch: dict) -> str:
-    """영상 첫 댓글용 — 설명란과 같은 구입 링크를 댓글창에도 남긴다(클릭 작동)."""
+    """영상 첫 댓글용 — 설명란과 같은 구입 링크를 댓글창에도 남긴다(클릭 작동).
+
+    2026-12-14 대표 지시: 책·전자책이 영상에서 바로 팔리게 — 설명란·고정 댓글이 같은 값을 쓴다.
+    """
     b = ch.get("book") or {}
     if not b:
         return ""
     link = str(b.get("link") or HUB_LINKTREE)
     search = str(b.get("search") or "")
-    lines = ["📚 오늘 소개한 책, 더 알아보기", f"• 구입·목록: {link}"]
+    eb = b.get("ebook") or {}
+    eb_url = str(eb.get("url") or "")
+    eb_title = str(eb.get("title") or "")
+    shop = str(b.get("shop") or "")
+    lines = ["📚 오늘 소개한 책, 더 알아보기"]
+    if eb_url:
+        lines.append(f"• 전자책 바로 구매: {eb_title or '전자책'}")
+        lines.append(f"  {eb_url}")
+    elif shop:
+        lines.append(f"• 전자책·도서 전체 보기: {shop}")
+    lines.append(f"• 구입·목록: {link}")
     if search:
         lines.append(f"• 쿠팡 도서: {search}")
     lines.append("가격·배송은 판매 페이지 기준입니다.")
@@ -1196,6 +1230,10 @@ def _meta(ch: dict, script: dict) -> dict:
             bk["search"] = str(script["book_search"])
         if script.get("book_title"):
             bk["title"] = str(script["book_title"])
+        if script.get("book_ebook"):
+            bk["ebook"] = script["book_ebook"]
+        if script.get("book_shop"):
+            bk["shop"] = str(script["book_shop"])
         ch_book = dict(ch, book=bk)
     desc += "\n\n" + _cta(lang if lang in ("ko", "en") else "en", ch_book)
     desc = desc.strip()[:4800]

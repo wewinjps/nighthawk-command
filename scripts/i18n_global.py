@@ -337,6 +337,18 @@ UI = {
                         "Preise Stand Prüfdatum. Es wird nichts automatisch gekauft oder bezahlt.",
                         "Prix à la date de vérification. Aucun achat ni paiement automatique."),
 
+    # 캐피 AI 앱 첫 화면(제목·입력창)
+    "app_title": ("캡틴 AI", "Captain AI", "キャプテンAI", "Captain AI", "Captain AI", "Captain AI", "Captain AI"),
+    "app_desc": ("말로 시킨 일을 조사·문서·계산까지 끝내는 개인 AI 비서.", "A personal AI assistant that finishes what you ask — research, documents, calculations.",
+                 "頼んだことを調査・文書・計算まで仕上げる個人AIアシスタント。",
+                 "Un asistente de IA personal que termina lo que pides: investigación, documentos, cálculos.",
+                 "把事情做到调查、文档与计算的个人 AI 助手。",
+                 "Ein persönlicher KI-Assistent, der Aufträge bis zu Recherche, Dokument und Rechnung erledigt.",
+                 "Un assistant IA personnel qui mène vos demandes jusqu'à la recherche, le document et le calcul."),
+    "app_placeholder": ("무엇이든 물어보세요", "Ask anything", "何でも聞いてください", "Pregunta lo que quieras",
+                        "有什么想做的？", "Fragen Sie einfach", "Demandez ce que vous voulez"),
+    "app_send": ("보내기", "Send", "送信", "Enviar", "发送", "Senden", "Envoyer"),
+
     # 딜 허브 상단 광고 블록
     "deals_ad_top": ("오늘 볼 만한 특가 · 즉시 결제", "Today's picks · pay in one step",
                      "今日の特価 · すぐ決済", "Ofertas de hoy · pago en un paso",
