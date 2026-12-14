@@ -33,8 +33,8 @@ KST = timezone(timedelta(hours=9))
 
 SITE = "https://wewinjps.github.io/nighthawk-command"
 BRAND = "MoneyArchiveLab"
-BRAND_FULL = "Nighthawk MoneyArchiveLab"
-SITE_NAME = "MoneyArchiveLab (Nighthawk)"
+BRAND_FULL = "MoneyArchiveLab"
+SITE_NAME = "MoneyArchiveLab"
 DEFAULT_IMAGE = SITE + "/icons/icon-512.png"
 LOGO = SITE + "/icons/icon-512.png"
 

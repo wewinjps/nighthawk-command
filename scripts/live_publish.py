@@ -41,6 +41,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import seo_global as SEO                      # noqa: E402 - 글로벌 머리말(OG·Twitter·JSON-LD·hreflang)
+import consumer_content as CC                 # noqa: E402 - 소비자 상품·가이드 은행(인기 주제)
+import guide_build as GB                      # noqa: E402 - 가이드 렌더러(완성 글)
+import consumer_policy as CP                   # noqa: E402 - 상업성 게이트
 
 SITE = "https://wewinjps.github.io/nighthawk-command"
 DEALS = SITE + "/deals.html"
@@ -241,13 +244,13 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
 <body>
 {{notice}}
 <header class="top"><div class="wrap">
-  <a class="brand" href="{{up}}index.html">나이트호크 <span>무인 작업소</span></a>
+  <a class="brand" href="{{up}}shop.html">MoneyArchiveLab</a>
   <nav class="hub">
-    <a href="{{up}}live-tools/index.html">무료 웹툴</a>
+    <a href="{{up}}shop.html">전체 상품</a>
+    <a href="{{up}}guides/index.html">가이드</a>
+    <a href="{{up}}live-tools/index.html">무료 계산기</a>
     <a href="{{up}}pop-catalog.html">POP 카탈로그</a>
-    <a href="{{up}}deals.html">상품 허브</a>
-    <a href="{{up}}en/index.html">EN</a>
-    <a href="{{up}}index.html">현황판</a>
+    <a href="{{up}}deals.html">오늘의 특가</a>
   </nav>
 </div></header>
 <main class="wrap">
@@ -256,9 +259,9 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
 <footer><div class="wrap">
   <p><b>대가성 고지</b> · {{coupang}}</p>
   <p>{{amazon}}</p>
-  <p>이 페이지는 자동 발행 · 자동 검증되는 무료 자료입니다. 개인정보(이름·연락처·주소·메일)는 넣지 않습니다.
+  <p>무료로 쓰는 자료입니다. 개인정보(이름·연락처·주소·메일)는 받지 않습니다.
      숫자와 계산 결과는 입력값에 따른 참고값이며, 실제 결제·정산 금액은 각 서비스 화면이 우선합니다.</p>
-  <p>© 2026 Nighthawk Tools · {{kind}} · 발행 {{today}} · <a href="{{en_url}}">English hub</a></p>
+  <p>© 2026 MoneyArchiveLab · {{kind}} · {{today}} · <a href="{{en_url}}">English</a></p>
 </div></footer>
 </body>
 </html>
@@ -826,7 +829,7 @@ def _tool_page(tool: dict, related: list[dict]) -> str:
                      "description": tool["lead"],
                  }, ensure_ascii=False))
     body = f"""
-<p class="crumb"><a href="index.html">무료 웹툴</a> · <a href="../index.html">현황판</a></p>
+<p class="crumb"><a href="../shop.html">홈</a> · <a href="index.html">무료 계산기</a></p>
 <span class="badge">{_esc(tool['tag'])}</span><span class="badge">무료 · 설치 없음</span>
 <h1>{_esc(tool['title'])}</h1>
 <p class="lead">{_esc(tool['lead'])}</p>
@@ -847,7 +850,7 @@ def _tool_page(tool: dict, related: list[dict]) -> str:
 <h2>같이 쓰면 좋은 계산기</h2>
 <div class="list">{rel}</div>
 """
-    return _shell(title=f"{tool['title']} | 나이트호크 무료 웹툴", desc=tool["lead"],
+    return _shell(title=f"{tool['title']} | 무료 계산기", desc=tool["lead"],
                   canonical=f"{SITE}/live-tools/{tool['slug']}.html", body=body, up="../", ld=ld,
                   kind="무료 웹툴", seo_kind="tool", slug=tool["slug"], kw=tool.get("kw", ""),
                   tags=[tool.get("tag", ""), "무료 웹툴"], faq=tool.get("faq"),
@@ -966,11 +969,11 @@ def _guide_page(item: dict, related_tools: list[dict]) -> str:
                      "@context": "https://schema.org", "@type": "Article",
                      "headline": title, "description": desc,
                      "datePublished": _now().strftime("%Y-%m-%d"),
-                     "author": {"@type": "Organization", "name": "Nighthawk Tools"},
+                     "author": {"@type": "Organization", "name": "MoneyArchiveLab"},
                      "mainEntityOfPage": f"{SITE}/guides/{_guide_slug(item)}.html",
                  }, ensure_ascii=False))
     body = f"""
-<p class="crumb"><a href="../live-tools/index.html">무료 웹툴</a> · <a href="../index.html">현황판</a></p>
+<p class="crumb"><a href="../shop.html">홈</a> · <a href="../live-tools/index.html">무료 계산기</a></p>
 <span class="badge">실전 가이드</span><span class="badge">{_esc(item.get('kind') or '운영')}</span>
 <h1>{_esc(title)}</h1>
 <p class="lead">{_esc(desc)}</p>
@@ -984,7 +987,7 @@ def _guide_page(item: dict, related_tools: list[dict]) -> str:
 <ul class="tight">{rel}</ul>
 <p class="ok">이 글은 매 회차 새로 만들어지는 실무 카드에서 자동 발행됩니다. 개인정보·외부 이미지·남의 글은 쓰지 않습니다.</p>
 """
-    return _shell(title=f"{title} | 나이트호크 실전 가이드", desc=desc,
+    return _shell(title=f"{title} | MoneyArchiveLab", desc=desc,
                   canonical=f"{SITE}/guides/{_guide_slug(item)}.html", body=body, up="../", ld=ld,
                   kind="실전 가이드", seo_kind="guide", tags=tags, published=(
                       _now().strftime("%Y-%m-%dT%H:%M:%S+09:00")),
@@ -1035,7 +1038,7 @@ def _pop_page(pop: dict) -> str:
     tips = "".join(f"<li>{_esc(t)}</li>" for t in POP_TIPS.get(pop.get("type") or "텍스트 전용", POP_TIPS["텍스트 전용"]))
     title = scrub(pop.get("title") or "POP 틀")
     body = f"""
-<p class="crumb"><a href="../pop-catalog.html">POP 카탈로그</a> · <a href="../index.html">현황판</a></p>
+<p class="crumb"><a href="../shop.html">홈</a> · <a href="../pop-catalog.html">POP 카탈로그</a></p>
 <span class="badge">{_esc(pop.get('type') or 'POP')}</span><span class="badge">{_esc(pop.get('industry') or '공통')}</span>
 <h1>{_esc(title)}</h1>
 <p class="lead">인쇄 전에 규격·색·문구 슬롯만 확인하면 바로 매대에 붙일 수 있는 POP 틀입니다. {sw}</p>
@@ -1051,10 +1054,10 @@ def _pop_page(pop: dict) -> str:
   {tips}
 </ul>
 <a class="cta" href="../pop-catalog.html"><b>같은 업종의 다른 POP 틀 보기 →</b>
-  <small>카탈로그에는 회차마다 새 틀이 쌓입니다. 업종·계절로 골라 쓰세요.</small></a>
+  <small>업종·계절로 골라 인쇄해 쓰세요. 규격과 문구 슬롯이 정해져 있습니다.</small></a>
 <p class="ok">이 틀은 매 회차 자동 생성되어 창고에 쌓입니다. 사진은 넣지 않습니다(직접 촬영한 상품 사진만 사용).</p>
 """
-    return _shell(title=f"{title} | 나이트호크 POP 카탈로그", desc=f"{pop.get('industry')} · {pop.get('type')} POP 틀 규격과 문구 슬롯",
+    return _shell(title=f"{title} | POP 틀", desc=f"{pop.get('industry')} · {pop.get('type')} POP 틀 규격과 문구 슬롯",
                   canonical=f"{SITE}/pop-templates/{_pop_slug(pop)}.html", body=body, up="../",
                   kind="POP 틀", seo_kind="pop", slug=_pop_slug(pop),
                   tags=[pop.get("type") or "", pop.get("industry") or "", pop.get("season") or ""],
@@ -1090,10 +1093,10 @@ def _catalog_page(pops: list[dict], now_iso: str) -> str:
                          f'<small>{sw} {_esc(p.get("type"))} · {_esc(spec.get("size") or "")}</small></div>')
         blocks.append(f"<h2>{_esc(ind)} <small>({len(items)}종 · 틀 {len(groups)}가지)</small></h2><div class=\"list\">{''.join(cards)}</div>")
     body = f"""
-<p class="crumb"><a href="live-tools/index.html">무료 웹툴</a> · <a href="index.html">현황판</a></p>
+<p class="crumb"><a href="shop.html">홈</a> · <a href="live-tools/index.html">무료 계산기</a></p>
 <span class="badge">POP 카탈로그</span><span class="badge">자동 누적 {len(pops)}종</span>
 <h1>마트·매장 POP 틀 카탈로그</h1>
-<p class="lead">규격·색·문구 슬롯이 정해진 POP 틀 {len(pops)}종입니다. 회차마다 3종씩 새로 만들어지고, 오래된 틀부터 정리됩니다.
+<p class="lead">규격·색·문구 슬롯이 정해진 POP 틀 {len(pops)}종입니다. 업종과 계절로 골라 바로 인쇄해 쓰세요.
 업종을 고르고 틀을 누르면 인쇄용 규격표와 문구 슬롯이 나옵니다.</p>
 <div class="card">
   <p><b>쓰는 순서</b></p>
@@ -1107,7 +1110,7 @@ def _catalog_page(pops: list[dict], now_iso: str) -> str:
 {''.join(blocks)}
 <a class="cta" href="deals.html"><b>POP에 쓸 상품 실제 가격 확인 →</b><small>상품 허브에서 오늘 조건의 가격을 봅니다.</small></a>
 """
-    return _shell(title=f"POP 틀 카탈로그 {len(pops)}종 | 나이트호크", desc=f"마트·매장 POP 틀 {len(pops)}종 — 규격·색·문구 슬롯 자동 누적 카탈로그",
+    return _shell(title=f"POP 틀 카탈로그 {len(pops)}종 | MoneyArchiveLab", desc=f"마트·매장 POP 틀 {len(pops)}종 — 규격·색·문구 슬롯 자동 누적 카탈로그",
                   canonical=f"{SITE}/pop-catalog.html", body=body, up="", kind="POP 카탈로그",
                   seo_kind="catalog", kw="POP 틀, 매장 POP, 인쇄용 POP, 마트 매대, 가격표",
                   tags=["POP 카탈로그", "POP 틀"],
@@ -1122,20 +1125,19 @@ def _hub_page(reg: dict, tools: list[dict], guides: list[dict], pops_count: int)
         f'<div class="item"><a href="../guides/{g["slug"]}.html"><b>{_esc(g["title"])}</b></a>'
         f'<small>{_esc(g["at"][:10])} 발행</small></div>' for g in guides[:40])
     body = f"""
-<p class="crumb"><a href="../index.html">현황판</a></p>
-<h1>무료 웹툴 · 실전 가이드</h1>
-<p class="lead">설치 없이 브라우저에서 바로 계산되는 도구 {len(tools)}개와, 매장·온라인 운영에 바로 쓰는 가이드 {reg.get('by_type', {}).get('guide', 0)}편입니다.
-회차마다 새 도구·가이드·POP 틀이 자동으로 쌓입니다.</p>
+<p class="crumb"><a href="../shop.html">홈</a> · 무료 계산기</p>
+<h1>무료 계산기 · 실전 가이드</h1>
+<p class="lead">설치 없이 브라우저에서 바로 계산되는 도구 {len(tools)}개와, 매장·온라인 운영에 바로 쓰는 가이드 {reg.get('by_type', {}).get('guide', 0)}편입니다.</p>
 <div class="card"><b>바로 가기</b>
-  <p><a href="../pop-catalog.html">POP 틀 카탈로그 ({pops_count}종)</a> · <a href="../deals.html">상품 허브</a> · <a href="../index.html">가동 현황판</a></p>
-  <p class="ok">마지막 갱신 {_esc(reg.get('updated_at', ''))} · 전체 발행 {reg.get('count', 0)}건</p>
+  <p><a href="../guides/index.html">가이드 전체</a> · <a href="../pop-catalog.html">POP 틀 카탈로그 ({pops_count}종)</a> · <a href="../deals.html">오늘의 특가</a> · <a href="../shop.html">전체 상품</a></p>
+  <p class="ok">마지막 갱신 {_esc(reg.get('updated_at', '')[:10])}</p>
 </div>
 <h2>무료 웹툴 ({len(tools)})</h2>
 <div class="list">{tool_cards}</div>
 <h2>실전 가이드 (최근 {min(40, len(guides))}편)</h2>
 <div class="list">{guide_cards}</div>
 """
-    return _shell(title="무료 웹툴 · 실전 가이드 | 나이트호크", desc="마트·소상공인용 무료 계산기와 실전 가이드 — 설치 없이 바로 계산",
+    return _shell(title="무료 계산기 · 실전 가이드 | MoneyArchiveLab", desc="마트·소상공인용 무료 계산기와 실전 가이드 — 설치 없이 바로 계산",
                   canonical=f"{SITE}/live-tools/index.html", body=body, up="../", kind="웹툴 허브",
                   seo_kind="hub", kw="무료 계산기, 마진 계산기, 부가세 계산기, 마트 계산기, 소상공인 계산기",
                   tags=["무료 웹툴", "실전 가이드"], en_url=SEO.EN_HUB,
@@ -1297,14 +1299,10 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
             new_tools.sort(key=_demand_key)
         except Exception as _exc:                      # noqa: BLE001 - 레이더가 없어도 발행은 계속
             print(f"[live] 웹툴 인기순 정렬 생략({type(_exc).__name__})")
-        # 2) 가이드 — 이번 회차 카드 중 실전에 쓸 수 있는 것
-        items = [it for it in (content.get("items") or [])
-                 if it.get("category") in ("content", "storefront", "growth")
-                 and len(str(it.get("body") or "")) >= 400]
-        new_guides = [it for it in items if f"guides/{_guide_slug(it)}.html" not in published_slugs]
-        # 인기순 근거(demand)가 붙은 카드(역주행·스테디셀러 고전 등)를 먼저 발행한다.
-        new_guides.sort(key=lambda it: (0 if isinstance(it.get("demand"), dict) and it["demand"].get("rank") else 1,
-                                        str(it.get("id"))))
+        # 2) 가이드 — 2026-12-14 대표 지시: 작업 카드를 가이드로 올리지 않는다.
+        #    소비자 은행(consumer_content)의 완성 글만 발행하고, 나머지는 guide_build 가 채운다.
+        new_guides = [g for g in CC.GUIDES if f"guides/{g['slug']}.html" not in published_slugs]
+        new_guides.sort(key=lambda g: (0 if "12월" in str(g.get("sub", "")) else 1, str(g["slug"])))
         # 3) POP 틀 상세 — 이번 회차 신규 3종
         pops = [p for p in (content.get("pop_templates") or [])
                 if f"pop-templates/{_pop_slug(p)}.html" not in published_slugs]
@@ -1335,7 +1333,7 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                 if kind == "tool":
                     title = obj["title"]
                 elif kind == "guide":
-                    title = _guide_title(obj)
+                    title = obj["title"]
                 elif kind == "backlog":
                     title = obj["title"]
                 else:
@@ -1347,38 +1345,22 @@ def publish(content: dict, root: str = ROOT, *, dry_run: bool = False, commit: b
                     page = _inject_tool_js(_tool_page(obj, _related_tools(obj)), obj)
                     rel = f"live-tools/{obj['slug']}.html"
                 elif kind == "guide":
-                    page = _guide_page(obj, _related_tools(None, 3))
-                    rel = f"guides/{_guide_slug(obj)}.html"
+                    # 완성 글 — 표·체크리스트가 있는 소비자용 페이지(작업 문구 0건)
+                    others = [x for x in CC.GUIDES if x["slug"] != obj["slug"]]
+                    page = GB.render(obj, others)
+                    rel = f"guides/{obj['slug']}.html"
                 elif kind == "backlog":
-                    page = _guide_page(obj, _related_tools(None, 3))
-                    rel = obj["rel"]
+                    # 옛 작업 카드 — 가이드로 올리지 않는다(내부 기록으로만 남긴다)
+                    continue
                 else:
                     page = _pop_page(obj)
                     rel = f"pop-templates/{_pop_slug(obj)}.html"
                 # 상업 콘텐츠(가이드·적체 카드)는 글로벌 TOP50 주제만 발행한다.
-                if kind in ("guide", "backlog"):
-                    try:
-                        import top50 as T50
-                        ok_topic, why_topic = T50.allowed(
-                            title + " " + str(obj.get("body") or obj.get("summary") or ""))
-                        if not ok_topic:
-                            print(f"[live] 건너뜀(TOP50 밖 주제 — {why_topic}) {rel}")
-                            continue
-                        obj["top50"] = why_topic
-                    except Exception:                    # noqa: BLE001 - 레이더가 없으면 기존 규칙으로
-                        pass
-                    # 현실성 게이트(2·3차) — 공개 페이지로 내보내기 전에 한 번 더(2026-12-13 대표 지시)
-                    try:
-                        import reality_gate as RG
-                        rt = RG.check_text(title, str(obj.get("body") or ""),
-                                           kind=str(obj.get("kind") or ""),
-                                           category=str(obj.get("category") or ""), page=True)
-                        if not rt["ok"]:
-                            codes = ",".join(f["code"] for f in rt["findings"] if f["severity"] == "block")
-                            print(f"[live] 건너뜀(현실성 미달 — {codes}) {rel}")
-                            continue
-                    except Exception as exc:            # noqa: BLE001 - 게이트 로드 실패면 발행하지 않는다
-                        print(f"[live] 건너뜀(현실성 게이트 오류 {type(exc).__name__}) {rel}")
+                if kind == "guide":
+                    # 상업성 게이트 — 소비자에게 나가는 글은 금칙어 0건 + 실질 효용 필수
+                    v = CP.verdict(str(obj.get("body") or ""), min_value=45, min_chars=400)
+                    if not v["ok"]:
+                        print(f"[live] 건너뜀(상업성 미달 — {v['why']}) {rel}")
                         continue
                 bad = unsafe(page, "submission" if kind == "pop" else "commercial")
                 if bad:
@@ -1678,7 +1660,7 @@ def _write_sitemap(reg: dict, pops: list[dict]) -> None:
 
 def main() -> int:
     import argparse
-    ap = argparse.ArgumentParser(description="나이트호크 라이브 발행기 (로컬 시험)")
+    ap = argparse.ArgumentParser(description="라이브 발행기 (로컬 시험)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--content", default=os.path.join(ROOT, "data", "auto-content.json"))
     args = ap.parse_args()

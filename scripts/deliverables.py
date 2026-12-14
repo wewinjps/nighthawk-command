@@ -38,7 +38,9 @@ from xml.sax.saxutils import escape as xesc
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
-OUT_DIR = os.path.join(ROOT, "deliverables")
+# 내부 보고서는 공개 사이트에 올리지 않는다(2026-12-14 대표 지시: "리포트는 서버 안에서만").
+# reports/ 는 .gitignore 에 있어 Pages 로 배포되지 않는다.
+OUT_DIR = os.path.join(ROOT, "reports", "internal")
 META_OUT = os.path.join(DATA, "deliverables.json")
 KST = timezone(timedelta(hours=9))
 FONT_R = os.path.join(ROOT, "assets", "fonts", "NanumGothic-Regular.ttf")
@@ -618,13 +620,13 @@ def build(edition_dir: str | None = None) -> dict:
     files = []
     for key, p in paths.items():
         files.append({"kind": key, "name": os.path.basename(p), "bytes": os.path.getsize(p),
-                      "url": f"https://wewinjps.github.io/nighthawk-command/deliverables/{day}/{os.path.basename(p)}"})
+                      "path": os.path.relpath(p, ROOT), "public": False})
     manifest = {
         "schema": 1, "edition": day, "generated_at": now_kst().isoformat(timespec="seconds"),
         "source": {"content": "data/auto-content.json", "cards": len(d.items),
                    "tracks": d.overall.get("tracks_total", 8), "quality": d.overall.get("quality", 0)},
         "files": files, "layers": layers, "ok": ok,
-        "note": "자동 생성 완제품. 개인정보는 쓰기 전에 치환했고, 숫자는 회차 결과에서만 가져왔습니다.",
+        "note": "내부 보고서(비공개). 소비자 상품·페이지로 발행하지 않는다.",
     }
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
@@ -639,14 +641,14 @@ def build(edition_dir: str | None = None) -> dict:
             pass
     days = days_all[:keep]
     # 허브 — 날짜별 완제품 목록
-    rows = "".join(f'<li><a href="./{x}/report-{x}.html">{x} 보고서</a> · '
-                   f'<a href="./{x}/report-{x}.pdf">PDF</a> · <a href="./{x}/card-{x}.png">카드</a></li>'
+    rows = "".join(f'<li>{x} · report-{x}.html · report-{x}.pdf · card-{x}.png</li>'
                    for x in days)
     hub = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8">'
            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
-           f'<title>나이트호크 완제품</title><style>{CSS}</style></head><body><div class="page">'
-           f'<div class="brand">Nighthawk Command</div><h1>완제품 보관함</h1>'
-           f'<p class="sub">회차마다 자동 생성·검수한 PDF·HTML·DOCX·MD·PNG</p><ul>{rows}</ul>'
+           f'<title>내부 보고 보관함(비공개)</title>'
+           f'<meta name="robots" content="noindex,nofollow"><style>{CSS}</style></head><body><div class="page">'
+           f'<div class="brand">내부 전용</div><h1>내부 보고 보관함</h1>'
+           f'<p class="sub">이 폴더는 공개 사이트로 배포되지 않습니다. 수치·점검 기록은 여기(서버)에서만 봅니다.</p><ul>{rows}</ul>'
            f'<footer>© 2026 MoneyArchiveLab</footer></div></body></html>')
     with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(hub)

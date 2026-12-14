@@ -1281,10 +1281,10 @@ def _seo_html(cat: str, items: list, now: datetime, related: list) -> tuple[str,
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../index.html">MoneyArchiveLab <span>무인 작업소</span></a>
-  <nav class="hub"><a href="../deals.html">상품 허브</a><a href="../live-tools/index.html">무료 웹툴</a><a href="index.html">비교 가이드</a><a href="../index.html">현황판</a></nav>
+  <nav class="hub"><a href="../deals.html">상품 허브</a><a href="../live-tools/index.html">무료 웹툴</a><a href="index.html">비교 가이드</a><a href="../shop.html">전체 상품</a></nav>
 </div></header>
 <main class="wrap">{body}</main>
-<footer><div class="wrap"><p>자동 생성·자동 검증 페이지 · 발행 {now.strftime('%Y-%m-%d')} · 개인정보 0건 ·
+<footer><div class="wrap"><p>가격 확인일 {now.strftime('%Y-%m-%d')} · 개인정보 0건 ·
   © 2026 MoneyArchiveLab — 저작권·재산권 100% 창작자 귀속</p></div></footer>
 </body>
 </html>
@@ -1372,7 +1372,7 @@ def build_feeds(reg: dict, root: str = ROOT, *, dry_run: bool = False) -> dict:
                     ("tool", "guide", "seo", "pop", "catalog")],
                    key=lambda x: x.get("at") or "", reverse=True)[:30]
     site_title = "MoneyArchiveLab — 무료 웹툴·상품 비교·가이드"
-    site_desc = "마트·소상공인·생활 계산 도구와 직구 상품 비교 가이드를 매일 자동 발행합니다(0원·자체 제작)."
+    site_desc = "마트·소상공인·생활 계산 도구와 직구 상품 비교 가이드를 동 발행합니다(0원·자체 제작)."
     if not items:
         return {"ok": False, "count": 0}
     rss_items = "\n".join(

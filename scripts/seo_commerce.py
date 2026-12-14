@@ -68,6 +68,31 @@ KST = timezone(timedelta(hours=9))
 ICON = SITE + "/icons/icon-512.png"
 MARK_B = "<!-- NH-AD:BEGIN -->"
 MARK_E = "<!-- NH-AD:END -->"
+PRESENTATION = os.path.join(ROOT, "data", "shop-presentation.json")
+
+
+def load_presentation() -> dict:
+    """진열 순서·칩·이름 정정 — 없는 파일이면 빈 값으로 두고 원래 순서를 쓴다."""
+    return _load(PRESENTATION, {}) or {}
+
+
+def apply_presentation(cat: dict, pres: dict) -> dict:
+    """상품 이름·소개를 소비자용으로 정정하고, 진열 정보를 붙인다(원본 파일은 건드리지 않는다)."""
+    rename = pres.get("rename") or {}
+    for p in cat.get("products", []):
+        fix = rename.get(p.get("id")) or {}
+        for k in ("title", "pain", "meta_title", "meta_desc", "outcomes", "tags", "value"):
+            if fix.get(k):
+                p[k] = fix[k]
+        p["chip"] = (pres.get("chips") or {}).get(p.get("id"), "")
+        p["verified"] = clean_verified(p.get("verified"))
+    return cat
+
+
+def clean_verified(v) -> str:
+    """'2026-12-14 HTTP 200 · og:title 확인' 같은 내부 점검 문구를 소비자용 날짜로 줄인다."""
+    m = re.search(r"\d{4}-\d{2}-\d{2}", str(v or ""))
+    return m.group(0) if m else ""
 
 # 가이드/웹툴 페이지 → 가장 가까운 상품(키워드 매칭). 매칭이 없으면 상품 허브로 보낸다.
 GUIDE_MAP = (
@@ -117,6 +142,18 @@ def esc(t) -> str:
 
 def price_txt(p: dict) -> str:
     return p.get("price_label") or (f"${p['price']}" if p.get("currency") == "USD" else f"{p['price']:,}원")
+
+
+def cover_rel(p: dict, prefix: str = "") -> str:
+    """상품 표지 상대경로(있으면). 없으면 빈 문자열 — 깨진 이미지를 내보내지 않는다."""
+    path = os.path.join(ROOT, "assets", "covers", str(p.get("slug")) + ".jpg")
+    return f"{prefix}assets/covers/{p['slug']}.jpg" if os.path.isfile(path) else ""
+
+
+def cover_url(p: dict) -> str:
+    """og:image 용 절대주소(없으면 사이트 아이콘)."""
+    rel = cover_rel(p)
+    return f"{SITE}/assets/covers/{p['slug']}.jpg" if rel else ICON
 
 
 def page_url(p: dict) -> str:
@@ -210,10 +247,9 @@ def ad_block(p: dict, *, rank: str = "") -> str:
 
 
 def ad_headline(p: dict) -> str:
-    """pain 문장 뒤에 해결 문장을 붙인 광고형 헤드라인(이모지·과장 0)."""
-    pain = p["pain"].rstrip(".")
+    """제목 + 혜택 한 줄 — 큰 글씨는 두 줄을 넘기지 않는다(표지 덕지덕지 금지)."""
     gain = p["outcomes"][0].rstrip(".")
-    return f'{esc(pain)} <em>{esc(p["title"])}</em> 하나로 {esc(gain)}.'
+    return f'<em>{esc(p["title"])}</em> — {esc(gain)}.'
 
 
 # ── 구조화 데이터 ────────────────────────────────────────────────────────────
@@ -278,7 +314,7 @@ def faq_ld(p: dict) -> dict:
     qa = [
         ("어디서 결제하나요?", f"{p['store']}에서 결제합니다. 버튼을 누르면 바로 그 상품 결제 화면으로 이동합니다. {alt_txt}".strip()),
         ("결제하면 언제 받을 수 있나요?", "디지털 상품이라 결제가 끝나면 곧바로 내려받을 수 있습니다. 배송을 기다리지 않습니다."),
-        ("무엇이 들어 있나요?", f"{p.get('value','')}. 이 페이지의 체크리스트 3줄이 실제로 들어 있는 내용입니다."),
+        ("무엇이 들어 있나요?", f"{p.get('value','')}."),
     ]
     return {
         "@context": "https://schema.org", "@type": "FAQPage",
@@ -304,7 +340,7 @@ PRODUCT_TPL = """<!doctype html>
 <meta property="og:title" content="{meta_title}">
 <meta property="og:description" content="{meta_desc}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{icon}">
+<meta property="og:image" content="{ogimg}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{meta_title}">
 <meta name="twitter:description" content="{meta_desc}">
@@ -328,19 +364,21 @@ table{{width:100%;border-collapse:collapse;font-size:14px}}
 th,td{{border-bottom:1px solid #eef1f5;padding:8px 4px;text-align:left}}
 th{{color:#667085;font-weight:700;width:34%}}
 .notice{{font-size:12.5px;color:#667085;line-height:1.65}}
+img.cover{{display:block;width:100%;max-width:420px;height:auto;border-radius:14px;margin:4px 0 18px;border:1px solid #e6e9ee}}
 footer{{margin-top:24px;font-size:12px;color:#667085;line-height:1.7}}
 footer a{{color:#0f6b4f}}
 </style>
 </head>
 <body data-nh-page="product" data-ko-title="{meta_title}">
 <div class="wrap" data-nh-product="{slug}" data-price="{price}" data-store="{store}">
-  <a class="brand" href="../index.html" data-i18n="brand">MoneyArchiveLab · 나이트호크</a>
+  <a class="brand" href="../shop.html" data-i18n="brand">MoneyArchiveLab</a>
   <nav class="hub">
-    <a href="../shop.html" data-i18n="nav_shop">전체 구매 목록</a>
-    <a href="../deals.html" data-i18n="nav_deals">오늘의 특가</a>
-    <a href="../live-tools/index.html" data-i18n="nav_tools">무료 계산기 19종</a>
+    <a href="../shop.html" data-i18n="nav_shop">전체 상품</a>
     <a href="../guides/index.html" data-i18n="nav_guides">가이드</a>
+    <a href="../live-tools/index.html" data-i18n="nav_tools">무료 계산기</a>
+    <a href="../deals.html" data-i18n="nav_deals">오늘의 특가</a>
   </nav>
+  {cover}
   <h1 data-slot="title">{title}</h1>
   <p class="lede" data-slot="pain">{pain}</p>
 {ad}
@@ -351,15 +389,15 @@ footer a{{color:#0f6b4f}}
       <tr><th data-i18n="p_store">판매처</th><td data-slot="store">{store}</td></tr>
       <tr><th data-i18n="p_price">가격</th><td><b data-slot="price">{price}</b></td></tr>
       <tr><th data-i18n="p_how">받는 방법</th><td data-i18n="p_how_val">결제 직후 내려받기(배송 없음)</td></tr>
-      <tr><th data-i18n="p_verified">확인일</th><td>{verified}</td></tr>
+      <tr><th data-i18n="p_verified">가격 확인</th><td>{verified}</td></tr>
     </table>
   </section>
   <section class="card">
     <h2 data-i18n="p_who">누구에게 맞나요</h2>
     <ul data-slot="who">
-      <li>{pain}</li>
       <li>{out1}</li>
       <li>{out2}</li>
+      <li>{value}</li>
     </ul>
   </section>
   <section class="card">
@@ -367,19 +405,27 @@ footer a{{color:#0f6b4f}}
     <ul data-slot="faq">
       <li><b>어디서 결제하나요?</b> {store}에서 결제합니다. 위 버튼을 누르면 그 상품 결제 화면으로 바로 이동합니다.</li>
       <li><b>언제 받나요?</b> 디지털 상품이라 결제 직후 받습니다.</li>
-      <li><b>무엇이 들어 있나요?</b> {value}. 이 페이지의 체크리스트 3줄이 실제로 들어 있는 내용입니다.</li>
+      <li><b>무엇이 들어 있나요?</b> {value}.</li>
       <li><b>환불은?</b> 각 판매처의 환불 정책을 따릅니다.</li>
     </ul>
   </section>
   <p class="notice" data-i18n="shop_notice">{disclosure}</p>
   <footer>
-    <p data-i18n="p_footer1">이 페이지는 자동 발행·자동 검증됩니다. 가격·재고는 판매처 화면이 기준입니다. 개인정보(이름·연락처·주소)는 받지 않습니다.</p>
-    <p><span data-i18n="p_footer2">© 2026 MoneyArchiveLab</span> · <a href="../shop.html" data-i18n="nav_shop">전체 상품</a> · <a href="../index.html" data-i18n="nav_status">현황판</a></p>
+    <p data-i18n="p_footer1">가격·재고는 판매처 화면이 기준입니다. 개인정보(이름·연락처·주소)는 받지 않습니다.</p>
+    <p><span data-i18n="p_footer2">© 2026 MoneyArchiveLab</span> · <a href="../shop.html" data-i18n="nav_shop">전체 상품</a> · <a href="../guides/index.html" data-i18n="nav_guides">가이드</a> · <a href="../live-tools/index.html" data-i18n="nav_tools">무료 계산기</a></p>
   </footer>
 </div>
 </body>
 </html>
 """
+
+def cover_html(p: dict) -> str:
+    c = cover_rel(p, "../")
+    if not c:
+        return ""
+    return (f'<img class="cover" src="{esc(c)}" width="900" height="900" '
+            f'alt="{esc(p["title"])} 표지" loading="eager" decoding="async">')
+
 
 DISCLOSURE = ("대가성 고지 — 이 페이지의 구매 링크는 각 판매처의 판매 페이지로 연결되며, "
               "구매가 이루어지면 판매 수수료를 받을 수 있습니다. 가격은 확인일 기준입니다.")
@@ -395,83 +441,143 @@ def build_product_page(p: dict) -> str:
         og_locales=I18N.og_locales("ko"),
         hreflang=I18N.hreflang_links(page_url(p)),
         i18n_head=i18n_scripts("../"),
-        icon=ICON, ld=ld, slug=esc(p["slug"]), title=esc(p["title"]), pain=esc(p["pain"]), ad=ad_block(p),
+        icon=ICON, ogimg=cover_url(p), cover=cover_html(p), ld=ld, slug=esc(p["slug"]),
+        title=esc(p["title"]), pain=esc(p["pain"]), ad=ad_block(p),
         value=esc(p.get("value", "")), store=esc(p.get("store", "")), price=esc(price_txt(p)),
         verified=esc(p.get("verified", "")),
         out1=esc(p["outcomes"][0]), out2=esc(p["outcomes"][1] if len(p["outcomes"]) > 1 else ""),
         disclosure=esc(DISCLOSURE))
 
 
+def _card(p: dict, hero: bool = False) -> str:
+    alt = ""
+    if p.get("alt"):
+        alt = " · " + " / ".join(f'{esc(a["store"])} {esc(a.get("price_label",""))}' for a in p["alt"][:2])
+    chip = f'<span class="chip">{esc(p["chip"])}</span>' if p.get("chip") else ""
+    pain = esc(p.get("hook") or p["pain"])
+    outs = "".join(f"<li>{esc(o)}</li>" for o in p["outcomes"][:2])
+    cls = "hero-card" if hero else "p"
+    thumb = ""
+    if hero:
+        c = cover_rel(p)
+        if c:
+            thumb = f'<img class="thumb" src="{esc(c)}" alt="{esc(p["title"])}" loading="lazy">'
+    return (f'<article class="{cls}" data-nh-product="{esc(p["slug"])}" data-price="{esc(price_txt(p))}" data-store="{esc(p.get("store",""))}">'
+            f'{thumb}{chip}<h3><a href="shop/{esc(p["slug"])}.html" data-slot="title">{esc(p["title"])}</a></h3>'
+            f'<p class="p-pain" data-slot="pain">{pain}</p>'
+            f'<ul data-slot="outs">{outs}</ul>'
+            f'<div class="p-row"><b data-slot="price">{esc(price_txt(p))}</b><span data-slot="store">{esc(p.get("store",""))}{alt}</span></div>'
+            f'<a class="p-btn" href="{esc(p["url"])}" target="_blank" rel="noopener sponsored" data-slot="cta">구매하기 · {esc(price_txt(p))} →</a>'
+            f'<a class="p-detail" href="shop/{esc(p["slug"])}.html" data-slot="detail">구성·미리보기</a>'
+            '</article>')
+
+
 def build_shop(cat: dict) -> str:
     ps = cat["products"]
-    cards = []
-    for i, p in enumerate(ps, 1):
-        alt = ""
-        if p.get("alt"):
-            alt = " · " + " / ".join(f'{esc(a["store"])} {esc(a.get("price_label",""))}' for a in p["alt"][:2])
-        cards.append(f"""  <article class="p" data-nh-product="{esc(p['slug'])}" data-price="{esc(price_txt(p))}" data-store="{esc(p.get('store',''))}">
-    <h3><a href="shop/{esc(p['slug'])}.html" data-slot="title">{esc(p['title'])}</a></h3>
-    <p class="p-pain" data-slot="pain">{esc(p['pain'])}</p>
-    <ul data-slot="outs">{''.join(f'<li>{esc(o)}</li>' for o in p['outcomes'][:2])}</ul>
-    <div class="p-row"><b data-slot="price">{esc(price_txt(p))}</b><span data-slot="store">{esc(p.get('store',''))}{alt}</span></div>
-    <a class="p-btn" href="{esc(p['url'])}" target="_blank" rel="noopener sponsored" data-slot="cta">지금 바로 구매하기 · {esc(price_txt(p))} →</a>
-    <a class="p-detail" href="shop/{esc(p['slug'])}.html" data-slot="detail">자세히 보기</a>
-  </article>""")
+    by_id = {p["id"]: p for p in ps}
+    pres = cat.get("_presentation") or {}
+    n = len(ps)
+
+    for h in (pres.get("hero") or []):
+        if h.get("id") in by_id and h.get("hook"):
+            by_id[h["id"]]["hook"] = h["hook"]
+    hero = "".join(_card(by_id[h["id"]], hero=True)
+                   for h in (pres.get("hero") or []) if h.get("id") in by_id)
+
+    groups_html = ""
+    used = set()
+    for g in (pres.get("groups") or []):
+        items = [by_id[i] for i in g.get("items", []) if i in by_id]
+        if not items:
+            continue
+        used.update(p["id"] for p in items)
+        cards = "".join(_card(p) for p in items)
+        groups_html += (f'<section class="grp" id="g-{esc(g["key"])}">'
+                        f'<h2>{esc(g["title"])}</h2><p class="gdesc">{esc(g.get("desc",""))}</p>'
+                        f'<div class="grid">{cards}</div></section>')
+    rest = [p for p in ps if p["id"] not in used]
+    if rest:
+        groups_html += ('<section class="grp"><h2>그 밖의 자료</h2><p class="gdesc">구성과 가격을 그대로 적었습니다.</p>'
+                        f'<div class="grid">{"".join(_card(p) for p in rest)}</div></section>')
+
     item_list = {
         "@context": "https://schema.org", "@type": "ItemList",
         "name": "구매 가능한 자료 전체",
         "itemListElement": [{"@type": "ListItem", "position": i, "url": page_url(p), "name": p["title"]}
                             for i, p in enumerate(ps, 1)],
     }
-    cheapest = min(ps, key=lambda x: (x["price"] if x.get("currency") == "USD" else x["price"] / 1300))
-    top = ad_block(cheapest, rank=f"최저 {price_txt(cheapest)}")
-    n = len(ps)
+    title = f"지금 필요한 자료 {n}종 — 연말정산·가계부·사업 파일·프롬프트"
+    desc = f"결제하면 바로 받는 자료 {n}종. 연말정산 체크리스트, 가계부 엑셀, 1인사업 재무 시트, AI 프롬프트 팩까지. 가격과 판매처를 그대로 적었습니다."
     return f"""<!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{I18N.ui('shop_title')}</title>
-<meta name="description" content="{esc(I18N.ui('shop_meta').replace('{n}', str(n)))}">
+<title>{esc(title)} | MoneyArchiveLab</title>
+<meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}/shop.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 {I18N.og_locales('ko')}
 <meta property="og:type" content="website">
-<meta property="og:title" content="바로 구매할 수 있는 자료 {n}종 — 가계부·전자책·계산서·AI 키트">
-<meta property="og:description" content="결제 즉시 다운로드. 가격·판매처를 그대로 적었습니다. 죽은 링크 없이 판매처로 바로 이동합니다.">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE}/shop.html">
 <meta property="og:image" content="{ICON}">
 <meta name="twitter:card" content="summary_large_image">
 {I18N.hreflang_links(SITE + '/shop.html')}
 {ld_json(item_list)}
-{i18n_scripts("")}
+{i18n_scripts('')}
 <style>
-body{{margin:0;background:#f6f7f9;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#12161c}}
-.wrap{{max-width:900px;margin:0 auto;padding:18px 16px 48px}}
-a.brand{{font-weight:900;color:#0f6b4f;text-decoration:none;font-size:14px}}
-h1{{font-size:clamp(22px,4.8vw,30px);margin:8px 0 6px;letter-spacing:-.02em;padding-right:76px}}
-.lede{{color:#475467;margin:0 0 16px;line-height:1.6}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}}
-.p{{background:#fff;border:1px solid #e3e7ee;border-radius:14px;padding:14px;display:flex;flex-direction:column}}
-.p h3{{font-size:16px;margin:0 0 6px;line-height:1.35}}
+body{{margin:0;background:#fbfbfc;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#12161c}}
+.wrap{{max-width:980px;margin:0 auto;padding:18px 18px 56px}}
+a.brand{{font-weight:900;color:#0f6b4f;text-decoration:none;font-size:15px;letter-spacing:-.02em}}
+nav.hub{{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;margin:14px 0 26px}}
+nav.hub a{{color:#5b6470;text-decoration:none}}
+nav.hub a:hover{{color:#0f6b4f}}
+h1{{font-size:clamp(24px,4.2vw,36px);margin:6px 0 8px;letter-spacing:-.035em;line-height:1.28}}
+.lede{{color:#5b6470;margin:0 0 26px;line-height:1.65;max-width:680px;font-size:16px}}
+.hero-label{{font-size:12px;font-weight:800;letter-spacing:.1em;color:#c2410c;margin:0 0 10px}}
+.hero{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0 0 34px}}
+.hero-card{{background:#fff;border:1px solid #e2e6ec;border-radius:16px;padding:18px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(16,24,40,.05)}}
+.hero-card img.thumb{{width:100%;height:auto;border-radius:10px;margin:0 0 12px;border:1px solid #e6e9ee}}
+.hero-card h3{{font-size:17px;margin:6px 0 8px;line-height:1.35;letter-spacing:-.02em}}
+.hero-card h3 a{{color:#12161c;text-decoration:none}}
+.chip{{align-self:flex-start;font-size:11px;font-weight:800;color:#0f6b4f;background:#eaf5f0;border-radius:999px;padding:3px 9px;letter-spacing:.02em}}
+.grp{{margin:34px 0 0}}
+.grp h2{{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}}
+.gdesc{{color:#7a838e;font-size:14px;margin:0 0 14px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}}
+.p{{background:#fff;border:1px solid #e6e9ee;border-radius:14px;padding:16px;display:flex;flex-direction:column}}
+.p h3{{font-size:16px;margin:6px 0 6px;line-height:1.35;letter-spacing:-.015em}}
 .p h3 a{{color:#12161c;text-decoration:none}}
-.p-pain{{font-size:13.5px;color:#667085;margin:0 0 8px;line-height:1.5}}
-.p ul{{margin:0 0 10px;padding-left:16px;font-size:13px;color:#344054;line-height:1.55}}
-.p-row{{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#475467;margin:auto 0 8px}}
-.p-row b{{color:#ff5a1f;font-size:18px}}
-.p-btn{{display:block;text-align:center;background:#ff5a1f;color:#fff;text-decoration:none;font-weight:800;padding:11px;border-radius:10px;font-size:14.5px}}
-.p-detail{{display:block;text-align:center;color:#0f6b4f;font-size:12.5px;margin-top:6px;text-decoration:none}}
-.notice{{font-size:12.5px;color:#667085;line-height:1.7;margin-top:20px}}
+.p-pain{{font-size:13.5px;color:#6b7480;margin:0 0 8px;line-height:1.55}}
+.p ul{{margin:0 0 10px;padding-left:16px;font-size:13px;color:#31404d;line-height:1.55}}
+.p-row,.hero-card .p-row{{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5b6470;margin:auto 0 10px}}
+.p-row b{{color:#c2410c;font-size:18px}}
+.p-btn{{display:block;text-align:center;background:#0f6b4f;color:#fff;text-decoration:none;font-weight:800;padding:11px;border-radius:10px;font-size:14.5px}}
+.p-btn:hover{{filter:brightness(1.08)}}
+.p-detail{{display:block;text-align:center;color:#5b6470;font-size:12.5px;margin-top:7px;text-decoration:none}}
+.notice{{font-size:12.5px;color:#7a838e;line-height:1.7;margin-top:34px;border-top:1px solid #e6e9ee;padding-top:16px}}
+footer{{margin-top:22px;font-size:12px;color:#8a929c}}
+footer a{{color:#6b7480}}
 </style></head>
-<body data-nh-page="shop" data-vars='{{"n":{n}}}' data-ko-title="{esc(I18N.ui('shop_title'))}">
+<body data-nh-page="shop" data-vars='{{"n":{n}}}' data-ko-title="{esc(title)}">
 <div class="wrap">
-<a class="brand" href="index.html" data-i18n="brand">MoneyArchiveLab · 나이트호크</a>
-<h1 data-slot="shop-h1">{esc(I18N.ui('shop_h1').replace('{n}', str(n)))}</h1>
-<p class="lede" data-slot="shop-lede">{esc(I18N.ui('shop_lede'))}</p>
-{top}
-<div class="grid">
-{chr(10).join(cards)}
+  <a class="brand" href="shop.html" data-i18n="brand">MoneyArchiveLab</a>
+  <nav class="hub">
+    <a href="guides/index.html" data-i18n="nav_guides">가이드</a>
+    <a href="live-tools/index.html" data-i18n="nav_tools">무료 계산기</a>
+    <a href="deals.html" data-i18n="nav_deals">오늘의 특가</a>
+  </nav>
+  <h1 data-slot="shop-h1">{esc(str(n))}가지, 지금 필요한 것부터</h1>
+  <p class="lede" data-slot="shop-lede">가계부·연말정산·사업 파일·프롬프트처럼 바로 쓰는 자료만 모았습니다. 결제하면 그 자리에서 내려받고, 가격과 판매처를 숨기지 않고 적었습니다.</p>
+  <p class="hero-label">먼저 볼 것</p>
+  <div class="hero">{hero}</div>
+{groups_html}
+  <p class="notice" data-i18n="shop_notice">{esc(DISCLOSURE)}</p>
+  <footer>
+    <p><span data-i18n="p_footer2">© 2026 MoneyArchiveLab</span> · <a href="guides/index.html">가이드</a> · <a href="live-tools/index.html">무료 계산기</a> · <a href="privacy.html">개인정보 처리방침</a></p>
+  </footer>
 </div>
-<p class="notice" data-i18n="shop_notice">{esc(DISCLOSURE)}</p>
-</div></body></html>
+</body></html>
 """
 
 
@@ -740,6 +846,9 @@ def run_build() -> dict:
     cat = _load(CATALOG, None)
     if not cat:
         raise SystemExit("data/purchase-catalog.json 을 읽지 못했습니다")
+    pres = load_presentation()
+    cat = apply_presentation(cat, pres)
+    cat["_presentation"] = pres
     os.makedirs(os.path.join(ROOT, "shop"), exist_ok=True)
     written = []
     for p in cat["products"]:
@@ -756,6 +865,8 @@ def run_build() -> dict:
 
     touched = []
     for rel in all_pages():
+        if rel.startswith("guides/"):
+            continue                      # 가이드는 guide_build.py 가 완성형으로 만든다(중복 CTA 금지)
         if rel in ("deals.html",) or rel.startswith("deals/"):
             block = deals_block(cat)
         else:

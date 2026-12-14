@@ -779,9 +779,9 @@
   function loadTodayActual() {
     var day = kstToday();
     Promise.all([fetchSoft("data/daily-reports/" + day + ".json"), fetchSoft("data/reports-index.json"),
-                 fetchSoft("data/runs-status.json")])
+                 fetchSoft("data/runs-status.json"), fetchSoft("data/results-ledger.json")])
       .then(function (out) {
-        var rep = out[0], idx = out[1], st = out[2] || {};
+        var rep = out[0], idx = out[1], st = out[2] || {}, led = out[3] || {};
         var pub = st.published || {}, pend = st.pending || {};
         var t = (rep && rep.totals) || {};
         var doneN = t.done != null ? t.done : ((rep && rep.done) || []).length;
@@ -801,11 +801,11 @@
           ls.textContent = "실제 게시·제출 " + (doneExec != null ? doneExec : "—") + "건 · 올릴 준비 " +
             (pend.pending || 0) + "건 · 누적 완료 " + (cum != null ? cum + "건" : "—");
         }
-        /* 메인 핵심 지표 4칸 */
+        /* 메인 핵심 지표 4칸 — '오늘 실적'은 내가 가입한 사이트에 실제로 올린 것만 센다(2026-12-14 대표 지시) */
         var kd = $("#kDone");
-        if (kd) kd.textContent = doneN != null ? doneN + "건" : "—";
+        if (kd) kd.textContent = (led.today_count != null ? led.today_count : 0) + "건";
         var kds = $("#kDoneSub");
-        if (kds) kds.textContent = "🥒 게시·제출 " + (doneExec != null ? doneExec : "—") + "건 · 🦅 무인 반영 " + (autoN || 0) + "회";
+        if (kds) kds.textContent = "판매처·블로그·영상 · 최근 7일 " + (led.recent_count != null ? led.recent_count : 0) + "건";
         var kl = $("#kLive");
         if (kl) kl.textContent = liveN != null ? liveN + "개" : "—";
         var kls = $("#kLiveSub");

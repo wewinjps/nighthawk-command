@@ -34,6 +34,12 @@ import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    import product_brain as PB          # 상품 뇌 — 결과물은 '리포트'가 아니라 '팔 수 있는 파일'
+except Exception:                       # noqa: BLE001 - 뇌 모듈이 없어도 회차는 돈다
+    PB = None
+
 KST = timezone(timedelta(hours=9))
 
 # 피클 친구추천 — 코드·링크의 단일 진실 원천(data/referral-config.json)을 그대로 읽는다.
@@ -5883,6 +5889,8 @@ def quality_of(it: dict) -> dict:
         missing.append("업로드 대상·순서")
     if ("▸ 실행" in body and "▸ 점검" in body) or it.get("category") in ("brief", "contest"):
         score += 10
+    elif it.get("artifact") == "product" and PB is not None and PB.is_product_shaped(body):
+        score += 10          # 상품 설계 카드 — 파일 구성·첫 3분·숫자가 있으면 같은 가점
     # 🔗 제휴는 본문 + 댓글창 링크가 둘 다 있어야 통과 — 없으면 무엇이 빠졌는지 남긴다.
     if str(it.get("category") or "") in ("coupang", "affiliate"):
         has = (AFF_LINK_MARK_KO in body) or (AFF_LINK_MARK_EN in body)
@@ -6970,6 +6978,22 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                 label = ("▸ 실행", "▸ 점검")[w - 2]
                 parts.append(label + "\n" + piece)
         body = "\n\n".join(parts)
+        audience = "internal"
+        artifact = "work-card"
+        product_spec = None
+        # 2026-12-14 대표 지시: "뇌구조부터 고쳐놔 진짜 상품을 설계하라"
+        #  팔 수 있는 칸(content·storefront)은 결과물을 '상품 설계'로 만든다 — 보고서 형태 금지.
+        if PB is not None and category in ("content", "storefront"):
+            sp = PB.spec(o["title"], o.get("tags"), archetype=PB.pick_archetype(o["title"], o.get("tags")))
+            # 옛 카드의 '▸실행/▸점검' 문구(발행 순서·채널 문안)는 붙이지 않는다 —
+            # 그것이 바로 '리포트/작업 지시서'였고, 상품 페이지를 망친 원인이다.
+            body = PB.render_card(sp)
+            o.setdefault("cta", [
+                {"label": "관련 가이드 보기", "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"},
+                {"label": "전체 상품", "url": "https://wewinjps.github.io/nighthawk-command/shop.html"},
+            ])
+            artifact = "product"
+            product_spec = sp
         # 🔗 제휴 카드는 본문·댓글창 링크가 없으면 자동으로 붙인다(대표 지시 2026-12-13).
         if category in ("coupang", "affiliate") and AFF_LINK_MARK_KO not in body and AFF_LINK_MARK_EN not in body:
             body += aff_link_pair(aff_first_link(o.get("title"), body), en=(category == "affiliate"))
@@ -6984,6 +7008,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             "tags": o.get("tags", []),
             "est_min": o.get("est_min", 30),
             "made_at": now.isoformat(timespec="seconds"),
+            "audience": audience,
+            "artifact": artifact,
             "up": o.get("up") or upload_plan(category, track),
         }
         if category == "contest":
@@ -7000,6 +7026,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                   "platform_override", "ref_track", "deadline_iso", "eligibility", "focus", "demand"):
             if k in o:
                 row[k] = o[k]
+        if product_spec:
+            row["product"] = product_spec
         row.update(extra)
         row["quality"] = quality_of(row)
         items.append(row)
@@ -7007,15 +7035,38 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     # 고전 완역 — 이번 회차 인기순 상위 고전 2종(2026-12-13 지시). 실패하면 기존 고정 카드로 내려간다.
     classic_cards = build_classic_demand(slot, now)
     classic_switch = {"c17-tr-pd-24hours": 0, "c18-tr-pd-wealth-workbook": 1}
+    # 2026-12-14 대표 지시 — "뱅크 전면 교체, 뭘 뽑든 상업용 완성품만 나오게"
+    #  content·storefront 는 옛 작업 카드(CONTENT/STOREFRONT) 대신 '팔 수 있는 상품' 은행에서 뽑는다.
+    if PB is not None:
+        product_bank = []
+        for idea in PB.PRODUCT_IDEAS:
+            o = dict(idea)
+            o["kind"] = "상품"
+            o["body"] = PB.listing_body(idea)
+            o["est_min"] = 40
+            o["cta"] = []
+            o["tracks"] = "상품"
+            product_bank.append(o)
+    else:
+        product_bank = CONTENT
     for cat, bank, tracks, salt in (
-        ("content", CONTENT, CONTENT_TRACKS, "content"),
-        ("storefront", STOREFRONT, STOREFRONT_TRACKS, "storefront"),
+        ("content", product_bank, [], "content"),
+        ("storefront", product_bank, [], "storefront"),
         ("contest", CONTESTS, CONTEST_TRACKS, "contest"),
         ("growth", GROWTH, GROWTH_TRACKS, "growth"),
     ):
         by_id = {o["id"]: o for o in bank}
         # 성장 칸은 은행 3 + 피클 친구추천 1 + 글로벌 무인자동화 발굴 1 = 5칸이다.
         need_n = CATEGORY_COUNT[cat] - (2 if cat == "growth" else 0)
+        if cat in ("content", "storefront") and PB is not None:
+            # 상품 은행 — 회차마다 다른 상품이 나오고, 본문은 product_brain 이 상품 설계로 만든다.
+            offset = 0 if cat == "content" else 3
+            norm = {x["id"]: x for x in product_bank}
+            picked = PB.idea_slice(slot + offset, need_n)
+            for o in picked:
+                item = norm.get(o["id"], o)
+                add(item.get("title") or o["title"], item, cat)
+            continue
         # 회차마다 분야 순서를 돌려(limit) 뒤쪽 분야도 반드시 나오게 한다.
         covered, chosen = _cover(tracks, by_id, slot, need_n)
         if cat == "contest":
@@ -7023,10 +7074,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
             chosen = {o["id"] for _, o in covered}
         for track, o in covered:
-            if cat == "content" and o.get("id") in classic_switch and classic_cards:
-                card = classic_cards[classic_switch[o["id"]] % len(classic_cards)]
-                add(track, card, cat, card.get("kind"))
-                continue
+            # 2026-12-14: 고전 수요 카드(TOP1 「…」 수요 → …)는 상품이 아니므로 content 칸에 넣지 않는다.
             add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
         for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
             add(_track_of(o, tracks), o, cat)
@@ -7150,7 +7198,8 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
         if SG.personal(text, scope):
             dropped["personal"] += 1
             continue
-        if T50 and cat in GATED_CATEGORIES:
+        # 상품 은행에서 뽑은 카드(artifact=product)는 실수요로 고른 것이라 TOP50 주제 제한을 받지 않는다.
+        if T50 and cat in GATED_CATEGORIES and it.get("artifact") != "product":
             ok, why = T50.allowed(text, t50)
             if not ok:
                 dropped["top50"] += 1
@@ -7159,14 +7208,33 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
         it["gate"] = {"personal": "ok", "top50": it.get("top50", "제한 없음")}
         out.append(it)
     # 콘텐츠가 너무 적으면 TOP50 항목에서 바로 만들 수 있는 상품 기획으로 채운다.
-    if T50 and sum(1 for x in out if x.get("category") == "content") < min_content:
+    if sum(1 for x in out if x.get("category") == "content") < min_content:
         need = min_content - sum(1 for x in out if x.get("category") == "content")
-        for idea in T50.ideas(need, t50):
-            idea["made_at"] = now.isoformat(timespec="seconds")
-            idea["up"] = upload_plan("content", idea.get("track", ""))
-            idea["quality"] = quality_of(idea)
-            idea["gate"] = {"personal": "ok", "top50": "TOP50 보충"}
-            out.append(idea)
+        if PB is not None:
+            # 보충도 '상품'으로 채운다 — 수요 카드(TOP1 「…」)를 상품 자리에 넣지 않는다.
+            have = {x.get("title") for x in out}
+            for idea in PB.idea_slice(slot + 11, need * 3):
+                if len([x for x in out if x.get("category") == "content"]) >= min_content:
+                    break
+                if idea["title"] in have:
+                    continue
+                sp = PB.spec(idea["title"], idea.get("tags"))
+                out.append({"id": idea["id"], "kind": "상품", "category": "content",
+                            "title": idea["title"], "body": PB.render_card(sp),
+                            "tags": idea.get("tags") or [], "cta": [], "est_min": 40,
+                            "made_at": now.isoformat(timespec="seconds"),
+                            "audience": "internal", "artifact": "product", "product": sp,
+                            "up": upload_plan("content", "상품"),
+                            "quality": quality_of({"title": idea["title"], "body": PB.render_card(sp),
+                                                   "tags": idea.get("tags") or [], "cta": []}),
+                            "gate": {"personal": "ok", "top50": "상품 은행"}})
+        elif T50:
+            for idea in T50.ideas(need, t50):
+                idea["made_at"] = now.isoformat(timespec="seconds")
+                idea["up"] = upload_plan("content", idea.get("track", ""))
+                idea["quality"] = quality_of(idea)
+                idea["gate"] = {"personal": "ok", "top50": "TOP50 보충"}
+                out.append(idea)
     # 발굴(growth)는 회차 최소 5건 — 개인 사업장 카드가 빠진 자리를 TOP50 영업 카드로 채운다.
     if T50 and sum(1 for x in out if x.get("category") == "growth") < 5:
         need_g = 5 - sum(1 for x in out if x.get("category") == "growth")

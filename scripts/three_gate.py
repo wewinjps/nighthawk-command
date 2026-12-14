@@ -43,6 +43,13 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
+sys.path.insert(0, HERE)
+try:
+    import consumer_policy as CP      # 내부어·개인정보·보고서투 금칙
+    import product_brain as PB        # 결과물은 '팔 수 있는 파일'인가
+except Exception:                     # noqa: BLE001 - 게이트 모듈이 없으면 기존 규칙만 쓴다
+    CP = None
+    PB = None
 KST = timezone(timedelta(hours=9))
 
 HOLD_MAX_RETRY = 3          # 캡틴·믿음 재시도 상한 — 넘으면 피클 보류함으로
@@ -96,7 +103,33 @@ VAGUE = ("확인 필요만", "테스트", "샘플 제목", "제목 없음", "미
 PLACEHOLDER = ("{id}", "TODO", "TBD", "lorem", "ㅇㅇ", "xxx")
 
 
-def abs_checks(it: dict, sec_by_id: dict, text: str, page_by_url: dict | None = None) -> dict:
+CONSUMER_CATS = ("content", "storefront")
+
+
+def commercial_check(it: dict, body: str, title: str = "") -> tuple[str, str]:
+    """상업성 게이트 — 소비자에게 나갈 결과물이면 '팔 수 있는 파일' 형태여야 한다.
+
+    (2026-12-14 대표 지시: "무슨 리포트가 결과물이냐 … 다 걸러내라")
+    """
+    blob = (str(title or "") + "\n" + str(body or "")).strip()
+    if not blob:
+        return "unknown", "본문 없음"
+    if CP is not None:
+        hits = CP.check(blob)
+        if hits:
+            return "fail", "금칙어 " + ", ".join(f"{h['label']}({h['match']})" for h in hits[:3])
+    # 내부 보고·작업 카드는 소비자 페이지로 나갈 수 없다
+    if str(it.get("audience") or "") == "internal" and str(it.get("category") or "") in CONSUMER_CATS:
+        return "fail", "내부 작업 카드 — 상품으로 발행 금지"
+    if str(it.get("category") or "") in CONSUMER_CATS:
+        if PB is not None and not PB.is_product_shaped(blob):
+            return "fail", "상품 형태 아님 — 파일 구성·첫 3분·숫자가 없습니다"
+        return "pass", "상품 형태 확인"
+    return "pass", ""
+
+
+def abs_checks(it: dict, sec_by_id: dict, text: str, page_by_url: dict | None = None,
+               body: str = "") -> dict:
     """항목 하나의 절대기준 체크. 값은 pass / fail / unknown / na."""
     t = text
     out: dict[str, object] = {}
@@ -137,6 +170,12 @@ def abs_checks(it: dict, sec_by_id: dict, text: str, page_by_url: dict | None = 
             out["구매전환"] = "pass" if (it.get("url") or "pass" in str(it.get("reality_ok"))) else "unknown"
     else:
         out["구매전환"] = "na"
+
+    # 상업성 — 소비자에게 나가는 것은 '팔 수 있는 파일'만(내부 보고서·작업 카드 차단)
+    com_state, com_why = commercial_check(it, body or text, str(it.get("title") or ""))
+    out["상업성"] = com_state
+    if com_why:
+        out["_com"] = one_line(com_why, 80)
 
     # 완성도 — 제목·카피가 상품으로 내놓을 수준인가(모호한 카피·빈 제목·치환자 차단)
     title = str(it.get("title") or "").strip()
@@ -200,6 +239,10 @@ def main() -> int:
         u = str(tgt.get("url") or "")
         if u:
             page_by_url[u] = tgt
+    body_by_id = {}
+    for it in ((load("auto-content.json", {}) or {}).get("items") or []):
+        if it.get("id"):
+            body_by_id[str(it["id"])] = str(it.get("body") or "")
     hold_doc = load("pickle-hold.json", {}) or {}
     prev = load("three-gate.json", {}) or {}
     archive = load("hold-archive.json", {}) or {"schema": 1, "items": []}
@@ -228,7 +271,7 @@ def main() -> int:
         miss = it.get("missing") or []
         text = " ".join([str(it.get("title") or ""), " ".join(map(str, miss)),
                          str(it.get("platform") or ""), str(it.get("reality") or "")])
-        checks = abs_checks(it, sec_by_id, text, page_by_url)
+        checks = abs_checks(it, sec_by_id, text, page_by_url, body_by_id.get(iid, ""))
         c1_ok = (score is not None and int(score) >= 100) or (not miss)
         c2_ok = check2_pass(checks)
         retries = prev_retry.get(iid, 0)

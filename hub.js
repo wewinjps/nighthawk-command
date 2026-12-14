@@ -207,36 +207,58 @@
     });
     return map;
   }
+  /* 결과공간에는 '대표가 가입한 실제 사이트에 올린 것'만 넣는다(2026-12-14 대표 지시).
+     우리 사이트 페이지 갱신·리포트·점검·완제품 파일은 실적이 아니다 → 여기서 제외. */
+  var PLATFORM_HOSTS = ["gumroad.com","ctee.kr","groble.im","bookk.co.kr","upaper.co.kr","kmong.com",
+    "marpple.shop","smartstore.naver.com","blog.naver.com","tistory.com","blogspot.com","medium.com",
+    "substack.com","youtube.com","youtu.be","instagram.com","tiktok.com","facebook.com","threads.net",
+    "pinterest.com","x.com","twitter.com","devpost.com","chromaawards.com","mediastat.or.kr","flick.art",
+    "telegra.ph","itch.io","payhip.com","etsy.com","redbubble.com","spreadshirt.com","printful.com",
+    "amazon.com","litt.ly"];
+  function hostOf(u) {
+    var m = String(u || "").match(/^https?:\/\/([^\/]+)/i);
+    return m ? m[1].toLowerCase().replace(/^www\./, "") : "";
+  }
+  function isPlatform(u) {
+    var h = hostOf(u);
+    if (!h) return false;
+    for (var i = 0; i < PLATFORM_HOSTS.length; i++) {
+      if (h === PLATFORM_HOSTS[i] || h.slice(-(PLATFORM_HOSTS[i].length + 1)) === "." + PLATFORM_HOSTS[i]) return true;
+    }
+    return false;
+  }
+  function platName(u) {
+    var h = hostOf(u);
+    var map = { "ctee.kr": "크티", "gumroad.com": "Gumroad", "blogspot.com": "Blogger", "blog.naver.com": "네이버 블로그",
+      "youtu.be": "유튜브", "youtube.com": "유튜브", "instagram.com": "인스타그램", "tiktok.com": "틱톡",
+      "kmong.com": "크몽", "groble.im": "그로블", "smartstore.naver.com": "스마트스토어" };
+    for (var k in map) { if (h === k || h.slice(-(k.length + 1)) === "." + k) return map[k]; }
+    return h;
+  }
+
   function buildItems(live, reports, deliv, div) {
     var own = channelOwner(div);
     var out = [], seenUrl = {};
     (live && live.items || []).forEach(function (it) {
-      var ch = it.channel || "";
-      var kindMap = { tool: "웹툴", guide: "가이드", pop: "POP", seo: "SEO 글", catalog: "카탈로그", external: "외부 게시", deals: "비교 허브", backlog: "보관" };
-      out.push({ id: "L:" + (it.slug || it.url), kind: kindMap[it.type] || it.type || "페이지", actor: own[ch] || "dawn",
-                 title: it.title || it.slug || "", at: it.at || "", url: it.url || "", preview: it.note || it.excerpt || "", src: "라이브 배포" });
-      if (it.url) seenUrl[it.url] = 1;
+      if (!isPlatform(it.url)) return;                 // 우리 사이트·깃허브 페이지 갱신은 실적이 아니다
+      if (seenUrl[it.url]) return;
+      seenUrl[it.url] = 1;
+      out.push({ id: "L:" + (it.slug || it.url), kind: "게시", actor: own[it.channel] || "pickle",
+                 title: it.title || it.slug || "", at: it.at || "", url: it.url || "",
+                 preview: platName(it.url), src: "외부 게시" });
     });
     (reports || []).forEach(function (rep) {
       var day = rep.date || "";
       (rep.done || []).forEach(function (x) {
-        if (!x || !x.title) return;
+        if (!x || !x.title || !isPlatform(x.link)) return;   // 링크 없는 보고·점검은 제외
+        if (seenUrl[x.link]) return;
         var st = String(x.status || "");
-        if (!/게시|배포|제출|등록|업로드|발행/.test(st)) return;
-        if (x.link && seenUrl[x.link]) return;
-        var a = String(x.actor || "");
-        var actor = a === "캡틴" ? "faith" : (a === "피클" ? "pickle" : "dawn");
-        if (/인스타|페이스북|틱톡|핀터레스트|스레드/.test(String(x.bundle || "") + x.title)) actor = "night";
-        if (/공모전|지원사업/.test(String(x.bundle || "") + x.title)) actor = "captain";
-        out.push({ id: "R:" + (x.key || x.title), kind: /제출/.test(st) ? "접수" : "게시", actor: actor,
-                   title: String(x.title), at: x.at || day, url: x.link || "", preview: x.evidence || "", src: "업무 보고" });
-        if (x.link) seenUrl[x.link] = 1;
+        if (!/게시|배포|제출|등록|업로드|발행|완료/.test(st)) return;
+        seenUrl[x.link] = 1;
+        out.push({ id: "R:" + (x.key || x.title), kind: /제출|접수/.test(st) ? "접수" : "게시", actor: "pickle",
+                   title: String(x.title), at: x.at || day, url: x.link || "",
+                   preview: platName(x.link), src: "외부 게시" });
       });
-    });
-    (deliv && deliv.files || []).forEach(function (f) {
-      if (!f || !f.name) return;
-      out.push({ id: "D:" + f.name, kind: "완제품", actor: "dawn", title: f.name, at: deliv.generated_at || "",
-                 url: f.url || "", preview: "회차 완제품 " + (f.kind || "") + " · " + (f.bytes || 0) + " bytes", src: "완제품" });
     });
     out.sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
     return out;
@@ -350,7 +372,7 @@
       +     kpi("회차 진행", a.pct != null ? a.pct + "%" : "—", a.state)
       +     kpi("이번 회차 생산", num(ov.done), "목표 " + num(ov.target))
       +     kpi("오늘 라이브", num(today.direct_live), "배포 페이지")
-      +     kpi("오늘 완료", num(today.done), "게시·제출 " + num(today.done_exec))
+      +     kpi("오늘 올린 것", num((CTX.ledger || {}).today_count), "판매처·블로그·영상 " + num((CTX.ledger || {}).recent_count) + "건(7일)")
       +     kpi("대기열", num(today.queued), "로그인 필요 " + num(today.blocked_login))
       +     kpi("오늘 발행", num(guard.today_used), "상한 " + num(guard.today_cap))
       +   '</div></div>'
@@ -604,7 +626,7 @@
       + '<div class="hub-kpis" style="margin-top:12px">' + kpi("회차 진행", ov.percent != null ? ov.percent + "%" : "—", ov.state || "—")
       + kpi("이번 회차 생산", num(ov.done), "목표 " + num(ov.target))
       + kpi("오늘 라이브", num(today.direct_live), "배포 페이지")
-      + kpi("오늘 완료", num(today.done), "게시·제출 " + num(today.done_exec))
+      + kpi("오늘 올린 것", num((CTX.ledger || {}).today_count), "판매처·블로그·영상 " + num((CTX.ledger || {}).recent_count) + "건(7일)")
       + kpi("대기열", num(today.queued), "로그인 필요 " + num(today.blocked_login))
       + kpi("오늘 발행", num(guard.today_used), "상한 " + num(guard.today_cap)) + "</div></div>"
       + '<div class="hub-card"><h3>👁 감시모드 <small>기존 AI와 피클이 동시에 본다 · 30초 자동 갱신</small></h3>'
@@ -884,10 +906,10 @@
   function load() {
     return Promise.all([getJSON("runs-status.json"), getJSON("sector-chain.json"), getJSON("division-of-labor.json"),
       getJSON("performance.json"), getJSON("platform-guard.json"), getJSON("live-published.json"), getJSON("deliverables.json"),
-      getJSON("repair-room.json")])
+      getJSON("repair-room.json"), getJSON("results-ledger.json")])
       .then(function (r) {
         CTX.rs = r[0]; CTX.chain = r[1]; CTX.div = r[2]; CTX.perf = r[3]; CTX.guard = r[4]; CTX.repair = r[7];
-        CTX._live = r[5]; CTX._deliv = r[6];
+        CTX._live = r[5]; CTX._deliv = r[6]; CTX.ledger = r[8] || null;
         var reportsReady = (CTX.reportsCache || null);
         CTX.items = buildItems(r[5], reportsReady, r[6], r[2]);
         var st = document.getElementById("hubState");

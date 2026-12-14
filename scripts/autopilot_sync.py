@@ -751,6 +751,11 @@ def build_content(fx: dict, blog: dict, tistory: dict, pop_seen: set | None = No
     else:
         ref_check["ok"] = False
 
+    # 2026-12-14 대표 지시: 생성물의 기본값은 '내부용'이다. 소비자 페이지로 나가는 것은
+    #   artifact == "product" 이고 상업성 게이트를 통과한 것만이다(리포트·브리핑은 서버 안에서만).
+    for it in items:
+        it.setdefault("audience", "internal")
+        it.setdefault("artifact", "product" if it.get("category") in ("content", "storefront") else "work-card")
     payload = {
         "schema": 2,
         "generated_at": now.isoformat(timespec="seconds"),
@@ -1543,6 +1548,12 @@ def main() -> int:
         print(f"[autopilot] {stage_daily_reports()}")
         # 100점 품질 게이트 + 처리불능 큐 — 회차마다 갱신(24시간 상시 감시).
         # 100점만 발행 · 80~99는 캡틴 재생성 · 외부 로그인·캡차·접수 건만 blocked_for_pickle.
+        # 실적 원장 — '가입한 사이트에 실제로 올린 것'만 결과공간에 남긴다(2026-12-14 대표 지시)
+        try:
+            import results_ledger  # noqa: WPS433
+            results_ledger.main()
+        except Exception as e:                            # noqa: BLE001
+            print(f"[autopilot] 실적 원장 갱신 건너뜀: {type(e).__name__}: {e}")
         try:
             sys.path.insert(0, HERE)
             import quality100  # noqa: WPS433
