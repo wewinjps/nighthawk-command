@@ -1,15 +1,15 @@
 {
   "groq-gptoss-20b": {
-    "ok": 40,
-    "fail": 18,
-    "avg_ms": 561,
-    "last_at": "2026-12-15T07:15:24+09:00",
-    "quality": "ok",
-    "last_ok_at": "2026-12-15T07:15:23+09:00",
-    "success_rate": 0.69,
-    "last_error": "",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "ok": 45,
+    "fail": 24,
+    "avg_ms": 609,
+    "last_at": "2026-12-15T07:22:57+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_ok_at": "2026-12-15T07:21:58+09:00",
+    "success_rate": 0.652,
+    "last_error": "같은 구절 되풀이",
+    "resolved_error": "너무 짧음(639자)",
+    "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-15T07:15:24+09:00"
   },
   "groq-gptoss-safeguard": {
@@ -45,26 +45,26 @@
     "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in org"
   },
   "gemini-35-flash-lite": {
-    "ok": 6,
+    "ok": 8,
     "fail": 1,
-    "avg_ms": 2795,
-    "last_ok_at": "2026-12-15T07:14:59+09:00",
-    "success_rate": 0.857,
-    "last_at": "2026-12-15T07:14:59+09:00",
+    "avg_ms": 3335,
+    "last_ok_at": "2026-12-15T07:21:51+09:00",
+    "success_rate": 0.889,
+    "last_at": "2026-12-15T07:21:51+09:00",
     "last_error": "",
     "resolved_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
     "resolved": "이후 호출 성공",
     "quality": "ok"
   },
   "gemini-31-flash-lite": {
-    "ok": 5,
-    "fail": 2,
-    "avg_ms": 1521,
-    "last_ok_at": "2026-12-15T07:13:59+09:00",
-    "success_rate": 0.714,
-    "last_at": "2026-12-15T07:13:59+09:00",
-    "last_error": "",
-    "quality": "너무 짧음(763자)",
+    "ok": 9,
+    "fail": 3,
+    "avg_ms": 1676,
+    "last_ok_at": "2026-12-15T07:21:57+09:00",
+    "success_rate": 0.75,
+    "last_at": "2026-12-15T07:23:00+09:00",
+    "last_error": "같은 구절 되풀이",
+    "quality": "같은 구절 되풀이",
     "resolved_error": "너무 짧음(763자)",
     "resolved": "이후 호출 성공"
   },
@@ -182,11 +182,11 @@
   },
   "openrouter-auto-free": {
     "ok": 4,
-    "fail": 2,
+    "fail": 4,
     "avg_ms": 7740,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.667,
-    "last_at": "2026-12-15T07:14:59+09:00",
+    "success_rate": 0.5,
+    "last_at": "2026-12-15T07:21:57+09:00",
     "last_error": "빈 응답(reasoning만 소모)"
   },
   "openrouter-nemotron3-ultra": {
@@ -216,14 +216,14 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
-    "ok": 814,
-    "fail": 799,
-    "avg_ms": 9722,
-    "last_ok_at": "2026-12-15T07:18:54+09:00",
-    "success_rate": 0.505,
-    "last_at": "2026-12-15T07:18:54+09:00",
-    "quality": "ok",
-    "last_error": "",
+    "ok": 816,
+    "fail": 803,
+    "avg_ms": 9761,
+    "last_ok_at": "2026-12-15T07:20:24+09:00",
+    "success_rate": 0.504,
+    "last_at": "2026-12-15T07:22:57+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
@@ -258,13 +258,5 @@
     "last_error": "",
     "resolved_error": "HTTP 503 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now. Retry after 10s, o",
     "resolved": "이후 호출 성공"
-  },
-  "groq-llama-70b": {
-    "ok": 0,
-    "fail": 186,
-    "avg_ms": 0,
-    "last_error": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"co",
-    "success_rate": 0.0,
-    "last_at": "2026-12-15T07:10:23+09:00"
   }
 }

@@ -1,56 +1,64 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T05:52:55+09:00",
+  "updated_at": "2026-12-15T07:22:05+09:00",
   "rule": "하루 1회 자동 실행 · 측정 → 자동 수리 → 자동 조정 → 기록 → 다음 후보. 돈·외부계정 변경 없음.",
   "today": "2026-12-15",
   "latest": {
     "date": "2026-12-15",
-    "at": "2026-12-15T05:52:55+09:00",
-    "score": 70,
-    "prev": 68,
-    "delta": 2,
+    "at": "2026-12-15T07:22:05+09:00",
+    "score": 87,
+    "prev": 70,
+    "delta": 17,
     "actions": [
       {
+        "kind": "프롬프트",
+        "what": "반려 사유 2개를 다음 생성 규칙에 반영"
+      },
+      {
+        "kind": "정리",
+        "what": "사라진 모델 1종 통계를 보관함으로 옮김"
+      },
+      {
+        "kind": "순위",
+        "what": "강등 3 · 승격 0"
+      },
+      {
         "kind": "권고",
-        "what": "12개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+        "what": "10개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
       },
       {
         "kind": "축 후보",
-        "what": "속도 22점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 12204ms · 2초 내 응답 2%)"
+        "what": "처리능력 53점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%)"
       },
       {
         "kind": "축 후보",
-        "what": "처리능력 52점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%)"
-      },
-      {
-        "kind": "축 후보",
-        "what": "자아발전 69점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 1 · 반복 오류 13)"
+        "what": "속도 80점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1749ms · 2초 내 응답 55%)"
       }
     ],
     "metrics": {
       "quality": {
-        "score": 78,
+        "score": 80,
         "scored": 49,
-        "perfect": 38,
-        "retry": 1,
+        "perfect": 39,
+        "retry": 0,
         "hold": 0
       },
       "speed": {
-        "median_ms": 12204,
-        "p90_ms": 21419,
+        "median_ms": 1749,
+        "p90_ms": 24311,
         "samples": 40,
-        "engines_used": 25,
-        "run_elapsed_ms": 219
+        "engines_used": 22,
+        "run_elapsed_ms": 465
       },
       "engines": {
-        "rate": 0.423,
-        "used": 25,
-        "total": 25
+        "rate": 0.448,
+        "used": 22,
+        "total": 22
       },
       "live": {
         "up": 17.0,
         "total": 17.0,
-        "avg_ms": 333.0
+        "avg_ms": 402.0
       },
       "seo": {
         "pages": 65.0,
@@ -67,7 +75,7 @@
         "tracks_done": 8.0,
         "tracks_total": 8.0
       },
-      "run_id": "49384731076",
+      "run_id": "49404762234",
       "integrity": {
         "bad": [],
         "fixed": []
@@ -75,102 +83,88 @@
       "tuned": [
         {
           "key": "groq-gptoss-120b",
-          "rate": 0.38,
-          "ok": 75,
-          "fail": 122,
-          "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de"
+          "rate": 0.36,
+          "ok": 76,
+          "fail": 132,
+          "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b`"
         },
         {
           "key": "gemini-36-flash",
           "rate": 0.02,
           "ok": 46,
           "fail": 1869,
-          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+          "why": "빈 응답·지연"
         },
         {
           "key": "gemini-flash-latest",
           "rate": 0.05,
           "ok": 19,
           "fail": 397,
-          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+          "why": "빈 응답·지연"
         },
         {
           "key": "gemini-38-flash",
           "rate": 0.06,
           "ok": 13,
           "fail": 201,
-          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+          "why": "빈 응답·지연"
         },
         {
           "key": "gemini-37-flash",
           "rate": 0.04,
           "ok": 18,
           "fail": 401,
-          "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+          "why": "빈 응답·지연"
         },
         {
           "key": "gemini-gemma-4-26b",
-          "rate": 0.35,
-          "ok": 182,
-          "fail": 341,
-          "why": "HTTP 0 TimeoutError: The read operation timed out"
+          "rate": 0.34,
+          "ok": 186,
+          "fail": 359,
+          "why": "빈 응답·지연"
         },
         {
           "key": "gemini-gemma-4-31b",
-          "rate": 0.07,
+          "rate": 0.04,
           "ok": 1,
-          "fail": 13,
-          "why": "HTTP 0 TimeoutError: The read operation timed out"
+          "fail": 21,
+          "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-nemotron3-ultra",
           "rate": 0.23,
           "ok": 5,
           "fail": 17,
-          "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+          "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-nemotron35-vl",
           "rate": 0.18,
           "ok": 5,
           "fail": 23,
-          "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+          "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-flint",
           "rate": 0.22,
           "ok": 4,
           "fail": 14,
-          "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
-        },
-        {
-          "key": "groq-llama-70b",
-          "rate": 0.0,
-          "ok": 0,
-          "fail": 22,
-          "why": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist"
-        },
-        {
-          "key": "sambanova-llama70b",
-          "rate": 0.0,
-          "ok": 0,
-          "fail": 6,
-          "why": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"message\":\"A pa"
+          "why": "빈 응답·지연"
         }
       ],
       "axes": {
         "speed": {
-          "score": 22,
-          "median_ms": 12204,
-          "fast_ratio": 0.025,
-          "why": "중앙 12204ms · 2초 내 응답 2%"
+          "score": 80,
+          "median_ms": 1749,
+          "fast_ratio": 0.55,
+          "why": "중앙 1749ms · 2초 내 응답 55%"
         },
         "throughput": {
-          "score": 52,
+          "score": 53,
           "produced": 120,
-          "done": 46,
-          "engine_rate": 0.423,
-          "why": "오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%"
+          "done": 58,
+          "engine_rate": 0.448,
+          "why": "오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%"
         },
         "function": {
           "score": 100,
@@ -179,65 +173,63 @@
           "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
         },
         "selfdev": {
-          "score": 69,
+          "score": 100,
           "hold": 0,
-          "regen": 1,
-          "repeated_errors": 13,
-          "why": "보류 0 · 재생성 1 · 반복 오류 13"
+          "regen": 0,
+          "repeated_errors": 0,
+          "why": "보류 0 · 재생성 0 · 반복 오류 0"
         },
         "agent": {
           "score": 100,
           "loop_recent": true,
-          "attempted": 1,
-          "rescored": 1,
-          "promoted": 1,
+          "attempted": 0,
+          "rescored": 0,
+          "promoted": 0,
           "security_blocked": 0,
           "open_issues": 0,
-          "why": "자기복구 루프 작동 · 보완 1건· 재채점 1건 · 승격 1건 · 미해결 0 · 보안차단 0"
+          "why": "자기복구 루프 작동 · 보완 0건· 재채점 0건 · 승격 0건 · 미해결 0 · 보안차단 0"
         },
         "creative": {
-          "score": 92,
-          "cards": 13,
-          "passed": 12,
+          "score": 100,
+          "cards": 10,
+          "passed": 10,
           "line": 75,
-          "why": "창작 카드 12/13 통과(기준 75점)"
+          "why": "창작 카드 10/10 통과(기준 75점)"
         }
       },
-      "axis_total": 70
+      "axis_total": 87
     },
     "next": [
-      "품질 78점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
-      "엔진 중앙 응답 12204ms — 초고속 엔진을 1순위로 올린다",
-      "엔진 성공률 42% — 실패 엔진 교체·재시도 순서 조정",
+      "품질 80점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
+      "엔진 성공률 45% — 실패 엔진 교체·재시도 순서 조정",
       "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다",
-      "속도 22점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 12204ms · 2초 내 응답 2%)",
-      "처리능력 52점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%)",
-      "자아발전 69점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 1 · 반복 오류 13)"
+      "처리능력 53점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%)",
+      "속도 80점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1749ms · 2초 내 응답 55%)"
     ],
     "axes": {
       "speed": {
-        "score": 22,
-        "why": "중앙 12204ms · 2초 내 응답 2%"
+        "score": 80,
+        "why": "중앙 1749ms · 2초 내 응답 55%"
       },
       "throughput": {
-        "score": 52,
-        "why": "오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%"
+        "score": 53,
+        "why": "오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%"
       },
       "function": {
         "score": 100,
         "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
       },
       "selfdev": {
-        "score": 69,
-        "why": "보류 0 · 재생성 1 · 반복 오류 13"
+        "score": 100,
+        "why": "보류 0 · 재생성 0 · 반복 오류 0"
       },
       "agent": {
         "score": 100,
-        "why": "자기복구 루프 작동 · 보완 1건· 재채점 1건 · 승격 1건 · 미해결 0 · 보안차단 0"
+        "why": "자기복구 루프 작동 · 보완 0건· 재채점 0건 · 승격 0건 · 미해결 0 · 보안차단 0"
       },
       "creative": {
-        "score": 92,
-        "why": "창작 카드 12/13 통과(기준 75점)"
+        "score": 100,
+        "why": "창작 카드 10/10 통과(기준 75점)"
       }
     }
   },
@@ -386,52 +378,60 @@
     },
     {
       "date": "2026-12-15",
-      "at": "2026-12-15T05:52:55+09:00",
-      "score": 70,
-      "prev": 68,
-      "delta": 2,
+      "at": "2026-12-15T07:22:05+09:00",
+      "score": 87,
+      "prev": 70,
+      "delta": 17,
       "actions": [
         {
+          "kind": "프롬프트",
+          "what": "반려 사유 2개를 다음 생성 규칙에 반영"
+        },
+        {
+          "kind": "정리",
+          "what": "사라진 모델 1종 통계를 보관함으로 옮김"
+        },
+        {
+          "kind": "순위",
+          "what": "강등 3 · 승격 0"
+        },
+        {
           "kind": "권고",
-          "what": "12개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+          "what": "10개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
         },
         {
           "kind": "축 후보",
-          "what": "속도 22점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 12204ms · 2초 내 응답 2%)"
+          "what": "처리능력 53점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%)"
         },
         {
           "kind": "축 후보",
-          "what": "처리능력 52점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%)"
-        },
-        {
-          "kind": "축 후보",
-          "what": "자아발전 69점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 1 · 반복 오류 13)"
+          "what": "속도 80점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1749ms · 2초 내 응답 55%)"
         }
       ],
       "metrics": {
         "quality": {
-          "score": 78,
+          "score": 80,
           "scored": 49,
-          "perfect": 38,
-          "retry": 1,
+          "perfect": 39,
+          "retry": 0,
           "hold": 0
         },
         "speed": {
-          "median_ms": 12204,
-          "p90_ms": 21419,
+          "median_ms": 1749,
+          "p90_ms": 24311,
           "samples": 40,
-          "engines_used": 25,
-          "run_elapsed_ms": 219
+          "engines_used": 22,
+          "run_elapsed_ms": 465
         },
         "engines": {
-          "rate": 0.423,
-          "used": 25,
-          "total": 25
+          "rate": 0.448,
+          "used": 22,
+          "total": 22
         },
         "live": {
           "up": 17.0,
           "total": 17.0,
-          "avg_ms": 333.0
+          "avg_ms": 402.0
         },
         "seo": {
           "pages": 65.0,
@@ -448,7 +448,7 @@
           "tracks_done": 8.0,
           "tracks_total": 8.0
         },
-        "run_id": "49384731076",
+        "run_id": "49404762234",
         "integrity": {
           "bad": [],
           "fixed": []
@@ -456,102 +456,88 @@
         "tuned": [
           {
             "key": "groq-gptoss-120b",
-            "rate": 0.38,
-            "ok": 75,
-            "fail": 122,
-            "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_de"
+            "rate": 0.36,
+            "ok": 76,
+            "fail": 132,
+            "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b`"
           },
           {
             "key": "gemini-36-flash",
             "rate": 0.02,
             "ok": 46,
             "fail": 1869,
-            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+            "why": "빈 응답·지연"
           },
           {
             "key": "gemini-flash-latest",
             "rate": 0.05,
             "ok": 19,
             "fail": 397,
-            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+            "why": "빈 응답·지연"
           },
           {
             "key": "gemini-38-flash",
             "rate": 0.06,
             "ok": 13,
             "fail": 201,
-            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+            "why": "빈 응답·지연"
           },
           {
             "key": "gemini-37-flash",
             "rate": 0.04,
             "ok": 18,
             "fail": 401,
-            "why": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform"
+            "why": "빈 응답·지연"
           },
           {
             "key": "gemini-gemma-4-26b",
-            "rate": 0.35,
-            "ok": 182,
-            "fail": 341,
-            "why": "HTTP 0 TimeoutError: The read operation timed out"
+            "rate": 0.34,
+            "ok": 186,
+            "fail": 359,
+            "why": "빈 응답·지연"
           },
           {
             "key": "gemini-gemma-4-31b",
-            "rate": 0.07,
+            "rate": 0.04,
             "ok": 1,
-            "fail": 13,
-            "why": "HTTP 0 TimeoutError: The read operation timed out"
+            "fail": 21,
+            "why": "빈 응답·지연"
           },
           {
             "key": "openrouter-nemotron3-ultra",
             "rate": 0.23,
             "ok": 5,
             "fail": 17,
-            "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+            "why": "빈 응답·지연"
           },
           {
             "key": "openrouter-nemotron35-vl",
             "rate": 0.18,
             "ok": 5,
             "fail": 23,
-            "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+            "why": "빈 응답·지연"
           },
           {
             "key": "openrouter-flint",
             "rate": 0.22,
             "ok": 4,
             "fail": 14,
-            "why": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
-          },
-          {
-            "key": "groq-llama-70b",
-            "rate": 0.0,
-            "ok": 0,
-            "fail": 22,
-            "why": "HTTP 404 {\"error\":{\"message\":\"The model `llama-3.3-70b-versatile` does not exist"
-          },
-          {
-            "key": "sambanova-llama70b",
-            "rate": 0.0,
-            "ok": 0,
-            "fail": 6,
-            "why": "HTTP 402 {\"error\":{\"balance_units\":0,\"billing_portal_url\":\"https://cloud.sambanova.ai/plans/billing\",\"code\":\"PAYMENT_METHOD_REQUIRED\",\"message\":\"A pa"
+            "why": "빈 응답·지연"
           }
         ],
         "axes": {
           "speed": {
-            "score": 22,
-            "median_ms": 12204,
-            "fast_ratio": 0.025,
-            "why": "중앙 12204ms · 2초 내 응답 2%"
+            "score": 80,
+            "median_ms": 1749,
+            "fast_ratio": 0.55,
+            "why": "중앙 1749ms · 2초 내 응답 55%"
           },
           "throughput": {
-            "score": 52,
+            "score": 53,
             "produced": 120,
-            "done": 46,
-            "engine_rate": 0.423,
-            "why": "오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%"
+            "done": 58,
+            "engine_rate": 0.448,
+            "why": "오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%"
           },
           "function": {
             "score": 100,
@@ -560,65 +546,63 @@
             "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
           },
           "selfdev": {
-            "score": 69,
+            "score": 100,
             "hold": 0,
-            "regen": 1,
-            "repeated_errors": 13,
-            "why": "보류 0 · 재생성 1 · 반복 오류 13"
+            "regen": 0,
+            "repeated_errors": 0,
+            "why": "보류 0 · 재생성 0 · 반복 오류 0"
           },
           "agent": {
             "score": 100,
             "loop_recent": true,
-            "attempted": 1,
-            "rescored": 1,
-            "promoted": 1,
+            "attempted": 0,
+            "rescored": 0,
+            "promoted": 0,
             "security_blocked": 0,
             "open_issues": 0,
-            "why": "자기복구 루프 작동 · 보완 1건· 재채점 1건 · 승격 1건 · 미해결 0 · 보안차단 0"
+            "why": "자기복구 루프 작동 · 보완 0건· 재채점 0건 · 승격 0건 · 미해결 0 · 보안차단 0"
           },
           "creative": {
-            "score": 92,
-            "cards": 13,
-            "passed": 12,
+            "score": 100,
+            "cards": 10,
+            "passed": 10,
             "line": 75,
-            "why": "창작 카드 12/13 통과(기준 75점)"
+            "why": "창작 카드 10/10 통과(기준 75점)"
           }
         },
-        "axis_total": 70
+        "axis_total": 87
       },
       "next": [
-        "품질 78점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
-        "엔진 중앙 응답 12204ms — 초고속 엔진을 1순위로 올린다",
-        "엔진 성공률 42% — 실패 엔진 교체·재시도 순서 조정",
+        "품질 80점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
+        "엔진 성공률 45% — 실패 엔진 교체·재시도 순서 조정",
         "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다",
-        "속도 22점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 12204ms · 2초 내 응답 2%)",
-        "처리능력 52점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%)",
-        "자아발전 69점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 1 · 반복 오류 13)"
+        "처리능력 53점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%)",
+        "속도 80점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1749ms · 2초 내 응답 55%)"
       ],
       "axes": {
         "speed": {
-          "score": 22,
-          "why": "중앙 12204ms · 2초 내 응답 2%"
+          "score": 80,
+          "why": "중앙 1749ms · 2초 내 응답 55%"
         },
         "throughput": {
-          "score": 52,
-          "why": "오늘 생산 120건 · 완료 46건 · 엔진 성공률 42%"
+          "score": 53,
+          "why": "오늘 생산 120건 · 완료 58건 · 엔진 성공률 45%"
         },
         "function": {
           "score": 100,
           "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
         },
         "selfdev": {
-          "score": 69,
-          "why": "보류 0 · 재생성 1 · 반복 오류 13"
+          "score": 100,
+          "why": "보류 0 · 재생성 0 · 반복 오류 0"
         },
         "agent": {
           "score": 100,
-          "why": "자기복구 루프 작동 · 보완 1건· 재채점 1건 · 승격 1건 · 미해결 0 · 보안차단 0"
+          "why": "자기복구 루프 작동 · 보완 0건· 재채점 0건 · 승격 0건 · 미해결 0 · 보안차단 0"
         },
         "creative": {
-          "score": 92,
-          "why": "창작 카드 12/13 통과(기준 75점)"
+          "score": 100,
+          "why": "창작 카드 10/10 통과(기준 75점)"
         }
       }
     }

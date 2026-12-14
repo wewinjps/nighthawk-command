@@ -313,6 +313,7 @@ def _readiness(e: dict) -> bool:
 HEALTH_FILE = os.path.join(DATA, "engine-health.json")
 TUNE_FILE = os.path.join(DATA, "engine-tuning.json")      # 매 회차 자동 승격/강등 결과(2026-12-13)
 COOL_SECONDS = 300          # 연속 실패 엔진은 5분 쉰다(그 사이 다른 엔진이 맨 앞)
+RPM_COOL = 45               # '분당 한도(429)'는 45초만 쉬면 풀린다 — 2026-12-15 실측(10분은 너무 길었다)
 
 
 def _health() -> dict:
@@ -1191,7 +1192,7 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
     #     '빠른 초안 1개 + 느린 두뇌 융합 12초'가 카드 한 장을 30초로 만들었다.
     #     초안 1개라도 품질·보안·현실성 게이트를 통과하고 **다른 엔진의 독립 검증**에서 기준선을 넘으면
     #     그것을 최종안으로 쓴다(기준 완화 0건 — 검증·현실성 두 관문은 그대로다).
-    if len(drafts) == 1 and len(pool) >= 2:
+    if len(drafts) == 1:
         only = drafts[0]
         judges0 = _judge_candidates(exclude=(only["key"],))
         veng0, vj0, vms0, verr0 = _judge_json(VERIFY_SYS, prompt, str(only["text"]), judges0,
@@ -1650,7 +1651,8 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
         if st == 429:
             _blob = str(j)[:400].lower()
             _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
-            _mark_cooldown(e["key"], LONG_COOL if _daily else 600)
+            # 분당 한도는 45초만 쉬면 풀린다 — 10분을 쉬면 빠른 엔진이 통째로 사라져 느린 엔진이 회차를 잡는다.
+            _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL)
             if _daily:
                 _resolve_error(e["key"], "일일 무료한도 소진 — 6시간 격리(재호출 안 함)")
         if st != 200 or not isinstance(j, dict):
@@ -1714,7 +1716,7 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
         #   6,000ms 대기와 실패만 쌓인다(실측: 22개 엔진 중 11개가 429). 하루 한도는 6시간 뒤로 보낸다.
         _blob = str(j)[:400].lower()
         _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
-        _mark_cooldown(e["key"], LONG_COOL if _daily else 600)
+        _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL)
         if _daily:
             _resolve_error(e["key"], "일일 무료한도 소진 — 6시간 격리(재호출 안 함)")
     if st != 200 or not isinstance(j, dict):

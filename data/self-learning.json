@@ -1,46 +1,123 @@
 {
   "schema": 1,
-  "at": "2026-12-15T07:03:05+09:00",
+  "at": "2026-12-15T07:22:05+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "openrouter-muse-ember",
-      "calls": 73,
-      "ok": 62,
+      "calls": 69,
+      "ok": 58,
       "fail": 11,
-      "rate": 0.849,
-      "p50_ms": 10187,
-      "p90_ms": 20136,
+      "rate": 0.841,
+      "p50_ms": 10026,
+      "p90_ms": 23740,
       "state": "주의",
       "top_reason": "같은 구절 되풀이"
     },
     {
       "key": "groq-gptoss-20b",
-      "calls": 21,
-      "ok": 14,
-      "fail": 7,
-      "rate": 0.667,
-      "p50_ms": 953,
-      "p90_ms": 1354,
+      "calls": 25,
+      "ok": 20,
+      "fail": 5,
+      "rate": 0.8,
+      "p50_ms": 1041,
+      "p90_ms": 1366,
       "state": "주의",
-      "top_reason": "너무 짧음(600자)"
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
-      "key": "groq-gptoss-120b",
-      "calls": 9,
+      "key": "gemini-31-flash-lite",
+      "calls": 5,
+      "ok": 5,
+      "fail": 0,
+      "rate": 1.0,
+      "p50_ms": 1828,
+      "p90_ms": 4770,
+      "state": "양호",
+      "top_reason": ""
+    },
+    {
+      "key": "gemini-35-flash-lite",
+      "calls": 4,
+      "ok": 4,
+      "fail": 0,
+      "rate": 1.0,
+      "p50_ms": 5815,
+      "p90_ms": 6818,
+      "state": "양호",
+      "top_reason": ""
+    },
+    {
+      "key": "gemini-flash-lite-latest",
+      "calls": 1,
       "ok": 1,
-      "fail": 8,
-      "rate": 0.111,
-      "p50_ms": 2777,
-      "p90_ms": 2777,
-      "state": "자동 강등",
-      "top_reason": "HTTP 429 {\"error\":{\"message\":\"Rate limit"
+      "fail": 0,
+      "rate": 1.0,
+      "p50_ms": 8461,
+      "p90_ms": 8461,
+      "state": "주의",
+      "top_reason": ""
+    },
+    {
+      "key": "pollinations-openai",
+      "calls": 1,
+      "ok": 1,
+      "fail": 0,
+      "rate": 1.0,
+      "p50_ms": 13496,
+      "p90_ms": 13496,
+      "state": "양호",
+      "top_reason": ""
+    },
+    {
+      "key": "openrouter-auto-free",
+      "calls": 4,
+      "ok": 0,
+      "fail": 4,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "불안정",
+      "top_reason": "빈 응답(reasoning만 소모)"
+    },
+    {
+      "key": "openrouter-lfm3",
+      "calls": 1,
+      "ok": 0,
+      "fail": 1,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
+    },
+    {
+      "key": "groq-allam-2-7b",
+      "calls": 4,
+      "ok": 0,
+      "fail": 4,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "불안정",
+      "top_reason": "HTTP 400 {'error': {'message': 'Please r"
+    },
+    {
+      "key": "groq-gptoss-safeguard",
+      "calls": 3,
+      "ok": 0,
+      "fail": 3,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "groq-llama-70b",
-      "calls": 96,
+      "calls": 79,
       "ok": 0,
-      "fail": 96,
+      "fail": 79,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
@@ -48,39 +125,52 @@
       "top_reason": "HTTP 404 {\"error\":{\"message\":\"The model "
     },
     {
-      "key": "gemini-gemma-4-26b",
-      "calls": 1,
+      "key": "groq-gptoss-120b",
+      "calls": 4,
       "ok": 0,
-      "fail": 1,
+      "fail": 4,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
       "state": "자동 강등",
-      "top_reason": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,"
+      "top_reason": "HTTP 429 {\"error\":{\"message\":\"Rate limit"
     }
   ],
   "prompt_rules": [
     "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
-    "요구 분량보다 짧게 쓰지 않는다 — 단계마다 예시·수치·주의점을 붙여 분량을 채운다."
+    "지난 반려 사유(빈 응답(reasoning만 소모))를 반복하지 않는다."
   ],
   "rank": [
     {
       "rank": 1,
       "key": "groq-gptoss-20b",
-      "speed_ms": 866
+      "speed_ms": 1055
     },
     {
       "rank": 2,
       "key": "openrouter-muse-ember",
-      "speed_ms": 15653
+      "speed_ms": 21358
     }
   ],
   "tune": {
     "schema": 1,
-    "at": "2026-12-15T07:03:05+09:00",
-    "demoted": [],
+    "at": "2026-12-15T07:22:05+09:00",
+    "demoted": [
+      {
+        "key": "groq-gptoss-safeguard",
+        "why": "성공률 0.13(4/9) — 자동 강등"
+      },
+      {
+        "key": "groq-allam-2-7b",
+        "why": "성공률 0.14(5/11) — 자동 강등"
+      },
+      {
+        "key": "openrouter-auto-free",
+        "why": "성공률 0.15(4/8) — 자동 강등"
+      }
+    ],
     "promoted": [],
-    "kept": 2
+    "kept": 3
   },
   "actions": [
     {
@@ -88,8 +178,12 @@
       "what": "반려 사유 2개를 다음 생성 규칙에 반영"
     },
     {
-      "kind": "오류 정리",
-      "what": "한도로 격리된 엔진 11개의 열린 오류를 '처리됨'으로 내림"
+      "kind": "정리",
+      "what": "사라진 모델 1종 통계를 보관함으로 옮김"
+    },
+    {
+      "kind": "순위",
+      "what": "강등 3 · 승격 0"
     }
   ]
 }
