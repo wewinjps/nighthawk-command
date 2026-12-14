@@ -241,7 +241,8 @@ def rule_spoken(text: str, *, role: str = "fact", seed: int = 0, mark: bool = Tr
         m = pool[seed % len(pool)]
         # 이미 '그래서/근데' 로 시작하면 같은 마디를 또 붙이지 않는다.
         core = re.sub(r"[^가-힣]", "", m)[:3]
-        if not (core and t.startswith(core)):
+        lead = ("그래서", "근데", "그런데", "솔직히", "여기서", "한번", "잠깐", "이건", "그게")
+        if not (core and t.startswith(core)) and not t.startswith(lead):
             t = m + " " + t
     return t.strip()
 
