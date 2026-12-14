@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T15:21:18+09:00",
+ "generated_at": "2026-12-14T15:31:11+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,18 +16,18 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 4830,
-   "hangul": 2001,
-   "hangul_ratio": 0.4143,
+   "text_len": 4867,
+   "hangul": 2037,
+   "hangul_ratio": 0.4185,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-152110-page.png",
+   "screenshot": "browser/verify/20261214-153103-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 31.25,
+    "stddev": 31.42,
     "mean": 23.8
    },
    "overflow_mobile": 2,
@@ -59,11 +59,46 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-152112-AI.png",
+   "screenshot": "browser/verify/20261214-153105-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 11.65,
+    "stddev": 11.66,
     "mean": 253.5
+   },
+   "overflow_mobile": 0,
+   "checks": {
+    "status_ok": true,
+    "text": true,
+    "korean": true,
+    "no_console_fatal": true,
+    "no_broken_images": true,
+    "layout": true,
+    "not_blank": true,
+    "assets": true
+   },
+   "ok": true,
+   "failed": []
+  },
+  {
+   "name": "고전 완역 — 『월든』(헨리 데이비드 소로) 3장 해설판 · Gutenberg 30일 16위",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-cd-205-121415-121415.html",
+   "kind": "guide",
+   "engine": "chromium",
+   "status": 200,
+   "title": "고전 완역 — 『월든』(헨리 데이비드 소로) 3장 해설판 · Gutenberg 30일 16위 | 나이트호크 실전 가이드",
+   "text_len": 4048,
+   "hangul": 2061,
+   "hangul_ratio": 0.5091,
+   "replacement_chars": 0,
+   "broken_images": 0,
+   "images": 0,
+   "overflow": 0,
+   "console_errors": [],
+   "screenshot": "browser/verify/20261214-153107-3-Gutenberg-30-16.png",
+   "pixels": {
+    "ok": true,
+    "stddev": 43.18,
+    "mean": 241.2
    },
    "overflow_mobile": 0,
    "checks": {
@@ -94,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-152113-3-Gutenberg-30-18.png",
+   "screenshot": "browser/verify/20261214-153108-3-Gutenberg-30-18.png",
    "pixels": {
     "ok": true,
     "stddev": 43.19,
@@ -129,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-152115-3-Gutenberg-30-15.png",
+   "screenshot": "browser/verify/20261214-153110-3-Gutenberg-30-15.png",
    "pixels": {
     "ok": true,
     "stddev": 43.36,
@@ -148,44 +183,9 @@
    },
    "ok": true,
    "failed": []
-  },
-  {
-   "name": "번역 외주 상품 등록 — 크몽·돌파구·Fiverr 3곳에 같은 서비스, 다른 문장으로",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c41-tr-outsource-121412.html",
-   "kind": "guide",
-   "engine": "chromium",
-   "status": 200,
-   "title": "번역 외주 상품 등록 — 크몽·돌파구·Fiverr 3곳에 같은 서비스, 다른 문장으로 | 나이트호크 실전 가이드",
-   "text_len": 4181,
-   "hangul": 2226,
-   "hangul_ratio": 0.5324,
-   "replacement_chars": 0,
-   "broken_images": 0,
-   "images": 0,
-   "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-152117-Fiverr-3.png",
-   "pixels": {
-    "ok": true,
-    "stddev": 42.06,
-    "mean": 242.0
-   },
-   "overflow_mobile": 0,
-   "checks": {
-    "status_ok": true,
-    "text": true,
-    "korean": true,
-    "no_console_fatal": true,
-    "no_broken_images": true,
-    "layout": true,
-    "not_blank": true,
-    "assets": true
-   },
-   "ok": true,
-   "failed": []
   }
  ],
- "elapsed_ms": 10878,
+ "elapsed_ms": 10813,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
