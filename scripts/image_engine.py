@@ -192,7 +192,7 @@ def gen_hf(prompt: str, out: str, timeout: float = 90.0) -> dict:
     return {"ok": True, "engine": "hf", "model": HF_MODEL, "ms": ms, "bytes": len(r.content), "out": path}
 
 
-def gen_pollinations(prompt: str, out: str, timeout: float = 90.0) -> dict:
+def gen_pollinations(prompt: str, out: str, timeout: float = 90.0, wait: bool = True) -> dict:
     """키·가입 없이 쓰는 무료 경로 — 자기 키(Cloudflare/HF)가 없을 때의 마지막 단계.
 
     · 0원·카드 없음. 프롬프트를 URL 로 보내 이미지를 받는다.
@@ -208,7 +208,7 @@ def gen_pollinations(prompt: str, out: str, timeout: float = 90.0) -> dict:
         return {"ok": False, "engine": "pollinations", "why": "네트워크:" + type(exc).__name__}
     ms = int((time.time() - t0) * 1000)
     # 무료 한도(45초당 1장)에 걸리면 한 번만 기다렸다 다시 시도한다 — 시간이 남아 있을 때만.
-    if r.status_code in (402, 429) and "FREE_LIMIT" in str(r.text or "") and timeout >= 60:
+    if wait and r.status_code in (402, 429) and "FREE_LIMIT" in str(r.text or "") and timeout >= 60:
         time.sleep(46)
         try:
             r = requests.get(url, timeout=timeout)
@@ -226,7 +226,7 @@ def gen_pollinations(prompt: str, out: str, timeout: float = 90.0) -> dict:
             "bytes": len(r.content), "out": path}
 
 
-def generate(prompt: str, out: str, engine: str = "auto") -> dict:
+def generate(prompt: str, out: str, engine: str = "auto", wait: bool = True) -> dict:
     """0원 우선순위로 그림 1장. 실패 사유를 모두 모아 돌려준다(조용한 실패 없음)."""
     text = _safe_prompt(prompt)
     if not text:
@@ -237,7 +237,7 @@ def generate(prompt: str, out: str, engine: str = "auto") -> dict:
         fn = {"cf": gen_cf, "hf": gen_hf, "pollinations": gen_pollinations}.get(name)
         if not fn:
             continue
-        res = fn(text, out)
+        res = fn(text, out, wait=wait) if name == "pollinations" else fn(text, out)
         res["prompt"] = text[:180]
         tried.append(res)
         if res.get("ok"):
@@ -276,7 +276,7 @@ def _record(prompt: str, tried: list, win: dict | None) -> None:
         pass
 
 
-def probe() -> dict:
+def probe(wait: bool = True) -> dict:
     """연결 점검 — 실제로 1장 만들어 본다(키만 확인하고 '연결됨'이라 쓰지 않는다)."""
     av = available()
     out = {"at": iso(), "engines": av, "checks": []}
@@ -286,7 +286,7 @@ def probe() -> dict:
         return out
     tmp = os.path.join(DATA, "probe-image.png")
     res = generate("a simple flat illustration of a green shopping bag on white background, "
-                   "minimal, product mockup", tmp, "auto")
+                   "minimal, product mockup", tmp, "auto", wait=wait)
     out["ok"] = bool(res.get("ok"))
     out["tried"] = [{k: v for k, v in t.items() if k in ("engine", "ok", "why", "ms", "status")}
                     for t in (res.get("tried") or [])]
@@ -302,11 +302,13 @@ def main() -> int:
     ap.add_argument("--out", default=os.path.join(DATA, "image.png"))
     ap.add_argument("--engine", default="auto", choices=["auto", "cf", "hf", "pollinations"])
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--no-wait", action="store_true",
+                    help="무료 한도(45초당 1장)에 걸려도 기다리지 않는다 — 회차 시간 보호")
     ap.add_argument("--summary", default="")
     a = ap.parse_args()
 
     if a.probe:
-        res = probe()
+        res = probe(wait=not a.no_wait)
         print(json.dumps(res, ensure_ascii=False))
         if a.summary:
             try:

@@ -799,7 +799,10 @@ def main() -> int:
         try:
             r = subprocess.run([sys.executable, os.path.join(HERE, script)] + list(extra), cwd=ROOT,
                                capture_output=True, text=True, timeout=240)
-            print(f"[finalize] {script} → {(r.stdout or '').strip()[:300]}")
+            _out = (r.stdout or "").strip()
+            if not _out and (r.stderr or "").strip():
+                _out = "[stderr] " + (r.stderr or "").strip().splitlines()[-1][:260]
+            print(f"[finalize] {script} → {_out[:300]}")
             return r.returncode == 0
         except Exception as exc:                          # noqa: BLE001 - 회차를 멈추지 않는다
             print(f"[finalize] {script} 실패(회차는 계속): {exc}")
@@ -830,7 +833,26 @@ def main() -> int:
 
     _consume("upgrade-request.json", _upgrade_req)
     _consume("hold-retry-request.json", _retry_req)
+    def _push(tag: str) -> None:
+        """데이터 커밋·푸시 — 충돌 가드(safe_push.sh)를 스크립트 안에서 먼저 돌린다.
+
+        2026-12-15: 잡 시간(8분)이 빠듯한 회차에서 마지막에 몰아 푸시하다 취소되면
+        그 회차 결과가 통째로 사라졌다. 그래서 **핵심 데이터는 중간에 한 번**,
+        나머지 기록은 마지막에 한 번 더 올린다(두 번째는 올릴 게 없으면 즉시 끝난다).
+        """
+        if os.environ.get("NH_SKIP_PUSH", "0") == "1":
+            return
+        try:
+            import subprocess as _sp
+            _r = _sp.run(["bash", os.path.join(HERE, "safe_push.sh")], cwd=ROOT,
+                         capture_output=True, text=True, timeout=150)
+            _last = ((_r.stdout or "").strip().splitlines() or [""])[-1]
+            print(f"[finalize] 데이터 푸시({tag}) → " + _last[:200])
+        except Exception as exc:                          # noqa: BLE001 - 실패해도 회차는 계속
+            print(f"[finalize] 데이터 푸시({tag}) 생략({type(exc).__name__}: {exc})")
+
     _run("collision_audit.py")            # 4종(캡틴·나이트·믿음·새벽) localStorage·SW·API 충돌 감사
+    _push("1차")                          # 필수 데이터 먼저 올린다(뒤가 잘려도 결과는 남는다)
     # ── 에이전트 자가 복구 루프 (2026-12-15) ──────────────────────────────
     #   80~99점 카드를 '다시 만들고 다시 채점'한다. 이 단계가 없으면 재생성 대기 카드가
     #   아무도 손대지 않은 채 쌓이기만 한다(에이전트 축이 90점에 머물던 실제 원인).
@@ -845,22 +867,11 @@ def main() -> int:
         print("[finalize] ⏱ 시간이 부족해 자가 복구 루프는 다음 회차로 넘깁니다(%.0f초 경과)" % _elapsed)
     # 무료 이미지 GPU 연결 점검 (2026-12-15) — Cloudflare flux-1-schnell → HF FLUX.1-schnell
     #   실제로 1장 만들어 봐야 '붙었다'고 본다(키만 확인하고 연결됐다고 쓰지 않는다). 수 초 짜리라 항상 돌린다.
-    _run("image_engine.py", ["--probe"])
+    _run("image_engine.py", ["--probe", "--no-wait"])
     _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 
-    # ── 데이터 커밋·푸시를 스크립트가 먼저 끝낸다 (2026-12-15) ────────────────
-    #   워크플로 푸시 스텝에서 `git pull --rebase` 가 data/*.json 충돌로 5회 실패하는 일이 반복됐다.
-    #   .github/workflows 는 'Workflows' 권한이 없어 고칠 수 없으므로, 같은 가드를 스크립트에서 먼저 돌린다.
-    try:
-        if os.environ.get("NH_SKIP_PUSH", "0") != "1":
-            import subprocess as _sp
-            _r = _sp.run(["bash", os.path.join(HERE, "safe_push.sh")], cwd=ROOT,
-                         capture_output=True, text=True, timeout=180)
-            _last = ((_r.stdout or "").strip().splitlines() or [""])[-1]
-            print("[finalize] 데이터 푸시 → " + _last[:200])
-    except Exception as exc:                              # noqa: BLE001 - 푸시 실패는 워크플로 스텝이 이어서 시도한다
-        print(f"[finalize] 데이터 푸시 생략({type(exc).__name__}: {exc})")
+    _push("최종")
 
     if args.summary:
         lines = [
