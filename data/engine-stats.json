@@ -1,12 +1,12 @@
 {
   "groq-gptoss-20b": {
-    "ok": 5,
-    "fail": 2,
-    "avg_ms": 414,
-    "last_at": "2026-12-15T05:29:09+09:00",
+    "ok": 19,
+    "fail": 13,
+    "avg_ms": 432,
+    "last_at": "2026-12-15T07:04:44+09:00",
     "quality": "같은 구절 되풀이",
-    "last_ok_at": "2026-12-13T07:15:11+09:00",
-    "success_rate": 0.714,
+    "last_ok_at": "2026-12-15T07:01:42+09:00",
+    "success_rate": 0.594,
     "last_error": "같은 구절 되풀이"
   },
   "groq-gptoss-safeguard": {
@@ -39,13 +39,16 @@
     "last_error": "HTTP 400 {\"error\":{\"message\":\"Please reduce the length of the messages or completion.\",\"type\":\"invalid_request_error\",\"param\":\"messages\",\"code\":\"cont"
   },
   "gemini-35-flash-lite": {
-    "ok": 3,
+    "ok": 4,
     "fail": 1,
-    "avg_ms": 757,
-    "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.75,
-    "last_at": "2026-12-13T07:15:12+09:00",
-    "last_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+    "avg_ms": 1943,
+    "last_ok_at": "2026-12-15T07:03:54+09:00",
+    "success_rate": 0.8,
+    "last_at": "2026-12-15T07:03:54+09:00",
+    "last_error": "",
+    "resolved_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+    "resolved": "이후 호출 성공",
+    "quality": "ok"
   },
   "gemini-31-flash-lite": {
     "ok": 4,
@@ -59,52 +62,64 @@
   },
   "gemini-flash-lite-latest": {
     "ok": 3,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 1353,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "success_rate": 0.75,
-    "last_at": "2026-12-13T07:15:12+09:00",
-    "last_error": "HTTP 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Request contains an invalid argument.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+    "success_rate": 0.6,
+    "last_at": "2026-12-15T07:03:58+09:00",
+    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga"
   },
   "gemini-36-flash": {
     "ok": 46,
     "fail": 1869,
     "avg_ms": 7340,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "last_error": "",
     "success_rate": 0.024,
     "last_at": "2026-12-15T05:27:48+09:00",
     "last_ok_at": "2026-12-14T17:38:54+09:00",
-    "quality": "같은 구절 되풀이"
+    "quality": "같은 구절 되풀이",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-flash-latest": {
     "ok": 19,
     "fail": 397,
     "avg_ms": 25424,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "last_error": "",
     "success_rate": 0.046,
     "last_at": "2026-12-15T05:22:55+09:00",
     "last_ok_at": "2026-12-14T17:29:03+09:00",
-    "quality": "ok"
+    "quality": "ok",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-38-flash": {
     "ok": 13,
     "fail": 201,
     "avg_ms": 27362,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "last_error": "",
     "success_rate": 0.061,
     "last_at": "2026-12-15T05:23:56+09:00",
     "last_ok_at": "2026-12-14T21:44:16+09:00",
-    "quality": "ok"
+    "quality": "ok",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-37-flash": {
     "ok": 18,
     "fail": 401,
     "avg_ms": 26748,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "last_error": "",
     "success_rate": 0.043,
     "last_at": "2026-12-15T05:23:56+09:00",
     "last_ok_at": "2026-12-14T20:26:28+09:00",
-    "quality": "같은 구절 되풀이"
+    "quality": "같은 구절 되풀이",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-gemma-4-26b": {
     "ok": 186,
@@ -113,17 +128,23 @@
     "last_ok_at": "2026-12-15T06:20:12+09:00",
     "success_rate": 0.341,
     "last_at": "2026-12-15T06:21:36+09:00",
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-    "quality": "같은 구절 되풀이"
+    "last_error": "",
+    "quality": "같은 구절 되풀이",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-gemma-4-31b": {
     "ok": 1,
     "fail": 21,
     "avg_ms": 55992,
-    "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+    "last_error": "",
     "success_rate": 0.045,
     "last_at": "2026-12-15T05:50:11+09:00",
-    "last_ok_at": "2026-12-13T18:08:21+09:00"
+    "last_ok_at": "2026-12-13T18:08:21+09:00",
+    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-lfm3": {
     "ok": 4,
@@ -141,7 +162,10 @@
     "last_ok_at": "2026-12-13T07:15:32+09:00",
     "success_rate": 0.8,
     "last_at": "2026-12-15T05:57:58+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+    "last_error": "",
+    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-auto-free": {
     "ok": 4,
@@ -158,8 +182,11 @@
     "last_ok_at": "2026-12-13T10:18:50+09:00",
     "success_rate": 0.227,
     "last_at": "2026-12-15T05:25:20+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
-    "quality": "ok"
+    "last_error": "",
+    "quality": "ok",
+    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
@@ -168,8 +195,11 @@
     "last_ok_at": "2026-12-13T10:18:07+09:00",
     "success_rate": 0.179,
     "last_at": "2026-12-15T05:31:55+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
-    "quality": "너무 짧음(186자)"
+    "last_error": "",
+    "quality": "너무 짧음(186자)",
+    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
     "ok": 806,
@@ -196,7 +226,10 @@
     "last_ok_at": "2026-12-13T07:15:32+09:00",
     "success_rate": 0.222,
     "last_at": "2026-12-15T05:25:20+09:00",
-    "last_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter"
+    "last_error": "",
+    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "pollinations-openai": {
     "ok": 5,

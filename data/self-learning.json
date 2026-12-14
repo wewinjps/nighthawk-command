@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "at": "2026-12-15T07:03:05+09:00",
+  "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
+  "engines": [
+    {
+      "key": "openrouter-muse-ember",
+      "calls": 73,
+      "ok": 62,
+      "fail": 11,
+      "rate": 0.849,
+      "p50_ms": 10187,
+      "p90_ms": 20136,
+      "state": "주의",
+      "top_reason": "같은 구절 되풀이"
+    },
+    {
+      "key": "groq-gptoss-20b",
+      "calls": 21,
+      "ok": 14,
+      "fail": 7,
+      "rate": 0.667,
+      "p50_ms": 953,
+      "p90_ms": 1354,
+      "state": "주의",
+      "top_reason": "너무 짧음(600자)"
+    },
+    {
+      "key": "groq-gptoss-120b",
+      "calls": 9,
+      "ok": 1,
+      "fail": 8,
+      "rate": 0.111,
+      "p50_ms": 2777,
+      "p90_ms": 2777,
+      "state": "자동 강등",
+      "top_reason": "HTTP 429 {\"error\":{\"message\":\"Rate limit"
+    },
+    {
+      "key": "groq-llama-70b",
+      "calls": 96,
+      "ok": 0,
+      "fail": 96,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "목록에 없음",
+      "top_reason": "HTTP 404 {\"error\":{\"message\":\"The model "
+    },
+    {
+      "key": "gemini-gemma-4-26b",
+      "calls": 1,
+      "ok": 0,
+      "fail": 1,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "자동 강등",
+      "top_reason": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,"
+    }
+  ],
+  "prompt_rules": [
+    "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
+    "요구 분량보다 짧게 쓰지 않는다 — 단계마다 예시·수치·주의점을 붙여 분량을 채운다."
+  ],
+  "rank": [
+    {
+      "rank": 1,
+      "key": "groq-gptoss-20b",
+      "speed_ms": 866
+    },
+    {
+      "rank": 2,
+      "key": "openrouter-muse-ember",
+      "speed_ms": 15653
+    }
+  ],
+  "tune": {
+    "schema": 1,
+    "at": "2026-12-15T07:03:05+09:00",
+    "demoted": [],
+    "promoted": [],
+    "kept": 2
+  },
+  "actions": [
+    {
+      "kind": "프롬프트",
+      "what": "반려 사유 2개를 다음 생성 규칙에 반영"
+    },
+    {
+      "kind": "오류 정리",
+      "what": "한도로 격리된 엔진 11개의 열린 오류를 '처리됨'으로 내림"
+    }
+  ]
+}
