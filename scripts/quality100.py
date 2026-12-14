@@ -31,6 +31,7 @@ import json
 import os
 import re
 import sys
+import time as _time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -243,6 +244,7 @@ def collect():
     repaired: list = []
     rewrites: list = []
     creative_rewrites = 0
+    _t_start = _time.time()
     # ── ② 캡틴·믿음 1차 검증·보완 — 채점 전에 '실행·점검·증빙'과 본문 형태를 먼저 채운다 ──
     #   2026-12-15 진단: 75점 보류 28건의 사유가 전부 "실행·점검 단계 없음 + 증빙 없음"이었고,
     #   원인은 채점이 아니라 **카드가 실행 가능한 형태가 아니었던 것**이다. 기준을 낮추는 대신
@@ -256,7 +258,8 @@ def collect():
             changed = CC.complete(it)
             # ── 창작물 1회 자동 리라이팅(대표 지시: 미달이면 1회 다시 쓰고 검수) ──
             #   엔진·키가 없으면 시도하지 않고 '재생성'으로 남긴다(지어내지 않는다).
-            if creative_rewrites < 3:
+            # 회차 시간 보호 — 리라이팅은 1회당 20~60초가 걸린다. 90초를 넘기면 다음 회차로 넘긴다.
+            if creative_rewrites < 1 and (_t_start and (_time.time() - _t_start) < 90):
                 try:
                     cr = creative_score(it)
                     if cr and int(cr.get("score") or 0) < CREATIVE_LINE:
