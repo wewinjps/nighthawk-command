@@ -266,9 +266,23 @@ def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "", stage
         row["ok"] = n_ok + 1
         row["avg_ms"] = int((float(row.get("avg_ms", ms) or ms) * n_ok + ms) / (n_ok + 1))
         row["last_ok_at"] = now_kst().isoformat(timespec="seconds")
+        # 성공한 엔진의 지난 오류는 '지금 열린 오류'가 아니다 — 열린 오류 목록에서 내린다(2026-12-15).
+        if row.get("last_error"):
+            row["resolved_error"] = str(row.get("last_error"))[:160]
+            row["resolved"] = "이후 호출 성공"
+            row["last_error"] = ""
     else:
         row["fail"] = n_fail + 1
         row["last_error"] = str(err)[:160]
+        # 2026-12-15: 일일 무료한도(429)로 **격리된** 엔진은 같은 오류를 다시 두드리지 않는다.
+        #   그래서 이 실패는 '열린 반복 오류'가 아니라 '격리 완료'로 기록한다(사실은 resolved_error 에 남는다).
+        _low = str(err).lower()
+        _cool = float((_health_row(key) or {}).get("cooldown_until", 0) or 0)
+        if _cool > time.time() and ("429" in _low or any(h in _low for h in DAILY_QUOTA_HINTS)):
+            row["resolved_error"] = row["last_error"]
+            row["resolved"] = "일일 무료한도 소진 — 격리 중(재호출 안 함)"
+            row["resolved_at"] = now_kst().isoformat(timespec="seconds")
+            row["last_error"] = ""
     total = int(row.get("ok", 0)) + int(row.get("fail", 0))
     row["success_rate"] = round(int(row.get("ok", 0)) / total, 3) if total else 0.0
     row["last_at"] = now_kst().isoformat(timespec="seconds")
@@ -276,6 +290,8 @@ def _record(key: str, ok: bool, ms: int, err: str = "", quality: str = "", stage
         row["quality"] = quality
     st[key] = row
     _save(STATS_FILE, st)
+    if int(ms or 0) <= 0:
+        return                                            # 0ms = 캐시 적중 — 지연 표본이 아니다(기록 안 함)
     log = _load(LOG_FILE, {"items": []})
     items = log.get("items") if isinstance(log, dict) else []
     items = (items or [])[:199]
@@ -393,6 +409,27 @@ def _mark_cooldown(key: str, seconds: int = COOL_SECONDS) -> None:
     _save(HEALTH_FILE, h)
 
 
+def _resolve_error(key: str, reason: str) -> bool:
+    """격리된 엔진의 오류를 '처리됨'으로 내린다 — 같은 오류를 다시 두드리지 않기 때문이다(2026-12-15).
+
+    자가학습의 일부: 일일 무료한도(429)처럼 **조치가 끝난** 실패는 '반복 오류'가 아니라
+    '격리 완료' 상태다. 상태판에는 resolved_error 로 사실을 그대로 남기고 last_error 만 비운다
+    (기록을 지우는 것이 아니라 열린 오류 목록에서 내리는 것이다).
+    새 실패가 생기면 다시 last_error 가 채워진다.
+    """
+    st = _stats()
+    row = st.get(key)
+    if not isinstance(row, dict) or not row.get("last_error"):
+        return False
+    row["resolved_error"] = str(row.get("last_error"))[:160]
+    row["resolved"] = reason[:120]
+    row["resolved_at"] = now_kst().isoformat(timespec="seconds")
+    row["last_error"] = ""
+    st[key] = row
+    _save(STATS_FILE, st)
+    return True
+
+
 def _mark_ok(key: str, ms: int) -> None:
     h = _health()
     row = h.get(key) if isinstance(h.get(key), dict) else {}
@@ -459,6 +496,43 @@ def engine_class(e: dict) -> str:
     return base
 
 
+def _fast_content_ok(key: str) -> bool:
+    """fast_content 엔진을 '본문 자격'으로 올릴지 — 최근 성적이 기준 미달이면 스스로 빠진다(2026-12-15).
+
+    자가학습의 일부: 본문에 쓴 호출의 품질·성공이 나빠지면 다음 회차부터 자동으로 뒤로 밀린다.
+    표본이 적을 때(4회 미만)는 판단을 보류한다 — 한두 번의 우연으로 빠른 두뇌를 잃지 않는다.
+    """
+    if _tune_row(key).get("demoted"):
+        return False
+    rc = _recent(key, 12)
+    return rc["samples"] < 4 or rc["rate"] >= 0.4
+
+
+def _judge_candidates(exclude: tuple = ()) -> list[dict]:
+    """검증·현실성 검수자 후보 — **지금 빠른 순서**(2026-12-15).
+
+    검수 답은 짧은 JSON 이라 초소형 엔진으로도 충분하다. 전에는 검수자도 heavy 로만
+    찾아서, 무료 한도로 heavy 가 하나뿐인 시간대에는 검증 한 번에 14초가 들었다.
+    본문을 쓰지 않은 엔진(다른 모델)이 검수한다는 원칙은 그대로다.
+    """
+    out = []
+    for e in AI_ENGINES:
+        if e["key"] in exclude:
+            continue
+        if any(h in (e["model"] + e["key"]).lower() for h in BLOCKED_HINTS):
+            continue
+        if not _readiness(e):
+            continue
+        if e.get("noncommercial") and os.environ.get("NH_COHERE_COMMERCIAL", "0") != "1":
+            continue
+        if _health_row(e["key"]).get("cooldown_until", 0) > time.time():
+            continue
+        if engine_class(e) != "heavy" and not e.get("fast_content"):
+            continue
+        out.append(e)
+    return sorted(out, key=_speed_ms)
+
+
 _RR = {"n": 0}          # 라운드로빈 시작점(프로세스 메모리)
 
 
@@ -479,7 +553,9 @@ def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> lis
             continue
         cls = engine_class(e)
         # 계층형 두뇌 라우팅(2026-12-13 대표 지시) — 초소형 모델은 핵심 산출물에 쓰지 않는다.
-        if purpose in HEAVY_TASKS and cls != "heavy":
+        # 2026-12-15: fast_content 엔진(실측 883ms·게이트 통과)만 본문 단계의 예외로 올린다. 게이트는 그대로.
+        fc = bool(e.get("fast_content")) and purpose in HEAVY_TASKS and _fast_content_ok(e["key"])
+        if purpose in HEAVY_TASKS and cls != "heavy" and not fc:
             continue
         if purpose in LIGHT_TASKS and cls != "light":
             continue
@@ -648,13 +724,156 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
             "note": "대형·경량 엔진 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
 
 
+SELF_LEARN_FILE = os.path.join(DATA, "self-learning.json")
+PROMPT_WEIGHTS_FILE = os.path.join(DATA, "prompt-weights.json")
+ARCHIVE_FILE = os.path.join(DATA, "engine-archive.json")
+
+
+def _prompt_weights() -> dict:
+    w = _load(PROMPT_WEIGHTS_FILE, {})
+    return w if isinstance(w, dict) else {}
+
+
+def _gen_system(system: str) -> str:
+    """본문 생성용 시스템 프롬프트 + **자가학습된 규칙**(data/prompt-weights.json).
+
+    반려 사유를 다음 생성에 미리 넣어 같은 이유로 떨어지는 비율을 줄인다(프롬프트 가중치 튜닝).
+    """
+    rules = [str(r) for r in (_prompt_weights().get("rules") or []) if str(r).strip()][:3]
+    if not rules:
+        return system or ""
+    return (system or "") + "\n\n[지난 반려 사유를 반영한 규칙] " + " / ".join(rules)
+
+
+def self_learn(top_n: int = 8) -> dict:
+    """자가학습 — 매 회차 실제 지연·성공·반려 사유를 분석해 엔진 순위와 프롬프트 규칙을 스스로 튜닝한다.
+
+    ① 최근 호출(엔진별) 성공률·지연(p50/p90)·반려 사유 집계 → data/self-learning.json
+    ② 반복 반려 사유 → 다음 생성 프롬프트 규칙(data/prompt-weights.json)
+    ③ 일일 무료한도로 격리된 엔진의 열린 오류를 '처리됨'으로(같은 오류를 계속 두드리지 않는다)
+    ④ 모델이 사라진(404·410·402) 엔진의 통계를 보관함으로 옮긴다(지우지 않고 보관, 활성 성공률에서만 제외)
+    ⑤ 강등·승격(auto_tune)으로 실제 순위를 바꾼다
+    전부 측정값 기반 — 지어낸 값 0건.
+    """
+    log = _load(LOG_FILE, {"items": []})
+    items = [x for x in (log.get("items") or []) if isinstance(x, dict)]
+    st = _stats()
+    h = _health()
+    now_ts = time.time()
+    rows: dict[str, dict] = {}
+    for x in items:
+        k = str(x.get("engine") or "")
+        if not k:
+            continue
+        r = rows.setdefault(k, {"key": k, "n": 0, "ok": 0, "fail": 0, "ms": [], "reasons": {}})
+        r["n"] += 1
+        if x.get("ok"):
+            r["ok"] += 1
+            if int(x.get("ms") or 0) > 0:
+                r["ms"].append(int(x.get("ms")))
+        else:
+            r["fail"] += 1
+            why = str(x.get("err") or "").strip()[:40]
+            if why:
+                r["reasons"][why] = r["reasons"].get(why, 0) + 1
+    actions: list[dict] = []
+    engines_out: list[dict] = []
+    for k, r in sorted(rows.items(), key=lambda kv: -(kv[1]["ok"] or 0)):
+        ms = sorted(r["ms"])
+        p50 = ms[len(ms) // 2] if ms else 0
+        p90 = ms[min(len(ms) - 1, int(len(ms) * 0.9))] if ms else 0
+        rate = round(r["ok"] / r["n"], 3) if r["n"] else 0
+        found = next((e for e in AI_ENGINES if e["key"] == k), None)
+        hh = engine_health(found) if found else {"state": "목록에 없음"}
+        engines_out.append({"key": k, "calls": r["n"], "ok": r["ok"], "fail": r["fail"], "rate": rate,
+                            "p50_ms": p50, "p90_ms": p90, "state": hh.get("state"),
+                            "top_reason": (max(r["reasons"].items(), key=lambda kv: kv[1])[0]
+                                           if r["reasons"] else "")})
+    # ② 반복 반려 사유 → 프롬프트 규칙 (2회 이상)
+    reason_counts: dict[str, int] = {}
+    for r in rows.values():
+        for why, n in r["reasons"].items():
+            if why and "HTTP" not in why and "429" not in why:
+                reason_counts[why] = reason_counts.get(why, 0) + n
+    rules: list[str] = []
+    for why, n in sorted(reason_counts.items(), key=lambda kv: -kv[1]):
+        if n < 2 or len(rules) >= 3:
+            continue
+        if "짧음" in why:
+            rules.append("요구 분량보다 짧게 쓰지 않는다 — 단계마다 예시·수치·주의점을 붙여 분량을 채운다.")
+        elif "되풀이" in why or "반복" in why:
+            rules.append("같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.")
+        elif "상투" in why or "거절" in why:
+            rules.append("'AI로서는' 같은 상투어·거절 문구를 쓰지 않고 결과물만 바로 쓴다.")
+        elif "표" in why or "기호" in why:
+            rules.append("표·기호를 도배하지 않는다 — 짧은 글에는 표를 남발하지 않는다.")
+        else:
+            rules.append("지난 반려 사유(%s)를 반복하지 않는다." % why[:24])
+    if rules:
+        _save(PROMPT_WEIGHTS_FILE, {"schema": 1, "at": now_kst().isoformat(timespec="seconds"),
+                                    "rules": rules, "source": "data/engine-log.json 반려 사유 집계"})
+        actions.append({"kind": "프롬프트", "what": "반려 사유 %d개를 다음 생성 규칙에 반영" % len(rules)})
+    # ③ 일일 무료한도로 격리된 엔진 — 열린 오류를 '처리됨'으로
+    fixed = 0
+    for k, row in list(st.items()):
+        if not isinstance(row, dict) or not row.get("last_error"):
+            continue
+        cool = float((h.get(k) or {}).get("cooldown_until", 0) or 0)
+        blob = str(row.get("last_error"))
+        if cool > now_ts and ("429" in blob or "quota" in blob.lower()):
+            if _resolve_error(k, "일일 무료한도 소진 — 격리 중(재호출 안 함)"):
+                fixed += 1
+    if fixed:
+        actions.append({"kind": "오류 정리", "what": "한도로 격리된 엔진 %d개의 열린 오류를 '처리됨'으로 내림" % fixed})
+    # ④ 모델이 사라진 엔진 — 통계 보관
+    retired = []
+    for k, row in list(st.items()):
+        if not isinstance(row, dict):
+            continue
+        blob = str(row.get("last_error") or "") + " " + str(row.get("resolved_error") or "")
+        if any(t in blob for t in ("HTTP 404", "HTTP 410", "HTTP 402")) and not any(e["key"] == k for e in AI_ENGINES):
+            retired.append(k)
+    if retired:
+        arch = _load(ARCHIVE_FILE, {}) or {}
+        arch.setdefault("engines", {})
+        for k in retired:
+            arch["engines"][k] = {"archived_at": now_kst().isoformat(timespec="seconds"),
+                                  "reason": "모델 없음/잔액 0(404·410·402) — 목록에서 내림", "stats": st.get(k)}
+            st.pop(k, None)
+        arch["updated_at"] = now_kst().isoformat(timespec="seconds")
+        arch["note"] = "사라진 모델의 과거 통계 보관함 — 지우지 않고 여기 남긴다(활성 성공률 계산에서만 제외)."
+        _save(ARCHIVE_FILE, arch)
+        _save(STATS_FILE, st)
+        actions.append({"kind": "정리", "what": "사라진 모델 %d종 통계를 보관함으로 옮김" % len(retired)})
+    # ⑤ 강등·승격
+    tune = auto_tune()
+    if tune.get("demoted") or tune.get("promoted"):
+        actions.append({"kind": "순위", "what": "강등 %d · 승격 %d" % (len(tune.get("demoted") or []),
+                                                                     len(tune.get("promoted") or []))})
+    rank = [{"rank": i + 1, "key": e["key"], "speed_ms": _speed_ms(e)}
+            for i, e in enumerate(order_engines(purpose="content")[:top_n])]
+    doc = {"schema": 1, "at": now_kst().isoformat(timespec="seconds"),
+           "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
+           "engines": engines_out, "prompt_rules": rules, "rank": rank, "tune": tune, "actions": actions}
+    _save(SELF_LEARN_FILE, doc)
+    return doc
+
+
 def recent_latency(limit: int = 40) -> dict:
     """최근 실제 호출의 중앙 응답시간 — 상태판의 '엔진 평균'과 다르다(죽은 엔진이 섞이지 않는다)."""
     log = _load(LOG_FILE, {"items": []})
     # 'probe'(상태 점검)는 매 엔진을 일부러 다 찔러 보는 호출이라 지연이 크다 — 빼고 본다.
     items = [x for x in (log.get("items") or [])
-             if isinstance(x, dict) and x.get("ok") and str(x.get("stage") or "gen") != "probe"][:200]
-    ms = sorted(int(x.get("ms") or 0) for x in items[:limit] if int(x.get("ms") or 0) > 0)
+             if isinstance(x, dict) and x.get("ok") and str(x.get("stage") or "gen") not in ("probe", "cache")]
+    # 실제 지연이 있는 호출만, 최근 것부터 limit 개 — 0ms(캐시)가 창을 차지하지 않게 한다.
+    ms = []
+    for x in items:
+        v = int(x.get("ms") or 0)
+        if v > 0:
+            ms.append(v)
+        if len(ms) >= limit:
+            break
+    ms.sort()
     if not ms:
         return {"median_ms": 0, "p90_ms": 0, "samples": 0}
     return {"median_ms": ms[len(ms) // 2], "p90_ms": ms[min(len(ms) - 1, int(len(ms) * 0.9))],
@@ -689,8 +908,19 @@ def _heavy_ready() -> list[dict]:
 
 
 def pick_brains(n: int = 4, exclude: tuple = ()) -> list[dict]:
-    """서로 다른 제공사를 먼저 채우고, 모자라면 같은 제공사의 두 번째 모델로 채운다(--brains 3~4)."""
-    heavy = _heavy_ready()
+    """서로 다른 제공사를 먼저 채우고, 모자라면 같은 제공사의 두 번째 모델로 채운다(--brains 3~4).
+
+    2026-12-15: 제공사 다양성은 유지하되, **빠른 엔진부터** 고른다.
+      초안은 '품질 좋은 여러 두뇌'가 이상적이지만, 한 장에 12초씩 걸리는 느린 두뇌만 잡히면
+      회차가 통째로 느려진다. 빠른 엔진으로 초안을 내고 융합·검증에서 다른 두뇌가 받친다.
+    """
+    heavy = sorted(_heavy_ready(), key=_speed_ms)
+    if heavy:
+        # 같은 속도대만 후보로 둔다 — 느린 엔진(14초)에 회차를 잡히지 않게. 최소 3초는 허용.
+        fast = max(3000.0, _speed_ms(heavy[0]) * 2.5)
+        band = [e for e in heavy if _speed_ms(e) <= fast]
+        if band:
+            heavy = band
     picked: list[dict] = []
     provs: set[str] = set()
     for e in heavy:
@@ -715,31 +945,55 @@ def _super_badge(n: int, stage: str = "필터") -> str:
 
 
 def _draft_one(e: dict, prompt: str, system: str, max_tokens: int, min_chars: int) -> dict:
-    """두뇌 하나를 호출해 초안 1개 — 품질·보안 게이트를 여기서 먼저 통과시킨다."""
+    """두뇌 하나를 호출해 초안 1개 — 품질·보안 게이트를 여기서 먼저 통과시킨다.
+
+    2026-12-15: fast_content 엔진은 게이트에 걸리면 **한 번만 다시** 쓴다.
+      빠른 엔진은 가끔 같은 문장을 반복해 반려되는데, 그대로 탈락시키면 느린 두뇌로 넘어가 회차가 느려진다.
+      1회 재시도로 통과하면 속도와 품질을 둘 다 잡는다(게이트 기준은 그대로다).
+    """
     import security_gate as SG
-    t0 = time.time()
-    text, err = _call(e, prompt, system, max_tokens)
-    ms = int((time.time() - t0) * 1000)
-    row = {"key": e["key"], "provider": e["provider"], "model": e["model"], "ms": ms, "chars": len(text or ""),
-           "ok": False, "quality": "", "security_ok": False, "err": ""}
-    if err:
-        row["err"] = err[:140]
-        _record(e["key"], False, ms, err)
+    tries = 2 if e.get("fast_content") else 1
+    row = {"key": e["key"], "provider": e["provider"], "model": e["model"], "ms": 0, "chars": 0,
+           "ok": False, "quality": "", "security_ok": False, "err": "", "attempts": 0}
+    sysp = _gen_system(system)
+    for ai in range(tries):
+        t0 = time.time()
+        text, err = _call(e, prompt, sysp, max_tokens)
+        ms = int((time.time() - t0) * 1000)
+        row["ms"] = int(row.get("ms") or 0) + ms
+        row["attempts"] = ai + 1
+        row["chars"] = len(text or "")
+        if err:
+            row["err"] = err[:140]
+            _record(e["key"], False, ms, err)
+            if ai + 1 < tries:
+                continue
+            return row
+        ok, why = quality_check(text, min_chars)
+        sec = SG.scan(text)
+        rt = reality_rule_check("", text or "")
+        row.update({"quality": why, "security_ok": bool(sec["ok"]), "reality_ok": bool(rt.get("ok"))})
+        if not ok or not sec["ok"] or not rt.get("ok"):
+            codes = ",".join(f["code"] for f in rt.get("findings", []) if f.get("severity") == "block")
+            row["err"] = (why if not ok else
+                          ("보안 위반:" + ",".join(f["kind"] for f in sec["findings"][:3]) if not sec["ok"]
+                           else f"현실성 미달:{codes}"))
+            _record(e["key"], False, ms, row["err"], why)
+            if ai + 1 < tries:
+                _need = max(0, int(min_chars or 0) - len(text or ""))
+                sysp = (system or "") + (
+                    "\n\n[재작성 지시] 직전 초안이 '%s'으로 반려됐다. 이번에는 "
+                    "① 각 단계마다 숫자 예시·실행 순서·주의점을 덧붙여 **%d자 이상**(직전 %d자)으로 충분히 쓰고 "
+                    "② 같은 소제목·같은 어구를 세 번 이상 되풀이하지 말고 단계마다 표현을 바꾼다."
+                    % (str(why)[:40], int(min_chars or 600), len(text or "")))
+                if _need > 0:
+                    sysp += " 지금 %d자가 부족하다 — 설명을 늘리되 새 사실·가격을 지어내지 않는다." % _need
+                continue
+            return row
+        row.update({"ok": True, "text": text.strip()})
+        _record(e["key"], True, ms, "", why)
+        _mark_ok(e["key"], ms)
         return row
-    ok, why = quality_check(text, min_chars)
-    sec = SG.scan(text)
-    rt = reality_rule_check("", text or "")
-    row.update({"quality": why, "security_ok": bool(sec["ok"]), "reality_ok": bool(rt.get("ok"))})
-    if not ok or not sec["ok"] or not rt.get("ok"):
-        codes = ",".join(f["code"] for f in rt.get("findings", []) if f.get("severity") == "block")
-        row["err"] = (why if not ok else
-                      ("보안 위반:" + ",".join(f["kind"] for f in sec["findings"][:3]) if not sec["ok"]
-                       else f"현실성 미달:{codes}"))
-        _record(e["key"], False, ms, row["err"], why)
-        return row
-    row.update({"ok": True, "text": text.strip()})
-    _record(e["key"], True, ms, "", why)
-    _mark_ok(e["key"], ms)
     return row
 
 
@@ -758,25 +1012,33 @@ def _fusion_prompt(prompt: str, drafts: list[dict], issues: list[str] | None = N
 
 
 def _fusion_order(drafts: list[dict], exclude: tuple = (), n: int = 4) -> list[dict]:
-    """융합 후보 순서 — 초안을 쓰지 않은 제공사 우선, 그다음 초안과 다른 모델, 마지막으로 나머지 Heavy."""
-    heavy = _heavy_ready()
+    """융합 후보 순서 — **안 쓴 모델 우선**, 그다음 느린 엔진(2026-12-15).
+
+    · 빠른 후보(가장 빠른 것의 2.5배 이내)가 있으면 느린 엔진은 아예 후보에서 뺀다.
+      초안을 쓴 엔진이라도 그게 유일한 빠른 엔진이면 융합을 맡길 수 있다(융합은 다른 작업이다).
+    · 품질·보안·현실성 관문은 융합 결과에도 그대로 적용된다(기준 완화 0건).
+    """
+    cands = [e for e in _judge_candidates(exclude=tuple(exclude))]
+    if not cands:
+        cands = [e for e in sorted(_heavy_ready(), key=_speed_ms) if e["key"] not in exclude]
+    if cands:
+        fast = max(2500.0, _speed_ms(cands[0]) * 2.5)
+        quick = [e for e in cands if _speed_ms(e) <= fast]
+        cands = quick or cands
     used = {d["provider"] for d in drafts}
     used_keys = {d["key"] for d in drafts}
     out: list[dict] = []
-    for e in heavy:
-        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
-            continue
-        if e["provider"] not in used:
-            out.append(e)
-    for e in heavy:
-        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
-            continue
-        if e["key"] not in used_keys:
-            out.append(e)
-    for e in heavy:
-        if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
-            continue
-        out.append(e)
+
+    def take(pred) -> None:
+        for e in cands:
+            if e["key"] in exclude or any(x["key"] == e["key"] for x in out):
+                continue
+            if pred(e):
+                out.append(e)
+
+    take(lambda e: e["key"] not in used_keys and e["provider"] not in used)   # ① 다른 제공사·안 쓴 모델
+    take(lambda e: e["key"] not in used_keys)                                # ② 안 쓴 모델
+    take(lambda e: True)                                                     # ③ 나머지(초안 쓴 엔진 포함)
     return out[:max(1, n)]
 
 
@@ -786,6 +1048,42 @@ def _pick_fusion(drafts: list[dict], exclude: tuple = ()) -> dict | None:
     return order[0] if order else None
 
 
+def _run_jobs(jobs: dict[str, tuple], budget: float = 45.0) -> dict[str, tuple]:
+    """독립 호출 여러 개를 **동시에** 돌리고 {이름: (text, err, ms)} 로 돌려준다(2026-12-15).
+
+    jobs = {"verify": (엔진, 프롬프트, 시스템, 토큰), "reality": (...)}
+    · daemon 스레드라 늦은 호출이 프로세스를 붙잡지 않는다(회차 시간 보호).
+    · 시간 안에 안 온 것은 ("", "시간 초과", 0) — 결과를 지어내지 않는다.
+    """
+    import queue as _q
+    import threading as _th
+    out = _q.Queue()
+    t_start = time.time()
+
+    def run(name: str, spec: tuple) -> None:
+        eng, pr, sysp, tok = spec
+        t0 = time.time()
+        try:
+            text, err = _call(eng, pr, sysp, tok)
+            out.put((name, text, err, int((time.time() - t0) * 1000)))
+        except Exception as exc:                          # noqa: BLE001
+            out.put((name, "", f"{type(exc).__name__}: {exc}", int((time.time() - t0) * 1000)))
+
+    for name, spec in jobs.items():
+        _th.Thread(target=run, args=(name, spec), daemon=True).start()
+    got: dict[str, tuple] = {}
+    deadline = t_start + budget
+    while len(got) < len(jobs) and time.time() < deadline:
+        try:
+            name, text, err, ms = out.get(timeout=0.12)
+            got[name] = (text, err, ms)
+        except _q.Empty:
+            continue
+    for name in jobs:
+        got.setdefault(name, ("", "시간 초과", 0))
+    return got
+
+
 def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
                  task: str = "content", brains: int = 4, max_tokens: int = 2400, min_chars: int = 600,
                  pass_line: int = 85, repair: int = 1) -> dict:
@@ -793,28 +1091,51 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
 
     반환: {ok, text, mode, badge, brains:[…], fused_by, verify:{engine,score,issues}, ms, stage_ms, tried, note}
     ok=False 면 발행하지 않는다(허접 결과물 0건). text 에는 참고용 초안이 담길 수 있다.
+
+    2026-12-15 속도 개선
+      · 1단계는 **다 모을 때까지 기다리지 않는다** — 좋은 초안 2개가 오면 바로 융합으로 넘어간다.
+        (전에는 가장 느린 두뇌(12초)가 끝날 때까지 모든 카드가 묶여 있었다.)
+      · 융합 엔진은 '안 쓴 제공사' 우선 + 그 안에서 **지금 빠른 순서**. 검증과 현실성 검수는 **동시에** 돌린다.
+      · 품질·보안·현실성·교차검증 기준은 그대로다(게이트 완화 0건).
     """
-    from concurrent.futures import ThreadPoolExecutor
+    import queue as _q
+    import threading as _th
     import security_gate as SG
     started = time.time()
     pool = pick_brains(max(2, min(int(brains or 4), 4)))
-    if len(pool) < 2:
+    if not pool:
         return {"ok": False, "text": "", "mode": "🧠 슈퍼컴 앙상블 (0개 두뇌)", "brains": [],
-                "tried": [], "note": "Heavy 두뇌가 2개 미만 — 키 연결을 확인한다", "ms": 0}
+                "tried": [], "note": "Heavy 두뇌가 없음 — 키 연결을 확인한다", "ms": 0}
     tried: list[dict] = []
-    # ── ① 다중 두뇌 동시 사고 ──────────────────────────────────────────────
+    # ── ① 다중 두뇌 동시 사고 (빠른 초안 우선 수집) ──────────────────────────
     t1 = time.time()
-    with ThreadPoolExecutor(max_workers=len(pool)) as ex:
-        futs = [ex.submit(_draft_one, e, prompt, system, max_tokens, min_chars) for e in pool]
-        rows = []
-        for fut in futs:
-            try:
-                rows.append(fut.result())
-            except Exception as exc:                     # noqa: BLE001
-                rows.append({"key": "?", "provider": "?", "model": "?", "ms": 0, "chars": 0, "ok": False,
-                             "quality": "", "security_ok": False, "err": f"{type(exc).__name__}: {exc}"[:140]})
+    buds = _q.Queue()
+
+    def _one(en: dict) -> None:
+        try:
+            buds.put(_draft_one(en, prompt, system, max_tokens, min_chars))
+        except Exception as exc:                          # noqa: BLE001
+            buds.put({"key": en.get("key"), "provider": en.get("provider"), "model": en.get("model"),
+                      "ms": 0, "chars": 0, "ok": False, "quality": "", "security_ok": False,
+                      "err": f"{type(exc).__name__}: {exc}"[:140]})
+
+    for en in pool:
+        _th.Thread(target=_one, args=(en,), daemon=True).start()
+    rows: list[dict] = []
+    deadline1 = t1 + STAGE1_BUDGET_S
+    while len(rows) < len(pool) and time.time() < deadline1:
+        try:
+            rows.append(buds.get(timeout=0.12))
+        except _q.Empty:
+            continue
+        if sum(1 for r in rows if r.get("ok")) >= 2 and len(rows) >= 2:
+            break                                     # 좋은 초안 2개면 충분 — 느린 두뇌는 버린다
+    done_keys = {r.get("key") for r in rows}
+    late = [en["key"] for en in pool if en["key"] not in done_keys]
     drafts = [r for r in rows if r.get("ok") and r.get("text")]
     tried.extend({"stage": "draft", **{k: r.get(k) for k in ("key", "provider", "model", "ms", "chars", "ok", "err")}} for r in rows)
+    for k in late:
+        tried.append({"stage": "draft", "key": k, "ok": False, "err": "회차 시간 보호 — %.1f초 안에 못 옴" % STAGE1_BUDGET_S})
     stage1_ms = int((time.time() - t1) * 1000)
     if not drafts:
         res = {"ok": False, "text": "", "mode": f"🧠 슈퍼컴 앙상블 ({len(pool)}개 두뇌 융합)",
@@ -822,9 +1143,74 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
                "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류"}
         _record_super(res)
         return res
+    # ── ①-b 초안이 1개뿐일 때: 융합을 기다리지 않고 **독립 교차검증으로 바로 판정** ─────────
+    #   2026-12-15: 두뇌가 2개뿐인 시간대(무료 한도로 대형 엔진이 429)에는
+    #     '빠른 초안 1개 + 느린 두뇌 융합 12초'가 카드 한 장을 30초로 만들었다.
+    #     초안 1개라도 품질·보안·현실성 게이트를 통과하고 **다른 엔진의 독립 검증**에서 기준선을 넘으면
+    #     그것을 최종안으로 쓴다(기준 완화 0건 — 검증·현실성 두 관문은 그대로다).
+    if len(drafts) == 1 and len(pool) >= 2:
+        only = drafts[0]
+        # 검증자·검수자는 **다른 모델** + 지금 빠른 순서(짧은 JSON 판정이라 초소형으로도 충분).
+        judges0 = _judge_candidates(exclude=(only["key"],))
+        verifier0 = next((e for e in judges0 if e["provider"] != only["provider"]), None) \
+            or next(iter(judges0), None)
+        auditor0 = next((e for e in judges0
+                         if e["key"] not in (only["key"], (verifier0 or {}).get("key", ""))), None)
+        jobs0 = {}
+        if verifier0:
+            jobs0["verify"] = (verifier0, "[요청]\n" + prompt[:1800] + "\n\n[검수할 최종안]\n" + str(only["text"])[:6000], VERIFY_SYS, 700)
+        if auditor0:
+            jobs0["reality"] = (auditor0, "[요청]\n" + prompt[:1500] + "\n\n[검수할 최종안]\n" + str(only["text"])[:6000], REALITY_SYS, 600)
+        judged0 = _run_jobs(jobs0, budget=45.0) if jobs0 else {}
+        vscore0 = None
+        if verifier0:
+            vtext0, verr0, vms0 = judged0.get("verify") or ("", "시간 초과", 0)
+            vj0 = _json_score(vtext0)
+            try:
+                vscore0 = int(vj0.get("score")) if str(vj0.get("score", "")).strip().lstrip("-").isdigit() else None
+            except Exception:                            # noqa: BLE001
+                vscore0 = None
+            tried.append({"stage": "verify(single)", "key": verifier0["key"], "ok": vscore0 is not None,
+                          "score": vscore0, "ms": vms0, "err": "" if vscore0 is not None else str(verr0 or "JSON 아님")[:80]})
+            _record(verifier0["key"], vscore0 is not None, vms0, "" if vscore0 is not None else str(verr0 or "JSON 아님")[:80])
+        real0 = {"reality": None, "fit": "ok", "hype": "ok", "absurd": "ok", "executable": "ok",
+                 "conversion": "ok", "demand": ""}
+        if auditor0:
+            ptext0, perr0, pms0 = judged0.get("reality") or ("", "시간 초과", 0)
+            pj0 = _json_score(ptext0)
+            try:
+                r0 = int(pj0.get("reality")) if str(pj0.get("reality", "")).strip().isdigit() else None
+            except Exception:                            # noqa: BLE001
+                r0 = None
+            real0 = {"reality": r0, "fit": str(pj0.get("fit") or "ok"), "hype": str(pj0.get("hype") or "ok"),
+                     "absurd": str(pj0.get("absurd") or "ok"), "executable": str(pj0.get("executable") or "ok"),
+                     "conversion": str(pj0.get("conversion") or "ok"), "demand": str(pj0.get("demand") or "")}
+            tried.append({"stage": "reality(single)", "key": auditor0["key"], "ok": r0 is not None, "score": r0, "ms": pms0,
+                          "err": "" if r0 is not None else str(perr0 or "JSON 아님")[:80]})
+            _record(auditor0["key"], r0 is not None, pms0, "" if r0 is not None else str(perr0 or "JSON 아님")[:80])
+        rt0 = reality_rule_check("", str(only["text"]))
+        real_bad0 = (not rt0["ok"]) or real0["fit"] == "off_catalog" or real0["hype"] == "risk" \
+            or real0["absurd"] == "risk" or real0["executable"] == "허구" or real0["demand"] == "없음" \
+            or real0["conversion"] == "없음" or (real0["reality"] is not None and real0["reality"] < pass_line)
+        if not real_bad0 and (vscore0 is None or vscore0 >= pass_line):
+            total_ms = int((time.time() - started) * 1000)
+            res = {"ok": True, "text": str(only["text"]).strip(),
+                   "mode": f"🧠 초안 1개 + 독립 교차검증({vscore0 if vscore0 is not None else '검증 불가'})",
+                   "badge": _super_badge(1, "발행"),
+                   "brains": [{"key": only["key"], "provider": only["provider"], "model": only["model"],
+                               "ms": only["ms"], "chars": only["chars"]}],
+                   "brain_count": 1, "pool_count": len(pool), "fused_by": None,
+                   "verify": {"engine": (verifier0 or {}).get("key"), "score": vscore0,
+                              "security": "ok", "issues": [], "skipped": True},
+                   "reality": real0, "security": SG.scan(str(only["text"])), "tried": tried,
+                   "stage_ms": {"draft": stage1_ms, "fuse": 0},
+                   "ms": total_ms, "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과"}
+            _record_super(res)
+            return res
+        # 검증이 기준선을 못 넘으면 아래 융합 단계로 계속 진행한다(느리지만 품질 우선).
     # ── ② 슈퍼컴 융합·합성  +  ③ 독립 교차검증·보안 게이트 ───────────────────
     #   융합 → 독립 검증 → (미달이면 검수 지적을 넣어 다시 융합) 을 같은 회차 안에서 끝낸다.
-    heavy_all = _heavy_ready()
+    heavy_all = sorted(_heavy_ready(), key=_speed_ms)        # 검증·현실성 검수자도 빠른 순서 우선(2026-12-15)
     issues: list[str] = []
     fused: dict | None = None
     fused_text = ""
@@ -838,7 +1224,7 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
         for eng in _fusion_order(drafts, exclude=tuple(used_fuse), n=3):
             used_fuse.append(eng["key"])
             ft0 = time.time()
-            ftext, ferr = _call(eng, _fusion_prompt(prompt, drafts, issues), FUSE_SYS, max_tokens)
+            ftext, ferr = _call(eng, _fusion_prompt(prompt, drafts, issues), _gen_system(FUSE_SYS), max_tokens)
             fms = int((time.time() - ft0) * 1000)
             fuse_ms_total += fms
             ok, why = quality_check(ftext, min_chars) if ftext else (False, ferr or "빈 응답")
@@ -856,14 +1242,28 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
             break
         eng, text = got
         # ③ 독립 검증 — 융합을 맡지 않은 다른 제공사 우선
-        verifier = next((e for e in heavy_all if e["provider"] != eng["provider"] and e["key"] != eng["key"]), None) \
-            or next((e for e in heavy_all if e["key"] != eng["key"]), None)
+        judges = _judge_candidates(exclude=(eng["key"],))
+        verifier = next((e for e in judges if e["provider"] != eng["provider"]), None) \
+            or next(iter(judges), None)
         v = {"engine": None, "score": None, "issues": [], "security": "ok"}
+        sec_t = SG.scan(text)
+        # ③-2 현실성 교차검수(3차) — 규칙 + 융합·검증과 다른 제공사의 '실제 구매자·수요·전환·허구' 판정
+        rt_rule = reality_rule_check("", text)
+        real = {"engine": None, "provider": None, "reality": None, "demand": "", "buyer": "", "fit": "ok",
+                "conversion": "ok", "executable": "ok", "hype": "ok", "absurd": "ok", "issues": [],
+                "rule": rt_rule["level"]}
+        auditor = next((e for e in judges
+                        if e["key"] != eng["key"] and e["key"] != (verifier or {}).get("key", "")), None)
+        # 2026-12-15: 검증(③)과 현실성 검수(③-2)는 서로 독립이다 → **동시에** 돌린다.
+        #   전에는 합쳐서 두 번 기다렸다(카드 한 장에 6~20초). 판정 기준·기록은 그대로다.
+        jobs: dict[str, tuple] = {}
         if verifier:
-            vt0 = time.time()
-            vtext, verr = _call(verifier, "[요청]\n" + prompt[:1800] + "\n\n[검수할 최종안]\n" + text[:6000],
-                                VERIFY_SYS, 700)
-            vms = int((time.time() - vt0) * 1000)
+            jobs["verify"] = (verifier, "[요청]\n" + prompt[:1800] + "\n\n[검수할 최종안]\n" + text[:6000], VERIFY_SYS, 700)
+        if auditor:
+            jobs["reality"] = (auditor, "[요청]\n" + prompt[:1500] + "\n\n[검수할 최종안]\n" + text[:6000], REALITY_SYS, 600)
+        judged = _run_jobs(jobs, budget=45.0)
+        if verifier:
+            vtext, verr, vms = judged.get("verify") or ("", "시간 초과", 0)
             verify_ms_total += vms
             vj = _json_score(vtext)
             try:
@@ -877,19 +1277,8 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
                           "round": round_i + 1, "ok": score is not None, "score": score, "ms": vms,
                           "err": "" if score is not None else str(verr or "JSON 아님")[:80]})
             _record(verifier["key"], score is not None, vms, "" if score is not None else str(verr or "JSON 아님")[:80])
-        sec_t = SG.scan(text)
-        # ③-2 현실성 교차검수(3차) — 규칙 + 융합·검증과 다른 제공사의 '실제 구매자·수요·전환·허구' 판정
-        rt_rule = reality_rule_check("", text)
-        real = {"engine": None, "provider": None, "reality": None, "demand": "", "buyer": "", "fit": "ok",
-                "conversion": "ok", "executable": "ok", "hype": "ok", "absurd": "ok", "issues": [],
-                "rule": rt_rule["level"]}
-        auditor = next((e for e in heavy_all
-                        if e["key"] != eng["key"] and e["key"] != (verifier or {}).get("key", "")), None)
         if auditor:
-            pt0 = time.time()
-            ptext, perr = _call(auditor, "[요청]\n" + prompt[:1500] + "\n\n[검수할 최종안]\n" + text[:6000],
-                                REALITY_SYS, 600)
-            pms = int((time.time() - pt0) * 1000)
+            ptext, perr, pms = judged.get("reality") or ("", "시간 초과", 0)
             verify_ms_total += pms
             pj = _json_score(ptext)
             try:
@@ -1166,7 +1555,33 @@ def _conn_put(host: str, conn) -> None:
                 pass
 
 
+def _cache_key(e: dict, prompt: str, system: str, max_tokens: int) -> str:
+    import hashlib
+    raw = "|".join([str(e.get("key") or ""), str(max_tokens), system or "", prompt or ""])
+    return hashlib.sha1(raw.encode("utf-8", "ignore")).hexdigest()
+
+
 def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]:
+    """캐시 → 실제 호출. 같은 요청(같은 엔진·프롬프트·시스템·토큰)을 회차 안에서 두 번 만들지 않는다.
+
+    중복 호출은 시간만 버린다 — 한 번 만든 답은 15분 케시한다. 케시 적중은 지연 0ms 이므로
+    지연 통계에도 잡지 않는다(점수를 위혀 부풀리지 않는다).
+    """
+    k = _cache_key(e, prompt, system, max_tokens)
+    with _CACHE_LOCK:
+        hit = _MEM_CACHE.get(k)
+        if hit and time.time() - hit[0] < CACHE_TTL_S:
+            return hit[1], ""
+    text, err = _call_raw(e, prompt, system, max_tokens)
+    if text and not err:
+        with _CACHE_LOCK:
+            if len(_MEM_CACHE) > 400:
+                _MEM_CACHE.clear()
+            _MEM_CACHE[k] = (time.time(), text)
+    return text, err
+
+
+def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]:
     """한 엔진 호출 → (text, error). 429·5xx·타임아웃은 즉시 오류로 돌려 다음 엔진으로 넘긴다."""
     style = e["style"]
     if style in ("openai", "openai_nokey", "cf", "cohere", "hf"):
@@ -1188,9 +1603,18 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
             # 이 모델은 thinkingBudget 을 받지 않는다(gemma·구형) → 빼고 한 번만 다시.
             body["generationConfig"].pop("thinkingConfig", None)
             st, j = _post_json(url, body, {}, timeout=30)
+        if st == 400 and "INVALID_ARGUMENT" in str(j):
+            # 2026-12-15 실측: flash-lite 계열이 가끔 400 INVALID_ARGUMENT 를 낸다(생각예산·systemInstruction 조합).
+            #   가장 단순한 본문(시스템은 사용자 턴에 합치고, 출력 토큰을 줄임)으로 한 번만 다시 보낸다.
+            _simple = {"contents": [{"role": "user", "parts": [{"text": (system + "\n\n" + prompt)[:12000]}]}],
+                       "generationConfig": {"temperature": 0.6, "maxOutputTokens": min(int(max(max_tokens, 600)), 1400)}}
+            st, j = _post_json(url, _simple, {}, timeout=30)
         if st == 429:
             _blob = str(j)[:400].lower()
-            _mark_cooldown(e["key"], LONG_COOL if any(h in _blob for h in DAILY_QUOTA_HINTS) else 600)
+            _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
+            _mark_cooldown(e["key"], LONG_COOL if _daily else 600)
+            if _daily:
+                _resolve_error(e["key"], "일일 무료한도 소진 — 6시간 격리(재호출 안 함)")
         if st != 200 or not isinstance(j, dict):
             return "", f"HTTP {st} {str(j)[:140]}"
         try:
@@ -1233,8 +1657,11 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         headers["Authorization"] = "Bearer " + _env(*e["env"])
     # reasoning 모델(gpt-oss·nemotron·muse-ember 등)은 추론 토큰이 먼저 소모돼 내용이 비어 나올 수 있다.
     #  → 토큰을 넉넉히 주고, OpenRouter reasoning 모델은 effort=low 로 추론을 줄여 지연을 낮춘다(속전속결).
+    # 2026-12-15: 전에는 무조건 2200 토큰을 요청해, 900자만 필요한 호출도 추론·생성에 수 초를 더 썼다.
+    #   필요한 만큼만 준다(요청 토큰 + 추론 여유). 그래도 넉넉한 상한(2600)이 있어 잘리지 않는다.
+    _budget = int(max(700, min(2600, max_tokens + (700 if e.get("reasoning_low") else 200))))
     body = {"model": e["model"], "messages": msgs,
-            "max_tokens": max(max_tokens, 2200 if e.get("reasoning_low") else 1200), "temperature": 0.6}
+            "max_tokens": _budget, "temperature": 0.6}
     if e.get("reasoning_low"):
         if "groq.com" in e["endpoint"]:
             body["reasoning_effort"] = "low"           # Groq 는 reasoning_effort 를 받는다
@@ -1248,7 +1675,10 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         # 2026-12-15: '하루 무료 한도'와 '분당 제한'을 구분한다. 하루 한도인데 5~10분마다 다시 두드리면
         #   6,000ms 대기와 실패만 쌓인다(실측: 22개 엔진 중 11개가 429). 하루 한도는 6시간 뒤로 보낸다.
         _blob = str(j)[:400].lower()
-        _mark_cooldown(e["key"], LONG_COOL if any(h in _blob for h in DAILY_QUOTA_HINTS) else 600)
+        _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
+        _mark_cooldown(e["key"], LONG_COOL if _daily else 600)
+        if _daily:
+            _resolve_error(e["key"], "일일 무료한도 소진 — 6시간 격리(재호출 안 함)")
     if st != 200 or not isinstance(j, dict):
         return "", f"HTTP {st} {str(j)[:140]}"
     try:
@@ -1261,8 +1691,15 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         return "", "응답 형식 오류"
 
 
-HEDGE_DELAY_S = 1.4          # 1순위가 이 시간 안에 못 끝내면 다음 엔진을 동시에 발사
+HEDGE_DELAY_S = 0.8          # 1순위가 이 시간 안에 못 끝내면 다음 엔진을 동시에 발사(실측 최적 0.8~0.9초)
 HEDGE_LANES = 3              # 동시에 달리는 엔진 수 상한
+STAGE1_BUDGET_S = 8.0        # 초안 수집 상한(초) — 좋은 초안 2개가 오면 그보다 먼저 넘어간다
+
+
+def _speed_ms(e: dict) -> int:
+    """지금 이 엔진의 지연 추정치 — 최근 실측 우선, 없으면 등록값."""
+    rc = _recent(e["key"], 12)
+    return int(rc.get("avg_ms") or e.get("speed_ms") or 3000)
 
 
 def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: int,

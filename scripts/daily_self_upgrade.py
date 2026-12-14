@@ -400,8 +400,18 @@ def main() -> int:
         print(json.dumps({"ok": True, "skipped": "오늘 이미 실행", "date": today}, ensure_ascii=False))
         return 0
 
+    # ── 자가학습(2026-12-15) — 실제 지연·성공·반려 사유로 엔진 순위·프롬프트 규칙을 먼저 튜닝한다.
+    #   측정 전에 돌려, 이번 기록이 '튜닝이 반영된 상태'를 보여 주게 한다. 실패해도 회차는 계속.
+    learned: list[dict] = []
+    try:
+        import factory_engines as _FE
+        _sl = _FE.self_learn()
+        learned = _sl.get("actions") or []
+        actions_learn = learned
+    except Exception as _exc:                             # noqa: BLE001
+        actions_learn = [{"kind": "자가학습", "what": "생략 — " + type(_exc).__name__}]
     m = measure()
-    actions: list[dict] = []
+    actions: list[dict] = list(actions_learn)
     integ = integrity_fix(actions)
     tuned = tune_engines(m, actions)
     # 6대 축 — 매일 점수화하고, 점수가 낮은 축에서 실제 개선 후보를 뽑는다(2026-12-15 대표 지시).

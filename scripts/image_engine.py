@@ -262,7 +262,8 @@ def generate(prompt: str, out: str, engine: str = "auto", wait: bool = True) -> 
         tried.append(res)
         if res.get("ok"):
             _record(text, tried, res)
-            return {"ok": True, "engine": name, "out": out, "ms": res.get("ms"), "tried": tried}
+            # 실제 저장 경로를 돌려준다 — 확장자가 시그니처에 맞게 바뀌었을 수 있다(2026-12-15 버그 수정).
+            return {"ok": True, "engine": name, "out": res.get("out") or out, "ms": res.get("ms"), "tried": tried}
     _record(text, tried, None)
     return {"ok": False, "tried": tried, "why": (tried[-1].get("why") if tried else "사용 가능한 엔진 없음")}
 
