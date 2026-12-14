@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "at": "2026-12-15T08:00:38+09:00",
+  "at": "2026-12-15T08:12:06+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "openrouter-muse-ember",
-      "calls": 69,
-      "ok": 57,
-      "fail": 12,
-      "rate": 0.826,
+      "calls": 70,
+      "ok": 56,
+      "fail": 14,
+      "rate": 0.8,
       "p50_ms": 10056,
       "p90_ms": 24311,
       "state": "주의",
@@ -16,58 +16,58 @@
     },
     {
       "key": "groq-gptoss-20b",
-      "calls": 51,
-      "ok": 38,
-      "fail": 13,
-      "rate": 0.745,
-      "p50_ms": 921,
-      "p90_ms": 1366,
+      "calls": 62,
+      "ok": 41,
+      "fail": 21,
+      "rate": 0.661,
+      "p50_ms": 973,
+      "p90_ms": 1281,
       "state": "양호",
-      "top_reason": "같은 구절 되풀이"
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "gemini-35-flash-lite",
-      "calls": 23,
-      "ok": 18,
-      "fail": 5,
-      "rate": 0.783,
-      "p50_ms": 3102,
-      "p90_ms": 6743,
+      "calls": 42,
+      "ok": 39,
+      "fail": 3,
+      "rate": 0.929,
+      "p50_ms": 2572,
+      "p90_ms": 6818,
       "state": "양호",
-      "top_reason": "같은 구절 되풀이"
+      "top_reason": "너무 짧음(500자)"
     },
     {
       "key": "gemini-31-flash-lite",
-      "calls": 15,
-      "ok": 7,
-      "fail": 8,
-      "rate": 0.467,
-      "p50_ms": 1828,
-      "p90_ms": 4770,
-      "state": "불안정",
+      "calls": 25,
+      "ok": 24,
+      "fail": 1,
+      "rate": 0.96,
+      "p50_ms": 2588,
+      "p90_ms": 4955,
+      "state": "양호",
       "top_reason": "같은 구절 되풀이"
     },
     {
       "key": "groq-gptoss-120b",
-      "calls": 6,
-      "ok": 1,
-      "fail": 5,
-      "rate": 0.167,
-      "p50_ms": 3426,
-      "p90_ms": 3426,
-      "state": "불안정",
-      "top_reason": "HTTP 429 {\"error\":{\"message\":\"Rate limit"
+      "calls": 17,
+      "ok": 4,
+      "fail": 13,
+      "rate": 0.235,
+      "p50_ms": 2363,
+      "p90_ms": 3094,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "gemini-flash-lite-latest",
-      "calls": 5,
+      "calls": 1,
       "ok": 1,
-      "fail": 4,
-      "rate": 0.2,
+      "fail": 0,
+      "rate": 1.0,
       "p50_ms": 8461,
       "p90_ms": 8461,
-      "state": "불안정",
-      "top_reason": "같은 구절 되풀이"
+      "state": "자동 강등",
+      "top_reason": ""
     },
     {
       "key": "pollinations-openai",
@@ -126,9 +126,9 @@
     },
     {
       "key": "groq-llama-70b",
-      "calls": 74,
+      "calls": 64,
       "ok": 0,
-      "fail": 74,
+      "fail": 64,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
@@ -138,49 +138,37 @@
   ],
   "prompt_rules": [
     "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
-    "지난 반려 사유(빈 응답(reasoning만 소모))를 반복하지 않는다."
+    "지난 반려 사유(빈 응답(reasoning만 소모))를 반복하지 않는다.",
+    "지난 반려 사유(현실성 미달:overpromise)를 반복하지 않는다."
   ],
   "rank": [
     {
       "rank": 1,
-      "key": "groq-gptoss-20b",
-      "speed_ms": 881
+      "key": "gemini-31-flash-lite",
+      "speed_ms": 2382
     },
     {
       "rank": 2,
       "key": "gemini-35-flash-lite",
-      "speed_ms": 2948
+      "speed_ms": 3054
     },
     {
       "rank": 3,
-      "key": "groq-gptoss-120b",
-      "speed_ms": 3426
+      "key": "groq-gptoss-20b",
+      "speed_ms": 857
     }
   ],
   "tune": {
     "schema": 1,
-    "at": "2026-12-15T08:00:38+09:00",
-    "demoted": [
-      {
-        "key": "gemini-31-flash-lite",
-        "why": "품질 성공률 0.47(7/15 · 한도실패 0건 제외) — 자동 강등"
-      },
-      {
-        "key": "gemini-flash-lite-latest",
-        "why": "품질 성공률 0.20(1/5 · 한도실패 0건 제외) — 자동 강등"
-      }
-    ],
+    "at": "2026-12-15T08:12:06+09:00",
+    "demoted": [],
     "promoted": [],
-    "kept": 3
+    "kept": 5
   },
   "actions": [
     {
       "kind": "프롬프트",
-      "what": "반려 사유 2개를 다음 생성 규칙에 반영"
-    },
-    {
-      "kind": "순위",
-      "what": "강등 2 · 승격 0"
+      "what": "반려 사유 3개를 다음 생성 규칙에 반영"
     }
   ]
 }

@@ -435,6 +435,24 @@ PROVIDER_RESET_UTC = {"OpenRouter": 0, "Groq": 0, "GitHub": 0, "Cloudflare": 0, 
 PROVIDER_HOLD_PREFIX = "provider:"
 RETIRE_STATUS = (402, 404, 410)               # 결제 필요 · 모델 없음 · 서비스 종료 = 다시 두드려도 결과가 같다
 
+# ── 분당 한도 소프트 가드 (2026-12-15) ──
+#   병렬 회차(트랙 8개)에서 같은 제공사에 호출이 몰리면 분당 한도(TPM/RPM)에 걸려 429 가 연속된다.
+#   429 자체는 '용량'이라 엔진을 영구 강등시키지 않지만, 계속 두드리면 실패만 쌓이고 지연이 늘어난다.
+#   1분 안에 429 가 3번 이상이면 그 제공사는 **순서만 뒤로** 미룬다(배제는 아니다 — 다른 제공사가 없으면 그대로 쓴다).
+_RPM_HITS: dict[str, list[float]] = {}
+
+
+def _note_rpm(provider: str) -> None:
+    now_ = time.time()
+    arr = [t for t in _RPM_HITS.get(provider, []) if now_ - t < 60]
+    arr.append(now_)
+    _RPM_HITS[provider] = arr[-20:]
+
+
+def provider_soft_limited(provider: str) -> bool:
+    now_ = time.time()
+    return len([t for t in _RPM_HITS.get(provider, []) if now_ - t < 60]) >= 3
+
 
 def _next_quota_reset(provider: str) -> float:
     """제공사 무료 한도가 풀리는 다음 시각(epoch) — 제공사별 리셋 규칙을 쓴다."""
@@ -569,6 +587,7 @@ def _fail_note(e: dict, status, blob) -> None:
     low = str(blob)[:400].lower()
     prov = str(e.get("provider") or "")
     if st == 429:
+        _note_rpm(prov)
         if any(x in low for x in DAILY_QUOTA_HINTS):
             _hold_provider(prov, "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식")
         return
@@ -729,8 +748,9 @@ def _fast_content_ok(key: str) -> bool:
     """
     if _tune_row(key).get("demoted"):
         return False
-    rc = _recent(key, 12)
-    return rc["samples"] < 4 or rc["rate"] >= 0.4
+    # 2026-12-15: 판정 근거를 '품질 판정'으로 — 분당 한도(429)로 막힌 것은 모델 능력이 아니다.
+    q = _quality_stats(key, 12)
+    return q["verdicts"] < 4 or q["rate"] >= 0.4
 
 
 def _judge_candidates(exclude: tuple = ()) -> list[dict]:
@@ -813,6 +833,12 @@ def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> lis
         if fast:
             rest = [r for r in rows if r not in fast]
             rows = fast[:3] + rest
+    # ── 분당 한도 가드 — 429 가 쏟아진 제공사는 뒤로 미룬다(배제 아님).
+    if len(rows) > 1:
+        calm = [r for r in rows if not provider_soft_limited(r[3].get("provider", ""))]
+        busy = [r for r in rows if provider_soft_limited(r[3].get("provider", ""))]
+        if calm:
+            rows = calm + busy
     out = [r[3] for r in rows]
     # ── 다중 슬롯 라운드로빈 (2026-12-15 대표 지시: "가장 빠른 녀석을 더 많이 설치") ──
     #   빠른 상위 3개를 회차마다 돌려 시작한다 — 한 모델에만 몰리면 무료 분당 한도(429)에 먼저 걸린다.
@@ -1599,10 +1625,64 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
     stage2_ms = fuse_ms_total
     stage3_ms = verify_ms_total
     if not fused:
+        # 2026-12-15: 융합 엔진이 429·분당 한도로 실패해도 카드를 버리지 않는다.
+        #   가장 긴 초안 1개를 **독립 검증 + 현실성 검수**로 판정해 통과하면 발행한다(기준은 동일 — 게이트 완화 0건).
+        #   전에는 이 경우 '발행 보류'로 끝나, 사용 가능한 두뇌가 2개뿐인 시간대의 생산이 통째로 막혔다.
         best = max(drafts, key=lambda d: d.get("chars", 0))
-        res = {"ok": False, "text": best.get("text", ""), "mode": f"🧠 슈퍼컴 앙상블 ({len(drafts)}개 두뇌 융합·합성 실패)",
-               "brains": rows, "fused_by": None, "tried": tried, "stage_ms": {"draft": stage1_ms, "fuse": stage2_ms},
-               "ms": int((time.time() - started) * 1000), "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)"}
+        jd = _judge_candidates(exclude=(best["key"],))
+        import threading as _thF
+        _rf: dict = {}
+
+        def _fjob(name: str, sysp: str, tok: int) -> None:
+            try:
+                _rf[name] = _judge_json(sysp, prompt, str(best.get("text") or ""), jd,
+                                        exclude=(best["key"],), budget=14.0, maxtok=tok)
+            except Exception as _exc:                    # noqa: BLE001
+                _rf[name] = (None, {}, 0, f"{type(_exc).__name__}")
+
+        _tf = [_thF.Thread(target=_fjob, args=(n, s, t), daemon=True)
+               for n, s, t in (("v", VERIFY_SYS, 700), ("r", REALITY_SYS, 600))]
+        for _t in _tf:
+            _t.start()
+        for _t in _tf:
+            _t.join(16)
+        fveng, fvj, fvms, _fve = _rf.get("v") or (None, {}, 0, "시간 초과")
+        freng, frj, frms, _fre = _rf.get("r") or (None, {}, 0, "시간 초과")
+        fscore = None
+        try:
+            fscore = int(fvj.get("score")) if str(fvj.get("score", "")).strip().lstrip("-").isdigit() else None
+        except Exception:                                # noqa: BLE001
+            fscore = None
+        if fveng:
+            _record(fveng["key"], fscore is not None, fvms, "" if fscore is not None else "검증 JSON 없음")
+        fret = max(1.0, float(min_chars) / 40.0)
+        fsec = SG.scan(str(best.get("text") or ""))
+        frt = reality_rule_check("", str(best.get("text") or ""))
+        freal_ok = bool(frt.get("ok")) and str(frj.get("fit") or "ok") != "off_catalog" \
+            and str(frj.get("hype") or "ok") != "risk" and str(frj.get("absurd") or "ok") != "risk" \
+            and str(frj.get("executable") or "ok") != "허구" and str(frj.get("demand") or "") != "없음" \
+            and str(frj.get("conversion") or "ok") != "없음"
+        try:
+            fr = int(frj.get("reality")) if str(frj.get("reality", "")).strip().isdigit() else None
+        except Exception:                                # noqa: BLE001
+            fr = None
+        if freal_ok and fr is not None and fr < pass_line:
+            freal_ok = False
+        fok = bool(fsec["ok"]) and freal_ok and (fscore is not None and fscore >= pass_line)
+        tried.append({"stage": "fallback-single", "key": best["key"], "ok": fok,
+                      "verify": fscore, "reality": fr, "rule": frt.get("level")})
+        res = {"ok": fok, "text": str(best.get("text") or ""),
+               "mode": ("🧠 융합 실패 → 초안+독립검증" if fok else
+                        f"🧠 슈퍼컴 앙상블 ({len(drafts)}개 두뇌 융합·합성 실패)"),
+               "badge": _super_badge(len(drafts), "발행" if fok else "필터"),
+               "brains": rows, "fused_by": None, "tried": tried,
+               "brain_count": len(drafts), "pool_count": len(pool),
+               "verify": {"engine": (fveng or {}).get("key"), "score": fscore, "issues": [], "security": fsec["ok"]},
+               "reality": {"engine": (freng or {}).get("key"), "reality": fr, "rule": frt.get("level")},
+               "security": fsec, "stage_ms": {"draft": stage1_ms, "fuse": stage2_ms},
+               "ms": int((time.time() - started) * 1000),
+               "note": ("융합 엔진이 한도로 실패 — 가장 긴 초안을 독립 검증·현실성 관문으로 판정해 발행" if fok else
+                        "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)")}
         _record_super(res)
         return res
     total_ms = int((time.time() - started) * 1000)
