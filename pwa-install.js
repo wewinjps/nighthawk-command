@@ -25,7 +25,7 @@
   var APP = (CS && CS.getAttribute("data-app")) || "app";
   var NAME = (CS && CS.getAttribute("data-name")) || (document.title || "앱").trim() || "앱";
 
-  var V = "20261214a";
+  var V = "20261215a";
   var deferred = null;       /* beforeinstallprompt 이벤트 */
   var installed = false;
   var bar = null;
@@ -85,12 +85,21 @@
   /* ── 스타일 ───────────────────────────────────────────────── */
   var CSS = [
     ".pi-bar{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translate(-50%,-140%);",
-    "z-index:2147483400;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 16px);padding:8px 8px 8px 13px;",
+    "z-index:2147483400;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 104px);padding:8px 8px 8px 13px;",
     "border-radius:999px;background:linear-gradient(100deg,#101A2E,#1E3155 55%,#101A2E);color:#FFF6DC;",
     "border:1px solid rgba(233,201,118,.5);box-shadow:0 12px 28px rgba(6,10,20,.34);",
     "font:800 12.5px/1.2 Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;",
     "letter-spacing:-.01em;transition:transform .28s cubic-bezier(.22,.9,.28,1);-webkit-tap-highlight-color:transparent}",
     ".pi-bar.in{transform:translate(-50%,0)}",
+    /* 설치 띠가 떠 있는 동안 화면 내용을 그만큼 내려 헤더를 가리지 않는다 (2026-12-15 대표 지적) */
+    "html.pi-bar-open #appFrame{top:var(--pi-bar-h,64px);bottom:auto;height:calc(100% - var(--pi-bar-h,64px));box-sizing:border-box}",
+    "html.pi-bar-open #boot{inset:var(--pi-bar-h,64px) 0 0 0}",
+    "html.pi-bar-open .chatpane{padding-top:calc(var(--pi-bar-h,0px) + env(safe-area-inset-top))}",
+    "html.pi-bar-open .drawer-head{padding-top:calc(var(--pi-bar-h,0px) + env(safe-area-inset-top) + 12px)}",
+    "@media (max-width:700px){",
+    "html.pi-bar-open .chatpane{top:var(--pi-bar-h,64px)!important;bottom:0!important;height:auto!important;max-height:100%!important}",
+    "html.pi-bar-open .drawer-panel{top:var(--pi-bar-h,64px)!important}",
+    "}",
     ".pi-bar button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}",
     ".pi-bar .pi-go{display:inline-flex;align-items:center;gap:6px;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".pi-bar .pi-go .e{font-size:14px;line-height:1}",
@@ -174,7 +183,11 @@
       e.textContent = "📲";
       var lbl = document.createElement("span");
       lbl.className = "pi-lbl";
-      lbl.textContent = isWebView() ? ("크롬에서 열어 " + NAME + " 설치") : (NAME + " — 바탕화면에 앱으로 설치");
+      /* 360px 폰에서 오른쪽 언어 선택(#nhLang)을 가리지 않게 좁은 화면은 짧게 쓴다 */
+      var narrow = (window.innerWidth || 999) < 412;
+      lbl.textContent = isWebView()
+        ? (narrow ? "크롬에서 열기" : ("크롬에서 열어 " + NAME + " 설치"))
+        : (narrow ? (NAME + " 앱 설치") : (NAME + " — 바탕화면에 앱으로 설치"));
       go.appendChild(e);
       go.appendChild(lbl);
       go.addEventListener("click", click);
@@ -193,10 +206,27 @@
       bar.appendChild(x);
       document.body.appendChild(bar);
     }
-    requestAnimationFrame(function () { if (bar) bar.classList.add("in"); });
+    requestAnimationFrame(function () {
+      if (!bar) return;
+      bar.classList.add("in");
+      barSpace(bar.getBoundingClientRect().height + 12);
+    });
     setTimeout(function () { if (!deferred) hideBar(); }, 16000);
   }
-  function hideBar() { if (bar) bar.classList.remove("in"); }
+  function hideBar() { if (bar) bar.classList.remove("in"); barSpace(0); }
+
+  /* 띠가 실제로 차지하는 높이만큼 화면(top 여백)을 확보한다 — 겹침 0건 (2026-12-15) */
+  function barSpace(px) {
+    try {
+      var h = Math.max(0, Math.round(px || 0));
+      document.documentElement.style.setProperty("--pi-bar-h", h + "px");
+      if (h) document.documentElement.classList.add("pi-bar-open");
+      else document.documentElement.classList.remove("pi-bar-open");
+    } catch (e) {}
+  }
+  window.addEventListener("resize", function () {
+    if (bar && bar.classList.contains("in")) barSpace(bar.getBoundingClientRect().height + 12);
+  });
 
   /* ── 동작 ────────────────────────────────────────────────── */
   function click() {
@@ -490,7 +520,18 @@
       setTimeout(function () { openSheet("webview"); }, 700);
       return;
     }
+    /* 2026-12-15 대표 지적: 앱 본체(index.html) 위에 상단 설치 띠를 띄우면 앱 헤더를 가린다.
+       띠는 '설치하러 오는 화면'(faith.html·night.html 등 #appFrame 화면)에서만 띄운다. */
+    if (!isInstallLane()) return;
     setTimeout(showBar, 900);
+  }
+
+  /* 설치 띠를 띄워도 되는 화면인가 — 설치 전용 래퍼만. 앱 셸은 제외. */
+  function isInstallLane() {
+    try {
+      if (document.getElementById("appFrame")) return true;
+      return /(faith|night|home)[-a-z0-9]*\.html$/i.test(location.pathname);
+    } catch (e) { return false; }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

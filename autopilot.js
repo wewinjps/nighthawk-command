@@ -84,6 +84,26 @@
     PROXY.lastWarm = t;
     try { fetch(PROXY.warm, { mode: "cors", cache: "no-store" }).catch(function () {}); } catch (e) {}
   }
+  /* 서버 게이트웨이(초고속 엔진)가 지금 이 기기에서 실제로 닿는지 — 화면 배지용.
+     2026-12-15 대표 지적: 기기에 키가 없다고 '키 없음'으로 보이면 안 된다(서버 키로 돈다). */
+  var proxyAlive = null, proxyCheckedAt = 0;
+  function proxyOn() {
+    return engines().some(function (e) { return e.engine === "proxy"; });
+  }
+  function proxyHealth(ms) {
+    if (!proxyOn()) return Promise.resolve(false);
+    var t = Date.now();
+    if (proxyAlive !== null && t - proxyCheckedAt < 300000) return Promise.resolve(proxyAlive);
+    return fetchTimeout(PROXY.warm + (PROXY.warm.indexOf("?") < 0 ? "?" : "&") + "t=" + t,
+                        { mode: "cors", cache: "no-store" }, ms || 7000)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        proxyAlive = !!(j && j.ok !== false && ((j.gemini || 0) + (j.groq || 0) > 0));
+        proxyCheckedAt = Date.now();
+        return proxyAlive;
+      })
+      .catch(function () { proxyAlive = false; proxyCheckedAt = Date.now(); return false; });
+  }
   try {
     proxyWarm(true);
     setInterval(function () { if (!document.hidden) proxyWarm(false); }, 240000);
@@ -728,12 +748,25 @@
     if (!box) return;
     var g = geminiKeys().length, q = groqKey() ? 1 : 0, o = orKey() ? 1 : 0, h = ghKey() ? 1 : 0;
     var parts = [];
-    parts.push(g ? '<b class="ok">Gemini ' + g + "개</b>" : '<b class="no">Gemini 없음</b>');
+    if (g) parts.push('<b class="ok">Gemini ' + g + "개</b>");
+    else parts.push('<b class="no">Gemini 없음</b>');
     parts.push(q ? '<b class="ok">Groq 연결</b>' : '<b class="no">Groq 없음</b>');
     parts.push(h ? '<b class="ok">ChatGPT(GitHub) 연결</b>' : '<b class="no">ChatGPT 없음</b>');
     parts.push(o ? '<b class="ok">OpenRouter 연결</b>' : '<b class="no">OpenRouter 없음</b>');
-    box.innerHTML = parts.join(' <span class="sep">·</span> ') + ' <span class="sep">·</span> <b class="ok">무키 백업 대기</b>';
-    var ready = g + q + h + o > 0;
+    var onProxy = proxyOn();
+    box.innerHTML = parts.join(' <span class="sep">·</span> ') + ' <span class="sep">·</span> ' +
+      (onProxy ? '<b class="ok" id="proxyBadge">⚡ 초고속 엔진 연결 중…</b>'
+               : '<b class="ok">무키 백업 대기</b>');
+    if (onProxy) {
+      proxyHealth(7000).then(function (ok) {
+        var b = $("#proxyBadge");
+        if (!b) return;
+        b.className = ok ? "ok" : "no";
+        b.textContent = ok ? "⚡ 초고속 엔진 연결됨" : "초고속 응답 없음 · 무키 백업";
+      });
+    }
+    /* 서버 게이트웨이가 있으면 이 기기에 키가 없어도 자동화를 돌린다(전에는 키 없으면 버튼이 잠겼다) */
+    var ready = g + q + h + o > 0 || onProxy;
     ["#runAuto", "#runDiscover"].forEach(function (sel) {
       var b = $(sel);
       if (b) b.disabled = !ready || running || discovering;
@@ -741,7 +774,9 @@
     var hint = $("#keyHint");
     if (hint) {
       hint.textContent = ready
-        ? "이 기기에 저장된 키로만 호출합니다. 믿음AI와 같은 저장소(mas.*)라 두 앱이 함께 씁니다."
+        ? (g + q + h + o > 0
+            ? "이 기기에 저장된 키로만 호출합니다. 믿음AI와 같은 저장소(mas.*)라 두 앱이 함께 씁니다."
+            : "이 기기에는 키가 없지만 서버 보관 키로 도는 ⚡초고속 엔진으로 바로 돌아갑니다(키 입력 불필요).")
         : "키가 없어도 무키 백업(Pollinations)으로 답합니다. 믿음AI에 키를 넣었다면 같은 주소라 자동으로 잡힙니다.";
     }
   }
@@ -1600,6 +1635,8 @@
                keyed: !!(geminiKeys().length || groqKey() || orKey() || ghKey()),
                proxy: list.some(function (e) { return e.engine === "proxy"; }) };
     },
+    proxyOn: proxyOn,
+    proxyHealth: proxyHealth,
     groqKey: groqKey,
     orKey: orKey,
     resetDead: function () { dead = {}; },

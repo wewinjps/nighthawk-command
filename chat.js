@@ -963,8 +963,24 @@
     if (q) parts.push("Groq");
     if (h) parts.push("ChatGPT(GitHub)");
     if (o) parts.push("OpenRouter");
-    el.textContent = parts.length ? "연결됨 · " + parts.join(" · ") : "키 없음 — 무키 백업으로 답합니다";
+    if (parts.length) {
+      el.textContent = "연결됨 · " + parts.join(" · ");
+      el.classList.toggle("is-off", false);
+      return;
+    }
+    /* 2026-12-15 대표 지적: 이 기기에 키가 없어도 서버 보관 키로 도는 초고속 엔진이 있으면
+       '키 없음'이 아니다. 실제로 게이트웨이에 닿는지 확인해서 상태를 적는다. */
+    if (!AI.proxyOn || !AI.proxyOn()) {
+      el.textContent = "키 없음 — 무키 백업으로 답합니다";
+      el.classList.toggle("is-off", true);
+      return;
+    }
+    el.textContent = "⚡ 초고속 엔진 확인 중…";
     el.classList.toggle("is-off", false);
+    AI.proxyHealth(7000).then(function (ok) {
+      el.textContent = ok ? "⚡ 초고속 엔진 연결됨" : "⚠ 초고속 응답 없음 — 무키 백업으로 답합니다";
+      el.classList.toggle("is-off", !ok);
+    });
   }
   function statusDigest() {
     var D = window.NH || {};

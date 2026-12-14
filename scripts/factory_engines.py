@@ -2313,10 +2313,10 @@ def _seo_html(cat: str, items: list, now: datetime, related: list) -> tuple[str,
         rows.append(
             "<tr>"
             f"<td class=\"no\">{i}</td>"
-            f"<td class=\"nm\"><b>{_esc(p.get('name'))}</b><br><span class=\"why\">{_esc(p.get('why') or '')}</span></td>"
+            f"<td class=\"nm\"><b>{_esc(p.get('name'))}</b><span class=\"why\">{_esc(p.get('why') or '')}</span></td>"
             f"<td class=\"pr\">{_esc(p.get('price') or p.get('band') or '가격은 링크에서 확인')}</td>"
-            f"<td class=\"ck\">{_esc(crit)}</td>"
-            f"<td><a class=\"go\" href=\"{_esc(p.get('link'))}\" target=\"_blank\" rel=\"sponsored noopener noreferrer\">상품 보기 ↗</a></td>"
+            f"<td class=\"ck\"><span class=\"lbl\">고를 때 확인</span>{_esc(crit)}</td>"
+            f"<td class=\"lk\"><a class=\"go\" href=\"{_esc(p.get('link'))}\" target=\"_blank\" rel=\"sponsored noopener noreferrer\">상품 보기 ↗</a></td>"
             "</tr>")
     rel = "".join(f'<li><a href="{_esc(u)}">{_esc(t)}</a></li>' for t, u in related)
     ld = json.dumps({
@@ -2359,7 +2359,7 @@ def _seo_html(cat: str, items: list, now: datetime, related: list) -> tuple[str,
 </article>"""
     css = """
     :root{--ink:#12151c;--ink2:#4a5160;--line:#e4e7ec;--bg:#f7f8fa;--acc:#e8442e}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.65}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
     .wrap{max-width:920px;margin:0 auto;padding:24px 16px 56px}
     .top{border-bottom:1px solid var(--line);background:#fff}.top .wrap{padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .brand{font-weight:900;text-decoration:none;color:var(--ink)}.brand span{font-weight:600;color:var(--ink2);font-size:12px}
@@ -2372,13 +2372,42 @@ def _seo_html(cat: str, items: list, now: datetime, related: list) -> tuple[str,
     table.cmp th{background:#f1f3f6;text-align:left;padding:10px;font-size:12px;color:var(--ink2)}
     table.cmp td{padding:12px 10px;border-top:1px solid var(--line);vertical-align:top}
     .no{color:var(--ink2);font-weight:800}.pr{white-space:nowrap;font-weight:800}
-    .why{color:var(--ink2);font-size:12.5px}.ck{font-size:12.5px;color:var(--ink2)}
+    .why{display:block;margin-top:3px;color:var(--ink2);font-size:12.5px}
+    .ck{font-size:12.5px;color:var(--ink2)}
+    .lbl{display:none}
     .go{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
     h2{font-size:18px;margin:26px 0 8px}ol,ul{padding-left:20px}li{margin:6px 0}
     .related-list{list-style:none;padding:0}.related-list a{color:#1b4fd8;font-weight:700;text-decoration:none}
     .disc{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--ink2)}
     footer{border-top:1px solid var(--line);background:#fff;font-size:12px;color:var(--ink2)}
-    @media (max-width:640px){table.cmp th:nth-child(4),table.cmp td:nth-child(4){display:none}}
+    /* 모바일: 표를 4열로 우겨넣지 않고 상품마다 1열 카드로 바꾼다 (360~430px, 2026-12-15) */
+    @media (max-width:768px){
+      html,body{overflow-x:hidden}
+      body{word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+      table.cmp{display:block;width:100%;border:0;background:transparent;margin:16px 0 4px;font-size:14px}
+      table.cmp thead{display:none}
+      table.cmp tbody{display:block}
+      table.cmp tr{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;background:#fff;
+        border:1px solid var(--line);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+        box-shadow:0 1px 2px rgba(16,24,40,.05),0 10px 26px -16px rgba(16,24,40,.22)}
+      table.cmp td{display:block;border:0;padding:0;min-width:0}
+      table.cmp td.nm{display:contents}
+      table.cmp td.no{grid-column:1;grid-row:1;display:flex;align-items:center;justify-content:center;
+        width:26px;height:26px;border-radius:999px;background:#eef1f5;color:var(--ink2);
+        font-size:12px;font-weight:900}
+      table.cmp td.nm b{grid-column:2;grid-row:1;font-size:16.5px;line-height:1.42;letter-spacing:-.01em}
+      table.cmp .why{grid-column:1/-1;grid-row:3;font-size:13px;line-height:1.65}
+      table.cmp td.pr{grid-column:1/-1;grid-row:2;justify-self:start;max-width:100%;background:#fff3ef;
+        border:1px solid #ffd8cd;border-radius:10px;padding:5px 10px;color:var(--acc);font-size:14px;
+        font-weight:900;white-space:normal;line-height:1.45}
+      table.cmp td.ck{grid-column:1/-1;grid-row:4;background:#f7f8fa;border-radius:10px;padding:9px 11px;
+        font-size:12.5px;color:var(--ink2)}
+      table.cmp td.ck .lbl{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;
+        color:var(--ink2);opacity:.75;margin:0 0 3px}
+      table.cmp td.lk{grid-column:1/-1;grid-row:5}
+      table.cmp .go{display:block;width:100%;text-align:center;font-size:15px;font-weight:900;
+        padding:13px 12px;border-radius:12px;white-space:normal}
+    }
     """
     doc = f"""<!doctype html>
 <html lang="ko">

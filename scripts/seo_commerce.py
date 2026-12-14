@@ -623,6 +623,15 @@ def ensure_i18n(rel_path: str, s: str) -> str:
 
 
 def inject(rel_path: str, block: str) -> bool:
+    """공개 판매·허브 지면에만 커머스 블록을 넣는다.
+
+    2026-12-15 대표 지시: "내부 앱·지휘실·AI 대화 화면에는 지금 바로 구매하기 배너가
+    절대 뜨지 않게" — faith.html(믿음 AI 화면)에 $9 고정 바가 떠서 지적을 받았다.
+    그래서 이제는 '허용 목록' 방식이다. 목록에 없는 페이지는 블록을 넣지 않고,
+    이미 박혀 있던 블록은 걷어낸다(자동 회차가 되돌리지 못하게 여기서 막는다).
+    """
+    if not wants_ad(rel_path):
+        return strip_ad(rel_path)
     path = os.path.join(ROOT, rel_path)
     try:
         s = open(path, encoding="utf-8").read()
@@ -636,6 +645,50 @@ def inject(rel_path: str, block: str) -> bool:
             return False
         new = s[:m.end()] + "\n" + block + s[m.end():]
     new = ensure_i18n(rel_path, new)
+    if new == s:
+        return False
+    open(path, "w", encoding="utf-8").write(new)
+    return True
+
+
+# ── 커머스 블록을 붙일 지면 (허용 목록) ──────────────────────────────────
+#   공개 판매·허브: 딜 허브·상품 비교·가이드·무료 웹툴·영문 허브
+AD_ALLOW_FILES = {"deals.html", "shop.html"}
+AD_ALLOW_PREFIX = ("deals/", "shop/", "guides/", "live-tools/", "en/")
+#   앱·지휘실·AI 대화·인쇄물 화면: 절대 붙이지 않는다 (이름을 명시해 두면 나중에 실수로도 안 붙는다)
+AD_DENY_FILES = {
+    "index.html", "home.html", "faith.html", "home-faith.html", "faith-widget.html",
+    "night.html", "pop-catalog.html", "privacy.html", "404.html", "form-demo.html",
+    "chat.html", "deals-preview.html",
+}
+AD_DENY_PREFIX = ("pop-templates/", "ops/", "docs/")
+
+
+def wants_ad(rel_path: str) -> bool:
+    """이 지면에 '지금 바로 구매하기' 바를 붙여도 되는가 — 공개 판매·허브만 True."""
+    rel = str(rel_path or "").replace("\\", "/")
+    while rel.startswith("./"):
+        rel = rel[2:]
+    if rel in AD_DENY_FILES or rel.startswith(AD_DENY_PREFIX):
+        return False
+    if rel in AD_ALLOW_FILES:
+        return True
+    return rel.startswith(AD_ALLOW_PREFIX)
+
+
+def strip_ad(rel_path: str) -> bool:
+    """앱 화면에 남아 있던 커머스 블록(상단 카드 + 하단 고정 바)을 걷어낸다."""
+    path = os.path.join(ROOT, rel_path)
+    try:
+        s = open(path, encoding="utf-8").read()
+    except Exception:
+        return False
+    if MARK_B not in s and "nhad-sticky" not in s:
+        return False
+    new = re.sub(r"\n?" + re.escape(MARK_B) + r".*?" + re.escape(MARK_E) + r"\n?", "\n", s, flags=re.S)
+    # 마커 없이 남은 조각(고정 바·스타일)도 함께 제거 — 흔적 0건
+    new = re.sub(r"<div class=\"nhad-sticky\".*?</div>\s*", "", new, flags=re.S)
+    new = re.sub(r"<style>\s*\.nhad\{.*?</style>\s*", "", new, flags=re.S)
     if new == s:
         return False
     open(path, "w", encoding="utf-8").write(new)
