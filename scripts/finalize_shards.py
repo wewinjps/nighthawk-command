@@ -740,6 +740,9 @@ def main() -> int:
     #   다시 검수해 통과분만 `ready` 로 승격한다. 엔진이 없거나 미달이면 본문을 건드리지 않는다.
     try:
         import queue_reverify as QR
+        # 2026-12-15: 이 재검증은 워크플로 '대기열 2단계 재검증' 스텝이 더 넉넉한 시간으로 한 번 더 돈다.
+        #   스크립트 안에서는 70초로 줄여 잡 상한(8분)에 걸리지 않게 한다(실측: 여기서 2.5분을 썼다).
+        QR.BUDGET_S = 70
 
         pend = QR.load()
         rv = QR.reverify(pend, limit=2)
