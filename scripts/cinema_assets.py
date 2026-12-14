@@ -205,17 +205,18 @@ def text_to_image(prompt: str, out_path: str, *, size=(1080, 1920), seed: int = 
         shutil.copyfile(cached, out_path)
         return {"ok": True, "provider": "cache", "path": out_path, "bytes": os.path.getsize(out_path)}
     errors = []
-    for name in providers():
-        r = _PROVIDER_FN[name](prompt, out_path, w, h, seed)
-        if r.get("ok"):
-            try:
-                shutil.copyfile(out_path, cached)
-            except OSError:
-                pass
-            r["path"] = out_path
-            r["cached_to"] = cached
-            return r
-        errors.append(r.get("error") or name)
+    for attempt_seed in (seed, seed + 4177):
+        for name in providers():
+            r = _PROVIDER_FN[name](prompt, out_path, w, h, attempt_seed)
+            if r.get("ok"):
+                try:
+                    shutil.copyfile(out_path, cached)
+                except OSError:
+                    pass
+                r["path"] = out_path
+                r["cached_to"] = cached
+                return r
+            errors.append(r.get("error") or name)
     return {"ok": False, "error": " · ".join(errors)[:400]}
 
 
@@ -312,7 +313,7 @@ def _hex(c: str, fallback=(255, 255, 255)) -> tuple[int, int, int]:
 
 
 def prepare_background(src: str, ch: dict, *, size: tuple[int, int], darken: float = 1.0,
-                       seed: int = 0, blend_with_paint: float = 0.45):
+                       seed: int = 0, blend_with_paint: float = 0.55):
     """생성 이미지 → 켄번즈용 배경(2배 해상도). 표지 워터마크 크롭 + 그레이딩 + 가독성 확보.
 
     생성 모델의 구도는 매번 달라진다(가끔 세로 검은 띠 같은 판이 나온다). 그래서 사진을
@@ -339,6 +340,10 @@ def prepare_background(src: str, ch: dict, *, size: tuple[int, int], darken: flo
     a = np.asarray(im, dtype=np.float32) / 255.0
     if float(a.std()) < 0.045:            # 거의 단색 — 사진으로 쓸 게 없다
         raise ValueError(f"밋밋한 이미지(std={float(a.std()):.3f})")
+    lum0 = a @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    dark_ratio = float((lum0 < 0.07).mean())
+    if dark_ratio > 0.55:                 # 검은 띠가 화면을 덮는 판(생성 실패 그림자)
+        raise ValueError(f"어두운 판 무의미(dark={dark_ratio:.2f})")
     th_ = ch.get("theme") or {}
     accent = np.array(_hex(th_.get("accent"), (230, 200, 160)), dtype=np.float32) / 255.0
     bg_top = np.array(_hex(th_.get("bg_top"), (16, 22, 34)), dtype=np.float32) / 255.0
