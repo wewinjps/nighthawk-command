@@ -152,11 +152,24 @@ def abs_checks(it: dict, sec_by_id: dict, text: str, page_by_url: dict | None = 
     page = page_by_url.get(str(it.get("url") or "")) if page_by_url else None
     if page is not None:
         ov = int(page.get("overflow") or 0) + int(page.get("overflow_mobile") or 0)
-        ce = len(page.get("console_errors") or [])
-        out["줄바꿈"] = "fail" if (ov or ce) else "pass"
+        ce = len(real_console_errors(page.get("console_errors")))
+        # 1~3px 은 장식 요소(오로라·그라데이션)가 잘린 경우가 많아 '깨짐'으로 보지 않는다.
+        out["줄바꿈"] = "fail" if (ov >= 4 or ce) else "pass"
         out["_page"] = one_line("가로넘침 " + str(ov) + " · 콘솔오류 " + str(ce), 60)
     else:
         out["줄바꿈"] = "unknown"
+    return out
+
+
+def real_console_errors(errs) -> list:
+    """진짜 스크립트 오류만 센다 — 'Failed to load resource'(외부 API 403·레이트리밋)는
+       레이아웃 깨짐이 아니므로 보류 사유로 쓰지 않는다."""
+    out = []
+    for e in (errs or []):
+        t = str(e)
+        if "Failed to load resource" in t:
+            continue
+        out.append(t)
     return out
 
 
@@ -261,9 +274,9 @@ def main() -> int:
         if int(tgt.get("status") or 0) != 200:
             continue
         ov = int(tgt.get("overflow") or 0) + int(tgt.get("overflow_mobile") or 0)
-        ce = tgt.get("console_errors") or []
-        if not ov and not ce:
-            continue
+        ce = real_console_errors(tgt.get("console_errors"))
+        if ov < 4 and not ce:
+            continue                      # 1~3px 은 장식 요소가 잘린 수준 — 깨짐으로 보지 않는다
         layout_bad.append({
             "id": "layout:" + u, "title": str(tgt.get("name") or tgt.get("title") or u),
             "platform": "라이브 페이지", "category": "레이아웃", "score": None, "state": "보류",
@@ -297,6 +310,9 @@ def main() -> int:
     # 사람이 넣은 건·이전 보류는 유지(위에서 다시 판정된 건 제외)
     for iid, old in hold_prev.items():
         if iid in seen:
+            continue
+        # 레이아웃 검수 건은 매 회차 새로 판정한다 — 이번에 통과했으면 보류에서 내린다.
+        if str(iid).startswith("layout:") and old.get("source") == "자동(레이아웃 검수)":
             continue
         created = old.get("at") or iso()
         try:
