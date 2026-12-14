@@ -20,9 +20,12 @@ git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.no
 git add -A data || true
 if git diff --cached --quiet; then
   echo "바뀐 데이터가 없습니다."
-  exit 0
+else
+  git commit -m "chore(autopilot): 병렬 회차 $(date -u +%Y-%m-%dT%H:%MZ)" || true
 fi
-git commit -m "chore(autopilot): 병렬 회차 $(date -u +%Y-%m-%dT%H:%MZ)" || true
+# 이미 만들어진 커밋이 있으면(스크립트 밖에서 커밋한 경우) 그대로 푸시한다.
+#   2026-12-15 수정: 전에는 바뀐 데이터가 없으면 곧바로 exit 0 이라, 커밋만 되고 푸시가
+#   안 된 상태로 남았다(내용은 있는데 원격에 없음).
 
 resolve_data_conflicts() {
   local n
