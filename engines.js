@@ -120,6 +120,55 @@
       '<p class="hint eng-stamp">갱신 ' + esc((d.updated_at || "").replace("T", " ").slice(0, 16)) + " · 원본 data/engines-status.json</p>";
   }
 
+  /* 🌐 검색엔진 색인 · 1클릭 구매 전환 패널 (2026-12-14 대표 지시)
+     원본: data/seo-status.json (scripts/seo_commerce.py) + data/seo-engines.json (등록 상태) */
+  function renderSeo(d) {
+    var box = $("#seoPanel");
+    if (!box) return;
+    var s = (d && d.seo) || {};
+    var eng = (d && d.engines) || {};
+    if (!s.updated_at) {
+      box.innerHTML = '<p class="hint">색인 상태 파일이 아직 없습니다. 나이트호크 회차가 한 번 돌면 <b>data/seo-status.json</b> 이 생성됩니다.</p>';
+      return;
+    }
+    function row(label, val, on) {
+      return "<tr><td><b>" + esc(label) + "</b></td><td>" + (on ? '<span class="eng-badge on">' : '<span class="eng-badge">') + esc(val || "—") + "</span></td></tr>";
+    }
+    var g = eng.google_search_console || {}, b = eng.bing_webmaster || {}, n = eng.naver_searchadvisor || {}, ix = eng.indexnow || {};
+    var ixr = s.indexnow || {};
+    var links = s.links || {};
+    box.innerHTML =
+      '<div class="eng-top">' +
+        '<div class="eng-kpi"><b>' + esc(s.product_pages || 0) + "</b><small>구매 페이지</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(s.offers_total || 0) + "</b><small>구매 링크(Offer)</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(s.pages_injected || 0) + "</b><small>광고·CTA 적용 페이지</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(s.sitemap_urls || 0) + "</b><small>sitemap URL</small></div>" +
+        '<div class="eng-kpi"><b>' + esc(links.dead == null ? "—" : links.dead) + "</b><small>죽은 링크</small></div>" +
+        '<div class="eng-kpi"><b>' + (ixr.ok ? "✅" : (ixr.at ? "⚠" : "—")) + "</b><small>IndexNow 핑</small></div>" +
+      "</div>" +
+      '<div class="eng-table-wrap"><table class="eng-table"><thead><tr><th>검색엔진</th><th>상태</th></tr></thead><tbody>' +
+        row("Google Search Console", g.state + (g.verified_at ? " · " + g.verified_at : ""), /등록 완료|확인됨|소유권 확인/.test(g.state || "")) +
+        row("Bing Webmaster", b.state + (b.verified_at ? " · " + b.verified_at : ""), /등록 완료|가져오기 완료/.test(b.state || "")) +
+        row("네이버 서치어드바이저", n.state + (n.verified_at ? " · " + n.verified_at : ""), /등록 완료|소유권 확인/.test(n.state || "")) +
+        row("IndexNow", (ixr.ok ? "HTTP " + ixr.status + " · " + (ixr.urls || 0) + "개 URL" : (ixr.error || ix.state || "대기")), !!ixr.ok) +
+      "</tbody></table></div>" +
+      '<div class="eng-links">' +
+        '<a class="btn-mini accent" href="shop.html" target="_blank" rel="noopener noreferrer">구매 페이지 전체 ↗</a>' +
+        '<a class="btn-mini" href="sitemap.xml" target="_blank" rel="noopener noreferrer">sitemap ↗</a>' +
+        '<a class="btn-mini" href="robots.txt" target="_blank" rel="noopener noreferrer">robots.txt ↗</a>' +
+        '<a class="btn-mini" href="e6be7b9fe86bc6ad5ef4c73dd44f424f.txt" target="_blank" rel="noopener noreferrer">IndexNow 키 ↗</a>' +
+      "</div>" +
+      '<p class="hint eng-stamp">색인 엔진 갱신 ' + esc((s.updated_at || "").replace("T", " ").slice(0, 16)) +
+        " · 원본 data/seo-status.json · 등록 상태 data/seo-engines.json</p>";
+  }
+
+  function loadSeo() {
+    fetch("data/seo-status.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(renderSeo)
+      .catch(function () { renderSeo(null); });
+  }
+
   function load() {
     fetch(SRC + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -127,7 +176,9 @@
       .catch(function () { render(null); });
   }
 
-  window.NH_ENGINES = { reload: load };
+  window.NH_ENGINES = { reload: load, reloadSeo: loadSeo };
+  loadSeo();
+  setInterval(loadSeo, 60000);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
   else load();
   // 실시간 관제 — 15초마다 상태 파일을 다시 읽는다(회차 실행 중에도 진행이 바로 보인다).

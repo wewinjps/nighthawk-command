@@ -746,6 +746,49 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 재검증 실패가 회차를 멈추지 않는다
         print(f"[finalize] 대기열 재검증 생략({type(exc).__name__}: {exc})")
 
+    # ── 검색엔진 색인 · 1클릭 구매 전환 (2026-12-14 대표 지시) ────────────────────
+    #   "구매가능한 요소들이 전부 대형 검색엔진에서 볼수있게" · "바로 들어가서 구매가되게끔" · "차후 생성되는 모든것까지"
+    #   회차마다: 상품 페이지 생성 → 전 페이지 광고·CTA·JSON-LD 소급 → sitemap → IndexNow 핑
+    #   워크플로 파일을 고칠 권한이 없는 토큰에서도 돌도록 '합치기' 단계에 붙였다.
+    #   실패해도 회차를 멈추지 않는다(다음 회차에 다시 한다).
+    try:
+        import seo_commerce as SC
+
+        rb = SC.run_build()
+        rp = SC.run_ping()
+        print(f"[finalize] 🌐 색인·구매 전환 — 페이지 갱신 {rb['written']} · CTA 적용 {rb['injected']} "
+              f"· sitemap {rb['sitemap']} · 바뀜 {rb['changed']} · IndexNow "
+              f"{'OK ' + str(rp.get('status')) if rp.get('ok') else rp.get('skipped') or rp.get('error')}")
+        if args.summary:
+            try:
+                with open(args.summary, "a", encoding="utf-8") as f:
+                    f.write(f"- 🌐 색인·구매 전환: 페이지 갱신 **{rb['written']}** · CTA **{rb['injected']}** "
+                            f"· sitemap **{rb['sitemap']}** · IndexNow **{'OK' if rp.get('ok') else '대기'}**\n")
+            except Exception:
+                pass
+        seo_paths = ["shop", "shop.html", "sitemap.xml", "deals.html", "deals", "guides", "live-tools",
+                     "pop-templates", "en", "index.html", "engines.js", "data/seo-status.json"]
+        subprocess.run(["git", "add", "-A"] + seo_paths, cwd=ROOT, check=False,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+        if diff.returncode != 0:
+            subprocess.run(["git", "-c", "user.name=nighthawk-autopilot",
+                            "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                            "commit", "-m", "chore(seo): 광고 카피·1클릭 구매·sitemap·IndexNow "
+                            + now.strftime("%Y-%m-%dT%H:%MZ")], cwd=ROOT, check=False,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for i in (1, 2, 3):
+                if subprocess.run(["git", "pull", "--rebase", "--autostash", "origin", "HEAD"], cwd=ROOT,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0 and \
+                   subprocess.run(["git", "push", "origin", "HEAD"], cwd=ROOT,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                    print(f"[finalize] 색인 커밋·푸시 성공({i})")
+                    break
+                subprocess.run(["git", "rebase", "--abort"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                time.sleep(i * 3)
+    except Exception as exc:                              # noqa: BLE001 - 색인 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 색인·구매 전환 생략({type(exc).__name__}: {exc})")
+
     if args.summary:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
