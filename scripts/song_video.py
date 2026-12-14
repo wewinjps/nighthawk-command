@@ -168,24 +168,40 @@ def mux(video: str, audio: str, out: str, *, lead_in: float = 6.0, total: float 
     return out
 
 
+def lyric_overlay(prof: dict, title: str, lyric: str, out: str, size=(1080, 1920)) -> str:
+    """쇼츠용 투명 오버레이 — 아래를 어둡게 깔고 곡 제목·훅 가사·채널명을 올린다."""
+    W, H = size
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    start = int(H * 0.55)
+    for y in range(start, H):
+        a = int(215 * ((y - start) / max(1, H - start)) ** 1.2)
+        sd.line([(0, y), (W, y)], fill=(6, 4, 14, a))
+    img = Image.alpha_composite(img, shade)
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, H - 470), prof["name"], font=font(prof["font_body"], 34), fill=prof["accent"] + (255,), anchor="mm")
+    d.text((W // 2, H - 380), title, font=font(prof["font_head"], 96), fill=prof["ink"] + (255,), anchor="mm")
+    if lyric:
+        d.text((W // 2, H - 268), lyric, font=font(prof["font_head"], 44), fill=prof["ink"] + (255,), anchor="mm")
+    d.text((W // 2, H - 170), prof["handle"], font=font(prof["font_body"], 34), fill=prof["ink_sub"] + (255,), anchor="mm")
+    img.save(out)
+    return out
+
+
 def shorts_cut(img_path: str, audio: str, out: str, *, start: float, seconds: float,
                prof: dict, title: str, lyric: str, size=(1080, 1920)) -> str:
     W, H = size
-    card = title_card(prof, title, lyric, out.replace(".mp4", "-card.png"), size=size)
-    tmp = out.replace(".mp4", "-base.mp4")
+    ov = lyric_overlay(prof, title, lyric, out.replace(".mp4", "-overlay.png"), size=size)
     fps = 30
     frames = int(seconds * fps)
-    vf = (f"scale={W}:-2,zoompan=z='1.0+0.14*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-          f":d={frames}:s={W}x{H}:fps={fps},format=yuv420p")
-    run([ffmpeg(), "-v", "error", "-y", "-loop", "1", "-i", img_path, "-t", f"{seconds:.2f}",
-         "-vf", vf, "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", tmp])
+    base = (f"[0:v]scale={W}:-2,zoompan=z='1.0+0.14*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            f":d={frames}:s={W}x{H}:fps={fps},format=rgba[bg];[bg][1:v]overlay=0:0:format=auto,format=yuv420p[v]")
     af = f"atrim=start={start}:duration={seconds},asetpts=PTS-STARTPTS,loudnorm=I=-14:TP=-1:LRA=11"
-    run([ffmpeg(), "-v", "error", "-y", "-i", tmp, "-i", audio, "-filter_complex", f"[1:a]{af}[a]",
-         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", out])
-    try:
-        os.remove(tmp)
-    except OSError:
-        pass
+    run([ffmpeg(), "-v", "error", "-y", "-loop", "1", "-i", img_path, "-loop", "1", "-i", ov,
+         "-i", audio, "-t", f"{seconds:.2f}", "-filter_complex", base + f";[2:a]{af}[a]",
+         "-map", "[v]", "-map", "[a]", "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast",
+         "-crf", "20", "-c:a", "aac", "-b:a", "192k", out])
     return out
 
 
