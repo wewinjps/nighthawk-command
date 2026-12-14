@@ -1,0 +1,1237 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""시네마틱 영상 엔진 — '정지 슬라이드'가 아니라 '카메라가 움직이는' 장면을 만든다.
+
+왜 만들었나 (2026-12-15 대표 지시)
+  "4종 업글은 영상.음반.소설 등등 창작의 최상모델로 만들어라"
+  기존 yt_channels.py 는 Pillow 로 그린 정지 PNG 를 그대로 이어 붙였다(컷 전환·무빙 0,
+  한 번의 loudnorm, 단순 사인 합성). 이 파일은 그 위에 **상업 영화·뮤직비디오·북트레일러 문법**을
+  얹는 렌더러다. yt_channels.py 는 문안·검증·업로드를 그대로 맡고, 이 엔진은 화면과 소리를 맡는다.
+
+무엇이 달라지나
+  ① 화면을 두 겹으로 나눈다 — 배경(2배 해상도, 켄번즈 무빙 + 그레인 + 비네트)과
+     글자(1080×1920 RGBA, 키네틱 타이포: 구절마다 페이드·상승 이동). 글자는 스케일되지 않아 선명하다.
+  ② 켄번즈 모션 — 장면마다 줌인/줌아웃/좌우 패닝을 번갈아 쓰고, 첫 장면은 '펀치 인'(1.14→1.02)으로
+     2초 안에 시선을 잡는다.
+  ③ 전환 — 장면을 붙일 때 xfade(fade·smoothleft·smoothup) 0.5초로 이어 붙인다(하드컷 아님).
+  ④ 색보정 — 채널 팔레트로 lift/gamma/saturation + radial glow + bokeh 입자 + 필름 그레인 + 비네트.
+  ⑤ 소리 — numpy 로 코드 진행·패드·플럭 아르페지오·서브베이스·심벌을 합성하고, 합성 IR 로 리버브를
+     건 뒤(음반 공간감), 내레이션이 있으면 sidechaincompress 로 BGM 을 실제로 덕킹한다.
+     마지막에 loudnorm 2패스(-14 LUFS)로 마스터한다.
+  ⑥ 검증 — 해상도·fps·비트레이트·길이·LUFS·트루피크·무음·'정지 화면 아님'(프레임 차분)·글자 픽셀.
+
+사용
+    python3 scripts/cinema.py --channel maeum --script maeum-01-shortlife --out out.mp4
+    python3 scripts/cinema.py --channel elysian --size 1920x1080 --out long.mp4
+    python3 scripts/cinema.py --selftest --out /tmp/selftest.mp4        # 12초 자체 시험
+
+다른 스크립트에서
+    import cinema
+    res = cinema.render(ch, script, "out.mp4", workdir, size=(1080, 1920), narration=nar)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import random
+import re
+import shutil
+import subprocess
+import sys
+import wave
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FONTS = os.path.join(ROOT, "assets", "fonts")
+CONFIG = os.path.join(ROOT, "data", "youtube-channels.json")
+
+KST = timezone(timedelta(hours=9))
+FPS = 30
+FADE = 0.42           # 글자 페이드
+XFADE = 0.5           # 장면 전환
+BG_SUPERSAMPLE = 2.0  # 배경을 2배로 그려 켄번즈 크롭에 여유를 준다
+
+VOICE = {"ko": "ko-KR-InJoonNeural", "en": "en-US-AndrewNeural",
+         "ja": "ja-JP-KeitaNeural", "es": "es-ES-AlvaroNeural"}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 0. 잡도구
+# ─────────────────────────────────────────────────────────────────────────────
+def now() -> datetime:
+    return datetime.now(KST)
+
+
+def log(msg: str) -> None:
+    print(f"[cinema] {msg}", flush=True)
+
+
+def ffmpeg() -> str:
+    for c in (shutil.which("ffmpeg"), "/usr/local/bin/ffmpeg", "/usr/bin/ffmpeg"):
+        if c and os.path.exists(c):
+            return c
+    return ""
+
+
+def ffprobe() -> str:
+    for c in (shutil.which("ffprobe"), "/usr/local/bin/ffprobe", "/usr/bin/ffprobe"):
+        if c and os.path.exists(c):
+            return c
+    return ""
+
+
+def run(cmd: list[str], *, timeout: int = 900) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+
+
+def hex_rgb(c: str, fallback=(255, 255, 255)) -> tuple[int, int, int]:
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", str(c or ""))
+    if not m:
+        return fallback
+    v = m.group(1)
+    return (int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16))
+
+
+def load(path: str, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:                                     # noqa: BLE001
+        return default
+
+
+def save(path: str, obj) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+_FONTS: dict[tuple[str, int], object] = {}
+
+
+def font(name: str, size: int):
+    from PIL import ImageFont
+    key = (name, size)
+    if key in _FONTS:
+        return _FONTS[key]
+    p = os.path.join(FONTS, name if name.endswith((".ttf", ".otf", ".ttc")) else name + ".ttf")
+    if not os.path.exists(p):
+        raise RuntimeError(f"번들 폰트 없음: {p}")
+    f = ImageFont.truetype(p, size)
+    _FONTS[key] = f
+    return f
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 1. 타이포그래피 — 한글 단어 중간에서 끊지 않는다(word-break: keep-all)
+# ─────────────────────────────────────────────────────────────────────────────
+def wrap_keepall(draw, text: str, fnt, maxw: float) -> list[str]:
+    """명시 줄바꿈은 유지하고, 넘칠 때는 단어(어절) 경계에서 끊는다.
+
+    한글은 글자마다 폭이 비슷해 글자 단위로 끊으면 '되찾/는'처럼 말이 잘린다.
+    띄어쓰기 단위로 먼저 채우고, 한 단어가 폭을 넘을 때만 글자로 쪼갠다.
+    """
+    out: list[str] = []
+    for para in str(text or "").split("\n"):
+        words = para.split(" ")
+        line = ""
+        for w in words:
+            trial = (line + " " + w).strip()
+            if not line or draw.textlength(trial, font=fnt) <= maxw:
+                line = trial
+                continue
+            out.append(line)
+            # 한 단어가 통째로 폭을 넘으면 글자 단위로 쪼갠다(영문 긴 단어·붙여쓴 한글).
+            if draw.textlength(w, font=fnt) > maxw:
+                cur = ""
+                for ch in w:
+                    if draw.textlength(cur + ch, font=fnt) <= maxw or not cur:
+                        cur += ch
+                    else:
+                        out.append(cur)
+                        cur = ch
+                line = cur
+            else:
+                line = w
+        out.append(line)
+    return [ln for ln in out if ln.strip()] or [""]
+
+
+def fit_head(draw, text: str, font_name: str, maxw: float,
+             sizes=(132, 120, 110, 100, 92, 84, 76), max_lines: int = 3,
+             prefer_lines: int = 0):
+    """줄 수에 맞는 가장 큰 글━ — 짧은 문장은 크게, 긴 문장은 읽히는 크기로.
+
+    prefer_lines(원문 줄 수)를 주면 '원문보다 줄이 늘지 않는' 크기를 먼저 찾는다.
+    그렇지 않으면 '밤이 깊어질수록'이 '밤이 / 깊어질수록'처럼 한 단어만 남은 줄로 갈라진다.
+    """
+    best = None
+    for s in sizes:
+        f = font(font_name, s)
+        lines = wrap_keepall(draw, text, f, maxw)
+        if len(lines) <= max_lines:
+            if best is None:
+                best = (f, lines, s)
+            if not prefer_lines or len(lines) <= prefer_lines:
+                return f, lines, s
+    if best:
+        return best
+    f = font(font_name, sizes[-1])
+    return f, wrap_keepall(draw, text, f, maxw)[:max_lines], sizes[-1]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 2. 배경 — 그라데이션 + 광원 + 보케 입자 + 그레인 + 비네트 + 색보정 (numpy)
+# ─────────────────────────────────────────────────────────────────────────────
+def paint_background(ch: dict, *, size: tuple[int, int], index: int = 0,
+                     seed: int = 0) -> "object":
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+
+    th = ch.get("theme") or {}
+    W, H = size
+    c_top = np.array(hex_rgb(th.get("bg_top"), (16, 22, 34)), dtype=np.float32)
+    c_bot = np.array(hex_rgb(th.get("bg_bottom"), (4, 6, 12)), dtype=np.float32)
+    accent = np.array(hex_rgb(th.get("accent"), (160, 200, 255)), dtype=np.float32)
+
+    y = np.linspace(0.0, 1.0, H, dtype=np.float32)[:, None]
+    # 3정거장 그라데이션 — 중간을 살짝 밝게 해 '판'이 아니라 '공기'로 보이게.
+    mid = (c_top * 0.45 + c_bot * 0.55) * 1.10
+    base = np.where(y < 0.5, c_top + (mid - c_top) * (y / 0.5),
+                    mid + (c_bot - mid) * ((y - 0.5) / 0.5))
+    img = np.repeat(base[:, None, :], W, axis=1)
+
+    rng = np.random.default_rng(20261215 + seed + index)
+
+    # 광원 — 장면마다 위치를 조금씩 옮겨 카메라가 도는 느낌.
+    ang = (index * 1.7) % (2 * math.pi)
+    lx = int(W * (0.5 + 0.28 * math.cos(ang)))
+    ly = int(H * (0.22 + 0.10 * math.sin(ang)))
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d2 = ((xx - lx) ** 2 + (yy - ly) ** 2) / (2.0 * (0.42 * min(W, H)) ** 2)
+    glow = np.exp(-d2)[:, :, None]
+    img = img + glow * (accent * 0.26 + 14.0)
+
+    # 보케 — 흐린 원반 몇 개(빛망울). 배경이라 블러가 자연스럽다.
+    bok = Image.new("L", (W, H), 0)
+    bd = ImageDraw.Draw(bok)
+    for _ in range(14 if W >= 1600 else 10):
+        r = int(rng.uniform(0.03, 0.12) * min(W, H))
+        cx, cy = int(rng.uniform(0, W)), int(rng.uniform(0, H))
+        a = int(rng.uniform(16, 54))
+        bd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=a)
+    bok = bok.filter(ImageFilter.GaussianBlur(radius=min(W, H) * 0.012))
+    bok_a = (np.asarray(bok, dtype=np.float32) / 255.0)[:, :, None]
+    img = img + bok_a * (accent * 0.75 + c_top * 0.55)
+
+    # 비네트 — 네 귀퉁이를 눌러 시선을 가운데로 모은다.
+    nx = (xx / W - 0.5) * 2.0
+    ny = (yy / H - 0.5) * 2.0
+    rr = np.sqrt(nx ** 2 + ny ** 2) / math.sqrt(2.0)
+    vig = 1.0 - 0.42 * np.clip(rr, 0, 1) ** 2.1
+    img = img * vig[:, :, None]
+
+    # 색보정(lift/gamma/gain) — 그림자에 채널색을 살짝 섞고 하이라이트를 따뜻하게.
+    x = np.clip(img / 255.0, 0, 1)
+    lift = np.array([0.012, 0.026, 0.040], dtype=np.float32)
+    x = np.clip(x + lift * (1 - x) ** 2, 0, 1)
+    x = np.power(x, 0.96)
+    hi = np.clip((x - 0.72) / 0.28, 0, 1) ** 2
+    x = np.clip(x + hi * np.array([0.05, 0.035, 0.0], dtype=np.float32), 0, 1)
+    img = x * 255.0
+
+    out8 = np.clip(img, 0, 255).astype(np.uint8)
+    im = Image.fromarray(out8, "RGB")
+    # 디더 — 어두운 그라데이션의 계단(밴딩)을 인코딩 전에 흩는다.
+    try:
+        noise = Image.effect_noise((W, H), 9).convert("RGB")
+        im = Image.blend(im, noise, 0.02)
+    except Exception:                                     # noqa: BLE001
+        pass
+    return im
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 3. 글자 레이어 — 투명 PNG(1080×1920). 구절 단위로 따로 그려 키네틱 타이포를 만든다.
+# ─────────────────────────────────────────────────────────────────────────────
+def split_phrases(head: str, max_words: int = 3, max_chars: int = 14) -> list[str]:
+    """한 장면의 헤드라인을 '구절'로 나눈다 — 한 번에 다 띄우지 않고 순서대로 박힌다."""
+    raw = [ln.strip() for ln in str(head or "").split("\n") if ln.strip()]
+    if not raw:
+        return [""]
+    parts: list[str] = []
+    for ln in raw:
+        if len(ln) <= max_chars:
+            parts.append(ln)
+            continue
+        chunk: list[str] = []
+        for w in ln.split(" "):
+            trial = chunk + [w]
+            if len(" ".join(trial)) > max_chars and chunk:
+                parts.append(" ".join(chunk))
+                chunk = [w]
+            else:
+                chunk = trial
+        if chunk:
+            parts.append(" ".join(chunk))
+    # 너무 잘게 쪼개지면 문장이 토막 난다 — 최대 4덩이.
+    while len(parts) > 4:
+        parts = parts[:-2] + [" ".join(parts[-2:])]
+    return parts or [""]
+
+
+def _draw_block(d, ch: dict, *, head_lines=None, fnt=None, sub="", en="", kicker="",
+                size=(1080, 1920), index=0, total=4, show_kicker=True, show_foot=True,
+                align: str = "center", scale_h: float = 1.0, block_top: int | None = None,
+                bright_from: int = 0):
+    th = ch.get("theme") or {}
+    W, H = size
+    ink = hex_rgb(th.get("ink"), (250, 248, 244))
+    ink_sub = hex_rgb(th.get("ink_sub"), (196, 190, 180))
+    accent = hex_rgb(th.get("accent"), (230, 200, 160))
+    accent_ink = hex_rgb(th.get("accent_ink"), (24, 18, 10))
+    body_font = th.get("font_body", "IBMPlexSansKR-Regular")
+    m = int(W * 0.088)
+
+    if show_kicker and kicker:
+        kf = font(body_font, max(24, int(W * 0.028)))
+        kw = d.textlength(kicker, font=kf)
+        kh = int(W * 0.028) + 24
+        top = int(H * 0.155)
+        if align == "center":
+            d.rounded_rectangle([W / 2 - kw / 2 - 22, top, W / 2 + kw / 2 + 22, top + kh],
+                                radius=kh / 2, fill=accent)
+            d.text((W / 2, top + kh / 2), kicker, font=kf, fill=accent_ink, anchor="mm")
+        else:
+            d.rounded_rectangle([m, top, m + kw + 44, top + kh], radius=kh / 2, fill=accent)
+            d.text((m + 22, top + kh / 2), kicker, font=kf, fill=accent_ink, anchor="lm")
+
+    if head_lines:
+        line_h = int(fnt.size * 1.20 * scale_h)
+        block_h = line_h * len(head_lines)
+        sub_lines = []
+        if sub:
+            sf = font(body_font, max(26, int(W * 0.040)))
+            sub_lines = wrap_keepall(d, sub, sf, W - m * 2)[:2]
+            block_h += int(sf.size * 1.55) + int(W * 0.03)
+        en_lines = []
+        if en:
+            ef = font(body_font, max(22, int(W * 0.031)))
+            en_lines = wrap_keepall(d, en, ef, W - m * 2)[:2]
+            block_h += int(ef.size * 1.6) + int(W * 0.022)
+
+        cy = int(block_top) if block_top is not None else int(H * 0.485 - block_h / 2)
+        y = cy
+        dim = tuple(int(c * 0.58 + ink[i] * 0.0) for i, c in enumerate(ink))
+        dim = tuple(min(255, int(c * 0.62 + 40)) for c in ink)
+        # 머리 위 짧은 강조선 — 자막 덩이의 중심을 잡아 준다.
+        if align == "center":
+            d.rounded_rectangle([W / 2 - 36, y - int(W * 0.045), W / 2 + 36, y - int(W * 0.045) + 5],
+                                radius=3, fill=accent)
+            for li, ln in enumerate(head_lines):
+                col = ink if li >= bright_from else dim
+                d.text((W / 2, y + line_h / 2), ln, font=fnt, fill=col, anchor="mm")
+                y += line_h
+            if sub_lines:
+                y += int(W * 0.03)
+                for ln in sub_lines:
+                    d.text((W / 2, y + sf.size * 0.72), ln, font=sf, fill=ink_sub, anchor="mm")
+                    y += int(sf.size * 1.55)
+            if en_lines:
+                y += int(W * 0.022)
+                for ln in en_lines:
+                    d.text((W / 2, y + ef.size * 0.7), ln, font=ef, fill=accent, anchor="mm")
+                    y += int(ef.size * 1.6)
+        else:
+            d.rounded_rectangle([m, y - int(W * 0.045), m + 90, y - int(W * 0.045) + 5],
+                                radius=3, fill=accent)
+            for li, ln in enumerate(head_lines):
+                col = ink if li >= bright_from else dim
+                d.text((m, y), ln, font=fnt, fill=col)
+                y += line_h
+            if sub_lines:
+                y += int(W * 0.03)
+                for ln in sub_lines:
+                    d.text((m, y), ln, font=sf, fill=ink_sub)
+                    y += int(sf.size * 1.55)
+            if en_lines:
+                y += int(W * 0.022)
+                for ln in en_lines:
+                    d.text((m, y), ln, font=ef, fill=accent)
+                    y += int(ef.size * 1.6)
+
+    if show_foot:
+        handle = str(ch.get("handle") or "")
+        name = str(ch.get("name") or "")
+        body_font_s = th.get("font_body", "IBMPlexSansKR-Regular")
+        if handle:
+            fh = font(body_font_s, max(20, int(W * 0.026)))
+            if align == "center":
+                d.text((W / 2, H - int(H * 0.075)), handle, font=fh, fill=ink_sub, anchor="mm")
+                d.text((W / 2, H - int(H * 0.048)), name,
+                       font=font(body_font_s, max(16, int(W * 0.021))),
+                       fill=(150, 142, 132), anchor="mm")
+                if total > 1:
+                    x0 = W / 2 - (total - 1) * 12
+                    for i in range(total):
+                        col = accent if i == index else (92, 86, 78)
+                        d.ellipse([x0 + i * 24, H - int(H * 0.030), x0 + i * 24 + 11,
+                                   H - int(H * 0.030) + 11], fill=col)
+            else:
+                d.text((m, H - int(H * 0.070)), handle, font=fh, fill=ink_sub)
+                d.text((m, H - int(H * 0.045)), name,
+                       font(font(body_font_s, max(16, int(W * 0.021))), fill=(150, 142, 132)))
+
+
+def paint_text_layer(ch: dict, *, size=(1080, 1920), head: str | None = None,
+                     lines: list[str] | None = None, fnt=None, block_top: int | None = None,
+                     bright_from: int = 0,
+                     sub: str = "", en: str = "", kicker: str = "", index: int = 0,
+                     total: int = 4, show_kicker: bool = True, show_foot: bool = True,
+                     align: str = "center") -> "object":
+    """투명 배경 위에 글자만. head=None 이면 kicker/꼬리만 있는 판(장면 내내 유지)."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    W, H = size
+    th = ch.get("theme") or {}
+    head_font = th.get("font_head", "IBMPlexSansKR-Bold")
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    m = int(W * 0.088)
+
+    head_lines = lines
+    if head_lines is None and head:
+        prefer = max(1, len([x for x in str(head).split("\n") if x.strip()]))
+        fnt, head_lines, _sz = fit_head(d, head, head_font, W - m * 2,
+                                        sizes=(int(W * 0.122), int(W * 0.112), int(W * 0.102),
+                                               int(W * 0.092), int(W * 0.084), int(W * 0.076),
+                                               int(W * 0.070)),
+                                        prefer_lines=prefer)
+    _draw_block(d, ch, head_lines=head_lines, fnt=fnt, sub=sub, en=en, kicker=kicker,
+                size=size, index=index, total=total, show_kicker=show_kicker,
+                show_foot=show_foot, align=align, block_top=block_top,
+                bright_from=bright_from)
+
+    # 글자 뒤 부드러운 그림자 — 밝은 배경에서도 읽히게(외곽선 대신 발광).
+    if head or head_lines:
+        glow = img.filter(ImageFilter.GaussianBlur(radius=max(6, int(W * 0.012))))
+        out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        out.alpha_composite(glow, (0, 0))
+        out.alpha_composite(img, (0, 0))
+        return out
+    return img
+
+
+def layout_head(ch: dict, head: str, size=(1080, 1920)) -> dict:
+    """한 장면의 헤드라인 타이포 배치를 한 번만 정한다 — 구절 레이어들이 서로 흘트러지지 않게."""
+    from PIL import Image, ImageDraw
+
+    W, H = size
+    th = ch.get("theme") or {}
+    head_font = th.get("font_head", "IBMPlexSansKR-Bold")
+    body_font = th.get("font_body", "IBMPlexSansKR-Regular")
+    m = int(W * 0.088)
+    probe = Image.new("RGBA", (8, 8))
+    d = ImageDraw.Draw(probe)
+    prefer = max(1, len([x for x in str(head).split("\n") if x.strip()]))
+    fnt, lines, _sz = fit_head(d, head, head_font, W - m * 2,
+                               sizes=(int(W * 0.122), int(W * 0.112), int(W * 0.102),
+                                      int(W * 0.092), int(W * 0.084), int(W * 0.076),
+                                      int(W * 0.070)),
+                               prefer_lines=prefer)
+    line_h = int(fnt.size * 1.20)
+    block_h = line_h * max(1, len(lines))
+    block_top = int(H * 0.485 - block_h / 2)
+    return {"font": fnt, "lines": lines, "line_h": line_h, "block_top": block_top,
+            "size": fnt.size, "body_font": body_font, "margin": m}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4. 장면 렌더 — 배경 무빙 + 글자 오버레이 + 그레인/비네트
+# ─────────────────────────────────────────────────────────────────────────────
+def paint_dust(size=(1080, 1920), seed: int = 0):
+    """앞경 플레이팅 — 화면 앞을 느리게 떠다니는 먼지/불티. 깊이감을 만든다."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import random as _rnd
+    W, H = size
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rng = _rnd.Random(4242 + seed)
+    for _ in range(110):
+        x, y = rng.uniform(0, W), rng.uniform(0, H)
+        small = rng.random() < 0.82
+        r = rng.uniform(1.2, 3.8) if small else rng.uniform(9, 18)
+        a = int(rng.uniform(22, 78)) if small else int(rng.uniform(8, 20))
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 246, 232, a))
+    return img.filter(ImageFilter.GaussianBlur(0.7))
+
+
+def _motion(index: int, dur: float) -> dict:
+    """장면별 카메라 움직임. 첫 장면은 '펀치 인'으로 2초 안에 시선을 잡는다."""
+    pick = index % 4
+    if index == 0:
+        return {"kind": "punch", "dx": 0, "dy": 0}
+    if pick == 1:
+        return {"kind": "zoom_in", "dx": 26, "dy": -18}
+    if pick == 2:
+        return {"kind": "zoom_out", "dx": -22, "dy": 16}
+    if pick == 3:
+        return {"kind": "pan_left", "dx": -46, "dy": 0}
+    return {"kind": "pan_right", "dx": 46, "dy": 0}
+
+
+def _zoom_expr(kind: str, frames: int) -> str:
+    if kind == "punch":
+        return f"if(lte(on,{max(1, int(frames * 0.18))}),1.15-0.13*on/{max(1, int(frames * 0.18))},1.02+0.06*(on-{max(1, int(frames * 0.18))})/{max(1, frames)})"
+    if kind == "zoom_out":
+        return f"1.12-0.10*on/{max(1, frames)}"
+    if kind in ("pan_left", "pan_right"):
+        return "1.08"
+    return f"1.01+0.09*on/{max(1, frames)}"
+
+
+def _pan_expr(motion: dict, frames: int) -> tuple[str, str]:
+    dx, dy = motion.get("dx", 0), motion.get("dy", 0)
+    if not dx and not dy:
+        return "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    x = f"iw/2-(iw/zoom/2)+({dx})*on/{max(1, frames)}"
+    y = f"ih/2-(ih/zoom/2)+({dy})*on/{max(1, frames)}"
+    return x, y
+
+
+def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
+                 dur: float, size=(1080, 1920), tag: str = "s") -> dict:
+    """장면 1개 → 무음 mp4(글자·무빙 포함)."""
+    ff = ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    W, H = size
+    durs = max(1.0, float(dur))
+    frames = max(2, int(round(durs * FPS)))
+
+    bw, bh = int(round(W * BG_SUPERSAMPLE)), int(round(H * BG_SUPERSAMPLE))
+    bg_path = os.path.join(workdir, f"{tag}{index}_bg.png")
+    if not os.path.exists(bg_path):
+        paint_background(ch, size=(bw, bh), index=index, seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
+
+    align = str((ch.get("theme") or {}).get("layout") or "center")
+    align = "center" if align == "center" else "left"
+
+    head = str(scene.get("head") or "")
+    kicker = str(scene.get("kicker") or "")
+    sub = str(scene.get("sub") or "")
+    en = str(scene.get("en") or "")
+
+    # 고정 레이어(킥커 + 꼬리)와 구절 레이어를 따로 — 구절만 갈아 끼운다.
+    layers: list[dict] = []
+    dust_path = os.path.join(workdir, f"{tag}{index}_dust.png")
+    paint_dust((W, H), seed=index * 13 + 5).save(dust_path, "PNG")
+    layers.append({"path": dust_path, "a": 0.0, "b": durs, "drift": 0,
+                   "yexpr": f"(t/{durs:.3f})*{int(H * 0.035)}"})
+    static_top = paint_text_layer(ch, size=(W, H), head=None, kicker=kicker, index=index,
+                                  total=total, show_kicker=True, show_foot=True, align=align)
+    top_path = os.path.join(workdir, f"{tag}{index}_top.png")
+    static_top.save(top_path, "PNG")
+    layers.append({"path": top_path, "a": 0.0, "b": durs, "drift": 0})
+
+    phrases: list[str] = []
+    if head.strip():
+        lay = layout_head(ch, head, size=(W, H))
+        lines = lay["lines"]
+        nl = max(1, len(lines))
+        if nl == 1:
+            groups = [1]
+        elif nl <= 4:
+            groups = list(range(1, nl + 1))
+        else:
+            step = nl / 4.0
+            groups = sorted({max(1, int(round(step * k))) for k in range(1, 5)})
+        prev = 0
+        each = durs / max(1, len(groups))
+        for i, upto in enumerate(groups):
+            img = paint_text_layer(
+                ch, size=(W, H), lines=lines[:upto], fnt=lay["font"], block_top=lay["block_top"],
+                sub=(sub if i == len(groups) - 1 else ""),
+                en=(en if i == len(groups) - 1 else ""),
+                index=index, total=total, show_kicker=False, show_foot=False, align=align)
+            p = os.path.join(workdir, f"{tag}{index}_p{i}.png")
+            img.save(p, "PNG")
+            phrases.append(" ".join(lines[prev:upto]))
+            prev = upto
+            a = i * each
+            b = durs if i == len(groups) - 1 else (i + 1) * each + FADE * 0.5
+            layers.append({"path": p, "a": round(a, 3), "b": round(min(durs, b), 3), "drift": 22})
+
+    motion = _motion(index, durs)
+    zexpr = _zoom_expr(motion["kind"], frames)
+    xexpr, yexpr = _pan_expr(motion, frames)
+
+    cmd = [ff, "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{durs:.3f}",
+           "-i", bg_path]
+    for lay in layers:
+        cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{durs:.3f}", "-i", lay["path"]]
+
+    fc = [f"[0:v]scale={bw}:{bh},zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}':d={frames}:"
+          f"s={W}x{H}:fps={FPS},setsar=1[bgv]"]
+    last = "bgv"
+    for i, lay in enumerate(layers):
+        a, b, drift = lay["a"], lay["b"], lay["drift"]
+        fin = min(FADE, max(0.12, (b - a) * 0.35))
+        fout = min(FADE, max(0.12, (b - a) * 0.30))
+        chain = (f"[{i + 1}:v]format=rgba,"
+                 f"fade=t=in:st={a:.3f}:d={fin:.3f}:alpha=1,"
+                 f"fade=t=out:st={max(a, b - fout):.3f}:d={fout:.3f}:alpha=1[l{i}]")
+        fc.append(chain)
+        if lay.get("yexpr"):
+            yexpr_l = f"'{lay['yexpr']}'"
+        else:
+            yexpr_l = f"'(1-min(1,max(0,(t-{a:.3f})/0.55)))*{drift}'" if drift else "0"
+        fc.append(f"[{last}][l{i}]overlay=x=0:y={yexpr_l}:enable='between(t,{a:.3f},{b:.3f})'[o{i}]")
+        last = f"o{i}"
+
+    # 필름 텍스처 — 약한 그레인 + 비네트 + 색보정. 마지막에 yuv420p.
+    fc.append(f"[{last}]eq=contrast=1.05:saturation=1.06:gamma=0.985,"
+              f"vignette=angle=PI/4.6,noise=alls=5:allf=t+u,format=yuv420p[vout]")
+
+    seg = os.path.join(workdir, f"{tag}{index}.mp4")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-t", f"{durs:.3f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
+            "-profile:v", "high", "-movflags", "+faststart", seg]
+    r = run(cmd)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"장면 {index + 1} 인코딩 실패: {(r.stderr or '')[-400:]}"}
+    return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
+            "phrases": phrases, "motion": motion["kind"], "bg": bg_path}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. 이어 붙이기 — 하드컷이 아니라 xfade 전환
+# ─────────────────────────────────────────────────────────────────────────────
+def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
+                *, xfade: float = XFADE) -> dict:
+    ff = ffmpeg()
+    if not ff:
+        return {"ok": False, "error": "ffmpeg 없음"}
+    if len(segments) == 1:
+        r = run([ff, "-y", "-v", "error", "-i", segments[0], "-c", "copy", out_mp4])
+        return {"ok": True, "path": out_mp4} if r.returncode == 0 else {"ok": False, "error": r.stderr[-300:]}
+
+    trans = ["fade", "smoothleft", "fadeblack", "smoothup"]
+    cmd = [ff, "-y", "-v", "error"]
+    for s in segments:
+        cmd += ["-i", s]
+    fc = []
+    last = "[0:v]"
+    offset = 0.0
+    for i in range(1, len(segments)):
+        offset += durs[i - 1] - xfade
+        t = trans[(i - 1) % len(trans)]
+        out = f"[vx{i}]"
+        fc.append(f"{last}[{i}:v]xfade=transition={t}:duration={xfade:.3f}:offset={max(0.0, offset):.3f}{out}")
+        last = out
+    cmd += ["-filter_complex", ";".join(fc), "-map", last,
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-profile:v", "high", "-r", str(FPS), "-movflags", "+faststart", out_mp4]
+    r = run(cmd)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"전환 결합 실패: {(r.stderr or '')[-400:]}"}
+    return {"ok": True, "path": out_mp4, "seconds": round(sum(durs) - xfade * (len(durs) - 1), 2)}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 6. 음악 — 코드 진행 · 리버브(합성 IR) · 스테레오 · 리미터 (numpy)
+# ─────────────────────────────────────────────────────────────────────────────
+NOTE = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8,
+        "A": 9, "A#": 10, "B": 11}
+PROG: dict[str, list[list[tuple[int, int]]]] = {
+    # (반음, 옥타브)
+    "ambient_night": [[(-3, 3), (0, 4), (4, 4), (7, 4)],
+                      [(-4, 3), (0, 3), (3, 4), (7, 4)],
+                      [(-8, 3), (-1, 3), (2, 4), (7, 4)],
+                      [(-5, 3), (-1, 4), (2, 4), (6, 4)]],
+    "lofi_piano": [[(0, 4), (4, 4), (7, 4), (11, 4)],
+                   [(-3, 3), (0, 4), (4, 4), (7, 4)],
+                   [(-4, 3), (0, 4), (3, 4), (7, 4)],
+                   [(-5, 3), (-1, 4), (2, 4), (7, 4)]],
+    "soft_focus": [[(0, 4), (7, 4), (11, 4)],
+                   [(-5, 3), (-1, 4), (2, 4)],
+                   [(-3, 3), (0, 4), (7, 4)],
+                   [(-4, 3), (0, 4), (3, 4)]],
+    "warm_calm": [[(-7, 3), (-3, 3), (0, 4), (4, 4)],
+                  [(-9, 3), (-5, 3), (-2, 4), (2, 4)],
+                  [(-4, 3), (0, 4), (3, 4), (7, 4)],
+                  [(-5, 3), (-1, 4), (2, 4), (6, 4)]],
+}
+STYLE_MIX = {"ambient_night": (0.34, 0.30, 0.20, 0.030),
+             "lofi_piano": (0.30, 0.44, 0.22, 0.022),
+             "soft_focus": (0.30, 0.34, 0.26, 0.016),
+             "warm_calm": (0.32, 0.28, 0.26, 0.020)}
+
+
+def _hz(semi: int, octave: int) -> float:
+    return 440.0 * (2 ** ((semi - 9) / 12.0 + (octave - 4)))
+
+
+def _lowpass(x, sr: int, cut: float):
+    """주파수 영역 1차 로우패스 — 패드를 부드럽게(톱니 느낌 제거)."""
+    import numpy as np
+    n = len(x)
+    X = np.fft.rfft(x)
+    f = np.fft.rfftfreq(n, 1 / sr)
+    H = 1.0 / np.sqrt(1.0 + (f / max(20.0, cut)) ** 2)
+    return np.fft.irfft(X * H, n)
+
+
+def _reverb(x, sr: int, tau: float = 2.6, wet: float = 0.30, seed: int = 1):
+    """합성 임펄스 응답(지수 감쇠 노이즈)으로 공간감을 만든다 — 음반의 '방'. """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    ir_len = int(sr * min(4.0, tau * 1.6))
+    t = np.arange(ir_len) / sr
+    ir = rng.normal(0, 1, ir_len) * np.exp(-t / tau)
+    ir[: int(0.012 * sr)] *= np.linspace(0, 1, int(0.012 * sr))
+    ir /= max(1e-9, np.sqrt(np.sum(ir ** 2)))
+    n = len(x) + ir_len - 1
+    nfft = 1 << (n - 1).bit_length()
+    wet_sig = np.fft.irfft(np.fft.rfft(x, nfft) * np.fft.rfft(ir, nfft), nfft)[: len(x)]
+    return (1 - wet) * x + wet * wet_sig
+
+
+def compose_music(style: str, seconds: float, sr: int = 44100, *, seed: int = 711739):
+    """채널 스타일에 맞춘 곡 한 판. 패드 + 플럭 아르페지오 + 서브베이스 + 심벌 + 에어."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    n = int(seconds * sr)
+    t = np.arange(n) / sr
+    pad_amt, pluck_amt, bass_amt, air_amt = STYLE_MIX.get(style, STYLE_MIX["ambient_night"])
+    prog = PROG.get(style, PROG["ambient_night"])
+    seg = seconds / len(prog)
+
+    pad = np.zeros(n)
+    pluck = np.zeros(n)
+    bass = np.zeros(n)
+    bell = np.zeros(n)
+
+    for ci, chord in enumerate(prog):
+        i0, i1 = int(ci * seg * sr), min(n, int((ci + 1) * seg * sr))
+        if i1 <= i0:
+            continue
+        ln = i1 - i0
+        local = np.arange(ln) / sr
+        env = np.ones(ln)
+        a = int(min(1.6, seg * 0.45) * sr)
+        r = int(min(1.5, seg * 0.40) * sr)
+        if a > 1:
+            env[:a] = np.sin(np.linspace(0, math.pi / 2, a)) ** 2
+        if r > 1:
+            env[-r:] *= np.cos(np.linspace(0, math.pi / 2, r)) ** 2
+        for (semi, octv) in chord:
+            f0 = _hz(semi, octv)
+            for det in (0.9975, 1.0, 1.0025):
+                pad[i0:i1] += 0.55 * np.sin(2 * np.pi * f0 * det * local + rng.uniform(0, 6.28))
+            pad[i0:i1] += 0.18 * np.sin(2 * np.pi * f0 * 2 * local)
+        pad[i0:i1] *= env / max(1, len(chord))
+
+        # 플럭 아르페지오 — 8분음표로 화음을 굴린다.
+        bpm = {"lofi_piano": 72, "soft_focus": 78, "ambient_night": 60, "warm_calm": 64}.get(style, 70)
+        step = 60.0 / bpm / 2
+        k = 0
+        for tt in np.arange(0, seg - 0.05, step):
+            semi, octv = chord[k % len(chord)]
+            k += 1
+            f = _hz(semi, octv + 1)
+            start = int(tt * sr)
+            if start >= ln:
+                break
+            pl = np.arange(ln - start) / sr
+            dec = np.exp(-pl * (3.4 if style == "lofi_piano" else 2.4))
+            tone = (np.sin(2 * np.pi * f * pl) + 0.34 * np.sin(2 * np.pi * f * 2 * pl)
+                    + 0.12 * np.sin(2 * np.pi * f * 3 * pl))
+            pluck[i0 + start:i1] += 0.30 * dec[: i1 - (i0 + start)] * tone[: i1 - (i0 + start)]
+
+        # 서브 베이스 — 근음 한 옥타브 아래, 아주 낮게.
+        root = _hz(chord[0][0], chord[0][1] - 1)
+        bass[i0:i1] += 0.32 * env * np.sin(2 * np.pi * root * local)
+
+        # 심벌/벨 — 구간 첫머리에 한 번, 긴 잔향.
+        if ci % 2 == 0:
+            f = _hz(chord[-1][0], chord[-1][1] + 1)
+            pl = np.arange(ln) / sr
+            bell[i0:i1] += 0.10 * np.exp(-pl * 1.2) * np.sin(2 * np.pi * f * pl)
+
+    pad = _lowpass(pad, sr, 2600 if style != "soft_focus" else 3200)
+    pluck = _lowpass(pluck, sr, 5200)
+    bass = _lowpass(bass, sr, 180)
+
+    # 에어 — 아주 옅은 노이즈 베드(비·방 공기). 1/f 근사로 부드럽게.
+    white = rng.normal(0, 1, n)
+    air = _lowpass(white, sr, 900) * 3.0
+
+    mix = pad_amt * pad + pluck_amt * pluck + bass_amt * bass + bell + air_amt * air
+    mix = _reverb(mix, sr, tau=2.8 if style == "ambient_night" else 2.0, wet=0.32, seed=seed)
+
+    # 페이드 인/아웃(곡의 시작과 끝을 '열고 닫는다')
+    fin, fout = int(1.2 * sr), int(2.0 * sr)
+    if fin + fout < n:
+        mix[:fin] *= np.linspace(0, 1, fin) ** 1.4
+        mix[-fout:] *= np.cos(np.linspace(0, math.pi / 2, fout)) ** 1.2
+
+    # 스테레오 — 좌우에 다른 리버브와 8ms 지연(Haas)으로 폭을 준다.
+    left = _reverb(mix, sr, tau=2.2, wet=0.18, seed=seed + 11)
+    right = np.roll(_reverb(mix, sr, tau=2.5, wet=0.18, seed=seed + 23), int(0.008 * sr))
+    st = np.stack([left, right], axis=1)
+
+    # 소프트 리미터 → -16 dBFS 근처로 프리마스터(최종 음량은 loudnorm 2패스가 잡는다).
+    peak = float(np.max(np.abs(st))) or 1.0
+    st = np.tanh(st / peak * 1.4) / math.tanh(1.4)
+    st *= 0.72
+    return st.astype(np.float32)
+
+
+def write_wav(path: str, stereo, sr: int = 44100) -> dict:
+    import numpy as np
+    pcm = np.clip(stereo * 32767, -32768, 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(pcm.shape[1] if pcm.ndim > 1 else 1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+    return {"ok": True, "path": path, "seconds": round(len(pcm) / sr, 2)}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 7. 내레이션 (edge-tts · 신경망 음성) + 덕킹 + 라우드니스 마스터
+# ─────────────────────────────────────────────────────────────────────────────
+def _tts_cache_dir(workdir: str) -> str:
+    d = os.path.join(workdir, "_tts")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def speak(text: str, out_mp3: str, *, lang: str = "ko", rate: str = "-10%",
+          pitch: str = "-6Hz") -> dict:
+    """한 문장을 신경망 음성으로. 같은 문장은 캐시한다(회차 반복 시 비용 0)."""
+    if os.path.exists(out_mp3) and os.path.getsize(out_mp3) > 1500:
+        return {"ok": True, "path": out_mp3, "cached": True}
+    voice = VOICE.get(lang, VOICE["ko"])
+    cmd = [sys.executable, "-m", "edge_tts", "--voice", voice, f"--rate={rate}",
+           f"--pitch={pitch}", "--text", text, "--write-media", out_mp3]
+    try:
+        r = run(cmd, timeout=120)
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+    if r.returncode != 0 or not os.path.exists(out_mp3) or os.path.getsize(out_mp3) < 1500:
+        return {"ok": False, "error": (r.stderr or r.stdout or "")[-200:]}
+    return {"ok": True, "path": out_mp3}
+
+
+def audio_seconds(path: str) -> float:
+    fp = ffprobe()
+    r = run([fp, "-v", "quiet", "-show_entries", "format=duration", "-of", "csv=p=0", path], timeout=60)
+    try:
+        return float((r.stdout or "0").strip() or 0)
+    except ValueError:
+        return 0.0
+
+
+def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[float],
+                   max_total: float = 58.0) -> dict:
+    """장면별 문장 → 음성 클립 + 장면 길이. 말이 끝난 뒤 반 박자 호흡을 남긴다."""
+    lang = str((ch.get("global") or {}).get("primary") or ch.get("language") or "ko")
+    slides = list(script.get("slides") or [])
+    cache = _tts_cache_dir(workdir)
+    rates = ("-10%", "-6%", "-2%", "+4%")
+    last_err = ""
+    for rate in rates:
+        clips, durs = [], []
+        for i, sl in enumerate(slides):
+            txt = str(sl.get("say") if "say" in sl else sl.get("head") or "")
+            txt = re.sub(r"\s*[\n—–]\s*", " ", txt).strip()
+            if not txt:
+                clips.append("")
+                durs.append(base_durs[i] if i < len(base_durs) else 4.0)
+                continue
+            key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:40]
+            out = os.path.join(cache, f"{lang}-{abs(hash(txt)) % 99999}-{key}-{rate.strip('%+-')}.mp3")
+            c = speak(txt, out, lang=lang, rate=rate)
+            if not c.get("ok"):
+                last_err = c.get("error") or ""
+                clips.append("")
+                durs.append(base_durs[i] if i < len(base_durs) else 4.0)
+                continue
+            d = audio_seconds(c["path"])
+            clips.append(c["path"])
+            durs.append(round(max(1.8, d + 0.42), 2))
+        total = sum(durs)
+        if total <= max_total:
+            if not any(clips):
+                return {"ok": False, "error": "내레이션 음성 0건 — " + (last_err or "edge-tts 실패")}
+            return {"ok": True, "clips": clips, "durs": durs, "seconds": round(total, 2),
+                    "lang": lang, "rate": rate, "voice": VOICE.get(lang)}
+    return {"ok": False, "error": f"내레이션이 {max_total}초를 넘습니다 — " + (last_err or "문장이 깁니다")}
+
+
+def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, sr: int = 44100) -> dict:
+    """문장 음성을 장면 시작점에 놓고, 문장 사이에 자연스러운 호흡을 둔다."""
+    import numpy as np
+    ff = ffmpeg()
+    total = float(sum(durs))
+    buf = np.zeros(int(round(total * sr)) + sr, dtype=np.float32)
+    t = 0.0
+    for clip, d in zip(clips, durs):
+        if clip and os.path.exists(clip):
+            r = run([ff, "-v", "quiet", "-i", clip, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"], timeout=180)
+            if r.returncode == 0 and r.stdout:
+                pcm = np.frombuffer(r.stdout, dtype="<f4").copy()
+                fade = int(0.02 * sr)
+                if len(pcm) > fade * 2:
+                    pcm[:fade] *= np.linspace(0, 1, fade)
+                    pcm[-fade:] *= np.linspace(1, 0, fade)
+                i0 = int(round((t + 0.10) * sr))
+                i1 = min(len(buf), i0 + len(pcm))
+                buf[i0:i1] += pcm[:i1 - i0]
+        t += d
+    peak = float(np.max(np.abs(buf))) or 1.0
+    buf = buf / peak * 0.80
+    return write_wav(out_wav, np.stack([buf, buf], axis=1), sr)
+
+
+def _loudnorm_measure(path: str, *, target_i=-14.0, tp=-1.2, lra=11.0) -> dict:
+    ff = ffmpeg()
+    r = run([ff, "-hide_banner", "-nostats", "-i", path, "-af",
+             f"loudnorm=I={target_i}:TP={tp}:LRA={lra}:print_format=json", "-f", "null", "-"], timeout=600)
+    txt = (r.stderr or "") + (r.stdout or "")
+    m = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", txt, flags=re.S)
+    if not m:
+        return {"ok": False}
+    try:
+        j = json.loads(m[-1])
+        return {"ok": True, **{k: j.get(k) for k in
+                               ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")}}
+    except Exception:                                     # noqa: BLE001
+        return {"ok": False}
+
+
+def master(path_in: str, path_out: str, *, target_i=-14.0, tp=-1.2) -> dict:
+    """loudnorm 2패스 — 유튜브 기준(-14 LUFS)으로 음량을 고정한다(음반 마스터링)."""
+    ff = ffmpeg()
+    m = _loudnorm_measure(path_in, target_i=target_i, tp=tp)
+    if m.get("ok"):
+        af = (f"loudnorm=I={target_i}:TP={tp}:LRA=11:measured_I={m['input_i']}:"
+              f"measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+              f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    else:
+        af = f"loudnorm=I={target_i}:TP={tp}:LRA=11"
+    r = run([ff, "-y", "-v", "error", "-i", path_in, "-af", af, "-ar", "44100", "-ac", "2",
+             "-c:a", "pcm_s16le", path_out], timeout=600)
+    if r.returncode != 0:
+        return {"ok": False, "error": (r.stderr or "")[-300:]}
+    return {"ok": True, "path": path_out, "measured": m if m.get("ok") else None}
+
+
+def mix_audio(music_wav: str, narration_wav: str, out_wav: str, *, duck: bool = True) -> dict:
+    """음악 위에 내레이션 — 말할 때 음악이 실제로 내려간다(sidechaincompress)."""
+    ff = ffmpeg()
+    if not os.path.exists(music_wav):
+        return {"ok": False, "error": "음악 없음"}
+    if not (narration_wav and os.path.exists(narration_wav)):
+        r = run([ff, "-y", "-v", "error", "-i", music_wav, "-c:a", "pcm_s16le", out_wav], timeout=300)
+        return {"ok": True, "path": out_wav} if r.returncode == 0 else {"ok": False, "error": r.stderr[-200:]}
+    if duck:
+        fc = ("[0:a]volume=0.85[m];[1:a]volume=1.0,asplit=2[n1][n2];"
+              "[m][n2]sidechaincompress=threshold=0.045:ratio=9:attack=12:release=420:makeup=1[duck];"
+              "[duck][n1]amix=inputs=2:duration=longest:normalize=0[aout]")
+    else:
+        fc = ("[0:a]volume=0.22[m];[1:a]volume=1.0[n];"
+              "[m][n]amix=inputs=2:duration=longest:normalize=0[aout]")
+    r = run([ff, "-y", "-v", "error", "-i", music_wav, "-i", narration_wav,
+             "-filter_complex", fc, "-map", "[aout]", "-ar", "44100", "-ac", "2",
+             "-c:a", "pcm_s16le", out_wav], timeout=600)
+    if r.returncode != 0:
+        return {"ok": False, "error": f"믹스 실패: {(r.stderr or '')[-300:]}"}
+    return {"ok": True, "path": out_wav}
+
+
+def mux(video_mp4: str, audio: str, out_mp4: str, *, bitrate: str = "192k") -> dict:
+    ff = ffmpeg()
+    r = run([ff, "-y", "-v", "error", "-i", video_mp4, "-i", audio,
+             "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", bitrate,
+             "-ar", "44100", "-ac", "2", "-shortest", "-movflags", "+faststart", out_mp4], timeout=600)
+    if r.returncode != 0:
+        return {"ok": False, "error": (r.stderr or "")[-300:]}
+    return {"ok": True, "path": out_mp4}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 8. 검증 — '정지 화면이 아님'까지 수치로 확인한다
+# ─────────────────────────────────────────────────────────────────────────────
+def probe(path: str) -> dict:
+    fp = ffprobe()
+    r = run([fp, "-v", "quiet", "-print_format", "json", "-show_format", "-show_streams", path], timeout=120)
+    if r.returncode != 0:
+        return {"ok": False, "error": (r.stderr or "")[-200:]}
+    j = json.loads(r.stdout or "{}")
+    st = j.get("streams") or []
+    v = next((s for s in st if s.get("codec_type") == "video"), None)
+    a = next((s for s in st if s.get("codec_type") == "audio"), None)
+    fmt = j.get("format") or {}
+    fps = 0.0
+    if v and v.get("avg_frame_rate") and "/" in v["avg_frame_rate"]:
+        num, den = v["avg_frame_rate"].split("/")
+        fps = round(float(num) / max(1.0, float(den)), 2)
+    return {"ok": True, "duration": round(float(fmt.get("duration") or 0), 2),
+            "bitrate_kbps": round(float(fmt.get("bit_rate") or 0) / 1000.0, 1),
+            "vcodec": (v or {}).get("codec_name", ""), "width": (v or {}).get("width", 0),
+            "height": (v or {}).get("height", 0), "fps": fps,
+            "acodec": (a or {}).get("codec_name", ""), "achannels": (a or {}).get("channels", 0),
+            "asr": (a or {}).get("sample_rate", ""), "size": int(fmt.get("size") or 0)}
+
+
+def loudness(path: str) -> dict:
+    ff = ffmpeg()
+    r = run([ff, "-hide_banner", "-nostats", "-i", path, "-map", "0:a:0",
+             "-af", "ebur128=peak=true", "-f", "null", "-"], timeout=600)
+    txt = (r.stderr or "") + (r.stdout or "")
+    i_m = re.findall(r"I:\s*(-?\d+\.\d+)\s*LUFS", txt)
+    tp_m = re.findall(r"Peak:\s*(-?\d+\.\d+)\s*dBFS", txt)
+    lra_m = re.findall(r"LRA:\s*(-?\d+\.\d+)\s*LU", txt)
+    return {"ok": bool(i_m), "integrated_lufs": float(i_m[-1]) if i_m else None,
+            "true_peak_dbfs": float(tp_m[-1]) if tp_m else None,
+            "lra_lu": float(lra_m[-1]) if lra_m else None}
+
+
+def frame_at(mp4: str, at: float, out_png: str) -> str:
+    ff = ffmpeg()
+    run([ff, "-y", "-v", "quiet", "-ss", f"{max(0.0, at):.3f}", "-i", mp4, "-frames:v", "1", out_png], timeout=120)
+    return out_png if os.path.exists(out_png) else ""
+
+
+def motion_score(mp4: str, workdir: str, *, at: float = 0.6) -> float:
+    """0.5초 간격 두 프레임의 평균 차분 — 켄번즈 무빙이 실제로 있는지(정지 슬라이드 검출)."""
+    import numpy as np
+    from PIL import Image
+    fa = frame_at(mp4, at, os.path.join(workdir, f"_m{at:.2f}a.png"))
+    fb = frame_at(mp4, at + 0.5, os.path.join(workdir, f"_m{at:.2f}b.png"))
+    if not (fa and fb):
+        return 0.0
+    ia = np.asarray(Image.open(fa).convert("L"), dtype=np.int16)
+    ib = np.asarray(Image.open(fb).convert("L"), dtype=np.int16)
+    return round(float(np.abs(ia - ib).mean()), 3)
+
+
+def text_ink(mp4: str, at: float, bg_png: str, workdir: str) -> float:
+    """배경(글자 없음)과 비교한 글자 픽셀 비율 — 자막이 실제로 화면에 있는지."""
+    import numpy as np
+    from PIL import Image
+    fr = frame_at(mp4, at, os.path.join(workdir, f"_ink{at:.1f}.png"))
+    if not fr or not os.path.exists(bg_png):
+        return 0.0
+    a = Image.open(fr).convert("RGB")
+    b = Image.open(bg_png).convert("RGB").resize(a.size)
+    d = np.abs(np.asarray(a, dtype=np.int16) - np.asarray(b, dtype=np.int16)).mean(axis=2)
+    return round(float((d > 26).mean()), 4)
+
+
+def verify(mp4: str, *, size=(1080, 1920), expect_seconds: float | None = None,
+           bg_pngs: list[str] | None = None, workdir: str = ".") -> dict:
+    problems: list[str] = []
+    p = probe(mp4)
+    if not p.get("ok"):
+        return {"ok": False, "problems": [p.get("error") or "ffprobe 실패"]}
+    if p["vcodec"] != "h264":
+        problems.append(f"영상 코덱 {p['vcodec']}")
+    if (p["width"], p["height"]) != tuple(size):
+        problems.append(f"해상도 {p['width']}×{p['height']} (요구 {size[0]}×{size[1]})")
+    if p["fps"] < 29.5:
+        problems.append(f"fps {p['fps']}")
+    if p["acodec"] != "aac":
+        problems.append(f"오디오 코덱 {p['acodec']}")
+    if p["achannels"] != 2:
+        problems.append(f"오디오 채널 {p['achannels']}")
+    if p["bitrate_kbps"] < 1200:
+        problems.append(f"비트레이트 낮음 {p['bitrate_kbps']}kbps")
+    if expect_seconds and abs(p["duration"] - expect_seconds) > 2.0:
+        problems.append(f"길이 {p['duration']}초 (계획 {expect_seconds}초)")
+    lv = loudness(mp4)
+    if not lv.get("ok"):
+        problems.append("라우드니스 측정 실패")
+    else:
+        if lv["integrated_lufs"] is None or lv["integrated_lufs"] <= -30:
+            problems.append(f"거의 무음({lv['integrated_lufs']} LUFS)")
+        elif abs(lv["integrated_lufs"] - (-14.0)) > 3.0:
+            problems.append(f"음량 기준 밖({lv['integrated_lufs']} LUFS, 목표 -14)")
+        if lv["true_peak_dbfs"] is not None and lv["true_peak_dbfs"] > -0.2:
+            problems.append(f"트루피크 초과({lv['true_peak_dbfs']} dBFS)")
+    ms = motion_score(mp4, workdir)
+    if ms < 0.35:
+        problems.append(f"정지 화면 의심(프레임 차분 {ms})")
+    inks = []
+    if bg_pngs:
+        n = len(bg_pngs)
+        span = max(1.0, p["duration"] - 0.6)
+        for i, bg in enumerate(bg_pngs):
+            at = span * (i + 0.5) / n
+            inks.append(text_ink(mp4, at, bg, workdir))
+        if inks and max(inks) < 0.004:
+            problems.append(f"글자 픽셀 부족 {inks}")
+    return {"ok": not problems, "problems": problems, "probe": p, "loudness": lv,
+            "motion": ms, "text_ink": inks}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 9. 전체 렌더
+# ─────────────────────────────────────────────────────────────────────────────
+def scene_durations(script: dict, *, narration: dict | None = None) -> list[float]:
+    base = script.get("slide_sec")
+    try:
+        base = float(base) if base else (2.8 if script.get("format") == "book_fact_20s" else 4.6)
+    except (TypeError, ValueError):
+        base = 4.6
+    durs = []
+    for sl in script.get("slides") or []:
+        try:
+            durs.append(max(1.6, min(9.0, float(sl.get("sec") or base))))
+        except (TypeError, ValueError):
+            durs.append(base)
+    if narration and narration.get("ok") and len(narration.get("durs") or []) == len(durs):
+        durs = [max(1.6, float(x)) for x in narration["durs"]]
+    return durs
+
+
+def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
+           size=(1080, 1920), narration: dict | None = None, with_narration: bool = True,
+           keep: bool = True) -> dict:
+    """채널·문안 → 시네마틱 mp4. 내레이션은 narration(dict)을 주거나 여기서 만든다."""
+    os.makedirs(workdir, exist_ok=True)
+    if not ffmpeg():
+        return {"ok": False, "stage": "환경", "error": "ffmpeg 없음"}
+    slides = list(script.get("slides") or [])
+    if not slides:
+        return {"ok": False, "stage": "문안", "error": "장면 없음"}
+    base_durs = scene_durations(script)
+    if narration is None and with_narration and (ch.get("audio") or {}).get("narration"):
+        narration = plan_narration(script, ch, workdir, base_durs=base_durs)
+        if not narration.get("ok"):
+            return {"ok": False, "stage": "내레이션", "error": narration.get("error")}
+    durs = scene_durations(script, narration=narration)
+
+    scenes = []
+    for i, sl in enumerate(slides):
+        r = render_scene(ch, sl, workdir, index=i, total=len(slides), dur=durs[i], size=size)
+        if not r.get("ok"):
+            return {"ok": False, "stage": f"장면 {i + 1}", "error": r.get("error")}
+        scenes.append(r)
+        log(f"장면 {i + 1}/{len(slides)} · {durs[i]:.1f}s · {r.get('motion')} · 구절 {len(r.get('phrases') or [])}")
+
+    silent = os.path.join(workdir, "silent.mp4")
+    j = join_scenes([s["path"] for s in scenes], durs, silent)
+    if not j.get("ok"):
+        return {"ok": False, "stage": "전환", "error": j.get("error")}
+    total = float(j.get("seconds") or sum(durs))
+
+    # ── 소리 ──
+    style = str((ch.get("audio") or {}).get("style") or "ambient_night")
+    music_wav = os.path.join(workdir, "music.wav")
+    write_wav(music_wav, compose_music(style, total + 0.6))
+    narr_wav = ""
+    if narration and narration.get("ok"):
+        narr_wav = os.path.join(workdir, "narration.wav")
+        bn = build_narration_wav(narration["clips"], durs, narr_wav)
+        if not bn.get("ok"):
+            return {"ok": False, "stage": "내레이션 합성", "error": bn.get("error")}
+    premix = os.path.join(workdir, "premix.wav")
+    mx = mix_audio(music_wav, narr_wav, premix)
+    if not mx.get("ok"):
+        return {"ok": False, "stage": "오디오 믹스", "error": mx.get("error")}
+    mastered = os.path.join(workdir, "mastered.wav")
+    mt = master(premix, mastered)
+    if not mt.get("ok"):
+        return {"ok": False, "stage": "마스터링", "error": mt.get("error")}
+
+    muxed = mux(silent, mastered, out_mp4)
+    if not muxed.get("ok"):
+        return {"ok": False, "stage": "합치기", "error": muxed.get("error")}
+
+    ver = verify(out_mp4, size=size, expect_seconds=round(total, 2),
+                 bg_pngs=[s["bg"] for s in scenes], workdir=workdir)
+    result = {"ok": bool(ver["ok"]), "video": out_mp4, "seconds": round(total, 2),
+              "bytes": os.path.getsize(out_mp4) if os.path.exists(out_mp4) else 0,
+              "verify": ver, "scenes": [{"motion": s["motion"], "phrases": s["phrases"],
+                                          "seconds": s["seconds"]} for s in scenes],
+              "narration": ({"voice": narration.get("voice"), "rate": narration.get("rate"),
+                             "lang": narration.get("lang")} if narration and narration.get("ok") else None),
+              "audio": {"style": style, "mastered": mt.get("measured")},
+              "size": list(size), "at": now().isoformat(timespec="seconds")}
+    if not keep:
+        for s in scenes:
+            for f in [s["path"], s["bg"]] + [p for p in os.listdir(workdir) if p.startswith("_")]:
+                try:
+                    os.remove(os.path.join(workdir, f))
+                except OSError:
+                    pass
+    return result
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 10. CLI
+# ─────────────────────────────────────────────────────────────────────────────
+def _selftest_script() -> tuple[dict, dict]:
+    ch = {"name": "Cinema Lab", "handle": "@cinema.lab",
+          "theme": {"bg_top": "#101a2b", "bg_bottom": "#04060c", "accent": "#ffd29a",
+                    "accent_ink": "#241703", "ink": "#f7f5ef", "ink_sub": "#b9b2a6",
+                    "font_head": "NanumGothic-Bold", "font_body": "IBMPlexSansKR-Regular",
+                    "layout": "center"},
+          "audio": {"style": "ambient_night"}, "global": {"primary": "ko"}}
+    script = {"id": "cinema-selftest", "title": "시네마 엔진 자체 시험",
+              "slides": [
+                  {"kicker": "CINEMA", "head": "밤이 깊어질수록\n소리는 가까워진다", "sub": "켄번즈 무빙 · 키네틱 타이포", "en": "Cinematic test"},
+                  {"kicker": "01", "head": "카메라가\n숨을 쉰다", "sub": "줌 · 팬 · 그레인", "en": "Camera breathes"},
+                  {"kicker": "02", "head": "글자는 박자에\n맞춰 올라온다", "sub": "구절 단위 페이드", "en": "Kinetic type"},
+                  {"kicker": "03", "head": "끝은 여운으로\n닫는다", "sub": "-14 LUFS 마스터", "en": "Loudness mastered"},
+              ]}
+    return ch, script
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="시네마틱 영상 엔진")
+    ap.add_argument("--channel", default="", help="data/youtube-channels.json 채널 키")
+    ap.add_argument("--script", default="", help="문안 id")
+    ap.add_argument("--out", default="", help="출력 mp4 경로")
+    ap.add_argument("--size", default="1080x1920", help="1080x1920(쇼츠) · 1920x1080(롱폼)")
+    ap.add_argument("--no-narration", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--json", default="", help="결과 JSON 저장 경로")
+    a = ap.parse_args()
+
+    size = tuple(int(x) for x in a.size.lower().split("x"))  # type: ignore[assignment]
+    if a.selftest:
+        ch, script = _selftest_script()
+        out = a.out or os.path.join("/tmp", "cinema_selftest.mp4")
+        wd = os.path.join("/tmp", "cinema_selftest_work")
+    else:
+        cfg = load(CONFIG, {})
+        ch = (cfg.get("channels") or {}).get(a.channel)
+        if not ch:
+            print(f"채널 없음: {a.channel}")
+            return 2
+        script = next((s for s in (ch.get("scripts") or []) if s.get("id") == a.script), None)
+        if not script:
+            script = (ch.get("scripts") or [{}])[0]
+        out = a.out or os.path.join("/tmp", f"{a.channel}-{script.get('id')}.mp4")
+        wd = os.path.join("/tmp", f"cinema_{a.channel}_{script.get('id')}_work")
+
+    res = render(ch, script, out, wd, size=size, with_narration=(not a.no_narration))
+    print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
+    if a.json:
+        save(a.json, res)
+    return 0 if res.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
