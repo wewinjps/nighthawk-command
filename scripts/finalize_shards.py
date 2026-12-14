@@ -767,7 +767,7 @@ def main() -> int:
             except Exception:
                 pass
         seo_paths = ["shop", "shop.html", "sitemap.xml", "deals.html", "deals", "guides", "live-tools",
-                     "pop-templates", "en", "index.html", "engines.js", "data/seo-status.json"]
+                     "pop-templates", "en", "index.html", "engines.js", "data/seo-status.json", "data/seo-status.js"]
         subprocess.run(["git", "add", "-A"] + seo_paths, cwd=ROOT, check=False,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
