@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-14T20:56:29+09:00",
+ "generated_at": "2026-12-14T21:01:13+09:00",
  "engine": "chromium",
  "summary": {
   "checked": 5,
@@ -16,19 +16,19 @@
    "engine": "chromium",
    "status": 200,
    "title": "새벽엔진 AI 커맨드 센터",
-   "text_len": 5086,
-   "hangul": 2244,
-   "hangul_ratio": 0.4412,
+   "text_len": 5064,
+   "hangul": 2173,
+   "hangul_ratio": 0.4291,
    "replacement_chars": 0,
    "broken_images": 0,
    "images": 2,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-205621-page.png",
+   "screenshot": "browser/verify/20261214-210105-page.png",
    "pixels": {
     "ok": true,
-    "stddev": 31.94,
-    "mean": 23.2
+    "stddev": 31.72,
+    "mean": 23.1
    },
    "overflow_mobile": 2,
    "checks": {
@@ -59,11 +59,46 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-205623-AI.png",
+   "screenshot": "browser/verify/20261214-210107-AI.png",
    "pixels": {
     "ok": true,
-    "stddev": 43.18,
+    "stddev": 43.19,
     "mean": 244.4
+   },
+   "overflow_mobile": 0,
+   "checks": {
+    "status_ok": true,
+    "text": true,
+    "korean": true,
+    "no_console_fatal": true,
+    "no_broken_images": true,
+    "layout": true,
+    "not_blank": true,
+    "assets": true
+   },
+   "ok": true,
+   "failed": []
+  },
+  {
+   "name": "고전 완역 — 『손자병법』(손자) 3장 해설판 · Gutenberg 30일 61위",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-cd-132-121420-121420.html",
+   "kind": "guide",
+   "engine": "chromium",
+   "status": 200,
+   "title": "고전 완역 — 『손자병법』(손자) 3장 해설판 · Gutenberg 30일 61위 | 나이트호크 실전 가이드",
+   "text_len": 4271,
+   "hangul": 1950,
+   "hangul_ratio": 0.4566,
+   "replacement_chars": 0,
+   "broken_images": 0,
+   "images": 0,
+   "overflow": 0,
+   "console_errors": [],
+   "screenshot": "browser/verify/20261214-210109-3-Gutenberg-30-61.png",
+   "pixels": {
+    "ok": true,
+    "stddev": 43.7,
+    "mean": 241.0
    },
    "overflow_mobile": 0,
    "checks": {
@@ -94,7 +129,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-205625-3.png",
+   "screenshot": "browser/verify/20261214-210111-3.png",
    "pixels": {
     "ok": true,
     "stddev": 44.58,
@@ -129,7 +164,7 @@
    "images": 0,
    "overflow": 0,
    "console_errors": [],
-   "screenshot": "browser/verify/20261214-205626-3-Gutenberg-30-54.png",
+   "screenshot": "browser/verify/20261214-210112-3-Gutenberg-30-54.png",
    "pixels": {
     "ok": true,
     "stddev": 43.51,
@@ -148,44 +183,9 @@
    },
    "ok": true,
    "failed": []
-  },
-  {
-   "name": "이모티콘 움직임 3종 대사 — 눈 깜빡·고개 갸웃·통통",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pr-c22-emoji-motion-121416.html",
-   "kind": "guide",
-   "engine": "chromium",
-   "status": 200,
-   "title": "이모티콘 움직임 3종 대사 — 눈 깜빡·고개 갸웃·통통 | 나이트호크 실전 가이드",
-   "text_len": 3836,
-   "hangul": 1771,
-   "hangul_ratio": 0.4617,
-   "replacement_chars": 0,
-   "broken_images": 0,
-   "images": 0,
-   "overflow": 0,
-   "console_errors": [],
-   "screenshot": "browser/verify/20261214-205628-3.png",
-   "pixels": {
-    "ok": true,
-    "stddev": 43.35,
-    "mean": 241.1
-   },
-   "overflow_mobile": 0,
-   "checks": {
-    "status_ok": true,
-    "text": true,
-    "korean": true,
-    "no_console_fatal": true,
-    "no_broken_images": true,
-    "layout": true,
-    "not_blank": true,
-    "assets": true
-   },
-   "ok": true,
-   "failed": []
   }
  ],
- "elapsed_ms": 10200,
+ "elapsed_ms": 11042,
  "policy": "공개 페이지만 봅니다. 로그인·캡차 우회, 타인 계정 접근은 하지 않습니다.",
  "rule": "본문 200자 이상 · 200대 응답 · 깨진 글자 0 · 콘솔 치명오류 0 · 깨진 이미지 0 · 가로 넘침 24px 이하(1280·390) · 빈 화면 아님"
 }
