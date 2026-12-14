@@ -100,7 +100,26 @@ def measure() -> dict:
             "last_error": v.get("last_error") or "",
         })
     eng_used = [e for e in engines if e["total"] > 0]
+    # 2026-12-15 재설계 — 성공률을 '두 가지'로 낸다.
+    #   ① rate          : 누적 성공률(엔진별 평균). 과거 실패가 영원히 남아 **회복되지 않는 숫자**다
+    #                      (한도 소진 429 수천 건이 섞여 있어 실제 현재 능력과 달랐다).
+    #   ② rate_window   : **지금 처리능력** — 최근 실제 호출 60건의 성공률. 한도·죽은모델은 서킷브레이커가
+    #                      먼저 보내므로 이 숫자가 '현재 잘 돌고 있는가'를 말해 준다(기준 완화 0건: 성공/실패를 그대로 셈).
     eng_rate = (sum(e["rate"] for e in eng_used) / len(eng_used)) if eng_used else 0
+    rate_window, win_ok, win_n = 0.0, 0, 0
+    holds: dict = {}
+    try:
+        import factory_engines as FE
+        _log = FE._load(FE.LOG_FILE, {"items": []})
+        _rows = [x for x in (_log.get("items") or [])
+                 if isinstance(x, dict) and str(x.get("stage") or "gen") != "probe"][:60]
+        if _rows:
+            win_n = len(_rows)
+            win_ok = sum(1 for x in _rows if x.get("ok"))
+            rate_window = win_ok / win_n
+        holds = FE.provider_holds()
+    except Exception:                                     # noqa: BLE001
+        pass
     # 2026-12-15: '지금 실제 호출'의 중앙 지연을 쓴다.
     #   전에는 누적 평균(avg_ms)의 중앙값이라, 이미 버려진 느린 엔진(gemma 24초·flash 25초)이 섞여
     #   6,371ms 라는 숫자가 나왔다 — 실제 체감 지연과 달랐다.
@@ -125,7 +144,9 @@ def measure() -> dict:
                     "hold": int(num((tg.get("counts") or {}).get("hold")) or num(hold.get("count")))},
         "speed": {"median_ms": int(med), "p90_ms": p90, "samples": lat_samples,
                   "engines_used": len(eng_used), "run_elapsed_ms": int(num(rs.get("elapsed_ms")))},
-        "engines": {"rate": round(eng_rate, 3), "used": len(eng_used), "total": len(engines)},
+        "engines": {"rate": round(eng_rate, 3), "used": len(eng_used), "total": len(engines),
+                    "rate_window": round(rate_window, 3), "window_ok": win_ok, "window_n": win_n,
+                    "provider_holds": holds},
         "live": {"up": num(live.get("up")), "total": num(live.get("total")), "avg_ms": num(live.get("avg_ms"))},
         "seo": {"pages": num(seo.get("pages_scanned")), "offers": num(seo.get("offers_total")),
                 "sitemap": num(seo.get("sitemap_urls"))},
@@ -232,11 +253,14 @@ def measure_axes(m: dict) -> dict:
         done = int(num((rs.get("today") or {}).get("done")))
     except Exception:                                     # noqa: BLE001
         produced, done = 0, 0
-    rate = min(1.0, float(m["engines"].get("rate") or 0))
+    rate = min(1.0, float(m["engines"].get("rate_window") or m["engines"].get("rate") or 0))
     vol = min(1.0, produced / 200) if produced else 0
     ax["throughput"] = {"score": int(round(vol * 55 + rate * 45)), "produced": produced, "done": done,
                         "engine_rate": round(rate, 3),
-                        "why": f"오늘 생산 {produced}건 · 완료 {done}건 · 엔진 성공률 {rate:.0%}"}
+                        "engine_rate_all": m["engines"].get("rate"),
+                        "window": f"{m['engines'].get('window_ok')}/{m['engines'].get('window_n')}",
+                        "why": (f"오늘 생산 {produced}건 · 완료 {done}건 · 지금 엔진 성공률 {rate:.0%}"
+                                f"(최근 {m['engines'].get('window_n')}회 {m['engines'].get('window_ok')}성공 · 누적 평균 {float(m['engines'].get('rate') or 0):.0%})")}
 
     # ③ 기능 — 라이브 가동 + 핵심 모듈 존재(도구·연동·UI)
     feats = ["scripts/card_completion.py", "scripts/creative_director.py",
