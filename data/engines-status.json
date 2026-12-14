@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T12:07:30+09:00",
+  "updated_at": "2026-12-14T12:17:26+09:00",
   "engines_total": 34,
   "engines_ready": 27,
   "ai": {
@@ -254,16 +254,16 @@
         ],
         "avg_ms": 6415,
         "ok": 31,
-        "fail": 971,
-        "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
+        "fail": 978,
+        "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
         "success_rate": 0.031,
         "last_ok_at": "2026-12-13T18:06:07+09:00",
-        "last_at": "2026-12-14T12:00:40+09:00",
+        "last_at": "2026-12-14T12:08:36+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -289.8,
+        "score": -290.0,
         "rank": 14,
         "speed_ms": 3658,
         "actor": "나이트",
@@ -356,16 +356,16 @@
         ],
         "avg_ms": 22010,
         "ok": 15,
-        "fail": 287,
+        "fail": 290,
         "last_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
-        "success_rate": 0.05,
+        "success_rate": 0.049,
         "last_ok_at": "2026-12-13T18:06:17+09:00",
-        "last_at": "2026-12-14T12:00:41+09:00",
+        "last_at": "2026-12-14T12:08:37+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1050.8,
+        "score": -1051.3,
         "rank": 16,
         "speed_ms": 22076,
         "actor": "나이트",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 25445,
         "ok": 84,
-        "fail": 139,
+        "fail": 142,
         "last_error": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
-        "success_rate": 0.377,
+        "success_rate": 0.372,
         "last_ok_at": "2026-12-14T12:00:34+09:00",
-        "last_at": "2026-12-14T12:00:34+09:00",
+        "last_at": "2026-12-14T12:08:37+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -895.6,
+        "score": -900.6,
         "rank": 15,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -614,18 +614,18 @@
         "env": [
           "OPENROUTER_API_KEY"
         ],
-        "avg_ms": 8721,
-        "ok": 267,
-        "fail": 557,
-        "last_error": "같은 구절 되풀이",
-        "success_rate": 0.324,
-        "last_ok_at": "2026-12-14T12:00:40+09:00",
-        "last_at": "2026-12-14T12:00:40+09:00",
+        "avg_ms": 8749,
+        "ok": 270,
+        "fail": 558,
+        "last_error": "현실성 미달:overpromise",
+        "success_rate": 0.326,
+        "last_ok_at": "2026-12-14T12:08:36+09:00",
+        "last_at": "2026-12-14T12:08:36+09:00",
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -112.0,
+        "score": -111.4,
         "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -878,7 +878,7 @@
         "key": "groq-gptoss-20b",
         "ms": 414
       },
-      "avg_success_rate": 0.544,
+      "avg_success_rate": 0.543,
       "healthy": 22,
       "live": 22,
       "top5": [
@@ -917,7 +917,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-14T12:07:30+09:00",
+    "updated_at": "2026-12-14T12:17:27+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -956,7 +956,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
     "heavy_brains": 11,
     "providers": [
       "Google",
@@ -972,26 +972,27 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-14T12:00:41+09:00",
+      "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-gemma-4-26b",
-        "provider": "Google",
-        "model": "gemma-4-26b-a4b-it"
-      },
-      "verify_score": 62,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 49380,
-      "chars": 2714,
-      "note": "검수 62점 · 현실성 None점 · 보안 True — 기준(85점) 미달로 발행 보류",
+      "ms": 14391,
+      "chars": null,
+      "note": "융합 엔진이 실패 — 최장 초안을 참고로만 남긴다(발행 보류)",
       "brains": [
         {
           "provider": "OpenRouter",
           "model": "meta/muse-ember-1.1:free",
-          "ms": 14458
+          "ms": 13829
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.6-flash",
+          "ms": 76
         }
       ]
     },
@@ -1140,7 +1141,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-14T12:07:30+09:00",
+    "at": "2026-12-14T12:17:27+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [],
@@ -1148,8 +1149,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 2,
-      "waiting_login": 47,
+      "direct_live": 1,
+      "waiting_login": 46,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1173,7 +1174,7 @@
       "필터",
       "발행"
     ],
-    "missing": 234,
+    "missing": 236,
     "sample": [
       {
         "file": "live-published.json",
