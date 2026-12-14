@@ -99,6 +99,13 @@ def _save(path: str, obj) -> None:
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
         f.write("\n")
+    if os.path.basename(path) == "seo-status.json":
+        # 관제판(engines.js)이 fetch 대신 <script> 로 바로 읽는 사본.
+        with open(os.path.join(os.path.dirname(path), "seo-status.js"), "w", encoding="utf-8") as f:
+            f.write("/* 자동 생성 — scripts/seo_commerce.py · fetch 없이 읽는 색인 상태 */\n")
+            f.write("window.NH_SEO_STATUS = ")
+            json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+            f.write(";\n")
 
 
 def esc(t) -> str:
@@ -704,6 +711,7 @@ def run_build() -> dict:
     n = write_sitemap(rows)
     state = _load(STATUS, {})
     changed = [r["loc"] for r in rows if r["lastmod"] == _now().strftime("%Y-%m-%d")]
+    state["engines"] = _load(ENGINES, state.get("engines", {}))
     state.update({
         "updated_at": _now().isoformat(timespec="seconds"),
         "pages_scanned": len(all_pages()),

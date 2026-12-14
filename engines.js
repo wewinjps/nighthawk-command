@@ -163,10 +163,14 @@
   }
 
   function loadSeo() {
-    fetch("data/seo-status.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(renderSeo)
-      .catch(function () { renderSeo(null); });
+    // data/seo-status.js 는 seo_commerce.py 가 JSON 사본으로 만들어 두는 파일이다.
+    // (fetch 가 막히는 환경·서비스워커 캐시에서도 <script> 는 그대로 읽힌다)
+    if (window.NH_SEO_STATUS) { renderSeo(window.NH_SEO_STATUS); return; }
+    var s = document.createElement("script");
+    s.src = "data/seo-status.js?t=" + Date.now();
+    s.onload = function () { renderSeo(window.NH_SEO_STATUS || null); };
+    s.onerror = function () { renderSeo(null); };
+    document.head.appendChild(s);
   }
 
   function load() {
