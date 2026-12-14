@@ -1,29 +1,139 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T08:09:33+09:00",
+  "updated_at": "2026-12-15T08:14:44+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
+    "at": "2026-12-15T08:14:44+09:00",
     "ok": true,
-    "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-    "brain_count": 1,
-    "pool_count": 1,
-    "fused_by": null,
-    "verify_score": null,
+    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "brain_count": 2,
+    "pool_count": 2,
+    "fused_by": {
+      "key": "gemini-31-flash-lite",
+      "provider": "Google",
+      "model": "gemini-3.1-flash-lite"
+    },
+    "verify_score": 90,
     "reality_score": null,
-    "ms": 3989,
-    "chars": null,
-    "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+    "ms": 8291,
+    "chars": 717,
+    "note": "",
     "brains": [
       {
         "provider": "Google",
+        "model": "gemini-3.1-flash-lite",
+        "ms": 2020
+      },
+      {
+        "provider": "Google",
         "model": "gemini-3.5-flash-lite",
-        "ms": 3975
+        "ms": 3124
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-15T08:14:44+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "gemini-31-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "verify_score": 90,
+      "reality_score": null,
+      "ms": 8291,
+      "chars": 717,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2020
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.5-flash-lite",
+          "ms": 3124
+        }
+      ]
+    },
+    {
+      "at": "2026-12-15T08:14:35+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "gemini-31-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "verify_score": 90,
+      "reality_score": null,
+      "ms": 11065,
+      "chars": 1292,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.5-flash-lite",
+          "ms": 2732
+        }
+      ]
+    },
+    {
+      "at": "2026-12-15T08:14:24+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "gemini-31-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "verify_score": 85,
+      "reality_score": null,
+      "ms": 9028,
+      "chars": 804,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 3451
+        }
+      ]
+    },
+    {
+      "at": "2026-12-15T08:14:15+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "groq-gptoss-20b",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "verify_score": 85,
+      "reality_score": 85,
+      "ms": 14230,
+      "chars": 1317,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1141
+        }
+      ]
+    },
     {
       "at": null,
       "ok": true,
@@ -359,95 +469,6 @@
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
           "ms": 6135
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 2314,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 2300
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 8040,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 822
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T08:02:32+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-35-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite"
-      },
-      "verify_score": 92,
-      "reality_score": null,
-      "ms": 4323,
-      "chars": 936,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 1756
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1802
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 7175,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 7053
         }
       ]
     }
