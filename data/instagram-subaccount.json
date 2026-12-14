@@ -1,0 +1,33 @@
+{
+ "schema": 1,
+ "account": "@hamster.711739",
+ "do_not_touch": [
+  "@ps._.1982 (개인 계정 — 절대 건드리지 않는다)"
+ ],
+ "rule": "부계정(@hamster.711739)에만 쿠팡 파트너스·동종 제휴 상품을 '시네마틱/카드형' 릴스로 올린다. 개인 계정은 손대지 않는다. 대가성 고지는 화면·캡션 고정.",
+ "style": {
+  "palette": [
+   "#0a0a0c",
+   "#d6b276",
+   "#f6f1e9"
+  ],
+  "scenes": [
+   "훅",
+   "이유",
+   "가격",
+   "프로필 링크"
+  ],
+  "seconds": 12,
+  "music": "자체 생성 BGM만(인스타 라이브러리 음원 금지)",
+  "emojis": "최소"
+ },
+ "limits": {
+  "per_day": 2
+ },
+ "publish": {
+  "api": "scripts/social_publish.py instagram_publish_reel()",
+  "requires": "공개 영상 URL(저장소 reels/ → GitHub Pages)"
+ },
+ "disclosure": "쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+ "updated_at": "2026-12-14T20:40:33+09:00"
+}

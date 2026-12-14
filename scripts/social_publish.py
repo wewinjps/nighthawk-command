@@ -429,6 +429,51 @@ def instagram_publish(image: str, caption: str, comment: str = "") -> dict:
             "attempts": c_tries}
 
 
+def instagram_publish_reel(video_url: str, caption: str, comment: str = "",
+                           share_to_feed: bool = True) -> dict:
+    """공개 영상 URL 1개를 인스타 릴스로 게시(컨테이너 → 처리 대기 → 게시).
+
+    2026-12-14 대표 지시: 부계정(@hamster.711739)은 쿠팡 파트너스·제휴 상품 릴스를
+    '카드형/시네마틱'으로 올린다. 영상은 저장소 Pages 의 공개 URL 이어야 한다(로컬 파일 불가).
+    """
+    tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
+    if not (tok and ig):
+        return {"ok": False, "skipped": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"}
+    st, body, _h, c_tries = call_retry(
+        lambda: req(f"{GRAPH}/{ig}/media", method="POST",
+                    headers={"Content-Type": "application/x-www-form-urlencoded"},
+                    body=urllib.parse.urlencode({"media_type": "REELS", "video_url": video_url,
+                                                 "caption": caption[:2200],
+                                                 "share_to_feed": "true" if share_to_feed else "false",
+                                                 "access_token": tok}).encode()),
+        tries=3, base=4.0, cap=30.0)
+    if st != 200 or not isinstance(body, dict) or not body.get("id"):
+        return {"ok": False, "error": f"릴스 컨테이너 생성 HTTP {st} {str(body)[:200]}",
+                "error_kind": classify(st, body), "attempts": c_tries}
+    cid = body["id"]
+    ready, why = instagram_wait(cid, tok, ig, timeout=300)      # 영상은 처리 시간이 더 걸린다
+    if not ready:
+        return {"ok": False, "error": why, "error_kind": "not_ready", "container_id": cid,
+                "attempts": c_tries}
+    last = ""
+    for attempt in range(1, 4):
+        st2, body2, _ = req(f"{GRAPH}/{ig}/media_publish", method="POST",
+                            headers={"Content-Type": "application/x-www-form-urlencoded"},
+                            body=urllib.parse.urlencode({"creation_id": cid,
+                                                         "access_token": tok}).encode())
+        if st2 == 200 and isinstance(body2, dict) and body2.get("id"):
+            mid = body2["id"]
+            cmt = instagram_comment(mid, comment) if str(comment or "").strip() else {}
+            return {"ok": True, "media_id": mid, "permalink": instagram_permalink(mid, tok, ig),
+                    "comment": cmt}
+        last = f"게시 실패 HTTP {st2} {str(body2)[:200]}"
+        kind = classify(st2, body2)
+        if kind not in ("not_ready", "transient", "rate", "network"):
+            break
+        time.sleep(min(30, 6 * attempt))
+    return {"ok": False, "error": last, "container_id": cid, "attempts": c_tries}
+
+
 def instagram_comment(media_id: str, message: str) -> dict:
     """내 인스타 게시물 첫 댓글 — 본문에 없는 클릭 경로를 댓글에 둔다."""
     tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")

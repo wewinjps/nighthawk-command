@@ -159,3 +159,11 @@ ffmpeg … adelay+amix+loudnorm …           # 음성·BGM 믹스 → dangahunt
 - `data/social-upload-pause.json` 이 있으면 인스타·유튜브·페이스북·스레드 **모두 게시 중지**(생성·검증은 계속).
 - 하루 상한 `scripts/platform_rate_guard.py`: 인스타 2 · 유튜브(채널별) 1 · 페이스북 4 · 스레드 4 · 핀터레스트 3 · 틱톡 3, 같은 문구 복사 금지.
 - 실게시는 GitHub Actions 안에서만(러너 밖 실행은 자동 차단).
+
+---
+
+## 5. 유튜브 4채널 역할·마음백과 판매 연동·인스타 부계정 규칙 (2026-12-14)
+
+역할 고정과 실행 규칙은 [youtube-4channels-roles.md](youtube-4channels-roles.md) 가 단일 문서다.
+요약: Haebom=공모전 전용 · 해피트리=수면 롱폼+쇼츠 · ELYSIAN=3~4분 창작곡 롱폼+쇼츠 · 마음백과=1분 생활심리/명저 → 도서·전자책 즉시 구매(영상 CTA+설명란+고정 댓글).
+인스타는 부계정 `@hamster.711739` 만 쓰고(개인 계정 금지), 상품은 `scripts/ig_reels.py` 로 카드형 12초 릴스를 만든다. 하루 상한 2건을 넘기면 게시하지 않고 `data/ig-reels-queue.json` 1순위로 대기한다.
