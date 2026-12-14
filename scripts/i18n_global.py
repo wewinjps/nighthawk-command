@@ -81,12 +81,12 @@ UI = {
 
     # 광고 블록
     "ad_head": ("{pain}. <em>{title}</em> 하나로 {gain}.",
-                "{pain}. <em>{title}</em> — {gain}.",
-                "{pain}。<em>{title}</em> ひとつで{gain}。",
-                "{pain}. <em>{title}</em> lo resuelve: {gain}.",
-                "{pain}。<em>{title}</em> 一步到位：{gain}。",
-                "{pain}. <em>{title}</em> löst das: {gain}.",
-                "{pain}. <em>{title}</em> règle ça : {gain}."),
+                "{pain}. <em>{title}</em>. {gain}",
+                "{pain}。<em>{title}</em>。{gain}",
+                "{pain}. <em>{title}</em>. {gain}",
+                "{pain}。<em>{title}</em>。{gain}",
+                "{pain}. <em>{title}</em>. {gain}",
+                "{pain}. <em>{title}</em>. {gain}"),
     "ad_store": ("{store} 판매 중", "{store} · on sale", "{store} 販売中", "{store} · a la venta",
                  "{store} 有售", "{store} · im Verkauf", "{store} · en vente"),
     "ad_lowest": ("최저 {price}", "Lowest {price}", "最安 {price}", "Desde {price}",

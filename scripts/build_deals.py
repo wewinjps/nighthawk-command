@@ -152,6 +152,7 @@ def build() -> str:
   h1 span {{ display:block; font-size:13px; letter-spacing:.04em; color:var(--ink-3); font-weight:600; margin-top:6px; text-transform:uppercase; }}
   .lede {{ margin:0 0 4px; color:var(--ink-2); font-size:15px; }}
   .lede.en {{ font-size:14px; color:var(--ink-3); margin:0 0 18px; }}
+  html[data-lang]:not([data-lang="ko"]) p.lede.en {{ display:none; }}
 
   .disclosure {{ border:1px solid var(--line); background:#fff; border-radius:12px; padding:12px 14px; margin:0 0 18px; font-size:13px; color:var(--ink-2); }}
   .disclosure p {{ margin:0; }}
@@ -229,7 +230,7 @@ def build() -> str:
     <p class="eyebrow" data-i18n="deals_eyebrow">MoneyArchiveLab · Deals Hub</p>
     <h1><b data-i18n="deals_h1">오늘 볼 만한 직구·K-뷰티</b><span data-i18n="deals_h1_sub">Today's pick — KR·Global</span></h1>
     <p class="lede" data-i18n="deals_lede">한국에서 접속하시면 로켓직구 {kr_count}종을, 해외에서 접속하시면 아마존·K-뷰티를 먼저 보여 드립니다. 브라우저 언어·시간대로 순서만 바꾸고, 어떤 링크도 자동으로 열리지 않습니다 — 버튼을 직접 누를 때만 이동합니다.</p>
-    <p class="lede en">We only reorder the sections based on your browser language and time zone. No link opens by itself — you choose the button.</p>
+    <p class="lede en" data-nh-en-only="1">We only reorder the sections based on your browser language and time zone. No link opens by itself — you choose the button.</p>
 
     <div class="disclosure" role="note" aria-label="대가성 고지">
       <p data-i18n="deals_disc1"><strong>대가성 고지</strong> — {COUPANG_DISCLOSURE}</p>
