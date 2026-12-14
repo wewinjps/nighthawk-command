@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T20:38:05+09:00",
+  "updated_at": "2026-12-14T20:44:40+09:00",
   "run": {
-    "id": "49277243594",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49277243594",
+    "id": "49277644346",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49277644346",
     "event": "workflow_dispatch",
-    "speed_mode": "turbo",
+    "speed_mode": "standard",
     "max_parallel": 8
   },
   "order": [
@@ -26,11 +26,11 @@
       "owner": "새벽",
       "stage": "track:content",
       "track": "content",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 6,
       "target": 6,
-      "last_at": "2026-12-14T20:37:48+09:00",
+      "last_at": "2026-12-14T20:43:50+09:00",
       "note": "6건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -42,11 +42,11 @@
       "owner": "나이트",
       "stage": "track:content → live_publish(가이드·상세)",
       "track": "content",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-14T20:37:48+09:00",
+      "last_at": "2026-12-14T20:43:50+09:00",
       "note": "3건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -58,11 +58,11 @@
       "owner": "캡틴",
       "stage": "track:contests → 발행 대기열(접수는 피클)",
       "track": "contests",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 4,
       "target": 4,
-      "last_at": "2026-12-14T20:37:48+09:00",
+      "last_at": "2026-12-14T20:43:48+09:00",
       "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -74,11 +74,11 @@
       "owner": "나이트",
       "stage": "track:affiliate",
       "track": "affiliate",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 16,
       "target": 16,
-      "last_at": "2026-12-14T20:37:54+09:00",
+      "last_at": "2026-12-14T20:43:48+09:00",
       "note": "16건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -90,11 +90,11 @@
       "owner": "새벽",
       "stage": "track:youtube → social_dispatch",
       "track": "youtube",
-      "state": "막힘",
-      "ok": false,
+      "state": "완료",
+      "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-14T20:37:47+09:00",
+      "last_at": "2026-12-14T20:43:48+09:00",
       "note": "3건",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -123,11 +123,11 @@
       "stage": "track:discovery(지원금·정책 카드) + 피클 예약 액션(공고 확인)",
       "track": "discovery",
       "state": "완료",
-      "ok": false,
-      "count": 3,
+      "ok": true,
+      "count": 2,
       "target": 1,
-      "last_at": "2026-12-14T20:37:45+09:00",
-      "note": "지원금·정책 카드 3건: 지원금 탐색 — K-Startup 접수 중 공고, 지원금 탐색 — 기업마당 접수 중 공고 확인 +, 소상공인 정부지원 신청서 대행 — 15만원 상품",
+      "last_at": "2026-12-14T20:43:48+09:00",
+      "note": "지원금·정책 카드 2건: 지원금 탐색 — 소상공인24 접수 중 공고 확인, 기업·기관 AI 도입 지원사업 — 제안서 1건 ",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
     }
@@ -192,10 +192,10 @@
   },
   "pipeline": {
     "produced_this_round": 39,
-    "live_pages_this_round": 3,
+    "live_pages_this_round": 4,
     "live_pages_by_type": {
       "tool": 0,
-      "guide": 0,
+      "guide": 1,
       "pop": 0,
       "seo": 3
     },
@@ -203,7 +203,7 @@
     "queued_needs_login": 48,
     "blocked_for_pickle": 5,
     "posted_today": 2,
-    "done_queue_today": 180,
+    "done_queue_today": 182,
     "direct_live_today": 10,
     "sns_posted_today": 3,
     "pop_cadence": "주 1회",
@@ -211,55 +211,19 @@
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
-  "gaps": [
-    {
-      "key": "content",
-      "type": "track_failed",
-      "owner": "새벽",
-      "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
-    },
-    {
-      "key": "store",
-      "type": "track_failed",
-      "owner": "나이트",
-      "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
-    },
-    {
-      "key": "contest",
-      "type": "track_failed",
-      "owner": "캡틴",
-      "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track contests 로 재현"
-    },
-    {
-      "key": "affiliate",
-      "type": "track_failed",
-      "owner": "나이트",
-      "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track affiliate 로 재현"
-    },
-    {
-      "key": "youtube",
-      "type": "track_failed",
-      "owner": "새벽",
-      "why": "RuntimeError: 생산 3회(기본+예비2) 모두 실패: SystemExit: [autopilot] 금칙어가 생성문에 들어갔습니다: ['수익 보장', '목표가']",
-      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track youtube 로 재현"
-    }
-  ],
+  "gaps": [],
   "next": {
-    "key": "content",
-    "owner": "새벽",
-    "why": "6건"
+    "key": "",
+    "owner": "",
+    "why": "이번 회차 전 분야 정상"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-14T20:38:05+09:00",
+    "last_round_at": "2026-12-14T20:44:40+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 11.1,
-    "avg_gap_min": 7.6,
+    "avg_gap_min": 7.7,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
