@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T05:45:35+09:00",
+ "generated_at": "2026-12-16T05:48:26+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -17,9 +17,9 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 87,
+   "checked": 88,
    "bad": [],
-   "note": "87개 파일 중 문법 오류 0건"
+   "note": "88개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
@@ -101,8 +101,14 @@
    "outside": [],
    "checked": 4,
    "note": "카드 4건 중 TOP50 밖 0건(경고만)"
+  },
+  {
+   "name": "4분야 40건 예산",
+   "ok": true,
+   "note": "통과 — 분야당 10건·총 40건 상한이 걸린다",
+   "detail": []
   }
  ],
- "elapsed_ms": 2128,
+ "elapsed_ms": 2956,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }

@@ -39,11 +39,15 @@ def main() -> int:
     clean, rejected = SH.scan([good, banned, phone, short, dup], banned=["확정 수익"], doc=doc)
     ok(len(clean) == 1 and clean[0]["title"] == "월급 관리 3단계", f"통과 1건만 남는다(실제 {len(clean)}건)")
     whys = [str(r.get("why") or "") for r in rejected]
-    ok(len(rejected) == 4, f"걸린 4건을 모두 격리 목록에 남긴다(실제 {len(rejected)}건)")
+    # 2026-12-16: 중복은 '결함'이 아니라 이번 회차에서만 빼는 것 — 격리 목록(3건)과 따로 센다.
+    ok(len(rejected) == 3, f"결함 3건을 격리 목록에 남긴다(실제 {len(rejected)}건)")
     ok(any("금칙" in w for w in whys), "금칙 표현을 잡는다")
     ok(any("개인정보" in w for w in whys), "휴대폰 번호를 잡는다")
     ok(any("본문" in w for w in whys), "분량 부족을 잡는다")
-    ok(any("중복" in w for w in whys), "같은 회차 중복을 잡는다")
+    dupes = [d for d in (getattr(SH.scan, "last_duplicates", []) or []) if d]
+    ok(len(dupes) == 1, f"같은 회차 중복은 격리하지 않고 이번 회차에서만 뺀다(실제 {len(dupes)}건)")
+    ok(not any("중복" in str(r.get("reason") or "") for r in doc.get("items", {}).values()),
+       "중복은 격리 원장에 남기지 않는다")
 
     print("[2] 격리 → 재시도 유예 → 해제")
     SH.quarantine(doc, banned, "금칙 표현: 확정 수익", "content")
