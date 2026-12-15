@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T10:28:59+09:00",
+  "updated_at": "2026-12-15T10:38:52+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,7 +47,7 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 1,
+      "count": 0,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -68,36 +68,51 @@
   "counts": {
     "scored": 49,
     "perfect": 40,
-    "regenerate": 1,
+    "regenerate": 0,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 3,
+    "repaired": 4,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 3,
-    "creative_rewrites": 0,
-    "creative_rw": [],
-    "score_up": 2,
+    "completed": 4,
+    "creative_rewrites": 1,
+    "creative_rw": [
+      {
+        "id": "pp-20261215-0628-coup-1-14121510",
+        "title": "①국내 직구 핀·숏폼 보조 세트 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (핀터레스트 3장 + 틱톡 2",
+        "domain": "video",
+        "before": 74,
+        "after": 79,
+        "engine": "gemini-31-flash-lite"
+      }
+    ],
+    "score_up": 4,
     "items": [
       {
         "id": "pp-20261215-0628-coup-1-14121510",
         "title": "①국내 직구 핀·숏폼 보조 세트 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
         "before": 90,
-        "after": 90
-      },
-      {
-        "id": "pp-20261215-0628-coup-0-16121510",
-        "title": "②해외 K-상품 제휴 경로 — 주방·문구 세트 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
-        "before": 75,
         "after": 100
       },
       {
-        "id": "pp-20261215-0628-cont-0-ut121510",
-        "title": "구독·고정비 정리 시트 — 연 40만원 찾는 30분",
+        "id": "pp-20261215-0638-cont-0-on121510",
+        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+        "before": 85,
+        "after": 100
+      },
+      {
+        "id": "pp-20261215-0638-cont-1-on121510",
+        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+        "before": 85,
+        "after": 100
+      },
+      {
+        "id": "pp-20261215-0638-cont-1-ct121510",
+        "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
         "before": 85,
         "after": 100
       }
@@ -115,36 +130,7 @@
       "why": "기간 종료 — 행안부 제14회 통합공고 예선 ~2026-08(2027 예선은 4월경)"
     }
   ],
-  "regen": [
-    {
-      "id": "pp-20261215-0628-coup-1-14121510",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "platform": "틱톡",
-      "platform_key": "tiktok",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 90,
-      "missing": [
-        "창작 완성도 74점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    }
-  ],
+  "regen": [],
   "hold": [],
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
@@ -155,8 +141,20 @@
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
     "scanned": 49,
-    "blocked": 0,
-    "items": [],
+    "blocked": 1,
+    "items": [
+      {
+        "id": "pp-20261215-0638-cont-1-ct121510",
+        "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
+        "platform": "티스토리",
+        "codes": [
+          "no_buyer"
+        ],
+        "why": [
+          "누가 사는지(구매자)가 본문에 없다 — 불특정 다수 구매자 미확인 상품"
+        ]
+      }
+    ],
     "codes": {
       "shell": "본문 450자 미만 껍데기",
       "title_body_mismatch": "제목·본문 다른 주제",
