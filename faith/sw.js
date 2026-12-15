@@ -1,10 +1,10 @@
-/* Captain AI — 서비스 워커
+/* Faith AI — 서비스 워커
  * 정책
  *  · 앱 껍데기(HTML·CSS·JS·아이콘)는 캐시 먼저 → 오프라인에서도 화면이 열린다.
  *  · AI 호출(POST)과 외부 도메인은 절대 캐시하지 않는다(항상 네트워크).
  *  · 새 버전은 CACHE 이름을 올려서 배포한다.
  */
-var CACHE = "captain-ai-v36";
+var CACHE = "faith-ai-v3";
 var SHELL = [
   "./",
   "faith.html",
@@ -29,6 +29,7 @@ var SHELL = [
   "js/chat-core.js",
   "js/win-free.js",
   "js/win-agent.js",
+  "js/win-cmd-fth.js",
   "js/settings.js",
   "js/app.js",
   "js/settings.js",
@@ -62,7 +63,8 @@ self.addEventListener("install", function (e) {
 self.addEventListener("activate", function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      /* 같은 출처(wewinjps.github.io)에 캡틴·대빵·나이트가 함께 산다 — 믿음 캐시만 지운다. */
+      return Promise.all(keys.filter(function (k) { return (k.indexOf("faith-ai-") === 0 || k === "captain-ai-v36") && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });

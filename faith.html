@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <noscript><style>#boot,#introGate{display:none!important}#appRoot{display:block!important}</style></noscript>
 <title>믿음 AI</title>
-<meta name="description" content="믿음 AI · 대화와 실행 — 일반 AI창(회원 무료 무제한)과 AI 에이전트창(실제 브라우저 실행) 두 창으로 묻고 바로 실행합니다.">
+<meta name="description" content="믿음 AI · 대화와 실행 — 일반 AI창(회원 무료 무제한), AI 에이전트창(실제 브라우저 실행), AI 커맨드센터(24시간 무인 가동) 세 창으로 묻고 바로 실행합니다.">
 <meta name="theme-color" content="#070c1c">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow">
@@ -23,9 +23,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://captain-browser.onrender.com https://donjul-api.onrender.com https://image.pollinations.ai; connect-src 'self' https://donjul-api.onrender.com https://captain-browser.onrender.com https://api.gumroad.com; media-src 'self' blob: data:; manifest-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <meta property="og:type" content="website">
 <meta property="og:title" content="믿음 AI">
-<meta property="og:description" content="믿음 AI · 대화와 실행 — 일반 AI창(회원 무료 무제한)과 AI 에이전트창(실제 브라우저 실행) 두 창으로 묻고 바로 실행합니다.">
+<meta property="og:description" content="믿음 AI · 대화와 실행 — 일반 AI창(회원 무료 무제한), AI 에이전트창(실제 브라우저 실행), AI 커맨드센터(24시간 무인 가동) 세 창으로 묻고 바로 실행합니다.">
 <meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/faith.html">
-<meta property="og:image" content="https://wewinjps.github.io/nighthawk-command/faith.htmlicons/og-1200.png">
+<meta property="og:image" content="https://wewinjps.github.io/nighthawk-command/faith/icons/mark-256.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="믿음 AI · 대화와 실행 — 골드 방패 엠블럼">
@@ -174,6 +174,9 @@
     <button class="app-tab" type="button" role="tab" id="tabBtnAgent" data-tab="agent" aria-selected="false" aria-controls="panelAgent">
       <span aria-hidden="true">⚡</span><b data-i18n="wTabAgent">AI 에이전트</b>
     </button>
+    <button class="app-tab" type="button" role="tab" id="tabBtnOps" data-tab="ops" aria-selected="false" aria-controls="panelOps">
+      <span aria-hidden="true">🛰</span><b data-i18n="wTabOps">커맨드센터</b>
+    </button>
   </nav>
 
   <main id="top">
@@ -274,7 +277,56 @@
         </div>
       </div>
     </section>
-    
+
+    <!-- ── 창 3 · AI 커맨드센터 (상단 지시 / 하단 실시간 현황판) ─────── -->
+    <section class="screen" id="panelOps" role="tabpanel" aria-labelledby="tabBtnOps" hidden>
+      <div class="cmd-wrap">
+        <section class="cmd-top" aria-label="업무지시">
+          <header>
+            <b data-i18n="wCmdTitle">AI 커맨드센터 · 24시간 무한가동</b>
+            <span data-i18n="wCmdSub">지시하면 계획을 보여 주고, 앱을 닫아도 서버가 계속 돌립니다</span>
+          </header>
+          <form id="cmdForm" autocomplete="off">
+            <label class="sr-only" for="cmdInput" data-i18n="wCmdTitle">지시</label>
+            <textarea id="cmdInput" rows="6" maxlength="2000"
+                      data-i18n-attr="placeholder" data-i18n="wCmdPh"
+                      placeholder="24시간 자동으로 돌릴 일을 적어 주세요. 예: 매일 아침 내 사업 아이디어 1건을 시장성·경쟁사·가격대 중심으로 1장 보고서로 정리해 남겨줘"></textarea>
+            <div class="cmd-row">
+              <label for="cmdEvery" data-i18n="wCmdEveryLabel">반복 주기</label>
+              <select id="cmdEvery"></select>
+              <span class="grow"></span>
+              <button class="btn btn-soft btn-sm" type="button" id="cmdPlanBtn" data-i18n="wCmdPlan">계획 세우기</button>
+              <button class="btn btn-primary btn-sm" type="submit" id="cmdRunBtn" data-i18n="wCmdGo">등록하고 가동</button>
+            </div>
+          </form>
+          <div class="cmd-plan" id="cmdPlan" hidden></div>
+        </section>
+
+        <section class="cmd-bottom" aria-label="실시간 현황판">
+          <div class="board-head">
+            <b data-i18n="wCmdBoard">실시간 현황</b>
+            <span class="bh-time" id="bhTime">--:--:--</span>
+            <span class="bh-acts">
+              <button class="btn btn-soft btn-sm" type="button" id="repairAuto" aria-pressed="true" data-i18n="wWatchOn">24시간 자동 감시 ON</button>
+              <button class="btn btn-primary btn-sm" id="selfRepair" data-i18n="wCmdRepair">자가수리 모드</button>
+            </span>
+          </div>
+
+          <div class="board-kpi">
+            <div class="kpi run"><em data-i18n="wKpiRun">가동 중</em><b id="kpiRun">0</b></div>
+            <div class="kpi"><em data-i18n="wKpiRounds">회차</em><b id="kpiRounds">0</b></div>
+            <div class="kpi ok"><em data-i18n="wKpiOk">성공</em><b id="kpiOk">0</b></div>
+            <div class="kpi bad"><em data-i18n="wKpiFail">실패 / 대기</em><b id="kpiFail">0</b></div>
+          </div>
+
+          <div class="repair-box" id="repairBox" hidden></div>
+
+          <ul class="board-jobs" id="boardJobs"></ul>
+
+          <div class="board-log" id="boardLog" role="log" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -713,6 +765,7 @@
 <script src="js/screens.js"></script>
 <script src="js/win-free.js"></script>
 <script src="js/win-agent.js"></script>
+<script src="js/win-cmd-fth.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/app.js"></script>
 <script src="js/onboarding.js"></script>
