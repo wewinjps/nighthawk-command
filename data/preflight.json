@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T08:17:08+09:00",
+ "generated_at": "2026-12-16T08:22:10+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -9,23 +9,23 @@
    "note": "위반 0건 · 참고 2건"
   },
   {
-   "name": "TOP50 주제 dry-run",
-   "note": "카드 4건 중 TOP50 밖 4건(경고만)"
+   "name": "금칙어 회귀",
+   "note": "카드 문구 점검 필요 3건"
   }
  ],
  "checks": [
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 90,
+   "checked": 93,
    "bad": [],
-   "note": "90개 파일 중 문법 오류 0건"
+   "note": "93개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
    "ok": true,
    "bad": [],
-   "note": "핵심 10개 · 추가 15개 → 실패 0건(핵심 0건)"
+   "note": "핵심 10개 · 추가 17개 → 실패 0건(핵심 0건)"
   },
   {
    "name": "JSON 파싱·복구",
@@ -61,11 +61,39 @@
    "note": "위반 0건 · 참고 2건"
   },
   {
+   "name": "레이아웃(상단이미지·진입로·고지)",
+   "ok": true,
+   "problems": [],
+   "note": "채널 규정 24곳 · 테마 이미지 8장 · 샘플 점검 0건 위반",
+   "detail": {
+    "themes": 8,
+    "쿠팡 제휴": {
+     "image": true,
+     "cta": true,
+     "disclosure": true,
+     "split": 0,
+     "html": 1654
+    },
+    "일반 블로그": {
+     "image": true,
+     "cta": true,
+     "disclosure": false,
+     "split": 0,
+     "html": 1363
+    },
+    "channels": 24
+   }
+  },
+  {
    "name": "금칙어 회귀",
    "ok": true,
-   "warning": false,
-   "note": "통과",
-   "detail": []
+   "warning": true,
+   "note": "카드 문구 점검 필요 3건",
+   "detail": [
+    "✗ slot+0 카드 0건",
+    "✗ slot+1 카드 0건",
+    "✗ slot+2 카드 0건"
+   ]
   },
   {
    "name": "7분야 연쇄(부동산·국시집 제외)",
@@ -93,15 +121,10 @@
   {
    "name": "TOP50 주제 dry-run",
    "ok": true,
-   "warning": true,
-   "outside": [
-    "무인 수익 콘텐츠·카피 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-    "스토어 입구·상세페이지 전환 업그레이드 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-    "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-    "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 "
-   ],
+   "warning": false,
+   "outside": [],
    "checked": 4,
-   "note": "카드 4건 중 TOP50 밖 4건(경고만)"
+   "note": "카드 4건 중 TOP50 밖 0건(경고만)"
   },
   {
    "name": "4분야 40건 예산",
@@ -110,6 +133,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 5132,
+ "elapsed_ms": 4896,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
