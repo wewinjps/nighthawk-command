@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T09:40:04+09:00",
+ "updated_at": "2026-12-15T09:59:58+09:00",
  "run": {
-  "id": "49430631568",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49430631568",
+  "id": "49433744782",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49433744782",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,26 +13,71 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 0
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20261215-0597-coup-1-14121509",
+   "title": "①국내 직구 핀·숏폼 보조 세트 — 파이롯트 키레나 형광펜 5색 세트, 베이직 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+   "before": 90,
+   "after": 90,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "창작 리라이팅 시도(74점) — 개선 없음/엔진 대기",
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 — · 검증 gemini-31-flash-lite · 88→88"
+   ],
+   "missing": [
+    "창작 완성도 70점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다)"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": null,
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 88,
+    "score_after": 88,
+    "gain": 0,
+    "revised": false,
+    "ms": 8089
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20261215-0597-coup-1-14121509",
+   "after": 90,
+   "retries": 1,
+   "missing": [
+    "창작 완성도 70점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다)"
+   ],
+   "why": "창작 완성도 70점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다)"
+  }
+ ],
  "closed": [],
  "retries": {
   "pp-20261214-0897-coup-0-12121414": 3,
-  "pp-20261215-0543-coup-1-14121509": 1
+  "pp-20261215-0543-coup-1-14121509": 1,
+  "pp-20261215-0597-coup-1-14121509": 1
  },
  "avoid": {
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
    "count": 2,
    "first": "2026-12-15T05:47:22+09:00",
    "last": "2026-12-15T05:49:52+09:00"
+  },
+  "창작 완성도 70점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 분량이 짧습": {
+   "count": 1,
+   "first": "2026-12-15T09:59:58+09:00",
+   "last": "2026-12-15T09:59:58+09:00"
   }
  },
- "secs": 0.0
+ "secs": 43.4
 }
