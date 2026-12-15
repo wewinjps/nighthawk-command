@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T12:38:38+09:00",
+ "updated_at": "2026-12-15T12:49:42+09:00",
  "run": {
-  "id": "49456377085",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49456377085",
+  "id": "49457713443",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49457713443",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,22 +13,61 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 0
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20261215-0768-cont-1-gn121512",
+   "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
+   "before": 90,
+   "after": 90,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 — · 검증 gemini-31-flash-lite · 95→95"
+   ],
+   "missing": [
+    "창작 완성도 72점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-35-flash-lite",
+    "critic_engine": null,
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 95,
+    "score_after": 95,
+    "gain": 0,
+    "revised": false,
+    "ms": 6859
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20261215-0768-cont-1-gn121512",
+   "after": 90,
+   "retries": 1,
+   "missing": [
+    "창작 완성도 72점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+   ],
+   "why": "창작 완성도 72점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+  }
+ ],
  "closed": [],
  "retries": {
   "pp-20261214-0897-coup-0-12121414": 3,
   "pp-20261215-0543-coup-1-14121509": 1,
   "pp-20261215-0597-coup-1-14121509": 2,
   "pp-20261215-0628-coup-1-14121510": 1,
-  "pp-20261215-0743-cont-1-gn121512": 1
+  "pp-20261215-0743-cont-1-gn121512": 1,
+  "pp-20261215-0768-cont-1-gn121512": 1
  },
  "avoid": {
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
@@ -45,7 +84,12 @@
    "count": 1,
    "first": "2026-12-15T09:59:58+09:00",
    "last": "2026-12-15T09:59:58+09:00"
+  },
+  "창작 완성도 72점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아": {
+   "count": 1,
+   "first": "2026-12-15T12:49:42+09:00",
+   "last": "2026-12-15T12:49:42+09:00"
   }
  },
- "secs": 0.0
+ "secs": 6.9
 }
