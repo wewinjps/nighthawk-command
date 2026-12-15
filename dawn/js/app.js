@@ -645,9 +645,11 @@
     function add(name, ok, detail) { checks.push({ name: name, ok: !!ok, detail: detail || "" }); }
     function global_jobs() { return window.CPT_JOBS; }
 
-    add("dom.shell", !!(document.getElementById("chatInput") && document.getElementById("chatSend") && document.getElementById("chatLog")));
+    add("dom.shell", !!(document.getElementById("agentInput") && document.getElementById("agentSend") && document.getElementById("agentLog")));
     add("dom.screens-2", document.querySelectorAll(".app-tab").length === 2 &&
-      !!document.getElementById("panelAgent") && !!document.getElementById("panelFree"));
+      !!document.getElementById("panelAgent") && !!document.getElementById("panelCmd"));
+    add("dom.cmdboard", !!(document.getElementById("cmdInput") && document.getElementById("boardRefresh") &&
+      document.getElementById("kpiPost") && document.getElementById("cmdRepair1")), "command center");
     add("i18n.languages", I.LANGS.length === 7, I.LANGS.join(","));
 
     var missing = [];
@@ -686,19 +688,20 @@
 
     /* 상용화 앱 화면(① 부팅 ② 가입 ③ 채팅 ④ 자동화 ⑤ 관제) */
     add("app.boot", !!document.getElementById("boot"), "boot screen");
-    add("app.first-screen-chat", !!document.querySelector("#app .chat-panel"), "general AI first");
+    add("app.first-screen-agent", !!document.querySelector("#panelAgent .chat-panel") &&
+      !document.getElementById("panelAgent").hidden, "AI agent first");
     add("app.sheets", !!(document.getElementById("pricingSheet") && document.getElementById("helpSheet")), "pricing · help");
     add("app.tabs", document.querySelectorAll(".app-tab").length === 2,
       document.querySelectorAll(".app-tab").length + " tabs");
-    add("app.chat", !!(document.getElementById("chatLog") && document.getElementById("chatForm") && document.getElementById("chatInput")));
+    add("app.chat", !!(document.getElementById("agentLog") && document.getElementById("agentForm") && document.getElementById("agentInput")));
     add("app.attach", !!(document.getElementById("fileImage") && document.getElementById("fileDoc") && document.getElementById("fileVideo")),
       "photo · file · video");
     add("app.auto", !!(document.getElementById("autoMode") && document.getElementById("autoOut") &&
       document.getElementById("autoPresets") && document.getElementById("autoSheet")));
     add("app.jobs", !!(global_jobs() && typeof global_jobs().counts === "function"));
     var missApp = [];
-    ["bootLoading", "introHeadline", "gateFree", "gateSubmit", "chatPlaceholder", "chatHint",
-      "wTabFree", "wTabAgent"].forEach(function (k) {
+    ["bootLoading", "introHeadline", "gateFree", "gateSubmit", "agentPlaceholder", "wAgentSub",
+      "wTabAgent", "wTabOps"].forEach(function (k) {
       I.LANGS.forEach(function (l) {
         if (!(I.dict[l] && I.dict[l][k])) missApp.push(l + ":" + k);
       });
@@ -712,7 +715,7 @@
 
   /* ?health=1 — 작업실 결과 패널이 없으므로 채팅 창에 진단 결과를 붙인다 */
   function healthToChat(h) {
-    var log = $("chatLog");
+    var log = $("agentLog") || $("chatLog");
     if (!log) return;
     var row = document.createElement("div");
     row.className = "msg ai";

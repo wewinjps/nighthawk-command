@@ -1,8 +1,8 @@
 /* 새벽 AI — 창(화면) 전환기
  *
- * 접속 후 화면은 딱 두 창이다(2026-12-16 개편 · 3번 커맨드센터 제외).
- *   ① app        — 일반 AI창 (순수 AI · 회원 무료 무제한 · 사진/동영상/파일 첨부)
- *   ② panelAgent — AI 에이전트창 (대화형 실행 · 1회 = 1/30 크레딧 · 실제 브라우저·산출물)
+ * 접속 후 화면은 딱 두 창이다(2026-12-16 2창 개편 · 무인자동화 전용).
+ *   ① panelAgent — AI 에이전트창 (피클식 대화창 · 실제 실행 · 1회 = 1/30 크레딧)
+ *   ② panelCmd   — 무인자동화 커맨드센터 (상단 업무지시 · 하단 실시간 현황판 · 1·2차 자가수리)
  *   프리셋·예약·브라우저 작업·템플릿·출력 설정은 시트(autoSheet)로 열린다.
  *
  * 한 번에 한 창만 보인다. 요금제·설치/사용법은 창이 아니라 시트(레이어)로 열어
@@ -15,11 +15,11 @@
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
-  var SCREEN = { free: "app", agent: "panelAgent" };
+  var SCREEN = { agent: "panelAgent", cmd: "panelCmd" };
   /* 예전 이름(chat·auto)도 그대로 받아 준다 — 저장된 링크·스크립트 호환 */
-  var ALIAS = { chat: "free", auto: "auto", instr: "auto", browser: "auto", templates: "auto", tpl: "auto", work: "free", top: "free" };
+  var ALIAS = { chat: "agent", free: "agent", work: "agent", app: "agent", auto: "auto", instr: "auto", browser: "auto", templates: "auto", tpl: "auto", ops: "cmd", room: "cmd", top: "agent" };
   var SUBS = { instr: "subInstr", browser: "subBrowser", tpl: "subTpl", out: "subOut" };
-  var state = { screen: "free", sub: "instr" };
+  var state = { screen: "agent", sub: "instr" };
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
   function emit(name, detail) {
@@ -47,7 +47,8 @@
     if (name === "browser") { name = "auto"; wantSub = "browser"; }
     else if (name === "templates" || name === "tpl") { name = "auto"; wantSub = "tpl"; }
     else if (name === "instr") { name = "auto"; wantSub = "instr"; }
-    else if (name === "chat") name = "free";
+    else if (name === "chat" || name === "free" || name === "work" || name === "app") name = "agent";
+    else if (name === "ops" || name === "room") name = "cmd";
     else if (name === "auto") name = "auto";
     if (name === "auto") {
       /* 설정 시트로 연다 — 창은 숨기지 않는다 */
@@ -56,7 +57,7 @@
       emit("cpt:screen", { screen: state.screen, sub: state.sub });
       return;
     }
-    if (!SCREEN[name]) name = "free";
+    if (!SCREEN[name]) name = "agent";
 
     state.screen = name;
     Object.keys(SCREEN).forEach(function (k) {
@@ -68,11 +69,11 @@
     closeSheets();
     document.documentElement.setAttribute("data-screen", name);
 
-    if (name === "free") {
-      var log = $("chatLog");
+    if (name === "agent") {
+      var log = $("agentLog");
       if (log) log.scrollTop = log.scrollHeight;
       if (opts.focus) {
-        var ta = $("chatInput");
+        var ta = $("agentInput");
         if (ta) { try { ta.focus(); } catch (e) {} }
       }
     } else {
@@ -191,8 +192,9 @@
     if (id === "unlock") { openSheet("pricingSheet", { anchor: "unlock" }); return true; }
     if (id === "guide" || id === "install") { openSheet("helpSheet"); return true; }
     if (id === "browser" || id === "templates" || id === "auto") { go(id); return true; }
-    if (id === "app" || id === "top" || id === "chat") { go("free"); return true; }
-    if (id === "agent" || id === "ops" || id === "free") { go(id); return true; }
+    if (id === "app" || id === "top" || id === "chat" || id === "free") { go("agent"); return true; }
+    if (id === "agent") { go("agent"); return true; }
+    if (id === "cmd" || id === "ops" || id === "board") { go("cmd"); return true; }
     return false;
   }
 

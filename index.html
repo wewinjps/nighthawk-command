@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <noscript><style>#boot,#introGate{display:none!important}#appRoot{display:block!important}</style></noscript>
-<title>새벽 AI — 새벽엔진 무인 자동화</title>
-<meta name="description" content="새벽 AI · 새벽엔진 — 1번 일반 AI창(무제한 무료·읽어주기·그림·사진·동영상·파일)과 2번 AI 에이전트창(1회 1/30 크레딧·실제 브라우저 실행)을 한 앱에. 7개 언어, 홈 화면 설치.">
+<title>새벽 AI — 무인자동화 커맨드센터</title>
+<meta name="description" content="새벽 AI — 1번 AI 에이전트(대화로 지시하면 실제 실행·결과물)와 2번 무인자동화 커맨드센터(업무지시 + 실시간 실적 현황판 + 1·2차 자가수리) 두 창. 7개 언어, 홈 화면 설치.">
 <meta name="theme-color" content="#0b1026">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index,follow">
@@ -20,15 +20,16 @@
 <link rel="stylesheet" href="dawn/css/app.css">
 <link rel="stylesheet" href="dawn/css/captain3.css">
 <link rel="stylesheet" href="dawn/css/brand.css">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://captain-browser.onrender.com https://donjul-api.onrender.com https://image.pollinations.ai; connect-src 'self' https://donjul-api.onrender.com https://captain-browser.onrender.com https://api.gumroad.com; media-src 'self' blob: data:; manifest-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
+<link rel="stylesheet" href="dawn/css/cmd.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://captain-browser.onrender.com https://donjul-api.onrender.com https://image.pollinations.ai; connect-src 'self' https://donjul-api.onrender.com https://captain-browser.onrender.com https://api.gumroad.com https://wewinjps.github.io; media-src 'self' blob: data:; manifest-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'">
 <meta property="og:type" content="website">
-<meta property="og:title" content="새벽 AI · 무인 자동화 에이전트">
-<meta property="og:description" content="새벽 AI · 새벽엔진 — 1번 일반 AI창(무제한 무료·읽어주기·그림·사진·동영상·파일)과 2번 AI 에이전트창(1회 1/30 크레딧·실제 브라우저 실행)을 한 앱에. 7개 언어, 홈 화면 설치.">
+<meta property="og:title" content="새벽 AI · 무인자동화 커맨드센터">
+<meta property="og:description" content="새벽 AI — 1번 AI 에이전트(대화로 지시하면 실제 실행·결과물)와 2번 무인자동화 커맨드센터(업무지시 + 실시간 실적 현황판 + 1·2차 자가수리) 두 창. 7개 언어, 홈 화면 설치.">
 <meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/">
 <meta property="og:image" content="https://wewinjps.github.io/nighthawk-command/icons/icon-512.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="새벽 AI · 무인 자동화 에이전트">
+<meta property="og:image:alt" content="새벽 AI · 무인자동화 커맨드센터">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -47,12 +48,12 @@
       <span class="shield-seam" aria-hidden="true"></span>
     </div>
     <b class="boot-brand" data-i18n="brand">새벽 AI</b>
-    <span class="boot-sub" data-i18n="brandSub">무인 자동화 에이전트</span>
-    <p class="boot-ad" data-i18n="bootTagline">질문은 1번, 실행은 2번 — 새벽부터 밤까지 스스로 돌아가는 AI</p>
+    <span class="boot-sub" data-i18n="brandSub">무인자동화 커맨드센터</span>
+    <p class="boot-ad" data-i18n="bootTagline">1번은 실행, 2번은 현황 — 지시만 하면 무인 공장이 이어서 돕니다</p>
     <ul class="boot-chips">
-      <li data-i18n="bootChip1">무제한 무료</li>
-      <li data-i18n="bootChip2">7개 언어</li>
-      <li data-i18n="bootChip3">앱처럼 설치</li>
+      <li data-i18n="bootChip1">AI 에이전트</li>
+      <li data-i18n="bootChip2">실시간 실적</li>
+      <li data-i18n="bootChip3">자가수리</li>
     </ul>
     <div class="boot-bar" aria-hidden="true"><i id="bootBar"></i></div>
     <p class="boot-note"><span id="bootNote" data-i18n="bootLoading">Getting ready…</span>
@@ -169,66 +170,18 @@
   </header>
 
   <nav class="app-tabs" role="tablist" aria-label="app sections" id="appTabs">
-    <button class="app-tab on" type="button" role="tab" id="tabBtnFree" data-tab="free" aria-selected="true" aria-controls="app">
-      <span aria-hidden="true">💬</span><b data-i18n="wTabFree">일반 AI</b>
-    </button>
-    <button class="app-tab" type="button" role="tab" id="tabBtnAgent" data-tab="agent" aria-selected="false" aria-controls="panelAgent">
+    <button class="app-tab on" type="button" role="tab" id="tabBtnAgent" data-tab="agent" aria-selected="true" aria-controls="panelAgent">
       <span aria-hidden="true">⚡</span><b data-i18n="wTabAgent">AI 에이전트</b>
+    </button>
+    <button class="app-tab" type="button" role="tab" id="tabBtnCmd" data-tab="cmd" aria-selected="false" aria-controls="panelCmd">
+      <span aria-hidden="true">🛰</span><b data-i18n="wTabOps">커맨드센터</b>
     </button>
   </nav>
 
   <main id="top">
 
-    <!-- ── 창 1 · 일반 AI (순수 AI · 회원 무료 무제한) ───────────────── -->
-    <section class="screen win-free" id="app" role="tabpanel" aria-labelledby="tabBtnFree">
-      <div class="chat-panel" id="panelFree">
-        <div class="win-head chat-head">
-          <div class="wh-l">
-            <b data-i18n="wTabFree">일반 AI</b>
-            <span data-i18n="wFreeSub">질문·기획·창작·번역·코딩 · 크레딧 없이 무제한</span>
-          </div>
-          <div class="wh-r">
-            <span class="chip free" id="freeChip">회원 무료 · 무제한</span>
-            <button class="tts-btn" type="button" id="ttsToggle" aria-pressed="false">
-              <span aria-hidden="true">🔊</span><span class="tts-label" data-i18n="wSpeakOff">읽어주기</span>
-            </button>
-            <button class="btn btn-ghost btn-sm" type="button" id="freeNew" data-i18n="chatNewChat">새 대화</button>
-          </div>
-        </div>
-
-        <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
-        <div class="chat-drop" id="chatDrop" hidden><span data-i18n="chatDropHint">Drop here to attach</span></div>
-
-        <div class="chat-foot">
-          <div class="chat-tray" id="chatTray" hidden></div>
-          <form class="chat-input-row" id="chatForm" autocomplete="off">
-            <div class="chat-attach">
-              <button class="chat-plus" type="button" id="chatPlus" aria-expanded="false" aria-controls="chatAttachMenu"
-                      data-i18n-title="chatAttach" title="Attach">+</button>
-              <div class="chat-menu" id="chatAttachMenu" hidden>
-                <button type="button" data-attach="image"><span aria-hidden="true">📷</span><span data-i18n="attachPhoto">Photo</span></button>
-                <button type="button" data-attach="file"><span aria-hidden="true">📄</span><span data-i18n="attachFile">File</span></button>
-                <button type="button" data-attach="video"><span aria-hidden="true">🎬</span><span data-i18n="attachVideo">Video</span></button>
-              </div>
-            </div>
-            <input type="file" id="fileImage" accept="image/*" multiple hidden>
-            <input type="file" id="fileDoc" accept=".txt,.md,.csv,.json,.log,.html,.htm,.js,.mjs,.ts,.py,.css,.yml,.yaml,.sql,.srt,.vtt,.xml,.ini,.cfg,.pdf,text/*,application/json,application/pdf" multiple hidden>
-            <input type="file" id="fileVideo" accept="video/*" multiple hidden>
-            <label class="sr-only" for="chatInput" data-i18n="chatPlaceholder">instruction</label>
-            <textarea id="chatInput" rows="1" maxlength="8000" spellcheck="true"
-                      data-i18n-attr="placeholder" data-i18n="chatPlaceholder"
-                      placeholder="무엇이든 물어보세요 — 사진·동영상·파일을 올려도 됩니다"></textarea>
-            <button class="chat-send" type="submit" id="chatSend" data-i18n-title="chatSend" title="Send">
-              <span aria-hidden="true">↑</span>
-            </button>
-          </form>
-          <p class="chat-hint" id="chatHint">Enter 전송 · Shift+Enter 줄바꿈 · 사진·동영상·파일 첨부 가능</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── 창 2 · AI 에이전트 (대화형 실행 · 1회 = 1/30 크레딧) ──────── -->
-    <section class="screen win-agent" id="panelAgent" role="tabpanel" aria-labelledby="tabBtnAgent" hidden>
+    <!-- ── 창 1 · AI 에이전트 (피클식 대화창 · 실제 실행 · 1회 = 1/30 크레딧) ── -->
+    <section class="screen win-agent" id="panelAgent" role="tabpanel" aria-labelledby="tabBtnAgent">
       <div class="chat-panel agent-panel">
         <div class="win-head chat-head agent-head">
           <div class="wh-l">
@@ -275,7 +228,93 @@
         </div>
       </div>
     </section>
+    <!-- ── 창 2 · 무인자동화 커맨드센터 (상단 업무지시 / 하단 실시간 현황판 / 1·2차 자가수리) ── -->
+    <section class="screen win-cmd" id="panelCmd" role="tabpanel" aria-labelledby="tabBtnCmd" hidden>
+      <div class="cmd-wrap">
 
+        <section class="cmd-card cmd-top" aria-label="업무지시">
+          <header>
+            <b data-i18n="wCmdName">무인자동화 커맨드센터</b>
+            <span class="sub" data-i18n="wCmdSub2">지시 → 계획 → 실행. 현황은 실제 공장 실적만 봅니다</span>
+          </header>
+          <div class="cmd-chips" id="cmdChips">
+            <button class="cmd-chip" type="button" data-fill="오늘 공장 실적을 정리해 줘. 오늘 게시·생산·회차·품질을 표로 만들고, 어제와 비교해서 늘어난 것과 줄어든 것을 한 줄씩 적어 줘.">오늘 실적 요약</button>
+            <button class="cmd-chip" type="button" data-fill="지금 발행이 멈춘 채널과 갱신이 오래된 기록을 찾아서, 원인과 되살리는 순서를 3단계로 정리해 줘.">끊긴 곳 점검</button>
+            <button class="cmd-chip" type="button" data-fill="오늘 새로 돈이 될 수 있는 기회 3건을 찾아 줘. 마감·보수·자격요건을 확인한 것만 쓰고, 확인 못 한 값은 '확인 필요'로 적어 줘.">새 수익처 3건</button>
+            <button class="cmd-chip" type="button" data-fill="무인 공장이 오늘 만든 것 중에서 실제로 게시까지 간 것만 골라서, 플랫폼별로 묶어 표로 정리해 줘.">게시된 것만 추리기</button>
+          </div>
+          <form id="cmdForm" autocomplete="off">
+            <label class="sr-only" for="cmdInput">업무 지시</label>
+            <textarea class="cmd-input" id="cmdInput" rows="4" maxlength="2000" spellcheck="true"
+                      data-i18n-attr="placeholder" data-i18n="wCmdPh2"
+                      placeholder="무인으로 돌릴 일을 적어 주세요. 예: 오늘 새 수익처 3건을 찾아 마감·보수까지 표로 정리해 줘"></textarea>
+            <div class="cmd-acts">
+              <button class="cmd-btn" type="button" id="cmdPlanBtn" data-i18n="wCmdPlanBtn">계획 세우기</button>
+              <span class="grow"></span>
+              <button class="cmd-btn primary" type="submit" id="cmdSend">▶ <span data-i18n="wCmdRunNow2">지금 실행(에이전트)</span></button>
+            </div>
+            <p class="cmd-hint" data-i18n="wCmdHint2">[계획 세우기]는 실행 순서를 먼저 보여 주고, [지금 실행]은 1번 AI 에이전트가 실제로 처리합니다. 지시는 이 기기에 남습니다.</p>
+          </form>
+          <div class="cmd-plan" id="cmdPlan" hidden></div>
+        </section>
+
+        <section class="cmd-card" aria-label="실시간 현황판">
+          <div class="board-head">
+            <b>📊 <span data-i18n="wCmdBoard2">실시간 현황판</span></b>
+            <span class="board-clock" id="boardClock">—</span>
+            <span class="acts">
+              <a class="cmd-btn" id="runLink" tabindex="-1" target="_blank" rel="noopener noreferrer" hidden>↗ <span data-i18n="wCmdRunDetail">회차 상세</span></a>
+              <button class="cmd-btn" type="button" id="boardRefresh">🔄 <span data-i18n="wCmdRefresh">새로고침</span></button>
+              <button class="cmd-btn on" type="button" id="cmdWatch" aria-pressed="true">👁 <span data-i18n="wCmdWatch">자동 감시</span></button>
+              <button class="cmd-btn primary" type="button" id="cmdRepair1">🔧 <span data-i18n="wCmdRepair1">1차 자가수리</span></button>
+              <button class="cmd-btn" type="button" id="cmdRepair2">🔁 <span data-i18n="wCmdRepair2">2차 복구</span></button>
+            </span>
+          </div>
+
+          <div class="alert-line" id="boardAlert" hidden></div>
+
+          <div class="kpi-grid">
+            <div class="kpi-cell gold" id="kpiPost"><em data-i18n="wKpiPost">오늘 게시</em><b>—</b><small></small></div>
+            <div class="kpi-cell" id="kpiProd"><em data-i18n="wKpiProd">오늘 생산</em><b>—</b><small></small></div>
+            <div class="kpi-cell" id="kpiRounds"><em data-i18n="wKpiRounds">가동 회차</em><b>—</b><small></small></div>
+            <div class="kpi-cell mint" id="kpiQuality"><em data-i18n="wKpiQuality">품질 통과</em><b>—</b><small></small></div>
+            <div class="kpi-cell" id="kpiSites"><em data-i18n="wKpiSites">사이트 가동</em><b>—</b><small></small></div>
+            <div class="kpi-cell" id="kpiWait"><em data-i18n="wKpiWait">사람 손 대기</em><b>—</b><small></small></div>
+          </div>
+
+          <div>
+            <div class="bar" aria-hidden="true"><i id="runBar"></i></div>
+            <div class="run-row" id="runText"></div>
+          </div>
+
+          <div class="blk-grid">
+            <div class="blk"><h5>📡 <span data-i18n="wBlkChannels">채널 · 발행</span></h5><div id="blkChannels"></div></div>
+            <div class="blk"><h5>🏅 <span data-i18n="wBlkPlatforms">플랫폼별 게시</span></h5><div id="blkPlatforms"></div></div>
+            <div class="blk"><h5>📄 <span data-i18n="wBlkRecent">최근 게시</span></h5><div id="blkRecent"></div></div>
+            <div class="blk"><h5>⚙️ <span data-i18n="wBlkEngines">엔진 상태</span></h5><div id="blkEngines"></div></div>
+            <div class="blk"><h5>🩺 <span data-i18n="wBlkSelfheal">공장 자가수리</span></h5><div id="blkSelfheal"></div></div>
+            <div class="blk"><h5>🧾 <span data-i18n="wBlkLog">최근 로그</span></h5><div class="logbox" id="boardLog"></div></div>
+          </div>
+
+          <div class="repair-out" id="repairOut" hidden></div>
+          <div class="repair-box" id="repairBox" hidden></div>
+
+          <p class="cmd-note"><b data-i18n="wCmdNoteHead">숫자는 공장이 남긴 공개 기록에서만 읽습니다.</b>
+            <span data-i18n="wCmdNoteBody">값이 없으면 '—'로 두고 지어내지 않습니다. 1차 자가수리는 이 앱에서 실제로 고칠 수 있는 것만 손대고, 공장 재가동이 필요한 일은 2차 복구로 넘깁니다.</span></p>
+        </section>
+
+        <section class="cmd-card" aria-label="지시 큐">
+          <header>
+            <b>🗂 <span data-i18n="wCmdQueue2">지시 큐</span></b>
+            <span class="sub" id="cmdQueueCount"></span>
+            <span class="grow"></span>
+          </header>
+          <div id="cmdQueue"></div>
+          <p class="cmd-note" data-i18n="wCmdQueueNote">등록한 지시는 이 기기에 남습니다. ▶ 실행을 누르면 1번 AI 에이전트가 실제로 처리하고, 끝나면 결과 요약이 여기에 적힙니다.</p>
+        </section>
+
+      </div>
+    </section>
   </main>
 </div>
 
@@ -715,6 +754,7 @@
 <script src="dawn/js/screens.js"></script>
 <script src="dawn/js/win-free.js"></script>
 <script src="dawn/js/win-agent.js"></script>
+<script src="dawn/js/win-cmd.js"></script>
 <script src="dawn/js/settings.js"></script>
 <script src="dawn/js/app.js"></script>
 <script src="dawn/js/onboarding.js"></script>

@@ -413,6 +413,154 @@
     }
   };
 
+  /* 2026-12-16 — 창 2 · 무인자동화 커맨드센터 */
+  var K3 = {
+    ko: {
+      wCmdPlanTitle2: "실행 계획",
+      wCmdName: "무인자동화 커맨드센터",
+      wCmdSub2: "지시 → 계획 → 실행. 현황은 실제 공장 실적만 봅니다",
+      wCmdPh2: "무인으로 돌릴 일을 적어 주세요. 예: 오늘 새 수익처 3건을 찾아 마감·보수까지 표로 정리해 줘",
+      wCmdPlanBtn: "계획 세우기", wCmdRunNow2: "지금 실행(에이전트)",
+      wCmdHint2: "[계획 세우기]는 실행 순서를 먼저 보여 주고, [지금 실행]은 1번 AI 에이전트가 실제로 처리합니다. 지시는 이 기기에 남습니다.",
+      wCmdBoard2: "실시간 현황판", wCmdRunDetail: "회차 상세", wCmdRefresh: "새로고침",
+      wCmdWatch: "자동 감시", wCmdRepair1: "1차 자가수리", wCmdRepair2: "2차 복구",
+      wKpiPost: "오늘 게시", wKpiProd: "오늘 생산", wKpiRounds: "가동 회차",
+      wKpiQuality: "품질 통과", wKpiSites: "사이트 가동", wKpiWait: "사람 손 대기",
+      wBlkChannels: "채널 · 발행", wBlkPlatforms: "플랫폼별 게시", wBlkRecent: "최근 게시",
+      wBlkEngines: "엔진 상태", wBlkSelfheal: "공장 자가수리", wBlkLog: "최근 로그",
+      wCmdNoteHead: "숫자는 공장이 남긴 공개 기록에서만 읽습니다.",
+      wCmdNoteBody: "값이 없으면 '—'로 두고 지어내지 않습니다. 1차 자가수리는 이 앱에서 실제로 고칠 수 있는 것만 손대고, 공장 재가동이 필요한 일은 2차 복구로 넘깁니다.",
+      wCmdQueue2: "지시 큐",
+      wCmdQueueNote: "등록한 지시는 이 기기에 남습니다. ▶ 실행을 누르면 1번 AI 에이전트가 실제로 처리하고, 끝나면 결과 요약이 여기에 적힙니다.",
+      wCmdUpdated: "갱신 {t}", wCmdPartial: "{n}개 파일 지연",
+      wCmdQueueEmpty: "등록한 지시가 없습니다. 위 지시창에 적고 [지시 등록]을 누르면 여기에 쌓입니다.",
+      wCmdStDone: "완료", wCmdStFail: "실패", wCmdStSent: "에이전트 실행 중", wCmdStWait: "대기",
+      wCmdQRun: "실행", wCmdQCopy: "복사", wCmdQDel: "삭제",
+      wAgoNow: "방금", wAgoMin: "{n}분 전", wAgoHour: "{n}시간 전", wAgoDay: "{n}일 전",
+      wR1Summary: "1차 자가수리 완료 — 고침 {f}건 · 남은 문제 {b}건 · {s}초",
+      wR2Title: "2차 심층 복구 — 공장 재가동 요청",
+      wR2Body: "앱은 공장(GitHub Actions)을 직접 켤 수 없습니다. '공장 재가동 열기'를 누르고 Run workflow 를 한 번 실행하면 1차로 남은 기록·발행이 다시 채워집니다. 진단서는 복사하거나 파일로 저장하세요.",
+      wR2Run: "공장 재가동 열기", wR2Copy: "진단서 복사", wR2Save: "진단서 저장(.json)", wR2Agent: "에이전트에 복구 지시"
+    },
+    en: {
+      wCmdPlanTitle2: "Execution plan",
+      wCmdName: "Unattended automation command",
+      wCmdSub2: "Instruct → plan → run. The board shows only the factory's real records",
+      wCmdPh2: "Write the work to run unattended. e.g. Find 3 new revenue openings today and list deadline and pay in a table",
+      wCmdPlanBtn: "Make a plan", wCmdRunNow2: "Run now (agent)",
+      wCmdHint2: "[Make a plan] shows the order first; [Run now] has the AI agent in window 1 actually do it. Instructions stay on this device.",
+      wCmdBoard2: "Live board", wCmdRunDetail: "Run detail", wCmdRefresh: "Refresh",
+      wCmdWatch: "Auto watch", wCmdRepair1: "1st self-repair", wCmdRepair2: "2nd recovery",
+      wKpiPost: "Posted today", wKpiProd: "Produced today", wKpiRounds: "Rounds",
+      wKpiQuality: "Quality pass", wKpiSites: "Sites up", wKpiWait: "Needs a person",
+      wBlkChannels: "Channels · publishing", wBlkPlatforms: "Posts by platform", wBlkRecent: "Recent posts",
+      wBlkEngines: "Engine status", wBlkSelfheal: "Factory self-repair", wBlkLog: "Recent log",
+      wCmdNoteHead: "Numbers come only from public factory records.",
+      wCmdNoteBody: "A missing value stays '—'; nothing is invented. The 1st repair fixes only what this app can really fix; anything needing a factory rerun is handed to 2nd recovery.",
+      wCmdQueue2: "Instruction queue",
+      wCmdQueueNote: "Queued instructions stay on this device. ▶ Run has the window-1 agent execute it and writes the result summary back here.",
+      wCmdUpdated: "Updated {t}", wCmdPartial: "{n} file(s) delayed",
+      wCmdQueueEmpty: "No instructions yet. Write one above and press Register.",
+      wCmdStDone: "Done", wCmdStFail: "Failed", wCmdStSent: "Agent running", wCmdStWait: "Queued",
+      wCmdQRun: "Run", wCmdQCopy: "Copy", wCmdQDel: "Delete",
+      wAgoNow: "just now", wAgoMin: "{n} min ago", wAgoHour: "{n} h ago", wAgoDay: "{n} d ago",
+      wR1Summary: "1st self-repair done — {f} fixed · {b} left · {s}s",
+      wR2Title: "2nd deep recovery — request a factory rerun",
+      wR2Body: "The app cannot start the factory (GitHub Actions) itself. Press 'Open factory rerun' and run the workflow once; records and publishing left by the 1st pass fill in again. Copy or save the report.",
+      wR2Run: "Open factory rerun", wR2Copy: "Copy report", wR2Save: "Save report (.json)", wR2Agent: "Ask the agent to fix"
+    },
+    ja: {
+      wCmdPlanTitle2: "実行計画",
+      wCmdName: "無人自動化コマンドセンター",
+      wCmdSub2: "指示 → 計画 → 実行。現況は工場の実記録だけを見ます",
+      wCmdPh2: "無人で回す仕事を書いてください。例: 今日の新しい収益候補3件を締切・報酬まで表にする",
+      wCmdPlanBtn: "計画を作る", wCmdRunNow2: "今すぐ実行（エージェント）",
+      wCmdHint2: "[計画を作る]は順番を先に見せ、[今すぐ実行]は1番のAIエージェントが実際に処理します。指示はこの端末に残ります。",
+      wCmdBoard2: "リアルタイム現況板", wCmdRunDetail: "回次詳細", wCmdRefresh: "更新",
+      wCmdWatch: "自動監視", wCmdRepair1: "1次自己修復", wCmdRepair2: "2次復旧",
+      wKpiPost: "今日の投稿", wKpiProd: "今日の生産", wKpiRounds: "稼働回次",
+      wKpiQuality: "品質通過", wKpiSites: "サイト稼働", wKpiWait: "人の確認待ち",
+      wBlkChannels: "チャネル・配信", wBlkPlatforms: "プラットフォーム別投稿", wBlkRecent: "最近の投稿",
+      wBlkEngines: "エンジン状態", wBlkSelfheal: "工場の自己修復", wBlkLog: "最近のログ",
+      wCmdNoteHead: "数字は工場が残した公開記録からだけ読みます。",
+      wCmdNoteBody: "値がなければ「—」のままで、作らない。1次自己修復はこのアプリで直せるものだけを直し、工場の再稼働が必要な件は2次復旧へ渡します。",
+      wCmdQueue2: "指示キュー",
+      wCmdQueueNote: "登録した指示はこの端末に残ります。▶実行で1番のAIエージェントが実際に処理し、終わると結果の要約がここに残ります。"
+    },
+    zh: {
+      wCmdPlanTitle2: "执行计划",
+      wCmdName: "无人自动化指挥中心",
+      wCmdSub2: "指令 → 计划 → 执行。看板只显示工厂的真实记录",
+      wCmdPh2: "请写下要无人执行的工作。例：找出今天3个新收益机会，把截止与报酬整理成表",
+      wCmdPlanBtn: "制定计划", wCmdRunNow2: "立即执行（智能体）",
+      wCmdHint2: "[制定计划]先给出顺序，[立即执行]由1号AI智能体真正执行。指令保存在本设备。",
+      wCmdBoard2: "实时看板", wCmdRunDetail: "轮次详情", wCmdRefresh: "刷新",
+      wCmdWatch: "自动监视", wCmdRepair1: "一次自修复", wCmdRepair2: "二次恢复",
+      wKpiPost: "今日发布", wKpiProd: "今日产量", wKpiRounds: "运行轮次",
+      wKpiQuality: "质量通过", wKpiSites: "站点正常", wKpiWait: "待人工处理",
+      wBlkChannels: "渠道 · 发布", wBlkPlatforms: "各平台发布", wBlkRecent: "最近发布",
+      wBlkEngines: "引擎状态", wBlkSelfheal: "工厂自修复", wBlkLog: "最近日志",
+      wCmdNoteHead: "数字只读取工厂留下的公开记录。",
+      wCmdNoteBody: "没有值就保持「—」，绝不编造。一次自修复只处理本应用能真正修好的，需要工厂重跑的交给二次恢复。",
+      wCmdQueue2: "指令队列",
+      wCmdQueueNote: "登记的指令保存在本设备。▶执行由1号AI智能体真正处理，结束后结果摘要写在这里。"
+    },
+    es: {
+      wCmdPlanTitle2: "Plan de ejecución",
+      wCmdName: "Centro de automatización desatendida",
+      wCmdSub2: "Instruir → planificar → ejecutar. El panel muestra solo registros reales",
+      wCmdPh2: "Escribe el trabajo a ejecutar sin supervisión. Ej.: busca 3 oportunidades nuevas y ordena plazo y pago en una tabla",
+      wCmdPlanBtn: "Hacer un plan", wCmdRunNow2: "Ejecutar ahora (agente)",
+      wCmdHint2: "[Hacer un plan] muestra el orden; [Ejecutar ahora] hace que el agente de la ventana 1 lo ejecute de verdad. Las instrucciones se quedan en este dispositivo.",
+      wCmdBoard2: "Panel en vivo", wCmdRunDetail: "Detalle de ronda", wCmdRefresh: "Actualizar",
+      wCmdWatch: "Vigilancia automática", wCmdRepair1: "1.ª autorreparación", wCmdRepair2: "2.ª recuperación",
+      wKpiPost: "Publicado hoy", wKpiProd: "Producido hoy", wKpiRounds: "Rondas",
+      wKpiQuality: "Calidad aprobada", wKpiSites: "Sitios activos", wKpiWait: "Requiere persona",
+      wBlkChannels: "Canales · publicación", wBlkPlatforms: "Publicaciones por plataforma", wBlkRecent: "Publicaciones recientes",
+      wBlkEngines: "Estado de motores", wBlkSelfheal: "Autorreparación de fábrica", wBlkLog: "Registro reciente",
+      wCmdNoteHead: "Las cifras solo salen de registros públicos de la fábrica.",
+      wCmdNoteBody: "Si falta un valor queda '—'; no se inventa nada. La 1.ª reparación solo arregla lo que la app puede arreglar; lo que requiere reejecutar la fábrica pasa a la 2.ª recuperación.",
+      wCmdQueue2: "Cola de instrucciones",
+      wCmdQueueNote: "Las instrucciones quedan en este dispositivo. ▶ Ejecutar hace que el agente de la ventana 1 lo procese y escribe aquí el resumen."
+    },
+    fr: {
+      wCmdPlanTitle2: "Plan d'exécution",
+      wCmdName: "Centre d'automatisation autonome",
+      wCmdSub2: "Instruire → planifier → exécuter. Le tableau n'affiche que les vrais registres",
+      wCmdPh2: "Écrivez le travail à exécuter sans surveillance. Ex. : trouver 3 nouvelles opportunités et lister échéance et rémunération dans un tableau",
+      wCmdPlanBtn: "Faire un plan", wCmdRunNow2: "Exécuter (agent)",
+      wCmdHint2: "[Faire un plan] montre l'ordre ; [Exécuter] fait faire le travail par l'agent de la fenêtre 1. Les instructions restent sur cet appareil.",
+      wCmdBoard2: "Tableau en direct", wCmdRunDetail: "Détail du cycle", wCmdRefresh: "Actualiser",
+      wCmdWatch: "Surveillance auto", wCmdRepair1: "1re autoréparation", wCmdRepair2: "2e récupération",
+      wKpiPost: "Publié aujourd'hui", wKpiProd: "Produit aujourd'hui", wKpiRounds: "Cycles",
+      wKpiQuality: "Qualité validée", wKpiSites: "Sites actifs", wKpiWait: "Attente humaine",
+      wBlkChannels: "Canaux · publication", wBlkPlatforms: "Publications par plateforme", wBlkRecent: "Publications récentes",
+      wBlkEngines: "État des moteurs", wBlkSelfheal: "Autoréparation d'usine", wBlkLog: "Journal récent",
+      wCmdNoteHead: "Les chiffres viennent uniquement des registres publics de l'usine.",
+      wCmdNoteBody: "Une valeur absente reste '—' ; rien n'est inventé. La 1re réparation ne corrige que ce que l'app peut corriger ; ce qui exige un nouveau passage de l'usine va à la 2e récupération.",
+      wCmdQueue2: "File d'instructions",
+      wCmdQueueNote: "Les instructions restent sur cet appareil. ▶ Exécuter fait traiter par l'agent et écrit ici le résumé."
+    },
+    de: {
+      wCmdPlanTitle2: "Ausführungsplan",
+      wCmdName: "Zentrale für unbeaufsichtigte Automatisierung",
+      wCmdSub2: "Anweisen → planen → ausführen. Die Anzeige zeigt nur echte Fabrikdaten",
+      wCmdPh2: "Schreibe die Arbeit für den unbeaufsichtigten Lauf. Z. B.: 3 neue Ertragschancen finden, Frist und Honorar als Tabelle",
+      wCmdPlanBtn: "Plan erstellen", wCmdRunNow2: "Jetzt ausführen (Agent)",
+      wCmdHint2: "[Plan erstellen] zeigt zuerst die Reihenfolge; [Jetzt ausführen] lässt den Agenten in Fenster 1 wirklich arbeiten. Anweisungen bleiben auf diesem Gerät.",
+      wCmdBoard2: "Live-Anzeige", wCmdRunDetail: "Runde im Detail", wCmdRefresh: "Aktualisieren",
+      wCmdWatch: "Auto-Überwachung", wCmdRepair1: "1. Selbstreparatur", wCmdRepair2: "2. Wiederherstellung",
+      wKpiPost: "Heute veröffentlicht", wKpiProd: "Heute erzeugt", wKpiRounds: "Runden",
+      wKpiQuality: "Qualität bestanden", wKpiSites: "Seiten online", wKpiWait: "Wartet auf Person",
+      wBlkChannels: "Kanäle · Veröffentlichung", wBlkPlatforms: "Beiträge je Plattform", wBlkRecent: "Letzte Beiträge",
+      wBlkEngines: "Engine-Status", wBlkSelfheal: "Selbstreparatur der Fabrik", wBlkLog: "Letztes Protokoll",
+      wCmdNoteHead: "Zahlen stammen nur aus öffentlichen Fabrikaufzeichnungen.",
+      wCmdNoteBody: "Fehlt ein Wert, bleibt '—'; nichts wird erfunden. Die 1. Reparatur behebt nur, was die App beheben kann; was einen Fabriklauf braucht, geht an die 2. Wiederherstellung.",
+      wCmdQueue2: "Anweisungsliste",
+      wCmdQueueNote: "Anweisungen bleiben auf diesem Gerät. ▶ Ausführen lässt den Agenten arbeiten und schreibt die Zusammenfassung hierher."
+    }
+  };
+
   var langs = I.LANGS || ["ko", "en", "ja", "zh", "es", "fr", "de"];
   langs.forEach(function (l) {
     var pack = I.dict[l] || (I.dict[l] = {});
@@ -425,6 +573,11 @@
     Object.keys(K2.ko).forEach(function (k) {
       if (src2[k] !== undefined) pack[k] = src2[k];
       else if (pack[k] === undefined) pack[k] = K2.ko[k];
+    });
+    var src3 = K3[l] || K3.en;
+    Object.keys(K3.ko).forEach(function (k) {
+      if (src3[k] !== undefined) pack[k] = src3[k];
+      else if (pack[k] === undefined) pack[k] = K3.ko[k];
     });
   });
   if (I.apply) { try { I.apply(); } catch (e) {} }
