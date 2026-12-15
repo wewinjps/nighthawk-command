@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T19:58:11+09:00",
+  "updated_at": "2026-12-15T20:08:21+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,11 +22,11 @@
         ],
         "avg_ms": 762,
         "ok": 70,
-        "fail": 355,
+        "fail": 357,
         "last_error": "",
-        "success_rate": 0.165,
+        "success_rate": 0.164,
         "last_ok_at": "2026-12-15T18:29:38+09:00",
-        "last_at": "2026-12-15T19:49:27+09:00",
+        "last_at": "2026-12-15T19:58:42+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
@@ -86,11 +86,11 @@
         ],
         "avg_ms": 2257,
         "ok": 98,
-        "fail": 368,
+        "fail": 369,
         "last_error": "",
         "success_rate": 0.21,
         "last_ok_at": "2026-12-15T18:29:40+09:00",
-        "last_at": "2026-12-15T19:49:27+09:00",
+        "last_at": "2026-12-15T19:58:42+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -1169,7 +1169,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T19:58:11+09:00",
+    "updated_at": "2026-12-15T20:08:21+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1230,19 +1230,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 46,
+      "ms": 451,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 0
+          "model": "openai/gpt-oss-20b",
+          "ms": 269
         },
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 31
+          "model": "openai/gpt-oss-120b",
+          "ms": 437
         }
       ]
     },
@@ -1391,7 +1391,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T19:58:11+09:00",
+    "at": "2026-12-15T20:08:21+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1411,7 +1411,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 47,
+      "waiting_login": 48,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
