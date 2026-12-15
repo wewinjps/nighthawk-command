@@ -421,8 +421,12 @@ def main() -> int:
             print(f"[finalize] 외부 발행 {len(ext['sent'])}건 · " +
                   ", ".join(f"{s.get('channel')}→{s.get('url') or 'ok'}" for s in ext["sent"]))
         else:
-            print(f"[finalize] 외부 발행 0건 · 후보 {ext.get('candidates', 0)} · "
-                  f"{(ext.get('skipped') or ext.get('note') or '')}"[:180])
+            print(f"[finalize] 외부 발행 0건 · 후보 {ext.get('candidates', 0)}")
+            # 2026-12-15: 이유가 180자에서 잘려 '왜 안 나갔는지'를 로그로 알 수 없었다 — 채널별로 한 줄씩 남긴다.
+            for _s in (ext.get("skipped") or [])[:6]:
+                print(f"[finalize]   · {_s.get('channel', '')}: {str(_s.get('why', ''))[:200]}")
+            if ext.get("note"):
+                print(f"[finalize]   · {ext['note']}"[:200])
     except Exception as exc:                            # noqa: BLE001
         print(f"[finalize] 외부 발행 실패(회차는 계속): {type(exc).__name__}: {exc}")
     # ── 4-B-3. SNS 무인 발행 배관 (2026-12-13) ──
