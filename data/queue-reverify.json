@@ -1,8 +1,47 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T12:39:13+09:00",
+ "updated_at": "2026-12-15T12:49:31+09:00",
  "rule": "대기 카드를 슈퍼컴 2단계(현실성→전환 카피)로 재검증, 통과분만 ready 승격",
  "history": [
+  {
+   "at": "2026-12-15T12:49:31+09:00",
+   "picked": 2,
+   "promoted": 1,
+   "rows": [
+    {
+     "id": "pp-20261215-0708-cont-1-on121511",
+     "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+     "ok": false,
+     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
+     "at": "2026-12-15T12:48:42+09:00",
+     "stage1": {
+      "score": 85,
+      "reality": null
+     },
+     "stage2": {
+      "score": 85,
+      "reality": null
+     },
+     "chars": 594
+    },
+    {
+     "id": "pp-20261215-0718-cont-0-py121511",
+     "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ",
+     "ok": true,
+     "why": "ready 승격",
+     "at": "2026-12-15T12:48:54+09:00",
+     "stage1": {
+      "score": 92,
+      "reality": null
+     },
+     "stage2": {
+      "score": 100,
+      "reality": 90
+     },
+     "chars": 987
+    }
+   ]
+  },
   {
    "at": "2026-12-15T12:39:13+09:00",
    "picked": 2,
@@ -705,45 +744,6 @@
       "reality": null
      },
      "chars": 540
-    }
-   ]
-  },
-  {
-   "at": "2026-12-15T11:29:55+09:00",
-   "picked": 2,
-   "promoted": 1,
-   "rows": [
-    {
-     "id": "pp-20261215-0658-cont-0-py121510",
-     "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ",
-     "ok": true,
-     "why": "ready 승격",
-     "at": "2026-12-15T11:28:54+09:00",
-     "stage1": {
-      "score": 85,
-      "reality": null
-     },
-     "stage2": {
-      "score": 85,
-      "reality": 58
-     },
-     "chars": 1228
-    },
-    {
-     "id": "pp-20261215-0668-cont-1-on121511",
-     "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
-     "ok": false,
-     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
-     "at": "2026-12-15T11:29:27+09:00",
-     "stage1": {
-      "score": 92,
-      "reality": null
-     },
-     "stage2": {
-      "score": 100,
-      "reality": null
-     },
-     "chars": 499
     }
    ]
   }
