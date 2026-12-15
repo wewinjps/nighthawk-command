@@ -1,24 +1,24 @@
 {
   "groq-gptoss-20b": {
     "ok": 90,
-    "fail": 581,
+    "fail": 584,
     "avg_ms": 863,
-    "last_at": "2026-12-16T08:08:34+09:00",
+    "last_at": "2026-12-16T08:18:06+09:00",
     "quality": "ok",
     "last_ok_at": "2026-12-16T08:08:33+09:00",
     "success_rate": 0.134,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-16T08:08:34+09:00"
+    "resolved_at": "2026-12-16T08:18:06+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
-    "fail": 80,
+    "fail": 81,
     "avg_ms": 419,
     "last_ok_at": "2026-12-13T07:15:11+09:00",
-    "success_rate": 0.048,
-    "last_at": "2026-12-16T03:58:38+09:00",
+    "success_rate": 0.047,
+    "last_at": "2026-12-16T08:18:06+09:00",
     "last_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service t",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service ",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
@@ -26,24 +26,24 @@
   },
   "groq-gptoss-120b": {
     "ok": 120,
-    "fail": 557,
+    "fail": 558,
     "avg_ms": 2256,
     "last_ok_at": "2026-12-16T07:38:06+09:00",
     "success_rate": 0.177,
-    "last_at": "2026-12-16T08:08:34+09:00",
+    "last_at": "2026-12-16T08:18:06+09:00",
     "last_error": "",
     "quality": "같은 구절 되풀이",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
+    "resolved_error": "재시도 1회 후 실패: HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in orga",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-16T08:08:34+09:00"
+    "resolved_at": "2026-12-16T08:18:06+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
-    "fail": 82,
+    "fail": 83,
     "avg_ms": 1149,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
     "success_rate": 0.057,
-    "last_at": "2026-12-16T03:58:38+09:00",
+    "last_at": "2026-12-16T08:18:06+09:00",
     "quality": "ok",
     "last_error": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error', 'param': 'messages', 'code",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_demand` o",
@@ -200,16 +200,16 @@
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
-    "fail": 49,
+    "fail": 50,
     "avg_ms": 12370,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
-    "success_rate": 0.093,
-    "last_at": "2026-12-16T03:58:37+09:00",
+    "success_rate": 0.091,
+    "last_at": "2026-12-16T08:18:06+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-16T03:58:37+09:00"
+    "resolved_at": "2026-12-16T08:18:06+09:00"
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,

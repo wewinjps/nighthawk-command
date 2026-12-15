@@ -1,43 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T08:07:52+09:00",
+  "updated_at": "2026-12-16T08:17:46+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-16T01:19:07+09:00",
-      "slot": 79,
-      "runner": "github-actions",
-      "items": 39,
-      "counts": {
-        "brief": 2,
-        "content": 6,
-        "storefront": 3,
-        "contest": 4,
-        "growth": 5,
-        "youtube": 3,
-        "coupang": 12,
-        "affiliate": 4,
-        "total": 39
-      },
-      "quality": {
-        "scored": 37,
-        "passed": 36,
-        "rate": 97
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 12,
-        "② 블로그·티스토리·영문블로그": 6,
-        "③ 유튜브 3채널": 3,
-        "④ 전자책·디지털스토어": 3,
-        "⑤ 고상금 공모전": 4,
-        "⑥ 영업·제휴·B2B": 4,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 3,
-        "⑨ 해외 제휴·광고수익 무인화": 4
-      }
-    },
     {
       "at": "2026-12-16T01:28:17+09:00",
       "slot": 88,
@@ -1500,6 +1466,36 @@
         "⑩ 글로벌 달러 틈새 7곳": 1,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-16T08:17:46+09:00",
+      "slot": 497,
+      "runner": "github-actions",
+      "items": 4,
+      "counts": {
+        "content": 1,
+        "storefront": 1,
+        "growth": 1,
+        "coupang": 1,
+        "total": 4
+      },
+      "quality": {
+        "scored": 4,
+        "passed": 4,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 1,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 1,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -2400,6 +2396,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-16:catalog:497",
+      "at": "2026-12-16T08:17:46+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -3074,9 +3084,58 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49670325647",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T08:17:46+09:00",
+      "key": "round:2026-12-16:497",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #497 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49672072007",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-16T08:17:22+09:00",
+      "category": "growth",
+      "track": "💵 달러 틈새 · aimarket24",
+      "title": "🛍 AIMarket24 — AI 에이전트·n8n 워크플로 판매 1건 제출 패키지",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 11,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-16T08:17:21+09:00",
+      "category": "coupang",
+      "track": "쿠팡 · 건강·영양제 · 전환형",
+      "title": "1정당 단가 — 1정당 단가부터 확인하는 구매 기준 3가지",
+      "site": "네이버 블로그",
+      "how": "글쓰기 > 제목·본문 붙여넣기 > 태그 > 발행 > 주소 복사",
+      "proof": "발행 URL + 파트너스 클릭 리포트",
+      "score": 100,
+      "safety": {},
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "사이트 작업",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
     {
       "at": "2026-12-16T07:07:14+09:00",
       "category": "growth",
@@ -3255,26 +3314,6 @@
         "gap": "30분 이상",
         "dedupe": "타인 템플릿 모방·재판매 금지",
         "legal": "디지털 상품 정책, 상표·폰트 라이선스 확인"
-      },
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-16T05:31:18+09:00",
-      "category": "growth",
-      "track": "💵 달러 틈새 · aimarket24",
-      "title": "🛍 AIMarket24 — AI 에이전트·n8n 워크플로 판매 1건 제출 패키지",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
       "rounds": 10,
@@ -4197,6 +4236,28 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
+      "at": "2026-12-16T08:17:28+09:00",
+      "category": "content",
+      "track": "블로그·SEO 가이드",
+      "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "blocked": "네이버 블로그",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
       "at": "2026-12-16T07:07:14+09:00",
       "category": "youtube",
       "track": "해피트리Music",
@@ -4398,6 +4459,28 @@
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-16T08:17:28+09:00",
+      "category": "storefront",
+      "track": "구독·고정비 정리 시트 — 연 40만원 찾는 30분",
+      "title": "구독·고정비 정리 시트 — 연 40만원 찾는 30분",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 85,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "blocked": "티스토리",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
@@ -5151,14 +5234,14 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 65,
+    "done": 66,
     "done_exec": 6,
-    "done_auto": 56,
-    "queued": 104,
+    "done_auto": 57,
+    "queued": 107,
     "direct_live": 0,
-    "blocked_login": 38,
-    "produced": 104,
-    "produced_rounds": 1151,
-    "quality_pass": 94
+    "blocked_login": 41,
+    "produced": 107,
+    "produced_rounds": 1116,
+    "quality_pass": 97
   }
 }
