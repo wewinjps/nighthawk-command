@@ -694,8 +694,8 @@
     add("app.tabs", document.querySelectorAll(".app-tab").length === 2,
       document.querySelectorAll(".app-tab").length + " tabs");
     add("app.chat", !!(document.getElementById("agentLog") && document.getElementById("agentForm") && document.getElementById("agentInput")));
-    add("app.attach", !!(document.getElementById("fileImage") && document.getElementById("fileDoc") && document.getElementById("fileVideo")),
-      "photo · file · video");
+    add("app.attach", !!(document.getElementById("agentFileImage") && document.getElementById("agentFileDoc") && document.getElementById("agentFileVideo")),
+      "photo · file · video (agent window)");
     add("app.auto", !!(document.getElementById("autoMode") && document.getElementById("autoOut") &&
       document.getElementById("autoPresets") && document.getElementById("autoSheet")));
     add("app.jobs", !!(global_jobs() && typeof global_jobs().counts === "function"));
