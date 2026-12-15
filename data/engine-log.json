@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T20:28:48+09:00",
+  "updated_at": "2026-12-15T20:28:55+09:00",
   "items": [
+    {
+      "at": "2026-12-15T20:28:55+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 106,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T20:28:48+09:00",
       "engine": "groq-gptoss-20b",
@@ -3591,15 +3600,6 @@
       "ms": 8556,
       "err": "너무 짧음(402자)",
       "quality": "너무 짧음(402자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:08:19+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 3676,
-      "err": "너무 짧음(900자)",
-      "quality": "너무 짧음(900자)",
       "stage": "gen"
     }
   ]
