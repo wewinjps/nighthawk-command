@@ -416,6 +416,7 @@
   /* 2026-12-16 — 창 2 · 무인자동화 커맨드센터 */
   var K3 = {
     ko: {
+      wCmdRegister: "지시 등록",
       wCmdPlanTitle2: "실행 계획",
       wCmdName: "무인자동화 커맨드센터",
       wCmdSub2: "지시 → 계획 → 실행. 현황은 실제 공장 실적만 봅니다",
@@ -443,6 +444,7 @@
       wR2Run: "공장 재가동 열기", wR2Copy: "진단서 복사", wR2Save: "진단서 저장(.json)", wR2Agent: "에이전트에 복구 지시"
     },
     en: {
+      wCmdRegister: "Register",
       wCmdPlanTitle2: "Execution plan",
       wCmdName: "Unattended automation command",
       wCmdSub2: "Instruct → plan → run. The board shows only the factory's real records",
@@ -470,6 +472,7 @@
       wR2Run: "Open factory rerun", wR2Copy: "Copy report", wR2Save: "Save report (.json)", wR2Agent: "Ask the agent to fix"
     },
     ja: {
+      wCmdRegister: "指示を登録",
       wCmdPlanTitle2: "実行計画",
       wCmdName: "無人自動化コマンドセンター",
       wCmdSub2: "指示 → 計画 → 実行。現況は工場の実記録だけを見ます",
@@ -488,6 +491,7 @@
       wCmdQueueNote: "登録した指示はこの端末に残ります。▶実行で1番のAIエージェントが実際に処理し、終わると結果の要約がここに残ります。"
     },
     zh: {
+      wCmdRegister: "登记指令",
       wCmdPlanTitle2: "执行计划",
       wCmdName: "无人自动化指挥中心",
       wCmdSub2: "指令 → 计划 → 执行。看板只显示工厂的真实记录",
@@ -506,6 +510,7 @@
       wCmdQueueNote: "登记的指令保存在本设备。▶执行由1号AI智能体真正处理，结束后结果摘要写在这里。"
     },
     es: {
+      wCmdRegister: "Registrar",
       wCmdPlanTitle2: "Plan de ejecución",
       wCmdName: "Centro de automatización desatendida",
       wCmdSub2: "Instruir → planificar → ejecutar. El panel muestra solo registros reales",
@@ -524,6 +529,7 @@
       wCmdQueueNote: "Las instrucciones quedan en este dispositivo. ▶ Ejecutar hace que el agente de la ventana 1 lo procese y escribe aquí el resumen."
     },
     fr: {
+      wCmdRegister: "Enregistrer",
       wCmdPlanTitle2: "Plan d'exécution",
       wCmdName: "Centre d'automatisation autonome",
       wCmdSub2: "Instruire → planifier → exécuter. Le tableau n'affiche que les vrais registres",
@@ -542,6 +548,7 @@
       wCmdQueueNote: "Les instructions restent sur cet appareil. ▶ Exécuter fait traiter par l'agent et écrit ici le résumé."
     },
     de: {
+      wCmdRegister: "Anlegen",
       wCmdPlanTitle2: "Ausführungsplan",
       wCmdName: "Zentrale für unbeaufsichtigte Automatisierung",
       wCmdSub2: "Anweisen → planen → ausführen. Die Anzeige zeigt nur echte Fabrikdaten",

@@ -164,8 +164,8 @@
   .blk-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .board-head .acts { margin-left: 0; width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
-  .board-head .acts .cmd-btn { flex: 0 0 auto; }
+  .board-head .acts { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .board-head .acts .cmd-btn { flex: 1 1 calc(50% - 6px); justify-content: center; }
   .cmd-card { padding: 12px 12px; border-radius: 16px; }
   .kpi-cell b { font-size: 18px; }
   .pbar { grid-template-columns: 76px minmax(0, 1fr) 34px; }
