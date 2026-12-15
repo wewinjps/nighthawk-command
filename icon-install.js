@@ -315,13 +315,16 @@
     }
     try {
       if (!window.caches || !caches.keys) return go();
-      caches.keys().then(function (keys) {
-        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-      }).then(function () {
-        if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return go();
-        return navigator.serviceWorker.getRegistrations().then(function (rs) {
-          return Promise.all(rs.map(function (r) { return r.update().catch(function () {}); }));
-        });
+      /* 다른 앱 캐시 보호 (2026-12-15) — 같은 출처(wewinjps.github.io)에는 앱이 15개 넘게 살아 있다.
+         여기서 캐시를 전부 지우면 옆 앱의 오프라인 저장본까지 날아간다.
+         그래서 캐시는 건드리지 않고, 서비스워커에게 새 버전을 확인시킨 뒤 새로 연다.
+         (옛 캐시 정리는 각 앱 서비스워커의 activate 가 자기 것만 골라서 한다) */
+      if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return go();
+      navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) {
+          try { if (r.waiting) r.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+          return r.update().catch(function () {});
+        }));
       }).then(go).catch(go);
       setTimeout(go, 1800);
     } catch (e) { go(); }

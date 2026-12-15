@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.7.0-pwa4";  // 2026-12-14 · 4대 앱 독립 설치(manifest-faith · faith.html · pwa-install)
+const CACHE = "nighthawk-3.7.0-pwa4-u1215";  // 2026-12-14 · 4대 앱 독립 설치(manifest-faith · faith.html · pwa-install)
 const SHELL = [
   "./pwa-install.js",
   "./icon-install.js",
