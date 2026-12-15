@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T16:38:23+09:00",
+  "updated_at": "2026-12-15T16:39:06+09:00",
   "count": 12,
-  "ready": 5,
+  "ready": 7,
   "adapters": [
     {
       "key": "github_pages",
@@ -132,13 +132,10 @@
         "YOUTUBE_CLIENT_SECRET",
         "YOUTUBE_REFRESH_TOKEN"
       ],
-      "ready": false,
-      "missing": [
-        "YOUTUBE_CLIENT_ID",
-        "YOUTUBE_REFRESH_TOKEN"
-      ],
+      "ready": true,
+      "missing": [],
       "auto": true,
-      "state": "대기(키 필요)",
+      "state": "가동",
       "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
       "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
       "actor": "나이트",
@@ -237,12 +234,10 @@
         "IG_ACCESS_TOKEN|META_ACCESS_TOKEN",
         "IG_USER_ID"
       ],
-      "ready": false,
-      "missing": [
-        "IG_USER_ID"
-      ],
+      "ready": true,
+      "missing": [],
       "auto": true,
-      "state": "대기(키 필요)",
+      "state": "가동",
       "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
       "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
       "actor": "나이트",
