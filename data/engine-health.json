@@ -4,8 +4,8 @@
     "probe_at": "2026-12-13T07:15:11+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 10,
-    "cooldown_until": 1797293157.321099,
+    "streak_fail": 12,
+    "cooldown_until": 1797293211.8490179,
     "last_ok_at": "2026-12-15T08:48:33+09:00"
   },
   "groq-gptoss-safeguard": {
@@ -22,8 +22,8 @@
     "probe_at": "2026-12-13T07:15:12+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 8,
-    "cooldown_until": 1797293157.0708487,
+    "streak_fail": 9,
+    "cooldown_until": 1797293211.7882524,
     "last_ok_at": "2026-12-15T08:38:53+09:00"
   },
   "groq-allam-2-7b": {
@@ -42,7 +42,7 @@
     "probe_err": "",
     "streak_fail": 0,
     "cooldown_until": 0,
-    "last_ok_at": "2026-12-15T09:05:46+09:00"
+    "last_ok_at": "2026-12-15T09:06:27+09:00"
   },
   "gemini-31-flash-lite": {
     "probe_ms": 663,
@@ -51,7 +51,7 @@
     "probe_err": "",
     "streak_fail": 0,
     "cooldown_until": 0,
-    "last_ok_at": "2026-12-15T09:05:49+09:00"
+    "last_ok_at": "2026-12-15T09:06:28+09:00"
   },
   "gemini-flash-lite-latest": {
     "probe_ms": 1025,
@@ -194,7 +194,10 @@
     "probe_err": "",
     "streak_fail": 0,
     "cooldown_until": 0,
-    "last_ok_at": "2026-12-15T07:04:56+09:00"
+    "last_ok_at": "2026-12-15T07:04:56+09:00",
+    "retired": true,
+    "retired_why": "HTTP 402 — 다시 두드려도 같은 결과({'status': 402, 'success': False, 'error': {'code': 'FREE_LI)",
+    "retired_at": "2026-12-15T09:06:31+09:00"
   },
   "groq-llama-70b": {
     "streak_fail": 4,
@@ -207,6 +210,11 @@
     "resume_at": "2026-12-15T09:00:00+09:00"
   },
   "gemkey:82881": {
+    "cooldown_until": 1797321600.0,
+    "why": "이 프로젝트 키 한도 소진(429)",
+    "resume_at": "2026-12-15T17:00:00+09:00"
+  },
+  "gemkey:87065": {
     "cooldown_until": 1797321600.0,
     "why": "이 프로젝트 키 한도 소진(429)",
     "resume_at": "2026-12-15T17:00:00+09:00"
