@@ -73,7 +73,7 @@
     var want = Number(A.bootMs || 2600);
     var elapsed = 0;
     try { elapsed = (global.performance && performance.now) ? performance.now() : 0; } catch (e) { elapsed = 0; }
-    return Math.max(3600, Math.min(want, Math.round(want - elapsed * 0.85)));
+    return Math.max(5000, Math.min(want, Math.round(want - elapsed * 0.85)));
   }
 
   /* ── ① 부팅 화면 ───────────────────────────────────────── */
