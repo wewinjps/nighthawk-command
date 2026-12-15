@@ -1,43 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T14:08:05+09:00",
+  "updated_at": "2026-12-15T14:18:03+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-15T07:58:08+09:00",
-      "slot": 478,
-      "runner": "github-actions",
-      "items": 39,
-      "counts": {
-        "brief": 2,
-        "content": 6,
-        "storefront": 3,
-        "contest": 4,
-        "growth": 5,
-        "youtube": 3,
-        "coupang": 12,
-        "affiliate": 4,
-        "total": 39
-      },
-      "quality": {
-        "scored": 37,
-        "passed": 36,
-        "rate": 97
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 12,
-        "② 블로그·티스토리·영문블로그": 6,
-        "③ 유튜브 3채널": 3,
-        "④ 전자책·디지털스토어": 3,
-        "⑤ 고상금 공모전": 4,
-        "⑥ 영업·제휴·B2B": 4,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 3,
-        "⑨ 해외 제휴·광고수익 무인화": 4
-      }
-    },
     {
       "at": "2026-12-15T08:01:23+09:00",
       "slot": 481,
@@ -1635,6 +1601,40 @@
         "⑩ 글로벌 달러 틈새 7곳": 3,
         "⑨ 해외 제휴·광고수익 무인화": 4
       }
+    },
+    {
+      "at": "2026-12-15T14:18:03+09:00",
+      "slot": 858,
+      "runner": "github-actions",
+      "items": 39,
+      "counts": {
+        "brief": 2,
+        "content": 6,
+        "storefront": 3,
+        "contest": 4,
+        "growth": 5,
+        "youtube": 3,
+        "coupang": 12,
+        "affiliate": 4,
+        "total": 39
+      },
+      "quality": {
+        "scored": 37,
+        "passed": 36,
+        "rate": 97
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 12,
+        "② 블로그·티스토리·영문블로그": 6,
+        "③ 유튜브 3채널": 3,
+        "④ 전자책·디지털스토어": 3,
+        "⑤ 고상금 공모전": 4,
+        "⑥ 영업·제휴·B2B": 4,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 3,
+        "⑨ 해외 제휴·광고수익 무인화": 4
+      }
     }
   ],
   "done": [
@@ -3199,21 +3199,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-15T06:29:56+09:00",
-      "key": "round:2026-12-15:389",
+      "key": "live:2026-12-15:catalog:858",
+      "at": "2026-12-15T14:18:03+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #389 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49396917680",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-15T06:35:22+09:00",
       "key": "round:2026-12-15:395",
@@ -3921,71 +3923,23 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49468320965",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-15T14:18:03+09:00",
+      "key": "round:2026-12-15:858",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #858 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49469691801",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-15T14:07:48+09:00",
-      "category": "affiliate",
-      "track": "제휴 네트워크",
-      "title": "Rakuten Advertising·Impact.com — 퍼블리셔 등록 준비(세금정보·프로퍼티 검증)",
-      "site": "Rakuten Advertising · Impact.com 퍼블리셔",
-      "how": "가입 → 사이트 소유 확인 → W-8BEN 제출 → 트래픽 기준 낮은 브랜드 2곳 지원",
-      "proof": "계정 상태 화면",
-      "score": 100,
-      "safety": {
-        "daily": "신청 1회",
-        "gap": "-",
-        "dedupe": "-",
-        "legal": "세금 정보(W-8BEN) 미제출 시 지급 보류 · 광고주별 트래픽 기준 있음"
-      },
-      "status": "업로드 대기",
-      "rounds": 102,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-15T14:07:48+09:00",
-      "category": "affiliate",
-      "track": "K-뷰티 제휴",
-      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
-      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
-      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
-      "proof": "승인 화면 + 링크 클릭",
-      "score": 100,
-      "safety": {
-        "daily": "신청 1회",
-        "gap": "-",
-        "dedupe": "-",
-        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 88,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-15T14:07:48+09:00",
-      "category": "coupang",
-      "track": "국내 직구",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "site": "인스타 @hamster.711739 · 틱톡 @dangahunter_kr · 네이버·티스토리 블로그 · 핀터레스트",
-      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
-      "proof": "게시물 URL + 리틀리 링크",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1~2건",
-        "gap": "최소 30분",
-        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
-        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
-      },
-      "status": "업로드 대기",
-      "rounds": 2,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "contest",
       "track": "해외 디자인",
       "title": "Lexus Design Award — 1등 패키지 (남은 재고를 빛으로 알리는 선반)",
@@ -3995,12 +3949,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 17,
+      "rounds": 18,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "contest",
       "track": "해외 해커톤",
       "title": "Codegeist 2026 ($120K) — Marketplace 보너스 요건 점검",
@@ -4010,14 +3964,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 17,
+      "rounds": 18,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "contest",
       "track": "국내 기업·캐릭터",
       "title": "2026 지역 중소기업 숏폼 영상 공모전 『우리 지역 알짜 챔피언』 — AI 영상 1편",
@@ -4027,14 +3981,14 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 27,
+      "rounds": 28,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "contest",
       "track": "해외 소셜임팩트",
       "title": "Hult Prize ($1M) — 1등 패키지 (10원 기부의 증식 구조)",
@@ -4044,12 +3998,12 @@
       "score": 100,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-15T14:07:45+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "growth",
       "track": "B2B·지역영업",
       "title": "리뷰 관리 대행 — 월 5만원 미니 서비스",
@@ -4064,12 +4018,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 31,
+      "rounds": 32,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:45+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "growth",
       "track": "💵 달러 틈새 · taskmarket",
       "title": "🧱 Taskmarket — 에이전트 태스크 마켓 1건 제출 패키지",
@@ -4084,12 +4038,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 18,
+      "rounds": 19,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:45+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "growth",
       "track": "해외 B2B 자동화",
       "title": "영문 뉴스레터 리커링 — 자동화 팁 8편 + 유료 번들",
@@ -4104,12 +4058,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 17,
+      "rounds": 18,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:45+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "growth",
       "track": "지원금·정책 공고",
       "title": "지원금 탐색 — 대구광역시 접수 중 공고 확인 + 대상 판정표",
@@ -4124,12 +4078,12 @@
         "legal": "권리 이전형이면 대표 승인 전 제출 금지, 참가 자격(연령·거주) 확인"
       },
       "status": "업로드 대기",
-      "rounds": 21,
+      "rounds": 22,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:45+09:00",
+      "at": "2026-12-15T14:17:37+09:00",
       "category": "growth",
       "track": "노션·시트 번들",
       "title": "노션 + 구글시트 2종 번들 — 소상공인 매출·재고(국·영문)",
@@ -4144,10 +4098,72 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 3,
+      "rounds": 4,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-15T14:17:34+09:00",
+      "category": "affiliate",
+      "track": "제휴 네트워크",
+      "title": "Rakuten Advertising·Impact.com — 퍼블리셔 등록 준비(세금정보·프로퍼티 검증)",
+      "site": "Rakuten Advertising · Impact.com 퍼블리셔",
+      "how": "가입 → 사이트 소유 확인 → W-8BEN 제출 → 트래픽 기준 낮은 브랜드 2곳 지원",
+      "proof": "계정 상태 화면",
+      "score": 100,
+      "safety": {
+        "daily": "신청 1회",
+        "gap": "-",
+        "dedupe": "-",
+        "legal": "세금 정보(W-8BEN) 미제출 시 지급 보류 · 광고주별 트래픽 기준 있음"
+      },
+      "status": "업로드 대기",
+      "rounds": 103,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-15T14:17:34+09:00",
+      "category": "affiliate",
+      "track": "K-뷰티 제휴",
+      "title": "K-뷰티 제휴 — 승인 현황(StyleKorean 신청·Jolse 서명·Webgains 신청, Awin 반려)과 다음 한 수",
+      "site": "StyleKorean · Awin(Jolse·YesStyle) · OLIVE YOUNG Global",
+      "how": "StyleKorean 신청 → Awin 퍼블리셔 → Jolse·YesStyle 신청 → 승인 뒤 첫 링크 · 배송 국가 화면 캡처",
+      "proof": "승인 화면 + 링크 클릭",
+      "score": 100,
+      "safety": {
+        "daily": "신청 1회",
+        "gap": "-",
+        "dedupe": "-",
+        "legal": "제휴 약관·요율 등급 확인, 대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 89,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-15T14:17:34+09:00",
+      "category": "coupang",
+      "track": "국내 직구",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "site": "인스타 @hamster.711739 · 틱톡 @dangahunter_kr · 네이버·티스토리 블로그 · 핀터레스트",
+      "how": "상품 링크를 리틀리(litt.ly/moneyarchivelab)에 먼저 넣고 → 인스타 릴스 → 티스토리 글 → 핀터레스트保存",
+      "proof": "게시물 URL + 리틀리 링크",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1~2건",
+        "gap": "최소 30분",
+        "dedupe": "네이버 글과 제목·첫 문단을 다르게",
+        "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
+      },
+      "status": "로그인 필요",
+      "rounds": 3,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "틱톡",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
@@ -4238,7 +4254,7 @@
         "legal": "이미지 출처 표기, 타인 사진 사용 금지"
       },
       "status": "업로드 대기",
-      "rounds": 80,
+      "rounds": 81,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -4258,7 +4274,7 @@
         "legal": "이미지 출처 표기, 타인 사진 사용 금지"
       },
       "status": "업로드 대기",
-      "rounds": 66,
+      "rounds": 67,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5055,7 +5071,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트 — 마스크팩 10매 세트 (X·스레드·페북·영문 블로그)",
@@ -5070,14 +5086,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 16,
+      "rounds": 17,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "Blogspot 영문",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 제휴 경로 — 마스크팩 10매 세트 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -5092,14 +5108,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 16,
+      "rounds": 17,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 배송·통관·정산 점검 — 마스크팩 10매 세트",
@@ -5114,14 +5130,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 16,
+      "rounds": 17,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "해외 K-상품",
       "title": "②해외 K-상품 영문 포스트(2차 상품) — 선크림 SPF50+ (X·스레드·페북)",
@@ -5136,14 +5152,14 @@
         "legal": "대가성 표기, 개인 계정 노출 최소화"
       },
       "status": "로그인 필요",
-      "rounds": 16,
+      "rounds": 17,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "Blogspot 영문",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 릴스 20초 — 큐큣토 클리어 주방세제 녹차 향 리필용, 1.25L, 2개 (일본 직구)",
@@ -5158,14 +5174,14 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "인스타 릴스",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 5채널 복붙 — 큐큣토 클리어 주방세제 녹차 향 리필용, 1.25L, 2개 (네이버·티스토리·핀터레스트·인스타·틱톡)",
@@ -5180,12 +5196,12 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:48+09:00",
+      "at": "2026-12-15T14:17:34+09:00",
       "category": "coupang",
       "track": "국내 직구",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml",
@@ -5200,7 +5216,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5308,7 +5324,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 17,
+      "rounds": 18,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5328,7 +5344,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 17,
+      "rounds": 18,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -5498,7 +5514,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "로그인 필요",
-      "rounds": 32,
+      "rounds": 33,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "인스타 릴스",
@@ -5520,7 +5536,7 @@
         "legal": "애드센스 정책(성인·도박·저작권) 준수, 인용 출처 표기"
       },
       "status": "업로드 대기",
-      "rounds": 32,
+      "rounds": 33,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -6177,7 +6193,7 @@
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:35+09:00",
       "category": "youtube",
       "track": "Elysian Healing Music",
       "title": "Elysian 숏츠 — 「카페 라떼」 킬링파트 15초",
@@ -6192,12 +6208,12 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트"
     },
     {
-      "at": "2026-12-15T14:07:46+09:00",
+      "at": "2026-12-15T14:17:35+09:00",
       "category": "youtube",
       "track": "해피트리Music",
       "title": "해피트리Music 싱글 — 「겨울 창가」 후렴 설계·가사·코드 진행",
@@ -6212,7 +6228,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -6339,12 +6355,12 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 112,
+    "done": 113,
     "done_exec": 8,
     "done_auto": 60,
     "queued": 120,
     "direct_live": 0,
-    "blocked_login": 46,
+    "blocked_login": 47,
     "produced": 120,
     "produced_rounds": 1872,
     "quality_pass": 120

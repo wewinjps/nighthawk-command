@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T14:08:25+09:00",
+  "updated_at": "2026-12-15T14:19:04+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,14 +47,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 1,
+      "count": 2,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 40,
+      "count": 39,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,22 +67,35 @@
   ],
   "counts": {
     "scored": 49,
-    "perfect": 40,
-    "regenerate": 1,
+    "perfect": 39,
+    "regenerate": 2,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 0,
+    "repaired": 2,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 2,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
-    "items": []
+    "score_up": 1,
+    "items": [
+      {
+        "id": "pp-20261215-0858-coup-1-14121514",
+        "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+        "before": 90,
+        "after": 90
+      },
+      {
+        "id": "pp-20261215-0858-cont-1-le121514",
+        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에",
+        "before": 85,
+        "after": 100
+      }
+    ]
   },
   "closed": [
     {
@@ -123,6 +136,34 @@
       "reality_findings": [
         "thin"
       ],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    },
+    {
+      "id": "pp-20261215-0858-coup-1-14121514",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "platform": "틱톡",
+      "platform_key": "tiktok",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 90,
+      "missing": [
+        "창작 완성도 74점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
