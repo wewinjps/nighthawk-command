@@ -1,9 +1,9 @@
 {
-  "name": "새벽 지휘실",
-  "short_name": "새벽 지휘실",
-  "description": "내 앱 9종·수익 채널·공모전 마감·무인 자동 점검을 한 화면에서 보는 개인 작전 현황판",
+  "name": "새벽 AI",
+  "short_name": "새벽 AI",
+  "description": "새벽 AI · 새벽엔진 — 1번 일반 AI창(무제한 무료·읽어주기·그림·사진·동영상·파일)과 2번 AI 에이전트창(1회 1/30 크레딧·실제 브라우저 실행)을 한 앱에",
   "id": "/nighthawk-command/",
-  "start_url": "./?view=board",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "theme_color": "#070b16",
-  "background_color": "#05080f",
+  "theme_color": "#0b1026",
+  "background_color": "#05070f",
   "lang": "ko",
   "dir": "ltr",
   "categories": [
@@ -22,25 +22,25 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png?v=20261214a",
+      "src": "dawn/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png?v=20261214a",
+      "src": "dawn/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-maskable-512.png?v=20261214a",
+      "src": "dawn/icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/icon.svg?v=20261214a",
+      "src": "dawn/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
@@ -63,7 +63,7 @@
     {
       "name": "공모전 마감",
       "short_name": "공모전",
-      "url": "./#view-contests",
+      "url": "dashboard.html#view-contests",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -74,7 +74,7 @@
     {
       "name": "오토파일럿",
       "short_name": "오토",
-      "url": "./#view-autopilot",
+      "url": "dashboard.html#view-autopilot",
       "icons": [
         {
           "src": "icons/icon-192.png",

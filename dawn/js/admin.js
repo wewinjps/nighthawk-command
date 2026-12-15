@@ -1,0 +1,1041 @@
+/* 새벽 AI — 대표님 전용 관리자 모드 (?adm=1)
+ *
+ * 지켜야 할 선
+ *  · 일반 주소에서는 이 파일이 아무 화면도 만들지 않는다(먼저 return). 관리자 버튼·문구·DOM 은 ?adm=1 에서만.
+ *  · PIN 원문(6자리)은 이 파일에도 저장소 어디에도 두지 않는다.
+ *    솔트 + PBKDF2-SHA-256(20만 회) 해시만 비교하고, WebCrypto 가 없는 화면은
+ *    솔트 + 반복 SHA-256(3,000회) 값과 비교한다. 오입력 5회 → 15분 잠금.
+ *  · 관리자 API(통계·공지·수리 큐)는 서버가 PIN 해시로 발급한 12시간 토큰을 쓴다.
+ *    PIN 은 인증 직후 메모리에서 지우고, 토큰만 sessionStorage(탭 단위)에 둔다.
+ *  · 무제한 라이선스 키 원문을 JS 에 박지 않는다 — 키는 tools/issue_key.py 가 발행하고 원장에는 해시만.
+ *  · 여기서 보이는 크레딧 무제한(∞)은 이 기기 화면·실행에만 적용된다. 서버 정산·과금은 서버가 따로 판단한다.
+ */
+(function (global) {
+  "use strict";
+
+  var C = global.CPT_CONFIG || {};
+
+  var SEC = {
+    salt: "ccv3.captain.adm.9d2e4b7f1a63c508",
+    iter: 200000,
+    iterJs: 3000,
+    hash: "8263e1096254489984b2cf2b5c77482d0b849c0d8e29188fa95c005978fb3f73",
+    hashJs: "c2c142beda713210627266a73771cf19a7901eb200e19b9a48c236ebdc807998"
+  };
+  var MAX_FAILS = 5;
+  var LOCK_MS = 15 * 60 * 1000;
+  var K_AUTH = "dwn.adm.auth.v1";
+  var K_SESS = "dwn.adm.sess.v1";
+  var K_TOK = "dwn.adm.tok.v1";
+  var SESSION_MS = 12 * 3600 * 1000;
+  var BASE = (C.live && C.live.base) || "https://donjul-api.onrender.com";
+
+  var active = false;
+  var tab = "status";
+  var els = {};
+  var original = null;
+  var pinMem = "";                 // 인증 직후 아주 짧게만 쓰고 지운다
+  var errLog = [];
+  var noticeDraft = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function requested() {
+    try { return new URLSearchParams(global.location.search).get("adm") === "1"; }
+    catch (e) { return /[?&]adm=1(?:&|$)/.test(global.location.search); }
+  }
+
+  function readJson(store, key, dflt) {
+    try {
+      var v = global[store].getItem(key);
+      return v ? JSON.parse(v) : dflt;
+    } catch (e) { return dflt; }
+  }
+  function writeJson(store, key, val) {
+    try { global[store].setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  /* ── 오입력 잠금 ───────────────────────────────────────────────── */
+  function authState() {
+    var a = readJson("localStorage", K_AUTH, { fails: 0, lockUntil: 0 });
+    if (a.lockUntil && Date.now() >= a.lockUntil) {
+      a = { fails: 0, lockUntil: 0 };
+      writeJson("localStorage", K_AUTH, a);
+    }
+    return a;
+  }
+  function authFail() {
+    var a = authState();
+    a.fails = (a.fails || 0) + 1;
+    if (a.fails >= MAX_FAILS) a.lockUntil = Date.now() + LOCK_MS;
+    writeJson("localStorage", K_AUTH, a);
+    return a;
+  }
+  function authReset() { writeJson("localStorage", K_AUTH, { fails: 0, lockUntil: 0 }); }
+  function lockLeft() {
+    var a = authState();
+    return a.lockUntil ? Math.max(0, a.lockUntil - Date.now()) : 0;
+  }
+
+  /* ── 해시 ─────────────────────────────────────────────────────── */
+  function toHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  }
+  function sha256hex(str) {
+    var enc = new TextEncoder().encode(str);
+    return global.crypto.subtle.digest("SHA-256", enc).then(toHex);
+  }
+  function hashJs(pw) {
+    var x = SEC.salt + "|" + String(pw == null ? "" : pw);
+    var i = 0;
+    function step() {
+      if (i++ >= SEC.iterJs) return x;
+      return sha256hex(x).then(function (h) { x = h; return step(); });
+    }
+    return step();
+  }
+  function hashPbk(pw) {
+    var enc = new TextEncoder();
+    return global.crypto.subtle
+      .importKey("raw", enc.encode(String(pw == null ? "" : pw)), "PBKDF2", false, ["deriveBits"])
+      .then(function (k) {
+        return global.crypto.subtle.deriveBits(
+          { name: "PBKDF2", salt: enc.encode(SEC.salt), iterations: SEC.iter, hash: "SHA-256" }, k, 256);
+      })
+      .then(toHex);
+  }
+  function verify(pw) {
+    if (lockLeft() > 0) return Promise.resolve(false);
+    if (global.crypto && global.crypto.subtle && global.crypto.subtle.deriveBits) {
+      return hashPbk(pw).then(function (h) { return h === SEC.hash; },
+        function () { return hashJs(pw).then(function (h) { return h === SEC.hashJs; }); });
+    }
+    return hashJs(pw).then(function (h) { return h === SEC.hashJs; });
+  }
+
+  /* ── 세션 ─────────────────────────────────────────────────────── */
+  function sessionValid() {
+    var s = readJson("sessionStorage", K_SESS, null);
+    return !!(s && s.exp && Date.now() < s.exp);
+  }
+  function setSession() { writeJson("sessionStorage", K_SESS, { at: Date.now(), exp: Date.now() + SESSION_MS }); }
+  function clearSession() {
+    try { global.sessionStorage.removeItem(K_SESS); global.sessionStorage.removeItem(K_TOK); } catch (e) {}
+  }
+  function token() {
+    var t = readJson("sessionStorage", K_TOK, null);
+    if (!t || !t.exp || Date.now() > t.exp) return "";
+    return t.token || "";
+  }
+
+  /* ── 관리자 API ───────────────────────────────────────────────── */
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { "Content-Type": "application/json" };
+    var tok = token();
+    if (tok) headers["X-Admin-Token"] = tok;
+    else if (pinMem) headers["X-Admin-Pin"] = pinMem;
+    return fetch(BASE + "/api/captain" + path, {
+      method: opts.method || "GET",
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: "no-store"
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        j.__status = r.status;
+        return j;
+      });
+    }).catch(function (e) {
+      return { ok: false, error: "네트워크 오류 — " + ((e && e.message) || "연결 실패"), __status: 0 };
+    });
+  }
+
+  function getLogin() {
+    if (token() || pinMem) return Promise.resolve(true);
+    return Promise.resolve(false);
+  }
+
+  /* ── 화면 스타일 ─────────────────────────────────────────────── */
+  var CSS = [
+    ".adm-lock{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,20,.82);backdrop-filter:blur(6px)}",
+    ".adm-lock[hidden]{display:none}",
+    ".adm-card{width:min(380px,100%);border:1px solid rgba(243,192,92,.45);border-radius:20px;padding:22px 20px;background:linear-gradient(180deg,#101a38,#0a1024);box-shadow:0 24px 60px rgba(0,0,0,.55);color:#eef2fb;font-family:inherit;text-align:center}",
+    ".adm-card .crown{font-size:30px;line-height:1;margin-bottom:6px}",
+    ".adm-card h2{font-size:19px;margin:0 0 4px;color:#f3c05c}",
+    ".adm-card p.sub{font-size:12.5px;color:#9aa7c4;margin:0 0 14px;line-height:1.5}",
+    ".adm-pin{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:13px 14px;font-size:22px;letter-spacing:.5em;text-align:center;font-family:inherit;outline:none}",
+    ".adm-pin:focus{border-color:rgba(243,192,92,.7);box-shadow:0 0 0 3px rgba(243,192,92,.14)}",
+    ".adm-msg{min-height:17px;font-size:12.5px;margin:9px 0 12px;color:#9aa7c4;line-height:1.45}",
+    ".adm-msg.bad{color:#ffb4ad}.adm-msg.good{color:#9fe9d7}",
+    ".adm-row{display:flex;gap:8px}",
+    ".adm-btn{border:0;border-radius:12px;padding:11px 10px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;flex:1}",
+    ".adm-btn.go{background:linear-gradient(180deg,#f3c05c,#d99b2b);color:#241703}",
+    ".adm-btn.ghost{background:rgba(255,255,255,.08);color:#dfe6f5;border:1px solid rgba(255,255,255,.16)}",
+    ".adm-btn:disabled{opacity:.55;cursor:default}",
+    ".adm-foot{font-size:11px;color:#7684a3;margin:12px 0 0;line-height:1.5}",
+    "#admChip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:#241703;background:linear-gradient(180deg,#f7d287,#e2ac3c);border:1px solid rgba(243,192,92,.8);border-radius:999px;padding:5px 9px;white-space:nowrap;cursor:pointer;font-family:inherit}",
+    "#admChip .x{font-size:11px;line-height:1;opacity:.7;margin-left:2px}",
+    "#admPanel{position:fixed;right:14px;top:70px;z-index:8500;width:min(440px,calc(100vw - 24px));max-height:min(82vh,720px);overflow:auto;border:1px solid rgba(243,192,92,.42);border-radius:16px;background:linear-gradient(180deg,#0f1934,#0a1024);box-shadow:0 22px 60px rgba(0,0,0,.6);color:#eef2fb;font-family:inherit;padding:14px}",
+    "#admPanel[hidden]{display:none}",
+    "#admPanel h3{font-size:14px;margin:0 0 2px;color:#f3c05c}",
+    "#admPanel .who{font-size:11px;color:#8fa0c2;margin:0 0 10px}",
+    ".adm-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}",
+    ".adm-tabs button{flex:0 0 auto;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cdd7ee;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer}",
+    ".adm-tabs button.on{background:linear-gradient(180deg,#f3c05c,#d99b2b);color:#241703;border-color:rgba(243,192,92,.8)}",
+    ".adm-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08)}",
+    ".adm-line b{font-weight:700;color:#cdd7ee}.adm-line span{color:#9fe9d7;font-weight:800;text-align:right}",
+    ".adm-line span.off{color:#9aa7c4;font-weight:600}",
+    ".adm-acts{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 2px}",
+    ".adm-acts .adm-btn{flex:0 0 auto;font-size:11.5px;padding:9px 11px;border-radius:10px}",
+    "#admOut{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;line-height:1.55;white-space:pre-wrap;word-break:break-all;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px;margin:10px 0 0;color:#cdd7ee;max-height:260px;overflow:auto}",
+    "#admOut[hidden]{display:none}",
+    ".adm-field{margin:8px 0}",
+    ".adm-field label{display:block;font-size:11px;color:#9aa7c4;font-weight:800;margin-bottom:4px}",
+    ".adm-field input,.adm-field textarea,.adm-field select{width:100%;box-sizing:border-box;background:rgba(4,8,20,.6);color:#eef2fb;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 10px;font-family:inherit;font-size:12.5px;outline:none}",
+    ".adm-field textarea{min-height:88px;resize:vertical;line-height:1.6}",
+    ".adm-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:6px 0 2px}",
+    ".adm-table th,.adm-table td{border-top:1px solid rgba(255,255,255,.09);padding:5px 4px;text-align:left}",
+    ".adm-table th{color:#8fa0c2;font-weight:800}.adm-table td.n{text-align:right;color:#9fe9d7;font-weight:800}",
+    ".adm-h{font-size:11.5px;font-weight:900;color:#f3c05c;margin:12px 0 2px;letter-spacing:.02em}",
+    ".adm-note{font-size:10.5px;color:#7684a3;line-height:1.5;margin:6px 0 0}",
+    ".adm-langbox{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px;margin:6px 0}",
+    ".adm-langbox h5{font-size:11px;margin:0 0 5px;color:#9fe9d7}",
+    ".adm-langbox input,.adm-langbox textarea{width:100%;box-sizing:border-box;background:rgba(4,8,20,.6);color:#eef2fb;border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:11.5px;margin-bottom:4px}",
+    ".adm-langbox textarea{min-height:60px;resize:vertical;line-height:1.5}",
+    "@media (max-width:900px){#admChip{padding:4px 7px;font-size:10.5px}#admPanel{top:62px;right:6px;left:6px;width:auto}}"
+  ].join("");
+
+  function style() {
+    if ($("admStyle")) return;
+    var st = document.createElement("style");
+    st.id = "admStyle";
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+
+  /* ── 잠금 화면 ───────────────────────────────────────────────── */
+  function buildLock() {
+    var box = document.createElement("div");
+    box.className = "adm-lock";
+    box.id = "admLock";
+    box.innerHTML =
+      '<div class="adm-card" role="dialog" aria-modal="true" aria-label="관리자 모드">' +
+        '<div class="crown" aria-hidden="true">👑</div>' +
+        '<h2>관리자 모드</h2>' +
+        '<p class="sub">대표님 전용 구역입니다.<br>6자리 PIN 을 입력하세요.</p>' +
+        '<input class="adm-pin" id="admPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••••" aria-label="관리자 PIN 6자리">' +
+        '<div class="adm-msg" id="admMsg"></div>' +
+        '<div class="adm-row">' +
+          '<button class="adm-btn ghost" type="button" id="admCancel">닫기</button>' +
+          '<button class="adm-btn go" type="button" id="admGo">열기</button>' +
+        '</div>' +
+        '<p class="adm-foot">오입력 5회 → 15분 잠금 · PIN 은 해시로만 대조합니다.</p>' +
+      '</div>';
+    document.body.appendChild(box);
+    els.lock = box;
+    els.pin = $("admPin");
+    els.msg = $("admMsg");
+    els.go = $("admGo");
+    els.cancel = $("admCancel");
+
+    els.pin.addEventListener("input", function () {
+      els.pin.value = String(els.pin.value || "").replace(/[^0-9]/g, "").slice(0, 6);
+    });
+    els.pin.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+    els.go.addEventListener("click", submit);
+    els.cancel.addEventListener("click", closeLock);
+    setTimeout(function () { try { els.pin.focus(); } catch (e) {} }, 90);
+  }
+
+  var ticking = null;
+  function msg(text, kind) {
+    if (!els.msg) return;
+    els.msg.textContent = text || "";
+    els.msg.className = "adm-msg" + (kind ? " " + kind : "");
+  }
+
+  function showLockCountdown() {
+    clearInterval(ticking);
+    if (!els.go) return;
+    if (!lockLeft()) { els.go.disabled = false; els.pin.disabled = false; return; }
+    els.go.disabled = true;
+    els.pin.disabled = true;
+    function paint() {
+      var s = Math.ceil(lockLeft() / 1000);
+      if (s <= 0) {
+        clearInterval(ticking);
+        els.go.disabled = false;
+        els.pin.disabled = false;
+        els.pin.value = "";
+        msg("잠금이 풀렸습니다. 다시 입력해 주세요.", "good");
+        try { els.pin.focus(); } catch (e) {}
+        return;
+      }
+      msg("오입력 5회 — " + Math.floor(s / 60) + "분 " + ("0" + (s % 60)).slice(-2) + "초 뒤에 다시 시도할 수 있습니다.", "bad");
+    }
+    paint();
+    ticking = setInterval(paint, 1000);
+  }
+
+  function getTokenWithPin(pw) {
+    return fetch(BASE + "/api/captain/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin-Pin": pw },
+      body: "{}",
+      cache: "no-store"
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j && j.ok && j.token) {
+          writeJson("sessionStorage", K_TOK, { token: j.token, exp: (j.exp || 0) * 1000 });
+          return true;
+        }
+        return false;
+      })
+      .catch(function () { return false; });
+  }
+
+  function submit() {
+    if (!els.pin || els.go.disabled) return;
+    if (lockLeft() > 0) { showLockCountdown(); return; }
+    var pw = String(els.pin.value || "");
+    if (!/^[0-9]{6}$/.test(pw)) { msg("6자리 숫자를 입력해 주세요.", "bad"); return; }
+    els.go.disabled = true;
+    msg("확인 중…");
+    verify(pw).then(function (ok) {
+      if (!ok) {
+        var a = authFail();
+        els.pin.value = "";
+        if (a.lockUntil) { showLockCountdown(); return; }
+        msg("PIN 이 맞지 않습니다. (" + a.fails + "/" + MAX_FAILS + ")", "bad");
+        els.go.disabled = false;
+        try { els.pin.focus(); } catch (e) {}
+        return;
+      }
+      authReset();
+      pinMem = pw;
+      return getTokenWithPin(pw).then(function () {
+        pinMem = "";
+        setSession();
+        msg("확인되었습니다.", "good");
+        els.pin.value = "";
+        activate();
+      });
+    }).catch(function () {
+      msg("확인하지 못했습니다. 새로고침 후 다시 시도해 주세요.", "bad");
+      if (els.go) els.go.disabled = false;
+    });
+  }
+
+  function closeLock() {
+    clearInterval(ticking);
+    if (els.lock) els.lock.hidden = true;
+    if (!active) {
+      try {
+        var u = new URL(global.location.href);
+        u.searchParams.delete("adm");
+        global.history.replaceState(null, "", u.pathname + (u.search || "") + u.hash);
+      } catch (e) {}
+    }
+  }
+
+  /* ── 크레딧·체험 제한 패치 ─────────────────────────────────────── */
+  function patchCredits() {
+    var CR = global.CPT_CREDITS;
+    if (!CR || original) return;
+    original = { spend: CR.spend, refund: CR.refund, unlimited: CR.unlimited, balance: CR.balance };
+    CR.spend = function () {
+      if (active) return true;
+      return original.spend.apply(CR, arguments);
+    };
+    CR.refund = function () {
+      if (active) return CR.get();
+      return original.refund.apply(CR, arguments);
+    };
+    CR.unlimited = function () {
+      if (active) return true;
+      return original.unlimited ? original.unlimited.call(CR) : false;
+    };
+    CR.balance = function () {
+      if (active) return Infinity;
+      return original.balance.call(CR);
+    };
+  }
+
+  function unpatchCredits() {
+    var CR = global.CPT_CREDITS;
+    if (!CR || !original) return;
+    CR.spend = original.spend;
+    CR.refund = original.refund;
+    CR.unlimited = original.unlimited;
+    CR.balance = original.balance;
+    original = null;
+  }
+
+  /* ── 배지 ─────────────────────────────────────────────────────── */
+  function buildChip() {
+    if ($("admChip")) return;
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.id = "admChip";
+    chip.title = "관리자 모드 — 눌러서 대시보드";
+    chip.innerHTML = '<span aria-hidden="true">👑</span> 관리자 모드<span class="x" id="admChipX" title="관리자 모드 종료">✕</span>';
+    var tools = document.querySelector(".topbar .tools") || document.querySelector(".topbar-inner") || document.body;
+    tools.insertBefore(chip, tools.firstChild);
+    chip.addEventListener("click", function (e) {
+      if (e.target && e.target.id === "admChipX") { e.stopPropagation(); deactivate(); return; }
+      togglePanel();
+    });
+    els.chip = chip;
+  }
+
+  /* ── 패널 ─────────────────────────────────────────────────────── */
+  function buildPanel() {
+    if ($("admPanel")) return;
+    var box = document.createElement("div");
+    box.id = "admPanel";
+    box.hidden = true;
+    box.innerHTML =
+      '<h3>👑 관리자 모드</h3>' +
+      '<p class="who">대표님 전용 대시보드 · ?adm=1 에서만 열립니다</p>' +
+      '<div class="adm-tabs">' +
+        '<button type="button" data-tab="status">상태</button>' +
+        '<button type="button" data-tab="repair">🔧 자체수리</button>' +
+        '<button type="button" data-tab="upgrade">🚀 업글</button>' +
+        '<button type="button" data-tab="pickle">🥒 피클수리</button>' +
+        '<button type="button" data-tab="stats">📊 유저·결제</button>' +
+        '<button type="button" data-tab="notice">📢 공지</button>' +
+      '</div>' +
+      '<div id="admPane"></div>' +
+      '<div class="adm-acts"><button class="adm-btn go" type="button" id="admExit">관리자 종료</button></div>';
+    document.body.appendChild(box);
+    els.panel = box;
+
+    Array.prototype.forEach.call(box.querySelectorAll("[data-tab]"), function (b) {
+      b.addEventListener("click", function () { setTab(b.getAttribute("data-tab")); });
+    });
+    $("admExit").addEventListener("click", deactivate);
+  }
+
+  function setTab(name) {
+    tab = name;
+    Array.prototype.forEach.call(els.panel.querySelectorAll("[data-tab]"), function (b) {
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    var pane = $("admPane");
+    pane.innerHTML = paneHtml(name);
+    bindPane(name);
+  }
+
+  function togglePanel() {
+    if (!els.panel) return;
+    els.panel.hidden = !els.panel.hidden;
+    if (!els.panel.hidden) setTab(tab);
+  }
+
+  function planInfo() {
+    var p = readJson("localStorage", (C.storage && C.storage.plan) || "dwn.plan.v1", null);
+    if (!p || !p.plan) return { text: "미등록", off: true };
+    return { text: String(p.plan).toUpperCase() + (p.credits ? " · " + p.credits + " 크레딧" : ""), off: false };
+  }
+
+  function paneHtml(name) {
+    if (name === "repair") {
+      return '<div class="adm-h">🔧 자체 수리 모드</div>' +
+        '<p class="adm-note">AI 게이트웨이·브라우저 실행기·활성키 원장·서비스워커·로컬 크레딧을 차례로 확인하고, 안전하게 고칠 수 있는 것은 바로 고칩니다.</p>' +
+        '<div class="adm-acts"><button class="adm-btn go" type="button" id="admRepairAll">원클릭 진단·복구</button></div>' +
+        '<pre id="admOut" hidden></pre>';
+    }
+    if (name === "upgrade") {
+      return '<div class="adm-h">🚀 업글 모드</div>' +
+        '<div class="adm-line"><b>앱 버전</b><span id="upVer">—</span></div>' +
+        '<div class="adm-line"><b>서비스워커 캐시</b><span id="upCache">—</span></div>' +
+        '<div class="adm-line"><b>설치 실행(PWA)</b><span id="upStandalone">—</span></div>' +
+        '<div class="adm-line"><b>최신 배포본</b><span id="upRemote">—</span></div>' +
+        '<div class="adm-acts">' +
+          '<button class="adm-btn ghost" type="button" id="admUpCheck">최신 설정 동기화 점검</button>' +
+          '<button class="adm-btn ghost" type="button" id="admUpNow">캐시 비우고 새 버전 받기</button>' +
+        '</div>' +
+        '<div class="adm-h">최근 업그레이드 이력</div>' +
+        '<pre id="admOut" hidden></pre>';
+    }
+    if (name === "pickle") {
+      return '<div class="adm-h">🥒 피클 수리 모드</div>' +
+        '<p class="adm-note">자체 수리로 안 되는 장애·요청을 로그와 함께 저장해 피클에게 넘깁니다. 저장된 건은 피클이 1시간 감시에서도 확인합니다.</p>' +
+        '<div class="adm-field"><label for="pkReason">증상·요청</label><textarea id="pkReason" placeholder="예) 브라우저 작업이 40초에서 멈춥니다. 어제까지 됐습니다."></textarea></div>' +
+        '<div class="adm-field"><label><input type="checkbox" id="pkLogs" checked style="width:auto;margin-right:6px">진단 정보 자동 첨부(버전·UA·자가진단·최근 오류)</label></div>' +
+        '<div class="adm-acts">' +
+          '<button class="adm-btn go" type="button" id="admPkSend">피클에게 넘기기</button>' +
+          '<button class="adm-btn ghost" type="button" id="admPkCopy">리포트 복사</button>' +
+          '<button class="adm-btn ghost" type="button" id="admPkList">미해결 보기</button>' +
+        '</div>' +
+        '<pre id="admOut" hidden></pre>';
+    }
+    if (name === "stats") {
+      return '<div class="adm-h">📊 나라별 유저 · 연령대 · 결제</div>' +
+        '<p class="adm-note" id="stHead">통계를 불러오는 중…</p>' +
+        '<div class="adm-acts"><button class="adm-btn ghost" type="button" id="admStRefresh">통계 새로고침</button></div>' +
+        '<div id="stBody"></div>';
+    }
+    if (name === "notice") {
+      return '<div class="adm-h">📢 공지사항 작성 (7개 언어)</div>' +
+        '<div class="adm-line"><b>현재 공지</b><span id="ntState">—</span></div>' +
+        '<div class="adm-field"><label for="ntTitle">제목 (한국어)</label><input id="ntTitle" maxlength="120" placeholder="예) 새벽 AI 정식 오픈"></div>' +
+        '<div class="adm-field"><label for="ntBody">본문 (한국어)</label><textarea id="ntBody" maxlength="1200" placeholder="예) 지시 한 줄로 문서 결과물을 끝까지 만들어 드립니다."></textarea></div>' +
+        '<div class="adm-acts">' +
+          '<button class="adm-btn go" type="button" id="ntTranslate">7개 언어 번역 &amp; 미리보기</button>' +
+          '<button class="adm-btn ghost" type="button" id="ntOff">공지 내리기</button>' +
+        '</div>' +
+        '<div id="ntPreview"></div>' +
+        '<pre id="admOut" hidden></pre>';
+    }
+    var plan = planInfo();
+    var hasKey = false;
+    try { hasKey = !!localStorage.getItem("dwn.license.v1"); } catch (e) {}
+    return '<div class="adm-h">상태</div>' +
+      '<div class="adm-line"><b>5일 체험 제한</b><span>해제 · 무제한</span></div>' +
+      '<div class="adm-line"><b>크레딧</b><span>∞ 무제한</span></div>' +
+      '<div class="adm-line"><b>플랜</b><span class="' + (plan.off ? "off" : "") + '">' + esc(plan.text) + '</span></div>' +
+      '<div class="adm-line"><b>활성키</b><span class="' + (hasKey ? "" : "off") + '">' + (hasKey ? "등록됨 (원문은 표시하지 않음)" : "미등록") + '</span></div>' +
+      '<div class="adm-line"><b>운영 API</b><span id="admApiState">' + (token() || pinMem ? "인증됨" : "PIN 재인증 필요") + '</span></div>' +
+      '<div class="adm-line"><b>앱 버전</b><span>v' + esc(C.version || "?") + ' · ' + esc(C.build || "") + '</span></div>' +
+      '<div class="adm-acts">' +
+        '<button class="adm-btn ghost" type="button" id="admHealth">🩺 자가진단</button>' +
+        '<button class="adm-btn ghost" type="button" id="admEngine">⚙️ 엔진 상태</button>' +
+        '<button class="adm-btn ghost" type="button" id="admWorker">🖥️ 브라우저 서버</button>' +
+      '</div>' +
+      '<pre id="admOut" hidden></pre>';
+  }
+
+  function bindPane(name) {
+    function on(id, fn) { var el = $(id); if (el) el.addEventListener("click", fn); }
+    if (name === "status") {
+      on("admHealth", health);
+      on("admEngine", engine);
+      on("admWorker", worker);
+    }
+    if (name === "repair") on("admRepairAll", repairAll);
+    if (name === "upgrade") {
+      on("admUpCheck", upgradeCheck);
+      on("admUpNow", upgradeNow);
+      upgradePaint();
+      upgradeHistory();
+    }
+    if (name === "pickle") {
+      on("admPkSend", pickleSend);
+      on("admPkCopy", pickleCopy);
+      on("admPkList", pickleList);
+    }
+    if (name === "stats") {
+      on("admStRefresh", statsLoad);
+      statsLoad();
+    }
+    if (name === "notice") {
+      on("ntTranslate", noticeTranslate);
+      on("ntOff", noticeOff);
+      noticeStatus();
+      if (noticeDraft) noticeRenderPreview(noticeDraft);
+    }
+  }
+
+  function out(text) {
+    var el = $("admOut");
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || "";
+  }
+
+  /* ── 진단 도구 ───────────────────────────────────────────────── */
+  function health() {
+    out("자가진단 실행 중…");
+    var app = global.CPT_APP;
+    if (!app || typeof app.health !== "function") { out("자가진단 모듈을 찾지 못했습니다."); return; }
+    var h;
+    try { h = app.health(); } catch (e) { out("자가진단 실패: " + (e && e.message)); return; }
+    var bad = (h.checks || []).filter(function (c) { return !c.ok; });
+    out("자가진단 " + (h.ok ? "✅ 전체 통과" : "⚠️ " + bad.length + "건 실패") + "  (" + h.at + ")\n\n" +
+      (h.checks || []).map(function (c) {
+        return (c.ok ? "✅ " : "❌ ") + c.name + (c.detail ? "  — " + c.detail : "");
+      }).join("\n"));
+  }
+
+  function engine() {
+    out("엔진 상태 확인 중…");
+    fetch(C.api.status, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var lines = ["게이트 " + (j.gate ? "✅" : "❌") + " · ok " + (j.ok ? "✅" : "❌") + " · " + (j.at || "")];
+        (j.engines || []).forEach(function (e) {
+          lines.push((e.ready ? "✅ " : "❌ ") + e.id + " — " + (e.label || "") + "\n     " + (e.models || []).join(", "));
+        });
+        if (j.hedge && j.hedge.learned) {
+          lines.push("\n가장 빠른 길(학습):");
+          j.hedge.learned.slice(0, 3).forEach(function (l) { lines.push("  · " + l.engine + " — " + l.ms + "ms / " + l.samples + "회"); });
+        }
+        out(lines.join("\n"));
+      })
+      .catch(function (e) { out("엔진 상태를 읽지 못했습니다: " + (e && e.message)); });
+  }
+
+  function worker() {
+    out("브라우저 실행 서버 확인 중… (무료 서버는 잠들면 30~60초)");
+    fetch("https://captain-browser.onrender.com/health", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { out("브라우저 서버 응답:\n" + t.slice(0, 600)); })
+      .catch(function (e) { out("브라우저 서버 응답 없음: " + (e && e.message)); });
+  }
+
+  /* ── 🔧 자체 수리 ─────────────────────────────────────────────── */
+  function repairAll() {
+    var lines = [];
+    var fixed = 0;
+    function add(ok, label, detail) {
+      lines.push((ok ? "✅ " : "⚠️ ") + label + (detail ? "  — " + detail : ""));
+      out(lines.join("\n"));
+    }
+    out("진단을 시작합니다…");
+    var t0 = Date.now();
+
+    Promise.resolve()
+      .then(function () {
+        return fetch(C.api.warm, { cache: "no-store" })
+          .then(function (r) { add(r.ok, "AI 게이트웨이 워밍업", "HTTP " + r.status + " · " + (Date.now() - t0) + "ms"); })
+          .catch(function (e) { add(false, "AI 게이트웨이 워밍업", (e && e.message) || "연결 실패"); });
+      })
+      .then(function () {
+        return fetch(C.api.status, { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var ready = (j.engines || []).filter(function (e) { return e.ready; }).map(function (e) { return e.id; });
+            add(!!ready.length, "AI 엔진", ready.length ? "사용 가능 " + ready.join("·") : "응답 엔진 없음");
+          })
+          .catch(function (e) { add(false, "AI 엔진", (e && e.message) || "실패"); });
+      })
+      .then(function () {
+        return fetch("https://captain-browser.onrender.com/health", { cache: "no-store" })
+          .then(function (r) { add(r.ok, "브라우저 실행기", "HTTP " + r.status); })
+          .catch(function (e) { add(false, "브라우저 실행기", "잠들었거나 연결 실패 — 앱에서 첫 실행 시 깨어납니다"); });
+      })
+      .then(function () {
+        return fetch("data/licenses.json", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            var n = (j.codes || []).length;
+            add(Array.isArray(j.codes), "활성키 원장", n + "건 (해시만 저장)");
+          })
+          .catch(function (e) { add(false, "활성키 원장", (e && e.message) || "읽지 못함"); });
+      })
+      .then(function () {
+        var ok = true;
+        try { ok = global.CPT_CREDITS.integrityOk(); } catch (e) { ok = false; }
+        add(ok, "로컬 크레딧 무결성", ok ? "정상" : "변조 흔적 — 앱의 자가 격리 정책을 따릅니다(강제 초기화하지 않음)");
+      })
+      .then(function () {
+        var h = global.CPT_APP && global.CPT_APP.health ? global.CPT_APP.health() : null;
+        if (!h) return add(false, "앱 자가진단", "모듈 없음");
+        var bad = (h.checks || []).filter(function (c) { return !c.ok; });
+        add(h.ok, "앱 자가진단", h.ok ? "전체 통과" : bad.length + "건 실패: " + bad.slice(0, 3).map(function (c) { return c.name; }).join(","));
+      })
+      .then(function () {
+        /* 서비스워커·캐시 복구 — 지금 배포본과 다른 옛 캐시를 지우고 새 버전을 받게 한다 */
+        if (!("serviceWorker" in navigator)) return add(false, "서비스워커", "지원하지 않는 브라우저");
+        return navigator.serviceWorker.getRegistration().then(function (reg) {
+          var had = !!reg;
+          return fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (txt) {
+            var m = /var CACHE = "([^"]+)"/.exec(txt);
+            var want = m ? m[1] : "";
+            return caches.keys().then(function (keys) {
+              var stale = keys.filter(function (k) { return k !== want; });
+              return Promise.all(stale.map(function (k) { return caches.delete(k); }))
+                .then(function () {
+                  if (stale.length) fixed += stale.length;
+                  add(true, "캐시 정리", stale.length ? "옛 캐시 " + stale.length + "개 삭제 · 현재 " + want : "정리할 캐시 없음 · 현재 " + want);
+                  if (!had) return navigator.serviceWorker.register("sw.js").then(function () { fixed++; add(true, "서비스워커", "새로 등록"); })
+                    .catch(function () { add(false, "서비스워커", "등록 실패"); });
+                  return reg.update().then(function () { add(true, "서비스워커", "업데이트 확인 완료"); })
+                    .catch(function () { add(false, "서비스워커", "업데이트 확인 실패"); });
+                });
+            });
+          });
+        }).catch(function (e) { add(false, "서비스워커", (e && e.message) || "실패"); });
+      })
+      .then(function () {
+        /* 화면 잠금이 남아 있으면 풀어 준다(관리자 모드에서만) */
+        var lm = $("lockModal");
+        if (lm && lm.classList.contains("open")) { lm.hidden = true; lm.classList.remove("open"); fixed++; add(true, "화면 잠금", "잠금 모달 닫음"); }
+        document.body.classList.remove("is-locked");
+        try { global.dispatchEvent(new Event("cpt:admin")); } catch (e) {}
+        add(true, "마무리", "복구 " + fixed + "건 · " + Math.round((Date.now() - t0) / 1000) + "초");
+      })
+      .catch(function (e) { add(false, "진단 중단", (e && e.message) || "오류"); });
+  }
+
+  /* ── 🚀 업글 모드 ─────────────────────────────────────────────── */
+  function upgradePaint() {
+    var ver = $("upVer"), cache = $("upCache"), st = $("upStandalone"), remote = $("upRemote");
+    if (ver) ver.textContent = "v" + (C.version || "?") + " · " + (C.build || "");
+    if (st) {
+      var standalone = false;
+      try { standalone = global.matchMedia("(display-mode: standalone)").matches || global.navigator.standalone === true; } catch (e) {}
+      st.textContent = standalone ? "설치 앱으로 실행 중" : "브라우저 탭";
+    }
+    if (remote) remote.textContent = "확인 전";
+    fetch("sw.js", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var m = /var CACHE = "([^"]+)"/.exec(t);
+        if (cache) cache.textContent = m ? m[1] : "알 수 없음";
+      })
+      .catch(function () { if (cache) cache.textContent = "읽지 못함"; });
+  }
+
+  function upgradeHistory() {
+    out("최근 이력을 읽는 중…");
+    fetch("CHANGELOG.md", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var heads = [];
+        t.split("\n").forEach(function (line) {
+          var m = /^##\s+(.+)$/.exec(line.trim());
+          if (m && heads.length < 6) heads.push("· " + m[1]);
+        });
+        out(heads.length ? "최근 업그레이드 이력\n" + heads.join("\n") : "이력을 찾지 못했습니다.");
+      })
+      .catch(function (e) { out("이력을 읽지 못했습니다: " + (e && e.message)); });
+  }
+
+  function upgradeCheck() {
+    out("최신 배포본과 비교하는 중…");
+    Promise.all([
+      fetch("js/config.js", { cache: "no-store" }).then(function (r) { return r.text(); }),
+      fetch("sw.js", { cache: "no-store" }).then(function (r) { return r.text(); })
+    ]).then(function (res) {
+      var cfg = res[0] || "", sw = res[1] || "";
+      var mv = /version:\s*"([^"]+)"/.exec(cfg);
+      var mb = /build:\s*"([^"]+)"/.exec(cfg);
+      var mc = /var CACHE = "([^"]+)"/.exec(sw);
+      var rv = mv ? mv[1] : "", rb = mb ? mb[1] : "";
+      var remote = $("upRemote");
+      if (remote) remote.textContent = (rv ? "v" + rv + " · " + rb : "확인 불가");
+      var same = rv === String(C.version || "");
+      var lines = [
+        "내 화면   v" + (C.version || "?") + " · " + (C.build || ""),
+        "배포본    v" + (rv || "?") + " · " + (rb || ""),
+        "SW 캐시   " + (mc ? mc[1] : "?"),
+        "",
+        same ? "✅ 최신 배포본과 같습니다. 별도 업그레이드가 필요 없습니다."
+             : "⚠️ 배포본이 더 새롭습니다 — 「캐시 비우고 새 버전 받기」를 누르세요."
+      ];
+      out(lines.join("\n"));
+    }).catch(function (e) { out("비교하지 못했습니다: " + (e && e.message)); });
+  }
+
+  function upgradeNow() {
+    out("캐시를 비우고 새 버전을 받는 중…");
+    var jobs = [];
+    try { jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); })); } catch (e) {}
+    try {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+        return Promise.all(rs.map(function (r) { return r.unregister(); }));
+      }));
+    } catch (e) {}
+    Promise.all(jobs).then(function () {
+      out("캐시·서비스워커를 초기화했습니다. 새 버전으로 새로고침합니다…");
+      var u = new URL(global.location.href);
+      u.searchParams.set("v", String(Date.now()).slice(-6));
+      setTimeout(function () { global.location.replace(u.toString()); }, 700);
+    }).catch(function (e) { out("초기화하지 못했습니다: " + (e && e.message)); });
+  }
+
+  /* ── 🥒 피클 수리 ─────────────────────────────────────────────── */
+  function diagBundle() {
+    var h = null;
+    try { h = global.CPT_APP && global.CPT_APP.health ? global.CPT_APP.health() : null; } catch (e) {}
+    var plan = planInfo();
+    return {
+      version: "v" + (C.version || "?") + " · " + (C.build || ""),
+      url: global.location.href.split("?")[0] + "?adm=1",
+      ua: navigator.userAgent,
+      online: navigator.onLine,
+      lang: navigator.language,
+      tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })(),
+      plan: plan.text,
+      key_registered: (function () { try { return !!localStorage.getItem("dwn.license.v1"); } catch (e) { return false; } })(),
+      credits: (function () { try { return global.CPT_CREDITS.get().credits; } catch (e) { return null; } })(),
+      locked: (function () { try { return global.CPT_CREDITS.locked(); } catch (e) { return null; } })(),
+      health: h ? { ok: h.ok, failed: (h.checks || []).filter(function (c) { return !c.ok; }).map(function (c) { return c.name; }) } : null,
+      sw: "serviceWorker" in navigator ? (navigator.serviceWorker.controller ? "controlled" : "not-controlling") : "unsupported",
+      recent_errors: errLog.slice(-8),
+      at: new Date().toISOString()
+    };
+  }
+
+  function pickleSend() {
+    var reason = ($("pkReason") && $("pkReason").value || "").trim();
+    if (reason.length < 4) { out("증상을 4자 이상 적어 주세요."); return; }
+    var withLogs = $("pkLogs") ? $("pkLogs").checked : true;
+    var logs = withLogs ? diagBundle() : {};
+    out("피클에게 넘기는 중…");
+    api("/issues", { method: "POST", body: { reason: reason, kind: "admin-repair", logs: logs, version: C.version, ua: navigator.userAgent } })
+      .then(function (j) {
+        if (j.ok) {
+          out("✅ 접수됨 — 접수번호 " + j.id + "\n저장 시각 " + j.at + "\n피클이 확인하면 처리 결과를 알려 드립니다.");
+          var t = $("pkReason"); if (t) t.value = "";
+        } else {
+          out("⚠️ 넘기지 못했습니다 — " + (j.error || ("HTTP " + j.__status)) +
+            (j.__status === 401 ? "\n(관리자 인증이 만료됐습니다. 관리자 모드를 다시 열어 PIN 을 넣어 주세요.)" : ""));
+        }
+      });
+  }
+
+  function pickleCopy() {
+    var reason = ($("pkReason") && $("pkReason").value || "").trim();
+    var text = "[새벽 AI 피클 수리 요청]\n" + (reason || "(증상 미입력)") + "\n\n" + JSON.stringify(diagBundle(), null, 2);
+    var done = function () { out("리포트를 복사했습니다 — 피클 채팅에 붙여 넣으면 됩니다."); };
+    try {
+      navigator.clipboard.writeText(text).then(done).catch(function () { out(text.slice(0, 1500)); });
+    } catch (e) { out(text.slice(0, 1500)); }
+  }
+
+  function pickleList() {
+    out("미해결 건을 가져오는 중…");
+    api("/issues").then(function (j) {
+      if (!j.ok) { out("가져오지 못했습니다 — " + (j.error || ("HTTP " + j.__status))); return; }
+      if (!j.items || !j.items.length) { out("미해결 건이 없습니다. (" + (j.open || 0) + "건)"); return; }
+      var lines = ["미해결 " + j.open + "건 (최근 " + j.items.length + "건)"];
+      j.items.forEach(function (it) {
+        lines.push("\n[" + it.id + "] " + it.at + " · " + (it.kind || "") + "\n  " + String(it.reason || "").slice(0, 160));
+      });
+      out(lines.join("\n"));
+      var box = $("admOut");
+      if (box) {
+        var btn = document.createElement("button");
+        btn.className = "adm-btn ghost";
+        btn.type = "button";
+        btn.style.marginTop = "8px";
+        btn.textContent = "최근 1건 완료 처리";
+        btn.addEventListener("click", function () {
+          var id = j.items[j.items.length - 1].id;
+          api("/issues/done", { method: "POST", body: { id: id } }).then(function (r) {
+            out(r.ok ? "✅ " + id + " 완료 처리했습니다." : "처리하지 못했습니다 — " + (r.error || r.__status));
+          });
+        });
+        box.parentNode.insertBefore(btn, box.nextSibling);
+      }
+    });
+  }
+
+  /* ── 📊 통계 ─────────────────────────────────────────────────── */
+  var COUNTRY = {
+    KR: "🇰🇷 한국", US: "🇺🇸 미국", JP: "🇯🇵 일본", CN: "🇨🇳 중국", TW: "🇹🇼 대만", HK: "🇭🇰 홍콩",
+    SG: "🇸🇬 싱가포르", TH: "🇹🇭 태국", ID: "🇮🇩 인도네시아", PH: "🇵🇭 필리핀", VN: "🇻🇳 베트남",
+    MY: "🇲🇾 말레이시아", IN: "🇮🇳 인도", PK: "🇵🇰 파키스탄", BD: "🇧🇩 방글라데시", LK: "🇱🇰 스리랑카",
+    NP: "🇳🇵 네팔", MM: "🇲🇲 미얀마", KH: "🇰🇭 캄보디아", LA: "🇱🇦 라오스", MN: "🇲🇳 몽골",
+    AU: "🇦🇺 호주", NZ: "🇳🇿 뉴질랜드", GB: "🇬🇧 영국", FR: "🇫🇷 프랑스", DE: "🇩🇪 독일",
+    ES: "🇪🇸 스페인", IT: "🇮🇹 이탈리아", NL: "🇳🇱 네덜란드", RU: "🇷🇺 러시아", TR: "🇹🇷 튀르키예",
+    CA: "🇨🇦 캐나다", MX: "🇲🇽 멕시코", BR: "🇧🇷 브라질", AE: "🇦🇪 아랍에미리트", SA: "🇸🇦 사우디",
+    IL: "🇮🇱 이스라엘", EG: "🇪🇬 이집트", ZA: "🇿🇦 남아공", IR: "🇮🇷 이란", "??": "🌐 미확인"
+  };
+
+  function rows(list, labelFn) {
+    if (!list || !list.length) return '<tr><td colspan="2" class="adm-note">미수집 / 0명</td></tr>';
+    return list.map(function (r) {
+      var name = labelFn ? labelFn(r.key) : r.key;
+      return "<tr><td>" + esc(name) + '</td><td class="n">' + Number(r.n || 0).toLocaleString() + "</td></tr>";
+    }).join("");
+  }
+
+  function statsLoad() {
+    var head = $("stHead"), body = $("stBody");
+    if (!head || !body) return;
+    head.textContent = "통계를 불러오는 중…";
+    api("/admin-stats").then(function (j) {
+      if (!j.ok) {
+        head.textContent = j.__status === 401
+          ? "관리자 인증이 만료됐습니다 — 관리자 모드를 다시 열어 PIN 을 넣어 주세요."
+          : "통계를 불러오지 못했습니다 — " + (j.error || ("HTTP " + j.__status));
+        body.innerHTML = "";
+        return;
+      }
+      head.textContent = "집계 시작 " + (j.since || "?") + " · 최근 갱신 " + (j.updated || "?") +
+        " · 방문 " + Number(j.visits || 0).toLocaleString() + "회 · 고유 기기 " + Number(j.unique || 0).toLocaleString() + "대";
+      var ageSum = (j.ages || []).reduce(function (s, a) { return s + Number(a.n || 0); }, 0);
+      var ageRows = (j.ages || []).map(function (a) {
+        return "<tr><td>" + esc(a.key) + '</td><td class="n">' + (ageSum ? Number(a.n || 0).toLocaleString() : "—") + "</td></tr>";
+      }).join("");
+      var pay = j.pay || {};
+      body.innerHTML =
+        '<div class="adm-h">나라별 접속</div>' +
+        '<table class="adm-table"><tbody>' + rows(j.countries, function (k) { return COUNTRY[k] || k; }) + "</tbody></table>" +
+        '<div class="adm-h">언어</div>' +
+        '<table class="adm-table"><tbody>' + rows(j.langs) + "</tbody></table>" +
+        '<div class="adm-h">연령대 (선택·익명)</div>' +
+        (ageSum ? "" : '<p class="adm-note">아직 연령대를 고른 사용자가 없습니다 — 미수집 / 0명(추정으로 채우지 않습니다)</p>') +
+        '<table class="adm-table"><tbody>' + ageRows + "</tbody></table>" +
+        '<div class="adm-h">결제 진행</div>' +
+        '<table class="adm-table"><tbody>' +
+          '<tr><td>결제 버튼 클릭</td><td class="n">' + Number(pay.clicks_total || 0).toLocaleString() + "</td></tr>" +
+          (pay.clicks || []).map(function (c) {
+            return "<tr><td>· " + esc(c.key) + '</td><td class="n">' + Number(c.n || 0).toLocaleString() + "</td></tr>";
+          }).join("") +
+          '<tr><td>활성키 인증 성공</td><td class="n">' + Number(pay.key_ok || 0).toLocaleString() + "</td></tr>" +
+          '<tr><td>확인된 매출</td><td class="n">$' + Number(pay.revenue_usd || 0).toFixed(2) + "</td></tr>" +
+        "</tbody></table>" +
+        '<p class="adm-note">' + esc(pay.revenue_note || "") + "<br>" + esc(j.storage_note || "") + "</p>" +
+        '<div class="adm-h">일별 방문</div>' +
+        '<table class="adm-table"><tbody>' + rows(j.days) + "</tbody></table>";
+    });
+  }
+
+  /* ── 📢 공지 ─────────────────────────────────────────────────── */
+  function noticeStatus() {
+    var el = $("ntState");
+    if (!el) return;
+    el.textContent = "확인 중…";
+    fetch(BASE + "/api/captain/notice", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        el.textContent = j.active ? "게시 중 · " + (j.at || "") : "내려간 상태";
+        el.className = j.active ? "" : "off";
+      })
+      .catch(function () { el.textContent = "확인하지 못했습니다"; el.className = "off"; });
+  }
+
+  function noticeTranslate() {
+    var title = ($("ntTitle") && $("ntTitle").value || "").trim();
+    var body = ($("ntBody") && $("ntBody").value || "").trim();
+    if (title.length < 2 || body.length < 2) { out("제목과 본문을 입력해 주세요."); return; }
+    out("7개 언어로 번역하는 중… (무료 엔진, 보통 3~10초)");
+    api("/notice", { method: "POST", body: { action: "translate", title: title, body: body } })
+      .then(function (j) {
+        if (!j.ok) {
+          out("⚠️ 번역하지 못했습니다 — " + (j.error || ("HTTP " + j.__status)) +
+            "\n아래 번역 칸을 직접 채워 발행할 수도 있습니다.");
+          noticeRenderPreview({ source: { title: title, body: body }, languages: {} });
+          return;
+        }
+        noticeDraft = j;
+        out("✅ 7개 언어 번역 완료 · 엔진 " + (j.model || "") + "\n내용을 확인·수정한 뒤 「공지 발행」을 누르세요.");
+        noticeRenderPreview(j);
+      });
+  }
+
+  function noticeRenderPreview(draft) {
+    var box = $("ntPreview");
+    if (!box) return;
+    var langs = (draft && draft.languages) || {};
+    var src = (draft && draft.source) || {};
+    var order = ["ko", "en", "ja", "zh", "es", "fr", "de"];
+    var names = { ko: "한국어", en: "English", ja: "日本語", zh: "中文", es: "Español", fr: "Français", de: "Deutsch" };
+    box.innerHTML = '<div class="adm-h">미리보기 · 발행 전 확인</div>' +
+      order.map(function (l) {
+        var it = langs[l] || (l === "ko" ? { title: src.title || "", body: src.body || "" } : { title: "", body: "" });
+        return '<div class="adm-langbox"><h5>' + names[l] + ' (' + l + ')</h5>' +
+          '<input data-nt="' + l + '-t" value="' + esc(it.title || "") + '" placeholder="제목">' +
+          '<textarea data-nt="' + l + '-b" placeholder="본문">' + esc(it.body || "") + '</textarea>' +
+          "</div>";
+      }).join("") +
+      '<div class="adm-acts"><button class="adm-btn go" type="button" id="ntPublish">공지 발행 (7개 언어)</button></div>';
+    var pb = $("ntPublish");
+    if (pb) pb.addEventListener("click", noticePublish);
+  }
+
+  function noticePublish() {
+    var langs = {};
+    ["ko", "en", "ja", "zh", "es", "fr", "de"].forEach(function (l) {
+      var t = document.querySelector('[data-nt="' + l + '-t"]');
+      var b = document.querySelector('[data-nt="' + l + '-b"]');
+      langs[l] = { title: t ? t.value.trim() : "", body: b ? b.value.trim() : "" };
+    });
+    var missing = Object.keys(langs).filter(function (l) { return !langs[l].title || !langs[l].body; });
+    if (missing.length) { out("아직 비어 있는 언어가 있습니다: " + missing.join(", ")); return; }
+    out("공지를 발행하는 중…");
+    api("/notice", { method: "POST", body: { action: "publish", languages: langs, source: (noticeDraft && noticeDraft.source) || {} } })
+      .then(function (j) {
+        if (j.ok) {
+          out("✅ 공지를 발행했습니다 · " + (j.at || "") + "\n일반 사용자 앱에 그 사람의 언어로 상단 배너가 뜹니다.");
+          noticeStatus();
+          if (global.CPT_LIVE && global.CPT_LIVE.reloadNotice) global.CPT_LIVE.reloadNotice();
+        } else {
+          out("⚠️ 발행하지 못했습니다 — " + (j.error || ("HTTP " + j.__status)));
+        }
+      });
+  }
+
+  function noticeOff() {
+    out("공지를 내리는 중…");
+    api("/notice", { method: "POST", body: { action: "off" } })
+      .then(function (j) {
+        if (j.ok) {
+          out("✅ 공지를 내렸습니다. 일반 사용자 화면에서 즉시 사라집니다.");
+          noticeStatus();
+          if (global.CPT_LIVE && global.CPT_LIVE.reloadNotice) global.CPT_LIVE.reloadNotice();
+        } else {
+          out("⚠️ 내리지 못했습니다 — " + (j.error || ("HTTP " + j.__status)));
+        }
+      });
+  }
+
+  /* ── 활성화·종료 ─────────────────────────────────────────────── */
+  function activate() {
+    active = true;
+    document.documentElement.setAttribute("data-admin", "1");
+    if (els.lock) els.lock.hidden = true;
+    buildChip();
+    buildPanel();
+    patchCredits();
+    try { global.dispatchEvent(new Event("cpt:admin")); } catch (e) {}
+  }
+
+  function deactivate() {
+    active = false;
+    clearSession();
+    pinMem = "";
+    unpatchCredits();
+    document.documentElement.removeAttribute("data-admin");
+    if (els.panel) els.panel.hidden = true;
+    if (els.chip && els.chip.parentNode) els.chip.parentNode.removeChild(els.chip);
+    els.chip = null;
+    try { global.dispatchEvent(new Event("cpt:admin")); } catch (e) {}
+  }
+
+  global.CPT_ADMIN = {
+    active: function () { return active; },
+    open: activate,
+    close: deactivate,
+    requested: requested,
+    /* 관리자 세션 토큰이 살아 있는지(다른 모듈이 참고) */
+    authed: function () { return !!(token() || pinMem); },
+    token: function () { return token(); },
+    api: function (path, opts) { return api(path, opts); }
+  };
+
+  /* 최근 화면 오류 — 피클 수리 리포트에 자동 첨부 */
+  global.addEventListener("error", function (e) {
+    if (!active) return;
+    errLog.push({ at: new Date().toISOString(), msg: String((e && e.message) || ""), src: String((e && e.filename) || "") });
+    if (errLog.length > 30) errLog.shift();
+  });
+  global.addEventListener("unhandledrejection", function (e) {
+    if (!active) return;
+    errLog.push({ at: new Date().toISOString(), msg: "promise: " + String((e && e.reason && (e.reason.message || e.reason)) || "") });
+    if (errLog.length > 30) errLog.shift();
+  });
+
+  function init() {
+    if (!requested()) return;              // 일반 사용자 화면 — 아무것도 만들지 않는다
+    style();
+    buildLock();
+    if (sessionValid()) { activate(); return; }
+    showLockCountdown();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})(window);

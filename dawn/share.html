@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dawn AI · 공유된 페이지</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1026">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1020; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif; }
+  .bar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 9px 12px; background: #0b1020; color: #e9eefb; border-bottom: 1px solid #1c2740;
+    font-size: 12.5px; position: sticky; top: 0; z-index: 3;
+  }
+  .bar .mark { width: 22px; height: 22px; border-radius: 6px; background: #a98cf5; color: #14171d;
+    display: grid; place-items: center; font-weight: 900; font-size: 12px; }
+  .bar b { font-weight: 800; letter-spacing: .01em; }
+  .bar .ttl { color: #9fb0d0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46vw; }
+  .bar .sp { flex: 1 1 auto; }
+  .bar a, .bar button {
+    font: inherit; font-size: 11.5px; font-weight: 800; text-decoration: none; cursor: pointer;
+    color: #e9eefb; background: rgba(255,255,255,.07); border: 1px solid #26324d;
+    border-radius: 9px; padding: 6px 10px;
+  }
+  .bar a:hover, .bar button:hover { border-color: #a98cf5; color: #a98cf5; }
+  iframe { display: block; width: 100%; height: calc(100% - 45px); border: 0; background: #fff; }
+  .msg { max-width: 560px; margin: 12vh auto; padding: 22px 20px; background: #111a2e; border: 1px solid #26324d;
+    border-radius: 16px; color: #dbe4f7; font-size: 14px; line-height: 1.7; }
+  .msg h1 { font-size: 17px; margin: 0 0 10px; color: #fff; }
+  .msg code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  .msg a { color: #a98cf5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar" hidden>
+  <span class="mark" aria-hidden="true">C</span>
+  <b>Dawn AI</b>
+  <span class="ttl" id="ttl">공유된 페이지</span>
+  <span class="sp"></span>
+  <button type="button" id="dl">HTML 내려받기</button>
+  <a href="https://wewinjps.github.io/captain-command/" target="_blank" rel="noopener">새벽 AI로 만들기</a>
+</div>
+
+<div class="msg" id="loading">공유된 페이지를 여는 중입니다…</div>
+
+<div class="msg" id="err" hidden>
+  <h1>페이지를 열 수 없습니다</h1>
+  <p id="errWhy">주소가 잘렸거나 오래된 링크입니다. 메신저에서 링크가 중간에 잘리면 마지막 부분이 사라집니다 — 보낸 사람에게 다시 받아 주세요.</p>
+  <p>만든 사람: Dawn AI · <a href="https://wewinjps.github.io/captain-command/" target="_blank" rel="noopener">captain-command</a></p>
+</div>
+
+<iframe id="view" sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock"
+        referrerpolicy="no-referrer" title="공유된 페이지" hidden></iframe>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function fail(why) {
+    $("loading").hidden = true;
+    var box = $("err");
+    box.hidden = false;
+    if (why) $("errWhy").textContent = why;
+  }
+
+  function b64urlToBytes(s) {
+    s = String(s || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), out = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function inflate(bytes) {
+    if (!window.DecompressionStream) return Promise.reject(new Error("no-decompress"));
+    try {
+      var ds = new DecompressionStream("deflate-raw");
+      var stream = new Blob([bytes]).stream().pipeThrough(ds);
+      return new Response(stream).arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    } catch (e) { return Promise.reject(e); }
+  }
+
+  function decode(payload) {
+    var dot = payload.indexOf(".");
+    if (dot < 0) return Promise.reject(new Error("bad-payload"));
+    var mode = payload.slice(0, dot), data = payload.slice(dot + 1);
+    var bytes = b64urlToBytes(data);
+    if (mode === "z1") return inflate(bytes).then(function (raw) { return new TextDecoder().decode(raw); });
+    if (mode === "u1") return Promise.resolve(new TextDecoder().decode(bytes));
+    return Promise.reject(new Error("bad-mode"));
+  }
+
+  function titleOf(html) {
+    var m = String(html).match(/<title[^>]*>([^<]{1,120})<\/title>/i);
+    return (m && m[1].trim()) || "공유된 페이지";
+  }
+
+  function show(html) {
+    var title = titleOf(html);
+    document.title = title + " · Dawn AI";
+    $("ttl").textContent = title;
+    $("bar").hidden = false;
+    $("loading").hidden = true;
+    var f = $("view");
+    f.srcdoc = html;
+    f.hidden = false;
+    $("dl").onclick = function () {
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var a = document.createElement("a");
+      var url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = (title.replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 50) || "captain-ai") + ".html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 900);
+    };
+  }
+
+  function run() {
+    var hash = String(location.hash || "");
+    var m = hash.match(/[#&]p=([^&]+)/);
+    if (!m) { fail("주소에 페이지 데이터가 없습니다. 공유 링크 전체를 다시 붙여 넣어 주세요."); return; }
+    var payload = m[1];
+    if (payload.length < 8) { fail("페이지 데이터가 비어 있습니다."); return; }
+    decode(payload).then(show).catch(function (e) {
+      var why = (e && e.message === "no-decompress")
+        ? "이 브라우저는 압축된 공유 페이지를 풀 수 없습니다. 최신 브라우저(Chrome·Safari·Edge)에서 열어 주세요."
+        : "페이지 데이터를 읽지 못했습니다. 링크가 중간에 잘렸을 수 있습니다 — 보낸 사람에게 다시 받아 주세요.";
+      fail(why);
+    });
+  }
+
+  window.addEventListener("hashchange", run);
+  run();
+})();
+</script>
+</body>
+</html>

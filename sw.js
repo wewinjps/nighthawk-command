@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-3.7.0-pwa4-u1215b";  // 2026-12-14 · 4대 앱 독립 설치(manifest-faith · faith.html · pwa-install)
+const CACHE = "nighthawk-4.0.0-2win-u1216a";  // 2026-12-14 · 4대 앱 독립 설치(manifest-faith · faith.html · pwa-install)
 const SHELL = [
   "./pwa-install.js",
   "./icon-install.js",
@@ -39,7 +39,37 @@ const SHELL = [
   "./icons/icon-512.png",
   "./icons/faith-192.png",
   "./icons/faith-512.png",
-  "./icons/apple-touch-icon-180.png"
+  "./icons/apple-touch-icon-180.png",
+  "./dashboard.html",
+  "./dawn/css/app.css",
+  "./dawn/css/captain3.css",
+  "./dawn/css/brand.css",
+  "./dawn/js/config.js",
+  "./dawn/js/i18n.js",
+  "./dawn/js/i18n-app.js",
+  "./dawn/js/i18n-screens.js",
+  "./dawn/js/i18n-artifact.js",
+  "./dawn/js/i18n-win.js",
+  "./dawn/js/brand.js",
+  "./dawn/js/credits.js",
+  "./dawn/js/markdown.js",
+  "./dawn/js/deliver.js",
+  "./dawn/js/jobs.js",
+  "./dawn/js/api.js",
+  "./dawn/js/chat-core.js",
+  "./dawn/js/browser.js",
+  "./dawn/js/screens.js",
+  "./dawn/js/win-free.js",
+  "./dawn/js/win-agent.js",
+  "./dawn/js/settings.js",
+  "./dawn/js/app.js",
+  "./dawn/js/onboarding.js",
+  "./dawn/js/vip.js",
+  "./dawn/js/captain-live.js",
+  "./dawn/js/admin.js",
+  "./dawn/js/support.js",
+  "./dawn/icons/mark-256.png",
+  "./dawn/icons/icon-192.png"
 ];
 
 self.addEventListener("message", (event) => {
