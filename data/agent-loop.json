@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T12:59:30+09:00",
+ "updated_at": "2026-12-15T13:08:53+09:00",
  "run": {
-  "id": "49459042571",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49459042571",
+  "id": "49460382422",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49460382422",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -11,14 +11,14 @@
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 1,
+ "workers": 2,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
+  "picked": 2,
+  "attempted": 2,
   "repaired": 1,
   "promoted": 0,
   "still_open": 1,
-  "closed": 0
+  "closed": 1
  },
  "attempts": [
   {
@@ -26,11 +26,11 @@
    "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
    "before": 90,
    "after": 90,
-   "retries": 2,
-   "outcome": "미달 — 다음 회차 재시도",
+   "retries": 3,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 gemini-31-flash-lite · 검증 gemini-31-flash-lite · 95→95"
+    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 — · 검증 — · —→—"
    ],
    "missing": [
     "본문 900자 미만"
@@ -38,36 +38,61 @@
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "gemini-31-flash-lite",
-    "verifier": "gemini-31-flash-lite",
-    "score_draft": 95,
-    "score_after": 95,
-    "gain": 0,
-    "revised": true,
-    "ms": 7051
+    "draft_engine": "groq-gptoss-120b",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 2516
    }
+  },
+  {
+   "id": "pp-20261215-0787-cont-0-gn121513",
+   "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
+   "before": 90,
+   "after": 90,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "창작 리라이팅 시도(74점) — 개선 없음/엔진 대기",
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+   ],
+   "missing": [
+    "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {}
   }
  ],
  "open": [
   {
-   "id": "pp-20261215-0768-cont-1-gn121512",
+   "id": "pp-20261215-0787-cont-0-gn121513",
    "after": 90,
-   "retries": 2,
+   "retries": 1,
    "missing": [
-    "본문 900자 미만"
+    "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1"
    ],
+   "why": "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1"
+  }
+ ],
+ "closed": [
+  {
+   "id": "pp-20261215-0768-cont-1-gn121512",
+   "at": "2026-12-15T13:08:52+09:00",
+   "after": 90,
    "why": "본문 900자 미만"
   }
  ],
- "closed": [],
  "retries": {
   "pp-20261214-0897-coup-0-12121414": 3,
   "pp-20261215-0543-coup-1-14121509": 1,
   "pp-20261215-0597-coup-1-14121509": 2,
   "pp-20261215-0628-coup-1-14121510": 1,
   "pp-20261215-0743-cont-1-gn121512": 1,
-  "pp-20261215-0768-cont-1-gn121512": 2
+  "pp-20261215-0768-cont-1-gn121512": 3,
+  "pp-20261215-0787-cont-0-gn121513": 1
  },
  "avoid": {
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
@@ -80,6 +105,11 @@
    "first": "2026-12-15T10:30:12+09:00",
    "last": "2026-12-15T12:24:39+09:00"
   },
+  "본문 900자 미만": {
+   "count": 2,
+   "first": "2026-12-15T12:59:30+09:00",
+   "last": "2026-12-15T13:08:53+09:00"
+  },
   "창작 완성도 70점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 분량이 짧습": {
    "count": 1,
    "first": "2026-12-15T09:59:58+09:00",
@@ -90,11 +120,11 @@
    "first": "2026-12-15T12:49:42+09:00",
    "last": "2026-12-15T12:49:42+09:00"
   },
-  "본문 900자 미만": {
+  "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1": {
    "count": 1,
-   "first": "2026-12-15T12:59:30+09:00",
-   "last": "2026-12-15T12:59:30+09:00"
+   "first": "2026-12-15T13:08:53+09:00",
+   "last": "2026-12-15T13:08:53+09:00"
   }
  },
- "secs": 7.1
+ "secs": 3.8
 }

@@ -1,33 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T13:08:46+09:00",
+  "updated_at": "2026-12-15T13:08:52+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-15T13:08:46+09:00",
+    "at": "2026-12-15T13:08:52+09:00",
     "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 1,
     "pool_count": 2,
     "fused_by": {
-      "key": "gemini-35-flash-lite",
-      "provider": "Google",
-      "model": "gemini-3.5-flash-lite"
+      "key": null
     },
-    "verify_score": 85,
+    "verify_score": null,
     "reality_score": null,
-    "ms": 5519,
-    "chars": 660,
+    "ms": 2516,
+    "chars": 836,
     "note": "",
     "brains": [
       {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 2019
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b",
+        "ms": 1322
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-15T13:08:52+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 2516,
+      "chars": 836,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1322
+        }
+      ]
+    },
     {
       "at": "2026-12-15T13:08:46+09:00",
       "ok": true,
@@ -521,35 +541,6 @@
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
           "ms": 2299
-        }
-      ]
-    },
-    {
-      "at": "2026-12-15T12:49:31+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "openrouter-muse-ember",
-        "provider": "OpenRouter",
-        "model": "meta/muse-ember-1.1:free"
-      },
-      "verify_score": 100,
-      "reality_score": 90,
-      "ms": 21123,
-      "chars": 1324,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 1466
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 3947
         }
       ]
     }
