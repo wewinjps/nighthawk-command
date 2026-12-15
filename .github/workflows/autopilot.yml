@@ -61,6 +61,10 @@ env:
   HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
   BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
   GOOGLE_OAUTH_TOKEN: ${{ secrets.GOOGLE_OAUTH_TOKEN }}
+  # 2026-12-15: Telegraph 토큰은 Secrets 에 이미 있었지만 **이 env 목록에 이름이 없어**
+  #   러너에서는 늘 빈 값이었고, 어댑터는 영원히 '대기(키 필요)'로 남았다(실제 외부 발행 0건의 원인 중 하나).
+  #   Secrets 에 있는 키는 반드시 여기 이름을 적어야 프로세스에 도달한다.
+  TELEGRAPH_ACCESS_TOKEN: ${{ secrets.TELEGRAPH_ACCESS_TOKEN }}
   # ── 공식 SNS 발행 커넥터(scripts/social_publish.py) ────────────────────────────
   #   유튜브: 2026-12-13 실계정(Haebom Studio) 업로드 검증 완료 — Secrets 등록됨
   #   핀터레스트·인스타: Secrets 미등록(심사·계정 결정 대기). 값이 비면 스크립트가 '대기'로 본다.
@@ -344,6 +348,20 @@ jobs:
           SPEED_MODE: ${{ needs.gate.outputs.speed_mode }}
           MAX_PARALLEL: ${{ needs.gate.outputs.max_parallel }}
         run: python scripts/finalize_shards.py --event "$GITHUB_EVENT_NAME" --speed-mode "$SPEED_MODE" --max-parallel "$MAX_PARALLEL" --summary "$GITHUB_STEP_SUMMARY"
+      # ── 실적 원장 자동 갱신 (2026-12-15 신설) ────────────────────────────────
+      #   results-ledger.json 은 지금까지 **로컬에서 손으로 돌렸을 때만** 갱신돼서,
+      #   06:47 이후 멈춘 채 '오늘 실적 1건'으로 굳어 있었다(대표 지적). 회차마다 여기서 다시 센다.
+      #   반드시 위 '합치기'(외부 발행·라이브 발행·SNS) **뒤**에 돌아야 방금 올라간 글이 잡힌다.
+      - name: 실적 원장 갱신 (results-ledger.json)
+        run: python scripts/results_ledger.py
+        continue-on-error: true
+      # ── 파이프 신선도 지표 (2026-12-15 신설) ────────────────────────────────
+      #   '회차가 돌았다'와 '물건이 나갔다'를 구분한다. 원장·어댑터 기록이 멈추거나,
+      #   키가 연결된 채널이 오늘 0건이면 data/pipeline-health.json 의 alerts 에 남는다.
+      #   1시간 감시(check.sh)가 이 alerts 를 읽어 바로 깨운다.
+      - name: 파이프 상태 지표 (pipeline-health.json)
+        run: python scripts/pipeline_health.py --summary "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
       # 발행 한도로 '대기' 중인 카드를 놀리지 않는다 — 슈퍼컴 2단계(현실성 → 전환 카피)로
       # 다시 검수해 통과분만 `ready` 로 승격한다(2026-12-13 대표 지시).
       - name: 대기열 2단계 재검증 (슈퍼컴 → ready 승격)
