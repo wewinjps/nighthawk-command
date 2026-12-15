@@ -250,8 +250,12 @@ def build(div: dict, G, now: datetime | None = None) -> dict:
         "youtube_personas": div.get("youtube_personas") or {},
         "brief_limits": div.get("brief_limits") or {},
         "checks": {"ok": not violations, "violations": violations,
-                   "rule": "채널 소유권 겹침 0 · 안전 상한 초과 0 · 연쇄 7분야 담당 누락 0 · 추가 섹터 5개 이상"},
+                   "rule": ("4분야 대빵·믿음·나이트호크·새벽엔진(캡틴 상용화 제외) · 채널 소유권 겹침 0 · "
+                            "하루 10건×4=40건 · 안전 상한 초과 0 · 연쇄 7분야 담당 누락 0")},
+        "field_budget": budget,
         "totals": {"actors": len(rows), "platforms": len(G.OWNER or {}),
+                   "daily_target": sum(r["daily_target"] for r in rows),
+                   "produced_today": sum(r["produced_today"] for r in rows),
                    "daily_capacity": sum(r["capacity"]["daily"] for r in rows),
                    "used_today": sum(r["capacity"]["used"] for r in rows),
                    "subsectors": len(subs)},
