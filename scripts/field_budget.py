@@ -152,7 +152,8 @@ def emoji_of(key: str) -> str:
 
 
 # ── 원장 ───────────────────────────────────────────────────────────────────
-def _load(path: str = OUT) -> dict:
+def _load(path: str | None = None) -> dict:
+    path = path or OUT
     try:
         with open(path, encoding="utf-8") as f:
             doc = json.load(f)
@@ -163,7 +164,8 @@ def _load(path: str = OUT) -> dict:
     return {}
 
 
-def _save(doc: dict, path: str = OUT) -> dict:
+def _save(doc: dict, path: str | None = None) -> dict:
+    path = path or OUT
     doc["schema"] = 1
     doc["updated_at"] = now_kst().isoformat(timespec="seconds")
     doc["daily_per_field"] = DAILY_PER_FIELD
@@ -188,7 +190,7 @@ def _blank(day: str) -> dict:
 def load_day(day: str | None = None) -> dict:
     """오늘 원장 — 날짜가 바뀌면 새로 시작한다(어제 숫자를 오늘로 가져오지 않는다)."""
     day = day or today()
-    doc = _load()
+    doc = _load(OUT)
     if doc.get("day") != day or not isinstance(doc.get("fields"), dict):
         doc = _blank(day)
     for k in FIELDS:
@@ -298,7 +300,7 @@ def slots_for(category: str) -> dict:
     return out
 
 
-def commit(items: list, now: datetime | None = None) -> dict:
+def commit(items: list, now: datetime | None = None, path: str | None = None) -> dict:
     """이번 회차 실제로 만든 카드로 예산을 소진 처리한다.
 
     같은 id 가 다시 와더라도 '만든 시도'는 한 칸을 쓴 것으로 센다 — 그래야 같은 카드를
@@ -322,8 +324,48 @@ def commit(items: list, now: datetime | None = None) -> dict:
         if iid and iid not in (rec.get("ids") or []):
             rec["ids"] = (rec.get("ids") or [])[-200:] + [iid]
         rec["last_at"] = (now or now_kst()).isoformat(timespec="seconds")
-    return _save(doc)
+    return _save(doc, path or OUT)
 
+
+
+def rebuild(now: datetime | None = None) -> dict:
+    """오늘 원장을 **실제 파일**로 다시 계산한다(지어낸 숫자·테스트 값 제거).
+
+    data/auto-content.json 의 카드 중 made_at 이 오늘인 것만 골라 분야별로 센다.
+    이 함수가 숫자의 유일한 근거다 — 손으로 고치지 않는다.
+    """
+    now = now or now_kst()
+    day = today(now)
+    try:
+        with open(os.path.join(DATA, "auto-content.json"), encoding="utf-8") as f:
+            cards = [x for x in (json.load(f).get("items") or []) if isinstance(x, dict)]
+    except Exception:                                        # noqa: BLE001
+        cards = []
+    doc = _blank(day)
+    seen: dict[str, set] = {}
+    for it in cards:
+        made = str(it.get("made_at") or "")
+        if not made.startswith(day):
+            continue
+        field = field_of(it.get("field")) or CATEGORY_FIELD.get(str(it.get("category") or ""), "")
+        if not field:
+            continue
+        rec = doc["fields"][field]
+        iid = str(it.get("id") or "")
+        bucket = seen.setdefault(field, set())
+        if iid and iid in bucket:
+            continue
+        if iid:
+            bucket.add(iid)
+            rec["ids"].append(iid)
+        cat = str(it.get("category") or "")
+        rec["by_category"][cat] = int(rec["by_category"].get(cat) or 0) + 1
+        rec["used"] += 1
+        if made > str(rec.get("last_at") or ""):
+            rec["last_at"] = made
+    doc["rebuild"] = {"at": now.isoformat(timespec="seconds"),
+                      "rule": "auto-content.json 의 오늘 카드(made_at 기준)로만 센다"}
+    return _save(doc, OUT)
 
 def summary(now: datetime | None = None) -> dict:
     """대시보드·상태판에 싣는 오늘의 4분야 현황(숫자는 원장에서만)."""
@@ -377,7 +419,12 @@ def main() -> int:
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reset", action="store_true", help="오늘 예산 되돌리기(수동)")
+    ap.add_argument("--rebuild", action="store_true", help="오늘 실제 카드로 원장 다시 계산")
     a = ap.parse_args()
+    if a.rebuild:
+        doc = rebuild()
+        print(json.dumps({k: v["used"] for k, v in doc["fields"].items()}, ensure_ascii=False))
+        return 0
     if a.reset:
         _save(_blank(today()))
         print(f"[field] {today()} 예산을 초기화했습니다")
