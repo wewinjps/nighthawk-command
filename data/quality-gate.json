@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T11:58:46+09:00",
+  "updated_at": "2026-12-15T12:03:26+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -54,7 +54,7 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 41,
+      "count": 40,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,31 +67,37 @@
   ],
   "counts": {
     "scored": 49,
-    "perfect": 41,
+    "perfect": 40,
     "regenerate": 0,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 2,
+    "repaired": 3,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 2,
+    "completed": 3,
     "creative_rewrites": 0,
     "creative_rw": [],
     "score_up": 2,
     "items": [
       {
-        "id": "pp-20261215-0718-coup-0-16121511",
-        "title": "②해외 K-상품 제휴 경로 — 주방·문구 세트 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
-        "before": 75,
+        "id": "pp-20261215-0722-cont-0-st121512",
+        "title": "Codegeist 2026 ($120K) — Marketplace 보너스 요건 점검",
+        "before": 100,
         "after": 100
       },
       {
-        "id": "pp-20261215-0718-cont-0-py121511",
-        "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ",
+        "id": "pp-20261215-0722-cont-0-et121512",
+        "title": "배당 현금흐름 시트 — 월별 입금 달력",
+        "before": 85,
+        "after": 100
+      },
+      {
+        "id": "pp-20261215-0722-cont-1-et121512",
+        "title": "배당 현금흐름 시트 — 월별 입금 달력",
         "before": 85,
         "after": 100
       }
@@ -114,8 +120,24 @@
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
     "scanned": 49,
-    "blocked": 0,
-    "items": []
+    "blocked": 1,
+    "items": [
+      {
+        "id": "pp-20261215-0722-cont-0-st121512",
+        "title": "Codegeist 2026 ($120K) — Marketplace 보너스 요건 점검",
+        "platform": "공모전 접수",
+        "items": {
+          "비밀키": 0,
+          "개인정보": 0,
+          "개인생활": 0,
+          "실행코드": 0,
+          "의심URL": 1
+        },
+        "findings": [
+          "의심 URL · 단축 URL"
+        ]
+      }
+    ]
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
