@@ -1,7 +1,97 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T18:49:39+09:00",
+  "updated_at": "2026-12-15T18:51:04+09:00",
   "items": [
+    {
+      "at": "2026-12-15T18:51:04+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 36768,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:50:28+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": false,
+      "ms": 59,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:50:28+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 500,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:50:27+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 14196,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:50:11+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 4653,
+      "err": "너무 짧음(615자)",
+      "quality": "너무 짧음(615자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:50:07+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 9061,
+      "err": "너무 짧음(727자)",
+      "quality": "너무 짧음(727자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:49:58+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 30,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:49:58+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 25,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:49:58+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 510,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T18:49:57+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 14293,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T18:49:39+09:00",
       "engine": "groq-gptoss-120b",
@@ -3510,96 +3600,6 @@
       "ms": 70,
       "err": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:42+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 1032,
-      "err": "너무 짧음(404자)",
-      "quality": "너무 짧음(404자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:41+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 707,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:40+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 2662,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:37+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2117,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:36+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 2381,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:35+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 1766,
-      "err": "너무 짧음(571자)",
-      "quality": "너무 짧음(571자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:33+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 552,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:33+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 1790,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:31+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2270,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T13:08:29+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 1518,
-      "err": "",
-      "quality": "ok",
       "stage": "gen"
     }
   ]
