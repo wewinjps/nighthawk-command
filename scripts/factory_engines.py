@@ -33,6 +33,7 @@ import argparse
 import html as H
 import json
 import os
+import random
 import re
 import ssl
 import sys
@@ -81,13 +82,33 @@ def _load(path: str, default):
         return default
 
 
+_SAVE_LOCK = threading.RLock()
+
+
 def _save(path: str, obj) -> None:
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    os.replace(tmp, path)
+    """JSON 을 원자적으로 쓴다 — **병렬 호출에서도 안전**(2026-12-15 실측 버그 수정).
+
+    전에는 모든 스레드가 같은 `<파일>.tmp` 를 썼다. 병렬 회차(카드 동시 생성·6병렬 안정성 테스트)에서
+    한 스레드가 replace 하면 다른 스레드의 tmp 가 사라져
+    `FileNotFoundError: engine-stats.json.tmp` 로 **요청이 통째로 실패**했다(실측 1건).
+    지금은 잠금 + 스레드별 고유 tmp 이름으로 쓰고, 실패하면 tmp 를 지우고 다시 올린다.
+    """
+    d = os.path.dirname(path)
+    if d:
+        os.makedirs(d, exist_ok=True)
+    tmp = "%s.%d.%d.tmp" % (path, os.getpid(), threading.get_ident())
+    with _SAVE_LOCK:
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(obj, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            os.replace(tmp, path)
+        except Exception:                                 # noqa: BLE001
+            try:
+                os.remove(tmp)
+            except Exception:                             # noqa: BLE001
+                pass
+            raise
 
 
 def _env(*names: str) -> str:
@@ -255,10 +276,12 @@ AI_ENGINES: list[dict] = [
     {"key": "gh-models-gpt41-nano", "label": "GitHub Models · GPT-4.1 nano (초고속)", "provider": "GitHub", "region": "미국",
      "model": "openai/gpt-4.1-nano", "tier": 1, "speed_ms": 520, "env": ["GH_MODELS_TOKEN"],
      "endpoint": "https://models.github.ai/inference/chat/completions", "style": "openai", "class": "light", "fast_content": True},
-    # ── Pollinations — 독일 · 키 없이 쓰는 무료(백업 전용) ───────────────────
-    {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
-     "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
-     "endpoint": "https://text.pollinations.ai/openai", "style": "openai_nokey", "class": "light"},
+    # ── Pollinations — 2026-12-15 실측: **402 Payment Required**(무료 종료).
+    #   키 없는 백업으로 기대했지만 지금은 호출마다 실패만 남긴다(마지막 폴백 자리를 낭비).
+    #   0원 원칙상 유료 전환하지 않고 목록에서 내린다. 무료가 되살아나면 이 줄을 되돌리면 된다.
+    # {"key": "pollinations-openai", "label": "Pollinations · OpenAI 호환(무키)", "provider": "Pollinations", "region": "유럽",
+    #  "model": "openai", "tier": 3, "speed_ms": 462, "env": [],
+    #  "endpoint": "https://text.pollinations.ai/openai", "style": "openai_nokey", "class": "light"},
 ]
 
 # 중국계(DeepSeek·Qwen·GLM·MiniMax·Moonshot·Yi·Baichuan 등)는 어떤 경우에도 쓰지 않는다.
@@ -420,6 +443,79 @@ def engine_health(e: dict) -> dict:
 DAILY_QUOTA_HINTS = ("free-models-per-day", "current quota", "quota exceeded", "exceeded your current quota",
                      "daily limit", "per-day", "resource_exhausted", "insufficient_quota")
 LONG_COOL = 6 * 3600          # 하루 한도 소진 → 6시간 쉬게(그동안 다른 엔진이 앞)
+
+# ════════════════════════════════════════════════════════════════════════
+#  ♻️ 지수 백오프 재시도 (2026-12-15 대표 지시 — "응답 안정성·한도 방어를 100점대로")
+#    전에는 429·타임아웃이 오면 **그 엔진을 버리고 바로 다음 엔진**으로 갔다.
+#    다음 엔진이 아예 없거나(무료 키 2개짜리 시간대) 품질 게이트를 못 넘으면 그 요청은 그대로 누락됐다.
+#    지금은 한 번의 일시 장애를 '요청 실패'로 만들지 않는다:
+#      ① 5xx·타임아웃·빈 응답·연결 끊김 → 같은 엔진에 0.35초 → 0.75초(±지터) 백오프로 최대 2회 재시도
+#      ② 분당 한도(429) → 재시도하되 길게 기다리지 않는다(백오프 상한 3초). 그래도 막히면 교차 엔진 폴백
+#      ③ 일일 한도(429 daily)·영구 격리(404/410/402) → 재시도 0회(두드려도 결과가 같다) · 제공사 격리는 그대로
+#    재시도는 **성공률 통계에 실패를 부풀리지 않는다** — 시도/회복 횟수만 따로 센다(data/retry-stats.json).
+# ════════════════════════════════════════════════════════════════════════
+RETRY_MAX = 2                 # 같은 엔진 재시도 상한(총 시도 = 1 + RETRY_MAX)
+RETRY_BASE_S = 0.35           # 첫 백오프
+RETRY_CAP_S = 3.0             # 백오프 상한(회차를 붙잡지 않는다)
+TRANSIENT_HINTS = ("http 5", "timeout", "timed out", "시간 초과", "urlerror", "connection", "network",
+                   "remote end", "reset", "http 0", "응답 형식", "빈 응답", "name or service")
+_RETRY_LOCK = threading.Lock()
+_RETRY_STATS: dict = {"attempts": 0, "recovered": 0, "exhausted": 0, "by_engine": {}}
+RETRY_FILE = os.path.join(DATA, "retry-stats.json")
+
+
+def _is_transient(err: str) -> bool:
+    low = str(err or "").lower()
+    return any(h in low for h in TRANSIENT_HINTS)
+
+
+def _is_daily_quota(err: str) -> bool:
+    low = str(err or "").lower()
+    return any(h in low for h in DAILY_QUOTA_HINTS)
+
+
+def _backoff_wait(n: int) -> float:
+    """지수 백오프 + 지터(0.35 → 0.75 → 1.55초, 상한 3초)."""
+    return min(RETRY_CAP_S, RETRY_BASE_S * (2 ** max(0, n))) + random.uniform(0, 0.15)
+
+
+def _retry_note(engine: str, recovered: bool) -> None:
+    with _RETRY_LOCK:
+        _RETRY_STATS["attempts"] = int(_RETRY_STATS.get("attempts") or 0) + 1
+        if recovered:
+            _RETRY_STATS["recovered"] = int(_RETRY_STATS.get("recovered") or 0) + 1
+        else:
+            _RETRY_STATS["exhausted"] = int(_RETRY_STATS.get("exhausted") or 0) + 1
+        row = _RETRY_STATS["by_engine"].setdefault(engine, {"retries": 0, "recovered": 0})
+        row["retries"] = int(row.get("retries") or 0) + 1
+        if recovered:
+            row["recovered"] = int(row.get("recovered") or 0) + 1
+
+
+def retry_stats() -> dict:
+    """지금까지의 재시도 성적(메모리 + 지난 실행 파일)."""
+    with _RETRY_LOCK:
+        mem = json.loads(json.dumps(_RETRY_STATS))
+    disk = _load(RETRY_FILE, {}) or {}
+    return {"memory": mem, "saved": disk.get("totals") or {}, "at": now_kst().isoformat(timespec="seconds")}
+
+
+def save_retry_stats() -> dict:
+    """재시도 성적을 파일로 남긴다(회차 보고·6대 축 근거)."""
+    with _RETRY_LOCK:
+        mem = json.loads(json.dumps(_RETRY_STATS))
+    cur = _load(RETRY_FILE, {}) or {}
+    tot = cur.get("totals") or {}
+    tot["attempts"] = int(tot.get("attempts") or 0) + int(mem.get("attempts") or 0)
+    tot["recovered"] = int(tot.get("recovered") or 0) + int(mem.get("recovered") or 0)
+    tot["exhausted"] = int(tot.get("exhausted") or 0) + int(mem.get("exhausted") or 0)
+    tot["rate"] = round(tot["recovered"] / tot["attempts"], 3) if tot["attempts"] else 0.0
+    hist = [h for h in (cur.get("history") or []) if isinstance(h, dict)][:19]
+    hist.insert(0, {"at": now_kst().isoformat(timespec="seconds"), "run": mem})
+    _save(RETRY_FILE, {"schema": 1, "updated_at": now_kst().isoformat(timespec="seconds"),
+                       "rule": "일시 장애(5xx·타임아웃·빈 응답)=지수 백오프 재시도, 일일 한도·영구 격리=재시도 0회",
+                       "totals": tot, "history": hist})
+    return {"totals": tot}
 
 # ════════════════════════════════════════════════════════════════════════
 #  🚦 제공사 단위 서킷 브레이커 · 죽은 모델 영구 격리 (2026-12-15)
@@ -888,14 +984,26 @@ def reality_rule_check(title: str, text: str) -> dict:
 
 
 def _json_score(text: str) -> dict:
-    import re as _re
-    m = _re.search(r"\{[\s\S]{0,1200}\}", str(text or ""))
-    if not m:
+    """모델 응답에서 **JSON 객체 하나**를 꺼낸다 — 코드펜스·앞뒤 설명·긴 본문이 섞여 있어도 찾아낸다.
+
+    2026-12-15 수정: 전에는 `\\{[\\s\\S]{0,1200}\\}` 로 **1,200자까지만** 봤다.
+      교차 검수자의 rewrite 가 700자만 넘어도 JSON 을 못 찾아 '검수 불가'로 떨어졌다(실측: critic 2회 중 1회).
+      지금은 문자열 안의 `{` 마다 json 디코더로 직접 파싱해, 길이 제한 없이 첫 정상 객체를 쓴다.
+    """
+    t = str(text or "").replace("```json", "```").replace("```", "")
+    if not t.strip():
         return {}
-    try:
-        return json.loads(m.group(0))
-    except Exception:                                     # noqa: BLE001
-        return {}
+    dec = json.JSONDecoder()
+    for i, ch in enumerate(t):
+        if ch != "{":
+            continue
+        try:
+            obj, _end = dec.raw_decode(t[i:i + 24000])
+        except Exception:                                 # noqa: BLE001
+            continue
+        if isinstance(obj, dict) and obj:
+            return obj
+    return {}
 
 
 def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다.",
@@ -920,8 +1028,19 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
             print(f"[supercompute] 융합 실패 → 단일 대형 경로로 계속: {type(exc).__name__}: {exc}"[:200])
     heavies = order_engines(purpose="content")
     if not heavies:
+        # ♻️ 모든 대형 엔진이 쿨다운(분당 한도) 중이면 빈손으로 돌려보내지 않는다.
+        #    가장 빨리 풀릴 엔진 2개로 다시 시작한다 — '엔진 없음'은 요청 누락과 같다.
+        heavies = [e for e in order_engines(include_cooling=True, purpose="content")][:2]
+        if heavies:
+            tried_soft = [{"stage": "cooling-reopen", "engine": e["key"],
+                           "note": "쿨다운 중이지만 다른 엔진이 없어 재개"} for e in heavies]
+        else:
+            tried_soft = []
+    else:
+        tried_soft = []
+    if not heavies:
         return {"ok": False, "text": "", "tried": [], "note": "대형(heavy) 무료 엔진 없음 — 키 확인"}
-    tried: list[dict] = []
+    tried: list[dict] = list(tried_soft)
     # ── 병렬 헤지(2026-12-15) — 대형 엔진이 2개 이상이면 직렬 낭비 대신 동시에 출발한다.
     #   품질·보안 게이트는 그대로 통과해야 하고, 통과한 첫 결과만 쓴다.
     if len(heavies) >= 2:
@@ -935,9 +1054,10 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
                         "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"}
             tried.append({"stage": "hedge-security", "ok": False,
                           "findings": [f["kind"] for f in _sec["findings"]][:3]})
-    for gen in heavies[:max(1, attempts)]:
+    for gen in _diversify(heavies, max(1, attempts)):
         t0 = time.time()
-        text, err = _call(gen, prompt, system, max_tokens)
+        # ♻️ 일시 장애는 백오프 후 같은 엔진에 한 번 더 — 다음 엔진이 없는 시간대에도 누락 0건
+        text, err = _call(gen, prompt, system, max_tokens, retry=1)
         ms = int((time.time() - t0) * 1000)
         if err:
             _record(gen["key"], False, ms, err)
@@ -961,7 +1081,7 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
                     "verified": False, "note": "검수할 다른 대형 엔진 없음 — 단일 검증"}
         vt0 = time.time()
         vtext, verr = _call(verifier, "[요청]\n" + prompt[:1500] + "\n\n[검수할 결과물]\n" + text[:5000],
-                            VERIFY_SYS, 700)
+                            VERIFY_SYS, 700, retry=1)
         vms = int((time.time() - vt0) * 1000)
         vj = _json_score(vtext)
         vscore = int(vj.get("score")) if str(vj.get("score", "")).strip().lstrip("-").isdigit() else None
@@ -980,7 +1100,7 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
         if any(t.get("engine") == e["key"] for t in tried):
             continue
         t0 = time.time()
-        text, err = _call(e, prompt, system, max_tokens)
+        text, err = _call(e, prompt, system, max_tokens, retry=1)
         ms = int((time.time() - t0) * 1000)
         if err:
             _record(e["key"], False, ms, err)
@@ -995,8 +1115,81 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
             return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried, "verified": False,
                     "mode": "경량 폴백", "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"}
         _record(e["key"], False, ms, why or "보안 위반", why or "보안 위반")
+    # ── 마지막 폴백: 아직 안 쓴 준비된 엔진(무키 백업 포함) — '엔진이 없다'로 요청이 새지 않게 한다 ──
+    #   · 여기까지 왔다는 것은 앞선 모든 경로가 429·품질 미달이었다는 뜻이다. 그래도 게이트는 그대로다.
+    #   · 무키 엔진(Pollinations)은 느리므로 최대 2개, 이미 시도한 엔진은 다시 부르지 않는다.
+    tried_keys = {str(t.get("engine") or "") for t in tried}
+    leftover = sorted([x for x in AI_ENGINES
+                       if _readiness(x) and x["key"] not in tried_keys and not engine_retired(x["key"])],
+                      key=_speed_ms)[:2]
+    for e in leftover:
+        t0 = time.time()
+        text, err = _call(e, prompt, system, max_tokens, retry=1)
+        ms = int((time.time() - t0) * 1000)
+        if err:
+            _record(e["key"], False, ms, err)
+            tried.append({"stage": "last-resort", "engine": e["key"], "ok": False, "err": err[:100]})
+            continue
+        ok, why = quality_check(text, min_chars)
+        sec = SG.scan(text)
+        tried.append({"stage": "last-resort", "engine": e["key"], "ok": ok, "ms": ms,
+                      "quality": why, "security_ok": sec["ok"]})
+        if ok and sec["ok"]:
+            _mark_ok(e["key"], ms)
+            return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried, "verified": False,
+                    "mode": "최후 폴백", "note": "앞선 엔진이 모두 막혀 남은 엔진으로 응답(품질·보안 게이트 통과)"}
+        _record(e["key"], False, ms, why or "보안 위반", why or "보안 위반")
+    # ── 마지막 재개(2차 물결): 위 모든 경로가 막혔을 때 **한 번만** 천천히 다시 돌린다 ────────────
+    #   · 429 폭풍에서는 모든 엔진이 45초 쿨다운에 들어가 순서판이 비는 순간이 있다.
+    #     그 순간에 요청을 버리면 누락이다 — 1.2초 + 지터 쉬고, 쿨다운 중인 엔진까지 포함해 다시 본다.
+    #   · 성공 경로에는 영향 0(이 코드는 전부 실패했을 때만 실행된다). 게이트는 그대로다.
+    if os.environ.get("NH_SECOND_WAVE", "1").strip().lower() not in ("0", "off", "false", "no"):
+        # 2차 물결 대기 — 모든 엔진이 한도로 쉬는 중이면 **가장 빨리 풀리는 시각**을 보고 기다린다.
+        #   (고정 1.2초는 분당 한도가 풀리기엔 짧아 헛 호출이 됐다. 최대 6초까지만 기다려 회차를 지킨다.)
+        now_ts = time.time()
+        cools = []
+        for x in AI_ENGINES:
+            if not _readiness(x):
+                continue
+            until = float((_health_row(x["key"]) or {}).get("cooldown_until", 0) or 0)
+            if until > now_ts:
+                cools.append(until - now_ts)
+        wait_s = 1.2
+        if cools and len(cools) >= len([x for x in AI_ENGINES if _readiness(x)]) - 1:
+            wait_s = min(6.0, max(1.2, min(cools) + 0.2))
+        time.sleep(wait_s + random.uniform(0, 0.4))
+        # 2차 물결 순서 — ① 이 요청에서 적게 실패한 엔진 ② 대형/본문 자격 ③ 빠른 순
+        #   (전 ranking 은 '과거 건강 점수'였는데, 429 쿨다운 중인 좋은 엔진이 뒤로 밀려
+        #    약한 엔진만 다시 불렸다 — 실측에서 누락이 늘어난 원인)
+        fails: dict[str, int] = {}
+        for t in tried:
+            k = str(t.get("engine") or "")
+            if k and not t.get("ok"):
+                fails[k] = fails.get(k, 0) + 1
+        cands = [x for x in AI_ENGINES if _readiness(x) and not engine_retired(x["key"])
+                 and not (x.get("noncommercial") and os.environ.get("NH_COHERE_COMMERCIAL", "0") != "1")]
+        wave = sorted(cands, key=lambda e: (fails.get(e["key"], 0),
+                                            0 if (engine_class(e) == "heavy" or e.get("fast_content")) else 1,
+                                            _speed_ms(e)))[:4]
+        for e in wave:
+            t0 = time.time()
+            text, err = _call(e, prompt, system, max_tokens, retry=1)
+            ms = int((time.time() - t0) * 1000)
+            if err:
+                _record(e["key"], False, ms, err)
+                tried.append({"stage": "wave2", "engine": e["key"], "ok": False, "err": err[:100]})
+                continue
+            ok, why = quality_check(text, min_chars)
+            sec = SG.scan(text)
+            tried.append({"stage": "wave2", "engine": e["key"], "ok": ok, "ms": ms,
+                          "quality": why, "security_ok": sec["ok"]})
+            if ok and sec["ok"]:
+                _mark_ok(e["key"], ms)
+                return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried, "verified": False,
+                        "mode": "2차 재개", "note": "1차 경로가 모두 막혀 1.2초 백오프 후 재개한 결과(게이트 통과)"}
+            _record(e["key"], False, ms, why or "보안 위반", why or "보안 위반")
     return {"ok": False, "text": "", "tried": tried, "mode": "heavy+교차검증",
-            "note": "대형·경량 엔진 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
+            "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"}
 
 
 SELF_LEARN_FILE = os.path.join(DATA, "self-learning.json")
@@ -1928,11 +2121,14 @@ def _cache_key(e: dict, prompt: str, system: str, max_tokens: int) -> str:
     return hashlib.sha1(raw.encode("utf-8", "ignore")).hexdigest()
 
 
-def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]:
-    """캐시 → 실제 호출. 같은 요청(같은 엔진·프롬프트·시스템·토큰)을 회차 안에서 두 번 만들지 않는다.
+def _call(e: dict, prompt: str, system: str, max_tokens: int, retry: int = 0) -> tuple[str, str]:
+    """캐시 → 실제 호출 → (일시 장애면) 지수 백오프 재시도.
 
-    중복 호출은 시간만 버린다 — 한 번 만든 답은 15분 케시한다. 케시 적중은 지연 0ms 이므로
-    지연 통계에도 잡지 않는다(점수를 위혀 부풀리지 않는다).
+    · 같은 요청(같은 엔진·프롬프트·시스템·토큰)을 회차 안에서 두 번 만들지 않는다(15분 캐시).
+    · 캐시 적중은 지연 0ms 이므로 통계에 잡지 않는다(점수를 부풀리지 않는다).
+    · `retry`>0 이면 5xx·타임아웃·빈 응답·분당 429 에 한해 같은 엔진을 백오프 후 다시 부른다.
+      일일 한도·영구 격리 엔진은 재시도하지 않는다(두드려도 결과가 같다 — 호출 낭비 0건).
+      재시도로 살아난 호출은 실패 통계를 남기지 않는다(엔진 성공률을 실패로 깎지 않는다).
     """
     k = _cache_key(e, prompt, system, max_tokens)
     with _CACHE_LOCK:
@@ -1940,11 +2136,27 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, str]
         if hit and time.time() - hit[0] < CACHE_TTL_S:
             return hit[1], ""
     text, err = _call_raw(e, prompt, system, max_tokens)
+    tries, seen = 0, []
+    while (err and tries < max(0, int(retry))
+           and not _is_daily_quota(err)
+           and (_is_transient(err) or "http 429" in str(err).lower())
+           and not engine_retired(str(e.get("key") or ""))):
+        wait = _backoff_wait(tries)
+        time.sleep(wait)
+        tries += 1
+        text, err = _call_raw(e, prompt, system, max_tokens)
+        seen.append({"try": tries, "wait_ms": int(wait * 1000), "ok": not err, "err": str(err)[:80]})
+        _retry_note(str(e.get("key") or ""), recovered=not err)
     if text and not err:
         with _CACHE_LOCK:
             if len(_MEM_CACHE) > 400:
                 _MEM_CACHE.clear()
             _MEM_CACHE[k] = (time.time(), text)
+    if seen and err:
+        try:
+            _record(e["key"], False, 0, "재시도 %d회 후 실패: %s" % (len(seen), str(err)[:90]), stage="retry")
+        except Exception:                                 # noqa: BLE001
+            pass
     return text, err
 
 
@@ -2091,6 +2303,31 @@ def _speed_ms(e: dict) -> int:
     return int(rc.get("avg_ms") or e.get("speed_ms") or 3000)
 
 
+def _diversify(engines: list[dict], n: int) -> list[dict]:
+    """**제공사를 섞어** 앞 n개를 고른다 — 429 방어의 핵심(2026-12-15).
+
+    전에는 성적 좋은 엔진 3개를 그대로 동시에 태웠다. 그 3개가 같은 제공사면
+    그 제공사의 분당 한도(429) 한 번에 **전부 같이 죽는다**(실측: Gemini 3개 동시 429).
+    순서는 존중하되(건강점수 순서 그대로) 제공사를 번갈아 채운다.
+    """
+    out: list[dict] = []
+    seen: set[str] = set()
+    for e in engines:
+        if e.get("provider") in seen:
+            continue
+        out.append(e)
+        seen.add(e.get("provider") or "")
+        if len(out) >= n:
+            return out
+    for e in engines:
+        if any(x["key"] == e["key"] for x in out):
+            continue
+        out.append(e)
+        if len(out) >= n:
+            break
+    return out
+
+
 def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: int,
                     min_chars: int = 400, delay: float = HEDGE_DELAY_S, lanes: int = HEDGE_LANES) -> dict:
     """병렬 헤지 레이싱 — 1순위를 쏘고 `delay` 안에 답이 없으면 다음 엔진을 **동시에** 쏜다.
@@ -2100,7 +2337,8 @@ def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: i
     """
     import queue as _q
     import threading as _th
-    pool = [e for e in engines if not _health_row(e["key"]).get("cooldown_until", 0) > time.time()][:max(1, lanes)]
+    pool = [e for e in engines if not _health_row(e["key"]).get("cooldown_until", 0) > time.time()][:max(1, lanes) * 3]
+    pool = _diversify(pool, max(1, lanes))
     if not pool:
         return {"ok": False, "text": "", "tried": [], "note": "쿨다운 중이 아닌 엔진이 없습니다"}
     out = _q.Queue()
@@ -2110,7 +2348,9 @@ def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: i
 
     def run(e: dict):
         t0 = time.time()
-        text, err = _call(e, prompt, system, max_tokens)
+        # ♻️ 레인별 백오프 재시도(1회) — 이긴 레인이 이미 답을 냈으면 결과는 버려질 뿐이라
+        #    승리 경로의 지연은 늘지 않고, 진 쪽 레인만 자기 백오프를 쓴다(누락 방어).
+        text, err = _call(e, prompt, system, max_tokens, retry=1)
         ms = int((time.time() - t0) * 1000)
         if err:
             _record(e["key"], False, ms, err)          # 실패는 남긴다 — 서킷 브레이커 근거
@@ -2204,7 +2444,7 @@ def ask_parallel(prompt: str, *, system: str = "한국어로 간결하고 구체
     with ThreadPoolExecutor(max_workers=len(pool)) as ex:
         futs = {}
         for e in pool:
-            futs[ex.submit(_call, e, prompt, system, max_tokens)] = e
+            futs[ex.submit(_call, e, prompt, system, max_tokens, 1)] = e
         try:
             for fut in as_completed(futs, timeout=60):
                 e = futs[fut]
@@ -2241,7 +2481,7 @@ def ask(prompt: str, *, system: str = "한국어로 간결하고 구체적으로
     tried = []
     for e in order_engines()[:max_try]:
         t0 = time.time()
-        text, err = _call(e, prompt, system, max_tokens)
+        text, err = _call(e, prompt, system, max_tokens, retry=1)
         ms = int((time.time() - t0) * 1000)
         if err:
             _record(e["key"], False, ms, err)
@@ -2254,6 +2494,226 @@ def ask(prompt: str, *, system: str = "한국어로 간결하고 구체적으로
             return {"ok": True, "engine": e, "text": text, "ms": ms, "tried": tried}
     return {"ok": False, "text": "", "tried": tried,
             "note": "모든 무료 엔진이 실패·품질 미달 → 발행하지 않고 보류(허접한 결과물 0건 원칙)"}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+#  🧠 2-모델 교차 검수 (Draft → Critic → Revise → Verify) — 2026-12-15 대표 지시
+#    "추론·코딩·기획 두뇌를 100점대로" — 한 모델의 초안을 **다른 제공사** 모델이 비판하고,
+#    그 비판을 반영한 수정본을 **제3의 모델**이 다시 100점 기준으로 채점한다.
+#    슈퍼컴 앙상블(supercompute)이 '여러 초안의 융합'이라면, 이 경로는 '한 초안의 정밀 교정'이다.
+#      · 기획서·공모전 원고·상업 상품·전자책처럼 **틀리면 손실이 큰 작업**에 쓴다(일반 카드엔 안 쓴다).
+#      · 생산자(A) · 비판자(B) · 검증자(C)는 가능한 한 **서로 다른 제공사** — 같으면 최소 '다른 모델'.
+#      · 사실·숫자·링크를 새로 만들지 않는다. 확인 불가한 값은 [확인 필요: …] 로 둔다(지어내기 0건).
+#      · 품질·보안 게이트는 수정본에도 그대로 적용된다(기준 완화 0건).
+# ════════════════════════════════════════════════════════════════════════════
+CRITIC_SYS = (
+    "너는 '교차 검수자(Critic)'다. 다른 모델이 쓴 초안을 받아 냉정하게 읽고, ① 틀렸거나 확인되지 않은 사실 "
+    "② 요구받은 것 중 빠진 것 ③ 그대로 실행하기 어려운 막연한 부분 ④ 과장·법적 위험 ⑤ AI 상투구를 찾아낸다.\n"
+    "그다음 그 지적을 **모두 반영한 더 나은 최종안**을 직접 다시 쓴다.\n"
+    "규칙:\n"
+    "1) 초안에 없는 사실·숫자·날짜·가격·링크를 새로 만들지 않는다. 확인할 수 없으면 [확인 필요: …] 로 남긴다.\n"
+    "2) 요청된 형식과 분량을 지킨다. 초안보다 짧게 줄이지 않는다.\n"
+    "3) '초안의 문제는…' 같은 메타 설명을 결과물에 쓰지 않는다. 결과물 본문만 쓴다.\n"
+    "4) 비밀키·개인정보(주민번호·계좌·전화·이메일·상세주소)·스크립트·비https URL 을 넣지 않는다.\n"
+    "5) 출력은 JSON 하나만:\n"
+    '{"score":0~100,"issues":["고칠 점"],"fixed":["실제로 고친 것"],"rewrite":"고친 최종안 전문"}'
+)
+
+
+def _pick_two(pool: list[dict], avoid: tuple = ()) -> list[dict]:
+    """서로 다른 제공사를 우선해 엔진을 고른다(모자라면 같은 제공사의 다른 모델)."""
+    picked: list[dict] = []
+    provs: set[str] = set()
+    for e in sorted(pool, key=_speed_ms):
+        if e["key"] in avoid or e["provider"] in provs:
+            continue
+        picked.append(e)
+        provs.add(e["provider"])
+    for e in sorted(pool, key=_speed_ms):
+        if e["key"] in avoid or any(p["key"] == e["key"] for p in picked):
+            continue
+        picked.append(e)
+    return picked
+
+
+def draft_critic(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
+                 max_tokens: int = 2200, min_chars: int = 600, pass_line: int = 85,
+                 critic_system: str = "") -> dict:
+    """Draft → Critic → Revise → Verify — 2개 모델 교차 검수를 4단계로 돌린다.
+
+    반환:
+      · text/ok      — 검증까지 끝난 최종안(비판·수정본이 게이트를 못 넘으면 초안 + revised=False)
+      · score_draft  — 초안을 독립 검증자(100점 기준)가 매긴 점수
+      · score_after  — 최종안을 **같은 검증자**가 매긴 점수 (수정이 실제로 점수를 올렸는지 수치로 남는다)
+      · tried        — 단계별 실제 호출 기록(지어낸 값 0건)
+    """
+    import security_gate as SG
+    started = time.time()
+    pool = list(order_engines(purpose="content"))
+    if not pool:
+        return {"ok": False, "text": "", "tried": [], "note": "대형 엔진 없음 — 키 확인",
+                "ms": 0, "stage_ms": {}}
+    order = _pick_two(pool)
+    tried: list[dict] = []
+    # ── ① 초안 (A) — 일시 장애는 백오프 재시도, 실패하면 다음 엔진으로 ──
+    draft: dict | None = None
+    for e in order[:2]:
+        t0 = time.time()
+        text, err = _call(e, prompt, _gen_system(system), max_tokens, retry=1)
+        ms = int((time.time() - t0) * 1000)
+        ok, why = quality_check(text, min_chars) if text else (False, err or "빈 응답")
+        sec = SG.scan(text or "")
+        tried.append({"stage": "draft", "engine": e["key"], "provider": e["provider"],
+                      "ok": bool(ok and sec["ok"]), "ms": ms, "quality": why})
+        if ok and sec["ok"]:
+            draft = {"engine": e, "text": text.strip(), "ms": ms}
+            break
+    if not draft:
+        return {"ok": False, "text": "", "tried": tried, "ms": int((time.time() - started) * 1000),
+                "stage_ms": {}, "note": "초안 엔진이 품질·보안 게이트를 통과하지 못해 교차 검수를 시작하지 않음"}
+    A = draft["engine"]
+    # ── ② 비판·수정 (B) — A 와 다른 제공사 우선. JSON 이 깨지면 **다음 모델로 한 번 더**(검수 없음으로 흘리지 않는다) ──
+    critic_pool = [e for e in order if e["key"] != A["key"]] + [e for e in pool
+                                                                if e["key"] not in {A["key"]} and e not in order]
+    critic_pool = ([e for e in critic_pool if e["provider"] != A["provider"]] +
+                   [e for e in critic_pool if e["provider"] == A["provider"]])[:2]
+    revised_text, critique, B_used = "", {}, None
+    for B in critic_pool:
+        cprompt = ("[원래 요청]\n" + prompt[:5000] + "\n\n[초안]\n" + draft["text"][:7000] +
+                   "\n\n[지시] 위 초안을 지적하고 고쳐 다시 쓴다. JSON 하나만 출력한다.")
+        t0 = time.time()
+        ctext, cerr = _call(B, cprompt, (critic_system or CRITIC_SYS), max_tokens, retry=1)
+        cms = int((time.time() - t0) * 1000)
+        cj = _json_score(ctext)
+        cand = str(cj.get("rewrite") or "").strip()
+        ok_r, why_r = quality_check(cand, min_chars) if cand else (False, cerr or ("개선안 없음" if not cj else "rewrite 없음"))
+        sec_r = SG.scan(cand or "")
+        tried.append({"stage": "critic", "engine": B["key"], "provider": B["provider"],
+                      "ok": bool(ok_r and sec_r["ok"]), "ms": cms, "quality": why_r,
+                      "critic_score": cj.get("score"),
+                      "issues": [str(x)[:120] for x in (cj.get("issues") or [])][:5]})
+        if cj:
+            critique, B_used = cj, B
+        if ok_r and sec_r["ok"]:
+            revised_text, critique, B_used = cand, cj or critique, B
+            break
+    B = B_used
+    text_final = revised_text or draft["text"]
+    revised = bool(revised_text)
+    # ── ③ 독립 검증 (C) — A·B 와 다른 제공사 우선. 초안과 최종안을 같은 검증자로 매긴다 ──
+    V = next((e for e in order if e["key"] not in (A["key"], (B or {}).get("key"))), None) \
+        or next((e for e in order if e["key"] != A["key"]), None) or B or A
+    vend = None
+    score_after = None
+    if V is not None:
+        got = _run_jobs({"verify": (V, "[요청]\n" + prompt[:1500] + "\n\n[검수할 결과물]\n" + text_final[:6000],
+                                    VERIFY_SYS, 700)}, budget=30.0)
+        vtext, verr, vms = got.get("verify") or ("", "시간 초과", 0)
+        vj = _json_score(vtext)
+        try:
+            score_after = int(vj.get("score")) if str(vj.get("score", "")).strip().lstrip("-").isdigit() else None
+        except Exception:                                 # noqa: BLE001
+            score_after = None
+        if score_after is None:
+            tried.append({"stage": "verify", "engine": V["key"], "ok": False, "ms": vms,
+                          "err": str(verr or "JSON 아님")[:80]})
+            # 검증자 한 명이 429·JSON 깨짐이면 **다른 제공사 검증자로 한 번 더** — 검증 없이 통과시키지 않는다.
+            alt = next((e for e in pool if e["key"] not in {A["key"], (B or {}).get("key", ""), V["key"]}), None)
+            if alt is not None:
+                got2 = _run_jobs({"verify": (alt, "[요청]\n" + prompt[:1500] + "\n\n[검수할 결과물]\n" + text_final[:6000],
+                                            VERIFY_SYS, 700)}, budget=30.0)
+                t2, e2, ms2 = got2.get("verify") or ("", "시간 초과", 0)
+                j2 = _json_score(t2)
+                try:
+                    score_after = int(j2.get("score")) if str(j2.get("score", "")).strip().lstrip("-").isdigit() else None
+                except Exception:                         # noqa: BLE001
+                    score_after = None
+                tried.append({"stage": "verify-alt", "engine": alt["key"], "ok": score_after is not None,
+                              "ms": ms2, "score": score_after, "err": "" if score_after is not None else str(e2 or "JSON 아님")[:80]})
+                if score_after is not None:
+                    V, vend = alt, alt
+        else:
+            vend = V
+            tried.append({"stage": "verify", "engine": V["key"], "ok": True, "ms": vms, "score": score_after})
+
+    def _score_of(src: str) -> int | None:
+        if V is None:
+            return None
+        got = _run_jobs({"v": (V, "[요청]\n" + prompt[:1200] + "\n\n[검수할 결과물]\n" + src[:6000],
+                               VERIFY_SYS, 700)}, budget=30.0)
+        t, _e, _ms = got.get("v") or ("", "", 0)
+        j = _json_score(t)
+        try:
+            return int(j.get("score")) if str(j.get("score", "")).strip().lstrip("-").isdigit() else None
+        except Exception:                                 # noqa: BLE001
+            return None
+
+    score_draft = score_after
+    if revised and V is not None:
+        score_draft = _score_of(draft["text"])
+    sec_final = SG.scan(text_final)
+    ok = bool(text_final) and bool(sec_final["ok"]) and (score_after is None or int(score_after) >= pass_line)
+    res = {"ok": ok, "text": text_final, "revised": revised,
+           "draft_engine": A["key"], "critic_engine": (B or {}).get("key"),
+           "verifier": (vend or {}).get("key"),
+           "score_draft": score_draft, "score_after": score_after,
+           "gain": (int(score_after) - int(score_draft)) if (score_after is not None and score_draft is not None) else None,
+           "critic_issues": [str(x)[:200] for x in (critique.get("issues") or [])][:5],
+           "security": {"ok": sec_final["ok"], "findings": [f["kind"] for f in sec_final["findings"][:4]]},
+           "pass_line": pass_line, "tried": tried, "chars": len(text_final or ""),
+           "stage_ms": {"draft": draft["ms"]},
+           "ms": int((time.time() - started) * 1000),
+           "mode": "draft→critic→verify(2모델 교차검수)",
+           "note": "" if ok else "검증 미달 → 발행 보류(기준 완화 0건)",
+           "at": now_kst().isoformat(timespec="seconds")}
+    try:
+        _record_super({"at": res["at"], "ok": ok, "mode": res["mode"], "brain_count": 2 if revised else 1,
+                       "pool_count": len(pool), "fused_by": {"key": (B or {}).get("key")},
+                       "verify_score": score_after, "ms": res["ms"], "chars": res["chars"], "note": res["note"],
+                       "brains": [{"provider": A["provider"], "model": A["model"], "ms": draft["ms"]}]})
+    except Exception:                                     # noqa: BLE001
+        pass
+    return res
+
+
+def ask_many(prompts: list[str], *, system: str = "한국어로 간결하고 구체적으로 답한다.",
+             workers: int = 4, min_chars: int = 240, max_tokens: int = 1200,
+             mode: str = "ask") -> dict:
+    """서로 독립인 요청 여러 개를 **동시에** 처리한다(병렬 처리량 · ThreadPoolExecutor).
+
+    mode="ask"      — 단일 엔진 폴백(가벼운 호출)
+    mode="verified" — ask_verified(대형 + 교차검증)
+    결과: {ok, n, done, leaks, wall_ms, per_ms, serial_est_ms, speedup, results}
+    · serial_est_ms 는 개별 소요시간의 **합** — 순차로 돌렸을 때의 시간(측정값의 합이지 추정 상수가 아니다).
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    t0 = time.time()
+    out: list[dict] = [{} for _ in prompts]
+
+    def one(i: int, p: str) -> None:
+        s = time.time()
+        try:
+            if mode == "verified":
+                r = ask_verified(p, system=system, max_tokens=max_tokens, min_chars=min_chars)
+            else:
+                r = ask(p, system=system, max_tokens=max_tokens, min_chars=min_chars)
+        except Exception as exc:                          # noqa: BLE001
+            r = {"ok": False, "text": "", "note": f"{type(exc).__name__}: {exc}"[:120]}
+        eng = r.get("engine")
+        out[i] = {"i": i, "ok": bool(r.get("ok")), "chars": len(str(r.get("text") or "")),
+                  "engine": (eng or {}).get("key") if isinstance(eng, dict) else eng,
+                  "ms": int((time.time() - s) * 1000), "note": str(r.get("note") or "")[:120]}
+
+    with ThreadPoolExecutor(max_workers=max(1, min(int(workers or 1), len(prompts) or 1))) as ex:
+        list(ex.map(lambda a: one(*a), list(enumerate(prompts))))
+    per = [int(x.get("ms") or 0) for x in out]
+    wall = int((time.time() - t0) * 1000)
+    ok_n = sum(1 for x in out if x.get("ok"))
+    return {"ok": ok_n == len(prompts) and ok_n > 0, "mode": mode, "n": len(prompts), "done": ok_n,
+            "leaks": len(prompts) - ok_n, "workers": workers, "wall_ms": wall,
+            "per_ms": per, "serial_est_ms": sum(per),
+            "speedup": round(sum(per) / wall, 2) if wall else 0,
+            "results": out, "at": now_kst().isoformat(timespec="seconds")}
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -2825,6 +3285,11 @@ def main() -> int:
     ap.add_argument("--tune", action="store_true", help="성공률 기반 자동 승격·강등 1회 실행")
     ap.add_argument("--ask-verified", metavar="PROMPT", help="대형 엔진 생성 + 다른 대형 엔진 100점 교차검증")
     ap.add_argument("--supercompute", metavar="PROMPT", help="🧠 슈퍼컴 앙상블 — 다중 두뇌 동시 사고 → 융합 → 독립 검증")
+    ap.add_argument("--draft-critic", metavar="PROMPT", help="🧠 2-모델 교차 검수 — 초안 → 비판·수정 → 독립 검증")
+    ap.add_argument("--pass-line", type=int, default=85, help="교차 검수·검증 통과선(기본 85)")
+    ap.add_argument("--ask-many", metavar="FILE", help="프롬프트 n개를 병렬 처리(한 줄 = 한 요청)")
+    ap.add_argument("--bench-parallel", metavar="FILE", help="순차 vs 병렬 소요시간 실측(data/parallel-bench.json)")
+    ap.add_argument("--retry-stats", action="store_true", help="지수 백오프 재시도 성적")
     ap.add_argument("--brains", type=int, default=4, help="슈퍼컴 두뇌 수(2~4)")
     args = ap.parse_args()
     if args.probe:
@@ -2840,6 +3305,42 @@ def main() -> int:
                           "mode": r.get("mode"), "tried": r.get("tried"), "text": (r.get("text") or "")[:500]},
                          ensure_ascii=False, indent=2))
         return 0 if r["ok"] else 1
+    if args.retry_stats:
+        print(json.dumps(retry_stats(), ensure_ascii=False, indent=2))
+        return 0
+    if args.draft_critic:
+        r = draft_critic(args.draft_critic, pass_line=args.pass_line)
+        print(json.dumps({k: r.get(k) for k in ("ok", "mode", "revised", "draft_engine", "critic_engine",
+                                                 "verifier", "score_draft", "score_after", "gain",
+                                                 "critic_issues", "chars", "ms", "note", "tried")},
+                         ensure_ascii=False, indent=2))
+        print("\n[최종안 앞부분]\n" + (r.get("text") or "")[:800])
+        return 0 if r.get("ok") else 1
+    if args.ask_many or args.bench_parallel:
+        path = args.ask_many or args.bench_parallel
+        with open(path, encoding="utf-8") as f:
+            prompts = [ln.strip() for ln in f if ln.strip()][:8]
+        if not prompts:
+            print(json.dumps({"ok": False, "note": "프롬프트 파일이 비었습니다"}, ensure_ascii=False))
+            return 1
+        if args.bench_parallel:
+            serial = ask_many(prompts, workers=1, min_chars=120)
+            para = ask_many(prompts, workers=len(prompts), min_chars=120)
+            doc = {"schema": 1, "at": now_kst().isoformat(timespec="seconds"),
+                   "rule": "같은 프롬프트를 workers=1(순차)과 workers=n(병렬)으로 실제 호출해 벽시계 시간을 잰다.",
+                   "n": len(prompts), "serial": {k: serial[k] for k in ("done", "leaks", "wall_ms", "per_ms")},
+                   "parallel": {k: para[k] for k in ("done", "leaks", "wall_ms", "per_ms")},
+                   "speedup": round(serial["wall_ms"] / para["wall_ms"], 2) if para["wall_ms"] else 0,
+                   "leaks": serial["leaks"] + para["leaks"]}
+            _save(os.path.join(DATA, "parallel-bench.json"), doc)
+            print(json.dumps(doc, ensure_ascii=False, indent=2))
+            return 0 if doc["leaks"] == 0 else 1
+        r = ask_many(prompts, workers=min(6, len(prompts)), min_chars=120,
+                     mode=("verified" if os.environ.get("NH_ASK_MANY_VERIFIED") == "1" else "ask"))
+        print(json.dumps({k: r[k] for k in ("ok", "mode", "n", "done", "leaks", "workers", "wall_ms",
+                                            "serial_est_ms", "speedup", "results", "at")},
+                         ensure_ascii=False, indent=2))
+        return 0 if r["leaks"] == 0 else 1
     if args.supercompute:
         r = supercompute(args.supercompute, brains=args.brains)
         print(json.dumps({"ok": r.get("ok"), "mode": r.get("mode"), "badge": r.get("badge"),

@@ -384,13 +384,22 @@ def apply_rewrite(item: dict) -> dict | None:
     item["body"] = new_body
     item["creative"] = {"domain": dom, "before": out["before"]["score"],
                         "after": out["after"]["score"], "engine": out.get("engine") or "",
+                        "ensemble": out.get("ensemble") or {},
                         "at": __import__("datetime").datetime.now().strftime("%Y-%m-%dT%H:%M:%S")}
     return {"before": out["before"]["score"], "after": out["after"]["score"],
-            "engine": out.get("engine") or "", "domain": dom}
+            "engine": out.get("engine") or "", "domain": dom,
+            "ensemble": out.get("ensemble") or {}}
 
 
 def rewrite(text: str, domain: str = "", min_chars: int = 700) -> dict | None:
-    """0원 엔진으로 1회 리라이팅. 엔진·키가 없으면 None(지어내지 않는다)."""
+    """0원 엔진으로 1회 리라이팅 — **2-모델 교차 검수(Draft → Critic → Verify)** 경로를 기본으로 쓴다.
+
+    2026-12-15 대표 지시("추론·창작 두뇌를 100점대로")에 따라,
+      전: 한 모델이 다시 쓴 글을 다른 모델이 점수만 매김 → 지적이 글로 되돌아가지 않음
+      후: ① A가 다시 쓰고 ② **다른 제공사 B가 지적하며 직접 고쳐 쓰고** ③ C가 초안·수정본을 같은 기준으로 채점
+    교차 검수 경로가 막히면(엔진 없음/ JSON 실패) 기존 ask_verified 로 되돌아간다(회차 중단 0건).
+    엔진·키가 없으면 None(지어내지 않는다).
+    """
     try:
         import factory_engines as FE
     except Exception:                                       # noqa: BLE001
@@ -400,17 +409,41 @@ def rewrite(text: str, domain: str = "", min_chars: int = 700) -> dict | None:
     if res["ok"]:
         return None
     prompt = rewrite_prompt(text, dom, res["issues"])
+    sysp = DIRECTOR.get(dom, DIRECTOR["story"])
+    critic_sys = sysp + "\n\n" + getattr(FE, "CRITIC_SYS", "")
+    ensemble: dict = {}
+    new_text = ""
     try:
-        out = FE.ask_verified(prompt, system=DIRECTOR.get(dom, DIRECTOR["story"]),
-                              max_tokens=2600, min_chars=min_chars, pass_line=80, attempts=2)
+        dc = FE.draft_critic(prompt, system=sysp, max_tokens=2600, min_chars=min_chars,
+                             pass_line=80, critic_system=critic_sys)
+        if isinstance(dc, dict) and dc.get("text"):
+            ensemble = {"route": "draft→critic→verify", "revised": bool(dc.get("revised")),
+                        "draft_engine": dc.get("draft_engine"), "critic_engine": dc.get("critic_engine"),
+                        "verifier": dc.get("verifier"), "score_draft": dc.get("score_draft"),
+                        "score_after": dc.get("score_after"), "gain": dc.get("gain"),
+                        "critic_issues": (dc.get("critic_issues") or [])[:3], "ms": dc.get("ms")}
+            if dc.get("ok"):
+                new_text = str(dc.get("text") or "").strip()
     except Exception:                                       # noqa: BLE001
+        ensemble = {"route": "draft→critic→verify", "error": "교차 검수 실패 → 단일 검증으로 계속"}
+    engine_key = (ensemble.get("critic_engine") or ensemble.get("draft_engine") or "")
+    if not new_text:
+        try:
+            out = FE.ask_verified(prompt, system=sysp, max_tokens=2600, min_chars=min_chars,
+                                  pass_line=80, attempts=2)
+        except Exception:                                   # noqa: BLE001
+            return None
+        if not isinstance(out, dict) or not out.get("ok") or not str(out.get("text") or "").strip():
+            return None
+        new_text = str(out["text"]).strip()
+        engine_key = (out.get("engine") or {}).get("key") if isinstance(out.get("engine"), dict) else ""
+        ensemble.setdefault("route", "single+verify")
+        ensemble["fallback_from"] = "draft_critic"
+    if not new_text:
         return None
-    if not isinstance(out, dict) or not out.get("ok") or not str(out.get("text") or "").strip():
-        return None
-    new_text = str(out["text"]).strip()
     after = score(new_text, dom)
     return {"text": new_text, "before": res, "after": after,
-            "engine": (out.get("engine") or {}).get("key") if isinstance(out.get("engine"), dict) else "",
+            "engine": engine_key, "ensemble": ensemble,
             "improved": after["score"] > res["score"]}
 
 

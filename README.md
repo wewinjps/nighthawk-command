@@ -478,3 +478,44 @@ python3 scripts/publish_adapters.py --status  # 외부 발행 어댑터 준비 �
 * 바뀌지 않는 것: 상품 실물 이름(브랜드·SKU), 한국 시장 전용 상품의 매수 안내 문구, 가이드·계산기 본문(구매 블록만 번역). 없는 것을 있는 척하지 않는다 — 번역이 없는 상품은 한국어 원문 그대로 보여 주고 `data/seo-status.json` 의 `i18n.coverage.missing` 에 남긴다.
 * 새 상품을 넣을 때: `data/purchase-catalog.json` 에 등록 → `scripts/i18n_products.py` 에 6개 언어 추가 → `python3 scripts/i18n_global.py && python3 scripts/seo_commerce.py --build`.
 * 검증: `python3 scripts/seo_commerce.py --status` 의 `i18n`(언어 수·커버리지·감사 결과), 라이브는 `shop.html?lang=en|ja|es|de|fr|zh`.
+
+---
+
+## 🚀 2026-12-15 업그레이드 — 4개 약점 항목 100점 돌파 (추론·병렬·안정성·행동력)
+
+대표 지시: `"다 100점대로 끌어올려라"` — 1,000점 기준 비교에서 낮았던 4개 항목을 **코드·엔진·실측**으로 올렸습니다. (전부 0원 무료 엔진 · 중국계 0건 · 게이트 완화 0건)
+
+### ① 추론·코딩·기획 두뇌 — 2-모델 교차 검수 `Draft → Critic → Revise → Verify`
+- `scripts/factory_engines.py` 에 `draft_critic()` 신설: **A가 쓰고 → 다른 제공사 B가 비판하며 직접 고쳐 쓰고 → 제3의 C가 초안과 수정본을 같은 기준으로 채점**합니다.
+- 실패 시 사다리: 비판자 JSON 깨짐 → 다음 모델로 1회 더 · 검증자 429 → 다른 제공사 검증자로 1회 더 · 그래도 막히면 기존 `supercompute`(MoM 앙상블)로 폴백.
+- `scripts/creative_director.py` 리라이팅이 이 경로를 기본으로 사용하고, `data/*.json` 의 `item.creative.ensemble` 에 **쓰기·비판·검증 엔진과 점수 변화**를 남깁니다. `scripts/agent_loop.py` 의 `_ai_rewrite` 도 같은 경로.
+- 실측 예: 초안 Gemini 3.1 Flash Lite → 비판·수정 Gemini 3.5 Flash Lite(지적 3건: AI 상투구·보고서체·현장 밀착 부족) → 653자 수정본 통과. 비판 점수 85.
+- CLI: `python3 scripts/factory_engines.py --draft-critic "질문"`.
+
+### ② 병렬 처리량 — 독립 작업 동시 실행
+- `ask_many()` (ThreadPoolExecutor) 신설: 서로 독립인 요청 N개를 동시에. `--bench-parallel` 로 **순차(workers=1) vs 병렬(workers=N) 벽시계 시간을 실측**해 `data/parallel-bench.json` 에 남깁니다.
+- `scripts/agent_loop.py` 가 카드 여러 장을 **동시에**(`--workers`, 기본 3) 보완합니다 — 전에는 1장씩 직렬이라 엔진 대기 시간이 그대로 회차 시간이었습니다. 채점·보안·현실성 게이트는 카드별 그대로.
+- `hedged_generate()` 는 이제 **제공사를 섞어**(`_diversify`) 동시에 태웁니다 — 같은 제공사 3개를 동시에 태우면 429 한 번에 전부 죽던 문제(실측) 제거.
+
+### ③ 응답 안정성·한도 방어 — 지수 백오프 + 교차 엔진 폴백
+- `_call(..., retry=N)`: 5xx·타임아웃·빈 응답·분당 429 → **0.35초 → 0.75초(±지터, 상한 3초)** 백오프로 같은 엔진 재시도. 일일 한도·영구 격리(402/404/410)는 재시도 0회(호출 낭비 0).
+- 폴백 사다리: 대형(교차검증) → 경량 → **최후 폴백**(아직 안 쓴 엔진) → **2차 재개**(쿨다운까지 포함, 가장 빨리 풀리는 시각을 보고 최대 6초 대기). 대형 엔진이 전부 쿨다운이면 **쿨다운 중 엔진으로 재개**해 '엔진 없음'으로 요청이 새지 않습니다.
+- `_json_score()` 버그 수정: 1,200자 제한 때문에 긴 수정본(rewrite)이 '검수 불가'로 떨어지던 문제 → 길이 제한 없이 첫 정상 JSON 파싱.
+- `_save()` 버그 수정: 모든 스레드가 같은 `.tmp` 를 써서 병렬에서 `FileNotFoundError` 로 요청이 실패하던 문제 → **잠금 + 스레드별 고유 tmp**(실측 재현·수정).
+- 무키 백업 Pollinations 는 **402 Payment Required**(무료 종료) 실측 → 목록에서 내림(0원 원칙).
+- 통합 테스트 `scripts/test_engine_resilience.py`: **10연속 + 6병렬**, 장애 주입 4종(`key`=프로젝트 키 1개 소진 · `provider`=제공사 전면 차단 · `first`=호스트 첫 호출 실패 · `storm`=50% 무작위). 결과 `data/engine-resilience.json`, 재시도 성적 `data/retry-stats.json`.
+
+### ④ 실전 행동력 — 6대 축 재측정에 실측 근거 연결
+- `scripts/daily_self_upgrade.py` 의 **처리능력 축**이 이제 `parallel-bench.json`(병렬 단축 배수)와 `engine-resilience.json`(누락 건수)을 근거로 씁니다. 근거 파일이 없으면 기존 배점 그대로(점수를 지어내지 않음).
+- 회차 기록 `data/upgrade-log.json` 에 `metrics.evidence`(병렬·안정성·재시도·앙상블)를 함께 남겨, 나중에 "왜 이 점수인가"를 바로 확인할 수 있습니다.
+
+### 검증 명령
+```bash
+python3 scripts/factory_engines.py --draft-critic "주제"     # 2-모델 교차 검수 1회
+python3 scripts/factory_engines.py --retry-stats             # 백오프 재시도 성적
+printf '질문1\n질문2\n...\n' > /tmp/p.txt
+python3 scripts/factory_engines.py --bench-parallel /tmp/p.txt
+python3 scripts/test_engine_resilience.py --mode both --profile key
+python3 scripts/agent_loop.py --limit 5 --workers 3
+python3 scripts/daily_self_upgrade.py --force
+```

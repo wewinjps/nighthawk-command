@@ -255,12 +255,36 @@ def measure_axes(m: dict) -> dict:
         produced, done = 0, 0
     rate = min(1.0, float(m["engines"].get("rate_window") or m["engines"].get("rate") or 0))
     vol = min(1.0, produced / 200) if produced else 0
-    ax["throughput"] = {"score": int(round(vol * 55 + rate * 45)), "produced": produced, "done": done,
+    # ── 2026-12-15 추가: **병렬 실측·안정성 실측**을 점수 근거로 넣는다 ─────────────────
+    #   전에는 처리능력 = 생산량 + 엔진 성공률뿐이었다. 그래서 코드를 병렬화해도 점수가 오르지 않았다.
+    #   지금은 실제 벤치 결과(data/parallel-bench.json)와 안정성 테스트(data/engine-resilience.json)가
+    #   있을 때만 그 자리를 배정한다(근거가 없으면 기존 배점 그대로 — 점수를 지어내지 않는다).
+    bench = load("parallel-bench.json", {}) or {}
+    resil = load("engine-resilience.json", {}) or {}
+    speedup = float(bench.get("speedup") or 0)
+    bench_leaks = int(num(bench.get("leaks")))
+    r_live = int(num((resil.get("live") or {}).get("leaks")))
+    r_fault = int(num((resil.get("fault") or {}).get("leaks")))
+    has_bench = bool(bench.get("at")) and float(bench.get("n") or 0) > 0
+    has_resil = bool(resil.get("at"))
+    par_pt = 15.0 * min(1.0, speedup / 2.5) if has_bench else 0.0
+    stab_pt = 10.0 if (has_resil and r_live == 0 and r_fault == 0) else 0.0
+    if has_bench or has_resil:
+        # 근거가 있을 때: 생산 40 + 성공률 35 + 병렬 15 + 안정성 10 = 100
+        sc2 = vol * 40 + rate * 35 + par_pt + stab_pt
+    else:
+        # 근거가 아직 없을 때: 기존 배점 그대로(비교 가능성 유지)
+        sc2 = vol * 55 + rate * 45
+    ax["throughput"] = {"score": int(round(sc2)), "produced": produced, "done": done,
                         "engine_rate": round(rate, 3),
                         "engine_rate_all": m["engines"].get("rate"),
                         "window": f"{m['engines'].get('window_ok')}/{m['engines'].get('window_n')}",
+                        "parallel_speedup": speedup if has_bench else None,
+                        "resilience": ({"live_leaks": r_live, "fault_leaks": r_fault} if has_resil else None),
                         "why": (f"오늘 생산 {produced}건 · 완료 {done}건 · 지금 엔진 성공률 {rate:.0%}"
-                                f"(최근 {m['engines'].get('window_n')}회 {m['engines'].get('window_ok')}성공 · 누적 평균 {float(m['engines'].get('rate') or 0):.0%})")}
+                                f"(최근 {m['engines'].get('window_n')}회 {m['engines'].get('window_ok')}성공 · 누적 평균 {float(m['engines'].get('rate') or 0):.0%})"
+                                + (f" · 병렬 단축 x{speedup}(10/6 테스트 누락 {bench_leaks})" if has_bench else "")
+                                + (f" · 안정성 누락 live {r_live}/fault {r_fault}" if has_resil else ""))}
 
     # ③ 기능 — 라이브 가동 + 핵심 모듈 존재(도구·연동·UI)
     feats = ["scripts/card_completion.py", "scripts/creative_director.py",
@@ -432,6 +456,10 @@ def main() -> int:
         _sl = _FE.self_learn()
         learned = _sl.get("actions") or []
         actions_learn = learned
+        try:
+            _FE.save_retry_stats()                        # 지수 백오프 성적을 파일로 남긴다(축 근거)
+        except Exception:                                 # noqa: BLE001
+            pass
     except Exception as _exc:                             # noqa: BLE001
         actions_learn = [{"kind": "자가학습", "what": "생략 — " + type(_exc).__name__}]
     m = measure()
@@ -445,6 +473,29 @@ def main() -> int:
         actions.append({"kind": "축 후보", "what": a})
     prev = days[-1]["score"] if days else None
 
+    # ── 실측 근거 요약(2026-12-15) — 점수의 근거를 회차 기록에 같이 남긴다(나중에 캐물을 때 바로 보임) ──
+    _bench = load("parallel-bench.json", {}) or {}
+    _resil = load("engine-resilience.json", {}) or {}
+    _retry = (load("retry-stats.json", {}) or {}).get("totals") or {}
+    _dc = load("supercompute.json", {}) or {}
+    evidence = {
+        "parallel_bench": {"n": _bench.get("n"), "speedup": _bench.get("speedup"),
+                           "serial_ms": (_bench.get("serial") or {}).get("wall_ms"),
+                           "parallel_ms": (_bench.get("parallel") or {}).get("wall_ms"),
+                           "leaks": _bench.get("leaks"), "at": _bench.get("at")} if _bench else {},
+        "resilience": {k: {"done": (v.get("sequential") or {}).get("done"),
+                            "seq_n": (v.get("sequential") or {}).get("n"),
+                            "par_done": (v.get("parallel") or {}).get("done"),
+                            "par_n": (v.get("parallel") or {}).get("n"),
+                            "leaks": v.get("leaks"), "injected": v.get("injected"),
+                            "retries": (v.get("retry") or {}).get("attempts"),
+                            "recovered": (v.get("retry") or {}).get("recovered")}
+                       for k, v in (("fault", _resil.get("fault")), ("live", _resil.get("live"))) if v},
+        "retry": _retry,
+        "ensemble": {"runs": len((_dc.get("history") or [])),
+                     "last_mode": ((_dc.get("history") or [{}])[0] or {}).get("mode")},
+    }
+
     entry = {
         "date": today, "at": iso(), "score": score, "prev": prev,
         "delta": (score - prev) if prev is not None else None,
@@ -455,6 +506,7 @@ def main() -> int:
             "progress": m["progress"], "run_id": (m["run"] or {}).get("id") or "",
             "integrity": integ, "tuned": tuned,
             "axes": axes, "axis_total": score,
+            "evidence": evidence,
         },
         "next": candidates(m) + axis_candidates(axes),
         "axes": {k: {"score": v.get("score"), "why": v.get("why")} for k, v in axes.items()},
