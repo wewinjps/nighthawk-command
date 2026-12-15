@@ -155,8 +155,19 @@
     }
   };
   function lang() {
-    var l = String((document.documentElement.getAttribute("lang") || "ko")).slice(0, 2).toLowerCase();
-    return L[l] ? l : (l === "ko" ? "ko" : "en");
+    // 앱의 실제 표시 언어를 먼저 본다(html lang 은 en 으로 남아 있어도 화면은 한국어일 수 있다).
+    var v = "";
+    try {
+      var sel = document.getElementById("langSelect");
+      if (sel && sel.value) { v = String(sel.value); }
+    } catch (e) {}
+    if (!v) {
+      var tab = document.querySelector(".app-tab b") || document.querySelector(".prod-title");
+      if (tab && /[가-힣]/.test(tab.textContent || "")) { v = "ko"; }
+    }
+    if (!v) { v = String(document.documentElement.getAttribute("lang") || "ko"); }
+    var l = v.slice(0, 2).toLowerCase();
+    return L[l] ? l : "en";
   }
   var T = L[lang()];
   var T_REF = null;   // (미사용 · 호환용)
@@ -777,6 +788,16 @@
     if (!$("prodSpace")) { root.appendChild(buildSpace()); }
     if (!$("prodDetail")) { root.appendChild(buildDetail()); }
     installEntry();
+    var ls = $("langSelect");
+    if (ls && !ls.getAttribute("data-prod-bound")) {
+      ls.setAttribute("data-prod-bound", "1");
+      ls.addEventListener("change", function () {
+        if (lang() === state.lang) { return; }
+        var wasOpen = $("prodSpace") && !$("prodSpace").hidden;
+        state.loaded = 0;                       // 다음에 열 때 새 문구로 만든다
+        if (wasOpen) { closeSpace(); openSpace(); }
+      });
+    }
     // 저장해 둔 보완 요청(이 기기) — 서버가 잠들어도 배지가 바로 보이게
     state.req = readLocal();
   }
