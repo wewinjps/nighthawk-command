@@ -1,23 +1,106 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T07:18:23+09:00",
+ "updated_at": "2026-12-16T07:28:50+09:00",
  "rule": "앱에서 온 보완 요청을 서버가 1차 자체 보완(auto_fixed)하고, 무인 회차가 재발행 큐에 넣는다. 메모(대표가 쓴 글)는 이 파일에도 남기지 않는다.",
- "by_app": {},
+ "by_app": {
+  "daebbang": 6
+ },
  "counts": {
   "open": 0,
-  "auto_fixed": 0,
+  "auto_fixed": 6,
   "escalated": 0,
-  "queued_this_round": 0
+  "queued_this_round": 5
  },
- "added": [],
- "items": [],
+ "added": [
+  {
+   "id": "f93915d259e1",
+   "app": "daebbang",
+   "title": "2027 스마트 가계 & 지출 트래커 (엑셀)"
+  },
+  {
+   "id": "c4625f4b97c3",
+   "app": "daebbang",
+   "title": "2027 스마트 가계 & 지출 트래커 (엑셀)"
+  },
+  {
+   "id": "af88d91c2fe9",
+   "app": "daebbang",
+   "title": "2027 부업·프리랜서 수입 트래커 (엑셀 템플릿)"
+  },
+  {
+   "id": "f57c6e337d01",
+   "app": "daebbang",
+   "title": "2027 부업 프리랜서 수입 트래커 엑셀 템플릿"
+  },
+  {
+   "id": "93d77c7dd2ba",
+   "app": "daebbang",
+   "title": "2027 프리랜서 번들 (가계부 + 수입 트래커)"
+  }
+ ],
+ "items": [
+  {
+   "id": "f93915d259e1",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:23:25+09:00",
+   "item_title": "2027 스마트 가계 & 지출 트래커 (엑셀)",
+   "revised_title": "",
+   "queued": true
+  },
+  {
+   "id": "c4625f4b97c3",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:23:31+09:00",
+   "item_title": "2027 스마트 가계 & 지출 트래커 (엑셀)",
+   "revised_title": "",
+   "queued": true
+  },
+  {
+   "id": "af88d91c2fe9",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:24:19+09:00",
+   "item_title": "2027 부업·프리랜서 수입 트래커 (엑셀)",
+   "revised_title": "2027 부업·프리랜서 수입 트래커 (엑셀 템플릿)",
+   "queued": true
+  },
+  {
+   "id": "f57c6e337d01",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:24:24+09:00",
+   "item_title": "2027 부업·프리랜서 수입 트래커 (엑셀)",
+   "revised_title": "2027 부업 프리랜서 수입 트래커 엑셀 템플릿",
+   "queued": true
+  },
+  {
+   "id": "93d77c7dd2ba",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:24:46+09:00",
+   "item_title": "2027 프리랜서 번들 (가계부 + 수입 트래커)",
+   "revised_title": "2027 프리랜서 번들 (가계부 + 수입 트래커)",
+   "queued": true
+  },
+  {
+   "id": "cd401975f4d2",
+   "app": "daebbang",
+   "status": "auto_fixed",
+   "at": "2026-12-16T07:24:50+09:00",
+   "item_title": "2027 프리랜서 번들 (가계부 + 수입 트래커)",
+   "revised_title": "2027 프리랜서 번들 (가계부 + 수입 트래커)",
+   "queued": false
+  }
+ ],
  "summary": {
-  "at": "2026-12-16T07:18:23+09:00",
+  "at": "2026-12-16T07:28:50+09:00",
   "ok": false,
-  "fetched": 0,
+  "fetched": 6,
   "retried": 0,
-  "queued": 0,
-  "auto_fixed": 0,
+  "queued": 5,
+  "auto_fixed": 6,
   "escalated": 0,
   "open": 0,
   "skipped": 0,
