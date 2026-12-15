@@ -1,16 +1,220 @@
 {
   "schema": 1,
   "rule": "장애 주입(fault)과 실호출(live) 모두 10연속+6병렬에서 누락 0건이 통과 조건. 게이트는 발행 경로 그대로, 테스트는 min_chars·pass_line 만 낮춘다.",
-  "at": "2026-12-15T09:35:12+09:00",
+  "at": "2026-12-15T10:00:17+09:00",
+  "live": {
+    "label": "live",
+    "at": "2026-12-15T09:58:37+09:00",
+    "sequential": {
+      "n": 10,
+      "done": 9,
+      "leaks": 1,
+      "wall_ms": 127061,
+      "median_ms": 4964,
+      "engines": [
+        "gemini-31-flash-lite",
+        "gemini-flash-lite-latest",
+        "groq-allam-2-7b",
+        "groq-gptoss-120b"
+      ],
+      "leak_detail": [
+        {
+          "i": 1,
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "mode": "heavy+교차검증",
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
+          "ms": 16312
+        }
+      ],
+      "rows": [
+        {
+          "i": 1,
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "mode": "heavy+교차검증",
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
+          "ms": 16312
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "chars": 230,
+          "engine": "groq-allam-2-7b",
+          "mode": "경량 폴백",
+          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
+          "ms": 1039
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "chars": 129,
+          "engine": "groq-allam-2-7b",
+          "mode": "경량 폴백",
+          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
+          "ms": 6044
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "chars": 155,
+          "engine": "gemini-31-flash-lite",
+          "mode": "hedge",
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
+          "ms": 1977
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "chars": 133,
+          "engine": "gemini-31-flash-lite",
+          "mode": "2차 재개",
+          "note": "1차 경로가 모두 막혀 1.2초 백오프 후 재개한 결과(게이트 통과)",
+          "ms": 7734
+        },
+        {
+          "i": 6,
+          "ok": true,
+          "chars": 128,
+          "engine": "gemini-flash-lite-latest",
+          "mode": "hedge",
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
+          "ms": 1310
+        },
+        {
+          "i": 7,
+          "ok": true,
+          "chars": 147,
+          "engine": "groq-gptoss-120b",
+          "mode": "최후 폴백",
+          "note": "앞선 엔진이 모두 막혀 남은 엔진으로 응답(품질·보안 게이트 통과)",
+          "ms": 4964
+        },
+        {
+          "i": 8,
+          "ok": true,
+          "chars": 147,
+          "engine": "groq-allam-2-7b",
+          "mode": "경량 폴백",
+          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
+          "ms": 1416
+        },
+        {
+          "i": 9,
+          "ok": true,
+          "chars": 268,
+          "engine": "gemini-31-flash-lite",
+          "mode": "hedge",
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
+          "ms": 3990
+        },
+        {
+          "i": 10,
+          "ok": true,
+          "chars": 158,
+          "engine": "gemini-31-flash-lite",
+          "mode": "heavy+교차검증",
+          "note": "",
+          "ms": 10269
+        }
+      ]
+    },
+    "parallel": {
+      "n": 6,
+      "done": 6,
+      "leaks": 0,
+      "wall_ms": 5197,
+      "serial_est_ms": 13083,
+      "speedup": 2.52,
+      "leak_detail": [],
+      "rows": [
+        {
+          "i": 0,
+          "ok": true,
+          "chars": 192,
+          "engine": "gemini-31-flash-lite",
+          "ms": 2518,
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+        },
+        {
+          "i": 1,
+          "ok": true,
+          "chars": 132,
+          "engine": "groq-allam-2-7b",
+          "ms": 1935,
+          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"
+        },
+        {
+          "i": 2,
+          "ok": true,
+          "chars": 124,
+          "engine": "gemini-31-flash-lite",
+          "ms": 5194,
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+        },
+        {
+          "i": 3,
+          "ok": true,
+          "chars": 179,
+          "engine": "gemini-31-flash-lite",
+          "ms": 1649,
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+        },
+        {
+          "i": 4,
+          "ok": true,
+          "chars": 145,
+          "engine": "gemini-31-flash-lite",
+          "ms": 763,
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+        },
+        {
+          "i": 5,
+          "ok": true,
+          "chars": 145,
+          "engine": "gemini-31-flash-lite",
+          "ms": 1024,
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+        }
+      ]
+    },
+    "leaks": 1,
+    "ok": false,
+    "retry": {
+      "attempts": 11,
+      "recovered": 3,
+      "exhausted": 8,
+      "by_engine": {
+        "groq-gptoss-20b": {
+          "retries": 4,
+          "recovered": 0
+        },
+        "gemini-35-flash-lite": {
+          "retries": 1,
+          "recovered": 1
+        },
+        "groq-gptoss-120b": {
+          "retries": 5,
+          "recovered": 2
+        },
+        "gemini-gemma-4-26b": {
+          "retries": 1,
+          "recovered": 0
+        }
+      }
+    }
+  },
   "fault": {
     "label": "fault",
-    "at": "2026-12-15T09:36:27+09:00",
+    "at": "2026-12-15T10:02:10+09:00",
     "sequential": {
       "n": 10,
       "done": 8,
       "leaks": 2,
-      "wall_ms": 70515,
-      "median_ms": 3835,
+      "wall_ms": 102144,
+      "median_ms": 3160,
       "engines": [
         "gemini-31-flash-lite",
         "groq-allam-2-7b",
@@ -25,7 +229,7 @@
           "engine": null,
           "mode": "heavy+교차검증",
           "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
-          "ms": 39408
+          "ms": 42476
         },
         {
           "i": 8,
@@ -34,7 +238,7 @@
           "engine": null,
           "mode": "heavy+교차검증",
           "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
-          "ms": 7647
+          "ms": 8771
         }
       ],
       "rows": [
@@ -45,61 +249,61 @@
           "engine": null,
           "mode": "heavy+교차검증",
           "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
-          "ms": 39408
+          "ms": 42476
         },
         {
           "i": 2,
           "ok": true,
-          "chars": 229,
+          "chars": 200,
           "engine": "gemini-31-flash-lite",
           "mode": "hedge",
           "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
-          "ms": 1915
+          "ms": 2345
         },
         {
           "i": 3,
           "ok": true,
-          "chars": 138,
-          "engine": "groq-allam-2-7b",
-          "mode": "경량 폴백",
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 3489
+          "chars": 133,
+          "engine": "groq-gptoss-safeguard",
+          "mode": "최후 폴백",
+          "note": "앞선 엔진이 모두 막혀 남은 엔진으로 응답(품질·보안 게이트 통과)",
+          "ms": 3160
         },
         {
           "i": 4,
           "ok": true,
-          "chars": 303,
-          "engine": "groq-allam-2-7b",
+          "chars": 134,
+          "engine": "groq-gptoss-safeguard",
           "mode": "경량 폴백",
           "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 3835
+          "ms": 2946
         },
         {
           "i": 5,
           "ok": true,
-          "chars": 134,
-          "engine": "groq-allam-2-7b",
-          "mode": "경량 폴백",
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 2721
+          "chars": 129,
+          "engine": "gemini-31-flash-lite",
+          "mode": "heavy+교차검증",
+          "note": "",
+          "ms": 5014
         },
         {
           "i": 6,
           "ok": true,
-          "chars": 461,
-          "engine": "groq-allam-2-7b",
-          "mode": "경량 폴백",
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 1532
+          "chars": 187,
+          "engine": "gemini-31-flash-lite",
+          "mode": "hedge",
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
+          "ms": 1322
         },
         {
           "i": 7,
           "ok": true,
-          "chars": 232,
-          "engine": "groq-allam-2-7b",
-          "mode": "경량 폴백",
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 4248
+          "chars": 251,
+          "engine": "gemini-31-flash-lite",
+          "mode": "hedge",
+          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과",
+          "ms": 2914
         },
         {
           "i": 8,
@@ -108,160 +312,238 @@
           "engine": null,
           "mode": "heavy+교차검증",
           "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)",
-          "ms": 7647
+          "ms": 8771
         },
         {
           "i": 9,
           "ok": true,
-          "chars": 147,
+          "chars": 192,
           "engine": "groq-gptoss-120b",
           "mode": "최후 폴백",
           "note": "앞선 엔진이 모두 막혀 남은 엔진으로 응답(품질·보안 게이트 통과)",
-          "ms": 4858
+          "ms": 2894
         },
         {
           "i": 10,
           "ok": true,
-          "chars": 176,
-          "engine": "groq-gptoss-safeguard",
+          "chars": 158,
+          "engine": "groq-allam-2-7b",
           "mode": "경량 폴백",
           "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용",
-          "ms": 858
+          "ms": 3297
         }
       ]
     },
     "parallel": {
       "n": 6,
-      "done": 6,
-      "leaks": 0,
-      "wall_ms": 4504,
-      "serial_est_ms": 22396,
-      "speedup": 4.97,
-      "leak_detail": [],
+      "done": 4,
+      "leaks": 2,
+      "wall_ms": 10236,
+      "serial_est_ms": 43898,
+      "speedup": 4.29,
+      "leak_detail": [
+        {
+          "i": 2,
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "ms": 5549,
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"
+        },
+        {
+          "i": 5,
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "ms": 8840,
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"
+        }
+      ],
       "rows": [
         {
           "i": 0,
           "ok": true,
-          "chars": 132,
+          "chars": 172,
           "engine": "openrouter-muse-ember",
-          "ms": 3655,
-          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+          "ms": 10235,
+          "note": "1차 경로가 모두 막혀 1.2초 백오프 후 재개한 결과(게이트 통과)"
         },
         {
           "i": 1,
           "ok": true,
-          "chars": 241,
+          "chars": 153,
           "engine": "groq-allam-2-7b",
-          "ms": 3551,
+          "ms": 1806,
           "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"
         },
         {
           "i": 2,
-          "ok": true,
-          "chars": 138,
-          "engine": "openrouter-muse-ember",
-          "ms": 3535,
-          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "ms": 5549,
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"
         },
         {
           "i": 3,
           "ok": true,
-          "chars": 153,
+          "chars": 135,
           "engine": "openrouter-muse-ember",
-          "ms": 3041,
-          "note": "병렬 헤지 — 가장 먼저 품질 게이트를 통과한 대형 엔진 결과"
+          "ms": 8832,
+          "note": "1차 경로가 모두 막혀 1.2초 백오프 후 재개한 결과(게이트 통과)"
         },
         {
           "i": 4,
           "ok": true,
-          "chars": 357,
-          "engine": "groq-allam-2-7b",
-          "ms": 4114,
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"
+          "chars": 157,
+          "engine": "openrouter-muse-ember",
+          "ms": 8636,
+          "note": "1차 경로가 모두 막혀 1.2초 백오프 후 재개한 결과(게이트 통과)"
         },
         {
           "i": 5,
-          "ok": true,
-          "chars": 450,
-          "engine": "groq-allam-2-7b",
-          "ms": 4500,
-          "note": "대형 엔진이 모두 막혀 경량 엔진 결과를 품질·보안 게이트 통과 후 사용"
+          "ok": false,
+          "chars": 0,
+          "engine": null,
+          "ms": 8840,
+          "note": "대형·경량·최후 폴백·2차 재개 결과가 품질·보안을 통과하지 못해 발행하지 않습니다(허접 결과물 0건)"
         }
       ]
     },
-    "leaks": 2,
+    "leaks": 4,
     "ok": false,
     "profile": "key",
     "injected": {
-      "429": 36,
+      "429": 97,
       "500": 0,
-      "timeout": 4,
-      "pass": 66
+      "timeout": 9,
+      "pass": 89
     },
-    "calls": 106,
+    "calls": 195,
     "retry": {
-      "attempts": 31,
-      "recovered": 5,
-      "exhausted": 26,
+      "attempts": 85,
+      "recovered": 13,
+      "exhausted": 72,
       "by_engine": {
         "groq-gptoss-20b": {
-          "retries": 5,
+          "retries": 11,
           "recovered": 0
         },
         "gemini-35-flash-lite": {
-          "retries": 3,
-          "recovered": 2
+          "retries": 9,
+          "recovered": 3
         },
         "gemini-flash-lite-latest": {
-          "retries": 4,
+          "retries": 8,
+          "recovered": 2
+        },
+        "groq-gptoss-120b": {
+          "retries": 9,
+          "recovered": 1
+        },
+        "gemini-gemma-4-26b": {
+          "retries": 2,
+          "recovered": 1
+        },
+        "gemini-31-flash-lite": {
+          "retries": 12,
+          "recovered": 5
+        },
+        "gemini-flash-latest": {
+          "retries": 3,
+          "recovered": 0
+        },
+        "groq-gptoss-safeguard": {
+          "retries": 7,
           "recovered": 1
         },
         "gemini-36-flash": {
-          "retries": 2,
-          "recovered": 0
-        },
-        "groq-gptoss-120b": {
-          "retries": 3,
-          "recovered": 0
-        },
-        "gemini-flash-latest": {
-          "retries": 2,
+          "retries": 1,
           "recovered": 0
         },
         "gemini-38-flash": {
           "retries": 1,
           "recovered": 0
         },
-        "gemini-31-flash-lite": {
-          "retries": 3,
-          "recovered": 0
-        },
         "gemini-37-flash": {
-          "retries": 1,
-          "recovered": 0
-        },
-        "gemini-gemma-4-26b": {
-          "retries": 2,
+          "retries": 12,
           "recovered": 0
         },
         "gemini-gemma-4-31b": {
-          "retries": 2,
+          "retries": 6,
           "recovered": 0
         },
         "groq-allam-2-7b": {
-          "retries": 2,
-          "recovered": 2
-        },
-        "groq-gptoss-safeguard": {
-          "retries": 1,
+          "retries": 4,
           "recovered": 0
         }
       }
     }
   },
-  "leaks": 2,
+  "leaks": 5,
   "ok": false,
+  "retry_totals": {
+    "attempts": 85,
+    "recovered": 13,
+    "exhausted": 72,
+    "rate": 0.153
+  },
   "runs": [
+    {
+      "at": "2026-12-15T10:00:17+09:00",
+      "ok": false,
+      "leaks": 5,
+      "retry_totals": {
+        "attempts": 85,
+        "recovered": 13,
+        "exhausted": 72,
+        "rate": 0.153
+      }
+    },
+    {
+      "at": "2026-12-15T09:56:24+09:00",
+      "ok": false,
+      "leaks": 1,
+      "retry_totals": {
+        "attempts": 11,
+        "recovered": 3,
+        "exhausted": 8,
+        "rate": 0.273
+      }
+    },
+    {
+      "at": "2026-12-15T09:52:18+09:00",
+      "ok": false,
+      "leaks": 4,
+      "retry_totals": {
+        "attempts": 8,
+        "recovered": 0,
+        "exhausted": 8,
+        "rate": 0.0
+      }
+    },
+    {
+      "at": "2026-12-15T09:49:11+09:00",
+      "ok": false,
+      "leaks": 3,
+      "retry_totals": {
+        "attempts": 20,
+        "recovered": 1,
+        "exhausted": 19,
+        "rate": 0.05
+      }
+    },
+    {
+      "at": "2026-12-15T09:40:22+09:00",
+      "ok": false,
+      "leaks": 3,
+      "retry_totals": {
+        "attempts": 12,
+        "recovered": 2,
+        "exhausted": 10,
+        "rate": 0.167
+      }
+    },
     {
       "at": "2026-12-15T09:35:12+09:00",
       "ok": false,
@@ -284,31 +566,6 @@
     },
     {
       "at": "2026-12-15T09:22:47+09:00",
-      "ok": false,
-      "leaks": 4
-    },
-    {
-      "at": "2026-12-15T09:19:25+09:00",
-      "ok": false,
-      "leaks": 6
-    },
-    {
-      "at": "2026-12-15T09:17:23+09:00",
-      "ok": false,
-      "leaks": 12
-    },
-    {
-      "at": "2026-12-15T09:15:11+09:00",
-      "ok": false,
-      "leaks": 4
-    },
-    {
-      "at": "2026-12-15T09:13:30+09:00",
-      "ok": false,
-      "leaks": 3
-    },
-    {
-      "at": "2026-12-15T09:09:28+09:00",
       "ok": false,
       "leaks": 4
     }

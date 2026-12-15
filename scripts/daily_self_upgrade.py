@@ -267,6 +267,11 @@ def measure_axes(m: dict) -> dict:
     r_fault = int(num((resil.get("fault") or {}).get("leaks")))
     has_bench = bool(bench.get("at")) and float(bench.get("n") or 0) > 0
     has_resil = bool(resil.get("at"))
+    if not has_bench and has_resil:
+        # 안정성 테스트의 6병렬이 이미 '순차 예상 vs 벽시계'를 쟀다 — 있으면 그 값을 쓴다(중복 호출 0건)
+        speedup = float(((resil.get("live") or {}).get("parallel") or {}).get("speedup") or 0)
+        bench_leaks = int(num((resil.get("live") or {}).get("parallel") or {}).get("leaks"))
+        has_bench = speedup > 0
     par_pt = 15.0 * min(1.0, speedup / 2.5) if has_bench else 0.0
     stab_pt = 10.0 if (has_resil and r_live == 0 and r_fault == 0) else 0.0
     if has_bench or has_resil:

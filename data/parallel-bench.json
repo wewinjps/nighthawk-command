@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "at": "2026-12-15T09:59:07+09:00",
+  "kind": "agent_loop 카드 병렬 보완(엔진 호출 0회 · 고정 1.0s 지연)",
+  "n": 6,
+  "leaks": 0,
+  "serial": {
+    "secs": 6.01,
+    "counts": {
+      "picked": 6,
+      "attempted": 6,
+      "repaired": 6,
+      "promoted": 0,
+      "still_open": 6,
+      "closed": 0
+    },
+    "workers": 1
+  },
+  "parallel": {
+    "secs": 1.0,
+    "counts": {
+      "picked": 6,
+      "attempted": 6,
+      "repaired": 6,
+      "promoted": 0,
+      "still_open": 6,
+      "closed": 0
+    },
+    "workers": 6
+  },
+  "speedup": 6.01,
+  "rule": "같은 일을 workers=1과 workers=n으로 실제로 돌려 벽시계 시간을 비교한다(추정값 0건)."
+}

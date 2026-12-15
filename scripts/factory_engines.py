@@ -1027,6 +1027,11 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
         except Exception as exc:                          # noqa: BLE001 - MoA 실패 시 단일 경로로 계속(회차 중단 0건)
             print(f"[supercompute] 융합 실패 → 단일 대형 경로로 계속: {type(exc).__name__}: {exc}"[:200])
     heavies = order_engines(purpose="content")
+    # 2026-12-15: 실측 10초 넘는 엔진(gemma 24~56초 등)은 폴백 사다리에서 뺀다 —
+    #   한 번 잡히면 30초 타임아웃까지 회차를 붙잡고, 그 사이 다른 요청은 한도를 기다린다.
+    _quick = [e for e in heavies if _speed_ms(e) <= SLOW_ENGINE_MS]
+    if _quick:
+        heavies = _quick
     if not heavies:
         # ♻️ 모든 대형 엔진이 쿨다운(분당 한도) 중이면 빈손으로 돌려보내지 않는다.
         #    가장 빨리 풀릴 엔진 2개로 다시 시작한다 — '엔진 없음'은 요청 누락과 같다.
@@ -1119,9 +1124,10 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
     #   · 여기까지 왔다는 것은 앞선 모든 경로가 429·품질 미달이었다는 뜻이다. 그래도 게이트는 그대로다.
     #   · 무키 엔진(Pollinations)은 느리므로 최대 2개, 이미 시도한 엔진은 다시 부르지 않는다.
     tried_keys = {str(t.get("engine") or "") for t in tried}
-    leftover = sorted([x for x in AI_ENGINES
-                       if _readiness(x) and x["key"] not in tried_keys and not engine_retired(x["key"])],
-                      key=_speed_ms)[:2]
+    _pool = [x for x in AI_ENGINES
+             if _readiness(x) and x["key"] not in tried_keys and not engine_retired(x["key"])]
+    _quick = [x for x in _pool if _speed_ms(x) <= SLOW_ENGINE_MS]
+    leftover = sorted(_quick or _pool, key=_speed_ms)[:2]
     for e in leftover:
         t0 = time.time()
         text, err = _call(e, prompt, system, max_tokens, retry=1)
@@ -1168,6 +1174,9 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
                 fails[k] = fails.get(k, 0) + 1
         cands = [x for x in AI_ENGINES if _readiness(x) and not engine_retired(x["key"])
                  and not (x.get("noncommercial") and os.environ.get("NH_COHERE_COMMERCIAL", "0") != "1")]
+        quick = [x for x in cands if _speed_ms(x) <= SLOW_ENGINE_MS]
+        if quick:
+            cands = quick
         wave = sorted(cands, key=lambda e: (fails.get(e["key"], 0),
                                             0 if (engine_class(e) == "heavy" or e.get("fast_content")) else 1,
                                             _speed_ms(e)))[:4]
@@ -2295,6 +2304,7 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
 HEDGE_DELAY_S = 0.8          # 1순위가 이 시간 안에 못 끝내면 다음 엔진을 동시에 발사(실측 최적 0.8~0.9초)
 HEDGE_LANES = 3              # 동시에 달리는 엔진 수 상한
 STAGE1_BUDGET_S = 8.0        # 초안 수집 상한(초) — 좋은 초안 2개가 오면 그보다 먼저 넘어간다
+SLOW_ENGINE_MS = 12000       # 폴백 사다리에서 제외하는 지연 임계값(실측 10초+ 엔진은 30초 타임아웃까지 회차를 잡는다)
 
 
 def _speed_ms(e: dict) -> int:
@@ -2338,7 +2348,14 @@ def hedged_generate(engines: list[dict], prompt: str, system: str, max_tokens: i
     import queue as _q
     import threading as _th
     pool = [e for e in engines if not _health_row(e["key"]).get("cooldown_until", 0) > time.time()][:max(1, lanes) * 3]
-    pool = _diversify(pool, max(1, lanes))
+    # ── 429 방어(2026-12-15): ① 분당 한도에 걸린 제공사는 다른 제공사가 있으면 빼고,
+    #    ② 동시 레인 수를 **준비된 제공사 수**까지만 쓴다(2곳뿐인데 3발을 쏘면 스스로 한도를 태운다).
+    calm = [e for e in pool if not provider_soft_limited(e.get("provider", ""))]
+    if calm:
+        pool = calm
+    provs = {e.get("provider") for e in pool}
+    lanes_eff = max(1, min(max(1, lanes), len(provs)))
+    pool = _diversify(pool, lanes_eff)
     if not pool:
         return {"ok": False, "text": "", "tried": [], "note": "쿨다운 중이 아닌 엔진이 없습니다"}
     out = _q.Queue()

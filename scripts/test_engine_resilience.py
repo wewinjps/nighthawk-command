@@ -181,7 +181,8 @@ def inject_faults(FE, profile: str = "provider") -> dict:
     return state
 
 
-def run_batch(FE, n_seq: int, n_par: int, min_chars: int, pass_line: int, label: str) -> dict:
+def run_batch(FE, n_seq: int, n_par: int, min_chars: int, pass_line: int, label: str,
+              gap: float = 0.0) -> dict:
     """10연속 + 6병렬 — 누락(ok=False) 0건이 통과 조건. 시간·엔진 분산을 함께 남긴다.
 
     · 검증 대상은 **백오프 재시도 + 교차 엔진 폴백 + 쿨다운 재개** 경로다. 슈퍼컴 앙상블(NH_MOA=0)을
@@ -210,6 +211,8 @@ def run_batch(FE, n_seq: int, n_par: int, min_chars: int, pass_line: int, label:
             seq_rows.append(row)
             print(f"  [{label}] 연속 {i + 1}/{len(seq_prompts)} {'O' if row['ok'] else 'X'} "
                   f"{row['engine'] or '-'} {row['ms']}ms {row['note'][:60]}", flush=True)
+            if gap and i + 1 < len(seq_prompts):
+                time.sleep(gap)
         seq_wall = int((time.time() - t0) * 1000)
         pdoc = FE.ask_many(par_prompts, workers=max(1, len(par_prompts)), min_chars=min_chars,
                            max_tokens=900, mode="verified") if par_prompts else {}
@@ -247,6 +250,7 @@ def main() -> int:
     ap.add_argument("--parallel", type=int, default=6)
     ap.add_argument("--min-chars", type=int, default=120, help="테스트용 최소 길이(발행 경로는 그대로)")
     ap.add_argument("--pass-line", type=int, default=75, help="테스트용 검증 통과선")
+    ap.add_argument("--gap", type=float, default=1.0, help="연속 요청 사이 간격(초) — 분당 한도를 스스로 터뜨리지 않게")
     ap.add_argument("--summary", default="")
     a = ap.parse_args()
 
@@ -256,6 +260,11 @@ def main() -> int:
     out: dict = {"schema": 1, "rule": ("장애 주입(fault)과 실호출(live) 모두 10연속+6병렬에서 누락 0건이 통과 조건. "
                                        "게이트는 발행 경로 그대로, 테스트는 min_chars·pass_line 만 낮춘다."),
                  "at": now_kst().isoformat(timespec="seconds")}
+    # 한 모드만 돌렸을 때 다른 모드의 직전 결과를 지우지 않는다(둘을 합쳐서 판단해야 하므로)
+    for _m in ("fault", "live"):
+        if (_m == "fault" and a.mode == "live") or (_m == "live" and a.mode == "fault"):
+            if doc.get(_m):
+                out[_m] = doc[_m]
 
     # 테스트는 **모든 모드에서 data/ 를 임시 폴더로 돌린다** — 테스트가 엔진 상태·성공률·쿨다운을
     # 오염시키면 다음 무인 회차의 순서가 망가진다(2026-12-15 실측: 테스트 반복으로 Health 점수가
@@ -265,7 +274,7 @@ def main() -> int:
     if a.mode in ("fault", "both"):
         counter = inject_faults(FE, a.profile)
         try:
-            sheet = run_batch(FE, a.sequential, a.parallel, a.min_chars, a.pass_line, "fault")
+            sheet = run_batch(FE, a.sequential, a.parallel, a.min_chars, a.pass_line, "fault", gap=a.gap)
             sheet["profile"] = a.profile
             sheet["injected"] = dict(counter["injected"])
             sheet["calls"] = counter["n"]
@@ -283,7 +292,7 @@ def main() -> int:
             import importlib
             importlib.reload(FE)                          # 장애 주입 해제(원래 네트워크 계층으로)
             tmp2 = isolate(FE)  # reload 후에도 테스트는 격리된 상태로
-        sheet = run_batch(FE, a.sequential, a.parallel, a.min_chars, a.pass_line, "live")
+        sheet = run_batch(FE, a.sequential, a.parallel, a.min_chars, a.pass_line, "live", gap=a.gap)
         sheet["retry"] = json.loads(json.dumps(FE._RETRY_STATS))
         out["live"] = sheet
         print(f"[live ] 연속 {sheet['sequential']['done']}/{sheet['sequential']['n']} · 병렬 "
