@@ -1,8 +1,47 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T09:54:11+09:00",
+ "updated_at": "2026-12-15T09:59:10+09:00",
  "rule": "대기 카드를 슈퍼컴 2단계(현실성→전환 카피)로 재검증, 통과분만 ready 승격",
  "history": [
+  {
+   "at": "2026-12-15T09:59:10+09:00",
+   "picked": 2,
+   "promoted": 1,
+   "rows": [
+    {
+     "id": "pp-20261215-0497-cont-1-ak121508",
+     "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
+     "ok": false,
+     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
+     "at": "2026-12-15T09:58:54+09:00",
+     "stage1": {
+      "score": null,
+      "reality": null
+     },
+     "stage2": {
+      "score": null,
+      "reality": null
+     },
+     "chars": 477
+    },
+    {
+     "id": "pp-20261215-0549-cont-1-me121509",
+     "title": "부업 수입 장부 — 플랫폼별 수수료·실수령 자동",
+     "ok": true,
+     "why": "ready 승격",
+     "at": "2026-12-15T09:59:02+09:00",
+     "stage1": {
+      "score": null,
+      "reality": null
+     },
+     "stage2": {
+      "score": null,
+      "reality": null
+     },
+     "chars": 821
+    }
+   ]
+  },
   {
    "at": "2026-12-15T09:54:11+09:00",
    "picked": 2,
@@ -651,45 +690,6 @@
      "ok": false,
      "why": "1차 미달 — 검수 90점 · 현실성 None점 · 보안 True — 기준(85점) 미달로 발행 보류",
      "at": "2026-12-15T08:29:23+09:00"
-    }
-   ]
-  },
-  {
-   "at": "2026-12-15T08:28:58+09:00",
-   "picked": 2,
-   "promoted": 1,
-   "rows": [
-    {
-     "id": "pp-20261215-0451-cont-1-ee121507",
-     "title": "카드 수수료 실입금 계산 시트 — 우대수수료율 반영",
-     "ok": true,
-     "why": "ready 승격",
-     "at": "2026-12-15T08:28:21+09:00",
-     "stage1": {
-      "score": 85,
-      "reality": null
-     },
-     "stage2": {
-      "score": null,
-      "reality": null
-     },
-     "chars": 824
-    },
-    {
-     "id": "pp-20261215-0471-cont-0-ax121507",
-     "title": "종합소득세 경비율 계산 시트 — 5월 신고용",
-     "ok": false,
-     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
-     "at": "2026-12-15T08:28:45+09:00",
-     "stage1": {
-      "score": 85,
-      "reality": null
-     },
-     "stage2": {
-      "score": 92,
-      "reality": null
-     },
-     "chars": 554
     }
    ]
   }
