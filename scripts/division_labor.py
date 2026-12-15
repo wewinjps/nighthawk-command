@@ -151,6 +151,28 @@ def validate(div: dict, G) -> list[dict]:
         if key not in personas:
             bad.append({"rule": "persona_missing", "why": f"유튜브 채널 '{key}' 성격이 정해지지 않음"})
 
+    # 7-b) 하루 40건 예산 — 분야는 정확히 4개, 각 10건, 합계 40건(2026-12-16 대표 지시)
+    try:
+        import field_budget as FBmod
+        want_keys = set(FBmod.FIELDS)
+        if set(keys) != want_keys:
+            bad.append({"rule": "field_set",
+                        "why": f"분업 주체가 4분야({sorted(want_keys)})와 다름 — 현재 {sorted(keys)}"})
+        total = 0
+        for a in actors:
+            daily = a.get("daily")
+            if daily is None:
+                bad.append({"rule": "field_daily_missing", "why": f"{a.get('key')} 하루 목표가 없음"})
+            elif int(daily) != int(FBmod.DAILY_PER_FIELD):
+                bad.append({"rule": "field_daily",
+                            "why": f"{a.get('key')} 하루 목표 {daily} != {FBmod.DAILY_PER_FIELD}"})
+            else:
+                total += int(daily)
+        if total != int(FBmod.FIELDS_TOTAL):
+            bad.append({"rule": "field_total", "why": f"분야 합계 {total} != {FBmod.FIELDS_TOTAL}(40)"})
+    except Exception as exc:                                   # noqa: BLE001
+        bad.append({"rule": "field_budget", "why": f"예산 모듈 확인 실패: {type(exc).__name__}: {exc}"})
+
     # 8) 5개 화면 구분 — 캡틴(상용) · 나이트(잠금) · 새벽엔진(무인) · 믿음①(관리) · 믿음②(앱 내장 경량)
     surfaces = {str(s.get("key")): s for s in (div.get("surfaces") or []) if isinstance(s, dict)}
     for key in ("captain", "night", "dawn", "faith_engine", "faith_lite"):
@@ -168,6 +190,12 @@ def build(div: dict, G, now: datetime | None = None) -> dict:
     now = now or datetime.now(KST)
     day = now.strftime("%Y-%m-%d")
     ledger = G.load_ledger()
+    try:
+        import field_budget as FBmod
+        budget = FBmod.summary(now)
+        field_used = FBmod.load_day(day)
+    except Exception:                                        # noqa: BLE001
+        FBmod, budget, field_used = None, {}, {}
     rows = []
     for a in (div.get("actors") or []):
         key = str(a.get("key"))
@@ -189,6 +217,8 @@ def build(div: dict, G, now: datetime | None = None) -> dict:
         rows.append({
             "key": key, "name": a.get("name"), "emoji": a.get("emoji"),
             "system": a.get("system"), "role": a.get("role"), "lane": a.get("lane"),
+            "daily_target": int(a.get("daily") or 0),
+            "produced_today": int((((field_used.get("fields") or {}).get(key) or {}).get("used")) or 0),
             "sectors": [{"key": s.get("key"), "name": s.get("name"), "do": s.get("do"),
                          "kpi": s.get("kpi"), "cadence": s.get("cadence")} for s in (a.get("sectors") or [])],
             "platforms": plats,
@@ -232,12 +262,16 @@ def build(div: dict, G, now: datetime | None = None) -> dict:
 
 
 def status_text(doc: dict) -> str:
-    lines = [f"👥 4대 주체 업무 분담 — {doc.get('day')} · 채널 {doc['totals']['platforms']}곳 · "
-             f"하루 상한 합계 {doc['totals']['daily_capacity']}건"]
+    tot = doc.get("totals") or {}
+    lines = [f"👥 4종 분야별 전담 — {doc.get('day')} · 채널 {tot.get('platforms')}곳 · "
+             f"하루 목표 {tot.get('daily_target', 40)}건"
+             f"(오늘 생산 {tot.get('produced_today', 0)}건) · 채널 상한 합계 {tot.get('daily_capacity')}건"]
     for a in doc.get("actors") or []:
         caps = " · ".join(f"{p['label']} {p['used']}/{p['daily'] if p['daily'] is not None else '공고별'}"
                           for p in a["platforms"][:5])
-        lines.append(f"  {a['emoji']} {a['name']} — {a['role']}  (오늘 {a['capacity']['used']}/{a['capacity']['daily']})")
+        lines.append(f"  {a['emoji']} {a['name']} — {a['role']}  "
+                     f"(오늘 생산 {a.get('produced_today', 0)}/{a.get('daily_target', 0)} · "
+                     f"채널 발행 {a['capacity']['used']})")
         for s in a["sectors"]:
             lines.append(f"      · {s['name']}")
         lines.append(f"      채널: {caps}{' …' if len(a['platforms']) > 5 else ''}")

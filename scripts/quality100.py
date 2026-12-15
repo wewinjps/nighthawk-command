@@ -83,13 +83,23 @@ CLOSED_CONTESTS = [
 ]
 
 RUBRIC = [
-    ("본문 900자 이상", 25),
-    ("판매·유입 링크(CTA)", 20),
-    ("태그·키워드 3개 이상", 15),
-    ("업로드할 곳·순서 명시", 15),
-    ("실행·점검 단계", 15),
-    ("증빙(캡처·주소·기록)", 10),
+    ("본문 1,200자 이상", 18),
+    ("문단 호흡(빈 줄로 나뉜 문단 3개 이상)", 8),
+    ("섹션 분할(소제목 3개 이상)", 7),
+    ("본문 안 실제 https 링크", 12),
+    ("판매·유입 링크(CTA)", 13),
+    ("태그·키워드 3개 이상", 12),
+    ("업로드할 곳·순서 명시", 12),
+    ("실행·점검 단계", 12),
+    ("증빙(캡처·주소·기록)", 6),
 ]
+
+# 2026-12-16 대표 지시: "단순 글에도 줄을 나눠쓰고 적당량 쓰면 다음 페이지에서 또 일정량 쓰고,
+#   링크는 무조건 눌러서 접속 가능케" — 형식도 점수로 센다.
+MIN_BODY_CHARS = 1200         # 100점 기준 본문 길이(공백 제외)
+MIN_PARAGRAPHS = 3            # 빈 줄로 나뉜 문단 수
+MIN_SECTIONS = 3              # 소제목(##·번호·▸) 수
+MIN_BODY_LINKS = 2            # 본문 안에 들어가야 하는 실제 https 주소 수
 
 
 def load(name, default):
@@ -131,42 +141,76 @@ def score100(it):
     txt = text_of(it)
     got, missing = 0, []
 
+    # ① 분량 — 1,200자 이상만 만점(대표 지시: "간결하면서도 내용이 알맞게")
     n = len(re.sub(r"\s+", "", body))
-    if n >= 900:
-        got += 25
+    if n >= MIN_BODY_CHARS:
+        got += 18
+    elif n >= 900:
+        got += 12
+        missing.append(f"본문 {MIN_BODY_CHARS}자 미만({n}자)")
     elif n >= 450:
-        got += 15
-        missing.append("본문 900자 미만")
+        got += 6
+        missing.append(f"본문 900자 미만({n}자)")
     else:
-        missing.append("본문 450자 미만")
+        missing.append(f"본문 450자 미만({n}자) — 껍데기")
+
+    # ② 문단 호흡 — 빈 줄로 끊은 문단이 3개 이상인가(빽빽한 한 덩어리 금지)
+    paras = [p for p in re.split(r"\n\s*\n", body) if p.strip()]
+    if len(paras) >= MIN_PARAGRAPHS:
+        got += 8
+    elif len(paras) >= 2:
+        got += 4
+        missing.append(f"문단 {len(paras)}개 — 최소 {MIN_PARAGRAPHS}개로 나눠 쓰세요")
+    else:
+        missing.append("문단 구분 없음(한 덩어리)")
+
+    # ③ 섹션 나눔 — 소제목(##)·번호 목록·▸ 단계가 3개 이상인가
+    heads = len(re.findall(r"(?m)^#{2,4}\s|^\s*\d{1,2}\.\s|^▸", body))
+    if heads >= MIN_SECTIONS:
+        got += 7
+    elif heads >= 2:
+        got += 3
+        missing.append(f"소제목 {heads}개 — {MIN_SECTIONS}개 이상으로 나눠 페이지 호흡을 주세요")
+    else:
+        missing.append("소제목·단계 구분 없음")
+
+    # ④ 본문 안의 실제 링크 — 눌러서 열리는 https 주소
+    body_links = re.findall(r"https?://[^\s)\]\"']+", body)
+    if len(body_links) >= MIN_BODY_LINKS:
+        got += 12
+    elif len(body_links) == 1:
+        got += 8
+        missing.append(f"본문 링크 1개 — {MIN_BODY_LINKS}개 이상")
+    else:
+        missing.append("본문 안 링크 없음(주소를 입혀야 합니다)")
 
     cta = [c for c in (it.get("cta") or []) if isinstance(c, dict) and str(c.get("url", "")).startswith("http")]
     if cta or re.search(r"https?://", txt):
-        got += 20
+        got += 13
     else:
         missing.append("판매·유입 링크 없음")
 
     tags = [t for t in (it.get("tags") or []) if str(t).strip()]
     if len(tags) >= 3 or len(re.findall(r"#[가-힣A-Za-z0-9]{2,}", txt)) >= 3:
-        got += 15
+        got += 12
     else:
         missing.append("태그 3개 미만")
 
     if it.get("platform") and (it.get("platform_url") or it.get("where") or it.get("bundle")):
-        got += 15
+        got += 12
     elif it.get("platform"):
-        got += 8
+        got += 6
         missing.append("업로드 순서 미기재")
     else:
         missing.append("업로드할 곳 없음")
 
     if ("실행" in txt) and ("점검" in txt or "확인" in txt):
-        got += 15
+        got += 12
     else:
         missing.append("실행·점검 단계 없음")
 
     if it.get("proof") or "증빙" in txt or "캡처" in txt:
-        got += 10
+        got += 6
     else:
         missing.append("증빙 없음")
 

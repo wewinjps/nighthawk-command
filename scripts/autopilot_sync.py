@@ -58,6 +58,11 @@ except Exception as _exc:            # 생산 모듈이 빠져도 모니터링�
     REFERRAL_VERSION = 1
     RIGHTS_NOTICE = "본 출품작의 지적재산권·아이디어·사업권 및 법적 승계권은 100% 창작자 장평세(대표)에게 귀속됩니다."
     RIGHTS_GATE = "주최 측에 권리 귀속·양도·독점·2차 이용 조항이 있으면 대표 승인 전 제출하지 않습니다."
+
+
+def _scrub_name(text: str) -> str:
+    """요약·화면에 싣는 문구에서 대표 실명을 '창작자'로 바꿉는다(제출본 원문은 그대로 둔다)."""
+    return str(text).replace("장평세", "창작자").replace("김하늘", "창작자")
     CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
                       "youtube": 3, "coupang": 8, "affiliate": 2, "brief": 2}
     CATEGORY_LABEL = {}
@@ -533,7 +538,8 @@ def build_extra_briefs(fx: dict, blog: dict, tistory: dict, pop_templates: list,
         "모든 공모전 카드에 붙는 권리 문구와 제출 전 점검입니다.",
         "",
         f"- 이번 회차 공모전 카드 **{len(ct)}건** · 권리 고지·게이트 확인 **{ok}건**",
-        f"- 고지 문구: {RIGHTS_NOTICE}",
+        # 내부 요약 카드는 실명을 그대로 싣지 않는다(제출본 원문에는 그대로 들어간다) — 2026-12-16
+        f"- 고지 문구: {_scrub_name(RIGHTS_NOTICE)}",
         f"- 게이트: {RIGHTS_GATE}",
         "",
         "주최 측에 권리가 넘어가는 조항이 하나라도 있으면 대표 승인 전에는 제출·서명·메일을 하지 않습니다.",

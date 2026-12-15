@@ -88,6 +88,47 @@ def one_line(s, n: int = 120) -> str:
     return " ".join(str(s or "").split())[:n]
 
 
+def _by_app(rows: list) -> dict:
+    """4분야 독립 카운팅 — 각 분야는 자기 카드만 센다(합산 금지).
+
+    rows 는 대기열·검증 결과 행(카드별). field 가 없으면 분야 예산 원장(오늘)을 그대로 쓴다.
+    """
+    apps = ("daebbang", "faith", "nighthawk", "dawn")
+    try:
+        import field_budget as FB
+        names = {k: FB.name_of(k) for k in apps}
+        emoji = {k: FB.emoji_of(k) for k in apps}
+        led = FB.load_day()
+    except Exception:                                        # noqa: BLE001
+        FB, names, emoji = None, {k: k for k in apps}, {k: "" for k in apps}
+        led = {}
+    out = {k: {"key": k, "name": names.get(k, k), "emoji": emoji.get(k, ""),
+               "in_gate": 0, "passed": 0, "retry": 0, "hold": 0, "produced_today": 0,
+               "limit": 10} for k in apps}
+    for r in rows or []:
+        f = ""
+        if FB is not None:
+            f = FB.field_of(r.get("field")) or ""
+            if not f:
+                cat = str(r.get("category") or "")
+                f = "faith" if (cat == "content" and any(w in str(r.get("title") or "") for w in ("블로그", "가이드"))) \
+                    else (FB.CATEGORY_FIELD.get(cat) or "")
+        if f not in out:
+            continue
+        out[f]["in_gate"] += 1
+        st = str(r.get("state") or "")
+        if st in ("발행", "통과", "완료", "승격"):
+            out[f]["passed"] += 1
+        elif st == "재시도":
+            out[f]["retry"] += 1
+        elif st in ("보류", "⏸️ 피클 보류"):
+            out[f]["hold"] += 1
+    for k in apps:
+        rec = ((led.get("fields") or {}).get(k) or {})
+        out[k]["produced_today"] = int(rec.get("used") or 0)
+    return out
+
+
 # ─────────────────────────── 절대기준 체크 ───────────────────────────
 #  대표의 5대 절대기준. '확인된 값만' 판정하고, 근거가 없으면 unknown(확인 필요)로 둔다.
 #   0원       — 결제·구독을 요구하는 단계가 없는가
@@ -514,6 +555,9 @@ def main() -> int:
         },
         "items": rows[:120],
         "pickle_queue": pq[:40],
+        # 2026-12-16 대표 지시: "각자 한 것을 각자가 체크" — 4분야 독립 카운팅
+        "by_app": _by_app(rows),
+        "by_app_rule": ("분야별로 자기 카드만 센다 — 생성·검증·발행 건수를 합산하지 않는다."),
     }
     save("three-gate.json", state_doc)
     save("pickle-hold.json", {

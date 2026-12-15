@@ -1,0 +1,397 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""4종 분야별 전담 · 하루 40건 예산(Field Budget) — 생산·발행의 **상한을 실행하는** 단일 기준표.
+
+2026-12-16 대표 지시
+  "캡틴(상용화)를 제외한 4종은 앞으로 전부 지금껏 컨텐츠를 모두 분야별 나눠서 배정시키고
+   집중모드로간다. … 만드는 양을 적절히 조정하고 양질의 컨텐츠제작과 입점까지 성공률에 집중한다.
+   하루 성공입점률 일단 10개씩 총 4군데 총합40개 달성을 우선시 목표로
+   만든것을 재검토해서 100점 만점의 고퀄리티상품만을 추구하자."
+
+왜 필요한가
+  지금까지 무인 공장은 회차(10분)마다 카드 39건 + POP 3건을 찍어 하루 2,000건 넘게 쌓았다.
+  대표가 원한 것은 **양이 아니라 팔리는 40건**이다. 그래서 생산 단계에서 분야별 하루 10건을
+  못 넘게 막고, 남은 예산이 없으면 그 회차는 **만들지 않는다**(0건). 만든 뒤 버리는 방식은
+  AI 호출·크레딧을 그대로 쓰므로 금지한다.
+
+네 분야 (캡틴 상용화는 분업에서 제외)
+  · daebbang  📦 대빵 AI     — 전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿  (부크크·유페이퍼·검로드·리틀리·그로블)
+  · faith     🤖 믿음 AI     — 블로그 · 웹툴 · SEO/제휴 가이드                   (영문 Blogger·티스토리·네이버)
+  · nighthawk 🛰 나이트호크  — 영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴   (유튜브 4채널·인스타·틱톡·핀터레스트)
+  · dawn      🌅 새벽엔진    — 글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지 (itch.io·어도비 스톡·POD·크몽/Fiverr)
+
+숫자는 한 곳에만 둔다
+  생산(production_bank)은 CATEGORY_COUNT 를 이 파일의 plan() 에서 받고,
+  발행(platform_rate_guard)은 check(actor=...) 로 이 파일의 남은 예산을 함께 본다.
+  그래서 '만들 때 10건'과 '올릴 때 10건'이 어긋나지 않는다.
+
+사용
+    python3 scripts/field_budget.py --status          # 네 분야 오늘 현황
+    python3 scripts/field_budget.py --plan            # 이번 회차 생산 계획
+    python3 scripts/field_budget.py --json            # data/field-budget.json 정리
+    python3 scripts/field_budget.py --reset           # 오늘 예산 되돌리기(테스트용·수동)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(DATA, "field-budget.json")
+KST = timezone(timedelta(hours=9))
+
+DAILY_PER_FIELD = 10        # 분야당 하루 성공 입점 목표
+FIELDS_TOTAL = DAILY_PER_FIELD * 4   # 40건/일
+
+# ── 네 분야 정의 ───────────────────────────────────────────────────────────
+#   quota   : 오늘 만들 수 있는 카테고리별 칸(합계 = DAILY_PER_FIELD)
+#   slots   : 회차마다 만들 수 있는 최대 칸(1 = 회차당 1건 · 시간당 최대 1건)
+#   gap_min : 같은 분야가 연속으로 만들지 않는 최소 간격(10분 회차 × 6 = 1시간)
+FIELDS: dict[str, dict] = {
+    "daebbang": {
+        "name": "대빵", "label": "대빵 AI", "emoji": "📦", "daily": DAILY_PER_FIELD,
+        "slots": 1, "gap_min": 60,
+        "lane": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
+        "sites": ["부크크", "유페이퍼", "검로드", "리틀리", "그로블"],
+        "quota": {"content": 5, "storefront": 5},
+        "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 10건",
+    },
+    "faith": {
+        "name": "믿음", "label": "믿음 AI", "emoji": "🤖", "daily": DAILY_PER_FIELD,
+        "slots": 1, "gap_min": 60,
+        "lane": "블로그 · 웹툴 · SEO/제휴 가이드",
+        "sites": ["영문 Blogger", "티스토리", "네이버 블로그", "웹툴 허브"],
+        "quota": {"content": 10},
+        "kpi": "본문 1,500자·링크 3개 이상 공개 글 10건",
+    },
+    "nighthawk": {
+        "name": "나이트호크", "label": "나이트호크", "emoji": "🛰", "daily": DAILY_PER_FIELD,
+        "slots": 1, "gap_min": 60,
+        "lane": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
+        "sites": ["유튜브 4채널", "인스타 릴스", "틱톡", "핀터레스트"],
+        "quota": {"youtube": 3, "coupang": 3, "affiliate": 4},
+        "kpi": "업로드 완료 영상·숏폼·제휴 게시물 10건",
+    },
+    "dawn": {
+        "name": "새벽엔진", "label": "새벽엔진", "emoji": "🌅", "daily": DAILY_PER_FIELD,
+        "slots": 1, "gap_min": 60,
+        "lane": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
+        "sites": ["itch.io", "어도비 스톡", "POD", "크몽/Fiverr", "공모전 접수처"],
+        "quota": {"contest": 5, "growth": 5},
+        "kpi": "달러 상품·출품 패키지 제출 10건",
+    },
+}
+
+# 카테고리 → 분야 (한 카테고리를 두 분야가 나눠 쓰는 content 는 예외로 처리한다)
+CATEGORY_FIELD = {
+    "content": "",             # 대빵(상품) + 믿음(블로그) 이 칸을 나눠 쓴다 — quota 로 결정
+    "storefront": "daebbang",
+    "brief": "faith",
+    "contest": "dawn",
+    "growth": "dawn",
+    "youtube": "nighthawk",
+    "coupang": "nighthawk",
+    "affiliate": "nighthawk",
+}
+CONTENT_FIELDS = ("daebbang", "faith")     # content 칸을 나눠 쓰는 두 분야
+# 생산 모듈(production_bank.build_production)이 실제로 채우는 카테고리만 회차 계획에 넣는다.
+#   brief(오늘의 계산 브리핑)는 내부 요약이라 분야 예산·성공입점 40건에서 제외한다.
+PRODUCIBLE = ("content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate")
+
+# 발행 채널 소유권 — 한 채널은 한 분야만 쓴다(같은 계정에 두 주체가 올리면 스팸 판정).
+OWNER: dict[str, str] = {
+    # 대빵 — 상품을 실제로 파는 스토어
+    "store": "daebbang", "smartstore": "daebbang",
+    # 믿음 — 글·블로그·색인
+    "naver_blog": "faith", "tistory": "faith", "blogger": "faith", "medium": "faith",
+    "telegraph": "faith", "devto": "faith", "hashnode": "faith", "indexnow": "faith",
+    # 나이트호크 — 영상·숏폼·제휴 유입
+    "youtube": "nighthawk", "youtube_happytree_music": "nighthawk", "youtube_elysian": "nighthawk",
+    "youtube_maeum": "nighthawk", "instagram": "nighthawk", "tiktok": "nighthawk",
+    "facebook": "nighthawk", "threads": "nighthawk", "x": "nighthawk", "sns": "nighthawk",
+    "pinterest": "nighthawk",
+    # 새벽엔진 — 접수·제안·운영 준비
+    "contest": "dawn", "admin": "dawn", "email": "dawn",
+}
+
+# 옛 키(2026-12-15 이전 분담표·카드에 남아 있는 값) → 새 분야
+LEGACY = {"night": "nighthawk", "nighthawk": "nighthawk", "dawn": "dawn", "faith": "faith",
+          "daebbang": "daebbang", "대빵": "daebbang", "믿음": "faith", "새벽": "dawn",
+          "나이트": "nighthawk", "나이트호크": "nighthawk", "새벽엔진": "dawn"}
+# 캡틴(상용화)은 이 무인 분업에서 제외한다 — 예전 카드의 actor 표기만 남아 있을 수 있다.
+RETIRED = {"captain", "캡틴"}
+
+
+def now_kst() -> datetime:
+    return datetime.now(KST)
+
+
+def today(now: datetime | None = None) -> str:
+    return (now or now_kst()).strftime("%Y-%m-%d")
+
+
+def field_of(value: str | None) -> str:
+    """'night'·'새벽' 같은 옛 표기까지 새 분야 키로 맞춘다. 모르면 빈 문자열."""
+    s = str(value or "").strip().lower()
+    if s in RETIRED:
+        return ""
+    return LEGACY.get(s, "")
+
+
+def name_of(key: str) -> str:
+    return (FIELDS.get(key) or {}).get("label") or key
+
+
+def emoji_of(key: str) -> str:
+    return (FIELDS.get(key) or {}).get("emoji") or ""
+
+
+# ── 원장 ───────────────────────────────────────────────────────────────────
+def _load(path: str = OUT) -> dict:
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        if isinstance(doc, dict):
+            return doc
+    except Exception:                                        # noqa: BLE001
+        pass
+    return {}
+
+
+def _save(doc: dict, path: str = OUT) -> dict:
+    doc["schema"] = 1
+    doc["updated_at"] = now_kst().isoformat(timespec="seconds")
+    doc["daily_per_field"] = DAILY_PER_FIELD
+    doc["daily_total"] = FIELDS_TOTAL
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+    return doc
+
+
+def _blank(day: str) -> dict:
+    return {
+        "schema": 1, "day": day,
+        "fields": {k: {"limit": DAILY_PER_FIELD, "used": 0, "by_category": {},
+                       "ids": [], "last_at": ""} for k in FIELDS},
+    }
+
+
+def load_day(day: str | None = None) -> dict:
+    """오늘 원장 — 날짜가 바뀌면 새로 시작한다(어제 숫자를 오늘로 가져오지 않는다)."""
+    day = day or today()
+    doc = _load()
+    if doc.get("day") != day or not isinstance(doc.get("fields"), dict):
+        doc = _blank(day)
+    for k in FIELDS:
+        doc["fields"].setdefault(k, {"limit": DAILY_PER_FIELD, "used": 0, "by_category": {},
+                                     "ids": [], "last_at": ""})
+        doc["fields"][k]["limit"] = DAILY_PER_FIELD
+    return doc
+
+
+def _minutes_since(stamp: str, now: datetime | None = None) -> float:
+    try:
+        at = datetime.fromisoformat(str(stamp))
+    except Exception:                                        # noqa: BLE001
+        return 1e9
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=KST)
+    return max(0.0, ((now or now_kst()) - at).total_seconds() / 60.0)
+
+
+def remaining(field: str, doc: dict | None = None) -> int:
+    doc = doc or load_day()
+    rec = (doc.get("fields") or {}).get(field) or {}
+    return max(0, int(rec.get("limit") or DAILY_PER_FIELD) - int(rec.get("used") or 0))
+
+
+def due(field: str, doc: dict | None = None, now: datetime | None = None) -> bool:
+    """지금 이 분야가 만들 차례인가 — 남은 예산이 있고, 최소 간격이 지났는가."""
+    doc = doc or load_day()
+    rec = (doc.get("fields") or {}).get(field) or {}
+    if remaining(field, doc) <= 0:
+        return False
+    gap = int((FIELDS.get(field) or {}).get("gap_min") or 0)
+    return _minutes_since(rec.get("last_at") or "", now) >= gap
+
+
+def _pick_category(field: str, doc: dict) -> str:
+    """이 분야가 이번 회차에 채울 카테고리 — 남은 quota 가 가장 큰 칸(같으면 정의 순서)."""
+    rec = (doc.get("fields") or {}).get(field) or {}
+    used = rec.get("by_category") or {}
+    best, best_left = "", 0
+    for cat, quota in ((FIELDS.get(field) or {}).get("quota") or {}).items():
+        if cat not in PRODUCIBLE:
+            continue
+        left = int(quota) - int(used.get(cat) or 0)
+        if left > best_left:
+            best, best_left = cat, left
+    return best if best_left > 0 else ""
+
+
+def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
+    """이번 회차 생산 계획.
+
+    반환
+      {"counts": {카테고리: 건수}, "slots": [{field, category}...], "fields": {분야: 건수},
+       "remaining": {분야: 남은 칸}, "skipped": {분야: 이유}, "total": n}
+    """
+    doc = doc or load_day()
+    counts: dict[str, int] = {}
+    slots: list[dict] = []
+    by_field: dict[str, int] = {}
+    skipped: dict[str, str] = {}
+    for field in FIELDS:
+        n_slots = int((FIELDS[field] or {}).get("slots") or 1)
+        left = remaining(field, doc)
+        if left <= 0:
+            skipped[field] = "오늘 10건 달성 — 더 만들지 않는다"
+            by_field[field] = 0
+            continue
+        if not due(field, doc, now):
+            skipped[field] = f"간격 대기({int((FIELDS[field] or {}).get('gap_min') or 0)}분)"
+            by_field[field] = 0
+            continue
+        made = 0
+        probe = json.loads(json.dumps(doc))       # 이번 회차 안에서 quota 를 미리 소진해 본다
+        for _ in range(min(n_slots, left)):
+            cat = _pick_category(field, probe)
+            if not cat:
+                skipped[field] = "분야 안 카테고리 quota 소진"
+                break
+            probe["fields"][field].setdefault("by_category", {})[cat] = \
+                int((probe["fields"][field].get("by_category") or {}).get(cat) or 0) + 1
+            counts[cat] = counts.get(cat, 0) + 1
+            slots.append({"field": field, "category": cat})
+            made += 1
+        by_field[field] = made
+    return {
+        "counts": counts, "slots": slots, "fields": by_field,
+        "remaining": {k: remaining(k, doc) for k in FIELDS},
+        "skipped": skipped, "total": sum(counts.values()), "day": doc.get("day"),
+    }
+
+
+def plan_categories(now: datetime | None = None) -> dict:
+    """production_bank 가 CATEGORY_COUNT 로 쓰는 형태 — 카테고리 8칸 전부(0 포함)."""
+    p = plan(now)
+    return {c: int(p["counts"].get(c, 0)) for c in
+            ("brief", "content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate")}
+
+
+def slots_for(category: str) -> dict:
+    """이번 회차 그 카테고리에서 분야별로 몇 건인가(content 는 대빵·믿음이 나눠 쓴다)."""
+    p = plan()
+    out: dict[str, int] = {}
+    for s in p["slots"]:
+        if s["category"] == category:
+            out[s["field"]] = out.get(s["field"], 0) + 1
+    return out
+
+
+def commit(items: list, now: datetime | None = None) -> dict:
+    """이번 회차 실제로 만든 카드로 예산을 소진 처리한다.
+
+    같은 id 가 다시 와더라도 '만든 시도'는 한 칸을 쓴 것으로 센다 — 그래야 같은 카드를
+    계속 다시 만드는 무한 반복이 생기지 않는다(중복 자체는 대기열이 한 번만 발행하게 막는다).
+    """
+    doc = load_day(today(now))
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        field = field_of(it.get("field")) or CATEGORY_FIELD.get(str(it.get("category") or ""), "")
+        if not field:
+            continue
+        rec = doc["fields"].setdefault(field, {"limit": DAILY_PER_FIELD, "used": 0,
+                                               "by_category": {}, "ids": [], "last_at": ""})
+        iid = str(it.get("id") or "")
+        if iid and iid in (rec.get("ids") or []):
+            rec["dupes"] = int(rec.get("dupes") or 0) + 1
+        rec["used"] = int(rec.get("used") or 0) + 1
+        cat = str(it.get("category") or "")
+        rec.setdefault("by_category", {})[cat] = int((rec["by_category"] or {}).get(cat) or 0) + 1
+        if iid and iid not in (rec.get("ids") or []):
+            rec["ids"] = (rec.get("ids") or [])[-200:] + [iid]
+        rec["last_at"] = (now or now_kst()).isoformat(timespec="seconds")
+    return _save(doc)
+
+
+def summary(now: datetime | None = None) -> dict:
+    """대시보드·상태판에 싣는 오늘의 4분야 현황(숫자는 원장에서만)."""
+    doc = load_day(today(now))
+    rows = []
+    for key, spec in FIELDS.items():
+        rec = doc["fields"].get(key) or {}
+        used = int(rec.get("used") or 0)
+        rows.append({
+            "key": key, "name": spec["label"], "emoji": spec["emoji"], "lane": spec["lane"],
+            "sites": spec["sites"], "kpi": spec["kpi"],
+            "limit": DAILY_PER_FIELD, "used": used, "remain": max(0, DAILY_PER_FIELD - used),
+            "percent": round(100 * min(used, DAILY_PER_FIELD) / DAILY_PER_FIELD),
+            "by_category": rec.get("by_category") or {},
+            "last_at": rec.get("last_at") or "",
+        })
+    return {
+        "schema": 1, "day": doc.get("day"), "updated_at": now_kst().isoformat(timespec="seconds"),
+        "daily_per_field": DAILY_PER_FIELD, "daily_total": FIELDS_TOTAL,
+        "used_total": sum(r["used"] for r in rows),
+        "rule": ("분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), "
+                 "발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
+        "fields": rows,
+    }
+
+
+def write_summary(now: datetime | None = None) -> dict:
+    doc = load_day(today(now))
+    doc["summary"] = summary(now)
+    return _save(doc)
+
+
+def status_text(now: datetime | None = None) -> str:
+    s = summary(now)
+    p = plan(now)
+    lines = [f"📦 4종 분야별 전담 — {s['day']} · 분야당 {DAILY_PER_FIELD}건 / 총 {FIELDS_TOTAL}건 "
+             f"(오늘 {s['used_total']}/{FIELDS_TOTAL})"]
+    for r in s["fields"]:
+        lines.append(f"  {r['emoji']} {r['name']:<6} {r['used']:>2}/{r['limit']}  {r['lane']}")
+        if r["by_category"]:
+            lines.append("       " + " · ".join(f"{k} {v}" for k, v in r["by_category"].items()))
+    lines.append(f"  이번 회차 생산 계획: {p['counts'] or '없음(예산 소진·간격 대기)'} → {p['total']}건")
+    for f, why in (p.get("skipped") or {}).items():
+        lines.append(f"      · {name_of(f)}: {why}")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="4종 분야별 하루 40건 예산")
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--reset", action="store_true", help="오늘 예산 되돌리기(수동)")
+    a = ap.parse_args()
+    if a.reset:
+        _save(_blank(today()))
+        print(f"[field] {today()} 예산을 초기화했습니다")
+        return 0
+    if a.plan:
+        print(json.dumps(plan(), ensure_ascii=False, indent=1))
+        return 0
+    if a.json or not (a.status or a.plan):
+        doc = write_summary()
+        print(json.dumps(doc.get("summary"), ensure_ascii=False, indent=1)[:2000])
+        return 0
+    print(status_text())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

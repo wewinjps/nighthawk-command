@@ -48,19 +48,23 @@ KST = timezone(timedelta(hours=9))
 # 기준선을 끊는 날 — 이 날 이전 기록은 '이전 한 일', 이 날부터는 '오늘 한 일'로 쌓인다.
 SINCE = "2026-12-14"
 
+# 2026-12-16 대표 지시: "각자 운영체제로 돌아간다. 카운팅은 각자 한 것을 각자가 체크해라."
+#   → 성과 원장도 4분야(대빵·믿음·나이트호크·새벽엔진)로 나눠 센다. 캡틴(상용화)은 분업 제외.
 ACTORS = [
-    ("dawn", "새벽", "🦅", "대량 생산 · 웹 배포 · 레이더 수집"),
-    ("faith", "믿음", "🤖", "품질 게이트 · 주제 선별 · 장문 칼럼"),
-    ("night", "나이트", "🛰", "외부 제휴 유입 · 전환 동선 · 고단가 외주"),
-    ("captain", "캡틴", "🦸", "실전 응대 · 개별 앱 섹터 · 기획서 초안"),
+    ("daebbang", "대빵", "📦", "전자책 · 명저 완역 · 고단가 문서/템플릿"),
+    ("faith", "믿음", "🤖", "블로그 · 웹툴 · SEO/제휴 가이드"),
+    ("nighthawk", "나이트호크", "🛰", "영상 · 음원 · 숏폼 · 쿠팡/아마존 제휴"),
+    ("dawn", "새벽엔진", "🌅", "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주"),
 ]
 ACTOR_NAME = {k: n for k, n, _e, _r in ACTORS}
 METRICS = ["생산", "라이브", "게시", "접수", "응모", "완제품", "검수", "완료", "수익", "전환"]
 
 # 기록에 적힌 이름 → 4대 주체 (두 앱이 같은 파일을 쓴다: nighthawk 의 나이트=새벽, 캡틴=믿음)
 ACTOR_ALIAS = {
-    "dawn": "dawn", "새벽": "dawn", "night": "dawn", "나이트": "dawn",
-    "faith": "faith", "믿음": "faith", "captain": "faith", "캡틴": "faith",
+    "daebbang": "daebbang", "대빵": "daebbang",
+    "faith": "faith", "믿음": "faith",
+    "nighthawk": "nighthawk", "night": "nighthawk", "나이트": "nighthawk", "나이트호크": "nighthawk",
+    "dawn": "dawn", "새벽": "dawn", "새벽엔진": "dawn", "captain": "dawn", "캡틴": "dawn",
     "pickle": "pickle", "피클": "pickle",
 }
 
@@ -109,6 +113,18 @@ def _day_of(v) -> str:
     return s[:10] if len(s) >= 10 and s[4] == "-" else ""
 
 
+def _field_of_cat(cat: str) -> str:
+    """카테고리·채널 → 분야(4분야). 매핑 원본은 field_budget 이다(2026-12-16)."""
+    try:
+        import field_budget as FB
+        k = FB.CATEGORY_FIELD.get(str(cat or "")) or FB.OWNER.get(str(cat or ""))
+        if k:
+            return k
+    except Exception:                                        # noqa: BLE001
+        pass
+    return "dawn"
+
+
 def _title(text: str) -> str:
     return " ".join(str(text or "").split())[:110]
 
@@ -119,9 +135,11 @@ _NIGHT_WORDS = ("페이스북", "인스타", "틱톡", "핀터레스트", "스�
 def _actor_of_text(text: str, fallback: str = "") -> str:
     t = str(text or "").lower()
     if any(w in t for w in _NIGHT_WORDS):
-        return "night"
+        return "nighthawk"
     if "공모전" in t or "접수" in t or "지원사업" in t:
-        return "captain"
+        return "dawn"
+    if "블로그" in t or "가이드" in t or "seo" in t:
+        return "faith"
     return fallback
 
 
@@ -182,7 +200,7 @@ def collect(now: datetime | None = None) -> tuple[list[dict], dict]:
                 continue
             ch = str(it.get("channel") or "sns")
             add(f"{name}:{it.get('id') or it.get('concept') or it.get('url')}", _day_of(it.get("at")),
-                owner.get(ch) or "night", "게시", it.get("title") or "", it.get("url") or "", 1, name)
+                owner.get(ch) or _field_of_cat(ch), "게시", it.get("title") or "", it.get("url") or "", 1, name)
 
     # ④ 대기열에서 실제로 끝난 건
     queue = _load(os.path.join(DATA, "pending-publish.json"), {}) or {}
@@ -194,7 +212,7 @@ def collect(now: datetime | None = None) -> tuple[list[dict], dict]:
             continue
         key = str(it.get("platform_key") or "")
         add(f"queue:{it.get('id')}", _day_of(it.get("done_at") or it.get("posted_at") or it.get("at")),
-            owner.get(key) or chain.get(str(it.get("category") or "")) or "night", "게시",
+            owner.get(key) or chain.get(str(it.get("category") or "")) or _field_of_cat(str(it.get("category") or "")), "게시",
             it.get("title") or "", it.get("url") or "", 1, "pending-publish")
 
     # ⑤ 업무 보고(그날 한 일) — 생산·게시·접수·완료

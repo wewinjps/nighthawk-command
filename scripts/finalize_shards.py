@@ -77,6 +77,15 @@ def sync_base() -> str:
         return f"pull 생략({type(exc).__name__})"
 
 
+
+def _field_name(key: str) -> str:
+    """분야 키 → 화면 표기(대빵·믿음·나이트호크·새벽엔진). 원본은 field_budget."""
+    try:
+        import field_budget as FB
+        return FB.name_of(key)
+    except Exception:                                        # noqa: BLE001
+        return {"daebbang": "대빵", "faith": "믿음", "nighthawk": "나이트호크", "dawn": "새벽엔진"}.get(key, key)
+
 def load_json(path, default):
     try:
         with open(path, encoding="utf-8") as f:
@@ -165,6 +174,10 @@ def main() -> int:
     merged, carried, missing = [], [], []
     for cat in CATEGORY_ORDER:
         need = int(counts_cfg.get(cat, 0))
+        # 2026-12-16: 분야 예산이 0인 칸은 만들지도 채우지도 않는다 — 가짜 placeholder 로
+        # '39건 달성'처럼 보이게 하던 동작을 없앤다.
+        if need <= 0:
+            continue
         got = list(by_cat.get(cat) or [])
         if len(got) < need:
             seen = {str(it.get("id")) for it in got}
@@ -182,6 +195,23 @@ def main() -> int:
         merged.extend(got)
 
     pop_templates, pop_carried = [], False
+    # ── 2-b) 분야 예산 소진 처리 — 이번 회차 만든 카드를 분야별로 세어 둔다(2026-12-16)
+    field_doc = {}
+    try:
+        import field_budget as FBM
+        this_round = [it for doc in shards.values() for it in ((doc.get("items") or []) if isinstance(doc, dict) else [])]
+        FBM.commit(this_round or [], now)
+        FBM.write_summary(now)
+        field_doc = FBM.summary(now)
+    except Exception as _exc:                                  # noqa: BLE001 - 예산 기록 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 분야 예산 기록 생략: {type(_exc).__name__}: {_exc}")
+    # 각자 자기 것만 세는 독립 카운팅(대표 지시 2026-12-16)
+    try:
+        import app_count as AC
+        app_doc = AC.write()
+    except Exception as _exc:                                  # noqa: BLE001
+        print(f"[finalize] 독립 카운팅 생략: {type(_exc).__name__}: {_exc}")
+        app_doc = {"by_app": {}}
     if (shards.get("pop") or {}).get("ok") and (shards["pop"].get("pop_templates") or []):
         pop_templates = shards["pop"]["pop_templates"]
     elif prev.get("pop_templates"):
@@ -270,17 +300,23 @@ def main() -> int:
         max_parallel_n = len(TRACK_ORDER)
 
     tracks = []
+    # 트랙 → 분야(담당 앱). 2026-12-16: 전부 '나이트'로 찍던 것을 분야별로 나눈다.
+    TRACK_APPS = {"monitor": ["dawn"], "content": ["daebbang", "faith"], "brief": ["faith"],
+                  "affiliate": ["nighthawk"], "youtube": ["nighthawk"], "contests": ["dawn"],
+                  "discovery": ["dawn"], "pop": ["daebbang"]}
     for key in TRACK_ORDER:
         doc = shards.get(key) or {}
         ok = bool(doc.get("ok"))
         auto = (not ok) or bool(doc.get("fallback"))
         enabled = TRACKS[key]["idx"] <= max_parallel_n
+        apps = TRACK_APPS.get(key, [])
         tracks.append({
             "key": key,
             "name": TRACKS[key]["name"],
             "idx": TRACKS[key]["idx"],
-            # 담당 주체 — 무인 트랙은 전부 나이트(GitHub Actions)가 돌린다(화면 배지용).
-            "actor": "나이트",
+            # 담당 분야 — 무인 트랙은 GitHub Actions 가 돌리지만, 산출물의 주인은 분야다.
+            "actor": (_field_name(apps[0]) if apps else ""),
+            "apps": apps,
             "enabled": enabled,
             "state": ("완료" if ok else ("자동 복구" if auto else "대기")) if enabled else "대기",
             "percent": 100 if ok else (100 if auto and enabled else 0),
@@ -370,6 +406,9 @@ def main() -> int:
             "tracks_done": len(ok_tracks),
             "tracks_total": len(TRACK_ORDER),
             "quality": qrate,
+            # 2026-12-16: 하루 40건(10×4) — 회차가 아니라 '분야별 자기 숫자'로 본다.
+            "daily_target": (field_doc or {}).get("daily_total", 40),
+            "daily_produced": (field_doc or {}).get("used_total", 0),
         },
         "elapsed_ms": round((time.perf_counter() - t0) * 1000),
         "carried_categories": sorted(set(carried)),
@@ -648,6 +687,18 @@ def main() -> int:
         except Exception as exc:                          # noqa: BLE001
             print(f"[finalize] 자가 복구 원장 기록 실패(회차는 계속): {type(exc).__name__}: {exc}")
     status["selfheal"] = heal_summary
+
+    # ── 4-E2. 분야 예산·독립 카운팅 — 네 분야가 각자 자기 것만 센다(2026-12-16 대표 지시)
+    status["fields"] = field_doc or {}
+    status["by_app"] = (app_doc or {}).get("by_app") or {}
+    status["by_app_rule"] = (app_doc or {}).get("rule", "")
+    try:
+        status["round_by_app"] = {
+            k: sum(1 for it in merged if (str(it.get("field") or "") == k))
+            for k in ("daebbang", "faith", "nighthawk", "dawn")
+        }
+    except Exception:                                    # noqa: BLE001
+        status["round_by_app"] = {}
 
     # ── 4-F. 맥락 기억 갱신 — 다음 회차가 '무엇이 팔렸고 무엇이 막혔는지'를 알고 시작한다.
     try:

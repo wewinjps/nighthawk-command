@@ -82,7 +82,7 @@ def _chain_owners() -> dict:
     except Exception:                                        # noqa: BLE001
         div = {}
     raw = div.get("chain_sectors") or {}
-    names = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
+    names = {"daebbang": "대빵", "faith": "믿음", "nighthawk": "나이트호크", "dawn": "새벽엔진"}
     return {k: names.get(str(v), str(v)) for k, v in raw.items()}
 
 
@@ -92,8 +92,8 @@ def _subsectors() -> list[dict]:
         div = _load(os.path.join(DATA, "division.json"), {}) or {}
     except Exception:                                        # noqa: BLE001
         return []
-    names = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
-    emoji = {"dawn": "🦅", "faith": "🤖", "night": "🛰", "captain": "🦸"}
+    names = {"daebbang": "대빵", "faith": "믿음", "nighthawk": "나이트호크", "dawn": "새벽엔진"}
+    emoji = {"daebbang": "📦", "faith": "🤖", "nighthawk": "🛰", "dawn": "🌅"}
     out = []
     for s in (div.get("subsectors") or []):
         if not isinstance(s, dict):

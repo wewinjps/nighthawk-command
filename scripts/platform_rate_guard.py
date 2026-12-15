@@ -121,18 +121,9 @@ CAPS: dict[str, dict] = {
 #     night   = 🛰 나이트 — 외부 제휴 유입·전환 동선·고단가 외주/펀딩
 #     captain = 🦸 캡틴 — 실전 응대·개별 앱 섹터·기획서 초안
 OWNER: dict[str, str] = {
-    # 새벽 — 생산물을 그대로 내보내는 배포 채널
-    "blogger": "dawn", "telegraph": "dawn", "devto": "dawn", "hashnode": "dawn",
-    "youtube": "dawn", "youtube_happytree_music": "dawn", "youtube_elysian": "dawn",
-    "youtube_maeum": "dawn", "indexnow": "dawn",
-    # 믿음 — 장문 원고를 쓰고 검수하는 글 채널(게시 버튼은 피클)
-    "naver_blog": "faith", "tistory": "faith", "medium": "faith",
-    # 나이트 — 유입·전환·판매 채널
-    "instagram": "night", "tiktok": "night", "facebook": "night", "threads": "night",
-    "x": "night", "sns": "night", "pinterest": "night", "store": "night",
-    "smartstore": "night", "email": "night",
-    # 캡틴 — 접수·기획서·운영
-    "contest": "captain", "admin": "captain",
+    # 2026-12-16 대표 지시 — "캡틴(상용화)를 제외한 4종은 컨텐츠를 분야별 나눠 배정, 집중모드".
+    #   채널 소유권의 단일 진실 원천은 scripts/field_budget.py 다(여기서 숫자를 따로 정하지 않는다).
+    #   대빵=스토어 / 믿음=글·색인 / 나이트호크=영상·숏팜·제휴 / 새벽엔진=접수·제안·운영
 }
 
 # 채널별 실행 주체 — '누가 버튼/API 를 실제로 누르는가'. 자동화는 문안·한도까지.
@@ -148,8 +139,18 @@ EXEC: dict[str, str] = {
     "contest": "피클(접수·서명)", "admin": "피클",
 }
 
-OWNER_NAME = {"dawn": "새벽", "faith": "믿음", "night": "나이트", "captain": "캡틴"}
-OWNER_EMOJI = {"dawn": "🦅", "faith": "🤖", "night": "🛰", "captain": "🦸"}
+OWNER_NAME = {"daebbang": "대빵", "faith": "믿음", "nighthawk": "나이트호크", "dawn": "새벽엔진"}
+OWNER_EMOJI = {"daebbang": "📦", "faith": "🤖", "nighthawk": "🛰", "dawn": "🌅"}
+
+# 분야 예산(하루 10건 × 4분야 = 40건) — scripts/field_budget.py 가 원본.
+#   발행 단계에서도 같은 예산을 본다: 만들 때 10건, 올릴 때 10건이 어긋나지 않게 한다.
+try:
+    import field_budget as FB
+    OWNER.update(FB.OWNER)
+    ACTOR_DAILY = FB.DAILY_PER_FIELD
+except Exception:                                    # noqa: BLE001 - 예산 모듈이 없어도 채널 한도는 돈다
+    FB = None
+    ACTOR_DAILY = 10
 
 # 유튜브 4채널 성격 엄격 분리 — 다른 채널의 주제(ban)가 섞이면 그 채널에 올리지 않는다.
 PERSONA: dict[str, dict] = {
@@ -362,6 +363,24 @@ def usage(d: dict, key: str, day: str | None = None) -> dict:
     return {"count": int(row.get("count") or len(items)), "items": items}
 
 
+def field_usage(d: dict | None = None, day: str | None = None) -> tuple[dict, str]:
+    """오늘 분야별로 실제 올라간 건수 — 장부(platform-rate-guard.json)의 채널 기록을 분야로 묶는다.
+
+    돌려주는 값: ({"daebbang": 3, ...}, 규칙 설명). 숫자는 장부에만 있다(지어내지 않는다).
+    """
+    d = d if isinstance(d, dict) else load_ledger()
+    day = day or today()
+    rows = (d.get("days") or {}).get(day) or {}
+    out = {k: 0 for k in OWNER_NAME}
+    for ch, row in rows.items():
+        if not isinstance(row, dict):
+            continue
+        owner = OWNER.get(norm_key(ch))
+        if owner:
+            out[owner] = out.get(owner, 0) + int(row.get("count") or 0)
+    return out, f"분야별 하루 {ACTOR_DAILY}건 상한(장부 기준)"
+
+
 def _last_at(items: list[dict]) -> datetime | None:
     best = None
     for i in items:
@@ -409,6 +428,13 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
             return stop("owner", f"이 채널 담당은 {c.get('owner_name') or c['owner']} — "
                                  f"{OWNER_NAME.get(want, actor)} 중복 발행 금지(동종 카테고리 분담)")
         out["rules"].append({"rule": "owner", "ok": True, "why": f"담당 {c.get('owner_name')}"})
+        # 0-b) 분야별 하루 10건 — 만드는 양(생산)과 올리는 양(발행)을 같은 예산으로 센다.
+        field_used, _rule = field_usage(d)
+        if want and want in field_used and field_used[want] >= ACTOR_DAILY:
+            return stop("field_cap", f"{OWNER_NAME.get(want, want)} 오늘 {ACTOR_DAILY}건 달성"
+                                     f"({field_used[want]}건) — 더 올리지 않고 내일로 넘긴다")
+        out["rules"].append({"rule": "field_cap", "ok": True,
+                             "why": f"{OWNER_NAME.get(want, want)} {field_used.get(want, 0)}/{ACTOR_DAILY}"})
 
     # 1) 하루 상한
     if c["daily"] is not None:
@@ -496,20 +522,26 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
 
 
 def norm_actor(v) -> str:
-    """'새벽'·'나이트'·'night' 등을 4대 주체 키로 맞춘다."""
+    """'새벽'·'나이트'·'night' 등 예전 표기를 4분야 키로 맞춘다(field_budget.LEGACY 가 원본)."""
     s = str(v or "").strip().lower()
     if not s:
         return ""
     if s in OWNER_NAME:
         return s
-    if "새벽" in s or s in ("night", "nighthawk", "dawn", "auto"):
+    if FB is not None:
+        k = FB.field_of(s)
+        if k:
+            return k
+    if "새벽" in s or s in ("auto",):
         return "dawn"
-    if "믿음" in s or s in ("captain", "cap", "faith"):
+    if "믿음" in s:
         return "faith"
     if "나이트" in s:
-        return "night"
+        return "nighthawk"
+    if "대빵" in s:
+        return "daebbang"
     if "캡틴" in s:
-        return "captain"
+        return "dawn"                      # 캡틴(상용화)은 무인 분업에서 빠졌다 — 운영 채널(dawn)로 본다
     return ""
 
 

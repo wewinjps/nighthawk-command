@@ -185,6 +185,20 @@ def run_track(track: str) -> dict:
                 shard["done"] = shard["target"]
                 shard["note"] = "주 1회 생성 주기 — 새로 만들지 않음 (다음 생성 %s)" % (cad.get("next_pop_gen_at") or "미정")
         else:
+            # 2026-12-16: 분야 예산이 0인 회차는 만들지 않는다(0건이 정상) — 빈 샤드를 정상으로 남긴다.
+            if target_of(track) <= 0:
+                shard["ok"] = True
+                shard["target"] = 0
+                shard["done"] = 0
+                shard["note"] = "오늘 분야 목표 달성 — 이 트랙은 새로 만들지 않음(예산 0)"
+                shard["finished_at"] = datetime.now(KST).isoformat(timespec="seconds")
+                shard["elapsed_ms"] = round((time.perf_counter() - t0) * 1000)
+                os.makedirs(SHARD_DIR, exist_ok=True)
+                with open(os.path.join(SHARD_DIR, f"{track}.json"), "w", encoding="utf-8") as f:
+                    json.dump(shard, f, ensure_ascii=False, separators=(",", ":"))
+                    f.write("\n")
+                print(f"[track] {track}({TRACKS[track]['name']}) 예산 0 — 생성 생략")
+                return shard
             # 브리핑은 환율·블로그·티스토리 실측이 필요하다. 나머지는 정적 자료에서 나온다.
             content, shift, tries = build_with_fallback(real_market=(track == "brief"))
             cats = TRACKS[track]["categories"]

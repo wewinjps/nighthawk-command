@@ -43,6 +43,8 @@ PERSONAL_PATTERNS = [
 ]
 # 본문이 이보다 짧으면 '카드'로 보지 않는다(껍데기 목록 금지)
 MIN_BODY = 120
+# 내부 요약·브리핑은 짧은 것이 정상 — 분량 검사에서 뺄다(2026-12-16: 118자 브리핑이 계속 격리되던 원인)
+INTERNAL_CATS = ("brief", "summary", "run-summary")
 
 
 def now_kst() -> datetime:
@@ -115,9 +117,11 @@ def scan(items: list, *, banned=(), doc: dict | None = None) -> tuple[list, list
     """항목별 정적 검사 — 통과분과 격리분을 나눈다.
 
     검사: 본문 길이 / 금칙 표현 / 개인정보·비밀값 / 같은 회차 중복(제목·id) / 격리 원장
+    중복은 격리하지 않고 이번 회차에서만 빼다(중복 목록은 호출자가 기록).
     """
     doc = doc or {"items": {}}
     clean, rejected, seen_keys, seen_titles = [], [], set(), set()
+    duplicate: list = []
     for it in (items or []):
         if not isinstance(it, dict):
             continue
@@ -126,7 +130,7 @@ def scan(items: list, *, banned=(), doc: dict | None = None) -> tuple[list, list
         title = str(it.get("title") or "").strip()
         if not title:
             why = "제목 없음"
-        elif len(body.strip()) < MIN_BODY:
+        elif len(body.strip()) < MIN_BODY and str(it.get("category") or "") not in INTERNAL_CATS:
             why = f"본문 {len(body.strip())}자(최소 {MIN_BODY}자)"
         if not why:
             hit = [w for w in banned if w and w in (title + " " + body)]
@@ -144,11 +148,18 @@ def scan(items: list, *, banned=(), doc: dict | None = None) -> tuple[list, list
         key = str(it.get("id") or "")
         tkey = re.sub(r"\s+", "", title)
         if not why and ((key and key in seen_keys) or (tkey and tkey in seen_titles)):
-            why = "이번 회차 중복"
+            # 2026-12-16: 같은 회차 중복은 '결함'이 아니다 — 이번 회차에서만 빼고, 격리 원장에는
+            #   남기지 않는다. (예전에는 제목이 매 회차 같은 카드가 영구 격리되어 그 칸이 계속 비었다)
+            duplicate.append({"id": it.get("id"), "title": title[:80], "category": str(it.get("category") or "")})
+            continue
         if not why:
             q, rec = is_quarantined(doc, it)
             if q:
-                why = "격리 중(" + str(rec.get("reason") or "")[:60] + ")"
+                base = str(rec.get("reason") or "").strip()
+                # 사유가 '격리 중(격리 중(...))'처럼 겹쳐 쌓이지 않게 원인만 남긴다.
+                while base.startswith("격리 중(") and base.endswith(")"):
+                    base = base[len("격리 중("):-1].strip()
+                why = "격리 중(" + base[:60] + ")"
         if why:
             rejected.append({"id": it.get("id"), "title": title[:80], "why": why,
                              "category": str(it.get("category") or "")})
@@ -158,6 +169,7 @@ def scan(items: list, *, banned=(), doc: dict | None = None) -> tuple[list, list
             seen_keys.add(key)
         if tkey:
             seen_titles.add(tkey)
+    scan.last_duplicates = duplicate       # 호출자가 샤드에 남길 수 있게
     return clean, rejected
 
 

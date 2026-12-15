@@ -210,6 +210,22 @@ def main() -> int:
     by_platform: dict[str, int] = {}
     for x in recent:
         by_platform[x["platform"]] = by_platform.get(x["platform"], 0) + 1
+    # 2026-12-16 대표 지시: "카운팅은 각자 한 것을 각자가 체크" — 플랫폼을 4분야로 나눠 따로 센다.
+    try:
+        import app_count as AC
+        field_of = AC.PLATFORM_TO_FIELD
+    except Exception:                                          # noqa: BLE001
+        field_of = {}
+    by_app: dict[str, dict] = {}
+    for x in recent:
+        f = field_of.get(str(x.get("platform") or ""))
+        if not f:
+            continue
+        slot = by_app.setdefault(f, {"key": f, "today": 0, "recent": 0, "platforms": {}})
+        slot["recent"] += 1
+        slot["platforms"][x["platform"]] = slot["platforms"].get(x["platform"], 0) + 1
+        if str(x.get("date") or today) == today:
+            slot["today"] += 1
     doc = {
         "schema": 2,
         "updated_at": now().isoformat(timespec="seconds"),
@@ -220,6 +236,8 @@ def main() -> int:
         "recent_days": a.days,
         "recent_count": len(recent),
         "by_platform": dict(sorted(by_platform.items(), key=lambda kv: -kv[1])),
+        "by_app": by_app,
+        "by_app_rule": "분야별 실적은 자기 사이트에 올린 것만 센다(합산하지 않는다).",
         "items_today": today_items,
         "items_recent": recent[:200],
         "products": products_registered(),

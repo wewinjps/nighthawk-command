@@ -573,7 +573,7 @@ def build(slot: int | None = None, now: datetime | None = None) -> dict:
     # ── DISTRIBUTION ────────────────────────────────────────────────────────
     dist_rows = []
     for r in gs["channels"]:
-        if r["owner"] not in ("night", "dawn", "faith", "captain"):
+        if r["owner"] not in ("daebbang", "nighthawk", "dawn", "faith"):   # 4분야(2026-12-16)
             continue
         if r["group"] not in ("shortform", "sns", "pin", "blog", "video", "store"):
             continue

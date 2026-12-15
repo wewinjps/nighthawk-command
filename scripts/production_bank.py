@@ -4389,7 +4389,7 @@ def build_youtube_packages(slot: int, now: datetime | None = None, wave: int = 1
     회차 안에서 3겹을 돌리므로 겹마다 slot 이 달라져 테마·가사·장면이 바뀐다(24건/회차).
     """
     now = now or datetime.now(KST)
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     items: list = []
 
     def add(ch: dict, kind: str, title: str, body: str, tags: list, est: int, cta_label: str) -> None:
@@ -5316,7 +5316,7 @@ def build_coupang_packs(slot: int, now: datetime | None = None, wave: int = 1) -
     고지 문구(공정위 대가성 표기)와 비체험 허위후기 금지 원칙은 모든 카드에 그대로 붙는다.
     """
     now = now or datetime.now(KST)
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     base = slot + (wave - 1) * 2      # 겹마다 두 칸씩 밀어 같은 회차 안 중복 상품 제거
     a, b = _dk_pick(base, 2)
     g, h = _ok_pick(base, 2)
@@ -5647,7 +5647,7 @@ AFFILIATE_CATEGORY_LABEL = "해외 제휴·광고수익 무인화 (아마존·K-
 def build_affiliate_packs(slot: int, now: datetime | None = None) -> list:
     """해외 제휴·광고수익 파이프라인 카드 2건 — 6각도를 회차마다 두 칸씩 돌린다(3회차=6시간에 한 바퀴)."""
     now = now or datetime.now(KST)
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     items = []
     for k in range(2):
         fn = AFFILIATE_ANGLES[(slot * 2 + k) % len(AFFILIATE_ANGLES)]
@@ -5678,12 +5678,35 @@ CATEGORY_LABEL = {
     "brief": "오늘의 계산 브리핑",
 }
 
-# 2026-12-13 대표 지시: "쿠팡파트너스와 동종 제휴 업계를 주력으로 최대치로" — 제휴 비중을 10→16건으로 올린다.
-CATEGORY_COUNT = {"content": 6, "storefront": 3, "contest": 4, "growth": 5,
-                  "youtube": 3, "coupang": 12, "affiliate": 4, "brief": 2}
-RUNS_PER_DAY = 12                     # 2시간 주기 12회
-PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 28건/회차 — '핵심 묶음'
-PER_DAY_TOTAL = PER_RUN_TOTAL * RUNS_PER_DAY   # 336건/일 상한
+# 2026-12-16 대표 지시: "하루 성공입점률 일단 10개씩 총 4군데 총합40개"
+#   → 회차마다 정해진 양을 찍어내는 모드를 끄고, **분야별 하루 10건 예산**안에서만 만든다.
+#   실제 숫자는 scripts/field_budget.py(원장)에서 온다 — 여기서는 기본값만 둔다.
+BASE_CATEGORY_COUNT = {"content": 2, "storefront": 1, "contest": 1, "growth": 1,
+                       "youtube": 1, "coupang": 1, "affiliate": 1, "brief": 1}
+try:                                     # 분야 예산 모듈 — 없으면 기존 회차 단위로 계속 돈다
+    import field_budget as FB
+    import faith_bank as FTH
+    FIELD_PLAN = FB.plan()
+    CATEGORY_COUNT = FB.plan_categories()
+    # content 칸은 대빵(상품)·믿음(블로그)이 나눠 쓴다 — 카드마다 field 가 이미 붙어 오므로
+    # 기본값은 대빵(상품 은행)으로 두고, 믿음 카드는 생성기가 field='faith' 를 직접 단다.
+    FIELD_OF = {s["category"]: s["field"] for s in FIELD_PLAN["slots"] if s["category"] != "content"}
+    FIELD_DEFAULT_CONTENT = "daebbang"
+    FIELD_SLOTS = FB.slots_for
+    FIELD_SERIAL = lambda field: (FB.load_day()["fields"].get(field) or {}).get("used", 0)
+    FIELD_ENABLED = True
+    assert sum(CATEGORY_COUNT.values()) <= FB.FIELDS_TOTAL
+except Exception as _fb_exc:             # noqa: BLE001 - 예산 모듈이 깨져도 생산 자체를 멈추지 않는다
+    FB = FTH = None
+    FIELD_PLAN = {"counts": {}, "slots": [], "fields": {}, "remaining": {}, "skipped": {}, "total": 0}
+    CATEGORY_COUNT = dict(BASE_CATEGORY_COUNT)
+    FIELD_OF = {}
+    FIELD_DEFAULT_CONTENT = "daebbang"
+    FIELD_ENABLED = False
+    print(f"[production] 분야 예산 미적용({type(_fb_exc).__name__}: {_fb_exc}) — 기본 회차 설정으로 돈다")
+RUNS_PER_DAY = 12                     # (구) 2시간 주기 12회 — 지금은 field_budget 이 하루 40건을 센다
+PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 이번 회차 생산 건수(=분야 예산이 정한 만큼)
+PER_DAY_TOTAL = FB.FIELDS_TOTAL if FIELD_ENABLED else PER_RUN_TOTAL * RUNS_PER_DAY  # 40건/일 상한
 
 # ── 2026-12-12 대표 지시: 생산량(2,000건) → 고품질·실제 업로드 중심으로 전면 재편 ──
 #  · 3겹(초안/실행/점검)을 '카드 3장'으로 복제하지 않고, 한 장 안의 3단계(▸초안/▸실행/▸점검)로 합쳤다.
@@ -6698,7 +6721,7 @@ GLOBAL_ANGLES = [
 
 def build_global_discovery(slot: int, now: datetime) -> dict:
     """회차마다 글로벌 무인자동화 수익원 1건을 새로 발굴한다(같은 각도는 12회차 뒤 재등장)."""
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     title, market, url, angle, product, money = GLOBAL_ANGLES[slot % len(GLOBAL_ANGLES)]
     body = "\n".join([
         "▸ 시작",
@@ -6828,7 +6851,7 @@ def build_classic_demand(slot: int, now: datetime) -> list[dict]:
             "- 7일 뒤 조회·클릭·구매를 표로 남기고, 팔린 문장·안 팔린 문장을 한 줄씩 기록해 다음 권 구성에 반영한다.",
         ])
         out.append({
-            "id": "cd-%s-%s" % (gid or "x", now.strftime('%m%d%H')),
+            "id": "cd-%s-%s" % (gid or "x", now.strftime('%m%d%H%M')),
             "kind": "번역·해설 장",
             "category": "content",
             "track": "번역 명저",
@@ -6853,7 +6876,7 @@ def build_funding_scan(slot: int, now: datetime) -> dict:
     금액·마감일은 적지 않는다(확인 전 단정 금지). 대신 '무엇을 보고 무엇을 남기는지'를
     정해 두어, 다음 회차에 같은 공고를 다시 조사하는 일이 없게 한다.
     """
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     order = [FUNDING_PORTALS[(slot + i) % len(FUNDING_PORTALS)] for i in range(len(FUNDING_PORTALS))]
     focus = order[0]
     rows = "\n".join(f"| {name} | {url} | {what} |" for name, url, what in order)
@@ -6932,7 +6955,7 @@ def referral_cycle(now: datetime | None = None) -> dict:
 
 def build_referral(slot: int, now: datetime) -> dict:
     """피클 친구추천 카드 — 실제 초대 링크(2026-12-12 확인)를 문구에 그대로 넣는다."""
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     title, intro = REFERRAL_ANGLES[slot % len(REFERRAL_ANGLES)]
     place = REFERRAL_SLOTS[slot % len(REFERRAL_SLOTS)]
     cyc = referral_cycle(now)
@@ -7000,10 +7023,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     2026-12-12 대표 지시(#30104)로 쿠팡 2트랙을 6→8건(중점)으로, 해외 제휴·광고수익을 2건 신설했다.
     """
     now = now or datetime.now(KST)
-    stamp = now.strftime('%m%d%H')
+    stamp = now.strftime('%m%d%H%M')
     items: list = []
 
-    def add(track: str, o: dict, category: str, kind: str | None = None, **extra) -> None:
+    def add(track: str, o: dict, category: str, kind: str | None = None, field: str | None = None, **extra) -> None:
         wslot = slot
         parts = []
         for w in WAVES_MERGED:
@@ -7038,6 +7061,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             "id": f"pr-{o['id']}-{stamp}",
             "kind": kind or o.get("kind") or "초안",
             "category": category,
+            # 2026-12-16: 어느 분야가 만든 카드인가 — 예산·검수·화면이 이 값으로 4분업을 센다.
+            "field": field or FIELD_OF.get(category) or o.get("field") or (
+                FIELD_DEFAULT_CONTENT if category == "content" else ""),
             "track": track,
             "title": o["title"],
             "body": _contest_body(o, body) if category == "contest" else body,
@@ -7112,8 +7138,25 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         ("growth", GROWTH, GROWTH_TRACKS, "growth"),
     ):
         by_id = {o["id"]: o for o in bank}
-        # 성장 칸은 은행 3 + 피클 친구추천 1 + 글로벌 무인자동화 발굴 1 = 5칸이다.
-        need_n = CATEGORY_COUNT[cat] - (2 if cat == "growth" else 0)
+        # 성장 칸은 은행 카드 + 피클 친구추천·글로벌 발굴·지원금 탐색(최대 3)로 구성된다.
+        # 2026-12-16: 분야 예산이 작아져(회차 1건 수준) '음수 칸'이 생기지 않게 보정한다.
+        extra_growth = min(3, max(0, int(CATEGORY_COUNT.get("growth", 0)))) if cat == "growth" else 0
+        need_n = max(0, int(CATEGORY_COUNT[cat]) - extra_growth)
+        # 내용 칸은 두 분야가 나눠 쓴다 — 대빵(전자책·템플릿 상품) + 믿음(블로그·SEO 가이드).
+        if cat == "content" and FIELD_ENABLED:
+            slot_map = FIELD_SLOTS("content") or {}
+            faith_n = int(slot_map.get("faith") or 0)
+            need_n = max(0, int(CATEGORY_COUNT["content"]) - faith_n)
+            if faith_n and FTH is not None:
+                for card in FTH.build_cards(faith_n, FIELD_SERIAL("faith"), now):
+                    card["field"] = "faith"
+                    card["up"] = upload_plan("content", card.get("track") or "블로그")
+                    card["quality"] = quality_of(card)
+                    items.append(card)
+            if not need_n:
+                continue
+        elif need_n <= 0:
+            continue
         if cat in ("content", "storefront") and PB is not None:
             # 상품 은행 — 회차마다 다른 상품이 나오고, 본문은 product_brain 이 상품 설계로 만든다.
             offset = 0 if cat == "content" else 3
@@ -7161,34 +7204,46 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
                 add(_track_of(o, tracks), o, cat)
         if cat == "growth":
-            add("피클 친구추천", build_referral(slot, now), "growth", "친구추천 팩")
-            add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴")
-            add("지원금·정책 공고", build_funding_scan(slot, now), "growth", "지원금 탐색")
+            # 분야 예산이 허용한 만큼만 보강 카드를 붙인다(예전처럼 회차마다 3장 고정 금지).
+            left = int(CATEGORY_COUNT.get("growth", 0))
+            for label, maker, kind in (
+                ("피클 친구추천", build_referral, "친구추천 팩"),
+                ("🌐 글로벌 무인자동화", build_global_discovery, "글로벌 발굴"),
+                ("지원금·정책 공고", build_funding_scan, "지원금 탐색"),
+            ):
+                if left <= 0:
+                    break
+                add(label, maker(slot, now), "growth", kind, field="dawn")
+                left -= 1
             # 피클 홍보 영상/카드 생성 비활성화 (2026-12-12 #32039 대표 지시)
 
-    # 유튜브 — 회차마다 3건, 3채널 각 1건(그 채널의 대표 상품을 회차에 맞춰 돌린다).
+    # 유튜브 — 분야 예산이 허용한 만큼만(2026-12-16: 회차 3건 고정 → 하루 10건 안에서).
     yt_all = build_youtube_packages(slot, now)
     by_ch: dict[str, list] = {}
     for it in yt_all:
         by_ch.setdefault(it.get("channel") or it.get("track") or "", []).append(it)
     picked = []
+    yt_limit = min(YT_PER_RUN_LIMIT, int(CATEGORY_COUNT.get("youtube", 0)))
     for n, (ch, group) in enumerate(by_ch.items()):
-        if len(picked) >= YT_PER_RUN_LIMIT:
+        if len(picked) >= yt_limit:
             break
         picked.append(group[(slot + n) % len(group)])
     for it in picked:
         it["up"] = upload_plan("youtube", it.get("track", ""))
         it["quality"] = quality_of(it)
+        it.setdefault("field", "nighthawk")
         items.append(it)
-    # 쿠팡파트너스 2트랙 — 중점 모드: 국내 4 + 해외 4, 회차마다 18종 풀에서 상품이 바뀐다
-    for it in build_coupang_packs(slot, now):
+    # 쿠팡파트너스 2트랙 — 분야 예산이 정한 만큼만
+    for it in build_coupang_packs(slot, now)[:max(0, int(CATEGORY_COUNT.get("coupang", 0)))]:
         it["up"] = upload_plan("coupang", it.get("track", ""))
         it["quality"] = quality_of(it)
+        it.setdefault("field", "nighthawk")
         items.append(it)
-    # 해외 제휴·광고수익 무인화 — 아마존·K-뷰티·네트워크·추가 사이트 (회차 2건)
-    for it in build_affiliate_packs(slot, now):
+    # 해외 제휴·광고수익 무인화 — 분야 예산이 정한 만큼만
+    for it in build_affiliate_packs(slot, now)[:max(0, int(CATEGORY_COUNT.get("affiliate", 0)))]:
         it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
+        it.setdefault("field", "nighthawk")
         items.append(it)
     # 💵 글로벌 달러 틈새(8대 수익 사냥꾼 데스크) — 회차마다 3건을 돌린다 (2026-12-15 대표 지시)
     #   채널 조건·사람 손 구간·금지 항목의 단일 진실 원천은 scripts/revenue_desk.py 다.
@@ -7196,7 +7251,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     try:
         import revenue_desk as RD  # noqa: WPS433
         for spec in RD.build_venue_cards(slot, now):
-            add(f"💵 달러 틈새 · {spec.get('venue_key')}", spec, "growth", "달러 틈새")
+            if int(CATEGORY_COUNT.get("growth", 0)) - sum(
+                    1 for x in items if x.get("category") == "growth") <= 0:
+                break
+            add(f"💵 달러 틈새 · {spec.get('venue_key')}", spec, "growth", "달러 틈새", field="dawn")
     except Exception as _exc:                            # noqa: BLE001 - 데스크가 없어도 회차는 돈다
         print(f"[production] 달러 틈새 카드 건너뜀: {type(_exc).__name__}: {_exc}")
     # 🔗 마지막 링크 관문 — 쿠팡·동종 제휴 카드는 **본문 + 댓글창** 클릭 링크가 둘 다 있어야 나간다.
@@ -7212,7 +7270,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["body"] = body + aff_link_pair(link, en=(it.get("category") == "affiliate"))
         it["quality"] = quality_of(it)
     # 마지막 관문 — 개인 생활 상업화 0건 · TOP50 주제만 (2026-12-13 대표 지시)
-    items = apply_universe_gate(items, slot=slot, now=now)
+    #   보충 상한도 분야 예산을 따른다(예산이 0인 회차에 6건을 지어내지 않는다).
+    items = apply_universe_gate(items, slot=slot, now=now,
+                                min_content=max(0, int(CATEGORY_COUNT.get("content", 0))),
+                                min_growth=max(0, int(CATEGORY_COUNT.get("growth", 0))))
     return items
 
 
@@ -7258,7 +7319,7 @@ def _top50_growth_cards(n: int, t50: dict, now: datetime) -> list:
             f"▸ 점검\n- 7일 뒤 답장률·계약 여부를 표로 남기고, 안 되면 다음 3곳으로 넘어간다"
         )
         out.append({
-            "id": f"top50-g{i + 1}-{now.strftime('%m%d%H')}",
+            "id": f"top50-g{i + 1}-{now.strftime('%m%d%H%M')}",
             "kind": "TOP50 영업", "category": "growth", "track": f"TOP50 · {ko} 판로",
             "title": f"TOP50 {ko} — 판매처·제휴 3곳 접촉 카드",
             "body": body, "tags": [ko, "TOP50", "제휴", "판로"],
@@ -7270,7 +7331,8 @@ def _top50_growth_cards(n: int, t50: dict, now: datetime) -> list:
     return out
 
 
-def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = None, min_content: int = 6) -> list:
+def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = None, min_content: int = 6,
+                        min_growth: int = 0) -> list:
     """생산 라인의 마지막 관문 — 개인 생활 차단 + TOP50 주제 제한 + 부족분 보충."""
     import security_gate as SG
     try:
@@ -7313,6 +7375,7 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
                     continue
                 sp = PB.spec(idea["title"], idea.get("tags"))
                 out.append({"id": idea["id"], "kind": "상품", "category": "content",
+                            "field": "daebbang",
                             "title": idea["title"], "body": PB.render_listing(sp),
                             "tags": idea.get("tags") or [], "cta": [], "est_min": 40,
                             "made_at": now.isoformat(timespec="seconds"),
@@ -7328,10 +7391,13 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
                 idea["quality"] = quality_of(idea)
                 idea["gate"] = {"personal": "ok", "top50": "TOP50 보충"}
                 out.append(idea)
-    # 발굴(growth)는 회차 최소 5건 — 개인 사업장 카드가 빠진 자리를 TOP50 영업 카드로 채운다.
-    if T50 and sum(1 for x in out if x.get("category") == "growth") < 5:
-        need_g = 5 - sum(1 for x in out if x.get("category") == "growth")
-        out.extend(_top50_growth_cards(need_g, t50, now))
+    # 발굴(growth) 보충도 분야 예산을 넘지 않는다(2026-12-16: '회차 최소 5건' 고정 폐지).
+    if T50 and sum(1 for x in out if x.get("category") == "growth") < int(min_growth or 0):
+        need_g = int(min_growth) - sum(1 for x in out if x.get("category") == "growth")
+        extra = _top50_growth_cards(need_g, t50, now)
+        for x in extra:
+            x.setdefault("field", "dawn")
+        out.extend(extra)
     return out
 
 def _track_of(o: dict, tracks: list) -> str:
