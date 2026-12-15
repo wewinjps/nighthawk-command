@@ -1,7 +1,79 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T23:59:40+09:00",
+  "updated_at": "2026-12-16T00:10:42+09:00",
   "items": [
+    {
+      "at": "2026-12-16T00:10:42+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 195,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:10:13+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 721,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:10:12+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 32688,
+      "err": "너무 짧음(656자)",
+      "quality": "너무 짧음(656자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:09:38+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 145,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:09:38+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 96,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:09:38+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 5488,
+      "err": "너무 짧음(510자)",
+      "quality": "너무 짧음(510자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:09:33+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 2110,
+      "err": "너무 짧음(523자)",
+      "quality": "너무 짧음(523자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T00:09:30+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 919,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T23:59:40+09:00",
       "engine": "groq-gptoss-20b",
@@ -3528,78 +3600,6 @@
       "ms": 1992,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:44:57+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 54,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:44:57+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 132,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:39:02+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 11359,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:38:47+09:00",
-      "engine": "openrouter-auto-free",
-      "ok": false,
-      "ms": 14121,
-      "err": "빈 응답(reasoning만 소모)",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:38:33+09:00",
-      "engine": "openrouter-lfm3",
-      "ok": false,
-      "ms": 56,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:38:32+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 2686,
-      "err": "너무 짧음(402자)",
-      "quality": "너무 짧음(402자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:38:30+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 3400,
-      "err": "너무 짧음(1045자)",
-      "quality": "너무 짧음(1045자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:38:25+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 267,
-      "err": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details",
-      "quality": "",
       "stage": "gen"
     }
   ]
