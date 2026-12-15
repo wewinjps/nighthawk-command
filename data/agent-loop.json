@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T10:11:58+09:00",
+ "updated_at": "2026-12-15T10:15:50+09:00",
  "run": {
-  "id": "49435289585",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49435289585",
-  "event": "workflow_dispatch",
+  "id": "49436232125",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49436232125",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -13,41 +13,14 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
-  "promoted": 1,
+  "picked": 0,
+  "attempted": 0,
+  "repaired": 0,
+  "promoted": 0,
   "still_open": 0,
   "closed": 0
  },
- "attempts": [
-  {
-   "id": "pp-20261215-0597-coup-1-14121509",
-   "title": "①국내 직구 핀·숏폼 보조 세트 — 파이롯트 키레나 형광펜 5색 세트, 베이직 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-   "before": 90,
-   "after": 100,
-   "retries": 2,
-   "outcome": "승격(100점)",
-   "did": [
-    "창작 리라이팅 시도(74점) — 개선 없음/엔진 대기",
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-35-flash-lite · 검증 gemini-35-flash-lite · 0→93"
-   ],
-   "missing": [],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-35-flash-lite",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 0,
-    "score_after": 93,
-    "gain": 93,
-    "revised": true,
-    "ms": 21826
-   }
-  }
- ],
+ "attempts": [],
  "open": [],
  "closed": [],
  "retries": {
@@ -67,5 +40,5 @@
    "last": "2026-12-15T09:59:58+09:00"
   }
  },
- "secs": 71.7
+ "secs": 0.0
 }
