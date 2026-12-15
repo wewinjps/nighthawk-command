@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T02:09:06+09:00",
+  "updated_at": "2026-12-16T02:18:23+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,30 +47,30 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 1,
+      "count": 0,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 42,
+      "count": 44,
       "hint": "100점 통과 · 무인 배포"
     },
     {
       "key": "blocked",
       "label": "처리불능·피클 돌파 대기",
       "role": "피클",
-      "count": 5,
+      "count": 4,
       "hint": "로그인·캡차·접수 — 24시간 상시 돌파"
     }
   ],
   "counts": {
     "scored": 49,
-    "perfect": 42,
-    "regenerate": 1,
+    "perfect": 44,
+    "regenerate": 0,
     "hold": 0,
-    "blocked": 5,
+    "blocked": 4,
     "done": 1,
     "closed": 0,
     "repaired": 3,
@@ -81,59 +81,30 @@
     "completed": 3,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 3,
+    "score_up": 2,
     "items": [
       {
-        "id": "pp-20261216-0128-cont-0-on121602",
-        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+        "id": "pp-20261216-0137-cont-0-rm121602",
+        "title": "2026 지역 중소기업 숏폼 영상 공모전 『우리 지역 알짜 챔피언』 — AI 영상 1편",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "id": "pp-20261216-0137-cont-1-ck121602",
+        "title": "전세 계약 체크리스트 + 특약 문구 — 5분 점검 12항목",
         "before": 85,
         "after": 100
       },
       {
-        "id": "pp-20261216-0128-cont-1-on121602",
-        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
-        "before": 85,
-        "after": 100
-      },
-      {
-        "id": "pp-20261216-0128-cont-1-fi121602",
-        "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
+        "id": "pp-20261216-0137-cont-1-00121602",
+        "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
         "before": 85,
         "after": 100
       }
     ]
   },
   "closed": [],
-  "regen": [
-    {
-      "id": "pp-20261216-0079-coup-1-14121601",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 칼디 포션 커피 무설탕 10개입x2봉, 18g (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "platform": "틱톡",
-      "platform_key": "tiktok",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 90,
-      "missing": [
-        "창작 완성도 74점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    }
-  ],
+  "regen": [],
   "hold": [],
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
