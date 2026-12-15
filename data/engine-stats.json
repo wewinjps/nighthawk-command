@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
     "ok": 57,
-    "fail": 133,
+    "fail": 136,
     "avg_ms": 681,
-    "last_at": "2026-12-15T11:19:54+09:00",
+    "last_at": "2026-12-15T11:29:27+09:00",
     "quality": "ok",
     "last_ok_at": "2026-12-15T11:18:57+09:00",
-    "success_rate": 0.3,
+    "success_rate": 0.295,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T11:19:54+09:00"
+    "resolved_at": "2026-12-15T11:29:27+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -26,16 +26,16 @@
   },
   "groq-gptoss-120b": {
     "ok": 81,
-    "fail": 196,
+    "fail": 198,
     "avg_ms": 2302,
     "last_ok_at": "2026-12-15T11:08:54+09:00",
-    "success_rate": 0.292,
-    "last_at": "2026-12-15T11:19:12+09:00",
-    "last_error": "",
-    "quality": "ok",
+    "success_rate": 0.29,
+    "last_at": "2026-12-15T11:29:40+09:00",
+    "last_error": "너무 짧음(486자)",
+    "quality": "너무 짧음(486자)",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T11:19:12+09:00"
+    "resolved_at": "2026-12-15T11:28:41+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -51,27 +51,27 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 282,
-    "fail": 87,
-    "avg_ms": 2754,
-    "last_ok_at": "2026-12-15T11:19:53+09:00",
-    "success_rate": 0.764,
-    "last_at": "2026-12-15T11:20:02+09:00",
-    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "ok": 291,
+    "fail": 91,
+    "avg_ms": 2739,
+    "last_ok_at": "2026-12-15T11:29:55+09:00",
+    "success_rate": 0.762,
+    "last_at": "2026-12-15T11:29:55+09:00",
+    "last_error": "",
+    "resolved_error": "너무 짧음(524자)",
     "resolved": "이후 호출 성공",
     "quality": "ok"
   },
   "gemini-31-flash-lite": {
-    "ok": 274,
-    "fail": 57,
-    "avg_ms": 3345,
-    "last_ok_at": "2026-12-15T11:19:54+09:00",
-    "success_rate": 0.828,
-    "last_at": "2026-12-15T11:19:54+09:00",
+    "ok": 286,
+    "fail": 60,
+    "avg_ms": 3349,
+    "last_ok_at": "2026-12-15T11:29:55+09:00",
+    "success_rate": 0.827,
+    "last_at": "2026-12-15T11:29:55+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "같은 구절 되풀이",
+    "resolved_error": "너무 짧음(508자)",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
@@ -223,15 +223,15 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
-    "ok": 830,
-    "fail": 813,
-    "avg_ms": 9761,
-    "last_ok_at": "2026-12-15T09:54:02+09:00",
+    "ok": 831,
+    "fail": 814,
+    "avg_ms": 9755,
+    "last_ok_at": "2026-12-15T11:29:27+09:00",
     "success_rate": 0.505,
-    "last_at": "2026-12-15T10:28:59+09:00",
+    "last_at": "2026-12-15T11:29:53+09:00",
     "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'meta/muse-ember-1.1:free is temporarily rate-limited upst",
+    "last_error": "너무 짧음(487자)",
+    "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
   "openrouter-nemotron35-lightning": {
