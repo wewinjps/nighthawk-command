@@ -12,10 +12,12 @@ name: Nighthawk Autopilot
 #       (standard 30분 · fast 15분 · turbo 10분)로 gate 잡이 판단한다.
 on:
   schedule:
-    # 후보를 촘촘히 띄운다 — 실제 실행은 gate 가 간격으로 판단하므로, 후보가 많을수록 GitHub 스케줄러가
-    # 늦게 띄우거나 한 번 건너뛰어도 설정 간격에 가깝게 회차가 돈다(건너뛴 후보는 5초짜리 gate 만 돈다).
-    - cron: "*/5 * * * *"
-    - cron: "3,13,23,33,43,53 * * * *"
+    # 2026-12-15 수정: 후보를 5분 간격으로 촘촘히(하루 384회) 띄우면 GitHub 의 동시성 규칙 때문에
+    #   같은 그룹에 새 회차가 대기하면 **앞서 대기 중(pending)이던 회차가 취소**됩니다.
+    #   실제 관측: 07:56~08:00 에 dynamic 회차 5건이 연속 cancelled, 정상 완주는 수동 dispatch 뿐이었습니다.
+    #   회차 하나가 5~7분이라 5분 간격은 구조적으로 자기 회차를 잡아먹습니다.
+    #   → 백업용 30분 간격 1줄만 두고, 실제 10분 케이던스는 외부 디스패처(workflow_dispatch)가 만듭니다.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       max_parallel:
