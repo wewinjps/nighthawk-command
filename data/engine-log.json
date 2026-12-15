@@ -1,7 +1,34 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T21:28:17+09:00",
+  "updated_at": "2026-12-15T21:28:23+09:00",
   "items": [
+    {
+      "at": "2026-12-15T21:28:23+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 45,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T21:28:23+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 61,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-15T21:28:23+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 54,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T21:28:17+09:00",
       "engine": "groq-gptoss-20b",
@@ -3573,33 +3600,6 @@
       "ms": 13662,
       "err": "빈 응답(reasoning만 소모)",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:17:46+09:00",
-      "engine": "openrouter-lfm3",
-      "ok": false,
-      "ms": 99,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:17:46+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 2399,
-      "err": "너무 짧음(596자)",
-      "quality": "너무 짧음(596자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T15:17:43+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 5860,
-      "err": "너무 짧음(645자)",
-      "quality": "너무 짧음(645자)",
       "stage": "gen"
     }
   ]
