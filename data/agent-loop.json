@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T13:28:40+09:00",
+ "updated_at": "2026-12-15T13:31:42+09:00",
  "run": {
-  "id": "49463072786",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49463072786",
-  "event": "workflow_dispatch",
+  "id": "49463521353",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49463521353",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 2,
+ "workers": 1,
  "counts": {
-  "picked": 2,
+  "picked": 1,
   "attempted": 1,
   "repaired": 0,
   "promoted": 0,
   "still_open": 0,
-  "closed": 3
+  "closed": 4
  },
  "attempts": [
   {
@@ -26,7 +26,7 @@
    "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
    "before": 90,
    "after": 90,
-   "retries": 5,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -36,15 +36,6 @@
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
-  },
-  {
-   "id": "pp-20261215-0787-cont-0-gn121513",
-   "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
-   "before": 100,
-   "after": 100,
-   "outcome": "이미 통과",
-   "did": [],
-   "missing": []
   }
  ],
  "open": [],
@@ -66,6 +57,12 @@
    "at": "2026-12-15T13:28:40+09:00",
    "after": 90,
    "why": "본문 900자 미만"
+  },
+  {
+   "id": "pp-20261215-0768-cont-1-gn121512",
+   "at": "2026-12-15T13:31:42+09:00",
+   "after": 90,
+   "why": "본문 900자 미만"
   }
  ],
  "retries": {
@@ -74,14 +71,14 @@
   "pp-20261215-0597-coup-1-14121509": 2,
   "pp-20261215-0628-coup-1-14121510": 1,
   "pp-20261215-0743-cont-1-gn121512": 1,
-  "pp-20261215-0768-cont-1-gn121512": 5,
+  "pp-20261215-0768-cont-1-gn121512": 6,
   "pp-20261215-0787-cont-0-gn121513": 2
  },
  "avoid": {
   "본문 900자 미만": {
-   "count": 4,
+   "count": 5,
    "first": "2026-12-15T12:59:30+09:00",
-   "last": "2026-12-15T13:28:40+09:00"
+   "last": "2026-12-15T13:31:42+09:00"
   },
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
    "count": 2,
