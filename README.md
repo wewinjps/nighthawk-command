@@ -519,3 +519,11 @@ python3 scripts/test_engine_resilience.py --mode both --profile key
 python3 scripts/agent_loop.py --limit 5 --workers 3
 python3 scripts/daily_self_upgrade.py --force
 ```
+
+### 결정적 검증(무료 한도와 무관)
+```bash
+python3 scripts/test_fallback_offline.py   # 엔진 첫 호출 429→둘째 500→셋째 정상, 10연속+6병렬
+python3 scripts/test_parallel_speedup.py --n 6   # 카드 6장 순차 vs 병렬(엔진 호출 0회)
+```
+- `transient` 10/10 · 6/6 누락 0 (모의 호출 26회 · 429 3 · 500 3)
+- `provider_down`(Gemini 전면 차단) 10/10 · 6/6 누락 0 — Groq 로 교차 폴백
