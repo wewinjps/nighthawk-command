@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T17:17:31+09:00",
+  "updated_at": "2026-12-15T17:20:24+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 748,
         "ok": 66,
-        "fail": 287,
+        "fail": 289,
         "last_error": "",
-        "success_rate": 0.187,
+        "success_rate": 0.186,
         "last_ok_at": "2026-12-15T17:09:37+09:00",
-        "last_at": "2026-12-15T17:09:39+09:00",
+        "last_at": "2026-12-15T17:17:50+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -182.3,
+        "score": -182.7,
         "rank": 13,
         "speed_ms": 357,
         "actor": "나이트",
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2263,
         "ok": 94,
-        "fail": 305,
+        "fail": 306,
         "last_error": "",
-        "success_rate": 0.236,
+        "success_rate": 0.235,
         "last_ok_at": "2026-12-15T17:09:39+09:00",
-        "last_at": "2026-12-15T17:09:44+09:00",
+        "last_at": "2026-12-15T17:17:50+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -228.1,
+        "score": -228.3,
         "rank": 14,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1148,13 +1148,13 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -182.3,
+          "score": -182.7,
           "ms": 1102,
-          "rate": 0.173
+          "rate": 0.172
         },
         {
           "key": "groq-gptoss-120b",
-          "score": -228.1,
+          "score": -228.3,
           "ms": 2309,
           "rate": 0.187
         },
@@ -1169,7 +1169,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T17:17:31+09:00",
+    "updated_at": "2026-12-15T17:20:24+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1224,20 +1224,25 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 55,
+      "ms": 249,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 44
+          "ms": 214
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 236
         }
       ]
     },
@@ -1386,7 +1391,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T17:17:31+09:00",
+    "at": "2026-12-15T17:20:24+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1430,32 +1435,32 @@
       "필터",
       "발행"
     ],
-    "missing": 437,
+    "missing": 438,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
+        "title": "부업 수입 장부 — 플랫폼별 수수료·실수령 자동"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "I built an AI agent that runs a real browser, because a chat"
+        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "Captain AI Command Center: One Instruction, a Finished Deliv"
+        "title": "I built an AI agent that runs a real browser, because a chat"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "The 90-Minute Year-End Money Audit for Solo Earners: Six Ste"
+        "title": "Captain AI Command Center: One Instruction, a Finished Deliv"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "The Invoice Follow-Up Ladder: Five Messages That Get You Pai"
+        "title": "The 90-Minute Year-End Money Audit for Solo Earners: Six Ste"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1728,7 +1733,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 67,
+      "pages": 68,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
