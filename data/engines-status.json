@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T17:37:55+09:00",
+  "updated_at": "2026-12-15T17:49:18+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 752,
         "ok": 67,
-        "fail": 293,
+        "fail": 295,
         "last_error": "",
-        "success_rate": 0.186,
+        "success_rate": 0.185,
         "last_ok_at": "2026-12-15T17:28:30+09:00",
-        "last_at": "2026-12-15T17:28:31+09:00",
+        "last_at": "2026-12-15T17:38:20+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -178.9,
+        "score": -179.3,
         "rank": 13,
         "speed_ms": 357,
         "actor": "나이트",
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2264,
         "ok": 95,
-        "fail": 309,
+        "fail": 310,
         "last_error": "",
         "success_rate": 0.235,
         "last_ok_at": "2026-12-15T17:28:31+09:00",
-        "last_at": "2026-12-15T17:28:37+09:00",
+        "last_at": "2026-12-15T17:38:20+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -234.4,
+        "score": -234.6,
         "rank": 14,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1148,13 +1148,13 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -178.9,
+          "score": -179.3,
           "ms": 1029,
           "rate": 0.172
         },
         {
           "key": "groq-gptoss-120b",
-          "score": -234.4,
+          "score": -234.6,
           "ms": 2433,
           "rate": 0.187
         },
@@ -1169,7 +1169,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T17:37:55+09:00",
+    "updated_at": "2026-12-15T17:49:18+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1224,20 +1224,25 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 62,
+      "ms": 171,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 44
+          "ms": 106
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 148
         }
       ]
     },
@@ -1386,7 +1391,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T17:37:56+09:00",
+    "at": "2026-12-15T17:49:18+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1430,32 +1435,32 @@
       "필터",
       "발행"
     ],
-    "missing": 438,
+    "missing": 439,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "부업 수입 장부 — 플랫폼별 수수료·실수령 자동"
+        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
+        "title": "부업 수입 장부 — 플랫폼별 수수료·실수령 자동"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "I built an AI agent that runs a real browser, because a chat"
+        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "Captain AI Command Center: One Instruction, a Finished Deliv"
+        "title": "I built an AI agent that runs a real browser, because a chat"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "The 90-Minute Year-End Money Audit for Solo Earners: Six Ste"
+        "title": "Captain AI Command Center: One Instruction, a Finished Deliv"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1728,7 +1733,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 68,
+      "pages": 69,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
