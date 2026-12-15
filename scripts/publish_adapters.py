@@ -39,6 +39,7 @@ STATUS = os.path.join(ROOT, "data", "publish-adapters.json")
 
 DISCLOSURE_KO = "이 글은 제휴 링크를 포함할 수 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다(대가성 고지)."
 DISCLOSURE_EN = "This post may contain affiliate links; we may earn a commission at no extra cost to you."
+DISCLOSURE_AI = ("※ 이 글은 AI 보조로 작성하고 사람이 검수했습니다 · AI-assisted, human-reviewed.")
 
 
 def _badge(actor: str, stage: str = "발행", engine: str = "") -> str:
@@ -74,6 +75,9 @@ def finalize(md: str, title: str = "", link: str = DEALS) -> dict:
     body = str(md or "").strip()
     if DISCLOSURE_KO not in body:
         body += f"\n\n---\n\n> {DISCLOSURE_KO}\n>\n> {DISCLOSURE_EN}\n"
+    # 2026-12-15: 외부 공개 글에는 'AI 보조 작성' 표기를 항상 붙인다(플랫폼 정책·독자 신뢰).
+    if DISCLOSURE_AI not in body:
+        body += f"\n> {DISCLOSURE_AI}\n"
     if link and link not in body:
         body += f"\n\n참고 링크: {link}\n"
     if not title:
