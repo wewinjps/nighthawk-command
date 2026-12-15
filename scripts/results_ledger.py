@@ -117,13 +117,15 @@ def collect() -> list[dict]:
     items: list[dict] = []
     seen: set[str] = set()
 
-    def push(at: str, title: str, url: str, status: str = "", source: str = "") -> None:
+    def push(at: str, title: str, url: str, status: str = "", source: str = "", trusted: bool = False) -> None:
         if not url:
             return
         plat = platform_of(url)
         if not plat:
             return
-        if NOT_RESULT.search(str(title or "")):
+        # trusted: 실제로 외부에 발행된 것이 발행 장부에 기록된 경우 — 제목에 '점검·현황' 같은
+        #   단어가 들어갔다는 이유로 실적에서 빠지면 안 된다(2026-12-15).
+        if not trusted and NOT_RESULT.search(str(title or "")):
             return
         key = url
         if key in seen:
@@ -157,6 +159,22 @@ def collect() -> list[dict]:
         if it.get("status") != "완료":
             continue
         push(it.get("done_at") or it.get("created_at") or "", it.get("title"), it.get("publish_url") or "", "게시 완료", "게시 대기열")
+
+    # ④ 발행 한도 장부 — 모든 실제 발행(유튜브·인스타·페이스북·스레드·블로그·Telegraph·DEV.to)이
+    #    성공할 때마다 platform_rate_guard 에 URL 과 함께 남긴다. 이게 가장 빠짐없는 실적 원천이다.
+    #    (2026-12-15: 이 경로가 없어서 오늘 올린 인스타·유튜브 글이 원장에서 빠져 있었다.)
+    guard = load("platform-rate-guard.json", {}) or {}
+    for day, chans in (guard.get("days") or {}).items():
+        if not isinstance(chans, dict):
+            continue
+        for key, row in chans.items():
+            if not isinstance(row, dict):
+                continue
+            for it in (row.get("items") or []):
+                if not isinstance(it, dict):
+                    continue
+                push(it.get("at") or day, it.get("title"), it.get("url") or "", "게시 확인",
+                     f"발행 장부({key})", trusted=True)
 
     items.sort(key=lambda x: str(x["at"]), reverse=True)
     for i, it in enumerate(items, 1):

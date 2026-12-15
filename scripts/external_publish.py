@@ -113,6 +113,7 @@ def _sent_today(d: dict, channel: str) -> int:
 #   대시보드의 `📮 실제 게시 완료`(done_exec)를 올린다. 키·토큰 0건(공개 피드).
 BLOGGER_FEED = "https://moneyarchivelab.blogspot.com/feeds/posts/default?alt=json&max-results=5"
 SYNC_FILE = os.path.join(ROOT, "data", "blogger-sync.json")
+DEVTO_FEED = "https://dev.to/feed/moneyarchivelab"
 
 
 def sync_blogger() -> dict:
@@ -165,6 +166,68 @@ def sync_blogger() -> dict:
     st["seen"] = list(seen)[-200:]
     st["updated_at"] = now().isoformat(timespec="seconds")
     save(SYNC_FILE, st)
+    out["ok"] = True
+    out["new"] = fresh
+    out["seen_total"] = len(seen)
+    return out
+
+
+def sync_devto() -> dict:
+    """DEV.to 수입 동기화(무키) — 우리 피드를 RSS 로 가져가 게시한 글을 실제 실적으로 센다.
+
+    왜 무키인가
+      DEV.to 는 프로필에서 RSS 자동수입(https://dev.to/dashboard/feed_imports)으로 우리
+      feed.xml 을 구독한다. API 키는 화면 노출 우려가 있어 쓰지 않는다(대표 방침 2026-12-12).
+      대신 DEV.to 가 공개한 작성자 피드(https://dev.to/feed/moneyarchivelab)를 읽어,
+      오늘 올라온 글을 `📮 실제 게시 완료`·한도 장부·원장에 그대로 남긴다.
+    """
+    import urllib.request
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+
+    st_file = os.path.join(ROOT, "data", "devto-sync.json")
+    st = load(st_file, {"schema": 1, "seen": [], "updated_at": ""})
+    seen = set(st.get("seen") or [])
+    out = {"ok": False, "new": [], "seen_total": len(seen), "error": ""}
+    try:
+        req = urllib.request.Request(DEVTO_FEED, headers={"User-Agent": "nighthawk-sync/1.0"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            root = ET.fromstring(r.read())
+    except Exception as exc:                              # noqa: BLE001
+        out["error"] = f"{type(exc).__name__}: {exc}"[:160]
+        return out
+    fresh = []
+    for it in (root.findall("./channel/item") or [])[:10]:
+        url = (it.findtext("link") or "").strip()
+        title = (it.findtext("title") or "").strip()
+        pub = (it.findtext("pubDate") or "").strip()
+        if not url or url.rstrip("/") == "https://dev.to/moneyarchivelab":
+            continue
+        if url in seen:
+            continue
+        try:
+            at_dt = parsedate_to_datetime(pub)
+            if at_dt.tzinfo is None:
+                at_dt = at_dt.replace(tzinfo=timezone.utc)
+            if at_dt.astimezone(KST).strftime("%Y-%m-%d") != now().strftime("%Y-%m-%d"):
+                seen.add(url)
+                continue
+        except Exception:                                  # noqa: BLE001
+            seen.add(url)
+            continue
+        fresh.append({"url": url, "title": title, "at": pub})
+    for f in fresh:
+        item = {"id": f["url"].rstrip("/").split("/")[-1], "title": f["title"], "body": "x" * 700}
+        add_live(item, "devto", f["url"])
+        record_done(item, "devto", f["url"])
+        try:
+            G.record("devto", item["id"], f["title"], f["title"], f["url"], source=f["url"])
+        except Exception:                                  # noqa: BLE001
+            pass
+        seen.add(f["url"])
+    st["seen"] = list(seen)[-200:]
+    st["updated_at"] = now().isoformat(timespec="seconds")
+    save(st_file, st)
     out["ok"] = True
     out["new"] = fresh
     out["seen_total"] = len(seen)
@@ -325,6 +388,11 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
         res["blogger_sync"] = sync_blogger()
     except Exception as exc:                               # noqa: BLE001
         res["blogger_sync"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:120]}
+    # DEV.to 는 RSS 자동수입으로 나가므로, 올라온 글을 공개 피드에서 되읽어 실적으로 남긴다.
+    try:
+        res["devto_sync"] = sync_devto()
+    except Exception as exc:                               # noqa: BLE001
+        res["devto_sync"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:120]}
     res["ok"] = True
     return res
 

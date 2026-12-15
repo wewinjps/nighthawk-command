@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T16:36:41+09:00",
+ "updated_at": "2026-12-15T16:38:23+09:00",
  "today": "2026-12-15",
  "ok": true,
  "alert_count": 0,
@@ -14,12 +14,10 @@
  "zero_alert_after_hour_kst": 12,
  "external": {
   "ready_channels": [
-   "youtube",
    "telegraph",
-   "indexnow",
-   "instagram"
+   "indexnow"
   ],
-  "ready_count": 4,
+  "ready_count": 2,
   "total_channels": 12,
   "sent_today_total": 6
  },
@@ -91,9 +89,9 @@
    "last_error": ""
   },
   "youtube": {
-   "ready": true,
+   "ready": false,
    "auto": true,
-   "state": "가동",
+   "state": "대기(키 필요)",
    "cap": 1,
    "sent_today": 1,
    "last_ok_at": "",
@@ -146,9 +144,9 @@
    "last_error": ""
   },
   "instagram": {
-   "ready": true,
+   "ready": false,
    "auto": true,
-   "state": "가동",
+   "state": "대기(키 필요)",
    "cap": 3,
    "sent_today": 2,
    "last_ok_at": "",
@@ -161,18 +159,19 @@
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-15T16:36:41+09:00",
+   "updated_at": "2026-12-15T16:38:23+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 3,
+   "today_count": 5,
    "today": "2026-12-15",
-   "recent_count": 33,
+   "recent_count": 43,
    "by_platform": {
     "Blogger": 10,
-    "페이스북": 5,
-    "Telegraph": 4,
-    "인스타그램": 4,
+    "인스타그램": 9,
+    "페이스북": 6,
+    "Telegraph": 5,
+    "유튜브": 3,
     "Chroma Awards": 2,
     "미디어스탯 공모": 1,
     "Devpost": 1,
@@ -187,8 +186,8 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-15T16:36:20+09:00",
-   "age_min": 0,
+   "updated_at": "2026-12-15T16:36:41+09:00",
+   "age_min": 1,
    "stale_after_min": 90,
    "stale": false,
    "ready": 7,
@@ -198,7 +197,7 @@
    "path": "data/external-publish.json",
    "field": "updated_at",
    "updated_at": "2026-12-15T16:36:20+09:00",
-   "age_min": 0,
+   "age_min": 2,
    "stale_after_min": 90,
    "stale": false
   },
@@ -206,7 +205,7 @@
    "path": "data/live-published.json",
    "field": "updated_at",
    "updated_at": "2026-12-15T16:36:18+09:00",
-   "age_min": 0,
+   "age_min": 2,
    "stale_after_min": 90,
    "stale": false
   }

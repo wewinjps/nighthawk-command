@@ -3002,8 +3002,31 @@ def build_seo(reg: dict, root: str = ROOT, *, dry_run: bool = False, limit: int 
     return pages
 
 
+def _feed_excerpt(path: str, root: str = ROOT, limit: int = 900) -> str:
+    """피드 항목에 넣을 요약 — 페이지의 meta description 우선, 없으면 본문 앞부분.
+
+    2026-12-15: 지금까지 피드는 title·link 만 넣어서 **본문이 비어 있었다**. 그래서 DEV.to 의
+    RSS 자동수입이 매회 25건을 'failed' 로 버렸고(가져온 글 0건), 외부로 나가는 채널이 줄었다.
+    요약이라도 넣으면 리더·외부 블로그가 본문을 받아 갈 수 있다.
+    """
+    import re as _re2
+    if not path:
+        return ""
+    try:
+        with open(os.path.join(root, path), encoding="utf-8") as fh:
+            html = fh.read()
+    except Exception:                                       # noqa: BLE001
+        return ""
+    m = _re2.search(r'<meta[^>]+name="description"[^>]+content="([^"]{40,})"', html)
+    if m:
+        return _re2.sub(r"\s+", " ", m.group(1)).strip()[:limit]
+    text = _re2.sub(r"(?is)<(script|style|nav|footer|header).*?</\1>", " ", html)
+    text = _re2.sub(r"(?s)<[^>]+>", " ", text)
+    return " ".join(text.split())[:limit]
+
+
 def build_feeds(reg: dict, root: str = ROOT, *, dry_run: bool = False) -> dict:
-    """RSS 2.0 · Atom · JSON Feed — 검색엔진·외부 리더가 24시간 자동 수집(0원·무키)."""
+    """RSS 2.0 · Atom · JSON Feed — 검색엔진·외부 리더·타 블로그가 24시간 자동 수집(0원·무키)."""
     now = now_kst()
     items = sorted([x for x in (reg.get("items") or []) if x.get("url") and x.get("type") in
                     ("tool", "guide", "seo", "pop", "catalog")],
@@ -3012,17 +3035,22 @@ def build_feeds(reg: dict, root: str = ROOT, *, dry_run: bool = False) -> dict:
     site_desc = "마트·소상공인·생활 계산 도구와 직구 상품 비교 가이드를 동 발행합니다(0원·자체 제작)."
     if not items:
         return {"ok": False, "count": 0}
+    for i in items:
+        if not i.get("excerpt"):
+            i["excerpt"] = _feed_excerpt(i.get("path") or "", root)
     rss_items = "\n".join(
         f"<item><title>{_esc(i.get('title'))}</title><link>{_esc(i.get('url'))}</link>"
         f"<guid isPermaLink=\"true\">{_esc(i.get('url'))}</guid>"
-        f"<pubDate>{_rfc822(i.get('at'))}</pubDate></item>" for i in items)
+        f"<pubDate>{_rfc822(i.get('at'))}</pubDate>"
+        f"<description>{_esc(i.get('excerpt') or i.get('title'))}</description></item>" for i in items)
     rss = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">'
            f"<channel><title>{_esc(site_title)}</title><link>{SITE}/</link><description>{_esc(site_desc)}</description>"
            f"<language>ko</language><lastBuildDate>{_rfc822(now.isoformat())}</lastBuildDate>"
            f'<atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n{rss_items}\n</channel></rss>\n')
     atom_items = "\n".join(
         f"<entry><title>{_esc(i.get('title'))}</title><link href=\"{_esc(i.get('url'))}\"/>"
-        f"<id>{_esc(i.get('url'))}</id><updated>{_iso(i.get('at'))}</updated></entry>" for i in items)
+        f"<id>{_esc(i.get('url'))}</id><updated>{_iso(i.get('at'))}</updated>"
+        f"<summary>{_esc(i.get('excerpt') or i.get('title'))}</summary></entry>" for i in items)
     atom = (f'<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">'
             f"<title>{_esc(site_title)}</title><link href=\"{SITE}/atom.xml\" rel=\"self\"/>"
             f"<link href=\"{SITE}/\"/><id>{SITE}/</id><updated>{_iso(now.isoformat())}</updated>\n{atom_items}\n</feed>\n")
@@ -3030,6 +3058,7 @@ def build_feeds(reg: dict, root: str = ROOT, *, dry_run: bool = False) -> dict:
           "home_page_url": SITE + "/", "feed_url": f"{SITE}/feed.json",
           "description": site_desc, "language": "ko",
           "items": [{"id": i.get("url"), "url": i.get("url"), "title": i.get("title"),
+                     "content_text": i.get("excerpt") or i.get("title"),
                      "date_published": _iso(i.get("at"))} for i in items]}
     if not dry_run:
         for name, content in (("feed.xml", rss), ("atom.xml", atom)):

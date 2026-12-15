@@ -435,7 +435,11 @@ ADAPTERS: dict[str, dict] = {
         "label": "DEV.to", "kind": "키 1회 연결", "cost": "0원",
         "requires": ["DEVTO_API_KEY"], "fn": devto,
         "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
-        "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개",
+        "note": ("2026-12-15: 지금은 **RSS 자동수입(무키)** 으로 실제 게시 중이다 — "
+                 "dev.to/dashboard/feed_imports 가 우리 feed.xml 을 구독(Healthy). "
+                 "다만 피드 항목에 본문이 없어 매회 25건이 failed 로 버려지고 있었고, "
+                 "feed.xml·atom.xml·feed.json 에 요약(content_text)을 넣어 고쳤다. "
+                 "API 키는 화면 노출 이력 때문에 쓰지 않는다."),
     },
     "hashnode": {
         "label": "Hashnode", "kind": "키 1회 연결", "cost": "0원",
