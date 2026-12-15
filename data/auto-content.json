@@ -1,23 +1,27 @@
 {
   "schema": 2,
   "edition": "2026-12-16",
-  "slot": 478,
+  "slot": 487,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
   "production": {
     "counts": {
-      "total": 0
+      "content": 1,
+      "storefront": 1,
+      "growth": 1,
+      "coupang": 1,
+      "total": 4
     },
     "shortfalls": {},
     "targets": {
       "brief": 0,
-      "content": 0,
-      "storefront": 0,
+      "content": 1,
+      "storefront": 1,
       "contest": 0,
-      "growth": 0,
+      "growth": 1,
       "youtube": 0,
-      "coupang": 0,
+      "coupang": 1,
       "affiliate": 0
     },
     "labels": {
@@ -30,7 +34,7 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 0,
+    "total_this_run": 4,
     "runs_per_day": 12,
     "per_day_target": 40,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
@@ -45,13 +49,13 @@
     "bundles": {
       "① 쿠팡파트너스 2트랙 18종": {
         "category": "coupang",
-        "items": 0,
+        "items": 1,
         "pool": "국내 직구 18종 베스트셀러 순차 회전",
         "file": "coupang"
       },
       "② 블로그·티스토리·영문블로그": {
         "category": "content",
-        "items": 0,
+        "items": 1,
         "ads": "애드센스·제휴 링크 위치를 본문에 표시"
       },
       "③ 유튜브 3채널": {
@@ -60,7 +64,7 @@
       },
       "④ 전자책·디지털스토어": {
         "category": "content+storefront",
-        "items": 0
+        "items": 1
       },
       "⑤ 고상금 공모전": {
         "category": "contest",
@@ -424,9 +428,9 @@
       "cadence_label": "주 1회(7일)"
     },
     "daily_date": "2026-12-16",
-    "daily_total": 1459,
-    "runs_today": 55,
-    "rolling_total": 26013,
+    "daily_total": 1463,
+    "runs_today": 56,
+    "rolling_total": 26017,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -465,9 +469,94 @@
     ],
     "hits": []
   },
-  "items": [],
+  "items": [
+    {
+      "id": "fallback-content",
+      "kind": "안전 기본값",
+      "category": "content",
+      "track": "폴백",
+      "title": "무인 수익 콘텐츠·카피 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "body": "이번 회차에는 이 갈래의 결과물을 만들지 못했습니다. 숫자를 임의로 채우지 않고, 다음 회차에 같은 조건으로 다시 만듭니다. 이미 만든 결과물은 그대로 남아 있습니다.",
+      "cta": [],
+      "tags": [
+        "폴백",
+        "다음회차재시도"
+      ],
+      "est_min": 0,
+      "made_at": "2026-12-16T08:07:52+09:00",
+      "up": {
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "safety": {}
+      }
+    },
+    {
+      "id": "fallback-storefront",
+      "kind": "안전 기본값",
+      "category": "storefront",
+      "track": "폴백",
+      "title": "스토어 입구·상세페이지 전환 업그레이드 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "body": "이번 회차에는 이 갈래의 결과물을 만들지 못했습니다. 숫자를 임의로 채우지 않고, 다음 회차에 같은 조건으로 다시 만듭니다. 이미 만든 결과물은 그대로 남아 있습니다.",
+      "cta": [],
+      "tags": [
+        "폴백",
+        "다음회차재시도"
+      ],
+      "est_min": 0,
+      "made_at": "2026-12-16T08:07:52+09:00",
+      "up": {
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "safety": {}
+      }
+    },
+    {
+      "id": "fallback-growth",
+      "kind": "안전 기본값",
+      "category": "growth",
+      "track": "폴백",
+      "title": "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "body": "이번 회차에는 이 갈래의 결과물을 만들지 못했습니다. 숫자를 임의로 채우지 않고, 다음 회차에 같은 조건으로 다시 만듭니다. 이미 만든 결과물은 그대로 남아 있습니다.",
+      "cta": [],
+      "tags": [
+        "폴백",
+        "다음회차재시도"
+      ],
+      "est_min": 0,
+      "made_at": "2026-12-16T08:07:52+09:00",
+      "up": {
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "safety": {}
+      }
+    },
+    {
+      "id": "fallback-coupang",
+      "kind": "안전 기본값",
+      "category": "coupang",
+      "track": "폴백",
+      "title": "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "body": "이번 회차에는 이 갈래의 결과물을 만들지 못했습니다. 숫자를 임의로 채우지 않고, 다음 회차에 같은 조건으로 다시 만듭니다. 이미 만든 결과물은 그대로 남아 있습니다.",
+      "cta": [],
+      "tags": [
+        "폴백",
+        "다음회차재시도"
+      ],
+      "est_min": 0,
+      "made_at": "2026-12-16T08:07:52+09:00",
+      "up": {
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "safety": {}
+      }
+    }
+  ],
   "pop_templates": [],
-  "generated_at": "2026-12-16T07:58:05+09:00",
+  "generated_at": "2026-12-16T08:07:52+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -487,15 +576,6 @@
     "note": "POP 틀 창고는 최근 400종만 유지합니다. 새 틀은 주 1회(7일)에 3종만 만들고, 그 사이 회차는 기존 창고를 그대로 씁니다."
   },
   "global_radar": [
-    {
-      "at": "2026-12-16T04:47:49+09:00",
-      "domain": "지원금 탐색",
-      "angle": "지원금 탐색 — 소상공인24 접수 중 공고 확인 + 대상 판정표",
-      "first_step": "지원금",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.bizinfo.go.kr",
-      "status": "제안"
-    },
     {
       "at": "2026-12-16T04:47:49+09:00",
       "domain": "글로벌 발굴",
@@ -756,21 +836,30 @@
       "why_free": "0원·자체 창작",
       "where": "https://www.framer.com/marketplace/",
       "status": "제안"
+    },
+    {
+      "at": "2026-12-16T08:07:52+09:00",
+      "domain": "안전 기본값",
+      "angle": "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "first_step": "폴백",
+      "why_free": "0원·자체 창작",
+      "where": "",
+      "status": "제안"
     }
   ],
   "global_radar_count": 200,
   "reports_index": [
     {
       "date": "2026-12-16",
-      "done": 64,
+      "done": 65,
       "done_exec": 6,
-      "done_auto": 55,
-      "queued": 100,
-      "produced": 100,
-      "produced_rounds": 1186,
+      "done_auto": 56,
+      "queued": 104,
+      "produced": 104,
+      "produced_rounds": 1151,
       "runs": 48,
       "quality_pass": 94,
-      "updated_at": "2026-12-16T07:58:05+09:00"
+      "updated_at": "2026-12-16T08:07:52+09:00"
     },
     {
       "date": "2026-12-15",
@@ -835,34 +924,20 @@
   ],
   "daily_report": {
     "date": "2026-12-16",
-    "updated_at": "2026-12-16T07:58:05+09:00",
+    "updated_at": "2026-12-16T08:07:52+09:00",
     "totals": {
       "runs": 48,
-      "done": 64,
+      "done": 65,
       "done_exec": 6,
-      "done_auto": 55,
-      "queued": 100,
+      "done_auto": 56,
+      "queued": 104,
       "direct_live": 0,
       "blocked_login": 38,
-      "produced": 100,
-      "produced_rounds": 1186,
+      "produced": 104,
+      "produced_rounds": 1151,
       "quality_pass": 94
     },
     "done": [
-      {
-        "key": "live:2026-12-16:catalog:148",
-        "at": "2026-12-16T02:28:14+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-16:catalog:158",
         "at": "2026-12-16T02:38:26+09:00",
@@ -1408,21 +1483,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-16T06:17:51+09:00",
-        "key": "round:2026-12-16:377",
+        "key": "live:2026-12-16:catalog:487",
+        "at": "2026-12-16T08:07:52+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #377 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49649462540",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-16T06:27:52+09:00",
         "key": "round:2026-12-16:387",
@@ -1553,6 +1630,18 @@
         "title": "회차 #478 — 자체 앱·채널 17/17곳 응답 정상",
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49668553549",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-16T08:07:52+09:00",
+        "key": "round:2026-12-16:487",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #487 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49670325647",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
@@ -3509,6 +3598,66 @@
         "made_by": "나이트"
       },
       {
+        "at": "2026-12-16T08:07:52+09:00",
+        "category": "content",
+        "track": "폴백",
+        "title": "무인 수익 콘텐츠·카피 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "score": 0,
+        "safety": {},
+        "status": "업로드 대기",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "at": "2026-12-16T08:07:52+09:00",
+        "category": "storefront",
+        "track": "폴백",
+        "title": "스토어 입구·상세페이지 전환 업그레이드 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "score": 0,
+        "safety": {},
+        "status": "업로드 대기",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "at": "2026-12-16T08:07:52+09:00",
+        "category": "growth",
+        "track": "폴백",
+        "title": "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "score": 0,
+        "safety": {},
+        "status": "업로드 대기",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "at": "2026-12-16T08:07:52+09:00",
+        "category": "coupang",
+        "track": "폴백",
+        "title": "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+        "site": "",
+        "how": "다음 회차 자동 재시도",
+        "proof": "",
+        "score": 0,
+        "safety": {},
+        "status": "업로드 대기",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
         "at": "2026-12-16T05:31:54+09:00",
         "category": "brief",
         "track": "",
@@ -3570,32 +3719,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-16T06:17:51+09:00",
-        "slot": 377,
-        "runner": "github-actions",
-        "items": 0,
-        "counts": {
-          "total": 0
-        },
-        "quality": {
-          "scored": 0,
-          "passed": 0,
-          "rate": 0
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 1,
-          "⑧ 글로벌 무인자동화 발굴": 1,
-          "⑩ 글로벌 달러 틈새 7곳": 0,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2026-12-16T06:27:52+09:00",
         "slot": 387,
@@ -3878,6 +4001,36 @@
           "② 블로그·티스토리·영문블로그": 0,
           "③ 유튜브 3채널": 0,
           "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 1,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-16T08:07:52+09:00",
+        "slot": 487,
+        "runner": "github-actions",
+        "items": 4,
+        "counts": {
+          "content": 1,
+          "storefront": 1,
+          "growth": 1,
+          "coupang": 1,
+          "total": 4
+        },
+        "quality": {
+          "scored": 0,
+          "passed": 0,
+          "rate": 0
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 1,
+          "② 블로그·티스토리·영문블로그": 1,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 1,
           "⑤ 고상금 공모전": 0,
           "⑥ 영업·제휴·B2B": 0,
           "⑦ 피클 친구추천": 1,
