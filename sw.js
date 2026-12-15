@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-4.1.0-cmd2-u1216d";  // 2026-12-16 · 창2 = 무인자동화 커맨드센터(실적 현황판 + 1·2차 자가수리)
+const CACHE = "nighthawk-4.1.1-installfix-u1216e";  // 2026-12-16 · 설치 버그 수리(마스커블 아이콘 404 · 프리캐시 항목별 담기)
 const SHELL = [
   "./pwa-install.js",
   "./icon-install.js",
@@ -37,6 +37,9 @@ const SHELL = [
   "./manifest-faith.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./dawn/icons/icon-192.png",
+  "./dawn/icons/icon-512.png",
+  "./dawn/icons/icon-maskable-512.png",
   "./icons/faith-192.png",
   "./icons/faith-512.png",
   "./icons/apple-touch-icon-180.png",
@@ -82,7 +85,9 @@ self.addEventListener("message", (event) => {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      /* 2026-12-16 수리: cache.addAll 은 하나만 404 여도 전부 실패한다. 항목별로 따로 담아
+         한 파일이 빠져도 서비스워커 설치(→ 크롬 앱 설치 조건)는 반드시 성공하게 한다. */
+      .then((cache) => Promise.all(SHELL.map((url) => cache.add(url).catch(() => {}))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );

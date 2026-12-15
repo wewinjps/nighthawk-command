@@ -24,8 +24,11 @@
   })();
   var APP = (CS && CS.getAttribute("data-app")) || "app";
   var NAME = (CS && CS.getAttribute("data-name")) || (document.title || "앱").trim() || "앱";
+  /* data-bar="off" — 화면 자체에 설치 안내(카드·버튼)가 있는 앱에서는 위쪽 설치 띠를 띄우지 않는다.
+     단, 피클·카톡 같은 인앱 브라우저에서는 '크롬에서 열기' 안내가 유일한 길이라 그대로 띄운다. */
+  var NOBAR = !!(CS && CS.getAttribute("data-bar") === "off");
 
-  var V = "20261215a";
+  var V = "20261216a";
   var deferred = null;       /* beforeinstallprompt 이벤트 */
   var installed = false;
   var bar = null;
@@ -511,7 +514,7 @@
     ensureSW();
     if (isStandalone() || installed) return;     /* 이미 앱으로 열렸다 */
 
-    if (/(night|faith)\.html$/.test(location.pathname)) primeOnce();
+    if (!NOBAR && /(night|faith)\.html$/.test(location.pathname)) primeOnce();
 
     /* 인앱 브라우저로 들어온 경우 — 설치가 막히므로 한 번 크게 알려 준다 */
     if (isWebView() && !autoTried && read("sessionStorage", "pi.auto." + V) !== "1") {
@@ -522,6 +525,7 @@
     }
     /* 2026-12-15 대표 지적: 앱 본체(index.html) 위에 상단 설치 띠를 띄우면 앱 헤더를 가린다.
        띠는 '설치하러 오는 화면'(faith.html·night.html 등 #appFrame 화면)에서만 띄운다. */
+    if (NOBAR) return;                           /* 화면 자체 설치 UI 가 있으면 띠는 생략 */
     if (!isInstallLane()) return;
     setTimeout(showBar, 900);
   }
