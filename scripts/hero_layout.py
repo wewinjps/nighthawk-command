@@ -649,9 +649,11 @@ def to_html(post: dict, platform: str = "blogger") -> str:
             if rows:
                 cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
                 head, rest = cells[0], cells[1:]
-                th = "".join(f"<th>{_inline_html(c)}</th>" for c in head)
-                tb = "".join("<tr>" + "".join(f"<td>{_inline_html(c)}</td>" for c in row) + "</tr>"
-                             for row in rest)
+                th = "".join(f"<th style='border:1px solid #e5e7eb;padding:8px;background:#f8fafc;text-align:left'>"
+                             f"{_inline_html(c)}</th>" for c in head)
+                tb = "".join("<tr>" + "".join(
+                    f"<td style='border:1px solid #e5e7eb;padding:8px'>{_inline_html(c)}</td>"
+                    for c in row) + "</tr>" for row in rest)
                 out.append(f"<table style='border-collapse:collapse;width:100%'>"
                            f"<thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table>")
             table = []
