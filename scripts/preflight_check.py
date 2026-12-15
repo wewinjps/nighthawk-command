@@ -44,7 +44,8 @@ CORE = ["autopilot_sync", "production_bank", "track_runner", "finalize_shards", 
 # 있으면 함께 검사하는 모듈(실패는 경고)
 EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", "top50", "revenue_desk",
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
-         "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate"]
+         "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
+         "hero_layout", "hero_cards"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -125,6 +126,86 @@ def check_imports() -> dict:
     return {"name": "import(NameError·ImportError)", "ok": not core_bad, "bad": bad,
             "note": f"핵심 {len(CORE)}개 · 추가 {len([m for m in EXTRA if os.path.exists(os.path.join(HERE, m + '.py'))])}개 "
                     f"→ 실패 {len(bad)}건(핵심 {len(core_bad)}건)"}
+
+
+def check_layout() -> dict:
+    """상단 대표이미지·팩트 분할·구매 진입로·사이트 규정 (2026-12-16 대표 지시 #41701).
+
+    문서로만 적힌 규칙은 지켜지지 않는다 — 회차 전에 샘플 카드 2종을 실제로 만들어
+    "이미지가 맨 위에 오는가 · 이미지 클릭이 진입로인가 · 고지·표·버튼이 나오는가 ·
+     채널 규정과 어긋나는가"를 코드로 확인한다. 실패하면 회차를 시작하지 않는다.
+    """
+    try:
+        sys.path.insert(0, HERE)
+        import hero_layout as HL
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "레이아웃(상단이미지·진입로·고지)", "ok": False,
+                "note": f"hero_layout 불러오기 실패: {type(exc).__name__}: {exc}"[:160]}
+    problems: list = []
+    detail: dict = {}
+    try:
+        import platform_rate_guard as G
+    except Exception as exc:                             # noqa: BLE001
+        G = None
+        problems.append({"check": "한도표", "why": f"platform_rate_guard 불러오기 실패: {type(exc).__name__}"})
+
+    # 1) 대표 이미지 자산 — 이미지 URL 이 실제로 열릴 수 있어야 한다(404 이미지 0건)
+    missing = [k for k in HL.HERO_THEMES
+               if not os.path.isfile(os.path.join(ROOT, "assets", "hero", f"{k}.jpg"))]
+    if missing:
+        problems.append({"check": "테마 이미지", "why": f"assets/hero 없음: {', '.join(missing)} "
+                                          "→ `python3 scripts/hero_cards.py --all`"})
+    detail["themes"] = len(HL.HERO_THEMES) - len(missing)
+
+    # 2) 대표 이미지가 본문 **최상단**에 오는가 (생성 → 적용 → 잡음)
+    for label, card, ch in (("쿠팡 제휴", HL.sample_coupang(), "naver_blog"),
+                            ("일반 블로그", HL.sample_blog(), "tistory")):
+        c = dict(card)
+        rep = HL.apply(c, ch)
+        first = c["body"].strip().split("\n\n")[0].strip()
+        if not first.startswith(("[![", "![")):
+            problems.append({"check": f"{label} 상단 이미지", "why": f"본문 첫 블록이 이미지가 아님: {first[:40]}"})
+        if ch in ("naver_blog", "tistory", "blogger") and "](https://" not in first:
+            problems.append({"check": f"{label} 이미지 클릭", "why": "이미지에 진입로(링크)가 걸리지 않음"})
+        if not rep.get("image"):
+            problems.append({"check": f"{label} 이미지 주소", "why": "대표 이미지 주소가 비었음"})
+        # 3) 규정 검증 — 막아야 할 것이 없는가
+        bad = [v for v in HL.compliance(ch, c) if not v["ok"] and v["level"] == "block"]
+        if bad:
+            problems.append({"check": f"{label} 규정", "why": bad[0]["why"][:100]})
+        # 4) 제휴 카드는 고지·진입로·표가 실제로 들어갔는가
+        if c.get("category") in ("coupang", "affiliate"):
+            a = HL.audit(c)
+            if not a["disclosure"]:
+                problems.append({"check": f"{label} 고지", "why": "대가성 고지 문구 없음"})
+            if not a["table"]:
+                problems.append({"check": f"{label} 칸", "why": "비교표(칸) 없음"})
+        # 5) HTML 렌더 — 태그 균형·script 0건(블로그에 붙여넣는 본문)
+        html = HL.to_html(c, "blogger")
+        ok, why = (G.html_lint(html) if G is not None else (True, ""))
+        if not ok:
+            problems.append({"check": f"{label} HTML", "why": why})
+        if "<img" not in html:
+            problems.append({"check": f"{label} HTML 이미지", "why": "HTML 렌더본에 <img> 없음"})
+        detail[label] = {"image": bool(rep.get("image")), "cta": rep.get("cta"),
+                         "disclosure": rep.get("disclosure"), "split": rep.get("split"),
+                         "html": len(html)}
+
+    # 6) 채널 규정표 — 발행 중인 모든 채널에 규정이 있어야 한다(모르는 채널은 기본값으로 보수 운영)
+    try:
+        if G is None:
+            raise RuntimeError("한도표 없음")
+        no_rule = [k for k in G.CAPS if k not in HL.CHANNEL_RULES]
+        if no_rule:
+            problems.append({"check": "채널 규정표", "why": "규정 없는 채널: " + ", ".join(no_rule[:8])})
+        detail["channels"] = len(HL.CHANNEL_RULES)
+    except Exception:                                    # noqa: BLE001
+        pass
+
+    return {"name": "레이아웃(상단이미지·진입로·고지)", "ok": not problems, "problems": problems[:8],
+            "note": (f"채널 규정 {detail.get('channels', 0)}곳 · 테마 이미지 {detail.get('themes', 0)}장 · "
+                     f"샘플 점검 {len(problems)}건 위반"),
+            "detail": detail}
 
 
 def _git_restore(rel: str) -> bool:
@@ -470,7 +551,7 @@ def check_field_budget() -> dict:
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
-              check_security(), check_banned_copy(), check_chain(), check_division(),
+              check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]

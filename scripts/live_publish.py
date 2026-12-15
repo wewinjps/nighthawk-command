@@ -173,6 +173,9 @@ p{margin:10px 0}
 .lead{font-size:17px;color:var(--sub)}
 .badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border:1px solid #cfe8de;border-radius:999px;padding:3px 10px;margin-right:6px}
 .card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.04)}
+figure.hero{margin:0 0 20px}
+figure.hero img{width:100%;height:auto;border-radius:14px;display:block}
+figure.hero a{display:block}
 .tool{background:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
@@ -912,6 +915,21 @@ def _md_lite(text: str) -> str:
 
     for raw in lines:
         line = raw.rstrip()
+        # 2026-12-16 대표 지시 #41701 — 본문 최상단 대표이미지(클릭=진입로)를 가이드 페이지에서도 실제 이미지로 낸다.
+        m_img = re.match(r"^\s*\[!\[([^\]]*)\]\((https?://[^\s)]+)\)\]\((https?://[^\s)]+)\)\s*$", line)
+        if m_img:
+            flush_p()
+            flush_table()
+            out.append(f'<figure class="hero"><a href="{m_img.group(3)}">'
+                       f'<img src="{m_img.group(2)}" alt="{_esc(m_img.group(1))}" loading="lazy"></a></figure>')
+            continue
+        m_img = re.match(r"^\s*!\[([^\]]*)\]\((https?://[^\s)]+)\)\s*$", line)
+        if m_img:
+            flush_p()
+            flush_table()
+            out.append(f'<figure class="hero"><img src="{m_img.group(2)}" alt="{_esc(m_img.group(1))}" '
+                       f'loading="lazy"></figure>')
+            continue
         if line.startswith("|"):
             flush_p()
             table.append(line)
@@ -939,6 +957,8 @@ def _md_lite(text: str) -> str:
 
 def _inline(s: str) -> str:
     t = _esc(s)
+    # 링크 [글자](주소) → 클릭 가능한 <a> (진입로가 글자로만 나오지 않게)
+    t = re.sub(r"\[([^\]]{1,120})\]\((https?://[^\s)]+)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
     return t

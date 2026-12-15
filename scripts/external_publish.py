@@ -249,7 +249,9 @@ def candidates() -> list[dict]:
         if len(body) >= 800 and (x.get("platform_key") in ("blog", "content", "none") or
                                  x.get("category") in ("content", "affiliate", "storefront")):
             out.append({"id": x["id"], "title": x.get("title", ""), "body": body,
-                        "tags": x.get("tags") or [], "source": "queue", "priority": x.get("priority", 0)})
+                        "tags": x.get("tags") or [], "source": "queue", "priority": x.get("priority", 0),
+                        "image": x.get("image") or "", "category": x.get("category") or "",
+                        "cta": x.get("cta") or [], "link": x.get("link") or ""})
     c = load(CONTENT, {}).get("items") or []
     for x in c:
         if x.get("category") != "content":
@@ -257,7 +259,9 @@ def candidates() -> list[dict]:
         body = x.get("body") or ""
         if len(body) >= 800:
             out.append({"id": x.get("id", ""), "title": x.get("title", ""), "body": body,
-                        "tags": x.get("tags") or [], "source": "content", "priority": 0})
+                        "tags": x.get("tags") or [], "source": "content", "priority": 0,
+                        "image": x.get("image") or "", "category": x.get("category") or "",
+                        "cta": x.get("cta") or [], "link": x.get("link") or ""})
     # 이미 외부로 나간 id 는 제외
     d = _log()
     sent_ids = {i.get("id") for i in d.get("items", []) if i.get("ok")}
@@ -348,7 +352,8 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
             if not ok:
                 res["skipped"].append({"channel": ch, "id": item["id"], "why": why})
                 continue
-            verdict = G.check(ch, item["title"], item["body"], source=item["id"])
+            verdict = G.check(ch, item["title"], item["body"], source=item["id"],
+                              category=str(item.get("category") or ""))
             if not verdict.get("ok"):
                 res["skipped"].append({"channel": ch, "id": item["id"], "why": verdict.get("reason", "")})
                 continue
@@ -357,7 +362,11 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                 sent_now += 1
                 break
             out = PA.publish(ch, {"title": item["title"], "body": item["body"],
-                                  "tags": item.get("tags") or [], "link": DEALS})
+                                  "tags": item.get("tags") or [],
+                                  "link": item.get("link") or DEALS,
+                                  "image": item.get("image") or "",
+                                  "category": item.get("category") or "",
+                                  "cta": item.get("cta") or []})
             entry = {"at": now().isoformat(timespec="seconds"), "channel": ch, "id": item["id"],
                      "title": (item["title"] or "")[:120], "ok": bool(out.get("ok")),
                      "url": out.get("url", ""), "error": (out.get("error") or out.get("skipped") or "")[:200]}

@@ -20,8 +20,20 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
+import sys
 from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+try:                                                    # 2026-12-16: 상단 이미지·진입로·팩트 분할
+    import hero_layout as HL
+    _HAS_HL = True
+except Exception:                                       # noqa: BLE001 - 없어도 글은 만든다
+    HL, _HAS_HL = None, False
 
 KST = timezone(timedelta(hours=9))
 SITE = "https://wewinjps.github.io/nighthawk-command"
@@ -506,6 +518,17 @@ def build_blog_card(topic: dict, slot: int, now: datetime | None = None) -> dict
     for idx, (head, p1, *rest) in enumerate(topic["sections"], start=1):
         first = re.split(r"(?<=[.\?])\s", p1.strip())[0]
         blocks.append(f"{idx}. {first}")
+    # 팩트만 칸으로 — 누가·왜 지금·어디서 확인·오늘 할 일(대표 지시 2026-12-16: "칸을 나누든")
+    #   표는 **한 덩어리**로 붙여야 마크다운 표로 렌더된다(줄 사이 빈 줄이 있으면 깨진다).
+    nav_lab = (topic.get('links') or [('공식 안내', SITE)])[0][0]
+    blocks.append("\n".join([
+        "| 구분 | 내용 |",
+        "|---|---|",
+        f"| 누가 읽나 | {topic.get('audience') or '이 일을 처음 시작하는 사람'} |",
+        f"| 왜 지금 | {topic.get('demand') or '시즌·요금 변경 때 검색이 반복되는 주제'} |",
+        f"| 먼저 볼 곳 | {nav_lab} |",
+        "| 오늘 할 일 | 아래 체크리스트 1번 |",
+    ]))
     for i, (head, p1, *rest) in enumerate(topic["sections"]):
         blocks.append(f"## {head}")
         blocks.append(p1)
@@ -547,7 +570,7 @@ def build_blog_card(topic: dict, slot: int, now: datetime | None = None) -> dict
     title = topic["title"]
     if (seed >> 5) % 3 == 0:
         title = title + " (체크리스트 포함)"
-    return {
+    card = {
         "id": f"fb-{topic['key']}-{stamp}",
         "kind": "블로그 글",
         "category": "content",
@@ -562,11 +585,15 @@ def build_blog_card(topic: dict, slot: int, now: datetime | None = None) -> dict
         "audience": topic.get("audience") or "",
         "artifact": "article",
         "up": {"site": "네이버 블로그 · 티스토리 · 영문 Blogger",
-               "how": ("blog.naver.com 글쓰기(제목·본문 붙여넣기 → 태그 → 발행) → "
+               "how": ("blog.naver.com 글쓰기(제목·본문 붙여넣기 → 대표 이미지 1장 → 태그 → 발행) → "
                        "tistory.com 글쓰기(제목·첫 문단 다르게 → 발행) → 영문은 blogger.com에 원문 재작성"),
                "proof": "발행 URL 2곳 + 본문 링크 클릭 확인"},
         "made_at": now.isoformat(timespec="seconds"),
     }
+    # 2026-12-16 대표 지시 — 본문 최상단 대표 이미지(클릭=진입로) · 팩트 분할 · 실행 순서 강제.
+    if _HAS_HL:
+        HL.apply(card, "naver_blog")
+    return card
 
 
 def build_cards(n: int, serial: int = 0, now: datetime | None = None) -> list[dict]:

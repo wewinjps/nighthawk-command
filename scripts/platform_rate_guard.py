@@ -39,6 +39,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 KST = timezone(timedelta(hours=9))
 
+# 표준 레이아웃 규칙(상단 이미지·팩트 분할·진입로·대가성 고지) — 규칙표·검증의 단일 원천은
+# scripts/hero_layout.py 다. 여기서는 '발행 전에 막는' 단계로만 쓴다(2026-12-16 대표 지시 #41701).
+try:
+    import hero_layout as HL
+except Exception:                                        # noqa: BLE001 - 없어도 한도 계산은 돈다
+    HL = None
+
 GUARD = os.path.join(ROOT, "data", "platform-rate-guard.json")
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
 CONTENT = os.path.join(ROOT, "data", "auto-content.json")
@@ -239,6 +246,14 @@ def cap(key: str) -> dict:
     out["exec"] = EXEC.get(k, "")
     if k in PERSONA:
         out["persona"] = PERSONA[k]
+    # 채널별 '이미지·링크·고지' 허용 규정 — 화면·발행 전 검사가 같은 표를 본다.
+    if HL is not None:
+        try:
+            r = HL.rules(k)
+            out["format"] = {kk: r[kk] for kk in ("image", "image_link", "body_link",
+                                                  "disclosure", "cta", "html")}
+        except Exception:                                # noqa: BLE001
+            pass
     return out
 
 
@@ -516,6 +531,23 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
             if not (200 <= int(code) < 400):
                 return stop("url", f"연결 URL 확인 실패(HTTP {code or '—'}) — 200 으로 열리는 주소만 핀 등록 {err}")
             out["rules"].append({"rule": "url", "ok": True, "why": f"HTTP {code}"})
+
+    # 11) 채널 규정 — 상단 대표이미지·팩트 분할·구매 진입로·대가성 고지 (2026-12-16 대표 지시 #41701)
+    #   "팔려는제품 대표이미지가 상단에 · 클릭하면 바로구매 가능 진입로 · 모든게 그사이트규정에 맞게"
+    #   제휴(쿠팡·동종) 카드는 빠짐없이 막고, 그 밖의 글은 보완 권고(warn)만 남긴다.
+    if HL is not None:
+        try:
+            verdicts = HL.compliance(c["key"], {"title": title, "body": text, "category": category})
+            bad = [v for v in verdicts if not v["ok"] and v["level"] == "block"]
+            if bad:
+                return stop("format", f"{bad[0]['why']} — 사이트 규정(상단이미지·진입로·고지)")
+            out["rules"].append({"rule": "format", "ok": True,
+                                 "why": "; ".join(f"{v['rule']}=" + ("ok" if v["ok"] else "보완")
+                                                    for v in verdicts)})
+            for v in (v for v in verdicts if not v["ok"]):
+                out["warnings"].append(f"{v['rule']}: {v['why']}")
+        except Exception as exc:                         # noqa: BLE001 - 규칙 모듈 오류가 발행을 멈추지 않는다
+            out["warnings"].append(f"format 규칙 확인 생략({type(exc).__name__})")
 
     out["fp"] = f
     return out

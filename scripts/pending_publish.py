@@ -239,10 +239,25 @@ def _tags(item: dict) -> list[str]:
 
 
 def _plain(text: str) -> str:
-    """블로그·SNS 에 그대로 붙여넣을 수 있게 마크다운 기호를 걷어낸다."""
+    """블로그·SNS 에 그대로 붙여넣을 수 있게 마크다운 기호를 걷어낸다.
+
+    2026-12-16 대표 지시 #41701 — 대표 이미지 문법은 지우지 않고
+    '이미지 주소 + 클릭 주소' 두 줄로 바꿔 둔다(붙여넣은 뒤 사진을 그 주소에서 받으면 된다).
+    """
     out = []
     for line in str(text or "").splitlines():
         r = line.rstrip()
+        m = re.match(r"^\s*\[!\[([^\]]*)\]\((https?://[^\s)]+)\)\]\((https?://[^\s)]+)\)\s*$", r)
+        if m:
+            out.append(f"▸ 대표 이미지: {m.group(2)}")
+            out.append(f"▸ 이미지 클릭 주소: {m.group(3)}")
+            out.append("")
+            continue
+        m = re.match(r"^\s*!\[([^\]]*)\]\((https?://[^\s)]+)\)\s*$", r)
+        if m:
+            out.append(f"▸ 대표 이미지: {m.group(2)}")
+            out.append("")
+            continue
         if not r.strip():
             out.append("")
             continue
@@ -254,16 +269,22 @@ def _plain(text: str) -> str:
             continue
         r = re.sub(r"^#+\s*", "", r).replace("▸", "▶").replace("**", "").replace("`", "")
         r = re.sub(r"^[-•]\s+", "· ", r)
+        r = re.sub(r"\[([^\]]{1,120})\]\((https?://[^\s)]+)\)", r"\1 (\2)", r)
         out.append(r)
     txt = "\n".join(out)
     return re.sub(r"\n{3,}", "\n\n", txt).strip()
 
 
-def _body(item: dict, platform_note: str) -> str:
+def _body(item: dict, platform_note: str, key: str = "") -> str:
     body = _plain(scrub(item.get("body") or "")).strip()
     cta = (item.get("cta") or [{}])[0] or {}
     link = cta.get("url") or DEALS
-    # 피클 홍보 카드는 추천 링크를 그대로 둔다(허브 주소로 바꾸면 추천코드가 죽는다).
+    # 2026-12-16 대표 지시 #41701 — 붙여넣기 본문에도 '상단 대표 이미지'와 클릭 진입로를 남긴다.
+    #   마크다운을 걷어낸 텍스트라 이미지가 사라지므로, 주소와 클릭 안내를 문장으로 남긴다.
+    img = str(item.get("image") or "")
+    if img.startswith("https://") and img not in body:
+        body = (f"▸ 대표 이미지: {img}\n▸ 이미지 클릭 주소: {link}\n\n{body}")
+    # 피클 홍보 카드는 추가 링크를 그대로 둔다(허브 주소로 바꾸면 추천코드가 죽는다).
     is_ref = bool(item.get("referral_code"))
     if "wewinjps.github.io" not in link and not is_ref:
         link = DEALS
@@ -544,8 +565,9 @@ def build(content: dict | None = None) -> dict:
                 skipped.append({"platform": label, "key": c["key"],
                                 "why": f"대기 상한({active_per.get(c['key'], 0)}/{q_cap}건) — 오늘 몫이 차서 다음으로"})
                 continue
-            body_text = _body(it, note)
-            verdict = G.check(key, title, body_text, source=f"{cat}:{it.get('id')}")
+            body_text = _body(it, note, key)
+            verdict = G.check(key, title, body_text, source=f"{cat}:{it.get('id')}",
+                              category=str(cat or ""))
             if not verdict.get("ok"):
                 skipped.append({"platform": label, "key": c["key"], "why": verdict.get("reason", "")})
                 continue
@@ -565,6 +587,9 @@ def build(content: dict | None = None) -> dict:
                 "title": title,
                 "body": body_text,
                 "tags": _tags(it),
+                # 표준 레이아웃 산출물 — 외부 발행기가 이미지·진입로를 그대로 쓴다(2026-12-16)
+                "image": str(it.get("image") or ""),
+                "cta": [c for c in (it.get("cta") or []) if isinstance(c, dict)][:3],
                 "link": (it.get("cta") or [{}])[0].get("url") or DEALS,
                 "how": how,
                 "note": note,

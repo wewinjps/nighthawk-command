@@ -29,6 +29,16 @@ import argparse
 import sys
 from datetime import datetime, timedelta, timezone
 
+HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+try:                                                    # 표준 레이아웃(상단이미지·진입로·고지)
+    import hero_layout as HL
+    _HAS_HL = True
+except Exception:                                       # noqa: BLE001 - 없어도 카드는 만든다
+    HL, _HAS_HL = None, False
+
 KST = timezone(timedelta(hours=9))
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
@@ -189,7 +199,7 @@ def build_post_kr(p: dict, slot: int, channel: str = "naver_blog") -> dict:
                       "proof": "핀 URL"},
     }.get(channel, {"site": "네이버 블로그", "how": "글쓰기 > 발행", "proof": "발행 URL"})
 
-    return {
+    card = {
         "id": f"cvs-{p.get('id')}-{channel}-{datetime.now(KST).strftime('%m%d%H%M')}",
         "kind": "제휴 포스트",
         "category": "coupang",
@@ -211,6 +221,10 @@ def build_post_kr(p: dict, slot: int, channel: str = "naver_blog") -> dict:
         "channel": channel,
         "made_at": datetime.now(KST).isoformat(timespec="seconds"),
     }
+    # 2026-12-16 대표 지시 — 본문 최상단 대표 이미지(클릭=구매 진입로)·팩트 분할·대가성 고지.
+    if _HAS_HL:
+        HL.apply(card, channel)
+    return card
 
 
 def build_post_gl(p: dict, slot: int) -> dict:
@@ -271,7 +285,7 @@ def build_post_gl(p: dict, slot: int) -> dict:
     body = _join(blocks_gl)
     up = {"site": "Blogspot(영문) · X · 스레드", "how": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
           "proof": "게시 URL + 클릭"}
-    return {
+    card = {
         "id": f"cvg-{p.get('id')}-eng-{datetime.now(KST).strftime('%m%d%H%M')}",
         "kind": "제휴 포스트(영문)",
         "category": "affiliate",
@@ -291,6 +305,10 @@ def build_post_gl(p: dict, slot: int) -> dict:
         "up": up,
         "made_at": datetime.now(KST).isoformat(timespec="seconds"),
     }
+    # 영문 제휴 글도 같은 규칙 — 상단 이미지 + 구매 진입로 + 캐나다·미국 FTC 문구.
+    if _HAS_HL:
+        HL.apply(card, "blogger")
+    return card
 
 
 def build_coupang_posts(slot: int, n_kr: int = 1, n_gl: int = 0,

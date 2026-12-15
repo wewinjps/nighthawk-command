@@ -38,6 +38,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import security_gate as SG  # noqa: E402 - 보안 게이트(필수 통과 항목)
 import reality_gate as RG  # noqa: E402 - 현실성 게이트(2·3차 교차검수)
+try:                                                     # 2026-12-16 대표 지시 #41701
+    import hero_layout as HL  # noqa: E402 - 상단이미지·팩트분할·진입로·사이트별 규정
+except Exception:                                        # noqa: BLE001 - 없어도 채점은 돈다
+    HL = None
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 KST = timezone(timedelta(hours=9))
@@ -233,6 +237,25 @@ def score100(it):
             got = min(got, 92)
             missing.append("제휴 포맷 미달 — " + ", ".join(conv_missing[:3]))
 
+    # ── 레이아웃 게이트 (2026-12-16 대표 지시 #41701) ─────────────────────────────
+    #   "팔려는제품 대표이미지가 상단에 · 클릭하면 바로구매 가능 진입로 · 팩트를 나눠 보기쉽게
+    #    · 모든게 그사이트규정에 맞게" — 이 네 가지가 없으면 100점이 아니다(발행하지 않는다).
+    #   공모전·브리핑 카드는 레이아웃 대상이 아니므로 제외한다(제출 요강이 형식을 정한다).
+    if HL is not None and str(it.get("category") or "") not in ("contest", "brief"):
+        try:
+            ch = HL.channel_of(it)
+            vs = [] if ch == "admin" else HL.compliance(ch, it)   # 채널 미지정 카드는 판정 대상 아님
+            blk = [v for v in vs if not v["ok"] and v["level"] == "block"]
+            wrn = [v for v in vs if not v["ok"] and v["level"] == "warn"]
+            if blk:
+                got = min(got, 88)                      # 규정 위반 — 재생성 대상
+                missing.append("레이아웃 미달 — " + str(blk[0]["why"])[:90])
+            elif wrn:
+                got = min(got, 94)                      # 보완 권고 — 읽힘·구조 보강
+                missing.append("레이아웃 보완 — " + str(wrn[0]["why"])[:80])
+        except Exception:                               # noqa: BLE001 - 검사기 오류가 채점을 멈추지 않는다
+            pass
+
     # ── 창작 완성도(2026-12-15 대표 지시: "창작의 최상모델") ──────────────────
     #   영상·음반·소설·웹툰·전자책 결과물은 '정보가 맞는가'가 아니라
     #   몰입·독창성·상업성·감정선으로 본다. 75점 미만이면 100점이 아니다(재생성 대상).
@@ -325,6 +348,15 @@ def collect():
                 continue
             before = score100(it)[0]
             changed = CC.complete(it)
+            # 2026-12-16 대표 지시 #41701 — 본문 최상단 대표이미지·팩트 분할·진입로·고지를
+            #   채점 전에 먼저 채운다(멱등). 생성 엔진이 놓친 카드도 여기서 규격을 맞춘다.
+            if HL is not None:
+                try:
+                    rep = HL.apply(it)                   # 멱등 — 두 번 불러도 늘어나지 않는다
+                    if rep.get("hero") or rep.get("cta") or rep.get("disclosure") or rep.get("split"):
+                        changed = True
+                except Exception:                        # noqa: BLE001 - 레이아웃 실패가 채점을 멈추지 않는다
+                    pass
             # ── 창작물 1회 자동 리라이팅(대표 지시: 미달이면 1회 다시 쓰고 검수) ──
             #   엔진·키가 없으면 시도하지 않고 '재생성'으로 남긴다(지어내지 않는다).
             # 회차 시간 보호 — 리라이팅은 1회당 20~60초가 걸린다. 90초를 넘기면 다음 회차로 넘긴다.
@@ -434,10 +466,28 @@ def collect():
         old = prev.get(str(r["id"]))
         r["first_seen"] = (old or {}).get("first_seen") or stamp
         r["waited_min"] = int(max(0, (now_kst() - datetime.fromisoformat(r["first_seen"])).total_seconds() // 60))
+    # ── 레이아웃 미달 목록 — 상단이미지·진입로·고지·문단 호흡 중 빠진 것을 카드별로 남긴다 ──
+    fmt_miss: list[dict] = []
+    if HL is not None:
+        for it in items:
+            if not isinstance(it, dict) or str(it.get("category") or "") in ("contest", "brief"):
+                continue
+            if str(it.get("status") or "") not in ("대기", "보류", ""):
+                continue                                # 이미 끝난 카드는 보고에서 뺀다
+            try:
+                ch = HL.channel_of(it)
+                if ch == "admin":
+                    continue
+                bad = [v for v in HL.compliance(ch, it) if not v["ok"]]
+            except Exception:                            # noqa: BLE001
+                bad = []
+            if bad:
+                fmt_miss.append({"id": it.get("id"), "channel": HL.channel_of(it),
+                                 "title": str(it.get("title") or "")[:70],
+                                 "why": [str(v["why"])[:80] for v in bad][:2]})
     gate = {
         "schema": 1,
-        "updated_at": stamp,
-        "pass_line": PASS_LINE,
+        "updated_at": stamp,        "pass_line": PASS_LINE,
         "review_line": REVIEW_LINE,
         "rubric": [{"item": a, "point": b} for a, b in RUBRIC],
         "cross_gate": [
@@ -470,6 +520,14 @@ def collect():
         "closed": closed[:20],
         "regen": regen[:20],
         "hold": hold[:20],
+        "format": {
+            "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
+            "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
+            "applied": sum(1 for it in items if isinstance(it, dict) and isinstance(it.get("layout"), dict)),
+            "with_image": sum(1 for it in items if str((it or {}).get("image") or "").startswith("https://")),
+            "violations": len(fmt_miss),
+            "items": fmt_miss[:15],
+        },
         "security": {
             "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
             "scanned": scored, "blocked": len(sec_blocked), "items": sec_blocked[:20],

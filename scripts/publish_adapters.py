@@ -37,6 +37,15 @@ SITE = "https://wewinjps.github.io/nighthawk-command"
 DEALS = SITE + "/deals.html"
 STATUS = os.path.join(ROOT, "data", "publish-adapters.json")
 
+# 표준 레이아웃 — 상단 대표이미지(클릭 진입로)·팩트 분할·대가성 고지 (2026-12-16 대표 지시 #41701).
+#   외부 발행기가 마크다운을 그대로 보내면 이미지가 글자로 나오므로, 채널에 맞게 렌더해서 보낸다.
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+try:
+    import hero_layout as HL
+except Exception:                                        # noqa: BLE001 - 없어도 발행은 된다
+    HL = None
+
 DISCLOSURE_KO = "이 글은 제휴 링크를 포함할 수 있으며, 구매 시 일정액의 수수료를 받을 수 있습니다(대가성 고지)."
 DISCLOSURE_EN = "This post may contain affiliate links; we may earn a commission at no extra cost to you."
 DISCLOSURE_AI = ("※ 이 글은 AI 보조로 작성하고 사람이 검수했습니다 · AI-assisted, human-reviewed.")
@@ -97,10 +106,18 @@ def blogger(post: dict) -> dict:
         return {"ok": False, "skipped": "키 없음(BLOGGER_BLOG_ID·GOOGLE_OAUTH_TOKEN)"}
     url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/"
     args = urllib.parse.urlencode({"isDraft": "false"} if os.environ.get("PUBLISH_IMMEDIATE") else {"isDraft": "true"})
+    # 2026-12-16: 본문을 <pre> 로 감싸 보내면 마크다운·이미지가 글자로 나온다 → HTML 로 렌더해 보낸다.
+    #   (상단 대표이미지 클릭 진입로·표·버튼이 Blogger 에서 실제로 보이게 하는 최소 변경)
+    if HL is not None:
+        content = HL.to_html({"body": post.get("body") or "", "title": post.get("title") or "",
+                              "image": post.get("image") or "", "link": post.get("link") or DEALS,
+                              "category": post.get("category") or "",
+                              "cta": post.get("cta") or []}, "blogger")
+    else:
+        content = "<pre style='white-space:pre-wrap'>" + _esc(post["body"]) + "</pre>"
     st, raw = _req(url + "?" + args, method="POST",
                    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
-                   body={"kind": "blogger#post", "title": post["title"],
-                         "content": "<pre style='white-space:pre-wrap'>" + _esc(post["body"]) + "</pre>"})
+                   body={"kind": "blogger#post", "title": post["title"], "content": content})
     if st in (200, 201):
         try:
             return {"ok": True, "url": json.loads(raw).get("url", "")}
@@ -191,7 +208,11 @@ AUTHOR_NAME = "MoneyArchiveLab"          # 실명 금지 — 공개 필명 고�
 
 
 def _tg_nodes(md: str) -> list:
-    """markdown-lite → Telegraph Node 배열(문단·소제목·목록·링크)."""
+    """markdown-lite → Telegraph Node 배열(이미지·문단·소제목·목록·링크).
+
+    2026-12-16: `[![alt](img)](link)` 상단 대표이미지를 figure 노드로 보낸다.
+    (예전에는 이미지 문법이 글자로 그대로 출력됐다)
+    """
     import re as _re
     nodes: list = []
     text = str(md or "").replace("\r", "")
@@ -199,6 +220,17 @@ def _tg_nodes(md: str) -> list:
     for b in blocks:
         b = b.strip()
         if not b:
+            continue
+        m = _re.match(r"^\[!\[([^\]]*)\]\((https?://[^\s)]+)\)\]\((https?://[^\s)]+)\)$", b)
+        if m:
+            nodes.append({"tag": "figure", "children": [
+                {"tag": "a", "attrs": {"href": m.group(3)}, "children": [
+                    {"tag": "img", "attrs": {"src": m.group(2), "alt": m.group(1) or "대표 이미지"}}]}]})
+            continue
+        m = _re.match(r"^!\[([^\]]*)\]\((https?://[^\s)]+)\)$", b)
+        if m:
+            nodes.append({"tag": "figure", "children": [
+                {"tag": "img", "attrs": {"src": m.group(2), "alt": m.group(1) or "대표 이미지"}}]})
             continue
         lines = b.split("\n")
         if b.startswith("### "):
@@ -375,7 +407,10 @@ def instagram(post: dict) -> dict:
         return {"ok": False, "skipped": "키 없음(IG_ACCESS_TOKEN·IG_USER_ID)"}
     video = post.get("video") or ""
     img = post.get("image") or ""
-    caption = (post.get("title") or "") + "\n\n" + (post.get("body") or "") + "\n\n" + DISCLOSURE_KO
+    # 인스타 그래프: 캡션 안 링크는 클릭되지 않는다 → 프로필·첫 댓글 유도가 규정에 맞다.
+    tail = ("\n\n▸ 링크는 프로필(리틀리 moneyarchivelab)과 첫 댓글에 있습니다." if "프로필" not in str(post.get("body") or "")
+            else "")
+    caption = (post.get("title") or "") + "\n\n" + (post.get("body") or "") + tail + "\n\n" + DISCLOSURE_KO
     if str(video).startswith("https://"):
         # 2026-12-14: 부계정(@hamster.711739) 카드형 릴스 — 공개 영상 URL 을 REELS 로 올린다.
         st, raw = _req(f"https://graph.facebook.com/v21.0/{ig}/media", method="POST",
@@ -537,6 +572,16 @@ def publish(key: str, post: dict) -> dict:
     if not a or not a.get("fn"):
         return {"ok": False, "skipped": f"{key} 는 자동 업로드 어댑터가 아닙니다(우리 사이트·피드)"}
     post = dict(post)
+    # 2026-12-16 대표 지시 #41701 — 대기열의 붙여넣기 본문(`▸ 대표 이미지: URL`)을
+    #   마크다운 대표이미지 블록으로 되살리고, 이미지가 비었으면 카드 대표 이미지를 쓸다.
+    if HL is not None:
+        try:
+            post["body"] = HL.from_plain_hero(post.get("body", ""), post.get("link") or DEALS)
+            if not str(post.get("image") or "").startswith("https://"):
+                m = re.search(r"!\[[^\]]*\]\((https?://[^\s)]+)\)", str(post.get("body") or ""))
+                post["image"] = m.group(1) if m else HL.image_for(post)
+        except Exception:                                # noqa: BLE001 - 레이아웃 실패가 발행을 막지 않는다
+            pass
     post.update(finalize(post.get("body", ""), post.get("title", ""), post.get("link", DEALS)))
     return a["fn"](post)
 

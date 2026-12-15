@@ -52,6 +52,13 @@ try:
 except Exception:                                     # noqa: BLE001
     RC = None
 
+# 표준 레이아웃 — 상단 대표이미지·팩트 분할·구매 진입로·대가성 고지 (2026-12-16 대표 지시 #41701).
+#   생성 엔진마다 따로 넣으면 빠지는 카드가 생기므로, 생산 라인 **마지막 관문**에서 한 번에 적용한다.
+try:
+    import hero_layout as HL
+except Exception:                                     # noqa: BLE001 - 없어도 카드는 만든다
+    HL = None
+
 # 공모전 우선순위 엔진 — 저상금 양치기 대신 '고상금 1등작 4역할 프로듀싱' 순서로 뽑는다(2026-12-15 대표 지시).
 try:
     import contest_priority as CP
@@ -7417,6 +7424,15 @@ def apply_universe_gate(items: list, *, slot: int = 0, now: datetime | None = No
         for x in extra:
             x.setdefault("field", "dawn")
         out.extend(extra)
+    # ── 마지막 레이아웃 관문 (2026-12-16 대표 지시 #41701) ─────────────────────
+    #   "팔려는제품 대표이미지가 상단에 이미지로 나오고 · 클릭하면 바로구매 가능 진입로 ·
+    #    모든게 그사이트규정에 맞게" — 분야·엔진과 무관하게 모든 카드에 같은 규칙을 적용한다.
+    #   공모전 제출물·내부 요약은 제외(제출 요강 위반이 되므로).
+    if HL is not None:
+        rep = HL.apply_all(out)
+        if rep.get("applied"):
+            print(f"[production] 레이아웃 적용 {rep['applied']}건 — 이미지 {rep['images']} · "
+                  f"진입로 {rep['cta']} · 고지 {rep['disclosure']} · 문단 재분할 {rep['split']}")
     return out
 
 def _track_of(o: dict, tracks: list) -> str:
