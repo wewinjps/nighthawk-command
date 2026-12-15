@@ -48,6 +48,8 @@
   var VERSION_URL = ROOT + "version.json";
   var PAGE_V = (selfURL && selfURL.searchParams.get("v")) || V;   // 이 화면이 만들어진 배포본
   var MODE = (el && el.getAttribute("data-pwa")) || "full";      // "update" = 설치·서비스워커 끔
+  /* 같은 출처(wewinjps.github.io)에 앱이 16개 — 저장 키를 앱 폴더별로 나눠 서로 섞이지 않게 한다. */
+  var NS = "pwup:" + (selfURL ? selfURL.pathname.replace(/[^\/]*$/, "") : "/");
 
   var state = {
     version: PAGE_V, deployed: null, newVersion: false,
@@ -198,7 +200,7 @@
     state.available = true;
   }
   function hideBanner(dismissed) {
-    if (dismissed && state.deployed) { try { sessionStorage.setItem("pwup.dismiss", state.deployed); } catch (e) {} }
+    if (dismissed && state.deployed) { try { sessionStorage.setItem(NS + "dismiss", state.deployed); } catch (e) {} }
     if (!bar) return;
     var b = bar; bar = null;
     b.classList.remove("in");
@@ -301,7 +303,7 @@
       x.className = "pwup-x"; x.type = "button"; x.setAttribute("aria-label", t().installClose);
       x.innerHTML = "&times;";
       x.addEventListener("click", function () {
-        try { localStorage.setItem("pwup.install.dismiss", "1"); } catch (e) {}
+        try { localStorage.setItem(NS + "install", "1"); } catch (e) {}
         hideInstall();
       });
       installEl.appendChild(go); installEl.appendChild(x);
@@ -323,7 +325,7 @@
       if (ev.userChoice && ev.userChoice.then) {
         ev.userChoice.then(function (c) {
           if (c && c.outcome === "accepted") {
-            try { localStorage.setItem("pwup.install.dismiss", "1"); } catch (e) {}
+            try { localStorage.setItem(NS + "install", "1"); } catch (e) {}
             hideInstall();
           } else { installSheet(); }
         }).catch(function () {});
@@ -338,13 +340,13 @@
     if (!otherInstaller()) {
       try { e.preventDefault(); } catch (err) {}
       var dismissed = null;
-      try { dismissed = localStorage.getItem("pwup.install.dismiss"); } catch (err) {}
+      try { dismissed = localStorage.getItem(NS + "install"); } catch (err) {}
       if (!dismissed) setTimeout(showInstall, 1200);
     }
   });
   window.addEventListener("appinstalled", function () {
     bip = null; state.installable = false;
-    try { localStorage.setItem("pwup.install.dismiss", "1"); } catch (e) {}
+    try { localStorage.setItem(NS + "install", "1"); } catch (e) {}
     hideInstall();
     toast("✅ 홈 화면에 설치했습니다");
   });
@@ -363,10 +365,10 @@
 
   /* 이미 「업데이트 받기」로 올린 배포본이면, 화면 표식이 아직 옛 것이어도 다시 배너를 띄우지 않는다. */
   function appliedBefore(dv) {
-    try { return !!dv && localStorage.getItem("pwup.applied") === dv; } catch (e) { return false; }
+    try { return !!dv && localStorage.getItem(NS + "applied") === dv; } catch (e) { return false; }
   }
   function dismissedBefore(dv) {
-    try { return !!dv && sessionStorage.getItem("pwup.dismiss") === dv; } catch (e) { return false; }
+    try { return !!dv && sessionStorage.getItem(NS + "dismiss") === dv; } catch (e) { return false; }
   }
 
   async function check(manual) {
@@ -376,17 +378,17 @@
     if (dv) {
       state.deployed = dv;
       if (dv !== PAGE_V && !appliedBefore(dv)) { found = true; why = "version"; }
-      if (dv === PAGE_V) { try { localStorage.setItem("pwup.applied", dv); } catch (e) {} }
+      if (dv === PAGE_V) { try { localStorage.setItem(NS + "applied", dv); } catch (e) {} }
     }
     if (!found && "serviceWorker" in navigator) {
       try {
         var reg = await navigator.serviceWorker.getRegistration(ROOT);
         if (reg) {
           try { await reg.update(); } catch (e) {}
-          for (var i = 0; i < 10 && !reg.waiting && !reg.installing; i++) await sleep(250);
+          for (var i = 0; i < 6 && !reg.waiting && !reg.installing; i++) await sleep(200);
           if (reg.waiting && navigator.serviceWorker.controller) { found = true; why = "waiting"; }
           else if (reg.installing) {
-            for (var k = 0; k < 12 && reg.installing && reg.installing.state !== "installed" && reg.installing.state !== "activated"; k++) await sleep(250);
+            for (var k = 0; k < 10 && reg.installing && reg.installing.state !== "installed" && reg.installing.state !== "activated"; k++) await sleep(200);
             if (reg.waiting && navigator.serviceWorker.controller) { found = true; why = "waiting"; }
           }
         }
@@ -426,7 +428,7 @@
   async function apply() {
     if (state.applying) return;
     state.applying = true;
-    if (state.deployed) { try { localStorage.setItem("pwup.applied", state.deployed); } catch (e) {} }
+    if (state.deployed) { try { localStorage.setItem(NS + "applied", state.deployed); } catch (e) {} }
     var go = bar && bar.querySelector(".pwup-go");
     if (go) { go.disabled = true; go.textContent = t().updating; }
     toast(t().updating);
