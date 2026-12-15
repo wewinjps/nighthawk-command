@@ -380,7 +380,9 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                 res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:220]}
             rec = {"at": _iso(), "channel": ch, "id": item.get("id"), "source": item.get("source"),
                    "title": item.get("title"), "ok": bool(res.get("ok")),
-                   "url": res.get("url") or "", "error": res.get("error") or ""}
+                   # 2026-12-15: skipped 사유(예: 페이스북은 컨셉 카드 미게시)를 error 로 남기지 않아
+                   #   기록이 '실패·이유 없음'으로만 보였다. 사유를 반드시 남긴다.
+                   "url": res.get("url") or "", "error": res.get("error") or res.get("skipped") or ""}
             ledger["items"] = (ledger.get("items") or []) + [rec]
             if res.get("ok"):
                 out["sent"].append(rec)
@@ -411,7 +413,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                     rec = {"at": _iso(), "channel": ch, "concept": res.get("concept") or
                            f"{nxt[0]}:{nxt[2].get('id')}", "title": nxt[2].get("title"),
                            "ok": bool(res.get("ok")), "url": res.get("url") or "",
-                           "error": res.get("error") or ""}
+                           "error": res.get("error") or res.get("skipped") or ""}
                     ledger["items"] = (ledger.get("items") or []) + [rec]
                     if res.get("ok"):
                         out["sent"].append(rec)
@@ -424,7 +426,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                     else:
                         out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
                                                "why": res.get("error")})
-                        print(f"[xpost] 컨셉 카드 실패 {ch} · {res.get('error')}")
+                        print(f"[xpost] 컨셉 카드 미게시 {ch} · {res.get('error') or res.get('skipped')}")
         save(LEDGER, ledger)
     ledger["items"] = (ledger.get("items") or [])[-300:]
     ledger["updated_at"] = _iso()
