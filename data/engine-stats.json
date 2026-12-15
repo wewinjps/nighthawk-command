@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 57,
-    "fail": 138,
-    "avg_ms": 681,
-    "last_at": "2026-12-15T11:30:26+09:00",
+    "ok": 58,
+    "fail": 140,
+    "avg_ms": 693,
+    "last_at": "2026-12-15T11:38:28+09:00",
     "quality": "ok",
-    "last_ok_at": "2026-12-15T11:18:57+09:00",
-    "success_rate": 0.292,
+    "last_ok_at": "2026-12-15T11:38:16+09:00",
+    "success_rate": 0.293,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T11:30:26+09:00"
+    "resolved_at": "2026-12-15T11:38:28+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -25,14 +25,14 @@
     "resolved_at": "2026-12-15T10:11:16+09:00"
   },
   "groq-gptoss-120b": {
-    "ok": 81,
-    "fail": 199,
-    "avg_ms": 2302,
-    "last_ok_at": "2026-12-15T11:08:54+09:00",
-    "success_rate": 0.289,
-    "last_at": "2026-12-15T11:30:02+09:00",
-    "last_error": "",
-    "quality": "너무 짧음(486자)",
+    "ok": 82,
+    "fail": 200,
+    "avg_ms": 2298,
+    "last_ok_at": "2026-12-15T11:38:49+09:00",
+    "success_rate": 0.291,
+    "last_at": "2026-12-15T11:39:01+09:00",
+    "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
+    "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-15T11:30:02+09:00"
@@ -51,27 +51,27 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 299,
-    "fail": 91,
-    "avg_ms": 2717,
-    "last_ok_at": "2026-12-15T11:30:38+09:00",
-    "success_rate": 0.767,
-    "last_at": "2026-12-15T11:30:38+09:00",
+    "ok": 307,
+    "fail": 92,
+    "avg_ms": 2768,
+    "last_ok_at": "2026-12-15T11:39:09+09:00",
+    "success_rate": 0.769,
+    "last_at": "2026-12-15T11:39:09+09:00",
     "last_error": "",
-    "resolved_error": "너무 짧음(524자)",
+    "resolved_error": "너무 짧음(454자)",
     "resolved": "이후 호출 성공",
     "quality": "ok"
   },
   "gemini-31-flash-lite": {
-    "ok": 296,
-    "fail": 61,
-    "avg_ms": 3341,
-    "last_ok_at": "2026-12-15T11:30:45+09:00",
+    "ok": 301,
+    "fail": 62,
+    "avg_ms": 3323,
+    "last_ok_at": "2026-12-15T11:39:04+09:00",
     "success_rate": 0.829,
-    "last_at": "2026-12-15T11:30:45+09:00",
+    "last_at": "2026-12-15T11:39:04+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "너무 짧음(535자)",
+    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencin",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
@@ -223,15 +223,15 @@
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "openrouter-muse-ember": {
-    "ok": 831,
+    "ok": 832,
     "fail": 814,
-    "avg_ms": 9755,
-    "last_ok_at": "2026-12-15T11:29:27+09:00",
+    "avg_ms": 9752,
+    "last_ok_at": "2026-12-15T11:38:44+09:00",
     "success_rate": 0.505,
-    "last_at": "2026-12-15T11:29:53+09:00",
+    "last_at": "2026-12-15T11:38:44+09:00",
     "quality": "같은 구절 되풀이",
-    "last_error": "너무 짧음(487자)",
-    "resolved_error": "같은 구절 되풀이",
+    "last_error": "",
+    "resolved_error": "너무 짧음(487자)",
     "resolved": "이후 호출 성공"
   },
   "openrouter-nemotron35-lightning": {
