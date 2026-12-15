@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T17:09:39+09:00",
+  "updated_at": "2026-12-15T17:09:44+09:00",
   "items": [
+    {
+      "at": "2026-12-15T17:09:44+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 44,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-15T17:09:39+09:00",
       "engine": "groq-gptoss-20b",
@@ -3589,15 +3598,6 @@
       "engine": "gemini-35-flash-lite",
       "ok": true,
       "ms": 403,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T12:49:29+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": true,
-      "ms": 6921,
       "err": "",
       "quality": "",
       "stage": "gen"
