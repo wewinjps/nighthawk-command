@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T12:18:10+09:00",
+  "updated_at": "2026-12-15T12:23:50+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,14 +47,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 0,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 41,
+      "count": 40,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,39 +67,27 @@
   ],
   "counts": {
     "scored": 49,
-    "perfect": 41,
-    "regenerate": 0,
+    "perfect": 40,
+    "regenerate": 1,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 3,
+    "repaired": 1,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 3,
+    "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 3,
+    "score_up": 1,
     "items": [
       {
-        "id": "pp-20261215-0737-coup-0-13121512",
-        "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 큐큣토 클리어 주방세제 녹차 향 리필용, 1.25L, 2개",
-        "before": 75,
-        "after": 100
-      },
-      {
-        "id": "pp-20261215-0737-coup-0-15121512",
-        "title": "②해외 K-상품 영문 포스트 — 수분 세럼 30ml (X·스레드·페북·영문 블로그)",
-        "before": 75,
-        "after": 100
-      },
-      {
-        "id": "pp-20261215-0737-coup-0-18121512",
-        "title": "②해외 K-상품 영문 포스트(2차 상품) — 마스크팩 10매 세트 (X·스레드·페북)",
-        "before": 75,
-        "after": 100
+        "id": "pp-20261215-0743-cont-1-gn121512",
+        "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
+        "before": 85,
+        "after": 90
       }
     ]
   },
@@ -115,7 +103,38 @@
       "why": "기간 종료 — 행안부 제14회 통합공고 예선 ~2026-08(2027 예선은 4월경)"
     }
   ],
-  "regen": [],
+  "regen": [
+    {
+      "id": "pp-20261215-0743-cont-1-gn121512",
+      "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
+      "platform": "티스토리",
+      "platform_key": "tistory",
+      "category": "content",
+      "actor": "피클",
+      "made_by": "캡틴",
+      "status": "대기",
+      "score": 90,
+      "missing": [
+        "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "warn",
+      "reality_findings": [
+        "buyer_unstated"
+      ],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    }
+  ],
   "hold": [],
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
