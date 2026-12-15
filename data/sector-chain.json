@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T14:49:06+09:00",
+  "updated_at": "2026-12-15T14:57:41+09:00",
   "run": {
-    "id": "49473729783",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49473729783",
+    "id": "49475086416",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49475086416",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -30,7 +30,7 @@
       "ok": true,
       "count": 6,
       "target": 6,
-      "last_at": "2026-12-15T14:48:51+09:00",
+      "last_at": "2026-12-15T14:57:23+09:00",
       "note": "6건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-15T14:48:51+09:00",
+      "last_at": "2026-12-15T14:57:23+09:00",
       "note": "3건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -62,7 +62,7 @@
       "ok": true,
       "count": 4,
       "target": 4,
-      "last_at": "2026-12-15T14:48:48+09:00",
+      "last_at": "2026-12-15T14:57:22+09:00",
       "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 16,
       "target": 16,
-      "last_at": "2026-12-15T14:48:31+09:00",
+      "last_at": "2026-12-15T14:57:20+09:00",
       "note": "16건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 3,
       "target": 3,
-      "last_at": "2026-12-15T14:48:30+09:00",
+      "last_at": "2026-12-15T14:57:20+09:00",
       "note": "3건",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -122,12 +122,12 @@
       "owner": "캡틴",
       "stage": "track:discovery(지원금·정책 카드) + 피클 예약 액션(공고 확인)",
       "track": "discovery",
-      "state": "대기",
-      "ok": false,
-      "count": 0,
+      "state": "완료",
+      "ok": true,
+      "count": 1,
       "target": 1,
-      "last_at": "2026-12-15T14:48:52+09:00",
-      "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
+      "last_at": "2026-12-15T14:57:20+09:00",
+      "note": "지원금·정책 카드 1건: 지원금 탐색 — 대구광역시 접수 중 공고 확인 ",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
     }
@@ -203,7 +203,7 @@
     "queued_needs_login": 48,
     "blocked_for_pickle": 5,
     "posted_today": 8,
-    "done_queue_today": 116,
+    "done_queue_today": 117,
     "direct_live_today": 0,
     "sns_posted_today": 2,
     "pop_cadence": "주 1회",
@@ -211,27 +211,19 @@
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
-  "gaps": [
-    {
-      "key": "funding",
-      "type": "no_output",
-      "owner": "캡틴",
-      "why": "지원금·정책 카드 0건",
-      "how": "💎 돈 되는 지원금·이벤트 자동 탐색 결과를 이번 회차 카드로 편입"
-    }
-  ],
+  "gaps": [],
   "next": {
-    "key": "funding",
-    "owner": "캡틴",
-    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
+    "key": "",
+    "owner": "",
+    "why": "이번 회차 전 분야 정상"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-15T14:49:06+09:00",
+    "last_round_at": "2026-12-15T14:57:41+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 11.5,
-    "avg_gap_min": 8.5,
+    "avg_gap_min": 8.4,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
