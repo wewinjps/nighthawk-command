@@ -77,6 +77,20 @@
     storefront: "daebbang", brief: "faith", contest: "dawn", growth: "dawn",
     youtube: "nighthawk", coupang: "nighthawk", affiliate: "nighthawk"
   };
+  /* 대기 카드의 '플랫폼(올릴 곳)' 이름 → 분야 — 채널 소유권이 카테고리보다 우선한다.
+     예: content 카드라도 네이버 블로그·티스토리에 올라갈 카드는 믿음 몫이다(다른 앱 목록에 섞이면 안 된다). */
+  var PENDING_PLATFORM_FIELD = {
+    "네이버 블로그": "faith", "티스토리": "faith", "Blogger": "faith", "Blogspot 영문": "faith",
+    "Medium": "faith", "Telegraph": "faith", "DEV.to": "faith", "Hashnode": "faith",
+    "유튜브": "nighthawk", "유튜브 업로드": "nighthawk", "유튜브 쇼츠": "nighthawk",
+    "유튜브 업로드(숏츠)": "nighthawk", "인스타그램": "nighthawk", "인스타 릴스": "nighthawk",
+    "틱톡": "nighthawk", "페이스북": "nighthawk", "스레드": "nighthawk", "핀터레스트": "nighthawk",
+    "공모전 접수": "dawn", "제안 메일": "dawn", "메일": "dawn",
+    "스마트스토어": "daebbang", "네이버 스마트스토어": "daebbang",
+    "Gumroad": "daebbang", "크티": "daebbang", "그로블": "daebbang", "부크크": "daebbang",
+    "유페이퍼": "daebbang", "리틀리": "daebbang", "마플샵": "daebbang",
+    "Devpost": "dawn", "Chroma Awards": "dawn", "미디어스탯 공모": "dawn", "Flick": "dawn", "크몽": "dawn"
+  };
   var LEGACY = {
     night: "nighthawk", nighthawk: "nighthawk", dawn: "dawn", faith: "faith", daebbang: "daebbang",
     "대빵": "daebbang", "믿음": "faith", "새벽": "dawn", "나이트": "nighthawk", "나이트호크": "nighthawk", "새벽엔진": "dawn"
@@ -91,6 +105,9 @@
   function fieldOfPending(it) {
     var f = fieldOf(it.field);
     if (f) { return f; }
+    // ① 카드가 올라갈 곳(채널)의 주인이 있으면 그 분야 — 채널 소유권이 먼저다
+    var pf = PENDING_PLATFORM_FIELD[String(it.platform || "").trim()];
+    if (pf) { return pf; }
     var cat = String(it.category || "");
     if (cat === "content") {
       var blob = [it.track, it.kind, it.title].join(" ");

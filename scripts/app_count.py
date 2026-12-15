@@ -78,6 +78,13 @@ def _field_of_item(it: dict) -> str:
     f = str(it.get("field") or "")
     if f:
         return (FB.field_of(f) if FB else f) or f
+    # 채널 소유권이 카테고리보다 먼저다(2026-12-16 대표 지시: "다른 앱 몫이 섞이면 안 된다").
+    #   content 카드라도 네이버 블로그·티스토리에 올라갈 카드는 믿음 몫이고,
+    #   youtube/coupang 카드라도 Blogspot 영문에 올라갈 카드는 믿음 몫이다.
+    plat = str(it.get("platform") or "").strip()
+    pf = PLATFORM_TO_FIELD.get(plat)
+    if pf:
+        return pf
     cat = str(it.get("category") or "")
     if cat == "content":
         # content 는 대빵(상품)·믿음(블로그)이 나눠 쓴다 — 글 카드는 믿음으로 센다.
