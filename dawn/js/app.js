@@ -689,7 +689,7 @@
     /* 상용화 앱 화면(① 부팅 ② 가입 ③ 채팅 ④ 자동화 ⑤ 관제) */
     add("app.boot", !!document.getElementById("boot"), "boot screen");
     add("app.first-screen-agent", !!document.querySelector("#panelAgent .chat-panel") &&
-      !document.getElementById("panelAgent").hidden, "AI agent first");
+      !document.getElementById("panelFree"), "AI agent first (no general window)");
     add("app.sheets", !!(document.getElementById("pricingSheet") && document.getElementById("helpSheet")), "pricing · help");
     add("app.tabs", document.querySelectorAll(".app-tab").length === 2,
       document.querySelectorAll(".app-tab").length + " tabs");
