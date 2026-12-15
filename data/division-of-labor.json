@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T16:50:54+09:00",
+ "updated_at": "2026-12-15T16:55:10+09:00",
  "day": "2026-12-15",
  "title": "4대 주체 동종 카테고리 업무 분담 — 새벽 · 믿음 · 나이트 · 캡틴",
  "principles": [
@@ -137,9 +137,9 @@
      "daily": 5,
      "gap_min": 20,
      "exec": "자동(공개 API)",
-     "used": 1,
-     "remain": 4,
-     "blocked": "간격 대기 — 16:52 이후 가능(최소 20분)",
+     "used": 2,
+     "remain": 3,
+     "blocked": "간격 대기 — 17:14 이후 가능(최소 20분)",
      "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
     },
     {
@@ -222,8 +222,8 @@
    ],
    "capacity": {
     "daily": 15,
-    "used": 5,
-    "remain": 10
+    "used": 6,
+    "remain": 9
    },
    "prompt": "너는 '새벽'이다. 사람이 자는 동안 10분마다 돌아 영문 가이드·계산기·POP 카탈로그·숏폼 에셋을 만들고 GitHub Pages 에 바로 배포한다. 판단은 짧게, 산출물은 끝까지. 같은 사이트에 하루 상한을 넘겨 올리지 않고, 실명·개인정보·피클 홍보 문구는 쓰지 않는다. 네가 만든 산출물의 게시·유입은 나이트와 캡틴이 이어받는다."
   },
@@ -748,7 +748,7 @@
   "actors": 4,
   "platforms": 24,
   "daily_capacity": 73,
-  "used_today": 7,
+  "used_today": 8,
   "subsectors": 5
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."
