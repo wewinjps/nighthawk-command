@@ -1,16 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-12-16T05:49:19+09:00",
+ "generated_at": "2026-12-16T05:53:41+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
   {
    "name": "보안(중국계 0 · 개인정보 0 · 금칙 0)",
    "note": "위반 0건 · 참고 2건"
-  },
-  {
-   "name": "금칙어 회귀",
-   "note": "카드 문구 점검 필요 3건"
   }
  ],
  "checks": [
@@ -63,13 +59,9 @@
   {
    "name": "금칙어 회귀",
    "ok": true,
-   "warning": true,
-   "note": "카드 문구 점검 필요 3건",
-   "detail": [
-    "✗ slot+0 카드 0건",
-    "✗ slot+1 카드 0건",
-    "✗ slot+2 카드 0건"
-   ]
+   "warning": false,
+   "note": "통과",
+   "detail": []
   },
   {
    "name": "7분야 연쇄(부동산·국시집 제외)",
@@ -99,8 +91,8 @@
    "ok": true,
    "warning": false,
    "outside": [],
-   "checked": 4,
-   "note": "카드 4건 중 TOP50 밖 0건(경고만)"
+   "checked": 0,
+   "note": "카드 0건 중 TOP50 밖 0건(경고만)"
   },
   {
    "name": "4분야 40건 예산",
@@ -109,6 +101,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 5358,
+ "elapsed_ms": 5104,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }

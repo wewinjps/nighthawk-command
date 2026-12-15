@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T05:50:01+09:00",
+  "updated_at": "2026-12-16T05:54:22+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -1316,6 +1316,35 @@
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-16T05:54:22+09:00",
+      "slot": 354,
+      "runner": "github-actions",
+      "items": 4,
+      "counts": {
+        "content": 2,
+        "contest": 1,
+        "affiliate": 1,
+        "total": 4
+      },
+      "quality": {
+        "scored": 4,
+        "passed": 4,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 2,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 1,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 1
+      }
     }
   ],
   "done": [
@@ -1978,6 +2007,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-16:catalog:354",
+      "at": "2026-12-16T05:54:22+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -2448,11 +2491,23 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49643880923",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T05:54:22+09:00",
+      "key": "round:2026-12-16:354",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #354 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49644809471",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
     {
-      "at": "2026-12-16T05:44:48+09:00",
+      "at": "2026-12-16T05:53:51+09:00",
       "category": "contest",
       "track": "국내 기업·캐릭터",
       "title": "2026 지역 중소기업 숏폼 영상 공모전 『우리 지역 알짜 챔피언』 — AI 영상 1편",
@@ -2462,7 +2517,7 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 25,
+      "rounds": 26,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "공모전 접수",
@@ -3008,7 +3063,7 @@
       "made_by": "캡틴"
     },
     {
-      "at": "2026-12-16T05:44:48+09:00",
+      "at": "2026-12-16T05:53:52+09:00",
       "category": "affiliate",
       "track": "추가 판매 사이트",
       "title": "추가 판매·유입 사이트 — Medium·Substack·Lemon8·Reddit·Quora·Shorts 온보딩",
@@ -3023,7 +3078,7 @@
         "legal": "Partner Program은 Stripe 정산 국가 확인 필요 · 제휴 고지 본문 상단"
       },
       "status": "업로드 대기",
-      "rounds": 11,
+      "rounds": 12,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3556,7 +3611,7 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-16T05:44:48+09:00",
+      "at": "2026-12-16T05:53:51+09:00",
       "category": "content",
       "track": "블로그·SEO 가이드",
       "title": "부업 시작 전 3일 점검 — 세금·시간·지속가능성",
@@ -3571,7 +3626,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -3718,7 +3773,7 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-16T05:44:48+09:00",
+      "at": "2026-12-16T05:53:51+09:00",
       "category": "content",
       "track": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
       "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
@@ -3733,7 +3788,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 15,
+      "rounds": 16,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
@@ -4383,15 +4438,15 @@
     }
   ],
   "totals": {
-    "runs": 39,
-    "done": 48,
+    "runs": 40,
+    "done": 49,
     "done_exec": 6,
-    "done_auto": 39,
+    "done_auto": 40,
     "queued": 96,
     "direct_live": 0,
     "blocked_login": 35,
     "produced": 96,
-    "produced_rounds": 1447,
+    "produced_rounds": 1451,
     "quality_pass": 90
   }
 }
