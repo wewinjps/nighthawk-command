@@ -214,6 +214,25 @@ def score100(it):
     else:
         missing.append("증빙 없음")
 
+    # ── 제휴·쿠팡 전환 포맷 게이트(2026-12-16 대표 지시) ─────────────────────────
+    #   "쿠팡도 어설프게 하지말고 남들꺼 잘 만든거 참고해라" → 훅·비교 3점·맞는 사람/비추·링크·고지를 모두 갖춰야 100점.
+    #   남의 글을 배끼는 것이 아니라'구조'를 요구하는 검사다(문장은 자체 창작).
+    if str(it.get("category") or "") in ("coupang", "affiliate"):
+        conv_missing = []
+        if len(body_links) < 2:
+            conv_missing.append("본문 링크 2개 이상(상품·모음)")
+        if not re.search(r"쿠팡\s*파트너스|제휴|수수료|affiliate|commission", txt, re.I):
+            conv_missing.append("대가성 고지 문구")
+        if not (re.search(r"맞|적합|fits", txt, re.I) and re.search(r"비추|skip|아닌|맞지 않", txt, re.I)):
+            conv_missing.append("누구에게 맞고 누구에게는 비추")
+        if len(re.findall(r"(?m)^\s*[1-3][.)]\s", body)) < 3:
+            conv_missing.append("비교 포인트 3개(번호)")
+        if not re.search(r"## |\n#", body):
+            conv_missing.append("섹션 제목")
+        if conv_missing:
+            got = min(got, 92)
+            missing.append("제휴 포맷 미달 — " + ", ".join(conv_missing[:3]))
+
     # ── 창작 완성도(2026-12-15 대표 지시: "창작의 최상모델") ──────────────────
     #   영상·음반·소설·웹툰·전자책 결과물은 '정보가 맞는가'가 아니라
     #   몰입·독창성·상업성·감정선으로 본다. 75점 미만이면 100점이 아니다(재생성 대상).
@@ -232,7 +251,13 @@ CREATIVE_LINE = 75          # 창작물 100점 기준선(미달은 90점 상한 
 
 
 def creative_score(it):
-    """창작물이면 창작 완성도(몰입·독창성·상업성·감정선)를 돌려준다 — 아니면 None."""
+    """창작물이면 창작 완성도(몰입·독창성·상업성·감정선)를 돌려준다 — 아니면 None.
+
+    2026-12-16: 제품·제휴 글(coupang·affiliate)은 창작물이 아니다 — 단어가 우연히 겹쳐
+    '음악/영상' 창작으로 오판되던 것을 막는다(품질 기준은 형식·전환·링크로 본다).
+    """
+    if str(it.get("category") or "") in ("coupang", "affiliate"):
+        return None
     try:
         import creative_director as CD
     except Exception:                                     # noqa: BLE001

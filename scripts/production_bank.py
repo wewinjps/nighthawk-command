@@ -7233,14 +7233,33 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         it["quality"] = quality_of(it)
         it.setdefault("field", "nighthawk")
         items.append(it)
-    # 쿠팡파트너스 2트랙 — 분야 예산이 정한 만큼만
-    for it in build_coupang_packs(slot, now)[:max(0, int(CATEGORY_COUNT.get("coupang", 0)))]:
+    # 쿠팡·제휴 — 분야 예산이 정한 만큼만, **전환형 실전 포맷**(2026-12-16 대표 지시:
+    #   "쿠팡도 어설프게 하지 말고 잘 만든 것의 구조를 배워라" → 100% 자체 창작).
+    #   훅 → 비교 3점(수치) → 맞는 사람/비추 → 본문·댓글 링크 + 대가성 고지.
+    cu_n = max(0, int(CATEGORY_COUNT.get("coupang", 0)))
+    af_n = max(0, int(CATEGORY_COUNT.get("affiliate", 0)))
+    conv: list = []
+    try:
+        import coupang_studio as CUS
+        conv = CUS.build_coupang_posts(slot, n_kr=cu_n, n_gl=af_n, now=now)
+    except Exception as _exc:                                  # noqa: BLE001 - 스튜디오가 없으면 기존 팩으로
+        print(f"[production] 전환형 제휴 포스트 생겸: {type(_exc).__name__}: {_exc}")
+    for it in conv:
+        it["up"] = it.get("up") or upload_plan(it.get("category", "coupang"), it.get("track", ""))
+        it["quality"] = quality_of(it)
+        it.setdefault("field", "nighthawk")
+        it["format"] = "conversion"
+        items.append(it)
+    cu_left = max(0, cu_n - sum(1 for x in conv if x.get("category") == "coupang"))
+    af_left = max(0, af_n - sum(1 for x in conv if x.get("category") == "affiliate"))
+    # 예산이 남았을 때만 기존 운영 카드(링크 동선·점검)로 채운다.
+    for it in build_coupang_packs(slot, now)[:cu_left]:
         it["up"] = upload_plan("coupang", it.get("track", ""))
         it["quality"] = quality_of(it)
         it.setdefault("field", "nighthawk")
         items.append(it)
     # 해외 제휴·광고수익 무인화 — 분야 예산이 정한 만큼만
-    for it in build_affiliate_packs(slot, now)[:max(0, int(CATEGORY_COUNT.get("affiliate", 0)))]:
+    for it in build_affiliate_packs(slot, now)[:af_left]:
         it["up"] = upload_plan("affiliate", it.get("track", ""))
         it["quality"] = quality_of(it)
         it.setdefault("field", "nighthawk")

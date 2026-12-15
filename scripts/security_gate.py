@@ -166,7 +166,11 @@ def scan(text: str, scope: str = "commercial") -> dict:
         if low.startswith("http://"):
             add("의심 URL · 비암호화(http)", None, u)
             bad_urls += 1
-        if any(s in low for s in SHORTENERS):
+        # 단축 URL — 호스트로만 따진다(2026-12-16): 't.co' 가 'blogspot.com' 안에 들어 있어
+        #   멀쩡한 블로그 주소가 단축 URL로 잡히던 오판을 고쳤다.
+        host = low.split("//", 1)[-1].split("/", 1)[0].split("?", 1)[0]
+        host = host.split("@")[-1].split(":")[0]
+        if any(host == s or host.endswith("." + s) for s in SHORTENERS):
             add("의심 URL · 단축 URL", None, u)
             bad_urls += 1
         if re.search(r"https?://(?:\d{1,3}\.){3}\d{1,3}", low):
