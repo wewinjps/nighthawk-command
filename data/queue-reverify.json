@@ -1,8 +1,47 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T10:51:49+09:00",
+ "updated_at": "2026-12-15T10:59:13+09:00",
  "rule": "대기 카드를 슈퍼컴 2단계(현실성→전환 카피)로 재검증, 통과분만 ready 승격",
  "history": [
+  {
+   "at": "2026-12-15T10:59:13+09:00",
+   "picked": 2,
+   "promoted": 1,
+   "rows": [
+    {
+     "id": "pp-20261215-0638-cont-0-on121510",
+     "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+     "ok": false,
+     "why": "최종 게이트 미달 — 현실성:title_body_mismatch",
+     "at": "2026-12-15T10:58:25+09:00",
+     "stage1": {
+      "score": 85,
+      "reality": null
+     },
+     "stage2": {
+      "score": 85,
+      "reality": null
+     },
+     "chars": 760
+    },
+    {
+     "id": "pp-20261215-0645-cont-1-py121510",
+     "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ",
+     "ok": true,
+     "why": "ready 승격",
+     "at": "2026-12-15T10:58:55+09:00",
+     "stage1": {
+      "score": 85,
+      "reality": null
+     },
+     "stage2": {
+      "score": null,
+      "reality": null
+     },
+     "chars": 1008
+    }
+   ]
+  },
   {
    "at": "2026-12-15T10:51:49+09:00",
    "picked": 2,
@@ -642,45 +681,6 @@
       "reality": null
      },
      "chars": 607
-    }
-   ]
-  },
-  {
-   "at": "2026-12-15T09:39:42+09:00",
-   "picked": 2,
-   "promoted": 0,
-   "rows": [
-    {
-     "id": "pp-20261215-0497-cont-1-ak121508",
-     "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
-     "ok": false,
-     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
-     "at": "2026-12-15T09:39:12+09:00",
-     "stage1": {
-      "score": null,
-      "reality": null
-     },
-     "stage2": {
-      "score": null,
-      "reality": null
-     },
-     "chars": 558
-    },
-    {
-     "id": "pp-20261215-0528-cont-0-me121508",
-     "title": "부업 수입 장부 — 플랫폼별 수수료·실수령 자동",
-     "ok": false,
-     "why": "최종 게이트 미달 — 너무 짧음(<600자)",
-     "at": "2026-12-15T09:39:28+09:00",
-     "stage1": {
-      "score": null,
-      "reality": null
-     },
-     "stage2": {
-      "score": 100,
-      "reality": null
-     },
-     "chars": 555
     }
    ]
   }
