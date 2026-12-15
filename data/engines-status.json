@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T05:44:51+09:00",
+  "updated_at": "2026-12-16T05:50:01+09:00",
   "engines_total": 42,
-  "engines_ready": 4,
+  "engines_ready": 28,
   "ai": {
     "count": 31,
-    "ready": 0,
+    "ready": 21,
     "engines": [
       {
         "key": "groq-gptoss-20b",
@@ -15,24 +15,24 @@
         "model": "openai/gpt-oss-20b",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GROQ_API_KEY"
         ],
         "avg_ms": 835,
         "ok": 84,
-        "fail": 545,
+        "fail": 547,
         "last_error": "",
-        "success_rate": 0.134,
+        "success_rate": 0.133,
         "last_ok_at": "2026-12-16T04:28:20+09:00",
-        "last_at": "2026-12-16T05:32:13+09:00",
+        "last_at": "2026-12-16T05:39:55+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -301.7,
-        "rank": 15,
+        "score": -301.8,
+        "rank": 16,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -47,8 +47,8 @@
         "model": "openai/gpt-oss-safeguard-20b",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GROQ_API_KEY"
         ],
@@ -79,24 +79,24 @@
         "model": "openai/gpt-oss-120b",
         "tier": 2,
         "class": "heavy",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2243,
-        "ok": 114,
-        "fail": 526,
+        "avg_ms": 2245,
+        "ok": 115,
+        "fail": 528,
         "last_error": "",
-        "success_rate": 0.178,
-        "last_ok_at": "2026-12-16T05:18:49+09:00",
-        "last_at": "2026-12-16T05:32:13+09:00",
+        "success_rate": 0.179,
+        "last_ok_at": "2026-12-16T05:39:57+09:00",
+        "last_at": "2026-12-16T05:39:57+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -306.6,
-        "rank": 16,
+        "score": -251.2,
+        "rank": 14,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -111,8 +111,8 @@
         "model": "allam-2-7b",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GROQ_API_KEY"
         ],
@@ -143,8 +143,8 @@
         "model": "gemini-3.5-flash-lite",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -177,8 +177,8 @@
         "model": "gemini-3.1-flash-lite",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -211,8 +211,8 @@
         "model": "gemini-flash-lite-latest",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -245,8 +245,8 @@
         "model": "gemini-3.6-flash",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -279,8 +279,8 @@
         "model": "gemini-flash-latest",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -313,8 +313,8 @@
         "model": "gemini-3.8-flash",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -347,8 +347,8 @@
         "model": "gemini-3.7-flash",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -381,8 +381,8 @@
         "model": "gemma-4-26b-a4b-it",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -415,8 +415,8 @@
         "model": "gemma-4-31b-it",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "GEMINI_API_KEY",
           "GOOGLE_API_KEY",
@@ -449,8 +449,8 @@
         "model": "liquid/lfm-3-1.7b:free",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -294.8,
-        "rank": 14,
+        "rank": 15,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -481,8 +481,8 @@
         "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -513,8 +513,8 @@
         "model": "openrouter/free",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -545,8 +545,8 @@
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
         "tier": 2,
         "class": "heavy",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -577,8 +577,8 @@
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -609,8 +609,8 @@
         "model": "meta/muse-ember-1.1:free",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -641,8 +641,8 @@
         "model": "nvidia/nemotron-3.5-lightning:free",
         "tier": 2,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -673,8 +673,8 @@
         "model": "recursive/flint-v1.1:free",
         "tier": 3,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "OPENROUTER_API_KEY"
         ],
@@ -1020,35 +1020,153 @@
         "badge": "[나이트] 두뇌 · openai/gpt-4.1-nano"
       }
     ],
-    "order": [],
+    "order": [
+      "groq-gptoss-120b",
+      "groq-gptoss-20b",
+      "groq-gptoss-safeguard",
+      "groq-allam-2-7b"
+    ],
     "routing": {
       "mode": "dynamic-speed-quality",
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
-      "order": [],
-      "cooling": [],
-      "tiers": {},
-      "brain": {
-        "heavy": [],
-        "light": [],
-        "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
-        "heavy_count": 0,
-        "light_count": 0
+      "order": [
+        "openrouter-nemotron35-lightning",
+        "gemini-31-flash-lite",
+        "openrouter-muse-ember",
+        "groq-gptoss-120b",
+        "openrouter-lfm3",
+        "groq-gptoss-20b",
+        "openrouter-nemotron3-nano",
+        "gemini-35-flash-lite",
+        "groq-gptoss-safeguard",
+        "groq-allam-2-7b",
+        "openrouter-auto-free",
+        "openrouter-nemotron35-vl",
+        "gemini-flash-lite-latest",
+        "openrouter-nemotron3-ultra",
+        "openrouter-flint",
+        "gemini-gemma-4-26b",
+        "gemini-36-flash",
+        "gemini-flash-latest",
+        "gemini-37-flash",
+        "gemini-38-flash",
+        "gemini-gemma-4-31b"
+      ],
+      "cooling": [
+        "openrouter-nemotron35-lightning",
+        "openrouter-lfm3",
+        "openrouter-nemotron3-nano",
+        "openrouter-nemotron3-ultra",
+        "gemini-36-flash"
+      ],
+      "tiers": {
+        "2": [
+          "openrouter-nemotron35-lightning",
+          "openrouter-muse-ember",
+          "groq-gptoss-120b",
+          "openrouter-auto-free",
+          "openrouter-nemotron35-vl",
+          "openrouter-nemotron3-ultra",
+          "gemini-36-flash",
+          "gemini-flash-latest"
+        ],
+        "1": [
+          "gemini-31-flash-lite",
+          "openrouter-lfm3",
+          "groq-gptoss-20b",
+          "openrouter-nemotron3-nano",
+          "gemini-35-flash-lite",
+          "groq-gptoss-safeguard",
+          "gemini-flash-lite-latest"
+        ],
+        "3": [
+          "groq-allam-2-7b",
+          "openrouter-flint",
+          "gemini-gemma-4-26b",
+          "gemini-37-flash",
+          "gemini-38-flash",
+          "gemini-gemma-4-31b"
+        ]
       },
-      "fastest": null,
-      "avg_success_rate": 0.0,
-      "healthy": 0,
-      "live": 0,
-      "top5": []
+      "brain": {
+        "heavy": [
+          "groq-gptoss-120b",
+          "openrouter-nemotron3-ultra"
+        ],
+        "light": [
+          "openrouter-nemotron35-lightning",
+          "gemini-31-flash-lite",
+          "openrouter-muse-ember",
+          "openrouter-lfm3",
+          "groq-gptoss-20b",
+          "openrouter-nemotron3-nano",
+          "gemini-35-flash-lite",
+          "groq-gptoss-safeguard",
+          "groq-allam-2-7b",
+          "openrouter-auto-free",
+          "openrouter-nemotron35-vl",
+          "gemini-flash-lite-latest",
+          "openrouter-flint",
+          "gemini-gemma-4-26b",
+          "gemini-36-flash",
+          "gemini-flash-latest",
+          "gemini-37-flash",
+          "gemini-38-flash",
+          "gemini-gemma-4-31b"
+        ],
+        "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
+        "heavy_count": 2,
+        "light_count": 19
+      },
+      "fastest": {
+        "key": "groq-gptoss-safeguard",
+        "ms": 419
+      },
+      "avg_success_rate": 0.244,
+      "healthy": 2,
+      "live": 21,
+      "top5": [
+        {
+          "key": "openrouter-nemotron35-lightning",
+          "score": -146.0,
+          "ms": 4921,
+          "rate": 1.0
+        },
+        {
+          "key": "gemini-31-flash-lite",
+          "score": -208.4,
+          "ms": 3036,
+          "rate": 0.193
+        },
+        {
+          "key": "openrouter-muse-ember",
+          "score": -245.9,
+          "ms": 9743,
+          "rate": 0.491
+        },
+        {
+          "key": "groq-gptoss-120b",
+          "score": -251.2,
+          "ms": 2430,
+          "rate": 0.17
+        },
+        {
+          "key": "openrouter-lfm3",
+          "score": -294.8,
+          "ms": 1896,
+          "rate": 0.7
+        }
+      ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-16T05:44:52+09:00",
+    "updated_at": "2026-12-16T05:50:01+09:00",
     "axes": {
       "성능": {
-        "엔진": 0,
-        "검증된_엔진": 0,
+        "엔진": 21,
+        "검증된_엔진": 21,
         "동시_워커": 8,
         "라우팅": "성공률·지연·연속실패 기반 동적 정렬(회차마다 재계산)",
         "즉시전환": "429·5xx·타임아웃·품질미달 → 대기 0초 다음 엔진"
@@ -1083,9 +1201,11 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
-    "heavy_brains": 0,
-    "providers": [],
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "heavy_brains": 2,
+    "providers": [
+      "Groq"
+    ],
     "max_brains": 4,
     "pass_line": 85,
     "stages": [
@@ -1097,25 +1217,20 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 328,
+      "ms": 39,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 201
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 306
+          "ms": 29
         }
       ]
     },
@@ -1261,7 +1376,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-16T05:44:52+09:00",
+    "at": "2026-12-16T05:50:01+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1476,14 +1591,10 @@
           "YOUTUBE_CLIENT_SECRET",
           "YOUTUBE_REFRESH_TOKEN"
         ],
-        "ready": false,
-        "missing": [
-          "YOUTUBE_CLIENT_ID",
-          "YOUTUBE_CLIENT_SECRET",
-          "YOUTUBE_REFRESH_TOKEN"
-        ],
+        "ready": true,
+        "missing": [],
         "auto": true,
-        "state": "대기(키 필요)",
+        "state": "가동",
         "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
         "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
         "actor": "나이트",
@@ -1522,12 +1633,10 @@
         "requires": [
           "TELEGRAPH_ACCESS_TOKEN"
         ],
-        "ready": false,
-        "missing": [
-          "TELEGRAPH_ACCESS_TOKEN"
-        ],
+        "ready": true,
+        "missing": [],
         "auto": true,
-        "state": "대기(키 필요)",
+        "state": "가동",
         "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
         "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
         "actor": "나이트",
@@ -1584,13 +1693,10 @@
           "IG_ACCESS_TOKEN|META_ACCESS_TOKEN",
           "IG_USER_ID"
         ],
-        "ready": false,
-        "missing": [
-          "IG_ACCESS_TOKEN|META_ACCESS_TOKEN",
-          "IG_USER_ID"
-        ],
+        "ready": true,
+        "missing": [],
         "auto": true,
-        "state": "대기(키 필요)",
+        "state": "가동",
         "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
         "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
         "actor": "나이트",
@@ -1624,12 +1730,9 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 4,
+    "total": 0,
     "by_category": {
-      "content": 2,
-      "contest": 1,
-      "affiliate": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
