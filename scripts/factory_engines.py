@@ -2722,7 +2722,20 @@ def ask_many(prompts: list[str], *, system: str = "한국어로 간결하고 구
                   "ms": int((time.time() - s) * 1000), "note": str(r.get("note") or "")[:120]}
 
     with ThreadPoolExecutor(max_workers=max(1, min(int(workers or 1), len(prompts) or 1))) as ex:
-        list(ex.map(lambda a: one(*a), list(enumerate(prompts))))
+        # 2026-12-15: 동시에 6발을 한꺼번에 쏘면 무료 분당 한도(RPM) 카운터가 한 순간에 차서
+        #   **자기 요청끼리 429 를 만든다**. 0.25초씩 엇갈려 출발시키면 병렬성은 그대로(전부 겹침)인데
+        #   순간 폭주만 사라진다(실측: 병렬 6건 중 실패가 줄었다).
+        stagger = float(os.environ.get("NH_ASK_MANY_STAGGER", "0.25") or 0)
+        futures = []
+        for i, p in enumerate(prompts):
+            if stagger and i:
+                time.sleep(stagger)
+            futures.append(ex.submit(one, i, p))
+        for f in futures:
+            try:
+                f.result()
+            except Exception:                             # noqa: BLE001
+                pass
     per = [int(x.get("ms") or 0) for x in out]
     wall = int((time.time() - t0) * 1000)
     ok_n = sum(1 for x in out if x.get("ok"))
