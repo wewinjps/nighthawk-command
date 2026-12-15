@@ -477,20 +477,33 @@ ADAPTERS: dict[str, dict] = {
     },
     "instagram": {
         "label": "Instagram (Graph API)", "kind": "키 1회 연결", "cost": "0원",
-        "requires": ["IG_ACCESS_TOKEN", "IG_USER_ID"], "fn": instagram,
+        # IG_ACCESS_TOKEN 이 없어도 META_ACCESS_TOKEN(같은 Meta 장기 토큰)으로 실제 발행된다.
+        #   예전에는 IG_ACCESS_TOKEN 이름만 인정해, 실제로는 돌 수 있는데도 화면에는 '대기'로 보였다(2026-12-15 수정).
+        "requires": ["IG_ACCESS_TOKEN|META_ACCESS_TOKEN", "IG_USER_ID"], "fn": instagram,
         "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
         "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
     },
 }
 
 
+def _missing(requires: list[str]) -> list[str]:
+    """빠진 키 목록. 'A|B' 는 둘 중 하나만 있으면 충족(같은 권한의 다른 이름)."""
+    out = []
+    for r in requires:
+        if not any(_env(x) for x in str(r).split("|")):
+            out.append(r)
+    return out
+
+
 def status() -> dict:
     rows = []
     for key, a in ADAPTERS.items():
-        ready = all(_env(*[r]) for r in a["requires"]) if a["requires"] else True
+        missing = _missing(a["requires"])
+        ready = not missing
         rows.append({
             "key": key, "label": a["label"], "kind": a["kind"], "cost": a["cost"],
-            "requires": a["requires"], "ready": ready,
+            "requires": a["requires"], "ready": ready, "missing": missing,
+            "auto": bool(a.get("fn")),   # 자동 업로드가 실제로 되는 어댑터인지(우리 사이트·피드·메일확인은 False)
             "state": "가동" if (a["requires"] and ready) else ("즉시 가동(키 불필요)" if not a["requires"] else "대기(키 필요)"),
             "how": a["how"], "note": a["note"],
             "actor": "나이트", "made_by": "나이트", "stage": "발행",

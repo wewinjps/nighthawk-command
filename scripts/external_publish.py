@@ -266,13 +266,19 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
         if not ready.get(ch):
             res["skipped"].append({"channel": ch, "why": "키 미연결(Secrets)"})
             continue
-        # 하루 상한은 플랫폼 안전 한도표에서 가져온다(인자로 더 낮출 수만 있다).
-        limit = int(G.cap(ch).get("daily") or per_channel)
-        limit = max(1, min(int(per_channel), limit))
-        if _sent_today(d, ch) >= limit:
-            res["skipped"].append({"channel": ch, "why": f"오늘 몫 이미 발행({_sent_today(d, ch)}/{limit}건 상한)"})
-            continue
-        while idx < len(posts):
+        # 하루 상한은 플랫폼 안전 한도표에서 가져온다(2026-12-15 수정).
+        #   예전에는 '회차당 1건'과 '하루 상한'을 같은 변수(limit)로 써서, 한 번 보내면 그 채널은
+        #   그날 내내 '오늘 몫 이미 발행'으로 건너뛰었다 → 하루 실제 발행량이 채널당 1건에 묶여
+        #   "실제 올린 양"이 늘지 않았다(대표 지적). 이제 둘을 따로 센다:
+        #     회차당(per_channel, 기본 1건) · 하루 상한(daily_cap, 예: Telegraph 5 · Blogger 4)
+        #   간격(gap_min)과 같은 문구 중복은 G.check 가 그대로 막는다(제재 방지 유지).
+        daily_cap = int(G.cap(ch).get("daily") or per_channel)
+        per_run = max(1, int(per_channel))
+        sent_now = 0
+        while idx < len(posts) and sent_now < per_run:
+            if _sent_today(d, ch) >= daily_cap:
+                res["skipped"].append({"channel": ch, "why": f"오늘 상한 도달({_sent_today(d, ch)}/{daily_cap}건) — 내일 다시"})
+                break
             item = posts[idx]
             idx += 1
             ok, why = quality(item["body"])
@@ -285,6 +291,7 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                 continue
             if dry:
                 res["sent"].append({"channel": ch, "id": item["id"], "dry": True})
+                sent_now += 1
                 break
             out = PA.publish(ch, {"title": item["title"], "body": item["body"],
                                   "tags": item.get("tags") or [], "link": DEALS})
@@ -306,9 +313,11 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                 add_live(item, ch, out.get("url", ""))
                 record_done(item, ch, out.get("url", ""))
                 res["sent"].append({"channel": ch, "id": item["id"], "url": out.get("url", "")})
+                sent_now += 1
             else:
+                # 실패는 그 채널의 키·권한 문제일 가능성이 크다 — 이번 회차는 더 시도하지 않는다.
                 res["skipped"].append({"channel": ch, "id": item["id"], "why": entry["error"]})
-            break
+                break
     d["updated_at"] = now().isoformat(timespec="seconds")
     save(LOG, d)
     # Blogger 쪽은 '보낸 뒤 피드로 확인'한다 — 새 글이 있으면 완료 카운트가 올라간다.

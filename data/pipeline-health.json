@@ -1,0 +1,213 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-15T16:32:53+09:00",
+ "today": "2026-12-15",
+ "ok": true,
+ "alert_count": 0,
+ "alerts": [],
+ "thresholds": {
+  "results_ledger": 90,
+  "publish_adapters": 90,
+  "external_publish": 90,
+  "live_published": 90
+ },
+ "zero_alert_after_hour_kst": 12,
+ "external": {
+  "ready_channels": [
+   "telegraph",
+   "indexnow"
+  ],
+  "ready_count": 2,
+  "total_channels": 12,
+  "sent_today_total": 6
+ },
+ "channels": {
+  "github_pages": {
+   "ready": true,
+   "auto": false,
+   "state": "즉시 가동(키 불필요)",
+   "cap": null,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "feeds": {
+   "ready": true,
+   "auto": false,
+   "state": "즉시 가동(키 불필요)",
+   "cap": null,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "blogger": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 4,
+   "sent_today": 2,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "blogger_mail": {
+   "ready": true,
+   "auto": false,
+   "state": "즉시 가동(키 불필요)",
+   "cap": null,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "devto": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 1,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "hashnode": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 1,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "youtube": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 1,
+   "sent_today": 1,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "cloudflare_pages": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": null,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "telegraph": {
+   "ready": true,
+   "auto": true,
+   "state": "가동",
+   "cap": 5,
+   "sent_today": 1,
+   "last_ok_at": "2026-12-15T16:32:24+09:00",
+   "last_ok_url": "https://telegra.ph/프리랜서-33-실수령-계산-시트--5월에-더-낼-세금까지-12-15",
+   "last_try_at": "2026-12-15T16:32:24+09:00",
+   "last_error": ""
+  },
+  "indexnow": {
+   "ready": true,
+   "auto": true,
+   "state": "즉시 가동(키 불필요)",
+   "cap": null,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "pinterest": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 4,
+   "sent_today": 0,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  },
+  "instagram": {
+   "ready": false,
+   "auto": true,
+   "state": "대기(키 필요)",
+   "cap": 3,
+   "sent_today": 2,
+   "last_ok_at": "",
+   "last_ok_url": "",
+   "last_try_at": "",
+   "last_error": ""
+  }
+ },
+ "files": {
+  "results_ledger": {
+   "path": "data/results-ledger.json",
+   "field": "updated_at",
+   "updated_at": "2026-12-15T16:32:34+09:00",
+   "age_min": 0,
+   "stale_after_min": 90,
+   "stale": false,
+   "today_count": 3,
+   "today": "2026-12-15",
+   "recent_count": 33,
+   "by_platform": {
+    "Blogger": 10,
+    "페이스북": 5,
+    "Telegraph": 4,
+    "인스타그램": 4,
+    "Chroma Awards": 2,
+    "미디어스탯 공모": 1,
+    "Devpost": 1,
+    "틱톡": 1,
+    "Amazon KDP": 1,
+    "리틀리": 1,
+    "Flick": 1,
+    "크몽": 1,
+    "크티": 1
+   }
+  },
+  "publish_adapters": {
+   "path": "data/publish-adapters.json",
+   "field": "updated_at",
+   "updated_at": "2026-12-15T16:32:53+09:00",
+   "age_min": 0,
+   "stale_after_min": 90,
+   "stale": false,
+   "ready": 5,
+   "count": 12
+  },
+  "external_publish": {
+   "path": "data/external-publish.json",
+   "field": "updated_at",
+   "updated_at": "2026-12-15T16:32:25+09:00",
+   "age_min": 0,
+   "stale_after_min": 90,
+   "stale": false
+  },
+  "live_published": {
+   "path": "data/live-published.json",
+   "field": "updated_at",
+   "updated_at": "2026-12-15T16:32:24+09:00",
+   "age_min": 0,
+   "stale_after_min": 90,
+   "stale": false
+  }
+ },
+ "note": "외부 발행 파이프 신선도 지표. alerts 가 비어 있지 않으면 파이프가 멈췄거나 연결됐는데 안 도는 채널이 있다는 뜻이다. 1시간 감시는 이 파일의 alerts 를 본다."
+}
