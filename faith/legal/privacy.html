@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Faith AI</title>
+<meta name="description" content="How Faith AI (MoneyArchiveLab) handles your data.">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/faith.htmllegal/privacy.html">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../css/legal.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../index.html"><span class="mark">C</span>Faith AI</a>
+    <div class="right">
+      <a class="back" href="../index.html">← Back to app</a>
+      <select id="langSelect" aria-label="Language"></select>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 한국어 -->
+<section data-lang="ko">
+  <h1>개인정보처리방침</h1>
+  <p class="meta">최종 개정일: 2026년 12월 15일 · 운영자: MoneyArchiveLab · 문의: wewinjps@gmail.com</p>
+
+  <p>본 방침은 「믿음 AI」(이하 "서비스")가 어떤 정보를 처리하고 어떤 방식으로 보호하는지 설명합니다. 서비스는 회원가입이 없고, 운영자의 서버에 이용자의 작업 내용을 저장하지 않는 것을 기본 설계로 합니다.</p>
+
+  <div class="note">요약: 지시문과 결과물은 생성 시점에 인공지능 제공자에게 전달되며, 운영자는 이를 보관하지 않습니다. 크레딧·작업 기록·설정은 이용자 기기(브라우저 저장소)에만 남고, 결제 정보는 결제대행사가 처리합니다.</div>
+
+  <h2>1. 처리하는 정보</h2>
+  <ul>
+    <li><strong>이용자가 입력한 지시문과 생성된 결과물</strong> — 생성 요청 시 암호화된 연결(HTTPS)로 운영자의 중계 서버를 거쳐 인공지능 제공자에게 전달됩니다. 운영자는 요청 본문을 데이터베이스에 저장하지 않습니다.</li>
+    <li><strong>기기 저장 정보</strong> — 크레딧 잔액, 체험 시작·만료 시각, 최근 작업 기록(기기당 최대 12건), 언어 설정, 등록한 활성키의 해시값. 모두 이용자의 브라우저에 저장되며 서버로 전송되지 않습니다.</li>
+    <li><strong>접속 기술 정보</strong> — 호스팅 사업자와 중계 서버가 서비스 제공·남용 방지를 위해 IP 주소, 접속 시각, 브라우저 종류를 일시적으로 처리할 수 있습니다.</li>
+    <li><strong>결제 정보</strong> — 결제는 제3자 결제대행사가 직접 처리합니다. 운영자는 카드번호를 받거나 저장하지 않으며, 결제대행사로부터 주문 확인 정보(상품, 금액, 이메일, 라이선스 키)만 확인합니다.</li>
+    <li><strong>문의</strong> — 이메일로 문의하면 그 내용과 회신에 필요한 정보를 처리합니다.</li>
+      <li><strong>브라우저 작업에서 입력한 로그인 정보</strong> — 이용자가 ‘내 로그인이 필요해요’를 선택한 경우에만, 그 실행 1건을 위해 아이디·비밀번호가 암호화된 연결로 실행 서버에 전달됩니다. 서버는 메모리에서만 사용하고 작업이 끝나면 즉시 파기하며, 로그·파일·결과에 남기지 않습니다.</li>
+  </ul>
+
+  <h2>2. 처리 목적과 근거</h2>
+  <p>① 요청하신 결과물 생성 ② 크레딧·체험 기간 관리 ③ 서비스 장애 대응과 남용 방지 ④ 요금 청구와 환불 처리 ⑤ 법령상 의무 이행. 근거는 계약 이행, 정당한 이익(보안·장애 대응), 법령상 의무이며, 마케팅 이메일은 별도 동의를 받은 경우에만 발송합니다.</p>
+
+  <h2>3. 제3자 제공과 국외 이전</h2>
+  <table>
+    <tr><th>수탁자</th><th>목적</th><th>이전 항목</th></tr>
+    <tr><td>인공지능 제공자(Google Gemini, Groq 등 무료 API)</td><td>결과물 생성</td><td>지시문, 이전 대화 맥락(해당하는 경우)</td></tr>
+    <tr><td>중계 서버 호스팅(Render)</td><td>API 키 보호·요청 중계</td><td>요청 본문, IP 주소</td></tr>
+    <tr><td>웹 호스팅(GitHub Pages)</td><td>화면 제공</td><td>접속 IP, 브라우저 정보</td></tr>
+    <tr><td>결제대행사(Gumroad 또는 Paddle)</td><td>결제·세금·환불</td><td>이름, 이메일, 결제수단 정보, 주문 정보</td></tr>
+      <tr><td>브라우저 실행 서버(Render — captain-browser)</td><td>브라우저 작업 실행</td><td>대상 사이트 주소, 목표 문장, 실행 단계, (선택 시) 그 사이트의 로그인 정보</td></tr>
+  </table>
+  <p>인공지능 제공자와 결제대행사는 미국 등 국외에 서버를 두고 있어 처리가 국외에서 이루어질 수 있습니다. 각 사업자는 자체 개인정보 보호정책에 따라 정보를 처리합니다.</p>
+
+  <h2>4. 보유 기간</h2>
+  <p>운영자는 지시문과 결과물을 보관하지 않습니다. 기기 저장 정보는 이용자가 언제든 삭제할 수 있고, 브라우저 데이터를 지우면 함께 삭제됩니다. 결제 기록은 결제대행사가 세법·회계 요건에 따라 보관합니다. 문의 이메일은 처리 완료 후 1년간 보관 후 파기합니다. 브라우저 작업의 스크린샷과 수집 결과는 실행 서버의 메모리·임시 디스크에 60분간만 보관한 뒤 파기하며, 로그인 정보는 작업이 끝나는 즉시 파기합니다.</p>
+
+  <h2>5. 쿠키와 저장소</h2>
+  <p>서비스는 광고·추적 쿠키를 사용하지 않습니다. 언어 설정과 크레딧 유지를 위한 브라우저 저장소(localStorage)만 사용하며, 이는 서비스 작동에 필요한 필수 항목입니다.</p>
+
+  <h2>6. 이용자의 권리</h2>
+  <p>이용자는 언제든 앱의 ‘이 기기 데이터 초기화’로 저장 정보를 삭제할 수 있고, 문의 이메일로 열람·정정·삭제·처리정지를 요청할 수 있습니다. EU·영국 이용자는 관할 감독기관에 진정할 권리가 있고, 캘리포니아 이용자는 개인정보 판매에 대한 거부권을 가지며 운영자는 개인정보를 판매하지 않습니다.</p>
+
+  <h2>7. 아동</h2>
+  <p>서비스는 만 16세 이상을 대상으로 하며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+
+  <h2>8. 안전성 확보</h2>
+  <p>모든 통신은 HTTPS로 암호화하며, 인공지능 API 키는 브라우저에 두지 않고 서버 환경변수에만 보관합니다. 공개 저장소에는 개인정보와 비밀키를 두지 않습니다.</p>
+
+  <h2>9. 방침의 변경과 문의</h2>
+  <p>방침을 변경하면 시행일 7일 전에 서비스 화면에 공지합니다. 개인정보 관련 문의: <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- English -->
+<section data-lang="en">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated: 15 December 2026 · Operator: MoneyArchiveLab · Contact: wewinjps@gmail.com</p>
+
+  <p>This policy explains what Faith AI (the "Service") processes and how it protects it. The Service has no user accounts and is designed so that the Operator's servers do not store your work.</p>
+
+  <div class="note">In short: your instruction and the result are sent to an AI provider at the moment of generation, and the Operator does not keep them. Credits, history and settings stay in your own browser, and payment data is handled by the payment provider.</div>
+
+  <h2>1. What we process</h2>
+  <ul>
+    <li><strong>Your instruction and the generated result</strong> — sent over HTTPS through the Operator's relay to the AI provider that produces the answer. The Operator does not store request bodies in a database.</li>
+    <li><strong>Data stored on your device</strong> — credit balance, trial start and expiry, up to 12 recent runs, language setting and hashes of redeemed codes. All of it stays in your browser and is not sent to the Operator.</li>
+    <li><strong>Technical connection data</strong> — the hosting provider and relay may briefly process IP address, time and browser type to deliver the Service and prevent abuse.</li>
+    <li><strong>Payment data</strong> — handled directly by the payment provider. The Operator never receives or stores card numbers; it only sees order confirmation details such as product, amount, email and licence key.</li>
+    <li><strong>Support messages</strong> — if you email us, we process the message and what is needed to reply.</li>
+      <li><strong>Login details entered for a browser task</strong> — only when you tick “This site needs my login”, the ID and password for that single run are sent over an encrypted connection to the browser worker. The worker uses them in memory only, deletes them as soon as the run ends, and never writes them to logs, files or results.</li>
+  </ul>
+
+  <h2>2. Purposes and legal bases</h2>
+  <p>(1) generating the result you asked for (2) managing credits and the trial period (3) incident response and abuse prevention (4) billing and refunds (5) legal obligations. The bases are performance of a contract, legitimate interests (security and reliability) and legal duties. Marketing email is sent only with separate consent.</p>
+
+  <h2>3. Processors and international transfers</h2>
+  <table>
+    <tr><th>Recipient</th><th>Purpose</th><th>Data</th></tr>
+    <tr><td>AI provider (Google Gemini, Groq or similar free APIs)</td><td>generate the result</td><td>your instruction and prior context if applicable</td></tr>
+    <tr><td>Relay hosting (Render)</td><td>protect API keys, forward requests</td><td>request body, IP address</td></tr>
+    <tr><td>Web hosting (GitHub Pages)</td><td>serve the app</td><td>IP address, browser data</td></tr>
+    <tr><td>Payment provider (Gumroad or Paddle)</td><td>payment, tax, refunds</td><td>name, email, payment details, order data</td></tr>
+      <tr><td>Browser worker (Render — captain-browser)</td><td>Running browser tasks</td><td>Target URL, goal, steps and, if you provide it, the login for that site</td></tr>
+  </table>
+  <p>The AI providers and payment provider operate servers outside your country, including in the United States, so processing may take place abroad under their own privacy policies.</p>
+
+  <h2>4. Retention</h2>
+  <p>The Operator does not retain instructions or results. Device data can be deleted by you at any time and disappears when you clear browser data. Payment records are kept by the payment provider as tax and accounting law requires. Support emails are kept for one year after the request is closed. Browser-task screenshots and collected results stay on the worker's memory or temporary disk for 60 minutes and are then deleted; login details are deleted as soon as the run ends.</p>
+
+  <h2>5. Cookies and storage</h2>
+  <p>No advertising or tracking cookies are used. Only browser localStorage for language and credits, which is required for the Service to work.</p>
+
+  <h2>6. Your rights</h2>
+  <p>You can erase stored data at any time with "Reset data on this device", and you may request access, correction, deletion or restriction by email. EU/UK users may lodge a complaint with their supervisory authority. California residents have the right to opt out of the sale of personal information; the Operator does not sell personal information.</p>
+
+  <h2>7. Children</h2>
+  <p>The Service is for users aged 16 and over and does not knowingly collect data from children.</p>
+
+  <h2>8. Security</h2>
+  <p>All traffic uses HTTPS. AI API keys stay in server environment variables and are never placed in the browser. No personal data or secret keys are kept in the public repository.</p>
+
+  <h2>9. Changes and contact</h2>
+  <p>Changes are posted in the Service 7 days before they take effect. Privacy questions: <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- 日本語 -->
+<section data-lang="ja">
+  <h1>プライバシーポリシー</h1>
+  <p class="meta">最終改定日: 2026年12月15日 · 運営者: MoneyArchiveLab · 連絡先: wewinjps@gmail.com</p>
+
+  <p>本ポリシーは、「Faith AI」(以下「本サービス」)がどの情報を処理し、どう保護するかを説明します。本サービスは会員登録がなく、運営者のサーバーに作業内容を保存しない設計です。</p>
+
+  <div class="note">要約: 指示文と結果は生成時にAI提供者へ送信され、運営者は保管しません。クレジット・作業履歴・設定は利用者のブラウザにのみ残り、決済情報は決済代行会社が処理します。</div>
+
+  <h2>1. 処理する情報</h2>
+  <ul>
+    <li><strong>入力した指示文と生成結果</strong> — 生成時にHTTPSで運営者の中継サーバーを経由してAI提供者へ送信されます。運営者はリクエスト本文をデータベースに保存しません。</li>
+    <li><strong>端末に保存される情報</strong> — クレジット残数、体験の開始・終了時刻、直近12件の作業履歴、言語設定、登録済みコードのハッシュ値。いずれもブラウザ内に保存され、サーバーへ送信されません。</li>
+    <li><strong>接続の技術情報</strong> — ホスティング事業者と中継サーバーが、提供と不正利用防止のためIPアドレス・時刻・ブラウザ種別を一時的に処理する場合があります。</li>
+    <li><strong>決済情報</strong> — 決済は第三者決済代行会社が直接処理します。運営者はカード番号を受け取らず保存もしません。注文確認情報(商品・金額・メール・ライセンスキー)のみ確認します。</li>
+    <li><strong>お問い合わせ</strong> — メールでのお問い合わせ内容と返信に必要な情報を処理します。</li>
+      <li><strong>ブラウザ作業で入力したログイン情報</strong> — 「このサイトは自分のログインが必要」を選んだ場合に限り、その1回の実行のためにIDとパスワードが暗号化された接続で実行サーバーに送られます。サーバーはメモリ上でのみ使用し、作業が終わると直ちに破棄し、ログ・ファイル・結果には残しません。</li>
+  </ul>
+
+  <h2>2. 利用目的と根拠</h2>
+  <p>①ご依頼の結果生成 ②クレジット・体験期間の管理 ③障害対応と不正防止 ④請求と返金 ⑤法令上の義務の履行。根拠は契約の履行、正当な利益(セキュリティ・安定運用)、法令上の義務です。マーケティングメールは別途同意がある場合のみ送信します。</p>
+
+  <h2>3. 委託先と国外移転</h2>
+  <table>
+    <tr><th>委託先</th><th>目的</th><th>移転項目</th></tr>
+    <tr><td>AI提供者(Google Gemini、Groq等の無料API)</td><td>結果の生成</td><td>指示文、必要に応じた文脈</td></tr>
+    <tr><td>中継サーバー(Render)</td><td>APIキー保護・中継</td><td>リクエスト本文、IPアドレス</td></tr>
+    <tr><td>ウェブホスティング(GitHub Pages)</td><td>画面の配信</td><td>IPアドレス、ブラウザ情報</td></tr>
+    <tr><td>決済代行会社(GumroadまたはPaddle)</td><td>決済・税務・返金</td><td>氏名、メール、決済手段、注文情報</td></tr>
+      <tr><td>ブラウザ実行サーバー（Render — captain-browser）</td><td>ブラウザ作業の実行</td><td>対象サイトのURL、目標文、実行手順、（選択時）そのサイトのログイン情報</td></tr>
+  </table>
+  <p>AI提供者と決済代行会社は米国等にサーバーを置くため、処理が国外で行われる場合があります。各社は自社のプライバシーポリシーに従って処理します。</p>
+
+  <h2>4. 保存期間</h2>
+  <p>運営者は指示文と結果を保存しません。端末の保存情報は利用者がいつでも削除でき、ブラウザデータの消去で消えます。決済記録は決済代行会社が税法・会計要件に従って保存します。お問い合わせメールは対応完了後1年間保存して削除します。 ブラウザ作業のスクリーンショットと収集結果は実行サーバーのメモリ・一時ディスクに60分だけ保管して破棄し、ログイン情報は作業終了と同時に破棄します。</p>
+
+  <h2>5. Cookieとストレージ</h2>
+  <p>広告・追跡Cookieは使用しません。言語とクレジットの保持に必要なブラウザストレージ(localStorage)のみ使用します。</p>
+
+  <h2>6. 利用者の権利</h2>
+  <p>アプリの「この端末のデータを初期化」でいつでも保存情報を削除でき、メールで開示・訂正・削除・処理停止を請求できます。EU・英国の利用者は監督機関へ申し立てる権利があり、カリフォルニア州の利用者は個人情報の販売に対する拒否権を持ちます(運営者は個人情報を販売しません)。</p>
+
+  <h2>7. 子ども</h2>
+  <p>本サービスは16歳以上を対象とし、子どもの個人情報を意図的に収集しません。</p>
+
+  <h2>8. 安全管理</h2>
+  <p>通信はすべてHTTPSで暗号化します。AIのAPIキーはブラウザに置かず、サーバーの環境変数のみに保管します。公開リポジトリに個人情報や秘密鍵は置きません。</p>
+
+  <h2>9. 変更とお問い合わせ</h2>
+  <p>変更は施行日の7日前に画面で告知します。個人情報に関するお問い合わせ: <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- 中文 -->
+<section data-lang="zh">
+  <h1>隐私政策</h1>
+  <p class="meta">最后修订:2026年12月15日 · 运营方:MoneyArchiveLab · 联系:wewinjps@gmail.com</p>
+
+  <p>本政策说明「Faith AI」(下称"本服务")处理哪些信息以及如何保护。本服务不需要注册账号,并且设计为运营方服务器不保存您的工作内容。</p>
+
+  <div class="note">简要:指令与结果在生成时发送给 AI 提供方,运营方不保存。点数、任务记录与设置只保存在您的浏览器中,支付信息由支付服务商处理。</div>
+
+  <h2>1. 处理的信息</h2>
+  <ul>
+    <li><strong>您输入的指令与生成结果</strong> — 生成时通过 HTTPS 经运营方的中继服务器发送给 AI 提供方。运营方不会把请求内容存入数据库。</li>
+    <li><strong>设备上的存储信息</strong> — 点数余额、试用开始与到期时间、最近 12 条任务记录、语言设置、已登记激活码的哈希值。均保存在您的浏览器,不会上传。</li>
+    <li><strong>连接技术信息</strong> — 托管服务商与中继服务器为提供服务、防止滥用,可能临时处理 IP 地址、时间与浏览器类型。</li>
+    <li><strong>支付信息</strong> — 由第三方支付服务商直接处理。运营方不接收也不保存卡号,仅看到订单确认信息(商品、金额、邮箱、激活码)。</li>
+    <li><strong>咨询邮件</strong> — 您来信时,我们会处理邮件内容与回复所需的信息。</li>
+      <li><strong>浏览器作业中输入的登录信息</strong> — 仅在您勾选“此网站需要我的登录”时，为完成该次运行，账号与密码会通过加密连接发送至执行服务器。服务器仅在内存中使用，作业结束后立即销毁，不写入日志、文件或结果。</li>
+  </ul>
+
+  <h2>2. 目的与依据</h2>
+  <p>①按请求生成结果 ②管理点数与试用期 ③故障处理与防滥用 ④计费与退款 ⑤履行法定义务。依据为履行合同、正当利益(安全与稳定)以及法定义务。营销邮件仅在另行同意后发送。</p>
+
+  <h2>3. 受托方与跨境传输</h2>
+  <table>
+    <tr><th>受托方</th><th>目的</th><th>传输内容</th></tr>
+    <tr><td>AI 提供方(Google Gemini、Groq 等免费 API)</td><td>生成结果</td><td>指令及必要上下文</td></tr>
+    <tr><td>中继服务器托管(Render)</td><td>保护密钥、转发请求</td><td>请求内容、IP</td></tr>
+    <tr><td>网页托管(GitHub Pages)</td><td>提供页面</td><td>IP、浏览器信息</td></tr>
+    <tr><td>支付服务商(Gumroad 或 Paddle)</td><td>支付、税务、退款</td><td>姓名、邮箱、支付方式、订单信息</td></tr>
+      <tr><td>浏览器执行服务器（Render — captain-browser）</td><td>执行浏览器作业</td><td>目标网址、目标说明、执行步骤、（如提供）该网站的登录信息</td></tr>
+  </table>
+  <p>AI 提供方与支付服务商的服务器位于美国等地,处理可能发生在境外,并遵循各自隐私政策。</p>
+
+  <h2>4. 保存期限</h2>
+  <p>运营方不保存指令与结果。设备数据您可随时删除,清除浏览器数据即消失。支付记录由支付服务商按税法和会计要求保存。咨询邮件在处理完毕后保存 1 年后删除。 浏览器作业的截图与收集结果仅在执行服务器的内存或临时磁盘保存60分钟后销毁，登录信息在作业结束时立即销毁。</p>
+
+  <h2>5. Cookie 与存储</h2>
+  <p>不使用广告或追踪 Cookie,仅使用维持语言与点数所需的浏览器 localStorage。</p>
+
+  <h2>6. 您的权利</h2>
+  <p>可随时通过「清空本设备数据」删除存储信息,也可来信请求查阅、更正、删除或停止处理。欧盟/英国用户可向监管机构投诉;加州居民有权反对个人信息出售,运营方不出售个人信息。</p>
+
+  <h2>7. 儿童</h2>
+  <p>本服务面向 16 岁以上用户,不会有意收集儿童信息。</p>
+
+  <h2>8. 安全</h2>
+  <p>所有通信使用 HTTPS。AI API 密钥只保存在服务器环境变量,不放入浏览器。公开仓库中不含个人信息与密钥。</p>
+
+  <h2>9. 变更与联系</h2>
+  <p>变更将在生效前 7 天于页面公告。隐私咨询:<a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- Español -->
+<section data-lang="es">
+  <h1>Política de privacidad</h1>
+  <p class="meta">Última actualización: 15 de diciembre de 2026 · Operador: MoneyArchiveLab · Contacto: wewinjps@gmail.com</p>
+
+  <p>Esta política explica qué trata Faith AI (el «Servicio») y cómo lo protege. El Servicio no tiene cuentas de usuario y está diseñado para que los servidores del Operador no guarden tu trabajo.</p>
+
+  <div class="note">En resumen: tu instrucción y el resultado se envían a un proveedor de IA en el momento de generar y el Operador no los conserva. Los créditos, el historial y los ajustes quedan en tu navegador, y los datos de pago los trata el proveedor de pagos.</div>
+
+  <h2>1. Qué tratamos</h2>
+  <ul>
+    <li><strong>Tu instrucción y el resultado generado</strong>: se envían por HTTPS a través del servidor de retransmisión del Operador al proveedor de IA. El Operador no almacena el contenido de las solicitudes en una base de datos.</li>
+    <li><strong>Datos guardados en tu dispositivo</strong>: saldo de créditos, inicio y caducidad de la prueba, hasta 12 ejecuciones recientes, idioma y hashes de códigos canjeados. Todo queda en tu navegador y no se envía al Operador.</li>
+    <li><strong>Datos técnicos de conexión</strong>: el proveedor de alojamiento y el relay pueden tratar brevemente IP, hora y tipo de navegador para prestar el Servicio y evitar abusos.</li>
+    <li><strong>Datos de pago</strong>: los trata directamente el proveedor de pagos. El Operador nunca recibe ni guarda números de tarjeta; solo ve la confirmación del pedido (producto, importe, correo, código de licencia).</li>
+    <li><strong>Mensajes de soporte</strong>: si escribes, tratamos el mensaje y lo necesario para responder.</li>
+      <li><strong>Datos de acceso introducidos para una tarea de navegador</strong> — solo si marca «Este sitio necesita mi inicio de sesión», el usuario y la contraseña de esa única ejecución se envían por conexión cifrada al ejecutor. El ejecutor los usa solo en memoria, los elimina en cuanto termina la ejecución y nunca los escribe en registros, archivos ni resultados.</li>
+  </ul>
+
+  <h2>2. Fines y bases legales</h2>
+  <p>(1) generar el resultado solicitado (2) gestionar créditos y la prueba (3) incidencias y prevención de abusos (4) facturación y reembolsos (5) obligaciones legales. Las bases son la ejecución de un contrato, intereses legítimos (seguridad y fiabilidad) y obligaciones legales. El correo comercial solo se envía con consentimiento separado.</p>
+
+  <h2>3. Encargados y transferencias internacionales</h2>
+  <table>
+    <tr><th>Destinatario</th><th>Finalidad</th><th>Datos</th></tr>
+    <tr><td>Proveedor de IA (Google Gemini, Groq u otras API gratuitas)</td><td>generar el resultado</td><td>tu instrucción y contexto previo si aplica</td></tr>
+    <tr><td>Alojamiento del relay (Render)</td><td>proteger claves, reenviar solicitudes</td><td>contenido de la solicitud, IP</td></tr>
+    <tr><td>Alojamiento web (GitHub Pages)</td><td>servir la aplicación</td><td>IP, datos del navegador</td></tr>
+    <tr><td>Proveedor de pagos (Gumroad o Paddle)</td><td>pago, impuestos, reembolsos</td><td>nombre, correo, datos de pago, pedido</td></tr>
+      <tr><td>Ejecutor de navegador (Render — captain-browser)</td><td>Ejecutar tareas de navegador</td><td>URL de destino, objetivo, pasos y, si lo facilita, el acceso a ese sitio</td></tr>
+  </table>
+  <p>Los proveedores de IA y de pagos tienen servidores fuera de tu país, incluido Estados Unidos, por lo que el tratamiento puede realizarse en el extranjero conforme a sus políticas.</p>
+
+  <h2>4. Conservación</h2>
+  <p>El Operador no conserva instrucciones ni resultados. Puedes borrar los datos del dispositivo en cualquier momento y desaparecen al limpiar los datos del navegador. Los registros de pago los conserva el proveedor de pagos según la ley fiscal y contable. Los correos de soporte se conservan un año tras cerrarse la consulta. Las capturas y los resultados de las tareas de navegador se conservan en la memoria o el disco temporal del ejecutor durante 60 minutos y luego se eliminan; los datos de acceso se eliminan en cuanto termina la ejecución.</p>
+
+  <h2>5. Cookies y almacenamiento</h2>
+  <p>No se usan cookies publicitarias ni de seguimiento. Solo localStorage para idioma y créditos, necesario para el funcionamiento.</p>
+
+  <h2>6. Tus derechos</h2>
+  <p>Puedes borrar los datos guardados con «Restablecer datos de este dispositivo» y solicitar acceso, rectificación, supresión o limitación por correo. Los usuarios de la UE/Reino Unido pueden reclamar ante su autoridad de control. Los residentes de California pueden oponerse a la venta de datos personales; el Operador no vende datos personales.</p>
+
+  <h2>7. Menores</h2>
+  <p>El Servicio es para mayores de 16 años y no recopila datos de menores a sabiendas.</p>
+
+  <h2>8. Seguridad</h2>
+  <p>Todo el tráfico usa HTTPS. Las claves de API de IA permanecen en variables de entorno del servidor y nunca en el navegador. No hay datos personales ni claves en el repositorio público.</p>
+
+  <h2>9. Cambios y contacto</h2>
+  <p>Los cambios se publican 7 días antes de su entrada en vigor. Consultas de privacidad: <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- Français -->
+<section data-lang="fr">
+  <h1>Politique de confidentialité</h1>
+  <p class="meta">Dernière mise à jour : 15 décembre 2026 · Exploitant : MoneyArchiveLab · Contact : wewinjps@gmail.com</p>
+
+  <p>Cette politique explique ce que traite Faith AI (le « Service ») et comment il le protège. Le Service n'a pas de comptes utilisateurs et est conçu pour que les serveurs de l'Exploitant ne conservent pas votre travail.</p>
+
+  <div class="note">En bref : votre instruction et le résultat sont transmis à un fournisseur d'IA au moment de la génération, et l'Exploitant ne les conserve pas. Crédits, historique et réglages restent dans votre navigateur ; les données de paiement sont traitées par le prestataire de paiement.</div>
+
+  <h2>1. Données traitées</h2>
+  <ul>
+    <li><strong>Votre instruction et le résultat généré</strong> : envoyés en HTTPS via le serveur relais de l'Exploitant au fournisseur d'IA. L'Exploitant ne stocke pas le contenu des requêtes en base.</li>
+    <li><strong>Données stockées sur votre appareil</strong> : solde de crédits, début et expiration de l'essai, jusqu'à 12 exécutions récentes, langue et empreintes des codes utilisés. Tout reste dans votre navigateur.</li>
+    <li><strong>Données techniques de connexion</strong> : l'hébergeur et le relais peuvent traiter brièvement l'IP, l'heure et le type de navigateur pour fournir le Service et prévenir les abus.</li>
+    <li><strong>Données de paiement</strong> : traitées directement par le prestataire de paiement. L'Exploitant ne reçoit ni ne stocke aucun numéro de carte.</li>
+    <li><strong>Messages d'assistance</strong> : si vous écrivez, nous traitons le message et ce qui est nécessaire pour répondre.</li>
+      <li><strong>Identifiants saisis pour une tâche de navigateur</strong> — uniquement si vous cochez « Ce site nécessite mon identifiant », l'identifiant et le mot de passe de cette exécution sont envoyés par connexion chiffrée à l'exécuteur. Il les utilise en mémoire seulement, les efface dès la fin de l'exécution et ne les écrit jamais dans les journaux, fichiers ou résultats.</li>
+  </ul>
+
+  <h2>2. Finalités et bases légales</h2>
+  <p>(1) générer le résultat demandé (2) gérer les crédits et l'essai (3) incidents et prévention des abus (4) facturation et remboursements (5) obligations légales. Les bases sont l'exécution du contrat, l'intérêt légitime (sécurité et fiabilité) et les obligations légales. Les e-mails marketing ne sont envoyés qu'avec un consentement distinct.</p>
+
+  <h2>3. Sous-traitants et transferts internationaux</h2>
+  <table>
+    <tr><th>Destinataire</th><th>Finalité</th><th>Données</th></tr>
+    <tr><td>Fournisseur d'IA (Google Gemini, Groq ou API gratuites similaires)</td><td>générer le résultat</td><td>votre instruction et le contexte antérieur le cas échéant</td></tr>
+    <tr><td>Hébergement du relais (Render)</td><td>protéger les clés, relayer</td><td>contenu de la requête, IP</td></tr>
+    <tr><td>Hébergement web (GitHub Pages)</td><td>servir l'application</td><td>IP, données du navigateur</td></tr>
+    <tr><td>Prestataire de paiement (Gumroad ou Paddle)</td><td>paiement, taxes, remboursements</td><td>nom, e-mail, données de paiement, commande</td></tr>
+      <tr><td>Exécuteur de navigateur (Render — captain-browser)</td><td>Exécution des tâches de navigateur</td><td>URL cible, objectif, étapes et, si vous le fournissez, l'accès à ce site</td></tr>
+  </table>
+  <p>Les fournisseurs d'IA et de paiement disposent de serveurs hors de votre pays, notamment aux États-Unis : le traitement peut donc avoir lieu à l'étranger selon leurs propres politiques.</p>
+
+  <h2>4. Conservation</h2>
+  <p>L'Exploitant ne conserve ni instructions ni résultats. Vous pouvez supprimer les données de l'appareil à tout moment ; elles disparaissent avec les données du navigateur. Les registres de paiement sont conservés par le prestataire selon la loi fiscale et comptable. Les e-mails d'assistance sont conservés un an après clôture. Les captures et résultats des tâches de navigateur sont conservés en mémoire ou sur disque temporaire de l'exécuteur pendant 60 minutes, puis effacés ; les identifiants sont effacés dès la fin de l'exécution.</p>
+
+  <h2>5. Cookies et stockage</h2>
+  <p>Aucun cookie publicitaire ou de suivi. Seul le localStorage pour la langue et les crédits, nécessaire au fonctionnement.</p>
+
+  <h2>6. Vos droits</h2>
+  <p>Vous pouvez effacer les données avec « Réinitialiser les données de cet appareil » et demander accès, rectification, effacement ou limitation par e-mail. Les utilisateurs UE/Royaume-Uni peuvent saisir leur autorité de contrôle. Les résidents de Californie peuvent refuser la vente de données personnelles ; l'Exploitant ne vend pas de données personnelles.</p>
+
+  <h2>7. Mineurs</h2>
+  <p>Le Service s'adresse aux 16 ans et plus et ne collecte pas sciemment de données de mineurs.</p>
+
+  <h2>8. Sécurité</h2>
+  <p>Tout le trafic utilise HTTPS. Les clés d'API d'IA restent dans les variables d'environnement du serveur et jamais dans le navigateur. Aucune donnée personnelle ni clé secrète dans le dépôt public.</p>
+
+  <h2>9. Modifications et contact</h2>
+  <p>Les modifications sont publiées 7 jours avant leur entrée en vigueur. Questions de confidentialité : <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+<!-- Deutsch -->
+<section data-lang="de">
+  <h1>Datenschutzerklärung</h1>
+  <p class="meta">Zuletzt aktualisiert: 15. Dezember 2026 · Betreiber: MoneyArchiveLab · Kontakt: wewinjps@gmail.com</p>
+
+  <p>Diese Erklärung beschreibt, was Faith AI (der „Dienst“) verarbeitet und wie es geschützt wird. Der Dienst hat keine Benutzerkonten und ist so gebaut, dass die Server des Betreibers Ihre Arbeit nicht speichern.</p>
+
+  <div class="note">Kurz: Ihre Anweisung und das Ergebnis werden bei der Generierung an einen KI-Anbieter übermittelt; der Betreiber speichert sie nicht. Guthaben, Verlauf und Einstellungen bleiben in Ihrem Browser, Zahlungsdaten verarbeitet der Zahlungsdienstleister.</div>
+
+  <h2>1. Verarbeitete Daten</h2>
+  <ul>
+    <li><strong>Ihre Anweisung und das erzeugte Ergebnis</strong> – per HTTPS über den Relay-Server des Betreibers an den KI-Anbieter gesendet. Der Betreiber speichert Anfrageinhalte nicht in einer Datenbank.</li>
+    <li><strong>Auf Ihrem Gerät gespeicherte Daten</strong> – Guthaben, Beginn und Ablauf des Tests, bis zu 12 letzte Läufe, Sprache und Prüfsummen eingelöster Codes. Alles bleibt im Browser.</li>
+    <li><strong>Technische Verbindungsdaten</strong> – Hoster und Relay können IP-Adresse, Zeitpunkt und Browsertyp kurzzeitig verarbeiten, um den Dienst bereitzustellen und Missbrauch zu verhindern.</li>
+    <li><strong>Zahlungsdaten</strong> – werden direkt vom Zahlungsdienstleister verarbeitet. Der Betreiber erhält und speichert keine Kartennummern.</li>
+    <li><strong>Support-Nachrichten</strong> – bei E-Mail-Kontakt verarbeiten wir die Nachricht und was zur Antwort nötig ist.</li>
+      <li><strong>Für eine Browser-Aufgabe eingegebene Zugangsdaten</strong> — nur wenn Sie „Diese Website braucht mein Login“ anhaken, werden Benutzername und Passwort für diesen einen Lauf verschlüsselt an den Ausführer übertragen. Er nutzt sie ausschließlich im Arbeitsspeicher, löscht sie sofort nach Ende des Laufs und schreibt sie nie in Protokolle, Dateien oder Ergebnisse.</li>
+  </ul>
+
+  <h2>2. Zwecke und Rechtsgrundlagen</h2>
+  <p>(1) das gewünschte Ergebnis erzeugen (2) Guthaben und Testphase verwalten (3) Störungen und Missbrauch begegnen (4) Abrechnung und Erstattungen (5) gesetzliche Pflichten. Grundlagen sind Vertragserfüllung, berechtigte Interessen (Sicherheit und Zuverlässigkeit) und gesetzliche Pflichten. Marketing-E-Mails nur mit gesonderter Einwilligung.</p>
+
+  <h2>3. Auftragsverarbeiter und internationale Übermittlung</h2>
+  <table>
+    <tr><th>Empfänger</th><th>Zweck</th><th>Daten</th></tr>
+    <tr><td>KI-Anbieter (Google Gemini, Groq oder ähnliche kostenlose APIs)</td><td>Ergebnis erzeugen</td><td>Ihre Anweisung und ggf. Kontext</td></tr>
+    <tr><td>Relay-Hosting (Render)</td><td>Schlüssel schützen, Anfragen weiterleiten</td><td>Anfrageinhalt, IP-Adresse</td></tr>
+    <tr><td>Web-Hosting (GitHub Pages)</td><td>App ausliefern</td><td>IP-Adresse, Browserdaten</td></tr>
+    <tr><td>Zahlungsdienstleister (Gumroad oder Paddle)</td><td>Zahlung, Steuern, Erstattungen</td><td>Name, E-Mail, Zahlungsdaten, Bestellung</td></tr>
+      <tr><td>Browser-Ausführer (Render — captain-browser)</td><td>Ausführung von Browser-Aufgaben</td><td>Ziel-URL, Ziel, Schritte und, falls angegeben, das Login dieser Website</td></tr>
+  </table>
+  <p>KI- und Zahlungsdienstleister betreiben Server außerhalb Ihres Landes, auch in den USA; die Verarbeitung kann daher im Ausland nach deren eigenen Datenschutzregeln erfolgen.</p>
+
+  <h2>4. Speicherdauer</h2>
+  <p>Der Betreiber speichert weder Anweisungen noch Ergebnisse. Gerätedaten können Sie jederzeit löschen; sie verschwinden mit den Browserdaten. Zahlungsbelege bewahrt der Zahlungsdienstleister nach Steuer- und Handelsrecht auf. Support-E-Mails werden ein Jahr nach Abschluss gelöscht. Screenshots und gesammelte Ergebnisse von Browser-Aufgaben werden 60 Minuten im Arbeitsspeicher oder auf der temporären Festplatte des Ausführers gehalten und danach gelöscht; Zugangsdaten werden sofort nach Ende des Laufs gelöscht.</p>
+
+  <h2>5. Cookies und Speicher</h2>
+  <p>Keine Werbe- oder Tracking-Cookies. Nur localStorage für Sprache und Guthaben, erforderlich für den Betrieb.</p>
+
+  <h2>6. Ihre Rechte</h2>
+  <p>Mit „Daten auf diesem Gerät zurücksetzen“ löschen Sie gespeicherte Daten jederzeit; Auskunft, Berichtigung, Löschung oder Einschränkung können Sie per E-Mail verlangen. EU-/UK-Nutzer können sich an ihre Aufsichtsbehörde wenden. Einwohner Kaliforniens können dem Verkauf personenbezogener Daten widersprechen; der Betreiber verkauft keine personenbezogenen Daten.</p>
+
+  <h2>7. Kinder</h2>
+  <p>Der Dienst richtet sich an Personen ab 16 Jahren und erhebt wissentlich keine Daten von Kindern.</p>
+
+  <h2>8. Sicherheit</h2>
+  <p>Der gesamte Datenverkehr nutzt HTTPS. KI-API-Schlüssel liegen nur in Server-Umgebungsvariablen, nie im Browser. Im öffentlichen Repository befinden sich keine personenbezogenen Daten oder Geheimschlüssel.</p>
+
+  <h2>9. Änderungen und Kontakt</h2>
+  <p>Änderungen werden 7 Tage vor Inkrafttreten im Dienst veröffentlicht. Datenschutzfragen: <a href="mailto:wewinjps@gmail.com">wewinjps@gmail.com</a></p>
+</section>
+
+  <footer class="docs">
+    <nav>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="refund.html">Refund Policy</a>
+      <a href="ai.html">AI Disclosure</a>
+    </nav>
+    <p>© 2026 MoneyArchiveLab. All rights reserved.</p>
+  </footer>
+</main>
+<script src="../js/legal-lang.js"></script>
+</body>
+</html>
