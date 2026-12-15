@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-4.1.1-installfix-u1216e";  // 2026-12-16 · 설치 버그 수리(마스커블 아이콘 404 · 프리캐시 항목별 담기)
+const CACHE = "nighthawk-4.1.2-prodspace-u1216f";  // 2026-12-16 · 📦 내 상품 큰 화면(products-space) 추가
 const SHELL = [
   "./pwa-install.js",
   "./icon-install.js",
@@ -30,6 +30,10 @@ const SHELL = [
   "./tracks.js",
   "./agent.js",
   "./agent.css",
+  "./dawn/css/products-space.css",
+  "./dawn/js/products-space.js",
+  "./faith/css/products-space.css",
+  "./faith/js/products-space.js",
   "./agent-host.css",
   "./hq.css",
   "./captain-bridge.js",

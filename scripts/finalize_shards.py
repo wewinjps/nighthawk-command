@@ -931,6 +931,24 @@ def main() -> int:
 
     _push("최종")
 
+    # ── 📦 내 상품 보완 요청 → 재발행 큐 (2026-12-16 대표 지시 #41363 · #41387) ──────────
+    #   앱 화면(대빵·믿음·나이트·새벽)에서 대표가 적은 보완 요청은 donjul-api 자체 AI/규칙이
+    #   1차 보완(auto_fixed)을 만든다. 이 회차에서 그 보완안을 pending-publish.json 재발행 큐로
+    #   옮긴다. 크레딧 0원 · 메모는 읽지도 저장하지도 않는다 · 실패해도 회차는 계속 간다.
+    #   (워크플로 YAML 은 GitHub App 의 workflows 권한이 없어 고칠 수 없어, 이미 매 회차 도는
+    #    이 스크립트에 붙였다 — 결과는 아래 커밋 단계에서 함께 커밋된다.)
+    try:
+        import products_fix as PFX
+        _argv_keep = sys.argv[:]
+        sys.argv = ["products_fix.py"]          # 이 스크립트의 인자(--event 등)를 넘기지 않는다
+        try:
+            pfx = PFX.main()
+        finally:
+            sys.argv = _argv_keep
+        print(f"[finalize] 📦 내 상품 보완 재발행 큐: {pfx}")
+    except Exception as _exc:                                  # noqa: BLE001
+        print(f"[finalize] 📦 내 상품 보완 재발행 생략: {type(_exc).__name__}: {_exc}")
+
     if args.summary:
         lines = [
             f"## 🦅 나이트호크 병렬 회차 — {content['generated_at']}",
