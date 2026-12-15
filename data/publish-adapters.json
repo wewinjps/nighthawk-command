@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T16:27:52+09:00",
+  "updated_at": "2026-12-15T16:36:20+09:00",
   "count": 12,
-  "ready": 5,
+  "ready": 7,
   "adapters": [
     {
       "key": "github_pages",
@@ -11,6 +11,8 @@
       "cost": "0원",
       "requires": [],
       "ready": true,
+      "missing": [],
+      "auto": false,
       "state": "즉시 가동(키 불필요)",
       "how": "회차마다 live_publish 가 페이지를 만들고 git push — 이미 24시간 자동",
       "note": "웹툴·가이드·SEO 비교 페이지·피드가 여기로 나간다(로그인 불필요)",
@@ -26,6 +28,8 @@
       "cost": "0원",
       "requires": [],
       "ready": true,
+      "missing": [],
+      "auto": false,
       "state": "즉시 가동(키 불필요)",
       "how": "feed.xml · atom.xml · feed.json — 검색엔진·외부 리더가 자동 수집",
       "note": "발행할 때마다 자동 갱신(사람 손 0)",
@@ -44,6 +48,11 @@
         "GOOGLE_OAUTH_TOKEN"
       ],
       "ready": false,
+      "missing": [
+        "BLOGGER_BLOG_ID",
+        "GOOGLE_OAUTH_TOKEN"
+      ],
+      "auto": true,
       "state": "대기(키 필요)",
       "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
       "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
@@ -59,6 +68,8 @@
       "cost": "0원",
       "requires": [],
       "ready": true,
+      "missing": [],
+      "auto": false,
       "state": "즉시 가동(키 불필요)",
       "how": "mail-to-blogger 주소로 글을 보내면 즉시 게시 · 회차마다 공개 피드를 읽어 실제 게시 완료 카운트를 올린다",
       "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com",
@@ -76,6 +87,10 @@
         "DEVTO_API_KEY"
       ],
       "ready": false,
+      "missing": [
+        "DEVTO_API_KEY"
+      ],
+      "auto": true,
       "state": "대기(키 필요)",
       "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
       "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개",
@@ -94,6 +109,11 @@
         "HASHNODE_PUBLICATION_ID"
       ],
       "ready": false,
+      "missing": [
+        "HASHNODE_TOKEN",
+        "HASHNODE_PUBLICATION_ID"
+      ],
+      "auto": true,
       "state": "대기(키 필요)",
       "how": "Account settings → Developer → 토큰 발급",
       "note": "커스텀 도메인 블로그 운영 가능(무료)",
@@ -113,6 +133,8 @@
         "YOUTUBE_REFRESH_TOKEN"
       ],
       "ready": true,
+      "missing": [],
+      "auto": true,
       "state": "가동",
       "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
       "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
@@ -131,6 +153,11 @@
         "CLOUDFLARE_ACCOUNT_ID"
       ],
       "ready": false,
+      "missing": [
+        "CLOUDFLARE_API_TOKEN",
+        "CLOUDFLARE_ACCOUNT_ID"
+      ],
+      "auto": true,
       "state": "대기(키 필요)",
       "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
       "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
@@ -147,8 +174,10 @@
       "requires": [
         "TELEGRAPH_ACCESS_TOKEN"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
+      "ready": true,
+      "missing": [],
+      "auto": true,
+      "state": "가동",
       "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
       "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
       "actor": "나이트",
@@ -163,6 +192,8 @@
       "cost": "0원",
       "requires": [],
       "ready": true,
+      "missing": [],
+      "auto": true,
       "state": "즉시 가동(키 불필요)",
       "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
       "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)",
@@ -181,6 +212,11 @@
         "PINTEREST_BOARD_ID"
       ],
       "ready": false,
+      "missing": [
+        "PINTEREST_ACCESS_TOKEN",
+        "PINTEREST_BOARD_ID"
+      ],
+      "auto": true,
       "state": "대기(키 필요)",
       "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
       "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로",
@@ -195,11 +231,13 @@
       "kind": "키 1회 연결",
       "cost": "0원",
       "requires": [
-        "IG_ACCESS_TOKEN",
+        "IG_ACCESS_TOKEN|META_ACCESS_TOKEN",
         "IG_USER_ID"
       ],
-      "ready": false,
-      "state": "대기(키 필요)",
+      "ready": true,
+      "missing": [],
+      "auto": true,
+      "state": "가동",
       "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
       "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
       "actor": "나이트",

@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T16:27:50+09:00",
+  "updated_at": "2026-12-15T16:36:18+09:00",
   "engines_total": 42,
-  "engines_ready": 26,
+  "engines_ready": 28,
   "ai": {
     "count": 31,
     "ready": 21,
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 731,
         "ok": 63,
-        "fail": 267,
+        "fail": 269,
         "last_error": "",
-        "success_rate": 0.191,
+        "success_rate": 0.19,
         "last_ok_at": "2026-12-15T16:18:19+09:00",
-        "last_at": "2026-12-15T16:18:20+09:00",
+        "last_at": "2026-12-15T16:28:08+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -243.6,
+        "score": -243.9,
         "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2268,
-        "ok": 91,
-        "fail": 292,
+        "avg_ms": 2263,
+        "ok": 92,
+        "fail": 294,
         "last_error": "",
         "success_rate": 0.238,
-        "last_ok_at": "2026-12-15T16:18:20+09:00",
-        "last_at": "2026-12-15T16:18:26+09:00",
+        "last_ok_at": "2026-12-15T16:28:09+09:00",
+        "last_at": "2026-12-15T16:28:09+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 402.0,
+        "score": 404.7,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1129,9 +1129,9 @@
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 402.0,
-          "ms": 2148,
-          "rate": 0.809
+          "score": 404.7,
+          "ms": 2097,
+          "rate": 0.81
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1147,9 +1147,9 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -243.6,
+          "score": -243.9,
           "ms": 1184,
-          "rate": 0.116
+          "rate": 0.115
         },
         {
           "key": "openrouter-lfm3",
@@ -1162,7 +1162,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T16:27:50+09:00",
+    "updated_at": "2026-12-15T16:36:18+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1223,14 +1223,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 94,
+      "ms": 58,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 82
+          "ms": 43
         }
       ]
     },
@@ -1379,7 +1379,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T16:27:50+09:00",
+    "at": "2026-12-15T16:36:18+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1399,7 +1399,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 48,
+      "waiting_login": 47,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1423,7 +1423,7 @@
       "필터",
       "발행"
     ],
-    "missing": 434,
+    "missing": 435,
     "sample": [
       {
         "file": "live-published.json",
@@ -1473,6 +1473,8 @@
         "cost": "0원",
         "requires": [],
         "ready": true,
+        "missing": [],
+        "auto": false,
         "state": "즉시 가동(키 불필요)",
         "how": "회차마다 live_publish 가 페이지를 만들고 git push — 이미 24시간 자동",
         "note": "웹툴·가이드·SEO 비교 페이지·피드가 여기로 나간다(로그인 불필요)",
@@ -1488,6 +1490,8 @@
         "cost": "0원",
         "requires": [],
         "ready": true,
+        "missing": [],
+        "auto": false,
         "state": "즉시 가동(키 불필요)",
         "how": "feed.xml · atom.xml · feed.json — 검색엔진·외부 리더가 자동 수집",
         "note": "발행할 때마다 자동 갱신(사람 손 0)",
@@ -1506,6 +1510,11 @@
           "GOOGLE_OAUTH_TOKEN"
         ],
         "ready": false,
+        "missing": [
+          "BLOGGER_BLOG_ID",
+          "GOOGLE_OAUTH_TOKEN"
+        ],
+        "auto": true,
         "state": "대기(키 필요)",
         "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
         "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
@@ -1521,6 +1530,8 @@
         "cost": "0원",
         "requires": [],
         "ready": true,
+        "missing": [],
+        "auto": false,
         "state": "즉시 가동(키 불필요)",
         "how": "mail-to-blogger 주소로 글을 보내면 즉시 게시 · 회차마다 공개 피드를 읽어 실제 게시 완료 카운트를 올린다",
         "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com",
@@ -1538,6 +1549,10 @@
           "DEVTO_API_KEY"
         ],
         "ready": false,
+        "missing": [
+          "DEVTO_API_KEY"
+        ],
+        "auto": true,
         "state": "대기(키 필요)",
         "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
         "note": "영문 개발·생산성 글 노출. 초안으로 올리고 사람이 공개",
@@ -1556,6 +1571,11 @@
           "HASHNODE_PUBLICATION_ID"
         ],
         "ready": false,
+        "missing": [
+          "HASHNODE_TOKEN",
+          "HASHNODE_PUBLICATION_ID"
+        ],
+        "auto": true,
         "state": "대기(키 필요)",
         "how": "Account settings → Developer → 토큰 발급",
         "note": "커스텀 도메인 블로그 운영 가능(무료)",
@@ -1575,6 +1595,8 @@
           "YOUTUBE_REFRESH_TOKEN"
         ],
         "ready": true,
+        "missing": [],
+        "auto": true,
         "state": "가동",
         "how": "YouTube Data API v3 + OAuth 리프레시 토큰 → GitHub Secrets(YOUTUBE_*) · social_publish.youtube_upload 경유",
         "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
@@ -1593,6 +1615,11 @@
           "CLOUDFLARE_ACCOUNT_ID"
         ],
         "ready": false,
+        "missing": [
+          "CLOUDFLARE_API_TOKEN",
+          "CLOUDFLARE_ACCOUNT_ID"
+        ],
+        "auto": true,
         "state": "대기(키 필요)",
         "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
         "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
@@ -1609,8 +1636,10 @@
         "requires": [
           "TELEGRAPH_ACCESS_TOKEN"
         ],
-        "ready": false,
-        "state": "대기(키 필요)",
+        "ready": true,
+        "missing": [],
+        "auto": true,
+        "state": "가동",
         "how": "api.telegra.ph/createAccount 1회 → 토큰을 vault·GitHub Secrets(TELEGRAPH_ACCESS_TOKEN)에 저장",
         "note": "로그인·캡차 없이 고품질 가이드·비교 글을 즉시 공개(우리 사이트 원문 링크·대가성 고지 포함). 64KB 제한",
         "actor": "나이트",
@@ -1625,6 +1654,8 @@
         "cost": "0원",
         "requires": [],
         "ready": true,
+        "missing": [],
+        "auto": true,
         "state": "즉시 가동(키 불필요)",
         "how": "저장소 루트의 {32자리키}.txt 로 소유 증명 → api.indexnow.org 에 새 URL 통보",
         "note": "Bing·Yandex 등 참여 검색엔진에 새 deals/가이드 URL을 회차마다 즉시 알린다(사람 손 0)",
@@ -1643,6 +1674,11 @@
           "PINTEREST_BOARD_ID"
         ],
         "ready": false,
+        "missing": [
+          "PINTEREST_ACCESS_TOKEN",
+          "PINTEREST_BOARD_ID"
+        ],
+        "auto": true,
         "state": "대기(키 필요)",
         "how": "Pinterest Developers → 앱 → v5 토큰·보드 ID → Secrets. 하루 3핀(platform_rate_guard)",
         "note": "이미지 URL(post.image) 필요 — 1000×1500 세로 권장. 같은 이미지 반복 핀 금지는 그대로",
@@ -1657,11 +1693,13 @@
         "kind": "키 1회 연결",
         "cost": "0원",
         "requires": [
-          "IG_ACCESS_TOKEN",
+          "IG_ACCESS_TOKEN|META_ACCESS_TOKEN",
           "IG_USER_ID"
         ],
-        "ready": false,
-        "state": "대기(키 필요)",
+        "ready": true,
+        "missing": [],
+        "auto": true,
+        "state": "가동",
         "how": "Meta 개발자 → Instagram Graph(비즈니스 계정) → 장기 토큰·IG 사용자 ID → Secrets. 하루 2건",
         "note": "이미지 URL 필요 · 캡션 한도 2,200자 · 대가성 고지 자동 삽입",
         "actor": "나이트",
@@ -1683,7 +1721,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 66,
+      "pages": 65,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
