@@ -1,7 +1,187 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T01:19:43+09:00",
+  "updated_at": "2026-12-16T01:21:30+09:00",
   "items": [
+    {
+      "at": "2026-12-16T01:21:30+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 25125,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:21:05+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": false,
+      "ms": 35,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:21:05+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": false,
+      "ms": 73,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:21:04+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 34747,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:41+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 20288,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:28+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 88,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:28+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 215,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:28+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 34750,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:21+09:00",
+      "engine": "openrouter-lfm3",
+      "ok": false,
+      "ms": 35,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:21+09:00",
+      "engine": "openrouter-nemotron3-ultra",
+      "ok": false,
+      "ms": 114,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:20:21+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 22099,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:57+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 48,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:57+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 54,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:57+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 1738,
+      "err": "너무 짧음(230자)",
+      "quality": "너무 짧음(230자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:55+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 3883,
+      "err": "너무 짧음(570자)",
+      "quality": "너무 짧음(570자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:53+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 1917,
+      "err": "너무 짧음(927자)",
+      "quality": "너무 짧음(927자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:51+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 614,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:51+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 501,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:51+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 653,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T01:19:51+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 621,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-16T01:19:43+09:00",
       "engine": "groq-gptoss-120b",
@@ -3420,186 +3600,6 @@
       "ms": 461,
       "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:49:22+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 14233,
-      "err": "너무 짧음(471자)",
-      "quality": "너무 짧음(471자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:49:06+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 31,
-      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:49:06+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 32,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:49:06+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 11373,
-      "err": "너무 짧음(313자)",
-      "quality": "너무 짧음(313자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:48:55+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 2886,
-      "err": "너무 짧음(1153자)",
-      "quality": "너무 짧음(1153자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:48:52+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 425,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:48:51+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 26,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:40:01+09:00",
-      "engine": "openrouter-auto-free",
-      "ok": false,
-      "ms": 18667,
-      "err": "빈 응답(reasoning만 소모)",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:43+09:00",
-      "engine": "openrouter-lfm3",
-      "ok": false,
-      "ms": 36,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:43+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 560,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:42+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 5033,
-      "err": "너무 짧음(526자)",
-      "quality": "너무 짧음(526자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:36+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 7148,
-      "err": "너무 짧음(679자)",
-      "quality": "너무 짧음(679자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:29+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 1334,
-      "err": "너무 짧음(325자)",
-      "quality": "너무 짧음(325자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:27+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 37,
-      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:27+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 35,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:27+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 536,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:27+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 10378,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:12+09:00",
-      "engine": "openrouter-lfm3",
-      "ok": false,
-      "ms": 65,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:12+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 537,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-15T18:39:11+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 3037,
-      "err": "너무 짧음(446자)",
-      "quality": "너무 짧음(446자)",
       "stage": "gen"
     }
   ]
