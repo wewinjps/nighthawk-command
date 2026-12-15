@@ -416,6 +416,7 @@
   /* 2026-12-16 — 창 2 · 무인자동화 커맨드센터 */
   var K3 = {
     ko: {
+      wCmdQueued: "지시 큐에 넣었습니다 — 아래에서 실행할 수 있습니다",
       wCmdRegister: "지시 등록",
       wCmdPlanTitle2: "실행 계획",
       wCmdName: "무인자동화 커맨드센터",
@@ -444,6 +445,7 @@
       wR2Run: "공장 재가동 열기", wR2Copy: "진단서 복사", wR2Save: "진단서 저장(.json)", wR2Agent: "에이전트에 복구 지시"
     },
     en: {
+      wCmdQueued: "Added to the queue — run it below",
       wCmdRegister: "Register",
       wCmdPlanTitle2: "Execution plan",
       wCmdName: "Unattended automation command",
@@ -472,6 +474,7 @@
       wR2Run: "Open factory rerun", wR2Copy: "Copy report", wR2Save: "Save report (.json)", wR2Agent: "Ask the agent to fix"
     },
     ja: {
+      wCmdQueued: "指示キューに入れました — 下から実行できます",
       wCmdRegister: "指示を登録",
       wCmdPlanTitle2: "実行計画",
       wCmdName: "無人自動化コマンドセンター",
@@ -491,6 +494,7 @@
       wCmdQueueNote: "登録した指示はこの端末に残ります。▶実行で1番のAIエージェントが実際に処理し、終わると結果の要約がここに残ります。"
     },
     zh: {
+      wCmdQueued: "已加入指令队列 — 可在下方执行",
       wCmdRegister: "登记指令",
       wCmdPlanTitle2: "执行计划",
       wCmdName: "无人自动化指挥中心",
@@ -510,6 +514,7 @@
       wCmdQueueNote: "登记的指令保存在本设备。▶执行由1号AI智能体真正处理，结束后结果摘要写在这里。"
     },
     es: {
+      wCmdQueued: "Añadido a la cola — ejecútalo abajo",
       wCmdRegister: "Registrar",
       wCmdPlanTitle2: "Plan de ejecución",
       wCmdName: "Centro de automatización desatendida",
@@ -529,6 +534,7 @@
       wCmdQueueNote: "Las instrucciones quedan en este dispositivo. ▶ Ejecutar hace que el agente de la ventana 1 lo procese y escribe aquí el resumen."
     },
     fr: {
+      wCmdQueued: "Ajouté à la file — exécutez ci-dessous",
       wCmdRegister: "Enregistrer",
       wCmdPlanTitle2: "Plan d'exécution",
       wCmdName: "Centre d'automatisation autonome",
@@ -548,6 +554,7 @@
       wCmdQueueNote: "Les instructions restent sur cet appareil. ▶ Exécuter fait traiter par l'agent et écrit ici le résumé."
     },
     de: {
+      wCmdQueued: "Zur Liste hinzugefügt — unten ausführen",
       wCmdRegister: "Anlegen",
       wCmdPlanTitle2: "Ausführungsplan",
       wCmdName: "Zentrale für unbeaufsichtigte Automatisierung",

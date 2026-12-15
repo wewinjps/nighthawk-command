@@ -544,7 +544,7 @@
       var text = ($("cmdInput") && $("cmdInput").value || "").trim();
       if (!text) { toast(tt("wCmdNeedText", "지시할 내용을 먼저 적어 주세요"), "warn"); return; }
       addQueue(text);
-      toast(tt("wCmdRegistered", "지시를 등록했습니다 — 아래 지시 큐에서 실행할 수 있습니다"), "ok");
+      toast(tt("wCmdQueued", "지시 큐에 넣었습니다 — 아래에서 실행할 수 있습니다"), "ok");
     });
     if (cp) cp.addEventListener("click", function () {
       var text = ($("cmdInput") && $("cmdInput").value || "").trim();
@@ -833,7 +833,7 @@
       var text = (ta && ta.value || "").trim();
       if (text.length < 2) { toast(tt("wCmdNeedText", "지시할 내용을 먼저 적어 주세요"), "warn"); if (ta) ta.focus(); return; }
       addQueue(text);
-      toast(tt("wCmdRegistered", "지시를 등록했습니다 — 아래 지시 큐에서 실행할 수 있습니다"), "ok");
+      toast(tt("wCmdQueued", "지시 큐에 넣었습니다 — 아래에서 실행할 수 있습니다"), "ok");
       var q = $("cmdQueue");
       if (q && q.scrollIntoView) { try { q.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
     });
