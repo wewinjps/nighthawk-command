@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T20:48:00+09:00",
+  "updated_at": "2026-12-15T20:52:20+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,17 +22,17 @@
         ],
         "avg_ms": 770,
         "ok": 72,
-        "fail": 365,
+        "fail": 367,
         "last_error": "",
-        "success_rate": 0.165,
+        "success_rate": 0.164,
         "last_ok_at": "2026-12-15T20:28:47+09:00",
-        "last_at": "2026-12-15T20:39:05+09:00",
+        "last_at": "2026-12-15T20:48:31+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -188.0,
-        "rank": 13,
+        "health": "주의",
+        "score": 186.9,
+        "rank": 12,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -84,19 +84,19 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2254,
-        "ok": 100,
-        "fail": 375,
+        "avg_ms": 2246,
+        "ok": 101,
+        "fail": 377,
         "last_error": "",
         "success_rate": 0.211,
-        "last_ok_at": "2026-12-15T20:28:48+09:00",
-        "last_at": "2026-12-15T20:39:05+09:00",
+        "last_ok_at": "2026-12-15T20:48:31+09:00",
+        "last_at": "2026-12-15T20:48:31+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -227.0,
-        "rank": 14,
+        "health": "양호",
+        "score": 406.6,
+        "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -196,7 +196,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": 50.7,
-        "rank": 11,
+        "rank": 13,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -146.0,
-        "rank": 12,
+        "rank": 14,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1021,12 +1021,12 @@
       }
     ],
     "order": [
+      "groq-gptoss-120b",
       "groq-gptoss-20b",
+      "gemini-31-flash-lite",
+      "gemini-35-flash-lite",
       "groq-gptoss-safeguard",
       "groq-allam-2-7b",
-      "gemini-31-flash-lite",
-      "groq-gptoss-120b",
-      "gemini-35-flash-lite",
       "gemini-flash-lite-latest",
       "gemini-36-flash",
       "gemini-gemma-4-26b",
@@ -1040,10 +1040,10 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
+        "groq-gptoss-120b",
+        "groq-gptoss-20b",
         "gemini-31-flash-lite",
         "openrouter-nemotron35-lightning",
-        "groq-gptoss-20b",
-        "groq-gptoss-120b",
         "gemini-35-flash-lite",
         "openrouter-lfm3",
         "openrouter-muse-ember",
@@ -1069,24 +1069,24 @@
         "openrouter-nemotron3-ultra"
       ],
       "tiers": {
-        "1": [
-          "gemini-31-flash-lite",
-          "groq-gptoss-20b",
-          "gemini-35-flash-lite",
-          "openrouter-lfm3",
-          "openrouter-nemotron3-nano",
-          "groq-gptoss-safeguard",
-          "gemini-flash-lite-latest"
-        ],
         "2": [
-          "openrouter-nemotron35-lightning",
           "groq-gptoss-120b",
+          "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
           "openrouter-auto-free",
           "openrouter-nemotron35-vl",
           "gemini-36-flash",
           "openrouter-nemotron3-ultra",
           "gemini-flash-latest"
+        ],
+        "1": [
+          "groq-gptoss-20b",
+          "gemini-31-flash-lite",
+          "gemini-35-flash-lite",
+          "openrouter-lfm3",
+          "openrouter-nemotron3-nano",
+          "groq-gptoss-safeguard",
+          "gemini-flash-lite-latest"
         ],
         "3": [
           "groq-allam-2-7b",
@@ -1103,9 +1103,9 @@
           "openrouter-muse-ember"
         ],
         "light": [
+          "groq-gptoss-20b",
           "gemini-31-flash-lite",
           "openrouter-nemotron35-lightning",
-          "groq-gptoss-20b",
           "gemini-35-flash-lite",
           "openrouter-lfm3",
           "openrouter-nemotron3-nano",
@@ -1131,10 +1131,22 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.236,
+      "avg_success_rate": 0.283,
       "healthy": 5,
       "live": 21,
       "top5": [
+        {
+          "key": "groq-gptoss-120b",
+          "score": 406.6,
+          "ms": 1925,
+          "rate": 0.803
+        },
+        {
+          "key": "groq-gptoss-20b",
+          "score": 186.9,
+          "ms": 1082,
+          "rate": 0.541
+        },
         {
           "key": "gemini-31-flash-lite",
           "score": 50.7,
@@ -1148,18 +1160,6 @@
           "rate": 1.0
         },
         {
-          "key": "groq-gptoss-20b",
-          "score": -188.0,
-          "ms": 1082,
-          "rate": 0.166
-        },
-        {
-          "key": "groq-gptoss-120b",
-          "score": -227.0,
-          "ms": 2136,
-          "rate": 0.18
-        },
-        {
           "key": "gemini-35-flash-lite",
           "score": -244.7,
           "ms": 2467,
@@ -1170,7 +1170,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-15T20:48:00+09:00",
+    "updated_at": "2026-12-15T20:52:20+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1225,25 +1225,20 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 396,
+      "ms": 36,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 97
-        },
-        {
-          "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 379
+          "ms": 27
         }
       ]
     },
@@ -1254,7 +1249,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-15T14:49:37+09:00",
+    "updated_at": "2026-12-15T20:52:20+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1265,40 +1260,40 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 20,
-      "amazon_business": 20,
+      "amazon_business": 0,
       "amazon_selfhelp": 20,
-      "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_cooking": 20,
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 22,
+        "count": 21,
         "rank": 1
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 6,
+        "count": 7,
         "rank": 2
-      },
-      {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 6,
-        "rank": 3
-      },
-      {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 1,
-        "rank": 4
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
+        "count": 6,
+        "rank": 3
+      },
+      {
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 5,
+        "rank": 4
+      },
+      {
+        "id": "money",
+        "ko": "돈·재테크",
         "count": 1,
         "rank": 5
       },
@@ -1326,7 +1321,7 @@
       },
       {
         "rank": 3,
-        "title": "Theo of Golden",
+        "title": "The Captain",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1342,23 +1337,24 @@
       },
       {
         "rank": 5,
-        "title": "Battle Mountain",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 6,
-        "title": "The Captain",
+        "title": "The Best Christmas Ever",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
         ]
       },
       {
+        "rank": 6,
+        "title": "Blood Money",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "money",
+          "fiction"
+        ]
+      },
+      {
         "rank": 7,
-        "title": "Adam and Eve",
+        "title": "Theo of Golden",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1366,7 +1362,7 @@
       },
       {
         "rank": 8,
-        "title": "The Best Christmas Ever",
+        "title": "Stations",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1392,7 +1388,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-15T20:48:00+09:00",
+    "at": "2026-12-15T20:52:20+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1412,7 +1408,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 48,
+      "waiting_login": 47,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
