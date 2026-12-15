@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "updated_at": "2026-12-15T15:39:02+09:00",
+ "updated_at": "2026-12-15T15:45:17+09:00",
  "run": {
-  "id": "49480715477",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49480715477",
-  "event": "workflow_dispatch",
+  "id": "49481683687",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49481683687",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 2,
+ "workers": 1,
  "counts": {
-  "picked": 2,
-  "attempted": 2,
+  "picked": 1,
+  "attempted": 1,
   "repaired": 1,
   "promoted": 1,
   "still_open": 0,
@@ -25,27 +25,11 @@
    "id": "pp-20261215-0768-cont-1-gn121512",
    "title": "하루 24시간 설계 워크시트 — 30분 되찾는 4장",
    "before": 90,
-   "after": 90,
-   "retries": 21,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
-   ],
-   "missing": [
-    "본문 900자 미만"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {}
-  },
-  {
-   "id": "pp-20261215-0858-coup-1-14121514",
-   "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-   "before": 90,
    "after": 100,
-   "retries": 10,
+   "retries": 22,
    "outcome": "승격(100점)",
    "did": [
-    "창작 리라이팅(74→81)"
+    "창작 리라이팅(73→83)"
    ],
    "missing": [],
    "from": "quality-gate/재생성",
@@ -217,7 +201,7 @@
   "pp-20261215-0597-coup-1-14121509": 2,
   "pp-20261215-0628-coup-1-14121510": 1,
   "pp-20261215-0743-cont-1-gn121512": 1,
-  "pp-20261215-0768-cont-1-gn121512": 21,
+  "pp-20261215-0768-cont-1-gn121512": 22,
   "pp-20261215-0787-cont-0-gn121513": 2,
   "pp-20261215-0858-coup-1-14121514": 10
  },
@@ -258,5 +242,5 @@
    "last": "2026-12-15T12:49:42+09:00"
   }
  },
- "secs": 11.5
+ "secs": 14.2
 }
