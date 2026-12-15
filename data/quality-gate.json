@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T10:38:52+09:00",
+  "updated_at": "2026-12-15T10:45:52+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -54,7 +54,7 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 40,
+      "count": 41,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,52 +67,31 @@
   ],
   "counts": {
     "scored": 49,
-    "perfect": 40,
+    "perfect": 41,
     "regenerate": 0,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 4,
+    "repaired": 2,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 4,
-    "creative_rewrites": 1,
-    "creative_rw": [
-      {
-        "id": "pp-20261215-0628-coup-1-14121510",
-        "title": "①국내 직구 핀·숏폼 보조 세트 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (핀터레스트 3장 + 틱톡 2",
-        "domain": "video",
-        "before": 74,
-        "after": 79,
-        "engine": "gemini-31-flash-lite"
-      }
-    ],
-    "score_up": 4,
+    "completed": 2,
+    "creative_rewrites": 0,
+    "creative_rw": [],
+    "score_up": 2,
     "items": [
       {
-        "id": "pp-20261215-0628-coup-1-14121510",
-        "title": "①국내 직구 핀·숏폼 보조 세트 — 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-        "before": 90,
-        "after": 100
-      },
-      {
-        "id": "pp-20261215-0638-cont-0-on121510",
-        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+        "id": "pp-20261215-0645-cont-1-ut121510",
+        "title": "구독·고정비 정리 시트 — 연 40만원 찾는 30분",
         "before": 85,
         "after": 100
       },
       {
-        "id": "pp-20261215-0638-cont-1-on121510",
-        "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
-        "before": 85,
-        "after": 100
-      },
-      {
-        "id": "pp-20261215-0638-cont-1-ct121510",
-        "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
+        "id": "pp-20261215-0645-cont-1-py121510",
+        "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ",
         "before": 85,
         "after": 100
       }
@@ -141,20 +120,8 @@
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
     "scanned": 49,
-    "blocked": 1,
-    "items": [
-      {
-        "id": "pp-20261215-0638-cont-1-ct121510",
-        "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
-        "platform": "티스토리",
-        "codes": [
-          "no_buyer"
-        ],
-        "why": [
-          "누가 사는지(구매자)가 본문에 없다 — 불특정 다수 구매자 미확인 상품"
-        ]
-      }
-    ],
+    "blocked": 0,
+    "items": [],
     "codes": {
       "shell": "본문 450자 미만 껍데기",
       "title_body_mismatch": "제목·본문 다른 주제",
