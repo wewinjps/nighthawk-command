@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -45,6 +46,7 @@ UA = "PickleProductsFix/1.0 (+nighthawk-command)"
 
 QUEUE_FILE = os.path.join(DATA, "pending-publish.json")
 OUT_FILE = os.path.join(DATA, "products-fix.json")
+BANK_FILE = os.path.join(DATA, "production-bank.json")   # 생산 창고 — 4개 앱 '📦 내 상품' 이 함께 읽는다
 
 MAX_CARDS = 5                 # 회차당 큐에 넣는 최대 건수
 MAX_RETRY = 3                 # 회차당 서버 재시도(1차 보완) 최대 건수
@@ -56,6 +58,73 @@ CAT_OF_APP = {"daebbang": "storefront", "faith": "content", "nighthawk": "affili
 NAME_OF_APP = {"daebbang": "대빵 AI", "faith": "믿음 AI", "nighthawk": "나이트호크", "dawn": "새벽엔진"}
 EMOJI_OF_APP = {"daebbang": "📦", "faith": "🤖", "nighthawk": "🛰", "dawn": "🌅"}
 PLATFORM_OF_APP = {"daebbang": "스마트스토어", "faith": "사이트 작업", "nighthawk": "사이트 작업", "dawn": "사이트 작업"}
+
+# 대기 카드의 '올릴 곳' → 분야 (채널 소유권 우선 · js/products-space.js 와 같은 규칙)
+PLATFORM_FIELD = {
+    "네이버 블로그": "faith", "티스토리": "faith", "Blogger": "faith", "Blogspot 영문": "faith",
+    "Medium": "faith", "Telegraph": "faith", "DEV.to": "faith", "Hashnode": "faith",
+    "유튜브": "nighthawk", "유튜브 업로드": "nighthawk", "유튜브 쇼츠": "nighthawk", "인스타그램": "nighthawk",
+    "인스타 릴스": "nighthawk", "틱톡": "nighthawk", "페이스북": "nighthawk", "스레드": "nighthawk",
+    "핀터레스트": "nighthawk", "X": "nighthawk",
+    "공모전 접수": "dawn", "제안 메일": "dawn", "메일": "dawn",
+    "스마트스토어": "daebbang", "네이버 스마트스토어": "daebbang", "Gumroad": "daebbang",
+    "크티": "daebbang", "그로블": "daebbang", "부크크": "daebbang", "유페이퍼": "daebbang",
+    "리틀리": "daebbang", "마플샵": "daebbang",
+    "Devpost": "dawn", "Chroma Awards": "dawn", "미디어스탯 공모": "dawn", "Flick": "dawn", "크몽": "dawn",
+}
+CAT_FIELD = {"storefront": "daebbang", "brief": "faith", "contest": "dawn", "growth": "dawn",
+             "youtube": "nighthawk", "coupang": "nighthawk", "affiliate": "nighthawk"}
+BLOG_HINT = re.compile(r"블로그|SEO|가이드|웹툴|칼럼")
+
+
+def _field_of_card(it: dict) -> str:
+    """카드 → 분야. ① 표식 ② 올릴 채널의 주인 ③ 카테고리 ④ content 는 글 성격으로 가른다."""
+    f = str(it.get("field") or "").strip().lower()
+    if f:
+        return {"night": "nighthawk"}.get(f, f)
+    pf = PLATFORM_FIELD.get(str(it.get("platform") or "").strip())
+    if pf:
+        return pf
+    cat = str(it.get("category") or "")
+    if cat == "content":
+        blob = " ".join(str(it.get(k) or "") for k in ("track", "kind", "title"))
+        return "faith" if BLOG_HINT.search(blob) else "daebbang"
+    return CAT_FIELD.get(cat, "")
+
+
+def write_bank(queue: dict, when: datetime) -> dict:
+    """생산 창고(production-bank.json) — 앱 화면이 '대기' 목록을 이 파일에서도 읽을 수 있게 내보낸다.
+
+    사적인 글(메모)은 넣지 않는다. 분야 귀속은 카드에 적힌 값/채널 소유권으로만 정한다.
+    """
+    out = []
+    for it in (queue.get("items") or []):
+        if not isinstance(it, dict):
+            continue
+        if str(it.get("status") or "") in ("완료", "종결", "폐기"):
+            continue
+        f = _field_of_card(it)
+        if not f:
+            continue
+        out.append({
+            "id": it.get("id") or "",
+            "field": f,
+            "app": NAME_OF_APP.get(f, f),
+            "title": it.get("title") or "",
+            "status": "자체 보완 재발행" if it.get("fix_request_id") else str(it.get("status") or "대기"),
+            "platform": it.get("platform") or "",
+            "category": it.get("category") or "",
+            "created_at": it.get("created_at") or "",
+            "url": it.get("publish_url") or "",
+            "fix_request_id": it.get("fix_request_id") or "",
+        })
+    doc = {"schema": 1, "updated_at": iso(when),
+           "rule": ("무인 공장이 만든 카드(대기)를 분야별로 내보낸다. 분야는 카드 표식 → 올릴 채널의 주인 → "
+                    "카테고리 순으로 정한다(한 채널은 한 분야). 메모·개인정보는 넣지 않는다."),
+           "count": len(out),
+           "by_app": {k: sum(1 for x in out if x["field"] == k) for k in ("daebbang", "faith", "nighthawk", "dawn")},
+           "items": out[-400:]}
+    return doc
 
 
 def now_kst() -> datetime:
@@ -275,6 +344,11 @@ def main() -> int:
     }
     if not a.dry_run:
         _write(OUT_FILE, doc)
+        # 생산 창고 — 앱의 📦 내 상품이 pending-publish 와 함께 읽는 공개 파일(메모 0건)
+        try:
+            _write(BANK_FILE, write_bank(queue, when))
+        except Exception:                                    # noqa: BLE001
+            pass
 
     summary["ok"] = not summary["error"]
     print(json.dumps({"ok": summary["ok"], "fetched": summary["fetched"], "retried": summary["retried"],

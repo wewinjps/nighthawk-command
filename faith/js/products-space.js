@@ -159,6 +159,7 @@
     return L[l] ? l : (l === "ko" ? "ko" : "en");
   }
   var T = L[lang()];
+  var T_REF = null;   // (미사용 · 호환용)
 
   /* ── 작은 도구 ───────────────────────────────────────────────── */
   function el(tagName, cls, text) {
@@ -200,7 +201,7 @@
 
   /* ── 상태 ─────────────────────────────────────────────────── */
   var state = {
-    items: [], filter: "all", loaded: 0, at: 0, busy: false,
+    items: [], filter: "all", loaded: 0, at: 0, busy: false, lang: "",
     req: {},           // item_key → {id, status, memo/quick, at, revised_title}
     queued: {},        // fix_request_id → true (재발행 큐에 들어감)
     counts: null, err: ""
@@ -272,7 +273,7 @@
       for (var z = 0; z < pb.items.length; z++) {
         var b = pb.items[z] || {};
         if (fieldOfPending(b) !== FIELD) { continue; }
-        push({ key: "pb:" + (b.id || b.title), id: b.id || "", title: b.title || "",
+        push({ key: "pp:" + (b.id || b.title), id: b.id || "", title: b.title || "",
           channel: b.platform || b.channel || "", status: "pending", at: b.created_at || b.at || "",
           url: b.url || b.publish_url || "", summary: b.body || "" });
       }
@@ -690,6 +691,17 @@
   }
 
   function openSpace() {
+    // 첫 로드 때 문서 언어는 en 이고, 앱이 사용자 언어(ko 등)를 정한 뒤 열린다.
+    //   → 언어가 달라졌으면 이 공간을 그 언어 문구로 다시 만든다(영어 배지가 섞여 보이지 않게).
+    if (state.lang !== lang()) {
+      state.lang = lang();
+      T = L[state.lang] || L.en;
+      var oldSpace = $("prodSpace"), oldDetail = $("prodDetail");
+      if (oldSpace && oldSpace.parentNode) { oldSpace.parentNode.removeChild(oldSpace); }
+      if (oldDetail && oldDetail.parentNode) { oldDetail.parentNode.removeChild(oldDetail); }
+    }
+    if (!$("prodSpace")) { (document.body || document.documentElement).appendChild(buildSpace()); }
+    if (!$("prodDetail")) { (document.body || document.documentElement).appendChild(buildDetail()); }
     var sp = $("prodSpace");
     if (!sp) { return; }
     sp.hidden = false;
@@ -759,6 +771,7 @@
   }
 
   function init() {
+    state.lang = lang();
     installStyle();
     var root = document.body || document.documentElement;
     if (!$("prodSpace")) { root.appendChild(buildSpace()); }
