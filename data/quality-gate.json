@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T06:08:56+09:00",
+  "updated_at": "2026-12-16T06:18:10+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -52,14 +52,14 @@
       "key": "brief",
       "label": "피클 지시·100점 검수",
       "role": "피클",
-      "count": 60,
+      "count": 59,
       "hint": "오늘 지시·검수 대상 카드"
     },
     {
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 38,
+      "count": 37,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -78,9 +78,9 @@
     }
   ],
   "counts": {
-    "scored": 49,
+    "scored": 48,
     "perfect": 6,
-    "regenerate": 38,
+    "regenerate": 37,
     "hold": 0,
     "blocked": 4,
     "done": 1,
@@ -439,35 +439,6 @@
       "url": ""
     },
     {
-      "id": "pp-20261214-1089-coup-0-17121418",
-      "title": "②해외 K-상품 배송·통관·정산 점검 — 약산성 클렌저 150ml",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 92,
-      "missing": [
-        "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
-    {
       "id": "pp-20261215-0017-coup-0-13121500",
       "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 리세스 피넛 버터 컵 밀크 초콜릿, 297g",
       "platform": "사이트 작업",
@@ -664,18 +635,46 @@
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
+    },
+    {
+      "id": "pp-20261215-0149-coup-0-15121502",
+      "title": "②해외 K-상품 영문 포스트 — 마스크팩 10매 세트 (X·스레드·페북·영문 블로그)",
+      "platform": "Blogspot 영문",
+      "platform_key": "blogger",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 92,
+      "missing": [
+        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
     }
   ],
   "hold": [],
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 49,
+    "scanned": 48,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 49,
+    "scanned": 48,
     "blocked": 0,
     "items": [],
     "codes": {
