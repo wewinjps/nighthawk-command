@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-15T17:49:56+09:00",
+  "updated_at": "2026-12-15T18:00:29+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -47,14 +47,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 0,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 41,
+      "count": 40,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -67,26 +67,32 @@
   ],
   "counts": {
     "scored": 49,
-    "perfect": 41,
-    "regenerate": 0,
+    "perfect": 40,
+    "regenerate": 1,
     "hold": 0,
     "blocked": 5,
     "done": 1,
     "closed": 2,
-    "repaired": 1,
+    "repaired": 2,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 1,
+    "completed": 2,
     "creative_rewrites": 0,
     "creative_rw": [],
     "score_up": 1,
     "items": [
       {
-        "id": "pp-20261215-1069-cont-0-ck121517",
-        "title": "부가세 신고 준비 체크리스트 — 1월 25일 전 18항목",
-        "before": 85,
+        "id": "pp-20261215-1078-coup-1-14121517",
+        "title": "①국내 직구 핀·숏폼 보조 세트 — 네스카페 골드 블랜드 커피, 80g 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+        "before": 90,
+        "after": 90
+      },
+      {
+        "id": "pp-20261215-1078-coup-0-15121517",
+        "title": "②해외 K-상품 영문 포스트 — 선크림 SPF50+ (X·스레드·페북·영문 블로그)",
+        "before": 75,
         "after": 100
       }
     ]
@@ -103,7 +109,36 @@
       "why": "기간 종료 — 행안부 제14회 통합공고 예선 ~2026-08(2027 예선은 4월경)"
     }
   ],
-  "regen": [],
+  "regen": [
+    {
+      "id": "pp-20261215-1078-coup-1-14121517",
+      "title": "①국내 직구 핀·숏폼 보조 세트 — 네스카페 골드 블랜드 커피, 80g 2개 (핀터레스트 3장 + 틱톡 2차 + 스토리)",
+      "platform": "틱톡",
+      "platform_key": "tiktok",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 90,
+      "missing": [
+        "창작 완성도 74점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    }
+  ],
   "hold": [],
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
