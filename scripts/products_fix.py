@@ -300,7 +300,7 @@ def main() -> int:
         items_q = queue.get("items") or []
         queue["items"] = items_q
         queue["count"] = len(items_q)
-        queue["pending"] = sum(1 for i in items_q if isinstance(i, dict) and i.get("status") in ("대기", "ready"))
+        queue["pending"] = sum(1 for i in items_q if isinstance(i, dict) and i.get("status") == "대기")
         queue["updated_at"] = iso(when)
         queue["fix_queued_at"] = iso(when)
         if not _write(QUEUE_FILE, queue):
