@@ -125,24 +125,44 @@
   function guardUrl(url) { return withRetry("/guard/url", { url: String(url || "") }); }
   function bus(action, payload) { return withRetry("/bus", { app: S.app, action: action, payload: payload || {} }, 30000); }
 
-  /* ── 상태 칩: [data-captain-core] 요소가 있을 때만 그린다 ───────────── */
+  /* ── 상태 칩: [data-captain-core] 요소가 있을 때만 그린다 ─────────────
+   * 앱이 자기 화면을 다시 그리면 칩이 지워질 수 있어, 몇 초 동안은 비어 있는 칩을 다시 채운다.
+   * (네트워크를 다시 부르지 않고 마지막 health 값으로만 그린다) */
+  function paint(el, h) {
+    if (!el) return null;
+    h = h || S.health || {};
+    var lv = ((h.ram || {}).level) || 0;
+    var color = lv === 0 ? "#16a34a" : lv === 1 ? "#ca8a04" : lv === 2 ? "#ea580c" : "#dc2626";
+    var label = lv === 0 ? "정상" : lv === 1 ? "주의" : lv === 2 ? "높음" : "위험";
+    var txt = h.ok ? (label + " · RAM " + ((h.ram || {}).pct || "?") + "% · 워커 " + (h.workers || 0) + " · 도구 " + (h.tools || 0))
+                   : "연결 대기";
+    el.innerHTML = "";
+    var span = d.createElement("span");
+    span.setAttribute("role", "status");
+    span.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;" +
+      "font:600 12px/1.2 system-ui,-apple-system,sans-serif;border:1px solid " + color +
+      ";color:" + color + ";background:rgba(0,0,0,.04)";
+    span.innerHTML = '<b style="font-size:13px">👑</b> Agent OS 코어 · ' + txt;
+    el.appendChild(span);
+    return span;
+  }
+
+  var _chipTries = 0;
+  function ensureChips() {
+    var els = d.querySelectorAll("[data-captain-core]");
+    for (var i = 0; i < els.length; i++) {
+      if (!/Agent OS 코어/.test(els[i].textContent || "")) paint(els[i], S.health);
+    }
+    _chipTries++;
+    if (_chipTries < 12) setTimeout(ensureChips, 2500);
+  }
+
   function mount(el) {
     el = el || d.querySelector("[data-captain-core]");
     if (!el) return null;
     return health().then(function (h) {
-      var lv = ((h.ram || {}).level) || 0;
-      var color = lv === 0 ? "#16a34a" : lv === 1 ? "#ca8a04" : lv === 2 ? "#ea580c" : "#dc2626";
-      var label = lv === 0 ? "정상" : lv === 1 ? "주의" : lv === 2 ? "높음" : "위험";
-      el.innerHTML = "";
-      var span = d.createElement("span");
-      span.setAttribute("role", "status");
-      span.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;" +
-        "font:600 12px/1.2 system-ui,-apple-system,sans-serif;border:1px solid " + color +
-        ";color:" + color + ";background:rgba(0,0,0,.04)";
-      span.innerHTML = '<b style="font-size:13px">👑</b> Agent OS 코어 · ' + label +
-        ' · RAM ' + (h.ram ? h.ram.pct + "%" : "?") +
-        ' · 워커 ' + (h.workers || 0) + ' · 도구 ' + (h.tools || 0);
-      el.appendChild(span);
+      var span = paint(el, h);
+      setTimeout(ensureChips, 1200);
       return span;
     });
   }
@@ -175,4 +195,7 @@
   } else {
     setTimeout(boot, 400);
   }
+  d.addEventListener("visibilitychange", function () {
+    if (d.visibilityState === "visible") setTimeout(ensureChips, 600);
+  });
 })(window, document);
