@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T12:07:45+09:00",
+  "updated_at": "2026-12-16T12:19:04+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 895,
         "ok": 98,
-        "fail": 638,
+        "fail": 640,
         "last_error": "",
         "success_rate": 0.133,
         "last_ok_at": "2026-12-16T11:58:18+09:00",
-        "last_at": "2026-12-16T11:58:29+09:00",
+        "last_at": "2026-12-16T12:08:03+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -203.6,
+        "score": -203.7,
         "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,19 +84,19 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2265,
-        "ok": 127,
-        "fail": 596,
+        "avg_ms": 2262,
+        "ok": 128,
+        "fail": 598,
         "last_error": "",
         "success_rate": 0.176,
-        "last_ok_at": "2026-12-16T11:48:06+09:00",
-        "last_at": "2026-12-16T11:58:17+09:00",
+        "last_ok_at": "2026-12-16T12:08:05+09:00",
+        "last_at": "2026-12-16T12:08:19+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 109.1,
-        "rank": 13,
+        "score": 370.9,
+        "rank": 12,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 305.2,
-        "rank": 12,
+        "rank": 13,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1025,8 +1025,8 @@
       "groq-gptoss-safeguard",
       "groq-allam-2-7b",
       "openrouter-nemotron35-lightning",
-      "openrouter-lfm3",
       "groq-gptoss-120b",
+      "openrouter-lfm3",
       "openrouter-muse-ember",
       "openrouter-auto-free",
       "openrouter-nemotron35-vl",
@@ -1038,8 +1038,8 @@
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
         "openrouter-nemotron35-lightning",
-        "openrouter-lfm3",
         "groq-gptoss-120b",
+        "openrouter-lfm3",
         "groq-gptoss-20b",
         "gemini-35-flash-lite",
         "gemini-31-flash-lite",
@@ -1126,7 +1126,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.268,
+      "avg_success_rate": 0.28,
       "healthy": 4,
       "live": 21,
       "top5": [
@@ -1137,20 +1137,20 @@
           "rate": 1.0
         },
         {
+          "key": "groq-gptoss-120b",
+          "score": 370.9,
+          "ms": 2463,
+          "rate": 0.794
+        },
+        {
           "key": "openrouter-lfm3",
           "score": 305.2,
           "ms": 1896,
           "rate": 0.7
         },
         {
-          "key": "groq-gptoss-120b",
-          "score": 109.1,
-          "ms": 2696,
-          "rate": 0.544
-        },
-        {
           "key": "groq-gptoss-20b",
-          "score": -203.6,
+          "score": -203.7,
           "ms": 1204,
           "rate": 0.157
         },
@@ -1165,7 +1165,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-16T12:07:45+09:00",
+    "updated_at": "2026-12-16T12:19:04+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1226,14 +1226,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 161,
+      "ms": 86,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 147
+          "model": "openai/gpt-oss-120b",
+          "ms": 78
         }
       ]
     },
@@ -1383,7 +1383,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-16T12:07:45+09:00",
+    "at": "2026-12-16T12:19:04+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1403,11 +1403,11 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 43,
+      "waiting_login": 39,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 4,
+    "blocked_login": 2,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
