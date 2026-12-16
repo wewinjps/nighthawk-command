@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알뜰폰 요금제 비교 계산기 — 35개 요금제 12·24개월 총액 | 무료 웹툴</title>
+<meta name="description" content="알뜰폰 요금제 35개(2026-12-16 확인)를 데이터 사용량·통화·통신망으로 걸러 12개월·24개월 실제 부담 총액을 계산합니다. 할인 기간이 끝난 뒤 요금까지 반영.">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/live-tools/phone-plan-compare.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#fff;--soft:#f5f8fa;--accent:#0f6b4f;--accent2:#eaf6f1;--warn:#8a4b00}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;font-size:16px}.brand span{color:var(--accent)}
+nav.hub{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
+.crumb{font-size:13px;color:var(--sub);padding:14px 0 0}
+h1{font-size:26px;line-height:1.32;letter-spacing:-.4px;margin:10px 0}
+h2{font-size:20px;margin:30px 0 10px}
+.lead{font-size:17px;color:var(--sub)}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border:1px solid #cfe8de;border-radius:999px;padding:3px 10px;margin-right:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0;background:#fff;box-shadow:0 1px 2px rgba(16,24,32,.04)}
+.tool{background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:5px}
+select.f,input.f{width:100%;font:inherit;padding:10px 12px;border:1px solid #ccd5dd;border-radius:10px;background:#fff}
+table.r{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+table.r th,table.r td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.r th{background:var(--soft);position:sticky;top:0}
+table.r td.v{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--warn);background:#fff8e8;border:1px solid #f3e2bd;border-radius:10px;padding:10px 12px}
+.ok{font-size:14px;color:var(--sub)}
+.tblwrap{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:560px){table.r{font-size:12.5px} table.r th,table.r td{padding:6px 4px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"알뜰폰 요금제 비교 계산기","applicationCategory":"FinanceApplication","operatingSystem":"웹 브라우저","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://wewinjps.github.io/nighthawk-command/live-tools/phone-plan-compare.html","description":"알뜰폰 요금제 35개를 데이터·통화·망 조건으로 비교하고 12·24개월 총액을 계산합니다."}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand">Money<span>ArchiveLab</span> · 무료 웹툴</div>
+<nav class="hub"><a href="index.html">웹툴 전체</a><a href="../guides/2027-support-refund-hub.html">2027 지원금·환급 총정리</a><a href="../index.html">홈</a></nav></div></header>
+<main class="wrap">
+<div class="crumb"><a href="index.html">무료 웹툴</a> › 알뜰폰 요금제 비교 계산기</div>
+<h1>알뜰폰 요금제 비교 계산기 — 12·24개월 실제 부담으로 고르기</h1>
+<p class="lead"><span class="badge">2026-12-16 확인</span><span class="badge">요금제 35개</span>첫 달 요금이 아니라 <b>할인 기간이 끝난 뒤까지 합친 총액</b>으로 비교합니다. 데이터·통화·통신망 조건으로 걸러 보세요.</p>
+<div class="card tool">
+ <div class="grid">
+  <div><label class="f" for="need">월 데이터 사용량</label><select class="f" id="need"><option value="0">상관없음</option><option value="5">5GB 이상</option><option value="10">10GB 이상</option><option value="15">15GB 이상</option><option value="50">50GB 이상</option><option value="100">100GB 이상</option></select></div>
+  <div><label class="f" for="net">통신망</label><select class="f" id="net"><option value="">전체</option><option>SKT</option><option>KT</option><option>LG U+</option></select></div>
+  <div><label class="f" for="gen">세대</label><select class="f" id="gen"><option value="">전체</option><option>LTE</option><option>5G</option></select></div>
+  <div><label class="f" for="months">비교 기간</label><select class="f" id="months"><option value="12">12개월</option><option value="24">24개월</option></select></div>
+  <div><label class="f" for="sort">정렬</label><select class="f" id="sort"><option value="total">기간 총액 낮은 순</option><option value="now">현재 월요금 낮은 순</option><option value="data">데이터 많은 순</option></select></div>
+ </div>
+ <p class="ok" id="cnt" style="margin:12px 0 0"></p>
+</div>
+<div class="tblwrap"><table class="r" id="tbl"><thead><tr><th>사업자</th><th>망·세대</th><th>데이터(소진 후)</th><th>통화</th><th>현재 월요금</th><th>할인 후</th><th>기간 총액</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="note">요금·제공량은 <b>생활바로 공개 비교표(최종 확인 2026-12-03)</b>를 2026-12-16 다시 확인해 옮긴 참고값입니다. 통신사 사정으로 바뀔 수 있고, 유심비·가입비·결제일 할인·제휴카드는 포함하지 않았습니다. 가입 전 각 사 공식 페이지에서 조건을 꼭 확인하세요. 이 페이지는 특정 통신사·요금제를 추천하거나 중개하지 않습니다.</div>
+<h2>할인 기간이 끝난 뒤까지 봐야 하는 이유</h2>
+<p>알뜰폰 광고의 첫 달 요금은 0원·10원인 경우가 많지만, 보통 6~7개월 뒤부터 정상 요금이 청구됩니다. 이 계산기는 <b>현재 월요금 × 할인 개월 + 할인 후 요금 × 남은 개월</b>로 기간 총액을 냅니다. '평생할인'으로 표시된 요금제는 기간 내내 같은 금액으로 계산했습니다.</p>
+<h2>소진 후 속도(QoS) 읽는 법</h2>
+<p>1Mbps는 메신저·음악에 맞고, 3Mbps는 보통 화질 영상, 5Mbps 이상은 고화질 영상까지 무리 없이 쓴다고 안내됩니다. 데이터를 많이 쓰는 편이면 소진 후 속도가 3Mbps 이상인 요금제를 고르는 편이 안전합니다.</p>
+<details><summary>이 계산기의 계산식</summary><p>기간 총액 = (현재 월요금 × min(할인 개월, 비교 기간)) + (할인 후 요금 × max(0, 비교 기간 − 할인 개월)). 할인 개월이 0(평생할인)이면 현재 월요금 × 비교 기간입니다.</p></details>
+</main>
+<footer><div class="wrap">
+<p><b>대가성 고지</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>무료로 쓰는 자료입니다. 개인정보(이름·연락처·주소·메일)는 받지 않습니다. 계산 결과는 입력값에 따른 참고값이며 실제 조건은 각 통신사 화면이 우선합니다.</p>
+<p>© 2026 MoneyArchiveLab · <a href="https://wewinjps.github.io/nighthawk-command/en/index.html">English</a></p>
+</div></footer>
+<script id="plans-data" type="application/json">{"as_of": "2026-12-16", "plans": [{"carrier": "이지모바일", "망": "LG U+", "세대": "LTE", "데이터": "5GB+1Mbps", "data_gb": 5, "qos": "1Mbps", "통화": "기본", "월요금": 10, "할인개월": 6, "할인후요금": 17600, "메모": ""}, {"carrier": "A모바일", "망": "LG U+", "세대": "LTE", "데이터": "7GB+1Mbps", "data_gb": 7, "qos": "1Mbps", "통화": "기본", "월요금": 10, "할인개월": 7, "할인후요금": 22000, "메모": ""}, {"carrier": "이지모바일", "망": "KT", "세대": "LTE", "데이터": "7GB+1Mbps", "data_gb": 7, "qos": "1Mbps", "통화": "기본", "월요금": 600, "할인개월": 7, "할인후요금": 22000, "메모": ""}, {"carrier": "A모바일", "망": "KT", "세대": "LTE", "데이터": "7GB+1Mbps", "data_gb": 7, "qos": "1Mbps", "통화": "기본", "월요금": 1900, "할인개월": 7, "할인후요금": 19800, "메모": "밀리의서재"}, {"carrier": "스마텔", "망": "SKT", "세대": "LTE", "데이터": "7GB+1Mbps", "data_gb": 7, "qos": "1Mbps", "통화": "기본", "월요금": 5500, "할인개월": 7, "할인후요금": 24200, "메모": ""}, {"carrier": "아이즈모바일", "망": "LG U+", "세대": "LTE", "데이터": "7GB+1Mbps", "data_gb": 7, "qos": "1Mbps", "통화": "기본", "월요금": 6900, "할인개월": 0, "할인후요금": 6900, "메모": "평생할인"}, {"carrier": "이지모바일", "망": "LG U+", "세대": "LTE", "데이터": "10GB+1Mbps", "data_gb": 10, "qos": "1Mbps", "통화": "100분", "월요금": 10, "할인개월": 6, "할인후요금": 19800, "메모": "문자 100건"}, {"carrier": "A모바일", "망": "SKT", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "300분", "월요금": 6001, "할인개월": 7, "할인후요금": 29900, "메모": "문자 300건"}, {"carrier": "A모바일", "망": "LG U+", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "100분", "월요금": 9500, "할인개월": 7, "할인후요금": 28600, "메모": ""}, {"carrier": "아이즈모바일", "망": "SKT", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "100분", "월요금": 10900, "할인개월": 7, "할인후요금": 26400, "메모": ""}, {"carrier": "A모바일", "망": "LG U+", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "300분", "월요금": 11499, "할인개월": 7, "할인후요금": 30800, "메모": ""}, {"carrier": "스마텔", "망": "KT", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "100분", "월요금": 18000, "할인개월": 7, "할인후요금": 33000, "메모": "밀리의서재"}, {"carrier": "스마텔", "망": "KT", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "300분", "월요금": 19000, "할인개월": 7, "할인후요금": 34100, "메모": "CU 제휴"}, {"carrier": "SK세븐모바일", "망": "SKT", "세대": "LTE", "데이터": "15GB+3Mbps", "data_gb": 15, "qos": "3Mbps", "통화": "100분", "월요금": 24200, "할인개월": 0, "할인후요금": 24200, "메모": "평생할인"}, {"carrier": "A모바일", "망": "LG U+", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 3400, "할인개월": 7, "할인후요금": 36300, "메모": "일 2GB 추가"}, {"carrier": "A모바일", "망": "SKT", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 5000, "할인개월": 7, "할인후요금": 36300, "메모": "일 2GB 추가"}, {"carrier": "인스모바일", "망": "LG U+", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 6000, "할인개월": 7, "할인후요금": 39000, "메모": "최소 유지 100일"}, {"carrier": "A모바일", "망": "KT", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 7900, "할인개월": 7, "할인후요금": 39600, "메모": "밀리의서재"}, {"carrier": "쉐이크모바일", "망": "KT", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 23900, "할인개월": 0, "할인후요금": 23900, "메모": "평생할인"}, {"carrier": "티플러스", "망": "LG U+", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 23900, "할인개월": 0, "할인후요금": 23900, "메모": "평생할인"}, {"carrier": "시월모바일", "망": "LG U+", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 26070, "할인개월": 0, "할인후요금": 26070, "메모": "평생할인"}, {"carrier": "아이즈모바일", "망": "SKT", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 27900, "할인개월": 36, "할인후요금": 44000, "메모": "36개월 후 44,000원"}, {"carrier": "인스모바일", "망": "LG U+", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 30200, "할인개월": 0, "할인후요금": 30200, "메모": "평생할인"}, {"carrier": "SK세븐모바일", "망": "SKT", "세대": "LTE", "데이터": "11GB+일2GB+3Mbps", "data_gb": 11, "qos": "3Mbps", "통화": "기본", "월요금": 33000, "할인개월": 0, "할인후요금": 33000, "메모": "평생할인"}, {"carrier": "A모바일", "망": "LG U+", "세대": "LTE", "데이터": "100GB+5Mbps", "data_gb": 100, "qos": "5Mbps", "통화": "기본", "월요금": 6600, "할인개월": 7, "할인후요금": 46200, "메모": ""}, {"carrier": "이지모바일", "망": "KT", "세대": "LTE", "데이터": "100GB+5Mbps", "data_gb": 100, "qos": "5Mbps", "통화": "기본", "월요금": 8500, "할인개월": 7, "할인후요금": 44550, "메모": ""}, {"carrier": "A모바일", "망": "KT", "세대": "LTE", "데이터": "100GB+5Mbps", "data_gb": 100, "qos": "5Mbps", "통화": "기본", "월요금": 16900, "할인개월": 7, "할인후요금": 46200, "메모": ""}, {"carrier": "스마텔", "망": "SKT", "세대": "LTE", "데이터": "100GB+5Mbps", "data_gb": 100, "qos": "5Mbps", "통화": "기본", "월요금": 23000, "할인개월": 7, "할인후요금": 47300, "메모": ""}, {"carrier": "SK세븐모바일", "망": "SKT", "세대": "LTE", "데이터": "100GB+5Mbps", "data_gb": 100, "qos": "5Mbps", "통화": "기본", "월요금": 40900, "할인개월": 0, "할인후요금": 40900, "메모": "평생할인"}, {"carrier": "프리티", "망": "LG U+", "세대": "5G", "데이터": "4.5GB+1Mbps", "data_gb": 4.5, "qos": "1Mbps", "통화": "기본", "월요금": 5500, "할인개월": 0, "할인후요금": 5500, "메모": "평생할인"}, {"carrier": "슈가모바일", "망": "LG U+", "세대": "5G", "데이터": "15GB+1Mbps", "data_gb": 15, "qos": "1Mbps", "통화": "200분", "월요금": 100, "할인개월": 6, "할인후요금": 29150, "메모": "문자 100건"}, {"carrier": "이지모바일", "망": "KT", "세대": "5G", "데이터": "110GB+5Mbps", "data_gb": 110, "qos": "5Mbps", "통화": "기본", "월요금": 12300, "할인개월": 7, "할인후요금": 48400, "메모": ""}, {"carrier": "아이즈모바일", "망": "LG U+", "세대": "5G", "데이터": "150GB+5Mbps", "data_gb": 150, "qos": "5Mbps", "통화": "기본", "월요금": 25000, "할인개월": 0, "할인후요금": 25000, "메모": "평생할인"}, {"carrier": "티플러스", "망": "LG U+", "세대": "5G", "데이터": "150GB+5Mbps", "data_gb": 150, "qos": "5Mbps", "통화": "기본", "월요금": 26000, "할인개월": 0, "할인후요금": 26000, "메모": "평생할인"}, {"carrier": "SK세븐모바일", "망": "SKT", "세대": "5G", "데이터": "200GB+5Mbps", "data_gb": 200, "qos": "5Mbps", "통화": "기본", "월요금": 47700, "할인개월": 0, "할인후요금": 47700, "메모": "평생할인"}]}</script>
+<script>
+(function(){
+ var D=JSON.parse(document.getElementById('plans-data').textContent);
+ function fmt(x){return Math.round(x).toLocaleString('ko-KR')+'원';}
+ function calc(){
+  var need=parseFloat(document.getElementById('need').value)||0;
+  var net=document.getElementById('net').value, gen=document.getElementById('gen').value;
+  var months=parseInt(document.getElementById('months').value,10)||12;
+  var sort=document.getElementById('sort').value;
+  var rows=D.plans.filter(function(p){
+    return (!need||p.data_gb>=need)&&(!net||p['망']===net)&&(!gen||p['세대']===gen);
+  }).map(function(p){
+    var pm=p['할인개월']||0, now=p['월요금'], after=p['할인후요금'];
+    var total=pm>0 ? now*Math.min(pm,months)+after*Math.max(0,months-pm) : now*months;
+    return {p:p,total:total};
+  });
+  rows.sort(function(a,b){
+    if(sort==='now') return a.p['월요금']-b.p['월요금'];
+    if(sort==='data') return b.p.data_gb-a.p.data_gb || a.total-b.total;
+    return a.total-b.total;
+  });
+  document.getElementById('cnt').textContent='조건에 맞는 요금제 '+rows.length+'개 · '+months+'개월 기준';
+  var tb=document.getElementById('tb');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="7">조건에 맞는 요금제가 없습니다. 조건을 넓혀 보세요.</td></tr>';return;}
+  tb.innerHTML=rows.map(function(r){var p=r.p;
+    var afterTxt=(p['할인개월']>0)? fmt(p['할인후요금'])+' <span style="font-weight:400;color:#7b8794">('+p['할인개월']+'개월 후)</span>' : fmt(p['할인후요금'])+' <span style="font-weight:400;color:#0f6b4f">(평생)</span>';
+    var memo=p['메모']?('<br><span style="font-size:12px;color:#7b8794">'+p['메모']+'</span>'):'';
+    return '<tr><td><b>'+p['carrier']+'</b></td><td>'+p['망']+' · '+p['세대']+'</td><td>'+p['데이터']+'<br><span style="font-size:12px;color:#7b8794">소진 후 '+p.qos+'</span></td><td>'+p['통화']+'</td><td class="v">'+fmt(p['월요금'])+memo+'</td><td class="v">'+afterTxt+'</td><td class="v" style="color:#0f6b4f">'+fmt(r.total)+'</td></tr>';
+  }).join('');
+ }
+ ['need','net','gen','months','sort'].forEach(function(id){document.getElementById(id).addEventListener('change',calc);});
+ calc();
+})();
+</script>
+</body>
+</html>
