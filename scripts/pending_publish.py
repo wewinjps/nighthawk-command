@@ -317,8 +317,25 @@ def _premium_ready(rec: dict) -> tuple[bool, list]:
         sc, miss = Q.score100(rec)
     except Exception as exc:                             # noqa: BLE001 - 게이트를 못 돌리면 올리지 않는다(보수적)
         return False, [f"품질 게이트 확인 불가({type(exc).__name__})"]
+    miss = list(miss or [])
     if int(sc) < int(getattr(Q, "PASS_LINE", 100)) or miss:
-        return False, (list(miss) or [f"{sc}점(100점 미만)"])
+        return False, (miss or [f"{sc}점(100점 미만)"])
+    # 보안·현실성 교차 게이트도 같이 본다 — 점수만 높고 과장·위험 문구가 있는 초안은 승인대기로 올리지 않는다.
+    try:
+        import security_gate as SG
+        sec = SG.scan(str(rec.get("title") or "") + "\n" + str(rec.get("body") or ""))
+        if not sec.get("ok"):
+            return False, ["보안:" + ",".join(str(f.get("kind") or "") for f in (sec.get("findings") or []))[:80]]
+    except Exception:                                    # noqa: BLE001
+        pass
+    try:
+        import reality_gate as RG
+        rt = RG.check(rec)
+        if not rt.get("ok"):
+            return False, ["현실성:" + ",".join(str(f.get("code") or "") for f in (rt.get("findings") or [])
+                                                 if f.get("severity") == "block")[:80]]
+    except Exception:                                    # noqa: BLE001
+        pass
     return True, []
 
 
