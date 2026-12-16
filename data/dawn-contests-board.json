@@ -1,24 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T04:48:53+09:00",
+ "updated_at": "2026-12-17T04:49:37+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 43,
   "priority": 21,
-  "awaiting_approval": 0,
-  "ready_for_creation": 19,
+  "awaiting_approval": 1,
+  "ready_for_creation": 18,
   "blocked": 6,
   "done": 8,
   "by_status": {
    "submitted": 6,
-   "ready_for_creation": 19,
+   "ready_for_creation": 18,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 2,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
-   "candidate": 8
+   "candidate": 8,
+   "completed_awaiting_approval": 1
   },
   "unassigned_priority": 0
  },
@@ -68,18 +69,18 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "assigned": 10,
-   "ready_for_creation": 9,
-   "awaiting_approval": 0,
+   "ready_for_creation": 8,
+   "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
-    "id": "omni-tokyo-2027",
-    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
-    "status": "ready_for_submission",
-    "deadline_iso": "2027-01-01T16:59:59+09:00",
-    "prize_krw": 4650000,
-    "next_action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-    "d_day": "D-15"
+    "id": "ybm-booster-ai-video-2026",
+    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+    "status": "completed_awaiting_approval",
+    "deadline_iso": "2026-12-20T23:59:00+09:00",
+    "prize_krw": 5000000,
+    "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "d_day": "D-3"
    },
    "note": ""
   },
@@ -88,23 +89,23 @@
    "name": "새벽엔진",
    "emoji": "🌅",
    "assigned": 9,
-   "ready_for_creation": 8,
-   "awaiting_approval": 0,
+   "ready_for_creation": 7,
+   "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
-    "id": "omni-tokyo-2027",
-    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
-    "status": "ready_for_submission",
-    "deadline_iso": "2027-01-01T16:59:59+09:00",
-    "prize_krw": 4650000,
-    "next_action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-    "d_day": "D-15"
+    "id": "ybm-booster-ai-video-2026",
+    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+    "status": "completed_awaiting_approval",
+    "deadline_iso": "2026-12-20T23:59:00+09:00",
+    "prize_krw": 5000000,
+    "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "d_day": "D-3"
    },
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T04:48:53+09:00",
+ "generated_at": "2026-12-17T04:49:37+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -179,6 +180,24 @@
  },
  "approval_queue": [
   {
+   "id": "ybm-booster-ai-video-2026",
+   "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "nighthawk",
+    "dawn"
+   ],
+   "d_day": "D-3",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "prize_text": "총 500만원 (대상 100만·최우수 50만×3·우수 30만×5·부스터상 10만×10)",
+   "artifact": "deliverables/contests/2026-12-17-ybm-booster-ai/out/ybm_booster_26s.mp4",
+   "preview": "deliverables/contests/2026-12-17-ybm-booster-ai/contact_sheet.jpg",
+   "packet": "deliverables/contests/2026-12-17-ybm-booster-ai",
+   "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+   "approved": false
+  },
+  {
    "id": "omni-tokyo-2027",
    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
    "status": "ready_for_submission",
@@ -230,6 +249,24 @@
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
  "items": [
+  {
+   "id": "ybm-booster-ai-video-2026",
+   "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "d_day": "D-3",
+   "prize_krw": 5000000,
+   "prize_text": "총 500만원 (대상 100만·최우수 50만×3·우수 30만×5·부스터상 10만×10)",
+   "assigned_to": [
+    "nighthawk",
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+   "packet": "deliverables/contests/2026-12-17-ybm-booster-ai"
+  },
   {
    "id": "omni-tokyo-2027",
    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
@@ -297,24 +334,6 @@
    "approval_required": true,
    "approved": false,
    "next_action": "로고 3안 제작(색상·형태 의미 정리) → 설명서에 AI 활용 내역 기재 → 대표 확인·승인 → 12/18 18:00 이전 메일 접수",
-   "packet": ""
-  },
-  {
-   "id": "ybm-booster-ai-video-2026",
-   "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-20T23:59:00+09:00",
-   "d_day": "D-3",
-   "prize_krw": 5000000,
-   "prize_text": "총 500만원 (대상 100만·최우수 50만×3·우수 30만×5·부스터상 10만×10)",
-   "assigned_to": [
-    "nighthawk",
-    "dawn"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "부스터 BI 내려받아 15초 광고 영상 2안 + 캡처 5장 준비 → 대표 확인·승인 → 12/19 업로드·접수",
    "packet": ""
   },
   {
