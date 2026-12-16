@@ -213,7 +213,29 @@ def _next_concept(channel: str, ledger: dict) -> tuple[str, dict, dict] | None:
             continue
         if at >= cutoff:
             recent_fail.add(cid)
+    # 오늘 이미 '어느 채널이든' 성공한 컨셉은 같은 문구 중복 가드에 걸려 다른 채널로도 못 나간다.
+    #   (2026-12-16: 페이스북이 인스타에 오늘 올린 hb-02 를 골라 same-wording 으로 막혔다)
+    today_s = now().strftime("%Y-%m-%d")
+    used_today: set[str] = set()
+    for i in ledger.get("items") or []:
+        if not i.get("ok"):
+            continue
+        cid = str(i.get("concept") or "")
+        if not cid:
+            continue
+        try:
+            at = datetime.fromisoformat(str(i.get("at") or ""))
+            if at.tzinfo is None:
+                at = at.replace(tzinfo=KST)
+            if at.astimezone(KST).strftime("%Y-%m-%d") == today_s:
+                used_today.add(cid)
+        except Exception:                                 # noqa: BLE001
+            pass
     cards = _concept_cards()
+    for key, ch, sc in cards:
+        cid = f"{key}:{sc.get('id')}"
+        if cid not in done and cid not in recent_fail and cid not in used_today:
+            return key, ch, sc
     for key, ch, sc in cards:
         cid = f"{key}:{sc.get('id')}"
         if cid not in done and cid not in recent_fail:
