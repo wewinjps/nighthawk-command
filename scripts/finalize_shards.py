@@ -974,6 +974,17 @@ def main() -> int:
             print(f"[finalize] 🏆 이번 회차 공모전 카드 {len(_locked)}건 — 모두 '대표 승인 대기'(자동 제출 0건)")
     except Exception as _dcb_exc:                            # noqa: BLE001 - 보드 갱싱 실패로 회차를 멈추지 않는다
         print(f"[finalize] 🏆 공모전 보드 생략: {type(_dcb_exc).__name__}: {_dcb_exc}")
+
+    # ── 📅 6종 오늘 일거리 배정표 갱싱 (by_app 맨 앞 = 자기 담당 공모전) ─────────────────
+    #   하루에 한 번만 만들고(같은 날은 그대로), 실패해도 회차는 계속 간다.
+    try:
+        import daily_100_dispatcher as DDP
+        _day = DDP.today_str()
+        _d = DDP.build_day(_day)
+        print(f"[finalize] 📅 오늘 일거리 {_d['totals']['assigned']}건 "
+              f"(🏆 공모전 1순위 {_d['totals'].get('contests', 0)}건이 앱별 맨 앞)")
+    except Exception as _ddp_exc:                            # noqa: BLE001
+        print(f"[finalize] 📅 오늘 일거리 배정 생략: {type(_ddp_exc).__name__}: {_ddp_exc}")
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 
     _push("최종")
