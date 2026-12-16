@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T07:09:07+09:00",
+ "updated_at": "2026-12-17T07:13:25+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 42,
   "priority": 18,
-  "awaiting_approval": 7,
-  "ready_for_creation": 8,
+  "awaiting_approval": 9,
+  "ready_for_creation": 6,
   "blocked": 6,
   "done": 10,
   "by_status": {
    "submitted": 8,
-   "ready_for_creation": 8,
+   "ready_for_creation": 6,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 3,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
    "candidate": 8,
-   "completed_awaiting_approval": 7
+   "completed_awaiting_approval": 9
   },
   "unassigned_priority": 0
  },
@@ -29,8 +29,8 @@
    "name": "대빵 AI",
    "emoji": "📦",
    "assigned": 7,
-   "ready_for_creation": 2,
-   "awaiting_approval": 4,
+   "ready_for_creation": 1,
+   "awaiting_approval": 5,
    "ready_for_submission": 1,
    "top": {
     "id": "sejong-sixsense-2026",
@@ -89,8 +89,8 @@
    "name": "새벽엔진",
    "emoji": "🌅",
    "assigned": 7,
-   "ready_for_creation": 4,
-   "awaiting_approval": 1,
+   "ready_for_creation": 3,
+   "awaiting_approval": 2,
    "ready_for_submission": 2,
    "top": {
     "id": "ybm-booster-ai-video-2026",
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T07:09:07+09:00",
+ "generated_at": "2026-12-17T07:13:25+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -251,6 +251,23 @@
    "approved": false
   },
   {
+   "id": "langchain-personal-agent-hackathon-2026",
+   "title": "2026 LangChain Personal Agent Hackathon",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "dawn"
+   ],
+   "d_day": "D-4",
+   "deadline_iso": "2026-12-21T20:00:00+09:00",
+   "prize_text": "상금 미정 — 대상·최우수·우수 각 1팀, 현금 약 100만원 또는 LangChain 크레딧 $2,000을 5:3:2 분배안",
+   "artifact": "deliverables/contests/2026-12-17-langchain-hackathon/02-10쪽-설명서.pdf",
+   "preview": "deliverables/contests/2026-12-17-langchain-hackathon/contact_sheet.png",
+   "packet": "deliverables/contests/2026-12-17-langchain-hackathon/",
+   "next_action": "대표 승인 대기 — 승인 시 ① AIFactory 대회 페이지 참가 신청 + Luma 등록 확인 ② 팀명 확정 ③ 소스 공개 방식(GitHub public 또는 ZIP) 결정 ④ 데모 영상 제작·업로드 ⑤ AIFactory 제출 탭에 10쪽 PDF·고정 커밋·실행기록 업로드 → 12/21 20:00 KST 이전 제출 (임의 제출 금지)",
+   "approved": false
+  },
+  {
    "id": "sjcu-youtuber-ai-short-2026",
    "title": "세종사이버대학교 유튜버학과 AI숏폼 공모전",
    "status": "completed_awaiting_approval",
@@ -302,6 +319,23 @@
    "preview": "deliverables/contests/2026-12-17-life-care/contact_sheet.jpg",
    "packet": "deliverables/contests/2026-12-17-life-care/",
    "next_action": "대표 승인 대기 — ① 권리 조항(신청서 4항 공동 보유) 확인 ② 신청서 초안(forms/) 확정 ③ 12/21(월) 이메일 303n94@kkot.ac.kr 로 신청서·영상(20.4MB)·사연·카드뉴스 발송 (승인 전 발송 금지)",
+   "approved": false
+  },
+  {
+   "id": "gling-christmas-scenario-2026",
+   "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "d_day": "D-6",
+   "deadline_iso": "2026-12-23T23:59:00+09:00",
+   "prize_text": "총 300만원 (부문별 1등 100만·2등 20만·3등 15만·4등 10만·5등 5만) + 참가 포인트 최대 700만P",
+   "artifact": "deliverables/contests/2026-12-17-gling-christmas/images/cover_4x5_title.jpg",
+   "preview": "deliverables/contests/2026-12-17-gling-christmas/contact_sheet.png",
+   "packet": "deliverables/contests/2026-12-17-gling-christmas/",
+   "next_action": "대표 승인 대기 — ①발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③(선택) 플레이뷰 +5,000 전환 여부 결정 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 공개 유지",
    "approved": false
   },
   {
@@ -445,6 +479,23 @@
    "packet": "deliverables/contests/2026-12-17-kr-lk-50th-logo/"
   },
   {
+   "id": "langchain-personal-agent-hackathon-2026",
+   "title": "2026 LangChain Personal Agent Hackathon",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-21T20:00:00+09:00",
+   "d_day": "D-4",
+   "prize_krw": 1000000,
+   "prize_text": "상금 미정 — 대상·최우수·우수 각 1팀, 현금 약 100만원 또는 LangChain 크레딧 $2,000을 5:3:2 분배안",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 대기 — 승인 시 ① AIFactory 대회 페이지 참가 신청 + Luma 등록 확인 ② 팀명 확정 ③ 소스 공개 방식(GitHub public 또는 ZIP) 결정 ④ 데모 영상 제작·업로드 ⑤ AIFactory 제출 탭에 10쪽 PDF·고정 커밋·실행기록 업로드 → 12/21 20:00 KST 이전 제출 (임의 제출 금지)",
+   "packet": "deliverables/contests/2026-12-17-langchain-hackathon/"
+  },
+  {
    "id": "sjcu-youtuber-ai-short-2026",
    "title": "세종사이버대학교 유튜버학과 AI숏폼 공모전",
    "status": "completed_awaiting_approval",
@@ -499,6 +550,23 @@
    "packet": "deliverables/contests/2026-12-17-life-care/"
   },
   {
+   "id": "gling-christmas-scenario-2026",
+   "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-23T23:59:00+09:00",
+   "d_day": "D-6",
+   "prize_krw": 3000000,
+   "prize_text": "총 300만원 (부문별 1등 100만·2등 20만·3등 15만·4등 10만·5등 5만) + 참가 포인트 최대 700만P",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 대기 — ①발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③(선택) 플레이뷰 +5,000 전환 여부 결정 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 공개 유지",
+   "packet": "deliverables/contests/2026-12-17-gling-christmas/"
+  },
+  {
    "id": "dobogo-ai-series-awards-2027",
    "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
    "status": "completed_awaiting_approval",
@@ -549,40 +617,6 @@
    "approved": false,
    "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송",
    "packet": "deliverables/contests/레드버튼-보드게임/"
-  },
-  {
-   "id": "langchain-personal-agent-hackathon-2026",
-   "title": "2026 LangChain Personal Agent Hackathon",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-21T20:00:00+09:00",
-   "d_day": "D-4",
-   "prize_krw": 1000000,
-   "prize_text": "상금 미정 — 대상·최우수·우수 각 1팀, 현금 약 100만원 또는 LangChain 크레딧 $2,000을 5:3:2 분배안",
-   "assigned_to": [
-    "dawn"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "대표 업무(공모전 마감 감시)를 소재로 Deep Agents 에이전트 구성 → 실행기록 5건·3분 영상 → 대표 확인·승인 → 12/21 20:00 제출",
-   "packet": ""
-  },
-  {
-   "id": "gling-christmas-scenario-2026",
-   "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-23T23:59:00+09:00",
-   "d_day": "D-6",
-   "prize_krw": 3000000,
-   "prize_text": "총 300만원 (부문별 1등 100만·2등 20만·3등 15만·4등 10만·5등 5만) + 참가 포인트 최대 700만P",
-   "assigned_to": [
-    "daebbang"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "크리스마스 시나리오 1편(3,000자+) 작성·발행 준비 → 대표 확인·승인 → 12/23 23:59 이전 발행(3/31까지 공개 유지)",
-   "packet": ""
   },
   {
    "id": "aimmovie-ai-film-2027",
