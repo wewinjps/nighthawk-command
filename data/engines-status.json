@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T14:07:38+09:00",
+  "updated_at": "2026-12-16T14:17:52+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 907,
         "ok": 103,
-        "fail": 670,
+        "fail": 672,
         "last_error": "",
         "success_rate": 0.133,
         "last_ok_at": "2026-12-16T13:48:09+09:00",
-        "last_at": "2026-12-16T13:58:18+09:00",
+        "last_at": "2026-12-16T14:08:04+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -202.7,
+        "score": -202.8,
         "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2253,
         "ok": 134,
-        "fail": 624,
+        "fail": 625,
         "last_error": "",
         "success_rate": 0.177,
         "last_ok_at": "2026-12-16T13:48:10+09:00",
-        "last_at": "2026-12-16T13:58:18+09:00",
+        "last_at": "2026-12-16T14:08:04+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 385.1,
+        "score": 385.0,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1127,7 +1127,7 @@
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 385.1,
+          "score": 385.0,
           "ms": 2182,
           "rate": 0.794
         },
@@ -1145,7 +1145,7 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -202.7,
+          "score": -202.8,
           "ms": 1186,
           "rate": 0.157
         },
@@ -1160,7 +1160,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-16T14:07:38+09:00",
+    "updated_at": "2026-12-16T14:17:53+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1221,19 +1221,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 149,
+      "ms": 168,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 119
+          "model": "openai/gpt-oss-120b",
+          "ms": 103
         },
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 138
+          "model": "openai/gpt-oss-20b",
+          "ms": 146
         }
       ]
     },
@@ -1383,7 +1383,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-16T14:07:38+09:00",
+    "at": "2026-12-16T14:17:53+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1403,7 +1403,7 @@
     },
     "queue": {
       "direct_live": 1,
-      "waiting_login": 39,
+      "waiting_login": 40,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1737,11 +1737,9 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 2,
+    "total": 0,
     "by_category": {
-      "coupang": 1,
-      "contest": 1,
-      "total": 2
+      "total": 0
     }
   },
   "rules": [
