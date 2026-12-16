@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T23:57:53+09:00",
+  "updated_at": "2026-12-17T00:07:53+09:00",
   "run": {
-    "id": "49825996900",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49825996900",
+    "id": "49828201472",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49828201472",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -30,7 +30,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-16T23:57:25+09:00",
+      "last_at": "2026-12-17T00:07:29+09:00",
       "note": "",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-16T23:57:25+09:00",
+      "last_at": "2026-12-17T00:07:29+09:00",
       "note": "",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -60,10 +60,10 @@
       "track": "contests",
       "state": "완료",
       "ok": true,
-      "count": 0,
-      "target": 0,
-      "last_at": "2026-12-16T23:57:26+09:00",
-      "note": "",
+      "count": 4,
+      "target": 4,
+      "last_at": "2026-12-17T00:07:27+09:00",
+      "note": "4건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-16T23:57:28+09:00",
+      "last_at": "2026-12-17T00:07:26+09:00",
       "note": "",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-16T23:57:29+09:00",
+      "last_at": "2026-12-17T00:07:27+09:00",
       "note": "",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -106,12 +106,12 @@
       "owner": "나이트호크",
       "stage": "finalize(social_dispatch) → crosspost(페이스북·스레드·인스타)",
       "track": "",
-      "state": "완료",
-      "ok": true,
-      "count": 8,
+      "state": "대기",
+      "ok": false,
+      "count": 0,
       "target": 1,
-      "last_at": "2026-12-16T19:51:42+09:00",
-      "note": "오늘 게시 8건 (youtube 1, instagram 3, facebook 4)",
+      "last_at": "",
+      "note": "오늘 게시 0건 — 후보·한도 확인",
       "next": "funding",
       "handoff": "병렬 동시 실행 — funding와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -126,7 +126,7 @@
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-16T23:57:26+09:00",
+      "last_at": "2026-12-17T00:07:30+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -200,7 +200,7 @@
     ]
   },
   "pipeline": {
-    "produced_this_round": 0,
+    "produced_this_round": 4,
     "live_pages_this_round": 3,
     "live_pages_by_type": {
       "tool": 0,
@@ -208,19 +208,26 @@
       "pop": 0,
       "seo": 3
     },
-    "queued_external": 19,
-    "queued_needs_login": 19,
+    "queued_external": 17,
+    "queued_needs_login": 17,
     "blocked_for_pickle": 2,
-    "posted_today": 6,
-    "done_queue_today": 180,
-    "direct_live_today": 2,
-    "sns_posted_today": 8,
+    "posted_today": 1,
+    "done_queue_today": 5,
+    "direct_live_today": 0,
+    "sns_posted_today": 0,
     "pop_cadence": "주 1회",
     "pop_next_gen_at": "2026-12-19T10:06:53+09:00",
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
   "gaps": [
+    {
+      "key": "sns",
+      "type": "no_post",
+      "owner": "나이트호크",
+      "why": "오늘 게시 0건 — 후보·한도 확인",
+      "how": "공식 API 토큰·하루 상한·후보를 social_crosspost --status 로 확인"
+    },
     {
       "key": "funding",
       "type": "no_output",
@@ -230,14 +237,14 @@
     }
   ],
   "next": {
-    "key": "funding",
-    "owner": "새벽엔진",
-    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
+    "key": "sns",
+    "owner": "나이트호크",
+    "why": "오늘 게시 0건 — 후보·한도 확인"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-16T23:57:53+09:00",
+    "last_round_at": "2026-12-17T00:07:53+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 12.8,
     "avg_gap_min": 8.4,
@@ -245,7 +252,7 @@
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
   "guards": {
-    "checked": 0,
+    "checked": 4,
     "personal_leaks": 0,
     "promo_leaks": 0,
     "samples": [],

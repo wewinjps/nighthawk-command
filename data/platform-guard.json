@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T23:58:11+09:00",
- "day": "2026-12-16",
+ "updated_at": "2026-12-17T00:08:23+09:00",
+ "day": "2026-12-17",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
   {
@@ -11,7 +11,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 2,
-   "queued": 2,
+   "queued": 1,
    "queue_cap": 4,
    "next_at": "지금",
    "blocked": "",
@@ -62,7 +62,7 @@
    "gap_min": 60,
    "used": 0,
    "remain": 4,
-   "queued": 3,
+   "queued": 2,
    "queue_cap": 8,
    "next_at": "지금",
    "blocked": "",
@@ -145,12 +145,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 1,
-   "remain": 0,
+   "used": 0,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -196,12 +196,12 @@
    "label": "유튜브(마음백과)",
    "daily": 1,
    "gap_min": 240,
-   "used": 1,
-   "remain": 0,
+   "used": 0,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "채널당 1일 1편 · 심리·관계 숏폼",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -213,12 +213,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 3,
-   "remain": 0,
+   "used": 0,
+   "remain": 3,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(3/3건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -298,8 +298,8 @@
    "label": "전자책·굿즈·번역 상품 등록",
    "daily": 4,
    "gap_min": 30,
-   "used": 3,
-   "remain": 1,
+   "used": 0,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 8,
    "next_at": "지금",
@@ -349,12 +349,12 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 5,
-   "remain": 0,
+   "used": 1,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(5/5건) — 내일 다시",
+   "next_at": "00:27",
+   "blocked": "간격 대기 — 00:27 이후 가능(최소 20분)",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -366,12 +366,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 6,
-   "remain": 0,
+   "used": 0,
+   "remain": 6,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(6/6건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -410,12 +410,12 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 12
+   "queued": 11
   },
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 2
+   "queued": 1
   }
  ],
  "by_owner": [
@@ -424,7 +424,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 8,
-   "used": 5,
+   "used": 1,
    "daily": 18
   },
   {
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 11,
+   "used": 0,
    "daily": 32
   },
   {
@@ -440,7 +440,7 @@
    "name": "대빵",
    "emoji": "📦",
    "channels": 2,
-   "used": 3,
+   "used": 0,
    "daily": 6
   },
   {
@@ -453,17 +453,23 @@
   }
  ],
  "queue": {
-  "count": 52,
-  "pending": 19,
-  "done": 2,
+  "count": 53,
+  "pending": 17,
+  "done": 3,
   "archived": 2752,
   "archived_this_run": 0
  },
- "today_used": 19,
+ "today_used": 1,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-17T00:07:56+09:00",
+   "key": "telegraph",
+   "id": "pp-20261216-0897-stor-0-12161457",
+   "url": "https://telegra.ph/배당-현금흐름-시트--월별-입금-달력-12-16"
+  },
   {
    "at": "2026-12-16T19:51:42+09:00",
    "key": "facebook",
@@ -529,12 +535,6 @@
    "key": "store",
    "id": "gm-insurance-switch-2027",
    "url": "https://moneyarchivelab.gumroad.com/l/insurance-switch-2027-ebook"
-  },
-  {
-   "at": "2026-12-16T10:08:48+09:00",
-   "key": "instagram",
-   "id": "haebom_studio:hb-02",
-   "url": "https://www.instagram.com/p/Dg_Y22gDWfV/"
   }
  ]
 }
