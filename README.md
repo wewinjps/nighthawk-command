@@ -3,6 +3,15 @@
 내 앱 10종(마트 POP 스튜디오 포함) + **🛰 실시간 진행률(%) 현황판** + **앱 런처(🌐 홈피·📱 앱·🔑 관리자모드 · 🔗 열기·📋 링크 복사)** · 수익 업무 **9구성** · 수익 채널 16곳 · 공모전 마감 · **무인 생산 라인(2시간마다 핵심 묶음 33건 + 마트 POP 틀 3종)** · **📋 당일 / 🗂️ 일자별 업무 보고** · **유튜브 4채널 역할 분리(공모전 전용 1 · 자동 제작 3)** · **모니터링(앱·채널 15곳)** · **캡틴 AI 오토파일럿**을 한 화면에서 굴리는 개인 작전 현황판입니다.
 정적 파일로만 돌아가고(서버·DB 없음), 홈 화면에 설치하면 폰·PC에서 앱처럼 열립니다.
 
+### 🇬🇧 English tools & downloads (2027)
+
+Built in English, no account, nothing sent to a server:
+
+- **[Freelance hourly rate calculator](https://wewinjps.github.io/nighthawk-command/en/freelance-rate-calculator.html)** — take-home target, expenses, tax and real billable hours → the minimum rate you should never quote under, plus a 6-hour day rate and a fewer-hours scenario table.
+- **[Subscription burn audit](https://wewinjps.github.io/nighthawk-command/en/subscription-burn-audit.html)** — every recurring charge in one table: monthly and annual burn, keep / review / cancel split, yearly saving from the lines you never use.
+- **[English hub](https://wewinjps.github.io/nighthawk-command/en/index.html)** — all free calculators (two native English tools + 18 store calculators) and the Gumroad catalogue.
+- **[2027 Freelance Client & Project OS — $9](https://moneyarchivelab.gumroad.com/l/freelance-client-project-os-2027)** — 9-tab Excel workbook + 6-database Notion kit + 10-page playbook: clients, projects, time log, meetings & decisions, OKR, quote calculator.
+
 ## 2026-12-13 업그레이드 — 자가 복구 · 실제 브라우저 검증 · 완제품 · 기억
 
 대표 지시: "나이트호크가 못하거나 부족한 기능을 최대한 업글해줘" → 피클과 비교해 비어 있던 4가지를 코드로 채웠습니다(전부 0원·중국계 AI 0건·부동산·국시집 제외 유지).
