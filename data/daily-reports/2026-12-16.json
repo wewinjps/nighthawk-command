@@ -1,35 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T23:30:47+09:00",
+  "updated_at": "2026-12-16T23:38:09+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-16T16:57:49+09:00",
-      "slot": 1017,
-      "runner": "github-actions",
-      "items": 0,
-      "counts": {
-        "total": 0
-      },
-      "quality": {
-        "scored": 0,
-        "passed": 0,
-        "rate": 0
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 0,
-        "⑧ 글로벌 무인자동화 발굴": 0,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-16T17:08:04+09:00",
       "slot": 1028,
@@ -1246,6 +1220,33 @@
         "③ 유튜브 3채널": 0,
         "④ 전자책·디지털스토어": 0,
         "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-16T23:38:09+09:00",
+      "slot": 1418,
+      "runner": "github-actions",
+      "items": 4,
+      "counts": {
+        "contest": 4,
+        "total": 4
+      },
+      "quality": {
+        "scored": 4,
+        "passed": 4,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 4,
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 0,
         "⑧ 글로벌 무인자동화 발굴": 0,
@@ -3720,21 +3721,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-16T15:18:38+09:00",
-      "key": "round:2026-12-16:918",
+      "key": "live:2026-12-16:catalog:1418",
+      "at": "2026-12-16T23:38:09+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #918 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49733431419",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-16T15:23:01+09:00",
       "key": "round:2026-12-16:923",
@@ -4441,6 +4444,18 @@
       "title": "회차 #1410 — 자체 앱·채널 17/17곳 응답 정상",
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49820203962",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T23:38:09+09:00",
+      "key": "round:2026-12-16:1418",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #1418 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49821724195",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
@@ -6102,6 +6117,66 @@
       "made_by": "나이트"
     },
     {
+      "at": "2026-12-16T23:37:45+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 믿음 AI",
+      "title": "🏆 NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모 — 믿음 AI 제작 패키지",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-16T23:37:45+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 대빵 AI",
+      "title": "🏆 첫선 — 제1회 AI 창작·메이커 등단전 — 대빵 AI 제작 패키지",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-16T23:37:45+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 나이트호크",
+      "title": "🏆 봄날엔 [봄날엔, Ai런 맛 어때?] 공모전 — 나이트호크 제작 패키지",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-16T23:37:45+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 새벽엔진",
+      "title": "🏆 제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전 — 새벽엔진 제작 패키지",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
       "at": "2026-12-16T22:31:03+09:00",
       "category": "contest",
       "track": "🏆 공모전 · 나이트호크",
@@ -6780,106 +6855,24 @@
       "rounds": 13,
       "actor": "피클",
       "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-16T01:57:48+09:00",
-      "category": "content",
-      "track": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판",
-      "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 85,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 13,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-16T01:57:48+09:00",
-      "category": "storefront",
-      "track": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고",
-      "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 85,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 13,
-      "actor": "피클",
-      "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-16T01:57:48+09:00",
-      "category": "storefront",
-      "track": "연말정산 환급 계산 엑셀 — 소득·공제 넣으면 환급액이 바로",
-      "title": "연말정산 환급 계산 엑셀 — 소득·공제 넣으면 환급액이 바로",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 85,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "로그인 필요",
-      "rounds": 13,
-      "actor": "피클",
-      "made_by": "캡틴",
-      "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
-    },
-    {
-      "at": "2026-12-16T01:57:48+09:00",
-      "category": "storefront",
-      "track": "13월의 월급 체크리스트 A4 — 12월에 할 일 12개",
-      "title": "13월의 월급 체크리스트 A4 — 12월에 할 일 12개",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 85,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "업로드 대기",
-      "rounds": 13,
-      "actor": "피클",
-      "made_by": "캡틴"
     }
   ],
   "totals": {
     "runs": 48,
-    "done": 177,
+    "done": 178,
     "done_exec": 6,
     "done_auto": 60,
     "queued": 118,
     "direct_live": 2,
-    "blocked_login": 56,
-    "produced": 44,
-    "produced_rounds": 44,
-    "rounds_sum_raw": 4,
+    "blocked_login": 55,
+    "produced": 48,
+    "produced_rounds": 48,
+    "rounds_sum_raw": 8,
     "published": 17,
     "listed": 17,
-    "pending_field": 38,
-    "quality_checked": 4,
-    "quality_pass": 4,
+    "pending_field": 39,
+    "quality_checked": 8,
+    "quality_pass": 8,
     "queue_cards": 120,
     "queue_quality_pass": 120
   }
