@@ -172,7 +172,8 @@
 |---|---|---|
 | 책 풀(단일 출처) | `data/book-bank.json` | 6분류(관계·부자·심리·자기·철학·뇌) 18권. 책마다 훅·팩트·반전·여운·읽는 이유·닫는 문장·읽는 말(say)까지 |
 | 문안 생산기 | `scripts/book_shorts.py` | 회차마다 **안 쓴 책**을 분류 돌아가며 뽑아 45초 문안 생성 → 채널 설정·대기열 등록 (`--produce/--render/--package`) |
-| 렌더·검증 | `scripts/yt_channels.py` | 1080×1920 Pillow 렌더(중앙 굵은 자막) + **사람 말 내레이션**(`scripts/human_voice.py` 입말 대본 + edge-tts `ko-KR-HyunsuMultilingualNeural`, pitch -2Hz, 장면마다 rate -12~0%, 쉼 0.18~0.35초) + 자체 합성 앰비언트 BGM + loudnorm -14 LUFS + 글자픽셀·오디오·길이 검증 + 자막 ko/en/ja/es |
+| 렌더·검증 | `scripts/yt_channels.py` | 1080×1920 Pillow 렌더(중앙 굵은 자막) + **사람 말 내레이션**(`scripts/human_voice.py` 입말 대본 + edge-tts `ko-KR-HyunsuMultilingualNeural`, pitch -2Hz, 장면마다 rate -12~0%, 쉼 0.18~0.35초) + 분위기 자동 BGM + loudnorm -14 LUFS + 글자픽셀·오디오·무음 게이트 + 자막 ko/en/ja/es |
+| 분위기 BGM 라이브러리 | `scripts/bgm_library.py` | 2026-12-16(#42595): 4종 **100% 자체 합성**(외부 음원·샘플 0, 저작권 0건) `assets/bgm/{finance_calm,life_bright,motivation_emotional,calm_pad}.mp3`(60초·-14 LUFS). 주제 키워드로 분위기 자동 선택(`pick_mood`) → 내레이션 있으면 `sidechaincompress` 덕킹 → `loudnorm` 2패스(-14 LUFS) → `audio_gate()`가 오디오 스트림·통합 음량·`silencedetect` 무음 구간을 검사해 무음 영상을 발행 차단 |
 | 진입점(래퍼) | `scripts/youtube_shorts_generator.py` | `--status / --next / --produce / --render / --package` |
 | 회차 연결 | `scripts/production_bank.py` `_yt_book_items()` | 30분 회차마다 마음백과 항목을 **책 숏츠 1 + 책 10분 해설 1**로 생산(책 풀이 비면 기존 심리 주제로 폴백) |
 

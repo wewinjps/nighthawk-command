@@ -153,6 +153,21 @@ def card(bg: str, out: str, *, kicker: str = "", head: str = "", lines: list[str
     return out
 
 
+def auto_bgm(hook: str, point: str, p: dict, workdir: str, seconds: float) -> tuple[str, str]:
+    """--bgm 을 안 주면 주제로 분위기를 골라 자체 합성 BGM 을 만든다(2026-12-16)."""
+    try:
+        import bgm_library as BG
+        text = " ".join([hook or "", point or "", str(p.get("category") or ""), str(p.get("title") or "")])
+        mood = BG.pick_mood(text, category=str(p.get("category") or ""), default="life_bright")
+        out = os.path.join(workdir, f"bgm-{mood}.wav")
+        bt = BG.build_track(mood, seconds, out)
+        if bt.get("ok"):
+            return out, mood
+    except Exception as exc:                              # noqa: BLE001
+        print(f"[ig] BGM 자동 선택 실패({type(exc).__name__}: {exc})")
+    return "", ""
+
+
 def build(imgs: list[str], seconds: list[float], bgm: str, out: str, workdir: str) -> str:
     segs = []
     for i, (p, sec) in enumerate(zip(imgs, seconds)):
@@ -172,9 +187,23 @@ def build(imgs: list[str], seconds: list[float], bgm: str, out: str, workdir: st
     silent = os.path.join(workdir, "silent.mp4")
     run([ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", silent])
     total = sum(seconds)
-    run([ffmpeg(), "-v", "error", "-y", "-i", silent, "-i", bgm, "-filter_complex",
-         f"[1:a]atrim=0:{total:.2f},loudnorm=I=-16:TP=-1.5:LRA=9,afade=t=out:st={total - 1.2:.2f}:d=1.2[a]",
-         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+    # 2026-12-16 — 단순 loudnorm 한 번(-16)에서 loudnorm 2패스(-14 LUFS)로. 내레이션은 없는 릴스.
+    aud_in = os.path.join(workdir, "audio_in.wav")
+    run([ffmpeg(), "-v", "error", "-y", "-stream_loop", "-1", "-i", bgm, "-t", f"{total:.2f}",
+         "-af", (f"afade=t=in:st=0:d=0.4,afade=t=out:st={max(0.0, total - 1.0):.2f}:d=1.0,"
+                 "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"),
+         "-ac", "2", "-c:a", "pcm_s16le", aud_in])
+    aud_out = os.path.join(workdir, "audio_master.wav")
+    aud = aud_in
+    try:
+        import bgm_library as BG
+        mst = BG.master(aud_in, aud_out, target_i=-14.0, tp=-1.2, lra=11.0)
+        if mst.get("ok"):
+            aud = aud_out
+    except Exception:                                     # noqa: BLE001
+        pass
+    run([ffmpeg(), "-v", "error", "-y", "-i", silent, "-i", aud,
+         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
          "-t", f"{total:.2f}", out])
     return out
 
@@ -192,7 +221,17 @@ def verify(path: str) -> dict:
     dur = float(d.get("format", {}).get("duration") or 0)
     if not (3 <= dur <= 90):
         problems.append(f"길이 범위 밖: {dur:.1f}s")
-    return {"ok": not problems, "problems": problems, "duration": round(dur, 2), "streams": sorted(st)}
+    # 2026-12-16 — 음량(-14 LUFS)·무음 구간(silencedetect) 게이트: 무음 릴스는 발행 차단.
+    gate: dict = {}
+    try:
+        import bgm_library as BG
+        gate = BG.audio_gate(path, target=-14.0, tol=2.5, max_silence=1.5, max_silence_ratio=0.25)
+        if not gate.get("ok"):
+            problems += [f"음량·무음 게이트: {x}" for x in (gate.get("problems") or [])]
+    except Exception:                                     # noqa: BLE001
+        gate = {}
+    return {"ok": not problems, "problems": problems, "duration": round(dur, 2),
+            "streams": sorted(st), "audio_gate": gate}
 
 
 def main() -> int:
@@ -202,7 +241,7 @@ def main() -> int:
     ap.add_argument("--point", default="", help="두 번째 장면 한 줄")
     ap.add_argument("--bg1", required=True)
     ap.add_argument("--bg2", required=True)
-    ap.add_argument("--bgm", required=True)
+    ap.add_argument("--bgm", default="", help="직접 준 음원(비우면 주제로 분위기 BGM 자동 선택)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--caption-file", default="")
     a = ap.parse_args()
@@ -229,7 +268,12 @@ def main() -> int:
              footer=DISCLOSURE),
     ]
     reel = os.path.join(outdir, "reel-1080x1920.mp4")
-    build(cards, [2.6, 3.2, 3.2, 3.2], os.path.abspath(a.bgm), reel, wd)
+    bgm, mood = a.bgm, "given"
+    if not bgm:
+        bgm, mood = auto_bgm(a.hook, a.point, p, wd, 12.2)
+        if not bgm:
+            raise SystemExit("BGM 없음 — --bgm 을 주거나 bgm_library 가 동작해야 합니다")
+    build(cards, [2.6, 3.2, 3.2, 3.2], os.path.abspath(bgm), reel, wd)
     v = verify(reel)
 
     caption = "\n".join([
@@ -249,6 +293,7 @@ def main() -> int:
         f.write(caption + "\n")
     meta = {"made_at": now().isoformat(timespec="seconds"), "product": p, "hook": a.hook,
             "point": a.point, "reel": reel, "verify": v, "caption": caption,
+            "bgm": {"mood": mood, "path": bgm},
             "disclosure": DISCLOSURE, "account": "@hamster.711739"}
     with open(os.path.join(outdir, "meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=1)

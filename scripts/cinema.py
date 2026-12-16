@@ -1284,6 +1284,15 @@ def verify(mp4: str, *, size=(1080, 1920), expect_seconds: float | None = None,
     ms = motion_score(mp4, workdir)
     if ms < 0.35:
         problems.append(f"정지 화면 의심(프레임 차분 {ms})")
+    # 2026-12-16 — 무음 구간(silencedetect)·음량 게이트: 무음 영상은 발행 차단.
+    audio_gate: dict = {}
+    try:
+        import bgm_library as BG
+        audio_gate = BG.audio_gate(mp4, target=-14.0, tol=2.5, max_silence=1.5, max_silence_ratio=0.25)
+        if not audio_gate.get("ok"):
+            problems += [f"오디오 게이트: {x}" for x in (audio_gate.get("problems") or [])]
+    except Exception:                                     # noqa: BLE001
+        audio_gate = {}
     inks = []
     if bg_pngs:
         n = len(bg_pngs)
@@ -1294,7 +1303,7 @@ def verify(mp4: str, *, size=(1080, 1920), expect_seconds: float | None = None,
         if inks and max(inks) < 0.004:
             problems.append(f"글자 픽셀 부족 {inks}")
     return {"ok": not problems, "problems": problems, "probe": p, "loudness": lv,
-            "motion": ms, "text_ink": inks}
+            "audio_gate": audio_gate, "motion": ms, "text_ink": inks}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1397,10 +1406,23 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
         return {"ok": False, "stage": "전환", "error": j.get("error")}
     total = float(j.get("seconds") or sum(durs))
 
-    # ── 소리 ──
+    # ── 소리 ── 2026-12-16: 주제/카테고리로 분위기 BGM 자동 선택(bgm_library) + 덕킹 + loudnorm 2패스
     style = str((ch.get("audio") or {}).get("style") or "ambient_night")
     music_wav = os.path.join(workdir, "music.wav")
-    write_wav(music_wav, compose_music(style, total + 0.6))
+    topic_text = " ".join([str(script.get("title") or ""), str(ch.get("category") or "")]
+                         + [f"{s.get('head') or ''} {s.get('sub') or ''}" for s in slides])
+    mood, music_src = style, "compose_music"
+    try:
+        import bgm_library as BG
+        mood = BG.pick_mood(topic_text, default=BG.mood_for_style(style))
+        bt = BG.build_track(mood, total + 0.6, music_wav)
+        if bt.get("ok"):
+            music_src = str(bt.get("source") or "library")
+        else:
+            write_wav(music_wav, compose_music(style, total + 0.6))
+    except Exception as exc:                                    # noqa: BLE001 - 라이브러리 없으면 기존 합성
+        log(f"BGM 라이브러리 건너뜀({type(exc).__name__}) — 기존 compose_music 사용")
+        write_wav(music_wav, compose_music(style, total + 0.6))
     narr_wav = ""
     if narration and narration.get("ok"):
         narr_wav = os.path.join(workdir, "narration.wav")
@@ -1436,7 +1458,8 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
                              "seconds": narration.get("seconds"), "trimmed": narration.get("trimmed")}
                             if narration and narration.get("ok") else None),
               "speech": _speech_report(script),
-              "audio": {"style": style, "mastered": mt.get("measured")},
+              "audio": {"style": style, "mood": mood, "track": music_src,
+                        "mastered": mt.get("measured")},
               "size": list(size), "at": now().isoformat(timespec="seconds")}
     if not keep:
         for s in scenes:

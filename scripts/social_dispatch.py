@@ -569,6 +569,17 @@ def verify_video(path: str) -> dict:
     aud = _audio_stats(ff, path)
     if not aud["ok"]:
         return {"ok": False, "why": f"오디오 무음/약함(mean {aud['mean_db']} / max {aud['max_db']} dB)"}
+    # 2026-12-16 — 음량(-14 LUFS)·무음 구간(silencedetect) 게이트. 무음 영상은 여기서 발행 차단된다.
+    gate: dict = {}
+    try:
+        import bgm_library as BG
+        gate = BG.audio_gate(path, target=-14.0, tol=2.5, max_silence=1.5, max_silence_ratio=0.25)
+        if not gate.get("ok"):
+            return {"ok": False,
+                    "why": "음량·무음 게이트 실패 — " + "; ".join(gate.get("problems") or [])[:200],
+                    "audio_gate": gate}
+    except ImportError:
+        pass
     frame = os.path.join(WORK, "verify_frame.png")
     subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{dur * 0.55:.2f}",
                     "-i", path, "-frames:v", "1", frame], capture_output=True, timeout=120, check=False)
@@ -576,7 +587,7 @@ def verify_video(path: str) -> dict:
     if not img["ok"]:
         return {"ok": False, "why": f"프레임 {img['why']}"}
     return {"ok": True, "duration": round(dur, 2), "audio": {"mean_db": aud["mean_db"], "max_db": aud["max_db"]},
-            "frame": img, "bytes": os.path.getsize(path)}
+            "audio_gate": gate, "frame": img, "bytes": os.path.getsize(path)}
 
 
 # ── 쇼츠 영상 ────────────────────────────────────────────────────────────────
@@ -651,28 +662,58 @@ def build_short(plan: dict, item: dict, out_path: str, sec_per_scene: float = 5.
         clips.append(clip)
 
     dur = sec_per_scene * len(scenes)
-    audio = _ambient_track(ff, dur, os.path.join(WORK, "ambient.m4a"))
-    if not audio.get("ok"):
-        return {"ok": False, "error": audio.get("error") or "오디오 생성 실패"}
+    # 2026-12-16 대표 지시("분위기 맞는 노래라도 나오면 좋겠다") — 사인 앰비언트 톤을
+    #   자체 합성 분위기 BGM(로파이 피아노·어쿠스틱·스트링·패드)으로 바꾸고 -14 LUFS 로 마스터한다.
+    text = " ".join([str(item.get("title") or ""), str(item.get("body") or ""),
+                     str(plan.get("headline") or ""), str(plan.get("sub") or ""),
+                     " ".join(str(x) for x in (plan.get("bullets") or []))])
+    mood, label, track_src = "finance_calm", "", ""
+    try:
+        import bgm_library as BG
+        mood = BG.pick_mood(text, category=str(item.get("category") or ""), default="finance_calm")
+        label = BG.MOODS[mood]["label"]
+        bgm_wav = os.path.join(WORK, f"bgm-{mood}.wav")
+        built_bgm = BG.build_track(mood, dur, bgm_wav)
+        if not built_bgm.get("ok"):
+            return {"ok": False, "error": built_bgm.get("error") or "BGM 생성 실패"}
+        track_src = str(built_bgm.get("source") or "")
+        mixed = BG.mix_with_narration(bgm_wav, "", os.path.join(WORK, "bgm-mastered.wav"))
+        if not mixed.get("ok"):
+            return {"ok": False, "error": mixed.get("error") or "오디오 마스터 실패"}
+        audio_path = mixed["path"]
+    except Exception as exc:                              # noqa: BLE001 - BGM 실패 시 옛 앰비언트로
+        print(f"[social] BGM 라이브러리 실패({type(exc).__name__}: {exc}) — 앰비언트 톤으로 내려갑니다")
+        audio = _ambient_track(ff, dur, os.path.join(WORK, "ambient.m4a"))
+        if not audio.get("ok"):
+            return {"ok": False, "error": audio.get("error") or "오디오 생성 실패"}
+        audio_path = audio["path"]
+        track_src = "ambient_fallback"
 
     lst = os.path.join(WORK, "list.txt")
     with open(lst, "w", encoding="utf-8") as f:
         for c in clips:
             f.write(f"file '{c}'\n")
     cmd = [ff, "-y", "-hide_banner", "-loglevel", "error",
-           "-f", "concat", "-safe", "0", "-i", lst, "-i", audio["path"],
+           "-f", "concat", "-safe", "0", "-i", lst, "-i", audio_path,
            "-map", "0:v:0", "-map", "1:a:0",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "96k", "-shortest", "-movflags", "+faststart", out_path]
+           "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", out_path]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         return {"ok": False, "error": f"합치기 실패: {r.stderr[-200:]}"}
 
-    verify = verify_video(out_path)                        # 최종 MP4 재검증(해상도·길이·오디오·프레임)
+    verify = verify_video(out_path)                        # 최종 MP4 재검증(해상도·길이·오디오·음량·무음·프레임)
     if not verify.get("ok"):
         return {"ok": False, "error": f"최종 영상 검증 실패: {verify.get('why')}", "check": verify}
+    stats = _audio_stats(ff, out_path)
+    gate = verify.get("audio_gate") or {}
     return {"ok": True, "path": out_path, "seconds": round(dur, 2), "bytes": os.path.getsize(out_path),
-            "scenes": shots, "verify": verify, "audio": {"mean_db": audio["mean_db"], "max_db": audio["max_db"]}}
+            "scenes": shots, "verify": verify,
+            "bgm": {"mood": mood, "label": label, "source": track_src or "ambient_fallback"},
+            "audio": {"mean_db": stats.get("mean_db"), "max_db": stats.get("max_db"),
+                      "lufs": gate.get("lufs"), "true_peak": gate.get("true_peak"),
+                      "silence_ratio": gate.get("silence_ratio"),
+                      "max_silence_s": gate.get("max_silence_s")}}
 
 
 # ── 공개 URL 만들기(커밋·푸시 → 확인) ────────────────────────────────────────
@@ -1121,8 +1162,10 @@ def realism_check(short: dict) -> dict:
                    "why": "슬라이드 " + ("픽셀 통과" if render_ok else "픽셀 실패") + (" · 장면 중복!" if dup else " · 장면 고유")})
     # ② 영상
     v = short.get("verify") or {}
+    ag = v.get("audio_gate") or {}
     checks.append({"layer": "② 영상·오디오", "ok": bool(v.get("ok")),
                    "why": (f"1080×1920 · {v.get('duration')}초 · 오디오 mean {((v.get('audio') or {}).get('mean_db'))}dB"
+                           f" · {ag.get('lufs')} LUFS · 무음 {ag.get('max_silence_s')}초"
                            if v.get("ok") else str(v.get("why") or "영상 검증 실패"))})
     # ③ 문안·주제
     text = " ".join([str(item.get("title") or ""), str(item.get("body") or ""),

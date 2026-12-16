@@ -761,7 +761,18 @@ def build_narration_wav(clips: list[str], durs: list[float], out_wav: str, *, sr
 
 
 def mix_bgm(bgm_wav: str, narration_wav: str, out_wav: str, *, bgm_gain: float = 0.16) -> dict:
-    """배경음은 낮게 깔고 내레이션을 앞으로 — 사람이 말하는 영상처럼 들리게."""
+    """배경음 + 내레이션 — 2026-12-16: sidechaincompress 덕킹 + loudnorm 2패스(-14 LUFS).
+
+    bgm_library 가 있으면 그쪽 믹서를 쓴다(말할 때 BGM 이 실제로 내려간다). 없으면 옛 단순 믹스.
+    """
+    if os.path.exists(bgm_wav) and narration_wav and os.path.exists(narration_wav):
+        try:
+            import bgm_library as BG
+            mx = BG.mix_with_narration(bgm_wav, narration_wav, out_wav, duck=True, target_i=-14.0)
+            if mx.get("ok"):
+                return mx
+        except Exception:                                      # noqa: BLE001 - 옛 경로로
+            pass
     ff = ffmpeg()
     if not ff:
         return {"ok": False, "error": "ffmpeg 없음"}
@@ -913,6 +924,15 @@ def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: floa
             problems.append(f"무음에 가까움(피크 {lv.get('max_db')}dB ≤ -30dB)")
         if (lv.get("mean_db") or -99) <= -50:
             problems.append(f"평균 음량 너무 낮음({lv.get('mean_db')}dB)")
+    # 2026-12-16 — 음량(-14 LUFS)·무음 구간(silencedetect) 게이트: 무음 영상은 발행 차단.
+    audio_gate: dict = {}
+    try:
+        import bgm_library as BG
+        audio_gate = BG.audio_gate(mp4, target=-14.0, tol=2.5, max_silence=1.5, max_silence_ratio=0.25)
+        if not audio_gate.get("ok"):
+            problems += [f"오디오 게이트: {x}" for x in (audio_gate.get("problems") or [])]
+    except Exception:                                     # noqa: BLE001
+        audio_gate = {}
 
     inks = []
     t0 = 0.0
@@ -926,7 +946,8 @@ def verify_video(mp4: str, bgs: list[str], workdir: str, *, expect_seconds: floa
             problems.append(f"장면{i + 1} 프레임에 글자 픽셀 부족({r:.4%})")
     return {"ok": not problems, "problems": problems, "duration": p.get("duration"),
             "vcodec": p.get("vcodec"), "acodec": p.get("acodec"),
-            "audio": {"mean_db": lv.get("mean_db"), "max_db": lv.get("max_db")}, "frame_ink": inks}
+            "audio": {"mean_db": lv.get("mean_db"), "max_db": lv.get("max_db")},
+            "audio_gate": audio_gate, "frame_ink": inks}
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -1317,8 +1338,8 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
             if cin.get("ok"):
                 cv = cin.get("verify") or {}
                 ver = {"ok": True, "problems": [], "frame_ink": cv.get("text_ink"),
-                       "audio": cv.get("loudness"), "motion": cv.get("motion"),
-                       "probe": cv.get("probe")}
+                       "audio": cv.get("loudness"), "audio_gate": cv.get("audio_gate"),
+                       "motion": cv.get("motion"), "probe": cv.get("probe")}
                 out = {"ok": True, "video": mp4_path, "seconds": cin["seconds"],
                        "bytes": cin.get("bytes", 0), "ink": cv.get("text_ink"), "verify": ver,
                        "audio": cin.get("audio"), "narration": cin.get("narration"),
@@ -1347,8 +1368,22 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     durs = (nar["durs"] if nar and nar.get("ok") else slide_seconds(script))
     seconds = round(sum(durs), 2)
     bgm_wav = os.path.join(workdir, "bgm.wav")
-    aud = synth_audio((ch.get("audio") or {}).get("style", "ambient_night"), seconds, bgm_wav,
-                      gain_db=float((ch.get("audio") or {}).get("gain_db", -3)))
+    style = (ch.get("audio") or {}).get("style", "ambient_night")
+    topic_text = " ".join([str(script.get("title") or "")]
+                          + [f"{s.get('head') or ''} {s.get('sub') or ''}" for s in script.get("slides") or []])
+    mood = style
+    try:
+        # 2026-12-16 — 주제로 분위기 BGM 자동 선택(자체 합성 라이브러리)
+        import bgm_library as BG
+        mood = BG.pick_mood(topic_text, default=BG.mood_for_style(style))
+        bt = BG.build_track(mood, seconds, bgm_wav)
+        if not bt.get("ok"):
+            raise RuntimeError(bt.get("error") or "BGM 생성 실패")
+        aud = bt
+    except Exception:                                      # noqa: BLE001 - 레거시 합성으로
+        mood = style
+        aud = synth_audio(style, seconds, bgm_wav,
+                          gain_db=float((ch.get("audio") or {}).get("gain_db", -3)))
     wav = bgm_wav
     if nar and nar.get("ok"):
         narr_wav = os.path.join(workdir, "narration.wav")
@@ -1360,6 +1395,15 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
         if not mx.get("ok"):
             return {"ok": False, "stage": "오디오 믹스", "error": mx.get("error")}
         wav = mixed
+    else:
+        # 내레이션이 없어도 -14 LUFS 로 마스터해 음량 기준을 맞춘다.
+        try:
+            import bgm_library as BG
+            mst = BG.master(bgm_wav, os.path.join(workdir, "audio-mastered.wav"), target_i=-14.0)
+            if mst.get("ok"):
+                wav = mst["path"]
+        except Exception:                                  # noqa: BLE001
+            pass
     mp4 = os.path.join(workdir, f"{ch_key}-{script.get('id')}.mp4")
     fade = 0.0 if str((ch.get("theme") or {}).get("layout") or "") == "center" else 0.18
     built = build_video(v["png"], wav, mp4, workdir, durs, fade=fade)
