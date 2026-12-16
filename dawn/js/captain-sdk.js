@@ -1,0 +1,178 @@
+/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v1.0 / 2026-12-17)
+ *
+ * 66 커맨드센터 · 61/63 대빵·믿음 · 62/64 나이트·새벽 · 65 세계 · 돈줄 · 마트팝 · 국시집이
+ * 같은 코어(/api/captain/core)를 안전하게 부른다. 키는 없다 — 서버에만 있다.
+ *
+ * 쓰는 법
+ *   <script src="js/captain-sdk.js" data-app="captain-command" defer></script>
+ *   CaptainSDK.health().then(function (h) { console.log(h.ram); });
+ *   CaptainSDK.ask({ goal: "서울 날씨" }).then(function (r) { ... });
+ *
+ * 원칙
+ *   · 실패해도 절대 throw 하지 않는다(앱 화면이 코어 때문에 멈추면 안 된다).
+ *   · 모든 요청은 12초 타임아웃 + 1회 재시도(Render 무료 서버 첫 기동 대비).
+ *   · 개인정보·비밀은 서버가 [REDACTED] 로 지운 뒤 돌려준다.
+ *   · 로그인·결제·삭제·발송 같은 일은 이 SDK 로 실행하지 않는다(사용자 승인 게이트).
+ */
+(function (w, d) {
+  "use strict";
+
+  var SCRIPT = d.currentScript || null;
+  var S = {
+    version: "1.0",
+    build: "2026-12-17-agent-os-core-v1",
+    base: "https://donjul-api.onrender.com",
+    app: "captain-command",
+    booted: false,
+    health: null,
+    lastError: ""
+  };
+
+  function pick(o, k, def) { return (o && o[k] !== undefined && o[k] !== null && o[k] !== "") ? o[k] : def; }
+
+  function init(opts) {
+    opts = opts || {};
+    S.base = String(pick(opts, "base", S.base)).replace(/\/+$/, "");
+    S.app = String(pick(opts, "app", S.app));
+    if (opts.autoboot === false) S.booted = true;
+    return S;
+  }
+
+  if (SCRIPT) {
+    S.app = SCRIPT.getAttribute("data-app") || S.app;
+    S.base = SCRIPT.getAttribute("data-base") || S.base;
+  }
+
+  /* ── 요청: fetch + AbortController + 1회 재시도 ─────────────────────── */
+  function request(path, body, timeoutMs) {
+    var url = S.base + "/api/captain/core" + path;
+    var ms = timeoutMs || 12000;
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, ms);
+    var opt = {
+      method: body === undefined ? "GET" : "POST",
+      cache: "no-store",
+      credentials: "omit",
+      headers: { "Accept": "application/json" },
+      signal: ctrl ? ctrl.signal : undefined
+    };
+    if (body !== undefined) {
+      opt.headers["Content-Type"] = "application/json";
+      opt.body = JSON.stringify(body || {});
+    }
+    return fetch(url, opt).then(function (r) {
+      return r.text().then(function (txt) {
+        var j = {};
+        try { j = txt ? JSON.parse(txt) : {}; } catch (e) { j = { ok: false, error: "응답 해석 실패" }; }
+        j.__status = r.status;
+        return j;
+      });
+    }).then(function (j) {
+      clearTimeout(timer);
+      return j;
+    }, function (err) {
+      clearTimeout(timer);
+      S.lastError = String((err && err.name) || err);
+      return { ok: false, error: "코어 연결 실패(" + S.lastError + ")", offline: true };
+    });
+  }
+
+  function withRetry(path, body, timeoutMs) {
+    return request(path, body, timeoutMs).then(function (j) {
+      if (j && (j.ok || (j.__status && j.__status < 500) || j.offline === false)) return j;
+      return new Promise(function (res) { setTimeout(res, 1500); })
+        .then(function () { return request(path, body, timeoutMs); });
+    });
+  }
+
+  /* ── 앱 이름은 서버가 권한·예산을 가르는 기준이다 ───────────────────── */
+  function appBody(extra) {
+    var b = { app: S.app };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) b[k] = extra[k]; } }
+    return b;
+  }
+
+  function health() {
+    return withRetry("/health").then(function (j) {
+      if (j && j.ok) { S.health = j; S.booted = true; }
+      return j;
+    });
+  }
+
+  function status() { return withRetry("/status", undefined, 15000); }
+  function tools() { return withRetry("/tools"); }
+  function tool(name, args) { return withRetry("/tool/" + encodeURIComponent(name), args || {}); }
+
+  /* L0 즉답은 선택이 아니라 서버가 알아서 고른다(날씨·환율·계산이면 LLM 0회) */
+  function task(payload) {
+    var b = appBody(payload || {});
+    return withRetry("/task", b, 25000);
+  }
+
+  function taskGet(id) { return withRetry("/task/" + encodeURIComponent(id)); }
+  function approve(id) { return withRetry("/task/" + encodeURIComponent(id) + "/approve", {}); }
+  function cancel(id) { return withRetry("/task/" + encodeURIComponent(id) + "/cancel", {}); }
+
+  /* 짧은 질문·요약 — 앱 예산 안에서만. 외부 실행(결제·발송)은 하지 않는다. */
+  function ask(opts) {
+    opts = opts || {};
+    return withRetry("/bus", { app: S.app, action: "ask", payload: opts }, 30000);
+  }
+
+  function verify(opts) { return withRetry("/bus", { app: S.app, action: "verify", payload: opts || {} }); }
+  function cross(opts) { return withRetry("/bus", { app: S.app, action: "cross", payload: opts || {} }, 30000); }
+  function scan(text) { return withRetry("/security/scan", { text: String(text || ""), source: S.app }); }
+  function guardUrl(url) { return withRetry("/guard/url", { url: String(url || "") }); }
+  function bus(action, payload) { return withRetry("/bus", { app: S.app, action: action, payload: payload || {} }, 30000); }
+
+  /* ── 상태 칩: [data-captain-core] 요소가 있을 때만 그린다 ───────────── */
+  function mount(el) {
+    el = el || d.querySelector("[data-captain-core]");
+    if (!el) return null;
+    return health().then(function (h) {
+      var lv = ((h.ram || {}).level) || 0;
+      var color = lv === 0 ? "#16a34a" : lv === 1 ? "#ca8a04" : lv === 2 ? "#ea580c" : "#dc2626";
+      var label = lv === 0 ? "정상" : lv === 1 ? "주의" : lv === 2 ? "높음" : "위험";
+      el.innerHTML = "";
+      var span = d.createElement("span");
+      span.setAttribute("role", "status");
+      span.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;" +
+        "font:600 12px/1.2 system-ui,-apple-system,sans-serif;border:1px solid " + color +
+        ";color:" + color + ";background:rgba(0,0,0,.04)";
+      span.innerHTML = '<b style="font-size:13px">👑</b> Agent OS 코어 · ' + label +
+        ' · RAM ' + (h.ram ? h.ram.pct + "%" : "?") +
+        ' · 워커 ' + (h.workers || 0) + ' · 도구 ' + (h.tools || 0);
+      el.appendChild(span);
+      return span;
+    });
+  }
+
+  function boot() {
+    if (S.booted) return Promise.resolve(S.health);
+    S.booted = true;
+    return health().then(function (h) {
+      try {
+        var ev = d.createEvent("CustomEvent");
+        ev.initCustomEvent("captain-core-ready", true, true, { sdk: S, health: h });
+        w.dispatchEvent(ev);
+      } catch (e) {}
+      try { mount(); } catch (e) {}
+      return h;
+    });
+  }
+
+  w.CaptainSDK = {
+    version: S.version, build: S.build,
+    init: init, state: S, boot: boot, mount: mount,
+    health: health, status: status, tools: tools, tool: tool,
+    task: task, taskGet: taskGet, approve: approve, cancel: cancel,
+    ask: ask, verify: verify, cross: cross, scan: scan, guardUrl: guardUrl, bus: bus,
+    base: function () { return S.base; }, app: function () { return S.app; }
+  };
+
+  if (d.readyState === "loading") {
+    d.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 400); });
+  } else {
+    setTimeout(boot, 400);
+  }
+})(window, document);
