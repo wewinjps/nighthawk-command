@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T14:28:06+09:00",
+  "updated_at": "2026-12-16T14:38:20+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -52,14 +52,14 @@
       "key": "brief",
       "label": "피클 지시·100점 검수",
       "role": "피클",
-      "count": 54,
+      "count": 53,
       "hint": "오늘 지시·검수 대상 카드"
     },
     {
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 21,
+      "count": 20,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -78,9 +78,9 @@
     }
   ],
   "counts": {
-    "scored": 43,
+    "scored": 42,
     "perfect": 18,
-    "regenerate": 21,
+    "regenerate": 20,
     "hold": 0,
     "blocked": 2,
     "done": 2,
@@ -98,34 +98,6 @@
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261215-0149-coup-0-15121502",
-      "title": "②해외 K-상품 영문 포스트 — 마스크팩 10매 세트 (X·스레드·페북·영문 블로그)",
-      "platform": "Blogspot 영문",
-      "platform_key": "blogger",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 92,
-      "missing": [
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "pp-20261215-0319-coup-0-16121320",
       "title": "②해외 K-상품 제휴 경로 — 라면·스낵 묶음 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
@@ -659,26 +631,54 @@
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
+    },
+    {
+      "id": "pp-20261216-0847-coup-0-12161407",
+      "title": "100g당 얼마 — 100g당 단가부터 확인하는 구매 기준 3가지",
+      "platform": "사이트 작업",
+      "platform_key": "admin",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 92,
+      "missing": [
+        "제휴 포맷 미달 — 섹션 제목"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
     }
   ],
   "hold": [],
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 27,
-    "with_image": 29,
+    "applied": 26,
+    "with_image": 28,
     "violations": 0,
     "items": []
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 43,
+    "scanned": 42,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 43,
+    "scanned": 42,
     "blocked": 0,
     "items": [],
     "codes": {
