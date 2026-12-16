@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T22:26:06+09:00",
+ "updated_at": "2026-12-16T22:28:52+09:00",
  "today": "2026-12-16",
  "ok": true,
  "alert_count": 0,
@@ -14,9 +14,12 @@
  "zero_alert_after_hour_kst": 12,
  "external": {
   "ready_channels": [
-   "indexnow"
+   "youtube",
+   "telegraph",
+   "indexnow",
+   "instagram"
   ],
-  "ready_count": 1,
+  "ready_count": 4,
   "total_channels": 12,
   "sent_today_total": 9
  },
@@ -88,9 +91,9 @@
    "last_error": ""
   },
   "youtube": {
-   "ready": false,
+   "ready": true,
    "auto": true,
-   "state": "대기(키 필요)",
+   "state": "가동",
    "cap": 1,
    "sent_today": 1,
    "last_ok_at": "",
@@ -110,9 +113,9 @@
    "last_error": ""
   },
   "telegraph": {
-   "ready": false,
+   "ready": true,
    "auto": true,
-   "state": "대기(키 필요)",
+   "state": "가동",
    "cap": 5,
    "sent_today": 5,
    "last_ok_at": "2026-12-16T01:48:12+09:00",
@@ -143,9 +146,9 @@
    "last_error": ""
   },
   "instagram": {
-   "ready": false,
+   "ready": true,
    "auto": true,
-   "state": "대기(키 필요)",
+   "state": "가동",
    "cap": 3,
    "sent_today": 3,
    "last_ok_at": "",
@@ -157,73 +160,20 @@
  "contests": {
   "available": true,
   "awaiting": 2,
-  "queue": 4,
-  "ids": [
-   "busan-ai-video-2026",
-   "ycu-shortform-2026",
-   "omni-tokyo-2027",
-   "redbutton-boardgame-2027"
-  ],
-  "items": [
-   {
-    "id": "busan-ai-video-2026",
-    "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
-    "status": "completed_awaiting_approval",
-    "assigned_to": [
-     "dawn",
-     "nighthawk"
-    ],
-    "d_day": "D-7",
-    "packet": "deliverables/contests/2026-12-16-busan-ai-video/",
-    "next_action": "대표 승인 → 구글폼 제출(03-제출문안-구글폼.md) → 완료 캡처"
-   },
-   {
-    "id": "ycu-shortform-2026",
-    "title": "짧게 찍고 길게 남기자! YCU 숏폼 공모전",
-    "status": "completed_awaiting_approval",
-    "assigned_to": [
-     "dawn",
-     "nighthawk"
-    ],
-    "d_day": "D-9",
-    "packet": "deliverables/contests/2026-12-16-ycu-shortform/",
-    "next_action": "대표 승인(SNS 계정·서명 방식) → SNS 게시 → URL 기입 → 이메일 발송"
-   },
-   {
-    "id": "omni-tokyo-2027",
-    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
-    "status": "ready_for_submission",
-    "assigned_to": [
-     "dawn",
-     "nighthawk"
-    ],
-    "d_day": "D-16",
-    "packet": "",
-    "next_action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)"
-   },
-   {
-    "id": "redbutton-boardgame-2027",
-    "title": "2027년 제1차 레드버튼 보드게임 공모전",
-    "status": "ready_for_submission",
-    "assigned_to": [
-     "daebbang"
-    ],
-    "d_day": "D-74",
-    "packet": "deliverables/contests/레드버튼-보드게임/",
-    "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송"
-   }
-  ],
-  "focus": true,
-  "banner": "🏆 전 앱 공모전 100% 집중 가동 중 (일반 작업 일시 중지)",
-  "updated_at": "2026-12-16T22:26:06+09:00",
+  "queue": 0,
+  "ids": [],
+  "items": [],
+  "focus": null,
+  "banner": "",
+  "updated_at": "2026-12-16T22:28:50+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-16T22:18:39+09:00",
-   "age_min": 7,
+   "updated_at": "2026-12-16T22:28:52+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
    "today_count": 17,
@@ -251,8 +201,8 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-16T22:18:39+09:00",
-   "age_min": 7,
+   "updated_at": "2026-12-16T22:28:24+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
    "ready": 7,
@@ -261,16 +211,16 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-16T22:18:15+09:00",
-   "age_min": 7,
+   "updated_at": "2026-12-16T22:28:24+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false
   },
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-16T22:18:13+09:00",
-   "age_min": 7,
+   "updated_at": "2026-12-16T22:28:24+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false
   }
