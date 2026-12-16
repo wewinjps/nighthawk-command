@@ -93,10 +93,27 @@ def _is_done(it: dict) -> bool:
     return bool(it.get("url") or it.get("video_id")) or ("완료" in str(it.get("status") or ""))
 
 
+def _ledger_done_ids() -> set[str]:
+    """yt-channels-publish.json 에 이미 성공으로 남은 마음백과 문안 id — 큐 파일이 잠시
+    커밋되지 않아도 같은 영상을 다시 올리지 않게 한다(워크플로가 이 장부를 커밋한다)."""
+    d = load(LEDGER, {})
+    out: set[str] = set()
+    if not isinstance(d, dict):
+        return out
+    for it in (d.get("items") or []):
+        if isinstance(it, dict) and it.get("channel") == CH_KEY and it.get("ok"):
+            if it.get("script"):
+                out.add(str(it.get("script")))
+    return out
+
+
 def pending(q: dict | None = None) -> list[dict]:
     q = q or _queue()
+    done = _ledger_done_ids()
     return [it for it in (q.get("items") or [])
-            if (it.get("channel") or CH_KEY) == CH_KEY and not _is_done(it)]
+            if (it.get("channel") or CH_KEY) == CH_KEY and not _is_done(it)
+            and str(it.get("id") or "") not in done
+            and str(it.get("script_id") or "") not in done]
 
 
 def video_path(it: dict) -> str:
