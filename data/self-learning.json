@@ -1,180 +1,47 @@
 {
   "schema": 1,
-  "at": "2026-12-16T00:10:49+09:00",
+  "at": "2026-12-17T00:08:31+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "groq-gptoss-120b",
-      "calls": 107,
-      "ok": 18,
-      "fail": 89,
-      "rate": 0.168,
-      "p50_ms": 2161,
-      "p90_ms": 2437,
+      "calls": 165,
+      "ok": 35,
+      "fail": 130,
+      "rate": 0.212,
+      "p50_ms": 2403,
+      "p90_ms": 3275,
       "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "groq-gptoss-20b",
-      "calls": 133,
-      "ok": 15,
-      "fail": 118,
-      "rate": 0.113,
-      "p50_ms": 1135,
-      "p90_ms": 1213,
+      "calls": 235,
+      "ok": 28,
+      "fail": 207,
+      "rate": 0.119,
+      "p50_ms": 1280,
+      "p90_ms": 1794,
       "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
-    },
-    {
-      "key": "openrouter-muse-ember",
-      "calls": 17,
-      "ok": 3,
-      "fail": 14,
-      "rate": 0.176,
-      "p50_ms": 12661,
-      "p90_ms": 14131,
-      "state": "불안정",
-      "top_reason": "같은 구절 되풀이"
-    },
-    {
-      "key": "gemini-flash-lite-latest",
-      "calls": 20,
-      "ok": 0,
-      "fail": 20,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "HTTP 503 {'error': {'code': 503, 'messag"
-    },
-    {
-      "key": "groq-allam-2-7b",
-      "calls": 21,
-      "ok": 0,
-      "fail": 21,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "HTTP 400 {'error': {'message': 'Please r"
-    },
-    {
-      "key": "groq-gptoss-safeguard",
-      "calls": 21,
-      "ok": 0,
-      "fail": 21,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "HTTP 413 {'error': {'message': 'Request "
-    },
-    {
-      "key": "gemini-35-flash-lite",
-      "calls": 21,
-      "ok": 0,
-      "fail": 21,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "불안정",
-      "top_reason": "너무 짧음(510자)"
-    },
-    {
-      "key": "gemini-31-flash-lite",
-      "calls": 20,
-      "ok": 0,
-      "fail": 20,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "불안정",
-      "top_reason": "너무 짧음(523자)"
-    },
-    {
-      "key": "openrouter-lfm3",
-      "calls": 19,
-      "ok": 0,
-      "fail": 19,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "쿨다운",
-      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
-    },
-    {
-      "key": "openrouter-auto-free",
-      "calls": 16,
-      "ok": 0,
-      "fail": 16,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "빈 응답(reasoning만 소모)"
-    },
-    {
-      "key": "openrouter-nemotron3-ultra",
-      "calls": 3,
-      "ok": 0,
-      "fail": 3,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
-    },
-    {
-      "key": "gemini-36-flash",
-      "calls": 2,
-      "ok": 0,
-      "fail": 2,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "자동 강등",
-      "top_reason": "같은 구절 되풀이"
     }
   ],
   "prompt_rules": [
     "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
-    "지난 반려 사유(빈 응답(reasoning만 소모))를 반복하지 않는다.",
-    "요구 분량보다 짧게 쓰지 않는다 — 단계마다 예시·수치·주의점을 붙여 분량을 채운다."
+    "지난 반려 사유(현실성 미달:overpromise)를 반복하지 않는다."
   ],
   "rank": [],
   "tune": {
     "schema": 1,
-    "at": "2026-12-16T00:10:49+09:00",
-    "demoted": [
-      {
-        "key": "gemini-35-flash-lite",
-        "why": "품질 성공률 0.00(0/20 · 한도실패 0건 제외) — 자동 강등"
-      },
-      {
-        "key": "gemini-31-flash-lite",
-        "why": "품질 성공률 0.00(0/20 · 한도실패 0건 제외) — 자동 강등"
-      },
-      {
-        "key": "openrouter-muse-ember",
-        "why": "품질 성공률 0.18(3/17 · 한도실패 0건 제외) — 자동 강등"
-      }
-    ],
-    "promoted": [
-      {
-        "key": "openrouter-nemotron3-ultra",
-        "why": "강등 해제 — 최근 3회 실패가 모두 한도·타임아웃(모델 능력 근거 없음)"
-      }
-    ],
+    "at": "2026-12-17T00:08:31+09:00",
+    "demoted": [],
+    "promoted": [],
     "kept": 2
   },
   "actions": [
     {
       "kind": "프롬프트",
-      "what": "반려 사유 3개를 다음 생성 규칙에 반영"
-    },
-    {
-      "kind": "순위",
-      "what": "강등 3 · 승격 1"
+      "what": "반려 사유 2개를 다음 생성 규칙에 반영"
     }
   ]
 }
