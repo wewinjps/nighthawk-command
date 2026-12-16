@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T08:49:07+09:00",
+ "updated_at": "2026-12-17T08:58:52+09:00",
  "run": {
-  "id": "49934883552",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49934883552",
+  "id": "49936479274",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49936479274",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,8 +17,8 @@
   "attempted": 2,
   "repaired": 0,
   "promoted": 0,
-  "still_open": 1,
-  "closed": 41
+  "still_open": 2,
+  "closed": 40
  },
  "attempts": [
   {
@@ -26,7 +26,7 @@
    "title": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
    "before": 94,
    "after": 94,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -38,18 +38,17 @@
    "ensemble": {}
   },
   {
-   "id": "pp-20261216-0637-coup-0-12161037",
-   "title": "100ml당 단가 — 100ml당 단가부터 확인하는 구매 기준 3가지",
-   "before": 92,
-   "after": 92,
-   "retries": 9,
-   "outcome": "재시도 상한(3회) — 보류",
+   "id": "pp-20261216-0918-grow-0-12161517",
+   "title": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
+   "before": 93,
+   "after": 93,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
    ],
    "missing": [
-    "본문 1200자 미만(1134자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "소제목·단계 구분 없음"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
@@ -59,11 +58,20 @@
   {
    "id": "pp-20261216-0777-grow-0-12161257",
    "after": 94,
-   "retries": 1,
+   "retries": 2,
    "missing": [
     "본문 1200자 미만(1183자)"
    ],
    "why": "본문 1200자 미만(1183자)"
+  },
+  {
+   "id": "pp-20261216-0918-grow-0-12161517",
+   "after": 93,
+   "retries": 1,
+   "missing": [
+    "소제목·단계 구분 없음"
+   ],
+   "why": "소제목·단계 구분 없음"
   }
  ],
  "closed": [
@@ -353,7 +361,8 @@
   "pp-20261216-0497-coup-0-12160817": 5,
   "pp-20261216-0637-coup-0-12161037": 9,
   "pp-20261216-0847-coup-0-12161407": 6,
-  "pp-20261216-0777-grow-0-12161257": 1
+  "pp-20261216-0777-grow-0-12161257": 2,
+  "pp-20261216-0918-grow-0-12161517": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -397,9 +406,9 @@
    "last": "2026-12-16T01:50:03+09:00"
   },
   "소제목·단계 구분 없음": {
-   "count": 5,
+   "count": 6,
    "first": "2026-12-17T07:09:06+09:00",
-   "last": "2026-12-17T07:38:47+09:00"
+   "last": "2026-12-17T08:58:52+09:00"
   },
   "현실성:title_body_mismatch": {
    "count": 2,
@@ -417,5 +426,5 @@
    "last": "2026-12-15T09:59:58+09:00"
   }
  },
- "secs": 0.6
+ "secs": 1.6
 }
