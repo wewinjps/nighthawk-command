@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T13:24:09+09:00",
+  "updated_at": "2026-12-16T13:27:03+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
   "last": {
@@ -12,23 +12,48 @@
     "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 168,
+    "ms": 244,
     "chars": null,
     "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-120b",
-        "ms": 82
+        "ms": 144
       },
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-20b",
-        "ms": 148
+        "ms": 228
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 244,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 144
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 228
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -466,26 +491,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
           "ms": 147
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 11985,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 1435
         }
       ]
     }
