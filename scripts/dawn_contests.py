@@ -478,6 +478,15 @@ def ready_for_creation(now: datetime | None = None, doc: dict | None = None) -> 
     return sum(1 for x in priority_items(now, doc) if str(x.get("status") or "") == "ready_for_creation")
 
 
+def pending_production(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
+    """제작 착수 대상 중 **24시간 안에 아직 안 만든 것** — 이게 0이면 공모전 칸을 잡지 않는다."""
+    now = now or now_kst()
+    ledger = load_produced()
+    return [x for x in priority_items(now, doc)
+            if str(x.get("status") or "") == "ready_for_creation"
+            and not fresh(x.get("id") or "", now, ledger)]
+
+
 def awaiting_approval(now: datetime | None = None, doc: dict | None = None) -> int:
     return sum(1 for x in priority_items(now, doc) if str(x.get("status") or "") == "completed_awaiting_approval")
 

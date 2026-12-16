@@ -252,7 +252,7 @@ def _contest_info(now: datetime | None = None) -> dict:
         return {"available": False, "priority": 0, "error": str(exc)[:120]}
 
 
-def _pick_category(field: str, doc: dict, prefer: str = "") -> str:
+def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> str:
     """이 분야가 이번 회차에 채울 카테고리.
 
     prefer(예: 'contest')가 남아 있으면 그 칸을 먼저 쓴다 — 공모전 1순위가 일반 카드에
@@ -268,10 +268,22 @@ def _pick_category(field: str, doc: dict, prefer: str = "") -> str:
     for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items():
         if cat not in PRODUCIBLE:
             continue
+        if avoid and cat == avoid:
+            continue
         left = int(q) - int(used.get(cat) or 0)
         if left > best_left:
             best, best_left = cat, left
     return best if best_left > 0 else ""
+
+
+def _avoid_category(field: str, prefer: str) -> str:
+    """오늘 이미 다 만든 공모전을 같은 날 또 찍지 않는다 — contest 칸을 비켜 준다."""
+    if field != "dawn" or prefer or DC is None:
+        return ""
+    try:
+        return "" if DC.pending_production() else "contest"
+    except Exception:                                        # noqa: BLE001
+        return ""
 
 
 def _prefer_category(field: str) -> str:
@@ -283,7 +295,8 @@ def _prefer_category(field: str) -> str:
     if field != "dawn" or DC is None:
         return ""
     try:
-        return "contest" if DC.ready_for_creation() > 0 else ""
+        # 24시간 안에 이미 만든 공모전은 다시 찍지 않는다 — 남은 대상이 있을 때만 contest 칸을 잡는다.
+        return "contest" if DC.pending_production() else ""
     except Exception:                                        # noqa: BLE001
         return ""
 
@@ -314,8 +327,9 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
         made = 0
         probe = json.loads(json.dumps(doc))       # 이번 회차 안에서 quota 를 미리 소진해 본다
         prefer = _prefer_category(field)
+        avoid = _avoid_category(field, prefer)
         for _ in range(min(n_slots, left)):
-            cat = _pick_category(field, probe, prefer=prefer)
+            cat = _pick_category(field, probe, prefer=prefer, avoid=avoid)
             if not cat:
                 skipped[field] = "분야 안 카테고리 quota 소진"
                 break

@@ -118,6 +118,17 @@ def t_field_budget() -> None:
     p2 = FB.plan(NOW, spent)
     cats2 = [s["category"] for s in p2["slots"] if s["field"] == "dawn"]
     check(cats2 and cats2[0] == "growth", f"contest 5칸 소진 뒤에는 growth (실제 {cats2})")
+    # 착수 대상 4건을 모두 한 번씩 만들면(24시간 장부) 공모전 칸을 잡지 않고 growth 로 간다 — 재생산 금지
+    old_p = DC.PRODUCED
+    DC.PRODUCED = os.path.join(tempfile.mkdtemp(prefix="dc-prod2-"), "produced.json")
+    try:
+        IDs = [x["id"] for x in DC.pending_production(NOW)]
+        DC.mark_produced(IDs, NOW)
+        p3 = FB.plan(NOW, blank)
+        cats3 = [s["category"] for s in p3["slots"] if s["field"] == "dawn"]
+        check(cats3 and cats3[0] == "growth", f"오늘 다 만든 뒤에는 재생산 없이 growth (실제 {cats3})")
+    finally:
+        DC.PRODUCED = old_p
 
 
 def t_production() -> None:
