@@ -94,7 +94,7 @@
 
   function health() {
     return withRetry("/health").then(function (j) {
-      if (j && j.ok) { S.health = j; S.booted = true; }
+      if (j && j.ok) { S.health = j; S.online = true; }
       return j;
     });
   }
@@ -168,7 +168,7 @@
   }
 
   function boot() {
-    if (S.booted) return Promise.resolve(S.health);
+    if (S.booted) { try { ensureChips(); } catch (e) {} return Promise.resolve(S.health); }
     S.booted = true;
     return health().then(function (h) {
       try {
@@ -180,6 +180,9 @@
       return h;
     });
   }
+
+  /* 앱이 먼저 health() 를 불러도 칩이 비지 않게 — 부팅과 무관하게 한 번은 칩을 채운다 */
+  setTimeout(function () { try { ensureChips(); } catch (e) {} }, 2500);
 
   w.CaptainSDK = {
     version: S.version, build: S.build,
