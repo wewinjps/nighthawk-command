@@ -125,7 +125,10 @@ def counts(day: str | None = None) -> dict:
         f = owner.get(str(ch)) or (FB.field_of(str(ch)) if FB else "")
         if not f or f not in out:
             continue
-        n = int(row.get("count") or len(row.get("items") or []))
+        # 2026-12-16 수리: 회차 경합으로 count 만 부풀고 items(실제 URL 기록)가 1건인 경우가 있었다
+        #   → items 가 있으면 그 수(실제 기록)로 센다. results-ledger(URL 기준)와 같은 숫자가 된다.
+        _its = [i for i in (row.get("items") or []) if isinstance(i, dict)]
+        n = len(_its) if _its else int(row.get("count") or 0)
         out[f]["published"] += n
         out[f]["channels"].append({"channel": ch, "count": n})
 
