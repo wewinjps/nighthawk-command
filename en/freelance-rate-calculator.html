@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelance Hourly Rate Calculator 2027 — what you must charge per hour</title>
+<meta name="description" content="Work out the minimum hourly rate a freelancer must charge from take-home pay, business expenses, tax and real billable hours. Free, runs in your browser, no sign-up.">
+<meta name="keywords" content="freelance hourly rate calculator, freelance rate, billable hours, day rate calculator, self employed rate, freelance pricing">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/en/freelance-rate-calculator.html">
+<link rel="alternate" hreflang="en" href="https://wewinjps.github.io/nighthawk-command/en/freelance-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Freelance Hourly Rate Calculator 2027 — what you must charge per hour">
+<meta property="og:description" content="Turn take-home pay, expenses, tax and real billable hours into the one number you should never quote below.">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/en/freelance-rate-calculator.html">
+<meta property="og:site_name" content="MoneyArchiveLab">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Freelance Hourly Rate Calculator 2027","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://wewinjps.github.io/nighthawk-command/en/freelance-rate-calculator.html","description":"Calculate the minimum freelance hourly rate from take-home pay, business expenses, tax and billable hours.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MoneyArchiveLab","url":"https://moneyarchivelab.gumroad.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many billable hours should a freelancer use?","acceptedAnswer":{"@type":"Answer","text":"Most solo freelancers can bill 20-26 hours in a 40-hour week once admin, proposals, calls and unpaid revisions are counted. If you are starting out, use 20 and expect the rate to look uncomfortably high."}},{"@type":"Question","name":"Should expenses be inside the hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Yes. Software, hardware, insurance, accounting and payment fees are business costs you pay before you get paid. They belong in the rate, not in a monthly surprise."}},{"@type":"Question","name":"Does this include tax?","acceptedAnswer":{"@type":"Answer","text":"It uses the tax rate you enter to gross up your target income. It is an estimate, not tax advice; confirm your bracket and social contributions locally."}}]}]}</script>
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#fff;--soft:#f6f9fb;--green:#0f6b4f;--green2:#eaf6f1;--gold:#ffc94d;--orange:#e8571a}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:9}
+header.top .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;color:var(--ink)}
+.brand span{color:var(--green)}
+nav a{font-size:14px;color:var(--sub);margin-left:14px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.25;margin:22px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:17px;margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;background:#fff}
+.card h2{font-size:18px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cfd8e0;border-radius:10px;font-size:16px;color:var(--ink);background:#fffdf5}
+input:focus,select:focus{outline:2px solid #b7e2d1;border-color:var(--green)}
+.hint{font-size:12px;color:#7b8794;margin-top:4px}
+.result{background:linear-gradient(180deg,#0b1016,#132030);color:#fff;border-radius:18px;padding:20px;margin:18px 0}
+.result .k{font-size:13px;color:#9fb4c4;letter-spacing:.08em;text-transform:uppercase}
+.result .v{font-size:clamp(38px,9vw,56px);font-weight:800;color:var(--gold);line-height:1.05;margin:4px 0 2px}
+.result .s{color:#c6d3de;font-size:14px}
+.ridge{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:560px){.ridge{grid-template-columns:1fr 1fr}}
+.ridge div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.ridge b{display:block;font-size:20px;color:#fff}
+.ridge small{color:#a9bccb;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--sub);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.hi td{background:var(--green2);font-weight:700}
+.cta{display:block;border:1px solid #cfe8de;background:var(--green2);border-radius:14px;padding:16px;margin:20px 0}
+.cta b{display:block;color:var(--green);font-size:17px}
+.cta small{color:var(--sub);display:block;margin:4px 0 10px}
+.cta a.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px}
+h2.sec{font-size:20px;margin:30px 0 8px}
+p{margin:10px 0}
+ul{margin:10px 0 10px 20px;padding:0}
+li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--soft)}
+summary{font-weight:700;cursor:pointer}
+footer{margin-top:36px;border-top:1px solid var(--line);background:var(--soft);color:var(--sub);font-size:13px}
+footer .wrap{padding:20px 18px 34px}
+.note{font-size:13px;color:#7b8794}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Money <span>Archive Lab</span></a>
+  <nav><a href="index.html">All tools</a><a href="subscription-burn-audit.html">Subscription audit</a><a href="https://moneyarchivelab.gumroad.com">Gumroad</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Freelance hourly rate calculator</h1>
+  <p class="lead">The rate you need, not the rate you feel like asking for. Enter what you want to keep, what the business costs, and how many hours you can actually bill — the number below is the floor you should never quote under.</p>
+
+  <section class="card">
+    <h2>Your numbers</h2>
+    <div class="grid">
+      <div>
+        <label for="take">Target take-home per year (after tax)</label>
+        <input id="take" type="number" min="0" step="1000" value="60000" inputmode="numeric">
+        <div class="hint">What actually reaches you.</div>
+      </div>
+      <div>
+        <label for="exp">Business expenses per year</label>
+        <input id="exp" type="number" min="0" step="500" value="9000" inputmode="numeric">
+        <div class="hint">Software, hardware, insurance, accounting, fees.</div>
+      </div>
+      <div>
+        <label for="tax">Tax + social contributions (%)</label>
+        <input id="tax" type="number" min="0" max="70" step="1" value="30" inputmode="decimal">
+        <div class="hint">Your effective rate, not the headline one.</div>
+      </div>
+      <div>
+        <label for="weeks">Weeks worked per year</label>
+        <input id="weeks" type="number" min="1" max="52" step="1" value="46" inputmode="numeric">
+        <div class="hint">Holidays and sick days are real.</div>
+      </div>
+      <div>
+        <label for="bill">Billable hours per week</label>
+        <input id="bill" type="number" min="1" max="60" step="1" value="22" inputmode="numeric">
+        <div class="hint">Not hours worked. Hours a client pays for.</div>
+      </div>
+      <div>
+        <label for="admin">Unpaid admin hours per week</label>
+        <input id="admin" type="number" min="0" max="40" step="1" value="10" inputmode="numeric">
+        <div class="hint">Proposals, email, invoicing, learning.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite">
+    <div class="k">Minimum billable rate</div>
+    <div class="v" id="rate">$97.40</div>
+    <div class="s" id="rateSub">per hour — anything below this is a loan to your client.</div>
+    <div class="ridge">
+      <div><b id="day">$642.84</b><small>billable day (6 h)</small></div>
+      <div><b id="month">$8,736</b><small>revenue target / month</small></div>
+      <div><b id="util">69%</b><small>of your working week is billable</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How the rate is built</h2>
+    <table>
+      <thead><tr><th>Step</th><th class="n">Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Take-home you want</td><td class="n" id="b1">$60,000.00</td></tr>
+        <tr><td>+ business expenses</td><td class="n" id="b2">$9,000.00</td></tr>
+        <tr><td>= income before tax</td><td class="n" id="b3">$69,000.00</td></tr>
+        <tr><td>+ tax and contributions at the rate you entered</td><td class="n" id="b4">$29,571.43</td></tr>
+        <tr class="hi"><td>= gross revenue you must invoice</td><td class="n" id="b5">$98,571.43</td></tr>
+        <tr><td>÷ billable hours per year</td><td class="n" id="b6">1,012 h</td></tr>
+        <tr class="hi"><td>= required hourly rate</td><td class="n" id="b7">$97.40</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>What happens if you bill fewer hours</h2>
+    <p class="note">Same income target, different reality. This is why "I'll just work more" quietly lowers your rate and raises your hours.</p>
+    <table>
+      <thead><tr><th>Billable hours / week</th><th class="n">Hourly rate needed</th><th class="n">Hours / year</th></tr></thead>
+      <tbody id="scen"></tbody>
+    </table>
+  </section>
+
+  <a class="cta" href="https://moneyarchivelab.gumroad.com/l/freelance-client-project-os-2027" target="_blank" rel="noopener sponsored">
+    <b>You have the rate. Now track whether the work actually pays it.</b>
+    <small>The 2027 Freelance Client &amp; Project OS: a 9-tab Excel workbook + Notion kit that turns your logged hours into effective hourly rate, project health and outstanding invoices — and puts this exact rate check inside every quote.</small>
+    <span class="btn">Get it on Gumroad · $9 →</span>
+  </a>
+
+  <h2 class="sec">Why the number looks high</h2>
+  <p>It looks high because it includes the hours you do not bill, the money you pay before you get paid, and the tax you have not set aside yet. A freelancer billing 22 hours a week for 46 weeks works 1,012 billable hours — roughly half of a full-time year. The rate is not a wage; it is a wage plus a business.</p>
+  <ul>
+    <li><strong>If 22 billable hours feels low,</strong> it is not. A 40-hour week with proposals, calls, invoicing, admin and rework leaves about 20–26 billable hours for most solo freelancers.</li>
+    <li><strong>If the gap to your current rate is large,</strong> the fix is rarely one big raise. It is usually a mix: fewer revision rounds, better clients, one retainer, and a scope-change clause you actually use.</li>
+    <li><strong>If you sell fixed fees,</strong> convert every project quote into hours at this rate before you send it. A fixed fee that is fine at 25 hours is a loss at 40.</li>
+  </ul>
+
+  <h2 class="sec">Three mistakes this calculator prevents</h2>
+  <ul>
+    <li><strong>Quoting the rate you are worth instead of the rate you need.</strong> Worth is a story; the floor is arithmetic. Start at the floor and negotiate up.</li>
+    <li><strong>Forgetting the tax gross-up.</strong> Wanting $60,000 after tax is not $60,000 of invoices — it is more, and the gap has to be inside the rate.</li>
+    <li><strong>Assuming 40 billable hours.</strong> Overbilling your own week is the most common way a freelancer ends up earning less per hour each year.</li>
+  </ul>
+
+  <h2 class="sec">Frequently asked</h2>
+  <details><summary>How many billable hours per week should I use?</summary><p>Start at 20–22 and raise it only after a month of time logging proves otherwise. The default in this calculator (22 billable + 10 admin in a 40-hour week) is realistic for solo consultants.</p></details>
+  <details><summary>Should I include business expenses in the rate?</summary><p>Yes — software, hardware, insurance, accounting and payment processing are costs you pay before you are paid. Putting them in the rate is how you stop being surprised in March.</p></details>
+  <details><summary>Does this include tax advice?</summary><p>No. It uses the percentage you enter to gross up your income. Confirm your bracket and social contributions with an accountant or the tax office in your country.</p></details>
+  <details><summary>What about a day rate?</summary><p>The result panel shows a 6-hour billable day, because an eight-hour day on site rarely has eight billable hours in it. If your clients buy days, quote that number plus travel and expenses.</p></details>
+
+  <p class="note" style="margin-top:22px">Nothing is sent anywhere. Every calculation runs in this page, in your browser. <a href="subscription-burn-audit.html">Next: audit what your subscriptions cost you →</a></p>
+</main>
+
+<footer><div class="wrap">
+  <strong>MoneyArchiveLab</strong> — free browser tools for freelancers and small shops. No account, no tracking, no email capture.<br>
+  <a href="index.html">All free tools</a> · <a href="https://moneyarchivelab.gumroad.com">Templates on Gumroad</a> · <a href="https://moneyarchivelab.itch.io/freelance-tax-set-aside-calculator">Quarterly tax set-aside calculator</a>
+</div></footer>
+
+<script>
+(function(){
+  var ids=["take","exp","tax","weeks","bill","admin"];
+  var el={}; ids.forEach(function(i){el[i]=document.getElementById(i);});
+  var money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
+  var money0=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  function num(id,min,max){var v=parseFloat(el[id].value); if(isNaN(v))v=0; if(min!=null&&v<min)v=min; if(max!=null&&v>max)v=max; return v;}
+  function fmtHours(h){return new Intl.NumberFormat("en-US",{maximumFractionDigits:1}).format(h)+" h";}
+  function rateFor(bill,billH,weeks){var hrs=billH*weeks; return hrs>0?bill/hrs:0;}
+  function calc(){
+    var take=num("take",0), exp=num("exp",0), tax=num("tax",0,70)/100, weeks=num("weeks",1,52), billH=num("bill",1,60), admin=num("admin",0,40);
+    var beforeTax=take+exp;
+    var gross=tax<1?beforeTax/(1-tax):beforeTax;
+    var hours=billH*weeks;
+    var rate=hours>0?gross/hours:0;
+    document.getElementById("rate").textContent=money.format(rate);
+    document.getElementById("rateSub").textContent="per billable hour — with "+fmtHours(hours)+" billable a year on a "+money0.format(gross)+" revenue target.";
+    document.getElementById("day").textContent=money.format(rate*6);
+    document.getElementById("month").textContent=money0.format(gross/12);
+    var totalWeek=billH+admin;
+    document.getElementById("util").textContent=(totalWeek>0?Math.round(billH/totalWeek*100):0)+"%";
+    document.getElementById("b1").textContent=money.format(take);
+    document.getElementById("b2").textContent=money.format(exp);
+    document.getElementById("b3").textContent=money.format(beforeTax);
+    document.getElementById("b4").textContent=money.format(gross-beforeTax);
+    document.getElementById("b5").textContent=money.format(gross);
+    document.getElementById("b6").textContent=fmtHours(hours);
+    document.getElementById("b7").textContent=money.format(rate);
+    var rows=[[billH,"current input"],[Math.max(1,Math.round(billH*0.8)),"20% fewer"],[Math.round(billH*1.2),"20% more"]];
+    var seen={},out="";
+    rows.forEach(function(r){
+      if(seen[r[0]])return; seen[r[0]]=1;
+      var rr=rateFor(gross,r[0],weeks);
+      out+='<tr'+(r[0]===billH?' class="hi"':'')+'><td>'+r[0]+' h <span class="note">('+r[1]+')</span></td><td class="n">'+money.format(rr)+'</td><td class="n">'+fmtHours(r[0]*weeks)+'</td></tr>';
+    });
+    document.getElementById("scen").innerHTML=out;
+  }
+  ids.forEach(function(i){el[i].addEventListener("input",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

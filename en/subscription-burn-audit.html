@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaaS Subscription Burn Audit — find the $ you forgot you pay monthly</title>
+<meta name="description" content="List every subscription you pay, total the monthly and annual burn, and separate keep / review / cancel. Free browser tool for freelancers and small businesses, no sign-up.">
+<meta name="keywords" content="subscription audit, saas spend, subscription tracker, recurring costs, cancel subscriptions, small business expenses">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/en/subscription-burn-audit.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SaaS Subscription Burn Audit">
+<meta property="og:description" content="Twelve subscriptions later, nobody knows the monthly total. Two minutes here and you do.">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/en/subscription-burn-audit.html">
+<meta property="og:site_name" content="MoneyArchiveLab">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"SaaS Subscription Burn Audit","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://wewinjps.github.io/nighthawk-command/en/subscription-burn-audit.html","description":"Audit recurring software subscriptions: monthly and annual burn, keep/review/cancel split and realistic annual savings.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"MoneyArchiveLab","url":"https://moneyarchivelab.gumroad.com"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does the average small business waste on software?","acceptedAnswer":{"@type":"Answer","text":"There is no universal figure, but the reliable pattern is that 10-30% of recurring software lines are unused or duplicated. The audit does not guess: it totals what you enter and marks the lines you only use rarely."}},{"@type":"Question","name":"Is it better to pay annually?","acceptedAnswer":{"@type":"Answer","text":"Annually is cheaper only for tools you will still use in twelve months. This tool shows the annual-equivalent cost of every line so a 20% annual discount on a tool you cancel in March stops looking like a saving."}}]}]}</script>
+<style>
+:root{--ink:#101418;--sub:#4a5560;--line:#e2e7ec;--bg:#fff;--soft:#f6f9fb;--green:#0f6b4f;--green2:#eaf6f1;--gold:#ffc94d;--orange:#e8571a;--red:#b42318;--amber:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:#0b5cad;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:9}
+header.top .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:800;color:var(--ink)}.brand span{color:var(--green)}
+nav a{font-size:14px;color:var(--sub);margin-left:14px}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.25;margin:22px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--sub);font-size:17px;margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0;background:#fff}
+.card h2{font-size:18px;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.kpi small{display:block;color:var(--sub);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.kpi b{font-size:23px;display:block;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi.cancel b{color:var(--red)}.kpi.review b{color:var(--amber)}.kpi.total b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:middle}
+th{color:var(--sub);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+input,select{width:100%;padding:9px 10px;border:1px solid #cfd8e0;border-radius:9px;font-size:15px;color:var(--ink);background:#fffdf5}
+input:focus,select:focus{outline:2px solid #b7e2d1;border-color:var(--green)}
+.rowbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 9px;font-size:13px;color:var(--sub);cursor:pointer}
+.rowbtn:hover{background:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--green);color:#fff;font-weight:800;padding:11px 16px;border-radius:10px;font-size:15px}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid #cfe8de}
+.cta{display:block;border:1px solid #cfe8de;background:var(--green2);border-radius:14px;padding:16px;margin:22px 0}
+.cta b{display:block;color:var(--green);font-size:17px}
+.cta small{color:var(--sub);display:block;margin:4px 0 10px}
+.cta a.btnb{display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:12px 18px;border-radius:10px}
+h2.sec{font-size:20px;margin:30px 0 8px}
+ul{margin:10px 0 10px 20px;padding:0}li{margin:6px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--soft)}
+summary{font-weight:700;cursor:pointer}
+.note{font-size:13px;color:#7b8794}
+footer{margin-top:36px;border-top:1px solid var(--line);background:var(--soft);color:var(--sub);font-size:13px}
+footer .wrap{padding:20px 18px 34px}
+@media(max-width:700px){
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-bottom:1px solid var(--line);padding:10px 0}
+  tbody td{border:0;padding:2px 0}
+  tbody td::before{content:attr(data-l);display:block;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Money <span>Archive Lab</span></a>
+  <nav><a href="index.html">All tools</a><a href="freelance-rate-calculator.html">Rate calculator</a><a href="https://moneyarchivelab.gumroad.com">Gumroad</a></nav>
+</div></header>
+
+<main class="wrap">
+  <h1>Subscription burn audit</h1>
+  <p class="lead">Twelve subscriptions later, almost nobody knows the monthly total. Type them in, mark what you actually use, and see the number that leaves your account whether you open the tool or not.</p>
+
+  <section class="card">
+    <h2>Your subscriptions</h2>
+    <table id="tbl">
+      <thead><tr>
+        <th style="width:26%">Tool</th><th class="n" style="width:13%">Cost</th><th style="width:13%">Billing</th>
+        <th class="n" style="width:9%">Seats</th><th style="width:15%">Used</th><th style="width:14%">Decision</th>
+        <th class="n" style="width:10%">Year</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="actions">
+      <button class="btn ghost" id="add" type="button">+ Add a line</button>
+      <button class="btn ghost" id="copy" type="button">Copy summary</button>
+      <button class="btn ghost" id="print" type="button">Print / save as PDF</button>
+      <button class="btn ghost" id="reset" type="button">Clear all</button>
+    </div>
+    <p class="note" style="margin-top:10px">Nothing leaves your browser. Data is kept only in this tab (and in your browser's local storage if you allow it), never sent to a server.</p>
+  </section>
+
+  <section class="kpis" aria-live="polite">
+    <div class="kpi total"><small>Monthly burn</small><b id="mon">$0</b></div>
+    <div class="kpi total"><small>Annual burn</small><b id="yr">$0</b></div>
+    <div class="kpi cancel"><small>Cancel list saves</small><b id="sav">$0</b></div>
+    <div class="kpi review"><small>Review list costs</small><b id="rev">$0</b></div>
+  </section>
+
+  <section class="card">
+    <h2>What the numbers say</h2>
+    <div id="verdict" class="note">Add a line to start the audit.</div>
+    <table style="margin-top:12px">
+      <thead><tr><th>Decision</th><th class="n">Lines</th><th class="n">Per month</th><th class="n">Per year</th></tr></thead>
+      <tbody id="split"></tbody>
+    </table>
+  </section>
+
+  <a class="cta" href="https://moneyarchivelab.gumroad.com/l/freelance-client-project-os-2027" target="_blank" rel="noopener sponsored">
+    <b>Subscriptions are one leak. Unbilled hours are the bigger one.</b>
+    <small>The 2027 Freelance Client &amp; Project OS — a 9-tab Excel workbook + Notion kit — shows billable value, effective hourly rate, project health and what clients still owe you, on one screen. $9, instant download.</small>
+    <span class="btnb">See it on Gumroad →</span>
+  </a>
+
+  <h2 class="sec">How to audit in two minutes</h2>
+  <ul>
+    <li><strong>Open your card statement, not your memory.</strong> Recurring charges hide behind names you do not recognise. Search the statement for the same amount appearing twice.</li>
+    <li><strong>Enter the real cost, including tax and seat minimums.</strong> A $12 tool with a three-seat minimum is $36.</li>
+    <li><strong>Mark usage honestly.</strong> "Rarely" and "never" are the two rows that pay for everything else on this page.</li>
+    <li><strong>Decide now, not later.</strong> Keep, Review or Cancel. Review means a date: if you have not used it by then, it becomes Cancel.</li>
+  </ul>
+
+  <h2 class="sec">Where subscription money actually goes</h2>
+  <p>Three patterns show up in almost every solo business audit:</p>
+  <ul>
+    <li><strong>Duplicates.</strong> Two note apps, two schedulers, two AI subscriptions bought in different months. One of them is a habit, not a tool.</li>
+    <li><strong>Annual plans bought for a monthly problem.</strong> A 20% annual discount is a 100% loss if you stop using it in March.</li>
+    <li><strong>Seat creep.</strong> A tool priced per seat with three seats and one active user. The seat minimum is the subscription.</li>
+  </ul>
+  <p>Then compare the annual total with something real: the annual burn is usually close to one month of your revenue target — which is exactly the number that should decide whether to keep it.</p>
+
+  <h2 class="sec">Frequently asked</h2>
+  <details><summary>Is my data uploaded anywhere?</summary><p>No. The calculations run in this page. If your browser allows local storage, the list is kept on your own device so you can come back to it; clearing the list removes it.</p></details>
+  <details><summary>Does the yearly column handle annual plans?</summary><p>Yes — annual plans are shown at their yearly cost directly, monthly plans are multiplied by twelve. That is why an annual plan can look cheap monthly and expensive yearly.</p></details>
+  <details><summary>What counts as "used"?</summary><p>Daily or weekly: it earns its place. Rarely: it is a review candidate. Never: cancel today, and re-subscribe when the work needs it — the tool will still be there.</p></details>
+
+  <p class="note" style="margin-top:22px">Working out what your hour needs to cost first? <a href="freelance-rate-calculator.html">Use the freelance rate calculator →</a></p>
+</main>
+
+<footer><div class="wrap">
+  <strong>MoneyArchiveLab</strong> — free browser tools for freelancers and small shops. No account, no tracking, no email capture.<br>
+  <a href="index.html">All free tools</a> · <a href="https://moneyarchivelab.gumroad.com">Templates on Gumroad</a>
+</div></footer>
+
+<script>
+(function(){
+  var money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+  var money2=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
+  var KEY="mal_sub_audit_v1";
+  var seed=[
+    {name:"Design suite (annual)",cost:239,cycle:"year",seats:1,use:"Weekly",dec:"Keep"},
+    {name:"AI writing assistant",cost:20,cycle:"month",seats:1,use:"Daily",dec:"Keep"},
+    {name:"Project tool",cost:12,cycle:"month",seats:3,use:"Weekly",dec:"Review"},
+    {name:"Stock photos",cost:29,cycle:"month",seats:1,use:"Never",dec:"Cancel"}
+  ];
+  var rows=[];
+  try{var raw=localStorage.getItem(KEY); rows=raw?JSON.parse(raw):seed.slice();}catch(e){rows=seed.slice();}
+  if(!Array.isArray(rows)||!rows.length)rows=seed.slice();
+
+  var tbody=document.getElementById("rows");
+  function yearCost(r){
+    var c=parseFloat(r.cost)||0, s=parseInt(r.seats,10)||1;
+    var total=c*(s>0?s:1);
+    return r.cycle==="year"?total:total*12;
+  }
+  function monthCost(r){return yearCost(r)/12;}
+  function rowEl(r,i){
+    var tr=document.createElement("tr");
+    tr.innerHTML=
+      '<td data-l="Tool"><input data-k="name" type="text" value="'+esc(r.name)+'" aria-label="Tool name"></td>'+
+      '<td data-l="Cost" class="n"><input data-k="cost" type="number" min="0" step="1" value="'+(parseFloat(r.cost)||0)+'" aria-label="Cost"></td>'+
+      '<td data-l="Billing"><select data-k="cycle" aria-label="Billing cycle">'+
+        '<option value="month"'+(r.cycle==="month"?" selected":"")+'>per month</option>'+
+        '<option value="year"'+(r.cycle==="year"?" selected":"")+'>per year</option></select></td>'+
+      '<td data-l="Seats" class="n"><input data-k="seats" type="number" min="1" step="1" value="'+(parseInt(r.seats,10)||1)+'" aria-label="Seats"></td>'+
+      '<td data-l="Used"><select data-k="use" aria-label="Usage">'+
+        ["Daily","Weekly","Rarely","Never"].map(function(u){return '<option'+(r.use===u?" selected":"")+'>'+u+'</option>';}).join("")+'</select></td>'+
+      '<td data-l="Decision"><select data-k="dec" aria-label="Decision">'+
+        ["Keep","Review","Cancel"].map(function(d){return '<option'+(r.dec===d?" selected":"")+'>'+d+'</option>';}).join("")+'</select></td>'+
+      '<td data-l="Per year" class="n">'+money.format(yearCost(r))+'</td>'+
+      '<td><button class="rowbtn" type="button" data-del="'+i+'" aria-label="Remove line">✕</button></td>';
+    return tr;
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  function render(){
+    tbody.innerHTML="";
+    rows.forEach(function(r,i){tbody.appendChild(rowEl(r,i));});
+    var tot=0,cancel=0,review=0;
+    var split={Keep:[0,0,0],Review:[0,0,0],Cancel:[0,0,0]};
+    rows.forEach(function(r){
+      var y=yearCost(r); tot+=y;
+      split[r.dec]=split[r.dec]||[0,0,0];
+      split[r.dec][0]++; split[r.dec][1]+=monthCost(r); split[r.dec][2]+=y;
+      if(r.dec==="Cancel")cancel+=y;
+      if(r.dec==="Review")review+=y;
+    });
+    document.getElementById("mon").textContent=money.format(tot/12);
+    document.getElementById("yr").textContent=money.format(tot);
+    document.getElementById("sav").textContent=money.format(cancel);
+    document.getElementById("rev").textContent=money.format(review);
+    var out="";
+    ["Keep","Review","Cancel"].forEach(function(k){
+      var s=split[k]||[0,0,0];
+      out+='<tr><td>'+k+'</td><td class="n">'+s[0]+'</td><td class="n">'+money2.format(s[1])+'</td><td class="n">'+money.format(s[2])+'</td></tr>';
+    });
+    document.getElementById("split").innerHTML=out;
+    var v=[];
+    if(!rows.length){v.push("Add a line to start the audit.");}
+    else{
+      v.push("You are paying <strong>"+money.format(tot/12)+" a month</strong> — <strong>"+money.format(tot)+" a year</strong> — in subscriptions.");
+      if(cancel>0)v.push("Cancelling the "+split.Cancel[0]+" line(s) marked Cancel returns <strong>"+money.format(cancel)+"</strong> a year (or buys you "+Math.round(cancel/((tot/12)||1))+" months of everything else).");
+      if(review>0)v.push(cancel===0?"The Review lines cost "+money.format(review)+" a year: put a date on each one and let the date decide.":"The Review lines add another "+money.format(review)+" a year — set a date on each.");
+      var never=rows.filter(function(r){return r.use==="Never";}).length;
+      if(never>0)v.push("<strong>"+never+" line(s) marked Never</strong> are still running. Those are the cheapest wins on this page.");
+      if(cancel===0&&review===0&&never===0)v.push("Nothing is flagged — that is a genuinely rare result. Re-check in three months.");
+    }
+    document.getElementById("verdict").innerHTML=v.join(" ");
+    try{localStorage.setItem(KEY,JSON.stringify(rows));}catch(e){}
+  }
+
+  tbody.addEventListener("input",function(e){
+    var tr=e.target.closest("tr"); if(!tr)return;
+    var i=Array.prototype.indexOf.call(tbody.children,tr); if(i<0)return;
+    var k=e.target.getAttribute("data-k"); if(!k)return;
+    rows[i][k]=e.target.value;
+    var y=yearCost(rows[i]);
+    tr.children[6].textContent=money.format(y);
+    renderTotalsOnly();
+  });
+  tbody.addEventListener("change",function(e){
+    var tr=e.target.closest("tr"); if(!tr)return;
+    var i=Array.prototype.indexOf.call(tbody.children,tr);
+    var k=e.target.getAttribute("data-k");
+    if(k==="dec"||k==="use"||k==="cycle"){rows[i][k]=e.target.value; render();}
+  });
+  tbody.addEventListener("click",function(e){
+    var b=e.target.getAttribute("data-del"); if(b===null)return;
+    rows.splice(parseInt(b,10),1); render();
+  });
+
+  function renderTotalsOnly(){
+    var tot=0,cancel=0,review=0;
+    rows.forEach(function(r){var y=yearCost(r);tot+=y;if(r.dec==="Cancel")cancel+=y;if(r.dec==="Review")review+=y;});
+    document.getElementById("mon").textContent=money.format(tot/12);
+    document.getElementById("yr").textContent=money.format(tot);
+    document.getElementById("sav").textContent=money.format(cancel);
+    document.getElementById("rev").textContent=money.format(review);
+  }
+
+  document.getElementById("add").addEventListener("click",function(){
+    rows.push({name:"",cost:0,cycle:"month",seats:1,use:"Weekly",dec:"Review"}); render();
+  });
+  document.getElementById("reset").addEventListener("click",function(){
+    if(!confirm("Clear every line? This cannot be undone."))return;
+    rows=[]; render();
+  });
+  document.getElementById("print").addEventListener("click",function(){window.print();});
+  document.getElementById("copy").addEventListener("click",function(){
+    var tot=0,cancel=0,review=0;
+    rows.forEach(function(r){var y=yearCost(r);tot+=y;if(r.dec==="Cancel")cancel+=y;if(r.dec==="Review")review+=y;});
+    var lines=["Subscription burn audit — MoneyArchiveLab",
+      "Monthly: "+money.format(tot/12)+"  |  Annual: "+money.format(tot),
+      "Cancel list: "+money.format(cancel)+"/yr  |  Review list: "+money.format(review)+"/yr",""];
+    rows.forEach(function(r){
+      lines.push("- "+r.name+" — "+money2.format(parseFloat(r.cost)||0)+" / "+r.cycle+" × "+r.seats+" seat(s) · used "+r.use+" · "+r.dec+" · "+money.format(yearCost(r))+"/yr");
+    });
+    var text=lines.join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){alert("Summary copied to your clipboard.");},
+        function(){window.prompt("Copy the summary:",text);});
+    }else{window.prompt("Copy the summary:",text);}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
