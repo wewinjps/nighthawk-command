@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T02:58:00+09:00",
+  "updated_at": "2026-12-17T03:07:49+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,17 +22,17 @@
         ],
         "avg_ms": 971,
         "ok": 127,
-        "fail": 841,
+        "fail": 843,
         "last_error": "",
         "success_rate": 0.131,
         "last_ok_at": "2026-12-17T02:49:51+09:00",
-        "last_at": "2026-12-17T02:49:52+09:00",
+        "last_at": "2026-12-17T02:58:41+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -189.4,
-        "rank": 15,
+        "score": -250.8,
+        "rank": 16,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2272,
         "ok": 164,
-        "fail": 755,
+        "fail": 756,
         "last_error": "",
         "success_rate": 0.178,
         "last_ok_at": "2026-12-17T02:49:52+09:00",
-        "last_at": "2026-12-17T02:49:56+09:00",
+        "last_at": "2026-12-17T02:58:41+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 414.6,
+        "score": 414.5,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -245.9,
-        "rank": 16,
+        "rank": 15,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1044,8 +1044,8 @@
         "gemini-31-flash-lite",
         "gemini-35-flash-lite",
         "openrouter-nemotron35-lightning",
-        "groq-gptoss-20b",
         "openrouter-muse-ember",
+        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "groq-gptoss-safeguard",
         "groq-allam-2-7b",
@@ -1106,8 +1106,8 @@
           "gemini-31-flash-lite",
           "gemini-35-flash-lite",
           "openrouter-nemotron35-lightning",
-          "groq-gptoss-20b",
           "openrouter-muse-ember",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "groq-allam-2-7b",
@@ -1131,13 +1131,13 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.278,
+      "avg_success_rate": 0.276,
       "healthy": 2,
       "live": 21,
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 414.6,
+          "score": 414.5,
           "ms": 1601,
           "rate": 0.795
         },
@@ -1160,17 +1160,17 @@
           "rate": 1.0
         },
         {
-          "key": "groq-gptoss-20b",
-          "score": -189.4,
-          "ms": 908,
-          "rate": 0.156
+          "key": "openrouter-muse-ember",
+          "score": -245.9,
+          "ms": 9743,
+          "rate": 0.491
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-17T02:58:00+09:00",
+    "updated_at": "2026-12-17T03:07:49+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1231,19 +1231,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 112,
+      "ms": 95,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 75
+          "ms": 57
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 91
+          "ms": 80
         }
       ]
     },
@@ -1393,7 +1393,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-17T02:58:00+09:00",
+    "at": "2026-12-17T03:07:49+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1747,9 +1747,10 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 0,
+    "total": 1,
     "by_category": {
-      "total": 0
+      "contest": 1,
+      "total": 1
     }
   },
   "rules": [
