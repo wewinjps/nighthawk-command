@@ -327,6 +327,9 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
     res = {"ok": True, "sent": [], "skipped": [], "candidates": len(posts), "ready": [k for k, v in ready.items() if v]}
     if not posts:
         res["note"] = "발행감 없음(대기열·생산물 모두 비었거나 이미 발행됨)"
+        if not dry:
+            d["updated_at"] = now().isoformat(timespec="seconds")
+            save(LOG, d)
         return res
 
     idx = 0

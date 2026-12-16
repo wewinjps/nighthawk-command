@@ -1,19 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T02:58:47+09:00",
+ "updated_at": "2026-12-17T03:03:34+09:00",
  "today": "2026-12-17",
- "ok": false,
- "alert_count": 1,
- "alerts": [
-  {
-   "key": "external_publish_stale",
-   "level": "high",
-   "why": "'data/external-publish.json' 의 updated_at 가 140분 전 — 기준 90분 초과(자동 갱신이 멈춤)",
-   "path": "data/external-publish.json",
-   "field": "updated_at",
-   "updated_at": "2026-12-17T00:37:56+09:00"
-  }
- ],
+ "ok": true,
+ "alert_count": 0,
+ "alerts": [],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -23,12 +14,9 @@
  "zero_alert_after_hour_kst": 12,
  "external": {
   "ready_channels": [
-   "youtube",
-   "telegraph",
-   "indexnow",
-   "instagram"
+   "indexnow"
   ],
-  "ready_count": 4,
+  "ready_count": 1,
   "total_channels": 12,
   "sent_today_total": 3
  },
@@ -100,9 +88,9 @@
    "last_error": ""
   },
   "youtube": {
-   "ready": true,
+   "ready": false,
    "auto": true,
-   "state": "가동",
+   "state": "대기(키 필요)",
    "cap": 1,
    "sent_today": 0,
    "last_ok_at": "",
@@ -122,9 +110,9 @@
    "last_error": ""
   },
   "telegraph": {
-   "ready": true,
+   "ready": false,
    "auto": true,
-   "state": "가동",
+   "state": "대기(키 필요)",
    "cap": 5,
    "sent_today": 1,
    "last_ok_at": "2026-12-17T00:37:56+09:00",
@@ -155,9 +143,9 @@
    "last_error": ""
   },
   "instagram": {
-   "ready": true,
+   "ready": false,
    "auto": true,
-   "state": "가동",
+   "state": "대기(키 필요)",
    "cap": 3,
    "sent_today": 2,
    "last_ok_at": "",
@@ -222,7 +210,7 @@
    "path": "data/results-ledger.json",
    "field": "updated_at",
    "updated_at": "2026-12-17T02:58:47+09:00",
-   "age_min": 0,
+   "age_min": 4,
    "stale_after_min": 90,
    "stale": false,
    "today_count": 6,
@@ -248,8 +236,8 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:58:02+09:00",
-   "age_min": 0,
+   "updated_at": "2026-12-17T02:58:47+09:00",
+   "age_min": 4,
    "stale_after_min": 90,
    "stale": false,
    "ready": 7,
@@ -258,16 +246,16 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T00:37:56+09:00",
-   "age_min": 140,
+   "updated_at": "2026-12-17T03:02:56+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
-   "stale": true
+   "stale": false
   },
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
    "updated_at": "2026-12-17T02:58:00+09:00",
-   "age_min": 0,
+   "age_min": 5,
    "stale_after_min": 90,
    "stale": false
   }
