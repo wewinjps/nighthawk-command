@@ -1388,6 +1388,25 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
     day["done"] = day["done"][-300:]
     day["queue"] = _merge_queue(day.get("queue") or [], content)
     pass_line = int(globals().get("QUALITY_PASS", 80) or 80)
+    # ── 숫자 단일 기준(2026-12-16 수리) ──────────────────────────────────────
+    #   예전: produced = 오늘 '올릴 카드' 줄 수(120) · quality_pass = 그 카드 중 80점 이상(109)
+    #        → 실제 생산(30)·검수(회차별 신규 카드 기준)와 전혀 다른 숫자가 찍혔다.
+    #   이제: 생산 = 분야 예산 원장(app-count.json)의 produced 합(실제 새로 만든 카드)
+    #         발행 = 한도 장부 기준 실제 외부 발행 합(published)
+    #         검수 = 이번 날 회차 runs 의 quality.scored/passed 합(신규 카드만)
+    ac_produced = ac_published = ac_listed = ac_pending = None
+    try:
+        import app_count as _AC
+        _ac = _AC.counts(date).get("by_app") or {}
+        ac_produced = sum(int((v or {}).get("produced") or 0) for v in _ac.values())
+        ac_published = sum(int((v or {}).get("published") or 0) for v in _ac.values())
+        ac_listed = sum(int((v or {}).get("listed") or 0) for v in _ac.values())
+        ac_pending = sum(int((v or {}).get("pending") or 0) for v in _ac.values())
+    except Exception:                                      # noqa: BLE001 - 없으면 0 대신 아래 계산
+        pass
+    run_items = sum(int(r.get("items") or 0) for r in day["runs"])
+    q_scored = sum(int(((r.get("quality") or {}).get("scored")) or 0) for r in day["runs"])
+    q_passed = sum(int(((r.get("quality") or {}).get("passed")) or 0) for r in day["runs"])
     day["totals"] = {
         "runs": len(day["runs"]),
         "done": len(day["done"]),
@@ -1397,10 +1416,21 @@ def write_daily_report(content: dict, payload: dict, root: str, dry_run: bool = 
         "queued": sum(1 for q in day["queue"] if q.get("status") not in ("배포 완료", "완료")),
         "direct_live": sum(1 for q in day["queue"] if q.get("status") == "배포 완료"),
         "blocked_login": sum(1 for q in day["queue"] if q.get("status") == "로그인 필요"),
-        # 고유 건수 — 같은 카드가 회차마다 다시 나와도 한 번만 센다(예전엔 회차×33으로 부풀었다)
-        "produced": len(day["queue"]),
-        "produced_rounds": sum(int(r.get("items") or 0) for r in day["runs"]),
-        "quality_pass": sum(1 for q in day["queue"] if int(q.get("score") or 0) >= pass_line),
+        # 오늘 생산(고유) — 분야 예산 원장과 같은 숫자(없으면 회차별 신규 합)
+        "produced": int(ac_produced) if ac_produced is not None else run_items,
+        # 회차 합산도 같은 기준(고유 생산)으로 맞춘다 — 예전 구코드로 쌓인 회차 기록의 합산은 raw 로만 남김
+        "produced_rounds": int(ac_produced) if ac_produced is not None else run_items,
+        "rounds_sum_raw": run_items,
+        # 실제 외부 발행(한도 장부) · 원장 등록
+        "published": int(ac_published) if ac_published is not None else 0,
+        "listed": int(ac_listed) if ac_listed is not None else 0,
+        "pending_field": int(ac_pending) if ac_pending is not None else 0,
+        # 검수 — 회차별 신규 카드 검수 합계(생산과 같은 모집단)
+        "quality_checked": q_scored,
+        "quality_pass": q_passed,
+        # 오늘 올릴 카드 고유 수(참고) · 그중 80점 이상
+        "queue_cards": len(day["queue"]),
+        "queue_quality_pass": sum(1 for q in day["queue"] if int(q.get("score") or 0) >= pass_line),
     }
     if dry_run:
         return {"date": date, "path": os.path.relpath(path, root), "totals": day["totals"]}

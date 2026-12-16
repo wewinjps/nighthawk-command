@@ -188,9 +188,37 @@ def _concept_cards() -> list[tuple[str, dict, dict]]:
 
 
 def _next_concept(channel: str, ledger: dict) -> tuple[str, dict, dict] | None:
+    """다음 컨셉 카드 — 이미 올린 것과 '최근 24시간 안에 이 채널에서 검수 탈락한 것'은 건너뛴다.
+
+    2026-12-16: hb-03 이 현실성 게이트(title_body_mismatch)에서 매 회차 반복 실패해
+    그 뒤의 hb-04… 카드가 영원히 차례를 못 받았다(인스타 하루 상한 3건 중 2건에서 멈춤).
+    고친 카드(hb-03 캡션)는 이제 통과하지만, 앞으로 어떤 카드가 검수에서 막혀도
+    같은 카드만 무한 재시도하지 않고 다음 카드로 넘어가게 한다. 남은 카드가 없을 때만 재시도한다.
+    """
     done = {str(i.get("concept") or "") for i in ledger.get("items") or []
             if i.get("ok") and i.get("channel") == channel}
+    cutoff = now() - timedelta(hours=24)
+    recent_fail: set[str] = set()
+    for i in ledger.get("items") or []:
+        if i.get("channel") != channel or i.get("ok"):
+            continue
+        cid = str(i.get("concept") or "")
+        if not cid:
+            continue
+        try:
+            at = datetime.fromisoformat(str(i.get("at") or ""))
+            if at.tzinfo is None:
+                at = at.replace(tzinfo=KST)
+        except Exception:                                 # noqa: BLE001
+            continue
+        if at >= cutoff:
+            recent_fail.add(cid)
     cards = _concept_cards()
+    for key, ch, sc in cards:
+        cid = f"{key}:{sc.get('id')}"
+        if cid not in done and cid not in recent_fail:
+            return key, ch, sc
+    # 오늘 실패한 카드밖에 없으면 그 카드로 한 번 더 시도(검수 문구를 고쳤을 수 있다).
     for key, ch, sc in cards:
         if f"{key}:{sc.get('id')}" not in done:
             return key, ch, sc
@@ -235,8 +263,11 @@ def publish_concept(channel: str, key: str, ch: dict, script: dict, dry: bool = 
     if not pub.get("ok"):
         return {"ok": False, "error": pub.get("error"), "asset": rel}
     if channel == "facebook":
-        # 페북은 쿠팡·제휴 전용 — 컨셉(책·음악) 카드는 올리지 않는다.
-        return {"ok": False, "skipped": "페이스북은 쿠팡·동종 제휴 전용 채널입니다(컨셉 카드 미게시)"}
+        # 2026-12-16: 페이스북은 제휴 후보가 있으면 그 카드를 먼저 올린다(_lane_candidates).
+        #   제휴 후보가 0건이어도 키(pages_manage_posts)는 살아 있으므로,
+        #   인스타·유튜브와 같은 검수를 통과한 컨셉 카드로 0원 발행을 연다(대표 지시 #42005).
+        res = SP.facebook_publish((caption + tail)[:5000], link=DEALS, image=pub["url"],
+                                  comment="🔗 자세히 보기: " + DEALS + "\n이 글은 제휴 링크를 포함할 수 있습니다.")
     elif channel == "threads":
         res = SP.threads_publish((caption + tail)[:500], image=pub["url"], reply="🔗 " + DEALS)
     else:
@@ -308,7 +339,8 @@ def _key_ready(channel: str) -> tuple[bool, str]:
 def _lane_candidates(channel: str, ledger: dict) -> list[dict]:
     """인스타는 대기열 레인(social_dispatch)과 같은 카드를 두 번 올리지 않도록 컨셉 카드만 쓴다.
 
-    페이스북·인스타는 쿠팡·동종 제휴 전용 — 다른 주제(책·음악·일반 콘텐츠)는 이 두 채널에 올리지 않는다.
+    페이스북·인스타는 쿠팡·동종 제휴 카드를 먼저 올린다 — 다만 2026-12-16부터 페이스북은
+    제휴 후보가 없으면 검수 통과한 컨셉 카드로 발행을 이어 간다(0원 채널 완전 개방).
     """
     if channel == "instagram":
         return []

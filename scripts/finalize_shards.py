@@ -195,11 +195,32 @@ def main() -> int:
         merged.extend(got)
 
     pop_templates, pop_carried = [], False
-    # ── 2-b) 분야 예산 소진 처리 — 이번 회차 만든 카드를 분야별로 세어 둔다(2026-12-16)
+    # ── 2-b) 분야 예산 소진 처리 — 이번 회차 '새로 만든' 카드만 센다(2026-12-16 수리)
+    #   왜: 예전에는 이월(prev) 카드·자동 대체 카드까지 this_round 에 들어와 매 회차
+    #   생산 건수가 부풀고(예: 0건 회차인데 items 4), 예산까지 소모됐다.
+    #   → id 가 이전 회차 카드와 같거나 placeholder(fallback-…) 인 것은 '새 생산'이 아니다.
     field_doc = {}
+    prev_ids = {str(it.get("id") or "") for it in (prev.get("items") or []) if isinstance(it, dict)}
+
+    def _fresh_only(items: list) -> list:
+        out, seen_f = [], set()
+        for it in (items or []):
+            if not isinstance(it, dict):
+                continue
+            iid = str(it.get("id") or "")
+            title = str(it.get("title") or "")
+            if not iid or iid.startswith("fallback-") or "이번 회차 생성이 막혀" in title:
+                continue
+            if iid in prev_ids or iid in seen_f:
+                continue
+            seen_f.add(iid)
+            out.append(it)
+        return out
+
+    this_round_all = [it for doc in shards.values() for it in ((doc.get("items") or []) if isinstance(doc, dict) else [])]
+    this_round = _fresh_only(this_round_all)
     try:
         import field_budget as FBM
-        this_round = [it for doc in shards.values() for it in ((doc.get("items") or []) if isinstance(doc, dict) else [])]
         FBM.commit(this_round or [], now)
         FBM.write_summary(now)
         field_doc = FBM.summary(now)
@@ -218,16 +239,20 @@ def main() -> int:
         pop_templates = prev["pop_templates"]
         pop_carried = True
 
+    # 생산·검수 숫자는 '이번 회차 새로 만든 카드(fresh)'만 센다 — 이월·placeholder 는 0으로.
+    #   (예전엔 merged 전체를 세서 생산 0건인 회차도 items 4·품질 0%로 찍혔다)
     counts = {}
-    for it in merged:
+    for it in this_round:
         counts[it.get("category")] = counts.get(it.get("category"), 0) + 1
-    counts["total"] = len(merged)
+    counts["total"] = len(this_round)
 
     production["counts"] = counts
     if counts_cfg:
         production["targets"] = {k: v for k, v in counts_cfg.items()}
-    production["total_this_run"] = len(merged)
-    production["quality"] = quality_block(merged)
+    production["total_this_run"] = len(this_round)
+    production["delivered_this_run"] = len(merged)          # 이번 회차 화면에 전달한 카드(이월 포함)
+    production["carried_this_run"] = len(merged) - len(this_round)
+    production["quality"] = quality_block(this_round)
     bundles = dict(production.get("bundles") or {})
     bundle_map = {
         "① 쿠팡파트너스 2트랙 18종": counts.get("coupang", 0),
