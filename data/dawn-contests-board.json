@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T02:08:55+09:00",
+ "updated_at": "2026-12-17T02:19:07+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 37,
-  "priority": 19,
+  "total": 43,
+  "priority": 22,
   "awaiting_approval": 1,
-  "ready_for_creation": 16,
+  "ready_for_creation": 19,
   "blocked": 6,
   "done": 7,
   "by_status": {
    "completed_awaiting_approval": 1,
    "submitted": 5,
-   "ready_for_creation": 16,
+   "ready_for_creation": 19,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 2,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
-   "candidate": 5
+   "candidate": 8
   },
   "unassigned_priority": 0
  },
@@ -28,8 +28,8 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 5,
-   "ready_for_creation": 4,
+   "assigned": 7,
+   "ready_for_creation": 6,
    "awaiting_approval": 0,
    "ready_for_submission": 1,
    "top": {
@@ -48,8 +48,8 @@
    "key": "faith",
    "name": "믿음 AI",
    "emoji": "🤖",
-   "assigned": 5,
-   "ready_for_creation": 5,
+   "assigned": 7,
+   "ready_for_creation": 7,
    "awaiting_approval": 0,
    "ready_for_submission": 0,
    "top": {
@@ -68,8 +68,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 10,
-   "ready_for_creation": 8,
+   "assigned": 11,
+   "ready_for_creation": 9,
    "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
@@ -88,8 +88,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 9,
-   "ready_for_creation": 7,
+   "assigned": 10,
+   "ready_for_creation": 8,
    "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T02:08:55+09:00",
+ "generated_at": "2026-12-17T02:19:07+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -238,13 +238,13 @@
    "from": "2026-12-16",
    "to": "2027-02-28"
   },
-  "candidates": 5,
+  "candidates": 8,
   "scout": {
-   "at": "2026-12-16T22:24:11+09:00",
+   "at": "2026-12-17T02:16:13+09:00",
    "sources": 32,
    "ok": 15,
-   "added": 7,
-   "candidates": 9
+   "added": 3,
+   "candidates": 8
   },
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
@@ -373,6 +373,24 @@
    "packet": ""
   },
   {
+   "id": "kr-lk-50th-logo-2026",
+   "title": "한-스리랑카 수교 50주년 기념 로고 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "d_day": "D-3",
+   "prize_krw": 1400000,
+   "prize_text": "총 $1,000 상당 (대상 $500 · 우수상 2명 각 $250)",
+   "assigned_to": [
+    "faith",
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "로고 시안·설명서 1등 프리미엄 제작 → 대표 승인 → 접수",
+   "packet": ""
+  },
+  {
    "id": "langchain-personal-agent-hackathon-2026",
    "title": "2026 LangChain Personal Agent Hackathon",
    "status": "ready_for_creation",
@@ -387,6 +405,42 @@
    "approval_required": true,
    "approved": false,
    "next_action": "대표 업무(공모전 마감 감시)를 소재로 Deep Agents 에이전트 구성 → 실행기록 5건·3분 영상 → 대표 확인·승인 → 12/21 20:00 제출",
+   "packet": ""
+  },
+  {
+   "id": "sjcu-youtuber-ai-short-2026",
+   "title": "세종사이버대학교 유튜버학과 AI숏폼 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-21T23:59:00+09:00",
+   "d_day": "D-4",
+   "prize_krw": 900000,
+   "prize_text": "총 90만원 (대상 50만 · 최우수 30만 · 우수 10만)",
+   "assigned_to": [
+    "nighthawk",
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "AI 숏폼 영상 1등 프리미엄 제작 → 대표 승인 → 유튜브 업로드·이메일 제출",
+   "packet": ""
+  },
+  {
+   "id": "yangdong-market-slogan-2026",
+   "title": "양동시장 브랜드슬로건 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-21T23:59:00+09:00",
+   "d_day": "D-4",
+   "prize_krw": 200000,
+   "prize_text": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
+   "assigned_to": [
+    "faith",
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "1등 프리미엄 슬로건 후보 3안·배경 논리 작성 → 대표 승인 → 온라인 제출",
    "packet": ""
   },
   {
@@ -666,6 +720,16 @@
    "d_day": "D-14"
   },
   {
+   "id": "scout-2026-천안시-ai-기본사회를-위한-아이디어-경진대회",
+   "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
+   "deadline_iso": "2027-01-02T23:59:00+09:00",
+   "d_day": "D-16"
+  },
+  {
    "id": "kaggle-nfl-bdb-2027",
    "title": "Kaggle NFL Big Data Bowl 2027",
    "status": "blocked_identity",
@@ -752,6 +816,16 @@
    "d_day": "D-30"
   },
   {
+   "id": "scout-lotte-design-challenge-2027",
+   "title": "LOTTE Design Challenge 2027",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
+   "deadline_iso": "2027-01-18T23:59:00+09:00",
+   "d_day": "D-32"
+  },
+  {
    "id": "cascade-greenlight-2026",
    "title": "Cascade Greenlight 2026",
    "status": "submitted",
@@ -791,6 +865,16 @@
   {
    "id": "scout-creators-ai-winter-challenge",
    "title": "Creators AI Winter Challenge",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
+   "deadline_iso": "",
+   "d_day": "마감 미확인"
+  },
+  {
+   "id": "scout-ai-agents-for-founders-challenge-h",
+   "title": "AI Agents for Founders Challenge — HETIC 2026",
    "status": "candidate",
    "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
    "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
