@@ -46,6 +46,9 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 SOURCE = os.path.join(DATA, "dawn-contests.json")
 BOARD = os.path.join(DATA, "dawn-contests-board.json")
+# 같은 공모전을 하루에 몇 번씩 다시 '만드는' 낭비를 막는 장부(2026-12-16 대표 지시 "쓸데없이 양만 찍어내고").
+PRODUCED = os.path.join(DATA, "dawn-contests-produced.json")
+FRESH_HOURS = 24          # 한 번 패키지를 만든 공모전은 24시간 동안 다시 만들지 않는다
 KST = timezone(timedelta(hours=9))
 
 # ── 4종 ─────────────────────────────────────────────────────────────────────
@@ -371,8 +374,64 @@ def bank_card(item: dict, now: datetime | None = None) -> dict:
 
 
 def bank_cards(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
-    """1순위 dawn 공모전 → 생산 은행 카드(정렬 유지)."""
-    return [bank_card(x, now) for x in priority_items(now, doc)]
+    """생산 대상 dawn 공모전 → 생산 은행 카드. **제작 착수(ready_for_creation)만** 만든다.
+
+    이미 완성본이 있는 건(completed_awaiting_approval)은 다시 만들지 않는다 — 그건 대표 승인 문제다.
+    """
+    out = []
+    for x in priority_items(now, doc):
+        if str(x.get("status") or "") != "ready_for_creation":
+            continue
+        out.append(bank_card(x, now))
+    return out
+
+
+# ── 중복 생성 방지 장부 ────────────────────────────────────────────────────
+def load_produced(path: str | None = None) -> dict:
+    doc = _load(path or PRODUCED, {})
+    if not isinstance(doc, dict) or not isinstance(doc.get("items"), dict):
+        return {"schema": 1, "items": {}}
+    return doc
+
+
+def mark_produced(dawn_ids, now: datetime | None = None, card_ids=None, path: str | None = None) -> dict:
+    """이번 회차에 실제로 패키지를 만든 공모전 id 를 기록한다(사람이 아니라 생산 코드가 남기는 실행 기록)."""
+    now = now or now_kst()
+    path = path or PRODUCED
+    doc = load_produced(path)
+    for i, did in enumerate([d for d in (dawn_ids or []) if d]):
+        rec = doc["items"].setdefault(str(did), {"count": 0})
+        rec["count"] = int(rec.get("count") or 0) + 1
+        rec["last_at"] = now.isoformat(timespec="seconds")
+        if card_ids and i < len(card_ids):
+            rec["last_card"] = str(card_ids[i])
+    doc["updated_at"] = now.isoformat(timespec="seconds")
+    doc["rule"] = f"한 공모전 패키지는 {FRESH_HOURS}시간 안에 다시 만들지 않는다(중복 생성 방지)"
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+    return doc
+
+
+def _minutes_ago(stamp: str, now: datetime) -> float:
+    try:
+        at = datetime.fromisoformat(str(stamp))
+    except Exception:                                             # noqa: BLE001
+        return 1e9
+    if at.tzinfo is None:
+        at = at.replace(tzinfo=KST)
+    return max(0.0, (now - at).total_seconds() / 60.0)
+
+
+def fresh(dawn_id: str, now: datetime | None = None, doc: dict | None = None) -> bool:
+    """최근 FRESH_HOURS 안에 이미 패키지를 만든 공모전인가."""
+    rec = ((doc or load_produced()).get("items") or {}).get(str(dawn_id)) or {}
+    if not rec.get("last_at"):
+        return False
+    return _minutes_ago(rec["last_at"], now or now_kst()) < FRESH_HOURS * 60
 
 
 def merge_into_bank(bank: list, now: datetime | None = None, doc: dict | None = None) -> list:
@@ -389,10 +448,14 @@ def lead(covered: list, bank_by_id: dict, chosen: set, need_n: int, slot: int = 
     """이번 회차 공모전 목록의 **맨 앞**에 dawn 1순위를 세운다(회차마다 다른 건이 돌아가게).
 
     covered 는 [(트랙, 카드)] — 남는 칸은 기존 커버리지로 채운다.
+    24시간 안에 이미 만든 공모전은 건너뛴다 — 같은 작품을 하루에 여러 번 찍어내지 않는다.
     """
     if need_n <= 0:
         return covered, chosen
+    now = now or now_kst()
+    ledger = load_produced()
     picks = [o for o in (bank_by_id.get(c["id"]) for c in bank_cards(now)) if isinstance(o, dict)]
+    picks = [o for o in picks if not fresh(o.get("dawn_id") or "", now, ledger)]
     if not picks:
         return covered, chosen
     start = int(slot or 0) % len(picks)
@@ -539,6 +602,13 @@ def verify(now: datetime | None = None) -> int:
         if st in PRIORITY_STATUSES and not apps_of(x):
             problems.append(f"{x.get('id')}: assigned_to 를 4종 키로 해석하지 못했습니다")
     c = counts(now, doc)
+    # 중복 생성 방지 장부 — 원본에 없는 id·깨진 시간이 있으면 생산이 엉뚝한 곳으로 간다.
+    led = load_produced()
+    for did, rec in (led.get("items") or {}).items():
+        if did not in {x.get("id") for x in every}:
+            problems.append(f"생산 장부에 원본에 없는 id: {did}")
+        if rec.get("last_at") and _minutes_ago(rec["last_at"], now) > 60 * 24 * 30:
+            problems.append(f"생산 장부 시간이 30일 넘음: {did} ({rec.get('last_at')})")
     print(f"[공모전 검증] 전체 {c['total']}건 · 1순위 {c['priority']}건 "
           f"(승인 대기 {c['awaiting_approval']} · 제작 {c['ready_for_creation']})")
     for r in summary(now, doc)["by_app"]:

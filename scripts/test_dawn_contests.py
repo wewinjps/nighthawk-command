@@ -124,7 +124,9 @@ def t_production() -> None:
     print("\n③ 회차 생산 — dawn 패키지가 나오고 승인 대기로 멈춤")
     old_count, old_enabled = dict(PB.CATEGORY_COUNT), PB.FIELD_ENABLED
     old_classic = PB.build_classic_demand
+    old_prod = DC.PRODUCED
     PB.build_classic_demand = lambda slot, now: []      # 테스트는 외부 조회·캐시 쓰기를 하지 않는다
+    DC.PRODUCED = os.path.join(tempfile.mkdtemp(prefix="dc-produced-"), "produced.json")
     try:
         PB.CATEGORY_COUNT = {"content": 0, "storefront": 0, "contest": 1, "growth": 0,
                              "youtube": 0, "coupang": 0, "affiliate": 0, "brief": 0}
@@ -144,7 +146,14 @@ def t_production() -> None:
                   f"slot {slot}: 업로드 계획이 '대표 승인 대기'")
             check("제출 잠금" in card["body"], f"slot {slot}: 본문에 제출 잠금 안내")
         check(len(set(ids)) == len(ids), f"회차마다 다른 공모전({len(set(ids))}종)")
+        # 착수 대상은 4건 — 회차를 더 돌려도 이미 만든 공모전은 다시 만들지 않는다(중복 생성 금지)
+        more = []
+        for slot in range(4, 10):
+            more += [x["id"] for x in PB.build_production(slot, NOW) if x.get("dawn_id")]
+        check(len(more) <= 1, f"착수 4건을 넘겨 다시 만든 dawn 카드가 없다 (추가 {len(more)}건)")
+        check(not (set(more) & set(ids)), f"이미 만든 공모전 재생산 0건 (겹침 {sorted(set(more) & set(ids))})")
     finally:
+        DC.PRODUCED = old_prod
         PB.build_classic_demand = old_classic
         PB.CATEGORY_COUNT = old_count
         PB.FIELD_ENABLED = old_enabled

@@ -7150,6 +7150,13 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         row.update(extra)
         row["quality"] = quality_of(row)
         items.append(row)
+        # 🏆 1순위 공모전을 실제로 패키지로 만들었으면 장부에 남긴다 —
+        #    같은 공모전을 24시간 안에 또 찍어내지 않게 하는 근거(2026-12-16).
+        if category == "contest" and o.get("dawn_id") and DC is not None:
+            try:
+                DC.mark_produced([o["dawn_id"]], now, [row["id"]])
+            except Exception:                        # noqa: BLE001 - 장부 실패로 회차를 멈추지 않는다
+                pass
 
     # 고전 완역 — 이번 회차 인기순 상위 고전 2종(2026-12-13 지시). 실패하면 기존 고정 카드로 내려간다.
     classic_cards = build_classic_demand(slot, now)
