@@ -42,6 +42,10 @@ try:                                                     # 2026-12-16 대표 지
     import hero_layout as HL  # noqa: E402 - 상단이미지·팩트분할·진입로·사이트별 규정
 except Exception:                                        # noqa: BLE001 - 없어도 채점은 돈다
     HL = None
+try:                                                     # 2026-12-16 대표 지시 #43570·#43583
+    import premium_gate as PG  # noqa: E402 - 1등 프리미엄 기준(배점 1:1·실제 근거·허접/자리표시 금지)
+except Exception:                                        # noqa: BLE001 - 없어도 기본 채점은 돈다
+    PG = None
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 KST = timezone(timedelta(hours=9))
@@ -236,6 +240,17 @@ def score100(it):
         if conv_missing:
             got = min(got, 92)
             missing.append("제휴 포맷 미달 — " + ", ".join(conv_missing[:3]))
+
+    # ── 🏆 1등 프리미엄 게이트 (2026-12-16 대표 지시 #43570·#43583) ──────────────
+    #   "목표는 1등이야. 허접한 거 만들지마 오로지 최고의 고퀄. 최상의 내용. 프리미엄급으로 진행시켜"
+    #   공모전 카드는 ① 심사 배점표·평가 기준 1:1 대응 ② 요강(마감·자격·형식) 대응
+    #   ③ 실제 근거(수치·출처) ④ 추상적 미사여구·자리표시 0건 ⑤ 1,200자 이상을 모두 갖춰야 100점.
+    #   하나라도 빠지면 88점 상한 → 승인대기·발행이 아니라 재생성·보완 대상이 된다.
+    if PG is not None and str(it.get("category") or "") == "contest":
+        pg = PG.check(it)
+        if not pg.get("ok"):
+            got = min(got, 88)
+            missing.append("1등 프리미엄 미달 — " + ", ".join(pg.get("missing") or [])[:4])
 
     # ── 레이아웃 게이트 (2026-12-16 대표 지시 #41701) ─────────────────────────────
     #   "팔려는제품 대표이미지가 상단에 · 클릭하면 바로구매 가능 진입로 · 팩트를 나눠 보기쉽게
@@ -440,6 +455,17 @@ def collect():
             continue                              # 이미 닫은 공모전 — 새 ID로 다시 만들어져도 큐 제외
         if it.get("blocked_note"):
             rec["reason"] = str(it.get("blocked_note"))
+        # 🏆 1등 프리미엄 잠금 (2026-12-16 대표 지시 #43570·#43583) — 공모전은 100점이 아니면
+        #   '승인대기'도 '돌파 대기'도 아니다. 사람 손 이야기를 하기 전에 먼저 다시 만든다.
+        if str(it.get("category") or "") == "contest" and sc < PASS_LINE:
+            rec["reason"] = "1등 프리미엄 미달 — " + (" · ".join(map(str, miss))[:120] or "100점 미만")
+            rec["fix_cmd"] = fix_cmd(it)
+            rec["gate"] = "premium"
+            if sc >= REGEN_LINE:
+                regen.append(rec)
+            else:
+                hold.append(rec)
+            continue
         if needs_external(it):
             rec["reason"] = str(it.get("blocked_note") or reason_of(it))
             rec["fix_cmd"] = fix_cmd(it)
@@ -495,6 +521,17 @@ def collect():
             "3차 교차검수 — 다른 두뇌가 실제 구매 수요·적합성·전환 경로·허구 여부를 재판정(factory_engines·captain-ai)",
         ],
         "rule": "100점만 발행 · 80~99점은 캡틴 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle",
+        "premium": {
+            "rule": ((PG.RULE_KO if PG is not None else
+                      "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. "
+                      "주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과.")),
+            "en": (PG.RULE_EN if PG is not None else ""),
+            "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
+            "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
+            "contest_checked": sum(1 for it in items if isinstance(it, dict)
+                                   and str(it.get("category") or "") == "contest"),
+            "contest_locked": len([r for r in (regen + hold) if r.get("gate") == "premium"]),
+        },
         "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
         "stages": [
             {"key": "brief", "label": "피클 지시·100점 검수", "role": "피클",

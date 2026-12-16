@@ -306,6 +306,22 @@ def _body(item: dict, platform_note: str, key: str = "") -> str:
     return body + tail
 
 
+def _premium_ready(rec: dict) -> tuple[bool, list]:
+    """공모전 카드가 '승인대기'로 올라갈 자격인가 — 100점 + 1등 프리미엄 기준(2026-12-16 #43570·#43583).
+
+    "목표는 1등이야. 허접한 거 만들지마" — 100점 미만이거나 추상적 미사여구·자리표시·
+    배점 미대응 카드는 승인대기로도 올리지 않고 재생성·보완으로 돌린다.
+    """
+    try:
+        import quality100 as Q
+        sc, miss = Q.score100(rec)
+    except Exception as exc:                             # noqa: BLE001 - 게이트를 못 돌리면 올리지 않는다(보수적)
+        return False, [f"품질 게이트 확인 불가({type(exc).__name__})"]
+    if int(sc) < int(getattr(Q, "PASS_LINE", 100)) or miss:
+        return False, (list(miss) or [f"{sc}점(100점 미만)"])
+    return True, []
+
+
 def load_queue() -> dict:
     q = _load(QUEUE, {})
     if not isinstance(q, dict):
@@ -535,7 +551,7 @@ def build(content: dict | None = None) -> dict:
             apid = (f"ap-{date.replace('-', '')}-{slot:04d}-"
                     f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}")
             if title0 and apid not in old:
-                old[apid] = {
+                rec = {
                     "id": apid, "created_at": now.isoformat(timespec="seconds"),
                     "status": "승인대기",          # '대기'가 아니다 — 자동 발행 대상이 아니다
                     "platform": "🏆 대표 승인 대기(제출 금지)", "platform_key": "ceo_approval",
@@ -550,7 +566,19 @@ def build(content: dict | None = None) -> dict:
                     "dawn_id": it.get("dawn_id") or "", "deadline": it.get("deadline") or it.get("when") or "",
                     "blocked_note": it.get("blocked_note") or "", "source_track": it.get("track") or "",
                 }
-                approval_locked += 1
+                # 🏆 1등 프리미엄 잠금 — 100점 + 배점 1:1·실제 근거·미사여구/자리표시 0건을 갖춘 완성본만 승인대기.
+                ok, miss = _premium_ready(rec)
+                if ok:
+                    rec["status"] = "승인대기"
+                    rec["approval_state"] = "awaiting_ceo"
+                    approval_locked += 1
+                else:
+                    rec["status"] = "재생성"
+                    rec["approval_state"] = "regenerate"
+                    rec["premium_missing"] = [str(m)[:120] for m in miss[:5]]
+                    rec["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 아님. 배점표 1:1 대응·실제 근거·"
+                                   "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
+                old[apid] = rec
             continue
         # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
         plats = _platforms_for(it)
@@ -641,6 +669,19 @@ def build(content: dict | None = None) -> dict:
             made += 1
         if made >= NEW_PER_RUN:
             break
+
+    # ── 2-3. 이미 '승인대기'로 쌓인 공모전 카드도 매 회차 1등 프리미엄 기준으로 다시 본다 ──
+    #   2026-12-16 대표 지시 #43570·#43583 — 100점 미만·허접 초안은 승인대기에 두지 않는다.
+    for x in list(old.values()):
+        if x.get("status") != "승인대기" or str(x.get("category") or "") != "contest":
+            continue
+        ok, miss = _premium_ready(x)
+        if not ok:
+            x["status"] = "재생성"
+            x["approval_state"] = "regenerate"
+            x["premium_missing"] = [str(m)[:120] for m in miss[:5]]
+            x["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 해제. 배점표 1:1 대응·실제 근거·"
+                         "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
 
     # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())

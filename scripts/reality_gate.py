@@ -209,6 +209,10 @@ def check_text(title: str, body: str, *, kind: str = "", category: str = "",
             after = txt[m.end():m.end() + 14]
             if re.search(r"없이|없음|않|금지|쓰지|단정하지|아니", before + " " + after):
                 continue
+            # 2026-12-16 대표 지시 #43570·#43583 — "목표는 무조건 1등"은 보증이 아니라 제작 목표 선언이다.
+            #   (소비자에게 파는 글의 '무조건 1등' 보증은 그대로 막는다.)
+            if m.group(0).replace(" ", "") == "무조건1등" and "목표" in before[-12:]:
+                continue
             add("block", "overpromise", f"과장·보증 표현({label}): '{m.group(0)[:30]}'")
             break
 

@@ -78,6 +78,25 @@ SYNC_TARGETS = [
     "nighthawk-command/data/focus-mode.json",
 ]
 
+# 🏆 1등 프리미엄 기준 (2026-12-16 대표 지시 #43570·#43583) — 집중 모드의 전 공모전 공통 품질 기준.
+#   "목표는 1등이야. 허접한 거 만들지마 오로지 최고의 고퀄. 최상의 내용. 프리미엄급으로 진행시켜"
+try:
+    import premium_gate as PG
+except Exception:                                             # noqa: BLE001
+    PG = None
+QUALITY_STANDARD = {
+    "rule": (PG.RULE_KO if PG is not None else
+             "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. "
+             "주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과."),
+    "en": (PG.RULE_EN if PG is not None else
+           "Target: 1st place only — premium quality only, zero generic filler."),
+    "gate": ("공모전은 100점 미만·프리미엄 미달이면 '승인대기'로도 올리지 않고 재생성·보완한다 "
+             "(quality100 · premium_gate · pending_publish)."),
+    "applies_to": ["daebbang", "faith", "nighthawk", "dawn", "world", "captain"],
+    "since": "2026-12-16",
+    "source": "대표 지시 #43570·#43583 · scripts/premium_gate.py",
+}
+
 DEFAULT = {
     "schema": 1,
     "contest_only": True,
@@ -94,6 +113,7 @@ DEFAULT = {
         "auto_social": False,
         "note": "공모전 산출물은 완성본+승인대기로만 쌓는다. 제출·발송·게시는 대표 승인 뒤 사람이 한다.",
     },
+    "quality_standard": QUALITY_STANDARD,
     "discovery": {
         "enabled": True,
         "daily_max_new": 8,
@@ -178,6 +198,7 @@ def synced_copy(doc: dict | None = None) -> dict:
         "by": doc.get("by", ""),
         "banner": banner(doc),
         "approval": doc.get("approval") or DEFAULT["approval"],
+        "quality_standard": doc.get("quality_standard") or DEFAULT["quality_standard"],
         "paused_categories": doc.get("paused_categories") or list(PAUSED_CATEGORIES),
         "active_categories": doc.get("active_categories") or list(ACTIVE_CATEGORIES),
         "source": "nighthawk-command/data/focus-mode.json",
@@ -247,6 +268,9 @@ def verify() -> int:
                 problems.append(f"approval.{k} 는 false 여야 합니다(자동 외부행동 금지)")
         if ap.get("required") is not True:
             problems.append("approval.required 는 true 여야 합니다(승인 잠금)")
+        qs = doc.get("quality_standard") or {}
+        if "1등" not in str(qs.get("rule") or ""):
+            problems.append("quality_standard.rule 이 없습니다(1등 프리미엄 기준 — 대표 지시 #43570·#43583)")
         paused = set(doc.get("paused_categories") or [])
         if "contest" in paused:
             problems.append("paused_categories 에 contest 가 들어 있습니다(집중 모드 목적과 모순)")

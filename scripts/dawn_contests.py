@@ -46,6 +46,11 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 SOURCE = os.path.join(DATA, "dawn-contests.json")
 BOARD = os.path.join(DATA, "dawn-contests-board.json")
+# 🏆 1등 프리미엄 기준 (2026-12-16 대표 지시 #43570·#43583) — 생산 은행·품질 게이트와 같은 문장을 쓴다.
+try:
+    import premium_gate as PG
+except Exception:                                             # noqa: BLE001 - 없어도 카드는 만든다
+    PG = None
 # 같은 공모전을 하루에 몇 번씩 다시 '만드는' 낭비를 막는 장부(2026-12-16 대표 지시 "쓸데없이 양만 찍어내고").
 PRODUCED = os.path.join(DATA, "dawn-contests-produced.json")
 FRESH_HOURS = 24          # 한 번 패키지를 만든 공모전은 24시간 동안 다시 만들지 않는다
@@ -285,7 +290,7 @@ def card_for(item: dict, app: str, now: datetime | None = None) -> dict:
     elif st == "ready_for_submission":
         action = "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)"
     else:
-        action = "1등 출품 패키지 제작 착수(마감 역산 일정) — 완성 후 대표 확인·승인 대기"
+        action = "1등 출품 패키지 제작 착수(배점표 1:1·최상급 프리미엄·100점 검수·마감 역산 일정) — 완성 후 대표 확인·승인 대기"
     return {
         "id": "dawn-" + str(item["id"]),
         "title": "🏆 " + str(item.get("title") or item["id"]),
@@ -342,8 +347,14 @@ def _body(item: dict, now: datetime | None = None) -> str:
     if item.get("packet"):
         lines.append(f"**패키지 폴더** `{item['packet']}`")
     lines.append("**이번 회차 작업 순서** ① 공고 요건·마감·권리 조항을 원문에서 다시 확인 "
-                 "② 배점표 항목과 1:1로 대응하는 출품물 제작(0원 도구만) "
-                 "③ 100점 검수(규격·오탈자·권리 고지) ④ **완성본을 대표 확인 목록에 올리고 멈춘다**")
+                 "② 심사 배점표 항목과 1:1로 대응하는 최상급 프리미엄 출품물 제작(0원 도구만) "
+                 "③ 100점 검수(규격·오탈자·권리 고지·배점 대응) — **100점 미만이면 승인대기 금지·재생성** "
+                 "④ **완성본을 대표 확인 목록에 올리고 멈춘다**")
+    # 🏆 1등 프리미엄 기준 (2026-12-16 대표 지시 #43570·#43583) — 전 공모전 카드 공통 지시문.
+    lines.append(PG.prompt_block() if PG is not None else
+                 "**1등 프리미엄 기준** 목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·"
+                 "자리표시 금지. 주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과. "
+                 "100점 미만이면 승인대기로 올리지 않고 다시 쓴다.")
     if approval["approved"]:
         lines.append(f"**대표 승인** {approval['approved_at']} · {approval['approved_by']} — 승인 기록이 있는 항목입니다. "
                      "제출은 사람이 접수 화면에서 확인하며 진행합니다.")

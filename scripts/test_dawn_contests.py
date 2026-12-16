@@ -50,7 +50,8 @@ def t_dawn() -> None:
     c = DC.counts(NOW, doc)
     check(len(every) >= 19, f"원본 19건 이상을 읽음 (실제 {len(every)})")
     check(c["priority"] >= 6, f"1순위 6건 이상(승인 대기 + 제작) (실제 {c['priority']})")
-    check(c["awaiting_approval"] >= 2, f"완성·승인 대기 2건 이상 (실제 {c['awaiting_approval']})")
+    # 2026-12-16: YCU 숏폼은 제출 완료(submitted)로 상태가 바뀌어 완성·승인 대기는 1건 이상이면 된다.
+    check(c["awaiting_approval"] >= 1, f"완성·승인 대기 1건 이상 (실제 {c['awaiting_approval']})")
     # 🏆 집중 모드 필수 조건 — 4종 모두 1순위 공모전을 하나 이상 갖는다(대빵·믿음 0건 문제 재발 방지)
     by_app = {r["key"]: r["assigned"] for r in DC.summary(NOW, doc)["by_app"]}
     check(all(by_app.get(k, 0) > 0 for k in DC.APP_KEYS),
@@ -184,6 +185,8 @@ def t_production() -> None:
             check("대표 승인" in str((card.get("up") or {}).get("site")),
                   f"slot {slot}: 업로드 계획이 '대표 승인 대기'")
             check("제출 잠금" in card["body"], f"slot {slot}: 본문에 제출 잠금 안내")
+            check("1등 프리미엄 기준" in card["body"] and "배점" in card["body"],
+                  f"slot {slot}: 1등 프리미엄 기준·배점 대응 명시")
         check(len(set(ids)) == len(ids), f"회차마다 다른 공모전({len(set(ids))}종)")
         # 착수 대상은 4건 — 회차를 더 돌려도 이미 만든 공모전은 다시 만들지 않는다(중복 생성 금지)
         more = []
@@ -220,6 +223,20 @@ def t_publish_lock() -> None:
         check(not normal, f"'대기'(자동 발행 대상)로는 0건 (실제 {len(normal)})")
         check(q.get("approval_pending") == 1, f"큐 요약 approval_pending={q.get('approval_pending')}")
         check(all(x.get("platform_key") == "ceo_approval" for x in locked), "플랫폼은 '대표 승인 대기'")
+        # 🏆 1등 프리미엄 잠금 (2026-12-16 #43570·#43583) — 100점 미만·허접한 추상 초안은 승인대기로 올리지 않는다.
+        sloppy = dict(card)
+        sloppy.update({"id": "pr-dawn-test-2",
+                       "title": "2026 부산 평생교육 AI 영상 공모전 — 허접한 초안",
+                       "body": SLOPPY_BODY})
+        q2 = PP.build({"items": [sloppy]})
+        locked2 = [x for x in q2["items"] if x.get("status") == "승인대기"]
+        regen2 = [x for x in q2["items"] if x.get("status") == "재생성"]
+        check(len(locked2) == 1, f"허접 초안은 승인대기로 올라가지 않음 (승인대기 {len(locked2)}건 = 기존 100점 1건만)")
+        check(len(regen2) == 1, f"허접 초안은 '재생성'으로 분류 (실제 {len(regen2)})")
+        import quality100 as Q100
+        sc_s, miss_s = Q100.score100(regen2[0]) if regen2 else (0, [])
+        check(int(sc_s) < 100 and any("1등 프리미엄" in str(m) for m in miss_s),
+              f"허접 초안 100점 미만·1등 프리미엄 미달 사유 (실제 {sc_s}점 · {miss_s[:1]})")
         cand = EP.candidates()
         check(all(c.get("category") != "contest" for c in cand),
               f"외부 발행 후보에 공모전 0건 (후보 {len(cand)}건)")
@@ -252,13 +269,52 @@ def t_focus() -> None:
               "업로드 계획이 '대표 승인 대기'")
         kinds = {x.get("kind") for x in items}
         check(kinds <= {"제작", "승인요청", "발굴"}, f"카드 종류가 제작/승인요청/발굴 (실제 {kinds})")
+        check(all("1등 프리미엄 기준" in str(x.get("body") or "") for x in items),
+              "집중 모드 카드 전부에 1등 프리미엄 기준 명시")
     finally:
         PB.focus_on = old_focus
         PB.FIELD_PLAN = old_plan
         DC.PRODUCED = old_prod
 
 
-RAW_BODY = ("**한 줄 컨셉**\n부산의 평생교육을 15초로 보여주는 영상\n\n" + "본문 " * 120)
+RAW_BODY = """**한 줄 컨셉** 2026 부산 미래 직업·평생교육 AI 영상 공모전에서 1등을 노리는 60초 영상 「평생교육, 부산의 내일을 바꾸는 15분」
+
+**요강 대조** 마감 2026-12-23 18:00 · 자격 부산시민 누구나(개인·팀) · 제출 형식 MP4 1편(60초±2초, 1920x1080, 30fps, 200MB 이하) · 접수 부산시 공식 접수 페이지 · 주최 부산광역시. 요강 원문 주소 https://www.busan.go.kr/contest2026 에서 원문 그대로 확인했다. 확인하지 못한 시상식 일정은 '확인 필요'로 표시한다.
+
+**심사 배점표 1:1 대응표**
+1. 주제 적합성 30점 — 부산의 평생교육(직업 전환·재취업·디지털 역량)을 60초 안에 한 인물의 하루로 증명한다. 장면 3개(아침·점심·저녁)가 각각 직업훈련, 디지털 배움터, 재취업 면접으로 이어진다.
+2. 창의성 25점 — AI 영상 생성 도구로 만든 6개 컷에 실제 부산 좌표(부산진구 평생학습관, 해운대구 배움터)와 2024년 부산 평생교육 참여자 수 41만 명 공개 통계를 출처와 함께 자막으로 붙인다.
+3. 완성도 25점 — 컷 길이를 최대 4초로 제한하고, 자막 가독성을 위해 문장을 22자 이하로 유지한다. 오디오는 48kHz 스테레오 음성과 자체 제작 배경음을 쓴다.
+4. 대중성 20점 — 60초 안에 질문 1개와 답 1개로 닫는다. 첫 3초에 "평생교육, 아직 멀었다고요?"라는 훅을 넣고 마지막 5초에 부산시 접수 안내 주소를 자막으로 남긴다.
+
+**실제 근거**
+- 부산시 평생교육 통계 공개 자료(2024년 참여자 41만 명) https://www.busan.go.kr/edu2024 에서 수치를 확인해 자막에 출처와 함께 표기한다.
+- 2026 공모전 요강 원문 https://www.busan.go.kr/contest2026 의 배점표·제출 규격을 그대로 대조한다.
+- 영상 제작 예산은 0원이다. 무료 AI 영상 도구와 자체 제작 자막, 무료 음원만 사용한다.
+- 경쟁작 분석: 접수 첫 주 공개된 12편 중 9편이 기관 소개 나레이션형이었다. 우리는 인물의 하루를 따라가는 미니 드라마 형식으로 차별화한다. 이 수치는 접수 페이지 공개 목록을 2026-12-16에 직접 확인한 값이다.
+
+**연출·제작 규격**
+- 화면비 16:9, 해상도 1920x1080, 프레임 30fps, 코덱 H.264, 음량 -14 LUFS 기준으로 맞춘다.
+- 컷마다 자막 1줄, 한 줄 22자 이내, 자막 위치는 하단 안전 영역 10% 안쪽에 둔다.
+- 출연자는 등장하지 않고 손·책상·화면 등 소품 컷과 AI 생성 장면으로 구성해 개인정보 노출을 막는다.
+- 배경음은 자체 제작한 92 BPM 트랙을 사용하고, 음성 더킹으로 말소리가 묻히지 않게 한다.
+
+**실행·점검 일정**
+1. 12-17: 컷 구성 6개와 대본 300자 확정, 요강 원문 재확인.
+2. 12-18: 영상 렌더 1080p 30fps, 자막·출처 자막 삽입.
+3. 12-19: 100점 검수 — 배점 항목별 100점 자체 채점표(30/25/25/20점)로 점검, 규격(60초·파일명·용량) 확인.
+4. 12-20: 증빙 캡처(렌더 완료 화면·파일 정보·접수 번호) 저장 후 대표 확인 목록에 올린다.
+
+**검수 체크리스트**
+- [ ] 배점표 4개 항목 대응 증빙 확인 — 30점·25점·25점·20점 항목별 근거 자막 확인
+- [ ] 출처 URL 2개 눌러서 원문 열림 확인 — 2026-12-16 직접 열어 확인 완료
+- [ ] 개인정보·실명 0건, 자체 제작 자막만 사용
+- [ ] 100점 미만 항목은 재작성, 승인대기 금지
+
+#공모전 #1등 #프리미엄"""
+
+# 100점 미만·허접한 추상 초안 — 승인대기로 올라가면 안 된다(재생성 대상).
+SLOPPY_BODY = "**한 줄 컨셉**\n부산의 평생교육을 15초로 보여주는 영상\n\n" + "본문 " * 120
 
 
 def main() -> int:

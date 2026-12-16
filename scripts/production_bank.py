@@ -73,6 +73,14 @@ try:
 except Exception:                                     # noqa: BLE001 - 파일이 없어도 회차는 돈다
     DC = None
 
+# 🏆 1등 프리미엄 기준 (2026-12-16 대표 지시 #43570·#43583) — "목표는 1등이야. 허접한 거 만들지마
+#   오로지 최고의 고퀄. 최상의 내용. 프리미엄급으로 진행시켜". 생산 프롬프트·품질 게이트·
+#   승인대기 잠금이 같은 문장을 쓰도록 premium_gate 한 곳에서 읽는다.
+try:
+    import premium_gate as PG
+except Exception:                                     # noqa: BLE001 - 없어도 회차는 돈다
+    PG = None
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 무인 수익 콘텐츠·카피 (16종 중 회차마다 10건)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -5980,6 +5988,15 @@ def quality_of(it: dict) -> dict:
             missing.append("본문 + 댓글창 제휴 링크(클릭 작동 https)")
     else:
         missing.append("실행·점검 단계")
+    # 🏆 1등 프리미엄 기준 (2026-12-16 대표 지시 #43570·#43583) — 공모전 카드는 프리미엄 미달이면 88점 상한.
+    if str(it.get("category") or "") == "contest" and PG is not None:
+        try:
+            pg = PG.check(it)
+            if not pg.get("ok"):
+                score = min(score, 88)
+                missing.append("1등 프리미엄 미달 — " + ", ".join(pg.get("missing") or [])[:3])
+        except Exception:                                # noqa: BLE001 - 게이트 오류가 채점을 멈추지 않는다
+            pass
     return {"score": score, "pass": score >= QUALITY_PASS, "missing": missing,
             "chars": len(body)}
 
@@ -6200,11 +6217,13 @@ def _contest_head(o: dict, now: datetime) -> str:
 
 
 def _contest_body(o: dict, body: str | None = None) -> str:
-    """모든 공모전 패키지에 0원 예산·권리 고지·권리 이전형 게이트를 빠짐없이 붙인다.
+    """모든 공모전 패키지에 0원 예산·권리 고지·권리 이전형 게이트·1등 프리미엄 기준을 빠짐없이 붙인다.
 
     2026-12-11 대표 지시: 모든 출품작에 지적재산권·아이디어·사업권·법적 승계권이 창작자에게
     100% 있음을 증명하는 문구를 넣고, 주최 측에 권리가 넘어가는 공모전은 대표 승인 없이 진행하지 않는다.
     문구 원본은 data.js 의 NH.ipPolicy · autopilot.js 의 IP_GUARD 와 같다(셋을 함께 고친다).
+    2026-12-16 대표 지시 #43570·#43583: "목표는 1등이야. 허접한 거 만들지마" — 모든 공모전 카드에
+    1등 프리미엄 기준(배점표 1:1·요강·실제 근거·미사여구/자리표시 금지·100점 미만 승인대기 금지)을 붙인다.
     """
     body = o["body"] if body is None else body
     if "0원 예산" not in body:
@@ -6218,6 +6237,16 @@ def _contest_body(o: dict, body: str | None = None) -> str:
     # 공모전 카드는 누가 무엇을 남기는지 없으면 1등작이 아니라 '아이디어 메모'로 끝나므로 전 카드에 붙인다.
     if CP is not None and CP.ROLES_MARK not in body:
         body += "\n\n" + CP.roles_block(o.get("title", ""))
+    # 🏆 1등 프리미엄 기준 — 전 공모전 카드 공통 지시문.
+    pm = "1등 프리미엄 기준"
+    if pm not in body:
+        if PG is not None:
+            body += "\n\n" + PG.prompt_block()
+        else:
+            body += ("\n\n**1등 프리미엄 기준 — 전 공모전 공통**\n"
+                     "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. "
+                     "주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과.\n"
+                     "100점 미만이면 승인대기로 올리지 않고 다시 쓴다.")
     return body
 
 
@@ -6431,12 +6460,14 @@ def _store_price_body(o: dict, slot: int, track: str, now: datetime) -> str:
 
 
 def _contest_review_body(o: dict, slot: int, track: str, now: datetime) -> str:
-    """2겹 — 심사위원 예상 질문·답변 골격·발표 구성 팩."""
+    """2겹 — 심사위원 예상 질문·답변 골격·발표 구성 팩(목표는 1등·배점 1:1 대응)."""
     title = o["title"]
     prize = o.get("prize") or "공고 원문 확인"
     state = o.get("state") or "공고 원문 확인"
     return "\n".join([
-        f"**이 카드에서 하는 일** 「{title}」 출품 초안을 심사장에서 방어합니다. 예상 질문 10개와 답변 골격, 3분 발표 구성을 미리 만들어 둡니다.",
+        f"**이 카드에서 하는 일** 「{title}」 출품 초안을 **1등 목표로** 심사장에서 방어합니다. "
+        "배점표 항목을 1:1로 겨냥한 예상 질문 10개와 답변 골격, 3분 발표 구성을 미리 만들어 둡니다. "
+        "허접한 초안·일반론·추상적 미사여구는 쓰지 않고, 100점 미만이면 승인대기로 올리지 않고 다시 씁니다.",
         f"**현재 상태** 상금 {prize} · {state}",
         "",
         "**예상 질문 10개(유형별 2개)**",
@@ -6472,6 +6503,7 @@ def _contest_review_body(o: dict, slot: int, track: str, now: datetime) -> str:
         "- [ ] 실명·연락처 등 개인정보가 본문에 남아 있지 않은지",
         "- [ ] 확인하지 않은 수치에 가정 표기",
         "- [ ] 다른 사람 이미지·글 미사용(자체 제작분만)",
+        "- [ ] 배점표 항목별 1:1 대응·실제 근거(수치·출처) 100점 확인 — 미달이면 승인대기 금지, 재생성",
         "- [ ] 발표 시간 초과 없음(연습 2회)",
         "- [ ] 권리 이전 조항 확인(있으면 대표 승인 전 제출 금지)",
     ])
@@ -7069,11 +7101,17 @@ def _focus_card(app: str, item: dict | None, slot: int, now: datetime,
                  else f"🏆 {item.get('title')} — {label} 검수·승인 요청")
         body = bank.get("body") or ""
         body += ("\n\n**이번 회차 작업(" + label + ")** "
-                 + ("① 공고 요건·배점표를 원문에서 다시 대조 ② 배점 항목과 1:1로 대응하는 출품물 제작(0원 도구만) "
-                    "③ 규격·오탈자·권리 고지 100점 검수 ④ 완성본을 대표 확인 목록에 올리고 멈춘다"
+                 + ("① 공고 요건·배점표를 원문에서 다시 대조 ② 배점 항목과 1:1로 대응하는 최상급 프리미엄 출품물 제작(0원 도구만) "
+                    "③ 규격·오탈자·권리 고지·100점 검수(100점 미만이면 승인대기 금지·재생성) ④ 완성본을 대표 확인 목록에 올리고 멈춘다"
                     if kind == "제작" else
-                    "① 완성본 파일·미리보기를 열어 규격 확인 ② 권리 조항 재확인 "
-                    "③ 제출 문안 최종 손질 ④ 대표 승인 뒤 사람이 접수 화면에서 제출"))
+                    "① 완성본 파일·미리보기를 열어 규격·배점 대비 100점 확인 ② 권리 조항 재확인 "
+                    "③ 제출 문안 최종 손질(허접한 초안은 승인대기로 올리지 않음) ④ 대표 승인 뒤 사람이 접수 화면에서 제출"))
+        if "1등 프리미엄 기준" not in body:
+            body += ("\n\n**1등 프리미엄 기준** "
+                     + (PG.RULE_KO if PG is not None else
+                        "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. "
+                        "주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과.")
+                     + " 100점 미만이면 승인대기로 올리지 않고 다시 씁니다.")
         cta = [{"label": "공모전 보드 보기",
                 "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"}]
         tags = [t for t in ("공모전", "1순위", str(item.get("scope") or ""), label) if t]
@@ -7096,7 +7134,9 @@ def _focus_card(app: str, item: dict | None, slot: int, now: datetime,
                 "**이번 회차 작업** ① 후보 3건을 찾아 제목·주최·마감·상금·자격·권리 조항을 원문에서 확인 "
                 "② 통과한 건을 data/dawn-contests.json 에 status=candidate 로 넣기 "
                 "③ 원문 확인이 끝난 건만 ready_for_creation 으로 승격 ④ 대표 확인 목록에 보고.\n\n"
-                "**금지** 확인되지 않은 마감·상금을 적지 않는다. 권리 양도형은 넣지 않는다. 제출·발송·게시 금지.")
+                "**금지** 확인되지 않은 마감·상금을 적지 않는다. 권리 양도형은 넣지 않는다. 제출·발송·게시 금지.\n\n"
+                "**1등 프리미엄 기준** 목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. "
+                "주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 100점으로 통과한다.")
         cta = [{"label": "공모전 보드 보기",
                 "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"}]
         tags = ["공모전", "발굴", "검증", label]

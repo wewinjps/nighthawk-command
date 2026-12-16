@@ -81,5 +81,20 @@
   "마트팝 프로 (매장 POP 전용)",
   "진주면사무소국시집 AI (가게 전용)"
  ],
- "updated_at": "2026-12-16T22:18:52+09:00"
+ "updated_at": "2026-12-16T22:18:52+09:00",
+ "quality_standard": {
+  "rule": "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. 주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과.",
+  "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
+  "gate": "공모전은 100점 미만·프리미엄 미달이면 '승인대기'로도 올리지 않고 재생성·보완한다 (quality100 · premium_gate · pending_publish).",
+  "applies_to": [
+   "daebbang",
+   "faith",
+   "nighthawk",
+   "dawn",
+   "world",
+   "captain"
+  ],
+  "since": "2026-12-16",
+  "source": "대표 지시 #43570·#43583 · scripts/premium_gate.py"
+ }
 }
