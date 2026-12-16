@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T05:19:45+09:00",
+ "updated_at": "2026-12-17T05:28:41+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 43,
   "priority": 21,
   "awaiting_approval": 3,
-  "ready_for_creation": 16,
+  "ready_for_creation": 15,
   "blocked": 6,
   "done": 8,
   "by_status": {
    "submitted": 6,
-   "ready_for_creation": 16,
+   "ready_for_creation": 15,
    "completed_awaiting_approval": 3,
    "blocked_waiting_consent": 1,
-   "ready_for_submission": 2,
+   "ready_for_submission": 3,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
@@ -69,9 +69,9 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "assigned": 10,
-   "ready_for_creation": 6,
+   "ready_for_creation": 5,
    "awaiting_approval": 3,
-   "ready_for_submission": 1,
+   "ready_for_submission": 2,
    "top": {
     "id": "mediaart-light-fortress-2026",
     "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
@@ -90,22 +90,22 @@
    "emoji": "🌅",
    "assigned": 9,
    "ready_for_creation": 6,
-   "awaiting_approval": 2,
-   "ready_for_submission": 1,
+   "awaiting_approval": 1,
+   "ready_for_submission": 2,
    "top": {
     "id": "ybm-booster-ai-video-2026",
     "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
-    "status": "completed_awaiting_approval",
+    "status": "ready_for_submission",
     "deadline_iso": "2026-12-20T23:59:00+09:00",
     "prize_krw": 5000000,
-    "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
-    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "next_action": "대표님 기기(PC/폰)에서 ybmbooksam.com 로그인(wewinjps) → 드라이브 폴더 원본 mp4+증빙5장 첨부, 문안 붙여넣고 동의 5개 체크 → 제출 (마감 12-20, 선착순 100명)",
+    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
     "d_day": "D-3"
    },
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T05:19:45+09:00",
+ "generated_at": "2026-12-17T05:28:41+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -199,8 +199,8 @@
   {
    "id": "ybm-booster-ai-video-2026",
    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "assigned_to": [
     "nighthawk",
     "dawn"
@@ -211,7 +211,24 @@
    "artifact": "deliverables/contests/2026-12-17-ybm-booster-ai/out/ybm_booster_26s.mp4",
    "preview": "deliverables/contests/2026-12-17-ybm-booster-ai/contact_sheet.jpg",
    "packet": "deliverables/contests/2026-12-17-ybm-booster-ai",
-   "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+   "next_action": "대표님 기기(PC/폰)에서 ybmbooksam.com 로그인(wewinjps) → 드라이브 폴더 원본 mp4+증빙5장 첨부, 문안 붙여넣고 동의 5개 체크 → 제출 (마감 12-20, 선착순 100명)",
+   "approved": false
+  },
+  {
+   "id": "dobogo-ai-series-awards-2027",
+   "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "d_day": "D-13",
+   "deadline_iso": "2026-12-30T23:59:00+09:00",
+   "prize_text": "총 $30,000 (대상 $15,000·최우수 $6,000·우수 $3,000·특별상 각 $2,000×3)",
+   "artifact": "",
+   "preview": "",
+   "packet": "",
+   "next_action": "파일럿 1화 「태엽 검안관 EP.1」(4:29.5, 1920×1080 이중자막)+본편 시놉시스 완제품 확보 → 디렉터 스튜디오 신청·승인 → 대표 확인·승인 → 12/30 23:59 이전 업로드(제출 임의 금지)",
    "approved": false
   },
   {
@@ -304,8 +321,8 @@
   {
    "id": "ybm-booster-ai-video-2026",
    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "deadline_iso": "2026-12-20T23:59:00+09:00",
    "d_day": "D-3",
    "prize_krw": 5000000,
@@ -316,8 +333,25 @@
    ],
    "approval_required": true,
    "approved": false,
-   "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+   "next_action": "대표님 기기(PC/폰)에서 ybmbooksam.com 로그인(wewinjps) → 드라이브 폴더 원본 mp4+증빙5장 첨부, 문안 붙여넣고 동의 5개 체크 → 제출 (마감 12-20, 선착순 100명)",
    "packet": "deliverables/contests/2026-12-17-ybm-booster-ai"
+  },
+  {
+   "id": "dobogo-ai-series-awards-2027",
+   "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-30T23:59:00+09:00",
+   "d_day": "D-13",
+   "prize_krw": 39000000,
+   "prize_text": "총 $30,000 (대상 $15,000·최우수 $6,000·우수 $3,000·특별상 각 $2,000×3)",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "파일럿 1화 「태엽 검안관 EP.1」(4:29.5, 1920×1080 이중자막)+본편 시놉시스 완제품 확보 → 디렉터 스튜디오 신청·승인 → 대표 확인·승인 → 12/30 23:59 이전 업로드(제출 임의 금지)",
+   "packet": ""
   },
   {
    "id": "bomnaln-ai-dessert-2026",
@@ -511,23 +545,6 @@
    "approval_required": true,
    "approved": false,
    "next_action": "크리스마스 시나리오 1편(3,000자+) 작성·발행 준비 → 대표 확인·승인 → 12/23 23:59 이전 발행(3/31까지 공개 유지)",
-   "packet": ""
-  },
-  {
-   "id": "dobogo-ai-series-awards-2027",
-   "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-30T23:59:00+09:00",
-   "d_day": "D-13",
-   "prize_krw": 39000000,
-   "prize_text": "총 $30,000 (대상 $15,000·최우수 $6,000·우수 $3,000·특별상 각 $2,000×3)",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "기존 ReelFlix 파일럿·Chroma 소재로 4분 이상 1화 구성 → 디렉터 승인 신청 → 대표 확인·승인 → 12/30 이전 업로드",
    "packet": ""
   },
   {
