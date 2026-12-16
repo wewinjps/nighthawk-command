@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T23:18:29+09:00",
+  "updated_at": "2026-12-16T23:31:06+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -46,6 +46,14 @@
     "3차 교차검수 — 다른 두뇌가 실제 구매 수요·적합성·전환 경로·허구 여부를 재판정(factory_engines·captain-ai)"
   ],
   "rule": "100점만 발행 · 80~99점은 캡틴 재생성 · 80점 미만 보류 · 외부 로그인·캡차·접수 건은 blocked_for_pickle",
+  "premium": {
+    "rule": "목표는 무조건 1등 — 허접한 초안·일반론·추상적 미사여구·자리표시 금지. 주최 측 심사 배점표·요강·실제 근거에 맞춘 최상급 프리미엄 퀄리티만 통과.",
+    "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
+    "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
+    "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
+    "contest_checked": 8,
+    "contest_locked": 1
+  },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
     {
@@ -498,10 +506,11 @@
       "category": "contest",
       "actor": "대표",
       "made_by": "나이트",
-      "status": "승인대기",
+      "status": "재생성",
       "score": 88,
       "missing": [
-        "본문 900자 미만(836자)"
+        "본문 900자 미만(836자)",
+        "1등 프리미엄 미달 — 최상급 "
       ],
       "security_ok": true,
       "security": {
@@ -518,7 +527,10 @@
       ],
       "stage": "필터",
       "badge": "[대표] 두뇌→필터",
-      "url": ""
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 본문 900자 미만(836자) · 1등 프리미엄 미달 — 최상급 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261216-1351-12162231",
+      "gate": "premium"
     }
   ],
   "hold": [],

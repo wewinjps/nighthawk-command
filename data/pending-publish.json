@@ -1409,7 +1409,7 @@
   {
    "id": "ap-20261216-1351-12162231",
    "created_at": "2026-12-16T22:31:53+09:00",
-   "status": "승인대기",
+   "status": "재생성",
    "platform": "🏆 대표 승인 대기(제출 금지)",
    "platform_key": "ceo_approval",
    "bundle": "승인요청",
@@ -1429,13 +1429,13 @@
    ],
    "link": "",
    "how": "완성본·검수표 확인 → 대표 승인 → 접수 화면에서 제출 → 접수번호 저장",
-   "note": "승인 전 자동 제출·발송·게시 금지(자동화가 만드는 마지막 상태는 '승인 대기')입니다.",
+   "note": "100점 미만·1등 프리미엄 미달 — 승인대기 해제. 배점표 1:1 대응·실제 근거·추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.",
    "source": "contest:fc-nighthawk-omni-tokyo-2027-12162231",
    "publish_url": "",
    "done_at": "",
    "slot": 1351,
    "approval_required": true,
-   "approval_state": "awaiting_ceo",
+   "approval_state": "regenerate",
    "dawn_id": "omni-tokyo-2027",
    "deadline": "",
    "blocked_note": "",
@@ -1456,7 +1456,11 @@
     }
    ],
    "est_min": 15,
-   "completed_at": "2026-12-16T22:31:53+09:00"
+   "completed_at": "2026-12-16T22:31:53+09:00",
+   "premium_missing": [
+    "본문 900자 미만(836자)",
+    "1등 프리미엄 미달 — 최상급 "
+   ]
   },
   {
    "id": "pp-20261212-1205-grow-0-20121220",
@@ -3153,7 +3157,7 @@
  "pending": 20,
  "done": 2,
  "new_this_run": 0,
- "updated_at": "2026-12-16T23:18:29+09:00",
+ "updated_at": "2026-12-16T23:31:06+09:00",
  "note": "나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. 피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. 플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.",
  "referral": {
   "code": "3VKG6LFQJ482",
@@ -7169,7 +7173,7 @@
  "direct_total": 1,
  "blocked_login": 20,
  "fix_queued_at": "2026-12-16T07:28:50+09:00",
- "approval_pending": 1,
+ "approval_pending": 0,
  "approval_locked_this_run": 0,
  "approval_rule": "공모전 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다."
 }
