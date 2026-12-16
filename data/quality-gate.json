@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T06:19:47+09:00",
+  "updated_at": "2026-12-17T06:28:32+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 36,
-    "contest_locked": 14
+    "contest_checked": 38,
+    "contest_locked": 15
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -67,7 +67,7 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 23,
+      "count": 22,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -86,15 +86,15 @@
     }
   ],
   "counts": {
-    "scored": 35,
+    "scored": 34,
     "perfect": 5,
-    "regenerate": 23,
+    "regenerate": 22,
     "hold": 0,
     "blocked": 2,
     "done": 4,
     "closed": 0,
     "repaired": 2,
-    "discarded": 25
+    "discarded": 26
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
@@ -102,24 +102,24 @@
     "creative_rewrites": 1,
     "creative_rw": [
       {
-        "id": "ap-20261217-0379-12170447",
+        "id": "ap-20261217-0387-12170447",
         "title": "🏆 첫선 — 제1회 AI 창작·메이커 등단전 — 대빵 AI 제작 패키지",
         "domain": "music",
         "before": 69,
-        "after": 81,
-        "engine": "groq-gptoss-20b"
+        "after": 86,
+        "engine": "gemini-31-flash-lite"
       }
     ],
     "score_up": 2,
     "items": [
       {
-        "id": "ap-20261217-0379-12170447",
+        "id": "ap-20261217-0387-12170447",
         "title": "🏆 첫선 — 제1회 AI 창작·메이커 등단전 — 대빵 AI 제작 패키지",
         "before": 78,
-        "after": 88
+        "after": 86
       },
       {
-        "id": "ap-20261217-0379-12170552",
+        "id": "ap-20261217-0387-12170552",
         "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
         "before": 72,
         "after": 88
@@ -128,63 +128,6 @@
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261215-0944-coup-0-13121515",
-      "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "ready",
-      "score": 92,
-      "missing": [
-        "본문 1200자 미만(1012자)",
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
-    {
-      "id": "pp-20261215-0959-coup-1-14121515",
-      "title": "①국내 직구 핀·숏폼 보조 세트 — 카오 큐큣토 주방세제 핸드 마일드 카모마일향 리필 680ml (핀터레스트 3장 + 틱톡 2차 + 스토리)",
-      "platform": "틱톡",
-      "platform_key": "tiktok",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "ready",
-      "score": 92,
-      "missing": [
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "pp-20261215-1109-coup-0-15121518",
       "title": "②해외 K-상품 영문 포스트 — 약산성 클렌저 150ml (X·스레드·페북·영문 블로그)",
@@ -733,39 +676,103 @@
       "reason": "1등 프리미엄 미달 — 본문 1200자 미만(951자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 추상적 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0353-12170552",
       "gate": "premium"
+    },
+    {
+      "id": "ap-20261217-0358-12170552",
+      "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "본문 1200자 미만(951자)",
+        "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(951자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0358-12170552",
+      "gate": "premium"
+    },
+    {
+      "id": "ap-20261217-0368-12170552",
+      "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "본문 1200자 미만(951자)",
+        "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(951자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0368-12170552",
+      "gate": "premium"
     }
   ],
   "hold": [],
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 9,
-    "with_image": 11,
+    "applied": 8,
+    "with_image": 10,
     "violations": 0,
     "items": []
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 35,
+    "scanned": 34,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 35,
+    "scanned": 34,
     "blocked": 1,
     "items": [
       {
-        "id": "ap-20261217-0379-12170447",
+        "id": "ap-20261217-0387-12170447",
         "title": "🏆 첫선 — 제1회 AI 창작·메이커 등단전 — 대빵 AI 제작 패키지",
         "platform": "🏆 대표 승인 대기(제출 금지)",
         "codes": [
-          "title_body_mismatch",
-          "overpromise"
+          "title_body_mismatch"
         ],
         "why": [
-          "제목 키워드가 본문에 29%만 등장 — 다른 주제의 복붙 본문",
-          "과장·보증 표현(1등 보장): '무조건 1등'"
+          "제목 키워드가 본문에 0%만 등장 — 다른 주제의 복붙 본문"
         ]
       }
     ],
