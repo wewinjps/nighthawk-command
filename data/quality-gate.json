@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T07:08:58+09:00",
+  "updated_at": "2026-12-17T07:19:21+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -119,34 +119,6 @@
       "missing": [
         "소제목·단계 구분 없음",
         "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
-    {
-      "id": "pp-20261216-0053-coup-0-13121600",
-      "title": "①국내 직구 링크 동선·파트너스 채널 등록 — 칼디 포션 커피 무설탕 10개입x2봉, 18g",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "대기",
-      "score": 92,
-      "missing": [
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
       ],
       "security_ok": true,
       "security": {
@@ -730,6 +702,37 @@
       "url": "",
       "reason": "1등 프리미엄 미달 — 본문 1200자 미만(951자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 추상적 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0387-12170552",
+      "gate": "premium"
+    },
+    {
+      "id": "ap-20261217-0398-12170637",
+      "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0398-12170637",
       "gate": "premium"
     }
   ],
