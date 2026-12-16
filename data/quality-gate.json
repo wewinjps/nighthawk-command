@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T10:27:54+09:00",
+  "updated_at": "2026-12-16T10:38:09+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -52,14 +52,14 @@
       "key": "brief",
       "label": "피클 지시·100점 검수",
       "role": "피클",
-      "count": 59,
+      "count": 60,
       "hint": "오늘 지시·검수 대상 카드"
     },
     {
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 25,
+      "count": 26,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -78,45 +78,33 @@
     }
   ],
   "counts": {
-    "scored": 48,
+    "scored": 49,
     "perfect": 18,
-    "regenerate": 25,
+    "regenerate": 26,
     "hold": 0,
     "blocked": 4,
     "done": 1,
     "closed": 0,
-    "repaired": 4,
+    "repaired": 2,
     "discarded": 11
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 4,
+    "completed": 2,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 2,
+    "score_up": 1,
     "items": [
       {
-        "id": "pp-20261216-0627-stor-0-12161027",
-        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서",
-        "before": 88,
-        "after": 100
+        "id": "pp-20261216-0637-coup-0-12161037",
+        "title": "100ml당 단가 — 100ml당 단가부터 확인하는 구매 기준 3가지",
+        "before": 92,
+        "after": 92
       },
       {
-        "id": "pp-20261216-0627-cont-0-12161027",
-        "title": "블로그 글 검색에 걸리게 쓰는 법 — 제목·첫 문단·링크",
-        "before": 100,
-        "after": 100
-      },
-      {
-        "id": "pp-20261216-0627-cont-1-12161027",
-        "title": "블로그 글 검색에 걸리게 쓰는 법 — 제목·첫 문단·링크",
-        "before": 100,
-        "after": 100
-      },
-      {
-        "id": "pp-20261216-0148-cont-0-fi121602",
-        "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
-        "before": 90,
+        "id": "pp-20261216-0637-grow-0-12161037",
+        "title": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
+        "before": 94,
         "after": 100
       }
     ]
@@ -693,19 +681,19 @@
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
     "applied": 30,
-    "with_image": 30,
+    "with_image": 31,
     "violations": 0,
     "items": []
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 48,
+    "scanned": 49,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 48,
+    "scanned": 49,
     "blocked": 0,
     "items": [],
     "codes": {

@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T10:27:55+09:00",
+  "updated_at": "2026-12-16T10:38:21+09:00",
   "items": [
+    {
+      "at": "2026-12-16T10:38:21+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 120,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T10:38:21+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 85,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T10:38:11+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 1323,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T10:38:10+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 157,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-16T10:27:55+09:00",
       "engine": "groq-gptoss-20b",
@@ -3564,42 +3600,6 @@
       "ms": 48,
       "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T01:19:57+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 54,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6b",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T01:19:57+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 1738,
-      "err": "너무 짧음(230자)",
-      "quality": "너무 짧음(230자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T01:19:55+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 3883,
-      "err": "너무 짧음(570자)",
-      "quality": "너무 짧음(570자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T01:19:53+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 1917,
-      "err": "너무 짧음(927자)",
-      "quality": "너무 짧음(927자)",
       "stage": "gen"
     }
   ]
