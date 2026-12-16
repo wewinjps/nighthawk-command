@@ -1,36 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-17",
-  "updated_at": "2026-12-17T08:48:16+09:00",
+  "updated_at": "2026-12-17T08:58:12+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-17T02:28:20+09:00",
-      "slot": 148,
-      "runner": "github-actions",
-      "items": 3,
-      "counts": {
-        "contest": 3,
-        "total": 3
-      },
-      "quality": {
-        "scored": 3,
-        "passed": 3,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 3,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 0,
-        "⑧ 글로벌 무인자동화 발굴": 0,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-17T02:38:00+09:00",
       "slot": 158,
@@ -1262,6 +1235,33 @@
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-17T08:58:12+09:00",
+      "slot": 538,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "contest": 2,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 2,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -2198,21 +2198,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-17T00:27:22+09:00",
-      "key": "round:2026-12-17:27",
+      "key": "live:2026-12-17:catalog:538",
+      "at": "2026-12-17T08:58:12+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #27 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49832342695",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-17T00:37:53+09:00",
       "key": "round:2026-12-17:37",
@@ -2920,9 +2922,51 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49934883552",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-17T08:58:12+09:00",
+      "key": "round:2026-12-17:538",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #538 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49936479274",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-17T08:57:43+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 나이트호크",
+      "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-17T08:57:43+09:00",
+      "category": "contest",
+      "track": "🏆 공모전 · 믿음 AI",
+      "title": "🏆 한-스리랑카 수교 50주년 기념 로고 공모전 — 믿음 AI 검수·승인 요청",
+      "site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+      "how": "완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → 접수번호·화면 캡처 저장",
+      "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호",
+      "score": 88,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
     {
       "at": "2026-12-17T08:07:37+09:00",
       "category": "contest",
@@ -3181,21 +3225,21 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 67,
+    "done": 68,
     "done_exec": 2,
     "done_auto": 60,
-    "queued": 17,
+    "queued": 19,
     "direct_live": 0,
     "blocked_login": 0,
-    "produced": 31,
-    "produced_rounds": 31,
-    "rounds_sum_raw": 23,
+    "produced": 33,
+    "produced_rounds": 33,
+    "rounds_sum_raw": 22,
     "published": 8,
     "listed": 9,
     "pending_field": 28,
-    "quality_checked": 23,
-    "quality_pass": 23,
-    "queue_cards": 17,
-    "queue_quality_pass": 16
+    "quality_checked": 22,
+    "quality_pass": 22,
+    "queue_cards": 19,
+    "queue_quality_pass": 18
   }
 }
