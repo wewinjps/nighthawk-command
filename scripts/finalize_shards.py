@@ -958,6 +958,22 @@ def main() -> int:
     #   실제로 1장 만들어 봐야 '붙었다'고 본다(키만 확인하고 연결됐다고 쓰지 않는다). 수 초 짜리라 항상 돌린다.
     _run("image_engine.py", ["--probe", "--no-wait"])
     _run("three_gate.py")                 # 생성 → 1차·2차 검증 → 100점만 발행 기록
+
+    # ── 🏆 공모전 최우선 1순위 보드 갱신 (2026-12-16 대표 지시 #42863·#42879·#43060) ─────
+    #   data/dawn-contests.json → data/dawn-contests-board.json (대시보드가 읽는 공개판).
+    #   회차마다 다시 만들어 '앱별 1순위·승인 대기'가 화면에서 늘 최신이게 한다.
+    #   이 단계는 상태를 바꾸지 않는다(읽어서 보드만 쓴다) — 승인 기록도 쓰지 않는다.
+    try:
+        import dawn_contests as DCB
+        _b = DCB.write_board()
+        _bc = _b.get("counts") or {}
+        print(f"[finalize] 🏆 공모전 1순위 보드 — 1순위 {_bc.get('priority', 0)}건 "
+              f"(승인 대기 {_bc.get('awaiting_approval', 0)} · 제작 {_bc.get('ready_for_creation', 0)})")
+        _locked = [it for it in merged if it.get("approval_required") is True]
+        if _locked:
+            print(f"[finalize] 🏆 이번 회차 공모전 카드 {len(_locked)}건 — 모두 '대표 승인 대기'(자동 제출 0건)")
+    except Exception as _dcb_exc:                            # noqa: BLE001 - 보드 갱싱 실패로 회차를 멈추지 않는다
+        print(f"[finalize] 🏆 공모전 보드 생략: {type(_dcb_exc).__name__}: {_dcb_exc}")
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 
     _push("최종")

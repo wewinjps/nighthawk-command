@@ -45,6 +45,13 @@ DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(DATA, "field-budget.json")
 KST = timezone(timedelta(hours=9))
 
+# 🏆 공모전 최우선 1순위 — data/dawn-contests.json(2026-12-16 대표 지시 #42863·#42879).
+#   이 모듈이 있으면 새벽엔진의 오늘 생산 계획에서 contest 칸을 growth 보다 먼저 잡는다.
+try:
+    import dawn_contests as DC
+except Exception:                                            # noqa: BLE001 - 파일이 없어도 예산은 돈다
+    DC = None
+
 DAILY_PER_FIELD = 10        # 분야당 하루 성공 입점 목표
 FIELDS_TOTAL = DAILY_PER_FIELD * 4   # 40건/일
 
@@ -226,18 +233,59 @@ def due(field: str, doc: dict | None = None, now: datetime | None = None) -> boo
     return _minutes_since(rec.get("last_at") or "", now) >= gap
 
 
-def _pick_category(field: str, doc: dict) -> str:
-    """이 분야가 이번 회차에 채울 카테고리 — 남은 quota 가 가장 큰 칸(같으면 정의 순서)."""
+def _contest_info(now: datetime | None = None) -> dict:
+    """🏆 공모전 1순위 현황 — 대시보드·상태판·생산 계획이 같은 숫자를 본다."""
+    if DC is None:
+        return {"available": False, "priority": 0, "ready_for_creation": 0, "awaiting_approval": 0}
+    try:
+        s = DC.summary(now)
+        c = s.get("counts") or {}
+        return {
+            "available": True, "priority": c.get("priority", 0),
+            "ready_for_creation": c.get("ready_for_creation", 0),
+            "awaiting_approval": c.get("awaiting_approval", 0),
+            "by_app": {r["key"]: r["assigned"] for r in (s.get("by_app") or [])},
+            "top": next((r["top"] for r in (s.get("by_app") or []) if r.get("top")), None),
+            "rule": "승인 대기 → 제작 순 1순위 · 승인 전 제출·발송·게시 금지",
+        }
+    except Exception as exc:                                 # noqa: BLE001
+        return {"available": False, "priority": 0, "error": str(exc)[:120]}
+
+
+def _pick_category(field: str, doc: dict, prefer: str = "") -> str:
+    """이 분야가 이번 회차에 채울 카테고리.
+
+    prefer(예: 'contest')가 남아 있으면 그 칸을 먼저 쓴다 — 공모전 1순위가 일반 카드에
+    밀리지 않게 하기 위해서다(2026-12-16 대표 지시 #42863).
+    """
     rec = (doc.get("fields") or {}).get(field) or {}
     used = rec.get("by_category") or {}
+    quota = ((FIELDS.get(field) or {}).get("quota") or {})
+    if prefer and prefer in quota and prefer in PRODUCIBLE:
+        if int(quota[prefer]) - int(used.get(prefer) or 0) > 0:
+            return prefer
     best, best_left = "", 0
-    for cat, quota in ((FIELDS.get(field) or {}).get("quota") or {}).items():
+    for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items():
         if cat not in PRODUCIBLE:
             continue
-        left = int(quota) - int(used.get(cat) or 0)
+        left = int(q) - int(used.get(cat) or 0)
         if left > best_left:
             best, best_left = cat, left
     return best if best_left > 0 else ""
+
+
+def _prefer_category(field: str) -> str:
+    """이 분야가 이번 회차에 먼저 채워야 할 칸.
+
+    새벽엔진(dawn)은 data/dawn-contests.json 에 제작할 공모전이 남아 있는 동안 contest 칸을 먼저 쓴다.
+    (공모전은 마감이 있어 늦으면 기회가 사라진다 — growth 카드보다 우선)
+    """
+    if field != "dawn" or DC is None:
+        return ""
+    try:
+        return "contest" if DC.ready_for_creation() > 0 else ""
+    except Exception:                                        # noqa: BLE001
+        return ""
 
 
 def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
@@ -265,8 +313,9 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
             continue
         made = 0
         probe = json.loads(json.dumps(doc))       # 이번 회차 안에서 quota 를 미리 소진해 본다
+        prefer = _prefer_category(field)
         for _ in range(min(n_slots, left)):
-            cat = _pick_category(field, probe)
+            cat = _pick_category(field, probe, prefer=prefer)
             if not cat:
                 skipped[field] = "분야 안 카테고리 quota 소진"
                 break
@@ -280,6 +329,7 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
         "counts": counts, "slots": slots, "fields": by_field,
         "remaining": {k: remaining(k, doc) for k in FIELDS},
         "skipped": skipped, "total": sum(counts.values()), "day": doc.get("day"),
+        "contests": _contest_info(now),
     }
 
 
@@ -388,6 +438,7 @@ def summary(now: datetime | None = None) -> dict:
         "used_total": sum(r["used"] for r in rows),
         "rule": ("분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), "
                  "발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
+        "contests": _contest_info(now),
         "fields": rows,
     }
 
@@ -408,6 +459,11 @@ def status_text(now: datetime | None = None) -> str:
         if r["by_category"]:
             lines.append("       " + " · ".join(f"{k} {v}" for k, v in r["by_category"].items()))
     lines.append(f"  이번 회차 생산 계획: {p['counts'] or '없음(예산 소진·간격 대기)'} → {p['total']}건")
+    ci = s.get("contests") or {}
+    if ci.get("available"):
+        lines.append(f"  🏆 공모전 1순위 {ci.get('priority', 0)}건 "
+                     f"(승인 대기 {ci.get('awaiting_approval', 0)} · 제작 {ci.get('ready_for_creation', 0)}) "
+                     "— 승인 전 제출·발송·게시 금지")
     for f, why in (p.get("skipped") or {}).items():
         lines.append(f"      · {name_of(f)}: {why}")
     return "\n".join(lines)
@@ -420,7 +476,11 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--reset", action="store_true", help="오늘 예산 되돌리기(수동)")
     ap.add_argument("--rebuild", action="store_true", help="오늘 실제 카드로 원장 다시 계산")
+    ap.add_argument("--contests", action="store_true", help="🏆 공모전 1순위 현황(4종별)")
     a = ap.parse_args()
+    if a.contests:
+        print(json.dumps(_contest_info(), ensure_ascii=False, indent=1))
+        return 0
     if a.rebuild:
         doc = rebuild()
         print(json.dumps({k: v["used"] for k, v in doc["fields"].items()}, ensure_ascii=False))

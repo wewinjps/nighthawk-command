@@ -35,6 +35,12 @@ sys.path.insert(0, HERE)
 
 import platform_rate_guard as G  # noqa: E402 - 플랫폼 안전 한도(제재 방지) 단일 기준
 
+# 🏆 공모전 승인 잠금 — 대표 승인 전 제출·발송·게시를 코드로 막는다(2026-12-16 대표 지시 #42879).
+try:
+    import dawn_contests as DC
+except Exception:                                              # noqa: BLE001 - 파일이 없어도 대기열은 돈다
+    DC = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -517,9 +523,35 @@ def build(content: dict | None = None) -> dict:
             auto_direct += 1
 
     made = 0
+    approval_locked = 0
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     for it in items:
         cat = it.get("category")
+        # 🏆 절대 안전장치 — 대표 승인 전에는 **어떤 자동 발행·제출 경로에도 넣지 않는다.**
+        #   대기열에 '승인대기'로만 쌓고, external_publish·live_publish·social_publish 는
+        #   '대기' 상태만 집어 가므로 이 카드는 자동으로 외부에 나갈 수 없다(2026-12-16 지시 #42879).
+        if it.get("approval_required") is True:
+            title0 = scrub(it.get("title") or "").strip()
+            apid = (f"ap-{date.replace('-', '')}-{slot:04d}-"
+                    f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}")
+            if title0 and apid not in old:
+                old[apid] = {
+                    "id": apid, "created_at": now.isoformat(timespec="seconds"),
+                    "status": "승인대기",          # '대기'가 아니다 — 자동 발행 대상이 아니다
+                    "platform": "🏆 대표 승인 대기(제출 금지)", "platform_key": "ceo_approval",
+                    "bundle": it.get("kind") or cat, "category": cat,
+                    "actor": "대표", "made_by": "나이트", "priority": 0, "urgent": True,
+                    "title": title0, "body": _body(it, "대표 승인 뒤 사람이 제출·게시", "ceo_approval"),
+                    "tags": _tags(it), "link": it.get("url") or "",
+                    "how": "완성본·검수표 확인 → 대표 승인 → 접수 화면에서 제출 → 접수번호 저장",
+                    "note": "승인 전 자동 제출·발송·게시 금지(자동화가 만드는 마지막 상태는 '승인 대기')입니다.",
+                    "source": f"{cat}:{it.get('id')}", "publish_url": "", "done_at": "", "slot": slot,
+                    "approval_required": True, "approval_state": "awaiting_ceo",
+                    "dawn_id": it.get("dawn_id") or "", "deadline": it.get("deadline") or it.get("when") or "",
+                    "blocked_note": it.get("blocked_note") or "", "source_track": it.get("track") or "",
+                }
+                approval_locked += 1
+            continue
         # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
         plats = _platforms_for(it)
         for pi, (label, key, how, note) in enumerate(plats):
@@ -626,10 +658,11 @@ def build(content: dict | None = None) -> dict:
             keep.append(x)
         arr = keep
         arr.sort(key=_sort_key)
-    overflow = arr[MAX_ITEMS:]
+    overflow = [x for x in arr[MAX_ITEMS:] if x.get("status") != "승인대기"]
     for x in overflow:
         _archive(x, archive, "파일 상한 초과", now)
-    arr = arr[:MAX_ITEMS]
+    # 승인 대기 카드는 대표가 보기 전에 지우지 않는다(상한 밖으로 밀려도 남긴다).
+    arr = arr[:MAX_ITEMS] + [x for x in arr[MAX_ITEMS:] if x.get("status") == "승인대기"]
     q["items"] = arr
     q["archive"] = archive[-ARCHIVE_MAX:]
     q["archive_total"] = int(q.get("archive_total") or 0) + archived_now
@@ -642,6 +675,9 @@ def build(content: dict | None = None) -> dict:
     q["auto_direct"] = auto_direct
     q["direct_total"] = sum(1 for x in arr if x.get("platform_key") == "live_direct")
     q["blocked_login"] = sum(1 for x in arr if x.get("status") in ("대기", "보류"))
+    q["approval_pending"] = sum(1 for x in arr if x.get("status") == "승인대기")
+    q["approval_locked_this_run"] = approval_locked
+    q["approval_rule"] = "공모전 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다."
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "

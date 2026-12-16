@@ -241,6 +241,9 @@ def candidates() -> list[dict]:
     for x in q:
         if x.get("status") != "대기":
             continue
+        # 🏆 공모전 승인 잠금 — 대표 승인이 기록되기 전에는 외부 발행 후보에 올리지 않는다.
+        if x.get("approval_required") is True or str(x.get("category") or "") == "contest":
+            continue
         body = x.get("body") or ""
         # '제안 메일' 카드는 사람이 메일로 보내는 문안이다 — 공개 블로그에 그대로 올리면
         # 받는 곳·제안 내용이 공개된다. 그래서 외부 발행 후보에서 뺀다(2026-12-15).

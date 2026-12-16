@@ -1,0 +1,577 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""🏆 공모전 최우선 1순위 엔진 — data/dawn-contests.json 을 4종(대빵·믿음·나이트호크·새벽엔진)의
+   실제 배정·생산 파이프라인에 **맨 앞자리**로 연결한다.
+
+2026-12-16 대표 지시
+  #42863 "가장 우선적으로 전체 앱에 공모전 다 추려서 가동시켜"
+  #42879 "공모전 작품은 만들면 내가 보게 해줘 그리고 승인받고 올려"
+  #43060 "전 앱 공모전 최우선 1순위 자동 실행 연결"
+
+왜 이 파일이 필요한가
+  · data/dawn-contests.json 에 19건(승인 대기 2건·제작 후보 4건·차단/기출품 13건)이
+    assigned_to·status·approval_required 와 함께 저장돼 있는데, 그 파일을 읽는 실행 스크립트가 0개였다.
+  · 그래서 회차 생산은 여전히 production_bank.py 안의 옛 CONTESTS 만 돌았고, 4종의 오늘 작업 목록에도
+    공모전이 일반 콘텐츠 뒤에 묻혀 있었다.
+
+무엇을 하나 (한 곳에서만 규칙을 정한다)
+  ① 우선순위: status 가 completed_awaiting_approval(대표 확인만 남음) → ready_for_creation(제작 착수)
+     순으로 1순위. 그 안에서는 마감 임박 → 상금 큰 순. 차단(blocked_*)·기출품(submitted)은 1순위가 아니다.
+  ② 배정: assigned_to 의 앱 이름을 4종 키(daebbang·faith·nighthawk·dawn)로 바꿔 각 앱의 몫을 만든다.
+  ③ 생산: production_bank 의 공모전 은행 맨 앞에 dawn 카드를 꽂아 회차마다 실제 패키지가 나오게 한다.
+  ④ 배정표: daily_100_dispatcher 의 by_app 최상단, field_budget 의 생산 계획에 contest 를 먼저 잡게 한다.
+  ⑤ 공개판: data/dawn-contests-board.json — 대시보드가 읽어 '앱별 1순위 · 승인 대기'를 보여준다.
+  ⑥ 안전장치(절대): approval_required=true 인 카드는 **어떤 자동화도 제출·메일 발송·SNS 게시를 하지 못한다.**
+     자동화가 할 수 있는 마지막 단계는 '완성본 + 승인 대기' 상태로 멈추는 것뿐이다.
+     예외는 data/dawn-contests.json 의 그 항목에 대표 승인 기록(approved_at + approved_by)이
+     실제로 들어온 경우 하나뿐이며, 그 기록은 사람이 남긴다(자동 코드는 쓰지 않는다).
+
+사용
+    python3 scripts/dawn_contests.py --status          # 4종별 1순위·승인 대기 요약
+    python3 scripts/dawn_contests.py --json            # data/dawn-contests-board.json 갱신 + 요약
+    python3 scripts/dawn_contests.py --app nighthawk   # 한 앱의 배정 공모전 자세히
+    python3 scripts/dawn_contests.py --verify          # 무결성 검사(승인 잠금 위반 시 exit 1)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(ROOT, "data")
+SOURCE = os.path.join(DATA, "dawn-contests.json")
+BOARD = os.path.join(DATA, "dawn-contests-board.json")
+KST = timezone(timedelta(hours=9))
+
+# ── 4종 ─────────────────────────────────────────────────────────────────────
+#   앱 키는 나머지 파이프라인이 쓰는 키 그대로다(dispatcher·field_budget·production_bank 와 동일).
+APPS: list[tuple[str, str, str]] = [
+    ("daebbang", "📦", "대빵 AI"),
+    ("faith", "🤖", "믿음 AI"),
+    ("nighthawk", "🛰", "나이트호크"),
+    ("dawn", "🌅", "새벽엔진"),
+]
+APP_LABEL = {k: label for k, _e, label in APPS}
+APP_EMOJI = {k: e for k, e, _l in APPS}
+APP_KEYS = [k for k, _e, _l in APPS]
+
+# assigned_to 표기 → 앱 키.  JSON 에는 '새벽엔진'·'나이트호크' 같은 한글 이름으로 들어 있다.
+NAME_TO_KEY = {
+    "daebbang": "daebbang", "대빵": "daebbang", "대빵ai": "daebbang", "대빵 ai": "daebbang",
+    "faith": "faith", "믿음": "faith", "믿음ai": "faith", "믿음 ai": "faith",
+    "nighthawk": "nighthawk", "나이트호크": "nighthawk", "나이트": "nighthawk",
+    "dawn": "dawn", "새벽엔진": "dawn", "새벽": "dawn",
+}
+# 캡틴(상용화)은 무인 분업에서 빠져 있다 — 배정이 와도 4종 목록에는 넣지 않는다.
+RETIRED = {"captain", "캡틴", "캡틴 ai", "captain ai"}
+
+# 1순위로 올리는 상태 — brief 가 지정한 두 가지.
+PRIORITY_STATUSES = ("completed_awaiting_approval", "ready_for_creation")
+# 1순위는 아니지만 화면·판단에 필요한 상태(차단 사유·기출품).
+HOLD_STATUSES = ("blocked_waiting_consent", "blocked_identity", "blocked_account",
+                 "ready_for_submission")
+DONE_STATUSES = ("submitted", "submitted_partial")
+
+STATUS_KO = {
+    "completed_awaiting_approval": "완성·승인 대기",
+    "ready_for_creation": "제작 착수",
+    "ready_for_submission": "즉시 제출 가능·승인 대기",
+    "blocked_waiting_consent": "차단·외부 동의 대기",
+    "blocked_identity": "차단·본인확인 필요",
+    "blocked_account": "차단·계정 필요",
+    "submitted": "기출품·결과 대기",
+    "submitted_partial": "기출품 일부",
+}
+
+
+def now_kst() -> datetime:
+    return datetime.now(KST)
+
+
+# ── 읽기 ────────────────────────────────────────────────────────────────────
+def _load(path: str, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:                                             # noqa: BLE001
+        return default
+
+
+def load(path: str | None = None) -> dict:
+    doc = _load(path or SOURCE, {})
+    return doc if isinstance(doc, dict) else {}
+
+
+def items(doc: dict | None = None) -> list[dict]:
+    doc = doc if isinstance(doc, dict) else load()
+    return [x for x in (doc.get("items") or []) if isinstance(x, dict) and x.get("id")]
+
+
+def legend(doc: dict | None = None) -> dict:
+    doc = doc if isinstance(doc, dict) else load()
+    return doc.get("status_legend") or STATUS_KO
+
+
+def status_label(status: str, doc: dict | None = None) -> str:
+    return (legend(doc) or {}).get(status) or STATUS_KO.get(status) or status
+
+
+# ── 분류·정렬 ───────────────────────────────────────────────────────────────
+def apps_of(item: dict) -> list[str]:
+    """그 공모전을 맡은 4종 키 목록(모르는 이름은 버린다)."""
+    out: list[str] = []
+    for raw in (item.get("assigned_to") or []):
+        s = str(raw or "").strip().lower()
+        if s in RETIRED:
+            continue
+        k = NAME_TO_KEY.get(s) or NAME_TO_KEY.get(s.replace(" ", ""))
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
+def deadline_of(item: dict) -> datetime | None:
+    for key in ("deadline_iso", "when", "deadline"):
+        v = str(item.get(key) or "").strip()
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", v)
+        if not m:
+            continue
+        try:
+            return datetime.fromisoformat(m.group(1)).replace(tzinfo=KST)
+        except ValueError:
+            continue
+    return None
+
+
+def dday(item: dict, now: datetime | None = None) -> int | None:
+    dl = deadline_of(item)
+    if dl is None:
+        return None
+    return (dl.date() - (now or now_kst()).date()).days
+
+
+def dday_text(item: dict, now: datetime | None = None) -> str:
+    d = dday(item, now)
+    if d is None:
+        return "마감 미확인"
+    if d > 0:
+        return f"D-{d}"
+    if d == 0:
+        return "D-DAY"
+    return f"마감 {abs(d)}일 지남"
+
+
+def is_priority(item: dict, now: datetime | None = None) -> bool:
+    """1순위 대상인가 — 상태가 두 가지 중 하나이고, 마감이 지나지 않았고, 승인 잠금이 살아 있어야 한다."""
+    if str(item.get("status") or "") not in PRIORITY_STATUSES:
+        return False
+    d = dday(item, now)
+    if d is not None and d < 0:
+        return False
+    if item.get("approval_required") is not True:
+        # 승인 잠금 표시가 없는 공모전 카드는 자동화 1순위로 올리지 않는다(안전 우선).
+        return False
+    return True
+
+
+def hold_reason(item: dict, now: datetime | None = None) -> str:
+    st = str(item.get("status") or "")
+    if st in PRIORITY_STATUSES:
+        d = dday(item, now)
+        if d is not None and d < 0:
+            return f"마감 지남({dday_text(item, now)}) — 결과·재사용 확인"
+        if item.get("approval_required") is not True:
+            return "승인 잠금 표시 없음 — 자동 배정 보류"
+        return ""
+    return status_label(st)
+
+
+def sort_key(item: dict, now: datetime | None = None):
+    """승인 대기(대표 확인만 남음) → 제작 착수 → 마감 임박 → 상금 큰 순."""
+    st = str(item.get("status") or "")
+    rank = 0 if st == "completed_awaiting_approval" else 1
+    d = dday(item, now)
+    return (rank, d if d is not None else 9999, -int(item.get("prize_krw") or 0), str(item.get("id")))
+
+
+def priority_items(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
+    return sorted([x for x in items(doc) if is_priority(x, now)], key=lambda x: sort_key(x, now))
+
+
+def for_app(app: str, now: datetime | None = None, limit: int = 0, doc: dict | None = None) -> list[dict]:
+    """그 앱이 맡은 1순위 공모전(정렬됨). limit=0 이면 전부."""
+    key = NAME_TO_KEY.get(str(app or "").strip().lower(), str(app or "").strip().lower())
+    picked = [x for x in priority_items(now, doc) if key in apps_of(x)]
+    return picked[:limit] if limit else picked
+
+
+def counts(now: datetime | None = None, doc: dict | None = None) -> dict:
+    doc = doc if isinstance(doc, dict) else load()
+    every = items(doc)
+    pri = [x for x in every if is_priority(x, now)]
+    by_status: dict[str, int] = {}
+    for x in every:
+        st = str(x.get("status") or "")
+        by_status[st] = by_status.get(st, 0) + 1
+    return {
+        "total": len(every),
+        "priority": len(pri),
+        "awaiting_approval": sum(1 for x in pri if x.get("status") == "completed_awaiting_approval"),
+        "ready_for_creation": sum(1 for x in pri if x.get("status") == "ready_for_creation"),
+        "blocked": sum(1 for x in every if str(x.get("status") or "").startswith("blocked_")),
+        "done": sum(1 for x in every if str(x.get("status") or "") in DONE_STATUSES),
+        "by_status": by_status,
+        "unassigned_priority": sum(1 for x in pri if not apps_of(x)),
+    }
+
+
+# ── 안전장치 (절대) ─────────────────────────────────────────────────────────
+def approval_state(item: dict) -> dict:
+    """대표 승인 기록 — 사람이 남긴 값만 인정한다(자동 코드는 절대 쓰지 않는다)."""
+    at = str(item.get("approved_at") or "").strip()
+    by = str(item.get("approved_by") or "").strip()
+    ok = bool(at) and by in ("대표", "장평세", "captain", "캡틴")
+    return {"approved": ok, "approved_at": at, "approved_by": by}
+
+
+def submit_locked(item: dict) -> bool:
+    """제출 잠금 여부. approval_required 이고 대표 승인 기록이 없으면 잠김(True)."""
+    if item.get("approval_required") is True:
+        return not approval_state(item)["approved"]
+    return False
+
+
+def external_action_allowed(item: dict) -> tuple[bool, str]:
+    """외부로 나가는 행동(폼 제출·메일 발송·SNS 게시)이 허용되는가.
+
+    ★ 이 함수가 True 를 돌려주는 경우는 **사람이 남긴 대표 승인 기록이 있는 공모전 항목** 하나뿐이다.
+      자동화는 이 함수가 True 를 만들어낼 수 없다(승인 필드를 쓰는 코드는 사람 손에만 있다).
+    """
+    if str(item.get("category") or "") == "contest" and item.get("approval_required") is True:
+        st = approval_state(item)
+        if not st["approved"]:
+            return False, "공모전 카드 — 대표 승인 전 제출·발송·게시 금지(approval_required)"
+        return True, f"대표 승인 확인({st['approved_at']} · {st['approved_by']})"
+    if item.get("approval_required") is True:
+        st = approval_state(item)
+        if not st["approved"]:
+            return False, "승인 대기 카드 — 대표 승인 전 외부 행동 금지"
+    return True, ""
+
+
+def locked_items(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
+    return [x for x in items(doc) if submit_locked(x)]
+
+
+# ── 배정표용 카드 (daily_100_dispatcher) ────────────────────────────────────
+def card_for(item: dict, app: str, now: datetime | None = None) -> dict:
+    """dispatcher 의 오늘 일거리 카드 모양 — 맨 앞에 놓이는 '공모전 1순위' 카드."""
+    st = str(item.get("status") or "")
+    dd = dday_text(item, now)
+    approval = approval_state(item)
+    if st == "completed_awaiting_approval":
+        action = "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)"
+    else:
+        action = "1등 출품 패키지 제작 착수(마감 역산 일정) — 완성 후 대표 확인·승인 대기"
+    return {
+        "id": "dawn-" + str(item["id"]),
+        "title": "🏆 " + str(item.get("title") or item["id"]),
+        "category": "contest",
+        "field_category": "contest",
+        "field": "dawn",
+        "revenue_model": "공모전 상금",
+        "unit_price_or_commission": str(item.get("prize_text") or (f"{int(item.get('prize_krw') or 0):,}원")),
+        "daily_action": action,
+        "needs_signup": "없음" if "로그인" not in str(item.get("submission") or "") else "무료가입",
+        "verify": str(item.get("submission") or ""),
+        "risk": str(item.get("rights") or ""),
+        "source": str(item.get("source") or item.get("submission_url") or ""),
+        # ── 우선순위·승인 잠금 표식(화면·검증이 이 값을 본다) ──
+        "priority_tier": "contest",
+        "priority_rank": 1,
+        "app": app,
+        "app_label": APP_LABEL.get(app, app),
+        "status": st,
+        "status_label": status_label(st),
+        "approval_required": item.get("approval_required") is True,
+        "approved": approval["approved"],
+        "deadline_iso": item.get("deadline_iso") or "",
+        "d_day": dd,
+        "assigned_to": apps_of(item),
+        "packet": str(item.get("packet") or ""),
+        "artifact": str(item.get("artifact") or ""),
+        "next_action": (str(item.get("next_action") or "")
+                        or ("대표 승인 → 제출" if st == "completed_awaiting_approval" else "제작 → 검수 → 대표 승인")),
+        "note": "승인 전 제출·발송·게시 금지(자동화 차단)",
+    }
+
+
+def cards_for_app(app: str, now: datetime | None = None, limit: int = 0, doc: dict | None = None) -> list[dict]:
+    return [card_for(x, app, now) for x in for_app(app, now, limit, doc)]
+
+
+# ── 생산 은행용 카드 (production_bank) ──────────────────────────────────────
+def _body(item: dict, now: datetime | None = None) -> str:
+    st = str(item.get("status") or "")
+    approval = approval_state(item)
+    lines = []
+    if st == "completed_awaiting_approval" and item.get("artifact"):
+        lines.append(f"**현재 상태** 완성본 있음 — `{item.get('artifact')}` (미리보기: `{item.get('preview') or '없음'}`)")
+    lines.append(f"**요건** {item.get('deliverables') or '공고 원문 확인'}")
+    lines.append(f"**자격** {item.get('eligibility') or '공고 원문 확인'}")
+    lines.append(f"**접수처** {item.get('submission') or '공고 원문 확인'}")
+    if item.get("submission_url"):
+        lines.append(f"**접수 주소** {item['submission_url']}")
+    lines.append(f"**주제** {item.get('topic') or '공고 원문 확인'}")
+    lines.append(f"**권리 조항** {item.get('rights') or '공고 원문 확인'}")
+    if item.get("deadline_note"):
+        lines.append(f"**마감 주의** {item['deadline_note']}")
+    if item.get("packet"):
+        lines.append(f"**패키지 폴더** `{item['packet']}`")
+    lines.append("**이번 회차 작업 순서** ① 공고 요건·마감·권리 조항을 원문에서 다시 확인 "
+                 "② 배점표 항목과 1:1로 대응하는 출품물 제작(0원 도구만) "
+                 "③ 100점 검수(규격·오탈자·권리 고지) ④ **완성본을 대표 확인 목록에 올리고 멈춘다**")
+    if approval["approved"]:
+        lines.append(f"**대표 승인** {approval['approved_at']} · {approval['approved_by']} — 승인 기록이 있는 항목입니다. "
+                     "제출은 사람이 접수 화면에서 확인하며 진행합니다.")
+    else:
+        lines.append("**제출 잠금** 대표 승인 전에는 폼 제출·이메일 발송·SNS 게시를 하지 않습니다. "
+                     "자동화가 만드는 마지막 산출물은 '완성본 + 승인 대기' 상태입니다.")
+    return "\n\n".join(lines)
+
+
+def bank_card(item: dict, now: datetime | None = None) -> dict:
+    """production_bank CONTESTS 항목과 같은 모양(추가로 승인 잠금 필드를 싣는다)."""
+    st = str(item.get("status") or "")
+    dl = deadline_of(item)
+    return {
+        "id": "dawn-" + str(item["id"]),
+        "title": f"{item.get('title') or item['id']} — 1등 출품 패키지",
+        "when": dl.isoformat() if dl else "",
+        "prize": str(item.get("prize_text") or (f"{int(item.get('prize_krw') or 0):,}원")),
+        "url": str(item.get("submission_url") or item.get("source") or ""),
+        "state": f"{status_label(st)} · 대표 승인 전 제출 금지",
+        "tags": [t for t in ("공모전", "1순위", str(item.get("scope") or "")) if t],
+        "body": _body(item, now),
+        "eligibility": str(item.get("eligibility") or ""),
+        "deadline_iso": str(item.get("deadline_iso") or ""),
+        "cta": [{"label": "공모전 현황 보기",
+                 "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"}],
+        # 승인 잠금 — 생산·대기열·검수·화면이 이 값을 그대로 본다.
+        "approval_required": item.get("approval_required") is True,
+        "dawn_id": str(item["id"]),
+        "dawn_status": st,
+        "assigned_to": apps_of(item),
+    }
+
+
+def bank_cards(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
+    """1순위 dawn 공모전 → 생산 은행 카드(정렬 유지)."""
+    return [bank_card(x, now) for x in priority_items(now, doc)]
+
+
+def merge_into_bank(bank: list, now: datetime | None = None, doc: dict | None = None) -> list:
+    """기존 CONTESTS 앞에 dawn 카드를 꽂는다(같은 id 는 dawn 쪽을 남긴다)."""
+    cards = bank_cards(now, doc)
+    if not cards:
+        return bank
+    ids = {c["id"] for c in cards}
+    return cards + [o for o in bank if isinstance(o, dict) and o.get("id") not in ids]
+
+
+def lead(covered: list, bank_by_id: dict, chosen: set, need_n: int, slot: int = 0,
+         now: datetime | None = None) -> tuple[list, set]:
+    """이번 회차 공모전 목록의 **맨 앞**에 dawn 1순위를 세운다(회차마다 다른 건이 돌아가게).
+
+    covered 는 [(트랙, 카드)] — 남는 칸은 기존 커버리지로 채운다.
+    """
+    if need_n <= 0:
+        return covered, chosen
+    picks = [o for o in (bank_by_id.get(c["id"]) for c in bank_cards(now)) if isinstance(o, dict)]
+    if not picks:
+        return covered, chosen
+    start = int(slot or 0) % len(picks)
+    take = min(need_n, len(picks))
+    ordered = [picks[(start + i) % len(picks)] for i in range(take)]
+    out = [("🏆 1순위 공모전", o) for o in ordered]
+    picked = {o["id"] for o in ordered}
+    for track, o in covered:
+        if len(out) >= need_n:
+            break
+        if o.get("id") in picked:
+            continue
+        out.append((track, o))
+    return out[:need_n], picked | {o["id"] for _t, o in out}
+
+
+# ── field_budget 연동 ───────────────────────────────────────────────────────
+def ready_for_creation(now: datetime | None = None, doc: dict | None = None) -> int:
+    """이번 회차에 '만들 것'이 실제로 있는가 — 새벽엔진 contest 칸 우선 배정 근거."""
+    return sum(1 for x in priority_items(now, doc) if str(x.get("status") or "") == "ready_for_creation")
+
+
+def awaiting_approval(now: datetime | None = None, doc: dict | None = None) -> int:
+    return sum(1 for x in priority_items(now, doc) if str(x.get("status") or "") == "completed_awaiting_approval")
+
+
+def summary(now: datetime | None = None, doc: dict | None = None) -> dict:
+    """대시보드·상태판에 싣는 4종 공모전 현황."""
+    now = now or now_kst()
+    doc = doc if isinstance(doc, dict) else load()
+    c = counts(now, doc)
+    rows = []
+    for key in APP_KEYS:
+        mine = for_app(key, now, doc=doc)
+        top = mine[0] if mine else None
+        rows.append({
+            "key": key, "name": APP_LABEL[key], "emoji": APP_EMOJI[key],
+            "assigned": len(mine), "ready_for_creation": sum(1 for x in mine if x.get("status") == "ready_for_creation"),
+            "awaiting_approval": sum(1 for x in mine if x.get("status") == "completed_awaiting_approval"),
+            "top": ({**{k: top.get(k) for k in ("id", "title", "status", "deadline_iso", "prize_krw", "next_action")},
+                     "status_label": status_label(str(top.get("status") or "")),
+                     "d_day": dday_text(top, now)} if top else None),
+            "note": "" if top else "배정된 1순위 공모전 없음",
+        })
+    return {
+        "schema": 1, "updated_at": now.isoformat(timespec="seconds"),
+        "source": "data/dawn-contests.json",
+        "rule": "completed_awaiting_approval → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
+        "counts": c, "by_app": rows,
+    }
+
+
+def write_board(now: datetime | None = None, path: str | None = None) -> dict:
+    """공개판(data/dawn-contests-board.json) — 대시보드가 이 파일 하나만 읽으면 된다."""
+    now = now or now_kst()
+    doc = load()
+    board = summary(now, doc)
+    board["generated_at"] = board["updated_at"]
+    board["lock"] = {
+        "approval_required": True,
+        "auto_submit": False, "auto_email": False, "auto_social": False,
+        "note": "공모전 완성본은 대표 승인 전 제출·발송·게시하지 않는다(코드로 차단).",
+    }
+    board["items"] = [{
+        "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
+        "status_label": status_label(str(x.get("status") or "")),
+        "deadline_iso": x.get("deadline_iso"), "d_day": dday_text(x, now),
+        "prize_krw": x.get("prize_krw"), "prize_text": x.get("prize_text"),
+        "assigned_to": apps_of(x), "approval_required": x.get("approval_required") is True,
+        "approved": approval_state(x)["approved"],
+        "next_action": x.get("next_action") or "", "packet": x.get("packet") or "",
+    } for x in priority_items(now, doc)]
+    board["holds"] = [{
+        "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
+        "status_label": status_label(str(x.get("status") or "")),
+        "why": hold_reason(x, now), "assigned_to": apps_of(x),
+        "deadline_iso": x.get("deadline_iso"), "d_day": dday_text(x, now),
+    } for x in sorted([i for i in items(doc) if str(i.get("status") or "") not in PRIORITY_STATUSES],
+                      key=lambda i: str(i.get("deadline_iso") or "9"))]
+    path = path or BOARD
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(board, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+    return board
+
+
+# ── 출력 ────────────────────────────────────────────────────────────────────
+def status_text(now: datetime | None = None) -> str:
+    now = now or now_kst()
+    s = summary(now)
+    c = s["counts"]
+    out = [f"🏆 공모전 최우선 1순위 — 1순위 {c['priority']}건 "
+           f"(승인 대기 {c['awaiting_approval']} · 제작 {c['ready_for_creation']}) / 전체 {c['total']}건 "
+           f"· 차단 {c['blocked']} · 기출품 {c['done']}"]
+    for r in s["by_app"]:
+        top = r["top"]
+        if top:
+            out.append(f"  {r['emoji']} {r['name']:<6} 1순위 {r['assigned']}건 · 맨 앞: "
+                       f"{top['d_day']} {top['title'][:34]} [{top['status_label']}]")
+        else:
+            out.append(f"  {r['emoji']} {r['name']:<6} 1순위 0건 — {r['note']}")
+    return "\n".join(out)
+
+
+def detail_text(app: str, now: datetime | None = None) -> str:
+    now = now or now_kst()
+    key = NAME_TO_KEY.get(str(app).strip().lower(), str(app).strip().lower())
+    mine = for_app(key, now)
+    if not mine:
+        return f"{APP_LABEL.get(key, key)} — 배정된 1순위 공모전 없음"
+    out = [f"{APP_EMOJI.get(key, '')} {APP_LABEL.get(key, key)} — 1순위 {len(mine)}건"]
+    for x in mine:
+        out.append(f"  · [{status_label(str(x.get('status') or ''))}] {dday_text(x, now)} "
+                   f"{x.get('title')}")
+        out.append(f"    다음: {x.get('next_action') or '제작 → 검수 → 대표 승인'}")
+        if x.get("packet"):
+            out.append(f"    패키지: {x['packet']}")
+    return "\n".join(out)
+
+
+def verify(now: datetime | None = None) -> int:
+    """무결성 — ① 1순위는 승인 잠금이 걸려 있어야 한다 ② 배정 앱이 4종 키로 해석돼야 한다."""
+    now = now or now_kst()
+    doc = load()
+    problems: list[str] = []
+    every = items(doc)
+    if not every:
+        problems.append("data/dawn-contests.json 이 비었거나 읽지 못했습니다")
+    seen: set = set()
+    for x in every:
+        if x.get("id") in seen:
+            problems.append(f"{x.get('id')}: id 중복")
+        seen.add(x.get("id"))
+        st = str(x.get("status") or "")
+        if st not in STATUS_KO:
+            problems.append(f"{x.get('id')}: 알 수 없는 status '{st}'")
+        if st in PRIORITY_STATUSES and x.get("approval_required") is not True:
+            problems.append(f"{x.get('id')}: 1순위 상태인데 approval_required 가 없습니다")
+        if submit_locked(x) and external_action_allowed({**x, "category": "contest"})[0]:
+            problems.append(f"{x.get('id')}: 승인 전인데 외부 행동이 허용됩니다(잠금 실패)")
+        if st in PRIORITY_STATUSES and not apps_of(x):
+            problems.append(f"{x.get('id')}: assigned_to 를 4종 키로 해석하지 못했습니다")
+    c = counts(now, doc)
+    print(f"[공모전 검증] 전체 {c['total']}건 · 1순위 {c['priority']}건 "
+          f"(승인 대기 {c['awaiting_approval']} · 제작 {c['ready_for_creation']})")
+    for r in summary(now, doc)["by_app"]:
+        print(f"  {r['emoji']} {r['name']:<6} 1순위 {r['assigned']}건"
+              + (f" · 맨 앞 {r['top']['d_day']} {r['top']['title'][:30]}" if r["top"] else f" — {r['note']}"))
+    if problems:
+        for p in problems:
+            print(f"  ✗ {p}")
+        return 1
+    print("  ✓ 승인 잠금 유지 · 4종 배정 해석 · 상태값 정상")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="공모전 최우선 1순위 엔진")
+    ap.add_argument("--status", action="store_true")
+    ap.add_argument("--json", action="store_true", help="data/dawn-contests-board.json 갱신")
+    ap.add_argument("--app", default="", help="daebbang·faith·nighthawk·dawn")
+    ap.add_argument("--verify", action="store_true")
+    a = ap.parse_args()
+    if a.verify:
+        return verify()
+    if a.app:
+        print(detail_text(a.app))
+        return 0
+    if a.json:
+        board = write_board()
+        print(json.dumps(board.get("counts"), ensure_ascii=False))
+        print(f"saved {os.path.relpath(BOARD, ROOT)}")
+        return 0
+    print(status_text())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

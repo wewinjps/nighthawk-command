@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""🏆 공모전 최우선 1순위 연결 — 실행 테스트.
+
+검사하는 것 (brief 그대로)
+  ① data/dawn-contests.json 이 실제 배정 파이프라인에 읽히는가
+  ② 4종(대빵·믿음·나이트호크·새벽엔진) 각자의 오늘 작업 목록 **맨 앞**이 자기 담당 공모전인가
+  ③ 생산(production_bank)이 회차마다 dawn 공모전 패키지를 만들고 '대표 승인 대기'로 멈추는가
+  ④ field_budget 이 새벽엔진의 공모전 칸을 growth 보다 먼저 잡는가
+  ⑤ 승인 전 제출·발송·게시가 코드로 막히는가(대기열 '승인대기' · 자동 발행 후보 제외)
+
+사용: python3 scripts/test_dawn_contests.py      (실패 시 exit 1)
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from datetime import datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import dawn_contests as DC          # noqa: E402
+import daily_100_dispatcher as D    # noqa: E402
+import field_budget as FB           # noqa: E402
+import production_bank as PB        # noqa: E402
+import pending_publish as PP        # noqa: E402
+import external_publish as EP       # noqa: E402
+
+KST = PB.KST
+NOW = datetime(2026, 12, 16, 20, 30, tzinfo=KST)
+fails: list[str] = []
+
+
+def check(cond: bool, label: str) -> None:
+    if cond:
+        print(f"  ✓ {label}")
+    else:
+        print(f"  ✗ {label}")
+        fails.append(label)
+
+
+def t_dawn() -> None:
+    print("\n① 공모전 1순위 엔진 — data/dawn-contests.json")
+    doc = DC.load()
+    every = DC.items(doc)
+    c = DC.counts(NOW, doc)
+    check(len(every) == 19, f"원본 19건을 읽음 (실제 {len(every)})")
+    check(c["priority"] == 6, f"1순위 6건(승인 대기 2 + 제작 4) (실제 {c['priority']})")
+    check(c["awaiting_approval"] == 2, f"완성·승인 대기 2건 (실제 {c['awaiting_approval']})")
+    first = DC.priority_items(NOW, doc)[0]
+    check(first.get("status") == "completed_awaiting_approval",
+          f"맨 앞은 '완성·승인 대기' (실제 {first.get('id')} · {first.get('status')})")
+    check(DC.apps_of(first) == ["dawn", "nighthawk"],
+          f"assigned_to → 4종 키 해석 (실제 {DC.apps_of(first)})")
+    blocked = [x for x in every if str(x.get("status") or "").startswith("blocked_")]
+    check(all(not DC.is_priority(x, NOW) for x in blocked),
+          f"차단 {len(blocked)}건은 1순위가 아님")
+
+
+def t_gate() -> None:
+    print("\n⑤ 승인 잠금(절대 안전장치)")
+    item = DC.priority_items(NOW)[0]
+    check(DC.submit_locked(item) is True, "승인 기록 없는 공모전은 제출 잠김")
+    ok, why = DC.external_action_allowed({**item, "category": "contest"})
+    check(ok is False and "대표 승인" in why, f"외부 행동 차단 사유 표시 ({why})")
+    forged = json.loads(json.dumps(item))
+    forged["approved_at"] = ""          # 자동화가 흉내 내도 승인으로 인정되지 않는다
+    forged["approved_by"] = "auto"
+    check(DC.submit_locked(forged) is True, "승인 기록 위조(auto)는 인정하지 않음")
+    human = {**item, "category": "contest", "approved_at": "2026-12-16T21:00:00+09:00",
+             "approved_by": "대표"}
+    check(DC.external_action_allowed(human)[0] is True,
+          "사람이 남긴 대표 승인 기록이 있을 때만 외부 행동 허용")
+
+
+def t_dispatcher() -> None:
+    print("\n② 오늘 작업 목록(by_app) — 공모전이 맨 앞")
+    tmp = tempfile.mkdtemp(prefix="dc-dispatch-")
+    D.DAILY = os.path.join(tmp, "daily.json")
+    D.STATE = os.path.join(tmp, "state.json")
+    D.MD_DIR = os.path.join(tmp, "md")
+    doc = D.build_day("2026-12-16", force=True)
+    for app, key in (("nighthawk", "nighthawk"), ("dawn", "dawn")):
+        b = doc["by_app"][app]
+        first = b["items"][0]
+        check(first.get("priority_tier") == "contest",
+              f"{app}: items[0] 이 공모전 (실제 {first['id']})")
+        check(first.get("approval_required") is True, f"{app}: 첫 카드에 승인 잠금 표식")
+        check(b.get("contest_first", 0) == len(DC.for_app(key, NOW)),
+              f"{app}: contest_first {b.get('contest_first')} == 담당 공모전 수")
+        check(all(not c.get("app") or c.get("app") == app for c in b["items"]),
+              f"{app}: 다른 앱 공모전이 섞이지 않음")
+    for app in ("daebbang", "faith"):
+        b = doc["by_app"][app]
+        check(b.get("contest_first", 0) == 0,
+              f"{app}: 배정된 1순위 공모전 없음(assigned_to 기준) — {b.get('assigned')}건 일반 업무")
+    check(doc["totals"].get("contests") == 12,
+          f"공모전 배정 합계 12건(6×2앱) (실제 {doc['totals'].get('contests')})")
+    md = open(os.path.join(tmp, "md", "daily-2026-12-16.md"), encoding="utf-8").read()
+    check(md.find("최우선 1순위") < md.find("## 📦"), "배정표에서 공모전 절이 일반 업무보다 위")
+    check("대표 승인 전 제출" in md, "배정표에 승인 전 제출 금지 문구")
+
+
+def t_field_budget() -> None:
+    print("\n④ 분야 예산 — 새벽엔진은 공모전 칸부터")
+    blank = FB._blank("2026-12-16")
+    p = FB.plan(NOW, blank)
+    cats = [s["category"] for s in p["slots"] if s["field"] == "dawn"]
+    check(cats and cats[0] == "contest", f"새벽엔진 첫 칸이 contest (실제 {cats})")
+    check(p.get("contests", {}).get("available") is True, "생산 계획에 공모전 현황이 붙음")
+    # 공모전을 다 만든 뒤에는 growth 로 넘어간다(예산은 그대로 10건)
+    spent = json.loads(json.dumps(blank))
+    spent["fields"]["dawn"]["by_category"] = {"contest": 5}
+    p2 = FB.plan(NOW, spent)
+    cats2 = [s["category"] for s in p2["slots"] if s["field"] == "dawn"]
+    check(cats2 and cats2[0] == "growth", f"contest 5칸 소진 뒤에는 growth (실제 {cats2})")
+
+
+def t_production() -> None:
+    print("\n③ 회차 생산 — dawn 패키지가 나오고 승인 대기로 멈춤")
+    old_count, old_enabled = dict(PB.CATEGORY_COUNT), PB.FIELD_ENABLED
+    old_classic = PB.build_classic_demand
+    PB.build_classic_demand = lambda slot, now: []      # 테스트는 외부 조회·캐시 쓰기를 하지 않는다
+    try:
+        PB.CATEGORY_COUNT = {"content": 0, "storefront": 0, "contest": 1, "growth": 0,
+                             "youtube": 0, "coupang": 0, "affiliate": 0, "brief": 0}
+        PB.FIELD_ENABLED = False
+        ids = []
+        for slot in (1, 2, 3):
+            items = PB.build_production(slot, NOW)
+            contest = [x for x in items if x["category"] == "contest"]
+            check(len(contest) == 1, f"slot {slot}: 공모전 카드 1건 (실제 {len(contest)})")
+            if not contest:
+                continue
+            card = contest[0]
+            ids.append(card["id"])
+            check(card["id"].startswith("pr-dawn-"), f"slot {slot}: dawn 공모전에서 나옴({card['id']})")
+            check(card.get("approval_required") is True, f"slot {slot}: approval_required 표식")
+            check("대표 승인" in str((card.get("up") or {}).get("site")),
+                  f"slot {slot}: 업로드 계획이 '대표 승인 대기'")
+            check("제출 잠금" in card["body"], f"slot {slot}: 본문에 제출 잠금 안내")
+        check(len(set(ids)) == len(ids), f"회차마다 다른 공모전({len(set(ids))}종)")
+    finally:
+        PB.build_classic_demand = old_classic
+        PB.CATEGORY_COUNT = old_count
+        PB.FIELD_ENABLED = old_enabled
+
+
+def t_publish_lock() -> None:
+    print("\n⑤-2 대기열·자동 발행 — 승인 전에는 나가지 않는다")
+    tmp = tempfile.mkdtemp(prefix="dc-queue-")
+    old = (PP.QUEUE, PP.DAILY_DIR)
+    old_ws = PP.G.write_state
+    PP.G.write_state = lambda q: None                  # 테스트는 실제 한도 장부(data/platform-guard.json)를 건드리지 않는다
+    try:
+        PP.QUEUE = os.path.join(tmp, "pending.json")
+        PP.DAILY_DIR = os.path.join(tmp, "daily")
+        raw = DC.priority_items(NOW)[0]
+        card = DC.bank_card(raw, NOW)
+        card.update({"id": "pr-dawn-test-1", "category": "contest", "kind": "공모전 패키지",
+                     "body": RAW_BODY, "track": "🏆 1순위 공모전"})
+        q = PP.build({"items": [card]})
+        locked = [x for x in q["items"] if x.get("status") == "승인대기"]
+        normal = [x for x in q["items"] if x.get("status") == "대기"]
+        check(len(locked) == 1, f"공모전 카드가 '승인대기'로 1건 (실제 {len(locked)})")
+        check(not normal, f"'대기'(자동 발행 대상)로는 0건 (실제 {len(normal)})")
+        check(q.get("approval_pending") == 1, f"큐 요약 approval_pending={q.get('approval_pending')}")
+        check(all(x.get("platform_key") == "ceo_approval" for x in locked), "플랫폼은 '대표 승인 대기'")
+        cand = EP.candidates()
+        check(all(c.get("category") != "contest" for c in cand),
+              f"외부 발행 후보에 공모전 0건 (후보 {len(cand)}건)")
+    finally:
+        PP.G.write_state = old_ws
+        PP.QUEUE, PP.DAILY_DIR = old
+
+
+RAW_BODY = ("**한 줄 컨셉**\n부산의 평생교육을 15초로 보여주는 영상\n\n" + "본문 " * 120)
+
+
+def main() -> int:
+    print("🏆 공모전 최우선 1순위 연결 — 실행 테스트")
+    t_dawn()
+    t_dispatcher()
+    t_field_budget()
+    t_production()
+    t_gate()
+    t_publish_lock()
+    print()
+    if fails:
+        print(f"실패 {len(fails)}건:")
+        for f in fails:
+            print(f"  - {f}")
+        return 1
+    print("✅ 전부 통과 — 4종 오늘 작업 맨 앞 · 회차 생산 · 승인 잠금 3중 확인")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

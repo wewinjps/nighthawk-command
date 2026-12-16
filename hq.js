@@ -76,10 +76,12 @@
       getJSON("pickle-hold.json", force), getJSON("upgrade-log.json", force),
       getJSON("performance.json", force), getJSON("quality-gate.json", force),
       getJSON("live-status.json", force), getJSON("seo-status.json", force),
-      getJSON("revenue-desk.json", force)
+      getJSON("revenue-desk.json", force),
+      getJSON("dawn-contests-board.json", force)   /* 🏆 공모전 1순위 보드 */
     ]).then(function (res) {
       D.rs = res[0]; D.tg = res[1]; D.hold = res[2]; D.up = res[3];
       D.perf = res[4]; D.qg = res[5]; D.live = res[6]; D.seo = res[7]; D.desk = res[8];
+      D.dawnContests = res[9];
       D.at = Date.now();
       paintBadges();
       if (MODE === "hq") render();
@@ -358,6 +360,34 @@
       kpi(fmt(c.pickle_queue), "돌파 대기") +
       kpi(up.score != null ? up.score : "—", "자가 업글 점수")));
     bodyEl.appendChild(k);
+
+    /* 🏆 공모전 최우선 1순위 (2026-12-16 대표 지시 #42863·#42879) — 4종 담당 공모전을 맨 앞에 */
+    var cb = D.dawnContests || null;
+    var ccard = card("🏆 공모전 최우선 1순위", "승인 대기 → 제작 순 · 승인 전 제출·발송·게시 금지");
+    if (!cb || !cb.counts) {
+      ccard.appendChild(el("div", "hq-empty", "data/dawn-contests-board.json 을 읽는 중입니다 — 무인 회차가 한 번 돌면 채워집니다."));
+    } else {
+      var cc = cb.counts || {};
+      ccard.appendChild(el("div", "hq-kpis", "" +
+        kpi(fmt(cc.priority), "1순위 공모전") +
+        kpi(fmt(cc.awaiting_approval), "승인 대기") +
+        kpi(fmt(cc.ready_for_creation), "제작 착수") +
+        kpi(fmt(cc.blocked), "차단") +
+        kpi(fmt(cc.done), "기출품")));
+      var cwrap = el("div", "hq-note");
+      cwrap.style.margin = "8px 0 0"; cwrap.style.paddingLeft = "16px";
+      (cb.by_app || []).forEach(function (r) {
+        var li = document.createElement("li");
+        var t = r.top;
+        li.innerHTML = esc(r.emoji) + " <b>" + esc(r.name) + "</b> — " + (t
+          ? esc(t.d_day || "") + " " + esc(t.title || "") + ' <small style="opacity:.65">[' + esc(t.status_label || "") + "]</small>"
+          : '<small style="opacity:.65">' + esc(r.note || "배정된 1순위 공모전 없음") + "</small>");
+        cwrap.appendChild(li);
+      });
+      if (cwrap.children.length) ccard.appendChild(cwrap);
+      ccard.appendChild(el("div", "hq-empty", "완성본은 대표 확인 목록에만 쌓입니다 · 자동 제출·발송·게시 0건"));
+    }
+    bodyEl.appendChild(ccard);
 
     /* 💵 8대 수익 사냥꾼 데스크 (2026-12-15 대표 지시) — 역할 8 + 달러 틈새 7곳 */
     var dk = D.desk || null;

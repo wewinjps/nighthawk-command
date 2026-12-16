@@ -65,6 +65,14 @@ try:
 except Exception:                                     # noqa: BLE001 - 엔진이 없어도 회차는 돈다
     CP = None
 
+# 🏆 공모전 최우선 1순위 — 4종 담당 공모전(data/dawn-contests.json)을 생산 은행 **맨 앞**에 연결한다.
+#   2026-12-16 대표 지시 #42863·#42879·#43060: "가장 우선적으로 전체 앱에 공모전 다 추려서 가동시켜",
+#   "공모전 작품은 만들면 내가 보게 해줘 그리고 승인받고 올려".
+try:
+    import dawn_contests as DC
+except Exception:                                     # noqa: BLE001 - 파일이 없어도 회차는 돈다
+    DC = None
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 무인 수익 콘텐츠·카피 (16종 중 회차마다 10건)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -2447,6 +2455,16 @@ CPU만 사용, 퍼즐당 3초 예산. 남는 시간에 상위 50개 퍼즐만 �
         "cta": [{"label": "대회", "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027"}],
     },
 ]
+
+# 🏆 공모전 최우선 1순위 (2026-12-16 대표 지시 #42863·#42879·#43060)
+#   data/dawn-contests.json 의 1순위(완성·승인 대기 → 제작 착수) 공모전을 **은행 맨 앞**에 둔다.
+#   회차마다 이 중 1건이 공모전 패키지로 나오고, 마지막 상태는 항상 '완성본 + 대표 승인 대기'다.
+#   (제출·메일·SNS 게시는 대표 승인 전 코드로 차단 — pending_publish 의 승인 잠금)
+if DC is not None:
+    try:
+        CONTESTS = DC.merge_into_bank(CONTESTS)
+    except Exception as _dc_exc:                      # noqa: BLE001 - 파일이 깨져도 기존 은행으로 돈다
+        print(f"[production] 공모전 1순위 연결 실패({type(_dc_exc).__name__}: {_dc_exc}) — 기존 은행으로 진행")
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 3. 신규 수익화·외주·제휴·마트/소상공인 영업 발굴 (12종 중 회차마다 5건)
@@ -7102,9 +7120,21 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             row["prize"] = o.get("prize", "")
             row["url"] = o.get("url", "")
             row["body"] = _contest_head(o, now) + row["body"]
-            row["up"] = {"site": "공모전 공식 접수 페이지",
-                         "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-                         "proof": "접수번호·제출 화면"}
+            if o.get("approval_required") is True:
+                # 🏆 1순위 공모전 카드 — 제작만 하고 멈춘다. 제출·발송·게시는 대표 승인 뒤 사람이 한다.
+                row["approval_required"] = True
+                row["approval_state"] = "awaiting_ceo"
+                row["dawn_id"] = o.get("dawn_id") or ""
+                row["assigned_to"] = o.get("assigned_to") or []
+                row["audience"] = "internal"
+                row["up"] = {"site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+                             "how": ("완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → "
+                                     "접수번호·화면 캡처 저장"),
+                             "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호"}
+            else:
+                row["up"] = {"site": "공모전 공식 접수 페이지",
+                             "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+                             "proof": "접수번호·제출 화면"}
         # 통과 필드 — 공모전 자격·마감 사유와 피클 홍보 코드 버전을 대기열까지 가지고 간다.
         # (pending_publish → quality100 이 이 값을 그대로 blocked_note·referral_version 으로 쓴다)
         for k in ("blocked_note", "referral", "referral_version", "referral_code",
@@ -7139,8 +7169,7 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     else:
         product_bank = CONTENT
     for cat, bank, tracks, salt in (
-        ("content", product_bank, [], "content"),
-        ("storefront", product_bank, [], "storefront"),
+        ("content", product_bank, [], "content"),        ("storefront", product_bank, [], "storefront"),
         ("contest", CONTESTS, CONTEST_TRACKS, "contest"),
         ("growth", GROWTH, GROWTH_TRACKS, "growth"),
     ):
@@ -7193,6 +7222,12 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             # 마감 임박·대표 지시 공모전을 앞세운다.
             covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
             chosen = {o["id"] for _, o in covered}
+            # 🏆 dawn 1순위 공모전은 **맨 앞자리** — 일반 콘텐츠보다 먼저, 회차마다 다른 건이 돈다.
+            if DC is not None:
+                try:
+                    covered, chosen = DC.lead(covered, by_id, chosen, need_n, slot, now)
+                except Exception:                  # noqa: BLE001 - 연결 실패해도 기존 순서로 돈다
+                    pass
         for track, o in covered:
             # 2026-12-14: 고전 수요 카드(TOP1 「…」 수요 → …)는 상품이 아니므로 content 칸에 넣지 않는다.
             add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
