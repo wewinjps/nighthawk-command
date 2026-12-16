@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T01:28:40+09:00",
+  "updated_at": "2026-12-17T01:38:34+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 12,
-    "contest_locked": 5
+    "contest_checked": 13,
+    "contest_locked": 6
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -60,14 +60,14 @@
       "key": "brief",
       "label": "피클 지시·100점 검수",
       "role": "피클",
-      "count": 55,
+      "count": 56,
       "hint": "오늘 지시·검수 대상 카드"
     },
     {
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 19,
+      "count": 20,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -86,9 +86,9 @@
     }
   ],
   "counts": {
-    "scored": 44,
+    "scored": 45,
     "perfect": 19,
-    "regenerate": 19,
+    "regenerate": 20,
     "hold": 0,
     "blocked": 2,
     "done": 4,
@@ -104,7 +104,7 @@
     "score_up": 1,
     "items": [
       {
-        "id": "ap-20261217-0088-12170118",
+        "id": "ap-20261217-0098-12170118",
         "title": "🏆 제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 나이트호크 제작 패키지",
         "before": 72,
         "after": 88
@@ -667,6 +667,37 @@
       "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0088-12170118",
       "gate": "premium"
+    },
+    {
+      "id": "ap-20261217-0098-12170118",
+      "title": "🏆 제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 나이트호크 제작 패키지",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0098-12170118",
+      "gate": "premium"
     }
   ],
   "hold": [],
@@ -680,13 +711,13 @@
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 44,
+    "scanned": 45,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 44,
+    "scanned": 45,
     "blocked": 0,
     "items": [],
     "codes": {
