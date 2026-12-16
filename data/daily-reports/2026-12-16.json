@@ -1,35 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T14:47:53+09:00",
+  "updated_at": "2026-12-16T14:57:58+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-16T08:27:51+09:00",
-      "slot": 507,
-      "runner": "github-actions",
-      "items": 0,
-      "counts": {
-        "total": 0
-      },
-      "quality": {
-        "scored": 0,
-        "passed": 0,
-        "rate": 0
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-16T08:30:30+09:00",
       "slot": 510,
@@ -1272,6 +1246,34 @@
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 0,
         "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-16T14:57:58+09:00",
+      "slot": 897,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 1,
+        "storefront": 1,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 1,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
@@ -2875,21 +2877,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-16T06:47:48+09:00",
-      "key": "round:2026-12-16:407",
+      "key": "live:2026-12-16:catalog:897",
+      "at": "2026-12-16T14:57:58+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #407 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49655402032",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-16T06:51:30+09:00",
       "key": "round:2026-12-16:411",
@@ -3596,6 +3600,18 @@
       "title": "회차 #887 — 자체 앱·채널 17/17곳 응답 정상",
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49729201663",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T14:57:58+09:00",
+      "key": "round:2026-12-16:897",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #897 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49730549159",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
@@ -4864,6 +4880,28 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
+      "at": "2026-12-16T14:57:30+09:00",
+      "category": "content",
+      "track": "블로그·SEO 가이드",
+      "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "blocked": "티스토리",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
       "at": "2026-12-16T13:47:25+09:00",
       "category": "content",
       "track": "블로그·SEO 가이드",
@@ -5237,6 +5275,28 @@
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-16T14:57:30+09:00",
+      "category": "storefront",
+      "track": "배당 현금흐름 시트 — 월별 입금 달력",
+      "title": "배당 현금흐름 시트 — 월별 입금 달력",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 85,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "blocked": "스마트스토어",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
@@ -5981,55 +6041,25 @@
       "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-16T13:57:50+09:00",
-      "category": "coupang",
-      "track": "폴백",
-      "title": "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-      "site": "",
-      "how": "다음 회차 자동 재시도",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 2,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-16T12:47:50+09:00",
-      "category": "youtube",
-      "track": "폴백",
-      "title": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-      "site": "",
-      "how": "다음 회차 자동 재시도",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 2,
-      "actor": "피클",
-      "made_by": "나이트"
     }
   ],
   "totals": {
     "runs": 48,
-    "done": 115,
+    "done": 116,
     "done_exec": 6,
     "done_auto": 60,
     "queued": 118,
     "direct_live": 2,
-    "blocked_login": 53,
-    "produced": 36,
-    "produced_rounds": 36,
-    "rounds_sum_raw": 27,
+    "blocked_login": 55,
+    "produced": 38,
+    "produced_rounds": 38,
+    "rounds_sum_raw": 29,
     "published": 11,
     "listed": 11,
-    "pending_field": 40,
-    "quality_checked": 20,
-    "quality_pass": 20,
+    "pending_field": 42,
+    "quality_checked": 22,
+    "quality_pass": 22,
     "queue_cards": 120,
-    "queue_quality_pass": 113
+    "queue_quality_pass": 115
   }
 }

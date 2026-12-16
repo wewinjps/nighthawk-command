@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T14:47:54+09:00",
+  "updated_at": "2026-12-16T14:57:58+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 908,
         "ok": 104,
-        "fail": 680,
+        "fail": 682,
         "last_error": "",
-        "success_rate": 0.133,
+        "success_rate": 0.132,
         "last_ok_at": "2026-12-16T14:18:13+09:00",
-        "last_at": "2026-12-16T14:38:21+09:00",
+        "last_at": "2026-12-16T14:48:13+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -255.9,
+        "score": -256.0,
         "rank": 19,
         "speed_ms": 357,
         "actor": "나이트",
@@ -94,9 +94,9 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "주의",
-        "score": 376.8,
-        "rank": 11,
+        "health": "불안정",
+        "score": -250.7,
+        "rank": 18,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -204.8,
-        "rank": 15,
+        "rank": 14,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -196,7 +196,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -208.4,
-        "rank": 16,
+        "rank": 15,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 305.2,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 136.8,
-        "rank": 13,
+        "rank": 12,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -562,7 +562,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -218.5,
-        "rank": 17,
+        "rank": 16,
         "speed_ms": 2713,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -245.9,
-        "rank": 18,
+        "rank": 17,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -146.0,
-        "rank": 14,
+        "rank": 13,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1031,7 +1031,6 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "groq-gptoss-120b",
         "openrouter-lfm3",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-lightning",
@@ -1039,6 +1038,7 @@
         "gemini-31-flash-lite",
         "openrouter-nemotron3-ultra",
         "openrouter-muse-ember",
+        "groq-gptoss-120b",
         "groq-gptoss-20b",
         "groq-gptoss-safeguard",
         "groq-allam-2-7b",
@@ -1057,16 +1057,6 @@
         "openrouter-nemotron35-lightning"
       ],
       "tiers": {
-        "2": [
-          "groq-gptoss-120b",
-          "openrouter-nemotron35-lightning",
-          "openrouter-nemotron3-ultra",
-          "openrouter-muse-ember",
-          "openrouter-auto-free",
-          "openrouter-nemotron35-vl",
-          "gemini-36-flash",
-          "gemini-flash-latest"
-        ],
         "1": [
           "openrouter-lfm3",
           "openrouter-nemotron3-nano",
@@ -1075,6 +1065,16 @@
           "groq-gptoss-20b",
           "groq-gptoss-safeguard",
           "gemini-flash-lite-latest"
+        ],
+        "2": [
+          "openrouter-nemotron35-lightning",
+          "openrouter-nemotron3-ultra",
+          "openrouter-muse-ember",
+          "groq-gptoss-120b",
+          "openrouter-auto-free",
+          "openrouter-nemotron35-vl",
+          "gemini-36-flash",
+          "gemini-flash-latest"
         ],
         "3": [
           "groq-allam-2-7b",
@@ -1087,8 +1087,8 @@
       },
       "brain": {
         "heavy": [
-          "groq-gptoss-120b",
-          "openrouter-nemotron3-ultra"
+          "openrouter-nemotron3-ultra",
+          "groq-gptoss-120b"
         ],
         "light": [
           "openrouter-lfm3",
@@ -1119,16 +1119,10 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.277,
+      "avg_success_rate": 0.247,
       "healthy": 5,
       "live": 21,
       "top5": [
-        {
-          "key": "groq-gptoss-120b",
-          "score": 376.8,
-          "ms": 2345,
-          "rate": 0.794
-        },
         {
           "key": "openrouter-lfm3",
           "score": 305.2,
@@ -1152,13 +1146,19 @@
           "score": -204.8,
           "ms": 2467,
           "rate": 0.169
+        },
+        {
+          "key": "gemini-31-flash-lite",
+          "score": -208.4,
+          "ms": 3036,
+          "rate": 0.193
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-16T14:47:54+09:00",
+    "updated_at": "2026-12-16T14:57:58+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1219,19 +1219,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 96,
+      "ms": 157,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 51
+          "ms": 88
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 80
+          "ms": 130
         }
       ]
     },
@@ -1381,7 +1381,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-16T14:47:54+09:00",
+    "at": "2026-12-16T14:57:58+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1737,7 +1737,9 @@
   "content": {
     "total": 2,
     "by_category": {
-      "total": 0
+      "content": 1,
+      "storefront": 1,
+      "total": 2
     }
   },
   "rules": [
