@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T23:08:57+09:00",
+ "updated_at": "2026-12-16T23:14:36+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 27,
-  "priority": 10,
+  "total": 37,
+  "priority": 19,
   "awaiting_approval": 1,
-  "ready_for_creation": 7,
+  "ready_for_creation": 16,
   "blocked": 6,
   "done": 7,
   "by_status": {
    "completed_awaiting_approval": 1,
    "submitted": 5,
-   "ready_for_creation": 7,
+   "ready_for_creation": 16,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 2,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
-   "candidate": 4
+   "candidate": 5
   },
   "unassigned_priority": 0
  },
@@ -28,8 +28,8 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 2,
-   "ready_for_creation": 1,
+   "assigned": 5,
+   "ready_for_creation": 4,
    "awaiting_approval": 0,
    "ready_for_submission": 1,
    "top": {
@@ -48,19 +48,19 @@
    "key": "faith",
    "name": "믿음 AI",
    "emoji": "🤖",
-   "assigned": 2,
-   "ready_for_creation": 2,
+   "assigned": 5,
+   "ready_for_creation": 5,
    "awaiting_approval": 0,
    "ready_for_submission": 0,
    "top": {
-    "id": "norc-fact-forward-2027",
-    "title": "NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
+    "id": "eobooks-logo-2026",
+    "title": "㈜이오북스 로고 디자인 공모전",
     "status": "ready_for_creation",
-    "deadline_iso": "2027-01-23T14:59:00+09:00",
-    "prize_krw": 45500000,
-    "next_action": "공공데이터(통계청·공공데이터포털)로 검증 가능한 주제 1개 선정 → 데이터 분석·차트 → 영문 원고 1편 → AI 사용 내역 공개 → 대표 승인 후 제출",
+    "deadline_iso": "2026-12-18T18:00:00+09:00",
+    "prize_krw": 1000000,
+    "next_action": "로고 3안 제작(색상·형태 의미 정리) → 설명서에 AI 활용 내역 기재 → 대표 확인·승인 → 12/18 18:00 이전 메일 접수",
     "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-    "d_day": "D-38"
+    "d_day": "D-2"
    },
    "note": ""
   },
@@ -68,8 +68,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 7,
-   "ready_for_creation": 5,
+   "assigned": 10,
+   "ready_for_creation": 8,
    "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
@@ -88,8 +88,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 6,
-   "ready_for_creation": 4,
+   "assigned": 9,
+   "ready_for_creation": 7,
    "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-16T23:08:57+09:00",
+ "generated_at": "2026-12-16T23:14:36+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -238,7 +238,7 @@
    "from": "2026-12-16",
    "to": "2027-02-28"
   },
-  "candidates": 4,
+  "candidates": 5,
   "scout": {
    "at": "2026-12-16T22:24:11+09:00",
    "sources": 32,
@@ -303,6 +303,145 @@
    "packet": "deliverables/contests/레드버튼-보드게임/"
   },
   {
+   "id": "mediaart-light-fortress-2026",
+   "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "d_day": "D-2",
+   "prize_krw": 3000000,
+   "prize_text": "총 300만원 (대상 각 100만×2편·우수 각 50만×2편) + 5편 상영 기회",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "공고일(11/26) 이후 미공개 4K 영상 제작(가공·합성 흔적 남기기) → 대표 확인·승인 → 12/18 18:00 이전 접수",
+   "packet": ""
+  },
+  {
+   "id": "eobooks-logo-2026",
+   "title": "㈜이오북스 로고 디자인 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "d_day": "D-2",
+   "prize_krw": 1000000,
+   "prize_text": "총 100만원 (최우수 50만·우수 30만·장려 20만)",
+   "assigned_to": [
+    "faith"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "로고 3안 제작(색상·형태 의미 정리) → 설명서에 AI 활용 내역 기재 → 대표 확인·승인 → 12/18 18:00 이전 메일 접수",
+   "packet": ""
+  },
+  {
+   "id": "ybm-booster-ai-video-2026",
+   "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "d_day": "D-4",
+   "prize_krw": 5000000,
+   "prize_text": "총 500만원 (대상 100만·최우수 50만×3·우수 30만×5·부스터상 10만×10)",
+   "assigned_to": [
+    "nighthawk",
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "부스터 BI 내려받아 15초 광고 영상 2안 + 캡처 5장 준비 → 대표 확인·승인 → 12/19 업로드·접수",
+   "packet": ""
+  },
+  {
+   "id": "sejong-sixsense-2026",
+   "title": "제6회 내마음의 식스센스?! — 진짜 내 마음을 찾아라 (세종사이버대 상담심리학부)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "d_day": "D-4",
+   "prize_krw": 2500000,
+   "prize_text": "총 250만원 (1등 70만·2등 각 40만×2·3등 각 20만×5·장려 상품권 10명)",
+   "assigned_to": [
+    "daebbang",
+    "faith"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "자화상(이미지+짧은 글) 1작 제작, SNS 업로드 캡처 준비 → 대표 확인·승인 → 12/19 접수",
+   "packet": ""
+  },
+  {
+   "id": "langchain-personal-agent-hackathon-2026",
+   "title": "2026 LangChain Personal Agent Hackathon",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-21T20:00:00+09:00",
+   "d_day": "D-5",
+   "prize_krw": 1000000,
+   "prize_text": "상금 미정 — 대상·최우수·우수 각 1팀, 현금 약 100만원 또는 LangChain 크레딧 $2,000을 5:3:2 분배안",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 업무(공모전 마감 감시)를 소재로 Deep Agents 에이전트 구성 → 실행기록 5건·3분 영상 → 대표 확인·승인 → 12/21 20:00 제출",
+   "packet": ""
+  },
+  {
+   "id": "life-care-story-2026",
+   "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-22T23:59:00+09:00",
+   "d_day": "D-6",
+   "prize_krw": 3500000,
+   "prize_text": "총 350만원 상당 상품 (대상 스마트워치·우수 5명 무선 이어폰·참가상 기프티콘)",
+   "assigned_to": [
+    "daebbang",
+    "faith"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "수필 1편(원고지 3~5매) 작성 → 신청서와 함께 메일 발송 전 대표 확인·승인 → 12/21 접수",
+   "packet": ""
+  },
+  {
+   "id": "gling-christmas-scenario-2026",
+   "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-23T23:59:00+09:00",
+   "d_day": "D-7",
+   "prize_krw": 3000000,
+   "prize_text": "총 300만원 (부문별 1등 100만·2등 20만·3등 15만·4등 10만·5등 5만) + 참가 포인트 최대 700만P",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "크리스마스 시나리오 1편(3,000자+) 작성·발행 준비 → 대표 확인·승인 → 12/23 23:59 이전 발행(3/31까지 공개 유지)",
+   "packet": ""
+  },
+  {
+   "id": "dobogo-ai-series-awards-2027",
+   "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-30T23:59:00+09:00",
+   "d_day": "D-14",
+   "prize_krw": 39000000,
+   "prize_text": "총 $30,000 (대상 $15,000·최우수 $6,000·우수 $3,000·특별상 각 $2,000×3)",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "기존 ReelFlix 파일럿·Chroma 소재로 4분 이상 1화 구성 → 디렉터 승인 신청 → 대표 확인·승인 → 12/30 이전 업로드",
+   "packet": ""
+  },
+  {
    "id": "bomnaln-ai-dessert-2026",
    "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
    "status": "ready_for_creation",
@@ -318,6 +457,23 @@
    "approval_required": true,
    "approved": false,
    "next_action": "엠블럼 다운로드(인스타 프로필 링크) → AI 디저트 이미지 5장 캐러셀 + 메뉴명·소개 + 접수",
+   "packet": ""
+  },
+  {
+   "id": "cau-kmooc-ai-play-2026",
+   "title": "2026학년도 중앙대 K-MOOC AI 플레이 콘텐츠 제작 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "d_day": "D-15",
+   "prize_krw": 600000,
+   "prize_text": "최우수 30만·우수 각 20만×2·장려 각 10만×3 (총 60만원)",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "K-MOOC 1강 이수 → 강좌 홍보 미니게임 제작(웹) → 대표 확인·승인 → 12/31 이전 구글폼 제출",
    "packet": ""
   },
   {
@@ -496,6 +652,16 @@
    "assigned_to": [
     "daebbang"
    ],
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "d_day": "D-15"
+  },
+  {
+   "id": "sejong-digital-hosinsul-2026",
+   "title": "나를 지키는 1분, 디지털 호신술 챌린지 공모전",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
    "deadline_iso": "2026-12-31T23:59:00+09:00",
    "d_day": "D-15"
   },
