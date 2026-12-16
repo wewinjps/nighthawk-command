@@ -1,35 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T12:47:50+09:00",
+  "updated_at": "2026-12-16T12:57:49+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-16T06:08:32+09:00",
-      "slot": 368,
-      "runner": "github-actions",
-      "items": 0,
-      "counts": {
-        "total": 0
-      },
-      "quality": {
-        "scored": 0,
-        "passed": 0,
-        "rate": 0
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-16T06:17:51+09:00",
       "slot": 377,
@@ -1269,6 +1243,34 @@
         "scored": 0,
         "passed": 0,
         "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 1,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-16T12:57:49+09:00",
+      "slot": 777,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "growth": 1,
+        "youtube": 1,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
       },
       "bundles": {
         "① 쿠팡파트너스 2트랙 18종": 0,
@@ -2658,21 +2660,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-16T04:37:43+09:00",
-      "key": "round:2026-12-16:277",
+      "key": "live:2026-12-16:catalog:777",
+      "at": "2026-12-16T12:57:49+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #277 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49629305224",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-16T04:47:49+09:00",
       "key": "round:2026-12-16:287",
@@ -3380,9 +3384,43 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49712809792",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T12:57:49+09:00",
+      "key": "round:2026-12-16:777",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #777 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49714147058",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-16T12:57:21+09:00",
+      "category": "growth",
+      "track": "💵 달러 틈새 · microns",
+      "title": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
     {
       "at": "2026-12-16T11:47:17+09:00",
       "category": "contest",
@@ -4608,6 +4646,26 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
+      "at": "2026-12-16T12:57:27+09:00",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "title": "해피트리Music 롱폼 — 「카페 창가 오후」 1시간 수면·힐링 8트랙",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
       "at": "2026-12-16T12:37:16+09:00",
       "category": "content",
       "track": "블로그·SEO 가이드",
@@ -5743,48 +5801,18 @@
       "rounds": 37,
       "actor": "피클",
       "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-16T05:31:54+09:00",
-      "category": "brief",
-      "track": "",
-      "title": "9,900원 상품, 실제로 얼마가 남을까",
-      "site": "",
-      "how": "",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 10,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-16T03:58:00+09:00",
-      "category": "brief",
-      "track": "",
-      "title": "이번 회차 생산 구성 요약",
-      "site": "",
-      "how": "",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 14,
-      "actor": "피클",
-      "made_by": "나이트"
     }
   ],
   "totals": {
     "runs": 48,
-    "done": 99,
+    "done": 100,
     "done_exec": 6,
     "done_auto": 60,
     "queued": 118,
     "direct_live": 2,
-    "blocked_login": 50,
+    "blocked_login": 51,
     "produced": 120,
-    "produced_rounds": 33,
-    "quality_pass": 109
+    "produced_rounds": 35,
+    "quality_pass": 111
   }
 }
