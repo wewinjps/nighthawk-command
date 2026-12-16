@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T02:38:42+09:00",
+ "updated_at": "2026-12-17T02:46:58+09:00",
  "today": "2026-12-17",
  "ok": false,
  "alert_count": 1,
@@ -8,7 +8,7 @@
   {
    "key": "external_publish_stale",
    "level": "high",
-   "why": "'data/external-publish.json' 의 updated_at 가 120분 전 — 기준 90분 초과(자동 갱신이 멈춤)",
+   "why": "'data/external-publish.json' 의 updated_at 가 129분 전 — 기준 90분 초과(자동 갱신이 멈춤)",
    "path": "data/external-publish.json",
    "field": "updated_at",
    "updated_at": "2026-12-17T00:37:56+09:00"
@@ -214,25 +214,25 @@
   ],
   "focus": true,
   "banner": "🏆 전 앱 공모전 100% 집중 가동 중 (일반 작업 일시 중지)",
-  "updated_at": "2026-12-17T02:38:39+09:00",
+  "updated_at": "2026-12-17T02:46:55+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:38:42+09:00",
+   "updated_at": "2026-12-17T02:46:57+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 5,
+   "today_count": 6,
    "today": "2026-12-17",
-   "recent_count": 48,
+   "recent_count": 49,
    "by_platform": {
     "Telegraph": 15,
     "Blogger": 10,
+    "페이스북": 7,
     "인스타그램": 6,
-    "페이스북": 6,
     "Chroma Awards": 2,
     "DEV.to": 1,
     "미디어스탯 공모": 1,
@@ -248,8 +248,8 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:38:02+09:00",
-   "age_min": 0,
+   "updated_at": "2026-12-17T02:45:57+09:00",
+   "age_min": 1,
    "stale_after_min": 90,
    "stale": false,
    "ready": 7,
@@ -259,15 +259,15 @@
    "path": "data/external-publish.json",
    "field": "updated_at",
    "updated_at": "2026-12-17T00:37:56+09:00",
-   "age_min": 120,
+   "age_min": 129,
    "stale_after_min": 90,
    "stale": true
   },
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:38:00+09:00",
-   "age_min": 0,
+   "updated_at": "2026-12-17T02:45:56+09:00",
+   "age_min": 1,
    "stale_after_min": 90,
    "stale": false
   }
