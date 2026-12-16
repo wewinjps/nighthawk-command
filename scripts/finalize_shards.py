@@ -266,6 +266,12 @@ def main() -> int:
     for name, n in bundle_map.items():
         if isinstance(bundles.get(name), dict):
             bundles[name]["items"] = n
+    # 이번 회차 새 생산이 0건이면 모든 묶음 0 — 피클 친구추천·글로벌 발굴처럼 bundle_map 에 없는
+    #   묶음이 옛 값 1 로 남아 "생산 0건인데 1건"처럼 보이던 문제를 없앤다.
+    if not this_round:
+        for _name, _b in (bundles or {}).items():
+            if isinstance(_b, dict):
+                _b["items"] = 0
     if bundles:
         production["bundles"] = bundles
     content["production"] = production
