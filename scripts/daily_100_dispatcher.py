@@ -54,6 +54,20 @@ try:
 except Exception:                                            # noqa: BLE001
     DC = None
 
+# 🏆 공모전 집중 모드 (2026-12-16 #43238·#43256·#43281·#43292) — 켜져 있으면
+#   100선 일반 일거리(블로그·전자책·쿠팡·제휴)는 배정하지 않고 공모전 카드만 맨 앞에 놓는다.
+try:
+    import focus_mode as FM
+except Exception:                                            # noqa: BLE001
+    FM = None
+
+
+def focus_on() -> bool:
+    try:
+        return bool(FM and FM.active())
+    except Exception:                                        # noqa: BLE001
+        return False
+
 APP_ORDER = ["daebbang", "faith", "nighthawk", "dawn", "captain", "donjul"]
 # 캡틴·돈줄스캐너는 분업 40건(4분야) 밖이다 — field_budget 의 상한을 건드리지 않는다.
 FIELD_OF_APP = {"daebbang": "daebbang", "faith": "faith", "nighthawk": "nighthawk", "dawn": "dawn",
@@ -179,6 +193,30 @@ def build_day(day: str, force: bool = False) -> dict:
             for c in contest_cards:
                 c["priority_tier"] = "contest"
         cards.extend(contest_cards)
+        if focus_on():
+            # 집중 모드 — 일반 100선 일거리는 '보류'로만 남기고 오늘 배정에는 넣지 않는다.
+            picked = []
+        # 공모전을 다 만들었으면 '다음 발굴·검증' 카드를 붙여 24시간 파이프가 멈추지 않게 한다.
+        if (focus_on() and not contest_cards and FIELD_OF_APP.get(app)):   # 4종(분야 있음)만 발굴 카드를 받는다 — 캡틴·돈줄스캐너는 이 분업 밖
+            cards.append({
+                "id": "contest-scout-" + app, "title": "🏆 다음 공모전 발굴·요강 검증",
+                "category": "scout", "field_category": "contest",
+                "revenue_model": "공모전 상금", "unit_price_or_commission": "공고별 상이",
+                "daily_action": ("위비티·씽굿·콘테스트코리아·올콘·K-Startup·기업마당·소통24 + Devpost·Kaggle·"
+                                 "Lablab.ai·DoraHacks·DrivenData·Zindi·HeroX·Challenge.gov 에서 0원·권리비양도 "
+                                 "후보 3건을 찾아 요강 원문 확인 → data/dawn-contests.json(candidate)에 저장"),
+                "needs_signup": "없음", "verify": "공고 원문 URL·마감·상금·권리 조항",
+                "risk": "확인 안 된 값 기재 금지 · 권리 양도형 제외",
+                "source": "https://wewinjps.github.io/nighthawk-command/#view-contests",
+                "priority_tier": "contest", "priority_rank": 2,
+                "app": app, "app_label": meta.get("name", app),
+                "status": "scout", "status_label": "다음 발굴·요강 검증",
+                "approval_required": True, "approved": False,
+                "deadline_iso": "", "d_day": "상시", "assigned_to": [app],
+                "packet": "", "artifact": "",
+                "next_action": "후보 3건 원문 확인 → candidate 로 저장 → 확인 끝난 건만 승격",
+                "note": "승인 전 제출·발송·게시 금지(자동화 차단)",
+            })
         for x in picked:
             cat = x.get("category", "")
             cards.append({
@@ -197,7 +235,8 @@ def build_day(day: str, force: bool = False) -> dict:
             "role": meta.get("role", ""), "daily": quota, "catalog_count": len(items),
             "assigned_ids": [c["id"] for c in cards], "assigned": len(cards), "items": cards,
             # 🏆 공모전 1순위 블록 — 화면이 이 값만 보고 '맨 앞 공모전'을 표시한다.
-            "contest_first": len(contest_cards),
+            "contest_first": len(contest_cards) + sum(
+                1 for c in cards if c.get("priority_tier") == "contest" and c not in contest_cards),
             "contest_ids": [c["id"] for c in contest_cards],
             "contest_awaiting_approval": sum(1 for c in contest_cards if c.get("status") == "completed_awaiting_approval"),
             "contest_top": (contest_cards[0] if contest_cards else None),
@@ -222,6 +261,8 @@ def build_day(day: str, force: bool = False) -> dict:
                    "apps": len(by_app), "needs_external": sum(len(v["needs_external"]) for v in by_app.values()),
                    "contests": contest_n},
         "by_app": by_app,
+        "focus": ({"contest_only": True, "banner": FM.banner() if FM else "", "general_items_paused": True}
+                  if focus_on() else {"contest_only": False}),
         "warnings": warnings,
         "notes": notes,
         "day_index": next_day_index(state, day),

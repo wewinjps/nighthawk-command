@@ -40,7 +40,14 @@
       ".dcp-b.warn{background:rgba(255,92,114,.14);border-color:rgba(255,92,114,.36);color:#FF9AA9}",
       ".dcp-b.dim{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#93A4BD}",
       ".dcp-empty{font-size:12px;color:#7E8DA4}",
-      ".dcp-f{font-size:11px;color:#7E8DA4;margin-top:10px}"
+      ".dcp-f{font-size:11px;color:#7E8DA4;margin-top:10px}",
+      ".dcp-focus{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(90deg,rgba(255,190,80,.22),rgba(255,92,114,.14));border-bottom:1px solid rgba(255,190,80,.45);font-size:12.5px;color:#FFE0B0;backdrop-filter:blur(6px)}",
+      ".dcp-focus b{font-size:13px;color:#FFD08A;white-space:nowrap}",
+      ".dcp-fx-sub{color:#C9D3E2;font-size:11.5px}",
+      ".dcp-fx-q{margin-left:auto;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,92,114,.2);border:1px solid rgba(255,92,114,.45);color:#FFB3BF;white-space:nowrap}",
+      ".dcp-fx-apps{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:#AFC0D6}",
+      ".dcp-fx-app{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}",
+      ".dcp-fx-how{font-size:10.5px;color:#8FA1B8;width:100%}"
     ].join("");
     (document.head || document.documentElement).appendChild(st);
   }
@@ -58,8 +65,66 @@
     return { t: item.status_label || "진행", c: "dim" };
   }
 
+  /* 🏆 집중 모드 배너 — 화면 맨 위에 붙는다(대표 지시 #43238·#43256: "전 앱 공모전 100% 집중").
+     꺼져 있으면 배너도 사라진다(contest_only=false). */
+  function focusBanner(board) {
+    var f = (board && board.focus) || {};
+    var box = document.getElementById("dcpFocus");
+    if (!f.contest_only) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dcpFocus";
+      box.className = "dcp-focus";
+      var body = document.body;
+      body.insertBefore(box, body.firstChild);
+    }
+    var apps = (f.apps || []).slice(0, 6).map(function (a) {
+      return '<span class="dcp-fx-app">' + esc(a.emoji || "") + " " + esc(a.name || "") + "</span>";
+    }).join("");
+    var q = ((board && board.approval_queue) || []).length;
+    box.innerHTML = '<b>🏆 전 앱 공모전 100% 집중 가동 중</b>' +
+      '<span class="dcp-fx-sub">일반 작업(블로그·전자책·쿠팡·제휴·유튜브) 일시 중지 · 승인 전 제출·발송·게시 금지</span>' +
+      '<span class="dcp-fx-q">대표 확인 대기 ' + esc(String(q)) + "건</span>" +
+      '<div class="dcp-fx-apps">' + apps + "</div>" +
+      '<span class="dcp-fx-how">되돌리기: data/focus-mode.json → contest_only=false</span>';
+  }
+
+  /* 대표 확인 목록 — 완성본·제출 준비가 끝난 건만. 여기서 승인 버튼은 만들지 않는다(사람 기록). */
+  function approvalBox(board) {
+    var host = document.querySelector("#view-contests");
+    if (!host) return;
+    var rows = (board && board.approval_queue) || [];
+    var box = document.getElementById("dcpApprove");
+    if (!rows.length) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dcpApprove";
+      box.className = "dcp";
+      var anchor = document.getElementById("dawnContestBoard");
+      if (anchor && anchor.nextSibling) host.insertBefore(box, anchor.nextSibling);
+      else host.insertBefore(box, host.firstChild);
+    }
+    var html = '<div class="dcp-h"><b>📤 대표 확인 목록 (' + esc(String(rows.length)) + '건)</b>' +
+      '<span class="dcp-sub">피클이 손봐서 올리는 목록 · 승인 전 자동 제출 0건</span></div>' +
+      '<div class="dcp-grid">';
+    rows.forEach(function (r) {
+      html += '<div class="dcp-app"><div class="dcp-app-h"><b>' + esc(r.title) + "</b><em>" + esc(r.d_day || "") + "</em></div>" +
+        '<div class="dcp-meta"><span class="dcp-b warn">' + esc(r.status_label || "") + "</span>" +
+        '<span class="dcp-b dim">' + esc((r.assigned_to || []).join("·")) + "</span>" +
+        (r.prize_text ? '<span class="dcp-b dim">' + esc(String(r.prize_text).slice(0, 28)) + "</span>" : "") +
+        "</div>" +
+        '<div class="dcp-empty" style="margin-top:6px">' + esc(r.next_action || "") + "</div>" +
+        (r.packet ? '<div class="dcp-f">📁 ' + esc(r.packet) + "</div>" : "") +
+        "</div>";
+    });
+    html += "</div>";
+    box.innerHTML = html;
+  }
+
   function render(board) {
     css();
+    focusBanner(board);
+    approvalBox(board);
     var host = document.querySelector("#view-contests");
     if (!host) return;
     var box = document.getElementById(ID);

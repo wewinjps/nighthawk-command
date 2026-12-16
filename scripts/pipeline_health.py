@@ -179,6 +179,33 @@ def build() -> dict:
                            "why": f"{k} 마지막 시도 실패: {c['last_error']}",
                            "path": "data/external-publish.json", "field": "items[0].error"})
 
+    # 🏆 공모전 승인 대기 큐 (2026-12-16 #43292) — 완성본이 늘면 1시간 감시가 피클을 깨운다.
+    #    값은 data/dawn-contests-board.json 하나만 본다(보드는 dawn_contests.py --json 이 쓴다).
+    contest = {"available": False, "awaiting": 0, "queue": 0, "items": [], "focus": None}
+    try:
+        board = load("dawn-contests-board.json", {}) or {}
+        q = board.get("approval_queue") or []
+        contest = {
+            "available": bool(board),
+            "awaiting": int((board.get("counts") or {}).get("awaiting_approval") or 0),
+            "queue": len(q),
+            "ids": [x.get("id") for x in q if isinstance(x, dict)],
+            "items": [{"id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
+                       "assigned_to": x.get("assigned_to"), "d_day": x.get("d_day"),
+                       "packet": x.get("packet"), "next_action": x.get("next_action")}
+                      for x in q[:12] if isinstance(x, dict)],
+            "focus": (board.get("focus") or {}).get("contest_only"),
+            "banner": (board.get("focus") or {}).get("banner", ""),
+            "updated_at": board.get("updated_at") or board.get("generated_at") or "",
+            "path": "data/dawn-contests-board.json",
+        }
+        if not q and contest["focus"]:
+            alerts.append({"key": "contest_queue_empty", "level": "medium",
+                           "why": "공모전 집중 모드인데 대표 확인 대기 큐가 0건 — 제작·검수 파이프 확인",
+                           "path": "data/dawn-contests-board.json", "field": "approval_queue"})
+    except Exception as exc:                                   # noqa: BLE001 - 보드가 없어도 헬스는 돈다
+        contest["error"] = f"{type(exc).__name__}: {exc}"[:120]
+
     doc = {
         "schema": 1,
         "updated_at": now().isoformat(timespec="seconds"),
@@ -191,6 +218,7 @@ def build() -> dict:
         "external": {"ready_channels": ready, "ready_count": len(ready),
                      "total_channels": len(chans), "sent_today_total": sent_total},
         "channels": chans,
+        "contests": contest,
         "files": files,
         "note": ("외부 발행 파이프 신선도 지표. alerts 가 비어 있지 않으면 파이프가 멈췄거나 "
                  "연결됐는데 안 도는 채널이 있다는 뜻이다. 1시간 감시는 이 파일의 alerts 를 본다."),

@@ -52,6 +52,13 @@ try:
 except Exception:                                            # noqa: BLE001 - 파일이 없어도 예산은 돈다
     DC = None
 
+# 🏆 공모전 집중 모드 — data/focus-mode.json (2026-12-16 대표 지시 #43238·#43256·#43281·#43292)
+#   contest_only=true 이면 일반 카테고리 예산을 0으로 잠그고 4종 전부 공모전만 만든다.
+try:
+    import focus_mode as FM
+except Exception:                                            # noqa: BLE001 - 없으면 일반 모드로 돈다
+    FM = None
+
 DAILY_PER_FIELD = 10        # 분야당 하루 성공 입점 목표
 FIELDS_TOTAL = DAILY_PER_FIELD * 4   # 40건/일
 
@@ -218,9 +225,20 @@ def _minutes_since(stamp: str, now: datetime | None = None) -> float:
 
 
 def remaining(field: str, doc: dict | None = None) -> int:
+    """이 분야가 오늘 더 만들 수 있는 건수.
+
+    집중 모드에서는 **공모전 카드만** 새 예산으로 센다 — 오전에 일반 카드로 10/10을 이미 썼어도
+    공모전 트랙은 지금 바로 돌 수 있어야 한다(2026-12-16 지시: "당일 예산 소진으로 막혀 있던
+    부분도 집중 모드에서는 바로 돌게"). 일반 카드 기록은 지우지 않고 원장에 그대로 남긴다.
+    """
     doc = doc or load_day()
     rec = (doc.get("fields") or {}).get(field) or {}
-    return max(0, int(rec.get("limit") or DAILY_PER_FIELD) - int(rec.get("used") or 0))
+    limit = int(rec.get("limit") or DAILY_PER_FIELD)
+    if focus_on():
+        used = int((rec.get("by_category") or {}).get("contest") or 0)
+    else:
+        used = int(rec.get("used") or 0)
+    return max(0, limit - used)
 
 
 def due(field: str, doc: dict | None = None, now: datetime | None = None) -> bool:
@@ -293,12 +311,54 @@ def _prefer_category(field: str) -> str:
     (공모전은 마감이 있어 늦으면 기회가 사라진다 — growth 카드보다 우선)
     """
     if field != "dawn" or DC is None:
+        if focus_on():
+            return "contest"                # 집중 모드에서는 4종 모두 공모전 칸을 쓴다
         return ""
     try:
         # 24시간 안에 이미 만든 공모전은 다시 찍지 않는다 — 남은 대상이 있을 때만 contest 칸을 잡는다.
         return "contest" if DC.pending_production() else ""
     except Exception:                                        # noqa: BLE001
         return ""
+
+
+def focus_on() -> bool:
+    """지금 공모전 집중 모드인가(파일이 없거나 모듈이 없으면 꺼짐)."""
+    try:
+        return bool(FM and FM.active())
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
+def _focus_plan(doc: dict, now: datetime | None = None) -> dict:
+    """공모전 집중 모드의 이번 회차 계획 — 4종 모두 '공모전' 칸만 하나씩.
+
+    일반 카테고리(콘텐츠·스토어·성장·유튜브·쿠팡·제휴)는 하루 예산을 0으로 두고 만들지 않는다.
+    분야별 하루 상한(10건)은 그대로라서 하루 최대 40건이 전부 공모전 카드가 된다.
+    """
+    doc = doc or load_day()
+    slots, skipped, by_field = [], {}, {}
+    for field in FIELDS:
+        left = remaining(field, doc)
+        if left <= 0:
+            skipped[field] = "오늘 공모전 10건 달성 — 더 만들지 않는다"
+            by_field[field] = 0
+            continue
+        if not due(field, doc, now):
+            skipped[field] = f"간격 대기({int((FIELDS.get(field) or {}).get('gap_min') or 0)}분)"
+            by_field[field] = 0
+            continue
+        slots.append({"field": field, "category": "contest"})
+        by_field[field] = 1
+    # 집중 모드에서는 brief 도 만들지 않는다 — 회차 산출물은 전부 공모전 카드다(합계 = 칸 수).
+    counts = {"contest": len(slots)}
+    return {
+        "counts": counts, "slots": slots, "fields": by_field,
+        "remaining": {k: remaining(k, doc) for k in FIELDS},
+        "skipped": skipped, "total": sum(counts.values()), "day": doc.get("day"),
+        "contests": _contest_info(now),
+        "focus": {"contest_only": True, "paused": list(FIELDS),
+                  "rule": "일반 카테고리 예산 0 · 4종 모두 공모전만 제작(승인 전 제출 금지)"},
+    }
 
 
 def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
@@ -309,6 +369,8 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
        "remaining": {분야: 남은 칸}, "skipped": {분야: 이유}, "total": n}
     """
     doc = doc or load_day()
+    if focus_on():
+        return _focus_plan(doc, now)
     counts: dict[str, int] = {}
     slots: list[dict] = []
     by_field: dict[str, int] = {}

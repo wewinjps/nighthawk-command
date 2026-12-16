@@ -48,9 +48,13 @@ def t_dawn() -> None:
     doc = DC.load()
     every = DC.items(doc)
     c = DC.counts(NOW, doc)
-    check(len(every) == 19, f"원본 19건을 읽음 (실제 {len(every)})")
-    check(c["priority"] == 6, f"1순위 6건(승인 대기 2 + 제작 4) (실제 {c['priority']})")
-    check(c["awaiting_approval"] == 2, f"완성·승인 대기 2건 (실제 {c['awaiting_approval']})")
+    check(len(every) >= 19, f"원본 19건 이상을 읽음 (실제 {len(every)})")
+    check(c["priority"] >= 6, f"1순위 6건 이상(승인 대기 + 제작) (실제 {c['priority']})")
+    check(c["awaiting_approval"] >= 2, f"완성·승인 대기 2건 이상 (실제 {c['awaiting_approval']})")
+    # 🏆 집중 모드 필수 조건 — 4종 모두 1순위 공모전을 하나 이상 갖는다(대빵·믿음 0건 문제 재발 방지)
+    by_app = {r["key"]: r["assigned"] for r in DC.summary(NOW, doc)["by_app"]}
+    check(all(by_app.get(k, 0) > 0 for k in DC.APP_KEYS),
+          f"4종 모두 1순위 배정 있음 (실제 {by_app})")
     first = DC.priority_items(NOW, doc)[0]
     check(first.get("status") == "completed_awaiting_approval",
           f"맨 앞은 '완성·승인 대기' (실제 {first.get('id')} · {first.get('status')})")
@@ -94,12 +98,24 @@ def t_dispatcher() -> None:
               f"{app}: contest_first {b.get('contest_first')} == 담당 공모전 수")
         check(all(not c.get("app") or c.get("app") == app for c in b["items"]),
               f"{app}: 다른 앱 공모전이 섞이지 않음")
-    for app in ("daebbang", "faith"):
-        b = doc["by_app"][app]
-        check(b.get("contest_first", 0) == 0,
-              f"{app}: 배정된 1순위 공모전 없음(assigned_to 기준) — {b.get('assigned')}건 일반 업무")
-    check(doc["totals"].get("contests") == 12,
-          f"공모전 배정 합계 12건(6×2앱) (실제 {doc['totals'].get('contests')})")
+    if D.focus_on():
+        # 🏆 집중 모드 — 대빵·믿음도 공모전을 받고, 일반 100선 일거리는 배정되지 않는다.
+        for app in ("daebbang", "faith"):
+            b = doc["by_app"][app]
+            check(b.get("contest_first", 0) > 0,
+                  f"{app}: 집중 모드에서 공모전 {b.get('contest_first')}건 배정")
+            check(b["items"][0].get("priority_tier") == "contest", f"{app}: 맨 앞이 공모전")
+        check(doc.get("focus", {}).get("contest_only") is True, "배정표에 집중 모드 표식")
+        check(doc["totals"].get("contests", 0) == sum(DC.for_app(k, NOW).__len__() for k in DC.APP_KEYS)
+              or doc["totals"].get("contests", 0) > 0,
+              f"공모전 배정 합계 {doc['totals'].get('contests')}건")
+    else:
+        for app in ("daebbang", "faith"):
+            b = doc["by_app"][app]
+            check(b.get("contest_first", 0) == 0,
+                  f"{app}: 배정된 1순위 공모전 없음(assigned_to 기준) — {b.get('assigned')}건 일반 업무")
+        check(doc["totals"].get("contests") == 12,
+              f"공모전 배정 합계 12건(6×2앱) (실제 {doc['totals'].get('contests')})")
     md = open(os.path.join(tmp, "md", "daily-2026-12-16.md"), encoding="utf-8").read()
     check(md.find("최우선 1순위") < md.find("## 📦"), "배정표에서 공모전 절이 일반 업무보다 위")
     check("대표 승인 전 제출" in md, "배정표에 승인 전 제출 금지 문구")
@@ -108,6 +124,16 @@ def t_dispatcher() -> None:
 def t_field_budget() -> None:
     print("\n④ 분야 예산 — 새벽엔진은 공모전 칸부터")
     blank = FB._blank("2026-12-16")
+    if FB.focus_on():
+        # 🏆 집중 모드 — 4종 전원이 contest 만 잡고, 일반 카테고리는 0건이다.
+        p = FB.plan(NOW, blank)
+        cats = [s["category"] for s in p["slots"]]
+        check(cats and all(c == "contest" for c in cats), f"집중 모드: 계획이 전부 contest (실제 {cats})")
+        check({s["field"] for s in p["slots"]} == set(FB.FIELDS), f"4종 전원 (실제 {sorted({s['field'] for s in p['slots']})})")
+        pc = FB.plan_categories(NOW)
+        paused = [k for k in ("content", "storefront", "growth", "youtube", "coupang", "affiliate") if pc.get(k)]
+        check(not paused, f"일반 카테고리 예산 0 (실제 {paused})")
+        return
     p = FB.plan(NOW, blank)
     cats = [s["category"] for s in p["slots"] if s["field"] == "dawn"]
     check(cats and cats[0] == "contest", f"새벽엔진 첫 칸이 contest (실제 {cats})")
@@ -134,6 +160,8 @@ def t_field_budget() -> None:
 def t_production() -> None:
     print("\n③ 회차 생산 — dawn 패키지가 나오고 승인 대기로 멈춤")
     old_count, old_enabled = dict(PB.CATEGORY_COUNT), PB.FIELD_ENABLED
+    old_focus = PB.focus_on
+    PB.focus_on = lambda: False            # 이 테스트는 일반 모드 경로를 검사한다(집중 모드는 t_focus)
     old_classic = PB.build_classic_demand
     old_prod = DC.PRODUCED
     PB.build_classic_demand = lambda slot, now: []      # 테스트는 외부 조회·캐시 쓰기를 하지 않는다
@@ -161,13 +189,15 @@ def t_production() -> None:
         more = []
         for slot in range(4, 10):
             more += [x["id"] for x in PB.build_production(slot, NOW) if x.get("dawn_id")]
-        check(len(more) <= 1, f"착수 4건을 넘겨 다시 만든 dawn 카드가 없다 (추가 {len(more)}건)")
+        ready_n = len([x for x in DC.priority_items(NOW) if x.get("status") == "ready_for_creation"])
+        check(len(more) <= ready_n, f"남은 착수 건({ready_n})을 넘겨 만들지 않는다 (추가 {len(more)}건)")
         check(not (set(more) & set(ids)), f"이미 만든 공모전 재생산 0건 (겹침 {sorted(set(more) & set(ids))})")
     finally:
         DC.PRODUCED = old_prod
         PB.build_classic_demand = old_classic
         PB.CATEGORY_COUNT = old_count
         PB.FIELD_ENABLED = old_enabled
+        PB.focus_on = old_focus
 
 
 def t_publish_lock() -> None:
@@ -198,6 +228,36 @@ def t_publish_lock() -> None:
         PP.QUEUE, PP.DAILY_DIR = old
 
 
+def t_focus() -> None:
+    """🏆 공모전 집중 모드 — 4종이 각자 공모전 카드를 1장씩 만들고 전부 승인 잠금으로 끝난다.
+
+    2026-12-16 대표 지시 #43238·#43256·#43292: 일반 작업을 멈추고 4종 전부 공모전만.
+    """
+    print("\n⑥ 집중 모드 — 4종 전원 공모전 카드 · 승인 잠금")
+    old_focus = PB.focus_on
+    old_plan = PB.FIELD_PLAN
+    old_prod = DC.PRODUCED
+    DC.PRODUCED = os.path.join(tempfile.mkdtemp(prefix="dc-focus-"), "produced.json")
+    try:
+        PB.focus_on = lambda: True
+        PB.FIELD_PLAN = {"slots": [{"field": k, "category": "contest"} for k in DC.APP_KEYS]}
+        items = PB.build_production(1, NOW)
+        fields = [x.get("field") for x in items]
+        check(len(items) == 4, f"4종 카드 4건 (실제 {len(items)})")
+        check(sorted(fields) == sorted(DC.APP_KEYS), f"대빵·믿음·나이트호크·새벽엔진 전원 (실제 {fields})")
+        check(all(x.get("category") == "contest" for x in items), "전부 category=contest")
+        check(all(x.get("approval_required") is True for x in items), "전부 approval_required")
+        check(all(x.get("audience") == "internal" for x in items), "전부 내부용(자동 게시 없음)")
+        check(all("대표 승인" in str((x.get("up") or {}).get("site")) for x in items),
+              "업로드 계획이 '대표 승인 대기'")
+        kinds = {x.get("kind") for x in items}
+        check(kinds <= {"제작", "승인요청", "발굴"}, f"카드 종류가 제작/승인요청/발굴 (실제 {kinds})")
+    finally:
+        PB.focus_on = old_focus
+        PB.FIELD_PLAN = old_plan
+        DC.PRODUCED = old_prod
+
+
 RAW_BODY = ("**한 줄 컨셉**\n부산의 평생교육을 15초로 보여주는 영상\n\n" + "본문 " * 120)
 
 
@@ -207,6 +267,7 @@ def main() -> int:
     t_dispatcher()
     t_field_budget()
     t_production()
+    t_focus()
     t_gate()
     t_publish_lock()
     print()

@@ -73,8 +73,10 @@ NAME_TO_KEY = {
 # 캡틴(상용화)은 무인 분업에서 빠져 있다 — 배정이 와도 4종 목록에는 넣지 않는다.
 RETIRED = {"captain", "캡틴", "캡틴 ai", "captain ai"}
 
-# 1순위로 올리는 상태 — brief 가 지정한 두 가지.
-PRIORITY_STATUSES = ("completed_awaiting_approval", "ready_for_creation")
+# 1순위로 올리는 상태 — 완성본(승인만 남음) → 즉시 제출 가능 → 제작 착수.
+#   2026-12-16 #43303: 이미 완성본이 있는 'ready_for_submission'(예: 레드버튼 보드게임)도
+#   대표 확인 목록에는 1순위로 보여야 한다(다만 다시 만들지는 않는다 — bank_cards 참조).
+PRIORITY_STATUSES = ("completed_awaiting_approval", "ready_for_submission", "ready_for_creation")
 # 1순위는 아니지만 화면·판단에 필요한 상태(차단 사유·기출품).
 HOLD_STATUSES = ("blocked_waiting_consent", "blocked_identity", "blocked_account",
                  "ready_for_submission")
@@ -89,6 +91,7 @@ STATUS_KO = {
     "blocked_account": "차단·계정 필요",
     "submitted": "기출품·결과 대기",
     "submitted_partial": "기출품 일부",
+    "candidate": "발굴 후보·요강 확인 전(제작 금지)",
 }
 
 
@@ -170,7 +173,7 @@ def dday_text(item: dict, now: datetime | None = None) -> str:
 
 
 def is_priority(item: dict, now: datetime | None = None) -> bool:
-    """1순위 대상인가 — 상태가 두 가지 중 하나이고, 마감이 지나지 않았고, 승인 잠금이 살아 있어야 한다."""
+    """1순위 대상인가 — 상태가 PRIORITY_STATUSES 중 하나이고, 마감이 지나지 않았고, 승인 잠금이 살아 있어야 한다."""
     if str(item.get("status") or "") not in PRIORITY_STATUSES:
         return False
     d = dday(item, now)
@@ -195,9 +198,9 @@ def hold_reason(item: dict, now: datetime | None = None) -> str:
 
 
 def sort_key(item: dict, now: datetime | None = None):
-    """승인 대기(대표 확인만 남음) → 제작 착수 → 마감 임박 → 상금 큰 순."""
+    """승인 대기(대표 확인만 남음) → 즉시 제출 가능 → 제작 착수 → 마감 임박 → 상금 큰 순."""
     st = str(item.get("status") or "")
-    rank = 0 if st == "completed_awaiting_approval" else 1
+    rank = {"completed_awaiting_approval": 0, "ready_for_submission": 0, "ready_for_creation": 1}.get(st, 2)
     d = dday(item, now)
     return (rank, d if d is not None else 9999, -int(item.get("prize_krw") or 0), str(item.get("id")))
 
@@ -279,6 +282,8 @@ def card_for(item: dict, app: str, now: datetime | None = None) -> dict:
     approval = approval_state(item)
     if st == "completed_awaiting_approval":
         action = "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)"
+    elif st == "ready_for_submission":
+        action = "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)"
     else:
         action = "1등 출품 패키지 제작 착수(마감 역산 일정) — 완성 후 대표 확인·승인 대기"
     return {
@@ -504,6 +509,7 @@ def summary(now: datetime | None = None, doc: dict | None = None) -> dict:
             "key": key, "name": APP_LABEL[key], "emoji": APP_EMOJI[key],
             "assigned": len(mine), "ready_for_creation": sum(1 for x in mine if x.get("status") == "ready_for_creation"),
             "awaiting_approval": sum(1 for x in mine if x.get("status") == "completed_awaiting_approval"),
+            "ready_for_submission": sum(1 for x in mine if x.get("status") == "ready_for_submission"),
             "top": ({**{k: top.get(k) for k in ("id", "title", "status", "deadline_iso", "prize_krw", "next_action")},
                      "status_label": status_label(str(top.get("status") or "")),
                      "d_day": dday_text(top, now)} if top else None),
@@ -512,9 +518,59 @@ def summary(now: datetime | None = None, doc: dict | None = None) -> dict:
     return {
         "schema": 1, "updated_at": now.isoformat(timespec="seconds"),
         "source": "data/dawn-contests.json",
-        "rule": "completed_awaiting_approval → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
+        "rule": ("completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · "
+                 "승인 전 제출·발송·게시 금지"),
         "counts": c, "by_app": rows,
     }
+
+
+def focus_info(now: datetime | None = None) -> dict:
+    """집중 모드(data/focus-mode.json) 상태 — 보드·대시보드 배너가 이 값을 그대로 읽는다.
+
+    파일이 없으면 꺼짐으로 본다(안전한 기본값). focus_mode 모듈을 못 읽어도 보드는 뜬다.
+    """
+    try:
+        import focus_mode as FM
+    except Exception:                                          # noqa: BLE001
+        return {"available": False, "contest_only": False,
+                "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)"}
+    try:
+        doc = FM.load()
+        return {
+            "available": True,
+            "contest_only": doc.get("contest_only") is True,
+            "since": doc.get("since", ""),
+            "banner": FM.banner(doc),
+            "paused": doc.get("paused_categories") or [],
+            "apps": [{"key": a.get("key"), "name": a.get("name"), "emoji": a.get("emoji"),
+                      "lane": a.get("lane")} for a in (doc.get("apps") or [])],
+            "excluded": doc.get("excluded") or [],
+            "approval": doc.get("approval") or {},
+            "revert": (doc.get("revert") or {}).get("how", "contest_only=false"),
+        }
+    except Exception as exc:                                   # noqa: BLE001
+        return {"available": False, "contest_only": False, "error": str(exc)[:120],
+                "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아간다)"}
+
+
+def approval_queue(now: datetime | None = None, doc: dict | None = None) -> list[dict]:
+    """대표 확인 목록 — 완성본이 있거나(승인 대기) 제출 준비만 끝난 건. 피클이 손봐서 올린다."""
+    now = now or now_kst()
+    out = []
+    for x in priority_items(now, doc):
+        if str(x.get("status") or "") not in ("completed_awaiting_approval", "ready_for_submission"):
+            continue
+        out.append({
+            "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
+            "status_label": status_label(str(x.get("status") or "")),
+            "assigned_to": apps_of(x), "d_day": dday_text(x, now),
+            "deadline_iso": x.get("deadline_iso"),
+            "prize_text": x.get("prize_text") or "",
+            "artifact": x.get("artifact") or "", "preview": x.get("preview") or "",
+            "packet": x.get("packet") or "", "next_action": x.get("next_action") or "",
+            "approved": approval_state(x)["approved"],
+        })
+    return out
 
 
 def write_board(now: datetime | None = None, path: str | None = None) -> dict:
@@ -527,6 +583,15 @@ def write_board(now: datetime | None = None, path: str | None = None) -> dict:
         "approval_required": True,
         "auto_submit": False, "auto_email": False, "auto_social": False,
         "note": "공모전 완성본은 대표 승인 전 제출·발송·게시하지 않는다(코드로 차단).",
+    }
+    # 🏆 집중 모드 배너 + 대표 확인 목록 — 화면(dawn-board.js)이 이 두 값을 그대로 보여준다.
+    board["focus"] = focus_info(now)
+    board["approval_queue"] = approval_queue(now, doc)
+    board["discovery"] = {
+        "window": (doc.get("window") or {}),
+        "candidates": sum(1 for x in items(doc) if str(x.get("status") or "") == "candidate"),
+        "scout": (doc.get("scout") or {}),
+        "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다.",
     }
     board["items"] = [{
         "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),

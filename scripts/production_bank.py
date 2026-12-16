@@ -5733,6 +5733,22 @@ RUNS_PER_DAY = 12                     # (구) 2시간 주기 12회 — 지금은
 PER_RUN_TOTAL = sum(CATEGORY_COUNT.values())   # 이번 회차 생산 건수(=분야 예산이 정한 만큼)
 PER_DAY_TOTAL = FB.FIELDS_TOTAL if FIELD_ENABLED else PER_RUN_TOTAL * RUNS_PER_DAY  # 40건/일 상한
 
+# ── 🏆 공모전 집중 모드 (2026-12-16 #43238·#43256·#43281·#43292) ──────────────
+#   data/focus-mode.json 의 contest_only=true 이면 일반 카드는 하나도 만들지 않고,
+#   4종(대빵·믿음·나이트호크·새벽엔진)이 자기 몫의 공모전 카드만 만든다.
+#   카드는 항상 approval_required=True · audience=internal · up='대표 승인 대기' 로 끝난다.
+try:
+    import focus_mode as FOCUS
+except Exception:                                        # noqa: BLE001 - 없으면 일반 모드
+    FOCUS = None
+
+
+def focus_on() -> bool:
+    try:
+        return bool(FOCUS and FOCUS.active())
+    except Exception:                                    # noqa: BLE001
+        return False
+
 # ── 2026-12-12 대표 지시: 생산량(2,000건) → 고품질·실제 업로드 중심으로 전면 재편 ──
 #  · 3겹(초안/실행/점검)을 '카드 3장'으로 복제하지 않고, 한 장 안의 3단계(▸초안/▸실행/▸점검)로 합쳤다.
 #    → 같은 내용을 세 번 세던 171건/회차가 28건/회차의 완성 패키지가 됐다.
@@ -7039,6 +7055,108 @@ def build_pickle_promo(slot: int, now: datetime) -> list:
         return []
 
 
+def _focus_card(app: str, item: dict | None, slot: int, now: datetime,
+                kind: str, stamp: str) -> dict:
+    """집중 모드 카드 1장 — 공모전 제작 / 승인 요청 / 다음 발굴.
+
+    모든 카드는 **승인 잠금**으로 끝난다(제출·발송·게시는 코드가 막는다).
+    """
+    label = DC.APP_LABEL.get(app, app) if DC is not None else app
+    if item is not None:
+        bank = DC.bank_card(item, now) if DC is not None else {"body": "", "title": ""}
+        did = str(item.get("id"))
+        title = (f"🏆 {item.get('title')} — {label} 제작 패키지" if kind == "제작"
+                 else f"🏆 {item.get('title')} — {label} 검수·승인 요청")
+        body = bank.get("body") or ""
+        body += ("\n\n**이번 회차 작업(" + label + ")** "
+                 + ("① 공고 요건·배점표를 원문에서 다시 대조 ② 배점 항목과 1:1로 대응하는 출품물 제작(0원 도구만) "
+                    "③ 규격·오탈자·권리 고지 100점 검수 ④ 완성본을 대표 확인 목록에 올리고 멈춘다"
+                    if kind == "제작" else
+                    "① 완성본 파일·미리보기를 열어 규격 확인 ② 권리 조항 재확인 "
+                    "③ 제출 문안 최종 손질 ④ 대표 승인 뒤 사람이 접수 화면에서 제출"))
+        cta = [{"label": "공모전 보드 보기",
+                "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"}]
+        tags = [t for t in ("공모전", "1순위", str(item.get("scope") or ""), label) if t]
+        up = {"site": "🏆 대표 승인 대기 — 제출 금지(자동 제출·발송·게시 차단)",
+              "how": ("완성본·검수표를 대표 확인 목록에 올림 → 대표 승인 → 그 뒤에 사람이 접수 화면에서 제출 → "
+                      "접수번호·화면 캡처 저장"),
+              "proof": "대표 승인 기록(approved_at·approved_by) + 접수번호"}
+        extra = {"approval_required": True, "approval_state": "awaiting_ceo",
+                 "dawn_id": did, "assigned_to": [app],
+                 "deadline_iso": item.get("deadline_iso") or "",
+                 "next_action": item.get("next_action") or ""}
+        row_id = f"fc-{app}-{did}-{stamp}"
+    else:
+        title = f"🏆 {label} — 다음 공모전 발굴·요강 검증"
+        body = ("**왜 이 카드인가** 배정된 1순위 공모전을 이번 회차에 다 만들었습니다. 멈추지 않고 다음 건을 찾습니다.\n\n"
+                "**발굴 소스(0원·무로그인 우선)** 위비티·씽굿·콘테스트코리아·올콘·K-Startup·기업마당·소통24·지자체 공고 / "
+                "Devpost·Kaggle·Lablab.ai·DoraHacks·DrivenData·Zindi·HeroX·Challenge.gov·FilmFreeway·AI 영화제.\n\n"
+                "**거를 기준** ① 참가비 0원 ② 저작권 양도·독점귀속 없음 ③ 생성형 AI 허용 ④ 개인(만 19세 이상) 참여 가능 "
+                "⑤ 마감 2027-02-28 이전 ⑥ 이미 접수한 건 제외(dawn-contests.json·memory 대조).\n\n"
+                "**이번 회차 작업** ① 후보 3건을 찾아 제목·주최·마감·상금·자격·권리 조항을 원문에서 확인 "
+                "② 통과한 건을 data/dawn-contests.json 에 status=candidate 로 넣기 "
+                "③ 원문 확인이 끝난 건만 ready_for_creation 으로 승격 ④ 대표 확인 목록에 보고.\n\n"
+                "**금지** 확인되지 않은 마감·상금을 적지 않는다. 권리 양도형은 넣지 않는다. 제출·발송·게시 금지.")
+        cta = [{"label": "공모전 보드 보기",
+                "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"}]
+        tags = ["공모전", "발굴", "검증", label]
+        up = {"site": "🏆 내부 작업 — 외부 게시 없음(승인 대기 목록에만 보고)",
+              "how": "발굴 결과를 data/dawn-contests.json 후보로 저장 → 보드·보고에 반영",
+              "proof": "dawn-contests.json 의 candidate 항목과 source URL"}
+        extra = {"approval_required": True, "approval_state": "awaiting_ceo",
+                 "dawn_id": "", "assigned_to": [app]}
+        row_id = f"fc-{app}-scout-{stamp}"
+    row = {
+        "id": row_id, "kind": kind, "category": "contest", "field": app,
+        "track": f"🏆 공모전 · {label}", "title": title, "body": body, "cta": cta,
+        "tags": tags, "est_min": 45, "made_at": now.isoformat(timespec="seconds"),
+        "audience": "internal", "artifact": "work-card", "up": up,
+    }
+    row.update(extra)
+    row["quality"] = quality_of(row)
+    return row
+
+
+def build_focus_production(slot: int, now: datetime | None = None) -> list:
+    """공모전 집중 모드의 회차 생산 — 4종이 각자 자기 몫의 공모전 카드 1장씩.
+
+    순서: ① 제작 착수(ready_for_creation) → ② 완성본 승인 요청 → ③ 다음 발굴.
+    같은 공모전을 24시간 안에 또 만들지 않는다(dawn_contests 생산 장부).
+    """
+    now = now or datetime.now(KST)
+    stamp = now.strftime("%m%d%H%M")
+    items: list = []
+    if DC is None:
+        return items
+    plan = FIELD_PLAN if isinstance(FIELD_PLAN, dict) else {}
+    fields = [s.get("field") for s in (plan.get("slots") or []) if s.get("field")]
+    if not fields:
+        fields = list(DC.APP_KEYS)          # 예산 모듈이 없어도 4종은 돈다
+    taken: set = set()          # 같은 회차에 같은 공모전을 두 앱이 동시에 만들지 않는다(중복 노동 방지)
+    for app in fields:
+        mine = DC.for_app(app, now)
+        todo = [x for x in mine if str(x.get("status") or "") == "ready_for_creation"
+                and not DC.fresh(str(x.get("id") or ""), now)]
+        pend = [x for x in mine if str(x.get("status") or "") in
+                ("completed_awaiting_approval", "ready_for_submission")]
+        fresh_todo = [x for x in todo if str(x.get("id")) not in taken] or todo
+        if fresh_todo:
+            todo = fresh_todo
+            pick = todo[int(slot or 0) % len(todo)]
+            taken.add(str(pick.get("id")))
+            try:
+                DC.mark_produced([pick.get("id")], now, [f"fc-{app}-{pick.get('id')}-{stamp}"])
+            except Exception:                            # noqa: BLE001 - 장부 실패로 회차를 멈추지 않는다
+                pass
+            items.append(_focus_card(app, pick, slot, now, "제작", stamp))
+        elif pend:
+            pick = pend[int(slot or 0) % len(pend)]
+            items.append(_focus_card(app, pick, slot, now, "승인요청", stamp))
+        else:
+            items.append(_focus_card(app, None, slot, now, "발굴", stamp))
+    return items
+
+
 def build_production(slot: int, now: datetime | None = None) -> list:
     """회차(slot)마다 핵심 묶음 33건을 만든다 — 3겹은 카드 3장이 아니라 한 장 안의 3단계다.
 
@@ -7048,6 +7166,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     2026-12-12 대표 지시(#30104)로 쿠팡 2트랙을 6→8건(중점)으로, 해외 제휴·광고수익을 2건 신설했다.
     """
     now = now or datetime.now(KST)
+    if focus_on():
+        # 🏆 집중 모드 — 일반 카드(블로그·전자책·쿠팡·제휴·유튜브·스토어·성장)는 만들지 않는다.
+        return build_focus_production(slot, now)
     stamp = now.strftime('%m%d%H%M')
     items: list = []
 

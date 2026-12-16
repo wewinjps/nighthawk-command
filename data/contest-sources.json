@@ -1,0 +1,322 @@
+{
+ "schema": 1,
+ "title": "공모전 발굴 소스 목록 — 국내 + 전세계",
+ "updated_at": "2026-12-16T22:30:00+09:00",
+ "by": "피클 · 대표 지시 #43303·#43314 (\"사이트 더 디벼라. 있는건 최대한 다하자\")",
+ "rule": "0원 참여 · 저작권 비양도 · 생성형 AI 허용 · 개인(성인) 참여 가능 공고만 후보로 올린다. 확인 안 된 값은 비운다.",
+ "kinds": {
+  "devpost": "Devpost 공개 API(/api/hackathons) — 제목·마감·상금·URL",
+  "kaggle": "Kaggle 공개 API(/api/v1/competitions/list) — 제목·마감·상금",
+  "json": "JSON API — items 배열에서 제목/URL/마감을 뽑는다",
+  "html": "HTML 목록 페이지 — 링크 텍스트와 날짜 패턴을 함께 뽑는다",
+  "manual": "자동 파싱 불가(로그인·차단·JS 렌더) — 사람/에이전트가 직접 열어 확인"
+ },
+ "domestic": [
+  {
+   "name": "위비티 WEVITY",
+   "kind": "html",
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=list",
+   "scope": "domestic"
+  },
+  {
+   "name": "씽굿 THINKGOOD",
+   "kind": "html",
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/index.do",
+   "scope": "domestic"
+  },
+  {
+   "name": "콘테스트코리아 (아이디어)",
+   "kind": "html",
+   "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1&Txt_bcode=031410001",
+   "scope": "domestic"
+  },
+  {
+   "name": "콘테스트코리아 (문학)",
+   "kind": "html",
+   "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1&Txt_bcode=030110001",
+   "scope": "domestic"
+  },
+  {
+   "name": "콘테스트코리아 (영상·UCC)",
+   "kind": "html",
+   "url": "https://www.contestkorea.com/sub/list.php?int_gbn=1&Txt_bcode=030210001",
+   "scope": "domestic"
+  },
+  {
+   "name": "올콘 ALLCON",
+   "kind": "html",
+   "url": "https://www.all-con.co.kr/",
+   "scope": "domestic"
+  },
+  {
+   "name": "링커리어 공모전",
+   "kind": "html",
+   "url": "https://linkareer.com/list/contest",
+   "scope": "domestic"
+  },
+  {
+   "name": "캠퍼스픽 공모전",
+   "kind": "manual",
+   "url": "https://www.campuspick.com/contest",
+   "scope": "domestic",
+   "why": "로그인 없이 목록은 보이나 동적 렌더 — 주 1회 사람이 확인"
+  },
+  {
+   "name": "데티즌 공모전",
+   "kind": "html",
+   "url": "https://www.detizen.com/",
+   "scope": "domestic"
+  },
+  {
+   "name": "K-Startup 사업공고",
+   "kind": "html",
+   "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+   "scope": "domestic"
+  },
+  {
+   "name": "기업마당 지원사업",
+   "kind": "html",
+   "url": "https://www.bizinfo.go.kr/web/lay1/bbs/S1T122C128/AS/74/list.do",
+   "scope": "domestic"
+  },
+  {
+   "name": "소통24 국민제안",
+   "kind": "manual",
+   "url": "https://www.epeople.go.kr/",
+   "scope": "domestic",
+   "why": "로그인·실명인증 필요 — 후보 등록은 사람이 확인 후"
+  },
+  {
+   "name": "국민생각함 (epeople)",
+   "kind": "manual",
+   "url": "https://www.epeople.go.kr/cmmn/idea/redirect.do",
+   "scope": "domestic",
+   "why": "제안 등록은 로그인 필요"
+  },
+  {
+   "name": "온국민소통",
+   "kind": "manual",
+   "url": "https://sotong.go.kr",
+   "scope": "domestic",
+   "why": "로그인 후 공모전 메뉴 — 원문 확인은 사람이"
+  },
+  {
+   "name": "대구광역시 고시공고",
+   "kind": "html",
+   "url": "https://www.daegu.go.kr/index.do?menu_id=009382",
+   "scope": "domestic"
+  },
+  {
+   "name": "공공데이터포털 공모전",
+   "kind": "manual",
+   "url": "https://www.data.go.kr/bbs/ntc/selectNoticeList.do",
+   "scope": "domestic",
+   "why": "자동 파싱 불가(주소·차단) — 주 1회 사람이 확인"
+  },
+  {
+   "name": "정부24 공모·이벤트",
+   "kind": "manual",
+   "url": "https://www.gov.kr/portal/main",
+   "scope": "domestic",
+   "why": "동적 화면 — 주 1회 확인"
+  }
+ ],
+ "global": [
+  {
+   "name": "Devpost",
+   "kind": "devpost",
+   "url": "https://devpost.com/api/hackathons?status[]=open&order_by=deadline",
+   "scope": "global"
+  },
+  {
+   "name": "Kaggle Competitions",
+   "kind": "manual",
+   "url": "https://www.kaggle.com/api/v1/competitions/list?sortBy=latestDeadline",
+   "scope": "global",
+   "why": "API 401(로그인 필요) — 세션/키 없이는 목록 불가, 주 1회 확인"
+  },
+  {
+   "name": "Topcoder Challenges",
+   "kind": "json",
+   "url": "https://api.topcoder.com/v5/challenges?status=active&perPage=50",
+   "scope": "global"
+  },
+  {
+   "name": "DoraHacks",
+   "kind": "manual",
+   "url": "https://dorahacks.io/hackathon",
+   "scope": "global",
+   "why": "동적 렌더 — 주 1회 확인"
+  },
+  {
+   "name": "Lablab.ai",
+   "kind": "manual",
+   "url": "https://lablab.ai/event",
+   "scope": "global",
+   "why": "동적 렌더 — 주 1회 확인"
+  },
+  {
+   "name": "DrivenData",
+   "kind": "html",
+   "url": "https://www.drivendata.org/competitions/",
+   "scope": "global"
+  },
+  {
+   "name": "Zindi",
+   "kind": "manual",
+   "url": "https://zindi.africa/competitions",
+   "scope": "global",
+   "why": "동적 렌더 — 주 1회 확인"
+  },
+  {
+   "name": "Hugging Face Competitions",
+   "kind": "manual",
+   "url": "https://huggingface.co/competitions",
+   "scope": "global",
+   "why": "동적 렌더 — 주 1회 확인"
+  },
+  {
+   "name": "Challenge.gov",
+   "kind": "manual",
+   "url": "https://api.challenge.gov/api/v1/challenges",
+   "scope": "global",
+   "why": "자동 파싱 불가(주소·차단) — 주 1회 사람이 확인"
+  },
+  {
+   "name": "HeroX",
+   "kind": "manual",
+   "url": "https://www.herox.com/challenges",
+   "scope": "global",
+   "why": "동적 렌더 — 주 1회 확인"
+  },
+  {
+   "name": "FilmFreeway",
+   "kind": "manual",
+   "url": "https://filmfreeway.com/festivals",
+   "scope": "global",
+   "why": "Cloudflare 차단 — 사람만 열 수 있다"
+  },
+  {
+   "name": "Active Competitions (글쓰기)",
+   "kind": "html",
+   "url": "https://www.activecompetitions.com/competition-category/writing/",
+   "scope": "global"
+  },
+  {
+   "name": "UN Open Innovation / EU Funding",
+   "kind": "manual",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home",
+   "scope": "global",
+   "why": "검색 화면 — 주 1회 확인"
+  },
+  {
+   "name": "MIT Solve",
+   "kind": "html",
+   "url": "https://solve.mit.edu/challenges",
+   "scope": "global"
+  },
+  {
+   "name": "OpenAI / Anthropic hackathon announcements",
+   "kind": "manual",
+   "url": "https://devpost.com/software",
+   "scope": "global",
+   "why": "Devpost 로 대체 수집"
+  }
+ ],
+ "block_any": [
+  "대학생만",
+  "재학생",
+  "대학원생",
+  "초등학생",
+  "중학생",
+  "고등학생",
+  "청소년",
+  "만 34세",
+  "만 39세",
+  "참가비",
+  "출품비",
+  "엔트리 피",
+  "entry fee",
+  "students only",
+  "under 18",
+  "must be enrolled",
+  "high school",
+  "high-school",
+  "middle school",
+  "teen",
+  "youth",
+  "grades 9",
+  "grades 6",
+  "student only",
+  "students only",
+  "undergraduate",
+  "school student",
+  "ages 13",
+  "ages 14",
+  "ages 15",
+  "ages 16",
+  "ages 17",
+  "Louisiana",
+  "New Mexico",
+  "UK school",
+  "American residents",
+  "US residents only",
+  "residents of the united states only",
+  "대학(원)생",
+  "전국 대학",
+  "US residents",
+  "American residents",
+  "U.S. residents",
+  "only residents of",
+  "만 19세",
+  "만 34세",
+  "부산·경남",
+  "부산광역시 거주",
+  "학부생",
+  "석사과정"
+ ],
+ "block_rights": [
+  "저작재산권 양도",
+  "저작권 양도",
+  "권리 일체 양도",
+  "독점적 사용권",
+  "exclusive ownership",
+  "assign all rights"
+ ],
+ "block_ai": [
+  "생성형 AI 활용 불가",
+  "AI 생성물 제출 불가",
+  "AI-generated work is not accepted",
+  "AI 사용 금지",
+  "AI 전면 제외",
+  "생성형 AI 제외",
+  "generative AI is prohibited"
+ ],
+ "prefer": [
+  "AI",
+  "아이디어",
+  "기획",
+  "정책",
+  "영상",
+  "숏폼",
+  "글쓰기",
+  "수필",
+  "에세이",
+  "데이터",
+  "해커톤",
+  "hackathon",
+  "film",
+  "essay",
+  "idea",
+  "challenge",
+  "prize"
+ ],
+ "block_money": [
+  "paid entry",
+  "entry fee",
+  "fee applies",
+  "£10 per",
+  "$5 entry",
+  "submission fee"
+ ]
+}
