@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T05:09:35+09:00",
+ "updated_at": "2026-12-17T05:11:40+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 43,
   "priority": 21,
-  "awaiting_approval": 1,
-  "ready_for_creation": 18,
+  "awaiting_approval": 2,
+  "ready_for_creation": 17,
   "blocked": 6,
   "done": 8,
   "by_status": {
    "submitted": 6,
-   "ready_for_creation": 18,
+   "ready_for_creation": 17,
+   "completed_awaiting_approval": 2,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 2,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
-   "candidate": 8,
-   "completed_awaiting_approval": 1
+   "candidate": 8
   },
   "unassigned_priority": 0
  },
@@ -69,8 +69,8 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "assigned": 10,
-   "ready_for_creation": 8,
-   "awaiting_approval": 1,
+   "ready_for_creation": 7,
+   "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
     "id": "ybm-booster-ai-video-2026",
@@ -89,8 +89,8 @@
    "name": "새벽엔진",
    "emoji": "🌅",
    "assigned": 9,
-   "ready_for_creation": 7,
-   "awaiting_approval": 1,
+   "ready_for_creation": 6,
+   "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
     "id": "ybm-booster-ai-video-2026",
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T05:09:35+09:00",
+ "generated_at": "2026-12-17T05:11:40+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -198,6 +198,24 @@
    "approved": false
   },
   {
+   "id": "bomnaln-ai-dessert-2026",
+   "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "d_day": "D-14",
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "prize_text": "총 400만(대상 200·최우수 2×100·우수 4×50·장려 10명 떡 세트)",
+   "artifact": "deliverables/contests/2026-12-17-bomnaln-ai-dessert/final/01_hero.jpg",
+   "preview": "deliverables/contests/2026-12-17-bomnaln-ai-dessert/final/05_flavors.jpg",
+   "packet": "deliverables/contests/2026-12-17-bomnaln-ai-dessert/",
+   "next_action": "대표 승인 → 인스타 캐러셀 5장 업로드(문안/인스타_본문.md) → 원본·증빙 드라이브 업로드(제출용_구글드라이브/) → 구글폼 제출(문안/구글폼_답변초안.md, 2-1 AI 도구명 확정 필요)",
+   "approved": false
+  },
+  {
    "id": "omni-tokyo-2027",
    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
    "status": "ready_for_submission",
@@ -266,6 +284,24 @@
    "approved": false,
    "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
    "packet": "deliverables/contests/2026-12-17-ybm-booster-ai"
+  },
+  {
+   "id": "bomnaln-ai-dessert-2026",
+   "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "d_day": "D-14",
+   "prize_krw": 4000000,
+   "prize_text": "총 400만(대상 200·최우수 2×100·우수 4×50·장려 10명 떡 세트)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 → 인스타 캐러셀 5장 업로드(문안/인스타_본문.md) → 원본·증빙 드라이브 업로드(제출용_구글드라이브/) → 구글폼 제출(문안/구글폼_답변초안.md, 2-1 AI 도구명 확정 필요)",
+   "packet": "deliverables/contests/2026-12-17-bomnaln-ai-dessert/"
   },
   {
    "id": "omni-tokyo-2027",
@@ -475,24 +511,6 @@
    "approval_required": true,
    "approved": false,
    "next_action": "기존 ReelFlix 파일럿·Chroma 소재로 4분 이상 1화 구성 → 디렉터 승인 신청 → 대표 확인·승인 → 12/30 이전 업로드",
-   "packet": ""
-  },
-  {
-   "id": "bomnaln-ai-dessert-2026",
-   "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-31T23:59:00+09:00",
-   "d_day": "D-14",
-   "prize_krw": 4000000,
-   "prize_text": "총 400만(대상 200·최우수 2×100·우수 4×50·장려 10명 떡 세트)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "엠블럼 다운로드(인스타 프로필 링크) → AI 디저트 이미지 5장 캐러셀 + 메뉴명·소개 + 접수",
    "packet": ""
   },
   {
