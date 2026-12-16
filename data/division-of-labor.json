@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T04:38:35+09:00",
+ "updated_at": "2026-12-17T04:48:48+09:00",
  "day": "2026-12-17",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -93,7 +93,7 @@
    "role": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
    "lane": "전자책·굿즈·번역 상품 등록 · 스마트스토어",
    "daily_target": 10,
-   "produced_today": 4,
+   "produced_today": 6,
    "sectors": [
     {
      "key": "dbg-ebook",
@@ -360,9 +360,9 @@
      "daily": 3,
      "gap_min": 120,
      "exec": "자동(Graph API)",
-     "used": 2,
-     "remain": 1,
-     "blocked": "",
+     "used": 3,
+     "remain": 0,
+     "blocked": "오늘 상한 도달(3/3건) — 내일 다시",
      "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"
     },
     {
@@ -384,7 +384,7 @@
      "exec": "자동(Graph API)",
      "used": 2,
      "remain": 4,
-     "blocked": "간격 대기 — 04:39 이후 가능(최소 120분)",
+     "blocked": "",
      "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지"
     },
     {
@@ -434,8 +434,8 @@
    ],
    "capacity": {
     "daily": 32,
-    "used": 4,
-    "remain": 28
+    "used": 5,
+    "remain": 27
    },
    "prompt": "나이트호크 — 하루 10건. 영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴. 입점처: 유튜브 4채널, 인스타 릴스, 틱톡, 핀터레스트. 기준: 업로드 완료 영상·숏폼·제휴 게시물 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -447,7 +447,7 @@
    "role": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
    "lane": "공모전 접수 · 사이트 작업(가입·링크·점검) · 제안·회신 메일",
    "daily_target": 10,
-   "produced_today": 4,
+   "produced_today": 5,
    "sectors": [
     {
      "key": "dw-contest",
@@ -756,10 +756,10 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-17",
-  "updated_at": "2026-12-17T04:38:35+09:00",
+  "updated_at": "2026-12-17T04:48:48+09:00",
   "daily_per_field": 10,
   "daily_total": 40,
-  "used_total": 15,
+  "used_total": 18,
   "rule": "분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "contests": {
    "available": true,
@@ -799,13 +799,13 @@
     ],
     "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 10건",
     "limit": 10,
-    "used": 4,
-    "remain": 6,
-    "percent": 40,
+    "used": 6,
+    "remain": 4,
+    "percent": 60,
     "by_category": {
-     "contest": 4
+     "contest": 6
     },
-    "last_at": "2026-12-17T03:38:03+09:00"
+    "last_at": "2026-12-17T04:48:09+09:00"
    },
    {
     "key": "faith",
@@ -863,13 +863,13 @@
     ],
     "kpi": "달러 상품·출품 패키지 제출 10건",
     "limit": 10,
-    "used": 4,
-    "remain": 6,
-    "percent": 40,
+    "used": 5,
+    "remain": 5,
+    "percent": 50,
     "by_category": {
-     "contest": 4
+     "contest": 5
     },
-    "last_at": "2026-12-17T03:38:03+09:00"
+    "last_at": "2026-12-17T04:48:09+09:00"
    }
   ]
  },
@@ -877,9 +877,9 @@
   "actors": 4,
   "platforms": 24,
   "daily_target": 40,
-  "produced_today": 15,
+  "produced_today": 18,
   "daily_capacity": 73,
-  "used_today": 5,
+  "used_today": 6,
   "subsectors": 6
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."
