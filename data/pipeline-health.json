@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T07:09:10+09:00",
+ "updated_at": "2026-12-17T07:19:29+09:00",
  "today": "2026-12-17",
  "ok": true,
  "alert_count": 0,
@@ -159,16 +159,18 @@
  },
  "contests": {
   "available": true,
-  "awaiting": 7,
-  "queue": 10,
+  "awaiting": 9,
+  "queue": 12,
   "ids": [
    "eobooks-logo-2026",
    "ybm-booster-ai-video-2026",
    "sejong-sixsense-2026",
    "kr-lk-50th-logo-2026",
+   "langchain-personal-agent-hackathon-2026",
    "sjcu-youtuber-ai-short-2026",
    "yangdong-market-slogan-2026",
    "life-care-story-2026",
+   "gling-christmas-scenario-2026",
    "dobogo-ai-series-awards-2027",
    "omni-tokyo-2027",
    "redbutton-boardgame-2027"
@@ -222,6 +224,17 @@
     "next_action": "대표 승인 대기 — 3안 중 1안 선택(추천: 안 A 태극연꽃 오십) → 참가신청서·동의서 서명 → 12/20 이전 Google Form(wewinjps@gmail.com 로그인) 접수: 참가신청서+제출후보_로고작품_안A_TaegeukLotus50.pdf(293KB)+동의서 (승인 전 제출 금지)"
    },
    {
+    "id": "langchain-personal-agent-hackathon-2026",
+    "title": "2026 LangChain Personal Agent Hackathon",
+    "status": "completed_awaiting_approval",
+    "assigned_to": [
+     "dawn"
+    ],
+    "d_day": "D-4",
+    "packet": "deliverables/contests/2026-12-17-langchain-hackathon/",
+    "next_action": "대표 승인 대기 — 승인 시 ① AIFactory 대회 페이지 참가 신청 + Luma 등록 확인 ② 팀명 확정 ③ 소스 공개 방식(GitHub public 또는 ZIP) 결정 ④ 데모 영상 제작·업로드 ⑤ AIFactory 제출 탭에 10쪽 PDF·고정 커밋·실행기록 업로드 → 12/21 20:00 KST 이전 제출 (임의 제출 금지)"
+   },
+   {
     "id": "sjcu-youtuber-ai-short-2026",
     "title": "세종사이버대학교 유튜버학과 AI숏폼 공모전",
     "status": "completed_awaiting_approval",
@@ -256,6 +269,17 @@
     "d_day": "D-5",
     "packet": "deliverables/contests/2026-12-17-life-care/",
     "next_action": "대표 승인 대기 — ① 권리 조항(신청서 4항 공동 보유) 확인 ② 신청서 초안(forms/) 확정 ③ 12/21(월) 이메일 303n94@kkot.ac.kr 로 신청서·영상(20.4MB)·사연·카드뉴스 발송 (승인 전 발송 금지)"
+   },
+   {
+    "id": "gling-christmas-scenario-2026",
+    "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
+    "status": "completed_awaiting_approval",
+    "assigned_to": [
+     "daebbang"
+    ],
+    "d_day": "D-6",
+    "packet": "deliverables/contests/2026-12-17-gling-christmas/",
+    "next_action": "대표 승인 대기 — ①발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③(선택) 플레이뷰 +5,000 전환 여부 결정 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 공개 유지"
    },
    {
     "id": "dobogo-ai-series-awards-2027",
@@ -294,14 +318,14 @@
   ],
   "focus": true,
   "banner": "🏆 전 앱 공모전 100% 집중 가동 중 (일반 작업 일시 중지)",
-  "updated_at": "2026-12-17T07:09:07+09:00",
+  "updated_at": "2026-12-17T07:19:27+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T07:09:10+09:00",
+   "updated_at": "2026-12-17T07:19:29+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -328,7 +352,7 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T07:08:28+09:00",
+   "updated_at": "2026-12-17T07:18:32+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -338,7 +362,7 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T07:08:28+09:00",
+   "updated_at": "2026-12-17T07:18:32+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
@@ -346,7 +370,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T07:08:26+09:00",
+   "updated_at": "2026-12-17T07:18:31+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
