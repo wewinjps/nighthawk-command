@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T12:38:57+09:00",
+  "updated_at": "2026-12-16T12:47:50+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -20,18 +20,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 895,
-        "ok": 98,
-        "fail": 646,
+        "avg_ms": 898,
+        "ok": 99,
+        "fail": 648,
         "last_error": "",
-        "success_rate": 0.132,
-        "last_ok_at": "2026-12-16T11:58:18+09:00",
-        "last_at": "2026-12-16T12:28:10+09:00",
+        "success_rate": 0.133,
+        "last_ok_at": "2026-12-16T12:39:17+09:00",
+        "last_at": "2026-12-16T12:39:18+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -273.9,
+        "score": -264.1,
         "rank": 17,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,19 +84,19 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2261,
-        "ok": 129,
-        "fail": 602,
+        "avg_ms": 2257,
+        "ok": 130,
+        "fail": 605,
         "last_error": "",
-        "success_rate": 0.176,
-        "last_ok_at": "2026-12-16T12:24:05+09:00",
-        "last_at": "2026-12-16T12:28:10+09:00",
+        "success_rate": 0.177,
+        "last_ok_at": "2026-12-16T12:39:17+09:00",
+        "last_at": "2026-12-16T12:39:22+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 370.3,
-        "rank": 12,
+        "score": 394.7,
+        "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 305.2,
-        "rank": 13,
+        "rank": 12,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -656,9 +656,9 @@
         "probe_ms": 5100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "양호",
-        "score": 454.0,
-        "rank": 11,
+        "health": "쿨다운",
+        "score": -146.0,
+        "rank": 13,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1021,25 +1021,19 @@
       }
     ],
     "order": [
+      "groq-gptoss-120b",
       "groq-gptoss-20b",
       "groq-gptoss-safeguard",
-      "groq-allam-2-7b",
-      "openrouter-nemotron35-lightning",
-      "groq-gptoss-120b",
-      "openrouter-lfm3",
-      "openrouter-muse-ember",
-      "openrouter-auto-free",
-      "openrouter-nemotron35-vl",
-      "openrouter-flint"
+      "groq-allam-2-7b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "openrouter-nemotron35-lightning",
         "groq-gptoss-120b",
         "openrouter-lfm3",
+        "openrouter-nemotron35-lightning",
         "gemini-35-flash-lite",
         "gemini-31-flash-lite",
         "openrouter-muse-ember",
@@ -1060,13 +1054,14 @@
         "gemini-gemma-4-31b"
       ],
       "cooling": [
+        "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron3-ultra"
       ],
       "tiers": {
         "2": [
-          "openrouter-nemotron35-lightning",
           "groq-gptoss-120b",
+          "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
           "openrouter-auto-free",
           "openrouter-nemotron35-vl",
@@ -1098,8 +1093,8 @@
           "openrouter-nemotron3-ultra"
         ],
         "light": [
-          "openrouter-nemotron35-lightning",
           "openrouter-lfm3",
+          "openrouter-nemotron35-lightning",
           "gemini-35-flash-lite",
           "gemini-31-flash-lite",
           "openrouter-muse-ember",
@@ -1127,19 +1122,13 @@
         "ms": 419
       },
       "avg_success_rate": 0.277,
-      "healthy": 4,
+      "healthy": 3,
       "live": 21,
       "top5": [
         {
-          "key": "openrouter-nemotron35-lightning",
-          "score": 454.0,
-          "ms": 4921,
-          "rate": 1.0
-        },
-        {
           "key": "groq-gptoss-120b",
-          "score": 370.3,
-          "ms": 2477,
+          "score": 394.7,
+          "ms": 1990,
           "rate": 0.794
         },
         {
@@ -1147,6 +1136,12 @@
           "score": 305.2,
           "ms": 1896,
           "rate": 0.7
+        },
+        {
+          "key": "openrouter-nemotron35-lightning",
+          "score": -146.0,
+          "ms": 4921,
+          "rate": 1.0
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1165,7 +1160,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-16T12:38:57+09:00",
+    "updated_at": "2026-12-16T12:47:50+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1226,19 +1221,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 144,
+      "ms": 164,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 77
+          "ms": 80
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 121
+          "ms": 145
         }
       ]
     },
@@ -1388,7 +1383,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-16T12:38:57+09:00",
+    "at": "2026-12-16T12:47:50+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1407,7 +1402,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 0,
+      "direct_live": 1,
       "waiting_login": 36,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
@@ -1744,8 +1739,8 @@
   "content": {
     "total": 2,
     "by_category": {
-      "content": 1,
-      "storefront": 1,
+      "growth": 1,
+      "youtube": 1,
       "total": 2
     }
   },

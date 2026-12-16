@@ -1,38 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T12:38:57+09:00",
+  "updated_at": "2026-12-16T12:47:50+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-16T06:01:12+09:00",
-      "slot": 361,
-      "runner": "github-actions",
-      "items": 4,
-      "counts": {
-        "content": 2,
-        "contest": 1,
-        "affiliate": 1,
-        "total": 4
-      },
-      "quality": {
-        "scored": 4,
-        "passed": 4,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 2,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 1,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 1
-      }
-    },
     {
       "at": "2026-12-16T06:08:32+09:00",
       "slot": 368,
@@ -1276,6 +1247,34 @@
         "② 블로그·티스토리·영문블로그": 1,
         "③ 유튜브 3채널": 0,
         "④ 전자책·디지털스토어": 1,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-16T12:47:50+09:00",
+      "slot": 767,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "growth": 1,
+        "youtube": 1,
+        "total": 2
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 1,
+        "④ 전자책·디지털스토어": 0,
         "⑤ 고상금 공모전": 0,
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 1,
@@ -2645,21 +2644,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-16T04:27:56+09:00",
-      "key": "round:2026-12-16:267",
+      "key": "live:2026-12-16:catalog:767",
+      "at": "2026-12-16T12:47:50+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #267 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49627257239",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-16T04:37:43+09:00",
       "key": "round:2026-12-16:277",
@@ -3366,6 +3367,18 @@
       "title": "회차 #758 — 자체 앱·채널 16/17곳 응답 정상",
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49711441902",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-16T12:47:50+09:00",
+      "key": "round:2026-12-16:767",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #767 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49712809792",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
@@ -5627,6 +5640,36 @@
       "made_by": "나이트"
     },
     {
+      "at": "2026-12-16T12:47:50+09:00",
+      "category": "youtube",
+      "track": "폴백",
+      "title": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "site": "",
+      "how": "다음 회차 자동 재시도",
+      "proof": "",
+      "score": 0,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 2,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
+      "at": "2026-12-16T12:47:50+09:00",
+      "category": "growth",
+      "track": "폴백",
+      "title": "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
+      "site": "",
+      "how": "다음 회차 자동 재시도",
+      "proof": "",
+      "score": 0,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 2,
+      "actor": "피클",
+      "made_by": "나이트"
+    },
+    {
       "at": "2026-12-16T11:27:44+09:00",
       "category": "content",
       "track": "폴백",
@@ -5670,36 +5713,6 @@
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴"
-    },
-    {
-      "at": "2026-12-16T09:18:12+09:00",
-      "category": "youtube",
-      "track": "폴백",
-      "title": "유튜브 3채널 자동 제작 (롱폼·곡·숏츠) — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-      "site": "",
-      "how": "다음 회차 자동 재시도",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 1,
-      "actor": "피클",
-      "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-16T08:07:52+09:00",
-      "category": "growth",
-      "track": "폴백",
-      "title": "신규 수익·영업 발굴 — 이번 회차 생성이 막혀 다음 회차에 다시 만듭니다",
-      "site": "",
-      "how": "다음 회차 자동 재시도",
-      "proof": "",
-      "score": 0,
-      "safety": {},
-      "status": "업로드 대기",
-      "rounds": 1,
-      "actor": "피클",
-      "made_by": "나이트"
     },
     {
       "at": "2026-12-16T08:07:52+09:00",
@@ -5764,14 +5777,14 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 98,
+    "done": 99,
     "done_exec": 6,
     "done_auto": 60,
     "queued": 118,
     "direct_live": 2,
     "blocked_login": 50,
     "produced": 120,
-    "produced_rounds": 35,
+    "produced_rounds": 33,
     "quality_pass": 109
   }
 }
