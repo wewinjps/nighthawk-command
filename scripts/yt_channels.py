@@ -1560,6 +1560,34 @@ def main() -> int:
         if not ch:
             result["channels"][k] = {"ok": False, "error": "채널 설정 없음"}
             continue
+        # 마음백과는 먼저 책 소개 숏폼 대기열(data/yt-shorts-queue.json)을 본다 —
+        # 이미 검증한 mp4 를 예약 시각(publish_at)이 지난 순서대로 하루 1편 올린다(2026-12-16).
+        if k == "maeum":
+            try:
+                import maeum_queue as MQ
+                if MQ.pending():
+                    if a.live:
+                        pr = probe_channel(k, ch)
+                        if not pr.get("authorized"):
+                            result["channels"][k] = {"ok": False, "stage": "연결", "error": pr.get("state"),
+                                                     "need": pr.get("need")}
+                            print(f"[yt] {k} 업로드 안 함 — {pr.get('state')} / {pr.get('need')}")
+                            continue
+                    res = MQ.process(live=a.live, only_id=a.script)
+                    result["channels"][k] = res
+                    if res.get("ok"):
+                        print(f"[yt] maeum 대기열 — {res.get('stage')} {res.get('id') or ''} "
+                              f"{res.get('url') or res.get('skipped') or ''}")
+                    else:
+                        result["ok"] = False
+                        print(f"[yt] maeum 대기열 실패({res.get('stage')}) — {res.get('error')}")
+                    continue
+            except Exception as exc:                           # noqa: BLE001 - 대기열 오류는 조용히 넘기지 않는다
+                result["channels"][k] = {"ok": False, "stage": "대기열오류",
+                                         "error": f"{type(exc).__name__}: {exc}"[:200]}
+                result["ok"] = False
+                print(f"[yt] maeum 대기열 오류 — {type(exc).__name__}: {exc}")
+                continue
         script = next((s for s in ch.get("scripts") or [] if s.get("id") == a.script), None) if a.script else None
         script = script or next_script(k, ch)
         if a.live:
