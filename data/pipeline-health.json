@@ -1,10 +1,19 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T02:01:49+09:00",
+ "updated_at": "2026-12-17T02:08:58+09:00",
  "today": "2026-12-17",
- "ok": true,
- "alert_count": 0,
- "alerts": [],
+ "ok": false,
+ "alert_count": 1,
+ "alerts": [
+  {
+   "key": "external_publish_stale",
+   "level": "high",
+   "why": "'data/external-publish.json' 의 updated_at 가 91분 전 — 기준 90분 초과(자동 갱신이 멈춤)",
+   "path": "data/external-publish.json",
+   "field": "updated_at",
+   "updated_at": "2026-12-17T00:37:56+09:00"
+  }
+ ],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -205,14 +214,14 @@
   ],
   "focus": true,
   "banner": "🏆 전 앱 공모전 100% 집중 가동 중 (일반 작업 일시 중지)",
-  "updated_at": "2026-12-17T02:01:46+09:00",
+  "updated_at": "2026-12-17T02:08:55+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:01:49+09:00",
+   "updated_at": "2026-12-17T02:08:58+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -239,7 +248,7 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:01:08+09:00",
+   "updated_at": "2026-12-17T02:08:10+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -250,14 +259,14 @@
    "path": "data/external-publish.json",
    "field": "updated_at",
    "updated_at": "2026-12-17T00:37:56+09:00",
-   "age_min": 83,
+   "age_min": 91,
    "stale_after_min": 90,
-   "stale": false
+   "stale": true
   },
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-17T02:01:08+09:00",
+   "updated_at": "2026-12-17T02:08:08+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
