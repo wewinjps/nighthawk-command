@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T10:08:01+09:00",
+ "updated_at": "2026-12-16T10:19:33+09:00",
  "day": "2026-12-16",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -45,7 +45,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 6,
+   "queued": 3,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -247,12 +247,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 1,
-   "remain": 2,
+   "used": 2,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "12:08",
+   "blocked": "간격 대기 — 12:08 이후 가능(최소 120분)",
    "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -453,17 +453,23 @@
   }
  ],
  "queue": {
-  "count": 59,
-  "pending": 44,
+  "count": 56,
+  "pending": 41,
   "done": 1,
-  "archived": 2729,
-  "archived_this_run": 0
+  "archived": 2732,
+  "archived_this_run": 3
  },
- "today_used": 7,
+ "today_used": 8,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-16T10:08:48+09:00",
+   "key": "instagram",
+   "id": "haebom_studio:hb-02",
+   "url": "https://www.instagram.com/p/Dg_Y22gDWfV/"
+  },
   {
    "at": "2026-12-16T01:48:12+09:00",
    "key": "telegraph",
@@ -529,12 +535,6 @@
    "key": "telegraph",
    "id": "pp-20261215-0858-cont-1-le121514",
    "url": "https://telegra.ph/월세-정산-계산-시트--관리비공과금중개수수료-한-번에-12-15"
-  },
-  {
-   "at": "2026-12-15T16:39:06+09:00",
-   "key": "devto",
-   "id": "i-built-an-ai-agent-that-runs-a-real-browser-because-a-chat-",
-   "url": "https://dev.to/moneyarchivelab/i-built-an-ai-agent-that-runs-a-real-browser-because-a-chat-reply-is-not-a-deliverable-5c8h"
   }
  ]
 }
