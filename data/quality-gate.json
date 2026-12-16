@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T07:38:41+09:00",
+  "updated_at": "2026-12-17T07:50:07+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 40,
-    "contest_locked": 17
+    "contest_checked": 41,
+    "contest_locked": 18
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -93,48 +93,26 @@
     "blocked": 2,
     "done": 4,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 1,
     "discarded": 27
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
-    "items": []
+    "score_up": 1,
+    "items": [
+      {
+        "id": "ap-20261217-0465-12170744",
+        "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
+        "before": 72,
+        "after": 88
+      }
+    ]
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261215-1328-coup-0-16121522",
-      "title": "②해외 K-상품 제휴 경로 — 주방·문구 세트 (올리브영 글로벌·Jolse·StyleKorean 요율표)",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "ready",
-      "score": 92,
-      "missing": [
-        "소제목·단계 구분 없음",
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "pp-20261216-0497-coup-0-12160817",
       "title": "1정당 단가 — 1정당 단가부터 확인하는 구매 기준 3가지",
@@ -171,10 +149,11 @@
       "category": "coupang",
       "actor": "피클",
       "made_by": "나이트",
-      "status": "대기",
+      "status": "ready",
       "score": 92,
       "missing": [
-        "제휴 포맷 미달 — 섹션 제목"
+        "본문 1200자 미만(1134자)",
+        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
       ],
       "security_ok": true,
       "security": {
@@ -733,6 +712,39 @@
       "url": "",
       "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0398-12170637",
+      "gate": "premium"
+    },
+    {
+      "id": "ap-20261217-0419-12170657",
+      "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "본문 1200자 미만(951자)",
+        "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(951자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0419-12170657",
       "gate": "premium"
     }
   ],
