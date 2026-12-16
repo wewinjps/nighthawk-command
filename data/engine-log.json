@@ -1,7 +1,34 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-16T18:48:52+09:00",
+  "updated_at": "2026-12-16T18:59:15+09:00",
   "items": [
+    {
+      "at": "2026-12-16T18:59:15+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 29,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T18:59:15+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 1526,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-16T18:59:13+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 99,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-16T18:48:52+09:00",
       "engine": "groq-gptoss-120b",
@@ -3572,33 +3599,6 @@
       "ok": false,
       "ms": 135,
       "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T04:08:45+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 129,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T03:58:40+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 2104,
-      "err": "너무 짧음(557자)",
-      "quality": "너무 짧음(557자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-16T03:58:38+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 47,
-      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error",
       "quality": "",
       "stage": "gen"
     }
