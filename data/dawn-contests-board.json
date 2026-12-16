@@ -1,25 +1,25 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T06:52:02+09:00",
+ "updated_at": "2026-12-17T06:58:06+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 43,
   "priority": 19,
-  "awaiting_approval": 5,
-  "ready_for_creation": 11,
+  "awaiting_approval": 6,
+  "ready_for_creation": 10,
   "blocked": 6,
   "done": 10,
   "by_status": {
    "submitted": 8,
-   "ready_for_creation": 11,
+   "ready_for_creation": 10,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 3,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
    "candidate": 8,
-   "completed_awaiting_approval": 5
+   "completed_awaiting_approval": 6
   },
   "unassigned_priority": 0
  },
@@ -29,8 +29,8 @@
    "name": "대빵 AI",
    "emoji": "📦",
    "assigned": 7,
-   "ready_for_creation": 4,
-   "awaiting_approval": 2,
+   "ready_for_creation": 3,
+   "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
     "id": "sejong-sixsense-2026",
@@ -49,8 +49,8 @@
    "name": "믿음 AI",
    "emoji": "🤖",
    "assigned": 7,
-   "ready_for_creation": 4,
-   "awaiting_approval": 3,
+   "ready_for_creation": 3,
+   "awaiting_approval": 4,
    "ready_for_submission": 0,
    "top": {
     "id": "eobooks-logo-2026",
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T06:52:02+09:00",
+ "generated_at": "2026-12-17T06:58:06+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -269,6 +269,24 @@
    "approved": false
   },
   {
+   "id": "life-care-story-2026",
+   "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "daebbang",
+    "faith"
+   ],
+   "d_day": "D-5",
+   "deadline_iso": "2026-12-22T23:59:00+09:00",
+   "prize_text": "총 350만원 상당 상품 (대상 스마트워치·우수 5명 무선 이어폰·참가상 기프티콘)",
+   "artifact": "deliverables/contests/2026-12-17-life-care/out/밥은먹었어_생명과돌봄_장평세.mp4",
+   "preview": "deliverables/contests/2026-12-17-life-care/contact_sheet.jpg",
+   "packet": "deliverables/contests/2026-12-17-life-care/",
+   "next_action": "대표 승인 대기 — ① 권리 조항(신청서 4항 공동 보유) 확인 ② 신청서 초안(forms/) 확정 ③ 12/21(월) 이메일 303n94@kkot.ac.kr 로 신청서·영상(20.4MB)·사연·카드뉴스 발송 (승인 전 발송 금지)",
+   "approved": false
+  },
+  {
    "id": "dobogo-ai-series-awards-2027",
    "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
    "status": "completed_awaiting_approval",
@@ -427,6 +445,24 @@
    "packet": "deliverables/contests/2026-12-17-sjcu-ai-short/"
   },
   {
+   "id": "life-care-story-2026",
+   "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-22T23:59:00+09:00",
+   "d_day": "D-5",
+   "prize_krw": 3500000,
+   "prize_text": "총 350만원 상당 상품 (대상 스마트워치·우수 5명 무선 이어폰·참가상 기프티콘)",
+   "assigned_to": [
+    "daebbang",
+    "faith"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 대기 — ① 권리 조항(신청서 4항 공동 보유) 확인 ② 신청서 초안(forms/) 확정 ③ 12/21(월) 이메일 303n94@kkot.ac.kr 로 신청서·영상(20.4MB)·사연·카드뉴스 발송 (승인 전 발송 금지)",
+   "packet": "deliverables/contests/2026-12-17-life-care/"
+  },
+  {
    "id": "dobogo-ai-series-awards-2027",
    "title": "Dobogó AI Series Awards 2027 (도보고 AI 드라마 어워즈)",
    "status": "completed_awaiting_approval",
@@ -511,24 +547,6 @@
    "approval_required": true,
    "approved": false,
    "next_action": "1등 프리미엄 슬로건 후보 3안·배경 논리 작성 → 대표 승인 → 온라인 제출",
-   "packet": ""
-  },
-  {
-   "id": "life-care-story-2026",
-   "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-22T23:59:00+09:00",
-   "d_day": "D-5",
-   "prize_krw": 3500000,
-   "prize_text": "총 350만원 상당 상품 (대상 스마트워치·우수 5명 무선 이어폰·참가상 기프티콘)",
-   "assigned_to": [
-    "daebbang",
-    "faith"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "수필 1편(원고지 3~5매) 작성 → 신청서와 함께 메일 발송 전 대표 확인·승인 → 12/21 접수",
    "packet": ""
   },
   {
