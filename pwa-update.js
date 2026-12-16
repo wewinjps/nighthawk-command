@@ -30,7 +30,7 @@
   if (window.__pwaUpdateLoaded) return;
   window.__pwaUpdateLoaded = true;
 
-  var V = "20261215a";
+  var V = "20261216p";
 
   /* ── 이 스크립트가 놓인 위치를 기준으로 앱 뿌리(root)를 잡는다 ── */
   var el = document.currentScript;
@@ -62,7 +62,9 @@
     check: function (manual) { return check(manual !== false); },
     apply: apply,
     install: install,
-    showBanner: showBanner
+    showBanner: showBanner,
+    busy: busyNow,
+    setBusy: function (on) { try { window.__busyUpdating = !!on; } catch (e) {} if (!on) poke(); }
   };
 
   /* ── 공통 유틸 ── */
@@ -83,22 +85,27 @@
   var T = {
     ko: { avail: "새 버전이 있습니다", go: "업데이트 받기", later: "나중에", checking: "업데이트 확인 중…",
           latest: "최신 버전입니다", updating: "새 버전으로 바꾸는 중…", check: "업데이트 확인",
+          busyWait: "지금 작업이 끝나는 대로 새 버전으로 바꿉니다", busyWaitShort: "작업 후 업데이트",
           install: "앱 설치(홈 화면 추가)", installClose: "닫기",
           ios: "사파리 아래 공유(⬆️) → 홈 화면에 추가를 누르면 앱처럼 설치됩니다." },
     en: { avail: "A new version is ready", go: "Update now", later: "Later", checking: "Checking for updates…",
           latest: "You're on the latest version", updating: "Applying the update…", check: "Check for updates",
+          busyWait: "The update will apply as soon as your current task finishes", busyWaitShort: "Update after task",
           install: "Install app (add to Home Screen)", installClose: "Close",
           ios: "In Safari tap Share (⬆️) → Add to Home Screen to install." },
     ja: { avail: "新しいバージョンがあります", go: "更新する", later: "あとで", checking: "更新を確認中…",
           latest: "最新バージョンです", updating: "更新中…", check: "更新を確認",
+          busyWait: "現在の作業が終わりしだい新しいバージョンに切り替えます", busyWaitShort: "作業後に更新",
           install: "アプリをインストール", installClose: "閉じる",
           ios: "Safari の共有(⬆️) → ホーム画面に追加でインストールできます。" },
     zh: { avail: "有新版本", go: "立即更新", later: "稍后", checking: "正在检查更新…",
           latest: "已是最新版本", updating: "正在更新…", check: "检查更新",
+          busyWait: "当前任务完成后立即切换到新版本", busyWaitShort: "任务后更新",
           install: "安装应用（添加到主屏幕）", installClose: "关闭",
           ios: "在 Safari 中点分享(⬆️) → 添加到主屏幕即可安装。" },
     es: { avail: "Hay una versión nueva", go: "Actualizar", later: "Luego", checking: "Buscando actualizaciones…",
           latest: "Ya tienes la última versión", updating: "Aplicando la actualización…", check: "Buscar actualizaciones",
+          busyWait: "La actualización se aplicará en cuanto termine tu tarea actual", busyWaitShort: "Actualizar tras la tarea",
           install: "Instalar app (añadir a inicio)", installClose: "Cerrar",
           ios: "En Safari toca Compartir (⬆️) → Añadir a pantalla de inicio." }
   };
@@ -168,6 +175,88 @@
     requestAnimationFrame(function () { toastEl.classList.add("in"); });
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { if (toastEl) toastEl.classList.remove("in"); }, 2600);
+  }
+
+  /* ── 무중단 업그레이드 보호 (2026-12-16 · 대표 지시 "유저 작업이 끊기거나 날아가지 않도록") ──
+   *  AI 응답 수신·에이전트·루프·입력 작업 중에는 자동 새로고침(location.reload)이나 강제 업데이트를 하지 않는다.
+   *  ① window.__busyUpdating = true           — 앱이 직접 '지금 작업 중'을 알린다
+   *  ② window.__pwaBusyCount > 0 / window.__activeRequests > 0 — 진행 중 요청 수
+   *  ③ body[data-busy="1"] · .is-busy · .streaming · html[data-busy="1"] — 화면이 작업 중 표시
+   *  ④ 진행 중인 fetch 중 onrender.com · /api/ · chat/completions · stream 이 하나라도 있으면 작업 중으로 본다
+   *  「업데이트 받기」를 누른 뒤에도 작업이 끝나는 순간까지 기다렸다가 적용한다.
+   */
+  var busyFetch = 0;
+  window.__pwaBusyCount = Number(window.__pwaBusyCount || 0);
+  function countsAsBusyFetch(url) {
+    try {
+      var u = String(url || "");
+      if (/version\.json|pwa-update\.js|sw\.js|manifest/.test(u)) return false;
+      return /onrender\.com|\/api\/|chat\/completions|stream/i.test(u);
+    } catch (e) { return false; }
+  }
+  try {
+    if (typeof window.fetch === "function" && !window.__pwaFetchWrapped) {
+      var _pwaOrigFetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        var url = (typeof input === "string") ? input : ((input && input.url) || "");
+        var mine = countsAsBusyFetch(url);
+        if (mine) { busyFetch++; window.__pwaBusyCount = busyFetch; }
+        var p = _pwaOrigFetch(input, init);
+        var done = function () {
+          if (!mine) return;
+          mine = false;
+          busyFetch = Math.max(0, busyFetch - 1);
+          window.__pwaBusyCount = busyFetch;
+          poke();
+        };
+        try { p.then(done, done); } catch (e) { done(); }
+        return p;
+      };
+      window.__pwaFetchWrapped = true;
+    }
+  } catch (e) {}
+
+  function busyNow() {
+    try {
+      if (window.__busyUpdating === true) return true;
+      if (Number(window.__pwaBusyCount || 0) > 0) return true;
+      if (Number(window.__activeRequests || 0) > 0) return true;
+      if (window.CPT_STATE && (window.CPT_STATE.busy || window.CPT_STATE.running)) return true;
+      var ae = document.activeElement;      /* 입력 중인 칸에 내용이 남아 있으면 새로고침하지 않는다 */
+      if (ae && (ae.tagName === "TEXTAREA" || ae.tagName === "INPUT")) {
+        var ty = String(ae.type || "text").toLowerCase();
+        if (ty !== "checkbox" && ty !== "radio" && ty !== "button" && ty !== "submit" && String(ae.value || "").trim().length > 0) return true;
+      }
+      var h = document.documentElement;
+      if (h && h.getAttribute("data-busy") === "1") return true;
+      var b = document.body;
+      if (b) {
+        if (b.getAttribute("data-busy") === "1") return true;
+        if (b.classList && (b.classList.contains("streaming") || b.classList.contains("is-busy"))) return true;
+        if (b.querySelector && b.querySelector('[data-busy="1"],.is-busy,.streaming')) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  var pendingApply = false, idleTimer = null;
+  function poke() {
+    if (pendingApply && !state.applying && !busyNow()) {
+      pendingApply = false;
+      apply();
+    }
+  }
+  function watchIdle() {
+    if (idleTimer) return;
+    idleTimer = setInterval(function () {
+      if (!pendingApply) { clearInterval(idleTimer); idleTimer = null; return; }
+      if (state.applying) return;
+      if (!busyNow()) {
+        clearInterval(idleTimer); idleTimer = null;
+        pendingApply = false;
+        apply();
+      }
+    }, 1500);
   }
 
   /* ── 새 버전 배너 ── */
@@ -408,6 +497,12 @@
   var reloaded = false;
   function reloadOnce() {
     if (reloaded) return;
+    if (busyNow()) {           /* 작업 중에는 새로고침을 미룬다 — 일이 날아가지 않게 */
+      pendingApply = true;
+      state.applying = false;
+      watchIdle();
+      return;
+    }
     reloaded = true;
     try { location.reload(); } catch (e) { location.href = location.href; }
   }
@@ -425,6 +520,14 @@
 
   async function apply() {
     if (state.applying) return;
+    if (busyNow()) {           /* 작업 중이면 끝날 때까지 기다렸다가 적용 */
+      pendingApply = true;
+      var gb = bar && bar.querySelector(".pwup-go");
+      if (gb) { gb.disabled = true; gb.textContent = t().busyWaitShort || t().updating; }
+      toast(t().busyWait || t().updating);
+      watchIdle();
+      return;
+    }
     state.applying = true;
     if (state.deployed) { try { localStorage.setItem(NS + "applied", state.deployed); } catch (e) {} }
     var go = bar && bar.querySelector(".pwup-go");
