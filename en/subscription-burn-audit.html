@@ -210,11 +210,12 @@ footer .wrap{padding:20px 18px 34px}
     var v=[];
     if(!rows.length){v.push("Add a line to start the audit.");}
     else{
+      var nCancel=split.Cancel[0]||0, nReview=split.Review[0]||0;
       v.push("You are paying <strong>"+money.format(tot/12)+" a month</strong> — <strong>"+money.format(tot)+" a year</strong> — in subscriptions.");
-      if(cancel>0)v.push("Cancelling the "+split.Cancel[0]+" line(s) marked Cancel returns <strong>"+money.format(cancel)+"</strong> a year (or buys you "+Math.round(cancel/((tot/12)||1))+" months of everything else).");
-      if(review>0)v.push(cancel===0?"The Review lines cost "+money.format(review)+" a year: put a date on each one and let the date decide.":"The Review lines add another "+money.format(review)+" a year — set a date on each.");
+      if(cancel>0)v.push("Cancelling the "+nCancel+" "+(nCancel===1?"line":"lines")+" marked Cancel returns <strong>"+money.format(cancel)+"</strong> a year — about "+Math.round(cancel/((tot/12)||1))+" months of everything else.");
+      if(review>0)v.push(cancel===0?"The Review "+(nReview===1?"line costs ":"lines cost ")+money.format(review)+" a year: put a date on "+(nReview===1?"it":"each")+" and let the date decide.":"The Review "+(nReview===1?"line adds ":"lines add ")+"another "+money.format(review)+" a year — set a date on "+(nReview===1?"it":"each")+".");
       var never=rows.filter(function(r){return r.use==="Never";}).length;
-      if(never>0)v.push("<strong>"+never+" line(s) marked Never</strong> are still running. Those are the cheapest wins on this page.");
+      if(never>0)v.push("<strong>"+never+" "+(never===1?"line":"lines")+" marked Never</strong> "+(never===1?"is":"are")+" still running. "+(never===1?"That is the cheapest win":"Those are the cheapest wins")+" on this page.");
       if(cancel===0&&review===0&&never===0)v.push("Nothing is flagged — that is a genuinely rare result. Re-check in three months.");
     }
     document.getElementById("verdict").innerHTML=v.join(" ");
