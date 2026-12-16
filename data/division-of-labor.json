@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-16T20:18:37+09:00",
+ "updated_at": "2026-12-16T20:30:15+09:00",
  "day": "2026-12-16",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -756,11 +756,34 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-16",
-  "updated_at": "2026-12-16T20:18:37+09:00",
+  "updated_at": "2026-12-16T20:30:15+09:00",
   "daily_per_field": 10,
   "daily_total": 40,
   "used_total": 40,
   "rule": "분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
+  "contests": {
+   "available": true,
+   "priority": 6,
+   "ready_for_creation": 4,
+   "awaiting_approval": 2,
+   "by_app": {
+    "daebbang": 0,
+    "faith": 0,
+    "nighthawk": 6,
+    "dawn": 6
+   },
+   "top": {
+    "id": "busan-ai-video-2026",
+    "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전",
+    "status": "completed_awaiting_approval",
+    "deadline_iso": "2026-12-23T18:00:00+09:00",
+    "prize_krw": 2100000,
+    "next_action": "대표 승인 → 구글폼 제출(03-제출문안-구글폼.md) → 완료 캡처",
+    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "d_day": "D-7"
+   },
+   "rule": "승인 대기 → 제작 순 1순위 · 승인 전 제출·발송·게시 금지"
+  },
   "fields": [
    {
     "key": "daebbang",
