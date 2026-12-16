@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T05:11:40+09:00",
+ "updated_at": "2026-12-17T05:19:45+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 43,
   "priority": 21,
-  "awaiting_approval": 2,
-  "ready_for_creation": 17,
+  "awaiting_approval": 3,
+  "ready_for_creation": 16,
   "blocked": 6,
   "done": 8,
   "by_status": {
    "submitted": 6,
-   "ready_for_creation": 17,
-   "completed_awaiting_approval": 2,
+   "ready_for_creation": 16,
+   "completed_awaiting_approval": 3,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 2,
    "submitted_partial": 2,
@@ -69,18 +69,18 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "assigned": 10,
-   "ready_for_creation": 7,
-   "awaiting_approval": 2,
+   "ready_for_creation": 6,
+   "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
-    "id": "ybm-booster-ai-video-2026",
-    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
+    "id": "mediaart-light-fortress-2026",
+    "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
     "status": "completed_awaiting_approval",
-    "deadline_iso": "2026-12-20T23:59:00+09:00",
-    "prize_krw": 5000000,
-    "next_action": "대표 승인 → 인스타(@ybmjunior 태그) 또는 유튜브 전체공개 업로드 → ybmbooksam.com 접수(12/19 권장, 마감 12/20)",
+    "deadline_iso": "2026-12-18T18:00:00+09:00",
+    "prize_krw": 3000000,
+    "next_action": "대표 승인 대기 — 접수 이메일(dudehd7042@korea.kr)로 12/18 18:00 이전 발송. 4K 162MB는 메일 한도 초과 가능 → 드라이브 링크 + 1080p(12MB) 첨부 권장",
     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-    "d_day": "D-3"
+    "d_day": "D-1"
    },
    "note": ""
   },
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T05:11:40+09:00",
+ "generated_at": "2026-12-17T05:19:45+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -179,6 +179,23 @@
   "revert": "data/focus-mode.json 의 contest_only 를 false 로 바꾸거나 python3 scripts/focus_mode.py --off"
  },
  "approval_queue": [
+  {
+   "id": "mediaart-light-fortress-2026",
+   "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "d_day": "D-1",
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "prize_text": "총 300만원 (대상 각 100만×2편·우수 각 50만×2편) + 5편 상영 기회",
+   "artifact": "deliverables/contests/2026-12-17-gwangju-mediaart/out/빛의사계_광주동구_미디어아트_4K_장평세.mp4",
+   "preview": "deliverables/contests/2026-12-17-gwangju-mediaart/out/빛의사계_프리뷰_1080p_장평세.mp4",
+   "packet": "deliverables/contests/2026-12-17-gwangju-mediaart/",
+   "next_action": "대표 승인 대기 — 접수 이메일(dudehd7042@korea.kr)로 12/18 18:00 이전 발송. 4K 162MB는 메일 한도 초과 가능 → 드라이브 링크 + 1080p(12MB) 첨부 권장",
+   "approved": false
+  },
   {
    "id": "ybm-booster-ai-video-2026",
    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
@@ -268,6 +285,23 @@
  },
  "items": [
   {
+   "id": "mediaart-light-fortress-2026",
+   "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2026-12-18T18:00:00+09:00",
+   "d_day": "D-1",
+   "prize_krw": 3000000,
+   "prize_text": "총 300만원 (대상 각 100만×2편·우수 각 50만×2편) + 5편 상영 기회",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 대기 — 접수 이메일(dudehd7042@korea.kr)로 12/18 18:00 이전 발송. 4K 162MB는 메일 한도 초과 가능 → 드라이브 링크 + 1080p(12MB) 첨부 권장",
+   "packet": "deliverables/contests/2026-12-17-gwangju-mediaart/"
+  },
+  {
    "id": "ybm-booster-ai-video-2026",
    "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
    "status": "completed_awaiting_approval",
@@ -337,23 +371,6 @@
    "approved": false,
    "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송",
    "packet": "deliverables/contests/레드버튼-보드게임/"
-  },
-  {
-   "id": "mediaart-light-fortress-2026",
-   "title": "2026 광주 동구 미디어아트 영상공모전 「빛의읍성·빛의분수대」",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-18T18:00:00+09:00",
-   "d_day": "D-1",
-   "prize_krw": 3000000,
-   "prize_text": "총 300만원 (대상 각 100만×2편·우수 각 50만×2편) + 5편 상영 기회",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "공고일(11/26) 이후 미공개 4K 영상 제작(가공·합성 흔적 남기기) → 대표 확인·승인 → 12/18 18:00 이전 접수",
-   "packet": ""
   },
   {
    "id": "eobooks-logo-2026",
