@@ -94,7 +94,10 @@
 
   function health() {
     return withRetry("/health").then(function (j) {
-      if (j && j.ok) { S.health = j; S.online = true; }
+      if (j && j.ok) {
+        S.health = j; S.online = true;
+        try { ensureChips(); } catch (e) {}      // 연결이 늦게 살아나도 칩을 실제 값으로 다시 칠한다
+      }
       return j;
     });
   }
