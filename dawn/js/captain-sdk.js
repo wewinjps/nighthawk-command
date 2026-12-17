@@ -1,4 +1,4 @@
-/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v1.0 / 2026-12-17)
+/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v2.0 / 2026-12-17 · CAPTAIN Ω Phase 2)
  *
  * 66 커맨드센터 · 61/63 대빵·믿음 · 62/64 나이트·새벽 · 65 세계 · 돈줄 · 마트팝 · 국시집이
  * 같은 코어(/api/captain/core)를 안전하게 부른다. 키는 없다 — 서버에만 있다.
@@ -8,19 +8,29 @@
  *   CaptainSDK.health().then(function (h) { console.log(h.ram); });
  *   CaptainSDK.ask({ goal: "서울 날씨" }).then(function (r) { ... });
  *
+ * v2.0 추가 (Phase 2)
+ *   · web({url, goal, steps, login})   싼 경로(HTTP→파서)부터 시도하고 필요할 때만 진짜 브라우저
+ *   · browser(url, goal)              웹 실행 단축형
+ *   · creative({prompt, kind, n})     Best-of-N + 프롬프트 보완(문안/이미지)
+ *   · pipeline({goal, image})         조사 → 문안 → (이미지) 앱 간 협업
+ *   · league() / bench(role)          역할별 모델 순위표 · 자동 벤치
+ *   · watch(id, cb)                   작업이 끝날 때까지 폴링(진행률 포함)
+ *
  * 원칙
  *   · 실패해도 절대 throw 하지 않는다(앱 화면이 코어 때문에 멈추면 안 된다).
- *   · 모든 요청은 12초 타임아웃 + 1회 재시도(Render 무료 서버 첫 기동 대비).
+ *   · 모든 요청은 타임아웃 + 1회 재시도(Render 무료 서버 첫 기동 대비).
  *   · 개인정보·비밀은 서버가 [REDACTED] 로 지운 뒤 돌려준다.
- *   · 로그인·결제·삭제·발송 같은 일은 이 SDK 로 실행하지 않는다(사용자 승인 게이트).
+ *   · 승인 게이트는 '결제·송금·삭제·계약' 같은 되돌릴 수 없는 일에만 남아 있다.
+ *     로그인·인증·탐색·수집은 정상 실행이다(자격증명은 서버가 저장하지 않는다).
+ *     게이트에 걸리면 응답의 state 가 'awaiting_approval' 이고, 사용자가 approve(id) 를 부른다.
  */
 (function (w, d) {
   "use strict";
 
   var SCRIPT = d.currentScript || null;
   var S = {
-    version: "1.0",
-    build: "2026-12-17-agent-os-core-v1",
+    version: "2.0",
+    build: "2026-12-17-captain-omega-phase2",
     base: "https://donjul-api.onrender.com",
     app: "captain-command",
     booted: false,
@@ -128,6 +138,55 @@
   function guardUrl(url) { return withRetry("/guard/url", { url: String(url || "") }); }
   function bus(action, payload) { return withRetry("/bus", { app: S.app, action: action, payload: payload || {} }, 30000); }
 
+  /* ── v2.0: 웹 실행 · 창작 스왐 · 파이프라인 · 모델 리그 ───────────────
+   * 서버가 경로를 스스로 고른다: 직접 API/HTTP → 파서 → (필요할 때만) Playwright.
+   * 응답에는 path·tried 가 들어 있어 '어떤 경로로 갔는지' 화면에 그대로 보여 줄 수 있다. */
+  function web(opts) {
+    opts = opts || {};
+    var b = { app: S.app, url: opts.url || "", goal: opts.goal || opts.q || "",
+              prefer: opts.prefer || "auto" };
+    if (opts.steps) b.steps = opts.steps;
+    if (opts.login) b.login = opts.login;          /* 메모리에서만 쓰고 서버는 저장하지 않는다 */
+    return withRetry("/web", b, opts.timeoutMs || 180000);
+  }
+
+  function browser(url, goal) { return web({ url: url, goal: goal, prefer: "auto" }); }
+
+  function creative(opts) {
+    opts = opts || {};
+    return withRetry("/creative", { prompt: opts.prompt || opts.goal || "", kind: opts.kind || "copy",
+                                    n: opts.n || 3, min_score: opts.minScore || 78 }, 180000);
+  }
+
+  function pipeline(opts) {
+    opts = opts || {};
+    return withRetry("/pipeline", { goal: opts.goal || opts.prompt || "", image: !!opts.image }, 240000);
+  }
+
+  function league() { return withRetry("/league", undefined, 15000); }
+  function bench(role) { return withRetry("/league/bench", { role: role || "", limit: 2 }, 120000); }
+  function webHealth() { return withRetry("/web/health", undefined, 25000); }
+
+  /* 작업이 끝날 때까지 폴링 — 앱이 setInterval 로 직접 쓰지 않아도 된다 */
+  function watch(id, cb, opt) {
+    opt = opt || {};
+    var gap = opt.gapMs || 2500, max = opt.maxMs || 300000, t0 = Date.now(), stop = false;
+    function tick() {
+      if (stop) return Promise.resolve(null);
+      return taskGet(id).then(function (r) {
+        try { if (cb) cb(r); } catch (e) {}
+        var st = (r && r.task && r.task.state) || (r && r.state) || "";
+        if (st === "done" || st === "failed" || st === "canceled" || st === "shed") return r;
+        if (Date.now() - t0 > max) return r;
+        return new Promise(function (res) { setTimeout(res, gap); }).then(tick);
+      }, function () {
+        if (Date.now() - t0 > max) return null;
+        return new Promise(function (res) { setTimeout(res, gap * 2); }).then(tick);
+      });
+    }
+    return tick().then(function (r) { return { stop: function () { stop = true; }, result: r }; });
+  }
+
   /* ── 상태 칩: [data-captain-core] 요소가 있을 때만 그린다 ─────────────
    * 앱이 자기 화면을 다시 그리면 칩이 지워질 수 있어, 몇 초 동안은 비어 있는 칩을 다시 채운다.
    * (네트워크를 다시 부르지 않고 마지막 health 값으로만 그린다) */
@@ -191,8 +250,10 @@
     version: S.version, build: S.build,
     init: init, state: S, boot: boot, mount: mount,
     health: health, status: status, tools: tools, tool: tool,
-    task: task, taskGet: taskGet, approve: approve, cancel: cancel,
+    task: task, taskGet: taskGet, approve: approve, cancel: cancel, watch: watch,
     ask: ask, verify: verify, cross: cross, scan: scan, guardUrl: guardUrl, bus: bus,
+    web: web, browser: browser, creative: creative, pipeline: pipeline,
+    league: league, bench: bench, webHealth: webHealth,
     base: function () { return S.base; }, app: function () { return S.app; }
   };
 
