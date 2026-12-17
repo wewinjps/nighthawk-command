@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-18T00:40:17+09:00",
+  "updated_at": "2026-12-18T00:49:05+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 42,
-    "contest_locked": 18
+    "contest_checked": 43,
+    "contest_locked": 19
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -67,14 +67,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 24,
+      "count": 25,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 6,
+      "count": 4,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -87,11 +87,11 @@
   ],
   "counts": {
     "scored": 36,
-    "perfect": 6,
-    "regenerate": 24,
+    "perfect": 4,
+    "regenerate": 25,
     "hold": 4,
     "blocked": 1,
-    "done": 1,
+    "done": 2,
     "closed": 0,
     "repaired": 1,
     "discarded": 24
@@ -104,7 +104,7 @@
     "score_up": 0,
     "items": [
       {
-        "id": "ap-20261218-0039-12180027",
+        "id": "ap-20261218-0048-12180027",
         "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
         "before": 88,
         "after": 88
@@ -865,8 +865,8 @@
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 14,
-    "with_image": 17,
+    "applied": 12,
+    "with_image": 15,
     "violations": 1,
     "items": [
       {
