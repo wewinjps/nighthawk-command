@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T11:06:09+09:00",
+ "updated_at": "2026-12-17T11:07:54+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 42,
   "priority": 13,
-  "awaiting_approval": 3,
+  "awaiting_approval": 2,
   "ready_for_creation": 6,
   "blocked": 6,
   "done": 15,
@@ -14,12 +14,12 @@
    "submitted": 13,
    "ready_for_creation": 6,
    "blocked_waiting_consent": 1,
-   "ready_for_submission": 4,
+   "ready_for_submission": 5,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
    "candidate": 8,
-   "completed_awaiting_approval": 3
+   "completed_awaiting_approval": 2
   },
   "unassigned_priority": 0
  },
@@ -90,8 +90,8 @@
    "emoji": "🌅",
    "assigned": 6,
    "ready_for_creation": 3,
-   "awaiting_approval": 1,
-   "ready_for_submission": 2,
+   "awaiting_approval": 0,
+   "ready_for_submission": 3,
    "top": {
     "id": "ybm-booster-ai-video-2026",
     "title": "[YBM] 수능 영어 부스터 AI영상 공모전",
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T11:06:09+09:00",
+ "generated_at": "2026-12-17T11:07:54+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -200,8 +200,8 @@
   {
    "id": "langchain-personal-agent-hackathon-2026",
    "title": "2026 LangChain Personal Agent Hackathon",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "assigned_to": [
     "dawn"
    ],
@@ -210,8 +210,8 @@
    "prize_text": "상금 미정 — 대상·최우수·우수 각 1팀, 현금 약 100만원 또는 LangChain 크레딧 $2,000을 5:3:2 분배안",
    "artifact": "deliverables/contests/2026-12-17-langchain-hackathon/02-10쪽-설명서.pdf",
    "preview": "deliverables/contests/2026-12-17-langchain-hackathon/contact_sheet.png",
-   "packet": "deliverables/contests/2026-12-17-langchain-hackathon/",
-   "next_action": "대표 승인 대기 — 승인 시 ① AIFactory 대회 페이지 참가 신청 + Luma 등록 확인 ② 팀명 확정 ③ 소스 공개 방식(GitHub public 또는 ZIP) 결정 ④ 데모 영상 제작·업로드 ⑤ AIFactory 제출 탭에 10쪽 PDF·고정 커밋·실행기록 업로드 → 12/21 20:00 KST 이전 제출 (임의 제출 금지)",
+   "packet": "deliverables/contests/2026-12-17-langchain-hackathon",
+   "next_action": "대표 결정만 남음 — ① AIFactory + Luma 참가 신청 여부 확인(본인 로그인) ② 팀명 확정(초안 팀 살핌) ③ 영상 외부 업로드 여부 결정(또는 제출 폼에 mp4 직접 업로드) ④ AIFactory 제출 탭에서 10쪽 PDF·영상·저장소 URL(5b7d2c7)·실행기록 5건 업로드 후 최종 제출(12/21 20:00 KST)",
    "approved": false
   },
   {
@@ -339,8 +339,8 @@
   {
    "id": "langchain-personal-agent-hackathon-2026",
    "title": "2026 LangChain Personal Agent Hackathon",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "deadline_iso": "2026-12-21T20:00:00+09:00",
    "d_day": "D-4",
    "prize_krw": 1000000,
@@ -350,8 +350,8 @@
    ],
    "approval_required": true,
    "approved": false,
-   "next_action": "대표 승인 대기 — 승인 시 ① AIFactory 대회 페이지 참가 신청 + Luma 등록 확인 ② 팀명 확정 ③ 소스 공개 방식(GitHub public 또는 ZIP) 결정 ④ 데모 영상 제작·업로드 ⑤ AIFactory 제출 탭에 10쪽 PDF·고정 커밋·실행기록 업로드 → 12/21 20:00 KST 이전 제출 (임의 제출 금지)",
-   "packet": "deliverables/contests/2026-12-17-langchain-hackathon/"
+   "next_action": "대표 결정만 남음 — ① AIFactory + Luma 참가 신청 여부 확인(본인 로그인) ② 팀명 확정(초안 팀 살핌) ③ 영상 외부 업로드 여부 결정(또는 제출 폼에 mp4 직접 업로드) ④ AIFactory 제출 탭에서 10쪽 PDF·영상·저장소 URL(5b7d2c7)·실행기록 5건 업로드 후 최종 제출(12/21 20:00 KST)",
+   "packet": "deliverables/contests/2026-12-17-langchain-hackathon"
   },
   {
    "id": "yangdong-market-slogan-2026",
