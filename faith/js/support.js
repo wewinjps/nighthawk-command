@@ -131,13 +131,28 @@
     });
   }
 
+  /* 진입점을 모두 같은 상태로 — 💬(데스크톱) · 🎧(모바일) · ⋯ 메뉴 · 가입 화면 */
+  function setExpanded(on) {
+    var ids = ["supportFab", "supportTop"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = $(ids[i]);
+      if (el) el.setAttribute("aria-expanded", on ? "true" : "false");
+    }
+  }
+
+  function toggle() {
+    var panel = $("supportPanel");
+    if (panel && panel.classList.contains("open")) close(); else open();
+  }
+
   function open() {
     var panel = $("supportPanel");
     var fab = $("supportFab");
     if (!panel) return;
     panel.hidden = false;
     panel.classList.add("open");
-    if (fab) { fab.classList.add("open"); fab.setAttribute("aria-expanded", "true"); }
+    if (fab) fab.classList.add("open");
+    setExpanded(true);
     opened++;
     lastOpen = Date.now();
     if (history.length === 0) {
@@ -153,16 +168,27 @@
     var panel = $("supportPanel");
     var fab = $("supportFab");
     if (panel) { panel.hidden = true; panel.classList.remove("open"); }
-    if (fab) { fab.classList.remove("open"); fab.setAttribute("aria-expanded", "false"); }
+    if (fab) fab.classList.remove("open");
+    setExpanded(false);
   }
 
   function init() {
-    var fab = $("supportFab"), form = $("supportForm"), closeBtn = $("supportClose");
-    if (!fab || !form) return;
-    fab.addEventListener("click", function () {
-      var panel = $("supportPanel");
-      if (panel && panel.classList.contains("open")) close(); else open();
-    });
+    var form = $("supportForm"), closeBtn = $("supportClose");
+    if (!form) return;
+    /* 어느 진입점으로 열어도 같게 동작한다 — 열려 있으면 닫는다 */
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#supportFab, #supportTop, [data-support-open]"),
+      function (el) {
+        el.addEventListener("click", function () {
+          var menu = $("moreMenu"), mb = $("moreBtn");
+          if (menu && !menu.hidden) {
+            menu.hidden = true;
+            if (mb) mb.setAttribute("aria-expanded", "false");
+          }
+          toggle();
+        });
+      }
+    );
     if (closeBtn) closeBtn.addEventListener("click", close);
     form.addEventListener("submit", function (e) { e.preventDefault(); send(); });
     document.addEventListener("keydown", function (e) {

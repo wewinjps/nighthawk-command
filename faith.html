@@ -129,6 +129,9 @@
       </button>
       <p class="gate-pay-note" id="gatePayNote"><span data-i18n="gatePayNote" data-i18n-vars='{"c":"WELCOME50"}'>First purchase only · code WELCOME50</span></p>
       <button class="gate-skip" type="button" id="gateSkip" data-i18n="gateSkip">Later (look around first)</button>
+      <button class="gate-support" type="button" data-support-open>
+        <span aria-hidden="true">🎧</span> <span data-i18n="supportBtn">AI Support</span>
+      </button>
     </section>
   </div>
 </div>
@@ -155,10 +158,15 @@
         <button class="pill" type="button" id="creditPill" data-open-credits aria-label="Credits">
           <span class="dot" aria-hidden="true"></span><span id="creditCount">5</span>
         </button>
+        <button class="support-top" type="button" id="supportTop" aria-expanded="false" aria-controls="supportPanel"
+                data-i18n-title="supportBtn" title="AI 고객센터">
+          <span aria-hidden="true">🎧</span><span class="sr-only" data-i18n="supportBtn">AI Support</span>
+        </button>
         <div class="more-wrap">
           <button class="more-btn" type="button" id="moreBtn" aria-haspopup="true" aria-expanded="false"
                   aria-label="More" data-i18n-title="moreMenu">⋯</button>
           <div class="more-menu" id="moreMenu" hidden>
+            <button type="button" data-support-open><span aria-hidden="true">🎧</span> <span data-i18n="supportBtn">AI Support</span></button>
             <button type="button" data-sheet="pricingSheet"><span data-i18n="navPricing">Pricing</span></button>
             <button type="button" data-sheet="autoSheet"><span data-i18n="wSetTitle">자동화 설정 · 브라우저 작업</span></button>
             <button type="button" data-sheet="helpSheet"><span data-i18n="navGuide">How it works</span></button>
@@ -777,7 +785,7 @@
 
 <!-- 공통: 홈 화면 설치 + 🔄 아이콘 그대로 원클릭 업데이트 -->
 <script src="js/captain-sdk.js?v=20261217g" data-app="nighthawk-command" defer></script>
-<script src="pwa-update.js?v=20261216g" data-app="faith" data-name="믿음 AI" defer></script>
+<script src="pwa-update.js?v=20261217h" data-app="faith" data-name="믿음 AI" defer></script>
 <style>
   /* 믿음 AI — 커머스(구매·가격·결제) 요소는 화면에 내지 않는다 */
   .gate-pay, .gate-pay-note, #unlock, .price-group, .unlock, [data-refill-row],
