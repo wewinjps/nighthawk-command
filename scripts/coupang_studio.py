@@ -66,6 +66,21 @@ FIT_TEXT = {
 
 
 
+def _card_title(p: dict, crit: list) -> str:
+    """제휴 카드 제목 — 상품명(name)을 먼저 쓰고, 없을 때만 짧은 라벨(short)로 대체한다."""
+    name = str(p.get("name") or "").strip()
+    short = str(p.get("short") or "").strip()
+    first = str((crit or ["구매 기준"])[0]).strip()
+    # short 가 '단가·용량·성분' 같은 지표 라벨이면 상품명이 아니다 — 제목에 쓰지 않는다.
+    metric_words = ("단가", "용량", "성분", "함량", "가격", "교체", "주기", "비교")
+    if not name or (short and short == name):
+        base = name or str(p.get("kr") or "").strip() or p.get("cat") or "생활용품"
+    else:
+        base = name
+    if base in metric_words or (short and base == short and any(w in short for w in metric_words)):
+        base = p.get("cat") or "생활용품"
+    return f"{base} — {first}부터 확인하는 구매 기준 3가지"
+
 def _join(blocks: list) -> str:
     """빈 줄이 겹치지 않게 이어 붙인다(문단 사이는 정확히 한 번)."""
     out = []
@@ -205,7 +220,9 @@ def build_post_kr(p: dict, slot: int, channel: str = "naver_blog") -> dict:
         "category": "coupang",
         "field": "nighthawk",
         "track": f"쿠팡 · {p.get('cat') or '생활'} · 전환형",
-        "title": f"{p.get('short') or p.get('name')} — {crit[0]}부터 확인하는 구매 기준 3가지",
+        # 2026-12-17 수리 — 제목에 'short'(주제 라벨, 예: "1정당 단가")가 상품명처럼 박혀
+        #   "1정당 단가 — 1정당 단가부터 확인하는…" 같은 뜻 없는 제목이 나갔다. 상품명을 먼저 쓴다.
+        "title": _card_title(p, crit),
         "body": body,
         "cta": [{"label": "상품 링크", "url": link or PARTNERS},
                 {"label": "구매 링크 모음", "url": LITTLY}],
