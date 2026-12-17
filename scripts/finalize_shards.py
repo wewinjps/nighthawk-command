@@ -49,6 +49,13 @@ except Exception as _exc:                                 # noqa: BLE001
     print(f"[finalize] 맥락 기억을 불러오지 못했습니다(회차는 계속): {_exc}")
 
 KST = A.KST
+
+
+def _norm_title(t) -> str:
+    """제목 비교용 정규화 — 공백·구두점·회차 숫자(끝자리) 차이를 지운다."""
+    import re as _re
+    s = _re.sub(r"[^0-9A-Za-z가-힣]+", "", str(t or ""))
+    return _re.sub(r"\d{4,}$", "", s)[:120]
 SHARD_DIR = os.path.join(ROOT, "data", "shards")
 CONTENT_OUT = os.path.join(ROOT, "data", "auto-content.json")
 LIVE_OUT = os.path.join(ROOT, "data", "live-status.json")
@@ -172,13 +179,29 @@ def main() -> int:
         prev_by_cat.setdefault(it.get("category"), []).append(it)
 
     merged, carried, missing = [], [], []
+    # ── 같은 날 같은 제목을 두 번 만들지 않는다 (2026-12-17 수리) ──────────────────
+    #   예산 초기화·회전 재시작 뒤 같은 카드가 제목만 같고 id 만 다른 채 다시 만들어졌다
+    #   (예: '알바 인건비 계산 시트' 21:30·21:51 두 번). 오늘 이미 만든 제목은 새 카드로 세지 않는다.
+    _today_key = datetime.now(KST).strftime("%Y-%m-%d")
+    seen_titles = {_norm_title(it.get("title")) for it in (prev.get("items") or [])
+                   if str(it.get("made_at") or "").startswith(_today_key)}
+    seen_titles.discard("")
+    dupes_dropped: list = []
     for cat in CATEGORY_ORDER:
         need = int(counts_cfg.get(cat, 0))
         # 2026-12-16: 분야 예산이 0인 칸은 만들지도 채우지도 않는다 — 가짜 placeholder 로
         # '39건 달성'처럼 보이게 하던 동작을 없앤다.
         if need <= 0:
             continue
-        got = list(by_cat.get(cat) or [])
+        got = []
+        for it in (by_cat.get(cat) or []):
+            key = _norm_title(it.get("title"))
+            if key and key in seen_titles and str(it.get("category")) != "contest":
+                dupes_dropped.append(str(it.get("id")))
+                continue
+            got.append(it)
+            if key:
+                seen_titles.add(key)
         if len(got) < need:
             seen = {str(it.get("id")) for it in got}
             for it in prev_by_cat.get(cat, []):
@@ -193,6 +216,10 @@ def main() -> int:
             got = [placeholder(cat, (getattr(A, "CATEGORY_LABEL", {}) or {}).get(cat, cat))]
             missing.append(cat)
         merged.extend(got)
+
+    if dupes_dropped:
+        print(f"[finalize] ♻️ 오늘 이미 만든 제목과 같은 카드 {len(dupes_dropped)}건 제외(중복 생산 방지): "
+              f"{', '.join(dupes_dropped[:4])}")
 
     pop_templates, pop_carried = [], False
     # ── 2-b) 분야 예산 소진 처리 — 이번 회차 '새로 만든' 카드만 센다(2026-12-16 수리)
