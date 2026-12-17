@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
     "ok": 132,
-    "fail": 993,
+    "fail": 998,
     "avg_ms": 980,
-    "last_at": "2026-12-17T13:01:00+09:00",
+    "last_at": "2026-12-17T13:21:42+09:00",
     "quality": "ok",
     "last_ok_at": "2026-12-17T08:46:00+09:00",
     "success_rate": 0.117,
     "last_error": "",
-    "resolved_error": "재시도 1회 후 실패: HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organ",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-17T13:01:00+09:00"
+    "resolved_at": "2026-12-17T13:21:42+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -200,11 +200,11 @@
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
-    "fail": 66,
+    "fail": 67,
     "avg_ms": 12370,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
-    "success_rate": 0.07,
-    "last_at": "2026-12-17T12:42:19+09:00",
+    "success_rate": 0.069,
+    "last_at": "2026-12-17T13:21:42+09:00",
     "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
     "quality": "검수 미달",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
