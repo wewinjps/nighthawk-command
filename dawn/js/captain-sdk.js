@@ -1,4 +1,4 @@
-/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v2.1 / 2026-12-17 · CAPTAIN Ω ULTIMATE)
+/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v2.2 / 2026-12-17 · CAPTAIN Ω ULTIMATE)
  *
  * 66 커맨드센터 · 61/63 대빵·믿음 · 62/64 나이트·새벽 · 65 세계 · 돈줄 · 마트팝 · 국시집이
  * 같은 코어(/api/captain/core)를 안전하게 부른다. 키는 없다 — 서버에만 있다.
@@ -18,6 +18,9 @@
  *   · strategy()                      Strategy Memory — 어떤 전략·모델이 통했나
  *   · hunter() / hunterTest(provider) Free Hunter — 무료 후보 시험(통과하면 자동 등록)
  *   · selftest()                      Self-Test(LLM 0회) — 배포 직후 카나리
+ *   · toolsCatalog() / routeTool(role) 도구 경쟁표(역할·속도·품질·쿼터·신뢰도) · 역할별 선택
+ *   · media({goal, scenes}) / video()  영상 단계 파이프라인(기획→스토리보드→프롬프트→생성→검사→재생성)
+ *   · learn()                         실전 성공률 학습 루프(헌터→벤치→리그→라우터) 즉시 실행
  *   · watch(id, cb)                   작업이 끝날 때까지 폴링(진행률 포함)
  *
  * 원칙
@@ -33,7 +36,7 @@
 
   var SCRIPT = d.currentScript || null;
   var S = {
-    version: "2.1",
+    version: "2.2",
     build: "2026-12-17-captain-omega-ultimate",
     base: "https://donjul-api.onrender.com",
     app: "captain-command",
@@ -174,6 +177,15 @@
   function hunter() { return withRetry("/hunter", undefined, 15000); }
   function hunterTest(provider) { return withRetry("/hunter/test", { provider: provider || "" }, 90000); }
   function selftest() { return withRetry("/selftest", undefined, 40000); }
+  function toolsCatalog() { return withRetry("/tools/catalog", undefined, 15000); }
+  function routeTool(role, maxMs) { return withRetry("/tool/route", { role: role || "search", max_ms: maxMs || 0 }, 15000); }
+  function media(opts) {
+    opts = opts || {};
+    return withRetry("/media", { goal: opts.goal || opts.prompt || "", scenes: opts.scenes || 2,
+                                 time_budget: opts.timeBudget || 95 }, 120000);
+  }
+  function video(goal, scenes) { return media({ goal: goal, scenes: scenes || 2 }); }
+  function learn(opts) { return withRetry("/league/learn", opts || {}, 180000); }
   function bench(role) { return withRetry("/league/bench", { role: role || "", limit: 2 }, 120000); }
   function webHealth() { return withRetry("/web/health", undefined, 25000); }
 
@@ -266,6 +278,7 @@
     league: league, bench: bench, webHealth: webHealth,
     registry: registry, addProvider: addProvider, strategy: strategy,
     hunter: hunter, hunterTest: hunterTest, selftest: selftest,
+    toolsCatalog: toolsCatalog, routeTool: routeTool, media: media, video: video, learn: learn,
     base: function () { return S.base; }, app: function () { return S.app; }
   };
 
