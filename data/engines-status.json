@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T13:28:32+09:00",
+  "updated_at": "2026-12-17T13:32:52+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 980,
         "ok": 132,
-        "fail": 998,
+        "fail": 1002,
         "last_error": "",
-        "success_rate": 0.117,
+        "success_rate": 0.116,
         "last_ok_at": "2026-12-17T08:46:00+09:00",
-        "last_at": "2026-12-17T13:21:42+09:00",
+        "last_at": "2026-12-17T13:30:27+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -267.0,
+        "score": -267.1,
         "rank": 17,
         "speed_ms": 357,
         "actor": "나이트",
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2267,
         "ok": 173,
-        "fail": 858,
+        "fail": 860,
         "last_error": "",
-        "success_rate": 0.168,
+        "success_rate": 0.167,
         "last_ok_at": "2026-12-17T08:49:02+09:00",
-        "last_at": "2026-12-17T13:01:01+09:00",
+        "last_at": "2026-12-17T13:30:27+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -250.0,
+        "score": -250.1,
         "rank": 16,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1173,7 +1173,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-17T13:28:32+09:00",
+    "updated_at": "2026-12-17T13:32:52+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1212,7 +1212,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 3,
     "providers": [
       "Groq",
@@ -1227,24 +1227,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-17T13:26:17+09:00",
+      "at": "2026-12-17T13:30:28+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
+      "brain_count": 1,
       "pool_count": 3,
       "fused_by": {
-        "key": "openrouter-nemotron3-ultra"
+        "key": null
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 28315,
-      "chars": 862,
+      "ms": 78895,
+      "chars": 815,
       "note": "",
       "brains": [
         {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 852
+          "provider": "OpenRouter",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "ms": 77217
         }
       ]
     },
@@ -1394,7 +1394,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-17T13:28:32+09:00",
+    "at": "2026-12-17T13:32:52+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
