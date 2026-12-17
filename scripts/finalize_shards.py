@@ -977,6 +977,17 @@ def main() -> int:
 
     # ── 📅 6종 오늘 일거리 배정표 갱싱 (by_app 맨 앞 = 자기 담당 공모전) ─────────────────
     #   하루에 한 번만 만들고(같은 날은 그대로), 실패해도 회차는 계속 간다.
+    # ── 🎯 수익기회 레이더 — 매 회차 다시 스캔해 오늘 배정의 우선순위를 새로 매긴다(대표 지시 #46781).
+    #   워크플로 YAML 은 수정 권한이 없어, 이미 매 회차 도는 이 지점에 붙인다. 실패해도 회차는 계속 간다.
+    try:
+        import opportunity_radar as OR
+        _radar = OR.build()
+        _rc = _radar.get("counts") or {}
+        print(f"[finalize] 🎯 수익기회 레이더 — 스캔 {_rc.get('scanned', 0)}건 · 상위 {_rc.get('top', 0)}건"
+              f"(공모전 {_rc.get('contest', 0)} · 일반 {_rc.get('work', 0)})")
+    except Exception as _or_exc:                            # noqa: BLE001
+        print(f"[finalize] 🎯 레이더 생략: {type(_or_exc).__name__}: {_or_exc}")
+
     try:
         import daily_100_dispatcher as DDP
         _day = DDP.today_str()

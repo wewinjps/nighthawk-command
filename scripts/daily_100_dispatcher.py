@@ -143,6 +143,18 @@ def load_catalog() -> dict:
     return doc
 
 
+def radar_top_ids() -> set:
+    """🎯 수익기회 레이더(data/opportunity-radar.json) 상위 항목 — 일반 업무 중 맨 앞에 놓는다.
+
+    2026-12-17 대표 지시 #46781 "상위 건을 우선 큐에 넣는 발굴 루프". 레이더 파일이 없으면 빈 집합.
+    """
+    try:
+        doc = _load(os.path.join(DATA, "opportunity-radar.json"), {}) or {}
+        return {str(x) for x in (doc.get("top_ids") or []) if isinstance(x, str)}
+    except Exception:                                            # noqa: BLE001
+        return set()
+
+
 def items_of(catalog: dict, app: str) -> list:
     return [x for x in catalog["items"] if x.get("app") == app]
 
@@ -170,6 +182,7 @@ def build_day(day: str, force: bool = False) -> dict:
         return existing
 
     remaining = _budget_remaining()
+    radar_ids = radar_top_ids()
     by_app, notes, warnings = {}, [], []
 
     for app in APP_ORDER:
@@ -179,6 +192,13 @@ def build_day(day: str, force: bool = False) -> dict:
         st = state["apps"].get(app) or {}
         start = int(st.get("next", 0)) if st.get("day") != day else int(st.get("next_day_start", st.get("next", 0)))
         picked, nxt = assignments_for(app, items, quota, start)
+        # 🎯 레이더 상위 항목을 먼저 채운다(오늘 몫의 절반까지) — 나머지는 회전(rotation)으로.
+        #   "상위 건을 우선 큐에 넣는 발굴 루프"(대표 지시 #46781). 회전 커서는 그대로 전진한다.
+        if quota > 0:
+            head = [x for x in items if str(x.get("id")) in radar_ids][: max(1, quota // 2)]
+            if head:
+                have = {str(x.get("id")) for x in head}
+                picked = (head + [x for x in picked if str(x.get("id")) not in have])[:quota]
 
         field = FIELD_OF_APP.get(app, "")
         cap = remaining.get(field) if field else None
@@ -200,6 +220,9 @@ def build_day(day: str, force: bool = False) -> dict:
         if focus_on():
             # 집중 모드 — 일반 100선 일거리는 '보류'로만 남기고 오늘 배정에는 넣지 않는다.
             picked = []
+        # 🎯 레이더 상위 항목을 일반 업무 중 맨 앞으로(공모전 1순위보다는 뒤 — 그 규칙은 그대로).
+        if picked:
+            picked = sorted(picked, key=lambda x: 0 if str(x.get("id")) in radar_ids else 1)
         # 공모전을 다 만들었으면 '다음 발굴·검증' 카드를 붙여 24시간 파이프가 멈추지 않게 한다.
         if (focus_on() and not contest_cards and FIELD_OF_APP.get(app)):   # 4종(분야 있음)만 발굴 카드를 받는다 — 캡틴·돈줄스캐너는 이 분업 밖
             cards.append({
@@ -244,6 +267,8 @@ def build_day(day: str, force: bool = False) -> dict:
             "contest_ids": [c["id"] for c in contest_cards],
             "contest_awaiting_approval": sum(1 for c in contest_cards if c.get("status") == "completed_awaiting_approval"),
             "contest_top": (contest_cards[0] if contest_cards else None),
+            "radar_first": sum(1 for c in cards
+                               if str(c.get("id")) in radar_ids and c.get("priority_tier") != "contest"),
             "field_budget_remaining": cap,
             "needs_external": [c["id"] for c in cards if c["needs_signup"] in ("승인심사", "본인인증")],
         }
@@ -263,7 +288,10 @@ def build_day(day: str, force: bool = False) -> dict:
         "priority_rule": "completed_awaiting_approval → ready_for_creation 순 1순위(일반 콘텐츠·블로그·상품보다 먼저)",
         "totals": {"assigned": total, "catalog": len(catalog["items"]),
                    "apps": len(by_app), "needs_external": sum(len(v["needs_external"]) for v in by_app.values()),
-                   "contests": contest_n},
+                   "contests": contest_n,
+                   "radar_first": sum(int(v.get("radar_first") or 0) for v in by_app.values())},
+        "radar_source": "data/opportunity-radar.json",
+        "radar_rule": "🎯 레이더 상위 항목은 일반 업무 중 맨 앞(공모전 1순위보다는 뒤) — 대표 지시 #46781",
         "by_app": by_app,
         "focus": ({"contest_only": True, "banner": FM.banner() if FM else "", "general_items_paused": True}
                   if focus_on() else {"contest_only": False}),
@@ -297,9 +325,9 @@ def write_markdown(doc: dict) -> str:
     os.makedirs(MD_DIR, exist_ok=True)
     path = os.path.join(MD_DIR, "daily-%s.md" % doc["day"])
     lines = ["# 6종 신규 수익 100선 — %s 오늘의 일거리" % doc["day"], "",
-             "> 배정 %d건 · 6종 · 외부 가입/승인 필요 %d건 · 🏆 공모전 1순위 %d건 · 생성 %s"
+             "> 배정 %d건 · 6종 · 외부 가입/승인 필요 %d건 · 🏆 공모전 1순위 %d건 · 🎯 레이더 우선 %d건 · 생성 %s"
              % (doc["totals"]["assigned"], doc["totals"]["needs_external"],
-                doc["totals"].get("contests", 0), doc["generated_at"]),
+                doc["totals"].get("contests", 0), doc["totals"].get("radar_first", 0), doc["generated_at"]),
              "> 이 표는 **할 일**이다. 실적은 각 앱이 자기 장부(app-count·results-ledger)로 센다.", ""]
     # 🏆 최우선 1순위 — 공모전은 일반 콘텐츠보다 먼저 읽히도록 맨 위에 따로 세운다.
     if doc["totals"].get("contests"):
