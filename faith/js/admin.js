@@ -209,6 +209,11 @@
     ".adm-langbox h5{font-size:11px;margin:0 0 5px;color:#9fe9d7}",
     ".adm-langbox input,.adm-langbox textarea{width:100%;box-sizing:border-box;background:rgba(4,8,20,.6);color:#eef2fb;border:1px solid rgba(255,255,255,.13);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:11.5px;margin-bottom:4px}",
     ".adm-langbox textarea{min-height:60px;resize:vertical;line-height:1.5}",
+    "#admToast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:9600;max-width:min(420px,calc(100vw - 28px));background:linear-gradient(180deg,#173a2b,#0f2620);color:#e8fff6;border:1px solid rgba(94,214,168,.5);border-radius:14px;padding:12px 14px;font-size:12.5px;font-weight:800;line-height:1.5;box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;text-align:center}",
+    "#admToast.on{opacity:1;transform:translate(-50%,0)}",
+    "#admToast.bad{background:linear-gradient(180deg,#3a1a1a,#261010);border-color:rgba(255,140,130,.5);color:#ffe9e6}",
+    ".adm-diagbox{margin:10px 0 0}",
+    ".adm-diagbox textarea{width:100%;box-sizing:border-box;min-height:170px;max-height:300px;resize:vertical;background:rgba(4,8,20,.75);color:#dfe6f5;border:1px solid rgba(243,192,92,.35);border-radius:10px;padding:9px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;white-space:pre;overflow:auto}",
     "@media (max-width:900px){#admChip{padding:4px 7px;font-size:10.5px}#admPanel{top:62px;right:6px;left:6px;width:auto}}"
   ].join("");
 
@@ -509,6 +514,16 @@
         '<button class="adm-btn ghost" type="button" id="admHealth">🩺 자가진단</button>' +
         '<button class="adm-btn ghost" type="button" id="admEngine">⚙️ 엔진 상태</button>' +
         '<button class="adm-btn ghost" type="button" id="admWorker">🖥️ 브라우저 서버</button>' +
+        '<button class="adm-btn go" type="button" id="admDiagExport">🩺 ChatGPT 진단 복사</button>' +
+      '</div>' +
+      '<div class="adm-diagbox" id="admDiagExportBox" hidden>' +
+        '<div class="adm-h">🩺 ChatGPT 진단 리포트 · 폰에 붙여넣기</div>' +
+        '<p class="adm-note">위 버튼을 누르면 서버가 <b>실시간 진단 리포트</b>를 만들어 클립보드에 넣습니다. 폰 ChatGPT 에 그대로 붙여넣으면 원인 분석과 <b>최소 수정 패치안</b>을 받습니다. API 키 원문·비밀번호·금고 비밀값·개인정보·고객 대화는 담기지 않습니다.</p>' +
+        '<textarea id="admDiagExportText" readonly spellcheck="false" aria-label="ChatGPT 진단 리포트 미리보기" placeholder="리포트를 만들면 여기에 표시됩니다."></textarea>' +
+        '<div class="adm-acts">' +
+          '<button class="adm-btn ghost" type="button" id="admDiagSelect">전체 선택</button>' +
+          '<button class="adm-btn ghost" type="button" id="admDiagCopyAgain">다시 복사</button>' +
+        '</div>' +
       '</div>' +
       '<pre id="admOut" hidden></pre>';
   }
@@ -519,6 +534,10 @@
       on("admHealth", health);
       on("admEngine", engine);
       on("admWorker", worker);
+      on("admDiagExport", diagExport);
+      on("admDiagSelect", diagSelectAll);
+      on("admDiagCopyAgain", diagExportCopy);
+      if (lastReport) diagBox(true, lastReport);
     }
     if (name === "repair") on("admRepairAll", repairAll);
     if (name === "upgrade") {
@@ -1003,6 +1022,145 @@
     if (els.chip && els.chip.parentNode) els.chip.parentNode.removeChild(els.chip);
     els.chip = null;
     try { global.dispatchEvent(new Event("cpt:admin")); } catch (e) {}
+  }
+
+  /* ── 🩺 ChatGPT 수리용 진단 리포트 (#47440) ───────────────────────────
+   * 서버 /api/admin/diag-export 는 관리자 토큰/PIN 검증을 통과해야만 응답한다.
+   * 리포트에는 API 키 원문·비밀번호·금고 비밀값·개인정보·고객 대화가 0건(서버가 익명화 후 잔여검사).
+   * 클립보드가 막힌 화면(권한·비보안 컨텍스트)은 미리보기 textarea 전체선택으로 폴백한다. */
+  var lastReport = "";
+
+  function swCacheName() {
+    return fetch("sw.js", { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var m = /(?:var|const|let)\s+CACHE\s*=\s*"([^"]+)"/.exec(t);
+        return m ? m[1] : "";
+      })
+      .catch(function () { return ""; });
+  }
+
+  function appSlug() {
+    try {
+      var seg = global.location.pathname.split("/").filter(Boolean);
+      return seg.length ? seg[0] : "captain";
+    } catch (e) { return "captain"; }
+  }
+
+  function diagBox(show, text) {
+    var box = $("admDiagExportBox"), ta = $("admDiagExportText");
+    if (typeof text === "string") { lastReport = text; if (ta) ta.value = text; }
+    if (box) box.hidden = !show;
+  }
+
+  function diagSelectAll() {
+    var ta = $("admDiagExportText");
+    if (!ta || !ta.value) return false;
+    try {
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      function manual() {
+        if (!diagSelectAll()) { resolve(false); return; }
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        resolve(!!ok);
+      }
+      try {
+        if (global.navigator.clipboard && global.navigator.clipboard.writeText) {
+          global.navigator.clipboard.writeText(text).then(function () { resolve(true); }, manual);
+          return;
+        }
+      } catch (e) {}
+      manual();
+    });
+  }
+
+  function toast(text, kind) {
+    var t = $("admToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "admToast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.className = "on" + (kind ? " " + kind : "");
+    t.textContent = text;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = ""; }, 4600);
+  }
+
+  function diagExport() {
+    var btn = $("admDiagExport");
+    if (btn && btn.disabled) return;
+    if (btn) { btn.disabled = true; btn.textContent = "🩺 리포트 만드는 중…"; }
+    out("🩺 ChatGPT 수리용 진단 리포트를 만드는 중… (보통 3~10초)\n서버 상태·모델 리그·최근 실패 단계를 모아 익명화합니다. 키 원문·개인정보는 담기지 않습니다.");
+    var symptom = "";
+    try { var pk = $("pkReason"); if (pk && pk.value) symptom = String(pk.value).trim().slice(0, 600); } catch (e) {}
+    swCacheName().then(function (sw) {
+      var q = "?app=" + encodeURIComponent(appSlug()) + "&v=" + encodeURIComponent(C.version || "") +
+              "&sw=" + encodeURIComponent(sw || "");
+      if (symptom) q += "&symptom=" + encodeURIComponent(symptom);
+      var headers = {};
+      if (token()) headers["X-Admin-Token"] = token();
+      else if (pinMem) headers["X-Admin-Pin"] = pinMem;
+      return fetch(BASE + "/api/admin/diag-export" + q, { headers: headers, cache: "no-store" })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; });
+        });
+    }).then(function (j) {
+      if (j && j.ok && j.report_text) {
+        diagBox(true, j.report_text);
+        return copyText(j.report_text).then(function (copied) {
+          var red = j.redactions || {};
+          var head = "✅ 진단 리포트 " + String(j.report_chars || j.report_text.length) + "자 · 보안검사 " +
+            (red.clean === true ? "통과(민감정보 잔여 0건)" : "확인 필요");
+          out(head + "\n" + (copied
+            ? "클립보드에 복사했습니다 — 폰 ChatGPT 에 그대로 붙여넣으세요."
+            : "클립보드가 막혀 있습니다 — 아래 미리보기를 길게 눌러 전체 선택 후 복사하세요."));
+          toast(copied ? "복사 완료! 폰 ChatGPT에 바로 붙여넣으세요."
+                       : "복사 권한이 없습니다 — 미리보기에서 전체 선택 후 복사하세요.",
+                copied ? "good" : "bad");
+        });
+      }
+      var code = j && j.__status;
+      if (code === 401) {
+        out("⚠️ 관리자 인증이 만료됐습니다 — 관리자 모드를 다시 열어 PIN 을 넣어 주세요.");
+        toast("관리자 인증이 만료됐습니다.", "bad");
+      } else if (code === 403) {
+        out("⚠️ 이 계정은 관리자 권한이 아닙니다 — 관리자 PIN 으로 들어와 주세요.");
+        toast("관리자 권한이 아닙니다.", "bad");
+      } else if (code === 429) {
+        out("⚠️ 관리자 PIN 오입력 잠금 중입니다 — " + ((j && (j.error || j.retry_after)) || ""));
+        toast("PIN 잠금 중입니다.", "bad");
+      } else {
+        out("⚠️ 리포트를 만들지 못했습니다 — " + ((j && (j.error || ("HTTP " + code))) || "응답 없음"));
+        toast("리포트 생성 실패", "bad");
+      }
+    }).catch(function (e) {
+      out("⚠️ 리포트를 만들지 못했습니다 — " + ((e && e.message) || "네트워크 오류"));
+      toast("리포트 생성 실패", "bad");
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "🩺 ChatGPT 진단 복사"; }
+    });
+  }
+
+  function diagExportCopy() {
+    var ta = $("admDiagExportText");
+    var text = (ta && ta.value) || lastReport;
+    if (!text) { out("먼저 「🩺 ChatGPT 진단 복사」를 눌러 리포트를 만드세요."); return; }
+    copyText(text).then(function (ok) {
+      toast(ok ? "복사 완료! 폰 ChatGPT에 바로 붙여넣으세요."
+               : "전체 선택해 두었습니다 — 길게 눌러 복사하세요.", ok ? "good" : "bad");
+      out(ok ? "✅ 다시 복사했습니다." : "미리보기를 전체 선택했습니다 — 길게 눌러 복사하세요.");
+    });
   }
 
   global.CPT_ADMIN = {
