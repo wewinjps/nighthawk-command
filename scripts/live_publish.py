@@ -253,6 +253,7 @@ def _shell(*, title: str, desc: str, canonical: str, body: str, up: str, ld: str
     <a href="{{up}}guides/index.html">가이드</a>
     <a href="{{up}}live-tools/index.html">무료 계산기</a>
     <a href="{{up}}pop-catalog.html">POP 카탈로그</a>
+    <a href="{{up}}tools/creative-tools.html">창작도구 45</a>
     <a href="{{up}}deals.html">오늘의 특가</a>
   </nav>
 </div></header>

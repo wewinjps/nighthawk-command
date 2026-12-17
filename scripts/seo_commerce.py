@@ -376,6 +376,7 @@ footer a{{color:#0f6b4f}}
     <a href="../shop.html" data-i18n="nav_shop">전체 상품</a>
     <a href="../guides/index.html" data-i18n="nav_guides">가이드</a>
     <a href="../live-tools/index.html" data-i18n="nav_tools">무료 계산기</a>
+    <a href="../tools/creative-tools.html">무료 창작도구 45</a>
     <a href="../deals.html" data-i18n="nav_deals">오늘의 특가</a>
   </nav>
   {cover}
@@ -565,6 +566,7 @@ footer a{{color:#6b7480}}
   <nav class="hub">
     <a href="guides/index.html" data-i18n="nav_guides">가이드</a>
     <a href="live-tools/index.html" data-i18n="nav_tools">무료 계산기</a>
+    <a href="tools/creative-tools.html">무료 창작도구 45</a>
     <a href="deals.html" data-i18n="nav_deals">오늘의 특가</a>
   </nav>
   <h1 data-slot="shop-h1">{esc(str(n))}가지, 지금 필요한 것부터</h1>
