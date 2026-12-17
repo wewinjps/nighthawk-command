@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T12:31:06+09:00",
+ "updated_at": "2026-12-17T12:42:27+09:00",
  "run": {
-  "id": "49967672467",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49967672467",
+  "id": "49969058811",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49969058811",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,44 +17,16 @@
   "attempted": 2,
   "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
-  "closed": 42
+  "still_open": 1,
+  "closed": 41
  },
  "attempts": [
-  {
-   "id": "pp-20261216-0637-coup-0-12161037",
-   "title": "100ml당 단가 — 100ml당 단가부터 확인하는 구매 기준 3가지",
-   "before": 92,
-   "after": 88,
-   "retries": 31,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 openrouter-nemotron3-ultra · 비판 groq-gptoss-120b · 검증 — · —→—"
-   ],
-   "missing": [
-    "본문 900자 미만(813자)",
-    "제휴 포맷 미달 — 섹션 제목"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "openrouter-nemotron3-ultra",
-    "critic_engine": "groq-gptoss-120b",
-    "verifier": null,
-    "score_draft": null,
-    "score_after": null,
-    "gain": null,
-    "revised": false,
-    "ms": 23951
-   }
-  },
   {
    "id": "ap-20261216-1351-12162231",
    "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 17,
+   "retries": 18,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -65,16 +37,49 @@
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
+  },
+  {
+   "id": "ap-20261216-1418-12162337",
+   "title": "🏆 NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모 — 믿음 AI 제작 패키지",
+   "before": 88,
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 openrouter-nemotron3-ultra · 비판 — · 검증 — · —→—"
+   ],
+   "missing": [
+    "본문 900자 미만(776자)",
+    "1등 프리미엄 미달 — 최상급 "
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "openrouter-nemotron3-ultra",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 57956
+   }
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "pp-20261216-0637-coup-0-12161037",
-   "at": "2026-12-17T09:16:44+09:00",
-   "after": 92,
-   "why": "본문 1200자 미만(1134자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
+   "id": "ap-20261216-1418-12162337",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "본문 900자 미만(776자)",
+    "1등 프리미엄 미달 — 최상급 "
+   ],
+   "why": "본문 900자 미만(776자), 1등 프리미엄 미달 — 최상급"
+  }
+ ],
+ "closed": [
   {
    "id": "pp-20261216-0637-coup-0-12161037",
    "at": "2026-12-17T09:23:49+09:00",
@@ -308,6 +313,12 @@
    "at": "2026-12-17T12:31:06+09:00",
    "after": 88,
    "why": "본문 900자 미만(836자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261216-1351-12162231",
+   "at": "2026-12-17T12:42:27+09:00",
+   "after": 88,
+   "why": "본문 900자 미만(836자), 1등 프리미엄 미달 — 최상급"
   }
  ],
  "retries": {
@@ -357,7 +368,8 @@
   "pp-20261216-0847-coup-0-12161407": 10,
   "pp-20261216-0777-grow-0-12161257": 3,
   "pp-20261216-0918-grow-0-12161517": 3,
-  "ap-20261216-1351-12162231": 17
+  "ap-20261216-1351-12162231": 18,
+  "ap-20261216-1418-12162337": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -421,5 +433,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 155.8
+ "secs": 160.9
 }
