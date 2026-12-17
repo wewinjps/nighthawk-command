@@ -178,7 +178,7 @@
     document.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('button[type="submit"], #gateGo, form button, input[type="submit"]') : null;
       if (!b) return;
-      var form = b.form || (b.closest ? b.closest("form") : null);
+      var form = b.form || (b.closest ? b.closest("form") : null) || document.querySelector("#gateForm");
       if (!form || form.hasAttribute("data-admin-skip")) return;
       ensureField(form);
       submit(form, ev);
@@ -190,11 +190,14 @@
       ensureField(form);
       submit(form, ev);
     }, true);
-    /* 입구가 나중에 그려지는 앱도 있다 — 조금 뒤 한 번 더 */
-    setTimeout(function () {
+    /* 입구가 나중에 그려지는 앱도 있다 — 20초 동안 계속 확인해 한 번만 붙인다 */
+    (function watch(n) {
       var form = document.querySelector("#gateForm, form#gateForm, .gate form");
       if (form) ensureField(form);
-    }, 1200);
+      if (form && form.querySelector("#gatePasscode")) return;
+      if (n <= 0) return;
+      setTimeout(function () { watch(n - 1); }, 1000);
+    })(20);
     /* 이미 서버가 발급한 관리자 토큰이 있으면 조용히 복원 */
     try {
       var t = localStorage.getItem(KEYS.token);
