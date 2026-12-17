@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T15:18:19+09:00",
+  "updated_at": "2026-12-17T15:28:47+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2260,
         "ok": 174,
-        "fail": 885,
+        "fail": 886,
         "last_error": "",
         "success_rate": 0.164,
         "last_ok_at": "2026-12-17T13:33:40+09:00",
-        "last_at": "2026-12-17T15:09:27+09:00",
+        "last_at": "2026-12-17T15:19:07+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 394.2,
+        "score": 394.1,
         "rank": 12,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1142,7 +1142,7 @@
         },
         {
           "key": "groq-gptoss-120b",
-          "score": 394.2,
+          "score": 394.1,
           "ms": 1938,
           "rate": 0.791
         },
@@ -1169,7 +1169,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-17T15:18:19+09:00",
+    "updated_at": "2026-12-17T15:28:47+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1222,24 +1222,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-17T14:59:10+09:00",
+      "at": "2026-12-17T15:19:09+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
       "pool_count": 2,
       "fused_by": {
-        "key": null
+        "key": "groq-gptoss-120b"
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 2591,
-      "chars": 1034,
+      "ms": 2762,
+      "chars": 1041,
       "note": "",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1535
+          "model": "openai/gpt-oss-20b",
+          "ms": 973
         }
       ]
     },
@@ -1389,7 +1389,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-17T15:18:19+09:00",
+    "at": "2026-12-17T15:28:47+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
