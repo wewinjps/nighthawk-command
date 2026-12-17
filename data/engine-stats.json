@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 151,
-    "fail": 1247,
-    "avg_ms": 1000,
-    "last_at": "2026-12-18T08:09:04+09:00",
+    "ok": 152,
+    "fail": 1248,
+    "avg_ms": 1003,
+    "last_at": "2026-12-18T08:15:07+09:00",
     "quality": "ok",
-    "last_ok_at": "2026-12-18T07:39:13+09:00",
-    "success_rate": 0.108,
+    "last_ok_at": "2026-12-18T08:15:06+09:00",
+    "success_rate": 0.109,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-18T08:09:04+09:00"
+    "resolved_at": "2026-12-18T08:15:07+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -25,14 +25,14 @@
     "resolved_at": "2026-12-15T10:11:16+09:00"
   },
   "groq-gptoss-120b": {
-    "ok": 198,
-    "fail": 1063,
-    "avg_ms": 2235,
-    "last_ok_at": "2026-12-18T07:08:58+09:00",
-    "success_rate": 0.157,
-    "last_at": "2026-12-18T08:09:04+09:00",
-    "last_error": "",
-    "quality": "같은 구절 되풀이",
+    "ok": 199,
+    "fail": 1064,
+    "avg_ms": 2233,
+    "last_ok_at": "2026-12-18T08:15:06+09:00",
+    "success_rate": 0.158,
+    "last_at": "2026-12-18T08:15:07+09:00",
+    "last_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
+    "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-18T08:09:04+09:00"
@@ -200,16 +200,16 @@
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
-    "fail": 67,
+    "fail": 68,
     "avg_ms": 12370,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
-    "success_rate": 0.069,
-    "last_at": "2026-12-17T13:21:42+09:00",
+    "success_rate": 0.068,
+    "last_at": "2026-12-18T08:15:06+09:00",
     "last_error": "",
     "quality": "검수 미달",
-    "resolved_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
-    "resolved": "일일 무료한도 소진 — 6시간 격리(재호출 안 함)",
-    "resolved_at": "2026-12-17T13:33:38+09:00"
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-18T08:15:06+09:00"
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
