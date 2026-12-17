@@ -67,8 +67,35 @@
     return { pw: pw, user: user };
   }
 
-  /* 로그인 폼을 가로챈다 — 아이디가 비었고 비밀번호가 있으면 '관리자 PIN 검증'으로 보낸다. */
+  function tryAdmin(form, opts, ev) {
+    if (!form || form.hasAttribute("data-admin-skip")) return false;
+    var f = findFields(form);
+    if (!f) return false;
+    var u = (f.user && f.user.value || "").trim();
+    var p = f.pw.value || "";
+    if (u !== "" || p.length < 4) return false;
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
+    f.pw.value = "";
+    var app = opts.app || "";
+    var msg = opts.errorEl ? document.querySelector(opts.errorEl) : form.querySelector(".gate-err, .err, .bubble-err");
+    if (msg) { msg.hidden = true; msg.textContent = ""; }
+    verify(p, app).then(function (r) {
+      if (r.status === 200 && r.body && r.body.ok) { enter(opts, r.body.token); return; }
+      if (msg) { msg.hidden = false; msg.textContent = (r.body && r.body.error) || "관리자 비밀번호가 맞지 않습니다."; }
+      if (opts.onFail) { try { opts.onFail(r); } catch (e) {} }
+    });
+    return true;
+  }
+
+  /* 로그인 폼을 가로챈다 — 아이디가 비었고 비밀번호가 있으면 '관리자 PIN 검증'으로 보낸다.
+     앱이 submit 을 먼저 막는 경우가 있어 캡처 단계의 click 까지 함께 잡는다. */
   function install(opts) {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('button[type="submit"], #gateGo, form button, input[type="submit"]') : null;
+      if (!b) return;
+      var form = b.form || (b.closest ? b.closest("form") : null);
+      tryAdmin(form, opts, ev);
+    }, true);
     opts = opts || {};
     var app = opts.app || "";
     document.addEventListener("submit", function (ev) {
