@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T09:48:36+09:00",
+  "updated_at": "2026-12-17T09:59:04+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-17T09:48:36+09:00",
+    "at": "2026-12-17T09:59:04+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 2,
+    "brain_count": 1,
     "pool_count": 2,
     "fused_by": {
-      "key": "groq-gptoss-120b"
+      "key": null
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 4092,
-    "chars": 912,
+    "ms": 2978,
+    "chars": 1617,
     "note": "",
     "brains": [
       {
         "provider": "Groq",
-        "model": "openai/gpt-oss-20b",
-        "ms": 1405
+        "model": "openai/gpt-oss-120b",
+        "ms": 1875
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-17T09:59:04+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 2978,
+      "chars": 1617,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1875
+        }
+      ]
+    },
     {
       "at": "2026-12-17T09:48:36+09:00",
       "ok": true,
@@ -437,31 +459,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
           "ms": 88
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 1896,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 153
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 1874
         }
       ]
     }
