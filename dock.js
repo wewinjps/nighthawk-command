@@ -261,6 +261,7 @@
       });
     }
     html += '<a class="ld-chip is-go" href="live-tools/index.html">무료 웹툴 전체 →</a>';
+    html += '<a class="ld-chip is-go" href="tools/creative-tools.html">무료 창작도구 45 →</a>';
     html += '<a class="ld-chip is-go" href="pop-catalog.html">POP 카탈로그 ' + lp.catalog + '종 →</a>';
     box.innerHTML = html;
   }
