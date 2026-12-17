@@ -13,7 +13,7 @@
 
 무엇을 세나 (분야별로 따로)
   produced  오늘 만든 카드 수(분야 예산 원장 data/field-budget.json)
-  limit     오늘 목표(10)
+  limit     오늘 목표(분야당 상한 — scripts/field_budget.py 의 DAILY_PER_FIELD)
   published 오늘 내 채널에 실제로 올라간 수(data/platform-rate-guard.json 의 내 채널 합)
   listed    내 상품·글이 실제 사이트에 등록된 수(data/results-ledger.json, 채널→분야 매핑)
   pending   내 대기열 카드 수(data/pending-publish.json)
@@ -49,7 +49,7 @@ try:
 except Exception:                                            # noqa: BLE001
     FB = None
 
-DAILY = 10
+DAILY = int(getattr(FB, "DAILY_PER_FIELD", 10)) if FB is not None else 10   # 분야당 하루 상한(원본: field_budget)
 
 # 실적 원장(results-ledger)의 표시 이름 → 분야. results_ledger.PLATFORMS 이름과 맞춘다.
 PLATFORM_FIELD = {

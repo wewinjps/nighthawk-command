@@ -137,7 +137,12 @@ def t_field_budget() -> None:
         return
     p = FB.plan(NOW, blank)
     cats = [s["category"] for s in p["slots"] if s["field"] == "dawn"]
-    check(cats and cats[0] == "contest", f"새벽엔진 첫 칸이 contest (실제 {cats})")
+    # 오늘 제작 대상 공모전이 남아 있으면 첫 칸은 contest 다. 오늘 다 만들었으면(24시간 중복 방지)
+    # contest 를 다시 찍지 않고 다음 칸(growth 등)으로 간다 — 그게 정상이다(2026-12-17 #46716).
+    if DC is not None and DC.pending_production(NOW):
+        check(cats and cats[0] == "contest", f"새벽엔진 첫 칸이 contest (실제 {cats})")
+    else:
+        check(bool(cats) and cats[0] != "contest", f"오늘 공모전을 다 만든 뒤에는 contest 재생산 없음 (실제 {cats})")
     check(p.get("contests", {}).get("available") is True, "생산 계획에 공모전 현황이 붙음")
     # 공모전을 다 만든 뒤에는 growth 로 넘어간다(예산은 그대로 10건)
     spent = json.loads(json.dumps(blank))

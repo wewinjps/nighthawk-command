@@ -68,10 +68,12 @@ def focus_on() -> bool:
     except Exception:                                        # noqa: BLE001
         return False
 
-APP_ORDER = ["daebbang", "faith", "nighthawk", "dawn", "captain", "donjul"]
-# 캡틴·돈줄스캐너는 분업 40건(4분야) 밖이다 — field_budget 의 상한을 건드리지 않는다.
+APP_ORDER = ["daebbang", "faith", "nighthawk", "dawn", "world", "captain", "donjul"]
+# 캡틴·돈줄스캐너·세계는 분업 40건(4분야) 밖이다 — field_budget 의 상한을 건드리지 않는다.
+#   2026-12-17 #46716: 세계(글로벌클리너, 65)를 일거리 배정에 편입 — 자기 저장소(global-cleaner)에서
+#   달러 채널·제휴·랜딩을 돌리는 앱이라 생산 4분야 예산과는 분리한다.
 FIELD_OF_APP = {"daebbang": "daebbang", "faith": "faith", "nighthawk": "nighthawk", "dawn": "dawn",
-                "captain": "", "donjul": ""}
+                "world": "", "captain": "", "donjul": ""}
 # 앱 안에서 카테고리 → 기존 생산 파이프라인 카테고리(예산·카운팅이 읽는 칸)
 FIELD_CATEGORY = {
     "daebbang": {"template": "storefront", "calculator": "storefront", "prompt_pack": "storefront",
@@ -86,11 +88,13 @@ FIELD_CATEGORY = {
              "video_contest": "contest", "photo_contest": "contest", "grant": "growth",
              "government": "growth", "open_source": "growth", "crowdfunding": "growth",
              "b2b_outreach": "growth"},
+    "world": {"affiliate_global": "affiliate", "landing": "storefront", "community": "content",
+              "asset": "storefront", "integration": "growth"},
     "captain": {}, "donjul": {},
 }
 FORBIDDEN_DONJUL = ["매수", "매도", "목표가", "추천주", "수익률 전망", "급등", "급락"]
 PERSONAL_WORDS = ["그린마트", "진주면사무소", "온달맛집", "구랑리", "삼호로", "선창길", "서대구로"]
-DAILY_TOTAL_EXPECT = 100
+DAILY_TOTAL_EXPECT = 100          # 기본값 — 실제 기대치는 카탈로그의 total/counts 가 이긴다(2026-12-17 #46716로 140선)
 
 
 # ── 공통 ────────────────────────────────────────────────────────────────────
@@ -346,13 +350,15 @@ def verify(day: str | None = None) -> int:
     cat = load_catalog()
     problems = []
     items = cat.get("items", [])
-    if len(items) != DAILY_TOTAL_EXPECT:
-        problems.append("카탈로그 %d건(기대 %d건)" % (len(items), DAILY_TOTAL_EXPECT))
+    expect_total = int(cat.get("total") or DAILY_TOTAL_EXPECT)
+    if len(items) != expect_total:
+        problems.append("카탈로그 %d건(기대 %d건)" % (len(items), expect_total))
     ids = [x.get("id") for x in items]
     if len(set(ids)) != len(ids):
         problems.append("id 중복 %d건" % (len(ids) - len(set(ids))))
-    want = {"daebbang": 20, "faith": 20, "nighthawk": 20, "dawn": 15, "captain": 15, "donjul": 10}
     got = {a: sum(1 for x in items if x.get("app") == a) for a in APP_ORDER}
+    # 기대 건수는 카탈로그 자신의 apps[].count 와 counts 를 기준으로 본다(코드에 숫자를 적지 않는다).
+    want = {a: int(((cat.get("apps") or {}).get(a) or {}).get("count") or got.get(a, 0)) for a in APP_ORDER}
     if got != want:
         problems.append("앱별 건수 불일치: %s (기대 %s)" % (got, want))
     for x in items:
@@ -411,8 +417,8 @@ def verify(day: str | None = None) -> int:
         for p in problems:
             print("  ✗ %s" % p)
         return 1
-    print("  ✓ 건수(20/20/20/15/15/10) · id 중복 0 · 0원 진입 100% · 돈줄 금지어 0 · 개인정보 단어 0 · 배정 상한 준수"
-          " · 🏆 공모전 1순위 맨 앞 · 승인 잠금 유지")
+    print("  ✓ 건수(%s) · id 중복 0 · 0원 진입 100%% · 돈줄 금지어 0 · 개인정보 단어 0 · 배정 상한 준수"
+          " · 🏆 공모전 1순위 맨 앞 · 승인 잠금 유지" % "/".join(str(got.get(a, 0)) for a in APP_ORDER))
     return 0
 
 

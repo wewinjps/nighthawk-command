@@ -535,16 +535,16 @@ def check_field_budget() -> dict:
     """
     path = os.path.join(HERE, "test_field_budget.py")
     if not os.path.exists(path):
-        return {"name": "4분야 40건 예산", "ok": True, "warning": True,
+        return {"name": "4분야 예산 상한", "ok": True, "warning": True,
                 "note": "검사 스크립트 없음 — 건너뜀"}
     try:
         r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=300)
     except Exception as e:                               # noqa: BLE001
-        return {"name": "4분야 40건 예산", "ok": True, "warning": True,
+        return {"name": "4분야 예산 상한", "ok": True, "warning": True,
                 "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
     lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
-    return {"name": "4분야 40건 예산", "ok": r.returncode == 0,
-            "note": ("통과 — 분야당 10건·총 40건 상한이 걸린다" if r.returncode == 0
+    return {"name": "4분야 예산 상한", "ok": r.returncode == 0,
+            "note": ("통과 — 분야 예산 상한이 실제로 걸린다(숫자 원본: scripts/field_budget.py)" if r.returncode == 0
                      else f"위반 {len(lines)}건"),
             "detail": lines[:6]}
 

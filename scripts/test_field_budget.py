@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""4분야 예산 자체 점검 — 하루 40건 상한이 실제로 걸리는지 코드로 확인한다.
+"""4분야 예산 자체 점검 — 하루 생산 상한이 실제로 걸리는지 코드로 확인한다.
 
-2026-12-16 대표 지시("분야별 10건씩 총 40건")가 **문서가 아니라 실행**인지 매 회차 검사한다.
+2026-12-16 대표 지시("분야별 10건씩 총 40건") → 2026-12-17 대표 지시 #46716
+  "애들 제한을 걸어둬서 일을 안하네. 풀어서 무인자동화로 수익 낼 일거리를 더더 추가해서 시켜라"
+  로 상한이 분야당 30건(총 120건)·분야 간격 20분으로 넓어졌다. 이 파일은 **지금 코드의 상한이
+  실제로 걸리는지**를 검사한다(숫자는 field_budget.py 한 곳에서만 온다 — 여기서 다시 적지 않는다).
 임시 원장 파일로 돌리므로 실제 오늘 예산(data/field-budget.json)은 건드리지 않는다.
 
 검사 항목
   [1] 분야는 4개(대빵·믿음·나이트호크·새벽엔진)이고 캡틴은 없다
   [2] 회차 계획이 분야당 1건·합계 4건을 넘지 않는다
-  [3] 12회차를 돌려도 분야당 10건·합계 40건에서 멈춘다
+  [3] 회차를 계속 돌려도 분야당 상한·합계 상한에서 멈춘다
   [4] 채널 소유권이 겹치지 않고 24개 채널이 모두 한 분야에 속한다
-  [5] 발행 게이트가 분야당 10건을 넘기면 막는다(field_cap)
+  [5] 발행 게이트가 분야당 상한을 넘기면 막는다(field_cap)
   [6] data/division.json 검사(division_labor --validate)가 통과한다
 """
 from __future__ import annotations
@@ -28,6 +31,8 @@ import field_budget as FB                                       # noqa: E402
 
 FAILS: list[str] = []
 KST = timezone(timedelta(hours=9))
+PER = FB.DAILY_PER_FIELD                 # 분야당 하루 상한(현재 30)
+TOTAL = FB.FIELDS_TOTAL                  # 하루 합계 상한(현재 120)
 
 
 def ok(cond: bool, msg: str) -> None:
@@ -46,17 +51,22 @@ def main() -> int:
         print("[1] 분야 정의")
         ok(set(FB.FIELDS) == {"daebbang", "faith", "nighthawk", "dawn"}, "분야는 4개(대빵·믿음·나이트호크·새벽엔진)")
         ok("captain" not in FB.FIELDS, "캡틴(상용화)은 분업에서 제외된다")
-        ok(FB.FIELDS_TOTAL == 40 and FB.DAILY_PER_FIELD == 10, "하루 10건 × 4분야 = 40건")
-        ok(all(sum((f.get("quota") or {}).values()) == 10 for f in FB.FIELDS.values()),
-           "분야별 카테고리 quota 합계가 10건이다")
+        ok(TOTAL == PER * 4, f"하루 {PER}건 × 4분야 = {TOTAL}건")
+        ok(all(sum((f.get("quota") or {}).values()) == PER for f in FB.FIELDS.values()),
+           f"분야별 카테고리 quota 합계가 {PER}건이다")
+        ok(all(len([c for c in (f.get("quota") or {}) if c in FB.PRODUCIBLE]) >= 3
+               for f in FB.FIELDS.values()),
+           "분야마다 최소 3개 생산 카테고리를 나눠 갖는다(한 칸이 굶지 않는다)")
+        ok(all(int(f.get("gap_min") or 0) <= 30 for f in FB.FIELDS.values()),
+           "분야 간 최소 간격이 30분 이하다(오후에 멈추지 않는다)")
 
         print("[2] 회차 계획 — 분야당 1건 · 합계 4건")
         p = FB.plan()
         ok(all(int(v) <= 1 for v in p["fields"].values()), f"분야당 회차 최대 1건 {p['fields']}")
         ok(p["total"] <= 4, f"회차 합계 {p['total']}건 ≤ 4건")
 
-        print("[3] 12회차를 돌려도 40건에서 멈춘다")
-        for r in range(12):
+        print(f"[3] 회차를 계속 돌려도 분야당 {PER}건 · 합계 {TOTAL}건에서 멈춘다")
+        for r in range(PER):
             d = FB._load()
             for k in d["fields"]:
                 d["fields"][k]["last_at"] = "2026-01-01T00:00:00+09:00"      # 간격 통과로 만든다
@@ -66,8 +76,8 @@ def main() -> int:
                      for i, s in enumerate(plan["slots"])]
             FB.commit(items)
         s = FB.summary()
-        ok(all(f["used"] == 10 for f in s["fields"]), f"분야별 10건에서 정지 {[f['used'] for f in s['fields']]}")
-        ok(s["used_total"] == 40, f"합계 40건에서 정지(실제 {s['used_total']})")
+        ok(all(f["used"] == PER for f in s["fields"]), f"분야별 {PER}건에서 정지 {[f['used'] for f in s['fields']]}")
+        ok(s["used_total"] == TOTAL, f"합계 {TOTAL}건에서 정지(실제 {s['used_total']})")
         after = FB.plan()
         ok(after["total"] == 0, f"예산이 없으면 회차 계획이 0건(실제 {after['total']})")
 
@@ -78,14 +88,14 @@ def main() -> int:
         ok(set(owners) == {"daebbang", "faith", "nighthawk", "dawn"}, f"모든 채널이 4분야 중 하나 {sorted(set(owners))}")
         ok(all(G.cap(ch)["owner"] == ow for ch, ow in G.OWNER.items()), "채널별 담당이 표와 일치")
 
-        print("[5] 발행 게이트 — 분야별 10건 상한")
+        print(f"[5] 발행 게이트 — 분야별 {PER}건 상한")
         led = {"days": {FB.today(): {}}}
-        for i in range(10):
+        for i in range(PER):
             led["days"][FB.today()].setdefault("naver_blog", {"count": 0, "items": []})
-            led["days"][FB.today()]["naver_blog"]["count"] = 10
+            led["days"][FB.today()]["naver_blog"]["count"] = PER
         v = G.check("naver_blog", actor="faith", d=led)
         ok(not v["ok"] and any(r["rule"] == "field_cap" for r in v["rules"]),
-           f"믿음 10건이면 발행을 막는다({v.get('reason') or '통과'})")
+           f"믿음 {PER}건이면 발행을 막는다({v.get('reason') or '통과'})")
         led2 = {"days": {FB.today(): {"naver_blog": {"count": 1, "items": []}}}}
         ok(G.check("naver_blog", actor="faith", d=led2)["ok"], "1건일 때는 통과(채널 상한·분야 상한 모두 여유)")
         ok(not G.check("naver_blog", actor="nighthawk", d=led2)["ok"], "남의 분야 채널은 막는다(소유권)")
@@ -101,7 +111,7 @@ def main() -> int:
     if FAILS:
         print(f"❌ 4분야 예산 자체 점검 실패 {len(FAILS)}건: " + " | ".join(FAILS[:4]))
         return 1
-    print("✅ 4분야 예산 자체 점검 통과 — 분야당 10건·총 40건 상한이 실제로 걸린다")
+    print(f"✅ 4분야 예산 자체 점검 통과 — 분야당 {PER}건·총 {TOTAL}건 상한이 실제로 걸린다")
     return 0
 
 

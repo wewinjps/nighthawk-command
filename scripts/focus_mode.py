@@ -46,8 +46,14 @@ KST = timezone(timedelta(hours=9))
 
 # ── 켜면 이 카테고리들은 하루 예산 0 (일반 수익 작업 일시 중지) ──────────────
 PAUSED_CATEGORIES = ("content", "storefront", "growth", "youtube", "coupang", "affiliate")
-# ── 켜져 있어도 계속 도는 카테고리 ─────────────────────────────────────────
+# ── 켜져 있어도 계속 도는 카테고리 ────────────────────────────────────────
 ACTIVE_CATEGORIES = ("contest", "brief")
+# ── 끄면(일반 작업 모드) 전부 도는 카테고리 — 2026-12-17 대표 지시 #46716 ──────
+#   "애들 제한을 걸어둬서 일을 안하네. 풀어서 무인자동화로 수익 낼 일거리를 더더 추가해서 시켜라"
+#   → 끄면 paused_categories 를 **비우고** 7개 생산 카테고리를 전부 활성으로 되돌린다.
+#     (예전에는 contest_only=false 만 바꾸고 paused 목록을 그대로 두어 화면·보고에
+#      "멈춘 작업: content, storefront …" 가 계속 남았다 — 제한이 풀린 것처럼 보이지 않았다.)
+ALL_CATEGORIES = ("contest", "brief", "content", "storefront", "growth", "youtube", "coupang", "affiliate")
 
 # 4종 + 가동 가능한 앱(범용). 목적이 고정된 전용 앱은 뺀다.
 APPS = [
@@ -122,7 +128,9 @@ DEFAULT = {
     },
     "revert": {
         "how": "data/focus-mode.json 의 contest_only 를 false 로 바꾸거나 python3 scripts/focus_mode.py --off",
-        "restore": "일반 카테고리 하루 예산(분야당 10건·총 40건)이 그대로 되살아난다. 앱 설정·원장은 건드리지 않는다.",
+        "restore": ("일반 카테고리 7개가 전부 되살아나고 paused_categories 는 빈다. 하루 생산 상한은 "
+                    "scripts/field_budget.py(분야당 30건·총 120건, 2026-12-17 #46716)을 본다. "
+                    "앱 설정·원장은 건드리지 않는다."),
     },
     "apps": APPS,
     "excluded": EXCLUDED,
@@ -174,9 +182,14 @@ def set_mode(on: bool, by: str = "피클", path: str | None = None) -> dict:
     doc["contest_only"] = bool(on)
     if on:
         doc["since"] = now_kst().isoformat(timespec="seconds")
+        doc["paused_categories"] = list(PAUSED_CATEGORIES)
+        doc["active_categories"] = list(ACTIVE_CATEGORIES)
     else:
         doc["until_paused_at"] = now_kst().isoformat(timespec="seconds")
-    doc["by"] = f"{by} — {'집중 모드 켜기' if on else '일반 작업 복귀'}"
+        # 제한 해제 — 멈춘 카테고리를 남기지 않는다(2026-12-17 대표 지시 #46716).
+        doc["paused_categories"] = []
+        doc["active_categories"] = list(ALL_CATEGORIES)
+    doc["by"] = f"{by} — {'집중 모드 켜기' if on else '전 분야 제한 해제·일반 작업 복귀'}"
     return save(doc, path)
 
 
@@ -199,7 +212,8 @@ def synced_copy(doc: dict | None = None) -> dict:
         "banner": banner(doc),
         "approval": doc.get("approval") or DEFAULT["approval"],
         "quality_standard": doc.get("quality_standard") or DEFAULT["quality_standard"],
-        "paused_categories": doc.get("paused_categories") or list(PAUSED_CATEGORIES),
+        "paused_categories": doc.get("paused_categories") if isinstance(doc.get("paused_categories"), list)
+        else list(PAUSED_CATEGORIES),
         "active_categories": doc.get("active_categories") or list(ACTIVE_CATEGORIES),
         "source": "nighthawk-command/data/focus-mode.json",
         "updated_at": now_kst().isoformat(timespec="seconds"),
@@ -239,7 +253,7 @@ def status_text() -> str:
         lines.append(f"  시작: {doc['since']}")
     if doc.get("by"):
         lines.append(f"  근거: {doc['by']}")
-    lines.append(f"  멈춘 작업: {', '.join(doc.get('paused_categories') or PAUSED_CATEGORIES)}")
+    lines.append(f"  멈춘 작업: {', '.join(doc.get('paused_categories') or []) or '없음(전 분야 가동)'}")
     lines.append(f"  계속 도는 작업: {', '.join(doc.get('active_categories') or ACTIVE_CATEGORIES)}")
     lines.append("  앱별 몫:")
     for a in doc.get("apps") or APPS:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""4종 분야별 전담 · 하루 40건 예산(Field Budget) — 생산·발행의 **상한을 실행하는** 단일 기준표.
+"""4종 분야별 전담 · 하루 예산(Field Budget) — 생산·발행의 **상한을 실행하는** 단일 기준표.
 
 2026-12-16 대표 지시
   "캡틴(상용화)를 제외한 4종은 앞으로 전부 지금껏 컨텐츠를 모두 분야별 나눠서 배정시키고
@@ -10,7 +10,7 @@
 
 왜 필요한가
   지금까지 무인 공장은 회차(10분)마다 카드 39건 + POP 3건을 찍어 하루 2,000건 넘게 쌓았다.
-  대표가 원한 것은 **양이 아니라 팔리는 40건**이다. 그래서 생산 단계에서 분야별 하루 10건을
+  대표가 원한 것은 **양이 아니라 팔리는 것**이다. 그래서 생산 단계에서 분야별 하루 상한을
   못 넘게 막고, 남은 예산이 없으면 그 회차는 **만들지 않는다**(0건). 만든 뒤 버리는 방식은
   AI 호출·크레딧을 그대로 쓰므로 금지한다.
 
@@ -23,7 +23,7 @@
 숫자는 한 곳에만 둔다
   생산(production_bank)은 CATEGORY_COUNT 를 이 파일의 plan() 에서 받고,
   발행(platform_rate_guard)은 check(actor=...) 로 이 파일의 남은 예산을 함께 본다.
-  그래서 '만들 때 10건'과 '올릴 때 10건'이 어긋나지 않는다.
+  그래서 '만들 때 상한'과 '올릴 때 상한'이 어긋나지 않는다.
 
 사용
     python3 scripts/field_budget.py --status          # 네 분야 오늘 현황
@@ -59,8 +59,13 @@ try:
 except Exception:                                            # noqa: BLE001 - 없으면 일반 모드로 돈다
     FM = None
 
-DAILY_PER_FIELD = 10        # 분야당 하루 성공 입점 목표
-FIELDS_TOTAL = DAILY_PER_FIELD * 4   # 40건/일
+# 2026-12-17 대표 지시 (#46716) — "애들 제한을 걸어둬서 일을 안하네. 풀어서 무인자동화로
+#   수익 낼 일거리를 더더 추가해서 시켜라".
+#   원인: 하루 10건 상한이 오전에 다 차면 남은 14시간이 **0건**이 됐다(간격 60분까지 겹쳐
+#         하루에 만들 수 있는 최대치가 4분야 × 10건 = 40건에서 고정).
+#   조치: 분야당 상한 10 → 30건, 같은 분야 최소 간격 60분 → 20분.
+#         카테고리 quota 도 7개 생산 카테고리를 모두 담게 다시 나눠 한 칸이 굶지 않게 했다.
+DAILY_PER_FIELD = 30        # 분야당 하루 생산 상한(성공 입점 목표)
 
 # ── 네 분야 정의 ───────────────────────────────────────────────────────────
 #   quota   : 오늘 만들 수 있는 카테고리별 칸(합계 = DAILY_PER_FIELD)
@@ -69,37 +74,38 @@ FIELDS_TOTAL = DAILY_PER_FIELD * 4   # 40건/일
 FIELDS: dict[str, dict] = {
     "daebbang": {
         "name": "대빵", "label": "대빵 AI", "emoji": "📦", "daily": DAILY_PER_FIELD,
-        "slots": 1, "gap_min": 60,
+        "slots": 1, "gap_min": 20,
         "lane": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
-        "sites": ["부크크", "유페이퍼", "검로드", "리틀리", "그로블"],
-        "quota": {"content": 5, "storefront": 5},
-        "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 10건",
+        "sites": ["부크크", "유페이퍼", "검로드", "리틀리", "그로블", "크티", "Payhip", "itch.io"],
+        "quota": {"content": 9, "storefront": 7, "contest": 6, "growth": 8},
+        "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 30건",
     },
     "faith": {
         "name": "믿음", "label": "믿음 AI", "emoji": "🤖", "daily": DAILY_PER_FIELD,
-        "slots": 1, "gap_min": 60,
+        "slots": 1, "gap_min": 20,
         "lane": "블로그 · 웹툴 · SEO/제휴 가이드",
-        "sites": ["영문 Blogger", "티스토리", "네이버 블로그", "웹툴 허브"],
-        "quota": {"content": 10},
-        "kpi": "본문 1,500자·링크 3개 이상 공개 글 10건",
+        "sites": ["영문 Blogger", "티스토리", "네이버 블로그", "웹툴 허브", "Substack", "DEV.to"],
+        "quota": {"content": 16, "storefront": 3, "contest": 4, "growth": 7},
+        "kpi": "본문 1,500자·링크 3개 이상 공개 글 30건",
     },
     "nighthawk": {
         "name": "나이트호크", "label": "나이트호크", "emoji": "🛰", "daily": DAILY_PER_FIELD,
-        "slots": 1, "gap_min": 60,
+        "slots": 1, "gap_min": 20,
         "lane": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
-        "sites": ["유튜브 4채널", "인스타 릴스", "틱톡", "핀터레스트"],
-        "quota": {"youtube": 3, "coupang": 3, "affiliate": 4},
-        "kpi": "업로드 완료 영상·숏폼·제휴 게시물 10건",
+        "sites": ["유튜브 4채널", "인스타 릴스", "틱톡", "핀터레스트", "페이스북", "스레드/X"],
+        "quota": {"youtube": 8, "coupang": 9, "affiliate": 9, "content": 2, "contest": 2},
+        "kpi": "업로드 완료 영상·숏폼·제휴 게시물 30건",
     },
     "dawn": {
         "name": "새벽엔진", "label": "새벽엔진", "emoji": "🌅", "daily": DAILY_PER_FIELD,
-        "slots": 1, "gap_min": 60,
+        "slots": 1, "gap_min": 20,
         "lane": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
-        "sites": ["itch.io", "어도비 스톡", "POD", "크몽/Fiverr", "공모전 접수처"],
-        "quota": {"contest": 5, "growth": 5},
-        "kpi": "달러 상품·출품 패키지 제출 10건",
+        "sites": ["itch.io", "어도비 스톡", "POD", "크몽/Fiverr", "공모전 접수처", "Gumroad", "Kickstarter"],
+        "quota": {"contest": 12, "growth": 10, "content": 4, "storefront": 4},
+        "kpi": "달러 상품·출품 패키지 제출 30건",
     },
 }
+FIELDS_TOTAL = DAILY_PER_FIELD * len(FIELDS)          # 분야 수 × 분야당 상한(4 × 30 = 120건/일)
 
 # 카테고리 → 분야 (한 카테고리를 두 분야가 나눠 쓰는 content 는 예외로 처리한다)
 CATEGORY_FIELD = {
@@ -114,7 +120,7 @@ CATEGORY_FIELD = {
 }
 CONTENT_FIELDS = ("daebbang", "faith")     # content 칸을 나눠 쓰는 두 분야
 # 생산 모듈(production_bank.build_production)이 실제로 채우는 카테고리만 회차 계획에 넣는다.
-#   brief(오늘의 계산 브리핑)는 내부 요약이라 분야 예산·성공입점 40건에서 제외한다.
+#   brief(오늘의 계산 브리핑)는 내부 요약이라 분야 예산·성공입점 합계에서 제외한다.
 PRODUCIBLE = ("content", "storefront", "contest", "growth", "youtube", "coupang", "affiliate")
 
 # 발행 채널 소유권 — 한 채널은 한 분야만 쓴다(같은 계정에 두 주체가 올리면 스팸 판정).
@@ -291,7 +297,17 @@ def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> 
         left = int(q) - int(used.get(cat) or 0)
         if left > best_left:
             best, best_left = cat, left
-    return best if best_left > 0 else ""
+    if best_left > 0:
+        return best
+    # 2026-12-17 #46716 — 칸 quota 가 다 찾는데 분야 하루 예상은 남아 있을 때 멈추지 않는다.
+    #   (예: 공모전을 오늘 다 만든 뒤 contest 칸이 비면, 남은 12칸이 통째로 놀았다 → 0건.)
+    #   남은 예산은 가장 큰 칸에 이어 담는다. 진짜 상한은 '분야 하루 상한(DAILY_PER_FIELD)'이다.
+    spare = [(cat, int(q)) for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items()
+             if cat in PRODUCIBLE and cat != avoid]
+    if not spare:
+        spare = [(cat, int(q)) for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items()
+                 if cat in PRODUCIBLE]
+    return max(spare, key=lambda kv: kv[1])[0] if spare else ""
 
 
 def _avoid_category(field: str, prefer: str) -> str:
@@ -333,14 +349,14 @@ def _focus_plan(doc: dict, now: datetime | None = None) -> dict:
     """공모전 집중 모드의 이번 회차 계획 — 4종 모두 '공모전' 칸만 하나씩.
 
     일반 카테고리(콘텐츠·스토어·성장·유튜브·쿠팡·제휴)는 하루 예산을 0으로 두고 만들지 않는다.
-    분야별 하루 상한(10건)은 그대로라서 하루 최대 40건이 전부 공모전 카드가 된다.
+    분야별 하루 상한은 그대로라서 하루 상한 전부가 공모전 카드가 된다.
     """
     doc = doc or load_day()
     slots, skipped, by_field = [], {}, {}
     for field in FIELDS:
         left = remaining(field, doc)
         if left <= 0:
-            skipped[field] = "오늘 공모전 10건 달성 — 더 만들지 않는다"
+            skipped[field] = f"오늘 공모전 {DAILY_PER_FIELD}건 달성 — 더 만들지 않는다"
             by_field[field] = 0
             continue
         if not due(field, doc, now):
@@ -379,7 +395,7 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
         n_slots = int((FIELDS[field] or {}).get("slots") or 1)
         left = remaining(field, doc)
         if left <= 0:
-            skipped[field] = "오늘 10건 달성 — 더 만들지 않는다"
+            skipped[field] = f"오늘 {DAILY_PER_FIELD}건 달성 — 더 만들지 않는다"
             by_field[field] = 0
             continue
         if not due(field, doc, now):
@@ -512,8 +528,8 @@ def summary(now: datetime | None = None) -> dict:
         "schema": 1, "day": doc.get("day"), "updated_at": now_kst().isoformat(timespec="seconds"),
         "daily_per_field": DAILY_PER_FIELD, "daily_total": FIELDS_TOTAL,
         "used_total": sum(r["used"] for r in rows),
-        "rule": ("분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), "
-                 "발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
+        "rule": (f"분야당 하루 {DAILY_PER_FIELD}건 · 총 {FIELDS_TOTAL}건 상한(2026-12-17 #46716 제한 해제). "
+                 "예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
         "contests": _contest_info(now),
         "fields": rows,
     }
@@ -546,7 +562,7 @@ def status_text(now: datetime | None = None) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="4종 분야별 하루 40건 예산")
+    ap = argparse.ArgumentParser(description="4종 분야별 하루 생산 예산")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--json", action="store_true")

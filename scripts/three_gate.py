@@ -104,7 +104,7 @@ def _by_app(rows: list) -> dict:
         led = {}
     out = {k: {"key": k, "name": names.get(k, k), "emoji": emoji.get(k, ""),
                "in_gate": 0, "passed": 0, "retry": 0, "hold": 0, "produced_today": 0,
-               "limit": 10} for k in apps}
+               "limit": int(getattr(FB, "DAILY_PER_FIELD", 10)) if FB is not None else 10} for k in apps}
     for r in rows or []:
         f = ""
         if FB is not None:

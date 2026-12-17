@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T21:28:53+09:00",
+ "updated_at": "2026-12-17T21:29:32+09:00",
  "day": "2026-12-17",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
   "한 채널·한 분야 원칙 — 채널 소유권은 scripts/field_budget.py 한 곳에서 정하고, platform_rate_guard 가 발행 단계에서 막는다.",
-  "분야당 하루 10건 · 총 40건 상한 — 예산이 없으면 만들지 않고(0건), 올리지도 않는다. 만든 뒤 버리는 낭비 생성 금지.",
+  "2026-12-17 대표 지시 #46716 제한 해제 — 분야당 하루 30건 · 총 120건 상한(분야 간 최소 간격 20분). 예산이 없으면 만들지 않고(0건), 올리지도 않는다. 만든 뒤 버리는 낭비 생성 금지.",
   "100점 미만·본문 1,500자 미만·실명/개인정보 노출·깨진 글자는 발행하지 않는다(재생성 또는 폐기).",
   "모든 글은 문단 호흡과 섹션 분할을 지키고, 링크는 실제로 열리는 https 주소만 넣는다.",
   "이미지가 되는 채널은 실제 이미지를, 음성이 되는 채널은 자연스러운 음성을 넣는다.",
@@ -92,8 +92,8 @@
    "system": "대빵 AI (전자책·고단가 문서 생산 라인)",
    "role": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
    "lane": "전자책·굿즈·번역 상품 등록 · 스마트스토어",
-   "daily_target": 10,
-   "produced_today": 11,
+   "daily_target": 30,
+   "produced_today": 0,
    "sectors": [
     {
      "key": "dbg-ebook",
@@ -155,8 +155,8 @@
    "system": "믿음 AI (블로그·웹툴·SEO 생산 라인)",
    "role": "블로그 · 웹툴 · SEO/제휴 가이드",
    "lane": "네이버 블로그 · 티스토리 · Blogspot(영문) · Medium · Telegraph · DEV.to · Hashnode · IndexNow(색인 핑)",
-   "daily_target": 10,
-   "produced_today": 10,
+   "daily_target": 30,
+   "produced_today": 0,
    "sectors": [
     {
      "key": "fa-blog",
@@ -284,8 +284,8 @@
    "system": "나이트호크 (영상·숏폼·제휴 생산 라인)",
    "role": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
    "lane": "유튜브(Haebom) · 유튜브(해피트리Music) · 유튜브(Elysian) · 유튜브(마음백과) · 인스타그램(릴스) · 틱톡 · 페이스북 · 스레드 · X(트위터) · SNS 묶음 · 핀터레스트",
-   "daily_target": 10,
-   "produced_today": 10,
+   "daily_target": 30,
+   "produced_today": 0,
    "sectors": [
     {
      "key": "nh-video",
@@ -446,8 +446,8 @@
    "system": "새벽엔진 (글로벌 달러·공모전·외주 생산 라인)",
    "role": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
    "lane": "공모전 접수 · 사이트 작업(가입·링크·점검) · 제안·회신 메일",
-   "daily_target": 10,
-   "produced_today": 10,
+   "daily_target": 30,
+   "produced_today": 0,
    "sectors": [
     {
      "key": "dw-contest",
@@ -756,11 +756,11 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-17",
-  "updated_at": "2026-12-17T21:28:53+09:00",
-  "daily_per_field": 10,
-  "daily_total": 40,
-  "used_total": 41,
-  "rule": "분야당 하루 10건 · 총 40건 상한. 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
+  "updated_at": "2026-12-17T21:29:32+09:00",
+  "daily_per_field": 30,
+  "daily_total": 120,
+  "used_total": 0,
+  "rule": "분야당 하루 30건 · 총 120건 상한(2026-12-17 #46716 제한 해제). 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "contests": {
    "available": true,
    "priority": 12,
@@ -795,17 +795,18 @@
      "유페이퍼",
      "검로드",
      "리틀리",
-     "그로블"
+     "그로블",
+     "크티",
+     "Payhip",
+     "itch.io"
     ],
-    "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 10건",
-    "limit": 10,
-    "used": 11,
-    "remain": 0,
-    "percent": 100,
-    "by_category": {
-     "contest": 11
-    },
-    "last_at": "2026-12-17T09:19:43+09:00"
+    "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 30건",
+    "limit": 30,
+    "used": 0,
+    "remain": 30,
+    "percent": 0,
+    "by_category": {},
+    "last_at": ""
    },
    {
     "key": "faith",
@@ -816,17 +817,17 @@
      "영문 Blogger",
      "티스토리",
      "네이버 블로그",
-     "웹툴 허브"
+     "웹툴 허브",
+     "Substack",
+     "DEV.to"
     ],
-    "kpi": "본문 1,500자·링크 3개 이상 공개 글 10건",
-    "limit": 10,
-    "used": 10,
-    "remain": 0,
-    "percent": 100,
-    "by_category": {
-     "contest": 10
-    },
-    "last_at": "2026-12-17T12:39:09+09:00"
+    "kpi": "본문 1,500자·링크 3개 이상 공개 글 30건",
+    "limit": 30,
+    "used": 0,
+    "remain": 30,
+    "percent": 0,
+    "by_category": {},
+    "last_at": ""
    },
    {
     "key": "nighthawk",
@@ -837,17 +838,17 @@
      "유튜브 4채널",
      "인스타 릴스",
      "틱톡",
-     "핀터레스트"
+     "핀터레스트",
+     "페이스북",
+     "스레드/X"
     ],
-    "kpi": "업로드 완료 영상·숏폼·제휴 게시물 10건",
-    "limit": 10,
-    "used": 10,
-    "remain": 0,
-    "percent": 100,
-    "by_category": {
-     "contest": 10
-    },
-    "last_at": "2026-12-17T10:07:58+09:00"
+    "kpi": "업로드 완료 영상·숏폼·제휴 게시물 30건",
+    "limit": 30,
+    "used": 0,
+    "remain": 30,
+    "percent": 0,
+    "by_category": {},
+    "last_at": ""
    },
    {
     "key": "dawn",
@@ -859,25 +860,25 @@
      "어도비 스톡",
      "POD",
      "크몽/Fiverr",
-     "공모전 접수처"
+     "공모전 접수처",
+     "Gumroad",
+     "Kickstarter"
     ],
-    "kpi": "달러 상품·출품 패키지 제출 10건",
-    "limit": 10,
-    "used": 10,
-    "remain": 0,
-    "percent": 100,
-    "by_category": {
-     "contest": 10
-    },
-    "last_at": "2026-12-17T09:19:43+09:00"
+    "kpi": "달러 상품·출품 패키지 제출 30건",
+    "limit": 30,
+    "used": 0,
+    "remain": 30,
+    "percent": 0,
+    "by_category": {},
+    "last_at": ""
    }
   ]
  },
  "totals": {
   "actors": 4,
   "platforms": 24,
-  "daily_target": 40,
-  "produced_today": 41,
+  "daily_target": 120,
+  "produced_today": 0,
   "daily_capacity": 73,
   "used_today": 8,
   "subsectors": 6

@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-17T21:28:15+09:00",
+ "rule": "B2B 리드 후보 DB — 공개된 공고·기관 정보만 적는다(지어낸 업체·담당자 금지). 여기 쌓인 리드로 메일·전화·문자를 자동 발송하지 않는다. 제안서 초안까지가 자동화 범위이고, 발송은 대표 승인 뒤 사람이 1건씩 한다(2026-12-17 지시 #46761).",
+ "fields": {
+  "id": "lead-YYYYMMDD-NN",
+  "kind": "bid | grant | local_business | contest",
+  "org": "기관·기업명(공고에 적힌 이름 그대로)",
+  "notice_no": "공고번호·게시번호(없으면 빈 값)",
+  "title": "공고 제목",
+  "deadline_iso": "마감(확인한 값만, 모르면 빈 값)",
+  "requirements": "자격·제출물 요약(원문 표현 유지)",
+  "url": "공고 원문 URL(실제 열리는 주소만)",
+  "fit": "우리 역량과 맞는 이유 1줄",
+  "draft": "제안서 초안 경로(deliverables/b2b/... — 아직 없으면 빈 값)",
+  "approved": false,
+  "status": "candidate | drafted | approved_to_send | sent | won | dropped",
+  "checked_at": "확인 시각(ISO)",
+  "note": ""
+ },
+ "sources": [
+  "나라장터(g2b.go.kr) 입찰공고 · 기업마당(bizinfo.go.kr) 지원사업 공고 — 공개 목록만 조회",
+  "소상공인마당(semas.or.kr) 지원사업 공고 — 공개 목록만 조회"
+ ],
+ "counts": {
+  "total": 0,
+  "by_status": {}
+ },
+ "items": []
+}
