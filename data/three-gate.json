@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T19:53:43+09:00",
+  "updated_at": "2026-12-17T19:58:49+09:00",
   "run": {
-    "id": "50035736123",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50035736123",
-    "event": "schedule",
+    "id": "50036647845",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50036647845",
+    "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
   },
@@ -25,7 +25,7 @@
       "key": "check1",
       "label": "② 캡틴·믿음 1차 검증·보완",
       "owner": "캡틴·믿음",
-      "n": 5,
+      "n": 2,
       "hint": "100점 미만 재생성·재시도 (자가 복구 루프 보완 2건 · 승격 0건)"
     },
     {
@@ -46,15 +46,15 @@
       "key": "hold",
       "label": "⏸️ 피클 보류 업무",
       "owner": "피클",
-      "n": 0,
+      "n": 3,
       "hint": "마무리 안 된 건 — 다른 업무는 계속"
     }
   ],
   "counts": {
     "scored": 29,
     "perfect": 1,
-    "retry": 5,
-    "hold": 0,
+    "retry": 2,
+    "hold": 3,
     "pickle_queue": 0,
     "security_blocked": 0
   },
@@ -66,9 +66,9 @@
       "platform": "사이트 작업",
       "score1": 75,
       "score2": null,
-      "state": "재시도",
+      "state": "보류",
       "retries": 3,
-      "why": "100점 미달(75점) — 본문 1200자 미만(974자) · 소제목·단계 구분 없음 · 태그 3개 미만",
+      "why": "1차 재시도 3회에도 미달 — 본문 1200자 미만(974자) · 소제목·단계 구분 없음 · 태그 3개 미만",
       "absolute": {
         "정보유출": "unknown",
         "0원": "pass",
@@ -88,9 +88,9 @@
       "platform": "사이트 작업",
       "score1": 69,
       "score2": null,
-      "state": "재시도",
+      "state": "보류",
       "retries": 3,
-      "why": "100점 미달(69점) — 본문 900자 미만(877자) · 소제목·단계 구분 없음 · 태그 3개 미만",
+      "why": "1차 재시도 3회에도 미달 — 본문 900자 미만(877자) · 소제목·단계 구분 없음 · 태그 3개 미만",
       "absolute": {
         "정보유출": "unknown",
         "0원": "pass",
@@ -110,9 +110,9 @@
       "platform": "사이트 작업",
       "score1": 69,
       "score2": null,
-      "state": "재시도",
+      "state": "보류",
       "retries": 3,
-      "why": "100점 미달(69점) — 본문 900자 미만(806자) · 소제목·단계 구분 없음 · 태그 3개 미만",
+      "why": "1차 재시도 3회에도 미달 — 본문 900자 미만(806자) · 소제목·단계 구분 없음 · 태그 3개 미만",
       "absolute": {
         "정보유출": "unknown",
         "0원": "pass",
@@ -167,8 +167,8 @@
       "emoji": "🌅",
       "in_gate": 3,
       "passed": 0,
-      "retry": 3,
-      "hold": 0,
+      "retry": 0,
+      "hold": 3,
       "produced_today": 10,
       "limit": 10
     }
