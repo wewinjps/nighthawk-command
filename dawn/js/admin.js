@@ -394,7 +394,12 @@
     chip.title = "관리자 모드 — 눌러서 대시보드";
     chip.innerHTML = '<span aria-hidden="true">👑</span><span class="t"> 관리자 모드</span><span class="x" id="admChipX" title="관리자 모드 종료">✕</span>';
     var tools = document.querySelector(".topbar .tools") || document.querySelector(".topbar-inner") || document.body;
-    tools.insertBefore(chip, tools.firstChild);
+    var narrow = false;
+    try { narrow = global.matchMedia("(max-width:480px)").matches; } catch (e) {}
+    /* 폰: 상단바가 이미 꽉 차 있어 배지를 넣으면 페이지 폭이 늘어나고,
+       상단바의 backdrop-filter 때문에 position:fixed 도 상단바 기준이 된다 → body 에 띄운다. */
+    if (narrow) document.body.appendChild(chip);
+    else tools.insertBefore(chip, tools.firstChild);
     chip.addEventListener("click", function (e) {
       if (e.target && e.target.id === "admChipX") { e.stopPropagation(); deactivate(); return; }
       togglePanel();
