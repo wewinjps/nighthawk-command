@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T13:21:50+09:00",
+ "updated_at": "2026-12-17T13:26:17+09:00",
  "run": {
-  "id": "49974384072",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49974384072",
+  "id": "49975331304",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49975331304",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,7 +15,7 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 1,
+  "repaired": 2,
   "promoted": 0,
   "still_open": 0,
   "closed": 42
@@ -25,62 +25,62 @@
    "id": "ap-20261216-1351-12162231",
    "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
    "before": 88,
-   "after": 88,
-   "retries": 23,
+   "after": 84,
+   "retries": 24,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 openrouter-nemotron3-ultra · 검증 — · —→—"
    ],
    "missing": [
-    "본문 900자 미만(836자)",
+    "본문 900자 미만(799자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "groq-gptoss-20b",
+    "critic_engine": "openrouter-nemotron3-ultra",
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": true,
+    "ms": 28315
+   }
   },
   {
    "id": "ap-20261216-1418-12162337",
    "title": "🏆 NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모 — 믿음 AI 제작 패키지",
    "before": 88,
    "after": 88,
-   "retries": 6,
+   "retries": 7,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 openrouter-nemotron3-ultra · 비판 groq-gptoss-120b · 검증 — · —→—"
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 openrouter-nemotron3-ultra · 검증 — · —→—"
    ],
    "missing": [
-    "1등 프리미엄 미달 — 추상적 ",
-    "창작 완성도 72점(기준 75) — AI 상투구 일반화된 호칭×1, 다양한×1, 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "본문 900자 미만(778자)",
+    "1등 프리미엄 미달 — 추상적 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "openrouter-nemotron3-ultra",
-    "critic_engine": "groq-gptoss-120b",
+    "draft_engine": "groq-gptoss-20b",
+    "critic_engine": "openrouter-nemotron3-ultra",
     "verifier": null,
     "score_draft": null,
     "score_after": null,
     "gain": null,
     "revised": true,
-    "ms": 31895
+    "ms": 20993
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261216-0637-coup-0-12161037",
-   "at": "2026-12-17T10:28:42+09:00",
-   "after": 92,
-   "why": "본문 1200자 미만(1126자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
-  {
-   "id": "ap-20261216-1351-12162231",
-   "at": "2026-12-17T10:28:41+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1008자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 최상급"
-  },
   {
    "id": "pp-20261216-0637-coup-0-12161037",
    "at": "2026-12-17T10:38:34+09:00",
@@ -308,6 +308,18 @@
    "at": "2026-12-17T13:19:02+09:00",
    "after": 88,
    "why": "1등 프리미엄 미달 — 추상적 , 창작 완성도 72점(기준 75) — AI 상투구 일반화된 호칭×1, 다양한×1, 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+  },
+  {
+   "id": "ap-20261216-1351-12162231",
+   "at": "2026-12-17T13:26:17+09:00",
+   "after": 84,
+   "why": "본문 900자 미만(799자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261216-1418-12162337",
+   "at": "2026-12-17T13:26:10+09:00",
+   "after": 88,
+   "why": "본문 900자 미만(778자), 1등 프리미엄 미달 — 추상적"
   }
  ],
  "retries": {
@@ -357,8 +369,8 @@
   "pp-20261216-0847-coup-0-12161407": 10,
   "pp-20261216-0777-grow-0-12161257": 3,
   "pp-20261216-0918-grow-0-12161517": 3,
-  "ap-20261216-1351-12162231": 23,
-  "ap-20261216-1418-12162337": 6
+  "ap-20261216-1351-12162231": 24,
+  "ap-20261216-1418-12162337": 7
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -367,9 +379,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 58,
+   "count": 59,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-17T13:10:38+09:00"
+   "last": "2026-12-17T13:26:17+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 49,
@@ -422,5 +434,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 200.0
+ "secs": 28.4
 }
