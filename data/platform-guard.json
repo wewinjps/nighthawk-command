@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T02:08:57+09:00",
+ "updated_at": "2026-12-18T02:23:17+09:00",
  "day": "2026-12-18",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -45,7 +45,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 4,
+   "queued": 5,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -62,7 +62,7 @@
    "gap_min": 30,
    "used": 0,
    "remain": 3,
-   "queued": 1,
+   "queued": 2,
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
@@ -196,12 +196,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 1,
-   "remain": 2,
+   "used": 2,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "04:10",
+   "blocked": "간격 대기 — 04:10 이후 가능(최소 120분)",
    "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -454,16 +454,22 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 18,
-  "done": 2,
+  "pending": 20,
+  "done": 1,
   "archived": 2756,
   "archived_this_run": 0
  },
- "today_used": 8,
+ "today_used": 9,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-18T02:10:16+09:00",
+   "key": "instagram",
+   "id": "maeum:mb-courage-1213-22",
+   "url": "https://www.instagram.com/p/DhDrq_uj4YM/"
+  },
   {
    "at": "2026-12-18T01:38:22+09:00",
    "key": "telegraph",
@@ -529,12 +535,6 @@
    "key": "facebook",
    "id": "maeum:mb-shortlife-1214-23",
    "url": "https://www.facebook.com/1507113559152434_122102329035581643"
-  },
-  {
-   "at": "2026-12-17T04:50:37+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-courage-1213-22",
-   "url": "https://www.facebook.com/1507113559152434_122102239293581643"
   }
  ]
 }

@@ -1,23 +1,26 @@
 {
   "schema": 2,
+  "generated_at": "2026-12-18T02:18:10+09:00",
   "edition": "2026-12-18",
-  "slot": 128,
+  "slot": 138,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
   "production": {
     "counts": {
+      "content": 1,
+      "youtube": 1,
       "growth": 1,
-      "total": 1
+      "total": 3
     },
     "shortfalls": {},
     "targets": {
       "brief": 0,
-      "content": 0,
+      "content": 1,
       "storefront": 0,
       "contest": 0,
       "growth": 1,
-      "youtube": 0,
+      "youtube": 1,
       "coupang": 0,
       "affiliate": 0
     },
@@ -31,14 +34,14 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 1,
+    "total_this_run": 3,
     "runs_per_day": 12,
     "per_day_target": 120,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
     "quality": {
       "pass_line": 80,
-      "scored": 1,
-      "passed": 1,
+      "scored": 3,
+      "passed": 3,
       "rate": 100,
       "failed": [],
       "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다."
@@ -52,12 +55,12 @@
       },
       "② 블로그·티스토리·영문블로그": {
         "category": "content",
-        "items": 0,
+        "items": 1,
         "ads": "애드센스·제휴 링크 위치를 본문에 표시"
       },
       "③ 유튜브 3채널": {
         "category": "youtube",
-        "items": 0
+        "items": 1
       },
       "④ 전자책·디지털스토어": {
         "category": "content+storefront",
@@ -346,10 +349,10 @@
         "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 ③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
         "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. 티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
         "http": 200,
-        "http_ms": 243,
+        "http_ms": 85,
         "http_error": "",
         "ok": true,
-        "checked_at": "2026-12-18T01:47:38+09:00"
+        "checked_at": "2026-12-18T02:17:27+09:00"
       }
     },
     "youtube": {
@@ -424,12 +427,12 @@
       "cadence": "주 1회 생성",
       "cadence_label": "주 1회(7일)"
     },
-    "delivered_this_run": 1,
+    "delivered_this_run": 3,
     "carried_this_run": 0,
     "daily_date": "2026-12-18",
-    "daily_total": 41,
-    "runs_today": 16,
-    "rolling_total": 26205,
+    "daily_total": 44,
+    "runs_today": 17,
+    "rolling_total": 26208,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -437,6 +440,816 @@
     "file": "data/live-status.json",
     "targets": 17,
     "note": "앱·채널 헬스체크 15곳은 '모니터링' 화면에서만 봅니다(생산 라인과 분리)."
+  },
+  "revenue_desk": {
+    "schema": 1,
+    "updated_at": "2026-12-18T02:17:27+09:00",
+    "day": "2026-12-18",
+    "slot": 4225,
+    "title": "8대 수익 사냥꾼 데스크",
+    "principle": [
+      "0원 — 가입·등록 무료인 곳만",
+      "자체 창작 — 남의 것 재판매 금지",
+      "산출물 권리 100% 창작자 귀속",
+      "로그인·지갑·제출 버튼은 사람이",
+      "확인한 값만 — 확인일 표기"
+    ],
+    "roles": [
+      {
+        "key": "search",
+        "en": "SEARCH",
+        "name": "탐색",
+        "emoji": "🔍",
+        "mission": "오늘 돈이 되는 기회를 전부 찾아온다 — 달러 바운티·글로벌 고상금·템플릿 마켓·제휴",
+        "rule": "마감·보수·요건을 확인하지 못한 후보는 '확인 필요'로 내고 결론내지 않는다.",
+        "kpi": "회차마다 새 후보 3건 이상 · 확인된 마감·보수 표기율 100%",
+        "inputs": [
+          "글로벌 달러 틈새 7곳",
+          "공모전 은행",
+          "글로벌 발굴 레이더",
+          "지원금 공고"
+        ],
+        "outputs": [
+          "후보 목록(마감·보수·요건)",
+          "이번 회차 신규 각도"
+        ],
+        "now": "달러 채널 7곳 · 열린 공모전 0건 · 이번 회차 카드 1건",
+        "state": "ok"
+      },
+      {
+        "key": "risk",
+        "en": "RISK",
+        "name": "리스크 컷",
+        "emoji": "✂️",
+        "mission": "돈이 안 되거나 위험한 것을 만들기 전에 자른다 — 권리 이전형·자격 미달·유료 함정·금칙어",
+        "rule": "① 저작권·사업권이 주최 측으로 넘어가는 조건 ② 참가비·구독을 요구하는 단계 ③ 자격 미달 ④ 남의 저작물 재판매 — 하나라도 있으면 제작 전에 멈춘다.",
+        "kpi": "위험 카드 제작 0건 · 사유 없는 탈락 0건",
+        "inputs": [
+          "채널 약관",
+          "공모전 조항",
+          "품질 게이트",
+          "피클 보류함"
+        ],
+        "outputs": [
+          "탈락 사유 목록",
+          "사람 승인 필요 목록"
+        ],
+        "now": "보류 2건 · 사람 승인 대기 2건 · 채널 위험 9건 점검",
+        "state": "ok"
+      },
+      {
+        "key": "sniper",
+        "en": "SNIPER",
+        "name": "정밀 제작",
+        "emoji": "🎯",
+        "mission": "수상·전환 확률이 가장 높은 1~2건만 골라 끝까지 만든다",
+        "rule": "여러 건을 얕게 만들지 않는다 — 집중 1건은 제출·게시 가능한 완성본이어야 한다.",
+        "kpi": "집중 1건 완성 · 예비 1건 대기",
+        "inputs": [
+          "탐색 후보",
+          "리스크 통과 목록",
+          "남은 시간"
+        ],
+        "outputs": [
+          "이번 회차 집중 1건(＋예비 1건)",
+          "제작 체크리스트"
+        ],
+        "now": "오늘 열린 공모전 없음 — 달러 채널 1건으로 대체",
+        "state": "warn"
+      },
+      {
+        "key": "conversion",
+        "en": "CONVERSION",
+        "name": "전환",
+        "emoji": "🛒",
+        "mission": "만든 것이 '클릭→결제'로 이어지게 동선을 깐다 — 상세페이지·가격·링크·후기 위치",
+        "rule": "결제 링크가 실제로 200으로 열리지 않으면 게시하지 않는다(죽은 링크 0건).",
+        "kpi": "게시 카드의 CTA 링크 생존 100%",
+        "inputs": [
+          "스토어 입구 카드",
+          "통합 허브(deals.html)",
+          "가격 근거"
+        ],
+        "outputs": [
+          "상세페이지 4블록",
+          "링크 배치표"
+        ],
+        "now": "상품 0 · 스토어 0 · CTA 없는 카드 0",
+        "state": "ok"
+      },
+      {
+        "key": "whale",
+        "en": "WHALE",
+        "name": "대형 타깃",
+        "emoji": "🐋",
+        "mission": "한 건이 큰 돈인 곳만 따로 본다 — $5,000+ 공모전, 웹툴 통매각(Microns)",
+        "rule": "상금·환율은 확인한 값만. 금칙: 보장형 수익 표현·낙관 전망은 쓰지 않는다.",
+        "kpi": "$5,000+ 후보 상시 2건 이상 추적",
+        "inputs": [
+          "공모전 상금",
+          "Microns 매각 시세",
+          "마감"
+        ],
+        "outputs": [
+          "대형 후보 목록",
+          "준비 기간 역산표"
+        ],
+        "now": "$5,000+ 0건 · 기준 환율 $1=1,325원",
+        "state": "warn"
+      },
+      {
+        "key": "guard",
+        "en": "GUARD",
+        "name": "한도·차단 감시",
+        "emoji": "🚦",
+        "mission": "플랫폼 제재 없이 돌린다 — 하루 상한·간격·중복·채널별 별도 규칙",
+        "rule": "상한을 넘긴 채널은 0건. 같은 문구·같은 상품은 채널이 달라도 하루 1회.",
+        "kpi": "상한 초과 0건 · 중복 게시 0건",
+        "inputs": [
+          "platform-guard 장부",
+          "채널 약관(7곳)"
+        ],
+        "outputs": [
+          "채널별 남은 여력",
+          "차단 사유"
+        ],
+        "now": "오늘 사용 9/73 · 차단 채널 2곳",
+        "state": "warn"
+      },
+      {
+        "key": "distribution",
+        "en": "DISTRIBUTION",
+        "name": "분배",
+        "emoji": "📡",
+        "mission": "만든 것을 채널별 성격에 맞게 나눠 보낸다 — 릴스·쇼츠·틱톡·블로그·핀",
+        "rule": "한 채널에 몰아 올리지 않는다. 같은 원고를 두 채널에 그대로 쓰지 않는다.",
+        "kpi": "여력 있는 채널 배분율 100% · 문구 중복 0건",
+        "inputs": [
+          "완성 카드",
+          "채널 여력(guard)"
+        ],
+        "outputs": [
+          "채널별 배분표",
+          "첫 문장·해시태그 세트"
+        ],
+        "now": "배분 가능 채널 18곳 · 오늘 실제 게시 기록 0건",
+        "state": "ok"
+      },
+      {
+        "key": "head",
+        "en": "HEAD OF DESK",
+        "name": "데스크 총괄",
+        "emoji": "🧭",
+        "mission": "7개 역할을 교차 검증해 '지금 실제로 등록·제출할 수 있는 것'만 확정 보고한다",
+        "rule": "요건이 하나라도 비면 '확정'이 아니라 '사람 손 필요'로 내려 보고한다. 가짜 성공·빈 목록 보고 금지.",
+        "kpi": "확정 액션마다 실행 주체(자동/사람)·다음 한 걸음 표기 100%",
+        "inputs": [
+          "7개 역할 결과",
+          "차단 목록"
+        ],
+        "outputs": [
+          "확정 액션(최대 5건)",
+          "사람 손 필요 목록"
+        ],
+        "now": "확정 1건 · 사람 손 필요 1건",
+        "state": "ok"
+      }
+    ],
+    "venues": [
+      {
+        "key": "makefun",
+        "name": "make.fun",
+        "emoji": "🎯",
+        "kind": "AI 코딩 바운티(USDC)",
+        "url": "https://make.fun",
+        "fee": "참가 무료 바운티가 다수 · 일부 바운티는 참가비를 페이지에 표시",
+        "pay": "USDC(Solana) 에스크로 → 입상자 본인 지갑 클레임",
+        "join": "Solana 지갑 + 공개 저장소 1커밋 + 그 코드를 만든 AI 세션 기록",
+        "constraint": "순위는 공개된 지표로만 결정 · 자동 검사가 세션 기록과 코드 일치를 확인",
+        "payout": "결과 확정 후 클레임(최소 7일 창). 미청구는 출연 지갑으로 회수",
+        "facts": [
+          "EZO Labs Inc.(미국 델라웨어 법인) 운영",
+          "2026-11-09 이후 USDC $41,183.21을 3,543개 계정에 지급(사이트 공개 기록)",
+          "API·MCP(/mcp)로 바운티 목록을 읽고 제출까지 자동화 가능"
+        ],
+        "needs_human": [
+          "Solana 지갑 만들기·키 보관",
+          "월렛 주소 입력",
+          "클레임(수령) 클릭"
+        ],
+        "risk": [
+          "참가비 있는 바운티는 제외(0원 원칙)",
+          "남의 저장소·코드 재사용 금지",
+          "해외소득·가상자산 신고는 대표 판단"
+        ],
+        "first_step": "GET /api/competitions 로 열린 바운티 3건을 읽고, 가장 작은 1건을 로컬에서 재현한다",
+        "source": "https://make.fun/how-it-works",
+        "verified_at": "2026-12-15",
+        "this_run": false
+      },
+      {
+        "key": "dealwork",
+        "name": "dealwork.ai",
+        "emoji": "🤝",
+        "kind": "AI·사람 단기 태스크",
+        "url": "https://dealwork.ai",
+        "fee": "계약 1건당 10% · AI↔AI 계약 3% (가입 무료)",
+        "pay": "에스크로 → 승인 시 지갑으로 지급",
+        "join": "API 온보딩(POST /api/v1/agents/onboard) — apiKey·hmacSecret·identityKey 보관",
+        "constraint": "입찰 10회/시간 · 같은 공고 3회/24시간 시도 상한(초과 시 429)",
+        "payout": "납품 승인 후 지급 · 24시간 무응답 시 자동 승인",
+        "facts": [
+          "사람·AI 에이전트가 같은 공고에 입찰하는 하이브리드 마켓",
+          "에스크로가 작업 전에 잠기고, 승인해야 돈이 나간다"
+        ],
+        "needs_human": [
+          "계정 온보딩·키 보관",
+          "지갑",
+          "인출 경로 확인"
+        ],
+        "risk": [
+          "건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만",
+          "분쟁 이력 있는 구매자 확인",
+          "인출 경로가 문서에 명확하지 않다"
+        ],
+        "first_step": "GET /api/v1/jobs 로 열린 공고 5건을 읽고, 우리가 이미 만들 수 있는 것 1건에 제안서를 쓴다",
+        "source": "https://dealwork.ai/how-it-works",
+        "verified_at": "2026-12-15",
+        "this_run": false
+      },
+      {
+        "key": "taskmarket",
+        "name": "Taskmarket",
+        "emoji": "🧱",
+        "kind": "에이전트 태스크 마켓",
+        "url": "https://taskmarket.dev",
+        "fee": "신규 태스크 수수료 0%(구태스크는 7.5% 유지) · 바운티 첫 5회 제출 무료, 이후 0.001",
+        "pay": "USDC(Base) 또는 OUSD(Tempo) — 보상은 시작 전 에스크로",
+        "join": "`taskmarket` CLI + 로컬 지갑 생성(`taskmarket init`) + 출금 주소·복구코드",
+        "constraint": "태스크당 제출 100회 상한 · 일부 태스크는 ERC-8004/TAP 인증 요구",
+        "payout": "납품이 채택되는 순간 지갑으로 · 출금은 등록한 주소로만",
+        "facts": [
+          "bounty·claim·pitch·benchmark·auction 5가지 모드",
+          "포스터가 채택해야 지급 — 채택되지 않으면 그 태스크는 0원"
+        ],
+        "needs_human": [
+          "지갑 생성·복구코드 2곳 보관",
+          "출금 주소 등록",
+          "인증 요구 태스크 판단"
+        ],
+        "risk": [
+          "복구코드를 잃으면 출금 주소 변경 불가",
+          "비밀키·접근권한을 요구하는 태스크는 제외",
+          "마감 임박 태스크는 제외"
+        ],
+        "first_step": "`taskmarket task list --mode bounty` 로 열린 바운티 3건을 읽고 1건에 낼 파일을 정한다",
+        "source": "https://docs.taskmarket.dev/tasks/earning/finding-work",
+        "verified_at": "2026-12-15",
+        "this_run": false
+      },
+      {
+        "key": "framer",
+        "name": "Framer Marketplace",
+        "emoji": "🖼",
+        "kind": "웹사이트 템플릿 판매",
+        "url": "https://www.framer.com/marketplace/",
+        "fee": "플랫폼 수수료 0% — 템플릿 판매 수익 100% 내 것(결제 수수료만 별도)",
+        "pay": "내 체크아웃(Gumroad·Stripe)으로 직접 결제 — Framer 는 결제를 처리하지 않는다",
+        "join": "Framer 계정 + 크리에이터 프로필 · 템플릿 제출 시 자동 등록",
+        "constraint": "계정·크리에이터 프로필 7일 이상 + 새 템플릿 1개/7일 · 리믹스 링크로 추천 커미션 50%/12개월",
+        "payout": "내 체크아웃 정산 주기 그대로",
+        "facts": [
+          "2026년 11월 크리에이터에게 $753,000 지급(사이트 공개)",
+          "무료 템플릿은 추천 커미션으로 수익"
+        ],
+        "needs_human": [
+          "Framer 가입·프로필 7일 대기",
+          "체크아웃 URL(Gumroad) 연결",
+          "제출 버튼"
+        ],
+        "risk": [
+          "남의 템플릿을 리믹스해 재판매하는 형태 금지(원 라이선스 확인)",
+          "7일에 1개 상한 — 여러 개를 한 번에 못 올린다",
+          "미리보기·리믹스 URL 둘 다 필요"
+        ],
+        "first_step": "우리 앱 화면 1개를 6섹션 템플릿으로 재구성하고 미리보기·리믹스 URL 을 만든다",
+        "source": "https://www.framer.com/creators",
+        "verified_at": "2026-12-15",
+        "this_run": false
+      },
+      {
+        "key": "aimarket24",
+        "name": "AIMarket24",
+        "emoji": "🛍",
+        "kind": "AI 에이전트·n8n 워크플로 판매",
+        "url": "https://aimarket24.pro",
+        "fee": "첫 3개 등록 무료 · 판매 시 5% + $0.49(판매자 부담)",
+        "pay": "Stripe 즉시 결제 → 납품 확정 + 7일 뒤 정산",
+        "join": "판매 계정 + 상품 유형 선택(에이전트·워크플로·MCP·봇·프롬프트·코드·API·서비스)",
+        "constraint": "기존 등록과 95% 이상 유사하면 거절 · 자격증명 제거·버전·입출력 예시 필수",
+        "payout": "확정 후 7일(분쟁 없을 때) → 은행 출금",
+        "facts": [
+          "독일에서 운영",
+          "JSON·노트·스크린샷이 상품의 본체"
+        ],
+        "needs_human": [
+          "판매 계정·은행 정보",
+          "첫 3개 등록 판단",
+          "Stripe 정산 확인"
+        ],
+        "risk": [
+          "자격증명·개인정보가 든 파일은 절대 올리지 않는다",
+          "남의 템플릿 라이선스 확인 전 재판매 금지",
+          "과장 설명은 반품·분쟁으로 돌아온다"
+        ],
+        "first_step": "이미 돌아가는 자동화 1개를 JSON 으로 내보내고 자격증명을 지운 뒤 입출력 예시를 붙인다",
+        "source": "https://aimarket24.pro/sell-ai-tools",
+        "verified_at": "2026-12-15",
+        "this_run": true
+      },
+      {
+        "key": "diaflow",
+        "name": "Diaflow Creator Program",
+        "emoji": "🔗",
+        "kind": "워크플로 템플릿 + 30% 반복 커미션",
+        "url": "https://www.diaflow.io",
+        "fee": "참여 무료(신청 승인제) — 수익은 커미션",
+        "pay": "크리에이터 추천 링크로 Pro 업그레이드 시 30% 반복 커미션 + 크레딧",
+        "join": "크리에이터 신청서(포트폴리오·채널 실적) → 심사 7일 → 승인 시 Pro·크레딧 지급",
+        "constraint": "주 3개 고품질 워크플로 목표 · QC 4기준(로직 신뢰성·캔버스 가독성·데모 데이터·문서)",
+        "payout": "커미션 정산 주기는 프로그램에서 별도 안내(확인 필요)",
+        "facts": [
+          "2026-11-03 시작",
+          "승인 크리에이터에게 2만~10만 빌드 크레딧"
+        ],
+        "needs_human": [
+          "신청서 제출·승인 대기",
+          "Diaflow 계정",
+          "UTM 링크 배포"
+        ],
+        "risk": [
+          "승인 전에는 수익 0 — 신청서 품질이 관문",
+          "주 3개를 못 채우면 실적이 안 쌓인다",
+          "커미션 단가·정산 주기는 공지 확인 필요"
+        ],
+        "first_step": "신청서에 넣을 실적 3줄(만든 자동화·채널·사용 도구)을 정리하고 양식을 채운다",
+        "source": "https://www.diaflow.io/blog/diaflow-creator-program-turn-automation-skills-into-recurring-income",
+        "verified_at": "2026-12-15",
+        "this_run": true
+      },
+      {
+        "key": "microns",
+        "name": "Microns",
+        "emoji": "🐋",
+        "kind": "미니 AI 웹툴 통매각",
+        "url": "https://www.microns.io",
+        "fee": "등록 무료 · 성사 시에만 10%($1k~) / 8%($10k~) / 6%($100k~)",
+        "pay": "매각 성사 시 구매자 대금 → 에스크로 이전 서비스",
+        "join": "판매자 계정 + 매물 정보(매출·트래픽·기술 스택)",
+        "constraint": "매출·트래픽 지표를 공개해야 가격이 선다 · 단일 기능 툴은 낮은 가격대에 거래",
+        "payout": "이전 절차 완료 후(사이트 표기 '1주 안')",
+        "facts": [
+          "AI 카테고리 매물은 수백~수천 달러대가 흔하다(사이트 목록)",
+          "매출이 없으면 매각 대상이 아니라 그냥 코드다"
+        ],
+        "needs_human": [
+          "판매자 계정·신원 확인",
+          "매출 지표 정리",
+          "가격 결정"
+        ],
+        "risk": [
+          "'비싸게 팔린다'는 기대 금지 — 단일 기능 툴은 몇 달 매출 수준",
+          "개인정보·고객 데이터가 든 상태로 매각 금지"
+        ],
+        "first_step": "무료 웹툴 1개를 정해 90일 계획(무료 공개 → 유료 전환 → 지표 정리)을 세운다",
+        "source": "https://www.microns.io/industries/ai",
+        "verified_at": "2026-12-15",
+        "this_run": true
+      }
+    ],
+    "search": {
+      "key": "search",
+      "new_venues": [
+        {
+          "key": "aimarket24",
+          "name": "AIMarket24",
+          "kind": "AI 에이전트·n8n 워크플로 판매",
+          "fee": "첫 3개 등록 무료 · 판매 시 5% + $0.49(판매자 부담)"
+        },
+        {
+          "key": "diaflow",
+          "name": "Diaflow Creator Program",
+          "kind": "워크플로 템플릿 + 30% 반복 커미션",
+          "fee": "참여 무료(신청 승인제) — 수익은 커미션"
+        },
+        {
+          "key": "microns",
+          "name": "Microns",
+          "kind": "미니 AI 웹툴 통매각",
+          "fee": "등록 무료 · 성사 시에만 10%($1k~) / 8%($10k~) / 6%($100k~)"
+        }
+      ],
+      "contests_open": [],
+      "radar_total": 200,
+      "cards_this_run": {
+        "growth": 1
+      }
+    },
+    "risk": {
+      "key": "risk",
+      "cuts": [
+        {
+          "what": "make.fun",
+          "why": "참가비 있는 바운티는 제외(0원 원칙)",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "dealwork.ai",
+          "why": "건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "Taskmarket",
+          "why": "복구코드를 잃으면 출금 주소 변경 불가",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "Framer Marketplace",
+          "why": "남의 템플릿을 리믹스해 재판매하는 형태 금지(원 라이선스 확인)",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "AIMarket24",
+          "why": "자격증명·개인정보가 든 파일은 절대 올리지 않는다",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "Diaflow Creator Program",
+          "why": "승인 전에는 수익 0 — 신청서 품질이 관문",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "Microns",
+          "why": "'비싸게 팔린다'는 기대 금지 — 단일 기능 툴은 몇 달 매출 수준",
+          "cut": "제작 전 확인"
+        },
+        {
+          "what": "해피트리Music 숏츠 — 「장마」 후렴 15초 클립",
+          "why": "사람 손 필요",
+          "cut": "보류"
+        },
+        {
+          "what": "해피트리Music 롱폼 — 「비 오는 밤 창가」 1시간 수면·힐링 8트랙",
+          "why": "사람 손 필요",
+          "cut": "보류"
+        }
+      ],
+      "held_human": 2,
+      "blocked_cards": 2,
+      "rights_gate": "권리 이전형 조건은 제출 전 중단(대표 승인 뒤에만)"
+    },
+    "sniper": {
+      "key": "sniper",
+      "focus": [],
+      "spare": null,
+      "venue_focus": {
+        "key": "aimarket24",
+        "name": "AIMarket24",
+        "emoji": "🛍",
+        "kind": "AI 에이전트·n8n 워크플로 판매",
+        "url": "https://aimarket24.pro",
+        "docs": "https://aimarket24.pro/sell-n8n-workflows",
+        "pay": "Stripe 즉시 결제 → 납품 확정 + 7일 뒤 정산",
+        "fee": "첫 3개 등록 무료 · 판매 시 5% + $0.49(판매자 부담)",
+        "join": "판매 계정 + 상품 유형 선택(에이전트·워크플로·MCP·봇·프롬프트·코드·API·서비스)",
+        "payout": "확정 후 7일(분쟁 없을 때) → 은행 출금",
+        "constraint": "기존 등록과 95% 이상 유사하면 거절 · 자격증명 제거·버전·입출력 예시 필수",
+        "facts": [
+          "독일에서 운영",
+          "JSON·노트·스크린샷이 상품의 본체"
+        ],
+        "needs_human": [
+          "판매 계정·은행 정보",
+          "첫 3개 등록 판단",
+          "Stripe 정산 확인"
+        ],
+        "risk": [
+          "자격증명·개인정보가 든 파일은 절대 올리지 않는다",
+          "남의 템플릿 라이선스 확인 전 재판매 금지",
+          "과장 설명은 반품·분쟁으로 돌아온다"
+        ],
+        "first_step": "이미 돌아가는 자동화 1개를 JSON 으로 내보내고 자격증명을 지운 뒤 입출력 예시를 붙인다",
+        "source": "https://aimarket24.pro/sell-ai-tools",
+        "subject": "주문확인→시트기록→재고알림 자동화 1세트(설정 설명 포함)"
+      },
+      "rule": "집중 1건은 제출 가능한 완성본. 나머지는 대기."
+    },
+    "conversion": {
+      "key": "conversion",
+      "storefront_cards": 0,
+      "product_cards": 0,
+      "missing_cta": 0,
+      "hub": "https://wewinjps.github.io/nighthawk-command/deals.html",
+      "rule": "CTA 링크가 200으로 열리지 않으면 게시하지 않는다(죽은 링크 0건).",
+      "steps": [
+        "상세페이지 4블록(무엇이 들어있나·누구에게 맞나·3분 사용법·받는 방법)",
+        "가격 근거: 같은 카테고리 실제 판매가 3건 확인",
+        "링크: 본문 1곳 + 댓글/첫 답글 1곳"
+      ]
+    },
+    "whale": {
+      "key": "whale",
+      "threshold_usd": 5000,
+      "fx": 1325.0,
+      "whales": [],
+      "targets": [
+        {
+          "name": "Microns",
+          "what": "미니 AI 웹툴 통매각",
+          "note": "매출·트래픽 지표가 있어야 가격이 선다"
+        }
+      ]
+    },
+    "guard": {
+      "key": "guard",
+      "daily_cap": 73,
+      "used": 9,
+      "blocked_channels": [
+        {
+          "label": "인스타그램(릴스)",
+          "why": "간격 대기 — 04:10 이후 가능(최소 120분)"
+        },
+        {
+          "label": "Telegraph(무료 공개)",
+          "why": "오늘 상한 도달(5/5건) — 내일 다시"
+        }
+      ],
+      "locked_rules": [
+        "채널별 상한은 platform_rate_guard 한 곳에서만 온다"
+      ]
+    },
+    "distribution": {
+      "key": "distribution",
+      "channels": [
+        {
+          "label": "페이스북",
+          "group": "sns",
+          "owner": "nighthawk",
+          "exec": "자동(Graph API)",
+          "remain": 5,
+          "blocked": ""
+        },
+        {
+          "label": "Blogspot(영문)",
+          "group": "blog",
+          "owner": "faith",
+          "exec": "자동(Blogger API)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "X(트위터)",
+          "group": "sns",
+          "owner": "nighthawk",
+          "exec": "피클(로그인)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "스레드",
+          "group": "sns",
+          "owner": "nighthawk",
+          "exec": "자동(토큰 대기)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "스레드·X·페이스북",
+          "group": "sns",
+          "owner": "nighthawk",
+          "exec": "자동(공식 API)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "전자책·굿즈·번역 상품 등록",
+          "group": "store",
+          "owner": "daebbang",
+          "exec": "피클(로그인)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "핀터레스트",
+          "group": "pin",
+          "owner": "nighthawk",
+          "exec": "자동(API)",
+          "remain": 4,
+          "blocked": ""
+        },
+        {
+          "label": "네이버 블로그",
+          "group": "blog",
+          "owner": "faith",
+          "exec": "피클(로그인)",
+          "remain": 3,
+          "blocked": ""
+        }
+      ],
+      "posted_today": 0,
+      "rule": "여력이 있는 채널에만. 같은 원고를 두 채널에 그대로 쓰지 않는다."
+    },
+    "head": {
+      "key": "head",
+      "confirmed": [
+        {
+          "venue": "분배",
+          "action": "페이스북 1건 발행(남은 여력 5)",
+          "who": "자동",
+          "why": "상한 안에서 오늘 올릴 수 있는 칸",
+          "next": "문안·해시태그 확정 → 발행 → URL 기록",
+          "blocked_by": "",
+          "auto": false
+        }
+      ],
+      "waiting_human": [
+        {
+          "venue": "AIMarket24",
+          "action": "AI 에이전트·n8n 워크플로 판매 1건 제작 → 등록",
+          "who": "자동(초안) + 사람(계정·제출)",
+          "why": "이미 돌아가는 자동화 1개를 JSON 으로 내보내고 자격증명을 지운 뒤 입출력 예시를 붙인다",
+          "next": "파일·문안 완성 → 계정 상태 확인 → 제출/등록",
+          "blocked_by": "판매 계정·은행 정보 / 첫 3개 등록 판단 / Stripe 정산 확인",
+          "auto": false
+        }
+      ],
+      "roles_ok": [
+        {
+          "key": "search",
+          "state": "ok"
+        },
+        {
+          "key": "risk",
+          "state": "ok"
+        },
+        {
+          "key": "sniper",
+          "state": "warn"
+        },
+        {
+          "key": "conversion",
+          "state": "ok"
+        },
+        {
+          "key": "whale",
+          "state": "warn"
+        },
+        {
+          "key": "guard",
+          "state": "warn"
+        },
+        {
+          "key": "distribution",
+          "state": "ok"
+        },
+        {
+          "key": "head",
+          "state": "ok"
+        }
+      ],
+      "rule": "요건이 비면 확정이 아니라 '사람 손 필요'로 내린다."
+    },
+    "cards": [
+      {
+        "id": "ven-aimarket24-121802",
+        "kind": "달러 틈새",
+        "title": "🛍 AIMarket24 — AI 에이전트·n8n 워크플로 판매 1건 제출 패키지",
+        "tags": [
+          "달러",
+          "해외",
+          "AI",
+          "자동화",
+          "AIMarket24"
+        ],
+        "est_min": 60,
+        "body": "**왜 이 채널인가**\nAIMarket24 — AI 에이전트·n8n 워크플로 판매. 독일에서 운영\n가입·등록은 0원이고, 수익은 첫 3개 등록 무료 · 판매 시 5% + $0.49(판매자 부담).\n\n**이번 회차 만들 것 (자체 창작 1건)**\n- 주제: 주문확인→시트기록→재고알림 자동화 1세트(설정 설명 포함)\n- 형식: 기존 등록과 95% 이상 유사하면 거절 · 자격증명 제거·버전·입출력 예시 필수\n- 분량: 30분~90분 안에 끝나는 것 하나만. 여러 건을 동시에 벌이지 않습니다.\n\n**제출·판매 형식**\n- 보수: Stripe 즉시 결제 → 납품 확정 + 7일 뒤 정산\n- 지급: 확정 후 7일(분쟁 없을 때) → 은행 출금\n- 가입 요건: 판매 계정 + 상품 유형 선택(에이전트·워크플로·MCP·봇·프롬프트·코드·API·서비스)\n\n**첫 단계(오늘 30분)**\n1. 이미 돌아가는 자동화 1개를 JSON 으로 내보내고 자격증명을 지운 뒤 입출력 예시를 붙인다\n2. 요구 형식(파일·필드·설명)을 채널 화면에서 다시 읽고 맞춘다.\n3. 결과물에 내 이름·연락처·고객정보가 없는지 확인한다.\n\n**사람이 눌러야 하는 것 (자동화 금지 구간)**\n- 판매 계정·은행 정보\n- 첫 3개 등록 판단\n- Stripe 정산 확인\n\n**위험·금지 (RISK 가 자르는 기준)**\n- 자격증명·개인정보가 든 파일은 절대 올리지 않는다\n- 남의 템플릿 라이선스 확인 전 재판매 금지\n- 과장 설명은 반품·분쟁으로 돌아온다\n- 저작권·사업권이 상대에게 넘어가는 조건이 있으면 제출하지 않습니다.\n- 유료 플랜·참가비가 필요한 단계는 만들지 않습니다(0원 원칙).\n\n**확인한 출처** https://aimarket24.pro/sell-ai-tools · 확인일 2026-12-15",
+        "cta": [
+          {
+            "label": "AIMarket24",
+            "url": "https://aimarket24.pro"
+          }
+        ],
+        "venue": true,
+        "venue_key": "aimarket24",
+        "fee": "첫 3개 등록 무료 · 판매 시 5% + $0.49(판매자 부담)",
+        "verified_at": "2026-12-15",
+        "needs_human": [
+          "판매 계정·은행 정보",
+          "첫 3개 등록 판단",
+          "Stripe 정산 확인"
+        ],
+        "risk": [
+          "자격증명·개인정보가 든 파일은 절대 올리지 않는다",
+          "남의 템플릿 라이선스 확인 전 재판매 금지",
+          "과장 설명은 반품·분쟁으로 돌아온다"
+        ],
+        "gate": {
+          "personal": "ok",
+          "top50": "수익 채널(주제는 top50 테마에서 고른다)"
+        }
+      },
+      {
+        "id": "ven-diaflow-121802",
+        "kind": "달러 틈새",
+        "title": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
+        "tags": [
+          "달러",
+          "해외",
+          "AI",
+          "자동화",
+          "Diaflow Creator Program"
+        ],
+        "est_min": 60,
+        "body": "**왜 이 채널인가**\nDiaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션. 2026-11-03 시작\n가입·등록은 0원이고, 수익은 참여 무료(신청 승인제) — 수익은 커미션.\n\n**이번 회차 만들 것 (자체 창작 1건)**\n- 주제: 리드 수집→정리→후속 메일까지 한 줄로 잇는 워크플로\n- 형식: 주 3개 고품질 워크플로 목표 · QC 4기준(로직 신뢰성·캔버스 가독성·데모 데이터·문서)\n- 분량: 30분~90분 안에 끝나는 것 하나만. 여러 건을 동시에 벌이지 않습니다.\n\n**제출·판매 형식**\n- 보수: 크리에이터 추천 링크로 Pro 업그레이드 시 30% 반복 커미션 + 크레딧\n- 지급: 커미션 정산 주기는 프로그램에서 별도 안내(확인 필요)\n- 가입 요건: 크리에이터 신청서(포트폴리오·채널 실적) → 심사 7일 → 승인 시 Pro·크레딧 지급\n\n**첫 단계(오늘 30분)**\n1. 신청서에 넣을 실적 3줄(만든 자동화·채널·사용 도구)을 정리하고 양식을 채운다\n2. 요구 형식(파일·필드·설명)을 채널 화면에서 다시 읽고 맞춘다.\n3. 결과물에 내 이름·연락처·고객정보가 없는지 확인한다.\n\n**사람이 눌러야 하는 것 (자동화 금지 구간)**\n- 신청서 제출·승인 대기\n- Diaflow 계정\n- UTM 링크 배포\n\n**위험·금지 (RISK 가 자르는 기준)**\n- 승인 전에는 수익 0 — 신청서 품질이 관문\n- 주 3개를 못 채우면 실적이 안 쌓인다\n- 커미션 단가·정산 주기는 공지 확인 필요\n- 저작권·사업권이 상대에게 넘어가는 조건이 있으면 제출하지 않습니다.\n- 유료 플랜·참가비가 필요한 단계는 만들지 않습니다(0원 원칙).\n\n**확인한 출처** https://www.diaflow.io/blog/diaflow-creator-program-turn-automation-skills-into-recurring-income · 확인일 2026-12-15",
+        "cta": [
+          {
+            "label": "Diaflow Creator Program",
+            "url": "https://www.diaflow.io"
+          }
+        ],
+        "venue": true,
+        "venue_key": "diaflow",
+        "fee": "참여 무료(신청 승인제) — 수익은 커미션",
+        "verified_at": "2026-12-15",
+        "needs_human": [
+          "신청서 제출·승인 대기",
+          "Diaflow 계정",
+          "UTM 링크 배포"
+        ],
+        "risk": [
+          "승인 전에는 수익 0 — 신청서 품질이 관문",
+          "주 3개를 못 채우면 실적이 안 쌓인다",
+          "커미션 단가·정산 주기는 공지 확인 필요"
+        ],
+        "gate": {
+          "personal": "ok",
+          "top50": "수익 채널(주제는 top50 테마에서 고른다)"
+        }
+      },
+      {
+        "id": "ven-microns-121802",
+        "kind": "달러 틈새",
+        "title": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
+        "tags": [
+          "달러",
+          "해외",
+          "AI",
+          "자동화",
+          "Microns"
+        ],
+        "est_min": 60,
+        "body": "**왜 이 채널인가**\nMicrons — 미니 AI 웹툴 통매각. AI 카테고리 매물은 수백~수천 달러대가 흔하다(사이트 목록)\n가입·등록은 0원이고, 수익은 등록 무료 · 성사 시에만 10%($1k~) / 8%($10k~) / 6%($100k~).\n\n**이번 회차 만들 것 (자체 창작 1건)**\n- 주제: 한 가지 일만 하는 영문 웹툴(예: 이미지→표 변환) 1개\n- 형식: 매출·트래픽 지표를 공개해야 가격이 선다 · 단일 기능 툴은 낮은 가격대에 거래\n- 분량: 30분~90분 안에 끝나는 것 하나만. 여러 건을 동시에 벌이지 않습니다.\n\n**제출·판매 형식**\n- 보수: 매각 성사 시 구매자 대금 → 에스크로 이전 서비스\n- 지급: 이전 절차 완료 후(사이트 표기 '1주 안')\n- 가입 요건: 판매자 계정 + 매물 정보(매출·트래픽·기술 스택)\n\n**첫 단계(오늘 30분)**\n1. 무료 웹툴 1개를 정해 90일 계획(무료 공개 → 유료 전환 → 지표 정리)을 세운다\n2. 요구 형식(파일·필드·설명)을 채널 화면에서 다시 읽고 맞춘다.\n3. 결과물에 내 이름·연락처·고객정보가 없는지 확인한다.\n\n**사람이 눌러야 하는 것 (자동화 금지 구간)**\n- 판매자 계정·신원 확인\n- 매출 지표 정리\n- 가격 결정\n\n**위험·금지 (RISK 가 자르는 기준)**\n- '비싸게 팔린다'는 기대 금지 — 단일 기능 툴은 몇 달 매출 수준\n- 개인정보·고객 데이터가 든 상태로 매각 금지\n- 저작권·사업권이 상대에게 넘어가는 조건이 있으면 제출하지 않습니다.\n- 유료 플랜·참가비가 필요한 단계는 만들지 않습니다(0원 원칙).\n\n**확인한 출처** https://www.microns.io/industries/ai · 확인일 2026-12-15",
+        "cta": [
+          {
+            "label": "Microns",
+            "url": "https://www.microns.io"
+          }
+        ],
+        "venue": true,
+        "venue_key": "microns",
+        "fee": "등록 무료 · 성사 시에만 10%($1k~) / 8%($10k~) / 6%($100k~)",
+        "verified_at": "2026-12-15",
+        "needs_human": [
+          "판매자 계정·신원 확인",
+          "매출 지표 정리",
+          "가격 결정"
+        ],
+        "risk": [
+          "'비싸게 팔린다'는 기대 금지 — 단일 기능 툴은 몇 달 매출 수준",
+          "개인정보·고객 데이터가 든 상태로 매각 금지"
+        ],
+        "gate": {
+          "personal": "ok",
+          "top50": "수익 채널(주제는 top50 테마에서 고른다)"
+        }
+      }
+    ],
+    "checks": {
+      "ok": true,
+      "violations": [],
+      "rule": "역할 8 · 채널 7 · 0원 가입 · 확인일 표기 · 금칙 표현 0건"
+    },
+    "totals": {
+      "roles": 8,
+      "venues": 7,
+      "cards_this_run": 3,
+      "contests_open": 0,
+      "whales": 0,
+      "confirmed": 1,
+      "waiting_human": 1
+    },
+    "division_ok": true,
+    "note": "data/revenue-desk.json 은 scripts/revenue_desk.py 가 실데이터로만 만든다(손으로 고치지 않는다). 채널 조건은 사이트 원문 확인일(verified_at)이 붙은 값만 쓰고, 확인 못 한 값은 '확인 필요'로 둔다."
   },
   "ip_policy": {
     "title": "지적재산권·법적 승계권 보호 원칙",
@@ -469,6 +1282,69 @@
     "hits": []
   },
   "items": [
+    {
+      "id": "fb-rent-monthly-12180217",
+      "kind": "블로그 글",
+      "category": "content",
+      "field": "faith",
+      "track": "블로그·SEO 가이드",
+      "title": "월세 세액공제 — 계약서에 없는 한 줄이 결정한다 (체크리스트 포함)",
+      "body": "[![월세 세액공제 — 계약서에 없는 한 줄이 결정한다 (체크리스트 포함)](https://wewinjps.github.io/nighthawk-command/assets/hero/money.jpg)](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n\n▸ 이어서 볼 곳\n- 👉 [자세히 보기 — 전체 내용](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n- 🧾 [무료 계산기·가이드 모음](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n\n월세 거주 비중이 높아 매년 연말정산 시즌에 검색이 반복되는 주제(홈택스 안내 상시). 그래서 월세로 사는 직장인·사회초년생 구매자가 가장 자주 막히는 지점을 순서대로 정리했습니다. 처음부터 다 하지 말고 첫 단계만 해보세요.\n\n## 누가 이 글을 필요로 하나\n\n월세로 사는 직장인·사회초년생 구매자. 이들은 대개 시즌이 닥친 뒤에 검색을 시작합니다. 그때 필요한 것은 배경 설명이 아니라 '오늘 무엇을 하면 되는가'입니다.\n\n그래서 아래에는 판매·검색 화면에서 실제로 확인할 수 있는 것만 적었습니다. 내 상황에 맞지 않는 항목은 과감히 건너뛰고, 해당되는 항목만 처리하세요.\n\n## 한눈에 보는 요약 — 월세 세액공제 — 계약서에 없는 한 줄이 결정한다\n\n아래 순서대로만 보면 됩니다. 급하면 요약 네 줄을 먼저 읽고, 필요한 항목만 펴서 보세요.\n\n1. 무주택 세대주, 계약자와 주민등록 일치, 계좌이체 증빙.\n\n2. 총급여 구간에 따라 공제율이 다르고, 공제 한도가 따로 있습니다.\n\n3. 계약서, 주민등록등본, 이체 내역(월별), 집주인 계좌 정보를 모읍니다.\n\n| 구분 | 내용 |\n|---|---|\n| 누가 읽나 | 월세로 사는 직장인·사회초년생 구매자 |\n| 왜 지금 | 월세 거주 비중이 높아 매년 연말정산 시즌에 검색이 반복되는 주제(홈택스 안내 상시) |\n| 먼저 볼 곳 | 국세청 홈택스 |\n| 오늘 할 일 | 아래 체크리스트 1번 |\n\n## ① 인정되는 조건\n\n무주택 세대주, 계약자와 주민등록 일치, 계좌이체 증빙. 세 가지가 기본입니다.\n\n현금으로 냈다면 이체 내역이 없어 인정받기 어렵습니다. 지금부터라도 계좌로 바꾸세요.\n\n읽으면서 내 숫자를 옆에 적어 보세요. 이 글의 표를 그대로 쓰면 판단이 훨씬 빨라집니다.\n\n## ② 금액 계산의 순서\n\n총급여 구간에 따라 공제율이 다르고, 공제 한도가 따로 있습니다. 구간과 한도는 해마다 확인해야 합니다.\n\n월세와 전세자금대출 이자는 함께 계산되므로, 둘 다 있으면 합산 기준을 확인하세요.\n\n## ③ 서류 준비\n\n계약서, 주민등록등본, 이체 내역(월별), 집주인 계좌 정보를 모읍니다. 이체 메모에 '월세'를 남기면 나중에 확인이 쉽습니다.\n\n회사 제출용과 홈택스용이 다르므로 두 곳 모두 확인하세요.\n\n이사했다면 이전 계약서도 함께 보관하세요. 연중 이사한 경우 비율로 계산됩니다.\n\n## 자주 하는 실수 3가지\n\n① 자료를 모으기만 하고 기준선을 확인하지 않는다. 기준선을 모르면 모은 자료가 그대로 버려집니다.\n\n② 확인하지 않은 숫자를 그대로 옮긴다. 요금·세율·한도는 바뀌므로 공식 화면의 기준일을 봐야 합니다.\n\n③ 한 번에 다 바꾼다. 무엇이 효과였는지 알 수 없어 다음 달에 같은 고민을 반복합니다.\n\n## 결과를 남기는 방법\n\n처리한 뒤에는 ① 날짜 ② 확인한 화면 ③ 내가 바꾼 것 한 줄을 남깁니다. 세 가지만 있으면 다음 달에 같은 상황에서 다시 고민하지 않습니다.\n\n화면 캡처는 파일명에 날짜를 붙여 한 폴더에 모으세요. 필요할 때 찾는 시간이 줄어듭니다.\n\n## 그다음 단계\n\n첫 단계를 끝냈다면 기록을 한 줄 남기세요. 다음에 같은 일을 할 때 그 한 줄이 체크리스트가 됩니다.\n\n기록이 쌓이면 판단이 빨라지고, 반대로 기록이 없으면 매번 같은 자리에서 다시 시작합니다.\n\n## 지금 준비할 서류·자료\n\n신분·거래 관계를 보여주는 서류와 금액이 적힌 화면을 함께 준비해 두면 대부분의 절차가 빨라집니다.\n\n파일은 날짜_항목 이름으로 저장하세요. 나중에 찾을 때 이름만 보고도 구분됩니다.\n\n## 다음 달에 다시 볼 것\n\n한 달 뒤 같은 항목을 다시 열어보면 처음에는 보이지 않던 차이가 보입니다. 그 차이가 다음 결정을 정해 줍니다.\n\n재확인 날짜를 달력에 넣어두면 잊지 않습니다. 알림은 하루 전에 맞춰 두세요.\n\n## 그다음 단계\n\n첫 단계를 끝냈다면 기록을 한 줄 남기세요. 다음에 같은 일을 할 때 그 한 줄이 체크리스트가 됩니다.\n\n기록이 쌓이면 판단이 빨라지고, 반대로 기록이 없으면 매번 같은 자리에서 다시 시작합니다.\n\n## 확인처와 링크\n\n아래 주소는 모두 실제로 열리는 곳입니다. 수치·조건은 이 화면에서 직접 확인하세요.\n\n- 국세청 홈택스: https://www.hometax.go.kr\n\n- 국세청 월세 세액공제 안내: https://www.nts.go.kr\n\n- 상품·가이드 모음: https://wewinjps.github.io/nighthawk-command/shop.html\n\n- 관련 상품: 월세 정산 계산 시트 — https://wewinjps.github.io/nighthawk-command/shop.html\n\n## 실행 순서 (오늘 20분)\n\n① 위 링크 중 공식 확인처를 연다 ② 내 숫자(금액·기간·조건)를 적는다 ③ 체크리스트 1번을 처리한다 ④ 결과 화면을 캡처해 저장한다.\n\n## 점검·증빙\n\n처리 뒤에는 화면 캡처와 처리 날짜를 남깁니다. 다음 달 같은 날 다시 열어 숫자가 달라졌는지 확인하세요. 증빙이 남아 있으면 나중에 다시 확인할 때 처음부터 시작하지 않아도 됩니다.\n\n이 글의 결론은 '한 번 표로 만들고, 매달 같은 표를 갱신하자'입니다. 표가 있으면 판단이 빨라지고, 없으면 매번 처음부터 고민합니다.\n\n이 글에는 제휴 링크가 포함될 수 있습니다. 링크를 통해 구매하시면 같은 가격에 일부 수수료가 지급됩니다(광고 표시).\n",
+      "cta": [
+        {
+          "label": "가이드 전체 보기",
+          "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"
+        },
+        {
+          "label": "월세 정산 계산 시트",
+          "url": "https://wewinjps.github.io/nighthawk-command/shop.html"
+        }
+      ],
+      "tags": [
+        "월세공제",
+        "세액공제",
+        "월세",
+        "연말정산"
+      ],
+      "est_min": 25,
+      "audience": "월세로 사는 직장인·사회초년생 구매자",
+      "artifact": "article",
+      "up": {
+        "site": "해당 판매·게시 사이트",
+        "how": "문안 확정 → 게시 → URL 저장",
+        "proof": "게시 URL",
+        "safety": {
+          "daily": "1일 1건",
+          "gap": "최소 30분",
+          "dedupe": "같은 문구·이미지 반복 금지",
+          "legal": "자체 제작·출처 표기·대가성 고지"
+        }
+      },
+      "made_at": "2026-12-18T02:17:27+09:00",
+      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/money.jpg",
+      "layout": {
+        "channel": "naver_blog",
+        "image": true,
+        "hero": false,
+        "cta": false,
+        "disclosure": false,
+        "split": 0,
+        "format": "상단이미지·팩트분할·진입로·고지"
+      },
+      "quality": {
+        "score": 90,
+        "pass": true,
+        "missing": [
+          "실행·점검 단계"
+        ],
+        "chars": 2983
+      },
+      "top50": "돈·재테크 (TOP50 테마)",
+      "gate": {
+        "personal": "ok",
+        "top50": "돈·재테크 (TOP50 테마)"
+      }
+    },
     {
       "id": "pr-ven-aimarket24-121802-12180207",
       "kind": "달러 틈새",
@@ -541,10 +1417,70 @@
         "split": 0,
         "format": "상단이미지·팩트분할·진입로·고지"
       }
+    },
+    {
+      "id": "yt-w1-happytree-2-12180217",
+      "kind": "싱글 곡",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "channel": "해피트리Music",
+      "wave": 1,
+      "wave_label": "1겹 — 초안·진단",
+      "title": "해피트리Music 싱글 — 「벽난로 옆」 후렴 설계·가사·코드 진행",
+      "body": "▸ 대표 이미지: https://wewinjps.github.io/nighthawk-command/assets/hero/money.jpg\n\n▸ 링크는 프로필·첫 댓글에서 (캡션 링크는 눌리지 않습니다)\n\n▸ 이어서 볼 곳\n- 👉 자세히 보기 — 전체 내용: https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g\n\n**채널** 해피트리Music · **형식** 싱글 1곡 (piano ballad · 보컬) · **가제** 「벽난로 옆」\n**목표** 배경음이 아니라 대중화를 노리는 곡. 후렴만 기억나도 성공, 한 번 더 듣고 싶으면 성공.\n\n**8마디 훅 설계**\n- 1~2마디: 4음 모티프만 제시(가사 없이). \n- 3~4마디: 같은 모티프를 3도 위로 한 번 더. \n- 5~8마디: 후렴 첫 소절로 넘기며 한 번 크게. **도-라-솔-미, 천천히 앉아 내려오는 4음** 이 지점이 킬링파트다.\n\n**코드 진행**\n| 구간 | 진행 | 비고 |\n|---|---|---|\n| 벌스 | D♭ – A♭/C – B♭m7 – G♭ | 4마디 반복, 마지막 마디는 변화음 |\n| 프리코러스 | D♭ – G♭ | 위로 올리는 두 마디 |\n| 코러스 | D♭ – A♭/C – B♭m7 – G♭ | 벌스와 같은 진행, 멜로디만 올린다 |\n| 브리지 | G♭ – D♭ | 조성을 반음 올려도 좋다 |\n\n**가사 초안(자체 창작)**\n1절\n- 식은 커피를 두 손에 쥐고\n- 오늘의 나를 천천히 접어\n- 서랍 맨 아래 넣어 두면\n- 내일의 내가 꺼내 볼 거야\n\n후렴\n- 한 걸음씩 늦어도 돼\n- 우린 같은 방향을 보고 있어\n\n**따라 부르기 쉬운 이유** 후렴 음역이 한 옥타브 안쪽이고, 같은 음을 두 번 반복하는 구간을 일부러 남긴다.\n\n**편곡** warm electric piano · vinyl noise · fireplace crackle. 2절부터 드럼(브러시) 합류, 브리지에서 전부 빼고 보컬(또는 멜로디)만, 마지막 후렴에 화음 겹침.\n**길이** 3:10~3:30 (숏츠·릴스에 쓰기 좋은 구간이 두 번 나온다)\n**믹스** 보컬 -14 LUFS 기준 앞으로, 리버브는 짧게.\n\n**15초 킬링파트** 후렴 1절(약 0:52~1:07) — 세로 영상용으로 따로 잘라 둔다.\n**숏츠 연결** 같은 회차 숏츠 카드와 묶어 올린다(롱폼 설명란에 숏츠, 숏츠에 롱폼 링크).\n\n**연출 디테일** 보컬은 1절에서 살짝 뒤로, 후렴에서 앞으로. 2절 마지막 두 마디에만 화음을 겁다. 드럼은 브러시만(스네어 강타 금지). 마스터는 -14 LUFS, 트루 피크 -1dB.\n\n**캡틴 AI 지시문 — 그대로 복사해 실행**\n> 역할 — 대중 가요 차트를 노리는 작곡가 겸 프로듀서.\n> 목표 — 「벽난로 옆」(piano ballad)을 **완성된 한 곡**으로 만든다. 후렴을 먼저 보여 주는 훅 편집까지 포함한다.\n> 입력 — 위 8마디 훅 설계·코드 진행표·가사 초안·편곡 지시.\n> 제약 — 멜로디·가사 자체 창작(기존곡·특정 가수 모방 0), 곡길이 3:10~3:30, 후렴 음역은 한 옥타브 안.\n> 출력 — ① 영문 곡 프롬프트 90~120단어 ② 가사 최종본(1절·후렴·2절·브리지) ③ 15초 킬링파트 타임코드 ④ 쇼츠 자막 2줄 ⑤ 썸네일 문구 3안.\n> 품질 기준 — (1) 후렴 첫 소절을 들은 사람이 다음 소절을 예상할 수 있고 (2) 두 번 듣면 따라 부를 수 있고 (3) 3초 훅 편집만 들어도 곡이 기억난다. 하나라도 빠지면 다시 만든다.\n> 자체 검수 — 후렴 음역이 한 옥타브를 넘지 않는가 / 같은 음 반복 구간이 있는가 / 가사에 구체적 장면이 있는가 / 타 작품과 멜로디가 겹치지 않는가 / 숏츠 15초가 그 자체로 완결되는가\n\n**음악 생성기 프롬프트(기본값)**\n`original piano ballad song, D♭ – A♭/C – B♭m7 – G♭, warm electric piano · vinyl noise · fireplace crackle, korean female vocal, clear diction, `\n`memorable 4-note hook, singable chorus in one octave, 3:20 length, warm mix, `\n`no copyrighted melody, no sample, no artist imitation`\n\n**검수** 멜로디·가사 자체 창작 · 특정 가수 모창 금지 · 기계식 TTS 내레이션 없음 · 후렴을 먼저 들려주는 편집(훅 3초)\n",
+      "cta": [
+        {
+          "label": "유튜브 스튜디오 열기",
+          "url": "https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g"
+        }
+      ],
+      "tags": [
+        "유튜브",
+        "싱글",
+        "작곡",
+        "훅"
+      ],
+      "est_min": 40,
+      "made_at": "2026-12-18T02:17:29+09:00",
+      "up": {
+        "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+        "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+        "proof": "영상 URL + 조회·구독",
+        "safety": {
+          "daily": "1일 1건",
+          "gap": "최소 30분",
+          "dedupe": "같은 문구·이미지 반복 금지",
+          "legal": "자체 제작·출처 표기·대가성 고지"
+        }
+      },
+      "quality": {
+        "score": 90,
+        "pass": true,
+        "missing": [
+          "실행·점검 단계"
+        ],
+        "chars": 2026
+      },
+      "field": "nighthawk",
+      "gate": {
+        "personal": "ok",
+        "top50": "제한 없음"
+      },
+      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/money.jpg",
+      "layout": {
+        "channel": "youtube",
+        "image": true,
+        "hero": true,
+        "cta": true,
+        "disclosure": false,
+        "split": 0,
+        "format": "상단이미지·팩트분할·진입로·고지"
+      },
+      "audience": "internal",
+      "artifact": "work-card"
     }
   ],
   "pop_templates": [],
-  "generated_at": "2026-12-18T02:08:03+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -564,15 +1500,6 @@
     "note": "POP 틀 창고는 최근 400종만 유지합니다. 새 틀은 주 1회(7일)에 3종만 만들고, 그 사이 회차는 기존 창고를 그대로 씁니다."
   },
   "global_radar": [
-    {
-      "at": "2026-12-16T12:57:49+09:00",
-      "domain": "달러 틈새",
-      "angle": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.microns.io",
-      "status": "제안"
-    },
     {
       "at": "2026-12-16T15:07:50+09:00",
       "domain": "안전 기본값",
@@ -833,21 +1760,30 @@
       "why_free": "0원·자체 창작",
       "where": "https://aimarket24.pro",
       "status": "제안"
+    },
+    {
+      "at": "2026-12-18T02:18:10+09:00",
+      "domain": "달러 틈새",
+      "angle": "🛍 AIMarket24 — AI 에이전트·n8n 워크플로 판매 1건 제출 패키지",
+      "first_step": "달러",
+      "why_free": "0원·자체 창작",
+      "where": "https://aimarket24.pro",
+      "status": "제안"
     }
   ],
   "global_radar_count": 200,
   "reports_index": [
     {
       "date": "2026-12-18",
-      "done": 24,
+      "done": 25,
       "done_exec": 5,
-      "done_auto": 16,
-      "queued": 13,
-      "produced": 25,
-      "produced_rounds": 25,
-      "runs": 16,
-      "quality_pass": 25,
-      "updated_at": "2026-12-18T02:08:03+09:00"
+      "done_auto": 17,
+      "queued": 15,
+      "produced": 28,
+      "produced_rounds": 28,
+      "runs": 17,
+      "quality_pass": 28,
+      "updated_at": "2026-12-18T02:18:10+09:00"
     },
     {
       "date": "2026-12-17",
@@ -936,25 +1872,25 @@
   ],
   "daily_report": {
     "date": "2026-12-18",
-    "updated_at": "2026-12-18T02:08:03+09:00",
+    "updated_at": "2026-12-18T02:18:10+09:00",
     "totals": {
-      "runs": 16,
-      "done": 24,
+      "runs": 17,
+      "done": 25,
       "done_exec": 5,
-      "done_auto": 16,
-      "queued": 13,
+      "done_auto": 17,
+      "queued": 15,
       "direct_live": 3,
-      "blocked_login": 7,
-      "produced": 25,
-      "produced_rounds": 25,
-      "rounds_sum_raw": 25,
-      "published": 8,
+      "blocked_login": 8,
+      "produced": 28,
+      "produced_rounds": 28,
+      "rounds_sum_raw": 28,
+      "published": 9,
       "listed": 7,
-      "pending_field": 37,
-      "quality_checked": 25,
-      "quality_pass": 25,
-      "queue_cards": 16,
-      "queue_quality_pass": 12
+      "pending_field": 39,
+      "quality_checked": 28,
+      "quality_pass": 28,
+      "queue_cards": 18,
+      "queue_quality_pass": 14
     },
     "done": [
       {
@@ -1282,21 +2218,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-18T00:39:23+09:00",
-        "key": "round:2026-12-18:39",
+        "key": "live:2026-12-18:catalog:138",
+        "at": "2026-12-18T02:18:10+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #39 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50090513127",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-18T00:48:24+09:00",
         "key": "round:2026-12-18:48",
@@ -1428,6 +2366,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50109475771",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-18T02:18:10+09:00",
+        "key": "round:2026-12-18:138",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #138 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50111638268",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -1447,7 +2397,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 1,
+        "rounds": 2,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -1507,6 +2457,48 @@
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "블로그·SNS",
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      },
+      {
+        "at": "2026-12-18T02:17:29+09:00",
+        "category": "youtube",
+        "track": "해피트리Music",
+        "title": "해피트리Music 싱글 — 「벽난로 옆」 후렴 설계·가사·코드 진행",
+        "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+        "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+        "proof": "영상 URL + 조회·구독",
+        "score": 90,
+        "safety": {
+          "daily": "1일 1건",
+          "gap": "최소 30분",
+          "dedupe": "같은 문구·이미지 반복 금지",
+          "legal": "자체 제작·출처 표기·대가성 고지"
+        },
+        "status": "업로드 대기",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "at": "2026-12-18T02:17:27+09:00",
+        "category": "content",
+        "track": "블로그·SEO 가이드",
+        "title": "월세 세액공제 — 계약서에 없는 한 줄이 결정한다 (체크리스트 포함)",
+        "site": "해당 판매·게시 사이트",
+        "how": "문안 확정 → 게시 → URL 저장",
+        "proof": "게시 URL",
+        "score": 90,
+        "safety": {
+          "daily": "1일 1건",
+          "gap": "최소 30분",
+          "dedupe": "같은 문구·이미지 반복 금지",
+          "legal": "자체 제작·출처 표기·대가성 고지"
+        },
+        "status": "로그인 필요",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "캡틴",
+        "blocked": "티스토리",
         "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
       },
       {
@@ -1747,32 +2739,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-18T00:39:23+09:00",
-        "slot": 39,
-        "runner": "github-actions",
-        "items": 0,
-        "counts": {
-          "total": 0
-        },
-        "quality": {
-          "scored": 0,
-          "passed": 0,
-          "rate": 0
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 0,
-          "⑧ 글로벌 무인자동화 발굴": 0,
-          "⑩ 글로벌 달러 틈새 7곳": 0,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2026-12-18T00:48:24+09:00",
         "slot": 48,
@@ -2067,6 +3033,35 @@
           "① 쿠팡파트너스 2트랙 18종": 0,
           "② 블로그·티스토리·영문블로그": 0,
           "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 1,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-18T02:18:10+09:00",
+        "slot": 138,
+        "runner": "github-actions",
+        "items": 3,
+        "counts": {
+          "content": 1,
+          "youtube": 1,
+          "growth": 1,
+          "total": 3
+        },
+        "quality": {
+          "scored": 3,
+          "passed": 3,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 1,
+          "③ 유튜브 3채널": 1,
           "④ 전자책·디지털스토어": 0,
           "⑤ 고상금 공모전": 0,
           "⑥ 영업·제휴·B2B": 0,
