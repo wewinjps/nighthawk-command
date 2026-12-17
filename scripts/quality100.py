@@ -252,6 +252,31 @@ def score100(it):
             got = min(got, 88)
             missing.append("1등 프리미엄 미달 — " + ", ".join(pg.get("missing") or [])[:4])
 
+    # ── 전자책 구성 게이트 (2026-12-16 대표 지시 #42438·#42472) ──────────────────
+    #   "지금 그애들 발행하는 전자책들 형편없던데" · "남들이 상품화해서 올려서 잘 팔리는 수준으로"
+    #   전자책·가이드 카드는 단순 요약 나열 금지 — ① 문제 정의·핵심 수치 ② 전후 비교표/계산 공식
+    #   ③ 실제 사례 3건 이상(성공/실패) ④ 실행 체크리스트·스크립트/양식 + 표지·PDF 패키지가
+    #   모두 있어야 100점(하나라도 빠지면 88점 상한 → 재생성 대상). 본문 PDF 자체의 검사는 ebook_gate.py.
+    _eg_txt = str(it.get("title") or "") + " " + str(it.get("kind") or "") + " " + str(it.get("track") or "")
+    if str(it.get("category") or "") in ("storefront", "store", "ebook") and re.search(
+            r"전자책|ebook|PDF\s*전자책|가이드북|실전\s*가이드", _eg_txt, re.I):
+        eg_missing = []
+        if not re.search(r"문제|상황", body):
+            eg_missing.append("① 문제 정의")
+        if len(set(re.findall(r"\d[\d,.]*\s*(?:만원|원|%|점|년|개월)", body))) < 8:
+            eg_missing.append("② 핵심 수치")
+        if not re.search(r"비교표|비교\s*표|계산\s*공식|계산식|손익분기|전\s*후|전·후|→", body):
+            eg_missing.append("② 비교표/계산 공식")
+        if len(set(re.findall(r"사례\s*\d+|[A-J]씨", body))) < 3:
+            eg_missing.append("③ 사례 3건 이상")
+        if not (re.search(r"체크리스트|□", body) and re.search(r"스크립트|양식|워크시트|캘린더", body)):
+            eg_missing.append("④ 체크리스트·스크립트/양식")
+        if not re.search(r"표지|썸네일|미리보기", txt):
+            eg_missing.append("⑥ 표지+PDF 패키지")
+        if eg_missing:
+            got = min(got, 88)
+            missing.append("전자책 구성 미달 — " + ", ".join(eg_missing[:4]))
+
     # ── 레이아웃 게이트 (2026-12-16 대표 지시 #41701) ─────────────────────────────
     #   "팔려는제품 대표이미지가 상단에 · 클릭하면 바로구매 가능 진입로 · 팩트를 나눠 보기쉽게
     #    · 모든게 그사이트규정에 맞게" — 이 네 가지가 없으면 100점이 아니다(발행하지 않는다).

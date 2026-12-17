@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-13T07:52:58+09:00",
+  "updated_at": "2026-12-17T05:01:08+09:00",
   "channels": {
     "youtube": {
       "label": "YouTube (Haebom Studio)",
@@ -10,8 +10,12 @@
         "youtube.readonly"
       ],
       "cost": "0원",
-      "ready": false,
-      "error": "키 없음(YOUTUBE_CLIENT_ID)"
+      "ready": true,
+      "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
+      "title": "Haebom Studio",
+      "subscribers": "2",
+      "videos": "42",
+      "token_env": "YOUTUBE_REFRESH_TOKEN"
     },
     "pinterest": {
       "label": "Pinterest (moneyarchivelab)",
@@ -37,6 +41,36 @@
       "cost": "0원",
       "ready": false,
       "error": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)"
+    },
+    "facebook": {
+      "label": "Facebook (머니아카이브랩 페이지)",
+      "api": "Graph API v21.0",
+      "scopes": [
+        "pages_show_list",
+        "instagram_basic",
+        "instagram_content_publish",
+        "pages_read_engagement",
+        "pages_manage_posts",
+        "public_profile"
+      ],
+      "cost": "0원",
+      "ready": true,
+      "page_id": "1507113559152434",
+      "page_name": "머니아카이브랩",
+      "followers": 0,
+      "missing": [],
+      "hint": ""
+    },
+    "threads": {
+      "label": "Threads (@hamster.711739)",
+      "api": "Threads API v1.0",
+      "scopes": [
+        "threads_basic",
+        "threads_content_publish"
+      ],
+      "cost": "0원",
+      "ready": false,
+      "error": "키 없음(THREADS_ACCESS_TOKEN)"
     }
   },
   "rule": "공식 API만. 키는 Secrets·vault 에만. 1회 1건·채널별 하루 상한."

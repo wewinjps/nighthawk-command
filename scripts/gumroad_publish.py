@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""검로드(Gumroad) 신상품 0원 자동 등록 — 대빵 AI(스토어) 오늘 실적을 여는 채널.
+"""검로드(Gumroad) 신상품 0원 자동 등록 + 판매 페이지 고급화 — 대빵 AI(스토어) 오늘 실적을 여는 채널.
 
-왜 필요한가 (2026-12-16 대표 지시 #42005 "대빵 0건 막힘 뚫어라")
+왜 필요한가 (2026-12-16 대표 지시 #42005 "대빵 0건 막힘 뚫어라" · #42438 "전자책 형편없던데")
   대빵 AI 가 만든 전자책은 크티·부크크에만 올라가고 글로벌 판매 채널인 Gumroad 에는
   새 상품이 올라가지 않아, 대빵의 오늘 실적이 0건이었다.
   Gumroad 는 공식 API(0원) 로 상품 생성·파일 첨부·즉시 게시를 지원한다 — 키 하나면 된다.
+  그런데 첫 등록 때는 표지·미리보기 이미지 없이 3줄 설명만 올라가 판매 페이지가 허술했다.
+  이제 모든 전자책(ebook) 상품은:
+    · ebook_gate 통과(완결형 본문 + 전환형 상세 설명 + 표지/미리보기/썸네일)을 먼저 검사하고
+    · 표지·히어로·미리보기 3쪽·정사각 썸네일을 Gumroad API(/direct_uploads → /covers, /thumbnail)로 첨부하며
+    · additional_details(형식·쪽수·기준일·언어)와 풍부한 description_html 을 함께 올린다.
+  이미 게시된 상품은 `--enhance` 로 같은 내용을 덮어씌워 고급화한다.
 
 키(GUMROAD_ACCESS_TOKEN)는 vault 에만 있다(저장소·화면·로그 값 0건).
   · GitHub Actions 에는 이 env 가 없어(워크플로 env 는 수정 불가) 조용히 건너뛴다(exit 0).
@@ -13,25 +19,23 @@
 
 사용
     python3 scripts/gumroad_publish.py --status
+    python3 scripts/gumroad_publish.py --gate
     python3 scripts/gumroad_publish.py --dry
     python3 scripts/gumroad_publish.py --publish --max 1
-
-하는 일
-  1. data/gumroad-queue.json 의 아직 안 올린 후보 1건을 고른다(같은 제목이 이미 Gumroad 상품이면 건너뜀)
-  2. PDF 를 4단계로 업로드: /v2/files/presign → S3 PUT(ETag) → /v2/files/complete → files[][url]
-  3. POST /v2/products 로 새 상품 생성(즉시 게시) → short_url 확보
-  4. data/platform-rate-guard.json 의 'store'(대빵 소유)에 기록 → results-ledger 가 'Gumroad' 실적으로 집계
-  5. data/gumroad-publish.json 에 결과(상품 ID·URL·시각) 저장. 실패는 이유를 남기고 다음 후보에 영향 없음.
+    python3 scripts/gumroad_publish.py --enhance [--max 4] [--rebuild-covers]
 """
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
+import mimetypes
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
-import urllib.error
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +45,13 @@ KST = timezone(timedelta(hours=9))
 QUEUE = os.path.join(DATA, "gumroad-queue.json")
 LOG = os.path.join(DATA, "gumroad-publish.json")
 API = "https://api.gumroad.com/v2"
-WS = os.path.abspath(os.path.join(ROOT, "..", ".."))     # /workspace (상품 PDF 원본 위치)
+WS = os.path.abspath(os.path.join(ROOT, "..", ".."))     # /workspace (상품 PDF·이미지 원본 위치)
+
+sys.path.insert(0, HERE)
+try:
+    import ebook_gate as EG
+except Exception:                                            # noqa: BLE001 - 게이트가 없으면 최소 검사만
+    EG = None
 
 
 def now() -> datetime:
@@ -69,11 +79,17 @@ def token() -> str:
     return (os.environ.get("GUMROAD_ACCESS_TOKEN") or "").strip()
 
 
-def api_post(path: str, fields, timeout: int = 60) -> dict:
-    """x-www-form-urlencoded POST → JSON dict. fields 는 (key, value) 순서쌍 리스트."""
-    data = urllib.parse.urlencode(fields).encode("utf-8")
-    req = urllib.request.Request(API + path, data=data, method="POST",
-                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
+def _abs(path: str) -> str:
+    if not path:
+        return ""
+    return path if os.path.isabs(path) else os.path.join(WS, path)
+
+
+def _req(method: str, path: str, fields=None, timeout: int = 60) -> dict:
+    data = urllib.parse.urlencode(fields or []).encode("utf-8")
+    headers = {"Content-Type": "application/x-www-form-urlencoded"} if fields is not None else {}
+    url = API + path
+    req = urllib.request.Request(url, data=data if fields is not None else None, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8", "ignore") or "{}")
@@ -89,6 +105,37 @@ def api_post(path: str, fields, timeout: int = 60) -> dict:
         return {"success": False, "message": f"{type(e).__name__}: {e}"[:200]}
 
 
+def api_post(path: str, fields, timeout: int = 60) -> dict:
+    """x-www-form-urlencoded POST → JSON dict. fields 는 (key, value) 순서쌍 리스트."""
+    return _req("POST", path, fields, timeout)
+
+
+def api_put(path: str, fields, timeout: int = 60) -> dict:
+    return _req("PUT", path, fields, timeout)
+
+
+def api_delete(path: str, fields=None, timeout: int = 60) -> dict:
+    return _req("DELETE", path, fields if fields is not None else [], timeout)
+
+
+def api_get(path: str, params=None, timeout: int = 60) -> dict:
+    url = API + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8", "ignore") or "{}")
+    except urllib.error.HTTPError as e:
+        return {"success": False, "message": f"HTTP {e.code} {e.read().decode('utf-8', 'ignore')[:200]}"}
+    except Exception as e:                                   # noqa: BLE001
+        return {"success": False, "message": f"{type(e).__name__}: {e}"[:200]}
+
+
+def get_product(tok: str, product_id: str) -> dict:
+    return api_get(f"/products/{product_id}", {"access_token": tok})
+
+
+# ── 파일 업로드(4단계 멀티파트) ─────────────────────────────────────────────
 def upload_file(tok: str, path: str) -> dict:
     """PDF 1개 업로드 → {'ok', 'file_url', 'error'} (Gumroad 4단계 멀티파트)."""
     size = os.path.getsize(path)
@@ -123,6 +170,147 @@ def upload_file(tok: str, path: str) -> dict:
     return {"ok": True, "file_url": done.get("file_url", ""), "size": size}
 
 
+# ── 이미지 업로드(표지·미리보기·썸네일) ───────────────────────────────────────
+def upload_image(tok: str, path: str) -> dict:
+    """이미지 1장을 direct upload → {'ok','signed_id','error'} (Gumroad covers/thumbnail 용)."""
+    p = _abs(path)
+    if not p or not os.path.isfile(p):
+        return {"ok": False, "error": f"이미지 없음: {path}"}
+    blob = open(p, "rb").read()
+    if len(blob) > 40 * 1024 * 1024:
+        return {"ok": False, "error": f"이미지 40MB 초과: {path}"}
+    name = os.path.basename(p)
+    mime = mimetypes.guess_type(name)[0] or "image/jpeg"
+    md5 = base64.b64encode(hashlib.md5(blob).digest()).decode()
+    res = api_post("/direct_uploads", [("access_token", tok), ("blob[filename]", name),
+                                       ("blob[byte_size]", str(len(blob))), ("blob[checksum]", md5),
+                                       ("blob[content_type]", mime)])
+    du = res.get("direct_upload") if isinstance(res.get("direct_upload"), dict) else None
+    sid = res.get("signed_id")
+    if not (sid and du and du.get("url")):
+        return {"ok": False, "error": "direct_uploads: " + str(res.get("message") or res)[:200]}
+    headers = {str(k): str(v) for k, v in (du.get("headers") or {}).items()}
+    headers.setdefault("Content-Type", mime)
+    req = urllib.request.Request(du["url"], data=blob, method="PUT", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            if r.status not in (200, 201, 204):
+                return {"ok": False, "error": f"direct upload HTTP {r.status}"}
+    except Exception as e:                                   # noqa: BLE001
+        return {"ok": False, "error": f"direct upload PUT: {type(e).__name__} {e}"[:200]}
+    return {"ok": True, "signed_id": sid, "name": name, "bytes": len(blob)}
+
+
+def attach_cover(tok: str, product_id: str, path: str) -> dict:
+    """표지/미리보기 이미지를 상품 cover 로 첨부한다."""
+    up = upload_image(tok, path)
+    if not up.get("ok"):
+        return up
+    res = api_post(f"/products/{product_id}/covers", [("access_token", tok), ("signed_blob_id", up["signed_id"])])
+    if not res.get("success"):
+        return {"ok": False, "error": "covers: " + str(res.get("message") or res)[:200]}
+    return {"ok": True, "covers": res.get("covers") or [], "main_cover_id": res.get("main_cover_id")}
+
+
+def attach_thumbnail(tok: str, product_id: str, path: str) -> dict:
+    """정사각 썸네일(≥600×600, <5MB)을 상품 thumbnail 로 설정한다."""
+    up = upload_image(tok, path)
+    if not up.get("ok"):
+        return up
+    res = api_post(f"/products/{product_id}/thumbnail", [("access_token", tok), ("signed_blob_id", up["signed_id"])])
+    if not res.get("success"):
+        return {"ok": False, "error": "thumbnail: " + str(res.get("message") or res)[:200]}
+    th = res.get("thumbnail") or {}
+    return {"ok": True, "url": th.get("url", ""), "guid": th.get("guid", "")}
+
+
+def delete_cover(tok: str, product_id: str, cover_id: str) -> dict:
+    return api_delete(f"/products/{product_id}/covers/{cover_id}", [("access_token", tok)])
+
+
+# ── 게이트 ──────────────────────────────────────────────────────────────────
+def is_gated(item: dict) -> bool:
+    """ebook 또는 이미지 세트가 붙은 상품은 전자책 게이트를 적용한다."""
+    return str(item.get("kind") or "") == "ebook" or bool(item.get("cover_images"))
+
+
+def gate_of(item: dict) -> dict:
+    if not is_gated(item):
+        return {"ok": True, "skipped": True, "missing": []}
+    if EG is None:
+        return {"ok": True, "skipped": True, "missing": [], "note": "ebook_gate 모듈 없음"}
+    return EG.check_item(item)
+
+
+def gate_error(g: dict) -> str:
+    return "ebook_gate 미달: " + "; ".join((g.get("missing") or [])[:4])
+
+
+# ── 상품 필드 ────────────────────────────────────────────────────────────────
+def listing_fields(tok: str, item: dict) -> list:
+    """PUT/POST 공통 — 설명·additional_details·태그."""
+    fields = [("access_token", tok), ("description", str(item.get("description_html") or ""))]
+    for d in (item.get("additional_details") or []):
+        if isinstance(d, dict) and d.get("name"):
+            fields.append(("additional_details[][name]", str(d.get("name"))))
+            fields.append(("additional_details[][value]", str(d.get("value") or "")))
+    for tag in (item.get("tags") or []):
+        fields.append(("tags[]", str(tag)))
+    return fields
+
+
+def _cover_list(item: dict) -> list:
+    return [c for c in (item.get("cover_images") or []) if c]
+
+
+def attach_listing_images(tok: str, product_id: str, item: dict, rebuild: bool = False) -> dict:
+    """표지·미리보기 cover 와 썸네일을 첨부(또는 rebuild)하고 결과를 돌려준다."""
+    out = {"covers_added": 0, "covers_deleted": 0, "thumbnail": False, "errors": []}
+    prod = (get_product(tok, product_id).get("product") or {})
+    have = prod.get("covers") or []
+    want = _cover_list(item)
+    if rebuild and have:
+        for c in have:
+            cid = c.get("id")
+            if cid:
+                r = delete_cover(tok, product_id, cid)
+                if r.get("success"):
+                    out["covers_deleted"] += 1
+        have = []
+    if want and not have:
+        for path in want:
+            r = attach_cover(tok, product_id, path)
+            if r.get("ok"):
+                out["covers_added"] += 1
+            else:
+                out["errors"].append(r.get("error", "cover attach 실패"))
+        # 순서 고정 — 원하는 순서의 cover id 로 PUT cover_ids[]
+        chk = (get_product(tok, product_id).get("product") or {})
+        covers_now = chk.get("covers") or []
+        if covers_now:
+            ids = [c.get("id") for c in covers_now if c.get("id")]
+            # 우리가 보낸 순서대로 id 를 다시 맞추기 위해 original_url 끝의 파일명으로 매칭
+            want_names = [os.path.basename(p) for p in want]
+            ordered = []
+            for nm in want_names:
+                for c in covers_now:
+                    if nm in str(c.get("original_url") or "") and c.get("id") not in ordered:
+                        ordered.append(c.get("id"))
+                        break
+            if ordered and len(ordered) == len(covers_now) and ordered != ids:
+                api_put(f"/products/{product_id}", [("access_token", tok)] + [("cover_ids[]", i) for i in ordered])
+    thumb_path = item.get("thumbnail_image") or ""
+    chk2 = (get_product(tok, product_id).get("product") or {})
+    if thumb_path and (rebuild or not chk2.get("thumbnail_url")):
+        tr = attach_thumbnail(tok, product_id, thumb_path)
+        if tr.get("ok"):
+            out["thumbnail"] = True
+        else:
+            out["errors"].append(tr.get("error", "thumbnail 실패"))
+    return out
+
+
+# ── 등록·고급화 ──────────────────────────────────────────────────────────────
 def existing_names(tok: str) -> set[str]:
     try:
         req = urllib.request.Request(API + "/products?" + urllib.parse.urlencode({"access_token": tok}))
@@ -145,30 +333,29 @@ def record_store(item: dict, url: str) -> None:
 
 
 def publish_one(tok: str, item: dict, dry: bool = False) -> dict:
-    pdf = item.get("file") or ""
-    if not os.path.isabs(pdf):
-        pdf = os.path.join(WS, pdf)
+    pdf = _abs(item.get("file") or "")
     if not os.path.isfile(pdf):
         return {"ok": False, "error": f"PDF 없음: {pdf}"}
+    g = gate_of(item)
+    if not g.get("ok"):
+        return {"ok": False, "error": gate_error(g), "gate": {"score": g.get("score"), "missing": g.get("missing")}}
     desc = item.get("description_html") or f"<p>{item.get('title', '')}</p>"
     if dry:
         return {"ok": True, "dry": True, "title": item.get("title"), "pdf": pdf,
-                "size": os.path.getsize(pdf)}
+                "size": os.path.getsize(pdf), "gate_score": g.get("score"),
+                "covers": len(_cover_list(item)), "thumbnail": bool(item.get("thumbnail_image"))}
     up = upload_file(tok, pdf)
     if not up.get("ok"):
         return up
     fields = [
         ("access_token", tok), ("native_type", "digital"),
         ("name", item.get("title") or "MoneyArchiveLab"),
-        ("description", desc),
         ("price", str(int(item.get("price_cents") or 700))),
         ("price_currency_type", item.get("currency") or "usd"),
         ("custom_permalink", item.get("slug") or ""),
         ("published", "true"),
         ("files[][url]", up["file_url"]),
-    ]
-    for tag in (item.get("tags") or []):
-        fields.append(("tags[]", str(tag)))
+    ] + [f for f in listing_fields(tok, item) if f[0] != "access_token"]
     res = api_post("/products", fields)
     if not res.get("success"):
         return {"ok": False, "error": "product: " + str(res.get("message") or res)[:200], "file_url": up.get("file_url")}
@@ -176,41 +363,138 @@ def publish_one(tok: str, item: dict, dry: bool = False) -> dict:
     url = prod.get("short_url") or ""
     # 즉시 게시가 막혀 draft 로 저장되면 한 번 더 공개를 시도한다(막힌 이유는 warning 에 남는다).
     if prod and not prod.get("published") and prod.get("id"):
-        en = api_post(f"/products/{prod.get('id')}/enable", [("access_token", tok)])
+        en = api_put(f"/products/{prod.get('id')}/enable", [("access_token", tok)])
         if en.get("success"):
             prod = en.get("product") or prod
             url = prod.get("short_url") or url
-    return {"ok": bool(url), "url": url, "product_id": prod.get("id", ""),
+    pid = prod.get("id", "")
+    imgs = {"covers_added": 0, "thumbnail": False, "errors": []}
+    if pid:
+        imgs = attach_listing_images(tok, pid, item, rebuild=False)
+    return {"ok": bool(url), "url": url, "product_id": pid,
             "published": bool(prod.get("published")),
             "warning": prod.get("warning") or res.get("warning") or "",
-            "file_url": up.get("file_url", "")}
+            "file_url": up.get("file_url", ""), "gate_score": g.get("score"),
+            "covers_added": imgs.get("covers_added", 0), "thumbnail": imgs.get("thumbnail", False),
+            "image_errors": imgs.get("errors", [])}
+
+
+def enhance_one(tok: str, item: dict, product_id: str, rebuild_covers: bool = False, dry: bool = False) -> dict:
+    """이미 게시된 상품의 설명·부가정보·태그를 갱신하고 표지/미리보기/썸네일을 붙인다."""
+    if not product_id:
+        return {"ok": False, "error": "product_id 없음"}
+    g = gate_of(item)
+    if not g.get("ok"):
+        return {"ok": False, "error": gate_error(g), "gate": {"score": g.get("score"), "missing": g.get("missing")}}
+    if dry:
+        return {"ok": True, "dry": True, "product_id": product_id, "gate_score": g.get("score"),
+                "covers": len(_cover_list(item)), "thumbnail": bool(item.get("thumbnail_image"))}
+    res = api_put(f"/products/{product_id}", listing_fields(tok, item))
+    if not res.get("success"):
+        return {"ok": False, "error": "product update: " + str(res.get("message") or res)[:200]}
+    imgs = attach_listing_images(tok, product_id, item, rebuild=rebuild_covers)
+    chk = get_product(tok, product_id).get("product") or {}
+    covers = chk.get("covers") or []
+    return {"ok": True, "product_id": product_id, "url": chk.get("short_url") or "",
+            "published": bool(chk.get("published")),
+            "description_chars": len(str(chk.get("description") or "")),
+            "covers_total": len(covers), "covers_added": imgs.get("covers_added", 0),
+            "covers_deleted": imgs.get("covers_deleted", 0),
+            "thumbnail_url": chk.get("thumbnail_url") or "", "thumbnail": imgs.get("thumbnail", False),
+            "image_errors": imgs.get("errors", []), "gate_score": g.get("score"),
+            "additional_details": chk.get("additional_details") or [],
+            "warning": res.get("warning") or ""}
+
+
+def _done_records(log: dict) -> dict:
+    """실제 게시 완료(ok·비-dry·enhance 아님) 기록 → {id: product_id}."""
+    out = {}
+    for i in (log.get("items") or []):
+        if i.get("ok") and not i.get("dry") and i.get("op") != "enhance" and i.get("id"):
+            if i.get("product_id"):
+                out.setdefault(str(i["id"]), str(i["product_id"]))
+            else:
+                out.setdefault(str(i["id"]), "")
+    return out
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="검로드 신상품 0원 자동 등록(대빵 AI 스토어)")
+    ap = argparse.ArgumentParser(description="검로드 신상품 0원 자동 등록 + 판매 페이지 고급화(대빵 AI 스토어)")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--gate", action="store_true", help="queue 전체를 ebook_gate 로 감사")
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--enhance", action="store_true", help="이미 게시된 상품의 판매 페이지를 고급화")
+    ap.add_argument("--rebuild-covers", action="store_true", help="기존 cover 를 지우고 다시 첨부")
     ap.add_argument("--max", type=int, default=1)
     a = ap.parse_args()
 
     tok = token()
     log = load(LOG, {"schema": 1, "items": [], "days": {}, "updated_at": ""})
-    # dry(모의) 기록은 '등록 완료'로 치지 않는다 — 실제 게시(ok 이고 dry 아님)만 완료로 센다.
-    done_ids = {str(i.get("id") or "") for i in (log.get("items") or [])
-                if i.get("ok") and not i.get("dry")}
+    done_map = _done_records(log)                                # id -> product_id
     q = load(QUEUE, {"items": []})
-    cands = [x for x in (q.get("items") or []) if x.get("id") not in done_ids]
+    all_items = q.get("items") or []
+    cands = [x for x in all_items if str(x.get("id") or "") not in done_map]
 
-    if a.status or not (a.dry or a.publish):
+    if a.gate:
+        if EG is None:
+            print("ebook_gate 없음")
+            return 1
+        res = EG.audit(write=True)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0 if res.get("ok") else 1
+
+    if a.status or not (a.dry or a.publish or a.enhance):
+        gate_summary = {}
+        if EG is not None:
+            try:
+                g = EG.audit(write=False)
+                gate_summary = {"ok": g.get("ok"), "passed": g.get("passed"), "count": g.get("count")}
+            except Exception:                                # noqa: BLE001
+                pass
         print(json.dumps({"ok": True, "token": bool(tok), "queue": len(cands),
-                          "done_total": len(done_ids), "recent": (log.get("items") or [])[:3],
+                          "done_total": len(done_map), "enhanceable": len(done_map),
+                          "gate": gate_summary,
+                          "recent": (log.get("items") or [])[:3],
                           "note": "GUMROAD_ACCESS_TOKEN 없음 — 피클 셸(vault)에서만 실행" if not tok else ""},
                          ensure_ascii=False, indent=1)[:2000])
         return 0
     if not tok:
         print("GUMROAD_ACCESS_TOKEN 없음 — 건너뜀(0원·키 없음)")
         return 0
+
+    if a.enhance:
+        by_id = {str(x.get("id")): x for x in all_items}
+        targets = [(i, by_id[i]) for i in done_map if i in by_id]
+        sent, failed = 0, 0
+        for iid, item in targets:
+            if sent + failed >= max(1, a.max):
+                break
+            pid = done_map[iid] or str(item.get("product_id") or "")
+            r = enhance_one(tok, item, pid, rebuild_covers=a.rebuild_covers, dry=a.dry)
+            rec = {"at": now().isoformat(timespec="seconds"), "op": "enhance", "id": iid,
+                   "title": item.get("title"), "product_id": pid,
+                   "ok": bool(r.get("ok")), "dry": bool(a.dry),
+                   "url": r.get("url", ""), "covers_total": r.get("covers_total"),
+                   "covers_added": r.get("covers_added"), "thumbnail": r.get("thumbnail"),
+                   "thumbnail_url": r.get("thumbnail_url", ""), "gate_score": r.get("gate_score"),
+                   "description_chars": r.get("description_chars"),
+                   "error": r.get("error", ""), "image_errors": r.get("image_errors", [])}
+            log.setdefault("items", []).insert(0, rec)
+            log["items"] = log["items"][:120]
+            log["updated_at"] = now().isoformat(timespec="seconds")
+            print(json.dumps(rec, ensure_ascii=False))
+            if r.get("ok") and not a.dry:
+                sent += 1
+            elif not r.get("ok"):
+                failed += 1
+            save(LOG, log)
+            if a.dry:
+                break
+        save(LOG, log)
+        print(f"[gumroad] 고급화 완료 {sent}건 · 실패 {failed}건")
+        return 0
+
     if not cands:
         print("등록할 후보 없음(큐 소진)")
         return 0
@@ -231,9 +515,11 @@ def main() -> int:
         rec = {"at": now().isoformat(timespec="seconds"), "id": item.get("id"), "title": title,
                "ok": bool(r.get("ok")), "url": r.get("url", ""), "product_id": r.get("product_id", ""),
                "published": r.get("published"), "warning": r.get("warning", ""),
-               "error": r.get("error", ""), "dry": bool(a.dry)}
+               "error": r.get("error", ""), "dry": bool(a.dry),
+               "gate_score": r.get("gate_score"), "covers_added": r.get("covers_added"),
+               "thumbnail": r.get("thumbnail"), "image_errors": r.get("image_errors", [])}
         log.setdefault("items", []).insert(0, rec)
-        log["items"] = log["items"][:100]
+        log["items"] = log["items"][:120]
         log["updated_at"] = now().isoformat(timespec="seconds")
         if r.get("ok") and not a.dry:
             day = now().strftime("%Y-%m-%d")
