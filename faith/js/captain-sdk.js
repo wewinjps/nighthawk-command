@@ -1,4 +1,4 @@
-/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v2.0 / 2026-12-17 · CAPTAIN Ω Phase 2)
+/* 👑 captain-sdk.js — 캡틴 Agent OS 공용 SDK (v2.1 / 2026-12-17 · CAPTAIN Ω ULTIMATE)
  *
  * 66 커맨드센터 · 61/63 대빵·믿음 · 62/64 나이트·새벽 · 65 세계 · 돈줄 · 마트팝 · 국시집이
  * 같은 코어(/api/captain/core)를 안전하게 부른다. 키는 없다 — 서버에만 있다.
@@ -14,6 +14,10 @@
  *   · creative({prompt, kind, n})     Best-of-N + 프롬프트 보완(문안/이미지)
  *   · pipeline({goal, image})         조사 → 문안 → (이미지) 앱 간 협업
  *   · league() / bench(role)          역할별 모델 순위표 · 자동 벤치
+ *   · registry() / addProvider(cand)  Provider Mesh · Tool Registry (새 무료 AI/툴 꽂기)
+ *   · strategy()                      Strategy Memory — 어떤 전략·모델이 통했나
+ *   · hunter() / hunterTest(provider) Free Hunter — 무료 후보 시험(통과하면 자동 등록)
+ *   · selftest()                      Self-Test(LLM 0회) — 배포 직후 카나리
  *   · watch(id, cb)                   작업이 끝날 때까지 폴링(진행률 포함)
  *
  * 원칙
@@ -29,8 +33,8 @@
 
   var SCRIPT = d.currentScript || null;
   var S = {
-    version: "2.0",
-    build: "2026-12-17-captain-omega-phase2",
+    version: "2.1",
+    build: "2026-12-17-captain-omega-ultimate",
     base: "https://donjul-api.onrender.com",
     app: "captain-command",
     booted: false,
@@ -164,6 +168,12 @@
   }
 
   function league() { return withRetry("/league", undefined, 15000); }
+  function registry() { return withRetry("/registry", undefined, 15000); }
+  function addProvider(cand) { return withRetry("/registry/provider", cand || {}, 60000); }
+  function strategy() { return withRetry("/strategy", undefined, 15000); }
+  function hunter() { return withRetry("/hunter", undefined, 15000); }
+  function hunterTest(provider) { return withRetry("/hunter/test", { provider: provider || "" }, 90000); }
+  function selftest() { return withRetry("/selftest", undefined, 40000); }
   function bench(role) { return withRetry("/league/bench", { role: role || "", limit: 2 }, 120000); }
   function webHealth() { return withRetry("/web/health", undefined, 25000); }
 
@@ -254,6 +264,8 @@
     ask: ask, verify: verify, cross: cross, scan: scan, guardUrl: guardUrl, bus: bus,
     web: web, browser: browser, creative: creative, pipeline: pipeline,
     league: league, bench: bench, webHealth: webHealth,
+    registry: registry, addProvider: addProvider, strategy: strategy,
+    hunter: hunter, hunterTest: hunterTest, selftest: selftest,
     base: function () { return S.base; }, app: function () { return S.app; }
   };
 
