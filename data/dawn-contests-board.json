@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T12:08:20+09:00",
+ "updated_at": "2026-12-17T12:19:33+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 42,
-  "priority": 11,
+  "total": 43,
+  "priority": 12,
   "awaiting_approval": 2,
-  "ready_for_creation": 6,
+  "ready_for_creation": 7,
   "blocked": 6,
   "done": 17,
   "by_status": {
+   "ready_for_creation": 7,
    "submitted": 15,
-   "ready_for_creation": 6,
    "blocked_waiting_consent": 1,
    "ready_for_submission": 3,
    "submitted_partial": 2,
@@ -28,8 +28,8 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 4,
-   "ready_for_creation": 1,
+   "assigned": 5,
+   "ready_for_creation": 2,
    "awaiting_approval": 1,
    "ready_for_submission": 2,
    "top": {
@@ -68,8 +68,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 6,
-   "ready_for_creation": 4,
+   "assigned": 7,
+   "ready_for_creation": 5,
    "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-17T12:08:20+09:00",
+ "generated_at": "2026-12-17T12:19:33+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -369,6 +369,24 @@
    "approved": false,
    "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송",
    "packet": "deliverables/contests/레드버튼-보드게임/"
+  },
+  {
+   "id": "dobogo-ai-series-ep02-2027",
+   "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-30T23:59:00+09:00",
+   "d_day": "D-13",
+   "prize_krw": 39000000,
+   "prize_text": "Dobogó 시리즈 후속화 (총상금 $30,000)",
+   "assigned_to": [
+    "daebbang",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대빵·나이트호크가 1화 기준 이미지(images/·images_v4/)와 동일 Typecast 성우 ID·분위기·이해하기 쉬운 2화 대본으로 EP.02 MP4(1920x1080 4분↑) 및 검수 시트 제작 → 완료 후 대표에게 전달(제출 임의 금지)",
+   "packet": ""
   },
   {
    "id": "aimmovie-ai-film-2027",
