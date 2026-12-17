@@ -185,6 +185,13 @@ def main() -> int:
     _today_key = datetime.now(KST).strftime("%Y-%m-%d")
     seen_titles = {_norm_title(it.get("title")) for it in (prev.get("items") or [])
                    if str(it.get("made_at") or "").startswith(_today_key)}
+    # 대기열(외부 발행 준비분)도 오늘 만든 카드의 기록이다 — auto-content 가 비어도 중복을 잡는다.
+    try:
+        _pend = load_json(os.path.join(ROOT, "data", "pending-publish.json"), {}) or {}
+        seen_titles |= {_norm_title(it.get("title")) for it in (_pend.get("items") or [])
+                        if str(it.get("created_at") or it.get("made_at") or "").startswith(_today_key)}
+    except Exception:                                            # noqa: BLE001
+        pass
     seen_titles.discard("")
     dupes_dropped: list = []
     for cat in CATEGORY_ORDER:
@@ -216,6 +223,12 @@ def main() -> int:
             got = [placeholder(cat, (getattr(A, "CATEGORY_LABEL", {}) or {}).get(cat, cat))]
             missing.append(cat)
         merged.extend(got)
+
+    # 2026-12-17 수리 — 이번 회차 생산이 0건(예산 간격 대기 등)이어도 지난 회차 카드를 지우지 않는다.
+    #   예전엔 merged 가 비면 auto-content.json items 가 0건이 되어, 화면·기록이 통째로 비었다.
+    if not merged and (prev.get("items") or []):
+        merged = [it for it in (prev.get("items") or []) if isinstance(it, dict)]
+        carried.append("prev_all")
 
     if dupes_dropped:
         print(f"[finalize] ♻️ 오늘 이미 만든 제목과 같은 카드 {len(dupes_dropped)}건 제외(중복 생산 방지): "
