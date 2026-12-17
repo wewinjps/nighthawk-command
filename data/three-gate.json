@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T21:31:54+09:00",
+  "updated_at": "2026-12-17T21:38:55+09:00",
   "run": {
-    "id": "50053095804",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50053095804",
+    "id": "50054383575",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50054383575",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -25,21 +25,21 @@
       "key": "check1",
       "label": "② 캡틴·믿음 1차 검증·보완",
       "owner": "캡틴·믿음",
-      "n": 2,
+      "n": 3,
       "hint": "100점 미만 재생성·재시도 (자가 복구 루프 보완 2건 · 승격 0건)"
     },
     {
       "key": "check2",
       "label": "③ 피클 2차 검증(절대기준)",
       "owner": "피클",
-      "n": 3,
+      "n": 1,
       "hint": "100점 통과분 절대기준 재확인 — 0원·저작권·실사·구매전환·정보유출"
     },
     {
       "key": "publish",
       "label": "④ 100점만 최종 발행",
       "owner": "나이트·새벽",
-      "n": 3,
+      "n": 1,
       "hint": "두 관문 통과분"
     },
     {
@@ -52,8 +52,8 @@
   ],
   "counts": {
     "scored": 30,
-    "perfect": 3,
-    "retry": 2,
+    "perfect": 1,
+    "retry": 3,
     "hold": 3,
     "pickle_queue": 0,
     "security_blocked": 0
@@ -69,6 +69,28 @@
       "state": "보류",
       "retries": 3,
       "why": "1차 재시도 3회에도 미달 — 본문 1200자 미만(974자) · 소제목·단계 구분 없음 · 태그 3개 미만",
+      "absolute": {
+        "정보유출": "unknown",
+        "0원": "pass",
+        "저작권": "na",
+        "실사": "na",
+        "구매전환": "na",
+        "상업성": "pass",
+        "창작성": "na",
+        "완성도": "unknown",
+        "줄바꿈": "unknown"
+      }
+    },
+    {
+      "id": "pp-fix-53edc02077d6",
+      "title": "Chroma Awards S2 「문턱 | THE DOORFRAME」 출품",
+      "category": "growth",
+      "platform": "사이트 작업",
+      "score1": 69,
+      "score2": null,
+      "state": "재시도",
+      "retries": 1,
+      "why": "100점 미달(69점) — 본문 900자 미만(762자) · 소제목·단계 구분 없음 · 태그 3개 미만",
       "absolute": {
         "정보유출": "unknown",
         "0원": "pass",
@@ -165,9 +187,9 @@
       "key": "dawn",
       "name": "새벽엔진",
       "emoji": "🌅",
-      "in_gate": 3,
+      "in_gate": 4,
       "passed": 0,
-      "retry": 0,
+      "retry": 1,
       "hold": 3,
       "produced_today": 1,
       "limit": 30
