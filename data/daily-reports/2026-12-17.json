@@ -1,35 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-17",
-  "updated_at": "2026-12-17T21:31:20+09:00",
+  "updated_at": "2026-12-17T21:38:10+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-17T14:48:22+09:00",
-      "slot": 888,
-      "runner": "github-actions",
-      "items": 0,
-      "counts": {
-        "total": 0
-      },
-      "quality": {
-        "scored": 0,
-        "passed": 0,
-        "rate": 0
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 0,
-        "⑧ 글로벌 무인자동화 발굴": 0,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-17T14:52:51+09:00",
       "slot": 892,
@@ -1252,6 +1226,32 @@
         "⑦ 피클 친구추천": 1,
         "⑧ 글로벌 무인자동화 발굴": 1,
         "⑩ 글로벌 달러 틈새 7곳": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-17T21:38:10+09:00",
+      "slot": 1298,
+      "runner": "github-actions",
+      "items": 0,
+      "counts": {
+        "total": 0
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
     }
@@ -3450,21 +3450,35 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-17T13:25:11+09:00",
-      "key": "round:2026-12-17:805",
+      "key": "pending:pp-20261217-1291-cont-0-12172130",
+      "at": "2026-12-17T21:38:11+09:00",
+      "bundle": "📮 실제 게시 · Telegraph(무료·무캡차)",
+      "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인",
+      "status": "게시 완료",
+      "link": "https://telegra.ph/매장-원가-계산--팔수록-남는지-3분-만에-확인-12-17",
+      "evidence": "pending-publish pp-20261217-1291-cont-0-12172130 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "live:2026-12-17:catalog:1298",
+      "at": "2026-12-17T21:38:10+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #805 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/49975331304",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "생성 완료(커밋 대기)",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-17T13:28:32+09:00",
       "key": "round:2026-12-17:808",
@@ -4172,6 +4186,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50053095804",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-17T21:38:10+09:00",
+      "key": "round:2026-12-17:1298",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #1298 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50054383575",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -4229,12 +4255,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://telegra.ph/매장-원가-계산--팔수록-남는지-3분-만에-확인-12-17",
+      "done_at": "2026-12-17T21:38:49+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-17T12:37:31+09:00",
@@ -4574,18 +4603,18 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 157,
-    "done_exec": 2,
+    "done": 159,
+    "done_exec": 3,
     "done_auto": 60,
-    "queued": 25,
-    "direct_live": 0,
-    "blocked_login": 3,
+    "queued": 24,
+    "direct_live": 1,
+    "blocked_login": 2,
     "produced": 4,
     "produced_rounds": 4,
     "rounds_sum_raw": 4,
-    "published": 8,
+    "published": 9,
     "listed": 9,
-    "pending_field": 29,
+    "pending_field": 28,
     "quality_checked": 4,
     "quality_pass": 4,
     "queue_cards": 25,
