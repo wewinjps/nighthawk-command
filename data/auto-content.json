@@ -1,15 +1,14 @@
 {
   "schema": 2,
   "edition": "2026-12-18",
-  "slot": 382,
+  "slot": 388,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
   "production": {
     "counts": {
-      "youtube": 1,
       "growth": 2,
-      "total": 3
+      "total": 2
     },
     "shortfalls": {},
     "targets": {
@@ -18,7 +17,7 @@
       "storefront": 0,
       "contest": 0,
       "growth": 2,
-      "youtube": 1,
+      "youtube": 0,
       "coupang": 0,
       "affiliate": 0
     },
@@ -32,14 +31,14 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 3,
+    "total_this_run": 2,
     "runs_per_day": 12,
     "per_day_target": 120,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
     "quality": {
       "pass_line": 80,
-      "scored": 3,
-      "passed": 3,
+      "scored": 2,
+      "passed": 2,
       "rate": 100,
       "failed": [],
       "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다."
@@ -58,7 +57,7 @@
       },
       "③ 유튜브 3채널": {
         "category": "youtube",
-        "items": 1
+        "items": 0
       },
       "④ 전자책·디지털스토어": {
         "category": "content+storefront",
@@ -425,12 +424,12 @@
       "cadence": "주 1회 생성",
       "cadence_label": "주 1회(7일)"
     },
-    "delivered_this_run": 3,
+    "delivered_this_run": 2,
     "carried_this_run": 0,
     "daily_date": "2026-12-18",
-    "daily_total": 102,
-    "runs_today": 46,
-    "rolling_total": 26266,
+    "daily_total": 104,
+    "runs_today": 47,
+    "rolling_total": 26268,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -614,71 +613,10 @@
         "split": 0,
         "format": "상단이미지·팩트분할·진입로·고지"
       }
-    },
-    {
-      "id": "yt-w1-happytree-1-12180617",
-      "kind": "롱폼 플레이리스트",
-      "category": "youtube",
-      "track": "해피트리Music",
-      "channel": "해피트리Music",
-      "wave": 1,
-      "wave_label": "1겹 — 초안·진단",
-      "title": "해피트리Music 롱폼 — 「겨울 창가」 1시간 수면·힐링 8트랙",
-      "body": "▸ 대표 이미지: https://wewinjps.github.io/nighthawk-command/assets/hero/guide.jpg\n\n▸ 링크는 프로필·첫 댓글에서 (캡션 링크는 눌리지 않습니다)\n\n▸ 이어서 볼 곳\n- 👉 자세히 보기 — 전체 내용: https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g\n\n**채널** 해피트리Music (채널 UC4cQt1L8MTdHUtU_gUlVC1g) · **형식** 롱폼 플레이리스트 1시간 · 8트랙 · **테마** 「겨울 창가」\n**듣는 상황** 추운 날 오후 · **BPM·조성** 60 BPM / B♭ major · **편성** felt piano · cello drone\n\n**이 플레이리스트의 약속** 잠들기 전에 화면을 보지 않아도 되는 음악. 광고음악·기존곡 샘플 없이 전부 새로 만든다(저작권 0건). 곡마다 후렴이 있어 흘려듣다가도 한 번은 귀에 걸린다.\n\n**트랙 8곡**\n| # | 가제 | 길이 | BPM | 이 곡의 역할 |\n|---|---|---|---|---|\n| 1 | 오래된 라디오 | 6:00 | 60 BPM | 도입 — 테마를 세운다 |\n| 2 | 달의 뒷면 | 7:20 | 62 BPM | 전개 — 악기 하나 추가 |\n| 3 | 물빛 | 8:00 | 64 BPM | 후렴 — 감정선 최고점 |\n| 4 | 조용한 방 | 6:20 | 60 BPM | 간주 — 숨 고르기 |\n| 5 | 작은 등불 | 7:00 | 62 BPM | 반복 — 톤만 바꿔 다시 |\n| 6 | 내일의 나 | 8:20 | 64 BPM | 브리지 — 조성을 흔든다 |\n| 7 | 남은 불빛 | 6:00 | 60 BPM | 후렴2 — 한 옥타브 위 |\n| 8 | 겨울 손 | 7:20 | 62 BPM | 아웃트로 — 도입으로 돌아간다 |\n\n**대중성 설계 — BGM이 아니라 곡으로**\n- **4음 모티프** 파-미-레-도, 유리창에 입김처럼 내려앉는 4음. 도입 0:08과 첫 후렴에서 두 번 들려준다.\n- **후렴** 첫 음을 3도 위로 올려 한 번 더 크게. 8마디 후렴을 두 번 반복해 따라 부를 틈을 준다.\n- **리듬** 8분음표 한 패턴만 쓴다. 손가락으로 두드릴 수 있으면 성공이다.\n- **가사(부른다면)** “돌아보면 늘 그 자리 / 아무 말 없이 서 있던 너” — 두 줄이 후렴 전체가 되게 짧게 남긴다.\n- **편곡** 1절은 악기 1~2개, 후렴에서 하나 더, 브리지에서 전부 빼고 다시 쌓는다.\n- **믹스** 유튜브 기준 -14 LUFS, 저역 60Hz 아래는 살짝 덜어 잠들기 좋게.\n\n**15초 킬링파트** 0:48~1:03 (첫 후렴) — 이 구간을 잘라 숏츠로 올린다.\n\n**제목 3안**\n1. 겨울 창가 | 잠 잘 오는 피아노 1시간 (수면·힐링)\n2. 겨울 창가 — 불 끄고 듣는 1시간 플레이리스트\n3. 잠들기 전 1시간 | 겨울 창가 (광고 없이 계속)\n\n**썸네일 문구** ① 겨울 창가 ② 잠 잘 오는 1시간 ③ 불 끄고 듣기\n**태그** 수면음악, 힐링음악, 잠잘오는음악, 피아노, 겨울 창가, 공부음악, 명상, 릴랙스, 불면, 카페음악, 빗소리, 1시간, playlist, sleep music, relaxing piano\n**업로드** 매일 21:30 KST · 재생목록 「겨울 창가」에 넣고 이전 영상 카드로 연결\n\n**연출 디테일** 화면은 정지 이미지 1장 + 아주 느린 줌(9:16이면 6:19). 글자는 첫 10초에만 넣고 바로 지운다. 컷 없이 1시간 가도록 만들고, 중간 광고는 30분 간격. 썸네일은 어두운 배경에 창문 빛 한 줄.\n\n**캡틴 AI 지시문 — 그대로 복사해 실행**\n> 역할 — 수면·힐링 채널 100만 구독을 가진다 가정한 음악 PD 겸 작곡가.\n> 목표 — 「겨울 창가」 1시간 플레이리스트 8트랙을 **실제 음원 프롬프트로** 완성한다. 설명문만 쓰지 않는다.\n> 입력 — 위 트랙표·4음 모티프·60 BPM·B♭ major·felt piano · cello drone.\n> 제약 — 샘플·기존곡·특정 아티스트 모방 0건, 보컬 없음, 곡당 6~8분, 곡 사이 이음새 없이 루프 가능.\n> 출력 — 트랙마다 ① 영문 60~90단어 생성 프롬프트 ② 한 줄 설명 ③ 썸네일용 6자 문구. 마지막에 재생목록 설명 3줄.\n> 품질 기준 — (1) 첫 10초 안에 소리가 시작되고 (2) 8마디 안에 4음 모티프가 들리고 (3) 후렴에서 한 번 커지고 (4) 마지막 곡이 첫 곡으로 매끄럽게 돌아간다. 하나라도 빠지면 다시 만든다.\n> 자체 검수 — 8곡의 BPM·조성이 서로 부딪히지 않는가 / 이어 들을 때 같은 곡처럼 들리지 않는가 / 저역이 과하지 않은가 / 썸네일 문구가 6자 이내인가 / 정책 위반 요소(타 작품 멜로디·샘플)가 0건인가\n\n**음악 생성기 프롬프트(기본값)**\n`original composition, felt piano · cello drone, 60 bpm, B♭ major, instrumental, no vocals, gentle rubato intro, `\n`hummable 4-note motif repeated in intro and chorus, slow build, seamless loop, 8 minutes, `\n`no copyrighted melody or sample, warm analog mix, -14 LUFS`\n\n**검수** 자체 창작 0건 인용 · 기계식 TTS 금지(내레이션 없음) · 썸네일 글자 6자 이내 · 도입 10초 안에 소리 시작\n",
-      "cta": [
-        {
-          "label": "유튜브 스튜디오 열기",
-          "url": "https://www.youtube.com/channel/UC4cQt1L8MTdHUtU_gUlVC1g"
-        }
-      ],
-      "tags": [
-        "유튜브",
-        "롱폼",
-        "수면",
-        "플레이리스트"
-      ],
-      "est_min": 45,
-      "made_at": "2026-12-18T06:17:25+09:00",
-      "up": {
-        "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
-        "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
-        "proof": "영상 URL + 조회·구독",
-        "safety": {
-          "daily": "1일 1건",
-          "gap": "최소 30분",
-          "dedupe": "같은 문구·이미지 반복 금지",
-          "legal": "자체 제작·출처 표기·대가성 고지"
-        }
-      },
-      "quality": {
-        "score": 90,
-        "pass": true,
-        "missing": [
-          "실행·점검 단계"
-        ],
-        "chars": 2529
-      },
-      "field": "nighthawk",
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/guide.jpg",
-      "layout": {
-        "channel": "youtube",
-        "image": true,
-        "hero": true,
-        "cta": true,
-        "disclosure": false,
-        "split": 0,
-        "format": "상단이미지·팩트분할·진입로·고지"
-      },
-      "audience": "internal",
-      "artifact": "work-card"
     }
   ],
   "pop_templates": [],
-  "generated_at": "2026-12-18T06:22:27+09:00",
+  "generated_at": "2026-12-18T06:28:37+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -699,24 +637,6 @@
   },
   "global_radar": [
     {
-      "at": "2026-12-18T04:08:05+09:00",
-      "domain": "달러 틈새",
-      "angle": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.diaflow.io",
-      "status": "제안"
-    },
-    {
-      "at": "2026-12-18T04:19:35+09:00",
-      "domain": "달러 틈새",
-      "angle": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.diaflow.io",
-      "status": "제안"
-    },
-    {
       "at": "2026-12-18T04:28:13+09:00",
       "domain": "달러 틈새",
       "angle": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
@@ -961,6 +881,24 @@
     },
     {
       "at": "2026-12-18T06:22:27+09:00",
+      "domain": "달러 틈새",
+      "angle": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
+      "first_step": "달러",
+      "why_free": "0원·자체 창작",
+      "where": "https://www.microns.io",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-18T06:28:37+09:00",
+      "domain": "달러 틈새",
+      "angle": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
+      "first_step": "달러",
+      "why_free": "0원·자체 창작",
+      "where": "https://make.fun",
+      "status": "제안"
+    },
+    {
+      "at": "2026-12-18T06:28:37+09:00",
       "domain": "달러 틈새",
       "angle": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
       "first_step": "달러",
@@ -973,15 +911,15 @@
   "reports_index": [
     {
       "date": "2026-12-18",
-      "done": 54,
+      "done": 55,
       "done_exec": 5,
-      "done_auto": 46,
+      "done_auto": 47,
       "queued": 28,
-      "produced": 86,
-      "produced_rounds": 86,
-      "runs": 46,
-      "quality_pass": 86,
-      "updated_at": "2026-12-18T06:22:27+09:00"
+      "produced": 88,
+      "produced_rounds": 88,
+      "runs": 47,
+      "quality_pass": 88,
+      "updated_at": "2026-12-18T06:28:37+09:00"
     },
     {
       "date": "2026-12-17",
@@ -1070,39 +1008,27 @@
   ],
   "daily_report": {
     "date": "2026-12-18",
-    "updated_at": "2026-12-18T06:22:27+09:00",
+    "updated_at": "2026-12-18T06:28:37+09:00",
     "totals": {
-      "runs": 46,
-      "done": 54,
+      "runs": 47,
+      "done": 55,
       "done_exec": 5,
-      "done_auto": 46,
+      "done_auto": 47,
       "queued": 28,
       "direct_live": 3,
       "blocked_login": 16,
-      "produced": 86,
-      "produced_rounds": 86,
-      "rounds_sum_raw": 86,
+      "produced": 88,
+      "produced_rounds": 88,
+      "rounds_sum_raw": 88,
       "published": 9,
       "listed": 8,
       "pending_field": 46,
-      "quality_checked": 86,
-      "quality_pass": 86,
+      "quality_checked": 88,
+      "quality_pass": 88,
       "queue_cards": 31,
       "queue_quality_pass": 27
     },
     "done": [
-      {
-        "key": "pending:pp-20261218-0055-cont-0-12180052",
-        "at": "2026-12-18T01:08:38+09:00",
-        "bundle": "📮 실제 게시 · Telegraph(무료·무캡차)",
-        "title": "스톡 이미지로 달러 버는 법 — 승인되는 사진의 조건",
-        "status": "게시 완료",
-        "link": "https://telegra.ph/스톡-이미지로-달러-버는-법--승인되는-사진의-조건-12-17",
-        "evidence": "pending-publish pp-20261218-0055-cont-0-12180052 → 실제 발행 URL 기록",
-        "kind": "실행",
-        "actor": "나이트",
-        "made_by": "나이트"
-      },
       {
         "key": "live:2026-12-18:catalog:68",
         "at": "2026-12-18T01:08:35+09:00",
@@ -1646,21 +1572,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-18T04:47:55+09:00",
-        "key": "round:2026-12-18:287",
+        "key": "live:2026-12-18:catalog:388",
+        "at": "2026-12-18T06:28:38+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #287 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50142065522",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-18T04:51:32+09:00",
         "key": "round:2026-12-18:291",
@@ -1792,6 +1720,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50159849557",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-18T06:28:37+09:00",
+        "key": "round:2026-12-18:388",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #388 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50161559571",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -1811,7 +1751,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 3,
+        "rounds": 4,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -1831,7 +1771,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 14,
+        "rounds": 15,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -2410,33 +2350,6 @@
     ],
     "runs": [
       {
-        "at": "2026-12-18T04:47:55+09:00",
-        "slot": 287,
-        "runner": "github-actions",
-        "items": 2,
-        "counts": {
-          "growth": 2,
-          "total": 2
-        },
-        "quality": {
-          "scored": 2,
-          "passed": 2,
-          "rate": 100
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 1,
-          "⑦ 피클 친구추천": 1,
-          "⑧ 글로벌 무인자동화 발굴": 1,
-          "⑩ 글로벌 달러 틈새 7곳": 1,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
-      {
         "at": "2026-12-18T04:51:32+09:00",
         "slot": 291,
         "runner": "github-actions",
@@ -2730,6 +2643,33 @@
           "① 쿠팡파트너스 2트랙 18종": 0,
           "② 블로그·티스토리·영문블로그": 0,
           "③ 유튜브 3채널": 1,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 1,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 1,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-18T06:28:37+09:00",
+        "slot": 388,
+        "runner": "github-actions",
+        "items": 2,
+        "counts": {
+          "growth": 2,
+          "total": 2
+        },
+        "quality": {
+          "scored": 2,
+          "passed": 2,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 0,
+          "③ 유튜브 3채널": 0,
           "④ 전자책·디지털스토어": 0,
           "⑤ 고상금 공모전": 0,
           "⑥ 영업·제휴·B2B": 1,
