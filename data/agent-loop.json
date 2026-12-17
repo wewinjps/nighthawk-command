@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T09:59:04+09:00",
+ "updated_at": "2026-12-17T10:08:50+09:00",
  "run": {
-  "id": "49946071941",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49946071941",
+  "id": "49947616037",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49947616037",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,9 +15,9 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 1,
-  "promoted": 1,
-  "still_open": 0,
+  "repaired": 0,
+  "promoted": 0,
+  "still_open": 1,
   "closed": 41
  },
  "attempts": [
@@ -26,7 +26,7 @@
    "title": "100ml당 단가 — 100ml당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 14,
+   "retries": 15,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -39,39 +39,36 @@
    "ensemble": {}
   },
   {
-   "id": "pp-20261216-0847-coup-0-12161407",
-   "title": "100g당 얼마 — 100g당 단가부터 확인하는 구매 기준 3가지",
-   "before": 92,
-   "after": 100,
-   "retries": 10,
-   "outcome": "승격(100점)",
+   "id": "ap-20261216-1351-12162231",
+   "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
+   "before": 88,
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 — · 검증 — · —→—"
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
    ],
-   "missing": [],
+   "missing": [
+    "본문 900자 미만(836자)",
+    "1등 프리미엄 미달 — 최상급 "
+   ],
    "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "groq-gptoss-120b",
-    "critic_engine": null,
-    "verifier": null,
-    "score_draft": null,
-    "score_after": null,
-    "gain": null,
-    "revised": false,
-    "ms": 2978
-   }
+   "ensemble": {}
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "pp-20261215-0737-coup-0-13121512",
-   "at": "2026-12-17T05:40:08+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
+   "id": "ap-20261216-1351-12162231",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "본문 900자 미만(836자)",
+    "1등 프리미엄 미달 — 최상급 "
+   ],
+   "why": "본문 900자 미만(836자), 1등 프리미엄 미달 — 최상급"
+  }
+ ],
+ "closed": [
   {
    "id": "pp-20261215-0737-coup-0-15121512",
    "at": "2026-12-17T05:40:08+09:00",
@@ -305,6 +302,12 @@
    "at": "2026-12-17T09:59:02+09:00",
    "after": 92,
    "why": "본문 1200자 미만(1134자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  },
+  {
+   "id": "pp-20261216-0637-coup-0-12161037",
+   "at": "2026-12-17T10:08:50+09:00",
+   "after": 92,
+   "why": "본문 1200자 미만(1134자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
   }
  ],
  "retries": {
@@ -350,10 +353,11 @@
   "pp-20261215-1328-coup-0-16121522": 8,
   "pp-20261216-0053-coup-0-13121600": 2,
   "pp-20261216-0497-coup-0-12160817": 5,
-  "pp-20261216-0637-coup-0-12161037": 14,
+  "pp-20261216-0637-coup-0-12161037": 15,
   "pp-20261216-0847-coup-0-12161407": 10,
   "pp-20261216-0777-grow-0-12161257": 3,
-  "pp-20261216-0918-grow-0-12161517": 3
+  "pp-20261216-0918-grow-0-12161517": 3,
+  "ap-20261216-1351-12162231": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -402,9 +406,9 @@
    "last": "2026-12-16T01:50:03+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 5,
+   "count": 6,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-17T09:59:04+09:00"
+   "last": "2026-12-17T10:08:50+09:00"
   },
   "현실성:title_body_mismatch": {
    "count": 2,
@@ -417,5 +421,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 3.0
+ "secs": 0.8
 }
