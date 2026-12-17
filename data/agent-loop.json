@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-17T08:58:52+09:00",
+ "updated_at": "2026-12-17T09:09:11+09:00",
  "run": {
-  "id": "49936479274",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49936479274",
+  "id": "49938110761",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/49938110761",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,10 +15,10 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 0,
+  "repaired": 2,
   "promoted": 0,
-  "still_open": 2,
-  "closed": 40
+  "still_open": 1,
+  "closed": 41
  },
  "attempts": [
   {
@@ -26,61 +26,75 @@
    "title": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
    "before": 94,
    "after": 94,
-   "retries": 2,
-   "outcome": "미달 — 다음 회차 재시도",
+   "retries": 3,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "본문 1200자 미만(1183자)"
+    "본문 1200자 미만(939자)",
+    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "groq-gptoss-20b",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 1676
+   }
   },
   {
    "id": "pp-20261216-0918-grow-0-12161517",
    "title": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
    "before": 93,
-   "after": 93,
-   "retries": 1,
+   "after": 75,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "소제목·단계 구분 없음"
+    "본문 1200자 미만(1046자)",
+    "소제목·단계 구분 없음",
+    "본문 안 링크 없음(주소를 입혀야 합니다)",
+    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "groq-gptoss-120b",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 2952
+   }
   }
  ],
  "open": [
   {
-   "id": "pp-20261216-0777-grow-0-12161257",
-   "after": 94,
+   "id": "pp-20261216-0918-grow-0-12161517",
+   "after": 75,
    "retries": 2,
    "missing": [
-    "본문 1200자 미만(1183자)"
+    "본문 1200자 미만(1046자)",
+    "소제목·단계 구분 없음",
+    "본문 안 링크 없음(주소를 입혀야 합니다)",
+    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
-   "why": "본문 1200자 미만(1183자)"
-  },
-  {
-   "id": "pp-20261216-0918-grow-0-12161517",
-   "after": 93,
-   "retries": 1,
-   "missing": [
-    "소제목·단계 구분 없음"
-   ],
-   "why": "소제목·단계 구분 없음"
+   "why": "본문 1200자 미만(1046자), 소제목·단계 구분 없음, 본문 안 링크 없음(주소를 입혀야 합니다), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
   }
  ],
  "closed": [
-  {
-   "id": "pp-20261215-0737-coup-0-13121512",
-   "at": "2026-12-17T04:58:47+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "pp-20261215-0737-coup-0-15121512",
    "at": "2026-12-17T04:58:47+09:00",
@@ -314,6 +328,12 @@
    "at": "2026-12-17T08:49:07+09:00",
    "after": 92,
    "why": "본문 1200자 미만(1134자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  },
+  {
+   "id": "pp-20261216-0777-grow-0-12161257",
+   "at": "2026-12-17T09:09:10+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(939자), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
   }
  ],
  "retries": {
@@ -361,8 +381,8 @@
   "pp-20261216-0497-coup-0-12160817": 5,
   "pp-20261216-0637-coup-0-12161037": 9,
   "pp-20261216-0847-coup-0-12161407": 6,
-  "pp-20261216-0777-grow-0-12161257": 2,
-  "pp-20261216-0918-grow-0-12161517": 1
+  "pp-20261216-0777-grow-0-12161257": 3,
+  "pp-20261216-0918-grow-0-12161517": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -400,15 +420,15 @@
    "first": "2026-12-16T06:01:46+09:00",
    "last": "2026-12-16T08:08:38+09:00"
   },
+  "소제목·단계 구분 없음": {
+   "count": 7,
+   "first": "2026-12-17T07:09:06+09:00",
+   "last": "2026-12-17T09:09:11+09:00"
+  },
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
    "count": 6,
    "first": "2026-12-15T05:47:22+09:00",
    "last": "2026-12-16T01:50:03+09:00"
-  },
-  "소제목·단계 구분 없음": {
-   "count": 6,
-   "first": "2026-12-17T07:09:06+09:00",
-   "last": "2026-12-17T08:58:52+09:00"
   },
   "현실성:title_body_mismatch": {
    "count": 2,
@@ -426,5 +446,5 @@
    "last": "2026-12-15T09:59:58+09:00"
   }
  },
- "secs": 1.6
+ "secs": 3.0
 }
