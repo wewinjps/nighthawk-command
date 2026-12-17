@@ -1,32 +1,31 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T05:18:25+09:00",
+  "generated_at": "2026-12-18T05:21:53+09:00",
   "edition": "2026-12-18",
   "run": {
-    "id": "50148037811",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50148037811",
-    "event": "workflow_dispatch",
+    "id": "50148286361",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50148286361",
+    "event": "schedule",
     "speed_mode": "turbo",
     "max_parallel": 8
   },
   "overall": {
     "percent": 100,
-    "state": "부분 완료",
+    "state": "자율 완료",
     "done": 3,
     "target": 3,
     "tracks_done": 8,
     "tracks_total": 8,
     "quality": 100,
     "daily_target": 120,
-    "daily_produced": 66
+    "daily_produced": 69
   },
-  "elapsed_ms": 1063,
+  "elapsed_ms": 641,
   "carried_categories": [
+    "coupang",
     "growth"
   ],
-  "missing_categories": [
-    "coupang"
-  ],
+  "missing_categories": [],
   "pop_carried": false,
   "tracks": [
     {
@@ -42,7 +41,7 @@
       "percent": 100,
       "done": 17,
       "target": 17,
-      "elapsed_ms": 4771,
+      "elapsed_ms": 4769,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -97,7 +96,7 @@
       "percent": 100,
       "done": 1,
       "target": 1,
-      "elapsed_ms": 1102,
+      "elapsed_ms": 899,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -151,7 +150,7 @@
       "percent": 100,
       "done": 2,
       "target": 2,
-      "elapsed_ms": 1196,
+      "elapsed_ms": 1039,
       "ok": true,
       "auto_recovered": false,
       "error": ""
@@ -169,29 +168,13 @@
       "percent": 100,
       "done": 3,
       "target": 3,
-      "elapsed_ms": 1187,
+      "elapsed_ms": 1076,
       "ok": true,
       "auto_recovered": false,
       "error": ""
     }
   ],
   "history": [
-    {
-      "at": "2026-12-18T02:39:02+09:00",
-      "run": "50115849265",
-      "event": "workflow_dispatch",
-      "speed": "turbo",
-      "percent": 100,
-      "state": "부분 완료",
-      "success_rate": 100,
-      "elapsed_s": 25.0,
-      "produced": 3,
-      "quality": 100,
-      "tracks_ok": 8,
-      "tracks_total": 8,
-      "tracks_enabled": 8,
-      "auto_recovered": 0
-    },
     {
       "at": "2026-12-18T02:45:45+09:00",
       "run": "50117391312",
@@ -495,6 +478,22 @@
       "tracks_total": 8,
       "tracks_enabled": 8,
       "auto_recovered": 0
+    },
+    {
+      "at": "2026-12-18T05:21:53+09:00",
+      "run": "50148286361",
+      "event": "schedule",
+      "speed": "turbo",
+      "percent": 100,
+      "state": "자율 완료",
+      "success_rate": 100,
+      "elapsed_s": 8.0,
+      "produced": 3,
+      "quality": 100,
+      "tracks_ok": 8,
+      "tracks_total": 8,
+      "tracks_enabled": 8,
+      "auto_recovered": 0
     }
   ],
   "settings": {
@@ -503,40 +502,26 @@
   },
   "note": "이 파일은 병렬 트랙이 끝난 뒤 finalize 잡이 한 번만 씁니다(동시 쓰기 없음). 실행 중인 회차의 실시간 %는 화면이 GitHub Actions API로 따로 읽습니다.",
   "today": {
-    "runs": 38,
-    "done": 46,
+    "runs": 39,
+    "done": 47,
     "done_exec": 5,
-    "done_auto": 38,
+    "done_auto": 39,
     "queued": 26,
     "direct_live": 3,
     "blocked_login": 16,
-    "produced": 66,
-    "produced_rounds": 66,
-    "rounds_sum_raw": 66,
+    "produced": 69,
+    "produced_rounds": 69,
+    "rounds_sum_raw": 69,
     "published": 9,
     "listed": 8,
     "pending_field": 46,
-    "quality_checked": 66,
-    "quality_pass": 66,
+    "quality_checked": 69,
+    "quality_pass": 69,
     "queue_cards": 29,
     "queue_quality_pass": 25,
     "date": "2026-12-18",
-    "updated_at": "2026-12-18T05:18:25+09:00",
+    "updated_at": "2026-12-18T05:21:53+09:00",
     "done_list": [
-      {
-        "key": "live:2026-12-18:catalog:268",
-        "at": "2026-12-18T04:28:13+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-18:catalog:278",
         "at": "2026-12-18T04:38:02+09:00",
@@ -606,11 +591,25 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2026-12-18:catalog:321",
+        "at": "2026-12-18T05:21:53+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "생성 완료(커밋 대기)",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ]
   },
   "live": {
-    "checked_at": "2026-12-18T05:17:52+09:00",
+    "checked_at": "2026-12-18T05:21:12+09:00",
     "up": 17,
     "total": 17,
     "down_names": []
@@ -623,32 +622,16 @@
       "pop": 0,
       "seo": 3
     },
-    "today": 38,
+    "today": 39,
     "cap": 240,
     "catalog": {
       "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "count": 150,
-      "at": "2026-12-18T05:18:25+09:00"
+      "at": "2026-12-18T05:21:53+09:00"
     },
     "verified": [
       {
-        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/contest-dday.html",
-        "code": 200
-      },
-      {
-        "url": "https://wewinjps.github.io/nighthawk-command/live-tools/subs-annual.html",
-        "code": 200
-      },
-      {
-        "url": "https://moneyarchivelab.blogspot.com/2026/12/two-ledgers-one-wallet-splitting.html",
-        "code": 200
-      },
-      {
-        "url": "https://moneyarchivelab.blogspot.com/2026/12/the-friday-25-weekly-review-that-fits.html",
-        "code": 200
-      },
-      {
-        "url": "https://moneyarchivelab.blogspot.com/2026/12/the-invoice-follow-up-ladder-five.html",
+        "url": "https://dev.to/moneyarchivelab/i-built-an-ai-agent-that-runs-a-real-browser-because-a-chat-reply-is-not-a-deliverable-5c8h",
         "code": 200
       }
     ],
@@ -656,25 +639,25 @@
       {
         "title": "POP 틀 카탈로그 갱신 — 150종",
         "url": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "at": "2026-12-18T05:18:25+09:00",
+        "at": "2026-12-18T05:21:53+09:00",
         "type": "catalog"
       },
       {
         "title": "주방·생활 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/kitchen-living.html",
-        "at": "2026-12-18T05:18:25+09:00",
+        "at": "2026-12-18T05:21:53+09:00",
         "type": "seo"
       },
       {
         "title": "커피·스낵 로켓직구 비교 — 가격·용량·고를 때 확인할 것 (2026)",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/coffee-snack.html",
-        "at": "2026-12-18T05:18:25+09:00",
+        "at": "2026-12-18T05:21:53+09:00",
         "type": "seo"
       },
       {
         "title": "상품 비교·구매 가이드 3편",
         "url": "https://wewinjps.github.io/nighthawk-command/deals/index.html",
-        "at": "2026-12-18T05:18:25+09:00",
+        "at": "2026-12-18T05:21:53+09:00",
         "type": "seo"
       },
       {
@@ -700,11 +683,11 @@
     "archived": 0,
     "archive_total": 2756,
     "guard_skipped": 0,
-    "updated_at": "2026-12-18T05:18:57+09:00",
+    "updated_at": "2026-12-18T05:22:31+09:00",
     "note": "외부 사이트(네이버·티스토리·인스타·유튜브·스토어)에 그대로 올릴 수 있게 준비된 건수(data/pending-publish.json). 플랫폼별 하루 상한×2일치까지만 쌓고, 초과·중복·오래된 카드는 archive 로 보냅니다."
   },
   "chain": {
-    "updated_at": "2026-12-18T05:18:25+09:00",
+    "updated_at": "2026-12-18T05:21:53+09:00",
     "order": [
       "content",
       "store",
@@ -728,7 +711,7 @@
       "queued_needs_login": 29,
       "blocked_for_pickle": 2,
       "posted_today": 5,
-      "done_queue_today": 46,
+      "done_queue_today": 47,
       "direct_live_today": 3,
       "sns_posted_today": 3,
       "pop_cadence": "주 1회",
@@ -753,10 +736,10 @@
     "health": {
       "runs_24h": 20,
       "rounds_recorded": 20,
-      "last_round_at": "2026-12-18T05:18:25+09:00",
+      "last_round_at": "2026-12-18T05:21:53+09:00",
       "minutes_since_last": 0.0,
       "max_gap_min": 19.1,
-      "avg_gap_min": 8.4,
+      "avg_gap_min": 8.2,
       "stall": false,
       "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
     },
@@ -777,7 +760,7 @@
         "state": "완료",
         "count": 0,
         "target": 0,
-        "last_at": "2026-12-18T05:17:47+09:00",
+        "last_at": "2026-12-18T05:21:15+09:00",
         "note": "",
         "next": "store"
       },
@@ -789,7 +772,7 @@
         "state": "완료",
         "count": 0,
         "target": 0,
-        "last_at": "2026-12-18T05:17:47+09:00",
+        "last_at": "2026-12-18T05:21:15+09:00",
         "note": "",
         "next": "contest"
       },
@@ -801,7 +784,7 @@
         "state": "완료",
         "count": 0,
         "target": 0,
-        "last_at": "2026-12-18T05:17:47+09:00",
+        "last_at": "2026-12-18T05:21:07+09:00",
         "note": "",
         "next": "affiliate"
       },
@@ -813,7 +796,7 @@
         "state": "완료",
         "count": 1,
         "target": 1,
-        "last_at": "2026-12-18T05:18:01+09:00",
+        "last_at": "2026-12-18T05:21:11+09:00",
         "note": "1건",
         "next": "youtube"
       },
@@ -825,7 +808,7 @@
         "state": "완료",
         "count": 0,
         "target": 0,
-        "last_at": "2026-12-18T05:17:48+09:00",
+        "last_at": "2026-12-18T05:21:08+09:00",
         "note": "",
         "next": "sns"
       },
@@ -849,7 +832,7 @@
         "state": "대기",
         "count": 0,
         "target": 1,
-        "last_at": "2026-12-18T05:17:49+09:00",
+        "last_at": "2026-12-18T05:21:14+09:00",
         "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
         "next": ""
       }
@@ -865,17 +848,17 @@
         "count": 11
       }
     ],
-    "updated_at": "2026-12-18T05:18:58+09:00",
+    "updated_at": "2026-12-18T05:22:32+09:00",
     "rejected_this_run": 0,
     "replaced_this_run": 0
   },
   "fields": {
     "schema": 1,
     "day": "2026-12-18",
-    "updated_at": "2026-12-18T05:18:25+09:00",
+    "updated_at": "2026-12-18T05:21:53+09:00",
     "daily_per_field": 30,
     "daily_total": 120,
-    "used_total": 66,
+    "used_total": 69,
     "rule": "분야당 하루 30건 · 총 120건 상한(2026-12-17 #46716 제한 해제). 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
     "contests": {
       "available": true,
@@ -964,15 +947,15 @@
         ],
         "kpi": "업로드 완료 영상·숏폼·제휴 게시물 30건",
         "limit": 30,
-        "used": 13,
-        "remain": 17,
-        "percent": 43,
+        "used": 14,
+        "remain": 16,
+        "percent": 47,
         "by_category": {
-          "coupang": 5,
+          "coupang": 6,
           "affiliate": 4,
           "youtube": 4
         },
-        "last_at": "2026-12-18T05:18:25+09:00"
+        "last_at": "2026-12-18T05:21:53+09:00"
       },
       {
         "key": "dawn",
@@ -990,14 +973,14 @@
         ],
         "kpi": "달러 상품·출품 패키지 제출 30건",
         "limit": 30,
-        "used": 41,
+        "used": 43,
         "remain": 0,
         "percent": 100,
         "by_category": {
           "contest": 3,
-          "growth": 38
+          "growth": 40
         },
-        "last_at": "2026-12-18T05:18:25+09:00"
+        "last_at": "2026-12-18T05:21:53+09:00"
       }
     ]
   },
@@ -1052,12 +1035,12 @@
       "name": "나이트호크",
       "emoji": "🛰",
       "limit": 30,
-      "produced": 13,
+      "produced": 14,
       "published": 3,
       "listed": 3,
       "pending": 10,
       "by_category": {
-        "coupang": 5,
+        "coupang": 6,
         "affiliate": 4,
         "youtube": 4
       },
@@ -1072,24 +1055,24 @@
         }
       ],
       "own_only": true,
-      "last_at": "2026-12-18T05:18:25+09:00",
-      "remain": 17,
-      "percent": 43,
+      "last_at": "2026-12-18T05:21:53+09:00",
+      "remain": 16,
+      "percent": 47,
       "target_reached": false,
-      "progress": "13/30"
+      "progress": "14/30"
     },
     "dawn": {
       "key": "dawn",
       "name": "새벽엔진",
       "emoji": "🌅",
       "limit": 30,
-      "produced": 41,
+      "produced": 43,
       "published": 1,
       "listed": 0,
       "pending": 27,
       "by_category": {
         "contest": 3,
-        "growth": 38
+        "growth": 40
       },
       "channels": [
         {
@@ -1098,11 +1081,11 @@
         }
       ],
       "own_only": true,
-      "last_at": "2026-12-18T05:18:25+09:00",
+      "last_at": "2026-12-18T05:21:53+09:00",
       "remain": 0,
       "percent": 100,
       "target_reached": true,
-      "progress": "41/30"
+      "progress": "43/30"
     }
   },
   "by_app_rule": "각 분야는 자기 카드·자기 채널만 센다(합산 금지). produced=오늘 만든 카드, published=내 채널에 올라간 수, listed=실제 사이트 등록 수, pending=내 대기열.",
@@ -1113,7 +1096,7 @@
     "dawn": 2
   },
   "memory": {
-    "updated_at": "2026-12-18T05:18:58+09:00",
+    "updated_at": "2026-12-18T05:22:32+09:00",
     "published": 85,
     "verified": 81,
     "top_sectors": [
@@ -1169,15 +1152,15 @@
       "avg_quality": 100,
       "avg_success": 100,
       "last": {
-        "at": "2026-12-18T04:59:22+09:00",
-        "run": "50144064731",
+        "at": "2026-12-18T05:18:25+09:00",
+        "run": "50148037811",
         "event": "workflow_dispatch",
         "speed": "turbo",
         "percent": 100,
-        "state": "자율 완료",
+        "state": "부분 완료",
         "success_rate": 100,
-        "elapsed_s": 23.0,
-        "produced": 2,
+        "elapsed_s": 15.0,
+        "produced": 3,
         "quality": 100,
         "tracks_ok": 8,
         "tracks_total": 8,
@@ -1209,11 +1192,11 @@
   },
   "performance": {
     "baseline": 348,
-    "since": 587,
-    "total": 935,
+    "since": 590,
+    "total": 938,
     "since_date": "2026-12-14",
     "frozen_at": "2026-12-14T12:14:19+09:00",
-    "today": 125,
+    "today": 128,
     "actors": [
       {
         "key": "daebbang",
@@ -1243,9 +1226,9 @@
         "key": "dawn",
         "name": "새벽엔진",
         "baseline": 329,
-        "since": 456,
-        "today": 70,
-        "total": 785
+        "since": 459,
+        "today": 73,
+        "total": 788
       }
     ],
     "note": "이전 누적(기준선 고정) + 오늘부터 실적 = 총 누적"
