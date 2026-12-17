@@ -1,4 +1,4 @@
-/* 🔑 입장 코드 — 지인 비번(무제한) · 관리자 비번 (2026-12-17 · #46840·#47004·#47091)
+/* 🔑 입장 코드 — 지인 비번(무제한) · 관리자 비번 (2026-12-17 · #46840·#47004·#47091·#47236)
  *
  *  · 앱 입구에서 **아이디를 비우고 비밀번호(또는 🔑 입장 코드 칸)에 코드만** 넣으면,
  *    앱은 일반 로그인 대신 서버 `/api/auth/passcode` 로 코드를 보내 검증받는다.
@@ -6,7 +6,13 @@
  *                     무제한(VIP) 세션 토큰을 준다. 기기마다 계정이 달라 작업 공간이 섞이지 않는다.
  *      - 관리자 코드 → 서버가 관리자 세션 토큰을 준다(가입 없이 관리자 모드).
  *  · 보안: 코드 원문·해시는 프론트에 없다. 판정은 전부 서버(브루트포스 잠금 포함)가 한다.
- *  · 비밀번호 칸이 없는 입구(닉네임·이메일만 받는 앱)에는 '🔑 입장 코드' 칸을 직접 만들어 붙인다.
+ *  · 비밀번호 칸이 없는 입구(닉네임·이메일만 받는 앱)에만 '🔑 입장 코드' 칸을 만들어 붙인다.
+ *
+ *  ⚠️ 2026-12-17 핫픽스 (#47236) — 입장 코드 칸은 **로그인·가입 입구 안에만** 붙인다.
+ *     ① AI 채팅 입력창(#chatInput)·에이전트 입력창(#agentInput)·커맨드센터(#cmdInput)처럼
+ *        대화·지시를 받는 폼에는 절대 붙이지 않는다(입력창이 반토막 나던 원인).
+ *     ② 이미 로그인했거나 관리자 모드(adm-ok)·지인 모드(vip-mode)면 아무것도 주입하지 않는다.
+ *     ③ 입구 판정은 화이트리스트(#gateForm·#loginForm·.gate-form·[data-gate]·게이트 화면 안)로만 한다.
  *
  *  설치: <script src="js/admin-entry.js"></script>
  */
@@ -19,6 +25,7 @@
   var KEYS = { token: "cpt.admin.token", sess: "cpt.adm.tok.v1" };
   var DEV_KEY = "cpt.device.id.v1";
   var SESS_KEY = "cpt.session.v1";
+  var AUTH_KEY = "cpt.auth.v1";
 
   /* 이 기기 고유값 — 지인 계정을 기기마다 따로 만드는 열쇠(개인정보 아님, 무작위 값) */
   function device() {
@@ -54,7 +61,7 @@
     if (!tok) return false;
     var exp = Date.now() + (Number(res.expires_in) || 315360000) * 1000;
     try { localStorage.setItem(SESS_KEY, JSON.stringify({ token: tok, exp: exp, mode: "friend", id: acc.id || "" })); } catch (e) {}
-    try { localStorage.setItem("cpt.auth.v1", JSON.stringify({ token: tok, id: acc.id || "", nick: acc.nick || "지인", vip: true, plan: "friend", at: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify({ token: tok, id: acc.id || "", nick: acc.nick || "지인", vip: true, plan: "friend", at: Date.now() })); } catch (e) {}
     try {
       var userKey = (C.storage && C.storage.user) || "cpt.user.v1";
       localStorage.setItem(userKey, JSON.stringify({ nick: acc.nick || "지인", at: Date.now(), vip: true }));
@@ -106,6 +113,71 @@
     try { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); } catch (e) { return true; }
   }
 
+  /* ══ 입구 가드 (#47236) ══════════════════════════════════════════════
+     입장 코드 칸은 '로그인·가입 입구'에만 붙는다. 대화·지시 입력창에는 절대 붙이지 않는다. */
+
+  /* 입구로 인정하는 것 — 이름이 분명한 로그인·가입 폼, 또는 입구 화면 안에 있는 폼 */
+  var GATE_SEL = [
+    "#gateForm", "form.gate-form", "#loginForm", "form#loginForm",
+    "#signupForm", "form#signupForm", "#authForm", "form#authForm",
+    "form[data-gate]", "[data-gate] form",
+    ".gate form", ".gate-form", ".gate-card form", ".gate-screen form",
+    "#introGate form", "#authModal form", "#loginModal form", "#signupModal form"
+  ].join(", ");
+
+  /* 입구가 될 수 없는 폼 — 채팅·에이전트·커맨드센터·검색·문의 등 대화형 입력을 담고 있으면 제외 */
+  var NEVER_SEL = [
+    "textarea",
+    "[contenteditable]", '[contenteditable="true"]',
+    "#chatInput", "#agentInput", "#cmdInput", "#chatForm", "#agentForm", "#cmdForm",
+    ".chat-input-row", ".composer", "#composer", "[data-composer]", ".cmd-input", ".cmd-form",
+    ".support-form", "#supportForm", "#adminMsg"
+  ].join(", ");
+  var NEVER_NAME = /chat|agent|composer|prompt|messag|send|cmd|command|support|search|reply|comment|keyword|question|inquir|content|editor/i;
+  var GATE_NAME = /gate|login|sign[-_ ]?in|sign[-_ ]?up|signup|auth|passcode|access|enter/i;
+
+  function nameOf(el) {
+    if (!el) return "";
+    var cls = typeof el.className === "string" ? el.className : "";
+    return ((el.id || "") + " " + cls).trim();
+  }
+
+  /* 이미 들어온 상태인가 — 로그인·지인·관리자 모드면 아무것도 주입하지 않는다 */
+  function signedIn() {
+    try {
+      var b = document.body;
+      if (b && b.classList && (b.classList.contains("adm-ok") || b.classList.contains("vip-mode") || b.classList.contains("friend-mode"))) return true;
+      if (token()) return true;
+      if (localStorage.getItem(KEYS.token)) return true;
+      var s = localStorage.getItem(SESS_KEY);
+      if (s) { try { if (JSON.parse(s).token) return true; } catch (e) { return true; } }
+      var a = localStorage.getItem(AUTH_KEY);
+      if (a) { try { if (JSON.parse(a).token) return true; } catch (e) {} }
+    } catch (e) {}
+    return false;
+  }
+
+  function isGate(form) {
+    if (!form || form.tagName !== "FORM") return false;
+    if (form.hasAttribute("data-admin-skip")) return false;
+    if (NEVER_NAME.test(nameOf(form))) return false;                 /* 채팅·지시 계열 이름이면 입구가 아니다 */
+    try { if (form.querySelector(NEVER_SEL)) return false; } catch (e) {}  /* 대화형 입력(긴 글 입력)이 있으면 입구가 아니다 */
+    try { if (form.matches(GATE_SEL)) return true; } catch (e) {}
+    try { if (form.closest("#introGate, .gate, .gate-screen, .gate-card, #authModal, #loginModal, #signupModal, #gateWrap")) return true; } catch (e) {}
+    return GATE_NAME.test(nameOf(form));
+  }
+
+  /* 잘못 붙은 칸 청소 — 입구가 아닌 폼(특히 채팅창)에 남아 있는 🔑 입장 코드 칸을 지운다 */
+  function cleanup() {
+    var boxes = document.querySelectorAll(".gate-passcode, #gatePasscode");
+    for (var i = 0; i < boxes.length; i++) {
+      var el = boxes[i];
+      var box = el.classList && el.classList.contains("gate-passcode") ? el : (el.closest ? el.closest(".gate-passcode") : null);
+      var host = (box || el).closest ? (box || el).closest("form") : null;
+      if (!box || !host || !isGate(host) || signedIn()) { try { (box || el).parentNode.removeChild(box || el); } catch (e) {} }
+    }
+  }
+
   function findFields(form) {
     /* 화면에 보이는 칸만 고른다 — 회원가입 칸(숨김)의 비밀번호를 집으면 관리자 진입이 안 된다 */
     var pws = Array.prototype.slice.call(form.querySelectorAll('input[type="password"]'));
@@ -119,8 +191,11 @@
     return { pw: pw, user: user, code: codeEl };
   }
 
-  /* 비밀번호 칸이 없는 입구(닉네임·이메일만) — 🔑 입장 코드 칸을 만들어 붙인다 */
+  /* 비밀번호 칸이 없는 입구(닉네임·이메일만) — 🔑 입장 코드 칸을 만들어 붙인다.
+     ⚠️ 입구 폼 안에서만. 채팅·에이전트·커맨드센터 폼에는 절대 붙이지 않는다. */
   function ensureField(form) {
+    if (!isGate(form)) return null;                       /* ← 핵심 가드 (#47236) */
+    if (signedIn()) return null;                          /* 이미 들어왔으면 주입 금지 */
     if (!form || form.querySelector("#gatePasscode")) return null;
     if (form.querySelector('input[type="password"]')) return null;
     var box = document.createElement("div");
@@ -147,6 +222,7 @@
   }
 
   function submit(form, ev) {
+    if (!isGate(form)) return false;                      /* ← 핵심 가드 (#47236) */
     var f = findFields(form);
     if (!f) return false;
     var u = (f.user && f.user.value || "").trim();
@@ -171,33 +247,40 @@
   }
 
   /* 입구 폼을 가로챈다 — 아이디가 비었고 코드가 있으면 서버 검증으로 보낸다.
-     앱이 submit 을 먼저 막는 경우가 있어 캡처 단계의 click 까지 함께 잡는다. */
+     앱이 submit 을 먼저 막는 경우가 있어 캡처 단계의 click 까지 함께 잡는다.
+     ⚠️ 입구(isGate) 폼에서만 동작한다 — 채팅·지시 입력창의 전송 버튼은 건드리지 않는다. */
   function install(opts) {
     opts = opts || {};
     submit.opts = opts;
+
     document.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest('button[type="submit"], #gateGo, form button, input[type="submit"]') : null;
       if (!b) return;
-      var form = b.form || (b.closest ? b.closest("form") : null) || document.querySelector("#gateForm");
-      if (!form || form.hasAttribute("data-admin-skip")) return;
+      var form = b.form || (b.closest ? b.closest("form") : null) || null;
+      if (!isGate(form)) return;                          /* ← 핵심 가드 (#47236) */
       ensureField(form);
       submit(form, ev);
     }, true);
+
     document.addEventListener("submit", function (ev) {
       var form = ev.target;
       if (!form || form.tagName !== "FORM") return;
-      if (form.hasAttribute("data-admin-skip")) return;
+      if (!isGate(form)) return;                          /* ← 핵심 가드 (#47236) */
       ensureField(form);
       submit(form, ev);
     }, true);
-    /* 입구가 나중에 그려지는 앱도 있다 — 20초 동안 계속 확인해 한 번만 붙인다 */
+
+    /* 입구가 나중에 그려지는 앱도 있다 — 20초 동안 입구만 확인해 한 번만 붙인다 */
     (function watch(n) {
-      var form = document.querySelector("#gateForm, form#gateForm, .gate form");
-      if (form) ensureField(form);
-      if (form && form.querySelector("#gatePasscode")) return;
+      cleanup();
+      if (!signedIn()) {
+        var form = document.querySelector("#gateForm, form.gate-form, #loginForm, [data-gate]");
+        if (form && isGate(form)) ensureField(form);
+      }
       if (n <= 0) return;
       setTimeout(function () { watch(n - 1); }, 1000);
     })(20);
+
     /* 이미 서버가 발급한 관리자 토큰이 있으면 조용히 복원 */
     try {
       var t = localStorage.getItem(KEYS.token);
@@ -211,7 +294,7 @@
 
   global.CPT_ADMIN_ENTRY = { install: install, passcode: passcode, verify: passcode, check: check,
                              enter: enter, enterFriend: enterFriend, device: device, KEYS: KEYS,
-                             SESS_KEY: SESS_KEY };
+                             SESS_KEY: SESS_KEY, isGate: isGate, signedIn: signedIn, cleanup: cleanup };
 
   /* 설치 스크립트만 넣으면 바로 동작 — 앱 이름은 경로 첫 조각(없으면 hostname) */
   function auto() {
