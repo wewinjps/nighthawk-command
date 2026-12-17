@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T12:48:41+09:00",
+  "updated_at": "2026-12-17T12:52:33+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -1174,7 +1174,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-17T12:48:41+09:00",
+    "updated_at": "2026-12-17T12:52:33+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1228,22 +1228,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
+      "at": "2026-12-17T12:50:05+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 3,
+      "fused_by": {
+        "key": "openrouter-nemotron3-ultra"
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 8105,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 40077,
+      "chars": 779,
+      "note": "",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 150
+          "ms": 779
         }
       ]
     },
@@ -1393,7 +1395,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-17T12:48:41+09:00",
+    "at": "2026-12-17T12:52:33+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
