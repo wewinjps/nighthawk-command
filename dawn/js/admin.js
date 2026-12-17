@@ -214,6 +214,8 @@
     "#admToast.bad{background:linear-gradient(180deg,#3a1a1a,#261010);border-color:rgba(255,140,130,.5);color:#ffe9e6}",
     ".adm-diagbox{margin:10px 0 0}",
     ".adm-diagbox textarea{width:100%;box-sizing:border-box;min-height:170px;max-height:300px;resize:vertical;background:rgba(4,8,20,.75);color:#dfe6f5;border:1px solid rgba(243,192,92,.35);border-radius:10px;padding:9px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;white-space:pre;overflow:auto}",
+    "@media (max-width:480px){#admChip .t{display:none}#admChip{padding:4px 6px;gap:3px}}",
+    "@media (max-width:480px){#admPanel{left:4px;right:4px;max-width:calc(100vw - 8px)}}",
     "@media (max-width:900px){#admChip{padding:4px 7px;font-size:10.5px}#admPanel{top:62px;right:6px;left:6px;width:auto}}"
   ].join("");
 
@@ -390,7 +392,7 @@
     chip.type = "button";
     chip.id = "admChip";
     chip.title = "관리자 모드 — 눌러서 대시보드";
-    chip.innerHTML = '<span aria-hidden="true">👑</span> 관리자 모드<span class="x" id="admChipX" title="관리자 모드 종료">✕</span>';
+    chip.innerHTML = '<span aria-hidden="true">👑</span><span class="t"> 관리자 모드</span><span class="x" id="admChipX" title="관리자 모드 종료">✕</span>';
     var tools = document.querySelector(".topbar .tools") || document.querySelector(".topbar-inner") || document.body;
     tools.insertBefore(chip, tools.firstChild);
     chip.addEventListener("click", function (e) {
