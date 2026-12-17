@@ -50,10 +50,12 @@
     return fetch(url, {
       method: "POST",
       cache: "no-store",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Proxy-Token": C.api.token
-      },
+      headers: (function () {
+        var h = { "Content-Type": "application/json", "X-Proxy-Token": C.api.token };
+        try { var tk = global.CPT_AUTH && global.CPT_AUTH.token ? global.CPT_AUTH.token() : ""; if (tk) h["Authorization"] = "Bearer " + tk; } catch (e) {}
+        try { if (global.CPT_ADMIN_HDR) h = global.CPT_ADMIN_HDR.add(h); } catch (e) {}
+        return h;
+      })(),
       body: JSON.stringify(body),
       signal: ctrl.signal
     }).then(function (res) {

@@ -160,6 +160,10 @@
         <button class="pill" type="button" id="creditPill" data-open-credits aria-label="Credits">
           <span class="dot" aria-hidden="true"></span><span id="creditCount">5</span>
         </button>
+        <button class="support-top" type="button" id="vaultTop" data-sheet="vaultSheet"
+                title="내 금고 · 로그인·계정 보관(잠금)" aria-label="내 금고">
+          <span aria-hidden="true">🔐</span>
+        </button>
         <button class="support-top" type="button" id="supportTop" aria-expanded="false" aria-controls="supportPanel"
                 data-i18n-title="supportBtn" title="AI 고객센터">
           <span aria-hidden="true">🎧</span><span class="sr-only" data-i18n="supportBtn">AI Support</span>
@@ -748,6 +752,7 @@
   </div>
 </div>
 
+<script src="dawn/js/admin-hdr.js?v=20261217n"></script>
 <script src="dawn/js/config.js"></script>
 <script src="dawn/js/i18n.js"></script>
 <script src="dawn/js/i18n-app.js"></script>
@@ -763,7 +768,9 @@
 <script src="dawn/js/chat-core.js"></script>
 <script src="dawn/js/browser.js"></script>
 <script src="dawn/js/screens.js"></script>
+<script src="dawn/js/vault.js?v=20261217n"></script>
 <script src="dawn/js/win-free.js"></script>
+<script src="dawn/js/agent-exec.js?v=20261217n"></script>
 <script src="dawn/js/win-agent.js"></script>
 <script src="dawn/js/win-cmd.js"></script>
 <script src="dawn/js/settings.js"></script>
@@ -780,6 +787,15 @@
 <script src="pwa-update.js?v=20261217h" data-app="dawn" data-name="새벽 AI" defer></script>
 <script src="pwa-install.js?v=20261216a" data-app="dawn" data-name="새벽 AI" data-bar="off" defer></script>
 <script src="dawn/js/products-space.js" data-field="dawn" data-app="새벽엔진" data-emoji="🌅" data-css="dawn/css/products-space.css" defer></script>
-<script src="js/admin-entry.js?v=20261217a"></script>
+<script src="js/admin-entry.js?v=20261217n"></script>
+<div class="sheet" id="vaultSheet" hidden role="dialog" aria-modal="true" aria-labelledby="vaultTitle">
+  <div class="sheet-box">
+    <header class="sheet-head">
+      <h3 id="vaultTitle">🔐 내 금고 (Secret Vault)</h3>
+      <button class="btn btn-ghost btn-sm" type="button" data-sheet-close="vaultSheet">닫기</button>
+    </header>
+    <div class="sheet-body" id="vaultBody"></div>
+  </div>
+</div>
 </body>
 </html>

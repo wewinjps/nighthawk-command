@@ -1,6 +1,6 @@
 /* 새벽엔진 AI 커맨드 센터 서비스 워커 — 화면 껍데기만 캐시한다.
    규칙: 같은 출처의 정적 파일만 저장하고, 바깥 사이트(앱 링크·블로그)는 절대 가로채지 않는다. */
-const CACHE = "nighthawk-4.1.3-u1217h";  // 2026-12-16 · 📦 내 상품 큰 화면(products-space) 추가
+const CACHE = "nighthawk-4.1.3-u1217i";  // 2026-12-16 · 📦 내 상품 큰 화면(products-space) 추가
 const SHELL = [
   "./pwa-install.js",
   "./icon-install.js",
@@ -64,7 +64,8 @@ const SHELL = [
   "./dawn/js/markdown.js",
   "./dawn/js/deliver.js",
   "./dawn/js/jobs.js",
-  "./dawn/js/api.js",
+  "./dawn/js/api.js", "./dawn/js/admin-hdr.js", "./dawn/js/agent-exec.js", "./dawn/js/vault.js",
+  "./js/admin-entry.js",
   "./dawn/js/chat-core.js",
   "./dawn/js/browser.js",
   "./dawn/js/screens.js",

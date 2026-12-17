@@ -34,10 +34,12 @@
       .then(function (j) { return !!(j && j.ok); }).catch(function () { return false; });
   }
 
-  function enter(opts, tok) {
+  function enter(opts, tok, ttl) {
     opts = opts || {};
+    var exp = Date.now() + (Number(ttl) || 7200) * 1000;
     try { localStorage.setItem(KEYS.token, tok); } catch (e) {}
-    try { sessionStorage.setItem(KEYS.sess, tok); } catch (e) {}
+    /* 캡틴 계열 관리자 패널은 {token, exp} JSON 을 읽는다 — 형식을 맞춰 준다 */
+    try { sessionStorage.setItem(KEYS.sess, JSON.stringify({ token: tok, exp: exp })); } catch (e) {}
     try { document.body.classList.add("adm-ok", "admin"); } catch (e) {}
     var called = false;
     var hooks = [opts.onAdmin, "CPT_ADMIN_OPEN", "openAdmin", "enterAdmin", "ADMIN_OPEN"];
@@ -59,11 +61,21 @@
     return true;
   }
 
+  function visible(el) {
+    if (!el) return false;
+    if (el.closest("[hidden]")) return false;
+    try { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); } catch (e) { return true; }
+  }
+
   function findFields(form) {
-    var pw = form.querySelector('input[type="password"]');
+    /* 화면에 보이는 칸만 고른다 — 회원가입 칸(숨김)의 비밀번호를 집으면 관리자 진입이 안 된다 */
+    var pws = Array.prototype.slice.call(form.querySelectorAll('input[type="password"]'));
+    var pw = pws.filter(visible)[0] || pws[0];
     if (!pw) return null;
-    var user = form.querySelector('input[type="email"], input[autocomplete="username"], input[name*="user" i], ' +
-                                  'input[id*="user" i], input[name*="id" i], input[id*="id" i], input[type="text"]');
+    var cands = Array.prototype.slice.call(form.querySelectorAll(
+      'input[type="email"], input[autocomplete="username"], input[name*="user" i], ' +
+      'input[id*="user" i], input[name*="id" i], input[id*="id" i], input[type="text"]'));
+    var user = cands.filter(visible)[0] || cands[0] || null;
     return { pw: pw, user: user };
   }
 
@@ -80,7 +92,7 @@
     var msg = opts.errorEl ? document.querySelector(opts.errorEl) : form.querySelector(".gate-err, .err, .bubble-err");
     if (msg) { msg.hidden = true; msg.textContent = ""; }
     verify(p, app).then(function (r) {
-      if (r.status === 200 && r.body && r.body.ok) { enter(opts, r.body.token); return; }
+      if (r.status === 200 && r.body && r.body.ok) { enter(opts, r.body.token, r.body.expires_in); return; }
       if (msg) { msg.hidden = false; msg.textContent = (r.body && r.body.error) || "관리자 비밀번호가 맞지 않습니다."; }
       if (opts.onFail) { try { opts.onFail(r); } catch (e) {} }
     });
@@ -115,7 +127,7 @@
       if (msg) { msg.hidden = true; msg.textContent = ""; }
       verify(p, app).then(function (r) {
         if (r.status === 200 && r.body && r.body.ok) {
-          enter(opts, r.body.token);
+          enter(opts, r.body.token, r.body.expires_in);
           return;
         }
         if (msg) {
