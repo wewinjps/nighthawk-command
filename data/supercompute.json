@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T15:38:44+09:00",
+  "updated_at": "2026-12-17T16:12:48+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-17T15:38:44+09:00",
+    "at": "2026-12-17T16:12:48+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 1,
@@ -14,18 +14,40 @@
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 2788,
-    "chars": 1019,
+    "ms": 1572,
+    "chars": 1137,
     "note": "",
     "brains": [
       {
         "provider": "Groq",
-        "model": "openai/gpt-oss-120b",
-        "ms": 1601
+        "model": "openai/gpt-oss-20b",
+        "ms": 1091
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-17T16:12:48+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 1572,
+      "chars": 1137,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1091
+        }
+      ]
+    },
     {
       "at": "2026-12-17T15:38:44+09:00",
       "ok": true,
@@ -437,28 +459,6 @@
           "provider": "OpenRouter",
           "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
           "ms": 31063
-        }
-      ]
-    },
-    {
-      "at": "2026-12-17T13:26:17+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 3,
-      "fused_by": {
-        "key": "openrouter-nemotron3-ultra"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 28315,
-      "chars": 862,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 852
         }
       ]
     }
