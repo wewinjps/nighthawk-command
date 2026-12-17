@@ -1,16 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T05:27:11+09:00",
+ "generated_at": "2026-12-18T05:37:22+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
   {
    "name": "보안(중국계 0 · 개인정보 0 · 금칙 0)",
    "note": "위반 0건 · 참고 2건"
-  },
-  {
-   "name": "TOP50 주제 dry-run",
-   "note": "카드 3건 중 TOP50 밖 1건(경고만)"
   }
  ],
  "checks": [
@@ -117,12 +113,10 @@
   {
    "name": "TOP50 주제 dry-run",
    "ok": true,
-   "warning": true,
-   "outside": [
-    "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 "
-   ],
-   "checked": 3,
-   "note": "카드 3건 중 TOP50 밖 1건(경고만)"
+   "warning": false,
+   "outside": [],
+   "checked": 2,
+   "note": "카드 2건 중 TOP50 밖 0건(경고만)"
   },
   {
    "name": "4분야 예산 상한",
@@ -131,6 +125,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 6889,
+ "elapsed_ms": 6491,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
