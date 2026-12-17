@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-18T04:28:13+09:00",
+  "updated_at": "2026-12-18T04:38:02+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,11 +22,11 @@
         ],
         "avg_ms": 998,
         "ok": 144,
-        "fail": 1197,
+        "fail": 1199,
         "last_error": "",
         "success_rate": 0.107,
         "last_ok_at": "2026-12-18T03:58:43+09:00",
-        "last_at": "2026-12-18T04:20:18+09:00",
+        "last_at": "2026-12-18T04:28:47+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
@@ -86,11 +86,11 @@
         ],
         "avg_ms": 2241,
         "ok": 190,
-        "fail": 1027,
+        "fail": 1028,
         "last_error": "",
         "success_rate": 0.156,
         "last_ok_at": "2026-12-18T03:58:44+09:00",
-        "last_at": "2026-12-18T04:20:18+09:00",
+        "last_at": "2026-12-18T04:28:47+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -1162,14 +1162,14 @@
           "key": "groq-gptoss-120b",
           "score": -247.2,
           "ms": 2214,
-          "rate": 0.164
+          "rate": 0.163
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-18T04:28:13+09:00",
+    "updated_at": "2026-12-18T04:38:02+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1224,25 +1224,20 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 259,
+      "ms": 38,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 188
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 181
+          "ms": 28
         }
       ]
     },
@@ -1394,7 +1389,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-18T04:28:13+09:00",
+    "at": "2026-12-18T04:38:03+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1414,7 +1409,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 28,
+      "waiting_login": 29,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1748,11 +1743,10 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 3,
+    "total": 2,
     "by_category": {
-      "affiliate": 1,
       "growth": 2,
-      "total": 3
+      "total": 2
     }
   },
   "rules": [
