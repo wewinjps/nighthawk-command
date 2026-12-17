@@ -1,31 +1,75 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T14:59:10+09:00",
+  "updated_at": "2026-12-17T15:19:09+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-17T14:59:10+09:00",
+    "at": "2026-12-17T15:19:09+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 1,
     "pool_count": 2,
     "fused_by": {
-      "key": null
+      "key": "groq-gptoss-120b"
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 2591,
-    "chars": 1034,
+    "ms": 2762,
+    "chars": 1041,
     "note": "",
     "brains": [
       {
         "provider": "Groq",
-        "model": "openai/gpt-oss-120b",
-        "ms": 1535
+        "model": "openai/gpt-oss-20b",
+        "ms": 973
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-17T15:19:09+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "groq-gptoss-120b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 2762,
+      "chars": 1041,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 973
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T15:19:07+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 1459,
+      "chars": 1055,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 983
+        }
+      ]
+    },
     {
       "at": "2026-12-17T14:59:10+09:00",
       "ok": true,
@@ -413,50 +457,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
           "ms": 66
-        }
-      ]
-    },
-    {
-      "at": "2026-12-17T13:19:02+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 3,
-      "fused_by": {
-        "key": "groq-gptoss-120b"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 31895,
-      "chars": 1578,
-      "note": "",
-      "brains": [
-        {
-          "provider": "OpenRouter",
-          "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-          "ms": 28373
-        }
-      ]
-    },
-    {
-      "at": "2026-12-17T13:10:38+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 3,
-      "fused_by": {
-        "key": "openrouter-nemotron3-ultra"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 32083,
-      "chars": 1000,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 881
         }
       ]
     }
