@@ -1,31 +1,75 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T18:39:30+09:00",
+  "updated_at": "2026-12-17T18:58:15+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-17T18:39:30+09:00",
+    "at": "2026-12-17T18:58:15+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 1,
+    "brain_count": 2,
     "pool_count": 2,
     "fused_by": {
-      "key": null
+      "key": "groq-gptoss-120b"
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 1762,
-    "chars": 1179,
+    "ms": 3392,
+    "chars": 1570,
     "note": "",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-20b",
-        "ms": 1136
+        "ms": 857
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-17T18:58:15+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "groq-gptoss-120b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 3392,
+      "chars": 1570,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 857
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:58:13+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 2,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 1685,
+      "chars": 1095,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1007
+        }
+      ]
+    },
     {
       "at": "2026-12-17T18:39:30+09:00",
       "ok": true,
@@ -419,50 +463,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
           "ms": 931
-        }
-      ]
-    },
-    {
-      "at": "2026-12-17T16:28:56+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 1346,
-      "chars": 828,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 826
-        }
-      ]
-    },
-    {
-      "at": "2026-12-17T16:12:48+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 1572,
-      "chars": 1137,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 1091
         }
       ]
     }
