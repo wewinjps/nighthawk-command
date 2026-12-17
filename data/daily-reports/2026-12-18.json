@@ -1,38 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-18",
-  "updated_at": "2026-12-18T07:58:38+09:00",
+  "updated_at": "2026-12-18T08:08:25+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-18T01:18:33+09:00",
-      "slot": 78,
-      "runner": "github-actions",
-      "items": 3,
-      "counts": {
-        "content": 1,
-        "coupang": 1,
-        "growth": 1,
-        "total": 3
-      },
-      "quality": {
-        "scored": 3,
-        "passed": 3,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 1,
-        "② 블로그·티스토리·영문블로그": 1,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-18T01:28:10+09:00",
       "slot": 88,
@@ -1325,6 +1296,33 @@
         "⑩ 글로벌 달러 틈새 7곳": 1,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-18T08:08:25+09:00",
+      "slot": 488,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "growth": 2,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 1,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -2227,6 +2225,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-18:catalog:488",
+      "at": "2026-12-18T08:08:25+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -2913,9 +2925,43 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50178048628",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-18T08:08:25+09:00",
+      "key": "round:2026-12-18:488",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #488 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50179763963",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-18T08:08:05+09:00",
+      "category": "growth",
+      "track": "💵 달러 틈새 · dealwork",
+      "title": "🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
     {
       "at": "2026-12-18T07:15:26+09:00",
       "category": "coupang",
@@ -2949,7 +2995,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 14,
+      "rounds": 15,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -3563,21 +3609,21 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 65,
+    "done": 66,
     "done_exec": 5,
-    "done_auto": 57,
-    "queued": 30,
+    "done_auto": 58,
+    "queued": 31,
     "direct_live": 3,
-    "blocked_login": 17,
-    "produced": 113,
-    "produced_rounds": 113,
-    "rounds_sum_raw": 99,
+    "blocked_login": 18,
+    "produced": 115,
+    "produced_rounds": 115,
+    "rounds_sum_raw": 98,
     "published": 9,
     "listed": 8,
     "pending_field": 43,
-    "quality_checked": 99,
-    "quality_pass": 99,
-    "queue_cards": 33,
-    "queue_quality_pass": 29
+    "quality_checked": 98,
+    "quality_pass": 98,
+    "queue_cards": 34,
+    "queue_quality_pass": 30
   }
 }
