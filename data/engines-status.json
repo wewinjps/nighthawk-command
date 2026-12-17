@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-17T21:38:10+09:00",
+  "updated_at": "2026-12-17T21:42:14+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,11 +22,11 @@
         ],
         "avg_ms": 983,
         "ok": 133,
-        "fail": 1096,
+        "fail": 1098,
         "last_error": "",
         "success_rate": 0.108,
         "last_ok_at": "2026-12-17T19:39:14+09:00",
-        "last_at": "2026-12-17T21:31:49+09:00",
+        "last_at": "2026-12-17T21:38:50+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
@@ -86,16 +86,16 @@
         ],
         "avg_ms": 2256,
         "ok": 177,
-        "fail": 954,
+        "fail": 955,
         "last_error": "",
         "success_rate": 0.156,
         "last_ok_at": "2026-12-17T21:08:39+09:00",
-        "last_at": "2026-12-17T21:31:49+09:00",
+        "last_at": "2026-12-17T21:38:50+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -231.1,
+        "score": -231.2,
         "rank": 14,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1154,7 +1154,7 @@
         },
         {
           "key": "groq-gptoss-120b",
-          "score": -231.1,
+          "score": -231.2,
           "ms": 1895,
           "rate": 0.164
         },
@@ -1169,7 +1169,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-17T21:38:10+09:00",
+    "updated_at": "2026-12-17T21:42:15+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1230,19 +1230,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 120,
+      "ms": 232,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 94
+          "ms": 130
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 105
+          "ms": 210
         }
       ]
     },
@@ -1392,7 +1392,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-17T21:38:10+09:00",
+    "at": "2026-12-17T21:42:15+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1411,8 +1411,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 0,
-      "waiting_login": 8,
+      "direct_live": 1,
+      "waiting_login": 6,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1436,32 +1436,32 @@
       "필터",
       "발행"
     ],
-    "missing": 447,
+    "missing": 448,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서"
+        "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "배당 현금흐름 시트 — 월별 입금 달력"
+        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "알바 인건비 계산 시트 — 주휴·4대보험 포함 총비용"
+        "title": "배당 현금흐름 시트 — 월별 입금 달력"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "배달앱 수수료 정산 시트 — 매출 100만원의 실입금"
+        "title": "알바 인건비 계산 시트 — 주휴·4대보험 포함 총비용"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "카드 수수료 실입금 계산 시트 — 우대수수료율 반영"
+        "title": "배달앱 수수료 정산 시트 — 매출 100만원의 실입금"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1734,7 +1734,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 77,
+      "pages": 78,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
