@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T00:02:30+09:00",
+ "updated_at": "2026-12-19T00:09:21+09:00",
  "day": "2026-12-19",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -332,12 +332,12 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 0,
-   "remain": 5,
+   "used": 1,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "00:28",
+   "blocked": "간격 대기 — 00:28 이후 가능(최소 20분)",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -366,12 +366,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 0,
-   "remain": 6,
+   "used": 1,
+   "remain": 5,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:05",
+   "blocked": "간격 대기 — 02:05 이후 가능(최소 120분)",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -424,7 +424,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 8,
-   "used": 0,
+   "used": 1,
    "daily": 18
   },
   {
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 0,
+   "used": 1,
    "daily": 32
   },
   {
@@ -455,15 +455,27 @@
  "queue": {
   "count": 60,
   "pending": 3,
-  "done": 26,
+  "done": 25,
   "archived": 2756,
   "archived_this_run": 0
  },
- "today_used": 0,
+ "today_used": 2,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-19T00:08:56+09:00",
+   "key": "telegraph",
+   "id": "pr-pd-dividend-sheet-12190001",
+   "url": "https://telegra.ph/배당-현금흐름-시트--월별-입금-달력-12-18"
+  },
+  {
+   "at": "2026-12-19T00:05:28+09:00",
+   "key": "facebook",
+   "id": "maeum:mb-shortlife-1214-25",
+   "url": "https://www.facebook.com/1507113559152434_122104084845581643"
+  },
   {
    "at": "2026-12-18T22:20:36+09:00",
    "key": "naver_blog",
@@ -523,18 +535,6 @@
    "key": "tistory",
    "id": "pp-20261218-0242-cont-1-12180401",
    "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-cont-1-12180401.html"
-  },
-  {
-   "at": "2026-12-18T22:20:35+09:00",
-   "key": "naver_blog",
-   "id": "pp-20261217-1387-affi-0-12172305",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1387-affi-0-12172305.html"
-  },
-  {
-   "at": "2026-12-18T22:20:35+09:00",
-   "key": "naver_blog",
-   "id": "pp-20261218-0028-affi-0-12180027",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0028-affi-0-12180027.html"
   }
  ]
 }

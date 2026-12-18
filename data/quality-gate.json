@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T00:02:33+09:00",
+  "updated_at": "2026-12-19T00:09:25+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 31,
-    "contest_locked": 18
+    "contest_checked": 32,
+    "contest_locked": 19
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -67,7 +67,7 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 19,
+      "count": 20,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -88,29 +88,23 @@
   "counts": {
     "scored": 47,
     "perfect": 0,
-    "regenerate": 19,
+    "regenerate": 20,
     "hold": 0,
     "blocked": 2,
-    "done": 26,
+    "done": 25,
     "closed": 0,
-    "repaired": 2,
+    "repaired": 1,
     "discarded": 13
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 2,
+    "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
     "score_up": 0,
     "items": [
       {
-        "id": "pp-20261219-0001-coup-0-12190000",
-        "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
-        "before": 92,
-        "after": 92
-      },
-      {
-        "id": "ap-20261219-0001-12190000",
+        "id": "ap-20261219-0008-12190000",
         "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
         "before": 88,
         "after": 88
@@ -716,6 +710,37 @@
       "url": "",
       "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261219-0001-12190000",
+      "gate": "premium"
+    },
+    {
+      "id": "ap-20261219-0008-12190000",
+      "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
+      "platform": "🏆 대표 승인 대기(제출 금지)",
+      "platform_key": "ceo_approval",
+      "category": "contest",
+      "actor": "대표",
+      "made_by": "나이트",
+      "status": "재생성",
+      "score": 88,
+      "missing": [
+        "1등 프리미엄 미달 — 추상적 "
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[대표] 두뇌→필터",
+      "url": "",
+      "reason": "1등 프리미엄 미달 — 1등 프리미엄 미달 — 추상적 ",
+      "fix_cmd": "python3 scripts/quality100.py --show ap-20261219-0008-12190000",
       "gate": "premium"
     }
   ],
