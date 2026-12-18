@@ -1,37 +1,37 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-18T22:54:02+09:00",
+ "updated_at": "2026-12-18T22:57:06+09:00",
  "base": "https://donjul-api.onrender.com",
- "admin_auth": "secret",
+ "admin_auth": "missing",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-18T22:54:02+09:00",
+  "at": "2026-12-18T22:57:06+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 266,
+   "ms": 280,
    "build": "2026-12-18-captain-aurora-3.0",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-18T22:54:02+09:00",
+   "at": "2026-12-18T22:57:06+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
    "factories": 6,
    "factories_available": 6,
    "apps": 20,
-   "providers": 11,
+   "providers": 12,
    "models": 18,
    "public_apis": 13
   },
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 745,
+   "ms": 872,
    "warm": true,
-   "at": "2026-12-18 13:54:03",
+   "at": "2026-12-18 13:57:07",
    "build": "2026-12-18-universal-router-4-privacy-guard",
    "prewarm": {
     "ok": 8,
@@ -40,24 +40,12 @@
    }
   },
   "tick": {
-   "ok": true,
-   "status": 200,
-   "ms": 693,
-   "recovered": 0,
-   "optimizer_at": "2026-12-18T22:54:03+09:00",
-   "optimizer_runs": 1,
-   "providers_weighted": 11
+   "ok": false,
+   "skipped": "admin_pin_missing"
   },
   "selftest": {
-   "ok": true,
-   "status": 200,
-   "ms": 1971,
-   "pass": 8,
-   "fail": 0,
-   "skip": 0,
-   "failed": [],
-   "isolated": [],
-   "took_ms": 1168
+   "ok": false,
+   "skipped": "admin_pin_missing"
   }
  },
  "history": [
@@ -69,6 +57,16 @@
    "tick_ok": true,
    "recovered": 0,
    "selftest_ok": true,
+   "selftest_failed": []
+  },
+  {
+   "at": "2026-12-18T22:57:06+09:00",
+   "auth": "missing",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": false,
+   "recovered": 0,
+   "selftest_ok": false,
    "selftest_failed": []
   }
  ],
@@ -104,5 +102,5 @@
   },
   "note": "Free Optimizer — 성공률·속도·Cache Hit 기반 가중치(추정치)"
  },
- "mode": "full_tick"
+ "mode": "public_only"
 }
