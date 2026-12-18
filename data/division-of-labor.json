@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T01:19:56+09:00",
+ "updated_at": "2026-12-19T01:23:50+09:00",
  "day": "2026-12-19",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -93,7 +93,7 @@
    "role": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
    "lane": "전자책·굿즈·번역 상품 등록 · 스마트스토어",
    "daily_target": 6,
-   "produced_today": 3,
+   "produced_today": 4,
    "sectors": [
     {
      "key": "dbg-ebook",
@@ -231,9 +231,9 @@
      "daily": 5,
      "gap_min": 20,
      "exec": "자동(공개 API)",
-     "used": 3,
-     "remain": 2,
-     "blocked": "간격 대기 — 01:20 이후 가능(최소 20분)",
+     "used": 4,
+     "remain": 1,
+     "blocked": "간격 대기 — 01:43 이후 가능(최소 20분)",
      "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
     },
     {
@@ -272,8 +272,8 @@
    ],
    "capacity": {
     "daily": 18,
-    "used": 3,
-    "remain": 15
+    "used": 4,
+    "remain": 14
    },
    "prompt": "믿음 AI — 하루 10건. 블로그 · 웹툴 · SEO/제휴 가이드. 입점처: 영문 Blogger, 티스토리, 네이버 블로그, 웹툴 허브. 기준: 본문 1,500자·링크 3개 이상 공개 글 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -756,16 +756,16 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-19",
-  "updated_at": "2026-12-19T01:19:56+09:00",
+  "updated_at": "2026-12-19T01:23:50+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
-  "used_total": 16,
+  "used_total": 17,
   "rule": "분야당 하루 6건 · 총 24건 상한(2026-12-18 #49916·#49930 — 실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "backpressure": {
-   "pending": 4,
+   "pending": 3,
    "limit": 15,
    "by_status": {
-    "대기": 4
+    "대기": 3
    },
    "limited": false
   },
@@ -810,14 +810,14 @@
     ],
     "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 6건",
     "limit": 6,
-    "used": 3,
-    "remain": 3,
-    "percent": 50,
+    "used": 4,
+    "remain": 2,
+    "percent": 67,
     "by_category": {
      "content": 2,
-     "storefront": 1
+     "storefront": 2
     },
-    "last_at": "2026-12-19T00:52:01+09:00"
+    "last_at": "2026-12-19T01:23:12+09:00"
    },
    {
     "key": "faith",
@@ -899,9 +899,9 @@
   "actors": 4,
   "platforms": 24,
   "daily_target": 24,
-  "produced_today": 16,
+  "produced_today": 17,
   "daily_capacity": 73,
-  "used_today": 4,
+  "used_today": 5,
   "subsectors": 6
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."

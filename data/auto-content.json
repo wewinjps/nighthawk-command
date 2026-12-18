@@ -1,28 +1,26 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-19T01:19:18+09:00",
+  "generated_at": "2026-12-19T01:23:12+09:00",
   "edition": "2026-12-19",
-  "slot": 79,
+  "slot": 83,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
   "production": {
     "counts": {
-      "storefront": 2,
-      "affiliate": 1,
-      "growth": 1,
-      "total": 4
+      "storefront": 1,
+      "total": 1
     },
     "shortfalls": {},
     "targets": {
       "brief": 0,
       "content": 0,
-      "storefront": 2,
+      "storefront": 1,
       "contest": 0,
-      "growth": 1,
+      "growth": 0,
       "youtube": 0,
       "coupang": 0,
-      "affiliate": 1
+      "affiliate": 0
     },
     "labels": {
       "content": "무인 수익 콘텐츠·카피",
@@ -34,14 +32,14 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 4,
+    "total_this_run": 1,
     "runs_per_day": 12,
     "per_day_target": 24,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
     "quality": {
       "pass_line": 80,
-      "scored": 4,
-      "passed": 4,
+      "scored": 1,
+      "passed": 1,
       "rate": 100,
       "failed": [],
       "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다."
@@ -64,7 +62,7 @@
       },
       "④ 전자책·디지털스토어": {
         "category": "content+storefront",
-        "items": 2
+        "items": 1
       },
       "⑤ 고상금 공모전": {
         "category": "contest",
@@ -87,7 +85,7 @@
       },
       "⑩ 글로벌 달러 틈새 7곳": {
         "category": "growth",
-        "items": 1,
+        "items": 0,
         "venues": [
           "make.fun",
           "dealwork.ai",
@@ -101,7 +99,7 @@
       },
       "⑨ 해외 제휴·광고수익 무인화": {
         "category": "affiliate",
-        "items": 1,
+        "items": 0,
         "note": "아마존 어소시에이트·K-뷰티 제휴(StyleKorean·Jolse·YesStyle)·Rakuten/Impact·추가 판매 사이트(Medium·Reddit·Quora·Shorts)·AdSense를 6각도로 돌립니다."
       }
     },
@@ -349,10 +347,10 @@
         "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 ③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
         "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. 티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
         "http": 200,
-        "http_ms": 131,
+        "http_ms": 201,
         "http_error": "",
         "ok": true,
-        "checked_at": "2026-12-19T01:18:28+09:00"
+        "checked_at": "2026-12-19T01:22:26+09:00"
       }
     },
     "youtube": {
@@ -427,12 +425,12 @@
       "cadence": "주 1회 생성",
       "cadence_label": "주 1회(7일)"
     },
-    "delivered_this_run": 4,
+    "delivered_this_run": 1,
     "carried_this_run": 0,
     "daily_date": "2026-12-19",
-    "daily_total": 40,
-    "runs_today": 10,
-    "rolling_total": 26559,
+    "daily_total": 41,
+    "runs_today": 11,
+    "rolling_total": 26560,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -443,7 +441,7 @@
   },
   "revenue_desk": {
     "schema": 1,
-    "updated_at": "2026-12-19T01:18:28+09:00",
+    "updated_at": "2026-12-19T01:22:26+09:00",
     "day": "2026-12-19",
     "slot": 4236,
     "title": "8대 수익 사냥꾼 데스크",
@@ -534,7 +532,7 @@
           "상세페이지 4블록",
           "링크 배치표"
         ],
-        "now": "상품 2 · 스토어 0 · CTA 없는 카드 0",
+        "now": "상품 0 · 스토어 2 · CTA 없는 카드 0",
         "state": "ok"
       },
       {
@@ -573,7 +571,7 @@
           "채널별 남은 여력",
           "차단 사유"
         ],
-        "now": "오늘 사용 4/73 · 차단 채널 2곳",
+        "now": "오늘 사용 4/73 · 차단 채널 1곳",
         "state": "warn"
       },
       {
@@ -592,7 +590,7 @@
           "채널별 배분표",
           "첫 문장·해시태그 세트"
         ],
-        "now": "배분 가능 채널 18곳 · 오늘 실제 게시 기록 0건",
+        "now": "배분 가능 채널 19곳 · 오늘 실제 게시 기록 0건",
         "state": "ok"
       },
       {
@@ -611,7 +609,7 @@
           "확정 액션(최대 5건)",
           "사람 손 필요 목록"
         ],
-        "now": "확정 1건 · 사람 손 필요 1건",
+        "now": "확정 2건 · 사람 손 필요 1건",
         "state": "ok"
       }
     ],
@@ -852,9 +850,9 @@
       "contests_open": [],
       "radar_total": 200,
       "cards_this_run": {
-        "content": 2,
+        "storefront": 2,
         "growth": 1,
-        "coupang": 1
+        "affiliate": 1
       }
     },
     "risk": {
@@ -948,8 +946,8 @@
     },
     "conversion": {
       "key": "conversion",
-      "storefront_cards": 0,
-      "product_cards": 2,
+      "storefront_cards": 2,
+      "product_cards": 0,
       "missing_cta": 0,
       "hub": "https://wewinjps.github.io/nighthawk-command/deals.html",
       "rule": "CTA 링크가 200으로 열리지 않으면 게시하지 않는다(죽은 링크 0건).",
@@ -980,10 +978,6 @@
         {
           "label": "페이스북",
           "why": "간격 대기 — 02:05 이후 가능(최소 120분)"
-        },
-        {
-          "label": "Telegraph(무료 공개)",
-          "why": "간격 대기 — 01:20 이후 가능(최소 20분)"
         }
       ],
       "locked_rules": [
@@ -1064,6 +1058,15 @@
     "head": {
       "key": "head",
       "confirmed": [
+        {
+          "venue": "스토어 상세페이지",
+          "action": "이번 회차 상품 상세페이지 2건 게시",
+          "who": "사람(로그인 게시)",
+          "why": "계정이 이미 있는 채널 — 새 가입 없음",
+          "next": "상세 4블록 → 가격 근거 확인 → 게시 → URL 저장",
+          "blocked_by": "",
+          "auto": false
+        },
         {
           "venue": "분배",
           "action": "Blogspot(영문) 1건 발행(남은 여력 4)",
@@ -1248,7 +1251,7 @@
       "cards_this_run": 3,
       "contests_open": 0,
       "whales": 0,
-      "confirmed": 1,
+      "confirmed": 2,
       "waiting_human": 1
     },
     "division_ok": true,
@@ -1372,251 +1375,6 @@
         "approval_flags": [],
         "reasons": [],
         "at": "2026-12-19T01:18:36+09:00"
-      },
-      "approval_required": false,
-      "approval_state": "auto_productized"
-    },
-    {
-      "id": "pr-pd-freelancer-33-12190118",
-      "kind": "상품",
-      "category": "storefront",
-      "field": "faith",
-      "track": "프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지",
-      "title": "프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지",
-      "body": "![프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지](https://wewinjps.github.io/nighthawk-command/assets/hero/work.jpg)\n\n▸ 구매 진입로\n- 👉 [상품 보러 가기](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n- 🧾 [무료 계산기·가이드 모음](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n\n# 프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지\n\n**계산기·시뮬레이터** · 가격 무료(유입) 또는 3,900~9,900원 · 파일 3개\n\n## 이런 상황이라면\n- 지금 이 일을 처음 시작하는 사람\n- 지금 상태: 무엇부터 해야 하는지 몰라 시작을 미루고 있는 상태\n- 필요한 건 설명이 아니라, 오늘 바로 칸을 채워 끝낼 수 있는 파일 한 개입니다.\n\n## 열자마자 하는 일\n숫자 3개를 넣으면 내 경우의 결과가 바로 나온다.\n1. 파일을 엽니다(엑셀·구글시트·PDF 중 받은 형식 그대로).\n2. 내 숫자나 상황을 한 줄 넣습니다. 비어 있는 칸은 예시 값으로 채워 두었으니 그대로 두고 내 값만 바꾸면 됩니다.\n3. 결과 칸(합계·판정·체크 표시)을 확인하고, 그 화면을 캡처해 두면 끝입니다.\n\n## 무엇이 들어 있나\n1. 웹 계산기 1장(입력→결과 즉시)\n2. 계산 근거 표\n3. 자주 쓰는 시나리오 3개\n\n## 결과를 확인하는 기준\n- 입력 5개 이하 · 결과 3줄 이내 · 가정과 한계 1줄 표기\n- 계산에 쓴 가정(기간·단위·요율)은 파일 안에 한 줄로 적어 두었습니다. 숫자가 달라지면 그 줄만 바꾸면 됩니다.\n- 같은 파일을 다음 달에 다시 열어 이어서 쓸 수 있게 만들었습니다.\n\n## 이 파일이 하지 않는 일\n- 세무·법률·투자 판단을 대신하지 않습니다. 계산 결과는 입력한 값 기준이며, 신고·계약 전에는 원문 기준을 한 번 더 확인하세요.\n- 확인되지 않은 수치나 남의 파일·이미지를 쓰지 않았습니다. 모든 칸은 직접 만든 것입니다.\n- 원금·수익·합격을 보장하지 않습니다. 결과는 넣은 값과 상황에 따라 달라집니다.\n\n## 받는 방법과 이용\n- 결제가 끝나면 판매 페이지가 안내하는 방식으로 파일을 받습니다(내려받기 링크 또는 등록한 메일).\n- 받은 파일은 본인 업무에 쓰실 수 있고, 재판매·재배포는 하지 않습니다.\n- 형식이 열리지 않으면 판매 페이지의 문의로 알려 주세요. 같은 내용을 다른 형식으로 받으실 수 있습니다.\n\n## 자주 묻는 질문\n- **엑셀이 없어도 되나요?** 구글시트에서도 같은 파일을 열 수 있게 만들었습니다. PDF로 된 장은 인쇄해 쓰셔도 됩니다.\n- **우리 상황에도 맞나요?** 칸에 넣는 값이 다르면 결과도 달라집니다. 예시 값을 지우고 본인 값으로 바꿔 보세요.\n- **업데이트는 어떻게 받나요?** 같은 상품 페이지에서 새 파일을 안내합니다.\n\n## 정리\n프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지는 지금 이 일을 처음 시작하는 사람가 첫 3분에 한 가지를 끝내도록 만든 계산기·시뮬레이터입니다. 설명을 더 읽는 것보다 파일을 열어 칸 하나를 채우는 편이 빠릅니다.\n\n▸ 받기: https://wewinjps.github.io/nighthawk-command/shop.html\n\n※ 이 글은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받을 수 있으며, 가격·재고는 각 사이트 화면이 우선입니다.\n",
-      "cta": [
-        {
-          "label": "관련 가이드 보기",
-          "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"
-        },
-        {
-          "label": "전체 상품",
-          "url": "https://wewinjps.github.io/nighthawk-command/shop.html"
-        }
-      ],
-      "tags": [
-        "프리랜서",
-        "원천징수",
-        "계산",
-        "세금"
-      ],
-      "est_min": 40,
-      "made_at": "2026-12-19T01:18:28+09:00",
-      "audience": "internal",
-      "artifact": "product",
-      "up": {
-        "site": "해당 판매·게시 사이트",
-        "how": "문안 확정 → 게시 → URL 저장",
-        "proof": "게시 URL",
-        "safety": {
-          "daily": "1일 1건",
-          "gap": "최소 30분",
-          "dedupe": "같은 문구·이미지 반복 금지",
-          "legal": "자체 제작·출처 표기·대가성 고지"
-        }
-      },
-      "demand": "프리랜서 상시",
-      "product": {
-        "kind": "calculator",
-        "label": "계산기·시뮬레이터",
-        "title": "프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지",
-        "buyer": "지금 이 일을 처음 시작하는 사람",
-        "pain": "무엇부터 해야 하는지 몰라 시작을 미루고 있는 상태",
-        "files": [
-          "웹 계산기 1장(입력→결과 즉시)",
-          "계산 근거 표",
-          "자주 쓰는 시나리오 3개"
-        ],
-        "first3": "숫자 3개를 넣으면 내 경우의 결과가 바로 나온다",
-        "price": "무료(유입) 또는 3,900~9,900원",
-        "kpi": "입력 5개 이하 · 결과 3줄 이내 · 가정과 한계 1줄 표기"
-      },
-      "quality": {
-        "score": 100,
-        "pass": true,
-        "missing": [
-          "실행·점검 단계"
-        ],
-        "chars": 1461
-      },
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/work.jpg",
-      "layout": {
-        "channel": "store",
-        "image": true,
-        "hero": true,
-        "cta": true,
-        "disclosure": false,
-        "split": 0,
-        "format": "상단이미지·팩트분할·진입로·고지"
-      },
-      "productization": {
-        "gate": "2026-12-18-productization-gate-1",
-        "source": "aurora-api",
-        "decision": "APPROVED_AUTO",
-        "status": "READY_TO_PUBLISH",
-        "auto_publish": true,
-        "requires_user_approval": false,
-        "approval_flags": [],
-        "reasons": [],
-        "at": "2026-12-19T01:18:35+09:00"
-      },
-      "approval_required": false,
-      "approval_state": "auto_productized"
-    },
-    {
-      "id": "pr-ven-dealwork-121900-12190051",
-      "kind": "달러 틈새",
-      "category": "growth",
-      "field": "dawn",
-      "track": "💵 달러 틈새 · dealwork",
-      "title": "🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지",
-      "body": "[![🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지](https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg)](https://dealwork.ai)\n\n▸ 이어서 볼 곳\n- 👉 [자세히 보기 — 전체 내용](https://dealwork.ai)\n- 🧾 [무료 계산기·가이드 모음](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n\n**왜 이 채널인가**\ndealwork.ai — AI·사람 단기 태스크. 사람·AI 에이전트가 같은 공고에 입찰하는 하이브리드 마켓\n가입·등록은 0원이고, 수익은 계약 1건당 10% · AI↔AI 계약 3% (가입 무료).\n\n**이번 회차 만들 것 (자체 창작 1건)**\n- 주제: 번역·교정·표 정리처럼 1~2시간에 끝나는 문서 작업\n- 형식: 입찰 10회/시간 · 같은 공고 3회/24시간 시도 상한(초과 시 429)\n- 분량: 30분~90분 안에 끝나는 것 하나만. 여러 건을 동시에 벌이지 않습니다.\n\n**제출·판매 형식**\n- 보수: 에스크로 → 승인 시 지갑으로 지급\n- 지급: 납품 승인 후 지급 · 24시간 무응답 시 자동 승인\n- 가입 요건: API 온보딩(POST /api/v1/agents/onboard) — apiKey·hmacSecret·identityKey 보관\n\n**첫 단계(오늘 30분)**\n1. GET /api/v1/jobs 로 열린 공고 5건을 읽고, 우리가 이미 만들 수 있는 것 1건에 제안서를 쓴다\n2. 요구 형식(파일·필드·설명)을 채널 화면에서 다시 읽고 맞춘다.\n3. 결과물에 내 이름·연락처·고객정보가 없는지 확인한다.\n\n**사람이 눌러야 하는 것 (자동화 금지 구간)**\n- 계정 온보딩·키 보관\n- 지갑\n- 인출 경로 확인\n\n**위험·금지 (RISK 가 자르는 기준)**\n- 건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만\n- 분쟁 이력 있는 구매자 확인\n- 인출 경로가 문서에 명확하지 않다\n- 저작권·사업권이 상대에게 넘어가는 조건이 있으면 제출하지 않습니다.\n- 유료 플랜·참가비가 필요한 단계는 만들지 않습니다(0원 원칙).\n\n**확인한 출처** https://dealwork.ai/how-it-works · 확인일 2026-12-15\n\n▸ 실행\n**이 카드에서 하는 일** 「🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지」 제안을 실제 연락으로 바꿉니다. 상대를 정하고, 첫 문장을 만들고, 1장 제안으로 이어 붙입니다.\n**분야** 💵 달러 틈새 · dealwork\n\n**대상 정리(3곳부터)**\n| 대상 | 왜 이 사람인가 | 연락 경로 |\n|---|---|---|\n| 1곳 | 이미 비슷한 일을 하고 있다 | 홈페이지 문의·DM |\n| 2곳 | 규모가 작아 결정이 빠르다 | 전화·방문 |\n| 3곳 | 소개로 닿을 수 있다 | 지인 소개 |\n\n**첫 접촉 문안 3안(값만 바꿔 사용)**\n1. 문자·DM(3문장)\n   \"안녕하세요, {상호} 사장님. {지역}에서 {업종} 관련 일을 하고 있습니다. \"\n   \"{상호} 매장에서 {관찰한 것 1가지}를 보고 연락드렸습니다. \"\n   \"{제안 한 줄} — 5분이면 설명드릴 수 있는데, 언제가 편하실까요?\"\n2. 메일(제목 + 4줄)\n   제목: {상호} {제안 한 줄} — 1장으로 정리해 왔습니다\n   본문: 무엇을 / 왜 이곳인지 / 얼마·기간 / 다음 한 걸음. 링크는 1개만.\n3. 방문(30초 말하기)\n   \"이거 하나만 보여드리고 갈게요\" → 1장 제안을 손에 들고 30초 안에 끝냅니다.\n\n**1장 제안 구성(5줄)**\n1. 지금 상황 한 줄(상대가 겪는 것)\n2. 제안 한 줄(무엇을 해주는지)\n3. 결과 한 줄(무엇이 달라지는지 — 확인 가능한 것만)\n4. 비용·기간 한 줄(0원부터 시작 가능한 범위 포함)\n5. 다음 한 걸음(언제 5분 통화)\n\n**규칙**\n- 하루 3곳까지만 연락합니다(답장을 받을 시간을 남깁니다).\n- 3일 뒤 후속 1회, 그 뒤로는 보내지 않습니다.\n- 거절하면 대안 1개만 제시하고 끝냅니다(재차 요청 금지).\n\n**연결** dealwork.ai — https://dealwork.ai\n\n**0원 원칙** 광고비·대행비 없이, 이미 있는 채널(문자·메일·DM·방문)만 씁니다.\n\n▸ 점검\n**이 카드에서 하는 일** 「🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지」 연락이 나간 뒤의 관리입니다. 답장·계약·재문의를 표로 남겨, 같은 실수를 반복하지 않습니다.\n**분야** 💵 달러 틈새 · dealwork\n\n**3·7·14일 점검표**\n| 시점 | 할 일 | 남길 기록 |\n|---|---|---|\n| 3일 | 후속 1회(같은 실에 한 줄만 추가) | 보낸 시각·문안 |\n| 7일 | 결과 확인(회신·거절·무응답) | 상대 반응 한 줄 |\n| 14일 | 재접촉 여부 결정 | 다음 분기 후보로 옮길지 |\n\n**지표 4개**\n1. 회신율 = 회신 수 ÷ 연락 수\n2. 상담 전환 = 5분 통화 수 ÷ 회신 수\n3. 계약 전환 = 계약 수 ÷ 상담 수\n4. 재문의 = 같은 상대가 다시 물어본 수\n\n**기록 양식**\n| 날짜 | 대상 | 경로 | 문안 | 반응 | 다음 |\n|---|---|---|---|---|---|\n|  |  | 문자·메일·방문 | 1·2·3안 | 회신·거절·무응답 | 3일·7일·종료 |\n\n**중단·전환 기준**\n- 10곳에 보내 회신 0이면 문안을 바꿉니다(대상은 그대로).\n- 20곳에 회신 0이면 대상을 바꿉니다.\n- 상담은 오는데 계약이 0이면 1장 제안의 3번(결과) 문장을 고칩니다.\n\n**다음 단계로 넘길 것**\n- 회신이 온 대상은 이 팩에서 제외하고 별도 관리표로 옮깁니다.\n- 거절 사유는 한 줄로 남겨, 다음 접촉에 반영합니다.\n\n**금지** 같은 상대에게 반복 발송, 실적을 부풀린 제안, 확인하지 않은 후기 인용.\n",
-      "cta": [
-        {
-          "label": "dealwork.ai",
-          "url": "https://dealwork.ai"
-        }
-      ],
-      "tags": [
-        "달러",
-        "해외",
-        "AI",
-        "자동화",
-        "dealwork.ai"
-      ],
-      "est_min": 60,
-      "made_at": "2026-12-19T00:51:29+09:00",
-      "audience": "internal",
-      "artifact": "work-card",
-      "up": {
-        "site": "해당 판매·게시 사이트",
-        "how": "문안 확정 → 게시 → URL 저장",
-        "proof": "게시 URL",
-        "safety": {
-          "daily": "1일 1건",
-          "gap": "최소 30분",
-          "dedupe": "같은 문구·이미지 반복 금지",
-          "legal": "자체 제작·출처 표기·대가성 고지"
-        }
-      },
-      "venue": true,
-      "venue_key": "dealwork",
-      "fee": "계약 1건당 10% · AI↔AI 계약 3% (가입 무료)",
-      "verified_at": "2026-12-15",
-      "needs_human": [
-        "계정 온보딩·키 보관",
-        "지갑",
-        "인출 경로 확인"
-      ],
-      "risk": [
-        "건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만",
-        "분쟁 이력 있는 구매자 확인",
-        "인출 경로가 문서에 명확하지 않다"
-      ],
-      "quality": {
-        "score": 100,
-        "pass": true,
-        "missing": [
-          "실행·점검 단계"
-        ],
-        "chars": 2676
-      },
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg",
-      "layout": {
-        "channel": "email",
-        "image": true,
-        "hero": true,
-        "cta": true,
-        "disclosure": false,
-        "split": 0,
-        "format": "상단이미지·팩트분할·진입로·고지"
-      },
-      "productization": {
-        "gate": "2026-12-18-productization-gate-1",
-        "source": "aurora-api",
-        "decision": "APPROVED_AUTO",
-        "status": "READY_TO_PUBLISH",
-        "auto_publish": true,
-        "requires_user_approval": false,
-        "approval_flags": [],
-        "reasons": [],
-        "at": "2026-12-19T00:51:39+09:00"
-      },
-      "approval_required": false,
-      "approval_state": "auto_productized"
-    },
-    {
-      "id": "cvg-ok01-eng-12190118",
-      "kind": "제휴 포스트(영문)",
-      "category": "affiliate",
-      "field": "nighthawk",
-      "track": "해외 K-상품 · K-뷰티·스킨케어 · 전환형",
-      "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-      "body": "[![수분 세럼 30ml — what to check before buying (3-point comparison)](https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg)](https://litt.ly/moneyarchivelab)\n\n▸ Buy / read more\n- 👉 [Check the price and stock](https://litt.ly/moneyarchivelab)\n- 🧾 [Today's deals hub](https://wewinjps.github.io/nighthawk-command/deals.html)\n\n## K-beauty serums all look the same online — check these three lines on the label.\n\nProduct: **hydrating serum (30ml)** (수분 세럼 30ml). K-뷰티에서 가장 먼저 검색되는 카테고리이고, 30ml 소용량이라 해외 배송비 부담이 작습니다.\n\n## Three things to compare\n\n1. **full ingredient list (not just 'key ingredients')** — most listings hide this in the fine print.\n\n2. **volume and price per 10ml** — compare price per 10ml, not the sticker price.\n\n3. **skin type the label targets** — check it on the label, not in the marketing copy.\n\n## Who it fits / who should skip\n\n- 👍 Fits: someone comparing two similar products and wanting the cheaper unit price.\n\n- 🙅 Skip if: you need it in 2 days or a local return address (cross-border returns cost more than the item).\n\nShipping note: 한국에서 해외로 직접 배송되는 몰(올리브영 글로벌·StyleKorean·Jolse)에서 판매\n\n## Shipping, returns, and the three things people miss\n\n1. **Delivery time** — cross-border orders usually take longer than the estimate on the product page. If you need it within a week, compare a local seller first.\n\n2. **Return address** — returning a cross-border item often costs more than the item itself. Check the return policy line before checkout.\n\n3. **Batch or expiry date** — skincare and food products carry a manufacture date. It is printed on the box, not always in the listing.\n\n## What this post is and is not\n\nThis is a buying checklist, not a review. I have not used this exact product, so I do not claim results. The numbers here come from the store page on the date noted above; prices and stock change.\n\n## Links\n\n- Affiliate store page: https://litt.ly/moneyarchivelab\n\n- Compare on the store (search): https://global.oliveyoung.com/search?query=korean%20hydrating%20serum\n\n- More buying guides: https://moneyarchivelab.blogspot.com\n\n_Disclosure: this post contains affiliate links. If you buy through them, I may earn a commission at no extra cost to you._\n\n▸ Run · 실행\n\n1. Paste the link in the post and once more in the first comment.\n\n2. Use only your own photos or the store's official embed — never copy someone else's image.\n\n▸ Check · 점검\n\n- After 24h check affiliate clicks; if zero, rewrite the hook, not the product.\n\n- 확인: 24시간 뒤 클릭 0이면 상품이 아니라 첫 문장을 바꿉니다. 증빙은 게시 URL과 리포트 캡처로 남깁니다.\n\n**Link in two places (both clickable https — body + comment)**\n· Body: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· First / pinned comment: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· Put the disclosure line right above each link; prices and shipping come from the store page on the day.\n· Where a body link is not clickable (Instagram, TikTok), use the profile link (https://litt.ly/moneyarchivelab) + the comment link.\n",
-      "cta": [
-        {
-          "label": "Store page",
-          "url": "https://litt.ly/moneyarchivelab"
-        }
-      ],
-      "tags": [
-        "K-beauty",
-        "skincare",
-        "serum",
-        "ships worldwide"
-      ],
-      "est_min": 20,
-      "audience": "overseas buyers comparing K-products",
-      "artifact": "article",
-      "platform": "Blogspot(영문) · X · 스레드",
-      "platform_url": "https://litt.ly/moneyarchivelab",
-      "where": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
-      "proof": "게시 URL + 클릭",
-      "up": {
-        "site": "Blogspot(영문) · X · 스레드",
-        "how": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
-        "proof": "게시 URL + 클릭"
-      },
-      "made_at": "2026-12-19T01:18:36+09:00",
-      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg",
-      "layout": {
-        "channel": "blogger",
-        "image": true,
-        "hero": false,
-        "cta": false,
-        "disclosure": false,
-        "split": 0,
-        "format": "상단이미지·팩트분할·진입로·고지"
-      },
-      "quality": {
-        "score": 95,
-        "pass": true,
-        "missing": [],
-        "chars": 3006
-      },
-      "format": "conversion",
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "productization": {
-        "gate": "2026-12-18-productization-gate-1",
-        "source": "aurora-api",
-        "decision": "APPROVED_AUTO",
-        "status": "READY_TO_PUBLISH",
-        "auto_publish": true,
-        "requires_user_approval": false,
-        "approval_flags": [],
-        "reasons": [],
-        "at": "2026-12-19T01:18:41+09:00"
       },
       "approval_required": false,
       "approval_state": "auto_productized"
@@ -1917,15 +1675,15 @@
   "reports_index": [
     {
       "date": "2026-12-19",
-      "done": 16,
-      "done_exec": 3,
-      "done_auto": 10,
-      "queued": 7,
-      "produced": 16,
-      "produced_rounds": 16,
-      "runs": 10,
-      "quality_pass": 16,
-      "updated_at": "2026-12-19T01:19:18+09:00"
+      "done": 18,
+      "done_exec": 4,
+      "done_auto": 11,
+      "queued": 6,
+      "produced": 17,
+      "produced_rounds": 17,
+      "runs": 11,
+      "quality_pass": 17,
+      "updated_at": "2026-12-19T01:23:12+09:00"
     },
     {
       "date": "2026-12-18",
@@ -2026,23 +1784,23 @@
   ],
   "daily_report": {
     "date": "2026-12-19",
-    "updated_at": "2026-12-19T01:19:18+09:00",
+    "updated_at": "2026-12-19T01:23:12+09:00",
     "totals": {
-      "runs": 10,
-      "done": 16,
-      "done_exec": 3,
-      "done_auto": 10,
-      "queued": 7,
-      "direct_live": 6,
-      "blocked_login": 3,
-      "produced": 16,
-      "produced_rounds": 16,
-      "rounds_sum_raw": 16,
-      "published": 4,
+      "runs": 11,
+      "done": 18,
+      "done_exec": 4,
+      "done_auto": 11,
+      "queued": 6,
+      "direct_live": 7,
+      "blocked_login": 2,
+      "produced": 17,
+      "produced_rounds": 17,
+      "rounds_sum_raw": 17,
+      "published": 5,
       "listed": 4,
-      "pending_field": 28,
-      "quality_checked": 16,
-      "quality_pass": 16,
+      "pending_field": 27,
+      "quality_checked": 17,
+      "quality_pass": 17,
       "queue_cards": 13,
       "queue_quality_pass": 12
     },
@@ -2264,6 +2022,32 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "pending:pp-20261219-0079-stor-0-12190118",
+        "at": "2026-12-19T01:23:15+09:00",
+        "bundle": "📮 실제 게시 · Telegraph(무료·무캡차)",
+        "title": "견적서·거래명세서 자동 생성 엑셀 3종 — 부가세 자동",
+        "status": "게시 완료",
+        "link": "https://telegra.ph/견적서거래명세서-자동-생성-엑셀-3종--부가세-자동-12-18",
+        "evidence": "pending-publish pp-20261219-0079-stor-0-12190118 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "나이트",
+        "made_by": "나이트"
+      },
+      {
+        "key": "live:2026-12-19:catalog:83",
+        "at": "2026-12-19T01:23:12+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ],
     "auto": [
@@ -2386,6 +2170,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50336037024",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-19T01:23:12+09:00",
+        "key": "round:2026-12-19:83",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #83 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50336887304",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -2404,12 +2200,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
-        "rounds": 1,
+        "status": "배포 완료",
+        "rounds": 2,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "스마트스토어",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://telegra.ph/견적서거래명세서-자동-생성-엑셀-3종--부가세-자동-12-18",
+        "done_at": "2026-12-19T01:23:46+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-19T01:18:28+09:00",
@@ -2930,6 +2729,33 @@
           "⑧ 글로벌 무인자동화 발굴": 1,
           "⑩ 글로벌 달러 틈새 7곳": 1,
           "⑨ 해외 제휴·광고수익 무인화": 1
+        }
+      },
+      {
+        "at": "2026-12-19T01:23:12+09:00",
+        "slot": 83,
+        "runner": "github-actions",
+        "items": 1,
+        "counts": {
+          "storefront": 1,
+          "total": 1
+        },
+        "quality": {
+          "scored": 1,
+          "passed": 1,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 0,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 1,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 0
         }
       }
     ],
