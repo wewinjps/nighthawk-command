@@ -57,6 +57,8 @@ env:
   # 2026-12-15: GitHub Models(PAT, Models: read) · SambaNova 키가 들어오면 엔진이 자동으로 순서에 편입한다(비면 제외).
   GH_MODELS_TOKEN: ${{ secrets.GH_MODELS_TOKEN }}
   SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+  AURORA_ADMIN_PIN: ${{ secrets.AURORA_ADMIN_PIN }}
+  AURORA_BASE_URL: https://donjul-api.onrender.com
   # ── 무료 외부 발행 채널 키 (없으면 어댑터가 '대기'로 남는다 — 조용한 실패 없음) ──
   DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
   HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
