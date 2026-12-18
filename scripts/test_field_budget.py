@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """4분야 예산 자체 점검 — 하루 생산 상한이 실제로 걸리는지 코드로 확인한다.
 
-2026-12-16 대표 지시("분야별 10건씩 총 40건") → 2026-12-17 대표 지시 #46716
-  "애들 제한을 걸어둬서 일을 안하네. 풀어서 무인자동화로 수익 낼 일거리를 더더 추가해서 시켜라"
-  로 상한이 분야당 30건(총 120건)·분야 간격 20분으로 넓어졌다. 이 파일은 **지금 코드의 상한이
-  실제로 걸리는지**를 검사한다(숫자는 field_budget.py 한 곳에서만 온다 — 여기서 다시 적지 않는다).
+2026-12-16 대표 지시("분야별 10건씩 총 40건") → 2026-12-17 대표 지시 #46716("제한을 풀어라")로
+  분야당 30건으로 넓어졌다가, 2026-12-18 대표 지시 #49916·#49930("제작과 발매를 동일하게 · 하루 찍어내는
+  양이 한계")으로 **분야당 6건(총 24건)·대기열 15건 이상이면 백프레셔**로 조정됐다.
+  이 파일은 **지금 코드의 상한이 실제로 걸리는지**를 검사한다(숫자는 field_budget.py 한 곳에서만 온다 — 여기서 다시 적지 않는다).
 임시 원장 파일로 돌리므로 실제 오늘 예산(data/field-budget.json)은 건드리지 않는다.
 
 검사 항목
@@ -31,8 +31,8 @@ import field_budget as FB                                       # noqa: E402
 
 FAILS: list[str] = []
 KST = timezone(timedelta(hours=9))
-PER = FB.DAILY_PER_FIELD                 # 분야당 하루 상한(현재 30)
-TOTAL = FB.FIELDS_TOTAL                  # 하루 합계 상한(현재 120)
+PER = FB.DAILY_PER_FIELD                 # 분야당 하루 상한(현재 6 — 원본은 field_budget.py)
+TOTAL = FB.FIELDS_TOTAL                  # 하루 합계 상한(현재 24)
 
 
 def ok(cond: bool, msg: str) -> None:
@@ -44,9 +44,12 @@ def ok(cond: bool, msg: str) -> None:
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="fieldbudget-")
     orig = FB.OUT
+    orig_pending = FB.PENDING_PATH
     try:
         doc = FB._save(FB._blank(FB.today()), os.path.join(tmp, "field-budget.json"))
         FB.OUT = os.path.join(tmp, "field-budget.json")
+        # 백프레셔도 임시 파일로 격리한다 — 실제 대기열이 15건 이상이어도 예산 상한 자체 점검은 그대로 돈다.
+        FB.PENDING_PATH = os.path.join(tmp, "pending-publish.json")
 
         print("[1] 분야 정의")
         ok(set(FB.FIELDS) == {"daebbang", "faith", "nighthawk", "dawn"}, "분야는 4개(대빵·믿음·나이트호크·새벽엔진)")
@@ -107,6 +110,7 @@ def main() -> int:
         ok(not bad, f"data/division.json 위반 0건{' — ' + str(bad[:2]) if bad else ''}")
     finally:
         FB.OUT = orig
+        FB.PENDING_PATH = orig_pending
     print()
     if FAILS:
         print(f"❌ 4분야 예산 자체 점검 실패 {len(FAILS)}건: " + " | ".join(FAILS[:4]))

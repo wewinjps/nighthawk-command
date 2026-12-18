@@ -61,11 +61,15 @@ except Exception:                                            # noqa: BLE001 - �
 
 # 2026-12-17 대표 지시 (#46716) — "애들 제한을 걸어둬서 일을 안하네. 풀어서 무인자동화로
 #   수익 낼 일거리를 더더 추가해서 시켜라".
-#   원인: 하루 10건 상한이 오전에 다 차면 남은 14시간이 **0건**이 됐다(간격 60분까지 겹쳐
-#         하루에 만들 수 있는 최대치가 4분야 × 10건 = 40건에서 고정).
-#   조치: 분야당 상한 10 → 30건, 같은 분야 최소 간격 60분 → 20분.
-#         카테고리 quota 도 7개 생산 카테고리를 모두 담게 다시 나눠 한 칸이 굶지 않게 했다.
-DAILY_PER_FIELD = 30        # 분야당 하루 생산 상한(성공 입점 목표)
+#   로 분야당 상한이 10 → 30건이 됐다가, 2026-12-18 대표 지시(#49916·#49930)
+#   "제작과 발매가 좀 동일하게 되도록해서 무료키소비를 줄여라" · "3번이 문제다 그럼 하루 찍어내는 양이 한계다"
+#   로 다시 **실제 발행 가능량에 맞춘 정예 소량**으로 낮췄다.
+#   근거: 하루 실제 외부 발행은 약 20~25건(Telegraph 5 · 블로그/티스토리 · 스나이퍼 게시)인데
+#         생산은 분야당 100~190건씩 찍어 무료 AI 키(429)만 태우고 발행 못 한 카드는 대기열·보관함에 쌓였다.
+#   조치: 분야당 하루 생산 상한 30 → 6건(총 24건/일 = 실제 발행 가능량) · quota 도 6칸에 맞게 재배분.
+#   추가: 대기열(pending-publish.json)에 미발행 대기물이 BACKPRESSURE_PENDING(15)건 이상 쌓이면
+#         새 생산을 멈추고 기존 대기물 정리·검수·발행에 집중한다(백프레셔, plan() 참고).
+DAILY_PER_FIELD = 6         # 분야당 하루 생산 상한 — 실제 발행 가능량에 맞춘 정예 소량(2026-12-18 #49916·#49930)
 
 # ── 네 분야 정의 ───────────────────────────────────────────────────────────
 #   quota   : 오늘 만들 수 있는 카테고리별 칸(합계 = DAILY_PER_FIELD)
@@ -77,35 +81,43 @@ FIELDS: dict[str, dict] = {
         "slots": 1, "gap_min": 20,
         "lane": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
         "sites": ["부크크", "유페이퍼", "검로드", "리틀리", "그로블", "크티", "Payhip", "itch.io"],
-        "quota": {"content": 9, "storefront": 7, "contest": 6, "growth": 8},
-        "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 30건",
+        "quota": {"content": 2, "storefront": 2, "contest": 1, "growth": 1},
+        "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 6건", 
     },
     "faith": {
         "name": "믿음", "label": "믿음 AI", "emoji": "🤖", "daily": DAILY_PER_FIELD,
         "slots": 1, "gap_min": 20,
         "lane": "블로그 · 웹툴 · SEO/제휴 가이드",
         "sites": ["영문 Blogger", "티스토리", "네이버 블로그", "웹툴 허브", "Substack", "DEV.to"],
-        "quota": {"content": 16, "storefront": 3, "contest": 4, "growth": 7},
-        "kpi": "본문 1,500자·링크 3개 이상 공개 글 30건",
+        "quota": {"content": 3, "storefront": 1, "contest": 1, "growth": 1},
+        "kpi": "본문 1,500자·링크 3개 이상 공개 글 6건",
     },
     "nighthawk": {
         "name": "나이트호크", "label": "나이트호크", "emoji": "🛰", "daily": DAILY_PER_FIELD,
         "slots": 1, "gap_min": 20,
         "lane": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
         "sites": ["유튜브 4채널", "인스타 릴스", "틱톡", "핀터레스트", "페이스북", "스레드/X"],
-        "quota": {"youtube": 8, "coupang": 9, "affiliate": 9, "content": 2, "contest": 2},
-        "kpi": "업로드 완료 영상·숏폼·제휴 게시물 30건",
+        "quota": {"youtube": 1, "coupang": 2, "affiliate": 1, "content": 1, "contest": 1},
+        "kpi": "업로드 완료 영상·숏폼·제휴 게시물 6건",
     },
     "dawn": {
         "name": "새벽엔진", "label": "새벽엔진", "emoji": "🌅", "daily": DAILY_PER_FIELD,
         "slots": 1, "gap_min": 20,
         "lane": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
         "sites": ["itch.io", "어도비 스톡", "POD", "크몽/Fiverr", "공모전 접수처", "Gumroad", "Kickstarter"],
-        "quota": {"contest": 12, "growth": 10, "content": 4, "storefront": 4},
-        "kpi": "달러 상품·출품 패키지 제출 30건",
+        "quota": {"contest": 2, "growth": 2, "content": 1, "storefront": 1},
+        "kpi": "달러 상품·출품 패키지 제출 6건", 
     },
 }
-FIELDS_TOTAL = DAILY_PER_FIELD * len(FIELDS)          # 분야 수 × 분야당 상한(4 × 30 = 120건/일)
+FIELDS_TOTAL = DAILY_PER_FIELD * len(FIELDS)          # 분야 수 × 분야당 상한(4 × 6 = 24건/일)
+
+# ── 백프레셔 ────────────────────────────────────────────────────────────────
+#   2026-12-18 대표 지시 #49916·#49930 — "제작과 발매가 동일하게" · "하루 찍어내는 양이 한계다".
+#   대기열에 아직 발행하지 못한 대기물이 이만큼 쌓이면 새 생산을 멈추고 기존 대기물 정리·검수·발행에 집중한다.
+#   (무료 AI 키 429 를 태우며 못 올릴 물량을 더 찍어내는 것을 막는다)
+BACKPRESSURE_PENDING = 15
+PENDING_PATH = os.path.join(DATA, "pending-publish.json")
+WAITING_STATUSES = ("대기", "대기(피클검수)", "승인대기", "보류")
 
 # 카테고리 → 분야 (한 카테고리를 두 분야가 나눠 쓰는 content 는 예외로 처리한다)
 CATEGORY_FIELD = {
@@ -218,6 +230,34 @@ def load_day(day: str | None = None) -> dict:
                                      "ids": [], "last_at": ""})
         doc["fields"][k]["limit"] = DAILY_PER_FIELD
     return doc
+
+
+def pending_backlog(path: str | None = None) -> dict:
+    """대기열(pending-publish.json)의 '아직 발행되지 않은' 대기물 — 백프레셔 판정 근거.
+
+    상태가 대기 · 대기(피클검수) · 승인대기 · 보류 인 항목만 센다(완료·재생성·폐기·종결 제외).
+    읽기만 한다(파일을 쓰지 않는다).
+    """
+    try:
+        with open(path or PENDING_PATH, encoding="utf-8") as f:
+            q = json.load(f)
+    except Exception:                                        # noqa: BLE001 - 파일이 없으면 0건
+        q = {}
+    by: dict[str, int] = {}
+    for x in (q.get("items") or []):
+        if not isinstance(x, dict):
+            continue
+        st = str(x.get("status") or "")
+        if st in WAITING_STATUSES:
+            by[st] = by.get(st, 0) + 1
+    waiting = sum(by.values())
+    return {"pending": waiting, "limit": BACKPRESSURE_PENDING, "by_status": by,
+            "limited": waiting >= BACKPRESSURE_PENDING}
+
+
+def backpressure() -> dict:
+    """지금 새 생산을 멈춰야 하는가(대기물이 BACKPRESSURE_PENDING 이상)."""
+    return pending_backlog()
 
 
 def _minutes_since(stamp: str, now: datetime | None = None) -> float:
@@ -352,6 +392,15 @@ def _focus_plan(doc: dict, now: datetime | None = None) -> dict:
     분야별 하루 상한은 그대로라서 하루 상한 전부가 공모전 카드가 된다.
     """
     doc = doc or load_day()
+    bp = backpressure()
+    if bp["limited"]:
+        why = (f"백프레셔 — 대기열 미발행 {bp['pending']}건(≥ {bp['limit']}건): "
+               "새로 만들지 않고 대기물 정리·검수·발행부터")
+        return {"counts": {}, "slots": [], "fields": {k: 0 for k in FIELDS},
+                "remaining": {k: remaining(k, doc) for k in FIELDS}, "skipped": {k: why for k in FIELDS},
+                "total": 0, "day": doc.get("day"), "contests": _contest_info(now), "backpressure": bp,
+                "focus": {"contest_only": True, "paused": list(FIELDS),
+                          "rule": "백프레셔 — 대기열 정리 우선"}}
     slots, skipped, by_field = [], {}, {}
     for field in FIELDS:
         left = remaining(field, doc)
@@ -387,6 +436,13 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
     doc = doc or load_day()
     if focus_on():
         return _focus_plan(doc, now)
+    bp = backpressure()
+    if bp["limited"]:
+        why = (f"백프레셔 — 대기열 미발행 {bp['pending']}건(≥ {bp['limit']}건): "
+               "새로 만들지 않고 대기물 정리·검수·발행부터")
+        return {"counts": {}, "slots": [], "fields": {k: 0 for k in FIELDS},
+                "remaining": {k: remaining(k, doc) for k in FIELDS}, "skipped": {k: why for k in FIELDS},
+                "total": 0, "day": doc.get("day"), "contests": _contest_info(now), "backpressure": bp}
     counts: dict[str, int] = {}
     slots: list[dict] = []
     by_field: dict[str, int] = {}
@@ -421,7 +477,7 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
         "counts": counts, "slots": slots, "fields": by_field,
         "remaining": {k: remaining(k, doc) for k in FIELDS},
         "skipped": skipped, "total": sum(counts.values()), "day": doc.get("day"),
-        "contests": _contest_info(now),
+        "contests": _contest_info(now), "backpressure": bp,
     }
 
 
@@ -528,8 +584,10 @@ def summary(now: datetime | None = None) -> dict:
         "schema": 1, "day": doc.get("day"), "updated_at": now_kst().isoformat(timespec="seconds"),
         "daily_per_field": DAILY_PER_FIELD, "daily_total": FIELDS_TOTAL,
         "used_total": sum(r["used"] for r in rows),
-        "rule": (f"분야당 하루 {DAILY_PER_FIELD}건 · 총 {FIELDS_TOTAL}건 상한(2026-12-17 #46716 제한 해제). "
-                 "예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
+        "rule": (f"분야당 하루 {DAILY_PER_FIELD}건 · 총 {FIELDS_TOTAL}건 상한(2026-12-18 #49916·#49930 — "
+                 "실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), "
+                 "발행도 막는다. 만든 뒤 버리는 낭비 생성 금지."),
+        "backpressure": backpressure(),
         "contests": _contest_info(now),
         "fields": rows,
     }
@@ -558,6 +616,9 @@ def status_text(now: datetime | None = None) -> str:
                      "— 승인 전 제출·발송·게시 금지")
     for f, why in (p.get("skipped") or {}).items():
         lines.append(f"      · {name_of(f)}: {why}")
+    bp = s.get("backpressure") or {}
+    if bp.get("limited"):
+        lines.append(f"  ⏸ 백프레셔 발동 — 대기열 미발행 {bp.get('pending')}건(기준 {bp.get('limit')}건): 새 생산 0건, 대기물 정리 우선")
     return "\n".join(lines)
 
 

@@ -129,7 +129,7 @@ DEFAULT = {
     "revert": {
         "how": "data/focus-mode.json 의 contest_only 를 false 로 바꾸거나 python3 scripts/focus_mode.py --off",
         "restore": ("일반 카테고리 7개가 전부 되살아나고 paused_categories 는 빈다. 하루 생산 상한은 "
-                    "scripts/field_budget.py(분야당 30건·총 120건, 2026-12-17 #46716)을 본다. "
+                    "scripts/field_budget.py(2026-12-18 #49916·#49930 분야당 6건·총 24건 + 대기열 백프레셔)을 본다. "
                     "앱 설정·원장은 건드리지 않는다."),
     },
     "apps": APPS,

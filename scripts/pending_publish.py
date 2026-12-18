@@ -362,6 +362,117 @@ def _premium_ready(rec: dict) -> tuple[bool, list]:
     return True, []
 
 
+# ── 2026-12-18 대표 지시 #49916·#49930 — 피클 검수 관문(2트랙 이원화) ────────────
+#   "너의 검수와 너의 수정이 필요한데 너가 그냥 무인화시켜버리면 작품들이 형편없지 싶다"
+#   "3번이 문제다 그럼 하루 찍어내는 양이 한계다" → 매 건 피클 수동 검수를 기다리지 않는다.
+#   ① 일반 0원 디지털(가이드·제휴·블로그) 트랙: 기존 품질 3단 검수(90점+ · 교차검수 통과) 정예는
+#      피클 수동 검수를 기다리지 않고 바로 발행한다(status "대기").
+#   ② 고상금 공모전 · 유료/브랜드 중요 트랙 · 정예 미달 초안: status = "대기(피클검수)" 로만 쌓고
+#      피클이 직접 검수·수정해 pickle_reviewed: true 로 표시하기 전에는 어떤 발행 경로도 집어 가지 않는다.
+#      pickle_reviewed: true 가 되면 대표 추가 승인 없이 바로 발행된다.
+PICKLE_REVIEW_STATUS = "대기(피클검수)"
+ELITE_SCORE = 90
+IMPORTANT_FLAGS = ("paid_payment", "ad_spend", "contract", "financial_transaction",
+                   "account_security_change", "phone_call", "legal_liability")
+IMPORTANT_WORDS = ("공모전", "브랜드", "유료", "계약", "달러 틈새", "제안 메일", "외주", "B2B", "입점 제안")
+WAITING_ST = ("대기", "보류", PICKLE_REVIEW_STATUS)
+
+
+def quality_score_of(it: dict) -> float | None:
+    """카드·대기열 레코드의 품질 점수 — quality.score(품질 채점) → quality_score → score 순.
+
+    점수 기록이 없으면 100점 루브릭(quality100.score100)으로 매긴다. 확인 불가면 None.
+    """
+    q = it.get("quality")
+    if isinstance(q, dict) and isinstance(q.get("score"), (int, float)) and not isinstance(q.get("score"), bool):
+        return float(q["score"])
+    for k in ("quality_score", "score"):
+        v = it.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+    if isinstance(q, (int, float)) and not isinstance(q, bool):
+        return float(q)
+    try:
+        import quality100 as Q
+        sc, _miss = Q.score100(it)
+        return float(sc)
+    except Exception:                                        # noqa: BLE001 - 채점기 없으면 점수 없음(보수적)
+        return None
+
+
+def cross_review_pass(it: dict) -> bool:
+    """2·3차 교차검수(현실성 게이트) 통과 여부 — block 0건."""
+    try:
+        import reality_gate as RG
+        return bool(RG.check(it).get("ok"))
+    except Exception:                                        # noqa: BLE001 - 확인 불가(보수적)
+        return False
+
+
+def elite_quality_pass(it: dict) -> bool:
+    """일반 0원 트랙 '정예 즉시 발행' 자격 — 품질 90점+ · 교차검수 통과 · 보안 게이트 통과."""
+    sc = quality_score_of(it)
+    if sc is None or sc < ELITE_SCORE:
+        return False
+    if not cross_review_pass(it):
+        return False
+    try:
+        import security_gate as SG
+        sec = SG.scan(str(it.get("title") or "") + "\n" + str(it.get("body") or ""))
+        if not sec.get("ok"):
+            return False
+    except Exception:                                        # noqa: BLE001
+        pass
+    return True
+
+
+def _wants_pickle_review(it: dict) -> bool:
+    """중요 트랙인가 — 고상금 공모전 · 유료/브랜드 · 승인 필요한 행위(결제·광고·계약·전화·법적책임 등)."""
+    c = it or {}
+    if str(c.get("category") or "").strip().lower() == "contest":
+        return True
+    if c.get("approval_required") is True or c.get("needs_human") is True or c.get("important") is True:
+        return True
+    if c.get("brand") is True or c.get("venue") or c.get("prize") or c.get("prize_krw"):
+        return True
+    for f in IMPORTANT_FLAGS:
+        if c.get(f) is True:
+            return True
+    blob = " ".join(str(c.get(k) or "") for k in ("kind", "bundle", "track", "source_track"))
+    return any(w in blob for w in IMPORTANT_WORDS)
+
+
+def needs_pickle_review(it: dict) -> bool:
+    """피클 직접 검수·수정(pickle_reviewed: true)이 있어야만 발행되는가.
+
+    중요 트랙(공모전·유료/브랜드 등)은 항상 그렇고, 일반 0원 트랙은 품질 3단 검수(90점+·교차검수)
+    정예를 통과한 것만 피클 검수 없이 발행한다.
+    """
+    if it.get("pickle_reviewed") is True:
+        return False
+    if _wants_pickle_review(it):
+        return True
+    if it.get("elite_pass") is True:
+        return False
+    return not elite_quality_pass(it)
+
+
+def publish_allowed(it: dict) -> bool:
+    """외부 발행·라이브 발행 공통 관문 — 피클 검수 또는 정예 품질 통과 없이는 내보내지 않는다.
+
+    2026-12-18 #49916·#49930 2트랙 이원화:
+      · 고상금 공모전·유료/브랜드 중요 트랙 → pickle_reviewed: true 일 때만(대표 추가 승인 불필요)
+      · 일반 0원 디지털 트랙 → 3단 품질 검수(90점+·교차검수) 정예만 바로, 미달은 피클 검수 필요
+    """
+    if it.get("pickle_reviewed") is True:
+        return True
+    if _wants_pickle_review(it):
+        return False
+    if it.get("elite_pass") is True:
+        return True
+    return elite_quality_pass(it)
+
+
 def load_queue() -> dict:
     q = _load(QUEUE, {})
     if not isinstance(q, dict):
@@ -405,8 +516,11 @@ def _deadline_ts(x: dict) -> float:
 
 
 def _stale_why(x: dict, now: datetime) -> str:
-    """이 대기 카드를 지금 보관해야 하는 이유(없으면 빈 문자열)."""
-    if x.get("status") != "대기":
+    """이 대기 카드를 지금 보관해야 하는 이유(없으면 빈 문자열).
+
+    '대기(피클검수)'도 같은 기준으로 본다 — 36시간 넘게 검수되지 않은 초안은 새 카드로 교체한다.
+    """
+    if x.get("status") not in ("대기", PICKLE_REVIEW_STATUS):
         return ""
     # 마감이 지난 공모전 카드는 접수할 수 없다 → 보관(근거로 남긴다)
     if x.get("category") == "contest" and x.get("deadline"):
@@ -496,7 +610,7 @@ def build(content: dict | None = None) -> dict:
             archived_now += 1
 
     # ── 2. 같은 채널·같은 문구 중복 정리(최신 것만 남긴다) ──
-    newest_first = sorted((x for x in old.values() if x.get("status") == "대기"),
+    newest_first = sorted((x for x in old.values() if x.get("status") in ("대기", PICKLE_REVIEW_STATUS)),
                           key=lambda x: -_ts(x.get("created_at")))
     seen_fp = set()
     for x in newest_first:
@@ -511,7 +625,7 @@ def build(content: dict | None = None) -> dict:
     #  인스타 하루 2건인데 대기 19건이면 아무도 못 올리고 영원히 19건이다.
     #  '하루 상한 × 2일치'만 남기고 우선순위 낮은(오래된) 것부터 보관한다.
     by_plat: dict[str, list] = {}
-    for x in sorted((y for y in old.values() if y.get("status") in ("대기", "보류")), key=_sort_key):
+    for x in sorted((y for y in old.values() if y.get("status") in WAITING_ST), key=_sort_key):
         by_plat.setdefault(G.norm_key(x.get("platform_key") or ""), []).append(x)
     for k, lst in by_plat.items():
         c = G.cap(k)
@@ -554,7 +668,7 @@ def build(content: dict | None = None) -> dict:
     # 플랫폼별 '지금 대기 중' 개수 — 상한(하루 상한 × 2일)까지만 쌓는다.
     active_per: dict[str, int] = {}
     for x in old.values():
-        if x.get("status") in ("대기", "보류"):
+        if x.get("status") in WAITING_ST:
             k = G.norm_key(x.get("platform_key") or "")
             active_per[k] = active_per.get(k, 0) + 1
 
@@ -585,12 +699,15 @@ def build(content: dict | None = None) -> dict:
     for it in items:
         cat = it.get("category")
         auto_gate = None
+        already_reviewed = it.get("pickle_reviewed") is True
         # 🏆 절대 안전장치 — 대표 승인 전에는 **어떤 자동 발행·제출 경로에도 넣지 않는다.**
         #   대기열에 '승인대기'로만 쌓고, external_publish·live_publish·social_publish 는
         #   '대기' 상태만 집어 가므로 이 카드는 자동으로 외부에 나갈 수 없다(2026-12-16 지시 #42879).
         #   (#49434) 다만 0원·저위험 디지털 상품(개인정보 0건·저작권/법적 리스크 0건·유료결제/계약/전화 아님)은
         #   aurora_productization 게이트가 APPROVED_AUTO 로 판정하면 승인대기로 묶지 않고 바로 상품화·발행 대기열로 보낸다.
-        if it.get("approval_required") is True:
+        #   (2026-12-18 #49916·#49930) 피클이 이미 직접 검수·수정한 카드(pickle_reviewed: true)는
+        #   대표 추가 승인 없이 바로 발행 대기열로 보낸다.
+        if it.get("approval_required") is True and not already_reviewed:
             auto_gate = _product_gate(it)
             if not (auto_gate and auto_gate.get("decision") == "APPROVED_AUTO"):
                 title0 = scrub(it.get("title") or "").strip()
@@ -630,6 +747,11 @@ def build(content: dict | None = None) -> dict:
             approval_auto += 1
             it = dict(it)
             it["approval_required"] = False
+        if already_reviewed:
+            # 피클 직접 검수·수정 완료(pickle_reviewed: true) — 대표 추가 승인 없이 바로 발행 대기열로.
+            it = dict(it)
+            it["approval_required"] = False
+            it["approval_state"] = "pickle_reviewed"
         # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
         plats = _platforms_for(it)
         for pi, (label, key, how, note) in enumerate(plats):
@@ -683,10 +805,21 @@ def build(content: dict | None = None) -> dict:
             if not verdict.get("ok"):
                 skipped.append({"platform": label, "key": c["key"], "why": verdict.get("reason", "")})
                 continue
+            # 2026-12-18 #49916·#49930 2트랙 검수 관문 — 공장 초안을 피클 검수 없이 바로 외부 발행하지 않는다.
+            #   · 일반 0원 디지털 트랙 정예(90점+·교차검수 통과) → '대기'  (바로 발행)
+            #   · 공모전·유료/브랜드 중요 트랙 · 정예 미달 초안 → '대기(피클검수)' (pickle_reviewed: true 뒤에만 발행)
+            elite_ok = bool(elite_quality_pass(it))
+            review_req = (not already_reviewed) and needs_pickle_review(it)
+            item_status = PICKLE_REVIEW_STATUS if review_req else "대기"
             old[pid] = {
                 "id": pid,
                 "created_at": now.isoformat(timespec="seconds"),
-                "status": "대기",
+                "status": item_status,
+                "pickle_reviewed": bool(already_reviewed),
+                "pickle_reviewed_at": now.isoformat(timespec="seconds") if already_reviewed else "",
+                "pickle_review_required": bool(review_req),
+                "elite_pass": elite_ok,
+                "quality_score": quality_score_of(it),
                 "platform": label,
                 "platform_key": key,
                 "bundle": it.get("kind") or cat,
@@ -720,6 +853,9 @@ def build(content: dict | None = None) -> dict:
                 old[pid]["productization"] = AGATE.compact(auto_gate)
                 old[pid]["note"] = (str(old[pid].get("note") or "") +
                                     " · 무승인 0원 상품화 게이트 통과(READY_TO_PUBLISH, #49434)").strip(" ·")
+            if review_req:
+                old[pid]["note"] = (str(old[pid].get("note") or "") +
+                                    " · 피클 검수 대기 — pickle_reviewed: true(피클 검수·수정 완료) 전에는 발행 금지").strip(" ·")
             seen_key.add((key, title))
             active_per[c["key"]] = active_per.get(c["key"], 0) + 1
             made += 1
@@ -746,18 +882,52 @@ def build(content: dict | None = None) -> dict:
             continue
         g = _product_gate(x)
         if g and g.get("decision") == "APPROVED_AUTO":
-            x["status"] = "대기"
             x["approval_required"] = False
-            x["approval_state"] = "auto_productized"
             x["productization"] = AGATE.compact(g)
-            x["note"] = "무승인 0원 상품화 게이트 통과(READY_TO_PUBLISH) — 승인 대기 없이 발행 대기열로 이동(#49434)."
+            okay_review = x.get("pickle_reviewed") is True
+            el = bool(elite_quality_pass(x))
+            x["elite_pass"] = el
+            x["quality_score"] = quality_score_of(x)
+            if okay_review or (el and not _wants_pickle_review(x)):
+                x["status"] = "대기"
+                x["approval_state"] = "pickle_reviewed" if okay_review else "auto_productized"
+                x["note"] = ("무승인 0원 상품화 게이트 통과(READY_TO_PUBLISH) — "
+                             + ("피클 검수 완료" if okay_review else "정예 품질 통과") + " — 발행 대기열로 이동.")
+            else:
+                # 2026-12-18 #49916·#49930 — 정예 기준 미달·중요 트랙은 피클 직접 검수 뒤에만 발행한다.
+                x["status"] = PICKLE_REVIEW_STATUS
+                x["pickle_review_required"] = True
+                x.setdefault("pickle_reviewed", False)
+                x["note"] = ("0원 상품화 게이트는 통과했으나 정예 기준(90점+·교차검수) 미달 또는 중요 트랙 — "
+                             "피클 검수·수정(pickle_reviewed: true) 뒤에 발행합니다.")
             approval_auto += 1
+
+    # ── 2-4. 2트랙 검수 관문 재확인 (2026-12-18 #49916·#49930) ──────────────────
+    #   기존 '대기' 카드도 다시 본다 — 피클 검수(pickle_reviewed)도 없고 정예 품질(90점+·교차검수)도
+    #   아니면 '대기(피클검수)'로 내려 발행 경로에서 빼 둔다. 일반 트랙 정예는 대기 그대로 둔다.
+    review_demoted = 0
+    for x in list(old.values()):
+        if x.get("status") != "대기" or x.get("pickle_reviewed") is True:
+            continue
+        if x.get("elite_pass") is True and not _wants_pickle_review(x):
+            continue
+        el = bool(elite_quality_pass(x))
+        x["elite_pass"] = el
+        x["quality_score"] = quality_score_of(x)
+        if el and not _wants_pickle_review(x):
+            continue
+        x["status"] = PICKLE_REVIEW_STATUS
+        x["pickle_review_required"] = True
+        x.setdefault("pickle_reviewed", False)
+        x["note"] = (str(x.get("note") or "") +
+                     " · 피클 검수 대기 — 90점+ 정예 미달 또는 중요 트랙: pickle_reviewed: true 뒤에 발행").strip(" ·")
+        review_demoted += 1
 
     # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())
     arr.sort(key=_sort_key)
     # 활성(대기+보류)이 ACTIVE_MAX 를 넘으면 우선순위 낮은 대기부터 보관
-    active_n = sum(1 for x in arr if x.get("status") in ("대기", "보류"))
+    active_n = sum(1 for x in arr if x.get("status") in WAITING_ST)
     if active_n > ACTIVE_MAX:
         keep, over = [], active_n - ACTIVE_MAX
         for x in arr:
@@ -781,6 +951,8 @@ def build(content: dict | None = None) -> dict:
     q["skipped_by_guard"] = skipped[:20]
     q["count"] = len(arr)
     q["pending"] = sum(1 for x in arr if x.get("status") == "대기")
+    q["pickle_review_pending"] = sum(1 for x in arr if x.get("status") == PICKLE_REVIEW_STATUS)
+    q["pickle_review_demoted_this_run"] = review_demoted
     q["done"] = sum(1 for x in arr if x.get("status") == "완료")
     q["new_this_run"] = made
     q["auto_direct"] = auto_direct
@@ -790,9 +962,11 @@ def build(content: dict | None = None) -> dict:
     q["approval_locked_this_run"] = approval_locked
     q["productization_auto_this_run"] = approval_auto
     q["productization_gate"] = (getattr(AGATE, "GATE_BUILD", "") if AGATE is not None else "")
-    q["approval_rule"] = ("공모전 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다. "
-                          "0원·저위험 디지털 상품(개인정보 0건·저작권/법적 리스크 0건·유료결제/계약/전화 아님)은 "
-                          "aurora_productization 게이트 통과 시 승인 없이 바로 상품화한다(#49434).")
+    q["approval_rule"] = ("공모전 등 중요 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다. "
+                          "2트랙 검수 관문(2026-12-18 #49916·#49930): 일반 0원 디지털(가이드·제휴·블로그) 트랙은 "
+                          "품질 3단 검수(90점+·교차검수 통과) 정예만 바로 발행('대기')하고, 고상금 공모전·유료/브랜드 "
+                          "중요 트랙과 정예 미달 초안은 '대기(피클검수)'로 쌓아 피클 직접 검수·수정(pickle_reviewed: true) "
+                          "뒤에만 대표 추가 승인 없이 발행한다.")
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "
@@ -863,6 +1037,46 @@ def mark_hold(pid: str, note: str = "") -> dict:
             print(f"⏸ 보류 · {x['platform']} · {x['title'][:50]}")
             return x
     raise SystemExit(f"대기열에 없는 id 입니다: {pid}")
+
+
+def mark_pickle_review(ids: list[str], note: str = "", title: str | None = None,
+                       body: str | None = None) -> dict:
+    """피클 직접 검수·수정 완료 표시 — pickle_reviewed: true (2026-12-18 #49916·#49930).
+
+    · status 가 '대기(피클검수)' 또는 '승인대기' 면 '대기'로 올려 — 대표 추가 승인 없이 바로 발행되게 한다.
+    · title / body 를 주면 검수·수정 내용을 그대로 반영한다.
+    """
+    q = load_queue()
+    idset = set(ids or [])
+    hit = []
+    now_iso = _now().isoformat(timespec="seconds")
+    for x in q["items"]:
+        if x.get("id") not in idset:
+            continue
+        if title:
+            x["title"] = scrub(title)
+        if body:
+            x["body"] = body
+        x["pickle_reviewed"] = True
+        x["pickle_reviewed_at"] = now_iso
+        x["pickle_review_required"] = False
+        if note:
+            x["pickle_review_note"] = str(note)[:300]
+        if x.get("status") in (PICKLE_REVIEW_STATUS, "승인대기"):
+            x["status"] = "대기"
+            x["approval_required"] = False
+            x["approval_state"] = "pickle_reviewed"
+        hit.append(x.get("id"))
+    if not hit:
+        raise SystemExit("대기열에 없는 id 입니다: " + ", ".join(sorted(idset)))
+    q["pending"] = sum(1 for i in q["items"] if i.get("status") == "대기")
+    q["pickle_review_pending"] = sum(1 for i in q["items"] if i.get("status") == PICKLE_REVIEW_STATUS)
+    q["updated_at"] = now_iso
+    _write(q)
+    print(f"🔎 피클 검수 완료 · pickle_reviewed: true · {len(hit)}건 → 발행 대기(대표 추가 승인 불필요)")
+    for h in hit:
+        print("  ·", h)
+    return {"ok": True, "reviewed": hit, "at": now_iso}
 
 
 def _record_daily(item: dict) -> None:
@@ -944,7 +1158,27 @@ def main() -> int:
     ap.add_argument("--hold", default="", help="보류 처리할 id")
     ap.add_argument("--note", default="")
     ap.add_argument("--build", action="store_true", help="현재 auto-content.json 으로 대기열 재생성")
+    ap.add_argument("--pickle-review", nargs="+", default=None,
+                    help="피클 검수·수정 완료 표시할 id (pickle_reviewed: true → 대표 추가 승인 없이 발행 대기)")
+    ap.add_argument("--pickle-queue", action="store_true", help="피클 검수 대기('대기(피클검수)') 목록")
+    ap.add_argument("--title", default="", help="--pickle-review 왁 함께: 수정한 제목")
+    ap.add_argument("--body-file", default="", help="--pickle-review 왁 함께: 수정한 본문 파일")
     args = ap.parse_args()
+
+    if args.pickle_review:
+        body = None
+        if args.body_file:
+            with open(args.body_file, encoding="utf-8") as f:
+                body = f.read()
+        mark_pickle_review(args.pickle_review, args.note, title=args.title or None, body=body)
+        return 0
+    if args.pickle_queue:
+        q = load_queue()
+        rows = [x for x in q["items"] if isinstance(x, dict) and x.get("status") == PICKLE_REVIEW_STATUS]
+        print(f"🔎 피클 검수 대기 {len(rows)}건 (pickle_reviewed: true 전에는 발행 금지)")
+        for x in rows:
+            print(f"  · [{x['id']}] {x.get('platform')} · {x.get('title', '')[:70]}")
+        return 0
 
     if args.build:
         q = build()
@@ -969,7 +1203,8 @@ def main() -> int:
     if q.get("skipped_by_guard"):
         print(f"  플랫폼 한도로 걸러진 카드 {len(q['skipped_by_guard'])}건 — 상한·간격·중복 문구")
     for x in q["items"][:40]:
-        mark = "✅" if x.get("status") == "완료" else ("⏸" if x.get("status") == "보류" else "•")
+        mark = "✅" if x.get("status") == "완료" else ("⏸" if x.get("status") == "보류" else
+                                                      ("🔎" if x.get("status") == PICKLE_REVIEW_STATUS else "•"))
         print(f"{mark} [{x['id']}] {x['platform']:>8} · {x['title'][:60]}")
     return 0
 

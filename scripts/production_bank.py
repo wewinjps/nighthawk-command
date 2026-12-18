@@ -7206,6 +7206,8 @@ def build_focus_production(slot: int, now: datetime | None = None) -> list:
     if DC is None:
         return items
     plan = FIELD_PLAN if isinstance(FIELD_PLAN, dict) else {}
+    if (plan.get("backpressure") or {}).get("limited"):
+        return []                # 백프레셔(2026-12-18 #49916·#49930) — 대기열 정리·검수 우선, 새 생산 0건
     fields = [s.get("field") for s in (plan.get("slots") or []) if s.get("field")]
     if not fields:
         fields = list(DC.APP_KEYS)          # 예산 모듈이 없어도 4종은 돈다
@@ -7271,10 +7273,14 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             # 그것이 바로 '리포트/작업 지시서'였고, 상품 페이지를 망친 원인이다.
             # 2026-12-15: 손님이 읽는 본문은 상세페이지 글로 쓴다(설계 카드는 700자·기획서투라 판매 페이지에 못 쓴다).
             body = PB.render_listing(sp)
-            o.setdefault("cta", [
-                {"label": "관련 가이드 보기", "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"},
-                {"label": "전체 상품", "url": "https://wewinjps.github.io/nighthawk-command/shop.html"},
-            ])
+            # 2026-12-18 #49930 — 상품 은행이 미리 빈 cta: [] 를 넣어 둬서 setdefault 가 먹히지 않았다.
+            #   그 결과 상품 카드가 늘 'CTA 없음'으로 85점에 머물러 정예 기준(90점+)을 못 넘었다.
+            #   진입로(CTA)가 비어 있을 때만 채운다.
+            if not o.get("cta"):
+                o["cta"] = [
+                    {"label": "관련 가이드 보기", "url": "https://wewinjps.github.io/nighthawk-command/guides/index.html"},
+                    {"label": "전체 상품", "url": "https://wewinjps.github.io/nighthawk-command/shop.html"},
+                ]
             artifact = "product"
             product_spec = sp
         # 🔗 제휴 카드는 본문·댓글창 링크가 없으면 자동으로 붙인다(대표 지시 2026-12-13).

@@ -1588,6 +1588,15 @@ def _backlog_candidates(reg: dict, limit: int) -> list[dict]:
                 continue
         elif st != "대기":
             continue
+        # 2026-12-18 #49916·#49930 — 2트랙 검수 관문: 피클 직접 검수(pickle_reviewed: true) 또는
+        #   일반 트랙 정예 품질(90점+·교차검수) 통과분만 라이브 발행 후보로 꺼낸다.
+        #   공장 초안을 피클 검수 없이 그대로 외부에 내보내지 않는다.
+        try:
+            import pending_publish as _PP
+            if not _PP.publish_allowed(it):
+                continue
+        except Exception:                                 # noqa: BLE001 - 관문 확인 불가 = 발행 안 함(보수적)
+            continue
         if it.get("platform_override") or it.get("referral_code"):
             continue
         if (it.get("category") or "") not in ("content", "storefront", "growth"):

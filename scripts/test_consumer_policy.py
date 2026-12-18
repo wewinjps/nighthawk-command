@@ -68,9 +68,17 @@ def main() -> int:
     ok(st3 == "pass", "상품 본문은 통과")
 
     # ⑧ production_bank — 콘텐츠 칸은 전부 상품 형태
+    #    (2026-12-18 #49916·#49930 — 하루 예산을 다 쓰면 생산 0건이라, 이 검사에서만 칸을 고정으로 채운다)
     try:
         import production_bank as PBK
-        items = PBK.build_production(7)
+        saved_counts = dict(PBK.CATEGORY_COUNT)
+        try:
+            PBK.CATEGORY_COUNT.update({"brief": 0, "content": 2, "storefront": 1, "contest": 0, "growth": 0,
+                                       "youtube": 0, "coupang": 0, "affiliate": 0})
+            items = PBK.build_production(7)
+        finally:
+            PBK.CATEGORY_COUNT.clear()
+            PBK.CATEGORY_COUNT.update(saved_counts)
         cons = [x for x in items if x.get("category") in ("content", "storefront")]
         ok(bool(cons), f"상품 칸 생성 ({len(cons)}건)")
         bad = [x["title"] for x in cons if x.get("artifact") != "product" or not PB.is_product_shaped(x["body"])]

@@ -234,6 +234,20 @@ def sync_devto() -> dict:
     return out
 
 
+def _publish_gate_ok(x: dict) -> bool:
+    """2트랙 검수 관문 (2026-12-18 #49916·#49930) — 공장 초안을 피클 검수 없이 곧바로 외부 발행하지 않는다.
+
+    · 피클이 직접 검수·수정한 항목(pickle_reviewed: true) → 대표 추가 승인 없이 바로 발행.
+    · 일반 0원 디지털(가이드·제휴·블로그) 트랙 중 품질 3단 검수(90점+·교차검수) 정예 → 바로 발행.
+    · 그 외(공모전·유료/브랜드 중요 트랙·정예 미달 초안) → false(대기(피클검수)로만 적재).
+    """
+    try:
+        import pending_publish as PP
+        return bool(PP.publish_allowed(x))
+    except Exception:                                     # noqa: BLE001 - 관문 확인 불가 = 발행 안 함(보수적)
+        return False
+
+
 def candidates() -> list[dict]:
     """발행감 — ① 대기열의 '블로그형' 항목 ② 오늘 생산물의 콘텐츠 글(긴 본문)."""
     out = []
@@ -256,6 +270,9 @@ def candidates() -> list[dict]:
                     continue
             except Exception:                             # noqa: BLE001 - 판정 실패는 보수적(잠금 유지)
                 continue
+        # 2026-12-18 #49916·#49930 — 피클 검수(pickle_reviewed) 또는 정예 품질 통과분만 후보로 올린다.
+        if not _publish_gate_ok(x):
+            continue
         body = x.get("body") or ""
         # '제안 메일' 카드는 사람이 메일로 보내는 문안이다 — 공개 블로그에 그대로 올리면
         # 받는 곳·제안 내용이 공개된다. 그래서 외부 발행 후보에서 뺀다(2026-12-15).
@@ -270,6 +287,10 @@ def candidates() -> list[dict]:
     c = load(CONTENT, {}).get("items") or []
     for x in c:
         if x.get("category") != "content":
+            continue
+        # 2026-12-18 #49916·#49930 — 공장이 방금 찍은 초안(auto-content)은 피클 검수(pickle_reviewed) 또는
+        #   정예 품질(90점+·교차검수) 통과분만 바로 발행한다. 아니면 대기열의 '대기(피클검수)'로 가야 한다.
+        if not _publish_gate_ok(x):
             continue
         body = x.get("body") or ""
         if len(body) >= 800:

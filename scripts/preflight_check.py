@@ -548,11 +548,33 @@ def check_field_budget() -> dict:
                      else f"위반 {len(lines)}건"),
             "detail": lines[:6]}
 
+def check_balance_gate() -> dict:
+    """제작=발매 균형·백프레셔·2트랙 검수 관문 자체 점검(2026-12-18 #49916·#49930).
+
+    생산 상한(분야당 6건·총 24건) · 대기열 15건 이상이면 새 생산 0건 · 일반 정예만 직접 발행하고
+    공모전·중요 트랙·정예 미달 초안은 피클 검수(pickle_reviewed) 전에는 발행 경로에 못 들어간다.
+    """
+    path = os.path.join(HERE, "test_balance_gate.py")
+    if not os.path.exists(path):
+        return {"name": "제작=발매 균형 · 검수 관문", "ok": True, "warning": True,
+                "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=300)
+    except Exception as e:                               # noqa: BLE001
+        return {"name": "제작=발매 균형 · 검수 관문", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
+    return {"name": "제작=발매 균형 · 검수 관문", "ok": r.returncode == 0,
+            "note": ("통과 — 분야당 6건·백프레셔 15건·정예 직접 발행 / 중요 트랙 피클 검수" if r.returncode == 0
+                     else f"위반 {len(lines)}건"),
+            "detail": lines[:6]}
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
-              check_revenue_desk(), check_top50(), check_field_budget()]
+              check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

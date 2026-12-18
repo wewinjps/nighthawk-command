@@ -66,20 +66,45 @@ def build(slot: int) -> dict:
 
 
 def test_payload() -> dict:
+    # 2026-12-18 #49916·#49930 — 하루 예산을 다 쓰면(백프레셔 포함) 회차 생산이 0건이어도
+    #   금칙어 회귀 검사는 돌아야 한다. 이 검사에서만 회차 생산 칸을 고정으로 채운다.
+    #   (생산 호출이 건드리는 실데이터 파일은 끝나면 되돌려 — 검사가 원장을 오염시키지 않는다)
+    saved_counts = dict(P.CATEGORY_COUNT)
+    side_files = [os.path.join(os.path.dirname(HERE), "data", name)
+                  for name in ("classics.json", "dawn-contests-produced.json")]
+    side_saved = {}
+    for p in side_files:
+        try:
+            with open(p, "rb") as f:
+                side_saved[p] = f.read()
+        except Exception:                               # noqa: BLE001
+            pass
     first: dict = {}
-    for slot in (0, 1, 2):
-        payload = build(slot)
-        if slot == 0:
-            first = payload
-        blocked = (payload.get("legal") or {}).get("blocked") or []
-        if blocked:
-            fails.append(f"slot+{slot} 카드 제외 발생: {[b.get('id') for b in blocked]}")
-        if not payload.get("items"):
-            fails.append(f"slot+{slot} 카드 0건")
-        for it in payload.get("items") or []:
-            h = hits_of(json.dumps(it, ensure_ascii=False))
-            if h:
-                fails.append(f"slot+{slot} 금칙어 남음: {it.get('id')} {h}")
+    try:
+        P.CATEGORY_COUNT.update({"brief": 0, "content": 1, "storefront": 1, "contest": 0, "growth": 1,
+                                 "youtube": 1, "coupang": 1, "affiliate": 1})
+        for slot in (0, 1, 2):
+            payload = build(slot)
+            if slot == 0:
+                first = payload
+            blocked = (payload.get("legal") or {}).get("blocked") or []
+            if blocked:
+                fails.append(f"slot+{slot} 카드 제외 발생: {[b.get('id') for b in blocked]}")
+            if not payload.get("items"):
+                fails.append(f"slot+{slot} 카드 0건")
+            for it in payload.get("items") or []:
+                h = hits_of(json.dumps(it, ensure_ascii=False))
+                if h:
+                    fails.append(f"slot+{slot} 금칙어 남음: {it.get('id')} {h}")
+    finally:
+        P.CATEGORY_COUNT.clear()
+        P.CATEGORY_COUNT.update(saved_counts)
+        for p, blob in side_saved.items():
+            try:
+                with open(p, "wb") as f:
+                    f.write(blob)
+            except Exception:                           # noqa: BLE001
+                pass
     return first
 
 
@@ -104,10 +129,36 @@ def test_guard_alive(payload: dict) -> None:
         A.BANNED = saved
 
 
+def _side_snapshot() -> dict:
+    """생산 호출이 건드리는 실데이터 파일 — 검사가 원장을 오염시키지 않게 되돌린다."""
+    out = {}
+    for name in ("classics.json", "dawn-contests-produced.json"):
+        p = os.path.join(os.path.dirname(HERE), "data", name)
+        try:
+            with open(p, "rb") as f:
+                out[p] = f.read()
+        except Exception:                                   # noqa: BLE001
+            pass
+    return out
+
+
+def _side_restore(saved: dict) -> None:
+    for p, blob in (saved or {}).items():
+        try:
+            with open(p, "wb") as f:
+                f.write(blob)
+        except Exception:                                   # noqa: BLE001
+            pass
+
+
 def main() -> int:
     n = test_cards()
-    payload = test_payload()
-    test_guard_alive(payload)
+    side = _side_snapshot()
+    try:
+        payload = test_payload()
+        test_guard_alive(payload)
+    finally:
+        _side_restore(side)
     print(f"[banned-copy] 카드 {n}장 · 금칙어 {len(BANNED)}개 · 실패 {len(fails)}건")
     for f in fails:
         print("  ✗", f)
