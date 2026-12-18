@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-18T23:57:28+09:00",
+ "updated_at": "2026-12-19T00:02:30+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-18T23:57:28+09:00",
+  "at": "2026-12-19T00:02:30+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 218,
+   "ms": 248,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-18T23:57:28+09:00",
+   "at": "2026-12-19T00:02:30+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 218,
+   "ms": 217,
    "warm": true,
-   "at": "2026-12-18 14:57:28",
+   "at": "2026-12-18 15:02:30",
    "build": "2026-12-18-universal-router-4-privacy-guard",
    "prewarm": {
     "ok": 8,
@@ -42,22 +42,22 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 1033,
-   "recovered": 0,
-   "optimizer_at": "2026-12-18T23:57:29+09:00",
-   "optimizer_runs": 3,
+   "ms": 996,
+   "recovered": 5,
+   "optimizer_at": "2026-12-19T00:02:31+09:00",
+   "optimizer_runs": 4,
    "providers_weighted": 12
   },
   "selftest": {
    "ok": true,
    "status": 200,
-   "ms": 1913,
+   "ms": 1989,
    "pass": 8,
    "fail": 0,
    "skip": 0,
    "failed": [],
    "isolated": [],
-   "took_ms": 839
+   "took_ms": 977
   }
  },
  "history": [
@@ -160,11 +160,21 @@
    "recovered": 0,
    "selftest_ok": true,
    "selftest_failed": []
+  },
+  {
+   "at": "2026-12-19T00:02:30+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 5,
+   "selftest_ok": true,
+   "selftest_failed": []
   }
  ],
  "weights": {
-  "at": "2026-12-18T23:57:29+09:00",
-  "runs": 3,
+  "at": "2026-12-19T00:02:31+09:00",
+  "runs": 4,
   "weights": {
    "cache": {
     "exact": 1.0,
@@ -177,13 +187,13 @@
     "cloudflare": 63.18,
     "cloudflare_workers_ai": 36.1,
     "cohere": 36.1,
-    "gemini": 83.03,
-    "groq": 80.88,
+    "gemini": 41.52,
+    "groq": 40.44,
     "huggingface": 35.2,
     "mistral": 37.0,
     "nvidia_nim": 37.91,
-    "openrouter": 78.17,
-    "pollinations": 56.43,
+    "openrouter": 39.08,
+    "pollinations": 28.21,
     "sambanova": 36.1
    },
    "workers": {

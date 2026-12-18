@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T23:57:32+09:00",
+ "updated_at": "2026-12-19T00:02:34+09:00",
  "health": {
   "ok": true,
-  "open_issues": 2
+  "open_issues": 0
  },
  "checks": {
   "json": {
@@ -51,20 +51,7 @@
   "guard": {
    "checked": 23,
    "deduped": 0,
-   "over": [
-    {
-     "id": "guard:naver_blog",
-     "label": "네이버 블로그",
-     "owner": "믿음",
-     "why": "오늘 상한 도달(6/3건) — 내일 다시"
-    },
-    {
-     "id": "guard:tistory",
-     "label": "티스토리",
-     "owner": "믿음",
-     "why": "오늘 상한 도달(6/3건) — 내일 다시"
-    }
-   ]
+   "over": []
   },
   "division": {
    "ok": true,
@@ -72,7 +59,7 @@
   },
   "ledger": {
    "ok": true,
-   "total": 1229,
+   "total": 1238,
    "baseline": 348
   },
   "preflight": {
@@ -84,32 +71,13 @@
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 2,
+   "open": 0,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [
-    {
-     "id": "guard:naver_blog",
-     "kind": "guard",
-     "why": "네이버 블로그 — 오늘 상한 도달(6/3건) — 내일 다시",
-     "diagnosis": "플랫폼 한도·중복 위반",
-     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
-     "state": "1차 자동",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    },
-    {
-     "id": "guard:tistory",
-     "kind": "guard",
-     "why": "티스토리 — 오늘 상한 도달(6/3건) — 내일 다시",
-     "diagnosis": "플랫폼 한도·중복 위반",
-     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
-     "state": "1차 자동",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    }
-   ],
-   "open": 2,
+   "items": [],
+   "open": 0,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
