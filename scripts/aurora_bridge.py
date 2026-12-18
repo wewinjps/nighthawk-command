@@ -186,10 +186,11 @@ def beat(include_selftest: bool = True) -> dict:
         "auth": auth,
         "health_ok": bool(h_out.get("ok")),
         "warm_ok": bool(w_out.get("ok") and w_out.get("warm") is not False),
-        "tick_ok": bool(result.get("tick", {}).get("ok")),
-        "recovered": result.get("tick", {}).get("recovered", 0),
-        "selftest_ok": (result.get("selftest", {}).get("ok") if "selftest" in result else None),
-        "selftest_failed": list(result.get("selftest", {}).get("failed") or [])[:6],
+        "tick_ok": (None if (result.get("tick") or {}).get("skipped") else bool((result.get("tick") or {}).get("ok"))),
+        "recovered": (result.get("tick") or {}).get("recovered", 0),
+        "selftest_ok": (None if (result.get("selftest") or {}).get("skipped")
+                        else (result.get("selftest") or {}).get("ok")),
+        "selftest_failed": list((result.get("selftest") or {}).get("failed") or [])[:6],
     })
     hist = hist[-MAX_HISTORY:]
 
