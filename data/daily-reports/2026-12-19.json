@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T00:29:13+09:00",
+  "updated_at": "2026-12-19T00:38:55+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -111,6 +111,32 @@
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 1,
         "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-19T00:38:55+09:00",
+      "slot": 38,
+      "runner": "github-actions",
+      "items": 0,
+      "counts": {
+        "total": 0
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
@@ -226,6 +252,32 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:pp-20261219-0029-cont-0-12190028",
+      "at": "2026-12-19T00:38:58+09:00",
+      "bundle": "📮 실제 게시 · Telegraph(무료·무캡차)",
+      "title": "카드 vs 체크카드 — 공제율보다 중요한 것 (체크리스트 포함)",
+      "status": "게시 완료",
+      "link": "https://telegra.ph/카드-vs-체크카드--공제율보다-중요한-것-체크리스트-포함-12-18",
+      "evidence": "pending-publish pp-20261219-0029-cont-0-12190028 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "live:2026-12-19:catalog:38",
+      "at": "2026-12-19T00:38:55+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -276,6 +328,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50326491429",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-19T00:38:55+09:00",
+      "key": "round:2026-12-19:38",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #38 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50328413503",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -295,7 +359,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -353,12 +417,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
-      "rounds": 1,
+      "status": "배포 완료",
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://telegra.ph/카드-vs-체크카드--공제율보다-중요한-것-체크리스트-포함-12-18",
+      "done_at": "2026-12-19T00:39:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-19T00:28:31+09:00",
@@ -376,7 +443,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -414,25 +481,25 @@
       "score": 88,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 4,
+      "rounds": 5,
       "actor": "피클",
       "made_by": "캡틴"
     }
   ],
   "totals": {
-    "runs": 4,
-    "done": 8,
-    "done_exec": 1,
-    "done_auto": 4,
-    "queued": 6,
-    "direct_live": 1,
-    "blocked_login": 3,
+    "runs": 5,
+    "done": 10,
+    "done_exec": 2,
+    "done_auto": 5,
+    "queued": 5,
+    "direct_live": 2,
+    "blocked_login": 2,
     "produced": 8,
     "produced_rounds": 8,
     "rounds_sum_raw": 8,
-    "published": 2,
+    "published": 3,
     "listed": 2,
-    "pending_field": 27,
+    "pending_field": 26,
     "quality_checked": 8,
     "quality_pass": 8,
     "queue_cards": 7,

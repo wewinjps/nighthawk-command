@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-19T00:29:55+09:00",
+ "updated_at": "2026-12-19T00:39:36+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-19T00:29:55+09:00",
+  "at": "2026-12-19T00:39:36+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 226,
+   "ms": 274,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-19T00:29:55+09:00",
+   "at": "2026-12-19T00:39:36+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 212,
+   "ms": 263,
    "warm": true,
-   "at": "2026-12-18 15:29:56",
+   "at": "2026-12-18 15:39:36",
    "build": "2026-12-18-universal-router-4-privacy-guard",
    "prewarm": {
     "ok": 8,
@@ -42,22 +42,22 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 1439,
+   "ms": 1425,
    "recovered": 5,
-   "optimizer_at": "2026-12-19T00:29:57+09:00",
-   "optimizer_runs": 7,
+   "optimizer_at": "2026-12-19T00:39:38+09:00",
+   "optimizer_runs": 8,
    "providers_weighted": 12
   },
   "selftest": {
    "ok": true,
    "status": 200,
-   "ms": 1852,
+   "ms": 1440,
    "pass": 8,
    "fail": 0,
    "skip": 0,
    "failed": [],
    "isolated": [],
-   "took_ms": 1251
+   "took_ms": 739
   }
  },
  "history": [
@@ -200,11 +200,21 @@
    "recovered": 5,
    "selftest_ok": true,
    "selftest_failed": []
+  },
+  {
+   "at": "2026-12-19T00:39:36+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 5,
+   "selftest_ok": true,
+   "selftest_failed": []
   }
  ],
  "weights": {
-  "at": "2026-12-19T00:29:57+09:00",
-  "runs": 7,
+  "at": "2026-12-19T00:39:38+09:00",
+  "runs": 8,
   "weights": {
    "cache": {
     "exact": 1.0,
