@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-18T23:05:16+09:00",
+ "updated_at": "2026-12-18T23:10:30+09:00",
  "base": "https://donjul-api.onrender.com",
- "admin_auth": "missing",
+ "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-18T23:05:16+09:00",
+  "at": "2026-12-18T23:10:30+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 315,
-   "build": "2026-12-18-captain-aurora-3.0",
+   "ms": 787,
+   "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-18T23:05:16+09:00",
+   "at": "2026-12-18T23:10:31+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 320,
+   "ms": 791,
    "warm": true,
-   "at": "2026-12-18 14:05:16",
+   "at": "2026-12-18 14:10:32",
    "build": "2026-12-18-universal-router-4-privacy-guard",
    "prewarm": {
     "ok": 8,
@@ -40,12 +40,24 @@
    }
   },
   "tick": {
-   "ok": false,
-   "skipped": "admin_pin_missing"
+   "ok": true,
+   "status": 200,
+   "ms": 1147,
+   "recovered": 0,
+   "optimizer_at": "2026-12-18T23:10:33+09:00",
+   "optimizer_runs": 1,
+   "providers_weighted": 12
   },
   "selftest": {
-   "ok": false,
-   "skipped": "admin_pin_missing"
+   "ok": true,
+   "status": 200,
+   "ms": 1356,
+   "pass": 8,
+   "fail": 0,
+   "skip": 0,
+   "failed": [],
+   "isolated": [],
+   "took_ms": 762
   }
  },
  "history": [
@@ -88,10 +100,20 @@
    "recovered": 0,
    "selftest_ok": null,
    "selftest_failed": []
+  },
+  {
+   "at": "2026-12-18T23:10:30+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 0,
+   "selftest_ok": true,
+   "selftest_failed": []
   }
  ],
  "weights": {
-  "at": "2026-12-18T22:54:03+09:00",
+  "at": "2026-12-18T23:10:33+09:00",
   "runs": 1,
   "weights": {
    "cache": {
@@ -102,6 +124,7 @@
    },
    "providers": {
     "cerebras": 35.91,
+    "cloudflare": 59.85,
     "cloudflare_workers_ai": 34.2,
     "cohere": 34.2,
     "gemini": 78.66,
@@ -122,5 +145,5 @@
   },
   "note": "Free Optimizer — 성공률·속도·Cache Hit 기반 가중치(추정치)"
  },
- "mode": "public_only"
+ "mode": "full_tick"
 }
