@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T08:37:14+09:00",
+ "updated_at": "2026-12-19T08:41:22+09:00",
  "run": {
-  "id": "50410271069",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50410271069",
+  "id": "50411620954",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50411620954",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,71 +15,70 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 2,
-  "promoted": 0,
-  "still_open": 0,
-  "closed": 42
+  "repaired": 1,
+  "promoted": 1,
+  "still_open": 1,
+  "closed": 40
  },
  "attempts": [
   {
    "id": "pp-20261219-0001-coup-0-12190000",
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
-   "after": 84,
-   "retries": 63,
-   "outcome": "재시도 상한(3회) — 보류",
+   "after": 100,
+   "retries": 64,
+   "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 93→92"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 85→95"
    ],
-   "missing": [
-    "본문 900자 미만(733자)",
-    "본문 링크 1개 — 2개 이상",
-    "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구에게는 비추"
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 93,
-    "score_after": 92,
-    "gain": -1,
+    "score_draft": 85,
+    "score_after": 95,
+    "gain": 10,
     "revised": true,
-    "ms": 9491
+    "ms": 22761
    }
   },
   {
-   "id": "ap-20261217-0368-12170552",
+   "id": "ap-20261217-0419-12170657",
    "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
    "before": 88,
    "after": 88,
-   "retries": 75,
-   "outcome": "재시도 상한(3회) — 보류",
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→95"
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→100"
    ],
    "missing": [
-    "본문 900자 미만(815자)",
+    "본문 1200자 미만(951자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
     "1등 프리미엄 미달 — 추상적 "
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 95,
-    "gain": -3,
-    "revised": true,
-    "ms": 6135
-   }
+   "ensemble": {}
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "ap-20261217-0419-12170657",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(951자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "1등 프리미엄 미달 — 추상적 "
+   ],
+   "why": "본문 1200자 미만(951자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261219-0001-coup-0-12190000",
@@ -376,7 +375,8 @@
   "pp-20261217-1358-coup-0-12172237": 12,
   "ap-20261217-0368-12170552": 75,
   "ap-20261217-0379-12170552": 12,
-  "pp-20261219-0001-coup-0-12190000": 63
+  "pp-20261219-0001-coup-0-12190000": 64,
+  "ap-20261217-0419-12170657": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -385,9 +385,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 200,
+   "count": 201,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T08:30:20+09:00"
+   "last": "2026-12-19T08:41:22+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -440,5 +440,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 9.6
+ "secs": 22.8
 }
