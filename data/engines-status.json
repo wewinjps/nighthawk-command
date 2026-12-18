@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T08:40:27+09:00",
+  "updated_at": "2026-12-19T08:44:45+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -1203,7 +1203,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T08:40:27+09:00",
+    "updated_at": "2026-12-19T08:44:46+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1257,31 +1257,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T08:37:36+09:00",
+      "at": "2026-12-19T08:41:22+09:00",
       "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 2,
+      "pool_count": 10,
       "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
+        "key": "aurora-gateway"
       },
-      "verify_score": 85,
-      "reality_score": 100,
-      "ms": 8287,
-      "chars": 1318,
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 22761,
+      "chars": 1664,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 1880
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 2080
+          "ms": 3801
         }
       ]
     },
@@ -1435,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T08:40:27+09:00",
+    "at": "2026-12-19T08:44:46+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1454,8 +1447,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 9,
-      "waiting_login": 0,
+      "direct_live": 10,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },

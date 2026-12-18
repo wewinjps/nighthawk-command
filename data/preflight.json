@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-19T08:34:43+09:00",
+ "generated_at": "2026-12-19T08:43:41+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,9 +13,9 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 115,
+   "checked": 116,
    "bad": [],
-   "note": "115개 파일 중 문법 오류 0건"
+   "note": "116개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
@@ -135,8 +135,14 @@
    "ok": true,
    "note": "통과 — 키×모델 쿨다운·429 즉시 우회·400/413 자동 격리·강등 6시간 만료·게이트웨이 배선",
    "detail": []
+  },
+  {
+   "name": "대기열 중복 정리",
+   "ok": true,
+   "note": "통과 — 같은 제목 재생성 카드는 최신 1장만 유지(6시간 지난 중복은 보관)",
+   "detail": []
   }
  ],
- "elapsed_ms": 26007,
+ "elapsed_ms": 20184,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }

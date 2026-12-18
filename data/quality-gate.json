@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T08:40:55+09:00",
+  "updated_at": "2026-12-19T08:45:35+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -60,21 +60,21 @@
       "key": "brief",
       "label": "피클 지시·100점 검수",
       "role": "피클",
-      "count": 44,
+      "count": 45,
       "hint": "오늘 지시·검수 대상 카드"
     },
     {
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 7,
+      "count": 6,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 2,
+      "count": 3,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -86,67 +86,26 @@
     }
   ],
   "counts": {
-    "scored": 31,
-    "perfect": 2,
-    "regenerate": 7,
+    "scored": 32,
+    "perfect": 3,
+    "regenerate": 6,
     "hold": 0,
     "blocked": 2,
-    "done": 20,
+    "done": 21,
     "closed": 0,
-    "repaired": 2,
+    "repaired": 0,
     "discarded": 13
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 2,
+    "completed": 0,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 2,
-    "items": [
-      {
-        "id": "pp-20261219-0520-cont-0-12190808",
-        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
-        "before": 88,
-        "after": 100
-      },
-      {
-        "id": "pp-20261219-0490-cont-1-12190808",
-        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
-        "before": 90,
-        "after": 100
-      }
-    ]
+    "score_up": 0,
+    "items": []
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261219-0001-coup-0-12190000",
-      "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "ready",
-      "score": 92,
-      "missing": [
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "ap-20261217-0419-12170657",
       "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
@@ -350,13 +309,13 @@
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 31,
+    "scanned": 32,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 31,
+    "scanned": 32,
     "blocked": 0,
     "items": [],
     "codes": {
