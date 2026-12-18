@@ -473,6 +473,7 @@ def engine_health(e: dict) -> dict:
 
 DAILY_QUOTA_HINTS = ("free-models-per-day", "current quota", "quota exceeded", "exceeded your current quota",
                      "daily limit", "per-day", "per day", "tokens per day", "requests per day", "tpd",
+                     "daily free allocation", "neurons",
                      "resource_exhausted", "insufficient_quota")
 LONG_COOL = 6 * 3600          # 하루 한도 소진 → 6시간 쉬게(그동안 다른 엔진이 앞)
 
