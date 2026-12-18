@@ -1,12 +1,12 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T08:36:16+09:00",
+ "updated_at": "2026-12-19T08:40:51+09:00",
  "day": "2026-12-19",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
   {
-   "key": "tistory",
-   "label": "티스토리",
+   "key": "naver_blog",
+   "label": "네이버 블로그",
    "daily": 3,
    "gap_min": 30,
    "used": 0,
@@ -15,7 +15,7 @@
    "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
-   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
+   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
    "owner": "faith",
    "owner_name": "믿음",
    "owner_emoji": "🤖",
@@ -192,23 +192,6 @@
    "exec": "자동(Graph API)"
   },
   {
-   "key": "naver_blog",
-   "label": "네이버 블로그",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 0,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
-  },
-  {
    "key": "tiktok",
    "label": "틱톡",
    "daily": 3,
@@ -224,6 +207,23 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "피클(앱)"
+  },
+  {
+   "key": "tistory",
+   "label": "티스토리",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 3,
+   "queued": 0,
+   "queue_cap": 6,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "blogger",
@@ -366,12 +366,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 5,
-   "remain": 1,
+   "used": 6,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "10:33",
-   "blocked": "간격 대기 — 10:33 이후 가능(최소 120분)",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(6/6건) — 내일 다시",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 5,
+   "used": 6,
    "daily": 32
   },
   {
@@ -453,17 +453,23 @@
   }
  ],
  "queue": {
-  "count": 60,
+  "count": 44,
   "pending": 1,
-  "done": 19,
-  "archived": 2756,
-  "archived_this_run": 0
+  "done": 20,
+  "archived": 2774,
+  "archived_this_run": 18
  },
- "today_used": 10,
+ "today_used": 11,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-19T08:38:17+09:00",
+   "key": "facebook",
+   "id": "maeum:mb-twelve-1214-38",
+   "url": "https://www.facebook.com/1507113559152434_122104441551581643"
+  },
   {
    "at": "2026-12-19T08:33:39+09:00",
    "key": "facebook",
@@ -529,12 +535,6 @@
    "key": "naver_blog",
    "id": "pp-20261217-1312-affi-0-12172151",
    "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1312-affi-0-12172151.html"
-  },
-  {
-   "at": "2026-12-18T22:20:36+09:00",
-   "key": "tistory",
-   "id": "pp-20261218-0108-cont-1-12180147",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html"
   }
  ]
 }
