@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T04:31:18+09:00",
+  "updated_at": "2026-12-19T04:38:42+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -20,18 +20,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 1022,
-        "ok": 188,
-        "fail": 1530,
+        "avg_ms": 1024,
+        "ok": 189,
+        "fail": 1532,
         "last_error": "",
-        "success_rate": 0.109,
-        "last_ok_at": "2026-12-19T04:11:16+09:00",
-        "last_at": "2026-12-19T04:19:26+09:00",
+        "success_rate": 0.11,
+        "last_ok_at": "2026-12-19T04:31:57+09:00",
+        "last_at": "2026-12-19T04:31:57+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -207.3,
+        "score": -212.6,
         "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2186,
-        "ok": 244,
-        "fail": 1281,
+        "avg_ms": 2183,
+        "ok": 245,
+        "fail": 1284,
         "last_error": "",
         "success_rate": 0.16,
-        "last_ok_at": "2026-12-19T04:11:17+09:00",
-        "last_at": "2026-12-19T04:19:26+09:00",
+        "last_ok_at": "2026-12-19T04:31:57+09:00",
+        "last_at": "2026-12-19T04:32:02+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 389.6,
+        "score": 396.0,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1137,8 +1137,8 @@
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 389.6,
-          "ms": 2007,
+          "score": 396.0,
+          "ms": 1881,
           "rate": 0.79
         },
         {
@@ -1161,16 +1161,16 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -207.3,
-          "ms": 1135,
-          "rate": 0.149
+          "score": -212.6,
+          "ms": 1245,
+          "rate": 0.15
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T04:31:19+09:00",
+    "updated_at": "2026-12-19T04:38:42+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1231,19 +1231,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 173,
+      "ms": 71,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 99
+          "ms": 25
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 152
+          "ms": 55
         }
       ]
     },
@@ -1397,7 +1397,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T04:31:19+09:00",
+    "at": "2026-12-19T04:38:42+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
