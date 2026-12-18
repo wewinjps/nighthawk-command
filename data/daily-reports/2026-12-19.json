@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T03:57:35+09:00",
+  "updated_at": "2026-12-19T04:01:26+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -788,6 +788,33 @@
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-19T04:01:26+09:00",
+      "slot": 241,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 2,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 2,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -1298,6 +1325,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-19:catalog:241",
+      "at": "2026-12-19T04:01:31+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "생성 완료(커밋 대기)",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -1648,9 +1689,44 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50365657221",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-19T04:01:26+09:00",
+      "key": "round:2026-12-19:241",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #241 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50365917987",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-19T04:00:29+09:00",
+      "category": "content",
+      "track": "연말정산 환급 계산 엑셀 — 소득·공제 넣으면 환급액이 바로",
+      "title": "연말정산 환급 계산 엑셀 — 소득·공제 넣으면 환급액이 바로",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "배포 완료",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "link": "https://telegra.ph/연말정산-환급-계산-엑셀--소득공제-넣으면-환급액이-바로-12-15",
+      "done_at": "2026-12-19T04:02:03+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
+    },
     {
       "at": "2026-12-19T02:08:16+09:00",
       "category": "content",
@@ -1671,7 +1747,7 @@
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://telegra.ph/배당-현금흐름-시트--월별-입금-달력-12-16",
-      "done_at": "2026-12-19T03:48:58+09:00",
+      "done_at": "2026-12-19T03:57:59+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
@@ -1690,7 +1766,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 14,
+      "rounds": 15,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
@@ -2007,22 +2083,22 @@
     }
   ],
   "totals": {
-    "runs": 29,
-    "done": 37,
+    "runs": 30,
+    "done": 38,
     "done_exec": 5,
-    "done_auto": 29,
+    "done_auto": 30,
     "queued": 8,
-    "direct_live": 9,
+    "direct_live": 10,
     "blocked_login": 2,
-    "produced": 51,
-    "produced_rounds": 51,
-    "rounds_sum_raw": 51,
+    "produced": 53,
+    "produced_rounds": 53,
+    "rounds_sum_raw": 53,
     "published": 7,
     "listed": 7,
     "pending_field": 29,
-    "quality_checked": 51,
-    "quality_pass": 51,
-    "queue_cards": 17,
-    "queue_quality_pass": 16
+    "quality_checked": 53,
+    "quality_pass": 53,
+    "queue_cards": 18,
+    "queue_quality_pass": 17
   }
 }

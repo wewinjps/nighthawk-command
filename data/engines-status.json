@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T03:57:35+09:00",
+  "updated_at": "2026-12-19T04:01:31+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,17 +22,17 @@
         ],
         "avg_ms": 1022,
         "ok": 187,
-        "fail": 1522,
+        "fail": 1524,
         "last_error": "",
         "success_rate": 0.109,
         "last_ok_at": "2026-12-19T03:49:05+09:00",
-        "last_at": "2026-12-19T03:49:06+09:00",
+        "last_at": "2026-12-19T03:58:04+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "주의",
-        "score": 162.7,
-        "rank": 14,
+        "health": "불안정",
+        "score": -215.2,
+        "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -86,11 +86,11 @@
         ],
         "avg_ms": 2189,
         "ok": 243,
-        "fail": 1277,
+        "fail": 1278,
         "last_error": "",
         "success_rate": 0.16,
         "last_ok_at": "2026-12-19T03:49:05+09:00",
-        "last_at": "2026-12-19T03:49:11+09:00",
+        "last_at": "2026-12-19T03:58:04+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -146.0,
-        "rank": 15,
+        "rank": 14,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1043,8 +1043,8 @@
         "groq-gptoss-120b",
         "gemini-31-flash-lite",
         "gemini-35-flash-lite",
-        "groq-gptoss-20b",
         "openrouter-nemotron35-lightning",
+        "groq-gptoss-20b",
         "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
         "groq-gptoss-safeguard",
@@ -1105,8 +1105,8 @@
         "light": [
           "gemini-31-flash-lite",
           "gemini-35-flash-lite",
-          "groq-gptoss-20b",
           "openrouter-nemotron35-lightning",
+          "groq-gptoss-20b",
           "openrouter-muse-ember",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
@@ -1131,7 +1131,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.325,
+      "avg_success_rate": 0.307,
       "healthy": 2,
       "live": 21,
       "top5": [
@@ -1154,23 +1154,23 @@
           "rate": 0.674
         },
         {
-          "key": "groq-gptoss-20b",
-          "score": 162.7,
-          "ms": 1293,
-          "rate": 0.527
-        },
-        {
           "key": "openrouter-nemotron35-lightning",
           "score": -146.0,
           "ms": 4921,
           "rate": 1.0
+        },
+        {
+          "key": "groq-gptoss-20b",
+          "score": -215.2,
+          "ms": 1293,
+          "rate": 0.149
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T03:57:35+09:00",
+    "updated_at": "2026-12-19T04:01:32+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1231,19 +1231,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 157,
+      "ms": 158,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 69
+          "ms": 108
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 137
+          "ms": 143
         }
       ]
     },
@@ -1254,7 +1254,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-18T21:59:55+09:00",
+    "updated_at": "2026-12-19T04:01:31+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1264,10 +1264,10 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 0,
+      "amazon_books": 20,
       "amazon_business": 0,
       "amazon_selfhelp": 20,
-      "amazon_cooking": 20,
+      "amazon_cooking": 0,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1275,7 +1275,7 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 21,
+        "count": 23,
         "rank": 1
       },
       {
@@ -1287,7 +1287,7 @@
       {
         "id": "cooking",
         "ko": "요리·레시피",
-        "count": 6,
+        "count": 2,
         "rank": 3
       },
       {
@@ -1339,7 +1339,7 @@
       },
       {
         "rank": 4,
-        "title": "We Tell Lies",
+        "title": "Royal Witch",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1371,7 +1371,7 @@
       },
       {
         "rank": 8,
-        "title": "Royal Witch",
+        "title": "We Tell Lies",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1397,7 +1397,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T03:57:35+09:00",
+    "at": "2026-12-19T04:01:32+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
