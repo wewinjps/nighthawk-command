@@ -30,6 +30,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html as H
 import json
 import os
@@ -50,6 +51,9 @@ sys.path.insert(0, HERE)
 KST = timezone(timedelta(hours=9))
 SITE = "https://wewinjps.github.io/nighthawk-command"
 DATA = os.path.join(ROOT, "data")
+# donjul-api AI 게이트웨이 공개 게이트 토큰 — 앱(autopilot.js·dawn/js/config.js)에 이미 공개된 값(비밀키 아님).
+# 키 값은 서버(donjul-api Render 환경변수)에만 있고, 나이트호크가 부르는 문은 이 토큰 하나다.
+GATEWAY_TOKEN_PUBLIC = "FklXY-saxtpIB4tanzAVCmU1"
 REGISTRY_FILE = os.path.join(DATA, "engines.json")
 STATS_FILE = os.path.join(DATA, "engine-stats.json")
 LOG_FILE = os.path.join(DATA, "engine-log.json")
@@ -276,6 +280,14 @@ AI_ENGINES: list[dict] = [
     {"key": "gh-models-gpt41-nano", "label": "GitHub Models · GPT-4.1 nano (초고속)", "provider": "GitHub", "region": "미국",
      "model": "openai/gpt-4.1-nano", "tier": 1, "speed_ms": 520, "env": ["GH_MODELS_TOKEN"],
      "endpoint": "https://models.github.ai/inference/chat/completions", "style": "openai", "class": "light", "fast_content": True},
+    # ── 🌌 Aurora 게이트웨이(donjul-api Universal Router) — 2026-12-19 신설 ────────
+    #   GitHub Actions 에는 GEMINI(3키)·GROQ·OPENROUTER 키만 있어서 Cloudflare Workers AI·
+    #   Cohere·Mistral·SambaNova·Gemini 9키 풀을 못 쓴다. donjul-api 가 그 키를 서버에 보관·로테이션하며
+    #   Universal Router 로 지금 건강한 엔진을 고른다 — 여기서는 그 문을 엔진 하나로 등록한다.
+    #   토큰은 앱(autopilot.js·dawn config)에 이미 공개된 게이트 토큰(비밀키 아님) · AI_PROXY_TOKEN 우선.
+    {"key": "aurora-gateway", "label": "Aurora 게이트웨이 · Universal Router (Cloudflare·Gemini·Cohere·OpenRouter)", "provider": "Aurora", "region": "미국/유럽",
+     "model": "auto", "tier": 2, "speed_ms": 1500, "env": [],
+     "endpoint": "https://donjul-api.onrender.com/api/v1/chat/completions", "style": "gateway", "class": "heavy"},
     # ── Pollinations — 2026-12-15 실측: **402 Payment Required**(무료 종료).
     #   키 없는 백업으로 기대했지만 지금은 호출마다 실패만 남긴다(마지막 폴백 자리를 낭비).
     #   0원 원칙상 유료 전환하지 않고 목록에서 내린다. 무료가 되살아나면 이 줄을 되돌리면 된다.
@@ -359,19 +371,31 @@ def _health() -> dict:
     return h if isinstance(h, dict) else {}
 
 
-def _recent(key: str, n: int = 12) -> dict:
+def _recent(key: str, n: int = 12, hours: float | None = None) -> dict:
     """ **최근 n회 호출의 실제 성적** — 누적 통계의 '과거 실패'가 지금 잘 도는 엔진을 영원히 뒤로 밀지 않게 한다(2026-12-15).
 
+    hours 를 주면 그 시간 안의 호출만 센다(오래된 표본으로 격리 판단하지 않게 — 2026-12-19).
     반환 {ok, fail, rate, avg_ms, samples} — 표본이 없으면 samples=0(미검증).
     """
     log = _load(LOG_FILE, {"items": []})
     items = [x for x in (log.get("items") or []) if isinstance(x, dict) and x.get("engine") == key]
+    if hours:
+        cutoff = time.time() - float(hours) * 3600.0
+        items = [x for x in items if _item_ts(x) >= cutoff]
     rows = items[:max(1, n)]
     ok = sum(1 for x in rows if x.get("ok"))
     ms = [int(x.get("ms") or 0) for x in rows if x.get("ok") and int(x.get("ms") or 0) > 0]
     return {"ok": ok, "fail": len(rows) - ok, "samples": len(rows),
             "rate": (ok / len(rows)) if rows else 0.0,
             "avg_ms": int(sum(ms) / len(ms)) if ms else 0}
+
+
+def _item_ts(x: dict) -> float:
+    """로그 항목의 at(ISO) → epoch. 해석 실패는 0(오래된 것)."""
+    try:
+        return datetime.fromisoformat(str(x.get("at") or "")).timestamp()
+    except Exception:                                     # noqa: BLE001
+        return 0.0
 
 
 def _health_row(key: str) -> dict:
@@ -417,10 +441,15 @@ def engine_health(e: dict) -> dict:
     streak = int(h.get("streak_fail", 0) or 0)
     cooling = float(h.get("cooldown_until", 0) or 0) > time.time()
     tune = _tune_row(e["key"])
-    score = rate * 1000 - avg / 20 - min(streak, 2) * 150 - (600 if cooling else 0) - (250 if tune.get("demoted") else 0)
+    demoted = _demotion_active(e["key"])
+    qz = engine_quarantined(e["key"])
+    score = (rate * 1000 - avg / 20 - min(streak, 2) * 150 - (600 if cooling else 0)
+             - (250 if demoted else 0) - (1200 if qz["quarantined"] else 0))
     if not total and not probed:
         score -= 60                                  # 검증된 엔진을 먼저 세운다(미검증은 한 발 뒤)
-    if tune.get("demoted"):
+    if qz["quarantined"]:
+        state = "자동 격리"
+    elif demoted:
         state = "자동 강등"
     elif cooling:
         state = "쿨다운"
@@ -437,11 +466,14 @@ def engine_health(e: dict) -> dict:
             "last_ok_at": st.get("last_ok_at", "") or h.get("last_ok_at", ""),
             "last_at": st.get("last_at", ""), "probe_ms": int(h.get("probe_ms", 0) or 0),
             "probe_at": h.get("probe_at", ""), "probe_ok": bool(h.get("probe_ok")),
-            "demoted": bool(tune.get("demoted")), "tune_why": tune.get("why", "")}
+            "demoted": demoted, "tune_why": tune.get("why", ""),
+            "quarantined": qz["quarantined"], "quarantine_why": qz.get("why", ""),
+            "quarantine_s": qz.get("remaining_s", 0)}
 
 
 DAILY_QUOTA_HINTS = ("free-models-per-day", "current quota", "quota exceeded", "exceeded your current quota",
-                     "daily limit", "per-day", "resource_exhausted", "insufficient_quota")
+                     "daily limit", "per-day", "per day", "tokens per day", "requests per day", "tpd",
+                     "resource_exhausted", "insufficient_quota")
 LONG_COOL = 6 * 3600          # 하루 한도 소진 → 6시간 쉬게(그동안 다른 엔진이 앞)
 
 # ════════════════════════════════════════════════════════════════════════
@@ -467,6 +499,19 @@ RETRY_FILE = os.path.join(DATA, "retry-stats.json")
 def _is_transient(err: str) -> bool:
     low = str(err or "").lower()
     return any(h in low for h in TRANSIENT_HINTS)
+
+
+def _retryable(e: dict, err: str) -> bool:
+    """이 실패를 같은 엔진에서 한 번 더 두드릴 가치가 있는가(2026-12-19).
+
+    · 5xx·타임아웃·빈 응답 → 재시도(하던 대로).
+    · 429 → 재시도 0회. 그 엔진은 이미 지터 쿨다운에 들어갔고, 같은 제공사를 다시 두드리면
+      실패만 쌓인다(대표 요구: “1초 안에 다음 제공사로 우회”). 다음 후보가 바로 이어받는다.
+    """
+    low = str(err or "").lower()
+    if "http 429" in low:
+        return False
+    return _is_transient(err)
 
 
 def _is_daily_quota(err: str) -> bool:
@@ -529,6 +574,11 @@ def save_retry_stats() -> dict:
 PROVIDER_RESET_UTC = {"OpenRouter": 0, "Groq": 0, "GitHub": 0, "Cloudflare": 0, "Cerebras": 0, "Mistral": 0,
                       "HuggingFace": 0, "Google": 8}   # Gemini 무료한도는 태평양시간 자정(UTC-8 = 08:00Z)에 풀린다
 PROVIDER_HOLD_PREFIX = "provider:"
+# 2026-12-19: 제공사 '전체' 무료한도가 하나뿐인 곳만 제공사 단위 휴식한다.
+#   OpenRouter `free-models-per-day` · Cloudflare 하루 neurons 는 계정(제공사) 단위.
+#   반면 Google(Gemini) 한도는 키(프로젝트)×모델, Groq 은 모델×조직 단위라
+#   한 모델 429 로 제공사 전체를 재우면 멀쩡한 다른 모델까지 죽는다 → 키별·모델별 쿨다운만 한다.
+PROVIDER_WIDE_HOLD = frozenset(("OpenRouter", "Cloudflare"))
 RETIRE_STATUS = (402, 404, 410)               # 결제 필요 · 모델 없음 · 서비스 종료 = 다시 두드려도 결과가 같다
 
 # ── 분당 한도 소프트 가드 (2026-12-15) ──
@@ -620,7 +670,7 @@ def _retire(key: str, why: str) -> None:
     row["retired_why"] = str(why)[:120]
     row["retired_at"] = now_kst().isoformat(timespec="seconds")
     h[key] = row
-    _save(HEALTH_FILE, h)
+    _save(HEALTH_FILE, _health_now(h))
 
 
 def _gemini_keys() -> list[str]:
@@ -638,35 +688,57 @@ def _gemini_keys() -> list[str]:
     return out
 
 
-def _key_slot(key: str) -> str:
-    return "gemkey:" + str(abs(hash(key)) % 100000)
+def _key_slot(key: str, model: str | None = None) -> str:
+    """키 슬롯 id — **결정적 해시**(sha1)로 만든다(2026-12-19).
+
+    전에는 파이썬 내장 hash() 를 썼는데, 그 값은 프로세스(PYTHONHASHSEED)마다 달라서
+    GitHub Actions 회차가 바뀌면(key 슬롯 재우기 기록이 다른 번호로 저장돼) 키 쿨다운이 이어지지
+    않았다 — 한도 소진한 키를 매 회차 새로 두드려 429 를 반복했다.
+    """
+    base = "gemkey:" + hashlib.sha1(str(key or "").encode("utf-8", "ignore")).hexdigest()[:12]
+    return base + ("|" + str(model) if model else "")
 
 
-def _key_held(key: str) -> bool:
-    row = _health().get(_key_slot(key)) or {}
-    try:
-        return float(row.get("cooldown_until", 0) or 0) > time.time()
-    except Exception:                                     # noqa: BLE001
-        return False
+def _key_held(key: str, model: str | None = None) -> bool:
+    """이 키가 지금 쉬는 중인가 — 모델별 정지(key×model)와 키 전체 정지를 모두 본다."""
+    h = _health()
+    slots = [_key_slot(key)] + ([_key_slot(key, model)] if model else [])
+    now_ = time.time()
+    for slot in slots:
+        row = h.get(slot) or {}
+        try:
+            if float(row.get("cooldown_until", 0) or 0) > now_:
+                return True
+        except Exception:                                 # noqa: BLE001
+            continue
+    return False
 
 
-def _hold_key(key: str, why: str) -> None:
-    """한 프로젝트 키만 리셋까지 쉬게 한다(다른 키는 계속 쓴다)."""
+def _hold_key(key: str, why: str, model: str | None = None) -> None:
+    """이 키만 쉬게 한다(다른 키는 계속 쓴다).
+
+    model 을 주면 **키×모델** 한도만 잡는다 — Gemini 무료 한도는 프로젝트×모델 단위라
+    한 모델이 막혀도 같은 키의 다른 모델은 계속 쓸 수 있다(2026-12-19).
+    """
     until = _next_quota_reset("Google")
     if until - time.time() < 1800:
         until = time.time() + 1800
     h = _health()
-    h[_key_slot(key)] = {"cooldown_until": until, "why": str(why)[:120],
-                         "resume_at": datetime.fromtimestamp(until, KST).isoformat(timespec="seconds")}
-    _save(HEALTH_FILE, h)
+    h[_key_slot(key, model)] = {"cooldown_until": until, "why": str(why)[:120], "model": model or "*",
+                                "resume_at": datetime.fromtimestamp(until, KST).isoformat(timespec="seconds")}
+    _save(HEALTH_FILE, _health_now(h))
 
 
 _GK = {"n": 0}          # Gemini 키 라운드로빈 시작점(프로세스 메모리)
 
 
-def gemini_key_order() -> list[str]:
-    """이번 호출에서 시도할 키 순서 — 쉬는 키는 빼고, 시작점을 회차마다 돌린다."""
-    keys = [k for k in _gemini_keys() if not _key_held(k)] or _gemini_keys()
+def gemini_key_order(model: str | None = None) -> list[str]:
+    """이번 호출에서 시도할 키 순서 — 쉬는 키는 빼고, 시작점을 회차마다 돌린다.
+
+    model 을 주면 그 모델 기준으로 쉬는 키(key×model)를 뺀다 — 다른 모델은 계속 쓴다.
+    """
+    keys = [k for k in _gemini_keys() if not _key_held(k, model)] or \
+        [k for k in _gemini_keys() if not _key_held(k)] or _gemini_keys()
     if len(keys) > 1:
         k = _GK["n"] % len(keys)
         _GK["n"] = (_GK["n"] + 1) % 100000
@@ -675,7 +747,10 @@ def gemini_key_order() -> list[str]:
 
 
 def _fail_note(e: dict, status, blob) -> None:
-    """실패를 '당장 다시 두드릴 실패'와 '영구 격리'·'제공사 휴식'으로 나눈다."""
+    """실패를 '당장 다시 두드릴 실패'와 '영구 격리'·'제공사 휴식'으로 나눈다.
+
+    2026-12-19: 400/413 자동 격리 추가 · 429 는 제공사 전체가 아니라 키별·모델별로만 재운다.
+    """
     try:
         st = int(status or 0)
     except Exception:                                     # noqa: BLE001
@@ -684,8 +759,35 @@ def _fail_note(e: dict, status, blob) -> None:
     prov = str(e.get("provider") or "")
     if st == 429:
         _note_rpm(prov)
-        if any(x in low for x in DAILY_QUOTA_HINTS):
+        _daily = any(x in low for x in DAILY_QUOTA_HINTS)
+        # 그 모델만 재운다(429 는 재시도하면 같은 결과) — 일일한도는 길게, 분당은 짧게 + 지터.
+        _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL, force=True)
+        if _daily and prov in PROVIDER_WIDE_HOLD:
             _hold_provider(prov, "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식")
+        return
+    if st == 413:
+        # 요청 크기 초과(Payload Too Large) — 이 모델은 큰 프롬프트를 못 받는다. 오래 재운다.
+        h = _health()
+        r0 = h.get(e["key"]) if isinstance(h.get(e["key"]), dict) else {}
+        r0["bad400"] = 0
+        h[e["key"]] = r0
+        _save(HEALTH_FILE, _health_now(h))
+        _mark_cooldown(e["key"], LONG_COOL, force=True)
+        _resolve_error(e["key"], "HTTP 413 요청 크기 초과 — 격리(큰 프롬프트 재호출 안 함)")
+        return
+    if st == 400:
+        # 요청 형식·모델 오류 — 5분 재운다. 두 번 잇따라 400 이면 자동 격리(지속 실패).
+        row = _health_row(e["key"])
+        bad = int(row.get("bad400", 0) or 0) + 1
+        h = _health()
+        r2 = h.get(e["key"]) if isinstance(h.get(e["key"]), dict) else {}
+        r2["bad400"] = bad
+        h[e["key"]] = r2
+        _save(HEALTH_FILE, _health_now(h))
+        if bad >= 2:
+            _quarantine(e["key"], "HTTP 400 반복 — 요청 형식·모델 오류로 지속 실패", LONG_COOL)
+        else:
+            _mark_cooldown(e["key"], COOL_SECONDS, force=True)
         return
     if st in RETIRE_STATUS:
         _retire(e["key"], f"HTTP {st} — 다시 두드려도 같은 결과({str(blob)[:60]})")
@@ -695,16 +797,43 @@ def _fail_note(e: dict, status, blob) -> None:
         return
     if st >= 500:
         _mark_cooldown(e["key"], 180)
+        return
+    if st == 0:
+        # 타임아웃·연결 실패 — 잠깐 재운다(다음 후보가 즉시 이어받는다).
+        _mark_cooldown(e["key"], 120, force=True)
 
 
-def _mark_cooldown(key: str, seconds: int = COOL_SECONDS) -> None:
+def _mark_cooldown(key: str, seconds: int = COOL_SECONDS, force: bool = False) -> None:
+    """엔진(모델) 단위 쿨다운 — 지터(±15%)를 섞어 같은 시각에 몰려 재시도하지 않게 한다.
+
+    force=True 면 첫 실패에도 바로 재운다(429 는 즉시 다른 제공사로 우회).
+    """
     h = _health()
     row = h.get(key) if isinstance(h.get(key), dict) else {}
     row["streak_fail"] = int(row.get("streak_fail", 0) or 0) + 1
-    if row["streak_fail"] >= 2:
-        row["cooldown_until"] = time.time() + seconds
+    if force or row["streak_fail"] >= 2:
+        wait = max(1.0, float(seconds) * random.uniform(0.85, 1.15))
+        row["cooldown_until"] = time.time() + wait
+        row["cooldown_why"] = str(seconds) + "s + jitter"
     h[key] = row
-    _save(HEALTH_FILE, h)
+    _save(HEALTH_FILE, _health_now(h))
+
+
+def _health_now(h: dict) -> dict:
+    """엔진 건강 딕셔너리 정리 — 만료된 gemkey 잔재를 버린다(파일 비대 방지)."""
+    now_ = time.time()
+    dead: list[str] = []
+    for k, v in list(h.items()):
+        if not isinstance(v, dict) or not str(k).startswith("gemkey:"):
+            continue
+        try:
+            if float(v.get("cooldown_until", 0) or 0) <= now_:
+                dead.append(k)
+        except Exception:                                 # noqa: BLE001
+            dead.append(k)
+    for k in dead:
+        h.pop(k, None)
+    return h
 
 
 def _resolve_error(key: str, reason: str) -> bool:
@@ -733,9 +862,10 @@ def _mark_ok(key: str, ms: int) -> None:
     row = h.get(key) if isinstance(h.get(key), dict) else {}
     row["streak_fail"] = 0
     row["cooldown_until"] = 0
+    row["bad400"] = 0
     row["last_ok_at"] = now_kst().isoformat(timespec="seconds")
     h[key] = row
-    _save(HEALTH_FILE, h)
+    _save(HEALTH_FILE, _health_now(h))
 
 
 HEAVY_TASKS = ("content", "doc", "plan", "verify", "review", "code")   # 본문·기획·최종검수
@@ -752,6 +882,64 @@ def _tune_row(key: str) -> dict:
     return row if isinstance(row, dict) else {}
 
 
+DEMOTE_TTL_S = 6 * 3600          # 강등 유효기간 — 지나면 재검증 기회를 준다(2026-12-19)
+QUARANTINE_TTL_S = 6 * 3600      # 지속 실패 격리 후 재시험까지(2026-12-19)
+QUARANTINE_MIN_SAMPLES = 8       # 격리 판단 최소 표본
+QUARANTINE_MAX_RATE = 0.15       # 이 성공률 미만이면 '지속 실패'
+
+
+def _demotion_active(key: str) -> bool:
+    """이 강등이 아직 유효한가 — 오래된 강등(6시간 초과)은 근거가 낡았으므로 자동 해제한다.
+
+    2026-12-15/16 한도 429 로 내려간 강등이 그대로 남아 Gemini·OpenRouter 엔진이 heavy 후보에서
+    영영 빠지고 Groq 한 곳에만 몰려 429 가 폭주했다 — 강등을 영구 감옥으로 쓰지 않는다.
+    """
+    row = _tune_row(key)
+    if not row.get("demoted"):
+        return False
+    try:
+        at = str(row.get("at") or "")
+        if at and (time.time() - datetime.fromisoformat(at).timestamp()) > DEMOTE_TTL_S:
+            return False
+    except Exception:                                     # noqa: BLE001
+        pass
+    return True
+
+
+def engine_quarantined(key: str) -> dict:
+    """지속 실패(<15%)로 격리 중인가 — {quarantined, why, remaining_s}."""
+    row = _health_row(key)
+    try:
+        until = float(row.get("quarantine_until", 0) or 0)
+    except Exception:                                     # noqa: BLE001
+        until = 0.0
+    if until > time.time():
+        return {"quarantined": True, "why": str(row.get("quarantine_why", "")),
+                "remaining_s": max(0, int(until - time.time()))}
+    return {"quarantined": False, "why": "", "remaining_s": 0}
+
+
+def _quarantine(key: str, why: str, seconds: int = QUARANTINE_TTL_S) -> None:
+    """지속 실패 엔진을 순위에서 빼 둔다(지터 ±10% · 6시간 뒤 재시험)."""
+    h = _health()
+    row = h.get(key) if isinstance(h.get(key), dict) else {}
+    until = time.time() + float(seconds) * random.uniform(0.9, 1.1)
+    row["quarantine_until"] = until
+    row["quarantine_why"] = str(why)[:120]
+    row["quarantine_at"] = now_kst().isoformat(timespec="seconds")
+    h[key] = row
+    _save(HEALTH_FILE, _health_now(h))
+
+
+def _unquarantine(key: str) -> None:
+    h = _health()
+    row = h.get(key)
+    if isinstance(row, dict) and row.get("quarantine_until"):
+        row["quarantine_until"] = 0
+        h[key] = row
+        _save(HEALTH_FILE, _health_now(h))
+
+
 def auto_tune(min_samples: int = 4) -> dict:
     """매 회차 스스로 엔진을 승격/강등한다(사람 손 0).
 
@@ -766,13 +954,21 @@ def auto_tune(min_samples: int = 4) -> dict:
     """
     cur = _tuning()
     out = {"schema": 1, "at": now_kst().isoformat(timespec="seconds"),
-           "demoted": [], "promoted": [], "kept": 0}
+           "demoted": [], "promoted": [], "quarantined": [], "unquarantined": [], "kept": 0}
     for e in AI_ENGINES:
         if not _readiness(e):
             continue
         q = _quality_stats(e["key"], n=20)
         row = dict(cur.get(e["key"]) or {})
         was = bool(row.get("demoted"))
+        # 2026-12-19: 강등 유효기간(6시간)이 지난 강등은 해제한다 — 낡은 근거로 영구 제외하지 않는다.
+        if was and not _demotion_active(e["key"]):
+            row.update({"demoted": False,
+                        "why": f"강등 유효기간({DEMOTE_TTL_S // 3600}시간) 만료 — 재검증 복귀",
+                        "at": out["at"]})
+            out["promoted"].append({"key": e["key"], "why": row["why"]})
+            cur[e["key"]] = row
+            was = False
         # ⭐전환 규칙(2026-12-15): 예전 기준(429 포함)으로 내려간 강등은 근거가 무효다.
         #   최근 표본이 '한도성 실패'뿐이면(품질 판정 0건) 모델 능력에 대한 근거가 없으므로 강등을 풀고,
         #   새 기준(품질만)으로 다시 판정하게 한다. 진짜 나쁜 모델은 품질 표본 4건이 모이는 즉시 다시 내려간다.
@@ -798,6 +994,18 @@ def auto_tune(min_samples: int = 4) -> dict:
                         "at": out["at"]})
             out["promoted"].append({"key": e["key"], "why": row["why"]})
             cur[e["key"]] = row
+        # ── 지속 실패(<15%) 자동 격리 (2026-12-19) ──
+        #   오래(24시간) 남은 표본은 보지 않는다 — 과거 한도 장애로 지금 멀쩡한 엔진을 가두지 않게.
+        rc = _recent(e["key"], 20, hours=24)
+        qz = engine_quarantined(e["key"])
+        if rc["samples"] >= QUARANTINE_MIN_SAMPLES and rc["rate"] < QUARANTINE_MAX_RATE:
+            if not qz["quarantined"]:
+                _quarantine(e["key"],
+                            f"최근 {rc['samples']}회 성공률 {rc['rate']:.2f} — 지속 실패 자동 격리({QUARANTINE_TTL_S // 3600}시간)")
+                out["quarantined"].append({"key": e["key"], "samples": rc["samples"], "rate": rc["rate"]})
+        elif qz["quarantined"] and (rc["samples"] == 0 or rc["rate"] >= 0.4):
+            _unquarantine(e["key"])
+            out["unquarantined"].append({"key": e["key"]})
     _save(TUNE_FILE, cur)
     return out
 
@@ -831,7 +1039,7 @@ def _quality_stats(key: str, n: int = 20) -> dict:
 def engine_class(e: dict) -> str:
     """강등된 엔진은 heavy(본문·검수) 자격을 잃는다 — 초소형 모델과 같은 취급."""
     base = str(e.get("class") or ("heavy" if int(e.get("tier", 3)) <= 2 else "light"))
-    if _tune_row(e["key"]).get("demoted"):
+    if _demotion_active(e["key"]):
         return "light"
     return base
 
@@ -842,7 +1050,7 @@ def _fast_content_ok(key: str) -> bool:
     자가학습의 일부: 본문에 쓴 호출의 품질·성공이 나빠지면 다음 회차부터 자동으로 뒤로 밀린다.
     표본이 적을 때(4회 미만)는 판단을 보류한다 — 한두 번의 우연으로 빠른 두뇌를 잃지 않는다.
     """
-    if _tune_row(key).get("demoted"):
+    if _demotion_active(key):
         return False
     # 2026-12-15: 판정 근거를 '품질 판정'으로 — 분당 한도(429)로 막힌 것은 모델 능력이 아니다.
     q = _quality_stats(key, 12)
@@ -868,7 +1076,9 @@ def _judge_candidates(exclude: tuple = ()) -> list[dict]:
             continue
         if _health_row(e["key"]).get("cooldown_until", 0) > time.time():
             continue
-        if _tune_row(e["key"]).get("demoted"):
+        if _demotion_active(e["key"]):
+            continue
+        if engine_quarantined(e["key"])["quarantined"]:
             continue
         # 검수는 본문 창작이 아니라 '판정'이다 — 짧은 JSON 이면 충분하므로 초소형·경량도 쓴다.
         #   단, 최근 성적이 나쁘거나(성공률 40% 미만·표본 4회 이상) 너무 느린 엔진은 뺀다.
@@ -917,6 +1127,8 @@ def order_engines(*, include_cooling: bool = False, purpose: str = "any") -> lis
             continue                                      # 없는 모델·결제 필요 = 영구 격리
         if provider_held(e.get("provider", "")) and not include_cooling:
             continue                                      # 제공사 무료한도 소진 = 리셋까지 휴식
+        if engine_quarantined(e["key"])["quarantined"] and not include_cooling:
+            continue                                      # 지속 실패(<15%) 자동 격리 — 6시간 뒤 재시험
         hh = engine_health(e)
         if hh["cooling"] and not include_cooling:
             continue
@@ -1629,7 +1841,12 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
     for en in pool:
         _th.Thread(target=_one, args=(en,), daemon=True).start()
     rows: list[dict] = []
-    deadline1 = t1 + STAGE1_BUDGET_S
+    # 2026-12-19: 두뇌가 1개뿐이면(예: 게이트웨이만 살아 있는 시간대) 그 엔진의 실측 지연에 맞춰 기다린다.
+    #   8초 고정 상한이면 4~8초에 답하는 게이트웨이 초안을 버리고 '두뇌 없음'으로 끝나버린다.
+    s1_budget = STAGE1_BUDGET_S
+    if len(pool) == 1:
+        s1_budget = max(STAGE1_BUDGET_S, min(35.0, _speed_ms(pool[0]) / 1000.0 * 6.0 + 8.0))
+    deadline1 = t1 + s1_budget
     while len(rows) < len(pool) and time.time() < deadline1:
         try:
             rows.append(buds.get(timeout=0.12))
@@ -1642,7 +1859,7 @@ def supercompute(prompt: str, *, system: str = "한국어로 간결하고 구체
     drafts = [r for r in rows if r.get("ok") and r.get("text")]
     tried.extend({"stage": "draft", **{k: r.get(k) for k in ("key", "provider", "model", "ms", "chars", "ok", "err")}} for r in rows)
     for k in late:
-        tried.append({"stage": "draft", "key": k, "ok": False, "err": "회차 시간 보호 — %.1f초 안에 못 옴" % STAGE1_BUDGET_S})
+        tried.append({"stage": "draft", "key": k, "ok": False, "err": "회차 시간 보호 — %.1f초 안에 못 옴" % s1_budget})
     stage1_ms = int((time.time() - t1) * 1000)
     if not drafts:
         res = {"ok": False, "text": "", "mode": f"🧠 슈퍼컴 앙상블 ({len(pool)}개 두뇌 융합)",
@@ -2148,7 +2365,7 @@ def _call(e: dict, prompt: str, system: str, max_tokens: int, retry: int = 0) ->
     tries, seen = 0, []
     while (err and tries < max(0, int(retry))
            and not _is_daily_quota(err)
-           and (_is_transient(err) or "http 429" in str(err).lower())
+           and _retryable(e, err)
            and not engine_retired(str(e.get("key") or ""))):
         wait = _backoff_wait(tries)
         time.sleep(wait)
@@ -2175,8 +2392,27 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
     if style in ("openai", "openai_nokey", "cf", "cohere", "hf"):
         pass
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
+    if style == "gateway":
+        # donjul-api Universal Router 경유 — 서버 키 풀(Cloudflare·Gemini 9키·Cohere·OpenRouter 등)을 쓴다.
+        # surface=factory → 공개 콘텐츠 경로(공개 전용 모델 포함). 개인정보 맥락이 보이면 서버가 알아서 private 로 내린다.
+        tok = (_env("AI_PROXY_TOKEN") or GATEWAY_TOKEN_PUBLIC).strip()
+        gbody = {"model": "auto", "messages": msgs, "max_tokens": max(300, min(2600, int(max_tokens))),
+                 "temperature": 0.6, "surface": "factory", "no_cache": True}
+        st, j = _post_json(e["endpoint"], gbody, {"X-Proxy-Token": tok, "HTTP-Referer": SITE,
+                                                  "X-Title": "nighthawk-autopilot-gateway"}, timeout=45)
+        if st != 200 or not isinstance(j, dict):
+            _fail_note(e, st, j)
+            return "", f"HTTP {st} {str(j)[:140]}"
+        try:
+            text = str(((j.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
+        except Exception:                                 # noqa: BLE001
+            text = ""
+        if not text:
+            _fail_note(e, st, "빈 응답")
+            return "", "빈 응답(gateway)"
+        return text, ""
     if style == "gemini":
-        keys = gemini_key_order() or [_env(*e["env"]).split(",")[0].strip()]
+        keys = gemini_key_order(e.get("model")) or [_env(*e["env"]).split(",")[0].strip()]
         # Gemini 3.x 는 '생각' 토큰을 먼저 쓴다 — 예산이 작으면 본문이 비어 나온다(2026-12-13 실측).
         #  → 본문 몫을 넉넉히 주고, 생각은 낮게 잡아 지연을 줄인다(속전속결).
         body = {"systemInstruction": {"parts": [{"text": system}]},
@@ -2209,14 +2445,15 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
                 _blob = str(j)[:400].lower()
                 _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
                 if _daily:
-                    _hold_key(_key, "이 프로젝트 키 한도 소진(429)")     # 이 키만 쉬고 다음 키로
+                    # 키×모델 단위 쿨다운 — 같은 키의 다른 모델은 계속 쓴다(한도는 프로젝트×모델).
+                    _hold_key(_key, "이 프로젝트 키 한도 소진(429)", model=e.get("model"))
                     if _i + 1 < len(keys[:4]):
                         continue
                 # 분당 한도는 45초만 쉬면 풀린다 — 10분을 쉬면 빠른 엔진이 통째로 사라져 느린 엔진이 회차를 잡는다.
-                _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL)
+                _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL, force=True)
                 if _daily:
-                    _resolve_error(e["key"], "모든 Gemini 프로젝트 키 한도 소진 — 격리(재호출 안 함)")
-                    _hold_provider(e.get("provider", ""), "모든 Gemini 프로젝트 키 일일 한도 소진(429)")
+                    _resolve_error(e["key"], "모든 Gemini 프로젝트 키 한도 소진 — 이 모델만 격리(다른 모델·키는 계속)")
+                    # 2026-12-19: 제공사 전체를 재우지 않는다 — Gemini 한도는 키×모델 단위다.
                 break
             if st == 200 and isinstance(j, dict):
                 break
@@ -2282,12 +2519,16 @@ def _call_raw(e: dict, prompt: str, system: str, max_tokens: int) -> tuple[str, 
     if st == 429:
         # 2026-12-15: '하루 무료 한도'와 '분당 제한'을 구분한다. 하루 한도인데 5~10분마다 다시 두드리면
         #   6,000ms 대기와 실패만 쌓인다(실측: 22개 엔진 중 11개가 429). 하루 한도는 6시간 뒤로 보낸다.
+        # 2026-12-19: 제공사 전체 휴식은 계정 단위 한도(OpenRouter·Cloudflare)만 · 나머지는 모델별 쿨다운
+        #   + 지터로 즉시 다음 제공사로 넘긴다.
         _blob = str(j)[:400].lower()
         _daily = any(h in _blob for h in DAILY_QUOTA_HINTS)
-        _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL)
+        _note_rpm(e.get("provider", ""))
+        _mark_cooldown(e["key"], LONG_COOL if _daily else RPM_COOL, force=True)
         if _daily:
             _resolve_error(e["key"], "일일 무료한도 소진 — 6시간 격리(재호출 안 함)")
-            _hold_provider(e.get("provider", ""), "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식")
+            if e.get("provider") in PROVIDER_WIDE_HOLD:
+                _hold_provider(e.get("provider", ""), "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식")
     if st != 200 or not isinstance(j, dict):
         _fail_note(e, st, j)
         return "", f"HTTP {st} {str(j)[:140]}"
