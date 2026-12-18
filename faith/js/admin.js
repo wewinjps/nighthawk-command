@@ -214,6 +214,21 @@
     "#admToast.bad{background:linear-gradient(180deg,#3a1a1a,#261010);border-color:rgba(255,140,130,.5);color:#ffe9e6}",
     ".adm-diagbox{margin:10px 0 0}",
     ".adm-diagbox textarea{width:100%;box-sizing:border-box;min-height:170px;max-height:300px;resize:vertical;background:rgba(4,8,20,.75);color:#dfe6f5;border:1px solid rgba(243,192,92,.35);border-radius:10px;padding:9px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;overflow:auto}",
+    ".adm-rxbox{margin:10px 0 0;border:1px solid rgba(243,192,92,.4);border-radius:12px;padding:10px;background:rgba(243,192,92,.06)}",
+    ".adm-rxbox .adm-h{margin:0 0 3px}",
+    ".adm-rxbox .adm-note{margin:0 0 7px;color:#c9d3ea;font-size:11px;line-height:1.5}",
+    ".adm-rxbox textarea{width:100%;box-sizing:border-box;min-height:120px;max-height:300px;resize:vertical;background:rgba(4,8,20,.75);color:#dfe6f5;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5}",
+    ".adm-rxbox textarea:focus{outline:none;border-color:rgba(243,192,92,.7)}",
+    ".adm-rxacts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}",
+    ".adm-rxacts .adm-btn{flex:0 0 auto;font-size:11.5px;padding:9px 11px;border-radius:10px}",
+    ".adm-rxresult{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:#dfe6f5}",
+    ".adm-rxresult .adm-rxres{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 9px;margin:0 0 6px;background:rgba(4,8,20,.45)}",
+    ".adm-rxresult .t{font-weight:800;color:#f3c05c;font-size:11.5px;overflow-wrap:anywhere}",
+    ".adm-rxresult .b{color:#9aa7c4;font-size:10.5px;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}",
+    ".adm-rxresult .a{color:#9fe9d7;font-size:10.5px;margin-top:2px;overflow-wrap:anywhere;white-space:pre-wrap}",
+    ".adm-rxresult .w{color:#ffb4ad;font-weight:800;margin-top:6px;overflow-wrap:anywhere}",
+    ".adm-rxresult .ok{color:#9fe9d7;font-weight:800}",
+    ".adm-rxresult .pk{display:inline-block;margin-top:6px;border:1px solid rgba(94,214,168,.5);border-radius:9px;padding:7px 10px;background:rgba(94,214,168,.14);color:#c9ffe9;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit}",
     "@media (max-width:480px){#admChip{position:fixed;right:10px;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:79;padding:7px 11px;font-size:11px;box-shadow:0 10px 24px rgba(0,0,0,.5)}#admChip .t{display:inline}}",
     "@media (max-width:480px){#admPanel{left:4px;right:4px;width:auto;max-width:calc(100vw - 8px);max-height:calc(100dvh - 74px)}}",
     "@media (max-width:900px){#admChip{padding:4px 7px;font-size:10.5px}#admPanel{top:62px;right:6px;left:6px;width:auto}}"
@@ -523,9 +538,19 @@
         '<button class="adm-btn ghost" type="button" id="admWorker">🖥️ 브라우저 서버</button>' +
         '<button class="adm-btn go" type="button" id="admDiagExport">🩺 ChatGPT 진단 복사</button>' +
       '</div>' +
+      '<div class="adm-rxbox" id="admRxBox">' +
+        '<div class="adm-h">🤖 ChatGPT 처방 붙여넣기 · 수리 실행</div>' +
+        '<p class="adm-note">ChatGPT에게 진단 리포트를 주고 받은 답변을 아래에 붙여넣으세요.</p>' +
+        '<textarea id="admRxText" spellcheck="false" maxlength="20000" aria-label="ChatGPT 처방 붙여넣기" placeholder="ChatGPT 가 준 답변 전체를 그대로 붙여넣으세요. (예: 429 쿨다운 복구, 가중치 최적화, Self-Test …)"></textarea>' +
+        '<div class="adm-rxacts">' +
+          '<button class="adm-btn go" type="button" id="admRxRun">🔧 처방 검증 및 수리 실행</button>' +
+          '<button class="adm-btn ghost" type="button" id="admRxClear">지우기</button>' +
+        '</div>' +
+        '<div class="adm-rxresult" id="admRxResult" hidden></div>' +
+      '</div>' +
       '<div class="adm-diagbox" id="admDiagExportBox" hidden>' +
         '<div class="adm-h">🩺 ChatGPT 진단 리포트 · 폰에 붙여넣기</div>' +
-        '<p class="adm-note">위 버튼을 누르면 서버가 <b>실시간 진단 리포트</b>를 만들어 클립보드에 넣습니다. 폰 ChatGPT 에 그대로 붙여넣으면 원인 분석과 <b>최소 수정 패치안</b>을 받습니다. API 키 원문·비밀번호·금고 비밀값·개인정보·고객 대화는 담기지 않습니다.</p>' +
+        '<p class="adm-note">위 버튼을 누르면 서버가 <b>오로라 전체 관제탑 종합 진단 리포트</b>(20개 앱 · 1~6공장 · 무료 Provider 12종 · Router 3.0 · RAM · DB · Queue · Self-Test 8종 · 최근 복구 이력 + 이 화면의 앱/서버 진단)를 만들어 클립보드에 넣습니다. 폰 ChatGPT 에 그대로 붙여넣으면 원인 분석과 <b>최소 수정 패치안</b>을 받습니다. API 키 원문·비밀번호·금고 비밀값·개인정보·고객 대화는 담기지 않습니다.</p>' +
         '<textarea id="admDiagExportText" readonly spellcheck="false" aria-label="ChatGPT 진단 리포트 미리보기" placeholder="리포트를 만들면 여기에 표시됩니다."></textarea>' +
         '<div class="adm-acts">' +
           '<button class="adm-btn ghost" type="button" id="admDiagSelect">전체 선택</button>' +
@@ -544,6 +569,16 @@
       on("admDiagExport", diagExport);
       on("admDiagSelect", diagSelectAll);
       on("admDiagCopyAgain", diagExportCopy);
+      on("admRxRun", rxRun);
+      on("admRxClear", rxClear);
+      try {
+        var rxTa = $("admRxText");
+        if (rxTa) {
+          if (rxDraft) rxTa.value = rxDraft;
+          rxTa.addEventListener("input", function () { rxDraft = rxTa.value; });
+        }
+        if (rxLast) rxRender(rxLast);
+      } catch (e) {}
       if (lastReport) diagBox(true, lastReport);
     }
     if (name === "repair") on("admRepairAll", repairAll);
@@ -1108,12 +1143,12 @@
     var btn = $("admDiagExport");
     if (btn && btn.disabled) return;
     if (btn) { btn.disabled = true; btn.textContent = "🩺 리포트 만드는 중…"; }
-    out("🩺 ChatGPT 수리용 진단 리포트를 만드는 중… (보통 3~10초)\n서버 상태·모델 리그·최근 실패 단계를 모아 익명화합니다. 키 원문·개인정보는 담기지 않습니다.");
+    out("🩺 ChatGPT 수리용 종합 진단 리포트를 만드는 중… (오로라 전체 관제탑 실시간 점검 포함 · 보통 5~20초)\n20개 앱 · 1~6공장 · Provider 12종 · Router·RAM·DB·Self-Test 8종과 서버 상태·모델 리그·최근 실패 단계를 모아 익명화합니다. 키 원문·개인정보는 담기지 않습니다.");
     var symptom = "";
     try { var pk = $("pkReason"); if (pk && pk.value) symptom = String(pk.value).trim().slice(0, 600); } catch (e) {}
     swCacheName().then(function (sw) {
       var q = "?app=" + encodeURIComponent(appSlug()) + "&v=" + encodeURIComponent(C.version || "") +
-              "&sw=" + encodeURIComponent(sw || "");
+              "&sw=" + encodeURIComponent(sw || "") + "&probe=1";
       if (symptom) q += "&symptom=" + encodeURIComponent(symptom);
       var headers = {};
       if (token()) headers["X-Admin-Token"] = token();
@@ -1168,6 +1203,218 @@
                : "전체 선택해 두었습니다 — 길게 눌러 복사하세요.", ok ? "good" : "bad");
       out(ok ? "✅ 다시 복사했습니다." : "미리보기를 전체 선택했습니다 — 길게 눌러 복사하세요.");
     });
+  }
+
+
+  /* ── 🤖 ChatGPT 처방 붙여넣기 · 수리 실행 (#49784·#49796·#49809) ─────────
+   * 안전 원칙: 붙여넣은 텍스트는 절대 코드로 실행하지 않고, 서버(donjul-api)가
+   * 키워드만 읽어 화이트리스트(recover·selfheal·cache·optimize·reprobe·selftest)만 실행한다.
+   * 코드/DB 수정 처방은 자동 실행하지 않고 [🥒 피클수리]로 전달한다. */
+  var rxDraft = "";
+  var rxLast = null;
+
+  function rxAppId() {
+    try {
+      var p = String(global.location.pathname || "").toLowerCase();
+      if (p.indexOf("/night") >= 0) return "night";
+      if (p.indexOf("/dawn") >= 0) return "dawn";
+      if (p.indexOf("faith") >= 0) return "faith";
+      return appSlug();
+    } catch (e) { return "captain"; }
+  }
+
+  function rxFmtSide(id, s) {
+    s = s || {};
+    if (id === "recover") {
+      var p = s.providers || {}, g = s.gateway || {};
+      return "준비 " + (p.eligible == null ? "—" : p.eligible + "/" + p.total) +
+        " · 쿨다운 " + (p.cooldown == null ? "—" : p.cooldown) +
+        " · 회로 " + (g.circuit_open == null ? "—" : g.circuit_open) +
+        " · 파킹 " + (g.parked == null ? "—" : g.parked) +
+        " · 리그대기 " + (g.league_resting == null ? "—" : g.league_resting);
+    }
+    if (id === "optimize") {
+      return "실행 " + (s.runs == null ? "—" : s.runs) + "회 · 가중치 " + (s.providers_weighted == null ? "—" : s.providers_weighted) + "개";
+    }
+    if (id === "selftest") {
+      var sm = s.summary || {};
+      return "pass " + (sm.pass == null ? "—" : sm.pass) + " / fail " + (sm.fail == null ? "—" : sm.fail) +
+        " / skip " + (sm.skip == null ? "—" : sm.skip) +
+        (s.ok === false ? " (실패: " + (((s.failed || []).join(", ")) || "-") + ")" : "");
+    }
+    if (id === "cache") {
+      return "exact " + (s.exact == null ? "—" : s.exact) + " · intent " + (s.intent == null ? "—" : s.intent) +
+        " · knowledge " + (s.knowledge == null ? "—" : s.knowledge) + " · semantic " + (s.semantic == null ? "—" : s.semantic);
+    }
+    if (id === "selfheal") {
+      var q = s.summary || s || {};
+      return "정상 " + (q.ok == null ? "—" : q.ok) + " · 경고 " + (q.warn == null ? "—" : q.warn) +
+        " · 이상 " + (q.bad == null ? "—" : q.bad);
+    }
+    if (id === "reprobe") {
+      return "앱 up " + (s.apps_up == null ? "—" : s.apps_up) + " / down " + (s.apps_down == null ? "—" : s.apps_down) +
+        " / unknown " + (s.apps_unknown == null ? "—" : s.apps_unknown);
+    }
+    return "—";
+  }
+
+  function rxDetail(a) {
+    var d = a.detail || {};
+    if (a.id === "recover") {
+      var rec = (d.recovered || []).map(function (r) {
+        return r.provider_id + "(" + (r.recovered ? "복귀 " + r.status : "대기 " + r.status) + ")";
+      });
+      return "복구 " + (d.recovered_count || 0) + "건" + (rec.length ? " — " + rec.join(", ") : "") +
+        (d.warm && d.warm.requested ? " · AI 워밍 요청(/api/ai/warm)" : "");
+    }
+    if (a.id === "optimize") {
+      var tw = (a.after && a.after.top_weights) || [];
+      return tw.length ? "상위 가중치: " + tw.slice(0, 4).map(function (x) {
+        return x.provider_id + " " + x.weight;
+      }).join(" · ") : "가중치 계산 완료";
+    }
+    if (a.id === "selftest") {
+      var ck = d.checks || {}, keys = Object.keys(ck);
+      var fails = keys.filter(function (k) { return ck[k].status === "fail"; });
+      return "검사 " + keys.length + "종" + (fails.length ? " · 실패: " + fails.join(", ") : " · 실패 0") +
+        (d.took_ms != null ? " · " + d.took_ms + "ms" : "");
+    }
+    if (a.id === "cache") {
+      var c = d.cleared || {};
+      return "비움: exact " + (c.exact || 0) + " · knowledge " + (c.knowledge || 0) + " · intent " + (c.intent || 0) +
+        " · private " + (c.private || 0) + " · semantic " + (c.semantic || 0);
+    }
+    if (a.id === "selfheal") {
+      var fx = (d.fixed || []).map(function (f) { return (f.ok ? "✅ " : "⚠ ") + f.action; });
+      return fx.length ? "조치: " + fx.join(" / ") : "추가 조치 없음(이미 정상)";
+    }
+    if (a.id === "reprobe") {
+      var dn = d.apps_down_ids || [], td = d.today || {};
+      return (dn.length ? "down: " + dn.join(", ") : "down 0개") +
+        (td.produced != null ? " · 오늘 생산 " + td.produced + "/발행 " + (td.published || 0) + "/등록 " + (td.listed || 0) : "") +
+        (d.live_ok === false ? " · 실시간 일감 수집 실패" : "");
+    }
+    return "";
+  }
+
+  function rxRender(j) {
+    var box = $("admRxResult");
+    if (!box) return;
+    if (!j) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    var html = "";
+    var acts = j.actions || [];
+    var head = j.ok
+      ? ("✅ 처방 검증 완료 · 안전 수리 " + acts.length + "건 중 성공 " + ((j.executed || []).length) + "건")
+      : ("⚠️ " + (j.error || "실행하지 못했습니다."));
+    html += '<div class="' + (j.ok ? "ok" : "w") + '">' + esc(head) + '</div>';
+    if (j.ok) {
+      acts.forEach(function (a) {
+        html += '<div class="adm-rxres">' +
+          '<div class="t">' + (a.ok ? "✅ " : "⚠️ ") + esc(a.label || a.id) + (a.ms != null ? " · " + esc(a.ms + "ms") : "") + '</div>' +
+          '<div class="b">전: ' + esc(rxFmtSide(a.id, a.before)) + '</div>' +
+          '<div class="a">후: ' + esc(rxFmtSide(a.id, a.after)) + '</div>' +
+          (a.ok ? (rxDetail(a) ? '<div class="b">' + esc(rxDetail(a)) + '</div>' : '')
+                : '<div class="w">실패: ' + esc(a.error || "") + '</div>') +
+        '</div>';
+      });
+      if (!acts.length) {
+        html += '<div class="adm-rxres"><div class="b">' + esc(j.message || "실행된 안전 수리 항목이 없습니다.") + '</div></div>';
+      }
+      if (j.code_blocked) {
+        html += '<div class="adm-rxres"><div class="w">⚠️ ' +
+          esc(j.message || "코드/DB 수정 처방은 보안상 자동 실행하지 않으며, [🥒 피클수리]로 전달하세요.") + '</div>' +
+          '<div class="b">차단된 신호: ' + esc((j.blocked_patterns || []).join(", ") || "—") + '</div>' +
+          (j.needs_pickle ? '<button type="button" class="pk" id="admRxPickle">🥒 피클수리로 복사/전달</button>' : '') +
+          '</div>';
+      } else if (j.needs_pickle) {
+        html += '<div class="adm-rxres"><div class="w">' + esc(j.message || "") + '</div>' +
+          '<button type="button" class="pk" id="admRxPickle">🥒 피클수리로 복사/전달</button></div>';
+      }
+    }
+    box.innerHTML = html;
+    var pk = $("admRxPickle");
+    if (pk) pk.addEventListener("click", function () { rxPickle(j); });
+  }
+
+  function rxPickle(j) {
+    var text = (j && j.pickle_text) || ("[🥒 피클수리 요청]\\n" + ((j && j.message) || ""));
+    copyText(text).then(function (ok) {
+      toast(ok ? "🥒 피클수리 요청을 복사했습니다 — 피클에게 전달합니다."
+               : "클립보드 권한이 없어 피클에게만 전달했습니다.", ok ? "good" : "bad");
+    });
+    var reason = "[ChatGPT 처방] " + ((j && j.message) || "코드/DB 수정 처방") + " — " + text.slice(0, 1500);
+    api("/issues", { method: "POST", body: {
+      reason: reason, kind: "admin-repair-chatgpt-rx",
+      logs: { app_id: j && j.app_id, at: j && j.at, detected: j && j.detected,
+              blocked_patterns: j && j.blocked_patterns, executed: j && j.executed, pickle_text: text },
+      version: C.version, ua: navigator.userAgent } })
+      .then(function (r) {
+        if (r && r.ok) out("🥒 피클수리 접수 완료 — 접수번호 " + r.id + "\\n피클이 확인하면 처리 결과를 알려 드립니다.");
+        else out("⚠️ 피클수리 접수 실패 — " + ((r && (r.error || ("HTTP " + r.__status))) || "응답 없음") +
+                 "\\n(복사된 텍스트를 피클 채팅에 붙여넣어도 됩니다.)");
+      });
+  }
+
+  function rxRun() {
+    var ta = $("admRxText"), box = $("admRxResult"), btn = $("admRxRun");
+    if (!ta) return;
+    var text = String(ta.value || "").trim();
+    if (!text) {
+      if (box) {
+        box.hidden = false;
+        box.innerHTML = '<div class="adm-rxres"><div class="w">붙여넣은 처방이 비어 있습니다. ChatGPT 답변을 아래 칸에 붙여넣어 주세요.</div></div>';
+      }
+      toast("ChatGPT 답변을 먼저 붙여넣어 주세요.", "bad");
+      try { ta.focus(); } catch (e) {}
+      return;
+    }
+    rxDraft = ta.value;
+    if (btn && btn.disabled) return;
+    if (btn) { btn.disabled = true; btn.textContent = "🔧 처방 검증·수리 실행 중…"; }
+    if (box) {
+      box.hidden = false;
+      box.innerHTML = '<div class="adm-rxres"><div class="b">🩺 처방을 검증하고 안전한 수리만 실행하는 중… (앱·공장 재점검 포함 시 10~20초)</div></div>';
+    }
+    var headers = { "Content-Type": "application/json" };
+    if (token()) headers["X-Admin-Token"] = token();
+    else if (pinMem) headers["X-Admin-Pin"] = pinMem;
+    fetch(BASE + "/api/captain/admin/apply-chatgpt-rx", {
+      method: "POST", headers: headers, cache: "no-store",
+      body: JSON.stringify({ text: text.slice(0, 20000), app_id: rxAppId(), app: appSlug(), v: C.version || "" })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { j.__status = r.status; return j; });
+    }).then(function (j) {
+      if (j && j.ok) {
+        rxLast = j;
+        rxRender(j);
+        toast(j.needs_pickle ? "안전 수리 실행 완료 · 코드/DB 수정은 피클수리로 전달하세요."
+                             : "처방 검증·수리 실행 완료", j.needs_pickle ? "bad" : "good");
+        return;
+      }
+      var code = j && j.__status;
+      var msg = code === 401 ? "⚠️ 관리자 인증이 만료됐습니다 — 관리자 모드를 다시 열어 PIN 을 넣어 주세요."
+        : code === 403 ? "⚠️ 이 계정은 관리자 권한이 아닙니다 — 관리자 PIN 으로 들어와 주세요."
+        : code === 429 ? "⚠️ 관리자 PIN 오입력 잠금 중입니다 — " + ((j && (j.error || j.retry_after)) || "")
+        : code === 400 ? "⚠️ " + ((j && j.error) || "처방이 비어 있습니다.")
+        : "⚠️ 처방을 실행하지 못했습니다 — " + ((j && (j.error || ("HTTP " + code))) || "응답 없음");
+      if (box) { box.hidden = false; box.innerHTML = '<div class="adm-rxres"><div class="w">' + esc(msg) + '</div></div>'; }
+      toast(String(msg).replace(/^⚠️\s*/, ""), "bad");
+    }).catch(function (e) {
+      var msg = "⚠️ 네트워크 오류 — " + ((e && e.message) || "연결 실패");
+      if (box) { box.hidden = false; box.innerHTML = '<div class="adm-rxres"><div class="w">' + esc(msg) + '</div></div>'; }
+      toast("처방 실행 실패", "bad");
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = "🔧 처방 검증 및 수리 실행"; }
+    });
+  }
+
+  function rxClear() {
+    var ta = $("admRxText"), box = $("admRxResult");
+    rxDraft = ""; rxLast = null;
+    if (ta) ta.value = "";
+    if (box) { box.hidden = true; box.innerHTML = ""; }
+    toast("붙여넣기 칸을 비웠습니다.", "good");
   }
 
   global.CPT_ADMIN = {
