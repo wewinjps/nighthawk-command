@@ -41,6 +41,13 @@ try:
 except Exception:                                              # noqa: BLE001 - 파일이 없어도 대기열은 돈다
     DC = None
 
+# 🛒 무승인 0원 상품화 게이트 — 저위험 0원 디지털 상품은 승인대기로 묶지 않는다(2026-12-18 대표 지시 #49434).
+#   donjul-api aurora_productization 기준(서버 /api/aurora/productize → 없으면 같은 규칙 로컬 판정).
+try:
+    import aurora_product_gate as AGATE
+except Exception:                                              # noqa: BLE001 - 파일이 없어도 기존 승인 잠금은 그대로 돈다
+    AGATE = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -306,6 +313,22 @@ def _body(item: dict, platform_note: str, key: str = "") -> str:
     return body + tail
 
 
+def _product_gate(it: dict) -> dict | None:
+    """승인 잠금 전에 무승인 0원 상품화 게이트(aurora_productization 기준)에 묻는다.
+
+    APPROVED_AUTO 면 승인대기로 묶지 않고 바로 상품화·발행 대기열로 보낸다(#49434).
+    공모전 카드·유료결제·광고비·계약·금융거래·계정보안변경·전화·법적책임은 게이트가
+    WAITING_APPROVAL 로 남긴다(기존 승인 잠금 그대로).
+    """
+    if AGATE is None:
+        return None
+    try:
+        return AGATE.evaluate_card(it)
+    except Exception as exc:                             # noqa: BLE001 - 게이트 실패는 보수적으로(기존 잠금 유지)
+        return {"decision": "WAITING_APPROVAL", "status": "WAITING_APPROVAL",
+                "error": (type(exc).__name__ + ": " + str(exc))[:160]}
+
+
 def _premium_ready(rec: dict) -> tuple[bool, list]:
     """공모전 카드가 '승인대기'로 올라갈 자격인가 — 100점 + 1등 프리미엄 기준(2026-12-16 #43570·#43583).
 
@@ -557,46 +580,56 @@ def build(content: dict | None = None) -> dict:
 
     made = 0
     approval_locked = 0
+    approval_auto = 0          # #49434 — 승인 없이 바로 상품화(READY_TO_PUBLISH)한 건수
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     for it in items:
         cat = it.get("category")
+        auto_gate = None
         # 🏆 절대 안전장치 — 대표 승인 전에는 **어떤 자동 발행·제출 경로에도 넣지 않는다.**
         #   대기열에 '승인대기'로만 쌓고, external_publish·live_publish·social_publish 는
         #   '대기' 상태만 집어 가므로 이 카드는 자동으로 외부에 나갈 수 없다(2026-12-16 지시 #42879).
+        #   (#49434) 다만 0원·저위험 디지털 상품(개인정보 0건·저작권/법적 리스크 0건·유료결제/계약/전화 아님)은
+        #   aurora_productization 게이트가 APPROVED_AUTO 로 판정하면 승인대기로 묶지 않고 바로 상품화·발행 대기열로 보낸다.
         if it.get("approval_required") is True:
-            title0 = scrub(it.get("title") or "").strip()
-            apid = (f"ap-{date.replace('-', '')}-{slot:04d}-"
-                    f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}")
-            if title0 and apid not in old:
-                rec = {
-                    "id": apid, "created_at": now.isoformat(timespec="seconds"),
-                    "status": "승인대기",          # '대기'가 아니다 — 자동 발행 대상이 아니다
-                    "platform": "🏆 대표 승인 대기(제출 금지)", "platform_key": "ceo_approval",
-                    "bundle": it.get("kind") or cat, "category": cat,
-                    "actor": "대표", "made_by": "나이트", "priority": 0, "urgent": True,
-                    "title": title0, "body": _body(it, "대표 승인 뒤 사람이 제출·게시", "ceo_approval"),
-                    "tags": _tags(it), "link": it.get("url") or "",
-                    "how": "완성본·검수표 확인 → 대표 승인 → 접수 화면에서 제출 → 접수번호 저장",
-                    "note": "승인 전 자동 제출·발송·게시 금지(자동화가 만드는 마지막 상태는 '승인 대기')입니다.",
-                    "source": f"{cat}:{it.get('id')}", "publish_url": "", "done_at": "", "slot": slot,
-                    "approval_required": True, "approval_state": "awaiting_ceo",
-                    "dawn_id": it.get("dawn_id") or "", "deadline": it.get("deadline") or it.get("when") or "",
-                    "blocked_note": it.get("blocked_note") or "", "source_track": it.get("track") or "",
-                }
-                # 🏆 1등 프리미엄 잠금 — 100점 + 배점 1:1·실제 근거·미사여구/자리표시 0건을 갖춘 완성본만 승인대기.
-                ok, miss = _premium_ready(rec)
-                if ok:
-                    rec["status"] = "승인대기"
-                    rec["approval_state"] = "awaiting_ceo"
-                    approval_locked += 1
-                else:
-                    rec["status"] = "재생성"
-                    rec["approval_state"] = "regenerate"
-                    rec["premium_missing"] = [str(m)[:120] for m in miss[:5]]
-                    rec["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 아님. 배점표 1:1 대응·실제 근거·"
-                                   "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
-                old[apid] = rec
-            continue
+            auto_gate = _product_gate(it)
+            if not (auto_gate and auto_gate.get("decision") == "APPROVED_AUTO"):
+                title0 = scrub(it.get("title") or "").strip()
+                apid = (f"ap-{date.replace('-', '')}-{slot:04d}-"
+                        f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}")
+                if title0 and apid not in old:
+                    rec = {
+                        "id": apid, "created_at": now.isoformat(timespec="seconds"),
+                        "status": "승인대기",          # '대기'가 아니다 — 자동 발행 대상이 아니다
+                        "platform": "🏆 대표 승인 대기(제출 금지)", "platform_key": "ceo_approval",
+                        "bundle": it.get("kind") or cat, "category": cat,
+                        "actor": "대표", "made_by": "나이트", "priority": 0, "urgent": True,
+                        "title": title0, "body": _body(it, "대표 승인 뒤 사람이 제출·게시", "ceo_approval"),
+                        "tags": _tags(it), "link": it.get("url") or "",
+                        "how": "완성본·검수표 확인 → 대표 승인 → 접수 화면에서 제출 → 접수번호 저장",
+                        "note": "승인 전 자동 제출·발송·게시 금지(자동화가 만드는 마지막 상태는 '승인 대기')입니다.",
+                        "source": f"{cat}:{it.get('id')}", "publish_url": "", "done_at": "", "slot": slot,
+                        "approval_required": True, "approval_state": "awaiting_ceo",
+                        "dawn_id": it.get("dawn_id") or "", "deadline": it.get("deadline") or it.get("when") or "",
+                        "blocked_note": it.get("blocked_note") or "", "source_track": it.get("track") or "",
+                    }
+                    # 🏆 1등 프리미엄 잠금 — 100점 + 배점 1:1·실제 근거·미사여구/자리표시 0건을 갖춘 완성본만 승인대기.
+                    ok, miss = _premium_ready(rec)
+                    if ok:
+                        rec["status"] = "승인대기"
+                        rec["approval_state"] = "awaiting_ceo"
+                        approval_locked += 1
+                    else:
+                        rec["status"] = "재생성"
+                        rec["approval_state"] = "regenerate"
+                        rec["premium_missing"] = [str(m)[:120] for m in miss[:5]]
+                        rec["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 아님. 배점표 1:1 대응·실제 근거·"
+                                       "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
+                    old[apid] = rec
+                continue
+            # ↓ 게이트 APPROVED_AUTO — 승인 잠금을 풀고 아래 일반 상품화·발행 대기열 경로로 보낸다.
+            approval_auto += 1
+            it = dict(it)
+            it["approval_required"] = False
         # 카드가 자기 플랫폼을 지정할 수 있다(피클 홍보 = 쇼츠·릴스·틱톡·블로그·스레드).
         plats = _platforms_for(it)
         for pi, (label, key, how, note) in enumerate(plats):
@@ -630,6 +663,8 @@ def build(content: dict | None = None) -> dict:
                         "blocked_note": "", "deadline": it.get("deadline") or it.get("when") or "",
                         "referral_version": None, "referral_code": "", "source_track": it.get("track") or "",
                     }
+                    if auto_gate is not None:
+                        old[dpid]["productization"] = AGATE.compact(auto_gate)
                     auto_direct += 1
                 made += 1
                 break
@@ -681,6 +716,10 @@ def build(content: dict | None = None) -> dict:
                 "referral_code": it.get("referral_code") or "",
                 "source_track": it.get("track") or "",
             }
+            if auto_gate is not None:
+                old[pid]["productization"] = AGATE.compact(auto_gate)
+                old[pid]["note"] = (str(old[pid].get("note") or "") +
+                                    " · 무승인 0원 상품화 게이트 통과(READY_TO_PUBLISH, #49434)").strip(" ·")
             seen_key.add((key, title))
             active_per[c["key"]] = active_per.get(c["key"], 0) + 1
             made += 1
@@ -699,6 +738,20 @@ def build(content: dict | None = None) -> dict:
             x["premium_missing"] = [str(m)[:120] for m in miss[:5]]
             x["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 해제. 배점표 1:1 대응·실제 근거·"
                          "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
+
+    # ── 2-3-b. 이미 '승인대기'로 묶여 있던 카드도 게이트를 다시 본다 (#49434) ──
+    #   공모전이 아닌 0원·저위험 디지털 상품이 승인대기에 남아 있으면 바로 상품화(대기)로 내보낸다.
+    for x in list(old.values()):
+        if x.get("status") != "승인대기" or str(x.get("category") or "") == "contest":
+            continue
+        g = _product_gate(x)
+        if g and g.get("decision") == "APPROVED_AUTO":
+            x["status"] = "대기"
+            x["approval_required"] = False
+            x["approval_state"] = "auto_productized"
+            x["productization"] = AGATE.compact(g)
+            x["note"] = "무승인 0원 상품화 게이트 통과(READY_TO_PUBLISH) — 승인 대기 없이 발행 대기열로 이동(#49434)."
+            approval_auto += 1
 
     # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())
@@ -735,7 +788,11 @@ def build(content: dict | None = None) -> dict:
     q["blocked_login"] = sum(1 for x in arr if x.get("status") in ("대기", "보류"))
     q["approval_pending"] = sum(1 for x in arr if x.get("status") == "승인대기")
     q["approval_locked_this_run"] = approval_locked
-    q["approval_rule"] = "공모전 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다."
+    q["productization_auto_this_run"] = approval_auto
+    q["productization_gate"] = (getattr(AGATE, "GATE_BUILD", "") if AGATE is not None else "")
+    q["approval_rule"] = ("공모전 카드는 대표 승인 전 '승인대기'로만 쌓이고 자동 발행·제출·게시 경로에 들어가지 않는다. "
+                          "0원·저위험 디지털 상품(개인정보 0건·저작권/법적 리스크 0건·유료결제/계약/전화 아님)은 "
+                          "aurora_productization 게이트 통과 시 승인 없이 바로 상품화한다(#49434).")
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "

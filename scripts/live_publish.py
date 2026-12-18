@@ -1565,9 +1565,28 @@ def _backlog_candidates(reg: dict, limit: int) -> list[dict]:
         SG = None
     done_paths = {x.get("path") for x in reg.get("items") or []}
     done_titles = {str(x.get("title") or "").strip() for x in reg.get("items") or []}
+    try:
+        import aurora_product_gate as _APG
+    except Exception:                                     # noqa: BLE001 - 게이트가 없어도 기존 대기열만으로 돈다
+        _APG = None
     out = []
     for it in q.get("items") or []:
-        if not isinstance(it, dict) or it.get("status") not in ("대기",):
+        if not isinstance(it, dict):
+            continue
+        st = it.get("status")
+        gate_res = None
+        if st == "승인대기":
+            # 🛒 무승인 0원 상품화 게이트 (#49434) — 0원·저위험 디지털 상품이 승인대기에 남아 있으면
+            #   게이트가 APPROVED_AUTO 로 판정할 때만 발행 후보로 꺼낸다(공모전·유료·계약은 그대로 잠금).
+            if _APG is None or str(it.get("category") or "") == "contest":
+                continue
+            try:
+                gate_res = _APG.evaluate_card(it)
+            except Exception:                             # noqa: BLE001 - 판정 실패는 보수적(잠금 유지)
+                gate_res = None
+            if not (gate_res and gate_res.get("decision") == "APPROVED_AUTO"):
+                continue
+        elif st != "대기":
             continue
         if it.get("platform_override") or it.get("referral_code"):
             continue
@@ -1588,9 +1607,12 @@ def _backlog_candidates(reg: dict, limit: int) -> list[dict]:
             sec = SG.scan(title + "\n" + body)
             if not sec["ok"]:
                 continue
-        out.append({"id": it.get("id"), "title": title, "body": body,
-                    "tags": it.get("tags") or [], "kind": it.get("kind") or "소진",
-                    "category": it.get("category"), "rel": rel, "slug": slug})
+        row = {"id": it.get("id"), "title": title, "body": body,
+               "tags": it.get("tags") or [], "kind": it.get("kind") or "소진",
+               "category": it.get("category"), "rel": rel, "slug": slug}
+        if gate_res is not None and _APG is not None:
+            row["productization"] = _APG.compact(gate_res)
+        out.append(row)
         if len(out) >= limit:
             break
     return out
@@ -1626,6 +1648,14 @@ def _mark_backlog_done(rows: list[dict], rendered: list[tuple], reg: dict, now_i
         it["publish_url"] = url
         it["done_at"] = now_iso
         it["note"] = "지난 회차에 남은 카드를 이번 회차가 사이트로 직접 배포했습니다(로그인 불필요)."
+        if it.get("approval_required") is True:
+            # 🛒 무승인 0원 상품화 게이트 통과분(#49434) — 승인 잠금을 풀고 완료로 기록한다.
+            it["approval_required"] = False
+            it["approval_state"] = "auto_productized"
+            it.setdefault("productization", {"gate": "", "source": "live_publish",
+                                             "decision": "APPROVED_AUTO", "status": "READY_TO_PUBLISH",
+                                             "auto_publish": True, "requires_user_approval": False,
+                                             "approval_flags": [], "reasons": [], "at": now_iso})
         n += 1
     if n:
         q["auto_direct"] = int(q.get("auto_direct") or 0) + n

@@ -81,6 +81,14 @@ try:
 except Exception:                                     # noqa: BLE001 - 없어도 회차는 돈다
     PG = None
 
+# 🛒 무승인 0원 상품화 게이트 (2026-12-18 대표 지시 #49434) — "지금 애들 일한거 승인없이 다 그냥 상품화시켜"
+#   저위험 0원 디지털 상품(개인정보 0건·저작권/법적 리스크 0건·유료결제/계약/전화 아님)은
+#   aurora_productization 기준 통과 시 WAITING_APPROVAL 에 묶지 않고 바로 상품화·발행 대기열로 보낸다.
+try:
+    import aurora_product_gate as APG
+except Exception:                                     # noqa: BLE001 - 없어도 회차는 돈다
+    APG = None
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. 무인 수익 콘텐츠·카피 (16종 중 회차마다 10건)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -5950,6 +5958,35 @@ def upload_plan(category: str, track: str) -> dict:
             "safety": safety_for("")}
 
 
+def apply_productization_gate(items: list) -> list:
+    """생산 카드마다 무승인 0원 상품화 게이트 판정을 붙인다 (#49434).
+
+    · APPROVED_AUTO(0원·저위험 디지털 상품) → 승인 잠금 해제(approval_required=False, 바로 상품화·발행 대기열로)
+    · WAITING_APPROVAL·REJECTED → 기존 상태 유지(공모전·유료결제·광고비·계약·금융거래·전화·법적책임 등)
+    게이트가 없는 환경에서는 아무 것도 바꾸지 않는다(기존 승인 잠금 그대로).
+    """
+    if APG is None:
+        return items
+    for row in items:
+        if not isinstance(row, dict):
+            continue
+        try:
+            res = APG.evaluate_card(row)
+        except Exception as exc:                       # noqa: BLE001 - 게이트 실패는 보수적(기존 상태 유지)
+            row["productization"] = {"gate": getattr(APG, "GATE_BUILD", ""),
+                                     "decision": "WAITING_APPROVAL", "status": "WAITING_APPROVAL",
+                                     "auto_publish": False,
+                                     "error": (type(exc).__name__ + ": " + str(exc))[:120]}
+            continue
+        row["productization"] = APG.compact(res)
+        if res.get("decision") == "APPROVED_AUTO":
+            row["approval_required"] = False
+            row["approval_state"] = "auto_productized"
+        elif row.get("approval_required") is True and not row.get("approval_state"):
+            row["approval_state"] = "awaiting_ceo"
+    return items
+
+
 def quality_of(it: dict) -> dict:
     """'바로 올릴 수 있는 완성본인가'를 100점으로 매긴다. 미달이면 무엇이 빠졌는지 남긴다."""
     body = str(it.get("body") or "")
@@ -7194,7 +7231,7 @@ def build_focus_production(slot: int, now: datetime | None = None) -> list:
             items.append(_focus_card(app, pick, slot, now, "승인요청", stamp))
         else:
             items.append(_focus_card(app, None, slot, now, "발굴", stamp))
-    return items
+    return apply_productization_gate(items)
 
 
 def build_production(slot: int, now: datetime | None = None) -> list:
@@ -7503,7 +7540,8 @@ def build_production(slot: int, now: datetime | None = None) -> list:
     items = apply_universe_gate(items, slot=slot, now=now,
                                 min_content=max(0, int(CATEGORY_COUNT.get("content", 0))),
                                 min_growth=max(0, int(CATEGORY_COUNT.get("growth", 0))))
-    return items
+    # 🛒 무승인 0원 상품화 게이트 (#49434) — 마지막 관문에서 카드마다 APPROVED_AUTO·WAITING_APPROVAL 판정을 붙인다.
+    return apply_productization_gate(items)
 
 
 

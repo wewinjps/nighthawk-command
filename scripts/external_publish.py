@@ -238,12 +238,24 @@ def candidates() -> list[dict]:
     """발행감 — ① 대기열의 '블로그형' 항목 ② 오늘 생산물의 콘텐츠 글(긴 본문)."""
     out = []
     q = load(QUEUE, {}).get("items") or []
+    try:
+        import aurora_product_gate as _APG
+    except Exception:                                     # noqa: BLE001 - 게이트가 없어도 기존 잠금은 그대로 돈다
+        _APG = None
     for x in q:
         if x.get("status") != "대기":
             continue
         # 🏆 공모전 승인 잠금 — 대표 승인이 기록되기 전에는 외부 발행 후보에 올리지 않는다.
+        #   (#49434) 다만 0원·저위험 디지털 상품은 aurora_productization 게이트가 APPROVED_AUTO 로
+        #   판정하면 승인 대기 없이 바로 발행 후보에 올린다(공모전·유료·계약은 그대로 잠금).
         if x.get("approval_required") is True or str(x.get("category") or "") == "contest":
-            continue
+            if str(x.get("category") or "") == "contest" or _APG is None:
+                continue
+            try:
+                if _APG.evaluate_card(x).get("decision") != "APPROVED_AUTO":
+                    continue
+            except Exception:                             # noqa: BLE001 - 판정 실패는 보수적(잠금 유지)
+                continue
         body = x.get("body") or ""
         # '제안 메일' 카드는 사람이 메일로 보내는 문안이다 — 공개 블로그에 그대로 올리면
         # 받는 곳·제안 내용이 공개된다. 그래서 외부 발행 후보에서 뺀다(2026-12-15).
