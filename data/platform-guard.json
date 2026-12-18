@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T22:19:31+09:00",
+ "updated_at": "2026-12-18T22:20:36+09:00",
  "day": "2026-12-18",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -37,40 +37,6 @@
    "owner_name": "새벽엔진",
    "owner_emoji": "🌅",
    "exec": "피클(승인 뒤)"
-  },
-  {
-   "key": "naver_blog",
-   "label": "네이버 블로그",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 5,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
-  },
-  {
-   "key": "tistory",
-   "label": "티스토리",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 6,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
   },
   {
    "key": "devto",
@@ -209,6 +175,23 @@
    "exec": "자동(Graph API)"
   },
   {
+   "key": "naver_blog",
+   "label": "네이버 블로그",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 6,
+   "remain": 0,
+   "queued": 0,
+   "queue_cap": 6,
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(6/3건) — 내일 다시",
+   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
+  },
+  {
    "key": "tiktok",
    "label": "틱톡",
    "daily": 3,
@@ -224,6 +207,23 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "피클(앱)"
+  },
+  {
+   "key": "tistory",
+   "label": "티스토리",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 6,
+   "remain": 0,
+   "queued": 0,
+   "queue_cap": 6,
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(6/3건) — 내일 다시",
+   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "blogger",
@@ -410,7 +410,7 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 8
+   "queued": 0
   },
   {
    "key": "digital",
@@ -424,7 +424,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 8,
-   "used": 5,
+   "used": 17,
    "daily": 18
   },
   {
@@ -454,87 +454,87 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 25,
-  "done": 4,
+  "pending": 8,
+  "done": 22,
   "archived": 2756,
   "archived_this_run": 0
  },
- "today_used": 9,
+ "today_used": 21,
  "today_cap": 65,
  "channels": 22,
- "admin_used": 0,
+ "admin_used": 6,
  "log": [
   {
-   "at": "2026-12-18T02:10:16+09:00",
-   "key": "instagram",
-   "id": "maeum:mb-courage-1213-22",
-   "url": "https://www.instagram.com/p/DhDrq_uj4YM/"
+   "at": "2026-12-18T22:20:36+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261217-1312-affi-0-12172151",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1312-affi-0-12172151.html"
   },
   {
-   "at": "2026-12-18T01:38:22+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1419-cont-0-12172337",
-   "url": "https://telegra.ph/공모전-출품-패키지--배점표를-읽으면-준비-순서가-보인다-12-17"
+   "at": "2026-12-18T22:20:36+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0108-cont-1-12180147",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html"
   },
   {
-   "at": "2026-12-18T01:08:38+09:00",
-   "key": "telegraph",
-   "id": "pp-20261218-0055-cont-0-12180052",
-   "url": "https://telegra.ph/스톡-이미지로-달러-버는-법--승인되는-사진의-조건-12-17"
+   "at": "2026-12-18T22:20:36+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261218-0108-cont-0-12180147",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html"
   },
   {
-   "at": "2026-12-18T00:48:28+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1387-cont-0-12172305",
-   "url": "https://telegra.ph/영문-블로그로-해외-유입-만들기--첫-10편-계획-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0138-cont-1-12180217",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html"
   },
   {
-   "at": "2026-12-18T00:28:17+09:00",
-   "key": "telegraph",
-   "id": "pp-20261218-0001-cont-0-12180000",
-   "url": "https://telegra.ph/업무에-쓰는-프롬프트-3단-구조--역할자료형식-체크리스트-포함-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261218-0138-cont-0-12180217",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html"
   },
   {
-   "at": "2026-12-18T00:03:35+09:00",
-   "key": "instagram",
-   "id": "haebom_studio:hb-03",
-   "url": "https://www.instagram.com/p/DhDdLkWDwaF/"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0159-cont-1-12180238",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html"
   },
   {
-   "at": "2026-12-18T00:03:16+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-shortlife-1214-24",
-   "url": "https://www.facebook.com/1507113559152434_122103112353581643"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261218-0159-cont-0-12180238",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html"
   },
   {
-   "at": "2026-12-18T00:00:49+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1358-cont-0-12172237",
-   "url": "https://telegra.ph/업무에-쓰는-프롬프트-3단-구조--역할자료형식-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0188-cont-1-12180307",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0188-cont-1-12180307.html"
   },
   {
-   "at": "2026-12-17T22:28:34+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1334-cont-0-12172213",
-   "url": "https://telegra.ph/블로그-글-검색에-걸리게-쓰는-법--제목첫-문단링크-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0219-cont-1-12180337",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0219-cont-1-12180337.html"
   },
   {
-   "at": "2026-12-17T21:59:37+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1312-cont-0-12172151",
-   "url": "https://telegra.ph/쿠팡파트너스-처음-시작--고지-문구부터-첫-링크까지-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "tistory",
+   "id": "pp-20261218-0242-cont-1-12180401",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-cont-1-12180401.html"
   },
   {
-   "at": "2026-12-17T21:38:11+09:00",
-   "key": "telegraph",
-   "id": "pp-20261217-1291-cont-0-12172130",
-   "url": "https://telegra.ph/매장-원가-계산--팔수록-남는지-3분-만에-확인-12-17"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261217-1387-affi-0-12172305",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1387-affi-0-12172305.html"
   },
   {
-   "at": "2026-12-17T06:53:58+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-shortlife-1214-23",
-   "url": "https://www.facebook.com/1507113559152434_122102329035581643"
+   "at": "2026-12-18T22:20:35+09:00",
+   "key": "naver_blog",
+   "id": "pp-20261218-0028-affi-0-12180027",
+   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0028-affi-0-12180027.html"
   }
  ]
 }
