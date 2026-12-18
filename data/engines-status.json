@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-18T09:48:02+09:00",
+  "updated_at": "2026-12-18T09:58:32+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -20,18 +20,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 1005,
-        "ok": 155,
-        "fail": 1269,
+        "avg_ms": 1006,
+        "ok": 156,
+        "fail": 1271,
         "last_error": "",
         "success_rate": 0.109,
-        "last_ok_at": "2026-12-18T09:28:33+09:00",
-        "last_at": "2026-12-18T09:39:21+09:00",
+        "last_ok_at": "2026-12-18T09:48:35+09:00",
+        "last_at": "2026-12-18T09:48:37+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -210.0,
+        "score": -212.7,
         "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2231,
-        "ok": 202,
-        "fail": 1081,
+        "avg_ms": 2229,
+        "ok": 203,
+        "fail": 1084,
         "last_error": "",
-        "success_rate": 0.157,
-        "last_ok_at": "2026-12-18T09:28:34+09:00",
-        "last_at": "2026-12-18T09:39:21+09:00",
+        "success_rate": 0.158,
+        "last_ok_at": "2026-12-18T09:48:36+09:00",
+        "last_at": "2026-12-18T09:48:45+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 380.7,
+        "score": 382.7,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1141,8 +1141,8 @@
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 380.7,
-          "ms": 2174,
+          "score": 382.7,
+          "ms": 2134,
           "rate": 0.789
         },
         {
@@ -1165,8 +1165,8 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -210.0,
-          "ms": 1186,
+          "score": -212.7,
+          "ms": 1244,
           "rate": 0.149
         }
       ]
@@ -1174,7 +1174,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-18T09:48:02+09:00",
+    "updated_at": "2026-12-18T09:58:32+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1235,19 +1235,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 97,
+      "ms": 514,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 45
+          "ms": 54
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 83
+          "ms": 433
         }
       ]
     },
@@ -1258,7 +1258,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-18T03:58:04+09:00",
+    "updated_at": "2026-12-18T09:58:32+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1268,11 +1268,11 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 0,
+      "amazon_books": 20,
       "amazon_business": 20,
       "amazon_selfhelp": 20,
-      "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_cooking": 20,
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
@@ -1283,33 +1283,33 @@
         "rank": 1
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 7,
+        "id": "business",
+        "ko": "사업·마케팅",
+        "count": 6,
         "rank": 2
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 7,
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 5,
         "rank": 3
+      },
+      {
+        "id": "cooking",
+        "ko": "요리·레시피",
+        "count": 5,
+        "rank": 4
+      },
+      {
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 4,
+        "rank": 5
       },
       {
         "id": "money",
         "ko": "돈·재테크",
         "count": 2,
-        "rank": 4
-      },
-      {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 1,
-        "rank": 5
-      },
-      {
-        "id": "health",
-        "ko": "건강·수면",
-        "count": 1,
         "rank": 6
       }
     ],
@@ -1399,7 +1399,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-18T09:48:02+09:00",
+    "at": "2026-12-18T09:58:32+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
