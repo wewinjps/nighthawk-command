@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-18",
- "generated_at": "2026-12-18T23:21:10+09:00",
+ "generated_at": "2026-12-18T23:30:28+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,17 +17,17 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 172,
-  "scored": 172,
+  "scanned": 171,
+  "scored": 171,
   "top": 30,
   "contest": 11,
   "work": 19
  },
  "by_app": {
-  "대빵": 3,
+  "대빵": 4,
   "나이트호크": 2,
   "새벽엔진": 4,
-  "믿음": 2,
+  "믿음": 1,
   "dawn": 15,
   "nighthawk": 2,
   "faith": 1,
@@ -395,26 +395,6 @@
    "score": 72
   },
   {
-   "id": "yangdong-market-slogan-2026",
-   "kind": "contest",
-   "app": "믿음",
-   "title": "양동시장 브랜드슬로건 공모전",
-   "category": "contest",
-   "deadline_iso": "2026-12-21T23:59:00+09:00",
-   "value": 200000.0,
-   "parts": {
-    "revenue": 20,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 12,
-    "freshness": 10
-   },
-   "why": "공모전 상금 200,000원 · 마감 2026-12-21",
-   "action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-   "risk": "",
-   "score": 72
-  },
-  {
    "id": "DW-13",
    "kind": "work",
    "app": "dawn",
@@ -677,6 +657,26 @@
    "risk": "",
    "needs_signup": "승인심사",
    "score": 63
+  },
+  {
+   "id": "cheotseon-ai-debut-2027",
+   "kind": "contest",
+   "app": "대빵",
+   "title": "첫선 — 제1회 AI 창작·메이커 등단전",
+   "category": "contest",
+   "deadline_iso": "2027-01-31T23:59:00+09:00",
+   "value": 200000.0,
+   "parts": {
+    "revenue": 20,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 200,000원 · 마감 2027-01-31",
+   "action": "대빵=전자책·템플릿 1종을 출품 규격(이름·한 줄 소개·URL·분야·AI 사용)으로 정리, 믿음=무료 웹툴/사이드 프로젝트 1종을 같은 폼으로 정리 → 대표 승인 후 출품",
+   "risk": "",
+   "score": 63
   }
  ],
  "top_ids": [
@@ -697,7 +697,6 @@
   "DW-23",
   "NH-30",
   "DW-10",
-  "yangdong-market-slogan-2026",
   "DW-13",
   "FA-23",
   "NH-11",
@@ -709,7 +708,8 @@
   "DB-26",
   "DW-01",
   "DW-16",
-  "DW-12"
+  "DW-12",
+  "cheotseon-ai-debut-2027"
  ],
- "updated_at": "2026-12-18T23:21:10+09:00"
+ "updated_at": "2026-12-18T23:30:28+09:00"
 }
