@@ -1,37 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-18",
-  "updated_at": "2026-12-18T22:20:36+09:00",
+  "updated_at": "2026-12-18T22:28:55+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-18T15:30:04+09:00",
-      "slot": 930,
-      "runner": "github-actions",
-      "items": 2,
-      "counts": {
-        "content": 1,
-        "growth": 1,
-        "total": 2
-      },
-      "quality": {
-        "scored": 2,
-        "passed": 2,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 1,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-18T15:38:18+09:00",
       "slot": 938,
@@ -1323,6 +1295,34 @@
     {
       "at": "2026-12-18T22:18:43+09:00",
       "slot": 1338,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 1,
+        "growth": 1,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-18T22:28:55+09:00",
+      "slot": 1348,
       "runner": "github-actions",
       "items": 2,
       "counts": {
@@ -3865,21 +3865,23 @@
       "kind": "실행",
       "actor": "피클",
       "made_by": "나이트"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-18T13:49:06+09:00",
-      "key": "round:2026-12-18:829",
+      "key": "live:2026-12-18:catalog:1348",
+      "at": "2026-12-18T22:28:55+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #829 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50227184942",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-18T13:56:10+09:00",
       "key": "round:2026-12-18:836",
@@ -4587,6 +4589,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50303163329",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-18T22:28:55+09:00",
+      "key": "round:2026-12-18:1348",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #1348 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50304816785",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -4606,7 +4620,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 31,
+      "rounds": 32,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -4664,12 +4678,15 @@
       "proof": "핀 URL",
       "score": 100,
       "safety": {},
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 2,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0435-coup-0-12180715.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T04:27:35+09:00",
@@ -4725,12 +4742,15 @@
       "proof": "릴스 URL + 리틀리 클릭",
       "score": 100,
       "safety": {},
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-coup-0-12180401.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T02:45:16+09:00",
@@ -4742,12 +4762,15 @@
       "proof": "발행 URL",
       "score": 100,
       "safety": {},
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0165-coup-0-12180245.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T02:07:37+09:00",
@@ -4803,12 +4826,15 @@
       "proof": "발행 URL + 파트너스 클릭 리포트",
       "score": 100,
       "safety": {},
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 3,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0001-coup-0-12180000.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T07:45:51+09:00",
@@ -4865,12 +4891,15 @@
       "proof": "게시 URL + 클릭",
       "score": 95,
       "safety": {},
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 2,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "블로그·SNS",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0028-affi-0-12180027.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T08:14:02+09:00",
@@ -4947,12 +4976,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-cont-1-12180401.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T03:37:36+09:00",
@@ -4989,12 +5021,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0219-cont-1-12180337.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T03:07:43+09:00",
@@ -5011,12 +5046,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0188-cont-1-12180307.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T02:38:20+09:00",
@@ -5033,12 +5071,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T02:17:27+09:00",
@@ -5055,12 +5096,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html",
+      "done_at": "2026-12-18T22:20:35+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T01:47:38+09:00",
@@ -5077,12 +5121,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
+      "status": "배포 완료",
       "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html",
+      "done_at": "2026-12-18T22:20:36+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-18T01:18:03+09:00",
@@ -5234,7 +5281,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 3,
+      "rounds": 4,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://telegra.ph/하루-24시간-설계-워크시트--30분-되찾는-4장-12-15",
@@ -5467,18 +5514,18 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 183,
+    "done": 184,
     "done_exec": 23,
     "done_auto": 60,
-    "queued": 39,
-    "direct_live": 5,
-    "blocked_login": 19,
-    "produced": 315,
-    "produced_rounds": 315,
+    "queued": 28,
+    "direct_live": 16,
+    "blocked_login": 8,
+    "produced": 317,
+    "produced_rounds": 317,
     "rounds_sum_raw": 96,
-    "published": 9,
+    "published": 27,
     "listed": 8,
-    "pending_field": 43,
+    "pending_field": 25,
     "quality_checked": 96,
     "quality_pass": 96,
     "queue_cards": 44,

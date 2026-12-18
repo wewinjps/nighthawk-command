@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-18T22:18:43+09:00",
+  "generated_at": "2026-12-18T22:28:55+09:00",
   "edition": "2026-12-18",
-  "slot": 1338,
+  "slot": 1348,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -348,10 +348,10 @@
         "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 ③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
         "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. 티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
         "http": 200,
-        "http_ms": 81,
+        "http_ms": 170,
         "http_error": "",
         "ok": true,
-        "checked_at": "2026-12-18T22:17:46+09:00"
+        "checked_at": "2026-12-18T22:28:11+09:00"
       }
     },
     "youtube": {
@@ -429,9 +429,9 @@
     "delivered_this_run": 2,
     "carried_this_run": 0,
     "daily_date": "2026-12-18",
-    "daily_total": 331,
-    "runs_today": 157,
-    "rolling_total": 26495,
+    "daily_total": 333,
+    "runs_today": 158,
+    "rolling_total": 26497,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -442,7 +442,7 @@
   },
   "revenue_desk": {
     "schema": 1,
-    "updated_at": "2026-12-18T22:17:46+09:00",
+    "updated_at": "2026-12-18T22:28:11+09:00",
     "day": "2026-12-18",
     "slot": 4235,
     "title": "8대 수익 사냥꾼 데스크",
@@ -572,7 +572,7 @@
           "채널별 남은 여력",
           "차단 사유"
         ],
-        "now": "오늘 사용 9/73 · 차단 채널 1곳",
+        "now": "오늘 사용 27/73 · 차단 채널 3곳",
         "state": "warn"
       },
       {
@@ -591,7 +591,7 @@
           "채널별 배분표",
           "첫 문장·해시태그 세트"
         ],
-        "now": "배분 가능 채널 19곳 · 오늘 실제 게시 기록 0건",
+        "now": "배분 가능 채널 17곳 · 오늘 실제 게시 기록 0건",
         "state": "ok"
       },
       {
@@ -974,8 +974,16 @@
     "guard": {
       "key": "guard",
       "daily_cap": 73,
-      "used": 9,
+      "used": 27,
       "blocked_channels": [
+        {
+          "label": "네이버 블로그",
+          "why": "오늘 상한 도달(6/3건) — 내일 다시"
+        },
+        {
+          "label": "티스토리",
+          "why": "오늘 상한 도달(6/3건) — 내일 다시"
+        },
         {
           "label": "Telegraph(무료 공개)",
           "why": "오늘 상한 도달(5/5건) — 내일 다시"
@@ -1045,10 +1053,10 @@
           "blocked": ""
         },
         {
-          "label": "네이버 블로그",
-          "group": "blog",
-          "owner": "faith",
-          "exec": "피클(로그인)",
+          "label": "틱톡",
+          "group": "shortform",
+          "owner": "nighthawk",
+          "exec": "피클(앱)",
           "remain": 3,
           "blocked": ""
         }
@@ -1445,15 +1453,6 @@
   },
   "global_radar": [
     {
-      "at": "2026-12-18T18:02:22+09:00",
-      "domain": "달러 틈새",
-      "angle": "🧱 Taskmarket — 에이전트 태스크 마켓 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://taskmarket.dev",
-      "status": "제안"
-    },
-    {
       "at": "2026-12-18T18:08:42+09:00",
       "domain": "달러 틈새",
       "angle": "🧱 Taskmarket — 에이전트 태스크 마켓 1건 제출 패키지",
@@ -1713,21 +1712,30 @@
       "why_free": "0원·자체 창작",
       "where": "https://make.fun",
       "status": "제안"
+    },
+    {
+      "at": "2026-12-18T22:28:55+09:00",
+      "domain": "달러 틈새",
+      "angle": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
+      "first_step": "달러",
+      "why_free": "0원·자체 창작",
+      "where": "https://make.fun",
+      "status": "제안"
     }
   ],
   "global_radar_count": 200,
   "reports_index": [
     {
       "date": "2026-12-18",
-      "done": 165,
-      "done_exec": 5,
+      "done": 184,
+      "done_exec": 23,
       "done_auto": 60,
-      "queued": 39,
-      "produced": 315,
-      "produced_rounds": 315,
+      "queued": 28,
+      "produced": 317,
+      "produced_rounds": 317,
       "runs": 48,
       "quality_pass": 96,
-      "updated_at": "2026-12-18T22:18:43+09:00"
+      "updated_at": "2026-12-18T22:28:55+09:00"
     },
     {
       "date": "2026-12-17",
@@ -1816,293 +1824,27 @@
   ],
   "daily_report": {
     "date": "2026-12-18",
-    "updated_at": "2026-12-18T22:18:43+09:00",
+    "updated_at": "2026-12-18T22:28:55+09:00",
     "totals": {
       "runs": 48,
-      "done": 165,
-      "done_exec": 5,
+      "done": 184,
+      "done_exec": 23,
       "done_auto": 60,
-      "queued": 39,
-      "direct_live": 5,
-      "blocked_login": 19,
-      "produced": 315,
-      "produced_rounds": 315,
+      "queued": 28,
+      "direct_live": 16,
+      "blocked_login": 8,
+      "produced": 317,
+      "produced_rounds": 317,
       "rounds_sum_raw": 96,
-      "published": 9,
+      "published": 27,
       "listed": 8,
-      "pending_field": 43,
+      "pending_field": 25,
       "quality_checked": 96,
       "quality_pass": 96,
       "queue_cards": 44,
       "queue_quality_pass": 40
     },
     "done": [
-      {
-        "key": "live:2026-12-18:catalog:998",
-        "at": "2026-12-18T16:38:29+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1008",
-        "at": "2026-12-18T16:48:38+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1018",
-        "at": "2026-12-18T16:58:26+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1028",
-        "at": "2026-12-18T17:08:17+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1034",
-        "at": "2026-12-18T17:14:20+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1038",
-        "at": "2026-12-18T17:18:08+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1048",
-        "at": "2026-12-18T17:28:27+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1059",
-        "at": "2026-12-18T17:39:42+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1069",
-        "at": "2026-12-18T17:49:36+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1078",
-        "at": "2026-12-18T17:58:30+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1082",
-        "at": "2026-12-18T18:02:22+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "생성 완료(커밋 대기)",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1088",
-        "at": "2026-12-18T18:08:42+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1098",
-        "at": "2026-12-18T18:18:34+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1109",
-        "at": "2026-12-18T18:29:46+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1114",
-        "at": "2026-12-18T18:34:18+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1118",
-        "at": "2026-12-18T18:38:30+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1128",
-        "at": "2026-12-18T18:48:41+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1136",
-        "at": "2026-12-18T18:56:21+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-18:catalog:1140",
-        "at": "2026-12-18T19:00:34+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "생성 완료(커밋 대기)",
-        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-18:catalog:1148",
         "at": "2026-12-18T19:08:17+09:00",
@@ -2396,21 +2138,239 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-18T20:48:07+09:00",
-        "key": "round:2026-12-18:1248",
+        "key": "pending:pp-20261218-0435-coup-0-12180715",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "일본롯데 초코파이 진한 말차 9개입, 279g — 1개당 단가(총 가격÷개수)부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0435-coup-0-12180715.html",
+        "evidence": "pending-publish pp-20261218-0435-coup-0-12180715 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261218-0242-coup-0-12180401",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "일본과자 메이지 초콜릿 카카오 72% 대용량팩, 225g — 카카오 함량 표기부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-coup-0-12180401.html",
+        "evidence": "pending-publish pp-20261218-0242-coup-0-12180401 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261218-0165-coup-0-12180245",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "리세스 피넛 버터 컵 밀크 초콜릿, 297g — 100g당 단가부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0165-coup-0-12180245.html",
+        "evidence": "pending-publish pp-20261218-0165-coup-0-12180245 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261218-0001-coup-0-12180000",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0001-coup-0-12180000.html",
+        "evidence": "pending-publish pp-20261218-0001-coup-0-12180000 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261217-1358-coup-0-12172237",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "바세린인텐시브케어 코코아 래디언트 바디로션, 600ml — 100ml당 단가부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1358-coup-0-12172237.html",
+        "evidence": "pending-publish pp-20261217-1358-coup-0-12172237 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261217-1291-coup-0-12172130",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 사이트 작업",
+        "title": "솔가 마그네슘 비타민 B6 포함 타블렛, 100정 — 1정당 단가(총 가격÷총 정수)부터 확인하는 구매 기준 3가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1291-coup-0-12172130.html",
+        "evidence": "pending-publish pp-20261217-1291-coup-0-12172130 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261218-0028-affi-0-12180027",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 블로그·SNS",
+        "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0028-affi-0-12180027.html",
+        "evidence": "pending-publish pp-20261218-0028-affi-0-12180027 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261217-1387-affi-0-12172305",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 블로그·SNS",
+        "title": "주방·문구 세트 — what to check before buying (3-point comparison)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1387-affi-0-12172305.html",
+        "evidence": "pending-publish pp-20261217-1387-affi-0-12172305 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261218-0242-cont-1-12180401",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-cont-1-12180401.html",
+        "evidence": "pending-publish pp-20261218-0242-cont-1-12180401 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0219-cont-1-12180337",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "구독·고정비 정리 — 30분이면 연 단위로 새는 돈이 보인다 (체크리스트 포함)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0219-cont-1-12180337.html",
+        "evidence": "pending-publish pp-20261218-0219-cont-1-12180337 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0188-cont-1-12180307",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0188-cont-1-12180307.html",
+        "evidence": "pending-publish pp-20261218-0188-cont-1-12180307 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0159-cont-0-12180238",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 네이버 블로그",
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html",
+        "evidence": "pending-publish pp-20261218-0159-cont-0-12180238 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0159-cont-1-12180238",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html",
+        "evidence": "pending-publish pp-20261218-0159-cont-1-12180238 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0138-cont-0-12180217",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 네이버 블로그",
+        "title": "월세 세액공제 — 계약서에 없는 한 줄이 결정한다 (체크리스트 포함)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html",
+        "evidence": "pending-publish pp-20261218-0138-cont-0-12180217 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0138-cont-1-12180217",
+        "at": "2026-12-18T22:20:35+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "월세 세액공제 — 계약서에 없는 한 줄이 결정한다 (체크리스트 포함)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html",
+        "evidence": "pending-publish pp-20261218-0138-cont-1-12180217 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0108-cont-0-12180147",
+        "at": "2026-12-18T22:20:36+09:00",
+        "bundle": "📮 실제 게시 · 네이버 블로그",
+        "title": "카드 vs 체크카드 — 공제율보다 중요한 것",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html",
+        "evidence": "pending-publish pp-20261218-0108-cont-0-12180147 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261218-0108-cont-1-12180147",
+        "at": "2026-12-18T22:20:36+09:00",
+        "bundle": "📮 실제 게시 · 티스토리",
+        "title": "카드 vs 체크카드 — 공제율보다 중요한 것",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html",
+        "evidence": "pending-publish pp-20261218-0108-cont-1-12180147 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "key": "pending:pp-20261217-1312-affi-0-12172151",
+        "at": "2026-12-18T22:20:36+09:00",
+        "bundle": "📮 실제 게시 · 블로그·SNS",
+        "title": "라면·스낵 묶음 — what to check before buying (3-point comparison)",
+        "status": "게시 완료",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1312-affi-0-12172151.html",
+        "evidence": "pending-publish pp-20261217-1312-affi-0-12172151 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "live:2026-12-18:catalog:1348",
+        "at": "2026-12-18T22:28:55+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #1248 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50288723986",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-18T20:51:20+09:00",
         "key": "round:2026-12-18:1251",
@@ -2542,6 +2502,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50303163329",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-18T22:28:55+09:00",
+        "key": "round:2026-12-18:1348",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #1348 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50304816785",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -2561,7 +2533,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 31,
+        "rounds": 32,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -2619,12 +2591,15 @@
         "proof": "핀 URL",
         "score": 100,
         "safety": {},
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 2,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0435-coup-0-12180715.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T04:27:35+09:00",
@@ -2680,12 +2655,15 @@
         "proof": "릴스 URL + 리틀리 클릭",
         "score": 100,
         "safety": {},
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-coup-0-12180401.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T02:45:16+09:00",
@@ -2697,12 +2675,15 @@
         "proof": "발행 URL",
         "score": 100,
         "safety": {},
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0165-coup-0-12180245.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T02:07:37+09:00",
@@ -2758,12 +2739,15 @@
         "proof": "발행 URL + 파트너스 클릭 리포트",
         "score": 100,
         "safety": {},
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 3,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0001-coup-0-12180000.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T07:45:51+09:00",
@@ -2820,12 +2804,15 @@
         "proof": "게시 URL + 클릭",
         "score": 95,
         "safety": {},
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 2,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "블로그·SNS",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0028-affi-0-12180027.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T08:14:02+09:00",
@@ -2902,12 +2889,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0242-cont-1-12180401.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T03:37:36+09:00",
@@ -2944,12 +2934,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0219-cont-1-12180337.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T03:07:43+09:00",
@@ -2966,12 +2959,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0188-cont-1-12180307.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T02:38:20+09:00",
@@ -2988,12 +2984,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0159-cont-0-12180238.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T02:17:27+09:00",
@@ -3010,12 +3009,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0138-cont-0-12180217.html",
+        "done_at": "2026-12-18T22:20:35+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T01:47:38+09:00",
@@ -3032,12 +3034,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 1,
         "actor": "피클",
         "made_by": "캡틴",
         "blocked": "티스토리",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0108-cont-0-12180147.html",
+        "done_at": "2026-12-18T22:20:36+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-18T01:18:03+09:00",
@@ -3189,7 +3194,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 3,
+        "rounds": 4,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://telegra.ph/하루-24시간-설계-워크시트--30분-되찾는-4장-12-15",
@@ -3421,34 +3426,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-18T20:48:07+09:00",
-        "slot": 1248,
-        "runner": "github-actions",
-        "items": 2,
-        "counts": {
-          "content": 1,
-          "growth": 1,
-          "total": 2
-        },
-        "quality": {
-          "scored": 2,
-          "passed": 2,
-          "rate": 100
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 1,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 1,
-          "⑧ 글로벌 무인자동화 발굴": 1,
-          "⑩ 글로벌 달러 틈새 7곳": 1,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2026-12-18T20:51:20+09:00",
         "slot": 1251,
@@ -3732,6 +3709,34 @@
       {
         "at": "2026-12-18T22:18:43+09:00",
         "slot": 1338,
+        "runner": "github-actions",
+        "items": 2,
+        "counts": {
+          "content": 1,
+          "growth": 1,
+          "total": 2
+        },
+        "quality": {
+          "scored": 2,
+          "passed": 2,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 1,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 1,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-18T22:28:55+09:00",
+        "slot": 1348,
         "runner": "github-actions",
         "items": 2,
         "counts": {
