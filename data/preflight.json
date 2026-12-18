@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T23:37:40+09:00",
+ "generated_at": "2026-12-18T23:48:02+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,9 +13,9 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 113,
+   "checked": 114,
    "bad": [],
-   "note": "113개 파일 중 문법 오류 0건"
+   "note": "114개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
@@ -123,8 +123,14 @@
    "ok": true,
    "note": "통과 — 분야 예산 상한이 실제로 걸린다(숫자 원본: scripts/field_budget.py)",
    "detail": []
+  },
+  {
+   "name": "제작=발매 균형 · 검수 관문",
+   "ok": true,
+   "note": "통과 — 분야당 6건·백프레셔 15건·정예 직접 발행 / 중요 트랙 피클 검수",
+   "detail": []
   }
  ],
- "elapsed_ms": 29235,
+ "elapsed_ms": 34233,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }

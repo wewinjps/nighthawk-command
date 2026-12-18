@@ -3,7 +3,7 @@
  "day": "2026-12-18",
  "fields": {
   "daebbang": {
-   "limit": 30,
+   "limit": 6,
    "used": 108,
    "by_category": {
     "content": 108
@@ -121,7 +121,7 @@
    "last_at": "2026-12-18T23:39:47+09:00"
   },
   "faith": {
-   "limit": 30,
+   "limit": 6,
    "used": 10,
    "by_category": {
     "content": 10
@@ -141,7 +141,7 @@
    "last_at": "2026-12-18T04:02:20+09:00"
   },
   "nighthawk": {
-   "limit": 30,
+   "limit": 6,
    "used": 23,
    "by_category": {
     "coupang": 8,
@@ -176,7 +176,7 @@
    "last_at": "2026-12-18T08:14:25+09:00"
   },
   "dawn": {
-   "limit": 30,
+   "limit": 6,
    "used": 194,
    "by_category": {
     "contest": 3,
@@ -381,17 +381,25 @@
    "last_at": "2026-12-18T23:39:47+09:00"
   }
  },
- "updated_at": "2026-12-18T23:39:47+09:00",
- "daily_per_field": 30,
- "daily_total": 120,
+ "updated_at": "2026-12-18T23:48:55+09:00",
+ "daily_per_field": 6,
+ "daily_total": 24,
  "summary": {
   "schema": 1,
   "day": "2026-12-18",
-  "updated_at": "2026-12-18T23:39:47+09:00",
-  "daily_per_field": 30,
-  "daily_total": 120,
+  "updated_at": "2026-12-18T23:48:55+09:00",
+  "daily_per_field": 6,
+  "daily_total": 24,
   "used_total": 335,
-  "rule": "분야당 하루 30건 · 총 120건 상한(2026-12-17 #46716 제한 해제). 예산이 없으면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
+  "rule": "분야당 하루 6건 · 총 24건 상한(2026-12-18 #49916·#49930 — 실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
+  "backpressure": {
+   "pending": 7,
+   "limit": 15,
+   "by_status": {
+    "대기": 7
+   },
+   "limited": false
+  },
   "contests": {
    "available": true,
    "priority": 11,
@@ -431,8 +439,8 @@
      "Payhip",
      "itch.io"
     ],
-    "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 30건",
-    "limit": 30,
+    "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 6건",
+    "limit": 6,
     "used": 108,
     "remain": 0,
     "percent": 100,
@@ -454,11 +462,11 @@
      "Substack",
      "DEV.to"
     ],
-    "kpi": "본문 1,500자·링크 3개 이상 공개 글 30건",
-    "limit": 30,
+    "kpi": "본문 1,500자·링크 3개 이상 공개 글 6건",
+    "limit": 6,
     "used": 10,
-    "remain": 20,
-    "percent": 33,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "content": 10
     },
@@ -477,11 +485,11 @@
      "페이스북",
      "스레드/X"
     ],
-    "kpi": "업로드 완료 영상·숏폼·제휴 게시물 30건",
-    "limit": 30,
+    "kpi": "업로드 완료 영상·숏폼·제휴 게시물 6건",
+    "limit": 6,
     "used": 23,
-    "remain": 7,
-    "percent": 77,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "coupang": 8,
      "affiliate": 8,
@@ -503,8 +511,8 @@
      "Gumroad",
      "Kickstarter"
     ],
-    "kpi": "달러 상품·출품 패키지 제출 30건",
-    "limit": 30,
+    "kpi": "달러 상품·출품 패키지 제출 6건",
+    "limit": 6,
     "used": 194,
     "remain": 0,
     "percent": 100,
