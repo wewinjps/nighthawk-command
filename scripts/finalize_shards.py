@@ -595,6 +595,27 @@ def main() -> int:
         except Exception as exc:                         # noqa: BLE001
             print(f"[finalize] 한도 장부 보충 실패(계속): {type(exc).__name__}: {exc}")
 
+    # ── 4-E. 🌌 오로라 24시간 공개 헬스 브리지 (2026-12-18 대표 지시 #49603) ──
+    #   회차마다 공개 /api/aurora/health · /api/ai/warm 을 확인해 data/aurora-heartbeat.json 에 남긴다.
+    #   관리자 PIN(AURORA_ADMIN_PIN)이 환경에 있으면 tick · selftest 도 함께 호출한다(있을 때만 — 기록·출력 0건).
+    #   ⚠️ 워크플로 YAML 에 이 Secret 을 못 적은 동안(GitHub App Workflows 권한 없음)은 공개 헬스만 기록된다.
+    #   권한이 생겨 env 에 AURORA_ADMIN_PIN 을 넣는 순간부터 같은 코드가 tick · selftest 까지 돌린다.
+    aurora = {}
+    try:
+        import aurora_bridge as AB  # noqa: E402
+        adoc = AB.beat(include_selftest=True)
+        alast = adoc.get("last") or {}
+        aurora = {"mode": adoc.get("mode"), "auth": adoc.get("admin_auth"), "at": adoc.get("updated_at"),
+                  "health_ok": bool((alast.get("health") or {}).get("ok")),
+                  "warm_ok": bool((alast.get("warm") or {}).get("ok")),
+                  "tick_ok": bool((alast.get("tick") or {}).get("ok")),
+                  "selftest_ok": (alast.get("selftest") or {}).get("ok")}
+        status["aurora"] = aurora
+        print(f"[finalize] 🌌 오로라 24시간 헬스 — 인증 {adoc.get('admin_auth')} · 모드 {adoc.get('mode')} "
+              f"· 공개헬스 {aurora.get('health_ok')} · tick {aurora.get('tick_ok')}")
+    except Exception as exc:                              # noqa: BLE001 - 오로라 브리지 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 오로라 브리지 생략({type(exc).__name__}: {exc})")
+
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
     mon = (shards.get("monitor") or {}).get("monitor")
     live_payload = mon if (isinstance(mon, dict) and mon.get("targets")) else load_json(LIVE_OUT, {"summary": {}, "metrics": {}})
