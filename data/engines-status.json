@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-18T23:29:37+09:00",
+  "updated_at": "2026-12-18T23:39:47+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -22,16 +22,16 @@
         ],
         "avg_ms": 1013,
         "ok": 177,
-        "fail": 1459,
+        "fail": 1461,
         "last_error": "",
         "success_rate": 0.108,
         "last_ok_at": "2026-12-18T22:57:10+09:00",
-        "last_at": "2026-12-18T23:21:05+09:00",
+        "last_at": "2026-12-18T23:30:24+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -275.6,
+        "score": -318.2,
         "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
@@ -86,11 +86,11 @@
         ],
         "avg_ms": 2195,
         "ok": 232,
-        "fail": 1223,
+        "fail": 1224,
         "last_error": "",
         "success_rate": 0.159,
         "last_ok_at": "2026-12-18T22:40:35+09:00",
-        "last_at": "2026-12-18T23:21:04+09:00",
+        "last_at": "2026-12-18T23:30:24+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -1131,7 +1131,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.271,
+      "avg_success_rate": 0.269,
       "healthy": 2,
       "live": 21,
       "top5": [
@@ -1161,16 +1161,16 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -275.6,
-          "ms": 1328,
-          "rate": 0.091
+          "score": -318.2,
+          "ms": 1013,
+          "rate": 0.032
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-18T23:29:37+09:00",
+    "updated_at": "2026-12-18T23:39:47+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1231,19 +1231,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 1397,
+      "ms": 110,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 79
+          "ms": 51
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 1372
+          "ms": 88
         }
       ]
     },
@@ -1397,7 +1397,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-18T23:29:37+09:00",
+    "at": "2026-12-18T23:39:47+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1416,7 +1416,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 11,
+      "direct_live": 12,
       "waiting_login": 7,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
