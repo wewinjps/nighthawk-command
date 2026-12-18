@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T23:21:10+09:00",
+ "updated_at": "2026-12-18T23:28:28+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 46,
-  "priority": 12,
+  "total": 45,
+  "priority": 11,
   "awaiting_approval": 2,
   "ready_for_creation": 7,
   "blocked": 6,
@@ -14,7 +14,7 @@
    "ready_for_creation": 7,
    "submitted": 15,
    "blocked_waiting_consent": 1,
-   "ready_for_submission": 3,
+   "ready_for_submission": 2,
    "submitted_partial": 2,
    "blocked_identity": 4,
    "blocked_account": 1,
@@ -28,19 +28,19 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 5,
+   "assigned": 4,
    "ready_for_creation": 2,
    "awaiting_approval": 1,
-   "ready_for_submission": 2,
+   "ready_for_submission": 1,
    "top": {
-    "id": "yangdong-market-slogan-2026",
-    "title": "양동시장 브랜드슬로건 공모전",
-    "status": "ready_for_submission",
-    "deadline_iso": "2026-12-21T23:59:00+09:00",
-    "prize_krw": 200000,
-    "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-    "d_day": "D-3"
+    "id": "gling-christmas-scenario-2026",
+    "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
+    "status": "completed_awaiting_approval",
+    "deadline_iso": "2026-12-23T23:59:00+09:00",
+    "prize_krw": 3000000,
+    "next_action": "대표 승인 대기 — ①플레이뷰 발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③글로미 경로(+500) 사용 승인 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 전체공개+태그 유지",
+    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "d_day": "D-5"
    },
    "note": ""
   },
@@ -48,19 +48,19 @@
    "key": "faith",
    "name": "믿음 AI",
    "emoji": "🤖",
-   "assigned": 3,
+   "assigned": 2,
    "ready_for_creation": 2,
    "awaiting_approval": 0,
-   "ready_for_submission": 1,
+   "ready_for_submission": 0,
    "top": {
-    "id": "yangdong-market-slogan-2026",
-    "title": "양동시장 브랜드슬로건 공모전",
-    "status": "ready_for_submission",
-    "deadline_iso": "2026-12-21T23:59:00+09:00",
-    "prize_krw": 200000,
-    "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-    "d_day": "D-3"
+    "id": "norc-fact-forward-2027",
+    "title": "NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
+    "status": "ready_for_creation",
+    "deadline_iso": "2027-01-23T14:59:00+09:00",
+    "prize_krw": 45500000,
+    "next_action": "공공데이터(통계청·공공데이터포털)로 검증 가능한 주제 1개 선정 → 데이터 분석·차트 → 영문 원고 1편 → AI 사용 내역 공개 → 대표 승인 후 제출",
+    "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+    "d_day": "D-36"
    },
    "note": ""
   },
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-18T23:21:10+09:00",
+ "generated_at": "2026-12-18T23:28:28+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -172,24 +172,6 @@
   "revert": "data/focus-mode.json 의 contest_only 를 false 로 바꾸거나 python3 scripts/focus_mode.py --off"
  },
  "approval_queue": [
-  {
-   "id": "yangdong-market-slogan-2026",
-   "title": "양동시장 브랜드슬로건 공모전",
-   "status": "ready_for_submission",
-   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-   "assigned_to": [
-    "faith",
-    "daebbang"
-   ],
-   "d_day": "D-3",
-   "deadline_iso": "2026-12-21T23:59:00+09:00",
-   "prize_text": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-   "artifact": "deliverables/contests/2026-12-17-yangdong-market-slogan/01_안A_어진사람_좋은장터/안A_브랜드보드.png",
-   "preview": "deliverables/contests/2026-12-17-yangdong-market-slogan/contact_sheet.png",
-   "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/",
-   "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-   "approved": false
-  },
   {
    "id": "gling-christmas-scenario-2026",
    "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
@@ -267,33 +249,15 @@
   },
   "candidates": 11,
   "scout": {
-   "at": "2026-12-18T17:17:07+09:00",
+   "at": "2026-12-18T23:16:03+09:00",
    "sources": 32,
    "ok": 15,
-   "added": 1,
+   "added": 0,
    "candidates": 11
   },
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
  "items": [
-  {
-   "id": "yangdong-market-slogan-2026",
-   "title": "양동시장 브랜드슬로건 공모전",
-   "status": "ready_for_submission",
-   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-   "deadline_iso": "2026-12-21T23:59:00+09:00",
-   "d_day": "D-3",
-   "prize_krw": 200000,
-   "prize_text": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-   "assigned_to": [
-    "faith",
-    "daebbang"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-   "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/"
-  },
   {
    "id": "gling-christmas-scenario-2026",
    "title": "크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
