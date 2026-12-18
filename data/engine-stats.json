@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
     "ok": 198,
-    "fail": 1590,
+    "fail": 1592,
     "avg_ms": 1030,
-    "last_at": "2026-12-19T08:15:31+09:00",
+    "last_at": "2026-12-19T08:18:41+09:00",
     "quality": "ok",
     "last_ok_at": "2026-12-19T07:59:13+09:00",
     "success_rate": 0.111,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-19T08:15:31+09:00"
+    "resolved_at": "2026-12-19T08:18:41+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -19,23 +19,23 @@
     "last_ok_at": "2026-12-13T07:15:11+09:00",
     "success_rate": 0.047,
     "last_at": "2026-12-16T08:18:06+09:00",
-    "last_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service t",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service ",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T10:11:16+09:00"
+    "last_error": "",
+    "resolved_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service t",
+    "resolved": "HTTP 413 요청 크기 초과 — 격리(큰 프롬프트 재호출 안 함)",
+    "resolved_at": "2026-12-19T08:18:44+09:00"
   },
   "groq-gptoss-120b": {
     "ok": 255,
-    "fail": 1326,
+    "fail": 1327,
     "avg_ms": 2170,
     "last_ok_at": "2026-12-19T07:39:48+09:00",
     "success_rate": 0.161,
-    "last_at": "2026-12-19T08:15:31+09:00",
+    "last_at": "2026-12-19T08:19:19+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-19T08:15:31+09:00"
+    "resolved_at": "2026-12-19T08:19:19+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -51,41 +51,41 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 486,
+    "ok": 487,
     "fail": 235,
-    "avg_ms": 2467,
-    "last_ok_at": "2026-12-15T14:08:30+09:00",
-    "success_rate": 0.674,
-    "last_at": "2026-12-16T03:58:40+09:00",
-    "last_error": "너무 짧음(557자)",
-    "resolved_error": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on thi",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "quality": "너무 짧음(557자)",
+    "avg_ms": 2469,
+    "last_ok_at": "2026-12-19T08:18:44+09:00",
+    "success_rate": 0.675,
+    "last_at": "2026-12-19T08:18:44+09:00",
+    "last_error": "",
+    "resolved_error": "너무 짧음(557자)",
+    "resolved": "이후 호출 성공",
+    "quality": "ok",
     "resolved_at": "2026-12-15T15:38:25+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 499,
+    "ok": 504,
     "fail": 146,
-    "avg_ms": 3036,
-    "last_ok_at": "2026-12-15T13:48:24+09:00",
-    "success_rate": 0.774,
-    "last_at": "2026-12-16T02:09:40+09:00",
-    "last_error": "너무 짧음(736자)",
-    "quality": "너무 짧음(736자)",
-    "resolved_error": "너무 짧음(889자)",
+    "avg_ms": 3020,
+    "last_ok_at": "2026-12-19T08:19:27+09:00",
+    "success_rate": 0.775,
+    "last_at": "2026-12-19T08:19:27+09:00",
+    "last_error": "",
+    "quality": "ok",
+    "resolved_error": "너무 짧음(736자)",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 4,
+    "ok": 8,
     "fail": 92,
-    "avg_ms": 3130,
-    "last_ok_at": "2026-12-15T07:14:31+09:00",
-    "success_rate": 0.042,
-    "last_at": "2026-12-16T02:09:45+09:00",
-    "last_error": "너무 짧음(503자)",
-    "resolved_error": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on thi",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "quality": "너무 짧음(503자)",
+    "avg_ms": 2899,
+    "last_ok_at": "2026-12-19T08:19:28+09:00",
+    "success_rate": 0.08,
+    "last_at": "2026-12-19T08:19:28+09:00",
+    "last_error": "",
+    "resolved_error": "너무 짧음(503자)",
+    "resolved": "이후 호출 성공",
+    "quality": "ok",
     "resolved_at": "2026-12-15T14:50:01+09:00"
   },
   "gemini-36-flash": {
@@ -196,7 +196,10 @@
     "last_ok_at": "2026-12-13T07:15:32+09:00",
     "success_rate": 0.036,
     "last_at": "2026-12-16T02:10:01+09:00",
-    "last_error": "빈 응답(reasoning만 소모)"
+    "last_error": "",
+    "resolved_error": "빈 응답(reasoning만 소모)",
+    "resolved": "일일 무료한도 소진 — 6시간 격리(재호출 안 함)",
+    "resolved_at": "2026-12-19T08:19:19+09:00"
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
@@ -213,26 +216,26 @@
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
-    "fail": 23,
+    "fail": 24,
     "avg_ms": 6371,
     "last_ok_at": "2026-12-13T10:18:07+09:00",
-    "success_rate": 0.179,
-    "last_at": "2026-12-15T05:31:55+09:00",
+    "success_rate": 0.172,
+    "last_at": "2026-12-19T08:19:25+09:00",
     "last_error": "",
     "quality": "너무 짧음(186자)",
-    "resolved_error": "HTTP 429 {\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T07:03:05+09:00"
+    "resolved_at": "2026-12-19T08:19:25+09:00"
   },
   "openrouter-muse-ember": {
     "ok": 840,
-    "fail": 870,
+    "fail": 872,
     "avg_ms": 9743,
     "last_ok_at": "2026-12-15T21:18:58+09:00",
     "success_rate": 0.491,
-    "last_at": "2026-12-15T21:18:58+09:00",
+    "last_at": "2026-12-19T08:19:28+09:00",
     "quality": "ok",
-    "last_error": "",
+    "last_error": "HTTP 404 {'error': {'message': 'This model is unavailable for free. The paid ver",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
@@ -267,5 +270,15 @@
     "last_error": "HTTP 400 {'success': False, 'error': {'message': 'Invalid model or alias: \"opena",
     "resolved_error": "HTTP 503 {\"status\":503,\"success\":false,\"error\":{\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"The Classic API is at its limit right now. Retry after 10s, o",
     "resolved": "이후 호출 성공"
+  },
+  "aurora-gateway": {
+    "ok": 1,
+    "fail": 1,
+    "avg_ms": 31786,
+    "last_ok_at": "2026-12-19T08:19:16+09:00",
+    "success_rate": 0.5,
+    "last_at": "2026-12-19T08:19:28+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이"
   }
 }
