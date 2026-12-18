@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T00:21:47+09:00",
+  "updated_at": "2026-12-19T00:29:59+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,8 +51,8 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 33,
-    "contest_locked": 20
+    "contest_checked": 34,
+    "contest_locked": 21
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -67,14 +67,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 21,
+      "count": 22,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 0,
+      "count": 3,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -87,24 +87,42 @@
   ],
   "counts": {
     "scored": 47,
-    "perfect": 0,
-    "regenerate": 21,
+    "perfect": 3,
+    "regenerate": 22,
     "hold": 0,
     "blocked": 2,
-    "done": 24,
+    "done": 20,
     "closed": 0,
-    "repaired": 1,
+    "repaired": 4,
     "discarded": 13
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 1,
+    "completed": 4,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
+    "score_up": 1,
     "items": [
       {
-        "id": "ap-20261219-0021-12190000",
+        "id": "pp-20261219-0029-stor-0-12190028",
+        "title": "13월의 월급 체크리스트 A4 — 12월에 할 일 12개",
+        "before": 88,
+        "after": 100
+      },
+      {
+        "id": "pp-20261219-0029-cont-0-12190028",
+        "title": "카드 vs 체크카드 — 공제율보다 중요한 것 (체크리스트 포함)",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "id": "pp-20261219-0029-cont-1-12190028",
+        "title": "카드 vs 체크카드 — 공제율보다 중요한 것 (체크리스트 포함)",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "id": "ap-20261219-0029-12190028",
         "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
         "before": 88,
         "after": 88
@@ -121,10 +139,10 @@
       "category": "coupang",
       "actor": "피클",
       "made_by": "나이트",
-      "status": "대기",
+      "status": "ready",
       "score": 92,
       "missing": [
-        "제휴 포맷 미달 — 섹션 제목"
+        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
       ],
       "security_ok": true,
       "security": {
@@ -748,8 +766,8 @@
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 5,
-    "with_image": 12,
+    "applied": 8,
+    "with_image": 15,
     "violations": 2,
     "items": [
       {
