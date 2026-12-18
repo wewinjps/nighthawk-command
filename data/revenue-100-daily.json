@@ -1,18 +1,18 @@
 {
  "schema": 2,
- "day": "2026-12-18",
- "generated_at": "2026-12-18T00:01:26+09:00",
+ "day": "2026-12-19",
+ "generated_at": "2026-12-19T00:02:38+09:00",
  "source": "data/revenue-100-catalog.json",
  "rule": "이 파일은 '오늘 할 일(assigned)'이다. 실적(produced/published)은 app_count.py·results-ledger 가 각자 센다. 맨 앞 priority_rank=1 카드는 data/dawn-contests.json 의 공모전이며 승인 전 제출·발송·게시 금지.",
  "priority_source": "data/dawn-contests.json",
  "priority_rule": "completed_awaiting_approval → ready_for_creation 순 1순위(일반 콘텐츠·블로그·상품보다 먼저)",
  "totals": {
-  "assigned": 49,
+  "assigned": 47,
   "catalog": 160,
   "apps": 7,
-  "needs_external": 3,
-  "contests": 19,
-  "radar_first": 9
+  "needs_external": 6,
+  "contests": 17,
+  "radar_first": 7
  },
  "radar_source": "data/opportunity-radar.json",
  "radar_rule": "🎯 레이더 상위 항목은 일반 업무 중 맨 앞(공모전 1순위보다는 뒤) — 대표 지시 #46781",
@@ -25,51 +25,18 @@
    "daily": 5,
    "catalog_count": 37,
    "assigned_ids": [
-    "dawn-yangdong-market-slogan-2026",
     "dawn-gling-christmas-scenario-2026",
     "dawn-redbutton-boardgame-2027",
     "dawn-dobogo-ai-series-ep02-2027",
     "dawn-cheotseon-ai-debut-2027",
     "DB-26",
-    "DB-31",
-    "DB-14",
-    "DB-15",
-    "DB-16"
+    "DB-19",
+    "DB-20",
+    "DB-21",
+    "DB-22"
    ],
-   "assigned": 10,
+   "assigned": 9,
    "items": [
-    {
-     "id": "dawn-yangdong-market-slogan-2026",
-     "title": "🏆 양동시장 브랜드슬로건 공모전",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-     "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
-     "needs_signup": "없음",
-     "verify": "모아폼 온라인 접수 https://moaform.com/q/7dfcsK",
-     "risk": "최우수·우수 선정작에 대한 저작권 등 모든 권리는 전남광주통합특별시 서구에 귀속(장려상은 해당 문구 없음) · 선정작 수정·보완 가능",
-     "source": "https://www.wevity.com/?c=find&s=1&mode=soon&gub=1&gbn=view&gp=1&ix=112925",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "daebbang",
-     "app_label": "대빵 AI",
-     "status": "ready_for_submission",
-     "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-     "approval_required": true,
-     "approved": false,
-     "deadline_iso": "2026-12-21T23:59:00+09:00",
-     "d_day": "D-3",
-     "assigned_to": [
-      "faith",
-      "daebbang"
-     ],
-     "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/",
-     "artifact": "deliverables/contests/2026-12-17-yangdong-market-slogan/01_안A_어진사람_좋은장터/안A_브랜드보드.png",
-     "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
     {
      "id": "dawn-gling-christmas-scenario-2026",
      "title": "🏆 크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
@@ -92,7 +59,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2026-12-23T23:59:00+09:00",
-     "d_day": "D-5",
+     "d_day": "D-4",
      "assigned_to": [
       "daebbang"
      ],
@@ -123,7 +90,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-02-28T23:59:00+09:00",
-     "d_day": "D-72",
+     "d_day": "D-71",
      "assigned_to": [
       "daebbang"
      ],
@@ -154,7 +121,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2026-12-30T23:59:00+09:00",
-     "d_day": "D-12",
+     "d_day": "D-11",
      "assigned_to": [
       "daebbang",
       "nighthawk"
@@ -186,7 +153,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-31T23:59:00+09:00",
-     "d_day": "D-44",
+     "d_day": "D-43",
      "assigned_to": [
       "daebbang",
       "faith"
@@ -210,61 +177,60 @@
      "source": "공공기관 공모 요강 공통 항목 구조(K-Startup·지자체 공고 2026 확인)"
     },
     {
-     "id": "DB-31",
-     "title": "사업계획서 자동 작성 패키지 — 공모전·지원사업 공통 5단 구조",
-     "category": "template",
-     "field_category": "storefront",
-     "revenue_model": "템플릿 판매(문서+시트)",
-     "unit_price_or_commission": "₩29,000 · Gumroad $24(직판 10%+$0.50) · 크티 14.68%",
-     "daily_action": "5단(문제정의·차별성·실행계획·예산·기대효과) 문서 템플릿 + 예산 시트 + 작성 예시 1건 → 판매 페이지 초안",
-     "needs_signup": "무료가입",
-     "verify": "실제 공고 요강 1건과 항목 1:1 대조 · 예시가 자체 작성인지",
-     "risk": "특정 공고 전용 아님을 명시 · 남의 사업계획서 인용 금지",
-     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인) · 공공 공모 요강 공통 항목 구조(K-Startup·지자체 2026 확인)"
-    },
-    {
-     "id": "DB-14",
-     "title": "전자책 표지 템플릿 30종",
-     "category": "template",
-     "field_category": "storefront",
-     "revenue_model": "디자인 템플릿 판매",
-     "unit_price_or_commission": "₩9,900 · 크티 14.68%",
-     "daily_action": "표지 30종(PSD/Canva 링크) 제작 → 크티 등록 + 미리보기 3장",
-     "needs_signup": "무료가입",
-     "verify": "폰트 라이선스 확인",
+     "id": "DB-19",
+     "title": "Fiverr 영문 상품(노션·엑셀 템플릿+세팅)",
+     "category": "service",
+     "field_category": "content",
+     "revenue_model": "해외 외주 판매",
+     "unit_price_or_commission": "$25~$75 · Fiverr 수수료 20%",
+     "daily_action": "영문 기그 1개 작성(샘플 3개·납기 2일) → 게시",
+     "needs_signup": "승인심사",
+     "verify": "본인인증·정산계좌",
      "risk": "",
-     "source": "ctee.kr/blog 정산·수수료 표 (2026-12-15 확인)"
+     "source": "fiverr.com 판매자 수수료 20% 공개 기준"
     },
     {
-     "id": "DB-15",
-     "title": "소상공인 SNS 콘텐츠 캘린더(월 30일 세트)",
-     "category": "template",
+     "id": "DB-20",
+     "title": "월간 템플릿 멤버십 구독",
+     "category": "membership",
      "field_category": "storefront",
-     "revenue_model": "월간 콘텐츠 세트 판매",
-     "unit_price_or_commission": "$9 · Payhip 무료플랜 5%",
-     "daily_action": "업종 1개(예: 베이커리) 30일 캘린더 + 캡션 예시 → Payhip 등록",
+     "revenue_model": "구독 수익(월 반복)",
+     "unit_price_or_commission": "월 $5 · Ko-fi 샵/멤버십 5% (일회 후원 0%)",
+     "daily_action": "이번 달 템플릿 2종 묶음 → Ko-fi 멤버십 티어 개설·게시",
      "needs_signup": "무료가입",
-     "verify": "PG 연결",
+     "verify": "Stripe/PayPal 연결",
      "risk": "",
-     "source": "payhip.com/pricing · /faq (2026-12 확인)"
+     "source": "help.ko-fi.com 'Does Ko-fi take a fee' (2026-12 확인)"
     },
     {
-     "id": "DB-16",
-     "title": "자격증·시험 요약 노트(자체 정리)",
+     "id": "DB-21",
+     "title": "명저 완역 1차 — 『명상록』(마르쿠스 아우렐리우스) 완역+역주 전자책",
      "category": "ebook",
      "field_category": "content",
-     "revenue_model": "요약 노트 판매",
-     "unit_price_or_commission": "₩7,900 · 크티 14.68% / 유페이퍼 70%",
-     "daily_action": "공개 범위 확인 후 과목 1개 요약 40p 작성 → 크티 등록",
+     "revenue_model": "완역 전자책 판매(PDF·EPUB)",
+     "unit_price_or_commission": "₩12,900 · Gumroad $9(직판 수수료 10%+$0.50) · 크티 14.68% · Payhip 5%",
+     "daily_action": "Gutenberg #2680 원문 대조 → 1장(1~2권) 완역·역주 20개 → 표지 1장 → 판매 페이지(목차·미리보기 3쪽) 초안",
      "needs_signup": "무료가입",
-     "verify": "저작권(기출문제 인용 금지) 확인",
-     "risk": "기출·교재 원문 인용 0건",
-     "source": "ctee.kr/blog 정산·수수료 표 (2026-12-15 확인)"
+     "verify": "원문 대조표(문단 번호)·번역 저작권 표기",
+     "risk": "퍼블릭 도메인 원문만 사용 · 기존 번역본 문장 인용 금지 · AI 번역 사실 표기",
+     "source": "data/classics.json(Project Gutenberg 최근 30일 다운로드 순위) · gutenberg.org/ebooks/2680 · gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
+    },
+    {
+     "id": "DB-22",
+     "title": "명저 완역 2차 — 『월든』(헨리 데이비드 소로) 완역+생활비 계산 주석",
+     "category": "ebook",
+     "field_category": "content",
+     "revenue_model": "완역 전자책 판매(PDF·EPUB)",
+     "unit_price_or_commission": "₩12,900 · Gumroad $9(직판 10%+$0.50) · 크티 14.68%",
+     "daily_action": "Gutenberg #205 원문 대조 → 1장(경제) 완역 + 1845년 물가→2026년 원화 환산 표 → 표지 시안",
+     "needs_signup": "무료가입",
+     "verify": "원문 대조표·환산 근거(소비자물가지수 출처)",
+     "risk": "환산치는 추정임을 본문에 명시 · 퍼블릭 도메인 원문만",
+     "source": "data/classics.json(Project Gutenberg 최근 30일 다운로드 순위) · gutenberg.org/ebooks/205 · gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
     }
    ],
-   "contest_first": 5,
+   "contest_first": 4,
    "contest_ids": [
-    "dawn-yangdong-market-slogan-2026",
     "dawn-gling-christmas-scenario-2026",
     "dawn-redbutton-boardgame-2027",
     "dawn-dobogo-ai-series-ep02-2027",
@@ -272,40 +238,41 @@
    ],
    "contest_awaiting_approval": 1,
    "contest_top": {
-    "id": "dawn-yangdong-market-slogan-2026",
-    "title": "🏆 양동시장 브랜드슬로건 공모전",
+    "id": "dawn-gling-christmas-scenario-2026",
+    "title": "🏆 크리스마스 캐릭터챗 시나리오 공모전 (글링 gling)",
     "category": "contest",
     "field_category": "contest",
     "field": "dawn",
     "revenue_model": "공모전 상금",
-    "unit_price_or_commission": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-    "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
+    "unit_price_or_commission": "총 300만원 (부문별 1등 100만·2등 20만·3등 15만·4등 10만·5등 5만) + 참가 포인트 최대 700만P",
+    "daily_action": "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)",
     "needs_signup": "없음",
-    "verify": "모아폼 온라인 접수 https://moaform.com/q/7dfcsK",
-    "risk": "최우수·우수 선정작에 대한 저작권 등 모든 권리는 전남광주통합특별시 서구에 귀속(장려상은 해당 문구 없음) · 선정작 수정·보완 가능",
-    "source": "https://www.wevity.com/?c=find&s=1&mode=soon&gub=1&gbn=view&gp=1&ix=112925",
+    "verify": "글링(chat.gling.co.kr)에서 작품 공개 발행 시 자동 응모",
+    "risk": "작품 저작권 제작자 귀속 · 타 플랫폼 동시 공개 가능 · 별도 계약 없이 권리 이전 없음(약관 제16조②, 학습 미이용 제20조②) · 수익배분 조항 없음 · 단 2027-03-31 23:59까지 전체공개+태그 유지 의무",
+    "source": "https://gongmoin.co.kr/bbs/board.php?bo_table=m01_01&wr_id=1955",
     "priority_tier": "contest",
     "priority_rank": 1,
     "app": "daebbang",
     "app_label": "대빵 AI",
-    "status": "ready_for_submission",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
+    "status": "completed_awaiting_approval",
+    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
     "approval_required": true,
     "approved": false,
-    "deadline_iso": "2026-12-21T23:59:00+09:00",
-    "d_day": "D-3",
+    "deadline_iso": "2026-12-23T23:59:00+09:00",
+    "d_day": "D-4",
     "assigned_to": [
-     "faith",
      "daebbang"
     ],
-    "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/",
-    "artifact": "deliverables/contests/2026-12-17-yangdong-market-slogan/01_안A_어진사람_좋은장터/안A_브랜드보드.png",
-    "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
+    "packet": "deliverables/contests/2026-12-17-gling-christmas/",
+    "artifact": "deliverables/contests/2026-12-17-gling-christmas/images/cover_4x5_title.jpg",
+    "next_action": "대표 승인 대기 — ①플레이뷰 발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③글로미 경로(+500) 사용 승인 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 전체공개+태그 유지",
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
-   "radar_first": 2,
-   "field_budget_remaining": 29,
-   "needs_external": []
+   "radar_first": 1,
+   "field_budget_remaining": 5,
+   "needs_external": [
+    "DB-19"
+   ]
   },
   "faith": {
    "key": "faith",
@@ -315,49 +282,16 @@
    "daily": 5,
    "catalog_count": 31,
    "assigned_ids": [
-    "dawn-yangdong-market-slogan-2026",
     "dawn-norc-fact-forward-2027",
     "dawn-cheotseon-ai-debut-2027",
     "FA-23",
-    "FA-18",
-    "FA-19",
-    "FA-20",
-    "FA-21"
+    "FA-24",
+    "FA-25",
+    "FA-26",
+    "FA-27"
    ],
-   "assigned": 8,
+   "assigned": 7,
    "items": [
-    {
-     "id": "dawn-yangdong-market-slogan-2026",
-     "title": "🏆 양동시장 브랜드슬로건 공모전",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-     "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
-     "needs_signup": "없음",
-     "verify": "모아폼 온라인 접수 https://moaform.com/q/7dfcsK",
-     "risk": "최우수·우수 선정작에 대한 저작권 등 모든 권리는 전남광주통합특별시 서구에 귀속(장려상은 해당 문구 없음) · 선정작 수정·보완 가능",
-     "source": "https://www.wevity.com/?c=find&s=1&mode=soon&gub=1&gbn=view&gp=1&ix=112925",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "faith",
-     "app_label": "믿음 AI",
-     "status": "ready_for_submission",
-     "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
-     "approval_required": true,
-     "approved": false,
-     "deadline_iso": "2026-12-21T23:59:00+09:00",
-     "d_day": "D-3",
-     "assigned_to": [
-      "faith",
-      "daebbang"
-     ],
-     "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/",
-     "artifact": "deliverables/contests/2026-12-17-yangdong-market-slogan/01_안A_어진사람_좋은장터/안A_브랜드보드.png",
-     "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
     {
      "id": "dawn-norc-fact-forward-2027",
      "title": "🏆 NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
@@ -380,7 +314,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-23T14:59:00+09:00",
-     "d_day": "D-36",
+     "d_day": "D-35",
      "assigned_to": [
       "faith"
      ],
@@ -411,7 +345,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-31T23:59:00+09:00",
-     "d_day": "D-44",
+     "d_day": "D-43",
      "assigned_to": [
       "daebbang",
       "faith"
@@ -435,99 +369,97 @@
      "source": "partners.coupang.com 자주 묻는 질문·운영정책 (2026-12-02·2026-12-17 확인)"
     },
     {
-     "id": "FA-18",
-     "title": "무료 시트 배포 → 이메일 수집 → 상품 업셀",
+     "id": "FA-24",
+     "title": "영문 Substack 뉴스레터 — '고전 한 문단, 오늘의 적용' 주 2회",
+     "category": "newsletter",
+     "field_category": "content",
+     "revenue_model": "구독 유입 → 전자책·제휴",
+     "unit_price_or_commission": "무료 발행 · 유료 구독은 Stripe 정산 국가 확인 뒤",
+     "daily_action": "1편(영문 900단어) 작성 → 캐노니컬 규칙 준수 → 발행",
+     "needs_signup": "무료가입",
+     "verify": "발행 URL · 한글 비율 0%",
+     "risk": "유료 구독은 정산 수단 확인 전 개설 금지",
+     "source": "substack.com 무료 발행 정책"
+    },
+    {
+     "id": "FA-25",
+     "title": "니치 사이트 — 퍼블릭 도메인 명저 목록·완역 진행 현황 페이지",
+     "category": "niche_site",
+     "field_category": "content",
+     "revenue_model": "검색 유입 → 전자책 판매·애드센스",
+     "unit_price_or_commission": "0원 제작 · 애드센스 승인 별도",
+     "daily_action": "명저 10권 표(Gutenberg 링크·완역 상태·판매 링크) → 단일 HTML 배포",
+     "needs_signup": "없음",
+     "verify": "모든 링크 200 · 저작권 상태(PD) 표기",
+     "risk": "번역본 무단 게시 금지 — 자체 번역분만",
+     "source": "gutenberg.org/ebooks (퍼블릭 도메인 확인)"
+    },
+    {
+     "id": "FA-26",
+     "title": "무료 체크리스트 PDF — '연말정산 12월 준비 20항목'",
      "category": "lead_magnet",
      "field_category": "content",
-     "revenue_model": "리드 마그넷 → 상품 판매",
-     "unit_price_or_commission": "무료 배포 0원 · 업셀 상품 ₩9,900~",
-     "daily_action": "무료 시트 1종 배포 페이지 + 뉴SLETTER 유도 문구 → 게시",
-     "needs_signup": "무료가입",
-     "verify": "—",
-     "risk": "",
-     "source": "gumroad.com/pricing · help/66-gumroads-fees (2026-12 확인)"
+     "revenue_model": "이메일·구독 유입 → 상품 판매",
+     "unit_price_or_commission": "0원 배포 · 전자책 ₩9,900 연결",
+     "daily_action": "체크리스트 20항목(□) → A4 2쪽 PDF → 블로그·뉴스레터에 배포 링크",
+     "needs_signup": "없음",
+     "verify": "PDF 열림·항목 20개",
+     "risk": "세액 계산 단정 금지 · 안내 링크 병기",
+     "source": "국세청 연말정산 안내 항목 구조"
     },
     {
-     "id": "FA-19",
-     "title": "롱테일 SEO 클러스터(30편) → 애드센스",
-     "category": "seo_review",
-     "field_category": "content",
-     "revenue_model": "디스플레이 광고",
-     "unit_price_or_commission": "애드센스 RPM(주제별) · 글 1편 0원",
-     "daily_action": "키워드 5개 선정 → 1,500자 글 1편 + 내부링크 3개 발행",
-     "needs_signup": "무료가입",
-     "verify": "애드센스 승인",
-     "risk": "",
-     "source": "Google AdSense 게시자 정책 — 승인 심사 필요"
-    },
-    {
-     "id": "FA-20",
-     "title": "업종별 무료 자가진단 체크리스트 웹앱",
+     "id": "FA-27",
+     "title": "블로그 제휴 수익 진단 툴(광고 위치·링크·고지 점검)",
      "category": "diagnosis",
      "field_category": "content",
-     "revenue_model": "진단 → B2B 리드",
-     "unit_price_or_commission": "진단 0원 · B2B 제안(건당 협의)",
-     "daily_action": "업종 1개 진단 10문항 웹앱 배포 + 결과 PDF 저장",
-     "needs_signup": "무료가입",
-     "verify": "—",
-     "risk": "",
-     "source": "Google AdSense 게시자 정책 — 승인 심사 필요"
-    },
-    {
-     "id": "FA-21",
-     "title": "『명상록』 완역 전자책 소개 + 구매 동선 글(티스토리)",
-     "category": "seo_review",
-     "field_category": "content",
-     "revenue_model": "검색 유입 → 전자책 판매",
-     "unit_price_or_commission": "전자책 ₩12,900 · 애드센스 별도",
-     "daily_action": "본문 2,000자(누구에게·구성·미리보기·역주 예시) + 구매 링크 3개 + 목차 표",
-     "needs_signup": "무료가입",
-     "verify": "링크 3개 실제 200 응답",
-     "risk": "구매 링크는 자체 상품만 · 대가성 고지",
-     "source": "자체 상품 · tistory.com 무료 개설"
+     "revenue_model": "무료 진단 → 컨설팅·템플릿 판매",
+     "unit_price_or_commission": "진단 0원 · 템플릿 ₩9,900",
+     "daily_action": "점검 12항목 체크리스트 → 입력 폼 1개 → 결과 리포트 문구 작성",
+     "needs_signup": "없음",
+     "verify": "점검 항목이 실제 정책(공정위 고지)과 일치",
+     "risk": "수익 보장 표현 0건",
+     "source": "공정위 추천·보증 심사지침 요지"
     }
    ],
-   "contest_first": 3,
+   "contest_first": 2,
    "contest_ids": [
-    "dawn-yangdong-market-slogan-2026",
     "dawn-norc-fact-forward-2027",
     "dawn-cheotseon-ai-debut-2027"
    ],
    "contest_awaiting_approval": 0,
    "contest_top": {
-    "id": "dawn-yangdong-market-slogan-2026",
-    "title": "🏆 양동시장 브랜드슬로건 공모전",
+    "id": "dawn-norc-fact-forward-2027",
+    "title": "🏆 NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
     "category": "contest",
     "field_category": "contest",
     "field": "dawn",
     "revenue_model": "공모전 상금",
-    "unit_price_or_commission": "총 20만원 (최우수 5만 · 우수 2명 각 3만 · 장려 9명 각 1만 온누리상품권)",
-    "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
+    "unit_price_or_commission": "각 최대 $10,000 × 3 + 학생상 $5,000 (총 $35,000)",
+    "daily_action": "1등 출품 패키지 제작 착수(배점표 1:1·최상급 프리미엄·100점 검수·마감 역산 일정) — 완성 후 대표 확인·승인 대기",
     "needs_signup": "없음",
-    "verify": "모아폼 온라인 접수 https://moaform.com/q/7dfcsK",
-    "risk": "최우수·우수 선정작에 대한 저작권 등 모든 권리는 전남광주통합특별시 서구에 귀속(장려상은 해당 문구 없음) · 선정작 수정·보완 가능",
-    "source": "https://www.wevity.com/?c=find&s=1&mode=soon&gub=1&gbn=view&gp=1&ix=112925",
+    "verify": "NORC 공식 사이트 온라인 폼 제출",
+    "risk": "저작권은 저자 보유 + 주최 측에 광범위 재사용 허락 — 조항 원문 확인 필요",
+    "source": "https://www.activecompetitions.com/competitions/norc-fact-forward-awards-2027-data-journalism-writing-contest/",
     "priority_tier": "contest",
     "priority_rank": 1,
     "app": "faith",
     "app_label": "믿음 AI",
-    "status": "ready_for_submission",
-    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
+    "status": "ready_for_creation",
+    "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
     "approval_required": true,
     "approved": false,
-    "deadline_iso": "2026-12-21T23:59:00+09:00",
-    "d_day": "D-3",
+    "deadline_iso": "2027-01-23T14:59:00+09:00",
+    "d_day": "D-35",
     "assigned_to": [
-     "faith",
-     "daebbang"
+     "faith"
     ],
-    "packet": "deliverables/contests/2026-12-17-yangdong-market-slogan/",
-    "artifact": "deliverables/contests/2026-12-17-yangdong-market-slogan/01_안A_어진사람_좋은장터/안A_브랜드보드.png",
-    "next_action": "대표님 직접 복붙 제출 대기 (안 A, https://moaform.com/q/7dfcsK, 마감 12/21)",
+    "packet": "deliverables/contests/2027-01-norc-fact-forward/",
+    "artifact": "",
+    "next_action": "공공데이터(통계청·공공데이터포털)로 검증 가능한 주제 1개 선정 → 데이터 분석·차트 → 영문 원고 1편 → AI 사용 내역 공개 → 대표 승인 후 제출",
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
    "radar_first": 1,
-   "field_budget_remaining": 29,
+   "field_budget_remaining": 5,
    "needs_external": [
     "FA-23"
    ]
@@ -549,10 +481,10 @@
     "dawn-wanggeon-curry-shortform-2027",
     "NH-11",
     "NH-30",
-    "NH-19",
-    "NH-20",
-    "NH-21",
-    "NH-22"
+    "NH-25",
+    "NH-26",
+    "NH-27",
+    "NH-28"
    ],
    "assigned": 13,
    "items": [
@@ -578,7 +510,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2026-12-30T23:59:00+09:00",
-     "d_day": "D-12",
+     "d_day": "D-11",
      "assigned_to": [
       "nighthawk"
      ],
@@ -609,7 +541,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-01T16:59:59+09:00",
-     "d_day": "D-14",
+     "d_day": "D-13",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -641,7 +573,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2026-12-30T23:59:00+09:00",
-     "d_day": "D-12",
+     "d_day": "D-11",
      "assigned_to": [
       "daebbang",
       "nighthawk"
@@ -673,7 +605,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -705,7 +637,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -737,7 +669,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -769,7 +701,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-11T23:59:00+09:00",
-     "d_day": "D-24",
+     "d_day": "D-23",
      "assigned_to": [
       "nighthawk"
      ],
@@ -805,56 +737,56 @@
      "source": "partners.coupang.com 자주 묻는 질문·운영정책 (2026-12-02·2026-12-17 확인)"
     },
     {
-     "id": "NH-19",
-     "title": "인스타 채널·카카오 채널 브로드캐스트",
+     "id": "NH-25",
+     "title": "링크프라이스 캠페인 1곳 지원 + 블로그 동선 연결",
+     "category": "affiliate_kr",
+     "field_category": "coupang",
+     "revenue_model": "CPA/CPC 제휴",
+     "unit_price_or_commission": "캠페인별 상이 · 정산 2개월",
+     "daily_action": "가입 가능 캠페인 3곳 확인 → 1곳 지원 → 승인 시 글 1편에 링크 배치",
+     "needs_signup": "승인심사",
+     "verify": "캠페인 승인 상태·금지 매체 여부",
+     "risk": "대가성 고지 · 금지 매체 확인",
+     "source": "linkprice.com 약관·고객센터"
+    },
+    {
+     "id": "NH-26",
+     "title": "핀터레스트 카드 4장 — '고전 한 문장' 시리즈",
+     "category": "social_card",
+     "field_category": "affiliate",
+     "revenue_model": "핀 유입 → 전자책 판매",
+     "unit_price_or_commission": "0원 · 유입당 상품 링크",
+     "daily_action": "정사각 카드 4장(1000×1500) → 연결 URL 200 확인 → 핀 등록",
+     "needs_signup": "없음",
+     "verify": "연결 URL 200·이미지 자체 제작",
+     "risk": "하루 4장 이내 · 같은 이미지 반복 금지",
+     "source": "pinterest.com 비즈니스 무료 · 자체 디자인"
+    },
+    {
+     "id": "NH-27",
+     "title": "스레드·X 카드뉴스 3장 — 전자책 출시 알림",
      "category": "newsletter_push",
      "field_category": "affiliate",
-     "revenue_model": "재방문 → 제휴 클릭",
-     "unit_price_or_commission": "제휴 3% · 발송 0원",
-     "daily_action": "주 2회 브로드캐스트 1건(딜 3건+링크) 발송",
-     "needs_signup": "무료가입",
-     "verify": "채널 개설",
-     "risk": "",
-     "source": "partners.coupang.com 이용가이드·운영정책 (2026-12-02 확인)"
-    },
-    {
-     "id": "NH-20",
-     "title": "숏폼 음원·효과음 자체 제작 판매 유입",
-     "category": "music",
-     "field_category": "youtube",
-     "revenue_model": "에셋 판매",
-     "unit_price_or_commission": "$5~$15 · itch.io 기본 10%",
-     "daily_action": "효과음 팩 20종 등록 + 숏폼 1편에 사용 인증",
-     "needs_signup": "무료가입",
-     "verify": "정산",
-     "risk": "",
-     "source": "itch.io/docs/creators/payments · creator FAQ (2026-12 확인)"
-    },
-    {
-     "id": "NH-21",
-     "title": "숏폼 시리즈 1화 — 『명상록』 45초(마음백과 채널 규격)",
-     "category": "shorts",
-     "field_category": "youtube",
-     "revenue_model": "숏폼 조회 → 전자책 링크",
-     "unit_price_or_commission": "YPP: 구독 500+숏츠 300만뷰(광고는 1,000구독+1,000만뷰)",
-     "daily_action": "대본 16줄 → 자체 폰트 자막·실사 배경 → 1080×1920 mp4 → 검수(글자 픽셀·오디오)",
+     "revenue_model": "SNS 유입 → 전자책 판매",
+     "unit_price_or_commission": "0원 · 채널당 1일 2~4건 상한",
+     "daily_action": "문구 3종(각 220자 이내) → 이미지 1장씩 → 스레드·X 게시",
      "needs_signup": "없음",
-     "verify": "글자 렌더 픽셀 검사·오디오 무음 아님",
-     "risk": "기계식 TTS 금지 · 자체 작곡/라이선스 음원만",
-     "source": "youtube.com 파트너 프로그램 요건 · scripts/yt_channels.py 검증"
+     "verify": "게시 URL·중복 문구 0건",
+     "risk": "동일 문구 반복 금지 · 대가성 고지",
+     "source": "자체 계정 운영 규칙(data/platform-rate-guard.json)"
     },
     {
-     "id": "NH-22",
-     "title": "숏폼 시리즈 2화 — 『월든』 '하루 4시간이면 충분하다' 30초",
-     "category": "shorts",
+     "id": "NH-28",
+     "title": "해피트리Music 1시간 앰비언트 롱폼 1편(자체 작곡)",
+     "category": "longform",
      "field_category": "youtube",
-     "revenue_model": "숏폼 조회 → 전자책 링크",
-     "unit_price_or_commission": "동일(채널 성장 단계)",
-     "daily_action": "핵심 문장 1개 → 3장면 구성 → 자막·내레이션 → 업로드 예약",
+     "revenue_model": "유튜브 광고 수익",
+     "unit_price_or_commission": "채널당 1일 1편 · 광고 수익은 시청 시간에 연동",
+     "daily_action": "자체 작곡 트랙 6개 → 1시간 믹스 → 파형·썸네일 → 업로드",
      "needs_signup": "없음",
-     "verify": "길이 30~60초·해상도·자막 정합",
-     "risk": "원문 인용 범위 준수(PD 원문)",
-     "source": "scripts/yt_channels.py · 자체 제작"
+     "verify": "음원 자체 창작·무음 구간 0",
+     "risk": "타인 음원·샘플 라이선스 0건",
+     "source": "scripts/bgm_library.py(자체 작곡) · YouTube 오디오 정책"
     }
    ],
    "contest_first": 7,
@@ -890,7 +822,7 @@
     "approval_required": true,
     "approved": false,
     "deadline_iso": "2026-12-30T23:59:00+09:00",
-    "d_day": "D-12",
+    "d_day": "D-11",
     "assigned_to": [
      "nighthawk"
     ],
@@ -900,10 +832,11 @@
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
    "radar_first": 2,
-   "field_budget_remaining": 29,
+   "field_budget_remaining": 5,
    "needs_external": [
     "NH-11",
-    "NH-30"
+    "NH-30",
+    "NH-25"
    ]
   },
   "dawn": {
@@ -920,9 +853,9 @@
     "dawn-kind-flower-cm-song-2027",
     "DW-01",
     "DW-03",
-    "DW-17",
-    "DW-18",
-    "DW-19"
+    "DW-23",
+    "DW-22",
+    "DW-02"
    ],
    "assigned": 9,
    "items": [
@@ -948,7 +881,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-01T16:59:59+09:00",
-     "d_day": "D-14",
+     "d_day": "D-13",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -980,7 +913,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -1012,7 +945,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -1044,7 +977,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-23",
+     "d_day": "D-22",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -1081,43 +1014,43 @@
      "source": "algora.io payments.md — Stripe 지급, 수수료 0원(플랫폼 참가비 없음)"
     },
     {
-     "id": "DW-17",
-     "title": "글로벌 마이크로 그랜트 1건 — 지원서 초안(영문)",
-     "category": "grant",
-     "field_category": "growth",
-     "revenue_model": "그랜트 수주",
-     "unit_price_or_commission": "건별 $500~$5,000대 · 재단별 상이",
-     "daily_action": "마감 임박 그랜트 3건 요강 확인 → 자격 1:1 대조 → 1건 지원서 초안(대표 승인 대기)",
-     "needs_signup": "없음",
-     "verify": "요강 원문·마감·권리 조항",
-     "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
-     "source": "공개 그랜트 목록(재단 홈페이지 원문)"
-    },
-    {
-     "id": "DW-18",
-     "title": "크몽 외주 상품 1건 등록 — 'AI 전자책 제작 패키지'",
+     "id": "DW-23",
+     "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
      "category": "b2b_outreach",
      "field_category": "growth",
-     "revenue_model": "외주 판매",
-     "unit_price_or_commission": "₩150,000~₩400,000 · 크몽 수수료 별도",
-     "daily_action": "작업 범위·납기·수정 3회 확정 → 포트폴리오 3장 → 등록 폼 제출",
-     "needs_signup": "무료가입",
-     "verify": "샘플이 자체 제작인지·금지 표현 0건",
-     "risk": "1위·최저가·무제한 표현 금지",
-     "source": "kmong.com 판매 가이드"
+     "revenue_model": "자동화 구축 외주",
+     "unit_price_or_commission": "₩500,000~₩2,000,000(범위·산출물 기준)",
+     "daily_action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
+     "needs_signup": "없음",
+     "verify": "제안 범위·산출물·일정이 실제로 가능한지 자체 점검",
+     "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
+     "source": "자체 작성 · 리드 DB(data/b2b-leads.json) 연동"
     },
     {
-     "id": "DW-19",
-     "title": "자체 도구 1개 오픈소스 공개 — 계산기·검증기(MIT)",
-     "category": "open_source",
-     "field_category": "growth",
-     "revenue_model": "평판·유입 → 외주·후원",
-     "unit_price_or_commission": "0원 · GitHub Sponsors는 심사 뒤",
-     "daily_action": "저장소 정리(README·라이선스·예시) → 공개 → 릴리스 노트",
+     "id": "DW-22",
+     "title": "소상공인 지원사업 타깃 리스트(지자체·공공기관) 후보 10건",
+     "category": "growth",
+     "field_category": "",
+     "revenue_model": "지원사업 매칭 → 제안·대행",
+     "unit_price_or_commission": "대행 1건 ₩200,000~ (범위는 협의)",
+     "daily_action": "소상공인마당·지자체 공고에서 접수 중인 사업 10건 확인 → 대상·지원내용·마감 기록",
      "needs_signup": "없음",
-     "verify": "라이선스 파일·비밀키 0건(스캔)",
-     "risk": "회사·고객 코드 포함 금지 · 비밀키 스캔 후 공개",
-     "source": "github.com 무료 공개 저장소"
+     "verify": "공고 원문 링크·접수 기간",
+     "risk": "자격 미확인 상태로 '선정 가능' 단정 금지",
+     "source": "소상공인마당(semas.or.kr) 지원사업 공고 — 공개 목록만 조회"
+    },
+    {
+     "id": "DW-02",
+     "title": "Kaggle 커뮤니티 대회 참가",
+     "category": "hackathon",
+     "field_category": "contest",
+     "revenue_model": "상금·메달",
+     "unit_price_or_commission": "대회별 상금 · 참가 0원",
+     "daily_action": "Playground 1건 제출(베이스라인+개선 1회)",
+     "needs_signup": "무료가입",
+     "verify": "계정·규칙 동의",
+     "risk": "",
+     "source": "kaggle.com 대회 참가 무료 · 상금은 대회별 공고"
     }
    ],
    "contest_first": 4,
@@ -1150,7 +1083,7 @@
     "approval_required": true,
     "approved": false,
     "deadline_iso": "2027-01-01T16:59:59+09:00",
-    "d_day": "D-14",
+    "d_day": "D-13",
     "assigned_to": [
      "dawn",
      "nighthawk"
@@ -1160,8 +1093,8 @@
     "next_action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)",
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
-   "radar_first": 4,
-   "field_budget_remaining": 29,
+   "radar_first": 3,
+   "field_budget_remaining": 5,
    "needs_external": []
   },
   "world": {
@@ -1172,12 +1105,38 @@
    "daily": 3,
    "catalog_count": 5,
    "assigned_ids": [
-    "WD-02",
-    "WD-03",
-    "WD-04"
+    "WD-05",
+    "WD-01",
+    "WD-02"
    ],
    "assigned": 3,
    "items": [
+    {
+     "id": "WD-05",
+     "title": "Payhip·Gumroad·itch 3채널 상품 동기화 점검(가격·재고·링크)",
+     "category": "integration",
+     "field_category": "growth",
+     "revenue_model": "채널 확장(매출 누수 방지)",
+     "unit_price_or_commission": "채널별 수수료 상이(위 요율 참조)",
+     "daily_action": "3채널 상품 목록 대조 → 가격·구성 불일치 0건으로 정리 → 링크 점검표 기록",
+     "needs_signup": "없음",
+     "verify": "3채널 상품 URL·가격 일치",
+     "risk": "중복 등록 시 구성 차이 명시",
+     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인) · itch.io/docs/creators/payments (2026-12-17 확인) · payhip.com/pricing"
+    },
+    {
+     "id": "WD-01",
+     "title": "글로벌 제휴 프로그램 2곳 지원(Payhip·Gumroad 추천 프로그램)",
+     "category": "affiliate_global",
+     "field_category": "affiliate",
+     "revenue_model": "추천 수수료",
+     "unit_price_or_commission": "프로그램별 상이 · 정산 조건 확인",
+     "daily_action": "자격 요건 확인 → 2곳 지원 → 승인 시 링크 배치 위치 확정",
+     "needs_signup": "승인심사",
+     "verify": "프로그램 약관·지급 조건 원문",
+     "risk": "셀프레퍼럴 금지 · 대가성 고지",
+     "source": "payhip.com · gumroad.com 추천 프로그램 안내"
+    },
     {
      "id": "WD-02",
      "title": "영문 1페이지 랜딩 — 퍼블릭 도메인 명저 완역 구독",
@@ -1190,32 +1149,6 @@
      "verify": "라이브 URL·결제 링크 실제 연결",
      "risk": "환불·세금 정책 문구(Gumroad MoR) 표기",
      "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
-    },
-    {
-     "id": "WD-03",
-     "title": "Reddit·Quora 답변 유입 — 고전 읽기 질문 3건",
-     "category": "community",
-     "field_category": "content",
-     "revenue_model": "유입 → 전자책·구독",
-     "unit_price_or_commission": "0원",
-     "daily_action": "질문 3건 선정(자기홍보 규정 확인) → 답변 1건 작성 → 링크는 규정 허용 시만",
-     "needs_signup": "무료가입",
-     "verify": "서브레딧 규정 해당 항목 캡처",
-     "risk": "스팸성 도배 금지 · 규정 위반 시 링크 없이 답변만",
-     "source": "reddit.com 각 서브레딧 규칙 · quora.com 정책"
-    },
-    {
-     "id": "WD-04",
-     "title": "itch.io 무료 에셋 1세트 배포(자체 제작 폰트·패턴) + 후원 링크",
-     "category": "asset",
-     "field_category": "storefront",
-     "revenue_model": "후원·유료 에셋 유입",
-     "unit_price_or_commission": "무료 배포 · 후원 자율(itch 수수료 슬라이더 0~100%, 기본 10%)",
-     "daily_action": "에셋 1세트(사용 허가 명시) → 페이지 작성 → 배포",
-     "needs_signup": "무료가입",
-     "verify": "라이선스 표기·파일 무결성",
-     "risk": "타인 폰트·이미지 포함 금지",
-     "source": "itch.io/docs/creators/payments (2026-12-17 확인)"
     }
    ],
    "contest_first": 0,
@@ -1224,7 +1157,9 @@
    "contest_top": null,
    "radar_first": 0,
    "field_budget_remaining": null,
-   "needs_external": []
+   "needs_external": [
+    "WD-01"
+   ]
   },
   "captain": {
    "key": "captain",
@@ -1234,48 +1169,48 @@
    "daily": 3,
    "catalog_count": 18,
    "assigned_ids": [
-    "CP-18",
-    "CP-01",
-    "CP-02"
+    "CP-03",
+    "CP-04",
+    "CP-05"
    ],
    "assigned": 3,
    "items": [
     {
-     "id": "CP-18",
-     "title": "5일 체험팩 온보딩 메일 3통 문안(가입자 대상)",
-     "category": "trial_pack",
+     "id": "CP-03",
+     "title": "친구초대 바이럴 캠페인",
+     "category": "referral",
      "field_category": "",
-     "revenue_model": "체험 → 유료 전환",
-     "unit_price_or_commission": "Starter $19.99/월(300크레딧) · Pro $49.99/월",
-     "daily_action": "1일차·3일차·5일차 문안 작성 → 실제 기능 1개씩 안내 → 발송은 대표 승인 뒤",
+     "revenue_model": "추천 가입 → 리워드",
+     "unit_price_or_commission": "리워드 정책은 대표 확정 필요",
+     "daily_action": "추천 링크·초대 문구·리워드 안내 1세트 제작",
      "needs_signup": "없음",
-     "verify": "문안에 실제 기능만 기재",
-     "risk": "가입자 외 발송 금지 · 수신 동의 확인",
-     "source": "captain-command 요금제 페이지(자체)"
+     "verify": "리워드 정책 확정",
+     "risk": "리워드 비용 발생 여부 대표 확인",
+     "source": "findly.tools / blastra.io / zuttolaunch.com 디렉터리 제출비 조사 (2026-11~12)"
     },
     {
-     "id": "CP-01",
-     "title": "캡틴 AI 업종별 기능 랜딩(SEO)",
-     "category": "landing",
+     "id": "CP-04",
+     "title": "AI 툴 디렉터리 무료 등록(Future Tools 등)",
+     "category": "directory",
      "field_category": "",
-     "revenue_model": "검색 유입 → 가입",
-     "unit_price_or_commission": "무료 가입 · 상품 매출로 전환",
-     "daily_action": "업종 1개 랜딩(문제→기능→무료체험 CTA) 작성·배포",
-     "needs_signup": "없음",
-     "verify": "—",
+     "revenue_model": "백링크·유입",
+     "unit_price_or_commission": "Future Tools 무료 · Dang.ai 링크백 무료 · TAAFT 월 1회 X 스레드 무료",
+     "daily_action": "디렉터리 1곳 제출 폼 작성(로고·설명·태그)",
+     "needs_signup": "무료가입",
+     "verify": "심사 대기",
      "risk": "",
      "source": "findly.tools / blastra.io / zuttolaunch.com 디렉터리 제출비 조사 (2026-11~12)"
     },
     {
-     "id": "CP-02",
-     "title": "업종별 무료 체험 팩(마트·음식점·학원)",
-     "category": "trial_pack",
+     "id": "CP-05",
+     "title": "Product Hunt 런치",
+     "category": "directory",
      "field_category": "",
-     "revenue_model": "무료 체험 → 유료 전환",
-     "unit_price_or_commission": "체험 0원 · 전환 시 상품가",
-     "daily_action": "업종 1개 체험 팩(템플릿 3종+가이드) 제작·배포",
-     "needs_signup": "없음",
-     "verify": "—",
+     "revenue_model": "런치 유입",
+     "unit_price_or_commission": "게시 0원",
+     "daily_action": "런치 자료(태그라인·갤러리 4장·첫 댓글) 준비",
+     "needs_signup": "무료가입",
+     "verify": "계정 활동 이력 필요",
      "risk": "",
      "source": "findly.tools / blastra.io / zuttolaunch.com 디렉터리 제출비 조사 (2026-11~12)"
     }
@@ -1296,48 +1231,48 @@
    "daily": 3,
    "catalog_count": 12,
    "assigned_ids": [
-    "DJ-02",
-    "DJ-03",
-    "DJ-04"
+    "DJ-05",
+    "DJ-06",
+    "DJ-07"
    ],
    "assigned": 3,
    "items": [
     {
-     "id": "DJ-02",
-     "title": "예·적금 특판 금리 비교 카드",
-     "category": "deposit_compare",
+     "id": "DJ-05",
+     "title": "환율·원자재 지표 요약 카드",
+     "category": "fx_commodity",
      "field_category": "",
-     "revenue_model": "트래픽 → 제휴",
-     "unit_price_or_commission": "0원 · 금융 제휴(고지 필수)",
-     "daily_action": "특판 상품 10건 금리·기간·한도 표 갱신",
+     "revenue_model": "트래픽 → 광고·제휴",
+     "unit_price_or_commission": "0원",
+     "daily_action": "환율·금·유가 전일 대비 표 1건 발행(수치·출처만)",
      "needs_signup": "없음",
-     "verify": "은행연합회 공시 대조",
-     "risk": "가입 권유 표현 0건, 조건·한도 사실만",
+     "verify": "출처 표기",
+     "risk": "",
      "source": "은행연합회 소비자포털 '금리인사이드' 공시 비교"
     },
     {
-     "id": "DJ-03",
-     "title": "배당락·배당 일정 캘린더",
-     "category": "dividend_calendar",
+     "id": "DJ-06",
+     "title": "금리 동향 주간 요약(기준금리·CD·국고채)",
+     "category": "rate_trend",
      "field_category": "",
      "revenue_model": "트래픽 → 광고",
      "unit_price_or_commission": "0원",
-     "daily_action": "배당락 예정 종목·일정 표 1건 갱신(공시 기준)",
+     "daily_action": "주간 금리 표 1건(전주 대비 변화) 발행",
      "needs_signup": "없음",
      "verify": "공시 대조",
-     "risk": "수익률 전망·추천 0건",
-     "source": "dart.fss.or.kr · 38커뮤니케이션 공모주 일정"
+     "risk": "",
+     "source": "은행연합회 소비자포털 '금리인사이드' 공시 비교"
     },
     {
-     "id": "DJ-04",
-     "title": "실적 발표 캘린더",
-     "category": "earnings_calendar",
+     "id": "DJ-07",
+     "title": "정부지원·환급 신청 캘린더",
+     "category": "support_calendar",
      "field_category": "",
-     "revenue_model": "트래픽 → 광고",
+     "revenue_model": "트래픽 → 제휴",
      "unit_price_or_commission": "0원",
-     "daily_action": "이번 주 실적 발표 기업·일정 카드 1건",
+     "daily_action": "이달 신청 일정 표(근로장려금·연말정산 등) 갱신",
      "needs_signup": "없음",
-     "verify": "DART·IR 공시 대조",
+     "verify": "기관 공고 대조",
      "risk": "",
      "source": "dart.fss.or.kr · 38커뮤니케이션 공모주 일정"
     }
@@ -1356,5 +1291,5 @@
  },
  "warnings": [],
  "notes": [],
- "day_index": 3
+ "day_index": 4
 }

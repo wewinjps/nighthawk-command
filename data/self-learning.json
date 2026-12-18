@@ -1,53 +1,53 @@
 {
   "schema": 1,
-  "at": "2026-12-18T00:01:26+09:00",
+  "at": "2026-12-19T00:02:38+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "groq-gptoss-120b",
-      "calls": 152,
-      "ok": 31,
-      "fail": 121,
-      "rate": 0.204,
-      "p50_ms": 2108,
-      "p90_ms": 2609,
+      "calls": 156,
+      "ok": 34,
+      "fail": 122,
+      "rate": 0.218,
+      "p50_ms": 2060,
+      "p90_ms": 2326,
       "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "groq-gptoss-20b",
-      "calls": 234,
-      "ok": 22,
-      "fail": 212,
-      "rate": 0.094,
-      "p50_ms": 1324,
-      "p90_ms": 1640,
+      "calls": 243,
+      "ok": 26,
+      "fail": 217,
+      "rate": 0.107,
+      "p50_ms": 1134,
+      "p90_ms": 1428,
       "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "openrouter-nemotron3-ultra",
-      "calls": 14,
+      "calls": 1,
       "ok": 0,
-      "fail": 14,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "불안정",
+      "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     }
   ],
   "prompt_rules": [
     "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
-    "지난 반려 사유(검수 미달(None))를 반복하지 않는다."
+    "지난 반려 사유(보안 위반:개인정보 · 이메일 주소)를 반복하지 않는다."
   ],
   "rank": [],
   "tune": {
     "schema": 1,
-    "at": "2026-12-18T00:01:26+09:00",
+    "at": "2026-12-19T00:02:38+09:00",
     "demoted": [],
     "promoted": [],
-    "kept": 2
+    "kept": 0
   },
   "actions": [
     {
