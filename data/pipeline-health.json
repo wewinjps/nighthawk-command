@@ -1,21 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-18T23:49:39+09:00",
- "today": "2026-12-18",
- "ok": false,
- "alert_count": 1,
- "alerts": [
-  {
-   "key": "ready_but_zero_today",
-   "level": "high",
-   "why": "키가 연결된 채널인데 오늘 0건: youtube — secrets·env 도달·품질 게이트 확인",
-   "channels": [
-    "youtube"
-   ],
-   "path": "data/external-publish.json",
-   "field": "days.2026-12-18"
-  }
- ],
+ "updated_at": "2026-12-19T00:02:41+09:00",
+ "today": "2026-12-19",
+ "ok": true,
+ "alert_count": 0,
+ "alerts": [],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -32,7 +21,7 @@
   ],
   "ready_count": 4,
   "total_channels": 12,
-  "sent_today_total": 7
+  "sent_today_total": 0
  },
  "channels": {
   "github_pages": {
@@ -128,7 +117,7 @@
    "auto": true,
    "state": "가동",
    "cap": 5,
-   "sent_today": 5,
+   "sent_today": 0,
    "last_ok_at": "2026-12-18T01:38:22+09:00",
    "last_ok_url": "https://telegra.ph/공모전-출품-패키지--배점표를-읽으면-준비-순서가-보인다-12-17",
    "last_try_at": "2026-12-18T01:38:22+09:00",
@@ -161,7 +150,7 @@
    "auto": true,
    "state": "가동",
    "cap": 3,
-   "sent_today": 2,
+   "sent_today": 0,
    "last_ok_at": "",
    "last_ok_url": "",
    "last_try_at": "",
@@ -186,7 +175,7 @@
     "assigned_to": [
      "daebbang"
     ],
-    "d_day": "D-5",
+    "d_day": "D-4",
     "packet": "deliverables/contests/2026-12-17-gling-christmas/",
     "next_action": "대표 승인 대기 — ①플레이뷰 발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③글로미 경로(+500) 사용 승인 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 2027-03-31까지 전체공개+태그 유지"
    },
@@ -197,7 +186,7 @@
     "assigned_to": [
      "nighthawk"
     ],
-    "d_day": "D-12",
+    "d_day": "D-11",
     "packet": "",
     "next_action": "파일럿 1화 v4 「태엽 검안관 EP.1」(5:05.2, 1920×1080 이중자막, -15.05 LUFS, 남자 성우 3역 중후한 성인/중년, 긴장감 연출, 시체·윤태오 외모 전 컷 동일 인물) 완제품 확보 → 디렉터 스튜디오 신청·승인 → 대표 확인·승인 → 12/30 23:59 이전 업로드(제출 임의 금지)"
    },
@@ -209,7 +198,7 @@
      "dawn",
      "nighthawk"
     ],
-    "d_day": "D-14",
+    "d_day": "D-13",
     "packet": "",
     "next_action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)"
    },
@@ -220,48 +209,43 @@
     "assigned_to": [
      "daebbang"
     ],
-    "d_day": "D-72",
+    "d_day": "D-71",
     "packet": "deliverables/contests/레드버튼-보드게임/",
     "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송"
    }
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-18T23:49:36+09:00",
+  "updated_at": "2026-12-19T00:02:38+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-18T23:49:39+09:00",
+   "updated_at": "2026-12-19T00:02:41+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 8,
-   "today": "2026-12-18",
-   "recent_count": 63,
+   "today_count": 0,
+   "today": "2026-12-19",
+   "recent_count": 56,
    "by_platform": {
     "Telegraph": 23,
     "페이스북": 10,
-    "Blogger": 10,
     "인스타그램": 9,
-    "Chroma Awards": 2,
+    "Blogger": 9,
     "DEV.to": 1,
     "미디어스탯 공모": 1,
     "Devpost": 1,
     "틱톡": 1,
-    "Amazon KDP": 1,
-    "리틀리": 1,
-    "Flick": 1,
-    "크몽": 1,
-    "크티": 1
+    "Amazon KDP": 1
    }
   },
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-18T23:48:59+09:00",
+   "updated_at": "2026-12-19T00:01:49+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -271,7 +255,7 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-18T23:48:59+09:00",
+   "updated_at": "2026-12-19T00:01:49+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
@@ -279,7 +263,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-18T23:48:57+09:00",
+   "updated_at": "2026-12-19T00:01:49+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
