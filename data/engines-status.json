@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T00:38:55+09:00",
+  "updated_at": "2026-12-19T00:47:47+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -20,18 +20,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 1015,
-        "ok": 179,
-        "fail": 1476,
+        "avg_ms": 1016,
+        "ok": 180,
+        "fail": 1478,
         "last_error": "",
-        "success_rate": 0.108,
-        "last_ok_at": "2026-12-19T00:21:49+09:00",
-        "last_at": "2026-12-19T00:30:00+09:00",
+        "success_rate": 0.109,
+        "last_ok_at": "2026-12-19T00:39:41+09:00",
+        "last_at": "2026-12-19T00:39:43+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -216.1,
+        "score": -220.6,
         "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2194,
-        "ok": 233,
-        "fail": 1235,
+        "avg_ms": 2195,
+        "ok": 234,
+        "fail": 1238,
         "last_error": "",
         "success_rate": 0.159,
-        "last_ok_at": "2026-12-18T23:57:34+09:00",
-        "last_at": "2026-12-19T00:30:00+09:00",
+        "last_ok_at": "2026-12-19T00:39:42+09:00",
+        "last_at": "2026-12-19T00:39:47+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -116.7,
+        "health": "주의",
+        "score": -2.2,
         "rank": 13,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1131,7 +1131,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.253,
+      "avg_success_rate": 0.259,
       "healthy": 2,
       "live": 21,
       "top5": [
@@ -1149,9 +1149,9 @@
         },
         {
           "key": "groq-gptoss-120b",
-          "score": -116.7,
-          "ms": 2127,
-          "rate": 0.29
+          "score": -2.2,
+          "ms": 2338,
+          "rate": 0.415
         },
         {
           "key": "openrouter-nemotron35-lightning",
@@ -1161,8 +1161,8 @@
         },
         {
           "key": "groq-gptoss-20b",
-          "score": -216.1,
-          "ms": 1304,
+          "score": -220.6,
+          "ms": 1396,
           "rate": 0.149
         }
       ]
@@ -1170,7 +1170,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T00:38:55+09:00",
+    "updated_at": "2026-12-19T00:47:48+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1238,12 +1238,12 @@
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 46
+          "ms": 51
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 94
+          "ms": 86
         }
       ]
     },
@@ -1397,7 +1397,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T00:38:56+09:00",
+    "at": "2026-12-19T00:47:48+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1416,8 +1416,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 10,
-      "waiting_login": 5,
+      "direct_live": 11,
+      "waiting_login": 3,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1441,32 +1441,32 @@
       "필터",
       "발행"
     ],
-    "missing": 471,
+    "missing": 472,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "배당 현금흐름 시트 — 월별 입금 달력"
+        "title": "카드 vs 체크카드 — 공제율보다 중요한 것 (체크리스트 포함)"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다"
+        "title": "배당 현금흐름 시트 — 월별 입금 달력"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "스톡 이미지로 달러 버는 법 — 승인되는 사진의 조건"
+        "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "영문 블로그로 해외 유입 만들기 — 첫 10편 계획"
+        "title": "스톡 이미지로 달러 버는 법 — 승인되는 사진의 조건"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "업무에 쓰는 프롬프트 3단 구조 — 역할·자료·형식 (체크리스트 포함)"
+        "title": "영문 블로그로 해외 유입 만들기 — 첫 10편 계획"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1739,7 +1739,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 101,
+      "pages": 102,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
