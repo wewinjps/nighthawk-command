@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T03:48:27+09:00",
+  "updated_at": "2026-12-19T03:57:35+09:00",
   "engines_total": 42,
   "engines_ready": 28,
   "ai": {
@@ -20,19 +20,19 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 1021,
-        "ok": 186,
-        "fail": 1520,
+        "avg_ms": 1022,
+        "ok": 187,
+        "fail": 1522,
         "last_error": "",
         "success_rate": 0.109,
-        "last_ok_at": "2026-12-19T03:29:21+09:00",
-        "last_at": "2026-12-19T03:38:58+09:00",
+        "last_ok_at": "2026-12-19T03:49:05+09:00",
+        "last_at": "2026-12-19T03:49:06+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -276.6,
-        "rank": 16,
+        "health": "주의",
+        "score": 162.7,
+        "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2190,
-        "ok": 242,
-        "fail": 1275,
+        "avg_ms": 2189,
+        "ok": 243,
+        "fail": 1277,
         "last_error": "",
         "success_rate": 0.16,
-        "last_ok_at": "2026-12-19T03:29:21+09:00",
-        "last_at": "2026-12-19T03:38:58+09:00",
+        "last_ok_at": "2026-12-19T03:49:05+09:00",
+        "last_at": "2026-12-19T03:49:11+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 376.1,
+        "score": 379.9,
         "rank": 11,
         "speed_ms": 455,
         "actor": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -245.9,
-        "rank": 15,
+        "rank": 16,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -146.0,
-        "rank": 14,
+        "rank": 15,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1043,9 +1043,9 @@
         "groq-gptoss-120b",
         "gemini-31-flash-lite",
         "gemini-35-flash-lite",
+        "groq-gptoss-20b",
         "openrouter-nemotron35-lightning",
         "openrouter-muse-ember",
-        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "groq-gptoss-safeguard",
         "groq-allam-2-7b",
@@ -1105,9 +1105,9 @@
         "light": [
           "gemini-31-flash-lite",
           "gemini-35-flash-lite",
+          "groq-gptoss-20b",
           "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
-          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "groq-allam-2-7b",
@@ -1131,14 +1131,14 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.304,
+      "avg_success_rate": 0.325,
       "healthy": 2,
       "live": 21,
       "top5": [
         {
           "key": "groq-gptoss-120b",
-          "score": 376.1,
-          "ms": 2275,
+          "score": 379.9,
+          "ms": 2201,
           "rate": 0.79
         },
         {
@@ -1154,23 +1154,23 @@
           "rate": 0.674
         },
         {
+          "key": "groq-gptoss-20b",
+          "score": 162.7,
+          "ms": 1293,
+          "rate": 0.527
+        },
+        {
           "key": "openrouter-nemotron35-lightning",
           "score": -146.0,
           "ms": 4921,
           "rate": 1.0
-        },
-        {
-          "key": "openrouter-muse-ember",
-          "score": -245.9,
-          "ms": 9743,
-          "rate": 0.491
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T03:48:27+09:00",
+    "updated_at": "2026-12-19T03:57:35+09:00",
     "axes": {
       "성능": {
         "엔진": 21,
@@ -1231,19 +1231,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 146,
+      "ms": 157,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 89
+          "ms": 69
         },
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 134
+          "ms": 137
         }
       ]
     },
@@ -1397,7 +1397,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T03:48:27+09:00",
+    "at": "2026-12-19T03:57:35+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
