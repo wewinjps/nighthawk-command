@@ -13,7 +13,7 @@
   "use strict";
 
   /* 앱마다 관리자 패널이 쓰는 저장 키 이름이 다르다(캡틴 cpt / 대빵 dbg). 둘 다 읽는다. */
-  var KEYS = ["cpt.adm.tok.v1", "dbg.adm.tok.v1"];
+  var KEYS = ["cpt.adm.tok.v1", "dbg.adm.tok.v1", "ngt.adm.tok.v1", "dwn.adm.tok.v1", "fth.adm.tok.v1"];
 
   function token() {
     for (var i = 0; i < KEYS.length; i += 1) {

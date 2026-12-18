@@ -1193,11 +1193,59 @@
     if (errLog.length > 30) errLog.shift();
   });
 
+  /* ── 서버 발급 관리자 토큰 채택 (#47004) ─────────────────────────────
+   * 아이디 없이 관리자 PIN 으로 들어온 경로(js/admin-entry.js)가 이미 서버에서 검증받아 둔
+   * 토큰을 그대로 쓰면, ?adm=1 로 넘어온 뒤 PIN 창을 한 번 더 띄우지 않는다.
+   * 단, 채택은 서버 /api/admin/check 로 유효성이 확인된 토큰만 한다(클라이언트 우회 금지). */
+  function serverCheck(tok) {
+    return fetch(BASE + "/api/admin/check", { headers: { "X-Admin-Token": String(tok || "") }, cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { return !!(j && j.ok); })
+      .catch(function () { return false; });
+  }
+
+  function adopt(tok) {
+    tok = String(tok || "");
+    if (!tok) return Promise.resolve(false);
+    return serverCheck(tok).then(function (ok) {
+      if (!ok) return false;
+      writeJson("sessionStorage", K_TOK, { token: tok, exp: Date.now() + SESSION_MS });
+      setSession();
+      pinMem = "";
+      try {
+        var u = new URL(global.location.href);
+        if (u.searchParams.get("adm") !== "1") {
+          u.searchParams.set("adm", "1");
+          global.history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""));
+        }
+      } catch (e) {}
+      activate();
+      return true;
+    });
+  }
+
+  /* admin-entry.js 가 관리자 PIN 검증에 성공하면 이 훅으로 토큰을 넘긴다(재입력 없음) */
+  global.CPT_ADMIN_OPEN = function (tok) { try { style(); } catch (e) {} return adopt(tok); };
+
   function init() {
     if (!requested()) return;              // 일반 사용자 화면 — 아무것도 만들지 않는다
     style();
     buildLock();
-    if (sessionValid()) { activate(); return; }
+    if (sessionValid() && token()) { activate(); return; }
+    /* 이미 받아 둔 서버 토큰이 있으면 PIN 창 대신 서버 확인부터 — 통과하면 바로 관리자 화면 */
+    var t = token();
+    if (t) {
+      if (els.lock) els.lock.hidden = true;
+      msg("관리자 세션을 확인하는 중…");
+      adopt(t).then(function (ok) {
+        if (ok) return;
+        clearSession(); pinMem = "";
+        if (els.lock) els.lock.hidden = false;
+        showLockCountdown();
+        msg("관리자 세션이 만료되었습니다. PIN 을 다시 넣어 주세요.", "bad");
+      });
+      return;
+    }
     showLockCountdown();
   }
 

@@ -1,9 +1,9 @@
-/* 🔑 입장 코드 — 지인 비번(무제한) · 관리자 비번 (2026-12-17 · #46840·#47004·#47091·#47236)
+/* 🔑 입장 코드 — 지인 모드(무제한 VIP) · 관리자 모드 (2026-12-17 · #47091 · #47236 → 2026-12-18 v2)
  *
  *  · 앱 입구에서 **아이디를 비우고 비밀번호(또는 🔑 입장 코드 칸)에 코드만** 넣으면,
  *    앱은 일반 로그인 대신 서버 `/api/auth/passcode` 로 코드를 보내 검증받는다.
  *      - 지인 코드  → 서버가 그 기기 전용 지인 계정(friend_xxxxxxxx)을 만들거나 찾아
- *                     무제한(VIP) 세션 토큰을 준다. 기기마다 계정이 달라 작업 공간이 섞이지 않는다.
+ *                     무제한(VIP) 세션 토큰을 준다. 관리자 자격은 0(관리자 패널·서버 제어 불가).
  *      - 관리자 코드 → 서버가 관리자 세션 토큰을 준다(가입 없이 관리자 모드).
  *  · 보안: 코드 원문·해시는 프론트에 없다. 판정은 전부 서버(브루트포스 잠금 포함)가 한다.
  *  · 비밀번호 칸이 없는 입구(닉네임·이메일만 받는 앱)에만 '🔑 입장 코드' 칸을 만들어 붙인다.
@@ -13,6 +13,9 @@
  *        대화·지시를 받는 폼에는 절대 붙이지 않는다(입력창이 반토막 나던 원인).
  *     ② 이미 로그인했거나 관리자 모드(adm-ok)·지인 모드(vip-mode)면 아무것도 주입하지 않는다.
  *     ③ 입구 판정은 화이트리스트(#gateForm·#loginForm·.gate-form·[data-gate]·게이트 화면 안)로만 한다.
+ *
+ *  ⚠️ 2026-12-18 v2 — 지인 모드는 그 자리에서 VIP 무제한(앱별 credits.setVip + vip.passKey)을 켜고,
+ *     같은 기기에 남은 관리자 토큰은 지운다. 관리자 모드만 관리자 패널로 간다.
  *
  *  설치: <script src="js/admin-entry.js"></script>
  */
@@ -60,14 +63,40 @@
     var tok = String(res.token || "");
     if (!tok) return false;
     var exp = Date.now() + (Number(res.expires_in) || 315360000) * 1000;
-    try { localStorage.setItem(SESS_KEY, JSON.stringify({ token: tok, exp: exp, mode: "friend", id: acc.id || "" })); } catch (e) {}
+    /* 순서 주의: 계정 증표(AUTH_KEY)를 먼저 심어야 계정 네임스페이스(cpt.a.<id>.*)가 켜진 뒤에
+       세션·VIP 패스가 그 계정 공간에 들어간다(캡틴 AI store-ns.js). */
     try { localStorage.setItem(AUTH_KEY, JSON.stringify({ token: tok, id: acc.id || "", nick: acc.nick || "지인", vip: true, plan: "friend", at: Date.now() })); } catch (e) {}
+    try { localStorage.setItem(SESS_KEY, JSON.stringify({ token: tok, exp: exp, mode: "friend", vip: true, id: acc.id || "" })); } catch (e) {}
     try {
       var userKey = (C.storage && C.storage.user) || "cpt.user.v1";
       localStorage.setItem(userKey, JSON.stringify({ nick: acc.nick || "지인", at: Date.now(), vip: true }));
     } catch (e) {}
-    try { sessionStorage.setItem("cpt.boot.done.v1", "1"); sessionStorage.setItem("cpt.intro.skip.v1", "1"); } catch (e) {}
-    try { document.body.classList.add("vip-mode", "friend-mode"); } catch (e) {}
+    /* 지인 모드 = VIP 무제한 — 앱마다 다른 VIP 패스 키(C.vip.passKey)와 크레딧 원장에 바로 반영한다.
+       관리자 자격은 0 — 관리자 토큰·패널은 절대 켜지 않는다. */
+    try {
+      var vk = (C.vip && C.vip.passKey) || "";
+      if (vk) localStorage.setItem(vk, "1");
+      if (global.CPT_CREDITS && global.CPT_CREDITS.setVip) global.CPT_CREDITS.setVip(true);
+      if (global.CPT_VIP && global.CPT_VIP.paint) global.CPT_VIP.paint();
+      global.dispatchEvent(new Event("cpt:vip"));
+    } catch (e) {}
+    /* 같은 기기에 남아 있던 관리자 자격은 지운다 — 지인 모드에서 관리자 패널이 열리면 안 된다 */
+    try {
+      var rawDel = (global.CPT_NS && global.CPT_NS.rawDel) ? global.CPT_NS.rawDel : function (k) { try { localStorage.removeItem(k); } catch (e2) {} };
+      rawDel(KEYS.token);
+      ["cpt.adm.tok.v1", "dbg.adm.tok.v1", "ngt.adm.tok.v1", "dwn.adm.tok.v1", "fth.adm.tok.v1",
+       "cpt.adm.sess.v1", "dbg.adm.sess.v1", "ngt.adm.sess.v1", "dwn.adm.sess.v1", "fth.adm.sess.v1"]
+        .forEach(function (k) {
+          try { sessionStorage.removeItem(k); } catch (e3) {}
+          try { rawDel(k); } catch (e4) {}
+        });
+    } catch (e) {}
+    try {
+      var pre = String((C.storage && C.storage.user) || "cpt.user.v1").split(".")[0] || "cpt";
+      sessionStorage.setItem(pre + ".boot.done.v1", "1"); sessionStorage.setItem(pre + ".intro.skip.v1", "1");
+      sessionStorage.setItem("cpt.boot.done.v1", "1"); sessionStorage.setItem("cpt.intro.skip.v1", "1");
+    } catch (e) {}
+    try { document.body.classList.add("vip-mode", "friend-mode"); document.body.classList.remove("adm-ok", "admin"); } catch (e) {}
     try { global.dispatchEvent(new CustomEvent("cpt:friend", { detail: { token: tok, account: acc } })); } catch (e) {}
     try { if (global.CPT_SCREENS && global.CPT_SCREENS.closeSheets) global.CPT_SCREENS.closeSheets(); } catch (e) {}
     if (opts.reload !== false) setTimeout(function () { try { global.location.reload(); } catch (e) {} }, 120);
@@ -292,9 +321,22 @@
     } catch (e) {}
   }
 
+  /* 지금 이 기기의 입장 모드 — "admin" | "friend" | null (화면·검증용, 자격 판정은 서버가 한다) */
+  function mode() {
+    try {
+      if (localStorage.getItem(KEYS.token)) return "admin";
+      if (document.body && document.body.classList && document.body.classList.contains("adm-ok")) return "admin";
+      var a = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+      if (a && a.token && a.vip) return "friend";
+      if (document.body && document.body.classList &&
+          (document.body.classList.contains("vip-mode") || document.body.classList.contains("friend-mode"))) return "friend";
+    } catch (e) {}
+    return null;
+  }
+
   global.CPT_ADMIN_ENTRY = { install: install, passcode: passcode, verify: passcode, check: check,
                              enter: enter, enterFriend: enterFriend, device: device, KEYS: KEYS,
-                             SESS_KEY: SESS_KEY, isGate: isGate, signedIn: signedIn, cleanup: cleanup };
+                             SESS_KEY: SESS_KEY, isGate: isGate, signedIn: signedIn, cleanup: cleanup, mode: mode };
 
   /* 설치 스크립트만 넣으면 바로 동작 — 앱 이름은 경로 첫 조각(없으면 hostname) */
   function auto() {

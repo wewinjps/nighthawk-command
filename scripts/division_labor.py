@@ -181,8 +181,8 @@ def validate(div: dict, G) -> list[dict]:
     fl = surfaces.get("faith_lite") or {}
     if fl and fl.get("kind") and ("에이전트 루프 없음" not in str(fl.get("kind"))):
         bad.append({"rule": "faith_lite_kind", "why": "믿음②(앱 내장)는 에이전트 루프 없는 경량·고속으로 명시해야 함"})
-    if surfaces.get("night") and "100458" not in json.dumps(surfaces.get("night"), ensure_ascii=False):
-        bad.append({"rule": "night_lock", "why": "나이트 잠금 공간은 관리자 PIN(100458) 표기가 있어야 함"})
+    if surfaces.get("night") and ("관리자 PIN" not in json.dumps(surfaces.get("night"), ensure_ascii=False) and "관리자 코드" not in json.dumps(surfaces.get("night"), ensure_ascii=False)):
+        bad.append({"rule": "night_lock", "why": "나이트 잠금 공간은 관리자 코드(해시 검증) 표기가 있어야 함"})
     return bad
 
 

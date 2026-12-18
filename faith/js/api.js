@@ -50,10 +50,13 @@
     return fetch(url, {
       method: "POST",
       cache: "no-store",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Proxy-Token": C.api.token
-      },
+      headers: (function () {
+        var h = { "Content-Type": "application/json", "X-Proxy-Token": C.api.token };
+        try { var tk = global.CPT_AUTH && global.CPT_AUTH.token ? global.CPT_AUTH.token() : ""; if (tk) h["Authorization"] = "Bearer " + tk; } catch (e) {}
+        /* 가입 없는 관리자 모드 · 지인 모드 — 서버가 발급한 토큰을 함께 보낸다(검증은 서버가 한다) */
+        try { if (global.CPT_ADMIN_HDR) h = global.CPT_ADMIN_HDR.add(h); } catch (e) {}
+        return h;
+      })(),
       body: JSON.stringify(body),
       signal: ctrl.signal
     }).then(function (res) {
