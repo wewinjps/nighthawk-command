@@ -1,36 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-18",
-  "updated_at": "2026-12-18T09:58:25+09:00",
+  "updated_at": "2026-12-18T10:07:23+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-18T03:21:52+09:00",
-      "slot": 201,
-      "runner": "github-actions",
-      "items": 1,
-      "counts": {
-        "growth": 1,
-        "total": 1
-      },
-      "quality": {
-        "scored": 1,
-        "passed": 1,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 1,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-18T03:28:02+09:00",
       "slot": 208,
@@ -1327,6 +1300,34 @@
         "⑩ 글로벌 달러 틈새 7곳": 1,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-18T10:07:23+09:00",
+      "slot": 607,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 1,
+        "growth": 1,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 1,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -2439,21 +2440,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-18T01:48:15+09:00",
-      "key": "round:2026-12-18:108",
+      "key": "live:2026-12-18:catalog:607",
+      "at": "2026-12-18T10:07:23+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #108 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50105217486",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 150종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-18T01:53:31+09:00",
       "key": "round:2026-12-18:113",
@@ -3161,9 +3164,43 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50196861794",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-18T10:07:23+09:00",
+      "key": "round:2026-12-18:607",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #607 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50198157200",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-18T10:06:44+09:00",
+      "category": "growth",
+      "track": "💵 달러 틈새 · dealwork",
+      "title": "🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 7,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
     {
       "at": "2026-12-18T08:47:37+09:00",
       "category": "growth",
@@ -3183,28 +3220,6 @@
       "rounds": 28,
       "actor": "피클",
       "made_by": "나이트"
-    },
-    {
-      "at": "2026-12-18T08:08:05+09:00",
-      "category": "growth",
-      "track": "💵 달러 틈새 · dealwork",
-      "title": "🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 100,
-      "safety": {
-        "daily": "1일 1건",
-        "gap": "최소 30분",
-        "dedupe": "같은 문구·이미지 반복 금지",
-        "legal": "자체 제작·출처 표기·대가성 고지"
-      },
-      "status": "로그인 필요",
-      "rounds": 6,
-      "actor": "피클",
-      "made_by": "나이트",
-      "blocked": "제안 메일",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
       "at": "2026-12-18T07:15:26+09:00",
@@ -3771,6 +3786,26 @@
       "made_by": "캡틴"
     },
     {
+      "at": "2026-12-18T10:06:55+09:00",
+      "category": "content",
+      "track": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+      "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 85,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
       "at": "2026-12-18T08:38:08+09:00",
       "category": "content",
       "track": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
@@ -3873,21 +3908,21 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 80,
+    "done": 81,
     "done_exec": 5,
     "done_auto": 60,
-    "queued": 33,
+    "queued": 34,
     "direct_live": 3,
     "blocked_login": 18,
-    "produced": 145,
-    "produced_rounds": 145,
-    "rounds_sum_raw": 106,
+    "produced": 147,
+    "produced_rounds": 147,
+    "rounds_sum_raw": 107,
     "published": 9,
     "listed": 8,
     "pending_field": 43,
-    "quality_checked": 106,
-    "quality_pass": 106,
-    "queue_cards": 36,
-    "queue_quality_pass": 32
+    "quality_checked": 107,
+    "quality_pass": 107,
+    "queue_cards": 37,
+    "queue_quality_pass": 33
   }
 }
