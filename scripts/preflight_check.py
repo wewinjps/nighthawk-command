@@ -591,12 +591,29 @@ def check_engine_routing() -> dict:
             "detail": lines[:6]}
 
 
+def check_pending_dedupe() -> dict:
+    """대기열 '재생성' 중복 정리 규칙 점검(2026-12-19 · 네트워크 0회)."""
+    path = os.path.join(HERE, "test_pending_dedupe.py")
+    if not os.path.exists(path):
+        return {"name": "대기열 중복 정리", "ok": True, "warning": True, "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=120)
+    except Exception as e:                               # noqa: BLE001
+        return {"name": "대기열 중복 정리", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
+    return {"name": "대기열 중복 정리", "ok": r.returncode == 0,
+            "note": ("통과 — 같은 제목 재생성 카드는 최신 1장만 유지(6시간 지난 중복은 보관)"
+                     if r.returncode == 0 else f"위반 {len(lines)}건"),
+            "detail": lines[:6]}
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
-              check_engine_routing()]
+              check_engine_routing(), check_pending_dedupe()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

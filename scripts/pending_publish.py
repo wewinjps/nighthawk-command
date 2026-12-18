@@ -609,6 +609,24 @@ def build(content: dict | None = None) -> dict:
             _archive(old.pop(pid), archive, why, now)
             archived_now += 1
 
+    # ── 2-0. 같은 제목 '재생성' 카드 중복 정리 (2026-12-19) ──
+    #   품질 게이트 미달 카드는 회차마다 같은 제목으로 새 id(ap-…)로 다시 쌓인다
+    #   (실측: 에임무비 패키지 13장 · 양동시장 6장 — 429·검수 대기가 아니라 중복 누적).
+    #   '재생성'은 승인·발행 대상이 아니므로, 제목·채널이 같은 것 중 최신 1장만 남기고
+    #   6시간 지난 오래된 시도는 이유와 함께 보관한다(최근 시도는 이번 회차 처리용으로 남긴다).
+    regen = sorted((x for x in old.values() if x.get("status") == "재생성" and not x.get("pickle_reviewed")),
+                   key=lambda x: -_ts(x.get("created_at")))
+    seen_regen: dict = {}
+    for x in regen:
+        rk = (x.get("platform_key"), re.sub(r"\s+", " ", str(x.get("title") or "")).strip())
+        age_h = (now.timestamp() - _ts(x.get("created_at"))) / 3600 if _ts(x.get("created_at")) else 0
+        if rk in seen_regen and age_h > 6:
+            _archive(old.pop(x["id"], x), archive,
+                     f"같은 제목 재생성 중복({int(age_h)}시간 경과) — 최신 카드만 유지", now)
+            archived_now += 1
+            continue
+        seen_regen.setdefault(rk, x)
+
     # ── 2. 같은 채널·같은 문구 중복 정리(최신 것만 남긴다) ──
     newest_first = sorted((x for x in old.values() if x.get("status") in ("대기", PICKLE_REVIEW_STATUS)),
                           key=lambda x: -_ts(x.get("created_at")))
