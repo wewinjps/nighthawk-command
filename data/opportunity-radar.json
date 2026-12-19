@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-19",
- "generated_at": "2026-12-19T09:14:41+09:00",
+ "generated_at": "2026-12-19T09:19:45+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,21 +17,21 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 171,
-  "scored": 171,
+  "scanned": 170,
+  "scored": 170,
   "top": 30,
-  "contest": 11,
-  "work": 19
+  "contest": 10,
+  "work": 20
  },
  "by_app": {
   "대빵": 4,
   "나이트호크": 2,
-  "새벽엔진": 4,
+  "새벽엔진": 3,
   "믿음": 1,
   "dawn": 15,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 1
+  "daebbang": 2
  },
  "field_remaining": {
   "daebbang": 0,
@@ -56,7 +56,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 3,000,000원 · 마감 2026-12-23",
-   "action": "대표 승인 대기 — ①플레이뷰 발행 승인(남성향·전체공개·전체이용가·2026크리스마스 태그) ②글링 로그인·본인인증(대표 명의) ③글로미 경로(+500) 사용 승인 → 승인 후 05-제출-방법-및-승인-요청.md 순서로 12/23 23:59 이전 발행(권장 12/18~12/20), 20",
+   "action": "임시저장 확보(2026-12-19): 소개·프롬프트·캐릭터(7장)·이미지(배경6·상황4)·시작사건 2개·변수 6·로어북 4항목·상태창 완료. 남은 일: 사건 흐름 연결 22개(현재 E7→T2만), 로어북 5~9번, 상세 이미지 토큰 6곳 교체, (선택)효과음·커스텀 씬 → 전체 미리보기",
    "risk": "",
    "score": 87
   },
@@ -96,27 +96,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 39,000,000원 · 마감 2026-12-30",
-   "action": "파일럿 1화 v4 「태엽 검안관 EP.1」(5:05.2, 1920×1080 이중자막, -15.05 LUFS, 남자 성우 3역 중후한 성인/중년, 긴장감 연출, 시체·윤태오 외모 전 컷 동일 인물) 완제품 확보 → 디렉터 스튜디오 신청·승인 → 대표 확인·승인 → 12/30 23:59 이",
-   "risk": "",
-   "score": 84
-  },
-  {
-   "id": "omni-tokyo-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
-   "category": "contest",
-   "deadline_iso": "2027-01-01T16:59:59+09:00",
-   "value": 4650000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 4,650,000원 · 마감 2027-01-01",
-   "action": "기출품작 영문 자막·해상도·타콘트랙트 재확인 → FilmFreeway 가입·제출(승인 후)",
+   "action": "2026-12-19 07:55 디렉터 프로필(CAPTAIN AI STUDIO) 등록 제출 완료 → 운영팀 확인 메일 대기(Gmail 확인 결과 아직 미도착). 메일 도착 시 작품 관리·출품작 관리 잠금 해제 → 「태엽 검안관 EP.1」 v4(305.23초·1920×1080·한/영 이중자",
    "risk": "",
    "score": 84
   },
@@ -677,13 +657,34 @@
    "action": "대빵=전자책·템플릿 1종을 출품 규격(이름·한 줄 소개·URL·분야·AI 사용)으로 정리, 믿음=무료 웹툴/사이드 프로젝트 1종을 같은 폼으로 정리 → 대표 승인 후 출품",
    "risk": "",
    "score": 63
+  },
+  {
+   "id": "DB-07",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "채용·면접 질문 은행 + 평가 시트",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 25650.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "HR 템플릿 판매 · 단가/수수료 $19 · Payhip 무료플랜 5% + PG",
+   "action": "직군 3개 질문 세트 + 평가표 → Payhip 상품 등록(무료플랜)",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 63
   }
  ],
  "top_ids": [
   "gling-christmas-scenario-2026",
   "dobogo-ai-series-ep02-2027",
   "dobogo-ai-series-awards-2027",
-  "omni-tokyo-2027",
   "aimmovie-ai-film-2027",
   "adobaro-beyond-imagination-2027",
   "norc-fact-forward-2027",
@@ -709,7 +710,8 @@
   "DW-23",
   "DW-16",
   "DW-12",
-  "cheotseon-ai-debut-2027"
+  "cheotseon-ai-debut-2027",
+  "DB-07"
  ],
- "updated_at": "2026-12-19T09:14:41+09:00"
+ "updated_at": "2026-12-19T09:19:45+09:00"
 }
