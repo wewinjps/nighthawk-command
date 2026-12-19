@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T12:38:47+09:00",
+  "updated_at": "2026-12-19T12:48:24+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T12:38:47+09:00",
+    "updated_at": "2026-12-19T12:48:24+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1243,7 +1243,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 10,
     "providers": [
       "Aurora",
@@ -1258,24 +1258,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T12:29:27+09:00",
+      "at": "2026-12-19T12:39:52+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
+      "brain_count": 1,
       "pool_count": 10,
       "fused_by": {
         "key": "gemini-flash-lite-latest"
       },
-      "verify_score": 95,
+      "verify_score": 98,
       "reality_score": null,
-      "ms": 22000,
-      "chars": 1154,
+      "ms": 32583,
+      "chars": 1808,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 2272
+          "ms": 3581
         }
       ]
     },
@@ -1427,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T12:38:47+09:00",
+    "at": "2026-12-19T12:48:24+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [

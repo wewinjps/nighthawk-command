@@ -1,36 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T12:38:47+09:00",
+  "updated_at": "2026-12-19T12:48:24+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-19T06:09:22+09:00",
-      "slot": 369,
-      "runner": "github-actions",
-      "items": 2,
-      "counts": {
-        "content": 2,
-        "total": 2
-      },
-      "quality": {
-        "scored": 2,
-        "passed": 2,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 2,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 1,
-        "⑧ 글로벌 무인자동화 발굴": 1,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-19T06:19:04+09:00",
       "slot": 379,
@@ -1276,6 +1249,33 @@
     {
       "at": "2026-12-19T12:38:47+09:00",
       "slot": 758,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 2,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 2,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-19T12:48:24+09:00",
+      "slot": 768,
       "runner": "github-actions",
       "items": 2,
       "counts": {
@@ -2743,21 +2743,23 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-    }
-  ],
-  "auto": [
+    },
     {
-      "at": "2026-12-19T04:18:49+09:00",
-      "key": "round:2026-12-19:258",
+      "key": "live:2026-12-19:catalog:768",
+      "at": "2026-12-19T12:48:24+09:00",
       "kind": "자동",
       "actor": "나이트",
       "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #258 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50369553845",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    }
+  ],
+  "auto": [
     {
       "at": "2026-12-19T04:31:18+09:00",
       "key": "round:2026-12-19:271",
@@ -3465,6 +3467,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50438583786",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-19T12:48:24+09:00",
+      "key": "round:2026-12-19:768",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #768 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50439514631",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -3484,7 +3498,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 4,
+      "rounds": 5,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
@@ -3506,7 +3520,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 4,
+      "rounds": 5,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://telegra.ph/부가세-신고-준비-체크리스트--1월-25일-전-18항목-12-15",
@@ -3598,7 +3612,7 @@
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://telegra.ph/월세-정산-계산-시트--관리비공과금중개수수료-한-번에-12-15",
-      "done_at": "2026-12-19T09:44:03+09:00",
+      "done_at": "2026-12-19T09:53:07+09:00",
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
@@ -3981,14 +3995,14 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 104,
+    "done": 105,
     "done_exec": 7,
     "done_auto": 60,
     "queued": 11,
     "direct_live": 13,
     "blocked_login": 4,
-    "produced": 175,
-    "produced_rounds": 175,
+    "produced": 177,
+    "produced_rounds": 177,
     "rounds_sum_raw": 96,
     "published": 12,
     "listed": 12,
