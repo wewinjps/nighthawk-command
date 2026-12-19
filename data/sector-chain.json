@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T01:18:31+09:00",
+  "updated_at": "2026-12-20T01:29:20+09:00",
   "run": {
-    "id": "50509944364",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50509944364",
+    "id": "50510982437",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50510982437",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -30,7 +30,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:17:57+09:00",
+      "last_at": "2026-12-20T01:28:40+09:00",
       "note": "",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:17:57+09:00",
+      "last_at": "2026-12-20T01:28:40+09:00",
       "note": "",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -58,12 +58,12 @@
       "owner": "새벽엔진",
       "stage": "track:contests → 발행 대기열(접수는 피클)",
       "track": "contests",
-      "state": "완료",
+      "state": "이월",
       "ok": true,
-      "count": 1,
-      "target": 1,
-      "last_at": "2026-12-20T01:18:06+09:00",
-      "note": "1건",
+      "count": 2,
+      "target": 3,
+      "last_at": "2026-12-20T01:28:56+09:00",
+      "note": "2/3건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -76,10 +76,10 @@
       "track": "affiliate",
       "state": "완료",
       "ok": true,
-      "count": 0,
-      "target": 0,
-      "last_at": "2026-12-20T01:17:59+09:00",
-      "note": "",
+      "count": 1,
+      "target": 1,
+      "last_at": "2026-12-20T01:28:57+09:00",
+      "note": "1건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:17:59+09:00",
+      "last_at": "2026-12-20T01:28:41+09:00",
       "note": "",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -126,7 +126,7 @@
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-20T01:17:57+09:00",
+      "last_at": "2026-12-20T01:28:53+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -200,7 +200,7 @@
     ]
   },
   "pipeline": {
-    "produced_this_round": 1,
+    "produced_this_round": 3,
     "live_pages_this_round": 3,
     "live_pages_by_type": {
       "tool": 0,
@@ -212,7 +212,7 @@
     "queued_needs_login": 2,
     "blocked_for_pickle": 1,
     "posted_today": 4,
-    "done_queue_today": 17,
+    "done_queue_today": 18,
     "direct_live_today": 4,
     "sns_posted_today": 2,
     "pop_cadence": "주 1회",
@@ -222,6 +222,13 @@
   },
   "gaps": [
     {
+      "key": "contest",
+      "type": "no_output",
+      "owner": "새벽엔진",
+      "why": "이번 회차 2/3건",
+      "how": "생산 모듈 게이트(TOP50·개인 차단)에서 걸렸는지 finalize 로그 확인"
+    },
+    {
       "key": "funding",
       "type": "no_output",
       "owner": "새벽엔진",
@@ -230,22 +237,22 @@
     }
   ],
   "next": {
-    "key": "funding",
+    "key": "contest",
     "owner": "새벽엔진",
-    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
+    "why": "2/3건"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-20T01:18:31+09:00",
+    "last_round_at": "2026-12-20T01:29:20+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 12.4,
-    "avg_gap_min": 7.6,
+    "avg_gap_min": 7.9,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
   "guards": {
-    "checked": 1,
+    "checked": 3,
     "personal_leaks": 0,
     "promo_leaks": 0,
     "samples": [],

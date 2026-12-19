@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T01:18:31+09:00",
+  "updated_at": "2026-12-20T01:29:20+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -424,16 +424,16 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 38,
+        "fail": 39,
         "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.026,
+        "success_rate": 0.025,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T01:14:12+09:00",
+        "last_at": "2026-12-20T01:19:11+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -3093.2,
+        "score": -3093.3,
         "rank": 31,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -1203,7 +1203,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T01:18:31+09:00",
+    "updated_at": "2026-12-20T01:29:20+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1264,14 +1264,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 323,
+      "ms": 526,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
           "model": "gemma-4-31b-it",
-          "ms": 311
+          "ms": 445
         }
       ]
     },
@@ -1425,7 +1425,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T01:18:31+09:00",
+    "at": "2026-12-20T01:29:20+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1439,8 +1439,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 16,
-      "waiting_login": 3,
+      "direct_live": 17,
+      "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1464,32 +1464,32 @@
       "필터",
       "발행"
     ],
-    "missing": 481,
+    "missing": 482,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식"
+        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
+        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ"
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "13월의 월급 체크리스트 A4 — 12월에 할 일 12개"
+        "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "견적서·거래명세서 자동 생성 엑셀 3종 — 부가세 자동"
+        "title": "13월의 월급 체크리스트 A4 — 12월에 할 일 12개"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1762,7 +1762,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 111,
+      "pages": 112,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1774,9 +1774,10 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 1,
+    "total": 3,
     "by_category": {
-      "total": 0
+      "contest": 1,
+      "total": 1
     }
   },
   "rules": [
