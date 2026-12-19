@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T09:10:16+09:00",
+ "updated_at": "2026-12-19T09:14:41+09:00",
  "run": {
-  "id": "50415524789",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50415524789",
-  "event": "workflow_dispatch",
+  "id": "50416002713",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50416002713",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,72 +26,53 @@
    "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
    "before": 88,
    "after": 88,
-   "retries": 5,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 92→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→95"
    ],
    "missing": [
-    "본문 1200자 미만(950자)",
-    "1등 프리미엄 미달 — 추상적 "
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 92,
-    "score_after": 95,
-    "gain": 3,
-    "revised": true,
-    "ms": 40130
-   }
-  },
-  {
-   "id": "ap-20261217-0473-12170752",
-   "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
-   "before": 88,
-   "after": 88,
-   "retries": 4,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 98→98"
-   ],
-   "missing": [
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
-    "1등 프리미엄 미달 — 추상적 "
+    "본문 1200자 미만(936자)",
+    "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-35-flash-lite",
+    "verifier": "gemini-flash-lite-latest",
     "score_draft": 98,
-    "score_after": 98,
-    "gain": 0,
+    "score_after": 95,
+    "gain": -3,
     "revised": true,
-    "ms": 29017
+    "ms": 13504
+   }
+  },
+  {
+   "id": "ap-20261217-0473-12170752",
+   "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
+   "before": 88,
+   "after": 92,
+   "retries": 5,
+   "outcome": "재시도 상한(3회) — 보류",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+   ],
+   "missing": [
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "본문 링크 1개 — 2개 이상"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0368-12170552",
-   "at": "2026-12-19T06:23:16+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(951자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "pp-20261219-0001-coup-0-12190000",
-   "at": "2026-12-19T06:29:16+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "ap-20261217-0368-12170552",
    "at": "2026-12-19T06:29:16+09:00",
@@ -319,6 +300,18 @@
    "at": "2026-12-19T09:10:04+09:00",
    "after": 88,
    "why": "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
+  },
+  {
+   "id": "ap-20261217-0419-12170657",
+   "at": "2026-12-19T09:14:20+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(936자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0473-12170752",
+   "at": "2026-12-19T09:14:41+09:00",
+   "after": 92,
+   "why": "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상"
   }
  ],
  "retries": {
@@ -376,8 +369,8 @@
   "ap-20261217-0368-12170552": 75,
   "ap-20261217-0379-12170552": 12,
   "pp-20261219-0001-coup-0-12190000": 64,
-  "ap-20261217-0419-12170657": 5,
-  "ap-20261217-0473-12170752": 4
+  "ap-20261217-0419-12170657": 6,
+  "ap-20261217-0473-12170752": 5
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -386,9 +379,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 206,
+   "count": 207,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T09:10:16+09:00"
+   "last": "2026-12-19T09:14:41+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -441,5 +434,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 40.2
+ "secs": 34.4
 }
