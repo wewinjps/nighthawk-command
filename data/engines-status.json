@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T21:14:52+09:00",
+  "updated_at": "2026-12-19T21:19:19+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23555,
         "ok": 186,
-        "fail": 390,
+        "fail": 392,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
-        "success_rate": 0.323,
+        "success_rate": 0.322,
         "last_ok_at": "2026-12-15T06:20:12+09:00",
-        "last_at": "2026-12-19T21:09:30+09:00",
+        "last_at": "2026-12-19T21:15:52+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1397.0,
+        "score": -1397.3,
         "rank": 26,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -432,8 +432,8 @@
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
-        "health": "쿨다운",
-        "score": -3654.1,
+        "health": "불안정",
+        "score": -3054.1,
         "rank": 32,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 7474,
         "ok": 13,
-        "fail": 10,
+        "fail": 12,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.565,
+        "success_rate": 0.52,
         "last_ok_at": "2026-12-19T20:48:55+09:00",
-        "last_at": "2026-12-19T21:00:26+09:00",
+        "last_at": "2026-12-19T21:15:55+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
-        "health": "주의",
-        "score": 233.8,
+        "health": "불안정",
+        "score": 213.2,
         "rank": 14,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1056,7 +1056,8 @@
       "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-gemma-4-26b",
-      "gemini-36-flash"
+      "gemini-36-flash",
+      "gemini-gemma-4-31b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -1098,8 +1099,7 @@
         "openrouter-auto-free",
         "gemini-37-flash",
         "gemini-flash-latest",
-        "gemini-38-flash",
-        "gemini-gemma-4-31b"
+        "gemini-38-flash"
       ],
       "tiers": {
         "1": [
@@ -1166,8 +1166,8 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.275,
-      "healthy": 8,
+      "avg_success_rate": 0.269,
+      "healthy": 9,
       "live": 22,
       "top5": [
         {
@@ -1190,9 +1190,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 233.8,
-          "ms": 5651,
-          "rate": 0.516
+          "score": 213.2,
+          "ms": 3335,
+          "rate": 0.38
         },
         {
           "key": "openrouter-nemotron35-lightning",
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T21:14:52+09:00",
+    "updated_at": "2026-12-19T21:19:19+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1244,8 +1244,8 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 3,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "heavy_brains": 4,
     "providers": [
       "Aurora",
       "Google"
@@ -1259,24 +1259,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T21:11:38+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 4,
-      "fused_by": {
-        "key": "gemini-gemma-4-26b"
-      },
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 147380,
-      "chars": 1804,
-      "note": "",
+      "ms": 2930,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 10007
+          "ms": 2893
         }
       ]
     },
@@ -1428,7 +1426,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T21:14:52+09:00",
+    "at": "2026-12-19T21:19:19+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
