@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T22:40:42+09:00",
+  "updated_at": "2026-12-19T22:42:37+09:00",
   "items": [
+    {
+      "at": "2026-12-19T22:42:37+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 2674,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T22:40:53+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 11387,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-19T22:40:42+09:00",
       "engine": "gemini-gemma-4-26b",
@@ -3582,24 +3600,6 @@
       "ms": 1842,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T04:50:10+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": true,
-      "ms": 1166,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T04:39:18+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 51,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
       "stage": "gen"
     }
   ]

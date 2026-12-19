@@ -155,11 +155,11 @@
   },
   "gemini-gemma-4-31b": {
     "ok": 1,
-    "fail": 21,
+    "fail": 23,
     "avg_ms": 55992,
-    "last_error": "",
-    "success_rate": 0.045,
-    "last_at": "2026-12-15T05:50:11+09:00",
+    "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+    "success_rate": 0.042,
+    "last_at": "2026-12-19T22:42:34+09:00",
     "last_ok_at": "2026-12-13T18:08:21+09:00",
     "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
@@ -272,14 +272,14 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 23,
-    "fail": 28,
-    "avg_ms": 8527,
-    "last_ok_at": "2026-12-19T22:30:49+09:00",
-    "success_rate": 0.451,
-    "last_at": "2026-12-19T22:30:49+09:00",
-    "quality": "ok",
-    "last_error": "",
+    "ok": 24,
+    "fail": 29,
+    "avg_ms": 8646,
+    "last_ok_at": "2026-12-19T22:40:53+09:00",
+    "success_rate": 0.453,
+    "last_at": "2026-12-19T22:42:37+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   }
