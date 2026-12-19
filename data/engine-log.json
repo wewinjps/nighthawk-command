@@ -1,7 +1,34 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T20:39:33+09:00",
+  "updated_at": "2026-12-19T20:40:19+09:00",
   "items": [
+    {
+      "at": "2026-12-19T20:40:19+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 60058,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T20:40:15+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 3085,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T20:39:57+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 30284,
+      "err": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-19T20:39:33+09:00",
       "engine": "gemini-37-flash",
@@ -3571,33 +3598,6 @@
       "engine": "groq-gptoss-20b",
       "ok": false,
       "ms": 73,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:49:32+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 73,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:49:32+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 55,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:39:50+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 61,
       "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
       "quality": "",
       "stage": "gen"
