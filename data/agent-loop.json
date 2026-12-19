@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T22:03:12+09:00",
+ "updated_at": "2026-12-19T22:12:28+09:00",
  "run": {
-  "id": "50490057995",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50490057995",
+  "id": "50491029734",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50491029734",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,53 +15,69 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 0,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
-  "closed": 42
+  "still_open": 1,
+  "closed": 41
  },
  "attempts": [
-  {
-   "id": "pp-20261219-0967-cont-1-12191606",
-   "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
-   "before": 94,
-   "after": 94,
-   "retries": 36,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
-   ],
-   "missing": [
-    "본문 1200자 미만(1099자)"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {}
-  },
   {
    "id": "pp-20261219-1118-cont-0-12191836",
    "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
    "before": 94,
    "after": 94,
-   "retries": 25,
+   "retries": 26,
    "outcome": "재시도 상한(3회) — 보류",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 gemini-gemma-4-26b · 검증 — · —→—"
+   ],
+   "missing": [
+    "본문 1200자 미만(1032자)",
+    "레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "aurora-gateway",
+    "critic_engine": "gemini-gemma-4-26b",
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 179851
+   }
+  },
+  {
+   "id": "pp-20261219-1118-cont-1-12191836",
+   "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
+   "before": 94,
+   "after": 94,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
    ],
    "missing": [
-    "본문 1200자 미만(994자)"
+    "본문 1200자 미만(978자)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "pp-20261219-0967-cont-1-12191606",
-   "at": "2026-12-19T19:39:55+09:00",
+   "id": "pp-20261219-1118-cont-1-12191836",
    "after": 94,
-   "why": "본문 1200자 미만(1099자)"
-  },
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(978자)"
+   ],
+   "why": "본문 1200자 미만(978자)"
+  }
+ ],
+ "closed": [
   {
    "id": "pp-20261219-1118-cont-0-12191836",
    "at": "2026-12-19T19:39:40+09:00",
@@ -295,6 +311,12 @@
    "at": "2026-12-19T22:03:09+09:00",
    "after": 94,
    "why": "본문 1200자 미만(994자)"
+  },
+  {
+   "id": "pp-20261219-1118-cont-0-12191836",
+   "at": "2026-12-19T22:12:28+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1032자), 레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "retries": {
@@ -360,7 +382,8 @@
   "pp-20261219-0728-cont-0-12191208": 3,
   "ap-20261219-0109-12190148": 6,
   "pp-20261219-0967-cont-1-12191606": 36,
-  "pp-20261219-1118-cont-0-12191836": 25
+  "pp-20261219-1118-cont-0-12191836": 26,
+  "pp-20261219-1118-cont-1-12191836": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -424,5 +447,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 18.6
+ "secs": 179.9
 }
