@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T23:59:05+09:00",
+ "updated_at": "2026-12-20T00:09:28+09:00",
  "health": {
   "ok": true,
-  "open_issues": 1
+  "open_issues": 0
  },
  "checks": {
   "json": {
@@ -51,14 +51,7 @@
   "guard": {
    "checked": 23,
    "deduped": 0,
-   "over": [
-    {
-     "id": "guard:youtube",
-     "label": "유튜브(쇼츠 포함)",
-     "owner": "나이트호크",
-     "why": "오늘 상한 도달(2/1건) — 내일 다시"
-    }
-   ]
+   "over": []
   },
   "division": {
    "ok": true,
@@ -66,35 +59,25 @@
   },
   "ledger": {
    "ok": true,
-   "total": 1581,
+   "total": 1592,
    "baseline": 348
   },
   "preflight": {
    "ok": true,
-   "at": "2026-12-19T23:57:57+09:00"
+   "at": "2026-12-20T00:08:00+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 1,
+   "open": 0,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [
-    {
-     "id": "guard:youtube",
-     "kind": "guard",
-     "why": "유튜브(쇼츠 포함) — 오늘 상한 도달(2/1건) — 내일 다시",
-     "diagnosis": "플랫폼 한도·중복 위반",
-     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
-     "state": "1차 자동",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    }
-   ],
-   "open": 1,
+   "items": [],
+   "open": 0,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
