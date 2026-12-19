@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T09:19:45+09:00",
+  "updated_at": "2026-12-19T09:47:56+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-19T09:19:45+09:00",
+    "at": "2026-12-19T09:47:56+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 2,
-    "pool_count": 10,
+    "brain_count": 1,
+    "pool_count": 11,
     "fused_by": {
       "key": "aurora-gateway"
     },
     "verify_score": 95,
     "reality_score": null,
-    "ms": 23801,
-    "chars": 1834,
+    "ms": 227066,
+    "chars": 2330,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.5-flash-lite",
-        "ms": 4111
+        "ms": 4842
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-19T09:47:56+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 11,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 227066,
+      "chars": 2330,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.5-flash-lite",
+          "ms": 4842
+        }
+      ]
+    },
     {
       "at": "2026-12-19T09:19:45+09:00",
       "ok": true,
@@ -476,28 +498,6 @@
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
           "ms": 3041
-        }
-      ]
-    },
-    {
-      "at": "2026-12-19T08:37:14+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 9,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 92,
-      "reality_score": null,
-      "ms": 9491,
-      "chars": 956,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 3227
         }
       ]
     }
