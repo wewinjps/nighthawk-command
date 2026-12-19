@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T12:09:28+09:00",
+ "updated_at": "2026-12-19T12:20:09+09:00",
  "run": {
-  "id": "50435600898",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50435600898",
+  "id": "50436612362",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50436612362",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,28 +26,27 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 6,
+   "retries": 7,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→90"
    ],
    "missing": [
-    "본문 1200자 미만(1106자)",
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "본문 1200자 미만(1073자)",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
+    "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-31-flash-lite",
-    "score_draft": 95,
-    "score_after": 95,
-    "gain": 0,
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 98,
+    "score_after": 90,
+    "gain": -8,
     "revised": true,
-    "ms": 12766
+    "ms": 13842
    }
   },
   {
@@ -55,45 +54,32 @@
    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
    "before": 88,
    "after": 88,
-   "retries": 5,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 95→96"
    ],
    "missing": [
-    "본문 링크 1개 — 2개 이상",
     "1등 프리미엄 미달 — 추상적 ",
-    "창작 완성도 70점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-31-flash-lite",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "aurora-gateway",
     "score_draft": 95,
-    "score_after": 95,
-    "gain": 0,
+    "score_after": 96,
+    "gain": 1,
     "revised": true,
-    "ms": 18825
+    "ms": 30943
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0368-12170552",
-   "at": "2026-12-19T07:50:03+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(951자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "pp-20261219-0001-coup-0-12190000",
-   "at": "2026-12-19T07:59:17+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "ap-20261217-0368-12170552",
    "at": "2026-12-19T07:59:17+09:00",
@@ -321,6 +307,18 @@
    "at": "2026-12-19T12:09:28+09:00",
    "after": 88,
    "why": "본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 추상적 , 창작 완성도 70점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T12:19:52+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1073자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261219-0047-12190028",
+   "at": "2026-12-19T12:20:09+09:00",
+   "after": 88,
+   "why": "1등 프리미엄 미달 — 추상적 , 창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥"
   }
  ],
  "retries": {
@@ -380,9 +378,9 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 6,
+  "ap-20261217-0538-12170857": 7,
   "ap-20261217-0759-12171237": 1,
-  "ap-20261219-0047-12190028": 5
+  "ap-20261219-0047-12190028": 6
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -431,9 +429,9 @@
    "last": "2026-12-19T08:30:20+09:00"
   },
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
-   "count": 6,
+   "count": 7,
    "first": "2026-12-15T05:47:22+09:00",
-   "last": "2026-12-16T01:50:03+09:00"
+   "last": "2026-12-19T12:20:09+09:00"
   },
   "현실성:title_body_mismatch": {
    "count": 2,
@@ -446,5 +444,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 18.9
+ "secs": 31.0
 }
