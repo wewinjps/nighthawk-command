@@ -1015,7 +1015,14 @@ def backpressure_decision(items, *, queue_depth: int | None = None) -> dict:
 
     def p_of(x):
         v = str(x.get("priority") or "").upper()
-        return pr.get(v, 4)
+        if v in pr:
+            return pr[v]
+        # nighthawk 카드의 priority 는 숫자(1=contest … 7=growth) — 1~2 는 고가치(P0·P1)로 본다.
+        try:
+            n = int(x.get("priority"))
+            return max(0, min(5, n - 1))
+        except Exception:                                   # noqa: BLE001
+            return 4
 
     if level == "RED":
         kept = sum(1 for x in its if p_of(x) <= 2)
