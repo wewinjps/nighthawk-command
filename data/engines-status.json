@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T14:38:17+09:00",
+  "updated_at": "2026-12-19T14:45:59+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -32,7 +32,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -873.1,
-        "rank": 23,
+        "rank": 24,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -843.7,
-        "rank": 22,
+        "rank": 23,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -659.8,
-        "rank": 21,
+        "rank": 22,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -400,7 +400,7 @@
         "probe_ok": false,
         "health": "불안정",
         "score": -1137.7,
-        "rank": 26,
+        "rank": 27,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -528,9 +528,9 @@
         "probe_ms": 4101,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1251.3,
-        "rank": 27,
+        "health": "불안정",
+        "score": -651.3,
+        "rank": 21,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -594,7 +594,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1046.1,
-        "rank": 24,
+        "rank": 25,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1042,7 +1042,7 @@
         "probe_ok": false,
         "health": "주의",
         "score": -1089.3,
-        "rank": 25,
+        "rank": 26,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1079,13 +1079,13 @@
         "groq-allam-2-7b",
         "openrouter-lfm3",
         "openrouter-muse-ember",
+        "openrouter-auto-free",
         "gemini-36-flash",
         "groq-gptoss-120b",
         "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
         "aurora-gateway",
         "gemini-gemma-4-26b",
-        "openrouter-auto-free",
         "gemini-flash-latest",
         "openrouter-flint",
         "gemini-37-flash",
@@ -1096,7 +1096,6 @@
         "groq-gptoss-120b",
         "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
-        "openrouter-auto-free",
         "openrouter-flint"
       ],
       "tiers": {
@@ -1113,11 +1112,11 @@
           "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-ultra",
           "openrouter-muse-ember",
+          "openrouter-auto-free",
           "gemini-36-flash",
           "groq-gptoss-120b",
           "openrouter-nemotron35-vl",
           "aurora-gateway",
-          "openrouter-auto-free",
           "gemini-flash-latest"
         ],
         "3": [
@@ -1153,8 +1152,8 @@
           "groq-gptoss-safeguard",
           "groq-allam-2-7b",
           "openrouter-lfm3",
-          "groq-gptoss-20b",
-          "openrouter-auto-free"
+          "openrouter-auto-free",
+          "groq-gptoss-20b"
         ],
         "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
         "heavy_count": 12,
@@ -1165,7 +1164,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.318,
-      "healthy": 17,
+      "healthy": 18,
       "live": 22,
       "top5": [
         {
@@ -1203,7 +1202,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T14:38:18+09:00",
+    "updated_at": "2026-12-19T14:45:59+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1257,24 +1256,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T14:29:47+09:00",
+      "at": "2026-12-19T14:39:13+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
       "pool_count": 10,
       "fused_by": {
-        "key": "aurora-gateway"
+        "key": "gemini-flash-lite-latest"
       },
-      "verify_score": 96,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 9653,
-      "chars": 1509,
+      "ms": 32247,
+      "chars": 2170,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 3122
+          "ms": 3467
         }
       ]
     },
@@ -1426,7 +1425,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T14:38:18+09:00",
+    "at": "2026-12-19T14:45:59+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
