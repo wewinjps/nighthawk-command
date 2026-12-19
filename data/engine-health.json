@@ -110,18 +110,19 @@
     "probe_at": "2026-12-13T07:15:17+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 7,
-    "cooldown_until": 1797679985.2641218,
-    "last_ok_at": "2026-12-13T18:06:17+09:00",
-    "cooldown_why": "180s + jitter"
+    "streak_fail": 0,
+    "cooldown_until": 0,
+    "last_ok_at": "2026-12-19T20:39:33+09:00",
+    "cooldown_why": "180s + jitter",
+    "bad400": 0
   },
   "gemini-gemma-4-26b": {
     "probe_ms": 7953,
     "probe_at": "2026-12-13T07:15:17+09:00",
     "probe_ok": false,
     "probe_err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
-    "streak_fail": 47,
-    "cooldown_until": 1797679953.765724,
+    "streak_fail": 48,
+    "cooldown_until": 1797680547.2075903,
     "last_ok_at": "2026-12-14T05:40:49+09:00",
     "cooldown_why": "180s + jitter"
   },
@@ -247,7 +248,7 @@
     "streak_fail": 0,
     "cooldown_until": 0,
     "bad400": 0,
-    "last_ok_at": "2026-12-19T20:30:50+09:00"
+    "last_ok_at": "2026-12-19T20:39:29+09:00"
   },
   "gemkey:6849b310c21e|gemini-3.8-flash": {
     "cooldown_until": 1797753600.0,
@@ -283,6 +284,12 @@
     "cooldown_until": 1797753600.0,
     "why": "이 프로젝트 키 한도 소진(429)",
     "model": "gemini-flash-latest",
+    "resume_at": "2026-12-20T17:00:00+09:00"
+  },
+  "gemkey:2aa86258cbbe|gemini-3.7-flash": {
+    "cooldown_until": 1797753600.0,
+    "why": "이 프로젝트 키 한도 소진(429)",
+    "model": "gemini-3.7-flash",
     "resume_at": "2026-12-20T17:00:00+09:00"
   }
 }
