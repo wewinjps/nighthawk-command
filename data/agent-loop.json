@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T17:20:42+09:00",
+ "updated_at": "2026-12-19T17:30:07+09:00",
  "run": {
-  "id": "50464290184",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50464290184",
+  "id": "50465208692",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50465208692",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -16,9 +16,9 @@
   "picked": 2,
   "attempted": 2,
   "repaired": 1,
-  "promoted": 0,
+  "promoted": 1,
   "still_open": 0,
-  "closed": 42
+  "closed": 41
  },
  "attempts": [
   {
@@ -26,7 +26,7 @@
    "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
    "before": 94,
    "after": 94,
-   "retries": 7,
+   "retries": 8,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -41,39 +41,30 @@
    "id": "ap-20261217-0538-12170857",
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
-   "after": 88,
-   "retries": 43,
-   "outcome": "재시도 상한(3회) — 보류",
+   "after": 100,
+   "retries": 44,
+   "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 — · 95→—"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-36-flash · —→85"
    ],
-   "missing": [
-    "본문 1200자 미만(1054자)",
-    "1등 프리미엄 미달 — 최상급 "
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-35-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": null,
-    "score_draft": 95,
-    "score_after": null,
+    "verifier": "gemini-36-flash",
+    "score_draft": null,
+    "score_after": 85,
     "gain": null,
     "revised": true,
-    "ms": 94795
+    "ms": 37682
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261219-0047-12190028",
-   "at": "2026-12-19T14:00:36+09:00",
-   "after": 84,
-   "why": "본문 900자 미만(861자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 최상급 , 창작 완성도 56점(기준 75) — 감각 묘사·연출 지"
-  },
   {
    "id": "ap-20261217-0538-12170857",
    "at": "2026-12-19T14:09:19+09:00",
@@ -307,6 +298,12 @@
    "at": "2026-12-19T17:20:42+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1054자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "pp-20261219-0967-cont-1-12191606",
+   "at": "2026-12-19T17:30:07+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1099자)"
   }
  ],
  "retries": {
@@ -366,12 +363,12 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 43,
+  "ap-20261217-0538-12170857": 44,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
   "ap-20261219-0109-12190148": 6,
-  "pp-20261219-0967-cont-1-12191606": 7
+  "pp-20261219-0967-cont-1-12191606": 8
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -435,5 +432,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 94.9
+ "secs": 39.5
 }
