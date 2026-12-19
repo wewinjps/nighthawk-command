@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T02:09:24+09:00",
+ "updated_at": "2026-12-20T02:16:13+09:00",
  "day": "2026-12-20",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -332,12 +332,12 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 4,
-   "remain": 1,
+   "used": 5,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(5/5건) — 내일 다시",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -366,12 +366,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 1,
-   "remain": 5,
+   "used": 2,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "04:11",
+   "blocked": "간격 대기 — 04:11 이후 가능(최소 120분)",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -424,7 +424,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 8,
-   "used": 4,
+   "used": 5,
    "daily": 18
   },
   {
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -455,15 +455,27 @@
  "queue": {
   "count": 60,
   "pending": 2,
-  "done": 21,
+  "done": 20,
   "archived": 2774,
   "archived_this_run": 0
  },
- "today_used": 6,
+ "today_used": 8,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-20T02:15:43+09:00",
+   "key": "telegraph",
+   "id": "pr-pd-budget-3-12200208",
+   "url": "https://telegra.ph/가계부-3칸-템플릿--주-5분-엑셀노션-두-판-12-19"
+  },
+  {
+   "at": "2026-12-20T02:11:22+09:00",
+   "key": "facebook",
+   "id": "maeum:mb-money-1214-40",
+   "url": "https://www.facebook.com/1507113559152434_122105379999581643"
+  },
   {
    "at": "2026-12-20T01:18:34+09:00",
    "key": "telegraph",
@@ -523,18 +535,6 @@
    "key": "facebook",
    "id": "maeum:mb-twelve-1214-38",
    "url": "https://www.facebook.com/1507113559152434_122104438743581643"
-  },
-  {
-   "at": "2026-12-19T06:25:22+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-brainrules-1214-37",
-   "url": "https://www.facebook.com/1507113559152434_122104371657581643"
-  },
-  {
-   "at": "2026-12-19T04:21:21+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-apology-1214-36",
-   "url": "https://www.facebook.com/1507113559152434_122104288335581643"
   }
  ]
 }
