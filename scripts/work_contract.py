@@ -233,13 +233,22 @@ def ensure_contract(card: dict, *, day: str | None = None) -> dict:
     if c.get("parent_job_id") is None:
         c["parent_job_id"] = ""
     want = stage_from_status(c.get("status"))
-    cur = str(c.get("stage") or "")
+    cur = str(c.get("stage") or "").strip().upper()
     # 상태에서 유도한 단계가 더 진행된 값이면 맞춘다(예: '대기' → READY_TO_SUBMIT)
-    if not cur or (cur == ST_PRODUCED) or (c.get("status") and cur in (ST_QUALITY, ST_REWORK)
-                                           and want in (ST_READY, ST_LISTED)):
-        c["stage"] = want if want != ST_PRODUCED or cur else cur or ST_PRODUCED
+    #   · 표준 단계(STAGES)가 아닌 옛 표기('발행'·'접수완료' 등)도 status 기준 표준 단계로 정규화한다.
+    if (not cur) or (cur not in STAGES) or (cur == ST_PRODUCED) or (
+            c.get("status") and cur in (ST_QUALITY, ST_REWORK) and want in (ST_READY, ST_LISTED)):
+        c["stage"] = want
     c.setdefault("stage", ST_PRODUCED)
     c["next_stage"] = next_stage_of(c["stage"])
+    if "service" not in c:
+        c["service"] = service_for_item(c)
+    if not c.get("funnel_url") and c.get("job_id"):
+        svc = c.get("service") or ""
+        if svc:
+            c["funnel_url"] = build_utm_url(svc, source="nighthawk", medium="card", campaign="funnel",
+                                            content=str(c.get("id") or "card")[-24:],
+                                            job_id=str(c.get("job_id")), factory_id=str(c.get("factory_id") or ""))
     return c
 
 
