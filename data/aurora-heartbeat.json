@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-20T01:30:03+09:00",
+ "updated_at": "2026-12-20T01:40:35+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-20T01:30:03+09:00",
+  "at": "2026-12-20T01:40:35+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 271,
+   "ms": 295,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-20T01:30:04+09:00",
+   "at": "2026-12-20T01:40:35+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 308,
+   "ms": 272,
    "warm": true,
-   "at": "2026-12-19 16:30:04",
+   "at": "2026-12-19 16:40:36",
    "build": "2026-12-19-universal-router-5-429-quarantine",
    "prewarm": {
     "ok": 7,
@@ -42,37 +42,25 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 688,
-   "recovered": 2,
-   "optimizer_at": "2026-12-20T01:30:05+09:00",
-   "optimizer_runs": 10,
+   "ms": 705,
+   "recovered": 4,
+   "optimizer_at": "2026-12-20T01:40:36+09:00",
+   "optimizer_runs": 11,
    "providers_weighted": 12
   },
   "selftest": {
-   "ok": false,
+   "ok": true,
    "status": 200,
-   "ms": 2142,
-   "pass": 7,
-   "fail": 1,
+   "ms": 1441,
+   "pass": 8,
+   "fail": 0,
    "skip": 0,
-   "failed": [
-    "brain"
-   ],
+   "failed": [],
    "isolated": [],
-   "took_ms": 1137
+   "took_ms": 934
   }
  },
  "history": [
-  {
-   "at": "2026-12-19T20:18:49+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 3,
-   "selftest_ok": true,
-   "selftest_failed": []
-  },
   {
    "at": "2026-12-19T20:29:22+09:00",
    "auth": "secret",
@@ -494,11 +482,21 @@
    "selftest_failed": [
     "brain"
    ]
+  },
+  {
+   "at": "2026-12-20T01:40:35+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 4,
+   "selftest_ok": true,
+   "selftest_failed": []
   }
  ],
  "weights": {
-  "at": "2026-12-20T01:30:05+09:00",
-  "runs": 10,
+  "at": "2026-12-20T01:40:36+09:00",
+  "runs": 11,
   "weights": {
    "cache": {
     "exact": 1.0,
@@ -510,7 +508,7 @@
     "cerebras": 37.91,
     "cloudflare": 63.18,
     "cloudflare_workers_ai": 36.1,
-    "cohere": 72.2,
+    "cohere": 36.1,
     "gemini": 83.03,
     "groq": 40.44,
     "huggingface": 35.2,
