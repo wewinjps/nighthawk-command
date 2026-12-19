@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T23:16:17+09:00",
+  "updated_at": "2026-12-19T23:22:30+09:00",
   "items": [
+    {
+      "at": "2026-12-19T23:22:30+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 2709,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T23:20:59+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 16426,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-19T23:16:17+09:00",
       "engine": "aurora-gateway",
@@ -3582,24 +3600,6 @@
       "ms": 2078,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T05:19:24+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 39,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T05:19:24+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 1115,
-      "err": "틀에 박힌 표·기호 도배",
-      "quality": "틀에 박힌 표·기호 도배",
       "stage": "gen"
     }
   ]
