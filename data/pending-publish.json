@@ -5620,14 +5620,20 @@
     "metric": "ctr"
    },
    "priority_score": 560.2,
-   "lifecycle_stage": "NEW",
-   "lifecycle_reason": "제작·검수 단계 유지",
+   "lifecycle_stage": "LISTED",
+   "lifecycle_reason": "입점 직후 — 성과 관찰",
    "lifecycle_history": [
     {
      "at": "2026-12-20T00:40:44+09:00",
      "from": "",
      "to": "NEW",
      "reason": "미입점 — 신규 생성"
+    },
+    {
+     "at": "2026-12-20T03:29:13+09:00",
+     "from": "NEW",
+     "to": "LISTED",
+     "reason": "입점 직후 — 성과 관찰"
     }
    ],
    "priority_components": {
@@ -5686,7 +5692,7 @@
  "pending": 0,
  "done": 21,
  "new_this_run": 0,
- "updated_at": "2026-12-20T03:22:43+09:00",
+ "updated_at": "2026-12-20T03:29:13+09:00",
  "note": "나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. 피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. 플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.",
  "referral": {
   "code": "3VKG6LFQJ482",
@@ -9741,7 +9747,7 @@
   "pickle_review": 2,
   "approval_waiting": 0,
   "rework": 0,
-  "done_listed": 20,
+  "done_listed": 21,
   "total": 60,
   "pressure": "LOW",
   "limit": 12,
@@ -9831,13 +9837,13 @@
   "sales_stage_count": 22,
   "produced_count": 60,
   "sales_stage_ratio": 0.367,
-  "listed_count": 20,
-  "listed_ratio": 0.333
+  "listed_count": 21,
+  "listed_ratio": 0.35
  },
  "time_to_sell": {
-  "avg_h": 6.8,
-  "median_h": 0.03,
-  "samples": 21,
+  "avg_h": 6.61,
+  "median_h": 0.05,
+  "samples": 22,
   "rule": "SALES_STAGE_COUNT(READY_TO_SUBMIT 이상) / PRODUCED_COUNT · TIME_TO_SELL = 생산→입점 실제 소요(시각 기록분만)"
  },
  "scheduler": {
@@ -9982,10 +9988,10 @@
   "build": "2026-12-20-factory-intelligence-1",
   "count": 60,
   "lifecycle": {
-   "NEW": 6,
+   "NEW": 5,
    "TEST": 4,
    "RETIRED": 30,
-   "LISTED": 20
+   "LISTED": 21
   },
   "ab_variants": {
    "B": 2,
@@ -10142,7 +10148,7 @@
  "opportunity_hunter": {
   "ok": true,
   "build": "2026-12-20-opportunity-hunter-1",
-  "at": "2026-12-20T03:19:22+09:00",
+  "at": "2026-12-20T03:29:13+09:00",
   "total": 0,
   "stages": {},
   "pilots_active": 0,
@@ -10169,7 +10175,7 @@
  },
  "ultimate": {
   "build": "2026-12-20-nh-ultimate-brain-1",
-  "at": "2026-12-20T03:19:22+09:00",
+  "at": "2026-12-20T03:29:13+09:00",
   "brain_count": 12,
   "layer_count": 12,
   "engine_count": 10,
@@ -10223,7 +10229,7 @@
     "key": "memory",
     "status": "ok",
     "metrics": {
-     "total": 6,
+     "total": 7,
      "counts": {
       "working": 0,
       "episodic": 0,
@@ -10231,7 +10237,7 @@
       "skill": 0,
       "failure": 0,
       "success": 0,
-      "business": 6
+      "business": 7
      }
     }
    },
@@ -10511,8 +10517,8 @@
    "actual_revenue_krw": 0.0,
    "actual_revenue_label": "오늘 실제 매출: 0원",
    "latest_prediction": {
-    "id": "wm-67b2044d13ce",
-    "at": "2026-12-20T03:19:22+09:00",
+    "id": "wm-8ef98379138a",
+    "at": "2026-12-20T03:29:13+09:00",
     "card_id": "ap-20261219-0109-12190148",
     "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 1등 출품 패키지",
     "listing_prob": 0.3,
@@ -10531,7 +10537,7 @@
    "accuracy": {}
   },
   "backpressure": {
-   "at": "2026-12-20T03:19:22+09:00",
+   "at": "2026-12-20T03:29:13+09:00",
    "level": "RED",
    "queue_depth": 60,
    "kept": 50,
@@ -10582,7 +10588,7 @@
     "skill": 0,
     "failure": 0,
     "success": 0,
-    "business": 6
+    "business": 7
    }
   },
   "skill_factory": {

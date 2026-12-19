@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-20T03:18:50+09:00",
+  "generated_at": "2026-12-20T03:28:52+09:00",
   "edition": "2026-12-20",
-  "slot": 198,
+  "slot": 208,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -347,10 +347,10 @@
         "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 ③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
         "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. 티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
         "http": 200,
-        "http_ms": 70,
+        "http_ms": 79,
         "http_error": "",
         "ok": true,
-        "checked_at": "2026-12-20T03:17:57+09:00"
+        "checked_at": "2026-12-20T03:28:12+09:00"
       }
     },
     "youtube": {
@@ -428,9 +428,9 @@
     "delivered_this_run": 2,
     "carried_this_run": 0,
     "daily_date": "2026-12-20",
-    "daily_total": 53,
-    "runs_today": 24,
-    "rolling_total": 26929,
+    "daily_total": 55,
+    "runs_today": 25,
+    "rolling_total": 26931,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -441,7 +441,7 @@
   },
   "revenue_desk": {
     "schema": 1,
-    "updated_at": "2026-12-20T03:17:57+09:00",
+    "updated_at": "2026-12-20T03:28:12+09:00",
     "day": "2026-12-20",
     "slot": 4249,
     "title": "8대 수익 사냥꾼 데스크",
@@ -492,7 +492,7 @@
           "탈락 사유 목록",
           "사람 승인 필요 목록"
         ],
-        "now": "보류 1건 · 사람 승인 대기 1건 · 채널 위험 8건 점검",
+        "now": "보류 0건 · 사람 승인 대기 0건 · 채널 위험 7건 점검",
         "state": "ok"
       },
       {
@@ -571,7 +571,7 @@
           "채널별 남은 여력",
           "차단 사유"
         ],
-        "now": "오늘 사용 8/73 · 차단 채널 2곳",
+        "now": "오늘 사용 9/73 · 차단 채널 3곳",
         "state": "warn"
       },
       {
@@ -590,7 +590,7 @@
           "채널별 배분표",
           "첫 문장·해시태그 세트"
         ],
-        "now": "배분 가능 채널 18곳 · 오늘 실제 게시 기록 0건",
+        "now": "배분 가능 채널 17곳 · 오늘 실제 게시 기록 0건",
         "state": "ok"
       },
       {
@@ -890,15 +890,10 @@
           "what": "Microns",
           "why": "'비싸게 팔린다'는 기대 금지 — 단일 기능 툴은 몇 달 매출 수준",
           "cut": "제작 전 확인"
-        },
-        {
-          "what": "해피트리Music 롱폼 — 「바닷가 밤」 1시간 수면·힐링 8트랙",
-          "why": "사람 손 필요",
-          "cut": "보류"
         }
       ],
-      "held_human": 1,
-      "blocked_cards": 1,
+      "held_human": 0,
+      "blocked_cards": 0,
       "rights_gate": "권리 이전형 조건은 제출 전 중단(대표 승인 뒤에만)"
     },
     "sniper": {
@@ -967,8 +962,12 @@
     "guard": {
       "key": "guard",
       "daily_cap": 73,
-      "used": 8,
+      "used": 9,
       "blocked_channels": [
+        {
+          "label": "유튜브(쇼츠 포함)",
+          "why": "오늘 상한 도달(1/1건) — 내일 다시"
+        },
         {
           "label": "페이스북",
           "why": "간격 대기 — 04:11 이후 가능(최소 120분)"
@@ -1912,15 +1911,15 @@
   "reports_index": [
     {
       "date": "2026-12-20",
-      "done": 32,
-      "done_exec": 5,
-      "done_auto": 24,
-      "queued": 11,
-      "produced": 36,
-      "produced_rounds": 36,
-      "runs": 24,
-      "quality_pass": 36,
-      "updated_at": "2026-12-20T03:18:50+09:00"
+      "done": 34,
+      "done_exec": 6,
+      "done_auto": 25,
+      "queued": 10,
+      "produced": 38,
+      "produced_rounds": 38,
+      "runs": 25,
+      "quality_pass": 38,
+      "updated_at": "2026-12-20T03:28:52+09:00"
     },
     {
       "date": "2026-12-19",
@@ -2033,23 +2032,23 @@
   ],
   "daily_report": {
     "date": "2026-12-20",
-    "updated_at": "2026-12-20T03:18:50+09:00",
+    "updated_at": "2026-12-20T03:28:52+09:00",
     "totals": {
-      "runs": 24,
-      "done": 32,
-      "done_exec": 5,
-      "done_auto": 24,
-      "queued": 11,
-      "direct_live": 8,
-      "blocked_login": 2,
-      "produced": 36,
-      "produced_rounds": 36,
-      "rounds_sum_raw": 36,
-      "published": 8,
-      "listed": 8,
-      "pending_field": 10,
-      "quality_checked": 36,
-      "quality_pass": 36,
+      "runs": 25,
+      "done": 34,
+      "done_exec": 6,
+      "done_auto": 25,
+      "queued": 10,
+      "direct_live": 9,
+      "blocked_login": 1,
+      "produced": 38,
+      "produced_rounds": 38,
+      "rounds_sum_raw": 38,
+      "published": 9,
+      "listed": 9,
+      "pending_field": 9,
+      "quality_checked": 38,
+      "quality_pass": 38,
       "queue_cards": 19,
       "queue_quality_pass": 14
     },
@@ -2491,21 +2490,35 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-20T01:48:38+09:00",
-        "key": "round:2026-12-20:108",
+        "key": "pending:pp-20261220-0040-yout-0-12200038",
+        "at": "2026-12-20T03:22:43+09:00",
+        "bundle": "📮 실제 게시 · 유튜브 업로드",
+        "title": "해피트리Music 롱폼 — 「바닷가 밤」 1시간 수면·힐링 8트랙",
+        "status": "게시 완료",
+        "link": "https://youtu.be/tgdAyql-sXw",
+        "evidence": "pending-publish pp-20261220-0040-yout-0-12200038 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "피클",
+        "made_by": "나이트"
+      },
+      {
+        "key": "live:2026-12-20:catalog:208",
+        "at": "2026-12-20T03:28:52+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #108 — 자체 앱·채널 16/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50512904239",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-20T01:54:27+09:00",
         "key": "round:2026-12-20:114",
@@ -2637,6 +2650,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50522436815",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-20T03:28:52+09:00",
+        "key": "round:2026-12-20:208",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #208 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50523505520",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -2656,7 +2681,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 5,
+        "rounds": 6,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://telegra.ph/신용점수-관리-체크리스트--점수-오르는-순서-12-16",
@@ -2679,7 +2704,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 5,
+        "rounds": 6,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://telegra.ph/하루-24시간-설계-워크시트--30분-되찾는-4장-12-15",
@@ -2847,12 +2872,15 @@
           "dedupe": "같은 문구·이미지 반복 금지",
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
-        "status": "로그인 필요",
+        "status": "배포 완료",
         "rounds": 2,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "유튜브 업로드",
-        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+        "link": "https://youtu.be/tgdAyql-sXw",
+        "done_at": "2026-12-20T03:22:43+09:00",
+        "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
         "at": "2026-12-20T00:38:10+09:00",
@@ -3007,33 +3035,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-20T01:48:38+09:00",
-        "slot": 108,
-        "runner": "github-actions",
-        "items": 1,
-        "counts": {
-          "contest": 1,
-          "total": 1
-        },
-        "quality": {
-          "scored": 1,
-          "passed": 1,
-          "rate": 100
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 1,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 0,
-          "⑧ 글로벌 무인자동화 발굴": 0,
-          "⑩ 글로벌 달러 틈새 7곳": 0,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2026-12-20T01:54:27+09:00",
         "slot": 114,
@@ -3309,6 +3310,33 @@
       {
         "at": "2026-12-20T03:18:50+09:00",
         "slot": 198,
+        "runner": "github-actions",
+        "items": 2,
+        "counts": {
+          "content": 2,
+          "total": 2
+        },
+        "quality": {
+          "scored": 2,
+          "passed": 2,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 2,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-20T03:28:52+09:00",
+        "slot": 208,
         "runner": "github-actions",
         "items": 2,
         "counts": {
