@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T16:07:11+09:00",
+  "updated_at": "2026-12-19T16:11:03+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -1201,7 +1201,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T16:07:11+09:00",
+    "updated_at": "2026-12-19T16:11:03+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1255,24 +1255,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T16:01:02+09:00",
+      "at": "2026-12-19T16:07:57+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
       "pool_count": 10,
       "fused_by": {
-        "key": "gemini-flash-lite-latest"
+        "key": "aurora-gateway"
       },
-      "verify_score": 93,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 55447,
+      "ms": 19960,
       "chars": 1220,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 2125
+          "ms": 2347
         }
       ]
     },
@@ -1283,7 +1283,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-19T10:09:55+09:00",
+    "updated_at": "2026-12-19T16:11:03+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1294,23 +1294,23 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 0,
-      "amazon_business": 20,
+      "amazon_business": 0,
       "amazon_selfhelp": 0,
       "amazon_cooking": 20,
-      "amazon_ai": 0
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 20,
+        "count": 22,
         "rank": 1
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 7,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 6,
         "rank": 2
       },
       {
@@ -1320,14 +1320,14 @@
         "rank": 3
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 3,
+        "id": "kids",
+        "ko": "육아·아이",
+        "count": 2,
         "rank": 4
       },
       {
-        "id": "money",
-        "ko": "돈·재테크",
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
         "count": 1,
         "rank": 5
       },
@@ -1368,7 +1368,7 @@
       },
       {
         "rank": 4,
-        "title": "Royal Witch",
+        "title": "The Best Christmas Ever",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1384,7 +1384,7 @@
       },
       {
         "rank": 6,
-        "title": "The Best Christmas Ever",
+        "title": "We Tell Lies",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1392,20 +1392,6 @@
       },
       {
         "rank": 7,
-        "title": "Theo of Golden",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 8,
-        "title": "One Good Deed",
-        "source": "Apple Books 유료 GB",
-        "themes": []
-      },
-      {
-        "rank": 9,
         "title": "Waiting for Nick",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1413,18 +1399,32 @@
         ]
       },
       {
-        "rank": 10,
-        "title": "We Tell Lies",
+        "rank": 8,
+        "title": "Royal Witch",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
         ]
+      },
+      {
+        "rank": 9,
+        "title": "Theo of Golden",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 10,
+        "title": "One Good Deed",
+        "source": "Apple Books 유료 GB",
+        "themes": []
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T16:07:11+09:00",
+    "at": "2026-12-19T16:11:03+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1443,8 +1443,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 28,
-      "waiting_login": 0,
+      "direct_live": 26,
+      "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
