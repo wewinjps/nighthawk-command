@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T09:30:03+09:00",
+ "updated_at": "2026-12-19T09:44:06+09:00",
  "health": {
   "ok": true,
-  "open_issues": 0
+  "open_issues": 1
  },
  "checks": {
   "json": {
@@ -51,7 +51,14 @@
   "guard": {
    "checked": 23,
    "deduped": 0,
-   "over": []
+   "over": [
+    {
+     "id": "guard:youtube",
+     "label": "유튜브(쇼츠 포함)",
+     "owner": "나이트호크",
+     "why": "오늘 상한 도달(2/1건) — 내일 다시"
+    }
+   ]
   },
   "division": {
    "ok": true,
@@ -59,46 +66,41 @@
   },
   "ledger": {
    "ok": true,
-   "total": 1372,
+   "total": 1377,
    "baseline": 348
   },
   "preflight": {
    "ok": true,
-   "at": "2026-12-19T09:28:07+09:00"
+   "at": "2026-12-19T09:37:53+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 0,
+   "open": 1,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [],
-   "open": 0,
+   "items": [
+    {
+     "id": "guard:youtube",
+     "kind": "guard",
+     "why": "유튜브(쇼츠 포함) — 오늘 상한 도달(2/1건) — 내일 다시",
+     "diagnosis": "플랫폼 한도·중복 위반",
+     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
+     "state": "1차 자동",
+     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
+    }
+   ],
+   "open": 1,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
    "label": "3차 — 피클(최종 관리자)",
-   "queue": [
-    {
-     "id": "pp-20261217-1334-yout-0-12172213",
-     "title": "해피트리Music 숏츠 — 「장마」 후렴 15초 클립",
-     "why": "외부 로그인·인증 필요",
-     "source": "blocked-for-pickle",
-     "at": ""
-    },
-    {
-     "id": "pp-20261218-0055-yout-0-12180054",
-     "title": "해피트리Music 롱폼 — 「비 오는 밤 창가」 1시간 수면·힐링 8트랙",
-     "why": "외부 로그인·인증 필요",
-     "source": "blocked-for-pickle",
-     "at": ""
-    }
-   ],
-   "open": 2,
+   "queue": [],
+   "open": 0,
    "rule": "외부 인증·결제·권한·코드 버그만 올린다. 이력과 상태를 함께 본다"
   }
  },

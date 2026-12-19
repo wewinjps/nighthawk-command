@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T09:29:14+09:00",
+  "updated_at": "2026-12-19T09:43:32+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -496,9 +496,9 @@
         "probe_ms": 2515,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -463.2,
-        "rank": 16,
+        "health": "주의",
+        "score": 136.8,
+        "rank": 15,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -364.6,
-        "rank": 15,
+        "rank": 16,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -656,8 +656,8 @@
         "probe_ms": 5100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -146.0,
+        "health": "양호",
+        "score": 454.0,
         "rank": 14,
         "speed_ms": 4859,
         "actor": "나이트",
@@ -680,16 +680,16 @@
         ],
         "avg_ms": 16273,
         "ok": 4,
-        "fail": 14,
-        "last_error": "",
-        "success_rate": 0.222,
+        "fail": 15,
+        "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
+        "success_rate": 0.211,
         "last_ok_at": "2026-12-13T07:15:32+09:00",
-        "last_at": "2026-12-15T05:25:20+09:00",
+        "last_at": "2026-12-19T09:34:01+09:00",
         "probe_ms": 9100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -891.4,
+        "score": -903.1,
         "rank": 22,
         "speed_ms": 17098,
         "actor": "나이트",
@@ -1054,6 +1054,8 @@
       "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "gemini-flash-lite-latest",
+      "openrouter-nemotron35-lightning",
+      "openrouter-nemotron3-nano",
       "gemini-36-flash",
       "openrouter-flint",
       "aurora-gateway",
@@ -1072,8 +1074,8 @@
         "gemini-35-flash-lite",
         "gemini-flash-lite-latest",
         "openrouter-nemotron35-lightning",
-        "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
+        "openrouter-muse-ember",
         "gemini-36-flash",
         "openrouter-nemotron3-ultra",
         "groq-gptoss-120b",
@@ -1092,8 +1094,6 @@
         "gemini-gemma-4-31b"
       ],
       "cooling": [
-        "openrouter-nemotron35-lightning",
-        "openrouter-nemotron3-nano",
         "openrouter-nemotron3-ultra",
         "groq-gptoss-120b",
         "groq-gptoss-20b",
@@ -1168,7 +1168,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.321,
-      "healthy": 12,
+      "healthy": 14,
       "live": 22,
       "top5": [
         {
@@ -1191,22 +1191,22 @@
         },
         {
           "key": "openrouter-nemotron35-lightning",
-          "score": -146.0,
+          "score": 454.0,
           "ms": 4921,
           "rate": 1.0
         },
         {
-          "key": "openrouter-muse-ember",
-          "score": -364.6,
-          "ms": 9743,
-          "rate": 0.123
+          "key": "openrouter-nemotron3-nano",
+          "score": 136.8,
+          "ms": 4597,
+          "rate": 0.667
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T09:29:14+09:00",
+    "updated_at": "2026-12-19T09:43:32+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T09:29:14+09:00",
+    "at": "2026-12-19T09:43:32+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1451,12 +1451,12 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 16,
+      "direct_live": 17,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 2,
+    "blocked_login": 0,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
