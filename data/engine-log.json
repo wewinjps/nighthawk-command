@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T00:01:07+09:00",
+  "updated_at": "2026-12-20T00:20:43+09:00",
   "items": [
+    {
+      "at": "2026-12-20T00:20:43+09:00",
+      "engine": "gemini-gemma-4-31b",
+      "ok": false,
+      "ms": 60162,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-20T00:01:07+09:00",
       "engine": "aurora-gateway",
@@ -3589,15 +3598,6 @@
       "engine": "groq-gptoss-120b",
       "ok": true,
       "ms": 1725,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T05:39:17+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": true,
-      "ms": 1172,
       "err": "",
       "quality": "ok",
       "stage": "gen"
