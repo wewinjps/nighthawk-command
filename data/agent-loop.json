@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T17:30:07+09:00",
+ "updated_at": "2026-12-19T18:39:52+09:00",
  "run": {
-  "id": "50465208692",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50465208692",
+  "id": "50471484645",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50471484645",
   "event": "workflow_dispatch",
-  "speed_mode": "turbo",
+  "speed_mode": "standard",
   "max_parallel": 8
  },
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 2,
+ "workers": 1,
  "counts": {
-  "picked": 2,
-  "attempted": 2,
-  "repaired": 1,
-  "promoted": 1,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 0,
+  "promoted": 0,
   "still_open": 0,
   "closed": 41
  },
@@ -26,7 +26,7 @@
    "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
    "before": 94,
    "after": 94,
-   "retries": 8,
+   "retries": 9,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -36,41 +36,10 @@
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
-  },
-  {
-   "id": "ap-20261217-0538-12170857",
-   "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
-   "before": 88,
-   "after": 100,
-   "retries": 44,
-   "outcome": "승격(100점)",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-36-flash · —→85"
-   ],
-   "missing": [],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-36-flash",
-    "score_draft": null,
-    "score_after": 85,
-    "gain": null,
-    "revised": true,
-    "ms": 37682
-   }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T14:09:19+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1060자), 1등 프리미엄 미달 — 최상급"
-  },
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T14:09:29+09:00",
@@ -304,6 +273,12 @@
    "at": "2026-12-19T17:30:07+09:00",
    "after": 94,
    "why": "본문 1200자 미만(1099자)"
+  },
+  {
+   "id": "pp-20261219-0967-cont-1-12191606",
+   "at": "2026-12-19T18:39:52+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1099자)"
   }
  ],
  "retries": {
@@ -368,7 +343,7 @@
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
   "ap-20261219-0109-12190148": 6,
-  "pp-20261219-0967-cont-1-12191606": 8
+  "pp-20261219-0967-cont-1-12191606": 9
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -432,5 +407,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 39.5
+ "secs": 63.0
 }
