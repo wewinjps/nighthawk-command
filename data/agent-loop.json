@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T00:41:23+09:00",
+ "updated_at": "2026-12-20T00:46:52+09:00",
  "run": {
-  "id": "50505833491",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50505833491",
-  "event": "workflow_dispatch",
+  "id": "50506261267",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50506261267",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -17,32 +17,16 @@
   "attempted": 2,
   "repaired": 0,
   "promoted": 0,
-  "still_open": 0,
-  "closed": 42
+  "still_open": 1,
+  "closed": 41
  },
  "attempts": [
-  {
-   "id": "pp-20261219-1118-cont-0-12191836",
-   "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
-   "before": 94,
-   "after": 94,
-   "retries": 45,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
-   ],
-   "missing": [
-    "본문 1200자 미만(994자)"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {}
-  },
   {
    "id": "pp-20261219-1210-cont-0-12192008",
    "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
    "before": 94,
    "after": 94,
-   "retries": 3,
+   "retries": 4,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성 시도 — 엔진 응답 없음/키 없음"
@@ -52,16 +36,36 @@
    ],
    "from": "quality-gate/재생성",
    "ensemble": {}
+  },
+  {
+   "id": "pp-20261219-1214-cont-0-12192008",
+   "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
+   "before": 94,
+   "after": 94,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+   ],
+   "missing": [
+    "본문 1200자 미만(987자)"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {}
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "pp-20261219-0967-cont-1-12191606",
-   "at": "2026-12-19T21:57:23+09:00",
+   "id": "pp-20261219-1214-cont-0-12192008",
    "after": 94,
-   "why": "본문 1200자 미만(1099자)"
-  },
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(987자)"
+   ],
+   "why": "본문 1200자 미만(987자)"
+  }
+ ],
+ "closed": [
   {
    "id": "pp-20261219-1118-cont-0-12191836",
    "at": "2026-12-19T21:59:22+09:00",
@@ -295,6 +299,12 @@
    "at": "2026-12-20T00:41:23+09:00",
    "after": 94,
    "why": "본문 1200자 미만(937자)"
+  },
+  {
+   "id": "pp-20261219-1210-cont-0-12192008",
+   "at": "2026-12-20T00:46:52+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(937자)"
   }
  ],
  "retries": {
@@ -362,7 +372,8 @@
   "pp-20261219-0967-cont-1-12191606": 36,
   "pp-20261219-1118-cont-0-12191836": 45,
   "pp-20261219-1118-cont-1-12191836": 17,
-  "pp-20261219-1210-cont-0-12192008": 3
+  "pp-20261219-1210-cont-0-12192008": 4,
+  "pp-20261219-1214-cont-0-12192008": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
