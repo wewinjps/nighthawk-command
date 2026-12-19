@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T23:09:57+09:00",
+  "updated_at": "2026-12-19T23:15:08+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 413,
-        "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
-        "success_rate": 0.313,
+        "fail": 415,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "success_rate": 0.312,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-19T23:00:30+09:00",
+        "last_at": "2026-12-19T23:11:45+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1018.4,
+        "score": -1018.6,
         "rank": 25,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 7882,
         "ok": 28,
-        "fail": 33,
+        "fail": 35,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.459,
+        "success_rate": 0.444,
         "last_ok_at": "2026-12-19T22:55:21+09:00",
-        "last_at": "2026-12-19T23:00:32+09:00",
+        "last_at": "2026-12-19T23:11:48+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 239.9,
+        "score": 177.3,
         "rank": 14,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1166,7 +1166,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.286,
+      "avg_success_rate": 0.28,
       "healthy": 8,
       "live": 22,
       "top5": [
@@ -1190,9 +1190,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 239.9,
-          "ms": 6247,
-          "rate": 0.552
+          "score": 177.3,
+          "ms": 4926,
+          "rate": 0.424
         },
         {
           "key": "openrouter-nemotron35-lightning",
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T23:09:57+09:00",
+    "updated_at": "2026-12-19T23:15:08+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1267,14 +1267,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 2446,
+      "ms": 3022,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2412
+          "ms": 2990
         }
       ]
     },
@@ -1428,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T23:09:57+09:00",
+    "at": "2026-12-19T23:15:08+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
