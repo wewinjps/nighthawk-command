@@ -5686,7 +5686,7 @@
  "pending": 2,
  "done": 20,
  "new_this_run": 0,
- "updated_at": "2026-12-20T02:24:30+09:00",
+ "updated_at": "2026-12-20T02:40:56+09:00",
  "note": "나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. 피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. 플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.",
  "referral": {
   "code": "3VKG6LFQJ482",
@@ -9703,12 +9703,6 @@
    "key": "",
    "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판",
    "why": "중복 제작 차단(유사 1.00 · pp-20261220-0128-cont-live-12200208) — 기존 결과 재사용"
-  },
-  {
-   "platform": "",
-   "key": "",
-   "title": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
-   "why": "중복 제작 차단(유사 1.00 · pp-20261220-0135-grow-0-12200214) — 기존 결과 재사용"
   }
  ],
  "auto_direct": 0,
@@ -10142,7 +10136,7 @@
  "opportunity_hunter": {
   "ok": true,
   "build": "2026-12-20-opportunity-hunter-1",
-  "at": "2026-12-20T02:24:30+09:00",
+  "at": "2026-12-20T02:40:56+09:00",
   "total": 0,
   "stages": {},
   "pilots_active": 0,
@@ -10169,7 +10163,7 @@
  },
  "ultimate": {
   "build": "2026-12-20-nh-ultimate-brain-1",
-  "at": "2026-12-20T02:24:30+09:00",
+  "at": "2026-12-20T02:40:56+09:00",
   "brain_count": 12,
   "layer_count": 12,
   "engine_count": 10,
@@ -10223,7 +10217,7 @@
     "key": "memory",
     "status": "ok",
     "metrics": {
-     "total": 0,
+     "total": 1,
      "counts": {
       "working": 0,
       "episodic": 0,
@@ -10231,7 +10225,7 @@
       "skill": 0,
       "failure": 0,
       "success": 0,
-      "business": 0
+      "business": 1
      }
     }
    },
@@ -10255,8 +10249,8 @@
     "key": "knowledge_graph",
     "status": "ok",
     "metrics": {
-     "nodes": 0,
-     "edges": 0
+     "nodes": 84,
+     "edges": 170
     }
    },
    {
@@ -10511,8 +10505,8 @@
    "actual_revenue_krw": 0.0,
    "actual_revenue_label": "오늘 실제 매출: 0원",
    "latest_prediction": {
-    "id": "wm-52ac67aeead7",
-    "at": "2026-12-20T02:24:30+09:00",
+    "id": "wm-2177278cfc22",
+    "at": "2026-12-20T02:40:56+09:00",
     "card_id": "pp-20261220-0008-coup-0-12200008",
     "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
     "listing_prob": 0.3,
@@ -10531,11 +10525,11 @@
    "accuracy": {}
   },
   "backpressure": {
-   "at": "2026-12-20T02:24:30+09:00",
+   "at": "2026-12-20T02:40:56+09:00",
    "level": "RED",
    "queue_depth": 60,
-   "kept": 0,
-   "deferred": 60,
+   "kept": 48,
+   "deferred": 12,
    "thresholds": {
     "yellow": 30,
     "red": 60
@@ -10550,9 +10544,17 @@
    ]
   },
   "knowledge_graph": {
-   "nodes": 0,
-   "edges": 0,
-   "by_type": {},
+   "nodes": 84,
+   "edges": 170,
+   "by_type": {
+    "product": 43,
+    "engine": 10,
+    "factory": 5,
+    "platform": 8,
+    "funnel": 2,
+    "opportunity": 14,
+    "revenue": 2
+   },
    "types": [
     "opportunity",
     "product",
@@ -10574,7 +10576,7 @@
     "skill": 0,
     "failure": 0,
     "success": 0,
-    "business": 0
+    "business": 1
    }
   },
   "skill_factory": {
@@ -10637,6 +10639,15 @@
     "nighthawk",
     "jinju_ai"
    ]
+  },
+  "existing_integration": {
+   "ten_engines": "factory_intelligence(입점·판매 예측·실패KB·수명주기·중복제거·성공기억·A/B·Dead-End·재배분)",
+   "quality_gate": "quality100(100점) · premium_gate(1등 프리미엄) · ebook_gate",
+   "multi_judge": "contest_judge(독립 심사위원·Multi-Judge 합의·80/90/95) + factory_engines.ask_panel",
+   "approval_lock": "approval_required · WAITING_APPROVAL · '승인대기' — 승인 전 제출·발행 금지",
+   "work_contract": "work_contract(Work Contract·TARGETED_REWORK·수익가중 Scheduler·Blocked Job Isolation)",
+   "opportunity_hunter": "opportunity_hunter(발견→검증→스코어링→pilot→scale/kill)",
+   "policy": "content_policy · consumer_policy · security_gate · platform_rate_guard"
   },
   "rule": "12 Brain · 12 Control Layer · 10 Engine · 0원 Tool Registry(구글 무료 앱·검은망고·자체 앱) — actual_revenue(현재 0)와 expected(예상)를 합산하지 않는다"
  }
