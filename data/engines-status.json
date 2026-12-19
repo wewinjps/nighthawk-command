@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T21:08:46+09:00",
+  "updated_at": "2026-12-19T21:14:52+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -254,11 +254,11 @@
         ],
         "avg_ms": 8446,
         "ok": 48,
-        "fail": 1884,
+        "fail": 1886,
         "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
         "success_rate": 0.025,
         "last_ok_at": "2026-12-19T18:50:48+09:00",
-        "last_at": "2026-12-19T20:41:45+09:00",
+        "last_at": "2026-12-19T21:11:37+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23555,
         "ok": 186,
-        "fail": 389,
+        "fail": 390,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.323,
         "last_ok_at": "2026-12-15T06:20:12+09:00",
-        "last_at": "2026-12-19T21:00:22+09:00",
+        "last_at": "2026-12-19T21:09:30+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1396.9,
+        "score": -1397.0,
         "rank": 26,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -432,8 +432,8 @@
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
-        "health": "불안정",
-        "score": -3054.1,
+        "health": "쿨다운",
+        "score": -3654.1,
         "rank": 32,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -1056,8 +1056,7 @@
       "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-gemma-4-26b",
-      "gemini-36-flash",
-      "gemini-gemma-4-31b"
+      "gemini-36-flash"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -1099,7 +1098,8 @@
         "openrouter-auto-free",
         "gemini-37-flash",
         "gemini-flash-latest",
-        "gemini-38-flash"
+        "gemini-38-flash",
+        "gemini-gemma-4-31b"
       ],
       "tiers": {
         "1": [
@@ -1167,7 +1167,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.275,
-      "healthy": 9,
+      "healthy": 8,
       "live": 22,
       "top5": [
         {
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T21:08:46+09:00",
+    "updated_at": "2026-12-19T21:14:52+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1244,8 +1244,8 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 4,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "heavy_brains": 3,
     "providers": [
       "Aurora",
       "Google"
@@ -1259,22 +1259,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
+      "at": "2026-12-19T21:11:38+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 4,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 3752,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 147380,
+      "chars": 1804,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 3725
+          "ms": 10007
         }
       ]
     },
@@ -1426,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T21:08:46+09:00",
+    "at": "2026-12-19T21:14:52+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
