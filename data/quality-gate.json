@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T00:40:48+09:00",
+  "updated_at": "2026-12-20T00:46:48+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,7 +51,7 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 24,
+    "contest_checked": 25,
     "contest_locked": 0
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
@@ -67,7 +67,7 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 4,
+      "count": 3,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -86,67 +86,26 @@
     }
   ],
   "counts": {
-    "scored": 41,
+    "scored": 40,
     "perfect": 10,
-    "regenerate": 4,
+    "regenerate": 3,
     "hold": 0,
     "blocked": 1,
     "done": 26,
     "closed": 0,
-    "repaired": 2,
-    "discarded": 19
+    "repaired": 0,
+    "discarded": 20
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 2,
+    "completed": 0,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 2,
-    "items": [
-      {
-        "id": "pp-20261220-0040-stor-0-12200038",
-        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
-        "before": 88,
-        "after": 100
-      },
-      {
-        "id": "pp-20261220-0040-yout-0-12200038",
-        "title": "해피트리Music 롱폼 — 「바닷가 밤」 1시간 수면·힐링 8트랙",
-        "before": 82,
-        "after": 94
-      }
-    ]
+    "score_up": 0,
+    "items": []
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261219-1118-cont-0-12191836",
-      "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
-      "platform": "네이버 블로그",
-      "platform_key": "naver_blog",
-      "category": "content",
-      "actor": "피클",
-      "made_by": "캡틴",
-      "status": "ready",
-      "score": 94,
-      "missing": [
-        "본문 1200자 미만(994자)"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "pp-20261219-1210-cont-0-12192008",
       "title": "실손보험 갈아타기 비교 시트 — 세대별 자기부담",
@@ -236,8 +195,8 @@
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 13,
-    "with_image": 21,
+    "applied": 12,
+    "with_image": 20,
     "violations": 1,
     "items": [
       {
@@ -252,13 +211,13 @@
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 41,
+    "scanned": 40,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 41,
+    "scanned": 40,
     "blocked": 0,
     "items": [],
     "codes": {

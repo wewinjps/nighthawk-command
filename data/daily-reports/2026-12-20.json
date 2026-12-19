@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T00:40:12+09:00",
+  "updated_at": "2026-12-20T00:45:57+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -114,6 +114,35 @@
     {
       "at": "2026-12-20T00:40:12+09:00",
       "slot": 40,
+      "runner": "github-actions",
+      "items": 3,
+      "counts": {
+        "content": 1,
+        "storefront": 1,
+        "youtube": 1,
+        "total": 3
+      },
+      "quality": {
+        "scored": 3,
+        "passed": 3,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 1,
+        "④ 전자책·디지털스토어": 1,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-20T00:45:57+09:00",
+      "slot": 45,
       "runner": "github-actions",
       "items": 3,
       "counts": {
@@ -277,6 +306,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-20:catalog:45",
+      "at": "2026-12-20T00:45:57+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "생성 완료(커밋 대기)",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -339,6 +382,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50505833491",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-20T00:45:57+09:00",
+      "key": "round:2026-12-20:45",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #45 — 자체 앱·채널 16/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50506261267",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -358,7 +413,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -420,7 +475,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "유튜브 업로드",
@@ -442,7 +497,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261218-0188-cont-1-12180307.html",
@@ -483,7 +538,7 @@
       "score": 88,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 5,
+      "rounds": 6,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -519,21 +574,21 @@
     }
   ],
   "totals": {
-    "runs": 5,
-    "done": 10,
+    "runs": 6,
+    "done": 11,
     "done_exec": 2,
-    "done_auto": 5,
+    "done_auto": 6,
     "queued": 6,
     "direct_live": 3,
     "blocked_login": 3,
-    "produced": 7,
-    "produced_rounds": 7,
-    "rounds_sum_raw": 7,
+    "produced": 10,
+    "produced_rounds": 10,
+    "rounds_sum_raw": 10,
     "published": 4,
     "listed": 4,
-    "pending_field": 15,
-    "quality_checked": 7,
-    "quality_pass": 7,
+    "pending_field": 14,
+    "quality_checked": 10,
+    "quality_pass": 10,
     "queue_cards": 9,
     "queue_quality_pass": 7
   }
