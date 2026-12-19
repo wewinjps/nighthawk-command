@@ -4104,7 +4104,7 @@
    },
    "priority_score": 1027.12,
    "lifecycle_stage": "NEW",
-   "lifecycle_reason": "미입점 — 신규 생성",
+   "lifecycle_reason": "제작·검수 단계 유지",
    "lifecycle_history": [
     {
      "at": "2026-12-20T02:16:13+09:00",
@@ -5685,8 +5685,8 @@
  "count": 60,
  "pending": 2,
  "done": 20,
- "new_this_run": 1,
- "updated_at": "2026-12-20T02:16:13+09:00",
+ "new_this_run": 0,
+ "updated_at": "2026-12-20T02:24:30+09:00",
  "note": "나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. 피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. 플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.",
  "referral": {
   "code": "3VKG6LFQJ482",
@@ -9703,6 +9703,12 @@
    "key": "",
    "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판",
    "why": "중복 제작 차단(유사 1.00 · pp-20261220-0128-cont-live-12200208) — 기존 결과 재사용"
+  },
+  {
+   "platform": "",
+   "key": "",
+   "title": "🎯 make.fun — AI 코딩 바운티(USDC) 1건 제출 패키지",
+   "why": "중복 제작 차단(유사 1.00 · pp-20261220-0135-grow-0-12200214) — 기존 결과 재사용"
   }
  ],
  "auto_direct": 0,
@@ -9997,12 +10003,146 @@
    "top": []
   },
   "success_memory_count": 0,
+  "engines": [
+   {
+    "key": "research",
+    "name": "Research Engine",
+    "jobs": 2,
+    "expected_revenue_krw": 120000.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 0.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "content",
+    "name": "Content Engine",
+    "jobs": 4,
+    "expected_revenue_krw": 130000.0,
+    "success": 4,
+    "sales_stage": 4,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "product",
+    "name": "Product Engine",
+    "jobs": 7,
+    "expected_revenue_krw": 40000.0,
+    "success": 7,
+    "sales_stage": 6,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "contest",
+    "name": "Contest Engine",
+    "jobs": 35,
+    "expected_revenue_krw": 480000.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 0.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "commerce",
+    "name": "Commerce Engine",
+    "jobs": 9,
+    "expected_revenue_krw": 20000.0,
+    "success": 8,
+    "sales_stage": 7,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 0.889,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "marketing",
+    "name": "Marketing Engine",
+    "jobs": 2,
+    "expected_revenue_krw": 0.0,
+    "success": 2,
+    "sales_stage": 2,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "distribution",
+    "name": "Distribution Engine",
+    "jobs": 1,
+    "expected_revenue_krw": 45000.0,
+    "success": 1,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 90.0,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "automation",
+    "name": "Automation Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "revenue",
+    "name": "Revenue Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "learning",
+    "name": "Learning Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero",
+    "note": "Learning Engine — 실패/성공 기억 기록 수(공장 재배분·회피 힌트)"
+   }
+  ],
+  "ultimate_build": "2026-12-20-nh-ultimate-brain-1",
   "rule": "입점확률·판매확률·수명주기·실패KB·성공기억·A/B·Dead-End — 추정치이며 actual_revenue 와 분리"
  },
  "opportunity_hunter": {
   "ok": true,
   "build": "2026-12-20-opportunity-hunter-1",
-  "at": "2026-12-20T02:16:13+09:00",
+  "at": "2026-12-20T02:24:30+09:00",
   "total": 0,
   "stages": {},
   "pilots_active": 0,
@@ -10015,6 +10155,489 @@
    "max_risk": 60.0,
    "max_pilots": 3
   },
-  "rule": "발견 → 검증 → 스코어링 → 소규모 실험(pilot) → 확대(scale)/폐기(kill) — 게이트 미통과는 생산 0"
+  "rule": "발견 → 검증 → 스코어링 → 소규모 실험(pilot) → 확대(scale)/폐기(kill) — 게이트 미통과는 생산 0",
+  "ultimate": {
+   "build": "2026-12-20-nh-ultimate-brain-1",
+   "tool_registry": {
+    "google_free": 8,
+    "mangomarket": 2,
+    "own_app": 4
+   },
+   "brain_count": 12,
+   "layer_count": 12
+  }
+ },
+ "ultimate": {
+  "build": "2026-12-20-nh-ultimate-brain-1",
+  "at": "2026-12-20T02:24:30+09:00",
+  "brain_count": 12,
+  "layer_count": 12,
+  "engine_count": 10,
+  "brains": [
+   {
+    "key": "economic",
+    "status": "ok",
+    "metrics": {
+     "expected_revenue_krw": 835000.0,
+     "actual_revenue_krw": 0.0
+    }
+   },
+   {
+    "key": "world_model",
+    "status": "ok",
+    "metrics": {
+     "predictions": 0,
+     "observations": 0,
+     "accuracy_pct": null
+    }
+   },
+   {
+    "key": "meta_planner",
+    "status": "ok",
+    "metrics": {
+     "plans": 0
+    }
+   },
+   {
+    "key": "strategy",
+    "status": "ok",
+    "metrics": {
+     "strategies": 5
+    }
+   },
+   {
+    "key": "causal",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "risk",
+    "status": "ok",
+    "metrics": {
+     "scored": 0
+    }
+   },
+   {
+    "key": "memory",
+    "status": "ok",
+    "metrics": {
+     "total": 0,
+     "counts": {
+      "working": 0,
+      "episodic": 0,
+      "semantic": 0,
+      "skill": 0,
+      "failure": 0,
+      "success": 0,
+      "business": 0
+     }
+    }
+   },
+   {
+    "key": "skill_factory",
+    "status": "ok",
+    "metrics": {
+     "candidates": 0,
+     "registered": 0,
+     "awaiting_approval": 0
+    }
+   },
+   {
+    "key": "red_team",
+    "status": "ok",
+    "metrics": {
+     "reviews": 0
+    }
+   },
+   {
+    "key": "knowledge_graph",
+    "status": "ok",
+    "metrics": {
+     "nodes": 0,
+     "edges": 0
+    }
+   },
+   {
+    "key": "experiment",
+    "status": "ok",
+    "metrics": {
+     "experiments": 0,
+     "decided": 0
+    }
+   },
+   {
+    "key": "decision_auditor",
+    "status": "ok",
+    "metrics": {
+     "total": 0,
+     "wrong": 0
+    }
+   }
+  ],
+  "layers": [
+   {
+    "key": "resource_market",
+    "status": "ok"
+   },
+   {
+    "key": "dynamic_capacity",
+    "status": "warn"
+   },
+   {
+    "key": "backpressure",
+    "status": "warn",
+    "metrics": {
+     "level": "RED"
+    }
+   },
+   {
+    "key": "failure_isolation",
+    "status": "ok",
+    "metrics": {
+     "queue_continues": true
+    }
+   },
+   {
+    "key": "stale_recovery",
+    "status": "ok",
+    "metrics": {
+     "stale": 0
+    }
+   },
+   {
+    "key": "idempotency",
+    "status": "ok",
+    "metrics": {
+     "keys": 0
+    }
+   },
+   {
+    "key": "policy",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "confidence",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "evidence",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "contradiction",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "change_impact",
+    "status": "ok",
+    "metrics": {
+     "records": 0
+    }
+   },
+   {
+    "key": "auto_rollback",
+    "status": "ok",
+    "metrics": {
+     "events": 0
+    }
+   }
+  ],
+  "engines": [
+   {
+    "key": "research",
+    "name": "Research Engine",
+    "jobs": 2,
+    "expected_revenue_krw": 120000.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 0.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "content",
+    "name": "Content Engine",
+    "jobs": 4,
+    "expected_revenue_krw": 130000.0,
+    "success": 4,
+    "sales_stage": 4,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "product",
+    "name": "Product Engine",
+    "jobs": 7,
+    "expected_revenue_krw": 40000.0,
+    "success": 7,
+    "sales_stage": 6,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "contest",
+    "name": "Contest Engine",
+    "jobs": 35,
+    "expected_revenue_krw": 480000.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 0.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "commerce",
+    "name": "Commerce Engine",
+    "jobs": 9,
+    "expected_revenue_krw": 20000.0,
+    "success": 8,
+    "sales_stage": 7,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 100.0,
+    "success_rate": 0.889,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "marketing",
+    "name": "Marketing Engine",
+    "jobs": 2,
+    "expected_revenue_krw": 0.0,
+    "success": 2,
+    "sales_stage": 2,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "distribution",
+    "name": "Distribution Engine",
+    "jobs": 1,
+    "expected_revenue_krw": 45000.0,
+    "success": 1,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": 90.0,
+    "success_rate": 1.0,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "automation",
+    "name": "Automation Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "revenue",
+    "name": "Revenue Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero"
+   },
+   {
+    "key": "learning",
+    "name": "Learning Engine",
+    "jobs": 0,
+    "expected_revenue_krw": 0.0,
+    "success": 0,
+    "sales_stage": 0,
+    "actual_revenue_krw": 0.0,
+    "roi": null,
+    "quality_avg": null,
+    "success_rate": null,
+    "roi_basis": "expected_only_actual_zero",
+    "note": "Learning Engine — 실패/성공 기억 기록 수(공장 재배분·회피 힌트)"
+   }
+  ],
+  "economic": {
+   "expected_revenue_krw": 835000.0,
+   "actual_revenue_krw": 0.0,
+   "actual_revenue_label": "오늘 실제 매출: 0원",
+   "realized_rate": 0.0,
+   "expected_value_per_job_krw": 13916.67,
+   "jobs": 60,
+   "revenue_stage_count": 0,
+   "by_stage": {
+    "READY_TO_SUBMIT": 3,
+    "SELLABILITY_CHECK": 6,
+    "REJECTED": 14,
+    "LISTED": 19,
+    "QUALITY_CHECK": 18
+   },
+   "rule": "EXPECTED(추정)와 REALIZED(검증 actual_revenue)를 절대 합산하지 않는다"
+  },
+  "world_model_vs_actual": {
+   "predicted_expected_revenue_krw": 835000.0,
+   "actual_revenue_krw": 0.0,
+   "actual_revenue_label": "오늘 실제 매출: 0원",
+   "latest_prediction": {
+    "id": "wm-52ac67aeead7",
+    "at": "2026-12-20T02:24:30+09:00",
+    "card_id": "pp-20261220-0008-coup-0-12200008",
+    "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
+    "listing_prob": 0.3,
+    "sell_prob": 0.1,
+    "expected_value_krw": 20000.0,
+    "projected": {
+     "exposure": 1000.0,
+     "visits": 30.0,
+     "landing_views": 25.5,
+     "checkout_starts": 0.51,
+     "sales": 0.36,
+     "revenue_krw": 600.0
+    },
+    "basis": "estimate_not_actual"
+   },
+   "accuracy": {}
+  },
+  "backpressure": {
+   "at": "2026-12-20T02:24:30+09:00",
+   "level": "RED",
+   "queue_depth": 60,
+   "kept": 0,
+   "deferred": 60,
+   "thresholds": {
+    "yellow": 30,
+    "red": 60
+   },
+   "actions": [
+    "저가치 작업(P4·P5) 중단",
+    "실패 작업 재시도 제한",
+    "중복 job 제거",
+    "낮은 expected value 작업 지연",
+    "높은 revenue probability 작업 우선",
+    "필요 시 공장 failover"
+   ]
+  },
+  "knowledge_graph": {
+   "nodes": 0,
+   "edges": 0,
+   "by_type": {},
+   "types": [
+    "opportunity",
+    "product",
+    "factory",
+    "engine",
+    "model",
+    "prompt",
+    "platform",
+    "customer",
+    "funnel",
+    "revenue"
+   ]
+  },
+  "memory": {
+   "counts": {
+    "working": 0,
+    "episodic": 0,
+    "semantic": 0,
+    "skill": 0,
+    "failure": 0,
+    "success": 0,
+    "business": 0
+   }
+  },
+  "skill_factory": {
+   "candidates": 0,
+   "registered": 0,
+   "awaiting_approval": 0,
+   "stages": [
+    "DISCOVERY",
+    "SKILL DESIGN",
+    "SANDBOX TEST",
+    "BENCHMARK",
+    "SECURITY CHECK",
+    "APPROVAL",
+    "SKILL REGISTRY"
+   ]
+  },
+  "experiments": {
+   "experiments": 0,
+   "open": 0,
+   "decided": 0,
+   "records": 0,
+   "recent": []
+  },
+  "decision_auditor": {
+   "total": 0,
+   "wrong": 0
+  },
+  "red_team": {
+   "reviews": 0
+  },
+  "tool_registry": {
+   "total": 14,
+   "groups": {
+    "google_free": "구글 무료 앱(Forms·Sheets·Drive·Docs·Slides·Gmail·Calendar·Apps Script)",
+    "mangomarket": "검은망고(무료 앱 디렉터리·마트팝 프로 공개 채널·무료 창작도구 45종)",
+    "own_app": "자체 앱(캡틴 AI·마트팝 프로·나이트호크·진주 AI)"
+   },
+   "counts_by_group": {
+    "google_free": 8,
+    "mangomarket": 2,
+    "own_app": 4
+   },
+   "google_free": [
+    "google_forms",
+    "google_sheets",
+    "google_drive",
+    "google_docs",
+    "google_slides",
+    "gmail",
+    "google_calendar",
+    "google_apps_script"
+   ],
+   "mangomarket": [
+    "mangomarket",
+    "creative_tools_45"
+   ],
+   "own_app": [
+    "martpop_pro",
+    "captain_ai",
+    "nighthawk",
+    "jinju_ai"
+   ]
+  },
+  "rule": "12 Brain · 12 Control Layer · 10 Engine · 0원 Tool Registry(구글 무료 앱·검은망고·자체 앱) — actual_revenue(현재 0)와 expected(예상)를 합산하지 않는다"
  }
 }
