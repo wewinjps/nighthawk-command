@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T15:29:28+09:00",
+ "updated_at": "2026-12-19T15:39:16+09:00",
  "run": {
-  "id": "50454319358",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50454319358",
+  "id": "50455259999",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50455259999",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,43 +25,15 @@
    "id": "ap-20261217-0538-12170857",
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
-   "after": 88,
-   "retries": 30,
+   "after": 80,
+   "retries": 31,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
    ],
    "missing": [
-    "본문 1200자 미만(1103자)",
-    "1등 프리미엄 미달 — 최상급 "
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 95,
-    "gain": -3,
-    "revised": true,
-    "ms": 24393
-   }
-  },
-  {
-   "id": "ap-20261219-0109-12190148",
-   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 1등 출품 패키지",
-   "before": 88,
-   "after": 86,
-   "retries": 3,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→96"
-   ],
-   "missing": [
-    "본문 1200자 미만(1061자)",
+    "본문 900자 미만(834자)",
     "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
     "본문 링크 1개 — 2개 이상",
     "1등 프리미엄 미달 — 최상급 "
@@ -72,28 +44,44 @@
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 96,
-    "gain": -2,
+    "score_draft": 100,
+    "score_after": 100,
+    "gain": 0,
     "revised": true,
-    "ms": 18285
+    "ms": 5833
+   }
+  },
+  {
+   "id": "ap-20261219-0109-12190148",
+   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 1등 출품 패키지",
+   "before": 88,
+   "after": 88,
+   "retries": 4,
+   "outcome": "재시도 상한(3회) — 보류",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 92→98"
+   ],
+   "missing": [
+    "1등 프리미엄 미달 — 추상적 ",
+    "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), AI 상투구 일반화된 호칭×1, 다양한×1, 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 92,
+    "score_after": 98,
+    "gain": 6,
+    "revised": true,
+    "ms": 14266
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T12:29:27+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1029자), 1등 프리미엄 미달 — 최상급"
-  },
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T12:39:34+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(955자), 1등 프리미엄 미달 — 최상급 , 창작 완성도 70점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가"
-  },
   {
    "id": "ap-20261217-0538-12170857",
    "at": "2026-12-19T12:48:54+09:00",
@@ -321,6 +309,18 @@
    "at": "2026-12-19T15:29:22+09:00",
    "after": 86,
    "why": "본문 1200자 미만(1061자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 최상급 , 창작 완성도 70점"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T15:39:08+09:00",
+   "after": 80,
+   "why": "본문 900자 미만(834자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 최상급 , 창작 완성도 73점(기"
+  },
+  {
+   "id": "ap-20261219-0109-12190148",
+   "at": "2026-12-19T15:39:16+09:00",
+   "after": 88,
+   "why": "1등 프리미엄 미달 — 추상적 , 창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), AI 상투구 일반화된 호칭×1, 다양"
   }
  ],
  "retries": {
@@ -380,11 +380,11 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 30,
+  "ap-20261217-0538-12170857": 31,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
-  "ap-20261219-0109-12190148": 3
+  "ap-20261219-0109-12190148": 4
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -393,9 +393,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 226,
+   "count": 227,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T15:29:28+09:00"
+   "last": "2026-12-19T15:39:16+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -433,9 +433,9 @@
    "last": "2026-12-19T12:29:27+09:00"
   },
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
-   "count": 8,
+   "count": 9,
    "first": "2026-12-15T05:47:22+09:00",
-   "last": "2026-12-19T13:40:31+09:00"
+   "last": "2026-12-19T15:39:16+09:00"
   },
   "현실성:title_body_mismatch": {
    "count": 2,
@@ -448,5 +448,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 24.4
+ "secs": 14.3
 }
