@@ -63,6 +63,8 @@ def main() -> int:
     def reset_health():
         FE._save(FE.HEALTH_FILE, {})
         FE._save(FE.TUNE_FILE, {})
+        FE._save(FE.LOG_FILE, {"schema": 1, "items": []})
+        FE._save(FE.ARCHIVE_FILE, {})
 
     print("[1] 키 슬롯 — 결정적 해시 + 모델별 분리")
     reset_health()
