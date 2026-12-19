@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T16:11:50+09:00",
+ "updated_at": "2026-12-19T16:20:08+09:00",
  "run": {
-  "id": "50457951596",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50457951596",
+  "id": "50458873214",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50458873214",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,7 +15,7 @@
  "counts": {
   "picked": 1,
   "attempted": 1,
-  "repaired": 1,
+  "repaired": 0,
   "promoted": 0,
   "still_open": 0,
   "closed": 41
@@ -26,11 +26,11 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 35,
+   "retries": 36,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→95"
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→92"
    ],
    "missing": [
     "본문 1200자 미만(1105자)",
@@ -40,24 +40,18 @@
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 95,
-    "gain": -5,
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "aurora-gateway",
+    "score_draft": 90,
+    "score_after": 93,
+    "gain": 3,
     "revised": true,
-    "ms": 8596
+    "ms": 55447
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T13:09:20+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1089자), 1등 프리미엄 미달 — 최상급"
-  },
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T13:09:25+09:00",
@@ -291,6 +285,12 @@
    "at": "2026-12-19T16:11:50+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1105자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T16:20:08+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1105자), 1등 프리미엄 미달 — 최상급"
   }
  ],
  "retries": {
@@ -350,7 +350,7 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 35,
+  "ap-20261217-0538-12170857": 36,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
@@ -418,5 +418,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 8.7
+ "secs": 15.6
 }
