@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T09:52:47+09:00",
+  "updated_at": "2026-12-19T10:00:42+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -680,16 +680,16 @@
         ],
         "avg_ms": 16273,
         "ok": 4,
-        "fail": 17,
+        "fail": 19,
         "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
-        "success_rate": 0.19,
+        "success_rate": 0.174,
         "last_ok_at": "2026-12-13T07:15:32+09:00",
-        "last_at": "2026-12-19T09:48:06+09:00",
+        "last_at": "2026-12-19T09:57:04+09:00",
         "probe_ms": 9100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -923.2,
+        "score": -939.7,
         "rank": 22,
         "speed_ms": 17098,
         "actor": "나이트",
@@ -1167,7 +1167,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.32,
+      "avg_success_rate": 0.319,
       "healthy": 14,
       "live": 22,
       "top5": [
@@ -1206,7 +1206,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T09:52:47+09:00",
+    "updated_at": "2026-12-19T10:00:42+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T09:52:47+09:00",
+    "at": "2026-12-19T10:00:42+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1451,7 +1451,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 18,
+      "direct_live": 19,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
