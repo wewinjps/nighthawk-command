@@ -1,31 +1,75 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T14:50:19+09:00",
+  "updated_at": "2026-12-19T15:00:45+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-19T14:50:19+09:00",
+    "at": "2026-12-19T15:00:45+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 10,
+    "pool_count": 11,
     "fused_by": {
-      "key": "aurora-gateway"
+      "key": "gemini-31-flash-lite"
     },
-    "verify_score": 92,
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 20568,
-    "chars": 1504,
+    "ms": 25483,
+    "chars": 1448,
     "note": "",
     "brains": [
       {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 3949
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b",
+        "ms": 2754
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-19T15:00:45+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 11,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 25483,
+      "chars": 1448,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 2754
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T15:00:41+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 11,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 92,
+      "reality_score": null,
+      "ms": 21044,
+      "chars": 1181,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2071
+        }
+      ]
+    },
     {
       "at": "2026-12-19T14:50:19+09:00",
       "ok": true,
@@ -419,50 +463,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 3226
-        }
-      ]
-    },
-    {
-      "at": "2026-12-19T13:40:31+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 100,
-      "reality_score": null,
-      "ms": 25192,
-      "chars": 2473,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 4014
-        }
-      ]
-    },
-    {
-      "at": "2026-12-19T13:40:19+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 100,
-      "reality_score": null,
-      "ms": 13405,
-      "chars": 869,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 2103
         }
       ]
     }

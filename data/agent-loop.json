@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T14:50:19+09:00",
+ "updated_at": "2026-12-19T15:00:45+09:00",
  "run": {
-  "id": "50450663566",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50450663566",
+  "id": "50451534733",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50451534733",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,14 +26,14 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 25,
+   "retries": 26,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 95→92"
    ],
    "missing": [
-    "본문 1200자 미만(977자)",
+    "본문 1200자 미만(1076자)",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
@@ -41,56 +41,46 @@
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 95,
+    "score_after": 92,
+    "gain": -3,
     "revised": true,
-    "ms": 12719
+    "ms": 21044
    }
   },
   {
    "id": "ap-20261219-0047-12190028",
    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
    "before": 88,
-   "after": 90,
-   "retries": 21,
+   "after": 88,
+   "retries": 22,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→92"
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 aurora-gateway · 93→95"
    ],
    "missing": [
-    "창작 완성도 64점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "본문 링크 1개 — 2개 이상",
+    "1등 프리미엄 미달 — 추상적 ",
+    "창작 완성도 70점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 92,
-    "gain": -6,
+    "draft_engine": "groq-gptoss-20b",
+    "critic_engine": "gemini-31-flash-lite",
+    "verifier": "aurora-gateway",
+    "score_draft": 93,
+    "score_after": 95,
+    "gain": 2,
     "revised": true,
-    "ms": 20568
+    "ms": 25483
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261219-0047-12190028",
-   "at": "2026-12-19T11:53:44+09:00",
-   "after": 88,
-   "why": "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적 , 창작 완성도 74점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또"
-  },
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T11:59:22+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(944자), 1등 프리미엄 미달 — 최상급 , 창작 완성도 67점(기준 75) — 대사·행동이 없어 설명문처럼 읽힙니다, 분량이 짧습니다(창작물은 900자 이"
-  },
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T11:59:36+09:00",
@@ -318,6 +308,18 @@
    "at": "2026-12-19T14:50:19+09:00",
    "after": 90,
    "why": "창작 완성도 64점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T15:00:41+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1076자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261219-0047-12190028",
+   "at": "2026-12-19T15:00:45+09:00",
+   "after": 88,
+   "why": "본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 추상적 , 창작 완성도 70점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정"
   }
  ],
  "retries": {
@@ -377,9 +379,9 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 25,
+  "ap-20261217-0538-12170857": 26,
   "ap-20261217-0759-12171237": 1,
-  "ap-20261219-0047-12190028": 21,
+  "ap-20261219-0047-12190028": 22,
   "pp-20261219-0728-cont-0-12191208": 3
  },
  "avoid": {
@@ -444,5 +446,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 20.6
+ "secs": 25.6
 }
