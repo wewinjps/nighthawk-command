@@ -103,16 +103,16 @@
   },
   "gemini-flash-latest": {
     "ok": 19,
-    "fail": 402,
+    "fail": 403,
     "avg_ms": 25424,
-    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "last_error": "",
     "success_rate": 0.045,
-    "last_at": "2026-12-19T20:29:36+09:00",
+    "last_at": "2026-12-19T20:29:56+09:00",
     "last_ok_at": "2026-12-14T17:29:03+09:00",
     "quality": "같은 구절 되풀이",
-    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
+    "resolved_error": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on thi",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-15T07:03:05+09:00"
+    "resolved_at": "2026-12-19T20:29:56+09:00"
   },
   "gemini-38-flash": {
     "ok": 13,
@@ -129,11 +129,11 @@
   },
   "gemini-37-flash": {
     "ok": 18,
-    "fail": 402,
+    "fail": 404,
     "avg_ms": 26748,
-    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "success_rate": 0.043,
-    "last_at": "2026-12-19T19:39:54+09:00",
+    "last_at": "2026-12-19T20:30:19+09:00",
     "last_ok_at": "2026-12-14T20:26:28+09:00",
     "quality": "같은 구절 되풀이",
     "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more inform",
@@ -272,13 +272,15 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 1,
-    "fail": 2,
-    "avg_ms": 31786,
-    "last_ok_at": "2026-12-19T08:19:16+09:00",
-    "success_rate": 0.333,
-    "last_at": "2026-12-19T19:28:56+09:00",
+    "ok": 2,
+    "fail": 3,
+    "avg_ms": 20798,
+    "last_ok_at": "2026-12-19T20:30:06+09:00",
+    "success_rate": 0.4,
+    "last_at": "2026-12-19T20:30:32+09:00",
     "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이"
+    "last_error": "같은 구절 되풀이",
+    "resolved_error": "같은 구절 되풀이",
+    "resolved": "이후 호출 성공"
   }
 }
