@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T19:45:20+09:00",
+  "updated_at": "2026-12-19T19:49:57+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -288,16 +288,16 @@
         ],
         "avg_ms": 25424,
         "ok": 19,
-        "fail": 398,
-        "last_error": "HTTP 0 TimeoutError: The read operation timed out",
-        "success_rate": 0.046,
+        "fail": 399,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.045,
         "last_ok_at": "2026-12-14T17:29:03+09:00",
-        "last_at": "2026-12-19T19:28:48+09:00",
+        "last_at": "2026-12-19T19:46:27+09:00",
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1525.6,
+        "score": -1525.7,
         "rank": 29,
         "speed_ms": 10329,
         "actor": "나이트",
@@ -322,16 +322,16 @@
         ],
         "avg_ms": 27362,
         "ok": 13,
-        "fail": 204,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.06,
+        "fail": 206,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.059,
         "last_ok_at": "2026-12-14T21:44:16+09:00",
-        "last_at": "2026-12-19T19:39:37+09:00",
+        "last_at": "2026-12-19T19:46:56+09:00",
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1653.1,
+        "score": -1653.3,
         "rank": 31,
         "speed_ms": 13434,
         "actor": "나이트",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23555,
         "ok": 186,
-        "fail": 369,
+        "fail": 371,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
-        "success_rate": 0.335,
+        "success_rate": 0.334,
         "last_ok_at": "2026-12-15T06:20:12+09:00",
-        "last_at": "2026-12-19T19:39:23+09:00",
+        "last_at": "2026-12-19T19:46:47+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1142.6,
+        "score": -1143.8,
         "rank": 24,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T19:45:20+09:00",
+    "updated_at": "2026-12-19T19:49:57+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1267,14 +1267,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 8096,
+      "ms": 8067,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-3.7-flash",
-          "ms": 6991
+          "model": "gemini-3.8-flash",
+          "ms": 4800
         }
       ]
     },
@@ -1426,7 +1426,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T19:45:20+09:00",
+    "at": "2026-12-19T19:49:57+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
