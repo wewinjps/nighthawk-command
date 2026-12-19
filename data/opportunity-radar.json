@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T01:19:15+09:00",
+ "generated_at": "2026-12-20T01:30:12+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,27 +17,27 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 170,
-  "scored": 170,
+  "scanned": 169,
+  "scored": 169,
   "top": 30,
-  "contest": 10,
-  "work": 20
+  "contest": 9,
+  "work": 21
  },
  "by_app": {
   "나이트호크": 2,
   "대빵": 3,
-  "믿음": 2,
   "새벽엔진": 3,
+  "믿음": 1,
   "dawn": 14,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 3
+  "daebbang": 4
  },
  "field_remaining": {
   "daebbang": 2,
   "faith": 2,
   "nighthawk": 2,
-  "dawn": 5
+  "dawn": 4
  },
  "top": [
   {
@@ -79,26 +79,6 @@
    "action": "대빵·나이트호크가 1화 기준 이미지(images/·images_v4/)와 동일 Typecast 성우 ID·분위기·이해하기 쉬운 2화 대본으로 EP.02 MP4(1920x1080 4분↑) 및 검수 시트 제작 → 완료 후 대표에게 전달(제출 임의 금지)",
    "risk": "",
    "score": 84
-  },
-  {
-   "id": "shinan-1004-bonsai-name-2026",
-   "kind": "contest",
-   "app": "믿음",
-   "title": "1004섬 분재정원 새 이름 공모 (신안군)",
-   "category": "contest",
-   "deadline_iso": "2026-12-23T18:00:00+09:00",
-   "value": 1900000.0,
-   "parts": {
-    "revenue": 30,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 12,
-    "freshness": 10
-   },
-   "why": "공모전 상금 1,900,000원 · 마감 2026-12-23",
-   "action": "신안군 공고문 양식 확인 → 명칭 후보 5~10개와 의미·근거 작성 → 대표 보고·승인 후 이메일 제출(마감 12-23 18:00)",
-   "risk": "",
-   "score": 82
   },
   {
    "id": "aimmovie-ai-film-2027",
@@ -679,12 +659,33 @@
    "risk": "특정 점포·거래처 정보 0건(전부 더미)",
    "needs_signup": "무료가입",
    "score": 63
+  },
+  {
+   "id": "DB-01",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "노션 업무 템플릿 팩(프로젝트·회의록·OKR)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 19000.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "완성형 디지털 상품 판매 · 단가/수수료 ₩9,900~₩19,000 · 크티 수수료 14.68% / Payhip 무료플랜 5%",
+   "action": "노션 페이지 3종 복제링크 만들고 사용설명 1장 붙여 크티 상품 등록 폼 제출",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 63
   }
  ],
  "top_ids": [
   "sejong-ai-spark-track2-2026",
   "dobogo-ai-series-ep02-2027",
-  "shinan-1004-bonsai-name-2026",
   "aimmovie-ai-film-2027",
   "adobaro-beyond-imagination-2027",
   "norc-fact-forward-2027",
@@ -711,7 +712,8 @@
   "DW-12",
   "cheotseon-ai-debut-2027",
   "DB-35",
-  "DB-33"
+  "DB-33",
+  "DB-01"
  ],
- "updated_at": "2026-12-20T01:19:15+09:00"
+ "updated_at": "2026-12-20T01:30:12+09:00"
 }
