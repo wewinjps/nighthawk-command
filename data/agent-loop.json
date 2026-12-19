@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T13:20:30+09:00",
+ "updated_at": "2026-12-19T13:29:20+09:00",
  "run": {
-  "id": "50442325814",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50442325814",
+  "id": "50443282685",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50443282685",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,18 +25,16 @@
    "id": "ap-20261217-0538-12170857",
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
-   "after": 80,
-   "retries": 14,
+   "after": 88,
+   "retries": 15,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→98"
    ],
    "missing": [
-    "본문 900자 미만(828자)",
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
-    "본문 링크 1개 — 2개 이상",
-    "1등 프리미엄 미달 — 최상급 "
+    "본문 1200자 미만(1011자)",
+    "1등 프리미엄 미달 — 배점표·"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
@@ -44,11 +42,11 @@
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 100,
-    "gain": 2,
+    "score_draft": 100,
+    "score_after": 98,
+    "gain": -2,
     "revised": true,
-    "ms": 14846
+    "ms": 6954
    }
   },
   {
@@ -56,11 +54,11 @@
    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
    "before": 88,
    "after": 88,
-   "retries": 10,
+   "retries": 11,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 95→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 96→100"
    ],
    "missing": [
     "1등 프리미엄 미달 — 추상적 "
@@ -71,28 +69,16 @@
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 95,
+    "score_draft": 96,
     "score_after": 100,
-    "gain": 5,
+    "gain": 4,
     "revised": true,
-    "ms": 28141
+    "ms": 15767
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0419-12170657",
-   "at": "2026-12-19T08:53:03+09:00",
-   "after": 88,
-   "why": "본문 900자 미만(736자), 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "ap-20261217-0419-12170657",
-   "at": "2026-12-19T08:59:05+09:00",
-   "after": 88,
-   "why": "본문 900자 미만(779자), 1등 프리미엄 미달 — 최상급"
-  },
   {
    "id": "ap-20261217-0473-12170752",
    "at": "2026-12-19T08:59:12+09:00",
@@ -320,6 +306,18 @@
    "at": "2026-12-19T13:20:30+09:00",
    "after": 88,
    "why": "1등 프리미엄 미달 — 추상적"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T13:29:11+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1011자), 1등 프리미엄 미달 — 배점표·"
+  },
+  {
+   "id": "ap-20261219-0047-12190028",
+   "at": "2026-12-19T13:29:20+09:00",
+   "after": 88,
+   "why": "1등 프리미엄 미달 — 추상적"
   }
  ],
  "retries": {
@@ -379,9 +377,9 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 14,
+  "ap-20261217-0538-12170857": 15,
   "ap-20261217-0759-12171237": 1,
-  "ap-20261219-0047-12190028": 10,
+  "ap-20261219-0047-12190028": 11,
   "pp-20261219-0728-cont-0-12191208": 3
  },
  "avoid": {
@@ -446,5 +444,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 28.2
+ "secs": 15.9
 }
