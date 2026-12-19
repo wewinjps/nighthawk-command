@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T20:52:40+09:00",
+  "updated_at": "2026-12-19T20:58:18+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23555,
         "ok": 186,
-        "fail": 385,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.326,
+        "fail": 387,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "success_rate": 0.325,
         "last_ok_at": "2026-12-15T06:20:12+09:00",
-        "last_at": "2026-12-19T20:46:28+09:00",
+        "last_at": "2026-12-19T20:54:08+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1396.3,
+        "score": -1396.6,
         "rank": 26,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 7474,
         "ok": 13,
-        "fail": 6,
-        "last_error": "",
-        "success_rate": 0.684,
+        "fail": 8,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.619,
         "last_ok_at": "2026-12-19T20:48:55+09:00",
-        "last_at": "2026-12-19T20:48:55+09:00",
+        "last_at": "2026-12-19T20:54:11+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 499.0,
+        "score": 334.5,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1166,15 +1166,15 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.285,
+      "avg_success_rate": 0.279,
       "healthy": 9,
       "live": 22,
       "top5": [
         {
           "key": "aurora-gateway",
-          "score": 499.0,
-          "ms": 4692,
-          "rate": 0.734
+          "score": 334.5,
+          "ms": 5156,
+          "rate": 0.592
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T20:52:41+09:00",
+    "updated_at": "2026-12-19T20:58:18+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1244,7 +1244,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "heavy_brains": 4,
     "providers": [
       "Aurora",
@@ -1260,21 +1260,21 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 2234,
+      "ms": 2319,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2195
+          "ms": 2293
         }
       ]
     },
@@ -1426,7 +1426,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T20:52:41+09:00",
+    "at": "2026-12-19T20:58:18+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
