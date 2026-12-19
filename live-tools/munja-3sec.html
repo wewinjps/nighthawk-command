@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17342f">
+<title>문자 3초 해독기 — 누르기 전에 3초만</title>
+<meta name="description" content="의심스러운 문자를 붙여넣으면 위험 신호를 짚어 주고, 지금 해야 할 일을 알려 주는 무료 도구입니다. 붙여넣은 문자는 서버로 전송되지 않아요.">
+<meta property="og:title" content="문자 3초 해독기 — 누르기 전에 3초만">
+<meta property="og:description" content="스미싱·피싱 문자, 누르기 전에 3초만 붙여넣으세요. 위험 신호와 대처법을 바로 알려 드려요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wewinjps.github.io/nighthawk-command/live-tools/munja-3sec.html">
+<link rel="canonical" href="https://wewinjps.github.io/nighthawk-command/live-tools/munja-3sec.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317342f'/%3E%3Cpath d='M20 22h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H32l-8 7v-7h-4a4 4 0 0 1-4-4V26a4 4 0 0 1 4-4z' fill='%23f7f3ea'/%3E%3Cpath d='M25 32l5 5 10-10' fill='none' stroke='%2317342f' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f6f1e7; --paper2:#fffdf7; --ink:#17342f; --ink2:#37564f; --muted:#6e7d77;
+  --line:#d9d1c2; --green:#2f7d5b; --amber:#b77512; --orange:#c25a1d; --red:#c0342b;
+  --shadow:0 14px 40px rgba(23,52,47,.10); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:17px; line-height:1.65; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; word-break:keep-all;
+}
+.wrap{width:min(760px,100%); margin:0 auto; padding:0 18px 70px;}
+header.hero{padding:26px 0 10px; position:relative;}
+.brandline{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--ink2); font-size:15px; letter-spacing:.01em}
+.logo{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+h1{font-size:clamp(36px,8.4vw,58px); line-height:1.06; letter-spacing:-.055em; margin:26px 0 12px; font-weight:900;}
+h1 em{font-style:normal; color:var(--green);}
+.lead{font-size:clamp(17px,4.2vw,20px); color:var(--ink2); margin:0 0 16px; font-weight:600;}
+.hero-card{background:var(--ink); color:#f7f3ea; border-radius:26px; padding:20px 20px 18px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.hero-card:before{content:""; position:absolute; right:-60px; top:-80px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,rgba(232,170,70,.38),rgba(232,170,70,0) 70%)}
+.hero-card p{margin:0; font-size:16px; color:#e5dfd0; position:relative}
+.hero-card strong{color:#ffd68b}
+.hero-card .mini{display:flex; gap:8px; flex-wrap:wrap; margin-top:13px; position:relative}
+.pill{display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.10); font-size:13.5px; font-weight:700; color:#f7f3ea}
+.pill.good{background:rgba(92,196,150,.18); color:#bdf0d8}
+.tabs{display:flex; gap:6px; background:#eae3d5; padding:6px; border-radius:16px; margin:22px 0 14px; position:sticky; top:8px; z-index:20; box-shadow:0 4px 16px rgba(23,52,47,.07)}
+.tabs button{flex:1; border:0; background:transparent; color:var(--ink2); font:inherit; font-weight:800; font-size:15px; padding:11px 6px; border-radius:11px; cursor:pointer; letter-spacing:-.03em}
+.tabs button[aria-selected="true"]{background:var(--paper2); color:var(--ink); box-shadow:0 2px 8px rgba(23,52,47,.10)}
+.panel{display:none; animation:fade .22s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(5px)}to{opacity:1; transform:none}}
+.card{background:var(--paper2); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 6px 22px rgba(23,52,47,.055); margin:14px 0}
+.card h2{font-size:19px; margin:0 0 6px; letter-spacing:-.04em}
+.card p.sub{margin:0 0 14px; color:var(--muted); font-size:14.5px}
+label.big{display:block; font-weight:800; font-size:16px; margin-bottom:8px}
+textarea#sms{
+  width:100%; min-height:150px; resize:vertical; border:1.5px solid #cfc6b6; border-radius:16px;
+  padding:15px 15px; font:inherit; font-size:16px; line-height:1.6; color:var(--ink); background:#fff;
+  outline:none; transition:border-color .15s, box-shadow .15s;
+}
+textarea#sms:focus{border-color:var(--green); box-shadow:0 0 0 4px rgba(47,125,91,.13)}
+.privacy{display:flex; gap:8px; align-items:flex-start; margin:10px 0 12px; color:var(--muted); font-size:13.5px; line-height:1.5}
+.privacy svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--green)}
+.samples{display:flex; gap:7px; flex-wrap:wrap; margin:2px 0 14px}
+.samples button{border:1px dashed #c5bbaa; background:#fbf8f0; color:var(--ink2); font:inherit; font-size:13.5px; font-weight:700; padding:8px 11px; border-radius:999px; cursor:pointer}
+.samples button:hover{border-color:var(--green); color:var(--green)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:15px; padding:15px 20px; font:inherit; font-weight:900; font-size:17px; cursor:pointer; text-decoration:none; letter-spacing:-.03em; transition:transform .1s, filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink); color:#fff8e9; width:100%}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent; color:var(--ink); border:1.5px solid #bfb5a4; font-size:15px; padding:11px 15px; border-radius:12px}
+.btn.small{font-size:14px; padding:10px 13px; border-radius:11px}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.hidden{display:none !important}
+/* result */
+#result{margin-top:18px; scroll-margin-top:84px}
+.verdict{border-radius:24px; padding:20px; color:#fff; background:#2f7d5b; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.verdict.l2{background:#a77a13}.verdict.l3{background:#b9541b}.verdict.l4{background:#ad2e26}
+.verdict .top{display:flex; align-items:center; gap:16px}
+.score-ring{width:88px; height:88px; flex:none; position:relative; display:grid; place-items:center}
+.score-ring svg{width:88px; height:88px; transform:rotate(-90deg)}
+.score-ring .num{position:absolute; font-weight:900; font-size:23px; letter-spacing:-.05em; line-height:1}
+.score-ring .num small{display:block; font-size:10px; font-weight:700; opacity:.8; text-align:center; letter-spacing:.02em; margin-top:2px}
+.verdict .eyebrow{font-size:13px; font-weight:800; opacity:.85; margin:0 0 2px}
+.verdict h3{margin:0; font-size:clamp(22px,5.2vw,29px); line-height:1.2; letter-spacing:-.05em; font-weight:900}
+.verdict .desc{margin:12px 0 0; font-size:14.5px; opacity:.94; line-height:1.55}
+.verdict .chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+.verdict .chips span{font-size:12.5px; font-weight:800; padding:5px 9px; border-radius:999px; background:rgba(255,255,255,.17)}
+.msg-preview{margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:15px; font-size:15.5px; line-height:1.7; white-space:pre-wrap; word-break:break-word}
+.msg-preview mark{background:#ffe1a8; color:#5a2e00; padding:1px 2px; border-radius:4px; font-weight:800}
+.msg-preview mark.hi{background:#ffd0cb; color:#7b130c}
+.section-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:22px 2px 8px}
+.section-title h4{margin:0; font-size:17px; letter-spacing:-.04em}
+.section-title small{color:var(--muted); font-size:12.5px}
+.reason-list{display:grid; gap:9px}
+.reason{display:flex; gap:11px; background:var(--paper2); border:1px solid var(--line); border-radius:15px; padding:12px 13px}
+.reason .dot{width:9px; height:9px; border-radius:50%; background:var(--red); flex:none; margin-top:7px}
+.reason .t{font-weight:800; font-size:15px}
+.reason .w{font-weight:800; font-size:12px; color:var(--muted); margin-left:5px}
+.reason .d{font-size:13.5px; color:var(--ink2); line-height:1.5; margin-top:1px}
+.steps{display:grid; gap:8px; counter-reset:step}
+.step{display:flex; gap:11px; background:var(--paper2); border:1px solid var(--line); border-radius:15px; padding:12px 13px; align-items:flex-start}
+.step .n{counter-increment:step; flex:none; width:25px; height:25px; border-radius:50%; background:var(--ink); color:#fff8e9; font-size:13px; font-weight:900; display:grid; place-items:center; margin-top:1px}
+.step .n:before{content:counter(step)}
+.step p{margin:0; font-size:14.5px; line-height:1.55; font-weight:600}
+.call-row{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+.call{display:block; text-align:center; text-decoration:none; background:#fff; border:1.5px solid var(--line); border-radius:15px; padding:12px 6px; color:var(--ink)}
+.call b{display:block; font-size:20px; letter-spacing:-.03em; color:var(--green)}
+.call span{font-size:11.5px; color:var(--muted); font-weight:700; line-height:1.3; display:block; margin-top:1px}
+.share-box{background:#eef5ef; border:1px solid #cfe2d6; border-radius:16px; padding:14px; margin-top:12px; font-size:13.5px; color:#274f3f; line-height:1.55}
+.share-box b{color:#17342f}
+/* emergency */
+.acc{background:var(--paper2); border:1px solid var(--line); border-radius:17px; margin:10px 0; overflow:hidden}
+.acc summary{cursor:pointer; list-style:none; padding:15px 16px; font-weight:900; font-size:16px; display:flex; align-items:center; gap:10px; letter-spacing:-.03em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .ico{width:29px; height:29px; border-radius:9px; display:grid; place-items:center; background:#f0e8d8; font-size:16px; flex:none}
+.acc summary .arrow{margin-left:auto; color:var(--muted); font-size:13px; transition:transform .15s}
+.acc[open] summary .arrow{transform:rotate(180deg)}
+.acc .body{padding:0 16px 16px}
+.acc .body ol{margin:0; padding-left:20px; display:grid; gap:7px; font-size:14.5px; color:var(--ink2); line-height:1.55}
+.acc .body li b{color:var(--ink)}
+.note{font-size:13px; color:var(--muted); margin-top:10px; line-height:1.55}
+/* prevent */
+.rule-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:8px 0 4px}
+.rule-card{background:var(--paper2); border:1px solid var(--line); border-radius:15px; padding:12px 8px; text-align:center}
+.rule-card .e{font-size:23px; line-height:1; display:block; margin-bottom:5px}
+.rule-card b{display:block; font-size:12.5px; line-height:1.3; letter-spacing:-.04em}
+.rule-card span{display:block; font-size:11px; color:var(--muted); line-height:1.35; margin-top:3px}
+.kakao-copy{background:#fff7d6; border:1px solid #eadc9e; border-radius:16px; padding:14px; font-size:14.5px; line-height:1.6; color:#4b3b06; margin-top:10px; white-space:pre-wrap}
+.footer{margin-top:28px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:12.5px; line-height:1.65}
+.footer strong{color:var(--ink2)}
+.toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:var(--ink); color:#fff; padding:12px 17px; border-radius:999px; font-size:14px; font-weight:800; opacity:0; pointer-events:none; transition:.2s; z-index:50; white-space:nowrap; max-width:92vw}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+@media(max-width:560px){
+  .rule-grid{grid-template-columns:repeat(2,1fr)}
+  .rule-card:last-child{grid-column:span 2}
+  .card{padding:16px; border-radius:19px}
+  .tabs button{font-size:14px}
+  .call b{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brandline">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 20h28a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H34l-10 8v-8h-6a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5z" fill="#fff8e9"/><path d="M24 32l5.5 5.5L41 26" fill="none" stroke="#17342f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>꿀팁노트 · 생활 안전 도구</span>
+    </div>
+    <h1>문자 <em>3초</em> 해독기</h1>
+    <p class="lead">의심 문자, 누르기 전에 3초만 붙여넣으세요.</p>
+    <div class="hero-card">
+      <p>요금 미납, 택배 재배송, 정부지원금, 지인 사칭…<br><strong>위험한 문장을 짚어 주고, 지금 할 일을 알려 드려요.</strong></p>
+      <div class="mini">
+        <span class="pill good">서버 전송 없음</span>
+        <span class="pill good">회원가입 없음</span>
+        <span class="pill">무료</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="문자 3초 해독기 메뉴">
+    <button role="tab" id="tab-check" aria-selected="true" aria-controls="panel-check">문자 검사</button>
+    <button role="tab" id="tab-help" aria-selected="false" aria-controls="panel-help">이미 눌렀어요</button>
+    <button role="tab" id="tab-guard" aria-selected="false" aria-controls="panel-guard">예방 수칙</button>
+  </div>
+
+  <section class="panel on" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="card">
+      <h2>받은 문자를 그대로 붙여넣어 주세요</h2>
+      <p class="sub">보낸 번호나 링크를 지우지 않고 옮겨도 돼요. 내용은 이 화면 안에서만 검사합니다.</p>
+      <label class="big" for="sms">의심 문자 내용</label>
+      <textarea id="sms" placeholder="예) [국민연금] 고객님의 미환급금 38,000원이 아직 남아 있습니다. 오늘 안에 확인하세요. bit.ly/..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.9 7.7-7 9-4.1-1.3-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span><b>붙여넣은 문자는 서버로 전송·저장되지 않아요.</b> 닫으면 사라집니다. 결과 화면에도 문자 원문은 저장하지 않습니다.</span>
+      </div>
+      <div class="samples" aria-label="예시 문자">
+        <button type="button" data-sample="택배 사칭">택배 사칭 예시</button>
+        <button type="button" data-sample="대출 사칭">대출 사칭 예시</button>
+        <button type="button" data-sample="지원금 사칭">정부지원금 사칭</button>
+        <button type="button" data-sample="지인 사칭">지인 사칭 예시</button>
+      </div>
+      <button class="btn primary" id="checkBtn" type="button">3초 검사하기 →</button>
+      <p class="note">이 도구는 미리 정한 위험 신호를 찾아 안내하는 <b>참고용</b> 도구예요. “특이 신호 없음”은 “안전하다”는 뜻이 아니에요. 조금이라도 의심되면 링크를 누르지 말고 공식 번호로 확인하세요.</p>
+    </div>
+
+    <div id="result" class="hidden" aria-live="polite">
+      <div class="verdict" id="verdict">
+        <div class="top">
+          <div class="score-ring" aria-hidden="true">
+            <svg viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="8"/>
+              <circle id="ring" cx="44" cy="44" r="36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/>
+            </svg>
+            <div class="num"><span id="scoreNum">0</span><small>위험도</small></div>
+          </div>
+          <div>
+            <p class="eyebrow" id="verdictEyebrow">검사 결과</p>
+            <h3 id="verdictTitle">결과</h3>
+          </div>
+        </div>
+        <p class="desc" id="verdictDesc"></p>
+        <div class="chips" id="verdictChips"></div>
+      </div>
+
+      <div class="section-title"><h4>문자에서 발견한 신호</h4><small>노란색이 위험 문장이에요</small></div>
+      <div class="msg-preview" id="msgPreview"></div>
+
+      <div class="section-title"><h4>왜 위험한가요?</h4><small id="reasonCount"></small></div>
+      <div class="reason-list" id="reasonList"></div>
+
+      <div class="section-title"><h4>지금 이렇게 하세요</h4><small>위에서부터 순서대로</small></div>
+      <div class="steps" id="stepList"></div>
+
+      <div class="section-title"><h4>바로 연결</h4><small>전화 앱으로 연결돼요</small></div>
+      <div class="call-row">
+        <a class="call" href="tel:118"><b>118</b><span>스미싱·해킹 신고<br>(한국인터넷진흥원)</span></a>
+        <a class="call" href="tel:1332"><b>1332</b><span>보이스피싱·불법금융<br>(금융감독원)</span></a>
+        <a class="call" href="tel:112"><b>112</b><span>긴급 신고<br>(경찰)</span></a>
+      </div>
+
+      <div class="share-box">
+        <b>가족에게도 알려 주세요.</b> 부모님이나 자녀에게 이 검사 결과를 그대로 보내면 큰 피해를 막을 수 있어요.<br>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost small" id="copyResult" type="button">결과 복사하기</button>
+          <button class="btn ghost small" id="shareResult" type="button">공유하기</button>
+          <button class="btn ghost small" id="resetBtn" type="button">다른 문자 검사</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-help" role="tabpanel" aria-labelledby="tab-help">
+    <div class="card">
+      <h2>이미 눌렀거나 입력했나요?</h2>
+      <p class="sub">당황하지 말고 지금 한 가지씩만 하세요. 가장 급한 것부터 아래에 정리했어요.</p>
+
+      <details class="acc" open>
+        <summary><span class="ico">👆</span> 링크를 눌렀어요 <span class="arrow">▾</span></summary>
+        <div class="body">
+          <ol>
+            <li><b>입력하지 말고 바로 닫으세요.</b> 로그인·비밀번호·카드 정보·앱 설치 화면이 나왔다면 아무것도 적지 마세요.</li>
+            <li>브라우저의 <b>방문 기록과 캐시를 지우세요.</b></li>
+            <li>혹시 모르니 <b>118</b>에 전화해 어떤 링크였는지 상담하세요.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ico">📲</span> 앱을 설치했어요 <span class="arrow">▾</span></summary>
+        <div class="body">
+          <ol>
+            <li><b>지금 바로 비행기 모드</b>로 바꾸거나 Wi-Fi·모바일 데이터를 끄세요.</li>
+            <li>설정 → 애플리케이션에서 <b>최근 설치한 정체불명 앱을 삭제</b>하세요. (원격제어·보안 앱 이름을 쓰는 경우가 많아요)</li>
+            <li><b>다른 기기에서</b> 은행·카드·포털 비밀번호를 바꾸고 2단계 인증을 켜세요.</li>
+            <li><b>112·118</b>과 이용 중인 은행·카드사에 바로 알리세요.</li>
+          </ol>
+          <p class="note">삭제만으로 안심할 수 없어요. 통장에서 모르는 출금이 있었는지 반드시 확인하세요.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ico">🔑</span> 개인정보를 입력했어요 <span class="arrow">▾</span></summary>
+        <div class="body">
+          <ol>
+            <li>화면을 닫고, <b>같은 비밀번호를 쓰는 모든 사이트의 비밀번호를 바꾸세요.</b></li>
+            <li>주민등록번호·계좌번호·카드번호를 입력했다면 <b>금융회사·카드사에 지급정지나 부정사용 차단</b>을 요청하세요.</li>
+            <li><b>118</b> 또는 <b>1332</b>에 상담하고, 가족에게도 알려 주세요.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ico">💸</span> 돈을 보냈어요 <span class="arrow">▾</span></summary>
+        <div class="body">
+          <ol>
+            <li><b>즉시 은행 콜센터에 전화</b>해 사기 신고와 계좌 지급정지를 요청하세요. 시간이 생명이에요.</li>
+            <li><b>112</b>에 신고하고, <b>1332</b>에도 상담하세요.</li>
+            <li>송금 내역·대화 내용·상대 계좌번호를 <b>캡처해서 보관</b>하세요.</li>
+          </ol>
+          <p class="note">지급정지가 빨리 될수록 돈을 돌려받을 가능성이 높아져요. 지금 바로 전화하세요.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary><span class="ico">🤔</span> 잘 모르겠어요 <span class="arrow">▾</span></summary>
+        <div class="body">
+          <ol>
+            <li>일단 <b>아무것도 누르지 말고</b> 휴대폰을 내려놓으세요.</li>
+            <li>문자에 적힌 번호가 아니라 <b>공식 앱이나 대표번호</b>로 직접 확인하세요.</li>
+            <li>가족이나 <b>118</b>에 물어보세요. 물어보는 건 부끄러운 일이 아니에요.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-guard" role="tabpanel" aria-labelledby="tab-guard">
+    <div class="card">
+      <h2>기억할 건 딱 다섯 가지</h2>
+      <p class="sub">하나라도 해당되면 일단 멈추고 확인하세요.</p>
+      <div class="rule-grid">
+        <div class="rule-card"><span class="e">🔗</span><b>모르는 링크</b><span>짧은 주소·낯선 주소</span></div>
+        <div class="rule-card"><span class="e">📲</span><b>앱 설치</b><span>문자로 오는 APK</span></div>
+        <div class="rule-card"><span class="e">🔑</span><b>비밀번호 요구</b><span>인증번호·OTP도 거절</span></div>
+        <div class="rule-card"><span class="e">💸</span><b>먼저 돈 요구</b><span>수수료·보증금·송금</span></div>
+        <div class="rule-card"><span class="e">⏰</span><b>오늘 안에 재촉</b><span>압류·정지·마감 협박</span></div>
+      </div>
+      <p class="note">정부 기관과 은행은 문자에 있는 링크로 앱 설치를 요구하거나, 비밀번호·인증번호를 물어보지 않아요. 확실하려면 <b>공식 앱</b> 또는 <b>공식 대표번호</b>로 직접 확인하세요.</p>
+    </div>
+
+    <div class="card">
+      <h2>부모님께 보내는 한 줄</h2>
+      <p class="sub">가족 단체 채팅방에 그대로 붙여넣어 보내세요.</p>
+      <div class="kakao-copy" id="familyMsg">[문자 조심!]
+• 모르는 문자의 링크는 누르지 마세요.
+• 앱 설치(APK)를 시키면 100% 사기예요.
+• 비밀번호·인증번호는 절대 알려주지 마세요.
+• 돈을 먼저 보내라면 무조건 사기예요.
+• 헷갈리면 그 문자를 저에게 보여주거나 118로 전화하세요.</div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn ghost small" id="copyFamily" type="button">이 문구 복사하기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>자주 쓰는 공식 번호</h2>
+      <div class="call-row">
+        <a class="call" href="tel:118"><b>118</b><span>스미싱·해킹 신고<br>(한국인터넷진흥원)</span></a>
+        <a class="call" href="tel:1332"><b>1332</b><span>보이스피싱·불법금융<br>(금융감독원)</span></a>
+        <a class="call" href="tel:112"><b>112</b><span>긴급 신고<br>(경찰)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <strong>문자 3초 해독기</strong> · 만든 사람 꿀팁노트 · 무료, 회원가입 없음, 붙여넣은 문자 서버 전송 없음.<br>
+    AI 어시스턴트와 함께 기획·구현하고, 위험 신호 규칙과 안내 문구는 사람이 직접 검수했습니다. 이 도구는 참고용이며, 실제 피해가 의심되면 반드시 공식 기관에 신고하세요.
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+  const SAMPLES = {
+    '택배 사칭': '[CJ택배] 고객님의 상품이 주소지 불일치로 재배송 대기 중입니다. 오늘 안에 미확인 시 반송됩니다. 확인 및 재배송 신청: bit.ly/3xK9q',
+    '대출 사칭': '[금융지원센터] 무직자·주부도 당일 승인 가능! 한도 상향 3,000만 원, 신용등급 상관없이 진행됩니다. 수수료는 승인 후 입금이니 먼저 계좌번호를 보내주세요. 카톡 주세요.',
+    '지원금 사칭': '[정부지원금] 고객님께 환급금 38,000원이 발생했습니다. 오늘까지 미신청 시 소멸됩니다. 본인 확인 후 계좌에 입금해 드립니다. http://korea-support-event.top/apply',
+    '지인 사칭': '엄마 나 폰 바꿨어. 이 번호 저장해줘. 급하게 낼 돈이 있는데 지금 50만 원만 입금해줄 수 있어? 카톡 아이디로 연락 줄게.'
+  };
+
+  const RULES = [
+    {id:'short_url', label:'짧은 주소', weight:35, cat:'link', re:/(bit\.ly|tinyurl|me2\.do|vo\.la|url\.kr|han\.gl|buly\.kr|kko\.to|t\.co|is\.gd|ow\.ly|goo\.gl|tiny\.cc|rebrand\.ly|shorturl|lnk\.to)/i,
+      why:'누르면 어디로 연결되는지 미리 알 수 없는 짧은 주소예요. 공식 기관·택배사는 문자에 이런 주소를 잘 쓰지 않아요.'},
+    {id:'http', label:'보안 없는 주소', weight:15, cat:'link', re:/http:\/\//i,
+      why:'주소가 http://로 시작하면 입력한 내용이 보호되지 않아요. 공식 사이트는 보통 https://를 써요.'},
+    {id:'any_url', label:'문자 속 인터넷 주소', weight:8, cat:'link', re:/(https?:\/\/|www\.[a-z0-9-]+|[a-z0-9-]+\.(com|net|kr|co|ly|me|to|cc|xyz|shop|top|info|site)(\/|\b))/i,
+      why:'문자에 인터넷 주소가 들어 있으면, 공식 앱이나 대표번호로 내용을 확인한 뒤에 누르세요.'},
+    {id:'apk', label:'앱 설치 유도', weight:45, cat:'install', re:/(\.apk|앱\s*설치|어플\s*설치|앱을?\s*설치|설치\s*후|다운로드\s*받|링크에서\s*설치)/i,
+      why:'문자 링크로 앱을 설치하게 하는 것은 대표적인 스미싱 수법이에요. 정부·은행·택배사는 문자로 APK 설치를 요구하지 않아요.'},
+    {id:'remote', label:'원격제어 앱', weight:55, cat:'install', re:/(팀뷰어|애니데스크|애니디스크|퀵서포트|원격\s*제어|원격\s*지원|화면\s*공유\s*앱)/i,
+      why:'원격제어 앱을 깔게 하면 상대가 휴대폰 화면을 보며 은행 앱을 조작할 수 있어요. 절대 설치하지 마세요.'},
+    {id:'agency', label:'공공기관 사칭', weight:15, cat:'impersonate', re:/(검찰|경찰청|경찰서|법원|금융감독원|금감원|국세청|건강보험공단|국민연금|행정안전부|정부지원금|지원금\s*지급|환급금|환급\s*신청|소상공인|지자체)/i,
+      why:'공공기관 이름을 내걸면 믿기 쉬워요. 기관은 문자 링크로 개인정보를 받지 않아요. 공식 앱이나 대표번호로 확인하세요.'},
+    {id:'bank', label:'금융기관 사칭', weight:12, cat:'impersonate', re:/(은행|카드사|신용카드|카드론|캐피탈|저축은행|증권사)/i,
+      why:'은행·카드사 이름을 써도 실제가 아닐 수 있어요. 문자가 아니라 은행·카드사 공식 앱에서 확인하세요.'},
+    {id:'loan', label:'대출 권유', weight:15, cat:'money', re:/(대출|한도\s*상향|한도\s*증액|승인\s*완료|정책자금|신용등급\s*상향|소액대출|무직자|당일\s*입금)/i,
+      why:'“무직자도 승인” “한도 상향”은 불법 대출 광고나 사기의 단골 문구예요.'},
+    {id:'fee', label:'선입금·수수료 요구', weight:45, cat:'money', re:/(선입금|보증금|수수료|예치금|선결제|입금\s*후|먼저\s*입금|계좌로\s*입금|송금\s*후)/i,
+      why:'어떤 이유로든 돈을 먼저 보내라고 하면 사기일 가능성이 매우 높아요. 정상 거래는 먼저 돈을 요구하지 않아요.'},
+    {id:'personal', label:'개인정보·인증번호 요구', weight:45, cat:'personal', re:/(주민등록번호|주민번호|계좌번호|비밀번호|인증번호|OTP|보안카드|카드번호|CVC|유효기간|여권번호|운전면허번호)/i,
+      why:'비밀번호·인증번호는 본인만 아는 열쇠예요. 가족이나 기관이라도 문자·전화로 물어보면 알려주지 마세요.'},
+    {id:'urgency', label:'급하게 재촉', weight:12, cat:'urgency', re:/(오늘\s*내|오늘까지|지금\s*즉시|즉시|긴급|마감|미납|연체|정지|압류|소명|기한\s*경과|최종\s*통보|24시간\s*이내|시간\s*없)/i,
+      why:'“오늘 안에” “곧 정지”처럼 재촉하는 건 생각할 시간을 주지 않으려는 수법이에요.'},
+    {id:'threat', label:'처벌·소송 협박', weight:20, cat:'urgency', re:/(고소|소송|합의금|처벌|벌금|구속|법적\s*조치|가압류)/i,
+      why:'고소·압류를 한다며 겁을 주는 문자는 대부분 사기예요. 공식 기관 대표번호로 직접 확인하세요.'},
+    {id:'family', label:'지인 사칭', weight:30, cat:'family', re:/(폰\s*바꿨|휴대폰\s*바꿨|번호\s*저장|급하게\s*필요|용돈|결제\s*좀|카톡\s*아이디|이 번호로\s*연락|내\s*번호\s*지워)/i,
+      why:'“폰 바꿨어” “번호 저장해줘”는 가족·지인을 사칭하는 전형적인 수법이에요. 원래 알고 있던 번호로 확인하세요.'},
+    {id:'delivery', label:'택배 사칭', weight:8, cat:'general', re:/(택배|배송|재배송|운임|주소지\s*불일치|배송지\s*오류|반송|도착\s*예정)/i,
+      why:'택배사는 보통 공식 앱이나 문자로 운송장 번호를 안내해요. 주소 오류라며 링크를 보내면 택배사 공식 앱에서 먼저 확인하세요.'},
+    {id:'gift', label:'상품권·대리결제', weight:30, cat:'money', re:/(상품권|기프티콘|문화상품권|대리\s*결제|구매\s*대행|모바일\s*쿠폰|페이백)/i,
+      why:'상품권·기프티콘을 사서 보내 달라는 요청은 대부분 사기예요. 거절하고 원래 번호로 확인하세요.'},
+    {id:'job', label:'고수익 아르바이트', weight:10, cat:'money', re:/(부업|알바|고수익|단기\s*알바|재택|체험단|쇼핑몰\s*관리|입금\s*알바|심부름)/i,
+      why:'“고수익” “재택”을 내걸고 선입금이나 계좌 대여를 요구하면 사기예요.'},
+    {id:'crypto', label:'코인·리딩방', weight:25, cat:'money', re:/(코인|가상화폐|비트코인|리딩방|수익\s*보장|원금\s*보장|고수익\s*보장|투자\s*추천)/i,
+      why:'“원금 보장” “수익 보장”은 성립하지 않아요. 모르는 사람의 투자 권유는 거절하세요.'},
+    {id:'account_change', label:'계좌·연락처 변경 요청', weight:35, cat:'money', re:/(계좌\s*변경|계좌가\s*바뀌|새\s*계좌|번호가\s*바뀌|연락처\s*변경)/i,
+      why:'계좌나 번호가 바뀌었다며 돈을 요구하면, 원래 알고 있던 번호로 직접 전화해 확인하세요.'},
+    {id:'verify', label:'본인확인 유도', weight:10, cat:'personal', re:/(본인\s*확인|실명\s*확인|추가\s*인증|재인증|보안\s*강화|정보\s*업데이트)/i,
+      why:'“본인 확인”이라며 링크로 유도하면 공식 앱에서 직접 하세요. 문자 링크는 피하세요.'},
+    {id:'callcenter', label:'전화·카톡 유도', weight:8, cat:'general', re:/(전화\s*주세요|카톡\s*주세요|문의\s*주세요|연락\s*주세요|1:1\s*문의|채널\s*톡)/i,
+      why:'문자에 적힌 번호나 카톡으로 유도하는 경우, 그 번호가 진짜인지 공식 홈페이지에서 확인하세요.'}
+  ];
+
+  const ACTIONS = {
+    install:'이미 링크에서 앱을 설치했다면 바로 비행기 모드로 바꾸고, 정체불명 앱을 삭제한 뒤 다른 기기에서 은행·비밀번호를 바꾸세요.',
+    personal:'비밀번호·인증번호·보안카드는 가족에게도 알려주지 마세요. 요구한 쪽이 진짜인지 공식 번호로 직접 확인하세요.',
+    money:'선입금·수수료·보증금을 먼저 보내라는 요구는 사기예요. 어떤 비용도 먼저 송금하지 마세요.',
+    family:'원래 알고 있던 번호로 직접 전화해 목소리를 확인하세요. 새 번호는 확인 후에 저장하세요.',
+    urgency:'오늘 안에 하라거나 고소·압류한다고 겁을 줘도, 일단 멈추고 공식 기관 대표번호로 확인하세요.',
+    link:'문자에 있는 링크는 누르지 말고, 공식 앱이나 공식 대표번호로 내용을 직접 확인하세요.'
+  };
+
+  function analyze(raw){
+    const text = String(raw || '').trim();
+    const matched = [];
+    for (const r of RULES) {
+      r.re.lastIndex = 0;
+      const m = text.match(r.re);
+      if (m) matched.push({...r, hit:m[0]});
+    }
+    // short_url가 있으면 any_url 중복 가중은 빼서 과대평가를 막는다.
+    const hasShort = matched.some(x => x.id === 'short_url');
+    let score = 0;
+    const use = [];
+    for (const x of matched) {
+      if (x.id === 'any_url' && hasShort) continue;
+      use.push(x); score += x.weight;
+    }
+    score = Math.min(100, score);
+    const cats = new Set(use.map(x => x.cat));
+    // 대분류 요약
+    const labels = [];
+    if (cats.has('install')) labels.push('앱 설치 유도');
+    if (cats.has('personal')) labels.push('개인정보 요구');
+    if (cats.has('money')) labels.push('돈 요구');
+    if (cats.has('impersonate')) labels.push('기관 사칭');
+    if (cats.has('family')) labels.push('지인 사칭');
+    if (cats.has('link')) labels.push('링크 포함');
+    if (cats.has('urgency')) labels.push('재촉·협박');
+    return {text, use:use.sort((a,b)=>b.weight-a.weight), score, cats, labels};
+  }
+
+  function verdictOf(score){
+    if (score >= 60) return {cls:'l4', title:'지금 누르지 마세요.', eyebrow:'매우 위험', desc:'전형적인 스미싱·피싱 신호가 여러 개 보여요. 링크를 누르거나 답장하지 말고, 아래 순서대로 확인하세요.'};
+    if (score >= 30) return {cls:'l3', title:'위험 신호가 있어요.', eyebrow:'위험', desc:'돈이나 개인정보를 요구하는 수법일 가능성이 높아요. 링크·앱 설치는 절대 하지 마세요.'};
+    if (score >= 10) return {cls:'l2', title:'조금 의심돼요.', eyebrow:'주의', desc:'평소 받던 문자인지 한 번 더 확인하세요. 링크를 누르기 전에 공식 앱이나 대표번호로 확인하는 게 안전해요.'};
+    return {cls:'l1', title:'뚜렷한 위험 신호는 없어요.', eyebrow:'특이 신호 없음', desc:'하지만 “안전하다”는 뜻은 아니에요. 링크·앱 설치·돈 요구가 있으면 언제나 공식 번호로 먼저 확인하세요.'};
+  }
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function highlight(text, rules){
+    const ranges = [];
+    for (const r of rules) {
+      const re = new RegExp(r.re.source, r.re.flags.includes('g') ? r.re.flags : r.re.flags + 'g');
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        if (m[0].length === 0) { re.lastIndex++; continue; }
+        ranges.push([m.index, m.index + m[0].length, r.weight >= 35]);
+        if (!re.global) break;
+      }
+    }
+    if (!ranges.length) return escapeHtml(text);
+    ranges.sort((a,b)=>a[0]-b[0]);
+    const merged = [];
+    for (const rg of ranges) {
+      const last = merged[merged.length-1];
+      if (last && rg[0] <= last[1]) { last[1] = Math.max(last[1], rg[1]); last[2] = last[2] || rg[2]; }
+      else merged.push(rg.slice());
+    }
+    let out = '', pos = 0;
+    for (const [a,b,hi] of merged) {
+      out += escapeHtml(text.slice(pos,a));
+      out += '<mark' + (hi ? ' class="hi"' : '') + '>' + escapeHtml(text.slice(a,b)) + '</mark>';
+      pos = b;
+    }
+    out += escapeHtml(text.slice(pos));
+    return out;
+  }
+
+  let lastResult = null;
+
+  function renderResult(raw){
+    const res = analyze(raw);
+    lastResult = res;
+    const v = verdictOf(res.score);
+    const verdict = $('#verdict');
+    verdict.className = 'verdict ' + v.cls;
+    $('#verdictEyebrow').textContent = v.eyebrow + ' · 위험도 ' + res.score + '/100';
+    $('#verdictTitle').textContent = v.title;
+    $('#verdictDesc').textContent = v.desc;
+    const chips = $('#verdictChips');
+    chips.innerHTML = '';
+    if (res.use.length) res.use.slice(0,5).forEach(x => {
+      const s = document.createElement('span'); s.textContent = x.label; chips.appendChild(s);
+    });
+    else { const s = document.createElement('span'); s.textContent = '뚜렷한 위험 신호 없음'; chips.appendChild(s); }
+    $('#scoreNum').textContent = res.score;
+    const ring = $('#ring');
+    ring.style.strokeDashoffset = String(226.2 * (1 - res.score / 100));
+    ring.style.transition = 'stroke-dashoffset .6s ease';
+
+    $('#msgPreview').innerHTML = highlight(res.text, res.use);
+    const list = $('#reasonList');
+    list.innerHTML = '';
+    $('#reasonCount').textContent = res.use.length ? res.use.length + '개 신호' : '추가 신호 없음';
+    if (!res.use.length) {
+      const d = document.createElement('div'); d.className = 'reason';
+      d.innerHTML = '<span class="dot" style="background:#2f7d5b"></span><div><div class="t">미리 정한 위험 문구가 없었어요</div><div class="d">그래도 링크, 앱 설치 요구, 비밀번호·인증번호 요청, 돈 요구가 있으면 누르지 말고 공식 번호로 확인하세요.</div></div>';
+      list.appendChild(d);
+    } else {
+      res.use.slice(0,10).forEach(x => {
+        const d = document.createElement('div'); d.className = 'reason';
+        d.innerHTML = '<span class="dot"></span><div><div class="t">' + escapeHtml(x.label) + '<span class="w">+' + x.weight + '</span></div><div class="d">' + escapeHtml(x.why) + '</div></div>';
+        list.appendChild(d);
+      });
+    }
+
+    const steps = [];
+    steps.push('링크는 누르지 말고, 답장·전화도 하지 마세요.');
+    steps.push('문자에 적힌 번호 대신, 공식 앱이나 공식 대표번호로 직접 확인하세요.');
+    if (res.cats.has('install')) steps.push(ACTIONS.install);
+    if (res.cats.has('personal')) steps.push(ACTIONS.personal);
+    if (res.cats.has('money')) steps.push(ACTIONS.money);
+    if (res.cats.has('family')) steps.push(ACTIONS.family);
+    if (res.cats.has('urgency')) steps.push(ACTIONS.urgency);
+    if (!res.cats.has('link') && res.score < 10) steps.push(ACTIONS.link);
+    steps.push('의심되면 차단하고 118(스미싱 신고) 또는 112에 신고하세요.');
+    const uniq = Array.from(new Set(steps)).slice(0,6);
+    const stepList = $('#stepList'); stepList.innerHTML = '';
+    uniq.forEach(t => {
+      const d = document.createElement('div'); d.className = 'step';
+      d.innerHTML = '<span class="n"></span><p>' + escapeHtml(t) + '</p>';
+      stepList.appendChild(d);
+    });
+
+    const result = $('#result');
+    result.classList.remove('hidden');
+    setTimeout(() => result.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+  }
+
+  // 탭
+  const tabBtns = $$('.tabs button');
+  tabBtns.forEach(b => b.addEventListener('click', () => {
+    tabBtns.forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    $$('.panel').forEach(p => p.classList.toggle('on', p.id === b.getAttribute('aria-controls')));
+    window.scrollTo({top:0, behavior:'smooth'});
+  }));
+
+  // 예시
+  $$('.samples button').forEach(b => b.addEventListener('click', () => {
+    $('#sms').value = SAMPLES[b.dataset.sample] || '';
+    $('#sms').focus();
+    $('#checkBtn').click();
+  }));
+
+  $('#checkBtn').addEventListener('click', () => {
+    const raw = $('#sms').value.trim();
+    if (raw.length < 2) {
+      $('#sms').focus();
+      toast('검사할 문자를 먼저 붙여넣어 주세요');
+      return;
+    }
+    renderResult(raw);
+  });
+
+  $('#resetBtn').addEventListener('click', () => {
+    $('#sms').value = '';
+    $('#result').classList.add('hidden');
+    $('#sms').focus();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  async function copyText(text, okMsg){
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else {
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      toast(okMsg || '복사했어요');
+    } catch(e) { toast('복사가 안 되면 길게 눌러 직접 복사해 주세요'); }
+  }
+  function resultSummary(){
+    if (!lastResult) return '';
+    const v = verdictOf(lastResult.score);
+    return '📱 문자 3초 해독기 검사 결과\n위험도 ' + lastResult.score + '/100 · ' + v.eyebrow + '\n' +
+      (lastResult.use.length ? '발견한 신호: ' + lastResult.use.slice(0,5).map(x=>x.label).join(', ') : '뚜렷한 위험 신호 없음') +
+      '\n\n' + v.title + '\n링크는 누르지 말고 공식 앱·대표번호로 확인하세요.\n의심되면 118(스미싱 신고), 112(긴급 신고)\n\n' +
+      '직접 검사해 보기: ' + location.href.split('#')[0];
+  }
+  $('#copyResult').addEventListener('click', () => copyText(resultSummary(), '검사 결과를 복사했어요'));
+  $('#shareResult').addEventListener('click', async () => {
+    const text = resultSummary();
+    if (navigator.share) {
+      try { await navigator.share({title:'문자 3초 해독기 검사 결과', text}); return; } catch(e) { if (e && e.name === 'AbortError') return; }
+    }
+    copyText(text, '공유 문구를 복사했어요');
+  });
+  $('#copyFamily').addEventListener('click', () => copyText($('#familyMsg').textContent, '가족에게 보낼 문구를 복사했어요'));
+})();
+</script>
+</body>
+</html>
