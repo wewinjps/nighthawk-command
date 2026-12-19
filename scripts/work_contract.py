@@ -969,3 +969,27 @@ def funnel_efficiency(cards, now=None) -> dict:
             "time_to_sell_avg_h": avg, "time_to_sell_median_h": med, "time_to_sell_samples": len(tts),
             "rule": "SALES_STAGE_COUNT(READY_TO_SUBMIT 이상) / PRODUCED_COUNT · TIME_TO_SELL = 생산→입점 실제 소요(시각 기록분만)",
             "at": _now_iso(now)}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+#  🧬 Captain AI ULTIMATE — Work Contract × 12 Brain 연결 (추가형 · 2026-12-20)
+#    · World Model 예측(입점확률·판매확률·예상 매출) + Risk Brain 점수 + Red Team 약점.
+#    · 기존 계약 필드·점수·게이트는 그대로 — 읽기 전용 view 만 붙인다(비영속 기본).
+# ════════════════════════════════════════════════════════════════════════════
+def ultimate_view(card, *, persist: bool = False) -> dict:
+    """카드 1건의 Ultimate Brain 뷰 — World Model · Risk Brain · Red Team · Knowledge Graph 연결."""
+    c = card if isinstance(card, dict) else {}
+    try:
+        import ultimate_brain as UB
+    except Exception as exc:                             # noqa: BLE001
+        return {"ok": False, "error": type(exc).__name__}
+    wm = UB.world_model_card(c, persist=persist)
+    rk = UB.risk_card(c, action=("external_submit" if c.get("approval_required") else "draft"),
+                      context={"duplicate": c.get("duplicate") is True}, persist=persist)
+    rt = UB.red_team_card(c, context={"contest": str(c.get("category") or "") == "contest",
+                                      "approval": not c.get("approval_required")}, persist=persist)
+    return {"ok": True, "build": UB.UB_BUILD, "card_id": str(c.get("id") or c.get("job_id") or "")[:64],
+            "world_model": wm, "risk": rk, "red_team": {"verdict": rt["verdict"], "score": rt["score"],
+                                                       "rework_targets": rt["rework_targets"]},
+            "engine": UB.engine_of_card(c),
+            "rule": "World Model·Risk·Red Team 뷰(예측·추정) — 승인 잠금·예상/실제 분리 유지"}

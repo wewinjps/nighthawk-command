@@ -350,21 +350,22 @@ def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> 
     return max(spare, key=lambda kv: kv[1])[0] if spare else ""
 
 
-def _avoid_category(field: str, prefer: str) -> str:
+def _avoid_category(field: str, prefer: str, now: datetime | None = None) -> str:
     """오늘 이미 다 만든 공모전을 같은 날 또 찍지 않는다 — contest 칸을 비켜 준다."""
     if field != "dawn" or prefer or DC is None:
         return ""
     try:
-        return "" if DC.pending_production() else "contest"
+        return "" if DC.pending_production(now) else "contest"
     except Exception:                                        # noqa: BLE001
         return ""
 
 
-def _prefer_category(field: str) -> str:
+def _prefer_category(field: str, now: datetime | None = None) -> str:
     """이 분야가 이번 회차에 먼저 채워야 할 칸.
 
     새벽엔진(dawn)은 data/dawn-contests.json 에 제작할 공모전이 남아 있는 동안 contest 칸을 먼저 쓴다.
     (공모전은 마감이 있어 늦으면 기회가 사라진다 — growth 카드보다 우선)
+    now 를 받아 같은 기준시각의 pending_production(now) 으로 판단한다(기준시각 불일치 방지).
     """
     if field != "dawn" or DC is None:
         if focus_on():
@@ -372,7 +373,7 @@ def _prefer_category(field: str) -> str:
         return ""
     try:
         # 24시간 안에 이미 만든 공모전은 다시 찍지 않는다 — 남은 대상이 있을 때만 contest 칸을 잡는다.
-        return "contest" if DC.pending_production() else ""
+        return "contest" if DC.pending_production(now) else ""
     except Exception:                                        # noqa: BLE001
         return ""
 
@@ -460,8 +461,8 @@ def plan(now: datetime | None = None, doc: dict | None = None) -> dict:
             continue
         made = 0
         probe = json.loads(json.dumps(doc))       # 이번 회차 안에서 quota 를 미리 소진해 본다
-        prefer = _prefer_category(field)
-        avoid = _avoid_category(field, prefer)
+        prefer = _prefer_category(field, now)
+        avoid = _avoid_category(field, prefer, now)
         for _ in range(min(n_slots, left)):
             cat = _pick_category(field, probe, prefer=prefer, avoid=avoid)
             if not cat:

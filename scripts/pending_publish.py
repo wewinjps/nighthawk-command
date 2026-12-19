@@ -73,6 +73,12 @@ try:
 except Exception:                                              # noqa: BLE001
     OH = None
 
+# 🧬 Captain AI ULTIMATE Brain (12 Brain · 12 Control Layer · 10 Engine · 0원 Tool Registry · 2026-12-20)
+try:
+    import ultimate_brain as UB
+except Exception:                                              # noqa: BLE001
+    UB = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -1292,6 +1298,15 @@ def build(content: dict | None = None) -> dict:
     if OH is not None:
         try:
             q["opportunity_hunter"] = OH.status() if hasattr(OH, "status") else {}
+        except Exception:                                # noqa: BLE001
+            pass
+    # 🧬 Captain AI ULTIMATE — 12 Brain 상태 · World Model 예측 vs 실제 매출(오늘 실제 매출: 0원) ·
+    #    10대 Engine ROI · Tool Registry(구글 무료 앱·폼·시트·드라이브·검은망고·자체 앱).
+    #    실제 대기열(data/pending-publish.json)일 때만 상태 파일을 갱신한다(테스트 임시 경로는 비영속).
+    if UB is not None:
+        try:
+            _live_q = os.path.abspath(QUEUE) == os.path.abspath(os.path.join(ROOT, "data", "pending-publish.json"))
+            q["ultimate"] = UB.attach(q, arr, persist=bool(_live_q and UB.persist_enabled()))
         except Exception:                                # noqa: BLE001
             pass
     q["updated_at"] = now.isoformat(timespec="seconds")

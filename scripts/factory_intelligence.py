@@ -805,11 +805,20 @@ def summary(items) -> dict:
         t = str(x.get("quality_tier") or "")
         if t:
             tiers[t] = tiers.get(t, 0) + 1
+    # 🧬 Captain AI ULTIMATE — 10대 실행 Engine ROI (추가형 · 실패해도 요약은 계속)
+    engines, ub_build = [], ""
+    try:
+        import ultimate_brain as UB
+        engines = UB.engine_metrics(its)
+        ub_build = UB.UB_BUILD
+    except Exception:                                    # noqa: BLE001
+        engines = []
     return {"build": FI_BUILD, "count": len(its), "lifecycle": lc, "ab_variants": ab,
             "quality_tiers": tiers, "retired": sum(1 for x in its if x.get("retired") or x.get("lifecycle_stage") == "RETIRED"),
             "needs_reanalysis": sum(1 for x in its if x.get("needs_reanalysis")),
             "failure_kb": failure_kb_stats(),
             "success_memory_count": len((_load(SUCCESS_MEM, {"items": []}).get("items") or [])),
+            "engines": engines, "ultimate_build": ub_build,
             "rule": "입점확률·판매확률·수명주기·실패KB·성공기억·A/B·Dead-End — 추정치이며 actual_revenue 와 분리"}
 
 

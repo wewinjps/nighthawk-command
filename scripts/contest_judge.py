@@ -445,7 +445,7 @@ def judge_review(card: dict, now=None, llm=None, *, judges=None, use_llm: bool =
         if s not in seen:
             seen.add(s)
             why2.append(s)
-    return {"ok": True, "build": CONTEST_JUDGE_BUILD, "independent": True,
+    ret = {"ok": True, "build": CONTEST_JUDGE_BUILD, "independent": True,
             "judge_role": "독립 심사위원 — 제작 AI 와 분리('심사위원이라면 왜 떨어뜨릴까?')",
             "judge_score": score, "verdict": verdict, "verdict_label": VERDICT_LABELS[verdict],
             "thresholds": {"discard_lt": TH_DISCARD, "improve_lt": TH_IMPROVE, "final_gte": TH_FINAL},
@@ -455,6 +455,19 @@ def judge_review(card: dict, now=None, llm=None, *, judges=None, use_llm: bool =
                                 "valid_scores": int(panel_out.get("valid_scores") or 0),
                                 "scores": list(panel_out.get("scores") or [])},
             "llm_judge_prompt": JUDGE_SYSTEM_PROMPT[:80], "at": _now(now).isoformat(timespec="seconds")}
+    # 🧬 Captain AI ULTIMATE — Red Team(약점 공격) + Decision Auditor 기록 (추가형 · 비영속 기본)
+    try:
+        import ultimate_brain as UB
+        rt = UB.red_team_card(c, context={"contest": True, "approval": c.get("approval_required") is True})
+        ret["red_team"] = {"verdict": rt.get("verdict"), "score": rt.get("score"),
+                           "rework_targets": rt.get("rework_targets"), "issues": rt.get("issues")[:6]}
+        ret["ultimate_build"] = UB.UB_BUILD
+        UB.audit_decision("contest_judge", inputs={"card_id": str(c.get("id") or "")[:64], "rubric": rubric.get("score")},
+                          model=str((rubric.get("llm_consensus") or {}).get("strict") or "rubric+llm"),
+                          score=score, expected={"verdict": verdict}, decision="verdict=" + verdict, persist=False)
+    except Exception:                                    # noqa: BLE001 - Red Team 실패가 심사를 막지 않는다
+        pass
+    return ret
 
 
 def _pre_score(card: dict, now=None) -> float:

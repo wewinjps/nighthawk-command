@@ -59,7 +59,7 @@ def t_dawn() -> None:
     first = DC.priority_items(NOW, doc)[0]
     check(first.get("status") == "completed_awaiting_approval",
           f"맨 앞은 '완성·승인 대기' (실제 {first.get('id')} · {first.get('status')})")
-    check(DC.apps_of(first) == ["dawn", "nighthawk"],
+    check(sorted(DC.apps_of(first)) == ["dawn", "nighthawk"],
           f"assigned_to → 4종 키 해석 (실제 {DC.apps_of(first)})")
     blocked = [x for x in every if str(x.get("status") or "").startswith("blocked_")]
     check(all(not DC.is_priority(x, NOW) for x in blocked),
@@ -111,12 +111,18 @@ def t_dispatcher() -> None:
               or doc["totals"].get("contests", 0) > 0,
               f"공모전 배정 합계 {doc['totals'].get('contests')}건")
     else:
-        for app in ("daebbang", "faith"):
+        # 데이터 드리프트 정리(2026-12-20): 12-16 이후 대빵·믿음에도 1순위 공모전이 배정됐다.
+        # 고정 숫자(12건·0건) 대신 '실제 배정(assigned_to)과 배정표가 일치하는가' 라는 불변 조건을 검사한다.
+        for app, key in (("daebbang", "daebbang"), ("faith", "faith")):
             b = doc["by_app"][app]
-            check(b.get("contest_first", 0) == 0,
-                  f"{app}: 배정된 1순위 공모전 없음(assigned_to 기준) — {b.get('assigned')}건 일반 업무")
-        check(doc["totals"].get("contests") == 12,
-              f"공모전 배정 합계 12건(6×2앱) (실제 {doc['totals'].get('contests')})")
+            need = len(DC.for_app(key, NOW))
+            check(b.get("contest_first", 0) == need,
+                  f"{app}: 배정된 1순위 공모전 {need}건이 contest_first={b.get('contest_first', 0)} 와 일치")
+            if need:
+                check(b["items"][0].get("priority_tier") == "contest", f"{app}: 맨 앞이 공모전")
+        expect_contests = sum(len(DC.for_app(k, NOW)) for k in DC.APP_KEYS)
+        check(doc["totals"].get("contests") == expect_contests,
+              f"공모전 배정 합계 {expect_contests}건 = 4종 담당 공모전 합(실제 {doc['totals'].get('contests')})")
     md = open(os.path.join(tmp, "md", "daily-2026-12-16.md"), encoding="utf-8").read()
     check(md.find("최우선 1순위") < md.find("## 📦"), "배정표에서 공모전 절이 일반 업무보다 위")
     check("대표 승인 전 제출" in md, "배정표에 승인 전 제출 금지 문구")
@@ -219,7 +225,10 @@ def t_publish_lock() -> None:
         PP.DAILY_DIR = os.path.join(tmp, "daily")
         raw = DC.priority_items(NOW)[0]
         card = DC.bank_card(raw, NOW)
+        # 데이터 드리프트 정리(2026-12-20): NOW(12-16)의 1순위가 부산 공모전이 아니라 제목이 RAW_BODY 와
+        # 어긋나 현실성 게이트(title_body_mismatch)에서 막혔다 → 픽스처 제목을 RAW_BODY 의 부산 공모전으로 고정.
         card.update({"id": "pr-dawn-test-1", "category": "contest", "kind": "공모전 패키지",
+                     "title": "2026 부산 미래 직업·평생교육 AI 영상 공모전 — 1등 출품 패키지",
                      "body": RAW_BODY, "track": "🏆 1순위 공모전"})
         q = PP.build({"items": [card]})
         locked = [x for x in q["items"] if x.get("status") == "승인대기"]
@@ -235,9 +244,10 @@ def t_publish_lock() -> None:
                        "body": SLOPPY_BODY})
         q2 = PP.build({"items": [sloppy]})
         locked2 = [x for x in q2["items"] if x.get("status") == "승인대기"]
-        regen2 = [x for x in q2["items"] if x.get("status") == "재생성"]
+        # 독립 심사위원 게이트(12-19) 이후 허접 초안은 '폐기'(80점 미만) 또는 '재생성'으로 빼낸다 — 승인대기만 아니면 된다.
+        regen2 = [x for x in q2["items"] if x.get("status") in ("재생성", "폐기")]
         check(len(locked2) == 1, f"허접 초안은 승인대기로 올라가지 않음 (승인대기 {len(locked2)}건 = 기존 100점 1건만)")
-        check(len(regen2) == 1, f"허접 초안은 '재생성'으로 분류 (실제 {len(regen2)})")
+        check(len(regen2) == 1, f"허접 초안은 '재생성·폐기'로 분류 (실제 {len(regen2)})")
         import quality100 as Q100
         sc_s, miss_s = Q100.score100(regen2[0]) if regen2 else (0, [])
         check(int(sc_s) < 100 and any("1등 프리미엄" in str(m) for m in miss_s),

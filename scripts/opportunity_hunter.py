@@ -247,6 +247,15 @@ def run_pipeline(candidates, *, now=None, max_pilots: int | None = None, history
                 continue
             row.update({"stage": "pilot", "passed": True, "pilot_started_at": _iso(now),
                         "budget": {"kind": "pilot", "max_cards": 1, "max_cost_krw": 0}})
+            # 🧬 Ultimate Brain — World Model 예측(입점·판매 확률 → 예상 매출)을 pilot 카드에 붙인다(비영속).
+            try:
+                import ultimate_brain as UB
+                pred = UB.world_model_card({"id": oid, "title": row.get("title"), "category": row.get("category"),
+                                            "expected_value": opp.get("expected_revenue_krw")})
+                row["prediction"] = {"listing_prob": pred["listing_prob"], "sell_prob": pred["sell_prob"],
+                                     "projected_revenue_krw": pred["projected"]["revenue_krw"], "basis": "estimate_not_actual"}
+            except Exception:                            # noqa: BLE001
+                pass
             d["items"][oid] = {**d["items"].get(oid, {}), **row}
             d["pilots"].append({"id": oid, "started_at": _iso(now), "stage": "pilot"})
             out.append(row)
@@ -301,14 +310,22 @@ def status() -> dict:
     for i in items:
         st = str(i.get("stage") or "found")
         counts[st] = counts.get(st, 0) + 1
-    return {"ok": True, "build": OH_BUILD, "at": _iso(), "total": len(items), "stages": counts,
-            "pilots_active": sum(1 for i in items if i.get("stage") == "pilot"),
-            "scaled": [i.get("id") for i in items if i.get("stage") == "scale"][:10],
-            "killed": sum(1 for i in items if i.get("stage") == "kill"),
-            "decisions_recent": (d.get("decisions") or [])[-5:],
-            "thresholds": {"min_score": MIN_SCORE, "min_listing_prob": MIN_LISTING_PROB, "max_risk": MAX_RISK,
-                           "max_pilots": MAX_PILOTS},
-            "rule": "발견 → 검증 → 스코어링 → 소규모 실험(pilot) → 확대(scale)/폐기(kill) — 게이트 미통과는 생산 0"}
+    out = {"ok": True, "build": OH_BUILD, "at": _iso(), "total": len(items), "stages": counts,
+           "pilots_active": sum(1 for i in items if i.get("stage") == "pilot"),
+           "scaled": [i.get("id") for i in items if i.get("stage") == "scale"][:10],
+           "killed": sum(1 for i in items if i.get("stage") == "kill"),
+           "decisions_recent": (d.get("decisions") or [])[-5:],
+           "thresholds": {"min_score": MIN_SCORE, "min_listing_prob": MIN_LISTING_PROB, "max_risk": MAX_RISK,
+                          "max_pilots": MAX_PILOTS},
+           "rule": "발견 → 검증 → 스코어링 → 소규모 실험(pilot) → 확대(scale)/폐기(kill) — 게이트 미통과는 생산 0"}
+    # 🧬 Ultimate Brain — Opportunity Graph·Tool Registry 요약(추가형 · 비영속)
+    try:
+        import ultimate_brain as UB
+        out["ultimate"] = {"build": UB.UB_BUILD, "tool_registry": UB.tool_registry()["counts_by_group"],
+                           "brain_count": len(UB.BRAINS), "layer_count": len(UB.LAYERS)}
+    except Exception:                                    # noqa: BLE001
+        pass
+    return out
 
 
 def main() -> int:                                          # 수동 점검·데모
