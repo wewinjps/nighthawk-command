@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T01:58:54+09:00",
+  "updated_at": "2026-12-20T02:08:53+09:00",
   "run": {
-    "id": "50514051389",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50514051389",
+    "id": "50515106183",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50515106183",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -28,10 +28,10 @@
       "track": "content",
       "state": "완료",
       "ok": true,
-      "count": 0,
-      "target": 0,
-      "last_at": "2026-12-20T01:58:16+09:00",
-      "note": "",
+      "count": 1,
+      "target": 1,
+      "last_at": "2026-12-20T02:08:19+09:00",
+      "note": "1건",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -42,12 +42,12 @@
       "owner": "대빵",
       "stage": "track:content → live_publish(가이드·상세)",
       "track": "content",
-      "state": "완료",
+      "state": "산출 0건",
       "ok": true,
       "count": 0,
-      "target": 0,
-      "last_at": "2026-12-20T01:58:16+09:00",
-      "note": "",
+      "target": 1,
+      "last_at": "2026-12-20T02:08:19+09:00",
+      "note": "0/1건",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -60,10 +60,10 @@
       "track": "contests",
       "state": "완료",
       "ok": true,
-      "count": 1,
+      "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:58:15+09:00",
-      "note": "1건",
+      "last_at": "2026-12-20T02:08:12+09:00",
+      "note": "",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:58:17+09:00",
+      "last_at": "2026-12-20T02:08:14+09:00",
       "note": "",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-20T01:58:16+09:00",
+      "last_at": "2026-12-20T02:08:14+09:00",
       "note": "",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -126,7 +126,7 @@
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-20T01:58:12+09:00",
+      "last_at": "2026-12-20T02:08:11+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -200,7 +200,7 @@
     ]
   },
   "pipeline": {
-    "produced_this_round": 2,
+    "produced_this_round": 1,
     "live_pages_this_round": 3,
     "live_pages_by_type": {
       "tool": 0,
@@ -212,8 +212,8 @@
     "queued_needs_login": 2,
     "blocked_for_pickle": 1,
     "posted_today": 4,
-    "done_queue_today": 22,
-    "direct_live_today": 5,
+    "done_queue_today": 23,
+    "direct_live_today": 6,
     "sns_posted_today": 2,
     "pop_cadence": "주 1회",
     "pop_next_gen_at": "2026-12-26T10:09:49+09:00",
@@ -221,6 +221,13 @@
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
   "gaps": [
+    {
+      "key": "store",
+      "type": "no_output",
+      "owner": "대빵",
+      "why": "이번 회차 0/1건",
+      "how": "생산 모듈 게이트(TOP50·개인 차단)에서 걸렸는지 finalize 로그 확인"
+    },
     {
       "key": "funding",
       "type": "no_output",
@@ -230,14 +237,14 @@
     }
   ],
   "next": {
-    "key": "funding",
-    "owner": "새벽엔진",
-    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
+    "key": "store",
+    "owner": "대빵",
+    "why": "0/1건"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-20T01:58:54+09:00",
+    "last_round_at": "2026-12-20T02:08:53+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 12.4,
     "avg_gap_min": 7.9,
@@ -245,7 +252,7 @@
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
   "guards": {
-    "checked": 2,
+    "checked": 1,
     "personal_leaks": 0,
     "promo_leaks": 0,
     "samples": [],
