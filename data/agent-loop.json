@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T11:03:40+09:00",
+ "updated_at": "2026-12-19T11:09:06+09:00",
  "run": {
-  "id": "50428614489",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50428614489",
-  "event": "schedule",
+  "id": "50429510162",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50429510162",
+  "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,14 +26,14 @@
    "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
    "before": 88,
    "after": 88,
-   "retries": 11,
+   "retries": 12,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→85"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
    ],
    "missing": [
-    "본문 900자 미만(816자)",
+    "본문 900자 미만(731자)",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
@@ -43,10 +43,10 @@
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-31-flash-lite",
     "score_draft": 95,
-    "score_after": 85,
-    "gain": -10,
+    "score_after": 95,
+    "gain": 0,
     "revised": true,
-    "ms": 17277
+    "ms": 6422
    }
   },
   {
@@ -54,15 +54,14 @@
    "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 10,
+   "retries": 11,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
     "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
    ],
    "missing": [
-    "본문 1200자 미만(1065자)",
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "본문 1200자 미만(1084자)",
     "1등 프리미엄 미달 — 추상적 "
    ],
    "from": "quality-gate/재생성",
@@ -75,24 +74,12 @@
     "score_after": 95,
     "gain": 0,
     "revised": true,
-    "ms": 22258
+    "ms": 13066
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0368-12170552",
-   "at": "2026-12-19T07:09:40+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(951자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "pp-20261219-0001-coup-0-12190000",
-   "at": "2026-12-19T07:19:41+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "ap-20261217-0368-12170552",
    "at": "2026-12-19T07:19:41+09:00",
@@ -320,6 +307,18 @@
    "at": "2026-12-19T11:03:40+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1065자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
+  },
+  {
+   "id": "ap-20261217-0419-12170657",
+   "at": "2026-12-19T11:08:59+09:00",
+   "after": 88,
+   "why": "본문 900자 미만(731자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0473-12170752",
+   "at": "2026-12-19T11:09:06+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1084자), 1등 프리미엄 미달 — 추상적"
   }
  ],
  "retries": {
@@ -377,8 +376,8 @@
   "ap-20261217-0368-12170552": 75,
   "ap-20261217-0379-12170552": 12,
   "pp-20261219-0001-coup-0-12190000": 64,
-  "ap-20261217-0419-12170657": 11,
-  "ap-20261217-0473-12170752": 10
+  "ap-20261217-0419-12170657": 12,
+  "ap-20261217-0473-12170752": 11
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -442,5 +441,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 22.3
+ "secs": 13.1
 }
