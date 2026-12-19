@@ -1,61 +1,65 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T00:02:39+09:00",
+  "updated_at": "2026-12-20T00:01:08+09:00",
   "rule": "하루 1회 자동 실행 · 측정 → 자동 수리 → 자동 조정 → 기록 → 다음 후보. 돈·외부계정 변경 없음.",
-  "today": "2026-12-19",
+  "today": "2026-12-20",
   "latest": {
-    "date": "2026-12-19",
-    "at": "2026-12-19T00:02:39+09:00",
-    "score": 69,
-    "prev": 77,
-    "delta": -8,
+    "date": "2026-12-20",
+    "at": "2026-12-20T00:01:08+09:00",
+    "score": 77,
+    "prev": 69,
+    "delta": 8,
     "actions": [
       {
         "kind": "프롬프트",
         "what": "반려 사유 2개를 다음 생성 규칙에 반영"
       },
       {
+        "kind": "순위",
+        "what": "강등 5 · 승격 15"
+      },
+      {
         "kind": "권고",
-        "what": "16개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+        "what": "17개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
       },
       {
         "kind": "축 후보",
-        "what": "처리능력 19점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 4건 · 완료 4건 · 지금 엔진 성공률 10%(최근 60회 6성공 · 누적 평균 26%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)"
+        "what": "속도 56점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 4255ms · 2초 내 응답 10%)"
       },
       {
         "kind": "축 후보",
-        "what": "창작 46점 — 창작 1회 리라이팅을 켜고 연출 지시(구도·감정선)를 생성 단계에 넣는다(근거: 창작 카드 13/28 통과(기준 75점))"
+        "what": "처리능력 66점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)"
       },
       {
         "kind": "축 후보",
-        "what": "속도 82점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1829ms · 2초 내 응답 62%)"
+        "what": "자아발전 73점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 2 · 반복 오류 3)"
       }
     ],
     "metrics": {
       "quality": {
-        "score": 0,
-        "scored": 47,
-        "perfect": 0,
+        "score": 24,
+        "scored": 46,
+        "perfect": 11,
         "retry": 2,
         "hold": 0
       },
       "speed": {
-        "median_ms": 1829,
-        "p90_ms": 2326,
+        "median_ms": 4255,
+        "p90_ms": 21887,
         "samples": 40,
-        "engines_used": 22,
-        "run_elapsed_ms": 638
+        "engines_used": 23,
+        "run_elapsed_ms": 264
       },
       "engines": {
-        "rate": 0.258,
-        "used": 22,
-        "total": 22,
-        "rate_window": 0.1,
-        "window_ok": 6,
+        "rate": 0.274,
+        "used": 23,
+        "total": 23,
+        "rate_window": 0.317,
+        "window_ok": 19,
         "window_n": 60,
         "provider_holds": {
           "OpenRouter": {
-            "until": "2026-12-19T09:00:00+09:00",
+            "until": "2026-12-20T09:00:00+09:00",
             "why": "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식"
           }
         }
@@ -63,16 +67,16 @@
       "live": {
         "up": 17.0,
         "total": 17.0,
-        "avg_ms": 411.0
+        "avg_ms": 322.0
       },
       "seo": {
-        "pages": 87.0,
+        "pages": 90.0,
         "offers": 37.0,
-        "sitemap": 109.0
+        "sitemap": 112.0
       },
       "repair": {
         "ok": true,
-        "open": 0.0
+        "open": 1.0
       },
       "progress": {
         "percent": 100.0,
@@ -80,7 +84,7 @@
         "tracks_done": 8.0,
         "tracks_total": 8.0
       },
-      "run_id": "50320796535",
+      "run_id": "50501745882",
       "integrity": {
         "bad": [],
         "fixed": []
@@ -89,136 +93,143 @@
         {
           "key": "groq-gptoss-20b",
           "rate": 0.11,
-          "ok": 178,
-          "fail": 1470,
+          "ok": 199,
+          "fail": 1592,
           "why": "빈 응답·지연"
         },
         {
           "key": "groq-gptoss-safeguard",
           "rate": 0.05,
           "ok": 4,
-          "fail": 81,
-          "why": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service t"
+          "fail": 82,
+          "why": "빈 응답·지연"
         },
         {
           "key": "groq-gptoss-120b",
           "rate": 0.16,
-          "ok": 233,
-          "fail": 1231,
+          "ok": 255,
+          "fail": 1328,
           "why": "빈 응답·지연"
         },
         {
           "key": "groq-allam-2-7b",
           "rate": 0.06,
           "ok": 5,
-          "fail": 83,
-          "why": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or completion.', 'type': 'invalid_request_error', 'param': 'messages', 'code"
+          "fail": 84,
+          "why": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp"
         },
         {
           "key": "gemini-flash-lite-latest",
-          "rate": 0.04,
-          "ok": 4,
-          "fail": 92,
-          "why": "너무 짧음(503자)"
+          "rate": 0.38,
+          "ok": 63,
+          "fail": 104,
+          "why": "같은 구절 되풀이"
         },
         {
           "key": "gemini-36-flash",
-          "rate": 0.02,
-          "ok": 46,
-          "fail": 1878,
+          "rate": 0.03,
+          "ok": 48,
+          "fail": 1888,
           "why": "빈 응답·지연"
         },
         {
           "key": "gemini-flash-latest",
-          "rate": 0.05,
+          "rate": 0.04,
           "ok": 19,
-          "fail": 397,
+          "fail": 403,
           "why": "빈 응답·지연"
         },
         {
           "key": "gemini-38-flash",
           "rate": 0.06,
           "ok": 13,
-          "fail": 201,
+          "fail": 209,
           "why": "빈 응답·지연"
         },
         {
           "key": "gemini-37-flash",
           "rate": 0.04,
-          "ok": 18,
-          "fail": 401,
+          "ok": 19,
+          "fail": 409,
           "why": "빈 응답·지연"
         },
         {
           "key": "gemini-gemma-4-26b",
-          "rate": 0.34,
-          "ok": 186,
-          "fail": 361,
-          "why": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga"
+          "rate": 0.3,
+          "ok": 188,
+          "fail": 428,
+          "why": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem"
         },
         {
           "key": "gemini-gemma-4-31b",
           "rate": 0.04,
           "ok": 1,
-          "fail": 21,
-          "why": "빈 응답·지연"
+          "fail": 25,
+          "why": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out"
         },
         {
           "key": "openrouter-lfm3",
-          "rate": 0.06,
+          "rate": 0.05,
           "ok": 4,
-          "fail": 69,
+          "fail": 70,
           "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-auto-free",
           "rate": 0.04,
           "ok": 4,
-          "fail": 108,
-          "why": "빈 응답(reasoning만 소모)"
+          "fail": 109,
+          "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-nemotron3-ultra",
           "rate": 0.07,
           "ok": 5,
-          "fail": 69,
+          "fail": 72,
           "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-nemotron35-vl",
-          "rate": 0.18,
+          "rate": 0.17,
           "ok": 5,
-          "fail": 23,
+          "fail": 25,
           "why": "빈 응답·지연"
         },
         {
           "key": "openrouter-flint",
-          "rate": 0.22,
+          "rate": 0.14,
           "ok": 4,
-          "fail": 14,
+          "fail": 24,
           "why": "빈 응답·지연"
+        },
+        {
+          "key": "aurora-gateway",
+          "rate": 0.39,
+          "ok": 29,
+          "fail": 45,
+          "why": "같은 구절 되풀이"
         }
       ],
       "axes": {
         "speed": {
-          "score": 82,
-          "median_ms": 1829,
-          "fast_ratio": 0.625,
-          "why": "중앙 1829ms · 2초 내 응답 62%"
+          "score": 56,
+          "median_ms": 4255,
+          "fast_ratio": 0.1,
+          "why": "중앙 4255ms · 2초 내 응답 10%"
         },
         "throughput": {
-          "score": 19,
-          "produced": 4,
-          "done": 4,
-          "engine_rate": 0.1,
-          "engine_rate_all": 0.258,
-          "window": "6/60",
+          "score": 66,
+          "produced": 331,
+          "done": 182,
+          "engine_rate": 0.317,
+          "engine_rate_all": 0.274,
+          "window": "19/60",
           "parallel_speedup": 6.01,
           "resilience": {
             "live_leaks": 3,
             "fault_leaks": 5
           },
-          "why": "오늘 생산 4건 · 완료 4건 · 지금 엔진 성공률 10%(최근 60회 6성공 · 누적 평균 26%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
+          "why": "오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
         },
         "function": {
           "score": 100,
@@ -227,11 +238,11 @@
           "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
         },
         "selfdev": {
-          "score": 88,
+          "score": 73,
           "hold": 0,
           "regen": 2,
-          "repeated_errors": 0,
-          "why": "보류 0 · 재생성 2 · 반복 오류 0"
+          "repeated_errors": 3,
+          "why": "보류 0 · 재생성 2 · 반복 오류 3"
         },
         "agent": {
           "score": 90,
@@ -244,14 +255,14 @@
           "why": "자기복구 루프 작동 · 보완 2건· 재채점 2건 · 승격 0건 · 미해결 1 · 보안차단 0"
         },
         "creative": {
-          "score": 46,
-          "cards": 28,
-          "passed": 13,
+          "score": 86,
+          "cards": 7,
+          "passed": 6,
           "line": 75,
-          "why": "창작 카드 13/28 통과(기준 75점)"
+          "why": "창작 카드 6/7 통과(기준 75점)"
         }
       },
-      "axis_total": 69,
+      "axis_total": 77,
       "evidence": {
         "parallel_bench": {
           "n": 6,
@@ -296,42 +307,42 @@
         },
         "ensemble": {
           "runs": 20,
-          "last_mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)"
+          "last_mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)"
         }
       }
     },
     "next": [
-      "품질 0점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
-      "엔진 성공률 26% — 실패 엔진 교체·재시도 순서 조정",
+      "품질 24점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
+      "엔진 성공률 27% — 실패 엔진 교체·재시도 순서 조정",
       "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다",
-      "처리능력 19점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 4건 · 완료 4건 · 지금 엔진 성공률 10%(최근 60회 6성공 · 누적 평균 26%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)",
-      "창작 46점 — 창작 1회 리라이팅을 켜고 연출 지시(구도·감정선)를 생성 단계에 넣는다(근거: 창작 카드 13/28 통과(기준 75점))",
-      "속도 82점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 1829ms · 2초 내 응답 62%)"
+      "속도 56점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 4255ms · 2초 내 응답 10%)",
+      "처리능력 66점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)",
+      "자아발전 73점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 2 · 반복 오류 3)"
     ],
     "axes": {
       "speed": {
-        "score": 82,
-        "why": "중앙 1829ms · 2초 내 응답 62%"
+        "score": 56,
+        "why": "중앙 4255ms · 2초 내 응답 10%"
       },
       "throughput": {
-        "score": 19,
-        "why": "오늘 생산 4건 · 완료 4건 · 지금 엔진 성공률 10%(최근 60회 6성공 · 누적 평균 26%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
+        "score": 66,
+        "why": "오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
       },
       "function": {
         "score": 100,
         "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
       },
       "selfdev": {
-        "score": 88,
-        "why": "보류 0 · 재생성 2 · 반복 오류 0"
+        "score": 73,
+        "why": "보류 0 · 재생성 2 · 반복 오류 3"
       },
       "agent": {
         "score": 90,
         "why": "자기복구 루프 작동 · 보완 2건· 재채점 2건 · 승격 0건 · 미해결 1 · 보안차단 0"
       },
       "creative": {
-        "score": 46,
-        "why": "창작 카드 13/28 통과(기준 75점)"
+        "score": 86,
+        "why": "창작 카드 6/7 통과(기준 75점)"
       }
     }
   },
@@ -2067,6 +2078,349 @@
         "creative": {
           "score": 46,
           "why": "창작 카드 13/28 통과(기준 75점)"
+        }
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "at": "2026-12-20T00:01:08+09:00",
+      "score": 77,
+      "prev": 69,
+      "delta": 8,
+      "actions": [
+        {
+          "kind": "프롬프트",
+          "what": "반려 사유 2개를 다음 생성 규칙에 반영"
+        },
+        {
+          "kind": "순위",
+          "what": "강등 5 · 승격 15"
+        },
+        {
+          "kind": "권고",
+          "what": "17개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+        },
+        {
+          "kind": "축 후보",
+          "what": "속도 56점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 4255ms · 2초 내 응답 10%)"
+        },
+        {
+          "kind": "축 후보",
+          "what": "처리능력 66점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)"
+        },
+        {
+          "kind": "축 후보",
+          "what": "자아발전 73점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 2 · 반복 오류 3)"
+        }
+      ],
+      "metrics": {
+        "quality": {
+          "score": 24,
+          "scored": 46,
+          "perfect": 11,
+          "retry": 2,
+          "hold": 0
+        },
+        "speed": {
+          "median_ms": 4255,
+          "p90_ms": 21887,
+          "samples": 40,
+          "engines_used": 23,
+          "run_elapsed_ms": 264
+        },
+        "engines": {
+          "rate": 0.274,
+          "used": 23,
+          "total": 23,
+          "rate_window": 0.317,
+          "window_ok": 19,
+          "window_n": 60,
+          "provider_holds": {
+            "OpenRouter": {
+              "until": "2026-12-20T09:00:00+09:00",
+              "why": "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식"
+            }
+          }
+        },
+        "live": {
+          "up": 17.0,
+          "total": 17.0,
+          "avg_ms": 322.0
+        },
+        "seo": {
+          "pages": 90.0,
+          "offers": 37.0,
+          "sitemap": 112.0
+        },
+        "repair": {
+          "ok": true,
+          "open": 1.0
+        },
+        "progress": {
+          "percent": 100.0,
+          "state": "자율 완료",
+          "tracks_done": 8.0,
+          "tracks_total": 8.0
+        },
+        "run_id": "50501745882",
+        "integrity": {
+          "bad": [],
+          "fixed": []
+        },
+        "tuned": [
+          {
+            "key": "groq-gptoss-20b",
+            "rate": 0.11,
+            "ok": 199,
+            "fail": 1592,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "groq-gptoss-safeguard",
+            "rate": 0.05,
+            "ok": 4,
+            "fail": 82,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "groq-gptoss-120b",
+            "rate": 0.16,
+            "ok": 255,
+            "fail": 1328,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "groq-allam-2-7b",
+            "rate": 0.06,
+            "ok": 5,
+            "fail": 84,
+            "why": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp"
+          },
+          {
+            "key": "gemini-flash-lite-latest",
+            "rate": 0.38,
+            "ok": 63,
+            "fail": 104,
+            "why": "같은 구절 되풀이"
+          },
+          {
+            "key": "gemini-36-flash",
+            "rate": 0.03,
+            "ok": 48,
+            "fail": 1888,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "gemini-flash-latest",
+            "rate": 0.04,
+            "ok": 19,
+            "fail": 403,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "gemini-38-flash",
+            "rate": 0.06,
+            "ok": 13,
+            "fail": 209,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "gemini-37-flash",
+            "rate": 0.04,
+            "ok": 19,
+            "fail": 409,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "gemini-gemma-4-26b",
+            "rate": 0.3,
+            "ok": 188,
+            "fail": 428,
+            "why": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem"
+          },
+          {
+            "key": "gemini-gemma-4-31b",
+            "rate": 0.04,
+            "ok": 1,
+            "fail": 25,
+            "why": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out"
+          },
+          {
+            "key": "openrouter-lfm3",
+            "rate": 0.05,
+            "ok": 4,
+            "fail": 70,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "openrouter-auto-free",
+            "rate": 0.04,
+            "ok": 4,
+            "fail": 109,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "openrouter-nemotron3-ultra",
+            "rate": 0.07,
+            "ok": 5,
+            "fail": 72,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "openrouter-nemotron35-vl",
+            "rate": 0.17,
+            "ok": 5,
+            "fail": 25,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "openrouter-flint",
+            "rate": 0.14,
+            "ok": 4,
+            "fail": 24,
+            "why": "빈 응답·지연"
+          },
+          {
+            "key": "aurora-gateway",
+            "rate": 0.39,
+            "ok": 29,
+            "fail": 45,
+            "why": "같은 구절 되풀이"
+          }
+        ],
+        "axes": {
+          "speed": {
+            "score": 56,
+            "median_ms": 4255,
+            "fast_ratio": 0.1,
+            "why": "중앙 4255ms · 2초 내 응답 10%"
+          },
+          "throughput": {
+            "score": 66,
+            "produced": 331,
+            "done": 182,
+            "engine_rate": 0.317,
+            "engine_rate_all": 0.274,
+            "window": "19/60",
+            "parallel_speedup": 6.01,
+            "resilience": {
+              "live_leaks": 3,
+              "fault_leaks": 5
+            },
+            "why": "오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
+          },
+          "function": {
+            "score": 100,
+            "modules": "7/7",
+            "live": "17.0/17.0",
+            "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
+          },
+          "selfdev": {
+            "score": 73,
+            "hold": 0,
+            "regen": 2,
+            "repeated_errors": 3,
+            "why": "보류 0 · 재생성 2 · 반복 오류 3"
+          },
+          "agent": {
+            "score": 90,
+            "loop_recent": true,
+            "attempted": 2,
+            "rescored": 2,
+            "promoted": 0,
+            "security_blocked": 0,
+            "open_issues": 1,
+            "why": "자기복구 루프 작동 · 보완 2건· 재채점 2건 · 승격 0건 · 미해결 1 · 보안차단 0"
+          },
+          "creative": {
+            "score": 86,
+            "cards": 7,
+            "passed": 6,
+            "line": 75,
+            "why": "창작 카드 6/7 통과(기준 75점)"
+          }
+        },
+        "axis_total": 77,
+        "evidence": {
+          "parallel_bench": {
+            "n": 6,
+            "speedup": 6.01,
+            "serial_ms": null,
+            "parallel_ms": null,
+            "leaks": 0,
+            "at": "2026-12-15T09:59:07+09:00"
+          },
+          "resilience": {
+            "fault": {
+              "done": 6,
+              "seq_n": 10,
+              "par_done": 5,
+              "par_n": 6,
+              "leaks": 5,
+              "injected": {
+                "429": 1,
+                "500": 0,
+                "timeout": 2,
+                "pass": 152
+              },
+              "retries": 43,
+              "recovered": 2
+            },
+            "live": {
+              "done": 8,
+              "seq_n": 10,
+              "par_done": 5,
+              "par_n": 6,
+              "leaks": 3,
+              "injected": null,
+              "retries": 15,
+              "recovered": 1
+            }
+          },
+          "retry": {
+            "attempts": 0,
+            "recovered": 0,
+            "exhausted": 0,
+            "rate": 0.0
+          },
+          "ensemble": {
+            "runs": 20,
+            "last_mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)"
+          }
+        }
+      },
+      "next": [
+        "품질 24점 — 100점 미달분의 재생성 상한·프롬프트를 다음 업그레이드에서 손본다",
+        "엔진 성공률 27% — 실패 엔진 교체·재시도 순서 조정",
+        "창작 리라이팅이 막히면 경량 폴백·창작 사슬(CREATIVE_CHAIN) 순서를 확인한다",
+        "속도 56점 — 빠른 엔진 비중·헤지 지연(1.4s)·쿨다운을 조정한다(근거: 중앙 4255ms · 2초 내 응답 10%)",
+        "처리능력 66점 — 성공률 낮은 엔진 강등·라운드로빈·회차당 카드 수를 조정한다(근거: 오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5)",
+        "자아발전 73점 — 보류·재생성 사유를 생성 규칙에 반영해 같은 사유가 반복되지 않게 한다(근거: 보류 0 · 재생성 2 · 반복 오류 3)"
+      ],
+      "axes": {
+        "speed": {
+          "score": 56,
+          "why": "중앙 4255ms · 2초 내 응답 10%"
+        },
+        "throughput": {
+          "score": 66,
+          "why": "오늘 생산 331건 · 완료 182건 · 지금 엔진 성공률 32%(최근 60회 19성공 · 누적 평균 27%) · 병렬 단축 x6.01(10/6 테스트 누락 0) · 안정성 누락 live 3/fault 5"
+        },
+        "function": {
+          "score": 100,
+          "why": "핵심 모듈 7/7 · 라이브 17.0/17.0"
+        },
+        "selfdev": {
+          "score": 73,
+          "why": "보류 0 · 재생성 2 · 반복 오류 3"
+        },
+        "agent": {
+          "score": 90,
+          "why": "자기복구 루프 작동 · 보완 2건· 재채점 2건 · 승격 0건 · 미해결 1 · 보안차단 0"
+        },
+        "creative": {
+          "score": 86,
+          "why": "창작 카드 6/7 통과(기준 75점)"
         }
       }
     }

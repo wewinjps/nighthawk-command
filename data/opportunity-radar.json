@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "day": "2026-12-19",
- "generated_at": "2026-12-19T23:52:46+09:00",
+ "day": "2026-12-20",
+ "generated_at": "2026-12-20T00:01:08+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,21 +17,21 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 168,
-  "scored": 168,
+  "scanned": 170,
+  "scored": 170,
   "top": 30,
-  "contest": 8,
-  "work": 22
+  "contest": 10,
+  "work": 20
  },
  "by_app": {
+  "나이트호크": 2,
   "대빵": 3,
+  "믿음": 2,
   "새벽엔진": 3,
-  "믿음": 1,
   "dawn": 15,
-  "나이트호크": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 4
+  "daebbang": 2
  },
  "field_remaining": {
   "daebbang": 0,
@@ -40,6 +40,26 @@
   "dawn": 2
  },
  "top": [
+  {
+   "id": "sejong-ai-spark-track2-2026",
+   "kind": "contest",
+   "app": "나이트호크",
+   "title": "2026 전 국민 AI 공모전 「AI 불씨」 — TRACK 2 · AI 활용 (트랙1은 12-03 기출품)",
+   "category": "contest",
+   "deadline_iso": "2026-12-20T23:59:00+09:00",
+   "value": 15000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 15,
+    "freshness": 10
+   },
+   "why": "공모전 상금 15,000,000원 · 마감 2026-12-20",
+   "action": "3분 이내 1080p 영상(Before→AI 활용 시연→After, 음성·자막) + 양식 답변 6문항 작성 → 완성본 대표 보고·승인 후 Google Form 업로드 제출(마감 12-20 23:59:59)",
+   "risk": "",
+   "score": 90
+  },
   {
    "id": "dobogo-ai-series-ep02-2027",
    "kind": "contest",
@@ -59,6 +79,26 @@
    "action": "대빵·나이트호크가 1화 기준 이미지(images/·images_v4/)와 동일 Typecast 성우 ID·분위기·이해하기 쉬운 2화 대본으로 EP.02 MP4(1920x1080 4분↑) 및 검수 시트 제작 → 완료 후 대표에게 전달(제출 임의 금지)",
    "risk": "",
    "score": 84
+  },
+  {
+   "id": "shinan-1004-bonsai-name-2026",
+   "kind": "contest",
+   "app": "믿음",
+   "title": "1004섬 분재정원 새 이름 공모 (신안군)",
+   "category": "contest",
+   "deadline_iso": "2026-12-23T18:00:00+09:00",
+   "value": 1900000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 12,
+    "freshness": 10
+   },
+   "why": "공모전 상금 1,900,000원 · 마감 2026-12-23",
+   "action": "신안군 공고문 양식 확인 → 명칭 후보 5~10개와 의미·근거 작성 → 대표 보고·승인 후 이메일 제출(마감 12-23 18:00)",
+   "risk": "",
+   "score": 82
   },
   {
    "id": "aimmovie-ai-film-2027",
@@ -639,54 +679,12 @@
    "risk": "",
    "needs_signup": "무료가입",
    "score": 63
-  },
-  {
-   "id": "DB-35",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 25650.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
-   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
-   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
-   "needs_signup": "무료가입",
-   "score": 63
-  },
-  {
-   "id": "DB-33",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "소상공인 매입·매출·재고 3시트 엑셀 장부(월 마감 자동화)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 20250.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "템플릿 판매(엑셀) · 단가/수수료 ₩19,000 · Gumroad $15 · 크티 14.68%",
-   "action": "매입·매출·재고 시트 + 월 마감 요약(회전율·마진) → 더미 데이터 1개월분 → 등록",
-   "risk": "특정 점포·거래처 정보 0건(전부 더미)",
-   "needs_signup": "무료가입",
-   "score": 63
   }
  ],
  "top_ids": [
+  "sejong-ai-spark-track2-2026",
   "dobogo-ai-series-ep02-2027",
+  "shinan-1004-bonsai-name-2026",
   "aimmovie-ai-film-2027",
   "adobaro-beyond-imagination-2027",
   "norc-fact-forward-2027",
@@ -713,9 +711,7 @@
   "DW-16",
   "DW-12",
   "cheotseon-ai-debut-2027",
-  "DB-07",
-  "DB-35",
-  "DB-33"
+  "DB-07"
  ],
- "updated_at": "2026-12-19T23:52:46+09:00"
+ "updated_at": "2026-12-20T00:01:08+09:00"
 }
