@@ -23,10 +23,11 @@ from __future__ import annotations
 
 import hashlib
 import re
+import statistics
 import urllib.parse
 from datetime import datetime, timedelta, timezone
 
-WC_BUILD = "2026-12-19-work-contract-1"
+WC_BUILD = "2026-12-20-work-contract-2"
 KST = timezone(timedelta(hours=9))
 
 # ── PRODUCT FUNNEL 단계 (PRODUCED ≠ SELLABLE) ────────────────────────────────
@@ -267,6 +268,8 @@ def sellability_check(card: dict, min_body: int = 600) -> dict:
     body = str(c.get("body") or "")
     title = str(c.get("title") or "").strip()
     link = str(c.get("funnel_url") or c.get("link") or "")
+    if not link and isinstance(c.get("cta"), list) and c.get("cta") and isinstance(c["cta"][0], dict):
+        link = str(c["cta"][0].get("url") or "")          # cta[0].url 도 링크로 인정(2026-12-20)
     tags = c.get("tags") if isinstance(c.get("tags"), list) else []
     pk = str(c.get("platform_key") or "").strip()
     reasons = []
@@ -385,3 +388,584 @@ def apply_idle_flags(plan: list) -> list:
             row["first_actionable"] = True
             done = True
     return plan
+
+
+def _now_iso(now=None) -> str:
+    return (now or datetime.now(KST)).isoformat(timespec="seconds")
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ④ P4/P5 — TARGETED_REWORK 실행 경로 + Multi-Judge 합의 (2026-12-20 · #51568)
+#   거절 원인(root_cause)에 맞는 '해당 부위만' 다시 고친다 — 전체 재생성 금지.
+# ════════════════════════════════════════════════════════════════════════════
+REWORK_TARGETS = {
+    "FACT_ERROR": {"target": "body.fact", "parts": ["body"], "auto": False},
+    "QUALITY_LOW": {"target": "body.quality", "parts": ["body"], "auto": False},
+    "STYLE_LOW": {"target": "body.style", "parts": ["body"], "auto": False},
+    "MISSING_REQUIREMENT": {"target": "cta", "parts": ["cta", "link"], "auto": True},
+    "RESEARCH_INSUFFICIENT": {"target": "body.evidence", "parts": ["body"], "auto": False},
+    "FORMAT_ERROR": {"target": "format", "parts": ["title", "body", "link"], "auto": True},
+    "POLICY_PII": {"target": "pii", "parts": ["title", "body"], "auto": True},
+    "CONTENT_SHORT": {"target": "body.expand", "parts": ["body"], "auto": False},
+    "PLACEHOLDER": {"target": "placeholder", "parts": ["body"], "auto": True},
+    "DUPLICATE": {"target": "title", "parts": ["title", "hook"], "auto": True},
+    "CAP_REACHED": {"target": "channel", "parts": ["platform"], "auto": False, "no_rework": True},
+    "PUBLISH_ERROR": {"target": "channel", "parts": ["platform"], "auto": False},
+    "BROWSER_ERROR": {"target": "retry_step", "parts": [], "auto": False},
+    "UNKNOWN": {"target": "reanalyze", "parts": ["analysis"], "auto": False},
+}
+REWORK_FIELD_KEYS = ("title", "hook", "body", "cta", "link", "funnel_url", "tags", "platform_key", "platform")
+
+
+def targeted_rework(card, *, root_cause=None, reason="", now=None) -> dict:
+    """부분 재작업 계획 — root_cause 에 따른 '해당 부위(parts)'만 고친다(전체 재생성 0)."""
+    c = card if isinstance(card, dict) else {}
+    rc = str(root_cause or "").strip().upper()
+    if rc not in REWORK_TARGETS:
+        text = reason or " ".join(str(m) for m in (c.get("premium_missing") or [])) or str(c.get("note") or "")
+        rc = classify_rejection(text)["root_cause"]
+    info = REWORK_TARGETS.get(rc) or REWORK_TARGETS["UNKNOWN"]
+    rc_info = ROOT_CAUSES.get(rc) or ROOT_CAUSES["UNKNOWN"]
+    attempts = int(c.get("rework_attempts") or c.get("retry_count") or 0) + 1
+    parts = list(info["parts"])
+    return {
+        "ok": True, "root_cause": rc, "label": rc_info["label"],
+        "target": info["target"], "parts": parts, "auto": bool(info["auto"]),
+        "no_rework": bool(info.get("no_rework")), "rework_action": rc_info["rework"],
+        "instruction": "전체를 다시 쓰지 말고 %s 부위만 고친다: %s" % (", ".join(parts) or "해당 없음", rc_info["rework"]),
+        "attempts": attempts, "stage": ST_REWORK, "next_stage": ST_QUALITY,
+        "targeted": True, "reason": str(reason or "")[:160], "at": _now_iso(now),
+    }
+
+
+def _strip_pii(text: str) -> str:
+    out = str(text or "")
+    for _kind, rx in _PII_PATTERNS:
+        out = rx.sub("", out)
+    return out
+
+
+def apply_targeted_rework(card, plan=None, *, fixer=None, root_cause=None, reason="", now=None) -> dict:
+    """TARGETED_REWORK 실행 — 계획의 parts(해당 부위)만 수정하고 나머지 필드는 그대로 둔다.
+
+    · 자동 수정 가능한 부위(PII 제거·CTA/링크 채움·형식/자리표시 정리)는 fixer 없이도 적용한다.
+    · 본문 재작성처럼 생성이 필요한 부위는 fixer(카드, 계획) → {필드: 값} 이 있으면 그 부위만 반영한다.
+    · 어느 경우에도 전체 초안을 새로 만들지 않는다(나머지 필드·본문의 나머지 부분 불변).
+    """
+    c = card if isinstance(card, dict) else {}
+    pl = plan if isinstance(plan, dict) and plan.get("target") else targeted_rework(
+        c, root_cause=root_cause, reason=reason, now=now)
+    target = pl.get("target")
+    parts = list(pl.get("parts") or [])
+    before = {k: c.get(k) for k in REWORK_FIELD_KEYS}
+    applied = []
+    if target == "pii":
+        for k in ("title", "body"):
+            if k in parts and c.get(k):
+                new = _strip_pii(c.get(k))
+                if new != c.get(k):
+                    c[k] = new
+                    applied.append(k)
+    elif target == "cta":
+        url = str(c.get("funnel_url") or c.get("link") or "").strip()
+        if url and not (c.get("cta") or []):
+            c["cta"] = [{"label": "자세히 보기", "url": url}]
+            applied.append("cta")
+        if url and not str(c.get("link") or "").startswith("https://"):
+            c["link"] = url
+            applied.append("link")
+    elif target == "format":
+        if isinstance(c.get("body"), str):
+            nb = re.sub(r"\n{3,}", "\n\n", c["body"]).strip()
+            if nb != c.get("body"):
+                c["body"] = nb
+                applied.append("body")
+        if isinstance(c.get("title"), str) and _TAG_RX.search(c["title"]):
+            c["title"] = _TAG_RX.sub("", c["title"]).strip()
+            applied.append("title")
+    elif target == "placeholder":
+        if isinstance(c.get("body"), str):
+            nb = re.sub(r"(?i)\b(todo|tbd|placeholder|미정|자리표시)\b[:：]?", "", c["body"]).strip()
+            if nb != c.get("body"):
+                c["body"] = nb
+                applied.append("body")
+    # 생성이 필요한 부위 — fixer 가 돌려준 '허용된 부위'만 반영한다(전체 교체 금지).
+    if callable(fixer):
+        try:
+            patch = fixer(c, pl) or {}
+        except Exception as exc:                          # noqa: BLE001 - fixer 실패해도 카드 전체는 안 죽는다
+            patch = {}
+            c["rework_error"] = type(exc).__name__
+        if isinstance(patch, dict):
+            allowed = set(parts) | {"hook"}
+            for k, v in patch.items():
+                if k in allowed and k in REWORK_FIELD_KEYS and v not in (None, ""):
+                    c[k] = v
+                    applied.append(k)
+    hist = list(c.get("rework_history") or [])
+    hist.append({"at": _now_iso(now), "root_cause": pl.get("root_cause"), "target": target,
+                 "parts": parts, "applied": applied, "attempts": int(pl.get("attempts") or 0)})
+    c["rework_history"] = hist[-12:]
+    c["rework_plan"] = {k: pl.get(k) for k in ("root_cause", "label", "target", "parts", "instruction", "rework_action")}
+    c["rework_attempts"] = int(pl.get("attempts") or 0)
+    c["retry_count"] = int(c.get("retry_count") or 0) + 1
+    c["targeted_rework"] = True
+    c["root_cause"] = pl.get("root_cause")
+    c["rework_action"] = pl.get("rework_action")
+    if applied:
+        c["stage"] = ST_REWORK
+    c["next_stage"] = ST_QUALITY
+    changed = [k for k in REWORK_FIELD_KEYS if before.get(k) != c.get(k)]
+    return {"ok": True, "root_cause": pl.get("root_cause"), "target": target, "parts": parts,
+            "applied": applied, "changed_fields": changed, "attempts": c["rework_attempts"],
+            "needs_generation": bool(not applied and parts and not pl.get("no_rework")),
+            "stage": c.get("stage") or ST_REWORK, "next_stage": ST_QUALITY}
+
+
+# ── Multi-Judge 합의 — 평균/중앙값 + 이상치 완화 ───────────────────────────────
+OUTLIER_DELTA = 12.0
+
+
+def multi_judge_consensus(scores, *, outlier_delta: float = OUTLIER_DELTA) -> dict:
+    """2~3명 이상 심사 점수를 합의 점수 하나로 — 평균/중앙값 + 이상치 완화.
+
+    · 0~100 범위로 자른 유효 점수만 쓴다(숫자가 아닌 값·NaN 무시).
+    · 3명 이상이면 중앙값에서 outlier_delta 넘게 벗어난 점수는 이상치로 빼고 나은 점수의 평균을 합의 점수로 쓴다.
+      (남는 표본이 2개 미만이면 제거 취소 · 2명이면 그대로 평균)
+    """
+    vals = []
+    for s in (scores or []):
+        try:
+            v = s.get("score") if isinstance(s, dict) else s
+            v = float(v)
+        except Exception:                                # noqa: BLE001
+            continue
+        if v != v:                                       # NaN
+            continue
+        vals.append(max(0.0, min(100.0, v)))
+    if not vals:
+        return {"ok": False, "n": 0, "scores": [], "consensus": None, "mean": None, "median": None,
+                "outliers": [], "outlier_dropped": 0, "spread": None, "strict": None}
+    med = statistics.median(vals)
+    out_idx = set()
+    if len(vals) >= 3:
+        out_idx = {i for i, v in enumerate(vals) if abs(v - med) > float(outlier_delta)}
+        if len(vals) - len(out_idx) < 2:
+            out_idx = set()
+    kept = [v for i, v in enumerate(vals) if i not in out_idx]
+    consensus = round(statistics.fmean(kept), 1)
+    return {"ok": True, "n": len(vals), "scores": [round(v, 1) for v in vals],
+            "mean": round(statistics.fmean(vals), 1), "median": round(med, 1),
+            "consensus": consensus, "outliers": [round(vals[i], 1) for i in sorted(out_idx)],
+            "outlier_dropped": len(out_idx), "spread": round(max(vals) - min(vals), 1),
+            "strict": round(min(kept), 1),
+            "method": "중앙값 기준 이상치(|s-median|>%s) 제거 후 평균 — 3명 이상만 적용" % outlier_delta}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ⑤ P7 수익가중 Scheduler — (입점확률 × 판매확률 × 예상수익) / 자원비 (2026-12-20)
+#   추정치는 expected_score / priority 용으로만 쓴다 — actual_revenue 와 절대 섮지 않는다.
+# ════════════════════════════════════════════════════════════════════════════
+CATEGORY_ECON = {
+    "contest": {"listing_prob": 0.25, "sell_prob": 0.20, "expected_value": 300000.0, "resource_cost": 6.0},
+    "coupang": {"listing_prob": 0.55, "sell_prob": 0.12, "expected_value": 12000.0, "resource_cost": 1.0},
+    "content": {"listing_prob": 0.50, "sell_prob": 0.06, "expected_value": 6000.0, "resource_cost": 1.5},
+    "storefront": {"listing_prob": 0.40, "sell_prob": 0.10, "expected_value": 25000.0, "resource_cost": 2.0},
+    "youtube": {"listing_prob": 0.45, "sell_prob": 0.08, "expected_value": 10000.0, "resource_cost": 3.0},
+    "affiliate": {"listing_prob": 0.50, "sell_prob": 0.07, "expected_value": 8000.0, "resource_cost": 1.2},
+    "growth": {"listing_prob": 0.30, "sell_prob": 0.10, "expected_value": 40000.0, "resource_cost": 2.0},
+}
+LOW_ROI_FLOOR = 100.0          # 우선도 점수 하한 — 이 아래는 낮은 ROI 과생산 억제
+
+
+def priority_score(item, *, category=None) -> dict:
+    """P7 — 작업 우선도 = (입점확률 × 판매확률 × 예상수익) / 자원비. 추정치(actual_revenue 아님)."""
+    it = item if isinstance(item, dict) else {}
+    cat = str(category if category is not None else (it.get("category") or it.get("field_category") or "")).strip().lower()
+    econ = CATEGORY_ECON.get(cat) or {"listing_prob": 0.35, "sell_prob": 0.08, "expected_value": 8000.0, "resource_cost": 1.5}
+    listing, sell, basis = None, None, {}
+    try:
+        import factory_intelligence as FI                       # 선택 의존 — 없으면 기본 추정치
+        lp = FI.predict_listing_prob(it)
+        if isinstance(lp, dict) and lp.get("prob") is not None:
+            listing = float(lp["prob"])
+            basis["listing"] = lp.get("basis")
+        sp = FI.predict_sell_prob(it)
+        if isinstance(sp, dict) and sp.get("sell_prob") is not None:
+            sell = float(sp["sell_prob"])
+            basis["sell"] = sp.get("components")
+    except Exception:                                            # noqa: BLE001
+        pass
+    if listing is None:
+        listing = float(it["listing_prob"]) if it.get("listing_prob") is not None else float(econ["listing_prob"])
+    if sell is None:
+        sell = float(it["sell_prob"]) if it.get("sell_prob") is not None else float(econ["sell_prob"])
+    ev = expected_value_of(it)
+    if ev <= 0:
+        try:
+            ev = float(it.get("estimate_value") or econ["expected_value"])
+        except Exception:                                        # noqa: BLE001
+            ev = float(econ["expected_value"])
+    try:
+        cost = float(it.get("resource_cost") or econ["resource_cost"] or 1.0)
+    except Exception:                                            # noqa: BLE001
+        cost = float(econ["resource_cost"])
+    score = round((listing * sell * ev) / max(0.1, cost), 2)
+    return {"ok": True, "score": score, "estimated": True, "revenue_basis": "estimate_not_actual",
+            "category": cat, "basis": basis,
+            "components": {"listing_prob": round(listing, 4), "sell_prob": round(sell, 4),
+                           "expected_value": round(ev, 2), "resource_cost": cost},
+            "formula": "(입점확률 × 판매확률 × 예상수익) / 자원비"}
+
+
+def scheduler_rank(items, *, limit: int | None = None) -> dict:
+    """수익가중 우선 배정 — 점수 내림순 + 낮은 ROI 과생산 억제 목록."""
+    rows = []
+    for it in (items or []):
+        if not isinstance(it, dict):
+            continue
+        ps = priority_score(it)
+        rows.append({"id": it.get("id") or it.get("job_id") or "", "title": str(it.get("title") or "")[:60],
+                     "category": ps["category"], "score": ps["score"], "estimated": True,
+                     **ps["components"]})
+    rows.sort(key=lambda r: -float(r["score"]))
+    top = float(rows[0]["score"]) if rows else 0.0
+    for r in rows:
+        r["low_roi"] = bool(float(r["score"]) < LOW_ROI_FLOOR)
+        r["deprioritized"] = bool(len(rows) >= 5 and float(r["score"]) < top * 0.25)
+    return {"ok": True, "count": len(rows), "rows": rows[:limit] if limit else rows, "top_score": top,
+            "low_roi_floor": LOW_ROI_FLOOR,
+            "suppressed": [r["id"] for r in rows if r["low_roi"] or r["deprioritized"]],
+            "estimated": True, "revenue_basis": "estimate_not_actual",
+            "rule": "(입점확률 × 판매확률 × 예상수익) / 자원비 — 추정치(actual_revenue 아님). 낮은 ROI 과생산은 억제하고 고효율에 우선 배정"}
+
+
+def should_suppress_low_roi(item) -> bool:
+    """낮은 ROI 과생산 억제 대상인가 — 우선도 점수가 하한 미만."""
+    try:
+        return float(priority_score(item).get("score") or 0) < LOW_ROI_FLOOR
+    except Exception:                                            # noqa: BLE001
+        return False
+
+
+# ════════════════════════════════════════════════════════════════════════════
+#  🏆 캐빤 간단 고상금 공모전 트랙 (contest_simple_track · #51634 · 2026-12-20)
+#    "캐빤만큼은 무엇보다 좀더 빠르게… 캐빤에게 고상금공모전 일부를 진행하게해. 간단한거부터"
+#    기존 '모든 공모전 캐빤 금지' 잠금을 풀지 않고, **텍스트·기획·아이디어 등록·양식 답변·가사 등
+#    간단한 고상금 공모전의 1차 초안 제작**만 캐빤 fast-lane 이 직접 수행할 수 있게 허용한다.
+#    · 최종 제출(SUBMITTED) 전 사용자 승인 잠금(WAITING_APPROVAL)은 그대로 유지된다.
+# ════════════════════════════════════════════════════════════════════════════
+CONTEST_SIMPLE_TRACK = "contest_simple_track"
+CAPTAIN_FAST_LANE = "captain-fast-lane"
+SIMPLE_CONTEST_KINDS = ("text", "text_only", "plan", "idea", "form", "qna", "essay", "lyrics", "slogan", "naming", "copy")
+SIMPLE_CONTEST_WORDS = ("텍스트", "기획서", "기획안", "아이디어", "양식", "질의응답", "답변", "가사", "에세이", "수기",
+                        "슬로건", "네이밍", "이름 공모", "문안", "카피", "시 공모", "시·수필", "편지", "표어", "표현문")
+HEAVY_CONTEST_WORDS = ("영상", "video", "음원", "음악", "작곡", "웹툰", "게임", "앱 개발", "소프트웨어", "해커톤",
+                       "창업", "사업계획", "디자인", "포스터", "캐릭터", "3d", "시제품", "출판", "장편", "드라마", "광고영상")
+SIMPLE_CONTEST_HIGH_PRIZE_KRW = 1_000_000
+
+
+def contest_simple_track(item) -> dict:
+    """간단한 고상금 공모전 트랙 판정 — 캐빤 fast-lane 이 '1차 초안'만 직접 제작할 수 있는가.
+
+    허용: 텍스트·기획(서)·아이디어 등록·양식 답변·가사·에세이·슬로건 등 글 중심 결과물.
+    제외: 영상·음악·디자인·게임·앱·해커톤·사업계획 등 무거운 제작물 → 기존 고상금 프리미엄 트랙.
+    최종 제출 전 사용자 승인 잠금(WAITING_APPROVAL)은 두 트랙 모두 그대로다.
+    """
+    it = item if isinstance(item, dict) else {}
+    is_contest = (str(it.get("category") or "").lower() == "contest" or "공모전" in str(it.get("track") or ""))
+    if not is_contest:
+        return {"ok": True, "track": "", "eligible": False, "contest": False,
+                "creator": "", "executor": "", "first_draft_only": True,
+                "approval_lock": "WAITING_APPROVAL", "rule": "공모전 카드 아님"}
+    kind = str(it.get("contest_kind") or it.get("deliverable_kind") or it.get("deliverable") or "").strip().lower()
+    blob = " ".join(str(it.get(k) or "") for k in ("title", "track", "kind", "bundle", "deliverables", "note"))
+    low = blob.lower()
+    heavy = any(w in low for w in HEAVY_CONTEST_WORDS)
+    simple_kind = any(k and k in kind for k in SIMPLE_CONTEST_KINDS)
+    simple_word = any(w in blob for w in SIMPLE_CONTEST_WORDS) and not heavy
+    try:
+        prize = float(it.get("prize_krw") or 0)
+    except Exception:                                            # noqa: BLE001
+        prize = 0.0
+    high_prize = prize >= SIMPLE_CONTEST_HIGH_PRIZE_KRW or it.get("high_prize") is True or it.get("focus") is True
+    forced = it.get("captain_contest") is True
+    eligible = bool(forced or ((simple_kind or simple_word) and not heavy))
+    return {"ok": True, "contest": True, "track": CONTEST_SIMPLE_TRACK if eligible else "contest_premium",
+            "eligible": eligible, "simple_kind": simple_kind, "simple_word": simple_word, "heavy": heavy,
+            "high_prize": bool(high_prize and eligible), "prize_krw": prize,
+            "creator": CAPTAIN_FAST_LANE if eligible else "dawn-captain-premium",
+            "executor": CAPTAIN_FAST_LANE if eligible else "",
+            "first_draft_only": True, "approval_lock": "WAITING_APPROVAL", "submit_locked": True,
+            "rule": ("간단한 고상금 공모전(텍스트·기획·아이디어 등록·양식 답변·가사 등) 1차 초안은 캐빤 fast-lane 이 직접 제작. "
+                     "최종 제출(SUBMITTED) 전 사용자 승인 잠금(WAITING_APPROVAL)은 그대로.")}
+
+
+# ════════════════════════════════════════════════════════════════════════════
+#  #51621 최상위 운영정책 — 적정품질·판매단계 우선 / Blocked Job Isolation /
+#  TIME_TO_SELL·SALES_STAGE KPI (2026-12-20)
+# ════════════════════════════════════════════════════════════════════════════
+QUALITY_TIERS = ("BLOCKED", "NEEDS_WORK", "GOOD_ENOUGH_TO_SELL", "PREMIUM_QUALITY")
+GOOD_ENOUGH_MIN = 85.0          # 일반 제품 — 90~95점을 기다리지 않고 내보내는 최소 품질
+PREMIUM_MIN = 95.0              # 고상금 공모전·고가치만 정밀 Multi-Judge
+PREMIUM_VALUE_KRW = 100000.0
+
+
+def _score_of(item) -> float | None:
+    it = item if isinstance(item, dict) else {}
+    q = it.get("quality")
+    if isinstance(q, dict) and isinstance(q.get("score"), (int, float)) and not isinstance(q.get("score"), bool):
+        return float(q["score"])
+    for k in ("quality_score", "score"):
+        v = it.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+    if isinstance(q, (int, float)) and not isinstance(q, bool):
+        return float(q)
+    return None
+
+
+def is_premium(item) -> bool:
+    """고상금 공모전·고가치(프리미엄)인가 — 이 트랙만 PREMIUM_QUALITY(95+) 정밀 Multi-Judge 를 기다린다."""
+    it = item if isinstance(item, dict) else {}
+    if it.get("premium") is True or it.get("focus") is True:
+        return True
+    if str(it.get("category") or "").strip().lower() == "contest":
+        return True
+    try:
+        if float(it.get("expected_value") or it.get("prize_krw") or 0) >= PREMIUM_VALUE_KRW:
+            return True
+    except Exception:                                            # noqa: BLE001
+        pass
+    return False
+
+
+def quality_tier(item, *, score=None) -> dict:
+    """적정품질(GOOD_ENOUGH_TO_SELL) vs 고품질(PREMIUM_QUALITY) 판정.
+
+    정책·저작권·허위·기술·안전 결함 0건 + 판매 가능(Q2) 충족이면 일반 제품은 90~95점을 기다리지 않고
+    GOOD_ENOUGH_TO_SELL 로 즉시 내보낸다. 고상금 공모전·고가치만 PREMIUM_QUALITY(95+) 정밀 심사.
+    """
+    it = item if isinstance(item, dict) else {}
+    sc = score if score is not None else _score_of(it)
+    defects = []
+    q = it.get("quality")
+    if isinstance(q, dict):
+        for m in (q.get("missing") or [])[:6]:
+            defects.append("누락: " + str(m)[:80])
+        if q.get("pass") is False:
+            defects.append("품질 게이트 미통과")
+    for d in (it.get("defects") or []):
+        defects.append(str(d)[:80])
+    for flag in ("policy_violation", "copyright_risk", "false_claim", "safety_issue", "tech_error"):
+        if it.get(flag) is True:
+            defects.append(flag)
+    blob = str(it.get("title") or "") + "\n" + str(it.get("body") or "")
+    for kind, rx in _PII_PATTERNS:
+        if rx.search(blob):
+            defects.append("개인정보 감지: " + kind)
+    try:
+        q2 = sellability_check(it)
+        for r in q2.get("reasons") or []:
+            if r not in defects:
+                defects.append(r)
+    except Exception:                                            # noqa: BLE001
+        pass
+    premium = is_premium(it)
+    if defects:
+        tier = "BLOCKED"
+    elif premium:
+        tier = "PREMIUM_QUALITY" if (sc is not None and sc >= PREMIUM_MIN) else "NEEDS_WORK"
+    elif sc is not None and sc >= GOOD_ENOUGH_MIN:
+        tier = "GOOD_ENOUGH_TO_SELL"
+    else:
+        tier = "NEEDS_WORK"
+    return {"tier": tier, "premium": premium, "score": sc, "defects": defects[:8],
+            "ready_to_ship": tier in ("GOOD_ENOUGH_TO_SELL", "PREMIUM_QUALITY"),
+            "thresholds": {"good_enough": GOOD_ENOUGH_MIN, "premium": PREMIUM_MIN},
+            "rule": ("정책·저작권·허위·기술·안전 결함 0건 + 판매 가능(Q2) 충족 → 일반 제품은 GOOD_ENOUGH_TO_SELL(%s+)로 "
+                     "즉시 READY_TO_SUBMIT→SUBMITTED→LISTED. 고상금 공모전·고가치만 PREMIUM_QUALITY(%s+) 정밀 Multi-Judge."
+                     % (GOOD_ENOUGH_MIN, PREMIUM_MIN))}
+
+
+def good_enough_pass(item) -> bool:
+    """적정품질 즉시 발행 자격 — 일반 0원 트랙: 결함 0 + 판매 가능(Q2) + 품질 85+. 프리미엄은 제외."""
+    it = item if isinstance(item, dict) else {}
+    if is_premium(it):
+        return False
+    for flag in ("policy_violation", "copyright_risk", "false_claim", "safety_issue", "tech_error"):
+        if it.get(flag) is True:
+            return False
+    if it.get("defects"):
+        return False
+    q = it.get("quality")
+    if isinstance(q, dict):
+        if q.get("missing") or q.get("pass") is False:
+            return False
+    sc = _score_of(it)
+    if sc is None or sc < GOOD_ENOUGH_MIN:
+        return False
+    blob = str(it.get("title") or "") + "\n" + str(it.get("body") or "")
+    for _kind, rx in _PII_PATTERNS:
+        if rx.search(blob):
+            return False
+    try:
+        return bool(sellability_check(it).get("ok"))
+    except Exception:                                            # noqa: BLE001
+        return False
+
+
+def quality_budget(item) -> dict:
+    """품질·시간·자원 예산 — 일반/저가치 실험은 빠른 검수, 고상금 공모전·고가치는 정밀 Multi-Judge."""
+    it = item if isinstance(item, dict) else {}
+    cat = str(it.get("category") or it.get("field_category") or "").strip().lower()
+    if is_premium(it):
+        return {"tier": "PREMIUM", "judges": 3, "max_reworks": 3, "time_budget_s": 900,
+                "resource_budget": 3.0, "min_score": PREMIUM_MIN,
+                "rule": "고상금 공모전·고가치 — 정밀 Multi-Judge(3명 합의) · 재작업 최대 3회 · 15분"}
+    if cat in LOW_VALUE_CATS:
+        return {"tier": "FAST", "judges": 1, "max_reworks": 1, "time_budget_s": 60,
+                "resource_budget": 1.0, "min_score": GOOD_ENOUGH_MIN,
+                "rule": "일반·저가치 실험 — 빠른 검수(1명) · 재작업 최대 1회 · 60초 · GOOD_ENOUGH_TO_SELL"}
+    return {"tier": "STANDARD", "judges": 2, "max_reworks": 2, "time_budget_s": 240,
+            "resource_budget": 1.5, "min_score": GOOD_ENOUGH_MIN,
+            "rule": "일반 제품 — 2명 합의 · 재작업 최대 2회 · 4분 · GOOD_ENOUGH_TO_SELL"}
+
+
+def budget_ok(budget: dict, *, elapsed_s: float | None = None, reworks: int = 0, judges: int = 0) -> dict:
+    b = budget if isinstance(budget, dict) else {}
+    over = []
+    if elapsed_s is not None and elapsed_s > float(b.get("time_budget_s") or 0):
+        over.append("time")
+    if reworks > int(b.get("max_reworks") or 0):
+        over.append("reworks")
+    if judges > int(b.get("judges") or 0):
+        over.append("judges")
+    return {"ok": not over, "over": over, "budget": b}
+
+
+# ── Blocked Job Isolation — 실패한 Job 1건만 격리 · 공장은 계속 돈다 ──────────────
+ISOLATION_ACTIONS = ("RETRY", "REWORK", "HOLD", "REDIRECT", "ARCHIVE")
+_REWORK_CAUSES = ("POLICY_PII", "PLACEHOLDER", "CONTENT_SHORT", "QUALITY_LOW", "STYLE_LOW",
+                  "MISSING_REQUIREMENT", "FORMAT_ERROR", "DUPLICATE", "FACT_ERROR", "RESEARCH_INSUFFICIENT")
+
+
+def _iso_action(root_cause: str, card: dict) -> str:
+    attempts = int(card.get("retry_count") or card.get("rework_attempts") or 0)
+    if root_cause == "CAP_REACHED":
+        return "REDIRECT"
+    if root_cause in ("BROWSER_ERROR", "PUBLISH_ERROR"):
+        return "RETRY" if attempts < 3 else "HOLD"
+    if root_cause in _REWORK_CAUSES:
+        return "REWORK" if attempts < 5 else "ARCHIVE"
+    return "HOLD"
+
+
+def isolate_blocked_job(job, *, error: str = "", root_cause: str | None = None, now=None) -> dict:
+    """Blocked Job Isolation — 특정 Provider·플랫폼·Browser·단일 Job 실패는 '그 Job만' 격리한다.
+
+    공장 전체·다른 Queue 는 계속 돈다(queue_continues=True). 행동: RETRY / REWORK / HOLD / REDIRECT / ARCHIVE.
+    """
+    c = job if isinstance(job, dict) else {}
+    rc = str(root_cause or "").strip().upper()
+    if rc not in REWORK_TARGETS:
+        rc = classify_rejection(error or str(c.get("note") or "") or "unknown")["root_cause"]
+    action = _iso_action(rc, c)
+    row = {"isolated": True, "job_id": str(c.get("job_id") or c.get("id") or ""), "root_cause": rc,
+           "action": action, "queue_continues": True, "error": str(error or "")[:160],
+           "attempts": int(c.get("retry_count") or c.get("rework_attempts") or 0), "at": _now_iso(now),
+           "rule": "실패한 Job 1건만 격리(RETRY·REWORK·HOLD·REDIRECT·ARCHIVE) — 공장 전체·나머지 Queue 는 계속"}
+    if c:
+        c["isolation"] = row
+        c["isolation_action"] = action
+        c["isolated_at"] = row["at"]
+        if action == "RETRY":
+            c["retry_count"] = int(c.get("retry_count") or 0) + 1
+    return row
+
+
+def run_isolated(jobs, worker, *, now=None) -> dict:
+    """Jobs 를 하나씩 실행하되 — 하나가 실패해도 그 Job 만 격리하고 나머지는 계속 처리한다(무중단 Queue)."""
+    results, isolated = [], []
+    for j in (jobs or []):
+        try:
+            r = worker(j)
+            results.append({"job": j, "ok": True, "result": r})
+        except Exception as exc:                              # noqa: BLE001
+            iso = isolate_blocked_job(j if isinstance(j, dict) else {"id": str(j)},
+                                      error="%s: %s" % (type(exc).__name__, exc), now=now)
+            isolated.append(iso)
+            results.append({"job": j, "ok": False, "isolation": iso})
+    return {"ok": True, "total": len(results), "done": sum(1 for r in results if r["ok"]),
+            "isolated": isolated, "results": results, "queue_continues": True}
+
+
+# ── TIME_TO_SELL · SALES_STAGE_COUNT / PRODUCED_COUNT 효율 지표 ────────────────
+SALES_STAGES = (ST_READY, ST_SUBMITTED, ST_APPROVED, ST_LISTED, ST_TRAFFIC, ST_CONVERSION, ST_SALE, ST_REVENUE)
+LISTED_STAGES = (ST_LISTED, ST_TRAFFIC, ST_CONVERSION, ST_SALE, ST_REVENUE)
+_STAGE_TS = (("PRODUCED", ("created_at",)), ("QUALITY_CHECK", ("quality_at", "checked_at")),
+             ("SELLABILITY_CHECK", ("sellability_at",)), ("READY_TO_SUBMIT", ("ready_at",)),
+             ("SUBMITTED", ("submitted_at",)), ("APPROVED", ("approved_at",)),
+             ("LISTED", ("listed_at", "done_at", "published_at")))
+
+
+def _parse_ts(v) -> float | None:
+    if v is None or v == "":
+        return None
+    if isinstance(v, (int, float)):
+        return float(v) if v > 0 else None
+    try:
+        return datetime.fromisoformat(str(v).strip().replace("Z", "+00:00")).timestamp()
+    except Exception:                                            # noqa: BLE001
+        return None
+
+
+def time_to_sell(card, now=None) -> dict:
+    """생산(created_at) → 검수 → 제출 → 입점(listed_at/done_at) 소요 시간(시간) — 실제 시각이 있는 구간만 계산."""
+    c = card if isinstance(card, dict) else {}
+    n_ts = (now.timestamp() if isinstance(now, datetime) else _parse_ts(now)) or datetime.now(KST).timestamp()
+    marks = {}
+    for stg, fields in _STAGE_TS:
+        for f in fields:
+            ts = _parse_ts(c.get(f))
+            if ts is not None:
+                marks.setdefault(stg, ts)
+                break
+    t0 = marks.get("PRODUCED")
+    total_h = round((marks["LISTED"] - t0) / 3600.0, 2) if (t0 and marks.get("LISTED") and marks["LISTED"] >= t0) else None
+    elapsed_h = round((n_ts - t0) / 3600.0, 2) if t0 else None
+    steps, prev = {}, None
+    for stg, _f in _STAGE_TS:
+        if stg in marks:
+            if prev is not None and marks[stg] >= marks[prev]:
+                steps["%s→%s" % (prev, stg)] = round((marks[stg] - marks[prev]) / 3600.0, 2)
+            prev = stg
+    return {"job_id": str(c.get("job_id") or c.get("id") or ""), "stage": c.get("stage") or "",
+            "created_at": c.get("created_at"),
+            "listed_at": c.get("listed_at") or c.get("done_at") or c.get("published_at") or "",
+            "time_to_sell_h": total_h, "elapsed_h": elapsed_h, "steps_h": steps}
+
+
+def funnel_efficiency(cards, now=None) -> dict:
+    """TIME_TO_SELL 평균·중앙값 + SALES_STAGE_COUNT / PRODUCED_COUNT 효율(실제 시각·단계 기준)."""
+    its = [x for x in (cards or []) if isinstance(x, dict)]
+    prod = len(its)
+    sales = listed = 0
+    tts = []
+    for x in its:
+        st = str(x.get("stage") or stage_from_status(x.get("status")) or "").upper()
+        if st in SALES_STAGES:
+            sales += 1
+        if st in LISTED_STAGES or str(x.get("status") or "") == "완료":
+            listed += 1
+        t = time_to_sell(x, now=now)
+        if t["time_to_sell_h"] is not None:
+            tts.append(t["time_to_sell_h"])
+    avg = round(statistics.fmean(tts), 2) if tts else None
+    med = round(statistics.median(tts), 2) if tts else None
+    return {"produced_count": prod, "sales_stage_count": sales, "listed_count": listed,
+            "sales_stage_ratio": round(sales / prod, 3) if prod else None,
+            "listed_ratio": round(listed / prod, 3) if prod else None,
+            "time_to_sell_avg_h": avg, "time_to_sell_median_h": med, "time_to_sell_samples": len(tts),
+            "rule": "SALES_STAGE_COUNT(READY_TO_SUBMIT 이상) / PRODUCED_COUNT · TIME_TO_SELL = 생산→입점 실제 소요(시각 기록분만)",
+            "at": _now_iso(now)}

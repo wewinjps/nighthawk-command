@@ -2688,6 +2688,77 @@ def quality_check(text: str, min_chars: int = 240) -> tuple[bool, str]:
     return True, "ok"
 
 
+def judge_panel_engines(n: int = 3, *, exclude_providers: tuple = (), exclude_keys: tuple = ()) -> list[dict]:
+    """독립 심사위원 후보 엔진 — **제작 AI 와 다른 제공사 계열**을 먼저 고른다(병렬 Multi-Judge 합의용).
+
+    · 무료·건강한 검수 후보(_judge_candidates)에서 제공사가 서로 다른 엔진을 우선 n명 뽑는다.
+    · 다른 계열이 부족하면 같은 제공사 엔진으로 채우고, 그것도 없으면 제공사 제한을 푼다(심사 중단 0건).
+    """
+    ex_p = tuple(str(p).lower() for p in (exclude_providers or ()) if p)
+    pool = _judge_candidates(exclude=tuple(exclude_keys or ()))
+    out: list[dict] = []
+    seen: set = set()
+    for e in pool:
+        prov = str(e.get("provider") or "").lower()
+        if prov in ex_p or prov in seen:
+            continue
+        out.append(e)
+        seen.add(prov)
+        if len(out) >= n:
+            break
+    if len(out) < n:
+        for e in pool:
+            if any(e["key"] == x["key"] for x in out):
+                continue
+            if str(e.get("provider") or "").lower() in ex_p:
+                continue
+            out.append(e)
+            if len(out) >= n:
+                break
+    if not out:
+        out = pool[:n]
+    return out[:n]
+
+
+def ask_panel(prompt: str, *, system: str = "한국어로 간결하게 답한다. 마지막 줄에 점수만 적는다.",
+              panel: int = 3, exclude_providers: tuple = (), max_tokens: int = 700,
+              timeout: float = 45.0) -> dict:
+    """무료 모델 n명을 **병렬**로 태워 모두의 응답을 돌려준다 — 심사위원 합의용(첫 통과만 쓰는 ask_parallel 과 다름).
+
+    반환: {ok, mode: "panel", panel, ok_n, judges: [{engine, provider, model, text, ok, err, ms}]}
+    품질 게이트(min_chars)는 적용하지 않는다 — 심사 응답은 짧은 판정문이라서다. 네트워크 오류만 err 로 남긴다.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+    engines = judge_panel_engines(panel, exclude_providers=exclude_providers)
+    if not engines:
+        return {"ok": False, "mode": "panel", "panel": 0, "ok_n": 0, "judges": [],
+                "note": "무료 심사 엔진 없음(키 미확인)"}
+
+    def one(e: dict) -> dict:
+        t0 = time.time()
+        text, err = _call(e, prompt, system, max_tokens, retry=0)
+        ms = int((time.time() - t0) * 1000)
+        ok = bool(text) and not err
+        try:
+            _record(e["key"], ok, ms, "" if ok else str(err)[:120], "" if ok else "심사 응답 없음")
+        except Exception:                                     # noqa: BLE001
+            pass
+        return {"engine": e["key"], "provider": e.get("provider"), "model": e.get("model"),
+                "text": str(text or ""), "ok": ok, "err": str(err or "")[:120], "ms": ms}
+
+    judges: list[dict] = []
+    with ThreadPoolExecutor(max_workers=len(engines)) as ex:
+        futs = [ex.submit(one, e) for e in engines]
+        for e, f in zip(engines, futs):
+            try:
+                judges.append(f.result(timeout=timeout))
+            except Exception as exc:                          # noqa: BLE001
+                judges.append({"engine": e["key"], "provider": e.get("provider"), "model": e.get("model"),
+                               "text": "", "ok": False, "err": type(exc).__name__, "ms": 0})
+    ok_n = sum(1 for j in judges if j.get("ok"))
+    return {"ok": ok_n > 0, "mode": "panel", "panel": len(engines), "ok_n": ok_n, "judges": judges}
+
+
 def ask_parallel(prompt: str, *, system: str = "한국어로 간결하고 구체적으로 답한다. 확인하지 않은 숫자는 단정하지 않는다.",
                  max_tokens: int = 1200, min_chars: int = 240, racers: int = 3) -> dict:
     """여러 엔진을 **동시에** 태워 가장 먼저 통과한 답을 쓴다(지연 최소화 · 0원).

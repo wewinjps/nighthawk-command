@@ -117,6 +117,15 @@ def main() -> int:
        "pickle_reviewed: true → 대표 추가 승인 없이 바로 발행 가능")
 
     print("[4] 대기열 build — '대기' / '대기(피클검수)' 구분과 피클 검수 승격")
+    # 2026-12-20: build 가 지능 엔진(실패KB·성공기억·A/B·hunter)을 쓰므로 실제 data/ 대신 임시 경로로 돌린다.
+    import factory_intelligence as _FI
+    import opportunity_hunter as _OH
+    _tmp_fi = tempfile.mkdtemp(prefix="bg-fi-")
+    _fi_orig = (_FI.FAILURE_KB, _FI.SUCCESS_MEM, _FI.AB_FILE, _OH.OH_FILE)
+    _FI.FAILURE_KB = os.path.join(_tmp_fi, "failure-kb.json")
+    _FI.SUCCESS_MEM = os.path.join(_tmp_fi, "success-memory.json")
+    _FI.AB_FILE = os.path.join(_tmp_fi, "ab.json")
+    _OH.OH_FILE = os.path.join(_tmp_fi, "hunter.json")
     orig_q, orig_daily, orig_idx, orig_live = PP.QUEUE, PP.DAILY_DIR, PP.INDEX, PP.LIVE_REG
     orig_guard, orig_ws = G.GUARD, G.write_state
     try:
@@ -149,6 +158,7 @@ def main() -> int:
     finally:
         PP.QUEUE, PP.DAILY_DIR, PP.INDEX, PP.LIVE_REG = orig_q, orig_daily, orig_idx, orig_live
         G.GUARD, G.write_state = orig_guard, orig_ws
+        _FI.FAILURE_KB, _FI.SUCCESS_MEM, _FI.AB_FILE, _OH.OH_FILE = _fi_orig
 
     print("[5] external_publish — 공장 초안을 피클 검수 없이 내보내지 않는다")
     orig_eq, orig_ec, orig_el = EP.QUEUE, EP.CONTENT, EP.LOG

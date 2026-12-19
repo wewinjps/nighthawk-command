@@ -60,6 +60,19 @@ try:
 except Exception:                                              # noqa: BLE001 - 없으면 기존 그대로
     CJ = None
 
+# 🧠 자율 수익 공장 10대 엔진 (P9~P15 · 2026-12-20) — 입점/판매 예측·실패 KB·수명주기·중복제거·성공기억·A/B·Dead-End
+#   없으면 기존 동작 그대로(선택 의존).
+try:
+    import factory_intelligence as FI
+except Exception:                                              # noqa: BLE001
+    FI = None
+
+# 🎯 Opportunity Hunter (P13) — 발견→검증→스코어링→소규모 실험(pilot)→확대/폐기 게이트
+try:
+    import opportunity_hunter as OH
+except Exception:                                              # noqa: BLE001
+    OH = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -457,30 +470,35 @@ def _wants_pickle_review(it: dict) -> bool:
 def needs_pickle_review(it: dict) -> bool:
     """피클 직접 검수·수정(pickle_reviewed: true)이 있어야만 발행되는가.
 
-    중요 트랙(공모전·유료/브랜드 등)은 항상 그렇고, 일반 0원 트랙은 품질 3단 검수(90점+·교차검수)
-    정예를 통과한 것만 피클 검수 없이 발행한다.
+    중요 트랙(공모전·유료/브랜드 등)은 항상 그렇고, 일반 0원 트랙은
+    품질 3단 검수(90점+·교차검수) 정예 또는 적정품질(GOOD_ENOUGH_TO_SELL · 85점+·결함 0·판매가능)이면
+    피클 검수 없이 발행한다 (#51621 — 90~95점을 기다리며 멈추지 않는다).
     """
     if it.get("pickle_reviewed") is True:
         return False
     if _wants_pickle_review(it):
         return True
     if it.get("elite_pass") is True:
+        return False
+    if WC is not None and WC.good_enough_pass(it):
         return False
     return not elite_quality_pass(it)
 
 
 def publish_allowed(it: dict) -> bool:
-    """외부 발행·라이브 발행 공통 관문 — 피클 검수 또는 정예 품질 통과 없이는 내보내지 않는다.
+    """외부 발행·라이브 발행 공통 관문 — 피클 검수 또는 정예/적정품질 통과 없이는 내보내지 않는다.
 
-    2026-12-18 #49916·#49930 2트랙 이원화:
+    2026-12-18 #49916·#49930 2트랙 이원화 + 2026-12-20 #51621 적정품질:
       · 고상금 공모전·유료/브랜드 중요 트랙 → pickle_reviewed: true 일 때만(대표 추가 승인 불필요)
-      · 일반 0원 디지털 트랙 → 3단 품질 검수(90점+·교차검수) 정예만 바로, 미달은 피클 검수 필요
+      · 일반 0원 디지털 트랙 → 정예(90점+·교차검수) 또는 GOOD_ENOUGH_TO_SELL(85점+·결함 0·판매가능)이면 바로
     """
     if it.get("pickle_reviewed") is True:
         return True
     if _wants_pickle_review(it):
         return False
     if it.get("elite_pass") is True:
+        return True
+    if WC is not None and WC.good_enough_pass(it):
         return True
     return elite_quality_pass(it)
 
@@ -561,8 +579,14 @@ def _archive(x: dict, archive: list, why: str, now: datetime) -> None:
 
 
 def _sort_key(x: dict):
+    # P7 수익가중(2026-12-20): urgent → 우선도 점수(입점확률×판매확률×예상수익/자원비, 추정) 내림 → 고수익 → 마감 → 최신
+    try:
+        ps = -float(x.get("priority_score") or 0)
+    except Exception:                                                      # noqa: BLE001
+        ps = 0.0
     return (0 if x.get("status") == "대기" else 1,
             0 if x.get("urgent") else 1,
+            ps,
             _revenue_rank(x),
             _deadline_ts(x),
             -_ts(x.get("created_at")))
@@ -725,6 +749,12 @@ def build(content: dict | None = None) -> dict:
     made = 0
     approval_locked = 0
     approval_auto = 0          # #49434 — 승인 없이 바로 상품화(READY_TO_PUBLISH)한 건수
+    # ② 실제 무료 LLM 심사위원 호출 예산 — 전체 후보가 아니라 상위 후보 선별분만(회차 최대 N건).
+    try:
+        llm_judge_left = max(0, int(os.environ.get("NH_CONTEST_LLM_MAX", "3") or 3))
+    except Exception:                                                    # noqa: BLE001
+        llm_judge_left = 3
+    llm_judge_used = 0
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
     # 🧾 재고 없는 공장 (Step 2 · 2026-12-19) — 대기 재고가 많으면 신규 저가치 생산을 억제한다.
     inv = WC.inventory_state(list(old.values())) if WC is not None else {}
@@ -733,6 +763,39 @@ def build(content: dict | None = None) -> dict:
         cat = it.get("category")
         auto_gate = None
         already_reviewed = it.get("pickle_reviewed") is True
+        # 🎯 Opportunity Hunter 게이트 (P13 · 2026-12-20) — 탐색 결과를 바로 생산하지 않는다.
+        #   발견→검증→스코어링→소규모 실험(pilot) 통과분만 생산 대기열로 들어온다.
+        if OH is not None and (it.get("hunter_candidate") is True or str(it.get("source") or "") == "opportunity"):
+            try:
+                hg = OH.gate_item(it, now=now)
+                if not hg.get("passed"):
+                    skipped.append({"platform": "", "key": "", "title": scrub(it.get("title") or "")[:60],
+                                    "why": "Opportunity Hunter 게이트: %s" % str(hg.get("reason") or hg.get("stage") or "")[:90]})
+                    continue
+                it = dict(it)
+                it["hunter_gate"] = {"stage": hg.get("stage"), "score": hg.get("score"), "passed": True}
+            except Exception:                                    # noqa: BLE001 - 게이트 오류가 회차를 멈추지 않는다
+                pass
+        # 🧬 중복 제거 엔진 (P11 · 2026-12-20) — 기존 산출물·대기열과 제목·키워드·의도 유사도 비교 → 중복 제작 차단.
+        if FI is not None and not it.get("approval_required") and not already_reviewed:
+            try:
+                dd = FI.dedupe_idea(it, list(old.values()))
+                if dd.get("duplicate"):
+                    skipped.append({"platform": "", "key": "", "title": scrub(it.get("title") or "")[:60],
+                                    "why": "중복 제작 차단(유사 %.2f · %s) — 기존 결과 재사용" % (float(dd.get("score") or 0), dd.get("match_id") or "")})
+                    continue
+            except Exception:                                    # noqa: BLE001
+                pass
+        # 💰 P7 수익가중 Scheduler — 낮은 ROI 작업의 과생산을 억제한다(추정치 기준 · actual_revenue 아님).
+        if WC is not None and it.get("focus") is not True and not already_reviewed and it.get("approval_required") is not True:
+            try:
+                if WC.should_suppress_low_roi(it):
+                    ps0 = WC.priority_score(it)
+                    skipped.append({"platform": "", "key": "", "title": scrub(it.get("title") or "")[:60],
+                                    "why": "ROI 낮음(우선도 %.0f < %.0f) — 과생산 억제" % (float(ps0.get("score") or 0), float(WC.LOW_ROI_FLOOR))})
+                    continue
+            except Exception:                                    # noqa: BLE001
+                pass
         # 대기 재고 압박 시: 저가치 카테고리의 신규 카드(승인·검수된 것 제외)는 이번 회차에 만들지 않는다.
         if (WC is not None and inv.get("suppress_new_production")
                 and str(cat) in WC.LOW_VALUE_CATS and it.get("focus") is not True
@@ -773,6 +836,18 @@ def build(content: dict | None = None) -> dict:
                     if WC is not None:
                         rec.update(WC.contract_fields(it, day=date, source_key=f"{cat}:{it.get('id')}",
                                                       category=cat, status="승인대기"))
+                        # 🏆 #51634 간단 고상금 공모전 트랙 — 캡틴 fast-lane 이 1차 초안만 직접 제작(승인 잠금 유지).
+                        try:
+                            _st = WC.contest_simple_track(it)
+                            if _st.get("eligible"):
+                                rec["contest_simple_track"] = True
+                                rec["contest_track"] = WC.CONTEST_SIMPLE_TRACK
+                                rec["executor"] = WC.CAPTAIN_FAST_LANE
+                                rec["first_draft_only"] = True
+                                rec["approval_lock"] = "WAITING_APPROVAL"
+                                rec["actor"] = "캡틴(fast-lane)"
+                        except Exception:                    # noqa: BLE001
+                            pass
                     # 🏆 1등 프리미엄 잠금 — 100점 + 배점 1:1·실제 근거·미사여구/자리표시 0건을 갖춘 완성본만 승인대기.
                     ok, miss = _premium_ready(rec)
                     if ok:
@@ -787,9 +862,23 @@ def build(content: dict | None = None) -> dict:
                                        "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
                     # ⚖️ 독립 심사위원 게이트 (#51409) — 제작 AI 와 분리된 '심사위원 관점' 채점.
                     #   <80 폐기 · <90 자동 개선 · 95 이상 최종 후보. (승인 잠금·제출 금지는 그대로)
+                    #   ② 2026-12-20: 상위 후보 선별분만 무료 LLM 심사위원 병렬 호출(use_llm) — 예산 소진 시 루브릭만.
                     if CJ is not None:
                         try:
-                            jr = CJ.judge_review(rec, now=now)
+                            use_judge_llm = False
+                            if llm_judge_left > 0 and hasattr(CJ, "llm_judge_enabled") and CJ.llm_judge_enabled():
+                                try:
+                                    aw = CJ.award_probability(it, now) if hasattr(CJ, "award_probability") else {}
+                                    if it.get("focus") is True or float(aw.get("score") or 0) >= 45.0:
+                                        use_judge_llm = True
+                                except Exception:                    # noqa: BLE001
+                                    use_judge_llm = False
+                            jr = CJ.judge_review(rec, now=now, use_llm=use_judge_llm,
+                                                 producer_provider=str(it.get("producer_provider") or os.environ.get("NH_PRODUCER_PROVIDER", "")))
+                            if jr.get("llm_judge_used"):
+                                llm_judge_left -= 1
+                                llm_judge_used += 1
+                                rec["llm_judge_used"] = True
                             rec["judge_review"] = CJ.judge_compact(jr)
                             rec["judge_score"] = jr["judge_score"]
                             rec["judge_verdict"] = jr["verdict"]
@@ -849,6 +938,8 @@ def build(content: dict | None = None) -> dict:
                         "source": f"{cat}:{it.get('id')}", "publish_url": live_url,
                         "publish_mode": "자동 직행(Pages 라이브)",
                         "done_at": now.isoformat(timespec="seconds"), "slot": slot,
+                        "ready_at": now.isoformat(timespec="seconds"),
+                        "listed_at": now.isoformat(timespec="seconds"),
                         "blocked_note": "", "deadline": it.get("deadline") or it.get("when") or "",
                         "referral_version": None, "referral_code": "", "source_track": it.get("track") or "",
                     }
@@ -870,17 +961,24 @@ def build(content: dict | None = None) -> dict:
                                 "why": f"대기 상한({active_per.get(c['key'], 0)}/{q_cap}건) — 오늘 몫이 차서 다음으로"})
                 continue
             body_text = _body(it, note, key)
-            verdict = G.check(key, title, body_text, source=f"{cat}:{it.get('id')}",
-                              category=str(cat or ""))
+            try:
+                verdict = G.check(key, title, body_text, source=f"{cat}:{it.get('id')}",
+                                  category=str(cat or ""))
+            except Exception as exc:                         # noqa: BLE001 - 단일 채널 실패는 그 Job 만 격리(무중단)
+                iso = WC.isolate_blocked_job({"job_id": WC.job_id_for(f"{cat}:{it.get('id')}", date) if WC else "",
+                                              "title": title, "category": cat}, error=str(exc), now=now) if WC else {}
+                skipped.append({"platform": label, "key": c["key"],
+                                "why": "Job 격리(%s) — 나머지 Queue 계속: %s" % (iso.get("action") or "HOLD", str(exc)[:80])})
+                continue
             if not verdict.get("ok"):
                 skipped.append({"platform": label, "key": c["key"], "why": verdict.get("reason", "")})
                 continue
             # 2026-12-18 #49916·#49930 2트랙 검수 관문 — 공장 초안을 피클 검수 없이 바로 외부 발행하지 않는다.
-            #   · 일반 0원 디지털 트랙 정예(90점+·교차검수 통과) → '대기'  (바로 발행)
-            #   · 공모전·유료/브랜드 중요 트랙 · 정예 미달 초안 → '대기(피클검수)' (pickle_reviewed: true 뒤에만 발행)
+            #   2026-12-20 #51621 적정품질 — 일반 트랙은 GOOD_ENOUGH_TO_SELL(85+·결함 0·판매가능)이면 90~95점을 기다리지 않는다.
             elite_ok = bool(elite_quality_pass(it))
             review_req = (not already_reviewed) and needs_pickle_review(it)
             item_status = PICKLE_REVIEW_STATUS if review_req else "대기"
+            qtier = WC.quality_tier(it, score=quality_score_of(it)) if WC is not None else {}
             old[pid] = {
                 "id": pid,
                 "created_at": now.isoformat(timespec="seconds"),
@@ -889,7 +987,10 @@ def build(content: dict | None = None) -> dict:
                 "pickle_reviewed_at": now.isoformat(timespec="seconds") if already_reviewed else "",
                 "pickle_review_required": bool(review_req),
                 "elite_pass": elite_ok,
+                "good_enough": bool(qtier.get("tier") == "GOOD_ENOUGH_TO_SELL") if qtier else False,
+                "quality_tier": qtier.get("tier") if qtier else "",
                 "quality_score": quality_score_of(it),
+                "ready_at": now.isoformat(timespec="seconds") if item_status == "대기" else "",
                 "platform": label,
                 "platform_key": key,
                 "bundle": it.get("kind") or cat,
@@ -925,6 +1026,20 @@ def build(content: dict | None = None) -> dict:
                 # job_id 는 방금 만든 카드 id 기준으로 결정적 생성(같은 카드 = 같은 job)
                 old[pid]["job_id"] = WC.job_id_for(f"{cat}:{it.get('id')}", date)
                 old[pid]["next_stage"] = WC.next_stage_of(old[pid]["stage"])
+            if FI is not None:
+                try:
+                    # 미리 보기: 실패 KB 에서 유사 패턴 사전 회피 힌트 (P11)
+                    old[pid]["avoid_hints"] = (FI.failure_kb_hints(it) or {}).get("hints") or []
+                    # A/B 실험군 배정 (P14) — job_id 기반 결정적 배정
+                    old[pid]["ab_variant"] = FI.ab_variant_for(old[pid].get("job_id") or pid)
+                    old[pid]["ab_experiment"] = FI.ab_experiment_for(it, card_id=pid)
+                except Exception:                        # noqa: BLE001 - 보조 엔진 실패가 카드 생성을 막지 않는다
+                    pass
+            if WC is not None:
+                try:
+                    old[pid]["priority_score"] = WC.priority_score(old[pid]).get("score")
+                except Exception:                        # noqa: BLE001
+                    pass
             if auto_gate is not None:
                 old[pid]["productization"] = AGATE.compact(auto_gate)
                 old[pid]["note"] = (str(old[pid].get("note") or "") +
@@ -985,32 +1100,93 @@ def build(content: dict | None = None) -> dict:
     for x in list(old.values()):
         if x.get("status") != "대기" or x.get("pickle_reviewed") is True:
             continue
-        if x.get("elite_pass") is True and not _wants_pickle_review(x):
+        if (x.get("elite_pass") is True or x.get("good_enough") is True) and not _wants_pickle_review(x):
             continue
         el = bool(elite_quality_pass(x))
         x["elite_pass"] = el
         x["quality_score"] = quality_score_of(x)
-        if el and not _wants_pickle_review(x):
+        ge = bool(WC is not None and WC.good_enough_pass(x)) if WC is not None else False
+        x["good_enough"] = ge
+        if (el or ge) and not _wants_pickle_review(x):
             continue
         x["status"] = PICKLE_REVIEW_STATUS
         x["pickle_review_required"] = True
         x.setdefault("pickle_reviewed", False)
         x["note"] = (str(x.get("note") or "") +
-                     " · 피클 검수 대기 — 90점+ 정예 미달 또는 중요 트랙: pickle_reviewed: true 뒤에 발행").strip(" ·")
+                     " · 피클 검수 대기 — 정예(90점+)/적정품질 미달 또는 중요 트랙: pickle_reviewed: true 뒤에 발행").strip(" ·")
         review_demoted += 1
 
-    # ── 2-5. Work Contract 필드 보강 (기존 카드 호환 · 추가만) + 거절 사유 분류 ──
+    # ── 2-5. Work Contract 필드 보강 + ④ TARGETED_REWORK 실행 + 🧠 10대 엔진 (2026-12-20) ──
+    tgt_summary = {"applied": 0, "needs_generation": 0, "dead_end_hold": 0, "reanalysis": 0}
     if WC is not None:
         for x in old.values():
             WC.ensure_contract(x, day=date)
-            if str(x.get("status") or "") == "재생성" and not x.get("root_cause"):
+            if str(x.get("status") or "") == "재생성":
                 rtxt = " ".join(str(m) for m in (x.get("premium_missing") or [])) or str(x.get("note") or "")
-                rj = WC.classify_rejection(rtxt)
-                x["root_cause"] = rj["root_cause"]
-                x["rework_action"] = rj["rework_action"]
-                x["stage"] = WC.ST_REWORK
-                x["next_stage"] = WC.ST_QUALITY
-                x["targeted_rework"] = bool(rj.get("targeted"))
+                if not x.get("root_cause"):
+                    rj = WC.classify_rejection(rtxt)
+                    x["root_cause"] = rj["root_cause"]
+                    x["rework_action"] = rj["rework_action"]
+                    x["stage"] = WC.ST_REWORK
+                    x["next_stage"] = WC.ST_QUALITY
+                    x["targeted_rework"] = bool(rj.get("targeted"))
+                # ④ P4 TARGETED_REWORK 실행 경로 — 계획이 없는 카드만 한 번 적용(전체 재생성 0 · 해당 부위만).
+                if not x.get("rework_plan"):
+                    try:
+                        tr = WC.apply_targeted_rework(x, root_cause=x.get("root_cause"), reason=rtxt, now=now)
+                        if tr.get("applied"):
+                            tgt_summary["applied"] += 1
+                        if tr.get("needs_generation"):
+                            tgt_summary["needs_generation"] += 1
+                    except Exception:                    # noqa: BLE001
+                        pass
+                # 🛑 Dead-End Detector (P12) — 3회 실패 → 원인 재분석 강제, 5회 실패 → 자동 보류/폐기.
+                if FI is not None:
+                    try:
+                        de = FI.dead_end_check(x, now=now)
+                        x["dead_end"] = de.get("action")
+                        if de.get("retire"):
+                            x["status"] = "종결"
+                            x["note"] = (str(x.get("note") or "") + " · 🛑 무한 재시도 차단: 5회 실패 — 자동 보류/종결").strip(" ·")
+                            tgt_summary["dead_end_hold"] += 1
+                        elif de.get("force_reanalyze"):
+                            x["needs_reanalysis"] = True
+                            tgt_summary["reanalysis"] += 1
+                    except Exception:                    # noqa: BLE001
+                        pass
+                # 🧾 실패 원인 지식DB (P11) — 거절·Judge 실패 원인을 누적 저장(카드당 1회).
+                if FI is not None and not x.get("failure_recorded"):
+                    try:
+                        FI.failure_kb_add(x.get("root_cause") or "UNKNOWN", detail=rtxt[:160],
+                                          category=str(x.get("category") or ""), platform=str(x.get("platform_key") or ""),
+                                          title=str(x.get("title") or ""), source="rework", now=now)
+                        x["failure_recorded"] = True
+                    except Exception:                    # noqa: BLE001
+                        pass
+            # 📦 제품 수명주기 + 자동 폐기/중단 Gate (P12) + 성공기억 (P11)
+            if FI is not None:
+                try:
+                    lc = FI.lifecycle_transition(x, now=now)
+                    x["lifecycle_stage"] = lc.get("stage")
+                    x["lifecycle_reason"] = lc.get("reason")
+                    rg = FI.auto_retire_gate(x, now=now)
+                    if rg.get("retire") and x.get("status") in WAITING_ST and not x.get("urgent"):
+                        x["retired"] = True
+                        x["retire_reason"] = rg.get("reason")
+                    if x.get("status") == "완료" and (x.get("sales") or x.get("outcome") == "success"):
+                        FI.success_memory_record(x, outcome={"sales": x.get("sales") or 1,
+                                                              "platform": x.get("platform_key"),
+                                                              "revenue": x.get("revenue") or 0}, now=now)
+                except Exception:                        # noqa: BLE001
+                    pass
+            # 💰 P7 수익가중 우선도(추정) — 카드마다 점수·구성요소 저장
+            try:
+                ps = WC.priority_score(x)
+                x["priority_score"] = ps.get("score")
+                x["priority_components"] = ps.get("components")
+                x["priority_estimated"] = True
+            except Exception:                            # noqa: BLE001
+                pass
 
     # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())
@@ -1063,6 +1239,8 @@ def build(content: dict | None = None) -> dict:
             if v:
                 jv[v] = jv.get(v, 0) + 1
         q["contest_judge"] = {"build": CJ.CONTEST_JUDGE_BUILD, "verdicts": jv,
+                              "llm_judge_used_this_run": llm_judge_used,
+                              "llm_judge_max_per_run": int(os.environ.get("NH_CONTEST_LLM_MAX", "3") or 3),
                               "thresholds": {"discard_lt": CJ.TH_DISCARD, "improve_lt": CJ.TH_IMPROVE,
                                              "final_gte": CJ.TH_FINAL},
                               "rule": "독립 심사위원(제작 AI 와 분리): 80점 미만 폐기 · 90점 미만 자동 개선 · 95점 이상 최종 후보"}
@@ -1071,10 +1249,51 @@ def build(content: dict | None = None) -> dict:
         q["inventory"] = inv_end
         q["idle_priority"] = WC.apply_idle_flags(WC.idle_priority_plan(arr))
         q["contract_build"] = WC.WC_BUILD
+        q["contest_simple_track"] = {
+            "count": sum(1 for x in arr if x.get("contest_simple_track")),
+            "executor": getattr(WC, "CAPTAIN_FAST_LANE", "captain-fast-lane"),
+            "approval_lock": "WAITING_APPROVAL",
+            "rule": "간단한 고상금 공모전(텍스트·기획·아이디어 등록·양식 답변·가사 등) 1차 초안은 캡틴 fast-lane 이 직접 제작 — "
+                    "최종 제출(SUBMITTED) 전 사용자 승인 잠금(WAITING_APPROVAL)은 그대로",
+        }
         q["stage_counts"] = {}
         for x in arr:
             st = str(x.get("stage") or WC.ST_PRODUCED)
             q["stage_counts"][st] = q["stage_counts"].get(st, 0) + 1
+        # ④ TARGETED_REWORK 실행 집계
+        q["targeted_rework"] = dict(tgt_summary)
+        # #51621 TIME_TO_SELL · SALES_STAGE_COUNT / PRODUCED_COUNT 효율
+        eff = WC.funnel_efficiency(arr, now=now)
+        q["sales_stage"] = {"sales_stage_count": eff["sales_stage_count"], "produced_count": eff["produced_count"],
+                            "sales_stage_ratio": eff["sales_stage_ratio"], "listed_count": eff["listed_count"],
+                            "listed_ratio": eff["listed_ratio"]}
+        q["time_to_sell"] = {"avg_h": eff["time_to_sell_avg_h"], "median_h": eff["time_to_sell_median_h"],
+                             "samples": eff["time_to_sell_samples"], "rule": eff["rule"]}
+        # ⑤ P7 수익가중 scheduler 요약(추정치 · actual_revenue 아님)
+        try:
+            sr = WC.scheduler_rank(arr)
+            q["scheduler"] = {"build": WC.WC_BUILD, "top_score": sr["top_score"],
+                              "low_roi_floor": sr["low_roi_floor"], "suppressed": sr["suppressed"][:10],
+                              "top": sr["rows"][:8], "estimated": True, "revenue_basis": "estimate_not_actual",
+                              "rule": sr["rule"]}
+        except Exception:                                # noqa: BLE001
+            pass
+        # 🚧 Blocked Job Isolation 집계 — 실패 1건이 공장 전체를 멈추지 않는다
+        iso_rows = [x.get("isolation") for x in arr if isinstance(x.get("isolation"), dict)]
+        q["blocked_isolation"] = {"isolated": len(iso_rows), "queue_continues": True,
+                                  "by_action": {a: sum(1 for r in iso_rows if r.get("action") == a)
+                                                for a in getattr(WC, "ISOLATION_ACTIONS", ())},
+                                  "rule": "실패한 Job 1건만 RETRY·REWORK·HOLD·REDIRECT·ARCHIVE 로 격리 — 공장 전체·나머지 Queue 는 계속"}
+    if FI is not None:
+        try:
+            q["factory_intelligence"] = FI.summary(arr) if hasattr(FI, "summary") else {}
+        except Exception:                                # noqa: BLE001
+            pass
+    if OH is not None:
+        try:
+            q["opportunity_hunter"] = OH.status() if hasattr(OH, "status") else {}
+        except Exception:                                # noqa: BLE001
+            pass
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "

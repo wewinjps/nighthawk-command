@@ -83,7 +83,25 @@ NAME_TO_KEY = {
     "dawn": "dawn", "새벽엔진": "dawn", "새벽": "dawn",
 }
 # 캡틴(상용화)은 무인 분업에서 빠져 있다 — 배정이 와도 4종 목록에는 넣지 않는다.
+# 🏆 #51634(2026-12-20): 다만 '간단한 고상금 공모전(텍스트·기획·아이디어 등록·양식 답변·가사 등)'의 1차 초안은
+#   캡틴 fast-lane 이 직접 수행할 수 있게 허용 트랙(contest_simple_track)을 연다.
+#   → apps_of(item) 이 그런 공모전에 한해 captain 배정을 살린다. 최종 제출 승인 잠금(WAITING_APPROVAL)은 그대로.
 RETIRED = {"captain", "캡틴", "캡틴 ai", "captain ai"}
+CAPTAIN_CONTEST_WORDS = ("텍스트", "기획서", "기획안", "아이디어", "양식", "답변", "가사", "에세이", "수기",
+                         "슬로건", "네이밍", "문안", "카피", "표어")
+CAPTAIN_CONTEST_HEAVY = ("영상", "음원", "음악", "작곡", "웹툰", "게임", "해커톤", "사업계획", "디자인", "포스터", "캐릭터")
+
+
+def is_simple_contest(item: dict) -> bool:
+    """간단한 고상금 공모전인가 — work_contract.contest_simple_track 이 기준(없으면 같은 규칙 로컬)."""
+    try:
+        import work_contract as WC
+        return bool(WC.contest_simple_track(item).get("eligible"))
+    except Exception:                                            # noqa: BLE001
+        blob = " ".join(str((item or {}).get(k) or "") for k in ("title", "track", "kind", "deliverables", "note"))
+        if any(w in blob for w in CAPTAIN_CONTEST_HEAVY):
+            return False
+        return bool((item or {}).get("captain_contest") is True or any(w in blob for w in CAPTAIN_CONTEST_WORDS))
 
 # 1순위로 올리는 상태 — 완성본(승인만 남음) → 즉시 제출 가능 → 제작 착수.
 #   2026-12-16 #43303: 이미 완성본이 있는 'ready_for_submission'(예: 레드버튼 보드게임)도
@@ -141,11 +159,17 @@ def status_label(status: str, doc: dict | None = None) -> str:
 
 # ── 분류·정렬 ───────────────────────────────────────────────────────────────
 def apps_of(item: dict) -> list[str]:
-    """그 공모전을 맡은 4종 키 목록(모르는 이름은 버린다)."""
+    """그 공모전을 맡은 4종 키 목록. 간단한 공모전(contest_simple_track)은 'captain' 도 살린다(#51634)."""
     out: list[str] = []
+    simple = is_simple_contest(item)
     for raw in (item.get("assigned_to") or []):
         s = str(raw or "").strip().lower()
-        if s in RETIRED:
+        is_cap = s in RETIRED
+        if is_cap:
+            if not simple:
+                continue
+            if "captain" not in out:
+                out.append("captain")
             continue
         k = NAME_TO_KEY.get(s) or NAME_TO_KEY.get(s.replace(" ", ""))
         if k and k not in out:
@@ -315,7 +339,7 @@ def card_for(item: dict, app: str, now: datetime | None = None) -> dict:
         "priority_tier": "contest",
         "priority_rank": 1,
         "app": app,
-        "app_label": APP_LABEL.get(app, app),
+        "app_label": APP_LABEL.get(app) or ("캡틴 AI" if app == "captain" else app),
         "status": st,
         "status_label": status_label(st),
         "approval_required": item.get("approval_required") is True,
@@ -328,6 +352,9 @@ def card_for(item: dict, app: str, now: datetime | None = None) -> dict:
         "next_action": (str(item.get("next_action") or "")
                         or ("대표 승인 → 제출" if st == "completed_awaiting_approval" else "제작 → 검수 → 대표 승인")),
         "note": "승인 전 제출·발송·게시 금지(자동화 차단)",
+        # 🏆 #51634 간단 고상금 공모전 트랙 — 캡틴 fast-lane 이 1차 초안만 직접 제작(제출 승인 잠금은 그대로)
+        **({"contest_simple_track": True, "executor": "captain-fast-lane", "first_draft_only": True,
+            "approval_lock": "WAITING_APPROVAL"} if (is_simple_contest(item) or app == "captain") else {}),
     }
 
 
