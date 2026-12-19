@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T11:19:27+09:00",
+ "updated_at": "2026-12-19T11:31:22+09:00",
  "run": {
-  "id": "50430576487",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50430576487",
+  "id": "50431624519",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50431624519",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,45 +17,45 @@
   "attempted": 2,
   "repaired": 2,
   "promoted": 1,
-  "still_open": 0,
-  "closed": 41
+  "still_open": 1,
+  "closed": 40
  },
  "attempts": [
   {
-   "id": "ap-20261217-0419-12170657",
-   "title": "🏆 양동시장 브랜드슬로건 공모전 — 대빵 AI 제작 패키지",
+   "id": "ap-20261217-0538-12170857",
+   "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 13,
-   "outcome": "재시도 상한(3회) — 보류",
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 gemini-31-flash-lite · 검증 aurora-gateway · 96→98"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
    ],
    "missing": [
-    "본문 900자 미만(830자)",
-    "1등 프리미엄 미달 — 자리표시",
-    "창작 완성도 62점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1, 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "본문 1200자 미만(1068자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "gemini-31-flash-lite",
-    "verifier": "aurora-gateway",
-    "score_draft": 96,
-    "score_after": 98,
-    "gain": 2,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 95,
+    "score_after": 95,
+    "gain": 0,
     "revised": true,
-    "ms": 27439
+    "ms": 23100
    }
   },
   {
-   "id": "ap-20261217-0473-12170752",
-   "title": "🏆 OMNI AI FILM FESTIVAL TOKYO 2027 — 나이트호크 검수·승인 요청",
+   "id": "ap-20261217-0759-12171237",
+   "title": "🏆 양동시장 브랜드슬로건 공모전 — 믿음 AI 검수·승인 요청",
    "before": 88,
    "after": 100,
-   "retries": 12,
+   "retries": 1,
    "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
@@ -72,11 +72,23 @@
     "score_after": 95,
     "gain": 0,
     "revised": true,
-    "ms": 27065
+    "ms": 17045
    }
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "ap-20261217-0538-12170857",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(1068자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "1등 프리미엄 미달 — 최상급 "
+   ],
+   "why": "본문 1200자 미만(1068자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 최상급"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261219-0001-coup-0-12190000",
@@ -375,7 +387,9 @@
   "ap-20261217-0379-12170552": 12,
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
-  "ap-20261217-0473-12170752": 12
+  "ap-20261217-0473-12170752": 12,
+  "ap-20261217-0538-12170857": 1,
+  "ap-20261217-0759-12171237": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -384,9 +398,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 214,
+   "count": 215,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T11:03:40+09:00"
+   "last": "2026-12-19T11:31:22+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -439,5 +453,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 27.5
+ "secs": 23.2
 }
