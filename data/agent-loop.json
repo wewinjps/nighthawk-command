@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T16:50:58+09:00",
+ "updated_at": "2026-12-19T16:55:10+09:00",
  "run": {
-  "id": "50461561979",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50461561979",
-  "event": "workflow_dispatch",
+  "id": "50462059936",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50462059936",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -15,7 +15,7 @@
  "counts": {
   "picked": 2,
   "attempted": 2,
-  "repaired": 2,
+  "repaired": 1,
   "promoted": 0,
   "still_open": 0,
   "closed": 42
@@ -25,66 +25,49 @@
    "id": "pp-20261219-0967-cont-1-12191606",
    "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수",
    "before": 94,
-   "after": 88,
-   "retries": 3,
+   "after": 94,
+   "retries": 4,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
    ],
    "missing": [
-    "본문 900자 미만(872자)",
-    "레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "본문 1200자 미만(1099자)"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
-   }
+   "ensemble": {}
   },
   {
    "id": "ap-20261217-0538-12170857",
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 39,
+   "retries": 40,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-31-flash-lite · 검증 aurora-gateway · 95→95"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 100→100"
    ],
    "missing": [
-    "본문 1200자 미만(1154자)",
+    "본문 1200자 미만(1086자)",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "gemini-31-flash-lite",
-    "verifier": "aurora-gateway",
-    "score_draft": 95,
-    "score_after": 95,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 100,
+    "score_after": 100,
     "gain": 0,
     "revised": true,
-    "ms": 35243
+    "ms": 8578
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261219-0047-12190028",
-   "at": "2026-12-19T13:29:20+09:00",
-   "after": 88,
-   "why": "1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T13:40:19+09:00",
-   "after": 80,
-   "why": "본문 900자 미만(818자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 최상급 , 창작 완성도 69점(기"
-  },
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T13:40:31+09:00",
@@ -312,6 +295,18 @@
    "at": "2026-12-19T16:50:58+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1154자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "pp-20261219-0967-cont-1-12191606",
+   "at": "2026-12-19T16:55:10+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1099자)"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T16:55:04+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1086자), 1등 프리미엄 미달 — 최상급"
   }
  ],
  "retries": {
@@ -371,12 +366,12 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 39,
+  "ap-20261217-0538-12170857": 40,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
   "ap-20261219-0109-12190148": 6,
-  "pp-20261219-0967-cont-1-12191606": 3
+  "pp-20261219-0967-cont-1-12191606": 4
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -440,5 +435,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 35.3
+ "secs": 14.5
 }
