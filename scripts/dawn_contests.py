@@ -56,6 +56,13 @@ PRODUCED = os.path.join(DATA, "dawn-contests-produced.json")
 FRESH_HOURS = 24          # 한 번 패키지를 만든 공모전은 24시간 동안 다시 만들지 않는다
 KST = timezone(timedelta(hours=9))
 
+# ⚖️ 독립 심사위원 게이트 + 수상 가능성 점수화 (#51409 · 2026-12-19) — 추가형(판정만).
+try:
+    import contest_judge as CJ
+except Exception:                                            # noqa: BLE001 - 없으면 기존 그대로
+    CJ = None
+
+
 # ── 4종 ─────────────────────────────────────────────────────────────────────
 #   앱 키는 나머지 파이프라인이 쓰는 키 그대로다(dispatcher·field_budget·production_bank 와 동일).
 APPS: list[tuple[str, str, str]] = [
@@ -604,7 +611,26 @@ def write_board(now: datetime | None = None, path: str | None = None) -> dict:
         "scout": (doc.get("scout") or {}),
         "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다.",
     }
-    board["items"] = [{
+    # ⚖️ 수상 가능성 점수화 + 상위 소수 집중 선정 (다작 금지 · #51409)
+    focus_sel = {}
+    if CJ is not None:
+        try:
+            focus_sel = CJ.select_focus(priority_items(now, doc), now=now, top_n=3)
+        except Exception:                                    # noqa: BLE001
+            focus_sel = {}
+    _sel_ids = {r.get("id") for r in (focus_sel.get("selected") or [])}
+
+    def _award(x):
+        if CJ is None:
+            return {}
+        try:
+            a = CJ.award_probability(x, now)
+            return {"award_score": a["score"], "award_grade": a["grade"],
+                    "focus_selected": (x.get("id") in _sel_ids) if _sel_ids else None}
+        except Exception:                                    # noqa: BLE001
+            return {}
+
+    board["items"] = [dict({
         "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
         "status_label": status_label(str(x.get("status") or "")),
         "deadline_iso": x.get("deadline_iso"), "d_day": dday_text(x, now),
@@ -612,7 +638,14 @@ def write_board(now: datetime | None = None, path: str | None = None) -> dict:
         "assigned_to": apps_of(x), "approval_required": x.get("approval_required") is True,
         "approved": approval_state(x)["approved"],
         "next_action": x.get("next_action") or "", "packet": x.get("packet") or "",
-    } for x in priority_items(now, doc)]
+    }, **_award(x)) for x in priority_items(now, doc)]
+    if CJ is not None:
+        board["focus_selection"] = focus_sel
+        board["judge_gate"] = {"build": getattr(CJ, "CONTEST_JUDGE_BUILD", ""),
+                               "thresholds": {"discard_lt": CJ.TH_DISCARD,
+                                              "improve_lt": CJ.TH_IMPROVE,
+                                              "final_gte": CJ.TH_FINAL},
+                               "rule": "독립 심사위원: 80점 미만 폐기 · 90점 미만 자동 개선 · 95점 이상 최종 후보"}
     board["holds"] = [{
         "id": x.get("id"), "title": x.get("title"), "status": x.get("status"),
         "status_label": status_label(str(x.get("status") or "")),

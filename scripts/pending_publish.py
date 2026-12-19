@@ -48,6 +48,18 @@ try:
 except Exception:                                              # noqa: BLE001 - 파일이 없어도 기존 승인 잠금은 그대로 돈다
     AGATE = None
 
+# 🧾 6공장 Work Contract (Step 2 · 2026-12-19) — job_id·factory_id·stage(PRODUCED≠SELLABLE)·Q2 판매성 검사·재고 없는 공장
+try:
+    import work_contract as WC
+except Exception:                                              # noqa: BLE001 - 없으면 기존 동작 그대로
+    WC = None
+
+# ⚖️ 독립 심사위원 게이트 + 수상 가능성 (#51409 · 2026-12-19) — 제작 AI 와 분리된 심사.
+try:
+    import contest_judge as CJ
+except Exception:                                              # noqa: BLE001 - 없으면 기존 그대로
+    CJ = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -714,10 +726,21 @@ def build(content: dict | None = None) -> dict:
     approval_locked = 0
     approval_auto = 0          # #49434 — 승인 없이 바로 상품화(READY_TO_PUBLISH)한 건수
     seen_key = {(x.get("platform_key"), str(x.get("title") or "").strip()) for x in old.values()}
+    # 🧾 재고 없는 공장 (Step 2 · 2026-12-19) — 대기 재고가 많으면 신규 저가치 생산을 억제한다.
+    inv = WC.inventory_state(list(old.values())) if WC is not None else {}
+    idle_plan = WC.apply_idle_flags(WC.idle_priority_plan(list(old.values()))) if WC is not None else []
     for it in items:
         cat = it.get("category")
         auto_gate = None
         already_reviewed = it.get("pickle_reviewed") is True
+        # 대기 재고 압박 시: 저가치 카테고리의 신규 카드(승인·검수된 것 제외)는 이번 회차에 만들지 않는다.
+        if (WC is not None and inv.get("suppress_new_production")
+                and str(cat) in WC.LOW_VALUE_CATS and it.get("focus") is not True
+                and not already_reviewed and it.get("approval_required") is not True):
+            skipped.append({"platform": "", "key": "", "title": scrub(it.get("title") or "")[:60],
+                            "why": "재고 없는 공장: 대기 재고 %d건(≥%d) — 신규 저가치 생산 억제"
+                                   % (int(inv.get("ready_to_submit") or 0), int(inv.get("limit") or 0))})
+            continue
         # 🏆 절대 안전장치 — 대표 승인 전에는 **어떤 자동 발행·제출 경로에도 넣지 않는다.**
         #   대기열에 '승인대기'로만 쌓고, external_publish·live_publish·social_publish 는
         #   '대기' 상태만 집어 가므로 이 카드는 자동으로 외부에 나갈 수 없다(2026-12-16 지시 #42879).
@@ -747,6 +770,9 @@ def build(content: dict | None = None) -> dict:
                         "dawn_id": it.get("dawn_id") or "", "deadline": it.get("deadline") or it.get("when") or "",
                         "blocked_note": it.get("blocked_note") or "", "source_track": it.get("track") or "",
                     }
+                    if WC is not None:
+                        rec.update(WC.contract_fields(it, day=date, source_key=f"{cat}:{it.get('id')}",
+                                                      category=cat, status="승인대기"))
                     # 🏆 1등 프리미엄 잠금 — 100점 + 배점 1:1·실제 근거·미사여구/자리표시 0건을 갖춘 완성본만 승인대기.
                     ok, miss = _premium_ready(rec)
                     if ok:
@@ -759,6 +785,29 @@ def build(content: dict | None = None) -> dict:
                         rec["premium_missing"] = [str(m)[:120] for m in miss[:5]]
                         rec["note"] = ("100점 미만·1등 프리미엄 미달 — 승인대기 아님. 배점표 1:1 대응·실제 근거·"
                                        "추상적 미사여구/자리표시 0건으로 다시 쓴 뒤 승인대기로 올립니다.")
+                    # ⚖️ 독립 심사위원 게이트 (#51409) — 제작 AI 와 분리된 '심사위원 관점' 채점.
+                    #   <80 폐기 · <90 자동 개선 · 95 이상 최종 후보. (승인 잠금·제출 금지는 그대로)
+                    if CJ is not None:
+                        try:
+                            jr = CJ.judge_review(rec, now=now)
+                            rec["judge_review"] = CJ.judge_compact(jr)
+                            rec["judge_score"] = jr["judge_score"]
+                            rec["judge_verdict"] = jr["verdict"]
+                            rec["judge_why_reject"] = list(jr["why_reject"])[:4]
+                            rec["rework_actions"] = list(jr["improve_actions"])[:5]
+                            if jr["verdict"] == "DISCARD":
+                                rec["status"] = "폐기"
+                                rec["approval_state"] = "discarded"
+                                rec["note"] = ("⚖️ 독립 심사위원 게이트: %s점 — 80점 미만 폐기. "
+                                               % jr["judge_score"]) + "; ".join(jr["why_reject"][:2])
+                            elif rec["status"] == "승인대기" and jr["verdict"] != "FINAL_CANDIDATE":
+                                rec["status"] = "재생성"
+                                rec["approval_state"] = "regenerate"
+                                rec["premium_missing"] = list(rec.get("premium_missing") or [])[:5] or list(jr["why_reject"])[:5]
+                                rec["note"] = ("⚖️ 독립 심사위원 %s점 — 95점 이상만 최종 후보. 자동 개선 뒤 다시 심사합니다."
+                                               % jr["judge_score"])
+                        except Exception:                    # noqa: BLE001 - 심사 실패가 카드 생성을 막지 않는다
+                            pass
                     old[apid] = rec
                 continue
             # ↓ 게이트 APPROVED_AUTO — 승인 잠금을 풀고 아래 일반 상품화·발행 대기열 경로로 보낸다.
@@ -803,6 +852,9 @@ def build(content: dict | None = None) -> dict:
                         "blocked_note": "", "deadline": it.get("deadline") or it.get("when") or "",
                         "referral_version": None, "referral_code": "", "source_track": it.get("track") or "",
                     }
+                    if WC is not None:
+                        old[dpid].update(WC.contract_fields(it, day=date, source_key=f"{cat}:{it.get('id')}",
+                                                           category=cat, status="완료"))
                     if auto_gate is not None:
                         old[dpid]["productization"] = AGATE.compact(auto_gate)
                     auto_direct += 1
@@ -867,6 +919,12 @@ def build(content: dict | None = None) -> dict:
                 "referral_code": it.get("referral_code") or "",
                 "source_track": it.get("track") or "",
             }
+            if WC is not None:
+                old[pid].update(WC.contract_fields(it, day=date, source_key=f"{cat}:{it.get('id')}",
+                                                  category=cat, status=item_status, job_id=""))
+                # job_id 는 방금 만든 카드 id 기준으로 결정적 생성(같은 카드 = 같은 job)
+                old[pid]["job_id"] = WC.job_id_for(f"{cat}:{it.get('id')}", date)
+                old[pid]["next_stage"] = WC.next_stage_of(old[pid]["stage"])
             if auto_gate is not None:
                 old[pid]["productization"] = AGATE.compact(auto_gate)
                 old[pid]["note"] = (str(old[pid].get("note") or "") +
@@ -941,6 +999,19 @@ def build(content: dict | None = None) -> dict:
                      " · 피클 검수 대기 — 90점+ 정예 미달 또는 중요 트랙: pickle_reviewed: true 뒤에 발행").strip(" ·")
         review_demoted += 1
 
+    # ── 2-5. Work Contract 필드 보강 (기존 카드 호환 · 추가만) + 거절 사유 분류 ──
+    if WC is not None:
+        for x in old.values():
+            WC.ensure_contract(x, day=date)
+            if str(x.get("status") or "") == "재생성" and not x.get("root_cause"):
+                rtxt = " ".join(str(m) for m in (x.get("premium_missing") or [])) or str(x.get("note") or "")
+                rj = WC.classify_rejection(rtxt)
+                x["root_cause"] = rj["root_cause"]
+                x["rework_action"] = rj["rework_action"]
+                x["stage"] = WC.ST_REWORK
+                x["next_stage"] = WC.ST_QUALITY
+                x["targeted_rework"] = bool(rj.get("targeted"))
+
     # ── 3. 정리 — 대기 우선순위(고수익·판매 → 마감 임박 → 최신)로 앞에, 완료는 뒤에 ──
     arr = list(old.values())
     arr.sort(key=_sort_key)
@@ -985,6 +1056,25 @@ def build(content: dict | None = None) -> dict:
                           "품질 3단 검수(90점+·교차검수 통과) 정예만 바로 발행('대기')하고, 고상금 공모전·유료/브랜드 "
                           "중요 트랙과 정예 미달 초안은 '대기(피클검수)'로 쌓아 피클 직접 검수·수정(pickle_reviewed: true) "
                           "뒤에만 대표 추가 승인 없이 발행한다.")
+    if CJ is not None:
+        jv = {}
+        for x in arr:
+            v = str(x.get("judge_verdict") or "")
+            if v:
+                jv[v] = jv.get(v, 0) + 1
+        q["contest_judge"] = {"build": CJ.CONTEST_JUDGE_BUILD, "verdicts": jv,
+                              "thresholds": {"discard_lt": CJ.TH_DISCARD, "improve_lt": CJ.TH_IMPROVE,
+                                             "final_gte": CJ.TH_FINAL},
+                              "rule": "독립 심사위원(제작 AI 와 분리): 80점 미만 폐기 · 90점 미만 자동 개선 · 95점 이상 최종 후보"}
+    if WC is not None:
+        inv_end = WC.inventory_state(arr)
+        q["inventory"] = inv_end
+        q["idle_priority"] = WC.apply_idle_flags(WC.idle_priority_plan(arr))
+        q["contract_build"] = WC.WC_BUILD
+        q["stage_counts"] = {}
+        for x in arr:
+            st = str(x.get("stage") or WC.ST_PRODUCED)
+            q["stage_counts"][st] = q["stage_counts"].get(st, 0) + 1
     q["updated_at"] = now.isoformat(timespec="seconds")
     q["note"] = ("나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. "
                  "피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. "

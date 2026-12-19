@@ -31,6 +31,11 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import platform_rate_guard as G  # noqa: E402 - 채널별 하루 상한·간격·문구 지문(제재 방지)
+# 🧾 Work Contract + 서비스 CTA/UTM (Step 1·2 · 2026-12-19) — 관련 콘텐츠에만 UTM CTA 를 붙인다.
+try:
+    import work_contract as WC  # noqa: E402
+except Exception:                                                  # noqa: BLE001 - 없으면 기존과 동일
+    WC = None
 
 KST = timezone(timedelta(hours=9))
 CONTENT = os.path.join(ROOT, "data", "auto-content.json")
@@ -283,7 +288,9 @@ def candidates() -> list[dict]:
             out.append({"id": x["id"], "title": x.get("title", ""), "body": body,
                         "tags": x.get("tags") or [], "source": "queue", "priority": x.get("priority", 0),
                         "image": x.get("image") or "", "category": x.get("category") or "",
-                        "cta": x.get("cta") or [], "link": x.get("link") or ""})
+                        "cta": x.get("cta") or [], "link": x.get("link") or "",
+                        "job_id": x.get("job_id") or "", "factory_id": x.get("factory_id") or "",
+                        "expected_value": x.get("expected_value") or 0, "stage": x.get("stage") or ""})
     c = load(CONTENT, {}).get("items") or []
     for x in c:
         if x.get("category") != "content":
@@ -297,7 +304,9 @@ def candidates() -> list[dict]:
             out.append({"id": x.get("id", ""), "title": x.get("title", ""), "body": body,
                         "tags": x.get("tags") or [], "source": "content", "priority": 0,
                         "image": x.get("image") or "", "category": x.get("category") or "",
-                        "cta": x.get("cta") or [], "link": x.get("link") or ""})
+                        "cta": x.get("cta") or [], "link": x.get("link") or "",
+                        "job_id": x.get("job_id") or "", "factory_id": x.get("factory_id") or "",
+                        "expected_value": x.get("expected_value") or 0, "stage": x.get("stage") or ""})
     # 이미 외부로 나간 id 는 제외
     d = _log()
     sent_ids = {i.get("id") for i in d.get("items", []) if i.get("ok")}
@@ -340,6 +349,8 @@ def add_live(item: dict, channel: str, url: str) -> None:
         "at": now().isoformat(timespec="seconds"),
         "verified": "200" if url else "",
         "verified_at": now().isoformat(timespec="seconds"),
+        "job_id": item.get("job_id") or "",
+        "funnel_url": item.get("_funnel_url") or "",
     })
     d["items"] = items[:300]
     d["count"] = len(d["items"])
@@ -396,19 +407,39 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
             if not verdict.get("ok"):
                 res["skipped"].append({"channel": ch, "id": item["id"], "why": verdict.get("reason", "")})
                 continue
+            # ── Step 1 (2026-12-19): 관련성 높은 콘텐츠에만 서비스 CTA + 추적 UTM 링크 ──
+            #   · 관련 없는 일반 콘텐츠: 아무것도 넣지 않는다(억지 광고 CTA 0건).
+            #   · UTM: utm_source/medium/campaign/content + service/job_id/factory_id (개인정보 0건).
+            #   · 품질 게이트·중복 지문(G.check/G.record)은 원본 body 그대로 — 삽입 뒤 문구가 달라도
+            #     중복 판정에는 영향이 없게 한다.
+            svc = WC.service_for_item(item) if WC is not None else ""
+            job_id = str(item.get("job_id") or "")
+            factory_id = str(item.get("factory_id") or "")
+            tracked = ""
+            body_send = item["body"]
+            if WC is not None and svc:
+                tracked = WC.build_utm_url(svc, source=ch, medium="article", campaign="funnel",
+                                           content=str(item["id"])[-24:],
+                                           job_id=job_id or str(item["id"]), factory_id=factory_id)
+                body_send = item["body"] + WC.cta_block_for(svc, tracked)
+            link_send = tracked or (item.get("link") or DEALS)
             if dry:
-                res["sent"].append({"channel": ch, "id": item["id"], "dry": True})
+                res["sent"].append({"channel": ch, "id": item["id"], "dry": True,
+                                    "service": svc, "funnel_url": tracked, "cta_added": bool(tracked)})
                 sent_now += 1
                 break
-            out = PA.publish(ch, {"title": item["title"], "body": item["body"],
+            out = PA.publish(ch, {"title": item["title"], "body": body_send,
                                   "tags": item.get("tags") or [],
-                                  "link": item.get("link") or DEALS,
+                                  "link": link_send,
                                   "image": item.get("image") or "",
                                   "category": item.get("category") or "",
                                   "cta": item.get("cta") or []})
             entry = {"at": now().isoformat(timespec="seconds"), "channel": ch, "id": item["id"],
                      "title": (item["title"] or "")[:120], "ok": bool(out.get("ok")),
                      "url": out.get("url", ""), "error": (out.get("error") or out.get("skipped") or "")[:200]}
+            if svc:
+                entry.update({"service": svc, "job_id": job_id, "factory_id": factory_id,
+                              "funnel_url": tracked})
             d["items"].insert(0, entry)
             d["items"] = d["items"][:300]
             if out.get("ok"):
@@ -421,6 +452,7 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                     G.record(ch, item["id"], item["title"], item["body"], out.get("url", ""), source=item["id"])
                 except Exception as exc:                   # noqa: BLE001
                     print(f"[ext] 한도 장부 기록 실패(계속): {type(exc).__name__}: {exc}")
+                item["_funnel_url"] = tracked
                 add_live(item, ch, out.get("url", ""))
                 record_done(item, ch, out.get("url", ""))
                 res["sent"].append({"channel": ch, "id": item["id"], "url": out.get("url", "")})

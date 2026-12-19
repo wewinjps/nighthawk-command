@@ -323,6 +323,18 @@ def evaluate_card(card: dict, use_remote: bool = True) -> dict:
             "approval_flags": list(res.get("approval_flags") or []) + ["contest_submission"],
             "reasons": ["공모전 제출·외부 접수 — 대표 승인 필수"],
         })
+    # ⚖️ 독립 심사위원 게이트 연결 (#51409 · 2026-12-19) — 공모전 카드에만, 추가형(판정만).
+    #    80점 미만 폐기 · 90점 미만 자동 개선 · 95점 이상 최종 후보.
+    if is_contest_card(card):
+        try:
+            import contest_judge as CJ
+            jr = CJ.judge_review(card)
+            res = dict(res)
+            res["judge"] = CJ.judge_compact(jr)
+            res["judge_score"] = jr["judge_score"]
+            res["judge_verdict"] = jr["verdict"]
+        except Exception:                                    # noqa: BLE001 - 심사 실패는 기존 판정 유지
+            pass
     return res
 
 
