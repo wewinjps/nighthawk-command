@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T20:43:00+09:00",
+  "updated_at": "2026-12-19T20:46:46+09:00",
   "items": [
+    {
+      "at": "2026-12-19T20:46:46+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 2569,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T20:46:40+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 4023,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T20:46:37+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 9224,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-19T20:46:28+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 366,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-19T20:43:00+09:00",
       "engine": "aurora-gateway",
@@ -3564,42 +3600,6 @@
       "ms": 27,
       "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:54:15+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 30,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:54:15+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 25,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:54:15+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": true,
-      "ms": 2421,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T02:54:15+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": true,
-      "ms": 1983,
-      "err": "",
-      "quality": "ok",
       "stage": "gen"
     }
   ]
