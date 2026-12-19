@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T10:00:42+09:00",
+  "updated_at": "2026-12-19T10:09:55+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -940.7,
-        "rank": 23,
+        "rank": 22,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -680,17 +680,17 @@
         ],
         "avg_ms": 16273,
         "ok": 4,
-        "fail": 19,
+        "fail": 21,
         "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
-        "success_rate": 0.174,
+        "success_rate": 0.16,
         "last_ok_at": "2026-12-13T07:15:32+09:00",
-        "last_at": "2026-12-19T09:57:04+09:00",
+        "last_at": "2026-12-19T10:05:08+09:00",
         "probe_ms": 9100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -939.7,
-        "rank": 22,
+        "score": -953.6,
+        "rank": 23,
         "speed_ms": 17098,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1081,8 +1081,8 @@
         "groq-gptoss-120b",
         "groq-gptoss-20b",
         "groq-gptoss-safeguard",
-        "openrouter-flint",
         "openrouter-lfm3",
+        "openrouter-flint",
         "openrouter-nemotron35-vl",
         "aurora-gateway",
         "gemini-gemma-4-26b",
@@ -1206,7 +1206,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T10:00:42+09:00",
+    "updated_at": "2026-12-19T10:09:55+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1289,7 +1289,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-19T04:01:31+09:00",
+    "updated_at": "2026-12-19T10:09:55+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1299,10 +1299,10 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 20,
-      "amazon_business": 0,
-      "amazon_selfhelp": 20,
-      "amazon_cooking": 0,
+      "amazon_books": 0,
+      "amazon_business": 20,
+      "amazon_selfhelp": 0,
+      "amazon_cooking": 20,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1310,36 +1310,36 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 23,
+        "count": 20,
         "rank": 1
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 8,
+        "id": "business",
+        "ko": "사업·마케팅",
+        "count": 7,
         "rank": 2
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
-        "count": 2,
+        "count": 6,
         "rank": 3
+      },
+      {
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 3,
+        "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
         "count": 1,
-        "rank": 4
+        "rank": 5
       },
       {
         "id": "health",
         "ko": "건강·수면",
-        "count": 1,
-        "rank": 5
-      },
-      {
-        "id": "kids",
-        "ko": "육아·아이",
         "count": 1,
         "rank": 6
       }
@@ -1406,15 +1406,13 @@
       },
       {
         "rank": 8,
-        "title": "We Tell Lies",
+        "title": "One Good Deed",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 9,
-        "title": "The Calamity Club",
+        "title": "Waiting for Nick",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1422,8 +1420,8 @@
       },
       {
         "rank": 10,
-        "title": "All In",
-        "source": "Apple Books 유료 US",
+        "title": "We Tell Lies",
+        "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
         ]
@@ -1432,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T10:00:42+09:00",
+    "at": "2026-12-19T10:09:55+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1451,7 +1449,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 19,
+      "direct_live": 20,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
@@ -1774,7 +1772,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 105,
+      "pages": 108,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
