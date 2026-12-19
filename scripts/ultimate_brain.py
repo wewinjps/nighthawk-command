@@ -139,6 +139,17 @@ TOOL_GROUPS = {"google_free": "구글 무료 앱(Forms·Sheets·Drive·Docs·Sli
                "mangomarket": "검은망고(무료 앱 디렉터리·마트팝 프로 공개 채널·무료 창작도구 45종)",
                "own_app": "자체 앱(캡틴 AI·마트팝 프로·나이트호크·진주 AI)"}
 
+# ── 기존 V2/V3 자산과의 통합 매핑(새로 만들지 않고 어댑터로 연결) ────────
+EXISTING_INTEGRATION = {
+    "ten_engines": "factory_intelligence(입점·판매 예측·실패KB·수명주기·중복제거·성공기억·A/B·Dead-End·재배분)",
+    "quality_gate": "quality100(100점) · premium_gate(1등 프리미엄) · ebook_gate",
+    "multi_judge": "contest_judge(독립 심사위원·Multi-Judge 합의·80/90/95) + factory_engines.ask_panel",
+    "approval_lock": "approval_required · WAITING_APPROVAL · '승인대기' — 승인 전 제출·발행 금지",
+    "work_contract": "work_contract(Work Contract·TARGETED_REWORK·수익가중 Scheduler·Blocked Job Isolation)",
+    "opportunity_hunter": "opportunity_hunter(발견→검증→스코어링→pilot→scale/kill)",
+    "policy": "content_policy · consumer_policy · security_gate · platform_rate_guard",
+}
+
 SKILL_STAGES = ("DISCOVERY", "SKILL DESIGN", "SANDBOX TEST", "BENCHMARK", "SECURITY CHECK", "APPROVAL", "SKILL REGISTRY")
 SAFE_SKILL_ENGINES = set(ENGINE_KEYS) | {"factory_intelligence", "work_contract", "contest_judge",
                                           "opportunity_hunter", "pending_publish"}
@@ -1263,6 +1274,7 @@ def brief(items, *, ledger=None, persist: bool = False) -> dict:
                              "google_free": [t["id"] for t in TOOL_REGISTRY if t["group"] == "google_free"],
                              "mangomarket": [t["id"] for t in TOOL_REGISTRY if t["group"] == "mangomarket"],
                              "own_app": [t["id"] for t in TOOL_REGISTRY if t["group"] == "own_app"]},
+           "existing_integration": dict(EXISTING_INTEGRATION),
            "rule": "12 Brain · 12 Control Layer · 10 Engine · 0원 Tool Registry(구글 무료 앱·검은망고·자체 앱) — actual_revenue(현재 0)와 expected(예상)를 합산하지 않는다"}
     if persist:
         with _LOCK:
