@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T12:48:43+09:00",
+  "updated_at": "2026-12-19T12:52:19+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -67,14 +67,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 4,
+      "count": 3,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 4,
+      "count": 5,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -87,53 +87,32 @@
   ],
   "counts": {
     "scored": 46,
-    "perfect": 4,
-    "regenerate": 4,
+    "perfect": 5,
+    "regenerate": 3,
     "hold": 0,
     "blocked": 0,
     "done": 38,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 1,
     "discarded": 14
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
     "score_up": 0,
-    "items": []
+    "items": [
+      {
+        "id": "pp-20261219-0728-cont-0-12191208",
+        "title": "종합소득세 경비율 계산 시트 — 5월 신고용",
+        "before": 100,
+        "after": 100
+      }
+    ]
   },
   "closed": [],
   "regen": [
-    {
-      "id": "pp-20261219-0728-cont-0-12191208",
-      "title": "종합소득세 경비율 계산 시트 — 5월 신고용",
-      "platform": "네이버 블로그",
-      "platform_key": "naver_blog",
-      "category": "content",
-      "actor": "피클",
-      "made_by": "캡틴",
-      "status": "ready",
-      "score": 93,
-      "missing": [
-        "소제목·단계 구분 없음"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
     {
       "id": "ap-20261217-0538-12170857",
       "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
@@ -145,8 +124,7 @@
       "status": "재생성",
       "score": 88,
       "missing": [
-        "본문 1200자 미만(1068자)",
-        "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+        "본문 1200자 미만(1086자)",
         "1등 프리미엄 미달 — 최상급 "
       ],
       "security_ok": true,
@@ -163,7 +141,7 @@
       "stage": "필터",
       "badge": "[대표] 두뇌→필터",
       "url": "",
-      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(1068자) · 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요 · 1등 프리미엄 미달 — 최상급 ",
+      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(1086자) · 1등 프리미엄 미달 — 최상급 ",
       "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0538-12170857",
       "gate": "premium"
     },
