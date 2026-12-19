@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T01:19:15+09:00",
+ "updated_at": "2026-12-20T01:23:45+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 52,
-  "priority": 10,
+  "priority": 9,
   "awaiting_approval": 0,
-  "ready_for_creation": 9,
+  "ready_for_creation": 8,
   "blocked": 7,
-  "done": 21,
+  "done": 22,
   "by_status": {
-   "ready_for_creation": 9,
-   "submitted": 18,
+   "ready_for_creation": 8,
+   "submitted": 19,
    "blocked_waiting_consent": 2,
    "submitted_partial": 3,
    "blocked_identity": 4,
@@ -27,8 +27,8 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 4,
-   "ready_for_creation": 3,
+   "assigned": 3,
+   "ready_for_creation": 2,
    "awaiting_approval": 0,
    "ready_for_submission": 1,
    "top": {
@@ -47,19 +47,19 @@
    "key": "faith",
    "name": "믿음 AI",
    "emoji": "🤖",
-   "assigned": 3,
-   "ready_for_creation": 3,
+   "assigned": 2,
+   "ready_for_creation": 2,
    "awaiting_approval": 0,
    "ready_for_submission": 0,
    "top": {
-    "id": "shinan-1004-bonsai-name-2026",
-    "title": "1004섬 분재정원 새 이름 공모 (신안군)",
+    "id": "norc-fact-forward-2027",
+    "title": "NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
     "status": "ready_for_creation",
-    "deadline_iso": "2026-12-23T18:00:00+09:00",
-    "prize_krw": 1900000,
-    "next_action": "신안군 공고문 양식 확인 → 명칭 후보 5~10개와 의미·근거 작성 → 대표 보고·승인 후 이메일 제출(마감 12-23 18:00)",
+    "deadline_iso": "2027-01-23T14:59:00+09:00",
+    "prize_krw": 45500000,
+    "next_action": "공공데이터(통계청·공공데이터포털)로 검증 가능한 주제 1개 선정 → 데이터 분석·차트 → 영문 원고 1편 → AI 사용 내역 공개 → 대표 승인 후 제출",
     "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-    "d_day": "D-3"
+    "d_day": "D-34"
    },
    "note": ""
   },
@@ -104,7 +104,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T01:19:15+09:00",
+ "generated_at": "2026-12-20T01:23:45+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -244,27 +244,6 @@
    "packet": "deliverables/contests/2026-12-20-세종사이버대-AI불씨-트랙2/",
    "award_score": 70.8,
    "award_grade": "A",
-   "focus_selected": false
-  },
-  {
-   "id": "shinan-1004-bonsai-name-2026",
-   "title": "1004섬 분재정원 새 이름 공모 (신안군)",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2026-12-23T18:00:00+09:00",
-   "d_day": "D-3",
-   "prize_krw": 1900000,
-   "prize_text": "1004섬신안상품권 — 최우수 100만 · 우수 50만 · 장려 2명 각 20만 (총 190만)",
-   "assigned_to": [
-    "faith",
-    "daebbang"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "신안군 공고문 양식 확인 → 명칭 후보 5~10개와 의미·근거 작성 → 대표 보고·승인 후 이메일 제출(마감 12-23 18:00)",
-   "packet": "deliverables/contests/2026-12-23-신안-1004섬-분재정원-새이름/",
-   "award_score": 60.1,
-   "award_grade": "B",
    "focus_selected": false
   },
   {
@@ -514,20 +493,9 @@
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
-   },
-   {
-    "id": "shinan-1004-bonsai-name-2026",
-    "title": "1004섬 분재정원 새 이름 공모 (신안군)",
-    "award_score": 60.1,
-    "grade": "B",
-    "deadline_iso": "2026-12-23T18:00:00+09:00",
-    "prize_krw": 1900000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
    }
   ],
-  "total": 10,
+  "total": 9,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -700,6 +668,19 @@
    "assigned_to": [
     "dawn",
     "nighthawk"
+   ],
+   "deadline_iso": "2026-12-23T18:00:00+09:00",
+   "d_day": "D-3"
+  },
+  {
+   "id": "shinan-1004-bonsai-name-2026",
+   "title": "1004섬 분재정원 새 이름 공모 (신안군)",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "faith",
+    "daebbang"
    ],
    "deadline_iso": "2026-12-23T18:00:00+09:00",
    "d_day": "D-3"
