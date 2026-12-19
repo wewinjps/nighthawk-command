@@ -1,22 +1,22 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T16:01:02+09:00",
+ "updated_at": "2026-12-19T16:07:57+09:00",
  "run": {
-  "id": "50457037509",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50457037509",
-  "event": "workflow_dispatch",
+  "id": "50457817925",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50457817925",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 2,
+ "workers": 1,
  "counts": {
-  "picked": 2,
-  "attempted": 2,
-  "repaired": 2,
-  "promoted": 1,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
+  "promoted": 0,
   "still_open": 0,
   "closed": 41
  },
@@ -26,11 +26,11 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 33,
+   "retries": 34,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 90→93"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→95"
    ],
    "missing": [
     "본문 1200자 미만(1105자)",
@@ -40,49 +40,18 @@
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "aurora-gateway",
-    "score_draft": 90,
-    "score_after": 93,
-    "gain": 3,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 100,
+    "score_after": 95,
+    "gain": -5,
     "revised": true,
-    "ms": 55447
-   }
-  },
-  {
-   "id": "ap-20261219-0109-12190148",
-   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 1등 출품 패키지",
-   "before": 88,
-   "after": 100,
-   "retries": 6,
-   "outcome": "승격(100점)",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 98→98"
-   ],
-   "missing": [],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "aurora-gateway",
-    "score_draft": 98,
-    "score_after": 98,
-    "gain": 0,
-    "revised": false,
-    "ms": 54211
+    "ms": 19960
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T12:59:09+09:00",
-   "after": 84,
-   "why": "본문 900자 미만(836자), 본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 배점표·, 창작 완성도 65점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호"
-  },
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T12:59:18+09:00",
@@ -316,6 +285,12 @@
    "at": "2026-12-19T16:01:02+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1105자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T16:07:57+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1105자), 1등 프리미엄 미달 — 최상급"
   }
  ],
  "retries": {
@@ -375,7 +350,7 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 33,
+  "ap-20261217-0538-12170857": 34,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
   "pp-20261219-0728-cont-0-12191208": 3,
@@ -443,5 +418,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 55.5
+ "secs": 20.0
 }
