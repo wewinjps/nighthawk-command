@@ -90,16 +90,16 @@
   },
   "gemini-36-flash": {
     "ok": 48,
-    "fail": 1887,
+    "fail": 1888,
     "avg_ms": 8446,
-    "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+    "last_error": "",
     "success_rate": 0.025,
-    "last_at": "2026-12-19T22:11:57+09:00",
+    "last_at": "2026-12-19T22:21:25+09:00",
     "last_ok_at": "2026-12-19T18:50:48+09:00",
     "quality": "ok",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2026-12-16T01:30:01+09:00"
+    "resolved_error": "재시도 1회 후 실패: HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-19T22:21:25+09:00"
   },
   "gemini-flash-latest": {
     "ok": 19,
@@ -141,16 +141,16 @@
     "resolved_at": "2026-12-19T20:48:42+09:00"
   },
   "gemini-gemma-4-26b": {
-    "ok": 186,
-    "fail": 402,
-    "avg_ms": 23555,
-    "last_ok_at": "2026-12-15T06:20:12+09:00",
-    "success_rate": 0.316,
-    "last_at": "2026-12-19T22:19:17+09:00",
-    "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-    "quality": "같은 구절 되풀이",
-    "resolved_error": "HTTP 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your curre",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "ok": 187,
+    "fail": 403,
+    "avg_ms": 23535,
+    "last_ok_at": "2026-12-19T22:19:28+09:00",
+    "success_rate": 0.317,
+    "last_at": "2026-12-19T22:21:21+09:00",
+    "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+    "quality": "ok",
+    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
   "gemini-gemma-4-31b": {
@@ -272,14 +272,14 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 15,
-    "fail": 22,
-    "avg_ms": 7678,
-    "last_ok_at": "2026-12-19T22:19:18+09:00",
-    "success_rate": 0.405,
-    "last_at": "2026-12-19T22:19:18+09:00",
-    "quality": "ok",
-    "last_error": "",
+    "ok": 16,
+    "fail": 24,
+    "avg_ms": 8567,
+    "last_ok_at": "2026-12-19T22:19:38+09:00",
+    "success_rate": 0.4,
+    "last_at": "2026-12-19T22:21:28+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   }
