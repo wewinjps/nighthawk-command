@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T14:09:29+09:00",
+ "updated_at": "2026-12-19T14:21:02+09:00",
  "run": {
-  "id": "50446979927",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50446979927",
+  "id": "50447931202",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50447931202",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,15 +26,16 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 20,
+   "retries": 21,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→92"
    ],
    "missing": [
-    "본문 1200자 미만(1060자)",
-    "1등 프리미엄 미달 — 최상급 "
+    "본문 1200자 미만(965자)",
+    "1등 프리미엄 미달 — 배점표·",
+    "창작 완성도 74점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
@@ -43,55 +44,43 @@
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
     "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
+    "score_after": 92,
+    "gain": -8,
     "revised": true,
-    "ms": 13061
+    "ms": 13827
    }
   },
   {
    "id": "ap-20261219-0047-12190028",
    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
    "before": 88,
-   "after": 90,
-   "retries": 16,
+   "after": 88,
+   "retries": 17,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→92"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 0→95"
    ],
    "missing": [
-    "본문 링크 1개 — 2개 이상",
-    "창작 완성도 73점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "1등 프리미엄 미달 — 자리표시"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 92,
-    "gain": -6,
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "aurora-gateway",
+    "score_draft": 0,
+    "score_after": 95,
+    "gain": 95,
     "revised": true,
-    "ms": 23888
+    "ms": 30744
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0473-12170752",
-   "at": "2026-12-19T10:50:11+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1045자), 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "ap-20261217-0419-12170657",
-   "at": "2026-12-19T10:59:29+09:00",
-   "after": 84,
-   "why": "본문 900자 미만(784자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 자리표시"
-  },
   {
    "id": "ap-20261217-0473-12170752",
    "at": "2026-12-19T10:59:39+09:00",
@@ -319,6 +308,18 @@
    "at": "2026-12-19T14:09:29+09:00",
    "after": 90,
    "why": "본문 링크 1개 — 2개 이상, 창작 완성도 73점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T14:20:46+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(965자), 1등 프리미엄 미달 — 배점표·, 창작 완성도 74점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가"
+  },
+  {
+   "id": "ap-20261219-0047-12190028",
+   "at": "2026-12-19T14:21:02+09:00",
+   "after": 88,
+   "why": "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 자리표시"
   }
  ],
  "retries": {
@@ -378,9 +379,9 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 20,
+  "ap-20261217-0538-12170857": 21,
   "ap-20261217-0759-12171237": 1,
-  "ap-20261219-0047-12190028": 16,
+  "ap-20261219-0047-12190028": 17,
   "pp-20261219-0728-cont-0-12191208": 3
  },
  "avoid": {
@@ -390,9 +391,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 223,
+   "count": 224,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T14:00:42+09:00"
+   "last": "2026-12-19T14:21:02+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -445,5 +446,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 23.9
+ "secs": 30.8
 }
