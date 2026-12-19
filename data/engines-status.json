@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T09:18:24+09:00",
+  "updated_at": "2026-12-19T09:29:14+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -1055,6 +1055,7 @@
       "gemini-35-flash-lite",
       "gemini-flash-lite-latest",
       "gemini-36-flash",
+      "openrouter-flint",
       "aurora-gateway",
       "gemini-gemma-4-26b",
       "gemini-flash-latest",
@@ -1205,7 +1206,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T09:18:24+09:00",
+    "updated_at": "2026-12-19T09:29:14+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1245,10 +1246,11 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 10,
+    "heavy_brains": 11,
     "providers": [
       "Aurora",
-      "Google"
+      "Google",
+      "OpenRouter"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1259,31 +1261,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T09:14:41+09:00",
+      "at": "2026-12-19T09:19:45+09:00",
       "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 2,
+      "pool_count": 10,
       "fused_by": {
-        "key": "gemini-35-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite"
+        "key": "aurora-gateway"
       },
       "verify_score": 95,
-      "reality_score": 90,
-      "ms": 11070,
-      "chars": 1782,
+      "reality_score": null,
+      "ms": 23801,
+      "chars": 1834,
       "note": "",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 5592
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 6909
+          "model": "gemini-3.5-flash-lite",
+          "ms": 4111
         }
       ]
     },
@@ -1437,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T09:18:24+09:00",
+    "at": "2026-12-19T09:29:14+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1456,7 +1451,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 15,
+      "direct_live": 16,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
