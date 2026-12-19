@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T00:01:08+09:00",
+ "generated_at": "2026-12-20T00:10:33+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -28,16 +28,16 @@
   "대빵": 3,
   "믿음": 2,
   "새벽엔진": 3,
-  "dawn": 15,
+  "dawn": 14,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 2
+  "daebbang": 3
  },
  "field_remaining": {
-  "daebbang": 0,
-  "faith": 0,
-  "nighthawk": 2,
-  "dawn": 2
+  "daebbang": 5,
+  "faith": 5,
+  "nighthawk": 5,
+  "dawn": 5
  },
  "top": [
   {
@@ -56,7 +56,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 15,000,000원 · 마감 2026-12-20",
-   "action": "3분 이내 1080p 영상(Before→AI 활용 시연→After, 음성·자막) + 양식 답변 6문항 작성 → 완성본 대표 보고·승인 후 Google Form 업로드 제출(마감 12-20 23:59:59)",
+   "action": "완성본 — 영상(out/AI불씨_트랙2_점장의44명AI비서_1080p.mp4, 176.92초·1080p·-15.8 LUFS) + 양식 답변 6문항(03-양식-답변서.md, 글자수 검증) 대표 보고·승인 대기 → 승인 후 Google Form 트랙2 업로드 제출(마감 12-20 23:59",
    "risk": "",
    "score": 90
   },
@@ -181,28 +181,6 @@
    "risk": "",
    "needs_signup": "무료가입",
    "score": 78
-  },
-  {
-   "id": "DW-06",
-   "kind": "work",
-   "app": "dawn",
-   "title": "공공데이터·AI 활용 공모전",
-   "category": "grant",
-   "deadline_iso": "",
-   "value": 50000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩300만~₩5,000만",
-   "action": "공고 1건 요건표 정리 → 제안서 초안 작성",
-   "risk": "",
-   "needs_signup": "무료가입",
-   "score": 76
   },
   {
    "id": "DW-07",
@@ -397,6 +375,28 @@
    "score": 70
   },
   {
+   "id": "DW-06",
+   "kind": "work",
+   "app": "dawn",
+   "title": "공공데이터·AI 활용 공모전",
+   "category": "grant",
+   "deadline_iso": "",
+   "value": 50000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "상금 · 단가/수수료 대회별 ₩300만~₩5,000만",
+   "action": "공고 1건 요건표 정리 → 제안서 초안 작성",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 69
+  },
+  {
    "id": "NH-11",
    "kind": "work",
    "app": "nighthawk",
@@ -461,28 +461,6 @@
    "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
    "needs_signup": "없음",
    "score": 69
-  },
-  {
-   "id": "DW-05",
-   "kind": "work",
-   "app": "dawn",
-   "title": "클라우드·AI 크레딧 프로그램 신청",
-   "category": "grant",
-   "deadline_iso": "",
-   "value": 135000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 8,
-   "why": "크레딧·현금 지원 · 단가/수수료 프로그램별 $1,000~$100,000 크레딧",
-   "action": "자격 맞는 프로그램 1건 신청서 작성·제출",
-   "risk": "",
-   "needs_signup": "승인심사",
-   "score": 68
   },
   {
    "id": "DW-11",
@@ -659,10 +637,10 @@
    "score": 63
   },
   {
-   "id": "DB-07",
+   "id": "DB-35",
    "kind": "work",
    "app": "daebbang",
-   "title": "채용·면접 질문 은행 + 평가 시트",
+   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
    "category": "template",
    "deadline_iso": "",
    "value": 25650.0,
@@ -674,9 +652,31 @@
     "freshness": 10
    },
    "penalty": 0,
-   "why": "HR 템플릿 판매 · 단가/수수료 $19 · Payhip 무료플랜 5% + PG",
-   "action": "직군 3개 질문 세트 + 평가표 → Payhip 상품 등록(무료플랜)",
-   "risk": "",
+   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
+   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
+   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
+   "needs_signup": "무료가입",
+   "score": 63
+  },
+  {
+   "id": "DB-33",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "소상공인 매입·매출·재고 3시트 엑셀 장부(월 마감 자동화)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 20250.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "템플릿 판매(엑셀) · 단가/수수료 ₩19,000 · Gumroad $15 · 크티 14.68%",
+   "action": "매입·매출·재고 시트 + 월 마감 요약(회전율·마진) → 더미 데이터 1개월분 → 등록",
+   "risk": "특정 점포·거래처 정보 0건(전부 더미)",
    "needs_signup": "무료가입",
    "score": 63
   }
@@ -689,7 +689,6 @@
   "adobaro-beyond-imagination-2027",
   "norc-fact-forward-2027",
   "DW-09",
-  "DW-06",
   "DW-07",
   "wanggeon-curry-shortform-2027",
   "kind-flower-cm-song-2027",
@@ -699,10 +698,10 @@
   "DW-10",
   "DW-13",
   "FA-23",
+  "DW-06",
   "NH-11",
   "DW-03",
   "DW-17",
-  "DW-05",
   "DW-11",
   "DW-21",
   "DB-26",
@@ -711,7 +710,8 @@
   "DW-16",
   "DW-12",
   "cheotseon-ai-debut-2027",
-  "DB-07"
+  "DB-35",
+  "DB-33"
  ],
- "updated_at": "2026-12-20T00:01:08+09:00"
+ "updated_at": "2026-12-20T00:10:33+09:00"
 }
