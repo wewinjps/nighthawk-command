@@ -79,10 +79,10 @@
     "probe_at": "2026-12-13T07:15:12+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 2,
-    "cooldown_until": 1797680626.593622,
+    "streak_fail": 8,
+    "cooldown_until": 1797682489.9261842,
     "last_ok_at": "2026-12-19T18:50:48+09:00",
-    "cooldown_why": "120s + jitter",
+    "cooldown_why": "180s + jitter",
     "bad400": 0
   },
   "gemini-flash-latest": {
@@ -121,8 +121,8 @@
     "probe_at": "2026-12-13T07:15:17+09:00",
     "probe_ok": false,
     "probe_err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
-    "streak_fail": 57,
-    "cooldown_until": 1797681812.3437412,
+    "streak_fail": 60,
+    "cooldown_until": 1797682339.2861247,
     "last_ok_at": "2026-12-14T05:40:49+09:00",
     "cooldown_why": "180s + jitter"
   },
@@ -131,8 +131,9 @@
     "probe_at": "2026-12-13T07:15:32+09:00",
     "probe_ok": false,
     "probe_err": "HTTP 0 TimeoutError: The read operation timed out",
-    "streak_fail": 5,
-    "cooldown_until": 1797303011.5532677
+    "streak_fail": 6,
+    "cooldown_until": 1797682502.614632,
+    "cooldown_why": "180s + jitter"
   },
   "openrouter-lfm3": {
     "probe_ms": 2391,
@@ -302,6 +303,12 @@
     "cooldown_until": 1797753600.0,
     "why": "이 프로젝트 키 한도 소진(429)",
     "model": "gemini-3.7-flash",
+    "resume_at": "2026-12-20T17:00:00+09:00"
+  },
+  "gemkey:2aa86258cbbe|gemini-3.6-flash": {
+    "cooldown_until": 1797753600.0,
+    "why": "이 프로젝트 키 한도 소진(429)",
+    "model": "gemini-3.6-flash",
     "resume_at": "2026-12-20T17:00:00+09:00"
   }
 }
