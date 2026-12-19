@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T05:15:12+09:00",
+ "updated_at": "2026-12-20T05:16:53+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 51,
+  "total": 53,
   "priority": 13,
   "awaiting_approval": 7,
   "ready_for_creation": 4,
@@ -19,7 +19,7 @@
    "blocked_identity": 4,
    "blocked_account": 1,
    "ready_for_submission": 2,
-   "candidate": 9
+   "candidate": 11
   },
   "unassigned_priority": 0
  },
@@ -105,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T05:15:12+09:00",
+ "generated_at": "2026-12-20T05:16:53+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -334,13 +334,13 @@
    "from": "2026-12-16",
    "to": "2027-02-28"
   },
-  "candidates": 9,
+  "candidates": 11,
   "scout": {
-   "at": "2026-12-19T20:17:11+09:00",
+   "at": "2026-12-20T05:16:52+09:00",
    "sources": 32,
    "ok": 15,
-   "added": 0,
-   "candidates": 12
+   "added": 2,
+   "candidates": 11
   },
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
@@ -950,6 +950,16 @@
    "d_day": "D-3"
   },
   {
+   "id": "scout-junior-scholastic-eyewitness-to-hi",
+   "title": "Junior Scholastic Eyewitness to History Contest 2027 — US Interview Writing",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
+   "deadline_iso": "2026-12-23T23:59:00+09:00",
+   "d_day": "D-3"
+  },
+  {
    "id": "sme-shortform-2026-ongoing",
    "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
    "status": "blocked_waiting_consent",
@@ -1220,6 +1230,16 @@
   {
    "id": "scout-uf-in-brazil-ai-hackathon",
    "title": "UF in Brazil AI Hackathon",
+   "status": "candidate",
+   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "assigned_to": [],
+   "deadline_iso": "",
+   "d_day": "마감 미확인"
+  },
+  {
+   "id": "scout-stem2connect-ai-hackathon",
+   "title": "STEM2Connect AI Hackathon",
    "status": "candidate",
    "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
    "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
