@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T09:29:59+09:00",
+ "updated_at": "2026-12-19T09:43:21+09:00",
  "day": "2026-12-19",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -60,12 +60,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 0,
-   "remain": 1,
+   "used": 2,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(2/1건) — 내일 다시",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -432,7 +432,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 6,
+   "used": 8,
    "daily": 32
   },
   {
@@ -455,15 +455,27 @@
  "queue": {
   "count": 51,
   "pending": 0,
-  "done": 27,
+  "done": 29,
   "archived": 2774,
   "archived_this_run": 0
  },
- "today_used": 11,
+ "today_used": 13,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-19T09:43:21+09:00",
+   "key": "youtube",
+   "id": "pp-20261217-1334-yout-0-12172213",
+   "url": "https://youtube.com/shorts/4ovM4yQpkTk"
+  },
+  {
+   "at": "2026-12-19T09:43:21+09:00",
+   "key": "youtube",
+   "id": "pp-20261218-0055-yout-0-12180054",
+   "url": "https://youtu.be/rQ26piK63rI"
+  },
   {
    "at": "2026-12-19T08:38:17+09:00",
    "key": "facebook",
@@ -523,18 +535,6 @@
    "key": "telegraph",
    "id": "pr-pd-dividend-sheet-12190001",
    "url": "https://telegra.ph/배당-현금흐름-시트--월별-입금-달력-12-18"
-  },
-  {
-   "at": "2026-12-19T00:05:28+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-shortlife-1214-25",
-   "url": "https://www.facebook.com/1507113559152434_122104084845581643"
-  },
-  {
-   "at": "2026-12-18T22:20:36+09:00",
-   "key": "naver_blog",
-   "id": "pp-20261217-1312-affi-0-12172151",
-   "url": "https://wewinjps.github.io/nighthawk-command/guides/pp-20261217-1312-affi-0-12172151.html"
   }
  ]
 }
