@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T13:59:54+09:00",
+  "updated_at": "2026-12-19T14:08:44+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -32,7 +32,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -873.1,
-        "rank": 20,
+        "rank": 21,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -64,7 +64,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -873.9,
-        "rank": 21,
+        "rank": 22,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -94,9 +94,9 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -243.7,
-        "rank": 16,
+        "health": "쿨다운",
+        "score": -843.7,
+        "rank": 20,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -659.8,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -464,9 +464,9 @@
         "probe_ms": 2391,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -940.7,
-        "rank": 22,
+        "health": "불안정",
+        "score": -340.7,
+        "rank": 17,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -560,9 +560,9 @@
         "probe_ms": 3099,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -818.5,
-        "rank": 19,
+        "health": "주의",
+        "score": -218.5,
+        "rank": 16,
         "speed_ms": 2713,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -364.6,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1054,7 +1054,6 @@
       "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "gemini-flash-lite-latest",
-      "groq-gptoss-120b",
       "gemini-36-flash",
       "aurora-gateway",
       "gemini-gemma-4-26b",
@@ -1073,13 +1072,13 @@
         "gemini-flash-lite-latest",
         "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
-        "groq-gptoss-120b",
+        "openrouter-nemotron3-ultra",
+        "openrouter-lfm3",
         "openrouter-muse-ember",
         "gemini-36-flash",
-        "openrouter-nemotron3-ultra",
+        "groq-gptoss-120b",
         "groq-gptoss-20b",
         "groq-gptoss-safeguard",
-        "openrouter-lfm3",
         "openrouter-nemotron35-vl",
         "aurora-gateway",
         "gemini-gemma-4-26b",
@@ -1092,10 +1091,9 @@
         "gemini-gemma-4-31b"
       ],
       "cooling": [
-        "openrouter-nemotron3-ultra",
+        "groq-gptoss-120b",
         "groq-gptoss-20b",
         "groq-gptoss-safeguard",
-        "openrouter-lfm3",
         "openrouter-nemotron35-vl",
         "openrouter-auto-free",
         "openrouter-flint"
@@ -1106,16 +1104,16 @@
           "gemini-35-flash-lite",
           "gemini-flash-lite-latest",
           "openrouter-nemotron3-nano",
+          "openrouter-lfm3",
           "groq-gptoss-20b",
-          "groq-gptoss-safeguard",
-          "openrouter-lfm3"
+          "groq-gptoss-safeguard"
         ],
         "2": [
           "openrouter-nemotron35-lightning",
-          "groq-gptoss-120b",
+          "openrouter-nemotron3-ultra",
           "openrouter-muse-ember",
           "gemini-36-flash",
-          "openrouter-nemotron3-ultra",
+          "groq-gptoss-120b",
           "openrouter-nemotron35-vl",
           "aurora-gateway",
           "openrouter-auto-free",
@@ -1132,10 +1130,10 @@
       },
       "brain": {
         "heavy": [
-          "groq-gptoss-120b",
+          "openrouter-nemotron3-ultra",
           "openrouter-muse-ember",
           "gemini-36-flash",
-          "openrouter-nemotron3-ultra",
+          "groq-gptoss-120b",
           "openrouter-nemotron35-vl",
           "aurora-gateway",
           "gemini-gemma-4-26b",
@@ -1151,9 +1149,9 @@
           "gemini-flash-lite-latest",
           "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-nano",
+          "openrouter-lfm3",
           "groq-gptoss-20b",
           "groq-gptoss-safeguard",
-          "openrouter-lfm3",
           "openrouter-auto-free",
           "groq-allam-2-7b"
         ],
@@ -1166,7 +1164,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.318,
-      "healthy": 14,
+      "healthy": 15,
       "live": 22,
       "top5": [
         {
@@ -1204,7 +1202,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T13:59:54+09:00",
+    "updated_at": "2026-12-19T14:08:44+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1244,11 +1242,10 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 11,
+    "heavy_brains": 10,
     "providers": [
       "Aurora",
-      "Google",
-      "Groq"
+      "Google"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1259,24 +1256,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-19T13:53:33+09:00",
+      "at": "2026-12-19T14:00:42+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 10,
+      "pool_count": 11,
       "fused_by": {
-        "key": "aurora-gateway"
+        "key": "groq-gptoss-120b"
       },
-      "verify_score": 93,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 19068,
-      "chars": 1598,
+      "ms": 17943,
+      "chars": 1248,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 4210
+          "ms": 2819
         }
       ]
     },
@@ -1428,7 +1425,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T13:59:54+09:00",
+    "at": "2026-12-19T14:08:44+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
