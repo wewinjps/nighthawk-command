@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T02:46:07+09:00",
+  "updated_at": "2026-12-20T02:51:10+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -288,17 +288,17 @@
         ],
         "avg_ms": 25424,
         "ok": 19,
-        "fail": 403,
-        "last_error": "",
+        "fail": 404,
+        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
         "success_rate": 0.045,
         "last_ok_at": "2026-12-14T17:29:03+09:00",
-        "last_at": "2026-12-19T20:29:56+09:00",
+        "last_at": "2026-12-20T02:47:33+09:00",
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -2159.9,
-        "rank": 29,
+        "health": "불안정",
+        "score": -1560.0,
+        "rank": 28,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -366,7 +366,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1881.1,
-        "rank": 28,
+        "rank": 29,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -424,16 +424,16 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 52,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+        "fail": 53,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.019,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T02:41:51+09:00",
+        "last_at": "2026-12-20T02:47:38+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -3094.9,
+        "score": -3095.0,
         "rank": 31,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -1056,6 +1056,7 @@
       "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-gemma-4-26b",
+      "gemini-flash-latest",
       "gemini-gemma-4-31b"
     ],
     "routing": {
@@ -1080,8 +1081,8 @@
         "openrouter-auto-free",
         "gemini-gemma-4-26b",
         "groq-allam-2-7b",
-        "gemini-37-flash",
         "gemini-flash-latest",
+        "gemini-37-flash",
         "gemini-36-flash",
         "gemini-gemma-4-31b",
         "gemini-38-flash"
@@ -1097,7 +1098,6 @@
         "openrouter-lfm3",
         "openrouter-auto-free",
         "gemini-37-flash",
-        "gemini-flash-latest",
         "gemini-36-flash",
         "gemini-38-flash"
       ],
@@ -1137,8 +1137,8 @@
           "openrouter-nemotron3-ultra",
           "groq-gptoss-120b",
           "openrouter-flint",
-          "gemini-37-flash",
           "gemini-flash-latest",
+          "gemini-37-flash",
           "gemini-gemma-4-31b"
         ],
         "light": [
@@ -1167,7 +1167,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.262,
-      "healthy": 5,
+      "healthy": 6,
       "live": 22,
       "top5": [
         {
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T02:46:07+09:00",
+    "updated_at": "2026-12-20T02:51:10+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1245,7 +1245,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 1,
+    "heavy_brains": 2,
     "providers": [
       "Google"
     ],
@@ -1266,14 +1266,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 30412,
+      "ms": 2120,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemma-4-31b-it",
-          "ms": 30396
+          "model": "gemini-flash-latest",
+          "ms": 2102
         }
       ]
     },
@@ -1427,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T02:46:07+09:00",
+    "at": "2026-12-20T02:51:10+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1441,7 +1441,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 11,
+      "direct_live": 12,
       "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
