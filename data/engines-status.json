@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T19:09:19+09:00",
+  "updated_at": "2026-12-19T19:20:57+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -184,18 +184,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2936,
-        "ok": 564,
+        "avg_ms": 2935,
+        "ok": 565,
         "fail": 153,
-        "last_error": "같은 구절 되풀이",
+        "last_error": "",
         "success_rate": 0.787,
-        "last_ok_at": "2026-12-19T18:50:43+09:00",
-        "last_at": "2026-12-19T18:59:28+09:00",
+        "last_ok_at": "2026-12-19T19:10:10+09:00",
+        "last_at": "2026-12-19T19:10:10+09:00",
         "probe_ms": 663,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 455.8,
+        "score": 517.5,
         "rank": 11,
         "speed_ms": 853,
         "actor": "나이트",
@@ -1166,15 +1166,15 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.291,
+      "avg_success_rate": 0.294,
       "healthy": 12,
       "live": 22,
       "top5": [
         {
           "key": "gemini-31-flash-lite",
-          "score": 455.8,
-          "ms": 2318,
-          "rate": 0.572
+          "score": 517.5,
+          "ms": 2335,
+          "rate": 0.634
         },
         {
           "key": "gemini-flash-lite-latest",
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T19:09:19+09:00",
+    "updated_at": "2026-12-19T19:20:57+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1259,22 +1259,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
+      "at": "2026-12-19T19:10:45+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 8,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 8071,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 60646,
+      "chars": 1064,
+      "note": "",
       "brains": [
         {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 4789
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 11168
         }
       ]
     },
@@ -1426,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T19:09:19+09:00",
+    "at": "2026-12-19T19:20:57+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
