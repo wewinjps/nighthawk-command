@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T16:58:37+09:00",
+  "updated_at": "2026-12-19T17:08:55+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -152,17 +152,17 @@
         ],
         "avg_ms": 2439,
         "ok": 521,
-        "fail": 237,
+        "fail": 238,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.687,
+        "success_rate": 0.686,
         "last_ok_at": "2026-12-19T16:19:47+09:00",
-        "last_at": "2026-12-19T16:55:09+09:00",
+        "last_at": "2026-12-19T16:59:14+09:00",
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 686.1,
-        "rank": 9,
+        "score": 614.7,
+        "rank": 11,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -220,16 +220,16 @@
         ],
         "avg_ms": 1835,
         "ok": 63,
-        "fail": 102,
+        "fail": 104,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.382,
+        "success_rate": 0.377,
         "last_ok_at": "2026-12-19T16:50:52+09:00",
-        "last_at": "2026-12-19T16:55:10+09:00",
+        "last_at": "2026-12-19T16:59:13+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "주의",
-        "score": 441.9,
+        "health": "불안정",
+        "score": 316.1,
         "rank": 14,
         "speed_ms": 889,
         "actor": "나이트",
@@ -819,7 +819,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 685.0,
-        "rank": 10,
+        "rank": 9,
         "speed_ms": 1100,
         "actor": "나이트",
         "made_by": "나이트",
@@ -884,7 +884,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 620.0,
-        "rank": 11,
+        "rank": 10,
         "speed_ms": 2400,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1165,7 +1165,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.32,
+      "avg_success_rate": 0.311,
       "healthy": 13,
       "live": 22,
       "top5": [
@@ -1177,9 +1177,9 @@
         },
         {
           "key": "gemini-35-flash-lite",
-          "score": 686.1,
-          "ms": 2214,
-          "rate": 0.797
+          "score": 614.7,
+          "ms": 2389,
+          "rate": 0.734
         },
         {
           "key": "openrouter-nemotron35-lightning",
@@ -1189,9 +1189,9 @@
         },
         {
           "key": "gemini-flash-lite-latest",
-          "score": 441.9,
-          "ms": 571,
-          "rate": 0.47
+          "score": 316.1,
+          "ms": 564,
+          "rate": 0.344
         },
         {
           "key": "openrouter-nemotron3-nano",
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-19T16:58:37+09:00",
+    "updated_at": "2026-12-19T17:08:55+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1244,7 +1244,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 10,
+    "heavy_brains": 9,
     "providers": [
       "Aurora",
       "Google"
@@ -1266,19 +1266,19 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 5081,
+      "ms": 5049,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 4883
+          "model": "gemini-flash-lite-latest",
+          "ms": 4506
         },
         {
           "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 5038
+          "model": "gemini-3.5-flash-lite",
+          "ms": 5018
         }
       ]
     },
@@ -1430,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-19T16:58:37+09:00",
+    "at": "2026-12-19T17:08:55+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
