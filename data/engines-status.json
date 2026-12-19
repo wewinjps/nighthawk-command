@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T01:40:08+09:00",
+  "updated_at": "2026-12-20T01:48:39+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": 306.8,
-        "rank": 14,
+        "rank": 13,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -196,7 +196,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 332.1,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -230,7 +230,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": 316.1,
-        "rank": 13,
+        "rank": 12,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -424,16 +424,16 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 40,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.024,
+        "fail": 42,
+        "last_error": "HTTP 0 TimeoutError: The read operation timed out",
+        "success_rate": 0.023,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T01:30:08+09:00",
+        "last_at": "2026-12-20T01:41:39+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -3093.5,
+        "score": -3093.8,
         "rank": 31,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -656,9 +656,9 @@
         "probe_ms": 5100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "양호",
-        "score": 454.0,
-        "rank": 11,
+        "health": "쿨다운",
+        "score": -146.0,
+        "rank": 14,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1063,10 +1063,10 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "openrouter-nemotron35-lightning",
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
+        "openrouter-nemotron35-lightning",
         "aurora-gateway",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-vl",
@@ -1087,6 +1087,7 @@
         "gemini-38-flash"
       ],
       "cooling": [
+        "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-vl",
         "groq-gptoss-20b",
@@ -1101,6 +1102,15 @@
         "gemini-38-flash"
       ],
       "tiers": {
+        "1": [
+          "gemini-31-flash-lite",
+          "gemini-flash-lite-latest",
+          "gemini-35-flash-lite",
+          "openrouter-nemotron3-nano",
+          "groq-gptoss-20b",
+          "groq-gptoss-safeguard",
+          "openrouter-lfm3"
+        ],
         "2": [
           "openrouter-nemotron35-lightning",
           "aurora-gateway",
@@ -1111,15 +1121,6 @@
           "openrouter-auto-free",
           "gemini-flash-latest",
           "gemini-36-flash"
-        ],
-        "1": [
-          "gemini-31-flash-lite",
-          "gemini-flash-lite-latest",
-          "gemini-35-flash-lite",
-          "openrouter-nemotron3-nano",
-          "groq-gptoss-20b",
-          "groq-gptoss-safeguard",
-          "openrouter-lfm3"
         ],
         "3": [
           "openrouter-flint",
@@ -1141,10 +1142,10 @@
           "gemini-gemma-4-31b"
         ],
         "light": [
-          "openrouter-nemotron35-lightning",
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
+          "openrouter-nemotron35-lightning",
           "aurora-gateway",
           "openrouter-nemotron3-nano",
           "openrouter-muse-ember",
@@ -1166,15 +1167,9 @@
         "ms": 419
       },
       "avg_success_rate": 0.266,
-      "healthy": 6,
+      "healthy": 5,
       "live": 22,
       "top5": [
-        {
-          "key": "openrouter-nemotron35-lightning",
-          "score": 454.0,
-          "ms": 4921,
-          "rate": 1.0
-        },
         {
           "key": "gemini-31-flash-lite",
           "score": 332.1,
@@ -1194,6 +1189,12 @@
           "rate": 0.358
         },
         {
+          "key": "openrouter-nemotron35-lightning",
+          "score": -146.0,
+          "ms": 4921,
+          "rate": 1.0
+        },
+        {
           "key": "aurora-gateway",
           "score": -225.0,
           "ms": 2709,
@@ -1204,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T01:40:08+09:00",
+    "updated_at": "2026-12-20T01:48:39+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1265,14 +1266,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 512,
+      "ms": 22897,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
           "model": "gemma-4-31b-it",
-          "ms": 495
+          "ms": 22885
         }
       ]
     },
@@ -1426,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T01:40:08+09:00",
+    "at": "2026-12-20T01:48:39+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1440,7 +1441,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 16,
+      "direct_live": 15,
       "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
@@ -1775,11 +1776,10 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 3,
+    "total": 1,
     "by_category": {
-      "affiliate": 1,
-      "contest": 2,
-      "total": 3
+      "contest": 1,
+      "total": 1
     }
   },
   "rules": [

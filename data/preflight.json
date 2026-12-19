@@ -1,16 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T01:39:10+09:00",
+ "generated_at": "2026-12-20T01:46:28+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
   {
    "name": "보안(중국계 0 · 개인정보 0 · 금칙 0)",
    "note": "위반 0건 · 참고 2건"
-  },
-  {
-   "name": "TOP50 주제 dry-run",
-   "note": "카드 3건 중 TOP50 밖 1건(경고만)"
   }
  ],
  "checks": [
@@ -117,12 +113,10 @@
   {
    "name": "TOP50 주제 dry-run",
    "ok": true,
-   "warning": true,
-   "outside": [
-    "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트) — 이번 회차 생성이 막혀 다음 회차에 "
-   ],
+   "warning": false,
+   "outside": [],
    "checked": 3,
-   "note": "카드 3건 중 TOP50 밖 1건(경고만)"
+   "note": "카드 3건 중 TOP50 밖 0건(경고만)"
   },
   {
    "name": "4분야 예산 상한",
@@ -149,6 +143,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 110888,
+ "elapsed_ms": 28063,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
