@@ -1,31 +1,75 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T14:29:47+09:00",
+  "updated_at": "2026-12-19T14:39:13+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-19T14:29:47+09:00",
+    "at": "2026-12-19T14:39:13+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
     "pool_count": 10,
     "fused_by": {
-      "key": "aurora-gateway"
+      "key": "gemini-flash-lite-latest"
     },
-    "verify_score": 96,
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 9653,
-    "chars": 1509,
+    "ms": 32247,
+    "chars": 2170,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 3122
+        "ms": 3467
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-19T14:39:13+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "gemini-flash-lite-latest"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 32247,
+      "chars": 2170,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 3467
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T14:39:10+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "gemini-flash-lite-latest"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 29353,
+      "chars": 1192,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1931
+        }
+      ]
+    },
     {
       "at": "2026-12-19T14:29:47+09:00",
       "ok": true,
@@ -419,50 +463,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2142
-        }
-      ]
-    },
-    {
-      "at": "2026-12-19T13:09:25+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 90,
-      "reality_score": null,
-      "ms": 19324,
-      "chars": 1572,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 3629
-        }
-      ]
-    },
-    {
-      "at": "2026-12-19T13:09:20+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 90,
-      "reality_score": null,
-      "ms": 13691,
-      "chars": 1195,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 2083
         }
       ]
     }

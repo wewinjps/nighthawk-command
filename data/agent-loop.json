@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T14:29:47+09:00",
+ "updated_at": "2026-12-19T14:39:13+09:00",
  "run": {
-  "id": "50448852685",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50448852685",
+  "id": "50449770255",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50449770255",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,71 +26,59 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 22,
+   "retries": 23,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 0→95"
    ],
    "missing": [
-    "본문 1200자 미만(1031자)",
+    "본문 1200자 미만(1086자)",
     "1등 프리미엄 미달 — 최상급 "
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "aurora-gateway",
+    "score_draft": 0,
+    "score_after": 95,
+    "gain": 95,
     "revised": true,
-    "ms": 6009
+    "ms": 29353
    }
   },
   {
    "id": "ap-20261219-0047-12190028",
    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
    "before": 88,
-   "after": 90,
-   "retries": 18,
+   "after": 88,
+   "retries": 19,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 95→96"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 95→95"
    ],
    "missing": [
-    "창작 완성도 64점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+    "1등 프리미엄 미달 — 자리표시"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "aurora-gateway",
     "score_draft": 95,
-    "score_after": 96,
-    "gain": 1,
+    "score_after": 95,
+    "gain": 0,
     "revised": true,
-    "ms": 9653
+    "ms": 32247
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "ap-20261217-0473-12170752",
-   "at": "2026-12-19T11:03:40+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1065자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 추상적"
-  },
-  {
-   "id": "ap-20261217-0419-12170657",
-   "at": "2026-12-19T11:08:59+09:00",
-   "after": 88,
-   "why": "본문 900자 미만(731자), 1등 프리미엄 미달 — 최상급"
-  },
   {
    "id": "ap-20261217-0473-12170752",
    "at": "2026-12-19T11:09:06+09:00",
@@ -318,6 +306,18 @@
    "at": "2026-12-19T14:29:47+09:00",
    "after": 90,
    "why": "창작 완성도 64점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T14:39:10+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(1086자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261219-0047-12190028",
+   "at": "2026-12-19T14:39:13+09:00",
+   "after": 88,
+   "why": "1등 프리미엄 미달 — 자리표시"
   }
  ],
  "retries": {
@@ -377,9 +377,9 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 22,
+  "ap-20261217-0538-12170857": 23,
   "ap-20261217-0759-12171237": 1,
-  "ap-20261219-0047-12190028": 18,
+  "ap-20261219-0047-12190028": 19,
   "pp-20261219-0728-cont-0-12191208": 3
  },
  "avoid": {
@@ -444,5 +444,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 9.7
+ "secs": 32.3
 }
