@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-19T17:29:24+09:00",
+  "updated_at": "2026-12-19T18:38:45+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -52,7 +52,7 @@
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
     "contest_checked": 19,
-    "contest_locked": 1
+    "contest_locked": 0
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
   "stages": [
@@ -67,14 +67,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 2,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 6,
+      "count": 9,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -87,22 +87,41 @@
   ],
   "counts": {
     "scored": 46,
-    "perfect": 6,
-    "regenerate": 2,
+    "perfect": 9,
+    "regenerate": 1,
     "hold": 0,
     "blocked": 0,
-    "done": 38,
+    "done": 36,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 3,
     "discarded": 14
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 3,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
-    "items": []
+    "score_up": 2,
+    "items": [
+      {
+        "id": "pp-20261219-1118-cont-0-12191836",
+        "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
+        "before": 88,
+        "after": 100
+      },
+      {
+        "id": "pp-20261219-1118-cont-1-12191836",
+        "title": "대출 갈아타기 손익 계산 시트 — 부대비용까지",
+        "before": 88,
+        "after": 100
+      },
+      {
+        "id": "ap-20261217-0538-12170857",
+        "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
+        "before": 100,
+        "after": 100
+      }
+    ]
   },
   "closed": [],
   "regen": [
@@ -133,46 +152,14 @@
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
-    },
-    {
-      "id": "ap-20261217-0538-12170857",
-      "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
-      "platform": "🏆 대표 승인 대기(제출 금지)",
-      "platform_key": "ceo_approval",
-      "category": "contest",
-      "actor": "대표",
-      "made_by": "나이트",
-      "status": "재생성",
-      "score": 88,
-      "missing": [
-        "본문 1200자 미만(1105자)",
-        "1등 프리미엄 미달 — 최상급 "
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
-      "stage": "필터",
-      "badge": "[대표] 두뇌→필터",
-      "url": "",
-      "reason": "1등 프리미엄 미달 — 본문 1200자 미만(1105자) · 1등 프리미엄 미달 — 최상급 ",
-      "fix_cmd": "python3 scripts/quality100.py --show ap-20261217-0538-12170857",
-      "gate": "premium"
     }
   ],
   "hold": [],
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 9,
-    "with_image": 16,
+    "applied": 11,
+    "with_image": 18,
     "violations": 0,
     "items": []
   },
