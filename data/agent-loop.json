@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T15:09:10+09:00",
+ "updated_at": "2026-12-19T15:18:22+09:00",
  "run": {
-  "id": "50452450837",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50452450837",
-  "event": "workflow_dispatch",
+  "id": "50453286651",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50453286651",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -16,8 +16,8 @@
   "picked": 2,
   "attempted": 2,
   "repaired": 2,
-  "promoted": 1,
-  "still_open": 0,
+  "promoted": 0,
+  "still_open": 1,
   "closed": 41
  },
  "attempts": [
@@ -25,42 +25,46 @@
    "id": "ap-20261217-0538-12170857",
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
-   "after": 88,
-   "retries": 27,
+   "after": 80,
+   "retries": 28,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 95→93"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 85→96"
    ],
    "missing": [
-    "본문 1200자 미만(1115자)",
-    "1등 프리미엄 미달 — 최상급 "
+    "본문 900자 미만(823자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "본문 링크 1개 — 2개 이상",
+    "1등 프리미엄 미달 — 배점표·"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "aurora-gateway",
-    "score_draft": 95,
-    "score_after": 93,
-    "gain": -2,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 85,
+    "score_after": 96,
+    "gain": 11,
     "revised": true,
-    "ms": 10865
+    "ms": 14984
    }
   },
   {
-   "id": "ap-20261219-0047-12190028",
-   "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards) — 1등 출품 패키지",
+   "id": "ap-20261219-0109-12190148",
+   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 1등 출품 패키지",
    "before": 88,
-   "after": 100,
-   "retries": 23,
-   "outcome": "승격(100점)",
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 96→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 96→75"
    ],
-   "missing": [],
+   "missing": [
+    "1등 프리미엄 미달 — 추상적 "
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
@@ -68,21 +72,25 @@
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
     "score_draft": 96,
-    "score_after": 95,
-    "gain": -1,
+    "score_after": 75,
+    "gain": -21,
     "revised": true,
-    "ms": 10043
+    "ms": 27364
    }
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "ap-20261217-0538-12170857",
-   "at": "2026-12-19T12:09:22+09:00",
+   "id": "ap-20261219-0109-12190148",
    "after": 88,
-   "why": "본문 1200자 미만(1106자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 1등 프리미엄 미달 — 최상급"
-  },
+   "retries": 1,
+   "missing": [
+    "1등 프리미엄 미달 — 추상적 "
+   ],
+   "why": "1등 프리미엄 미달 — 추상적"
+  }
+ ],
+ "closed": [
   {
    "id": "ap-20261219-0047-12190028",
    "at": "2026-12-19T12:09:28+09:00",
@@ -316,6 +324,12 @@
    "at": "2026-12-19T15:09:10+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1115자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T15:18:10+09:00",
+   "after": 80,
+   "why": "본문 900자 미만(823자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 1등 프리미엄 미달 — 배점표·, 창작 완성도 69점(기"
   }
  ],
  "retries": {
@@ -375,10 +389,11 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 27,
+  "ap-20261217-0538-12170857": 28,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 23,
-  "pp-20261219-0728-cont-0-12191208": 3
+  "pp-20261219-0728-cont-0-12191208": 3,
+  "ap-20261219-0109-12190148": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -387,9 +402,9 @@
    "last": "2026-12-17T11:28:28+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 224,
+   "count": 225,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-19T14:21:02+09:00"
+   "last": "2026-12-19T15:18:22+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 79,
@@ -442,5 +457,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 10.9
+ "secs": 27.4
 }
