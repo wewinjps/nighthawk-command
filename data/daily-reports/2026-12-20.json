@@ -1,36 +1,9 @@
 {
   "schema": 2,
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T07:59:37+09:00",
+  "updated_at": "2026-12-20T08:08:27+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
-    {
-      "at": "2026-12-20T01:29:20+09:00",
-      "slot": 89,
-      "runner": "github-actions",
-      "items": 1,
-      "counts": {
-        "contest": 1,
-        "total": 1
-      },
-      "quality": {
-        "scored": 1,
-        "passed": 1,
-        "rate": 100
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 1,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 0,
-        "⑧ 글로벌 무인자동화 발굴": 0,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
     {
       "at": "2026-12-20T01:40:08+09:00",
       "slot": 100,
@@ -1302,6 +1275,33 @@
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-20T08:08:27+09:00",
+      "slot": 488,
+      "runner": "github-actions",
+      "items": 2,
+      "counts": {
+        "content": 2,
+        "total": 2
+      },
+      "quality": {
+        "scored": 2,
+        "passed": 2,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 2,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -2230,6 +2230,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-20:catalog:488",
+      "at": "2026-12-20T08:08:27+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -2928,9 +2942,67 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50550692491",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-20T08:08:27+09:00",
+      "key": "round:2026-12-20:488",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #488 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50551704635",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-20T08:07:55+09:00",
+      "category": "content",
+      "track": "프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지",
+      "title": "프리랜서 3.3% 실수령 계산 시트 — 5월에 더 낼 세금까지",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "배포 완료",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "link": "https://telegra.ph/프리랜서-33-실수령-계산-시트--5월에-더-낼-세금까지-12-15",
+      "done_at": "2026-12-19T01:19:52+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
+    },
+    {
+      "at": "2026-12-20T08:07:55+09:00",
+      "category": "content",
+      "track": "견적서·거래명세서 자동 생성 엑셀 3종 — 부가세 자동",
+      "title": "견적서·거래명세서 자동 생성 엑셀 3종 — 부가세 자동",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "배포 완료",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "link": "https://telegra.ph/견적서거래명세서-자동-생성-엑셀-3종--부가세-자동-12-18",
+      "done_at": "2026-12-19T01:23:46+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
+    },
     {
       "at": "2026-12-20T06:08:34+09:00",
       "category": "content",
@@ -3393,21 +3465,21 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 67,
+    "done": 68,
     "done_exec": 6,
-    "done_auto": 58,
+    "done_auto": 59,
     "queued": 11,
-    "direct_live": 12,
+    "direct_live": 14,
     "blocked_login": 2,
-    "produced": 104,
-    "produced_rounds": 104,
-    "rounds_sum_raw": 91,
+    "produced": 106,
+    "produced_rounds": 106,
+    "rounds_sum_raw": 92,
     "published": 11,
     "listed": 11,
     "pending_field": 11,
-    "quality_checked": 91,
-    "quality_pass": 91,
-    "queue_cards": 23,
-    "queue_quality_pass": 18
+    "quality_checked": 92,
+    "quality_pass": 92,
+    "queue_cards": 25,
+    "queue_quality_pass": 20
   }
 }
