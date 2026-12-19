@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-19T12:29:27+09:00",
+ "updated_at": "2026-12-19T12:39:52+09:00",
  "run": {
-  "id": "50437610867",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50437610867",
+  "id": "50438583786",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50438583786",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,15 +25,14 @@
    "id": "pp-20261219-0728-cont-0-12191208",
    "title": "종합소득세 경비율 계산 시트 — 5월 신고용",
    "before": 93,
-   "after": 89,
-   "retries": 1,
+   "after": 94,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 92→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 98→98"
    ],
    "missing": [
-    "소제목·단계 구분 없음",
     "본문 링크 1개 — 2개 이상",
     "레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
@@ -41,13 +40,13 @@
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 92,
-    "score_after": 100,
-    "gain": 8,
-    "revised": true,
-    "ms": 21071
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 98,
+    "score_after": 98,
+    "gain": 0,
+    "revised": false,
+    "ms": 32583
    }
   },
   {
@@ -55,50 +54,44 @@
    "title": "🏆 [YBM] 수능 영어 부스터 AI영상 공모전 — 나이트호크 검수·승인 요청",
    "before": 88,
    "after": 88,
-   "retries": 8,
+   "retries": 9,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 98→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 95→98"
    ],
    "missing": [
-    "본문 1200자 미만(1029자)",
-    "1등 프리미엄 미달 — 최상급 "
+    "본문 1200자 미만(955자)",
+    "1등 프리미엄 미달 — 최상급 ",
+    "창작 완성도 70점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가 없습니다(전환·클라이맥스·여운 중 최소 2개)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "aurora-gateway",
-    "score_draft": 98,
-    "score_after": 95,
-    "gain": -3,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 95,
+    "score_after": 98,
+    "gain": 3,
     "revised": true,
-    "ms": 22000
+    "ms": 14325
    }
   }
  ],
  "open": [
   {
    "id": "pp-20261219-0728-cont-0-12191208",
-   "after": 89,
-   "retries": 1,
+   "after": 94,
+   "retries": 2,
    "missing": [
-    "소제목·단계 구분 없음",
     "본문 링크 1개 — 2개 이상",
     "레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
-   "why": "소제목·단계 구분 없음, 본문 링크 1개 — 2개 이상, 레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "본문 링크 1개 — 2개 이상, 레이아웃 보완 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
-  {
-   "id": "pp-20261219-0001-coup-0-12190000",
-   "at": "2026-12-19T08:11:24+09:00",
-   "after": 92,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "ap-20261217-0368-12170552",
    "at": "2026-12-19T08:11:24+09:00",
@@ -332,6 +325,12 @@
    "at": "2026-12-19T12:29:27+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1029자), 1등 프리미엄 미달 — 최상급"
+  },
+  {
+   "id": "ap-20261217-0538-12170857",
+   "at": "2026-12-19T12:39:34+09:00",
+   "after": 88,
+   "why": "본문 1200자 미만(955자), 1등 프리미엄 미달 — 최상급 , 창작 완성도 70점(기준 75) — 분량이 짧습니다(창작물은 900자 이상에서 호흡이 생깁니다), 감정선 아크가"
   }
  ],
  "retries": {
@@ -391,10 +390,10 @@
   "pp-20261219-0001-coup-0-12190000": 64,
   "ap-20261217-0419-12170657": 13,
   "ap-20261217-0473-12170752": 12,
-  "ap-20261217-0538-12170857": 8,
+  "ap-20261217-0538-12170857": 9,
   "ap-20261217-0759-12171237": 1,
   "ap-20261219-0047-12190028": 6,
-  "pp-20261219-0728-cont-0-12191208": 1
+  "pp-20261219-0728-cont-0-12191208": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -458,5 +457,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 22.0
+ "secs": 32.6
 }
