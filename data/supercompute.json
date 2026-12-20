@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T22:00:01+09:00",
+  "updated_at": "2026-12-20T22:06:03+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T22:00:01+09:00",
+    "at": "2026-12-20T22:06:03+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 2,
+    "brain_count": 1,
     "pool_count": 3,
     "fused_by": {
-      "key": "gemini-gemma-4-26b"
+      "key": null
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 22720,
-    "chars": 1021,
+    "ms": 95192,
+    "chars": 1219,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 8720
+        "ms": 2846
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T22:06:03+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 95192,
+      "chars": 1219,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 2846
+        }
+      ]
+    },
     {
       "at": "2026-12-20T22:00:01+09:00",
       "ok": true,
@@ -431,28 +453,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 8674
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T19:50:26+09:00",
-      "ok": false,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 4,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": 55,
-      "reality_score": null,
-      "ms": 138367,
-      "chars": 1236,
-      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 11438
         }
       ]
     }
