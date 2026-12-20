@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:50:07+09:00",
+  "updated_at": "2026-12-21T01:15:45+09:00",
   "items": [
+    {
+      "at": "2026-12-21T01:15:45+09:00",
+      "engine": "openrouter-muse-ember",
+      "ok": false,
+      "ms": 38,
+      "err": "HTTP 404 {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug in",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-21T01:15:45+09:00",
+      "engine": "cf-llama31-8b",
+      "ok": true,
+      "ms": 568,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-21T01:15:45+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 9021,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-21T01:15:35+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 15661,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-21T00:50:07+09:00",
       "engine": "aurora-gateway",
@@ -3564,42 +3600,6 @@
       "ms": 60090,
       "err": "HTTP 0 TimeoutError: The read operation timed out",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:28:37+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 646,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:28:37+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 1089,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:28:36+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2644,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:28:34+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3462,
-      "err": "",
-      "quality": "ok",
       "stage": "gen"
     }
   ]

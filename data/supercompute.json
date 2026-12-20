@@ -1,31 +1,69 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T01:00:58+09:00",
+  "updated_at": "2026-12-21T01:15:45+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-21T01:00:58+09:00",
-    "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
+    "at": null,
+    "ok": false,
+    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
     "brain_count": 1,
     "pool_count": 1,
-    "fused_by": {
-      "key": null
-    },
-    "verify_score": 100,
+    "fused_by": null,
+    "verify_score": null,
     "reality_score": null,
-    "ms": 10411,
-    "chars": 1774,
-    "note": "",
+    "ms": 9772,
+    "chars": null,
+    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 9144
+        "ms": 9021
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 9772,
+      "chars": null,
+      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 9021
+        }
+      ]
+    },
+    {
+      "at": null,
+      "ok": true,
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 16537,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 15661
+        }
+      ]
+    },
     {
       "at": "2026-12-21T01:00:58+09:00",
       "ok": true,
@@ -403,50 +441,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 9115
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T23:43:51+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 5,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 164080,
-      "chars": 1214,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 11619
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T23:30:38+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 6,
-      "fused_by": {
-        "key": "gemini-38-flash"
-      },
-      "verify_score": 92,
-      "reality_score": null,
-      "ms": 31961,
-      "chars": 1027,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 9579
         }
       ]
     }
