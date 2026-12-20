@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T16:38:22+09:00",
+  "updated_at": "2026-12-20T16:50:06+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -30,9 +30,9 @@
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -544.4,
-        "rank": 21,
+        "health": "주의",
+        "score": 55.6,
+        "rank": 16,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -64,7 +64,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -274.4,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -128,7 +128,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -301.3,
-        "rank": 19,
+        "rank": 20,
         "speed_ms": 494,
         "actor": "나이트",
         "made_by": "나이트",
@@ -296,9 +296,9 @@
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -937.0,
-        "rank": 23,
+        "health": "쿨다운",
+        "score": -1537.0,
+        "rank": 28,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -366,7 +366,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1281.1,
-        "rank": 28,
+        "rank": 27,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -400,7 +400,7 @@
         "probe_ok": false,
         "health": "불안정",
         "score": -1022.8,
-        "rank": 25,
+        "rank": 24,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -940.7,
-        "rank": 24,
+        "rank": 23,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -31.7,
-        "rank": 16,
+        "rank": 17,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1251.6,
-        "rank": 27,
+        "rank": 26,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -594,7 +594,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1187.3,
-        "rank": 26,
+        "rank": 25,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -364.6,
-        "rank": 20,
+        "rank": 21,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -146.0,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1053,11 +1053,10 @@
     "order": [
       "gemini-flash-lite-latest",
       "gemini-35-flash-lite",
-      "groq-gptoss-safeguard",
+      "groq-gptoss-20b",
       "aurora-gateway",
       "gemini-31-flash-lite",
       "groq-gptoss-120b",
-      "gemini-flash-latest",
       "gemini-gemma-4-26b",
       "gemini-37-flash",
       "gemini-gemma-4-31b"
@@ -1072,19 +1071,19 @@
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
         "groq-gptoss-120b",
+        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-lightning",
         "groq-gptoss-safeguard",
         "groq-allam-2-7b",
         "openrouter-muse-ember",
-        "groq-gptoss-20b",
         "openrouter-nemotron3-ultra",
-        "gemini-flash-latest",
         "openrouter-lfm3",
         "gemini-gemma-4-26b",
         "openrouter-nemotron35-vl",
         "openrouter-auto-free",
         "gemini-37-flash",
+        "gemini-flash-latest",
         "openrouter-flint",
         "gemini-38-flash",
         "gemini-36-flash",
@@ -1092,10 +1091,10 @@
       ],
       "cooling": [
         "openrouter-nemotron35-lightning",
-        "groq-gptoss-20b",
         "openrouter-lfm3",
         "openrouter-nemotron35-vl",
         "openrouter-auto-free",
+        "gemini-flash-latest",
         "openrouter-flint",
         "gemini-38-flash",
         "gemini-36-flash"
@@ -1107,18 +1106,18 @@
           "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "openrouter-nemotron35-vl",
           "openrouter-auto-free",
+          "gemini-flash-latest",
           "gemini-36-flash"
         ],
         "1": [
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
-          "groq-gptoss-20b",
           "openrouter-lfm3"
         ],
         "3": [
@@ -1136,10 +1135,10 @@
           "groq-gptoss-120b",
           "openrouter-muse-ember",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "gemini-gemma-4-26b",
           "openrouter-nemotron35-vl",
           "gemini-37-flash",
+          "gemini-flash-latest",
           "openrouter-flint",
           "gemini-38-flash",
           "gemini-36-flash",
@@ -1149,11 +1148,11 @@
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "openrouter-nemotron35-lightning",
           "groq-gptoss-safeguard",
           "groq-allam-2-7b",
-          "groq-gptoss-20b",
           "openrouter-lfm3",
           "openrouter-auto-free"
         ],
@@ -1204,7 +1203,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T16:38:22+09:00",
+    "updated_at": "2026-12-20T16:50:06+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1259,24 +1258,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T16:31:25+09:00",
+      "at": "2026-12-20T16:40:03+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 3,
+      "pool_count": 6,
       "fused_by": {
-        "key": "gemini-gemma-4-26b"
+        "key": "aurora-gateway"
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 110859,
-      "chars": 1250,
+      "ms": 55350,
+      "chars": 981,
       "note": "",
       "brains": [
         {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 4110
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1382
         }
       ]
     },
@@ -1287,7 +1286,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-20T10:38:53+09:00",
+    "updated_at": "2026-12-20T16:50:05+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1301,31 +1300,31 @@
       "amazon_business": 0,
       "amazon_selfhelp": 0,
       "amazon_cooking": 20,
-      "amazon_ai": 20
+      "amazon_ai": 0
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 20,
+        "count": 22,
         "rank": 1
-      },
-      {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 6,
-        "rank": 2
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
         "count": 6,
-        "rank": 3
+        "rank": 2
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
+        "count": 1,
+        "rank": 3
+      },
+      {
+        "id": "ai",
+        "ko": "AI·프롬프트",
         "count": 1,
         "rank": 4
       },
@@ -1364,36 +1363,6 @@
       },
       {
         "rank": 3,
-        "title": "Private Monaco",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 4,
-        "title": "One Good Deed",
-        "source": "Apple Books 유료 GB",
-        "themes": []
-      },
-      {
-        "rank": 5,
-        "title": "Mad Mabel",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 6,
-        "title": "We Tell Lies",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 7,
         "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1401,8 +1370,38 @@
         ]
       },
       {
+        "rank": 4,
+        "title": "The Best Christmas Ever",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 5,
+        "title": "Private Monaco",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 6,
+        "title": "One Good Deed",
+        "source": "Apple Books 유료 GB",
+        "themes": []
+      },
+      {
+        "rank": 7,
+        "title": "Mad Mabel",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
         "rank": 8,
-        "title": "Royal Witch",
+        "title": "We Tell Lies",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1418,7 +1417,7 @@
       },
       {
         "rank": 10,
-        "title": "Everything was Beautiful and Nothing Hurt",
+        "title": "Royal Witch",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1428,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T16:38:22+09:00",
+    "at": "2026-12-20T16:50:06+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
