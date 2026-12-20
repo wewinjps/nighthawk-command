@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T14:49:27+09:00",
+  "updated_at": "2026-12-20T16:51:23+09:00",
   "items": [
+    {
+      "at": "2026-12-20T16:51:23+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 35,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-20T16:51:23+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 892,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-20T16:51:22+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 1222,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-20T16:51:22+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 851,
+      "err": "틀에 박힌 표·기호 도배",
+      "quality": "틀에 박힌 표·기호 도배",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-20T14:49:27+09:00",
       "engine": "aurora-gateway",
@@ -3564,42 +3600,6 @@
       "ms": 5106,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:19:19+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 79,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:19:16+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 31786,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:19:00+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 3307,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:18:57+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3861,
-      "err": "",
-      "quality": "",
       "stage": "gen"
     }
   ]

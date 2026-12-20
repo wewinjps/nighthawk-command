@@ -1,31 +1,81 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T16:40:03+09:00",
+  "updated_at": "2026-12-20T16:51:23+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T16:40:03+09:00",
-    "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
+    "at": null,
+    "ok": false,
+    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
     "brain_count": 2,
-    "pool_count": 6,
-    "fused_by": {
-      "key": "aurora-gateway"
-    },
+    "pool_count": 2,
+    "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 55350,
-    "chars": 981,
-    "note": "",
+    "ms": 1963,
+    "chars": null,
+    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-120b",
-        "ms": 1382
+        "ms": 1222
+      },
+      {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b",
+        "ms": 1743
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 1963,
+      "chars": null,
+      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1222
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1743
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T16:51:21+09:00",
+      "ok": false,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 6,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 65,
+      "reality_score": null,
+      "ms": 20976,
+      "chars": 872,
+      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1524
+        }
+      ]
+    },
     {
       "at": "2026-12-20T16:40:03+09:00",
       "ok": true,
@@ -417,48 +467,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 8942
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T14:24:27+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 3,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 225862,
-      "chars": 1180,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 13920
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 5602,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 5578
         }
       ]
     }
