@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T01:39:13+09:00",
+  "updated_at": "2026-12-21T01:44:23+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -74,51 +74,57 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 14,
+      "count": 15,
       "hint": "100점 통과 · 무인 배포"
     },
     {
       "key": "blocked",
       "label": "처리불능·피클 돌파 대기",
       "role": "피클",
-      "count": 1,
+      "count": 0,
       "hint": "로그인·캡차·접수 — 24시간 상시 돌파"
     }
   ],
   "counts": {
     "scored": 30,
-    "perfect": 14,
+    "perfect": 15,
     "regenerate": 1,
     "hold": 0,
-    "blocked": 1,
+    "blocked": 0,
     "done": 14,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 1,
     "discarded": 30
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
     "score_up": 0,
-    "items": []
+    "items": [
+      {
+        "id": "pp-20261221-0103-affi-0-12210142",
+        "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+        "before": 92,
+        "after": 92
+      }
+    ]
   },
   "closed": [],
   "regen": [
     {
-      "id": "pp-20261220-0650-coup-0-12201048",
-      "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
+      "id": "pp-20261221-0103-affi-0-12210142",
+      "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+      "platform": "블로그·SNS",
+      "platform_key": "naver_blog",
+      "category": "affiliate",
       "actor": "피클",
       "made_by": "나이트",
-      "status": "ready",
+      "status": "대기",
       "score": 92,
       "missing": [
-        "본문 1200자 미만(1152자)",
-        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
+        "제휴 포맷 미달 — 섹션 제목"
       ],
       "security_ok": true,
       "security": {
