@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T22:48:51+09:00",
+  "updated_at": "2026-12-20T22:58:58+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -32,7 +32,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -581.2,
-        "rank": 19,
+        "rank": 18,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -94,9 +94,9 @@
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -172.7,
-        "rank": 18,
+        "health": "쿨다운",
+        "score": -772.7,
+        "rank": 20,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -594,7 +594,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -587.3,
-        "rank": 20,
+        "rank": 19,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6720,
-        "ok": 56,
+        "avg_ms": 6658,
+        "ok": 57,
         "fail": 55,
         "last_error": "",
-        "success_rate": 0.505,
-        "last_ok_at": "2026-12-20T22:19:48+09:00",
-        "last_at": "2026-12-20T22:19:48+09:00",
+        "success_rate": 0.509,
+        "last_ok_at": "2026-12-20T22:49:55+09:00",
+        "last_at": "2026-12-20T22:49:55+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 409.8,
+        "score": 485.1,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1053,7 +1053,6 @@
     "order": [
       "gemini-flash-lite-latest",
       "gemini-35-flash-lite",
-      "groq-gptoss-120b",
       "aurora-gateway",
       "gemini-31-flash-lite",
       "gemini-gemma-4-26b",
@@ -1071,9 +1070,9 @@
         "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-lightning",
-        "groq-gptoss-120b",
         "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
+        "groq-gptoss-120b",
         "groq-gptoss-safeguard",
         "openrouter-nemotron3-ultra",
         "openrouter-lfm3",
@@ -1090,6 +1089,7 @@
       "cooling": [
         "openrouter-nemotron35-lightning",
         "groq-gptoss-20b",
+        "groq-gptoss-120b",
         "groq-gptoss-safeguard",
         "openrouter-lfm3",
         "openrouter-auto-free",
@@ -1103,8 +1103,8 @@
           "aurora-gateway",
           "openrouter-muse-ember",
           "openrouter-nemotron35-lightning",
-          "groq-gptoss-120b",
           "openrouter-nemotron35-vl",
+          "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
           "openrouter-auto-free",
           "gemini-flash-latest",
@@ -1132,8 +1132,8 @@
         "heavy": [
           "aurora-gateway",
           "openrouter-muse-ember",
-          "groq-gptoss-120b",
           "openrouter-nemotron35-vl",
+          "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
           "openrouter-flint",
           "gemini-gemma-4-26b",
@@ -1163,15 +1163,15 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.268,
-      "healthy": 12,
+      "avg_success_rate": 0.271,
+      "healthy": 11,
       "live": 22,
       "top5": [
         {
           "key": "aurora-gateway",
-          "score": 409.8,
-          "ms": 5577,
-          "rate": 0.689
+          "score": 485.1,
+          "ms": 5343,
+          "rate": 0.752
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1202,7 +1202,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T22:48:51+09:00",
+    "updated_at": "2026-12-20T22:58:58+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1241,12 +1241,11 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 4,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "heavy_brains": 3,
     "providers": [
       "Aurora",
-      "Google",
-      "Groq"
+      "Google"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1257,24 +1256,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T22:41:20+09:00",
+      "at": null,
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 4,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 47153,
-      "chars": 999,
-      "note": "",
+      "ms": 3385,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1434
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 3237
         }
       ]
     },
@@ -1285,7 +1282,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-20T16:50:05+09:00",
+    "updated_at": "2026-12-20T22:58:58+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1297,8 +1294,8 @@
       "google_trends_kr": 10,
       "amazon_books": 0,
       "amazon_business": 0,
-      "amazon_selfhelp": 0,
-      "amazon_cooking": 20,
+      "amazon_selfhelp": 20,
+      "amazon_cooking": 0,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1310,53 +1307,50 @@
         "rank": 1
       },
       {
-        "id": "cooking",
-        "ko": "요리·레시피",
-        "count": 6,
-        "rank": 2
-      },
-      {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 1,
-        "rank": 3
-      },
-      {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 1,
-        "rank": 4
+        "count": 8,
+        "rank": 2
       },
       {
         "id": "health",
         "ko": "건강·수면",
         "count": 1,
-        "rank": 5
+        "rank": 3
       },
       {
         "id": "kids",
         "ko": "육아·아이",
         "count": 1,
+        "rank": 4
+      },
+      {
+        "id": "money",
+        "ko": "돈·재테크",
+        "count": 0,
+        "rank": 5
+      },
+      {
+        "id": "productivity",
+        "ko": "생산성·시간관리",
+        "count": 0,
         "rank": 6
       }
     ],
     "top10": [
       {
         "rank": 1,
-        "title": "State of Mind, A First Family Novel",
+        "title": "Private Monaco",
         "source": "Apple Books 유료 US",
         "themes": [
-          "fiction",
-          "selfhelp",
-          "kids"
+          "fiction"
         ]
       },
       {
         "rank": 2,
-        "title": "While They Sleep",
+        "title": "The Best Christmas Ever",
         "source": "Apple Books 유료 GB",
         "themes": [
-          "health",
           "fiction"
         ]
       },
@@ -1370,25 +1364,30 @@
       },
       {
         "rank": 4,
-        "title": "The Best Christmas Ever",
+        "title": "While They Sleep",
         "source": "Apple Books 유료 GB",
         "themes": [
+          "health",
           "fiction"
         ]
       },
       {
         "rank": 5,
-        "title": "Private Monaco",
+        "title": "State of Mind, A First Family Novel",
         "source": "Apple Books 유료 US",
         "themes": [
-          "fiction"
+          "fiction",
+          "selfhelp",
+          "kids"
         ]
       },
       {
         "rank": 6,
-        "title": "One Good Deed",
+        "title": "We Tell Lies",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 7,
@@ -1400,7 +1399,7 @@
       },
       {
         "rank": 8,
-        "title": "We Tell Lies",
+        "title": "Everything was Beautiful and Nothing Hurt",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1416,17 +1415,15 @@
       },
       {
         "rank": 10,
-        "title": "Royal Witch",
+        "title": "One Good Deed",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T22:48:51+09:00",
+    "at": "2026-12-20T22:58:59+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
