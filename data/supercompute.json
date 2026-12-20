@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T21:01:50+09:00",
+  "updated_at": "2026-12-20T21:11:36+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T21:01:50+09:00",
+    "at": "2026-12-20T21:11:36+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
@@ -14,18 +14,40 @@
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 53218,
-    "chars": 1026,
+    "ms": 83017,
+    "chars": 1083,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 8948
+        "ms": 8738
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T21:11:36+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 3,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 83017,
+      "chars": 1083,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 8738
+        }
+      ]
+    },
     {
       "at": "2026-12-20T21:01:50+09:00",
       "ok": true,
@@ -429,26 +451,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 3067
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 15179,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 14984
         }
       ]
     }
