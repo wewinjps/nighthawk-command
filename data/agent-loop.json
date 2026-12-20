@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T10:39:34+09:00",
+ "updated_at": "2026-12-20T10:52:22+09:00",
  "run": {
-  "id": "50565811573",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50565811573",
+  "id": "50566720410",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50566720410",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,15 +13,42 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
+  "picked": 1,
+  "attempted": 1,
   "repaired": 0,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 40
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20261220-0650-coup-0-12201048",
+   "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {}
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20261220-0650-coup-0-12201048",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "why": "제휴 포맷 미달 — 섹션 제목"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261219-1118-cont-0-12191836",
@@ -331,7 +358,8 @@
   "pp-20261219-1118-cont-1-12191836": 17,
   "pp-20261219-1210-cont-0-12192008": 5,
   "pp-20261219-1214-cont-0-12192008": 3,
-  "pp-20261220-0008-coup-0-12200008": 14
+  "pp-20261220-0008-coup-0-12200008": 14,
+  "pp-20261220-0650-coup-0-12201048": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -395,5 +423,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 85.1
 }
