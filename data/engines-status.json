@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T23:40:13+09:00",
+  "updated_at": "2026-12-20T23:48:54+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -2213.3,
-        "rank": 31,
+        "rank": 30,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -296,9 +296,9 @@
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -937.0,
-        "rank": 25,
+        "health": "쿨다운",
+        "score": -1537.0,
+        "rank": 28,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -322,17 +322,17 @@
         ],
         "avg_ms": 27362,
         "ok": 13,
-        "fail": 215,
-        "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+        "fail": 216,
+        "last_error": "",
         "success_rate": 0.057,
         "last_ok_at": "2026-12-14T21:44:16+09:00",
-        "last_at": "2026-12-20T23:22:05+09:00",
+        "last_at": "2026-12-20T23:42:50+09:00",
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -1653.8,
-        "rank": 29,
+        "health": "쿨다운",
+        "score": -2253.9,
+        "rank": 31,
         "speed_ms": 13434,
         "actor": "나이트",
         "made_by": "나이트",
@@ -366,7 +366,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1881.1,
-        "rank": 30,
+        "rank": 29,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -400,7 +400,7 @@
         "probe_ok": false,
         "health": "불안정",
         "score": -1025.5,
-        "rank": 27,
+        "rank": 26,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1251.6,
-        "rank": 28,
+        "rank": 27,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -690,7 +690,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -970.8,
-        "rank": 26,
+        "rank": 25,
         "speed_ms": 17098,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1056,9 +1056,7 @@
       "groq-gptoss-safeguard",
       "aurora-gateway",
       "gemini-31-flash-lite",
-      "gemini-flash-latest",
       "gemini-gemma-4-26b",
-      "gemini-38-flash",
       "gemini-gemma-4-31b"
     ],
     "routing": {
@@ -1082,13 +1080,13 @@
         "openrouter-nemotron35-vl",
         "groq-gptoss-120b",
         "openrouter-nemotron3-ultra",
-        "gemini-flash-latest",
         "openrouter-flint",
         "gemini-gemma-4-26b",
         "openrouter-auto-free",
-        "gemini-38-flash",
+        "gemini-flash-latest",
         "gemini-37-flash",
         "gemini-36-flash",
+        "gemini-38-flash",
         "gemini-gemma-4-31b"
       ],
       "cooling": [
@@ -1096,8 +1094,10 @@
         "groq-gptoss-20b",
         "groq-gptoss-120b",
         "openrouter-auto-free",
+        "gemini-flash-latest",
         "gemini-37-flash",
-        "gemini-36-flash"
+        "gemini-36-flash",
+        "gemini-38-flash"
       ],
       "tiers": {
         "1": [
@@ -1118,16 +1118,16 @@
           "openrouter-nemotron35-vl",
           "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "openrouter-auto-free",
+          "gemini-flash-latest",
           "gemini-36-flash"
         ],
         "3": [
           "groq-allam-2-7b",
           "openrouter-flint",
           "gemini-gemma-4-26b",
-          "gemini-38-flash",
           "gemini-37-flash",
+          "gemini-38-flash",
           "gemini-gemma-4-31b"
         ]
       },
@@ -1139,12 +1139,12 @@
           "openrouter-nemotron35-vl",
           "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "openrouter-flint",
           "gemini-gemma-4-26b",
-          "gemini-38-flash",
+          "gemini-flash-latest",
           "gemini-37-flash",
           "gemini-36-flash",
+          "gemini-38-flash",
           "gemini-gemma-4-31b"
         ],
         "light": [
@@ -1169,7 +1169,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.312,
-      "healthy": 17,
+      "healthy": 15,
       "live": 24,
       "top5": [
         {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T23:40:13+09:00",
+    "updated_at": "2026-12-20T23:48:54+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1246,8 +1246,8 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 5,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "heavy_brains": 3,
     "providers": [
       "Aurora",
       "Google"
@@ -1261,24 +1261,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T23:30:38+09:00",
+      "at": "2026-12-20T23:43:51+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 6,
+      "brain_count": 1,
+      "pool_count": 5,
       "fused_by": {
-        "key": "gemini-38-flash"
+        "key": null
       },
-      "verify_score": 92,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 31961,
-      "chars": 1027,
+      "ms": 164080,
+      "chars": 1214,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 9579
+          "ms": 11619
         }
       ]
     },
@@ -1430,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T23:40:13+09:00",
+    "at": "2026-12-20T23:48:54+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
