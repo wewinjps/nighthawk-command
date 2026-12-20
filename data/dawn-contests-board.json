@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T22:11:57+09:00",
+ "updated_at": "2026-12-20T22:13:02+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 63,
-  "priority": 13,
-  "awaiting_approval": 11,
+  "total": 64,
+  "priority": 14,
+  "awaiting_approval": 12,
   "ready_for_creation": 0,
   "blocked": 9,
   "done": 41,
   "by_status": {
-   "completed_awaiting_approval": 11,
+   "completed_awaiting_approval": 12,
    "submitted": 38,
    "blocked_waiting_consent": 3,
    "submitted_partial": 3,
@@ -66,9 +66,9 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 8,
+   "assigned": 9,
    "ready_for_creation": 0,
-   "awaiting_approval": 7,
+   "awaiting_approval": 8,
    "ready_for_submission": 1,
    "top": {
     "id": "dobogo-ai-series-ep02-2027",
@@ -86,9 +86,9 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 9,
+   "assigned": 10,
    "ready_for_creation": 0,
-   "awaiting_approval": 8,
+   "awaiting_approval": 9,
    "ready_for_submission": 1,
    "top": {
     "id": "resource-circulation-idea-2026",
@@ -103,7 +103,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T22:11:57+09:00",
+ "generated_at": "2026-12-20T22:13:02+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -363,6 +363,24 @@
    "preview": "deliverables/contests/2027-01-23-norc-fact-forward/site/index.html",
    "packet": "deliverables/contests/2027-01-23-norc-fact-forward/",
    "next_action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST). C라인은 임의 게시·제출하지 않음.",
+   "approved": false
+  },
+  {
+   "id": "bloom-aicontest-2027-sumihana",
+   "title": "BLOOM 生成AI映像コンテスト (제1회 · C3Film×LightKing) 実写部門 — 「墨の花」 (INK BLOOM)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "d_day": "D-50",
+   "deadline_iso": "2027-02-08T23:59:00+09:00",
+   "prize_text": "실사 부문 그랑프리 ¥300,000(약 279만 원) ×1 · 애니 부문 그랑프리 ¥300,000 ×1 · 심사위원 특별상 ¥80,000(약 74.4만 원) ×5 — 총상금 ¥1,000,000(약 930만 원)",
+   "artifact": "deliverables/contests/2027-02-08-bloom-aicontest/out/INK_BLOOM_1080p.mp4",
+   "preview": "deliverables/contests/2027-02-08-bloom-aicontest/contact_sheet.jpg",
+   "packet": "deliverables/contests/2027-02-08-bloom-aicontest/",
+   "next_action": "완성본 — 대표 승인 후 ① YouTube 한정공개 업로드(out/INK_BLOOM_1080p.mp4) ② bloom-aicontest.com/entry 폼 제출(04-출품-정리.md 입력값: 実写部門·2분31초·시놉시스·제작공정·AI툴·소재 신고) ③ 1차 통과 시 메일 요청 MP4 제출(마감 2027-02-08 23:59 JST). ⛔ 승인 전 업로드·제출 금지. 그랑프리 수상 시 2027-04 도쿄 시상식 참석 의무(교통비 최대 ¥30,000).",
    "approved": false
   },
   {
@@ -646,6 +664,27 @@
    "focus_selected": false
   },
   {
+   "id": "bloom-aicontest-2027-sumihana",
+   "title": "BLOOM 生成AI映像コンテスト (제1회 · C3Film×LightKing) 実写部門 — 「墨の花」 (INK BLOOM)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2027-02-08T23:59:00+09:00",
+   "d_day": "D-50",
+   "prize_krw": 2790000,
+   "prize_text": "실사 부문 그랑프리 ¥300,000(약 279만 원) ×1 · 애니 부문 그랑프리 ¥300,000 ×1 · 심사위원 특별상 ¥80,000(약 74.4만 원) ×5 — 총상금 ¥1,000,000(약 930만 원)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "완성본 — 대표 승인 후 ① YouTube 한정공개 업로드(out/INK_BLOOM_1080p.mp4) ② bloom-aicontest.com/entry 폼 제출(04-출품-정리.md 입력값: 実写部門·2분31초·시놉시스·제작공정·AI툴·소재 신고) ③ 1차 통과 시 메일 요청 MP4 제출(마감 2027-02-08 23:59 JST). ⛔ 승인 전 업로드·제출 금지. 그랑프리 수상 시 2027-04 도쿄 시상식 참석 의무(교통비 최대 ¥30,000).",
+   "packet": "deliverables/contests/2027-02-08-bloom-aicontest/",
+   "award_score": 76.3,
+   "award_grade": "A",
+   "focus_selected": false
+  },
+  {
    "id": "comon-ai-game-2027",
    "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온' AI 게임 부문 — 「예언자 — 읽히지 마라」",
    "status": "completed_awaiting_approval",
@@ -779,6 +818,17 @@
     "deprioritized": true
    },
    {
+    "id": "bloom-aicontest-2027-sumihana",
+    "title": "BLOOM 生成AI映像コンテスト (제1회 · C3Film×LightKing) 実写部門 — 「墨の花」 (INK BLOOM)",
+    "award_score": 76.3,
+    "grade": "A",
+    "deadline_iso": "2027-02-08T23:59:00+09:00",
+    "prize_krw": 2790000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "redbutton-boardgame-2027",
     "title": "2027년 제1차 레드버튼 보드게임 공모전",
     "award_score": 76.3,
@@ -834,7 +884,7 @@
     "deprioritized": true
    }
   ],
-  "total": 13,
+  "total": 14,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
