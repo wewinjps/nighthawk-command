@@ -118,14 +118,14 @@
     "ok": 13,
     "fail": 214,
     "avg_ms": 27362,
-    "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+    "last_error": "",
     "success_rate": 0.057,
     "last_at": "2026-12-20T17:56:10+09:00",
     "last_ok_at": "2026-12-14T21:44:16+09:00",
     "quality": "같은 구절 되풀이",
-    "resolved_error": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on thi",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-19T20:29:34+09:00"
+    "resolved_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+    "resolved": "모든 Gemini 프로젝트 키 한도 소진 — 이 모델만 격리(다른 모델·키는 계속)",
+    "resolved_at": "2026-12-20T18:10:36+09:00"
   },
   "gemini-37-flash": {
     "ok": 19,
@@ -272,12 +272,12 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 46,
+    "ok": 47,
     "fail": 52,
-    "avg_ms": 7033,
-    "last_ok_at": "2026-12-20T17:12:30+09:00",
-    "success_rate": 0.469,
-    "last_at": "2026-12-20T17:12:30+09:00",
+    "avg_ms": 6945,
+    "last_ok_at": "2026-12-20T18:10:39+09:00",
+    "success_rate": 0.475,
+    "last_at": "2026-12-20T18:10:39+09:00",
     "quality": "ok",
     "last_error": "",
     "resolved_error": "같은 구절 되풀이",
