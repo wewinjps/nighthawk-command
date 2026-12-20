@@ -72,7 +72,7 @@
    },
    "priority_score": 922.32,
    "lifecycle_stage": "NEW",
-   "lifecycle_reason": "미입점 — 신규 생성",
+   "lifecycle_reason": "제작·검수 단계 유지",
    "lifecycle_history": [
     {
      "at": "2026-12-20T10:05:34+09:00",
@@ -186,7 +186,7 @@
    },
    "priority_score": 887.39,
    "lifecycle_stage": "NEW",
-   "lifecycle_reason": "미입점 — 신규 생성",
+   "lifecycle_reason": "제작·검수 단계 유지",
    "lifecycle_history": [
     {
      "at": "2026-12-20T10:05:34+09:00",
@@ -5764,8 +5764,8 @@
  "count": 60,
  "pending": 2,
  "done": 17,
- "new_this_run": 3,
- "updated_at": "2026-12-20T10:05:34+09:00",
+ "new_this_run": 0,
+ "updated_at": "2026-12-20T10:10:40+09:00",
  "note": "나이트호크가 만든 카드를 '제목·본문·태그·링크·올릴 곳·방법'까지 완성해 쌓아 둡니다. 피클은 --claim 으로 가져가 올리고 --done 으로 URL 을 기록합니다. 플랫폼별 하루 상한(platform_rate_guard)을 넘는 카드는 쌓지 않고, 오래된 카드는 archive 로 옮깁니다.",
  "referral": {
   "code": "3VKG6LFQJ482",
@@ -9776,8 +9776,21 @@
  ],
  "archive_total": 2774,
  "archived_this_run": 0,
- "skipped_by_guard": [],
- "auto_direct": 1,
+ "skipped_by_guard": [
+  {
+   "platform": "",
+   "key": "",
+   "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
+   "why": "중복 제작 차단(유사 1.00 · pp-20261220-0605-cont-0-12201004) — 기존 결과 재사용"
+  },
+  {
+   "platform": "",
+   "key": "",
+   "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에",
+   "why": "중복 제작 차단(유사 1.00 · pp-20261220-0605-cont-live-12201004) — 기존 결과 재사용"
+  }
+ ],
+ "auto_direct": 0,
  "direct_total": 14,
  "blocked_login": 2,
  "fix_queued_at": "2026-12-17T21:31:55+09:00",
@@ -10208,7 +10221,7 @@
  "opportunity_hunter": {
   "ok": true,
   "build": "2026-12-20-opportunity-hunter-1",
-  "at": "2026-12-20T10:05:34+09:00",
+  "at": "2026-12-20T10:10:40+09:00",
   "total": 0,
   "stages": {},
   "pilots_active": 0,
@@ -10235,7 +10248,7 @@
  },
  "ultimate": {
   "build": "2026-12-20-nh-ultimate-brain-1",
-  "at": "2026-12-20T10:05:34+09:00",
+  "at": "2026-12-20T10:10:40+09:00",
   "brain_count": 12,
   "layer_count": 12,
   "engine_count": 10,
@@ -10289,7 +10302,7 @@
     "key": "memory",
     "status": "ok",
     "metrics": {
-     "total": 53,
+     "total": 54,
      "counts": {
       "working": 0,
       "episodic": 0,
@@ -10297,7 +10310,7 @@
       "skill": 0,
       "failure": 0,
       "success": 0,
-      "business": 53
+      "business": 54
      }
     }
    },
@@ -10321,8 +10334,8 @@
     "key": "knowledge_graph",
     "status": "ok",
     "metrics": {
-     "nodes": 90,
-     "edges": 187
+     "nodes": 92,
+     "edges": 194
     }
    },
    {
@@ -10577,8 +10590,8 @@
    "actual_revenue_krw": 0.0,
    "actual_revenue_label": "오늘 실제 매출: 0원",
    "latest_prediction": {
-    "id": "wm-a79d4d88bb1f",
-    "at": "2026-12-20T10:05:34+09:00",
+    "id": "wm-aae229ef9072",
+    "at": "2026-12-20T10:10:40+09:00",
     "card_id": "pp-20261220-0605-cont-0-12201004",
     "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
     "listing_prob": 0.3,
@@ -10597,7 +10610,7 @@
    "accuracy": {}
   },
   "backpressure": {
-   "at": "2026-12-20T10:05:34+09:00",
+   "at": "2026-12-20T10:10:40+09:00",
    "level": "RED",
    "queue_depth": 60,
    "kept": 51,
@@ -10616,10 +10629,10 @@
    ]
   },
   "knowledge_graph": {
-   "nodes": 90,
-   "edges": 187,
+   "nodes": 92,
+   "edges": 194,
    "by_type": {
-    "product": 48,
+    "product": 50,
     "engine": 10,
     "factory": 5,
     "platform": 9,
@@ -10648,7 +10661,7 @@
     "skill": 0,
     "failure": 0,
     "success": 0,
-    "business": 53
+    "business": 54
    }
   },
   "skill_factory": {
