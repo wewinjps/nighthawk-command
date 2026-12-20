@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T23:48:54+09:00",
+  "updated_at": "2026-12-20T23:56:38+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T23:48:54+09:00",
+    "updated_at": "2026-12-20T23:56:38+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1246,7 +1246,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "heavy_brains": 3,
     "providers": [
       "Aurora",
@@ -1261,24 +1261,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T23:43:51+09:00",
+      "at": "2026-12-20T23:50:50+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 5,
+      "brain_count": 2,
+      "pool_count": 3,
       "fused_by": {
-        "key": null
+        "key": "gemini-gemma-4-26b"
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 164080,
-      "chars": 1214,
+      "ms": 51893,
+      "chars": 977,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 11619
+          "ms": 9115
         }
       ]
     },
@@ -1430,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T23:48:54+09:00",
+    "at": "2026-12-20T23:56:38+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
