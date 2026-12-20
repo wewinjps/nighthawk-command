@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T22:49:56+09:00",
+ "generated_at": "2026-12-20T23:00:19+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,18 +17,18 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 174,
-  "scored": 174,
+  "scanned": 172,
+  "scored": 172,
   "top": 30,
-  "contest": 14,
-  "work": 16
+  "contest": 12,
+  "work": 18
  },
  "by_app": {
-  "대빵": 4,
+  "대빵": 3,
   "나이트호크": 1,
-  "새벽엔진": 8,
+  "새벽엔진": 7,
   "믿음": 1,
-  "dawn": 12,
+  "dawn": 14,
   "nighthawk": 2,
   "faith": 1,
   "daebbang": 1
@@ -176,7 +176,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 2,600,000원 · 마감 2026-12-29",
-   "action": "대표 승인 + 네이버 로그인 후 QR 폼에서 1안 「다시, 봄」(+여유 시 2안 「다시, 가게」·3안 「한걸음」) 접수 → 접수 캡처 → 이 항목에 기록. 승인 전 접수 금지.",
+   "action": "⛔ 아직 미제출 — 네이버 로그인이 필요한 폼인데 이 원격 브라우저 환경은 네이버 로그인이 차단됨(\"이 환경에서는 로그인할 수 없어요\"). 대안: ① 사용자가 본인 휴대폰(네이버 로그인 상태)에서 https://form.naver.com/response/EvI2yz9ZKV7 직접 제출 ",
    "risk": "",
    "score": 79
   },
@@ -265,26 +265,6 @@
    "score": 76
   },
   {
-   "id": "sangsangin-sinchunmunye-2027",
-   "kind": "contest",
-   "app": "대빵",
-   "title": "2027년 상상인 신춘문예 공모 — 시 부문 연작 「오프라인」 5편 + 수필 부문 「반값」·「시식」 2편",
-   "category": "contest",
-   "deadline_iso": "2027-01-05T18:00:00+09:00",
-   "value": 2000000.0,
-   "parts": {
-    "revenue": 30,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 6,
-    "freshness": 10
-   },
-   "why": "공모전 상금 2,000,000원 · 마감 2027-01-05",
-   "action": "대표 승인 후 2027-01-05 18:00 전까지 이메일(sangsangin21@hanmail.net) 또는 콘테스트코리아 온라인 접수 — 시부문_장평세.hwp(제목 '시 부문_장평세 - 2027년 상상인 신춘문예 응모'), 수필부문_장평세.hwp(제목 '수필 부문_장평세 - 2027",
-   "risk": "",
-   "score": 76
-  },
-  {
    "id": "DW-08",
    "kind": "work",
    "app": "dawn",
@@ -323,26 +303,6 @@
    },
    "why": "공모전 상금 800,000원 · 마감 2026-12-31",
    "action": "대표 승인 후 국민생각함 로그인 → 공모 페이지(ideaRegNo=1AE-2606-0001092)에서 공모 양식 내려받아 02_국민생각함_붙여넣기_문안.md 내용 옮겨 적고 첨부 제출 → 접수 캡처. 12-31 전 제출 권장(공식은 연중 수시).",
-   "risk": "",
-   "score": 74
-  },
-  {
-   "id": "mpm-gukmin-chucheon-2026",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "인사혁신처 「우리가 쓰는 국민추천제 첫 문장」 — 국민추천제 홍보 문구 공모",
-   "category": "contest",
-   "deadline_iso": "2026-12-31T23:30:00+09:00",
-   "value": 350000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 350,000원 · 마감 2026-12-31",
-   "action": "완성 — 최종 3안(A 20/52/175 · B 18/55/137 · C 20/52/125, 글자수 실측·캡틴 AI 초안→자체 편집) 대표 승인 대기. 승인 후 1개 안만 선택해 네이버폼 https://naver.me/GprML2S8 제출(12-30까지 권장).",
    "risk": "",
    "score": 74
   },
@@ -671,6 +631,50 @@
    "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
    "needs_signup": "없음",
    "score": 66
+  },
+  {
+   "id": "DW-16",
+   "kind": "work",
+   "app": "dawn",
+   "title": "오픈소스 바운티 1건 — 문서·테스트 개선(Algora)",
+   "category": "bounty",
+   "deadline_iso": "",
+   "value": 675000.0,
+   "parts": {
+    "revenue": 25,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "바운티 현상금 · 단가/수수료 건별 $50~$500대 · 저장소별 상이",
+   "action": "열린 바운티 3건 확인 → 라이선스·CLA 확인 → 1건 지원(수정 PR 초안)",
+   "risk": "동시 다중 수주 금지 · 라이선스 위반 코드 금지",
+   "needs_signup": "무료가입",
+   "score": 66
+  },
+  {
+   "id": "DW-12",
+   "kind": "work",
+   "app": "dawn",
+   "title": "크몽·Fiverr 고단가 외주 수주",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 3000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 8,
+   "why": "용역 매출 · 단가/수수료 건당 ₩50만~₩300만 · 크몽 3~15% / Fiverr 20%",
+   "action": "제안서 1건 발송(고객 1곳 리서치 후)",
+   "risk": "",
+   "needs_signup": "승인심사",
+   "score": 63
   }
  ],
  "top_ids": [
@@ -685,10 +689,8 @@
   "DW-09",
   "comon-ai-game-2027",
   "DW-07",
-  "sangsangin-sinchunmunye-2027",
   "DW-08",
   "resource-circulation-idea-2026",
-  "mpm-gukmin-chucheon-2026",
   "bloom-aicontest-2027-sumihana",
   "redbutton-boardgame-2027",
   "NH-30",
@@ -703,7 +705,9 @@
   "DW-21",
   "DB-26",
   "DW-01",
-  "DW-23"
+  "DW-23",
+  "DW-16",
+  "DW-12"
  ],
- "updated_at": "2026-12-20T22:49:56+09:00"
+ "updated_at": "2026-12-20T23:00:19+09:00"
 }
