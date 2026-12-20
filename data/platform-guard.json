@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:11:54+09:00",
+ "updated_at": "2026-12-20T23:19:58+09:00",
  "day": "2026-12-20",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -328,6 +328,23 @@
    "exec": "피클(로그인)"
   },
   {
+   "key": "cloudflare_pages",
+   "label": "Cloudflare Pages(무료 정적 블로그)",
+   "daily": 5,
+   "gap_min": 20,
+   "used": 1,
+   "remain": 4,
+   "queued": 0,
+   "queue_cap": 10,
+   "next_at": "23:26",
+   "blocked": "간격 대기 — 23:26 이후 가능(최소 20분)",
+   "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "자동(Pages Direct Upload API)"
+  },
+  {
    "key": "telegraph",
    "label": "Telegraph(무료 공개)",
    "daily": 5,
@@ -423,9 +440,9 @@
    "key": "faith",
    "name": "믿음",
    "emoji": "🤖",
-   "channels": 8,
-   "used": 6,
-   "daily": 18
+   "channels": 9,
+   "used": 7,
+   "daily": 23
   },
   {
    "key": "nighthawk",
@@ -459,9 +476,9 @@
   "archived": 2774,
   "archived_this_run": 0
  },
- "today_used": 15,
- "today_cap": 65,
- "channels": 22,
+ "today_used": 16,
+ "today_cap": 70,
+ "channels": 23,
  "admin_used": 0,
  "log": [
   {

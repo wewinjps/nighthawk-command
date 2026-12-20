@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:12:25+09:00",
+ "updated_at": "2026-12-20T23:20:30+09:00",
  "day": "2026-12-20",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -271,20 +271,20 @@
     },
     {
      "key": "cloudflare_pages",
-     "label": "기타 채널",
-     "daily": 2,
-     "gap_min": 60,
-     "exec": "",
+     "label": "Cloudflare Pages(무료 정적 블로그)",
+     "daily": 5,
+     "gap_min": 20,
+     "exec": "자동(Pages Direct Upload API)",
      "used": 1,
-     "remain": 1,
-     "blocked": "간격 대기 — 00:06 이후 가능(최소 60분)",
-     "why": "정책 미확인 채널 — 하루 2건 이하로 보수 운영"
+     "remain": 4,
+     "blocked": "간격 대기 — 23:26 이후 가능(최소 20분)",
+     "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)"
     }
    ],
    "capacity": {
-    "daily": 20,
+    "daily": 23,
     "used": 7,
-    "remain": 13
+    "remain": 16
    },
    "prompt": "믿음 AI — 하루 10건. 블로그 · 웹툴 · SEO/제휴 가이드. 입점처: 영문 Blogger, 티스토리, 네이버 블로그, 웹툴 허브. 기준: 본문 1,500자·링크 3개 이상 공개 글 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -760,19 +760,14 @@
   }
  },
  "checks": {
-  "ok": false,
-  "violations": [
-   {
-    "rule": "platform_unknown",
-    "why": "'cloudflare_pages' 채널이 안전 한도표(CAPS)에 없음"
-   }
-  ],
+  "ok": true,
+  "violations": [],
   "rule": "4분야 대빵·믿음·나이트호크·새벽엔진(캡틴 상용화 제외) · 채널 소유권 겹침 0 · 하루 10건×4=40건 · 안전 상한 초과 0 · 연쇄 7분야 담당 누락 0"
  },
  "field_budget": {
   "schema": 1,
   "day": "2026-12-20",
-  "updated_at": "2026-12-20T23:12:25+09:00",
+  "updated_at": "2026-12-20T23:20:30+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
   "used_total": 140,
@@ -916,10 +911,10 @@
  },
  "totals": {
   "actors": 4,
-  "platforms": 24,
+  "platforms": 25,
   "daily_target": 24,
   "produced_today": 140,
-  "daily_capacity": 75,
+  "daily_capacity": 78,
   "used_today": 16,
   "subsectors": 6
  },
