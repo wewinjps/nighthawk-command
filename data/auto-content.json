@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "edition": "2026-12-20",
-  "slot": 1384,
+  "slot": 1391,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -426,9 +426,9 @@
     "delivered_this_run": 2,
     "carried_this_run": 2,
     "daily_date": "2026-12-20",
-    "daily_total": 337,
-    "runs_today": 166,
-    "rolling_total": 27213,
+    "daily_total": 339,
+    "runs_today": 167,
+    "rolling_total": 27215,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -791,7 +791,7 @@
       ]
     }
   ],
-  "generated_at": "2026-12-20T23:04:29+09:00",
+  "generated_at": "2026-12-20T23:11:22+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -1086,15 +1086,15 @@
   "reports_index": [
     {
       "date": "2026-12-20",
-      "done": 176,
-      "done_exec": 7,
+      "done": 178,
+      "done_exec": 9,
       "done_auto": 60,
       "queued": 13,
       "produced": 140,
       "produced_rounds": 140,
       "runs": 48,
       "quality_pass": 0,
-      "updated_at": "2026-12-20T23:04:29+09:00"
+      "updated_at": "2026-12-20T23:11:22+09:00"
     },
     {
       "date": "2026-12-19",
@@ -1207,11 +1207,11 @@
   ],
   "daily_report": {
     "date": "2026-12-20",
-    "updated_at": "2026-12-20T23:04:29+09:00",
+    "updated_at": "2026-12-20T23:11:22+09:00",
     "totals": {
       "runs": 48,
-      "done": 176,
-      "done_exec": 7,
+      "done": 178,
+      "done_exec": 9,
       "done_auto": 60,
       "queued": 13,
       "direct_live": 16,
@@ -1228,34 +1228,6 @@
       "queue_quality_pass": 24
     },
     "done": [
-      {
-        "key": "live:2026-12-20:catalog:1074",
-        "at": "2026-12-20T17:54:07+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
-      {
-        "key": "live:2026-12-20:catalog:1080",
-        "at": "2026-12-20T18:00:34+09:00",
-        "kind": "자동",
-        "actor": "나이트",
-        "made_by": "나이트",
-        "stage": "발행",
-        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-        "bundle": "🌐 라이브 발행",
-        "status": "갱신 완료",
-        "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
-        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      },
       {
         "key": "live:2026-12-20:catalog:1088",
         "at": "2026-12-20T18:08:42+09:00",
@@ -1775,15 +1747,39 @@
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       },
       {
-        "key": "live:2026-12-20:catalog:1384",
-        "at": "2026-12-20T23:04:29+09:00",
+        "key": "pending:eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5",
+        "at": "2026-12-20T23:05:55+09:00",
+        "bundle": "📮 실제 게시 · DEV.to",
+        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용",
+        "status": "게시 완료",
+        "link": "https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5",
+        "evidence": "pending-publish eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "나이트",
+        "made_by": "나이트"
+      },
+      {
+        "key": "pending:pp-20261220-0605-cont-0-12201004",
+        "at": "2026-12-20T23:06:17+09:00",
+        "bundle": "📮 실제 게시 · Cloudflare Pages",
+        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
+        "status": "게시 완료",
+        "link": "https://moneyarchivelab.pages.dev/p/20261220-62272230",
+        "evidence": "pending-publish pp-20261220-0605-cont-0-12201004 → 실제 발행 URL 기록",
+        "kind": "실행",
+        "actor": "나이트",
+        "made_by": "나이트"
+      },
+      {
+        "key": "live:2026-12-20:catalog:1391",
+        "at": "2026-12-20T23:11:23+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
         "stage": "발행",
         "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
         "bundle": "🌐 라이브 발행",
-        "status": "생성 완료(커밋 대기)",
+        "status": "갱신 완료",
         "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
@@ -1923,15 +1919,15 @@
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       },
       {
-        "at": "2026-12-20T23:04:29+09:00",
-        "key": "round:2026-12-20:1384",
+        "at": "2026-12-20T23:11:22+09:00",
+        "key": "round:2026-12-20:1391",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
         "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #1384 — 자체 앱·채널 17/17곳 응답 정상",
+        "title": "회차 #1391 — 자체 앱·채널 16/17곳 응답 정상",
         "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50634326963",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50635201800",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
@@ -2817,8 +2813,8 @@
         }
       },
       {
-        "at": "2026-12-20T23:04:29+09:00",
-        "slot": 1384,
+        "at": "2026-12-20T23:11:22+09:00",
+        "slot": 1391,
         "runner": "github-actions",
         "items": 0,
         "counts": {

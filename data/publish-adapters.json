@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T23:10:00+09:00",
+  "updated_at": "2026-12-20T23:11:25+09:00",
   "count": 13,
   "ready": 10,
   "adapters": [
@@ -45,17 +45,17 @@
       "cost": "0원",
       "requires": [
         "BLOGGER_BLOG_ID",
-        "GOOGLE_OAUTH_TOKEN"
+        "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
       ],
       "ready": false,
       "missing": [
         "BLOGGER_BLOG_ID",
-        "GOOGLE_OAUTH_TOKEN"
+        "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
       ],
       "auto": true,
       "state": "대기(키 필요)",
-      "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-      "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
+      "how": "Secrets 에 블로그 ID(1279264845123114658)·Google OAuth(리프레시 토큰)를 넣으면 자동 발행 — 액세스 토큰은 매번 자동 발급",
+      "note": "2026-12-20: Blogger API v3 사용 설정 완료 · blogId 확인 · 남은 것은 Google OAuth 동의 1회(scope https://www.googleapis.com/auth/blogger). 테스트 모드라 refresh token 7일 만료 → 7일마다 재동의 또는 앱 게시(브랜딩 필요). 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
       "actor": "나이트",
       "made_by": "나이트",
       "stage": "발행",

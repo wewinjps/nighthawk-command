@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:05:25+09:00",
+ "updated_at": "2026-12-20T23:12:25+09:00",
  "health": {
-  "ok": true,
-  "open_issues": 0
+  "ok": false,
+  "open_issues": 1
  },
  "checks": {
   "json": {
@@ -54,30 +54,45 @@
    "over": []
   },
   "division": {
-   "ok": true,
-   "violations": []
+   "ok": false,
+   "violations": [
+    {
+     "rule": "platform_unknown",
+     "why": "'cloudflare_pages' 채널이 안전 한도표(CAPS)에 없음"
+    }
+   ]
   },
   "ledger": {
    "ok": true,
-   "total": 1721,
+   "total": 1722,
    "baseline": 348
   },
   "preflight": {
    "ok": true,
-   "at": "2026-12-20T22:57:56+09:00"
+   "at": "2026-12-20T23:08:40+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 0,
+   "open": 1,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [],
-   "open": 0,
+   "items": [
+    {
+     "id": "division:platform_unknown",
+     "kind": "preflight",
+     "why": "'cloudflare_pages' 채널이 안전 한도표(CAPS)에 없음",
+     "diagnosis": "정적 검증 실패",
+     "plan": "preflight_check.py --summary 로 실패 항목(문법·import·스키마·보안)을 좁혀 해당 스크립트만 고친다",
+     "state": "코드 수정 필요",
+     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
+    }
+   ],
+   "open": 1,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {

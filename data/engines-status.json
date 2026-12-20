@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T23:04:30+09:00",
+  "updated_at": "2026-12-20T23:11:23+09:00",
   "engines_total": 43,
-  "engines_ready": 31,
+  "engines_ready": 34,
   "ai": {
     "count": 32,
-    "ready": 22,
+    "ready": 24,
     "engines": [
       {
         "key": "groq-gptoss-20b",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 472,
+        "fail": 473,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
-        "success_rate": 0.285,
+        "success_rate": 0.284,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T22:59:59+09:00",
+        "last_at": "2026-12-20T23:05:39+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1025.4,
+        "score": -1025.5,
         "rank": 26,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -424,11 +424,11 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 74,
+        "fail": 75,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.013,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T23:00:00+09:00",
+        "last_at": "2026-12-20T23:06:10+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
@@ -801,8 +801,8 @@
         "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         "tier": 2,
         "class": "heavy",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "CLOUDFLARE_API_TOKEN",
           "CLOUDFLARE_ACCOUNT_ID"
@@ -834,8 +834,8 @@
         "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
         "tier": 1,
         "class": "light",
-        "state": "대기(키 필요)",
-        "key_source": "미설정",
+        "state": "연결됨",
+        "key_source": "Secrets/환경변수",
         "env": [
           "CLOUDFLARE_API_TOKEN",
           "CLOUDFLARE_ACCOUNT_ID"
@@ -1051,11 +1051,13 @@
       }
     ],
     "order": [
+      "cf-llama31-8b",
+      "cf-llama33-70b",
+      "aurora-gateway",
+      "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
       "gemini-35-flash-lite",
       "groq-allam-2-7b",
-      "aurora-gateway",
-      "gemini-31-flash-lite",
       "gemini-gemma-4-26b",
       "gemini-gemma-4-31b"
     ],
@@ -1064,6 +1066,8 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
+        "cf-llama31-8b",
+        "cf-llama33-70b",
         "aurora-gateway",
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
@@ -1100,7 +1104,18 @@
         "gemini-38-flash"
       ],
       "tiers": {
+        "1": [
+          "cf-llama31-8b",
+          "gemini-31-flash-lite",
+          "gemini-flash-lite-latest",
+          "gemini-35-flash-lite",
+          "openrouter-nemotron3-nano",
+          "groq-gptoss-20b",
+          "groq-gptoss-safeguard",
+          "openrouter-lfm3"
+        ],
         "2": [
+          "cf-llama33-70b",
           "aurora-gateway",
           "openrouter-muse-ember",
           "openrouter-nemotron35-lightning",
@@ -1110,15 +1125,6 @@
           "openrouter-auto-free",
           "gemini-flash-latest",
           "gemini-36-flash"
-        ],
-        "1": [
-          "gemini-31-flash-lite",
-          "gemini-flash-lite-latest",
-          "gemini-35-flash-lite",
-          "openrouter-nemotron3-nano",
-          "groq-gptoss-20b",
-          "groq-gptoss-safeguard",
-          "openrouter-lfm3"
         ],
         "3": [
           "groq-allam-2-7b",
@@ -1131,6 +1137,7 @@
       },
       "brain": {
         "heavy": [
+          "cf-llama33-70b",
           "aurora-gateway",
           "openrouter-muse-ember",
           "openrouter-nemotron35-vl",
@@ -1145,6 +1152,7 @@
           "gemini-gemma-4-31b"
         ],
         "light": [
+          "cf-llama31-8b",
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
@@ -1157,17 +1165,29 @@
           "openrouter-auto-free"
         ],
         "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
-        "heavy_count": 12,
-        "light_count": 10
+        "heavy_count": 13,
+        "light_count": 11
       },
       "fastest": {
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.271,
+      "avg_success_rate": 0.315,
       "healthy": 12,
-      "live": 22,
+      "live": 24,
       "top5": [
+        {
+          "key": "cf-llama31-8b",
+          "score": 714.0,
+          "ms": 520,
+          "rate": 0.8
+        },
+        {
+          "key": "cf-llama33-70b",
+          "score": 685.0,
+          "ms": 1100,
+          "rate": 0.8
+        },
         {
           "key": "aurora-gateway",
           "score": 471.7,
@@ -1185,28 +1205,16 @@
           "score": 316.1,
           "ms": 564,
           "rate": 0.344
-        },
-        {
-          "key": "gemini-35-flash-lite",
-          "score": 306.8,
-          "ms": 1024,
-          "rate": 0.358
-        },
-        {
-          "key": "openrouter-muse-ember",
-          "score": 2.9,
-          "ms": 9743,
-          "rate": 0.49
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T23:04:30+09:00",
+    "updated_at": "2026-12-20T23:11:23+09:00",
     "axes": {
       "성능": {
-        "엔진": 22,
+        "엔진": 24,
         "검증된_엔진": 22,
         "동시_워커": 8,
         "라우팅": "성공률·지연·연속실패 기반 동적 정렬(회차마다 재계산)",
@@ -1243,9 +1251,10 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 3,
+    "heavy_brains": 4,
     "providers": [
       "Aurora",
+      "Cloudflare",
       "Google"
     ],
     "max_brains": 4,
@@ -1257,22 +1266,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2026-12-20T23:06:11+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 5616,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 42228,
+      "chars": 1167,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 5440
+          "ms": 8906
         }
       ]
     },
@@ -1424,7 +1435,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T23:04:30+09:00",
+    "at": "2026-12-20T23:11:23+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1463,32 +1474,32 @@
       "필터",
       "발행"
     ],
-    "missing": 484,
+    "missing": 486,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
+        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
+        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수"
+        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식"
+        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
+        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1547,17 +1558,17 @@
         "cost": "0원",
         "requires": [
           "BLOGGER_BLOG_ID",
-          "GOOGLE_OAUTH_TOKEN"
+          "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
         ],
         "ready": false,
         "missing": [
           "BLOGGER_BLOG_ID",
-          "GOOGLE_OAUTH_TOKEN"
+          "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
         ],
         "auto": true,
         "state": "대기(키 필요)",
-        "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-        "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
+        "how": "Secrets 에 블로그 ID(1279264845123114658)·Google OAuth(리프레시 토큰)를 넣으면 자동 발행 — 액세스 토큰은 매번 자동 발급",
+        "note": "2026-12-20: Blogger API v3 사용 설정 완료 · blogId 확인 · 남은 것은 Google OAuth 동의 1회(scope https://www.googleapis.com/auth/blogger). 테스트 모드라 refresh token 7일 만료 → 7일마다 재동의 또는 앱 게시(브랜딩 필요). 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
         "actor": "나이트",
         "made_by": "나이트",
         "stage": "발행",
@@ -1664,21 +1675,18 @@
       {
         "key": "cloudflare_pages",
         "label": "Cloudflare Pages",
-        "kind": "키 1회 연결",
+        "kind": "키 연결 완료",
         "cost": "0원",
         "requires": [
           "CLOUDFLARE_API_TOKEN",
           "CLOUDFLARE_ACCOUNT_ID"
         ],
-        "ready": false,
-        "missing": [
-          "CLOUDFLARE_API_TOKEN",
-          "CLOUDFLARE_ACCOUNT_ID"
-        ],
+        "ready": true,
+        "missing": [],
         "auto": true,
-        "state": "대기(키 필요)",
-        "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
-        "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
+        "state": "가동",
+        "how": "Pages REST API Direct Upload(업로드 JWT → 자산 → 배포 multipart) · 프로젝트 moneyarchivelab",
+        "note": "2026-12-20 개통: Pages:Edit(+Workers AI) 토큰 발급 → Secrets 등록 · https://moneyarchivelab.pages.dev · 글은 /p/<slug> 로 누적 보관, index.html 자동 색인",
         "actor": "나이트",
         "made_by": "나이트",
         "stage": "발행",
@@ -1777,7 +1785,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 114,
+      "pages": 116,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
