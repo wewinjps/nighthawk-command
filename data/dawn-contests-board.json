@@ -1,25 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T17:20:09+09:00",
+ "updated_at": "2026-12-20T19:00:26+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 58,
-  "priority": 21,
-  "awaiting_approval": 18,
-  "ready_for_creation": 1,
-  "blocked": 7,
+  "total": 53,
+  "priority": 22,
+  "awaiting_approval": 20,
+  "ready_for_creation": 0,
+  "blocked": 8,
   "done": 23,
   "by_status": {
-   "completed_awaiting_approval": 18,
+   "completed_awaiting_approval": 20,
    "submitted": 20,
    "blocked_waiting_consent": 2,
    "submitted_partial": 3,
    "blocked_identity": 4,
-   "blocked_account": 1,
-   "ready_for_submission": 2,
-   "candidate": 7,
-   "ready_for_creation": 1
+   "blocked_account": 2,
+   "ready_for_submission": 2
   },
   "unassigned_priority": 0
  },
@@ -29,8 +27,8 @@
    "name": "대빵 AI",
    "emoji": "📦",
    "assigned": 4,
-   "ready_for_creation": 1,
-   "awaiting_approval": 2,
+   "ready_for_creation": 0,
+   "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
     "id": "dobogo-ai-series-ep02-2027",
@@ -68,9 +66,9 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 15,
+   "assigned": 16,
    "ready_for_creation": 0,
-   "awaiting_approval": 14,
+   "awaiting_approval": 15,
    "ready_for_submission": 1,
    "top": {
     "id": "sejong-ai-spark-track2-2026",
@@ -88,9 +86,9 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 13,
+   "assigned": 14,
    "ready_for_creation": 0,
-   "awaiting_approval": 13,
+   "awaiting_approval": 14,
    "ready_for_submission": 0,
    "top": {
     "id": "sejong-ai-spark-track2-2026",
@@ -105,7 +103,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T17:20:09+09:00",
+ "generated_at": "2026-12-20T19:00:26+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -384,6 +382,23 @@
    "approved": false
   },
   {
+   "id": "sangju-festival-idea-2027",
+   "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "d_day": "D-26",
+   "deadline_iso": "2027-01-15T18:00:00+09:00",
+   "prize_text": "총 6,000만 원 (대상 3,000만 · 최우수 2,000만 · 우수 1,000만)",
+   "artifact": "deliverables/contests/2027-01-15-sangju-festival/제출용/03_종합기획_제안서_상주태평성대축제.pdf",
+   "preview": "deliverables/contests/2027-01-15-sangju-festival/미리보기/01_표지.png",
+   "packet": "deliverables/contests/2027-01-15-sangju-festival/제출용/상주_태평성대_축제_제출서류.zip",
+   "next_action": "완성본(28쪽 제안서·3쪽 요약본·서식 1·4·5·6) 대표 승인 대기 — 승인 후 서명·날짜(일) 기입 및 sangjufestival.com 온라인 접수(자동 제출 금지). 기존 접수작 D-20261207-0029(「삼백밥상」)과 별개 출품작(복수 제출 가능·중복 수상 불가).",
+   "approved": false
+  },
+  {
    "id": "flick-ai-animation-guardians-2027",
    "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
    "status": "completed_awaiting_approval",
@@ -417,6 +432,24 @@
    "preview": "deliverables/contests/2027-01-17-daesung-ai-ad/contact_sheet.jpg",
    "packet": "",
    "next_action": "승인 후 ① SNS(YouTube 등) 전체공개 게시 — 필수 해시태그 #대성AI공모전 #AI공모전 #대성히트펌프 #히트펌프지원사업 ② 공식 Google Form 접수(영상 URL·참가 정보). ⚠️ 수상 시 영상 저작권 기업 일괄 양도 조항 있음 — 대표 결정 필요. 승인 전 게시·제출 금지.",
+   "approved": false
+  },
+  {
+   "id": "visionpsy-hackathon-2027",
+   "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "d_day": "D-29",
+   "deadline_iso": "2027-01-18T01:00:00+09:00",
+   "prize_text": "총 2,750 USDT (1위 1,250 · 2위 750 · 3위 500 · Community Reach 250 USDT)",
+   "artifact": "deliverables/contests/2027-01-17-visionpsy-hackathon/app/demo/LabelLens_demo_1080p.mp4",
+   "preview": "deliverables/contests/2027-01-17-visionpsy-hackathon/app/demo/contact_sheet.jpg",
+   "packet": "deliverables/contests/2027-01-17-visionpsy-hackathon/",
+   "next_action": "완성본(RESULTS.md·데모영상·공개 저장소 준비 완료) — 대표 승인 후 ① GitHub 공개 저장소 push ② YouTube 공개 영상 업로드 ③ 2027-01-11 12:00 UTC 제출 창 열리면 DoraHacks 제출(마감 2027-01-18 01:00 KST). ⛔ 승인 전 공개 게시·제출 금지.",
    "approved": false
   },
   {
@@ -531,13 +564,13 @@
    "from": "2026-12-16",
    "to": "2027-02-28"
   },
-  "candidates": 7,
+  "candidates": 0,
   "scout": {
    "at": "2026-12-20T17:16:30+09:00",
    "sources": 32,
    "ok": 15,
    "added": 1,
-   "candidates": 7
+   "candidates": 0
   },
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
@@ -790,6 +823,26 @@
    "focus_selected": false
   },
   {
+   "id": "sangju-festival-idea-2027",
+   "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2027-01-15T18:00:00+09:00",
+   "d_day": "D-26",
+   "prize_krw": 60000000,
+   "prize_text": "총 6,000만 원 (대상 3,000만 · 최우수 2,000만 · 우수 1,000만)",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "완성본(28쪽 제안서·3쪽 요약본·서식 1·4·5·6) 대표 승인 대기 — 승인 후 서명·날짜(일) 기입 및 sangjufestival.com 온라인 접수(자동 제출 금지). 기존 접수작 D-20261207-0029(「삼백밥상」)과 별개 출품작(복수 제출 가능·중복 수상 불가).",
+   "packet": "deliverables/contests/2027-01-15-sangju-festival/제출용/상주_태평성대_축제_제출서류.zip",
+   "award_score": 84.3,
+   "award_grade": "S",
+   "focus_selected": false
+  },
+  {
    "id": "flick-ai-animation-guardians-2027",
    "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
    "status": "completed_awaiting_approval",
@@ -829,6 +882,27 @@
    "packet": "",
    "award_score": 84.8,
    "award_grade": "S",
+   "focus_selected": false
+  },
+  {
+   "id": "visionpsy-hackathon-2027",
+   "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2027-01-18T01:00:00+09:00",
+   "d_day": "D-29",
+   "prize_krw": 3700000,
+   "prize_text": "총 2,750 USDT (1위 1,250 · 2위 750 · 3위 500 · Community Reach 250 USDT)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "완성본(RESULTS.md·데모영상·공개 저장소 준비 완료) — 대표 승인 후 ① GitHub 공개 저장소 push ② YouTube 공개 영상 업로드 ③ 2027-01-11 12:00 UTC 제출 창 열리면 DoraHacks 제출(마감 2027-01-18 01:00 KST). ⛔ 승인 전 공개 게시·제출 금지.",
+   "packet": "deliverables/contests/2027-01-17-visionpsy-hackathon/",
+   "award_score": 77.3,
+   "award_grade": "A",
    "focus_selected": false
   },
   {
@@ -953,26 +1027,6 @@
    "packet": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
    "award_score": 77.0,
    "award_grade": "A",
-   "focus_selected": false
-  },
-  {
-   "id": "sangju-festival-idea-2027",
-   "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
-   "status": "ready_for_creation",
-   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-   "deadline_iso": "2027-01-15T18:00:00+09:00",
-   "d_day": "D-26",
-   "prize_krw": 60000000,
-   "prize_text": "총 6,000만 원 (대상 3,000만 · 최우수 2,000만 · 우수 1,000만)",
-   "assigned_to": [
-    "daebbang"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "저작재산권 양도·2차 PPT 발표 조건 대표 확인 후 제작 여부 결정",
-   "packet": "",
-   "award_score": 84.3,
-   "award_grade": "S",
    "focus_selected": false
   }
  ],
@@ -1101,6 +1155,17 @@
     "deprioritized": true
    },
    {
+    "id": "visionpsy-hackathon-2027",
+    "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
+    "award_score": 77.3,
+    "grade": "A",
+    "deadline_iso": "2027-01-18T01:00:00+09:00",
+    "prize_krw": 3700000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "hkust-ai-film-festival-2027",
     "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANT",
     "award_score": 77.0,
@@ -1211,7 +1276,7 @@
     "deprioritized": true
    }
   ],
-  "total": 21,
+  "total": 22,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1465,16 +1530,6 @@
    "d_day": "D-12"
   },
   {
-   "id": "scout-2026-천안시-ai-기본사회를-위한-아이디어-경진대회",
-   "title": "2026 천안시 AI 기본사회를 위한 아이디어 경진대회",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "2027-01-02T23:59:00+09:00",
-   "d_day": "D-13"
-  },
-  {
    "id": "kaggle-nfl-bdb-2027",
    "title": "Kaggle NFL Big Data Bowl 2027",
    "status": "blocked_identity",
@@ -1561,16 +1616,6 @@
    "d_day": "D-27"
   },
   {
-   "id": "scout-lotte-design-challenge-2027",
-   "title": "LOTTE Design Challenge 2027",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "2027-01-18T23:59:00+09:00",
-   "d_day": "D-29"
-  },
-  {
    "id": "cascade-greenlight-2026",
    "title": "Cascade Greenlight 2026",
    "status": "submitted",
@@ -1608,16 +1653,6 @@
    "d_day": "D-39"
   },
   {
-   "id": "scout-재단법인-넥스트챌린지",
-   "title": "재단법인 넥스트챌린지",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "2027-02-01T23:59:00+09:00",
-   "d_day": "D-43"
-  },
-  {
    "id": "jindo-tidal-road-ai-song-2027",
    "title": "2027 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전 — 「바닷길 편지」 v2 (기접수)",
    "status": "submitted",
@@ -1632,45 +1667,15 @@
   },
   {
    "id": "nebius-ai-builder-hackathon-2027",
-   "title": "Nebius AI Builder Hackathon (Devpost)",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
+   "title": "Nebius AI Builder Hackathon (Devpost) — $50,000",
+   "status": "blocked_account",
+   "status_label": "계정·결제수단 등록 필요(대표 결정)",
+   "why": "계정·결제수단 등록 필요(대표 결정)",
    "assigned_to": [
     "dawn"
    ],
    "deadline_iso": "2027-03-12T05:00:00+09:00",
    "d_day": "D-82"
-  },
-  {
-   "id": "scout-stem2connect-ai-hackathon",
-   "title": "STEM2Connect AI Hackathon",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "",
-   "d_day": "마감 미확인"
-  },
-  {
-   "id": "scout-creators-ai-winter-challenge",
-   "title": "Creators AI Winter Challenge",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "",
-   "d_day": "마감 미확인"
-  },
-  {
-   "id": "scout-uf-in-brazil-ai-hackathon",
-   "title": "UF in Brazil AI Hackathon",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "",
-   "d_day": "마감 미확인"
   }
  ]
 }
