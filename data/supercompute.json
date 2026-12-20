@@ -1,29 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T10:52:22+09:00",
+  "updated_at": "2026-12-20T10:58:35+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "brain_count": null,
-    "pool_count": null,
-    "fused_by": null,
+    "at": "2026-12-20T10:58:35+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 9,
+    "fused_by": {
+      "key": "aurora-gateway"
+    },
     "verify_score": null,
     "reality_score": null,
-    "ms": 22356,
-    "chars": null,
-    "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+    "ms": 131029,
+    "chars": 1839,
+    "note": "",
     "brains": [
       {
         "provider": "OpenRouter",
         "model": "nvidia/nemotron-3.5-super-vl:free",
-        "ms": 22319
+        "ms": 55223
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T10:58:35+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 131029,
+      "chars": 1839,
+      "note": "",
+      "brains": [
+        {
+          "provider": "OpenRouter",
+          "model": "nvidia/nemotron-3.5-super-vl:free",
+          "ms": 55223
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -407,26 +431,6 @@
           "provider": "Google",
           "model": "gemini-flash-latest",
           "ms": 22493
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 32618,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-latest",
-          "ms": 32597
         }
       ]
     }
