@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T00:30:41+09:00",
+ "updated_at": "2026-12-21T00:37:51+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 65,
-  "priority": 12,
-  "awaiting_approval": 10,
+  "total": 66,
+  "priority": 13,
+  "awaiting_approval": 11,
   "ready_for_creation": 0,
   "blocked": 9,
   "done": 44,
   "by_status": {
-   "completed_awaiting_approval": 10,
+   "completed_awaiting_approval": 11,
    "submitted": 41,
    "blocked_waiting_consent": 3,
    "submitted_partial": 3,
@@ -66,9 +66,9 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 10,
+   "assigned": 11,
    "ready_for_creation": 0,
-   "awaiting_approval": 9,
+   "awaiting_approval": 10,
    "ready_for_submission": 1,
    "top": {
     "id": "dobogo-ai-series-ep02-2027",
@@ -86,9 +86,9 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 9,
+   "assigned": 10,
    "ready_for_creation": 0,
-   "awaiting_approval": 8,
+   "awaiting_approval": 9,
    "ready_for_submission": 1,
    "top": {
     "id": "resource-circulation-idea-2026",
@@ -103,7 +103,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-21T00:30:41+09:00",
+ "generated_at": "2026-12-21T00:37:51+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -329,6 +329,24 @@
    "preview": "deliverables/contests/2027-01-31-doridang-contest/contact_sheet.jpg",
    "packet": "deliverables/contests/2027-01-31-doridang-contest/",
    "next_action": "대표 승인 대기 — ① 도리당 실제 이용 고객 자격 확인 ② 완성 영상 확인·승인 ③ 인스타그램·네이버 클립·유튜브 중 공개 계정에 해시태그(#도리당 #도리당콘텐츠공모전)와 공개 게시 ④ 카카오채널 '도리당' 친구 추가 → 접수 버튼 → 네이버폼에 작품 제목·작품 의도·이름·연락처·게시물 링크 제출. 온라인 게시·제출은 승인 전 금지",
+   "approved": false
+  },
+  {
+   "id": "sedaff-2027-sumgyeol",
+   "title": "제10회 서울무용영화제(SeDaFF 2027) 무용영화 출품 공모 — 「숨결」(SUMGYEOL · BREATH)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "d_day": "D-41",
+   "deadline_iso": "2027-01-31T23:59:00+09:00",
+   "prize_text": "2027 SeDaFF 작품상 1편 트로피+상금 300만 원 · 감독상 1편 200만 원 · 심사위원 특별상 2편 각 50만 원 — 총 4편·총상금 600만 원",
+   "artifact": "deliverables/contests/2027-01-31-seoul-dance-film-festival/out/SUMGYEOL_BREATH_1080p.mp4",
+   "preview": "deliverables/contests/2027-01-31-seoul-dance-film-festival/contact_sheet.jpg",
+   "packet": "deliverables/contests/2027-01-31-seoul-dance-film-festival/",
+   "next_action": "완성본(v2) — 대표 승인 후 ① YouTube 한정공개(Unlisted) 업로드(out/SUMGYEOL_BREATH_1080p.mp4 · 2027-04-30까지 유지) ② sedaff.com/contest/apply.asp → Google Form 제출(04-출품-정리.md 입력값: 장르 드라마+스크린댄스·단편·혼합·한국어·자막 있음·시놉시스·연출의도·AI 활용 상세·감독/안무가 김하늘). ⛔ 승인 전 업로드·제출 금지. ※ 독립 AI 심사 73.6점(작품상 라인 미달) — 미디어 생성 크레딧 복구 시 스틸 9컷(14~17·19·22~25)을 AI 클립으로 바꿔 v3 업그레이드 후 제출 권장(마감 D-42).",
    "approved": false
   },
   {
@@ -590,6 +608,27 @@
    "focus_selected": false
   },
   {
+   "id": "sedaff-2027-sumgyeol",
+   "title": "제10회 서울무용영화제(SeDaFF 2027) 무용영화 출품 공모 — 「숨결」(SUMGYEOL · BREATH)",
+   "status": "completed_awaiting_approval",
+   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "deadline_iso": "2027-01-31T23:59:00+09:00",
+   "d_day": "D-41",
+   "prize_krw": 3000000,
+   "prize_text": "2027 SeDaFF 작품상 1편 트로피+상금 300만 원 · 감독상 1편 200만 원 · 심사위원 특별상 2편 각 50만 원 — 총 4편·총상금 600만 원",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "완성본(v2) — 대표 승인 후 ① YouTube 한정공개(Unlisted) 업로드(out/SUMGYEOL_BREATH_1080p.mp4 · 2027-04-30까지 유지) ② sedaff.com/contest/apply.asp → Google Form 제출(04-출품-정리.md 입력값: 장르 드라마+스크린댄스·단편·혼합·한국어·자막 있음·시놉시스·연출의도·AI 활용 상세·감독/안무가 김하늘). ⛔ 승인 전 업로드·제출 금지. ※ 독립 AI 심사 73.6점(작품상 라인 미달) — 미디어 생성 크레딧 복구 시 스틸 9컷(14~17·19·22~25)을 AI 클립으로 바꿔 v3 업그레이드 후 제출 권장(마감 D-42).",
+   "packet": "deliverables/contests/2027-01-31-seoul-dance-film-festival/",
+   "award_score": 82.6,
+   "award_grade": "S",
+   "focus_selected": false
+  },
+  {
    "id": "bloom-aicontest-2027-sumihana",
    "title": "BLOOM 生成AI映像コンテスト (제1회 · C3Film×LightKing) 実写部門 — 「墨の花」 (INK BLOOM)",
    "status": "completed_awaiting_approval",
@@ -711,6 +750,17 @@
     "deprioritized": true
    },
    {
+    "id": "sedaff-2027-sumgyeol",
+    "title": "제10회 서울무용영화제(SeDaFF 2027) 무용영화 출품 공모 — 「숨결」(SUMGYEOL · BREATH)",
+    "award_score": 82.6,
+    "grade": "S",
+    "deadline_iso": "2027-01-31T23:59:00+09:00",
+    "prize_krw": 3000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "doridang-content-contest-2027",
     "title": "닭도리탕은 도리당 콘텐츠 공모전 (주식회사 도리당) — 「한 그릇이면, 소중한 사람이 가까워집니다」",
     "award_score": 80.2,
@@ -788,7 +838,7 @@
     "deprioritized": true
    }
   ],
-  "total": 12,
+  "total": 13,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
