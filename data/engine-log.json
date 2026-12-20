@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T11:11:20+09:00",
+  "updated_at": "2026-12-20T11:13:13+09:00",
   "items": [
+    {
+      "at": "2026-12-20T11:13:13+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 14312,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-20T11:13:07+09:00",
+      "engine": "gemini-gemma-4-26b",
+      "ok": false,
+      "ms": 384,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-20T11:11:20+09:00",
       "engine": "openrouter-nemotron35-vl",
@@ -3581,24 +3599,6 @@
       "ok": false,
       "ms": 52,
       "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T07:45:09+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 46,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T07:39:48+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 57,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
       "quality": "",
       "stage": "gen"
     }
