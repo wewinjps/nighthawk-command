@@ -1,31 +1,49 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T21:30:16+09:00",
+  "updated_at": "2026-12-20T21:41:37+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T21:30:16+09:00",
+    "at": null,
     "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 2,
-    "pool_count": 3,
-    "fused_by": {
-      "key": "gemini-gemma-4-26b"
-    },
+    "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+    "brain_count": 1,
+    "pool_count": 1,
+    "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 23902,
-    "chars": 984,
-    "note": "",
+    "ms": 3530,
+    "chars": null,
+    "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 3456
+        "ms": 3368
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": true,
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 3530,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 3368
+        }
+      ]
+    },
     {
       "at": "2026-12-20T21:30:16+09:00",
       "ok": true,
@@ -431,26 +449,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 8043
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 3861,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3710
         }
       ]
     }

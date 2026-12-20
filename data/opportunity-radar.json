@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T21:30:17+09:00",
+ "generated_at": "2026-12-20T21:41:38+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,21 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 177,
-  "scored": 177,
+  "scanned": 176,
+  "scored": 176,
   "top": 30,
-  "contest": 17,
-  "work": 13
+  "contest": 16,
+  "work": 14
  },
  "by_app": {
   "대빵": 5,
   "새벽엔진": 9,
-  "나이트호크": 2,
+  "나이트호크": 1,
   "믿음": 1,
   "dawn": 10,
   "nighthawk": 2,
-  "faith": 1
+  "faith": 1,
+  "daebbang": 1
  },
  "field_remaining": {
   "daebbang": 0,
@@ -39,26 +40,6 @@
   "dawn": 0
  },
  "top": [
-  {
-   "id": "gling-christmas-female-2026",
-   "kind": "contest",
-   "app": "대빵",
-   "title": "크리스마스 캐릭터챗 시나리오 공모전 — 여성향 「성탄 전야, 이름을 부르면 사라지는 남자」",
-   "category": "contest",
-   "deadline_iso": "2026-12-23T23:59:00+09:00",
-   "value": 3000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 12,
-    "freshness": 10
-   },
-   "why": "공모전 상금 3,000,000원 · 마감 2026-12-23",
-   "action": "대표 승인 후 chat.gling.co.kr에서 플레이뷰 전문가 모드 11단계 입력 → 전체공개·여성향·전체이용가·태그 ‘2026크리스마스’ → 등록(자동 응모). 자동 업로드 API 없음(사람 손 40~60분). 두 번째 작품 등록 시 PASS 재요구 여부 확인. 승인 전 등록·게시 ",
-   "risk": "",
-   "score": 87
-  },
   {
    "id": "dobogo-ai-series-ep02-2027",
    "kind": "contest",
@@ -96,26 +77,6 @@
    },
    "why": "공모전 상금 13,500,000원 · 마감 2026-12-29",
    "action": "완성본 — 대표 승인 후 ① 공개 GitHub 저장소 gateflow(MIT) 생성·push(.gateflow/ 제외) ② (선택) 데모영상 업로드 ③ DoraHacks 계정(@jangpyeongse2)으로 BUIDL 제출(마감 2026-12-29 · 12-29 12:00 KST 이전 ",
-   "risk": "",
-   "score": 84
-  },
-  {
-   "id": "scene-shortdrama-2026",
-   "kind": "contest",
-   "app": "나이트호크",
-   "title": "2026 SCENE 숏드라마 공모전 (일반 공모전) — 「MOM'S VOICE」 5부작",
-   "category": "contest",
-   "deadline_iso": "2026-12-31T23:59:00+09:00",
-   "value": 3800000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 3,800,000원 · 마감 2026-12-31",
-   "action": "기존 완성작 「MOM'S VOICE」 5부작(out/MOMS_VOICE_EP01~05.mp4 · 107.46/101.79/96.00/99.71/88.92초 · 1080×1920)으로 즉시 출품 가능 — 대표 승인 대기. 승인 후 SCENE 회원가입 → 작품·5화 업로드 → 공모전 별도 ",
    "risk": "",
    "score": 84
   },
@@ -361,6 +322,26 @@
    "action": "마감 임박 1건 선정 → 5장 제안서 작성·접수",
    "risk": "저작권 양도 조항 사전 확인",
    "needs_signup": "무료가입",
+   "score": 76
+  },
+  {
+   "id": "sangsangin-sinchunmunye-2027",
+   "kind": "contest",
+   "app": "대빵",
+   "title": "2027년 상상인 신춘문예 공모 — 시 부문 연작 「오프라인」 5편 + 수필 부문 「반값」·「시식」 2편",
+   "category": "contest",
+   "deadline_iso": "2027-01-05T18:00:00+09:00",
+   "value": 2000000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 6,
+    "freshness": 10
+   },
+   "why": "공모전 상금 2,000,000원 · 마감 2027-01-05",
+   "action": "대표 승인 후 2027-01-05 18:00 전까지 이메일(sangsangin21@hanmail.net) 또는 콘테스트코리아 온라인 접수 — 시부문_장평세.hwp(제목 '시 부문_장평세 - 2027년 상상인 신춘문예 응모'), 수필부문_장평세.hwp(제목 '수필 부문_장평세 - 2027",
+   "risk": "",
    "score": 76
   },
   {
@@ -664,13 +645,33 @@
    "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
    "needs_signup": "없음",
    "score": 68
+  },
+  {
+   "id": "DB-26",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "공모전·지원사업 사업계획서 템플릿(배점표 대응형)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 150000.0,
+   "parts": {
+    "revenue": 20,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "템플릿 판매 + 크몽 외주 유입 · 단가/수수료 ₩19,000 · 크몽 외주 1건 ₩150,000~",
+   "action": "평가항목(문제정의·차별성·실행계획·예산·기대효과) 5단 구조 문서 + 작성 예시 1개",
+   "risk": "특정 공고 전용이 아닌 범용임을 명시",
+   "needs_signup": "무료가입",
+   "score": 68
   }
  ],
  "top_ids": [
-  "gling-christmas-female-2026",
   "dobogo-ai-series-ep02-2027",
   "stellar-hacks-full-orbit-2026",
-  "scene-shortdrama-2026",
   "sbs-foundation-script-2027",
   "sangju-festival-idea-2027",
   "daesung-heatpump-ai-ad-2027",
@@ -683,6 +684,7 @@
   "DW-09",
   "comon-ai-game-2027",
   "DW-07",
+  "sangsangin-sinchunmunye-2027",
   "DW-08",
   "resource-circulation-idea-2026",
   "mpm-gukmin-chucheon-2026",
@@ -696,7 +698,8 @@
   "DW-03",
   "DW-17",
   "DW-11",
-  "DW-21"
+  "DW-21",
+  "DB-26"
  ],
- "updated_at": "2026-12-20T21:30:17+09:00"
+ "updated_at": "2026-12-20T21:41:38+09:00"
 }
