@@ -90,11 +90,11 @@
   },
   "gemini-36-flash": {
     "ok": 48,
-    "fail": 1889,
+    "fail": 1890,
     "avg_ms": 8446,
-    "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+    "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "success_rate": 0.025,
-    "last_at": "2026-12-20T11:21:21+09:00",
+    "last_at": "2026-12-20T11:41:36+09:00",
     "last_ok_at": "2026-12-19T18:50:48+09:00",
     "quality": "ok",
     "resolved_error": "재시도 1회 후 실패: HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check",
@@ -142,11 +142,11 @@
   },
   "gemini-gemma-4-26b": {
     "ok": 188,
-    "fail": 431,
+    "fail": 432,
     "avg_ms": 23502,
     "last_ok_at": "2026-12-19T22:29:12+09:00",
-    "success_rate": 0.304,
-    "last_at": "2026-12-20T11:30:00+09:00",
+    "success_rate": 0.303,
+    "last_at": "2026-12-20T11:40:33+09:00",
     "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "quality": "ok",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
@@ -272,15 +272,15 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 35,
+    "ok": 36,
     "fail": 51,
-    "avg_ms": 7471,
-    "last_ok_at": "2026-12-20T11:22:00+09:00",
-    "success_rate": 0.407,
-    "last_at": "2026-12-20T11:30:13+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이",
-    "resolved_error": "보안 위반:개인정보 · 휴대폰 번호",
+    "avg_ms": 7560,
+    "last_ok_at": "2026-12-20T11:41:50+09:00",
+    "success_rate": 0.414,
+    "last_at": "2026-12-20T11:41:50+09:00",
+    "quality": "ok",
+    "last_error": "",
+    "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   }
 }
