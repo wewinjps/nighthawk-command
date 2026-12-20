@@ -12,7 +12,7 @@
 | instagram (@hamster.711739) | ✅ | 가동 (오늘 1) | — | — |
 | **facebook** (머니아카이브랩) | ✅ | **가동 (오늘 6)** | 어댑터 표에 빠져 미가동처럼 보였다 → 등록 | — |
 | **devto** | ✅ | **가동 (오늘 1 — 첫 실제 공개 글)** | ① API 키가 없어 RSS 수입으로만 확인하느라 '대기'였음 → **새 API 키를 발급해 Secrets `DEVTO_API_KEY` 등록** ② 첫 시도 403(빈 본문)의 원인은 `_req` 가 User-Agent 없이(urllib 기본값) 보낸 것 → 기본 UA 추가 후 201 성공 ③ RSS Import 는 정상 동작하지만 **가져온 글을 초안(Draft)으로만** 만든다(오늘 한국어 글 40여 건이 초안으로 들어옴) | (수리됨) API 키로 `published: True` 즉시 게시. 오늘 테스트: https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5 |
-| blogger | ❌ | 대기 | `BLOGGER_BLOG_ID` · `GOOGLE_OAUTH_TOKEN` 없음. Google OAuth 동의(사람 1회)와 테스트모드 7일 만료 | Google OAuth 1회 동의 후 두 Secrets 등록 |
+| blogger | ❌ | 대기 (OAuth 동의 1회만 남음) | 2026-12-20: Blogger API v3 사용 설정 완료(Default Gemini Project) · blogId `1279264845123114658` 확보 · 어댑터는 `GOOGLE_REFRESH_TOKEN`으로 액세스 토큰 자동 갱신 구현 | Google OAuth 동의 1회(scope `blogger`) → `BLOGGER_BLOG_ID`·`GOOGLE_REFRESH_TOKEN` Secrets 등록. 테스트 모드라 refresh token 7일 만료 |
 | hashnode | ❌ | 막힘(유료) | 2026-05-13부터 API 가 Pro($5/월) 전용 — 0원 원칙 위반 | $5/월 결제만 가능 → 0원으로는 불가 |
 | pinterest | ❌ | 막힘(심사 거절) | 앱·토큰 표준 접근 심사가 2026-12-17 거절됨 | 재심사 또는 사람이 직접 핀 게시(브라우저) |
 | cloudflare_pages | ✅ | **가동 (오늘 1 — 첫 실제 공개 글)** | — (2026-12-20 개통) | Pages:Edit(+Workers AI) 토큰 발급 → Secrets `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 등록 · 프로젝트 `moneyarchivelab` 생성 · Direct Upload 어댑터 구현 · 첫 글 https://moneyarchivelab.pages.dev/p/20261220-62272230 · 누적 보관 `data/cloudflare-pages-site/` |
@@ -31,7 +31,7 @@
 - `en_daily_guide.py` (신규) — 하루 1편 영문 가이드 → `/en/guides/<slug>.html` + Telegraph(영문) + IndexNow + 피드(→ DEV.to RSS 수입).
 
 ## 사람 손이 꼭 필요한 것 (자동 불가)
-1. Blogger OAuth 동의 1회 (Google 계정 로그인).
+1. Blogger OAuth 동의 1회 (Google 계정 로그인 · scope https://www.googleapis.com/auth/blogger) — API 사용 설정·blogId·리프레시 토큰 어댑터까지 끝남.
 2. ~~Cloudflare **Pages 권한** 토큰 발급~~ → 2026-12-20 개통 완료.
 3. Pinterest 심사 상태 확인/재신청.
 4. Hashnode 는 유료 전환하지 않으면 불가(0원 원칙상 제외).
