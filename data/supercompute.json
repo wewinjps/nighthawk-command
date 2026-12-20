@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T19:10:03+09:00",
+  "updated_at": "2026-12-20T19:18:52+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T19:10:03+09:00",
+    "at": "2026-12-20T19:18:52+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
@@ -12,20 +12,42 @@
     "fused_by": {
       "key": "gemini-gemma-4-26b"
     },
-    "verify_score": 73,
+    "verify_score": 100,
     "reality_score": null,
-    "ms": 40824,
-    "chars": 937,
+    "ms": 92183,
+    "chars": 1197,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 2282
+        "ms": 8407
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T19:18:52+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 4,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": 100,
+      "reality_score": null,
+      "ms": 92183,
+      "chars": 1197,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 8407
+        }
+      ]
+    },
     {
       "at": "2026-12-20T19:10:03+09:00",
       "ok": true,
@@ -425,31 +447,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
           "ms": 1198
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 1963,
-      "chars": null,
-      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1222
-        },
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 1743
         }
       ]
     }
