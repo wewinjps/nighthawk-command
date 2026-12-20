@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T01:43:23+09:00",
+  "updated_at": "2026-12-21T01:49:13+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T01:43:23+09:00",
+    "updated_at": "2026-12-21T01:49:13+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1260,7 +1260,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-21T01:39:30+09:00",
+      "at": "2026-12-21T01:44:44+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
@@ -1268,16 +1268,16 @@
       "fused_by": {
         "key": null
       },
-      "verify_score": 95,
+      "verify_score": 90,
       "reality_score": null,
-      "ms": 11687,
-      "chars": 1542,
+      "ms": 17478,
+      "chars": 1485,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 10180
+          "ms": 2496
         }
       ]
     },
@@ -1429,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T01:43:23+09:00",
+    "at": "2026-12-21T01:49:13+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1444,11 +1444,11 @@
     },
     "queue": {
       "direct_live": 13,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 1,
+    "blocked_login": 0,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
@@ -1793,10 +1793,7 @@
   "content": {
     "total": 4,
     "by_category": {
-      "affiliate": 1,
-      "contest": 2,
-      "growth": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
