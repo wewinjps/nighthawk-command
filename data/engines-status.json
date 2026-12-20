@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T09:09:54+09:00",
+  "updated_at": "2026-12-20T09:18:55+09:00",
   "engines_total": 43,
   "engines_ready": 29,
   "ai": {
@@ -128,7 +128,7 @@
         "probe_ok": true,
         "health": "자동 격리",
         "score": -1501.3,
-        "rank": 28,
+        "rank": 29,
         "speed_ms": 494,
         "actor": "나이트",
         "made_by": "나이트",
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1688.3,
-        "rank": 30,
+        "rank": 31,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -332,7 +332,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -1653.5,
-        "rank": 29,
+        "rank": 30,
         "speed_ms": 13434,
         "actor": "나이트",
         "made_by": "나이트",
@@ -364,9 +364,9 @@
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1881.1,
-        "rank": 31,
+        "health": "불안정",
+        "score": -1281.1,
+        "rank": 28,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1064,6 +1064,7 @@
       "gemini-flash-latest",
       "openrouter-flint",
       "gemini-gemma-4-26b",
+      "gemini-37-flash",
       "gemini-38-flash",
       "gemini-36-flash",
       "gemini-gemma-4-31b"
@@ -1090,16 +1091,15 @@
         "openrouter-flint",
         "gemini-gemma-4-26b",
         "openrouter-auto-free",
+        "gemini-37-flash",
         "groq-allam-2-7b",
         "gemini-38-flash",
         "gemini-36-flash",
-        "gemini-37-flash",
         "gemini-gemma-4-31b"
       ],
       "cooling": [
         "openrouter-nemotron35-vl",
-        "openrouter-auto-free",
-        "gemini-37-flash"
+        "openrouter-auto-free"
       ],
       "tiers": {
         "2": [
@@ -1125,9 +1125,9 @@
         "3": [
           "openrouter-flint",
           "gemini-gemma-4-26b",
+          "gemini-37-flash",
           "groq-allam-2-7b",
           "gemini-38-flash",
-          "gemini-37-flash",
           "gemini-gemma-4-31b"
         ]
       },
@@ -1141,9 +1141,9 @@
           "gemini-flash-latest",
           "openrouter-flint",
           "gemini-gemma-4-26b",
+          "gemini-37-flash",
           "gemini-38-flash",
           "gemini-36-flash",
-          "gemini-37-flash",
           "gemini-gemma-4-31b"
         ],
         "light": [
@@ -1167,7 +1167,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.284,
-      "healthy": 18,
+      "healthy": 19,
       "live": 22,
       "top5": [
         {
@@ -1205,7 +1205,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T09:09:54+09:00",
+    "updated_at": "2026-12-20T09:18:55+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1245,7 +1245,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (4개 두뇌 융합)",
-    "heavy_brains": 10,
+    "heavy_brains": 11,
     "providers": [
       "Aurora",
       "Google",
@@ -1428,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T09:09:54+09:00",
+    "at": "2026-12-20T09:18:55+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
