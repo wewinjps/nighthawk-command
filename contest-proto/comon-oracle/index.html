@@ -124,7 +124,7 @@ function newState() {
 
 function probs(S) {
   const n = S.history.length;
-  if (n === 0) return [25, 25, 25, 25];
+  if (n === 0) return [0.25, 0.25, 0.25, 0.25];  // 확률은 0~1 비율로 반환(pct()가 ×100) — 1라운드 표시 25% (2026-12-20 실기검증 수정: 25로 반환돼 -7400%/2500%로 표시되던 버그)
   const tot = S.freq.reduce((a, b) => a + b, 0);
   const freqP = S.freq.map(v => v / tot);
   const last = S.history[n - 1];
