@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 203,
-    "fail": 1599,
-    "avg_ms": 1025,
-    "last_at": "2026-12-20T04:30:23+09:00",
-    "quality": "ok",
-    "last_ok_at": "2026-12-20T04:30:23+09:00",
+    "ok": 204,
+    "fail": 1603,
+    "avg_ms": 1026,
+    "last_at": "2026-12-20T10:19:40+09:00",
+    "quality": "너무 짧음(444자)",
+    "last_ok_at": "2026-12-20T10:19:25+09:00",
     "success_rate": 0.113,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-20T04:30:23+09:00"
+    "resolved_at": "2026-12-20T10:19:40+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 4,
@@ -203,12 +203,12 @@
   },
   "openrouter-nemotron3-ultra": {
     "ok": 5,
-    "fail": 72,
+    "fail": 73,
     "avg_ms": 12370,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
-    "success_rate": 0.065,
-    "last_at": "2026-12-19T16:19:17+09:00",
-    "last_error": "",
+    "success_rate": 0.064,
+    "last_at": "2026-12-20T10:19:40+09:00",
+    "last_error": "HTTP 400 {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id",
     "quality": "검수 미달",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
@@ -272,14 +272,14 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 29,
-    "fail": 45,
-    "avg_ms": 7703,
-    "last_ok_at": "2026-12-19T23:22:30+09:00",
-    "success_rate": 0.392,
-    "last_at": "2026-12-20T00:01:07+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이",
+    "ok": 30,
+    "fail": 46,
+    "avg_ms": 7873,
+    "last_ok_at": "2026-12-20T10:19:37+09:00",
+    "success_rate": 0.395,
+    "last_at": "2026-12-20T10:19:39+09:00",
+    "quality": "너무 짧음(423자)",
+    "last_error": "너무 짧음(423자)",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   }
