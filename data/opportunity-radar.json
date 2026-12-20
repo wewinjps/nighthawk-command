@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T22:11:58+09:00",
+ "generated_at": "2026-12-20T22:19:49+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,18 +17,18 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 173,
-  "scored": 173,
+  "scanned": 174,
+  "scored": 174,
   "top": 30,
-  "contest": 13,
-  "work": 17
+  "contest": 14,
+  "work": 16
  },
  "by_app": {
   "대빵": 4,
   "나이트호크": 1,
-  "새벽엔진": 7,
+  "새벽엔진": 8,
   "믿음": 1,
-  "dawn": 13,
+  "dawn": 12,
   "nighthawk": 2,
   "faith": 1,
   "daebbang": 1
@@ -347,6 +347,26 @@
    "score": 74
   },
   {
+   "id": "bloom-aicontest-2027-sumihana",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "BLOOM 生成AI映像コンテスト (제1회 · C3Film×LightKing) 実写部門 — 「墨の花」 (INK BLOOM)",
+   "category": "contest",
+   "deadline_iso": "2027-02-08T23:59:00+09:00",
+   "value": 2790000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 2,790,000원 · 마감 2027-02-08",
+   "action": "완성본 — 대표 승인 후 ① YouTube 한정공개 업로드(out/INK_BLOOM_1080p.mp4) ② bloom-aicontest.com/entry 폼 제출(04-출품-정리.md 입력값: 実写部門·2분31초·시놉시스·제작공정·AI툴·소재 신고) ③ 1차 통과 시 메일 요청 MP4 ",
+   "risk": "",
+   "score": 73
+  },
+  {
    "id": "redbutton-boardgame-2027",
    "kind": "contest",
    "app": "대빵",
@@ -651,28 +671,6 @@
    "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
    "needs_signup": "없음",
    "score": 66
-  },
-  {
-   "id": "DW-16",
-   "kind": "work",
-   "app": "dawn",
-   "title": "오픈소스 바운티 1건 — 문서·테스트 개선(Algora)",
-   "category": "bounty",
-   "deadline_iso": "",
-   "value": 675000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "바운티 현상금 · 단가/수수료 건별 $50~$500대 · 저장소별 상이",
-   "action": "열린 바운티 3건 확인 → 라이선스·CLA 확인 → 1건 지원(수정 PR 초안)",
-   "risk": "동시 다중 수주 금지 · 라이선스 위반 코드 금지",
-   "needs_signup": "무료가입",
-   "score": 66
   }
  ],
  "top_ids": [
@@ -691,6 +689,7 @@
   "DW-08",
   "resource-circulation-idea-2026",
   "mpm-gukmin-chucheon-2026",
+  "bloom-aicontest-2027-sumihana",
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-10",
@@ -704,8 +703,7 @@
   "DW-21",
   "DB-26",
   "DW-01",
-  "DW-23",
-  "DW-16"
+  "DW-23"
  ],
- "updated_at": "2026-12-20T22:11:58+09:00"
+ "updated_at": "2026-12-20T22:19:49+09:00"
 }
