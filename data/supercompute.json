@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T17:23:02+09:00",
+  "updated_at": "2026-12-20T17:32:38+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T17:23:02+09:00",
+    "at": "2026-12-20T17:32:38+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
@@ -14,18 +14,40 @@
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 191042,
-    "chars": 1153,
+    "ms": 158358,
+    "chars": 1013,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 17987
+        "ms": 18974
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T17:32:38+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 5,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 158358,
+      "chars": 1013,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 18974
+        }
+      ]
+    },
     {
       "at": "2026-12-20T17:23:02+09:00",
       "ok": true,
@@ -438,28 +460,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 9557
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T15:01:20+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 3,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 73950,
-      "chars": 1376,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 2613
         }
       ]
     }
