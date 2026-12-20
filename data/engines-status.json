@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T14:19:51+09:00",
+  "updated_at": "2026-12-20T14:28:18+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 442,
-        "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
+        "fail": 443,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.298,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T14:10:19+09:00",
+        "last_at": "2026-12-20T14:21:56+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1022.0,
+        "score": -1022.1,
         "rank": 22,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -424,16 +424,16 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 59,
+        "fail": 60,
         "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
-        "success_rate": 0.017,
+        "success_rate": 0.016,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T13:56:58+09:00",
+        "last_at": "2026-12-20T14:23:57+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -3095.4,
+        "score": -3095.5,
         "rank": 32,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T14:19:51+09:00",
+    "updated_at": "2026-12-20T14:28:18+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1258,22 +1258,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2026-12-20T14:24:27+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 5602,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 225862,
+      "chars": 1180,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 5578
+          "ms": 13920
         }
       ]
     },
@@ -1425,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T14:19:51+09:00",
+    "at": "2026-12-20T14:28:18+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
