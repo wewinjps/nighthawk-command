@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T01:39:30+09:00",
+ "updated_at": "2026-12-21T01:44:44+09:00",
  "run": {
-  "id": "50651139545",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50651139545",
-  "event": "schedule",
+  "id": "50651279782",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50651279782",
+  "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -16,38 +16,52 @@
   "picked": 1,
   "attempted": 1,
   "repaired": 1,
-  "promoted": 1,
-  "still_open": 0,
+  "promoted": 0,
+  "still_open": 1,
   "closed": 40
  },
  "attempts": [
   {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
+   "id": "pp-20261221-0103-affi-0-12210142",
+   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 100,
-   "retries": 108,
-   "outcome": "승격(100점)",
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 aurora-gateway · 95→95"
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 aurora-gateway · 90→90"
    ],
-   "missing": [],
+   "missing": [
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "aurora-gateway",
     "critic_engine": null,
     "verifier": "aurora-gateway",
-    "score_draft": 95,
-    "score_after": 95,
+    "score_draft": 90,
+    "score_after": 90,
     "gain": 0,
     "revised": false,
-    "ms": 11687
+    "ms": 17478
    }
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "pp-20261221-0103-affi-0-12210142",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
@@ -360,7 +374,8 @@
   "pp-20261220-0008-coup-0-12200008": 14,
   "pp-20261220-0650-coup-0-12201048": 108,
   "pp-20261221-0002-coup-0-12210001": 1,
-  "pp-20261221-0029-cont-0-12210028": 1
+  "pp-20261221-0029-cont-0-12210028": 1,
+  "pp-20261221-0103-affi-0-12210142": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -424,5 +439,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 11.7
+ "secs": 17.5
 }
