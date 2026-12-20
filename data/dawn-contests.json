@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T08:40:08+09:00",
+ "updated_at": "2026-12-20T10:15:15+09:00",
  "by": "피클(서브에이전트) 2026-12-20",
  "window": {
   "from": "2026-12-16",
@@ -26,7 +26,7 @@
  },
  "counts": {
   "total": 42,
-  "awaiting_approval": 9
+  "awaiting_approval": 11
  },
  "items": [
   {
@@ -72,9 +72,9 @@
     },
     "story_rule": "1화에서 떡밥으로 남긴 천기탑·24명 충신의 목숨·아버지 표식·거꾸로 가는 시계 의미를 2화 초반에 누구나 단번에 이해할 수 있게 자연스럽고 쉽게 풀면서 긴장감 있게 전개할 것"
    },
-   "next_action": "완성본 — EP02 「거꾸로 가는 시계」 v5(series_v5/EP02_거꾸로가는시계_1920x1080.mp4, 299.6초·1920×1080 30fps·-15.1 LUFS·무음 0) Drive 교체 완료 · 대표 승인 대기. Dobogó 출품은 EP01 v5(「열두 시의 이름」 314.2초, Drive 1cKlvOsnpYnHETlEB0ab9peZRPigiG7z-) + 시놉시스(02-본편-시놉시스.md v5) 1화 출품이 본선 요건. EP06~08은 Typecast 403 해소 시 tc_seq.py 6 7 8 로 이어서 완성.",
+   "next_action": "완성본 — EP02 「거꾸로 가는 시계」 v5(series_v5/EP02_거꾸로가는시계_1920x1080.mp4, 299.6초·1920×1080 30fps·-15.1 LUFS·무음 0) Drive 교체 완료 · 대표 승인 대기. Dobogó 출품은 EP01 v5(「열두 시의 이름」 314.2초, Drive 1cKlvOsnpYnHETlEB0ab9peZRPigiG7z-) + 시놉시스(02-본편-시놉시스.md v5) 1화 출품이 본선 요건. EP06~08은 Typecast 403 해소 시 tc_seq.py 6 7 8 로 이어서 완성. 2026-12-20 09:05 KST 재확인: Typecast API TTS 여전히 403 UNUSUAL_ACTIVITY_DETECTED(약 10시간 지속, 계정 plan free·잔여 크레딧 4,821로 57세그먼트 1,969자 충분) → 대표 '계속 대기' 선택. 30분 주기 감시 액션(🎬-태엽-검안관-typecast-차단-해제-감시, check.sh=Typecast TTS 1건 프로브) 준비, 등록되면 해제 시 EP06~08 자동 완결.",
    "source": "https://studio.dobogo.app/awards/",
-   "updated_at": "2026-12-20T01:36:23+09:00",
+   "updated_at": "2026-12-20T09:05:00+09:00",
    "artifact": "deliverables/contests/2026-12-17-dobogo-ai-series/series_v5/EP02_거꾸로가는시계_1920x1080.mp4",
    "artifact_title": "「태엽 검안관」 EP02 「거꾸로 가는 시계」 v5 (5:00 · 1920×1080 · 30fps · -15.1 LUFS)",
    "produced": "deliverables/contests/2026-12-17-dobogo-ai-series/series_v5/",
@@ -89,7 +89,8 @@
     "size_bytes": 98312672,
     "qa": "series_v5/qa/EP02_qa.json"
    },
-   "v5_update": "2026-12-19 23:25 KST — #51047 전면 개편(무영 복선 정리·스승 살해 연관·EP06~08 재구성) 반영: EP01~05 새 시나리오·새 제목으로 완성(speech CLI·edge TTS 새 대사, 30fps·-15.1 LUFS·무음 0) → Google Drive 폴더 교체 완료. EP06~08은 대본·이미지·비(非)Typecast TTS 완료, Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED로 잔여 57세그먼트 대기 (series_v5/태엽검안관_1-8편_챗지피티검수용.txt · build/tc_seq.py 1워커 재시도 준비)."
+   "v5_update": "2026-12-19 23:25 KST — #51047 전면 개편(무영 복선 정리·스승 살해 연관·EP06~08 재구성) 반영: EP01~05 새 시나리오·새 제목으로 완성(speech CLI·edge TTS 새 대사, 30fps·-15.1 LUFS·무음 0) → Google Drive 폴더 교체 완료. EP06~08은 대본·이미지·비(非)Typecast TTS 완료, Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED로 잔여 57세그먼트 대기 (series_v5/태엽검안관_1-8편_챗지피티검수용.txt · build/tc_seq.py 1워커 재시도 준비). 2026-12-20 09:05 KST: Typecast 403 지속 확인(08:58 테스트) → 대표 '계속 대기' 선택, 감시 액션 준비(30분 주기·해제 시에만 기상).",
+   "tc_wait_note": "2026-12-20 09:05 KST — Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED 지속. 원인 추정: free 동시성 한도 2인데 4워커 병렬 호출. 잔여 크레딧 4,821(충분). speech CLI 대체는 대표가 '계속 대기' 선택으로 보류."
   },
   {
    "id": "busan-ai-video-2026",
@@ -212,7 +213,7 @@
   },
   {
    "id": "adobaro-beyond-imagination-2027",
-   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트",
+   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
    "scope": "domestic",
    "organizer": "아도바 · 텐센트클라우드",
    "deadline_iso": "2027-01-10T23:59:00+09:00",
@@ -225,22 +226,61 @@
    "submission": "온라인 https://aigc.adobaro.com/events (PC만·제작 계정 로그인 후 제출 페이지)",
    "rights": "창작자 권리 유지(비독점 활용)",
    "rights_ok": true,
-   "status": "ready_for_creation",
+   "status": "completed_awaiting_approval",
    "approval_required": true,
    "assigned_to": [
     "새벽엔진",
     "나이트호크"
    ],
-   "artifact": "deliverables/contests/2027-01-10-adobaro-beyond/",
-   "next_action": "0원 가능 검증 완료 + 캡틴 AI 기획·프롬프트 초안 완성(02_기획-프롬프트-초안.md). 대표 컨셉 승인 후 매일 10:00 체크인 누적 → adobaRo AIGC Studio에서만 컷 생성(타 도구 생성물 제출 불가) → 외부 편집·PC 제출. 제출·결제 안 함.",
+   "artifact": "deliverables/contests/2027-01-10-adobaro-beyond/production/out/기와위의별고래_2027_720x1280_FINAL.mp4",
+   "next_action": "완성본·검수·독립 심사 96점 확보 — 대표 승인 후 PC에서 aigc.adobaro.com/events/submit, 제작 계정 wewinjps@gmail.com 로그인 → 제목·소개·사용 모델(PixVerse v6)·MP4 업로드·동의 체크 후 제출. ⛔ 승인 전 제출·게시 금지.",
    "source": "https://www.videocon.io/contest/ing/detail/808",
-   "preview": "",
-   "packet": "deliverables/contests/2027-01-10-adobaro-beyond/03_제출-준비.md",
+   "preview": "deliverables/contests/2027-01-10-adobaro-beyond/production/out/contact_sheet.jpg",
+   "packet": "deliverables/contests/2027-01-10-adobaro-beyond/",
    "account": "adobaRo AIGC Studio 가입 2026-12-20 01:36 KST · wewinjps@gmail.com · RP 200(데일리 체크인 1회 수령, 200 RP/일·10:00 KST 리셋·일일 수량 제한, 마감까지 최대 4,600 RP) · 가입 축하 RP 없음",
-   "rp_plan": "v1 A 「스마트 홈 오케스트라」 45초 9컷 PixVerse 160×9+음악 200=1,640 RP / v2 「할머니의 유통기한」 55초 11컷 Kling 2.5-turbo 170×11+음악 200+이미지 48=2,118 RP / 고품질 Kling 3.0 9컷=3,356 RP — 모두 무료 한도 내(0원 가능)",
+   "rp_plan": "실제 사용: PixVerse v6 720p 9:16 3초 × 4컷 = 96 RP×4 = 384 RP. 2026-12-20 01:36 체크인 200 + 10:00 KST 체크인 200 = 400 RP 중 사용, 잔액 16 RP. 0원.",
    "verified": "2026-12-20 공식 행사·참가안내·terms.pdf 직접 확인: 모든 영상 장면 adobaRo AIGC Studio 제작 필수·15~60초·MP4·9:16 권장·720p+·≤500MB·심사 2027-01-11~22·수상작 비독점 이용허락(저작권 양도 아님)·0원 가능(체크인 누적).",
    "verified_at": "2026-12-20T01:57:04+09:00",
-   "updated_at": "2026-12-20T01:57:04+09:00"
+   "updated_at": "2026-12-20T10:15:15+09:00",
+   "artifact_title": "기와 위의 별고래 (Star Whale Over the Roof Tiles) — 15.00초 · 720×1280 · 24fps · -14.9 LUFS",
+   "produced": "deliverables/contests/2027-01-10-adobaro-beyond/production/",
+   "produced_at": "2026-12-20T10:12:00+09:00",
+   "contact_sheet": "deliverables/contests/2027-01-10-adobaro-beyond/production/out/contact_sheet.jpg",
+   "packet_second": "deliverables/contests/2027-01-10-adobaro-beyond/03_제출-준비.md",
+   "drive_url": "https://drive.google.com/drive/folders/14dJAMQ8Oj9tNTvI-jlmMjE9n6ig8UeJT",
+   "drive_folder": "https://drive.google.com/drive/folders/14dJAMQ8Oj9tNTvI-jlmMjE9n6ig8UeJT",
+   "drive_video_url": "https://drive.google.com/file/d/1hqpOlZGlnqmzwYVXHy-D4xdFoV7lw8A-/view",
+   "drive_note": "검토 루트 https://drive.google.com/drive/folders/1nGCxLioAbknKfzDIg-x4z-8FznqJED9Y · 아도바로 폴더 https://drive.google.com/drive/folders/14dJAMQ8Oj9tNTvI-jlmMjE9n6ig8UeJT · 최종 MP4 Drive ID 1hqpOlZGlnqmzwYVXHy-D4xdFoV7lw8A-",
+   "verification": {
+    "duration_s": 15.0,
+    "resolution": "720x1280",
+    "fps": 24,
+    "loudness_lufs": -14.9,
+    "true_peak_dbfs": -1.5,
+    "size_bytes": 7417966,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "black_segments": 0,
+    "silence_starts": 0,
+    "qa": "production/out/qa_report.json",
+    "clips": "PixVerse v6 3.042s × 4 (각 SHA-256 production/clips/sha256.txt)",
+    "edit": "3.885s×4 − 0.18s 크로스페이드 3회 = 15.000s · 자체 합성 BGM + AI 한국어 낭독(ko-kr-storyteller-9)",
+    "ai_disclosure": "영상 4/4컷 adobaRo AIGC Studio(PixVerse v6) · AI 음성 낭독 · 캡틴 AI 기획 보조 · 외부 후반 편집 허용 범위"
+   },
+   "judge": {
+    "score": 96,
+    "criteria": {
+     "theme": 24,
+     "creativity": 24,
+     "completion": 23,
+     "ai_use": 15,
+     "rules": 10
+    },
+    "verdict": "90점 이상 최종 후보",
+    "file": "production/out/judge_result.json",
+    "note": "v1 엄격 84 → v2 엄격 77·공정 89 → v3 공정 96 (제작 AI와 분리된 별도 호출)"
+   },
+   "updated_note": "2026-12-20 10:15 KST — PixVerse v6 4컷 생성(384 RP)·0.78배 슬로모션·0.18초 크로스페이드·자체 BGM·AI 낭독·기술검수 PASS·독립 AI 심사 96점. ready_for_creation→completed_awaiting_approval. Drive 업로드 완료."
   },
   {
    "id": "bomnaln-ai-dessert-2026",
@@ -686,19 +726,45 @@
    "submission_url": "https://cheotseon.com/",
    "rights": "출품작 권리 창작자 귀속(사이트 명시) · 심사는 방문자 투표 60% + 운영팀 40%",
    "rights_ok": true,
-   "status": "ready_for_creation",
+   "status": "completed_awaiting_approval",
    "approval_required": true,
    "assigned_to": [
     "대빵",
     "믿음"
    ],
-   "artifact": "",
-   "preview": "",
+   "artifact": "https://wewinjps.github.io/nighthawk-command/live-tools/munja-3sec.html",
+   "preview": "deliverables/contests/2027-01-cheotseon-ai-debut/representative.jpg",
    "packet": "deliverables/contests/2027-01-cheotseon-ai-debut/",
-   "next_action": "대빵=전자책·템플릿 1종을 출품 규격(이름·한 줄 소개·URL·분야·AI 사용)으로 정리, 믿음=무료 웹툴/사이드 프로젝트 1종을 같은 폼으로 정리 → 대표 승인 후 출품",
+   "next_action": "완성 웹 도구·대표 이미지·출품서 초안 확보 — 대표 승인 후 cheotseon.com 출품하기 탭에서 출품서 제출(제작자 꿀팁노트·비공개 이메일 wewinjps@gmail.com·유형 AI 서비스/도구·분야 생활). ⛔ 승인 전 출품·공유·투표 요청 금지.",
    "source": "https://cheotseon.com/",
    "verified_at": "2026-12-16T22:20:19+09:00",
-   "verified_note": "공식 사이트(cheotseon.com) 원문 확인 · 2026-12-16"
+   "verified_note": "공식 사이트(cheotseon.com) 원문 확인 · 2026-12-16",
+   "artifact_title": "문자 3초 해독기 — 의심 문자 위험 신호 검사·대처 안내 무료 웹 도구",
+   "produced": "deliverables/contests/2027-01-cheotseon-ai-debut/",
+   "produced_at": "2026-12-20T08:55:00+09:00",
+   "packet_second": "deliverables/contests/2027-01-cheotseon-ai-debut/02_출품서-초안.md",
+   "ai_policy": "AI 활용 단계 B(피드백·공동 구성) — AI 어시스턴트 기획·구현 보조, 사람이 위험 규칙·안내 문구·최종 검수 확정. 고지 완료.",
+   "verification": {
+    "live_http": 200,
+    "console_errors": 0,
+    "mobile_viewport": "390x844 OK",
+    "desktop_viewport": "1200x900 OK",
+    "examples": {
+     "택배 사칭": 43,
+     "대출 사칭": 100,
+     "지원금 사칭": 60,
+     "지인 사칭": 30,
+     "정상 문장": 8
+    },
+    "representative_image": "representative.jpg 1600x1200 (4:3)",
+    "privacy": "붙여넣은 문자 서버 전송·저장 없음(단일 HTML, 외부 요청 0)",
+    "self_hosted_url": "https://wewinjps.github.io/nighthawk-command/live-tools/munja-3sec.html"
+   },
+   "updated_at": "2026-12-20T10:15:15+09:00",
+   "updated_note": "2026-12-20 08:55 KST — 공식 요강 확인 후 자체 제작 웹 도구 \"문자 3초 해독기\" 완성·GitHub Pages 배포·검수 완료, ready_for_creation→completed_awaiting_approval",
+   "drive_url": "https://drive.google.com/drive/folders/1F-904adkDYvv_n7m4kJv5CnwsJdAKuJR",
+   "drive_folder": "https://drive.google.com/drive/folders/1F-904adkDYvv_n7m4kJv5CnwsJdAKuJR",
+   "drive_note": "검토 루트 https://drive.google.com/drive/folders/1nGCxLioAbknKfzDIg-x4z-8FznqJED9Y · 첫선 폴더 https://drive.google.com/drive/folders/1F-904adkDYvv_n7m4kJv5CnwsJdAKuJR"
   },
   {
    "id": "redbutton-boardgame-2027",
@@ -2304,5 +2370,5 @@
   "added": 1,
   "candidates": 0
  },
- "updated_by": "피클(서브에이전트) 2026-12-20 — 후보 12건 원문 판정(전원 제외)·한국문화AI영상대전 초중고 전용 제외 반영"
+ "updated_by": "피클(서브에이전트) 2026-12-20 — 아도바로 「기와 위의 별고래」 완성·독립 심사 96점 반영, 첫선 Drive 링크 추가"
 }
