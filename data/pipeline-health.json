@@ -1,10 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T11:12:58+09:00",
+ "updated_at": "2026-12-20T11:21:55+09:00",
  "today": "2026-12-20",
- "ok": true,
- "alert_count": 0,
- "alerts": [],
+ "ok": false,
+ "alert_count": 1,
+ "alerts": [
+  {
+   "key": "devto_last_error",
+   "level": "medium",
+   "why": "devto 마지막 시도 실패: HTTP 403 ",
+   "path": "data/external-publish.json",
+   "field": "items[0].error"
+  }
+ ],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -82,9 +90,9 @@
    "sent_today": 0,
    "last_ok_at": "",
    "last_ok_url": "",
-   "last_try_at": "2026-12-20T11:09:27+09:00",
-   "last_error": "",
-   "last_note": "RSS 자동수입 대기 — feed.xml 갱신분이 DEV.to 에 들어오면 다음 회차에 확인"
+   "last_try_at": "2026-12-20T11:18:43+09:00",
+   "last_error": "HTTP 403 ",
+   "last_note": ""
   },
   "facebook": {
    "ready": true,
@@ -347,14 +355,14 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-20T11:12:56+09:00",
+  "updated_at": "2026-12-20T11:21:52+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:12:58+09:00",
+   "updated_at": "2026-12-20T11:21:55+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -375,7 +383,7 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:09:27+09:00",
+   "updated_at": "2026-12-20T11:18:43+09:00",
    "age_min": 3,
    "stale_after_min": 90,
    "stale": false,
@@ -385,7 +393,7 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:09:27+09:00",
+   "updated_at": "2026-12-20T11:18:43+09:00",
    "age_min": 3,
    "stale_after_min": 90,
    "stale": false
@@ -393,7 +401,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:09:26+09:00",
+   "updated_at": "2026-12-20T11:18:41+09:00",
    "age_min": 3,
    "stale_after_min": 90,
    "stale": false
