@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:02:17+09:00",
+  "updated_at": "2026-12-21T00:09:58+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -772.7,
-        "rank": 23,
+        "rank": 22,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -150,18 +150,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2431,
-        "ok": 523,
+        "avg_ms": 2435,
+        "ok": 524,
         "fail": 244,
-        "last_error": "같은 구절 되풀이",
+        "last_error": "",
         "success_rate": 0.682,
-        "last_ok_at": "2026-12-19T17:10:47+09:00",
-        "last_at": "2026-12-19T17:30:07+09:00",
+        "last_ok_at": "2026-12-21T00:03:31+09:00",
+        "last_at": "2026-12-21T00:03:31+09:00",
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": 306.8,
+        "score": 256.7,
         "rank": 14,
         "speed_ms": 711,
         "actor": "나이트",
@@ -278,7 +278,7 @@
         "region": "미국",
         "model": "gemini-flash-latest",
         "tier": 2,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -296,8 +296,8 @@
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1537.0,
+        "health": "자동 강등",
+        "score": -1787.0,
         "rank": 28,
         "speed_ms": 10329,
         "actor": "나이트",
@@ -312,7 +312,7 @@
         "region": "미국",
         "model": "gemini-3.8-flash",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -330,8 +330,8 @@
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -2253.9,
+        "health": "자동 강등",
+        "score": -2503.9,
         "rank": 31,
         "speed_ms": 13434,
         "actor": "나이트",
@@ -380,7 +380,7 @@
         "region": "미국",
         "model": "gemma-4-26b-a4b-it",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -390,17 +390,17 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 474,
+        "fail": 475,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.284,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T23:57:46+09:00",
+        "last_at": "2026-12-21T00:03:50+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
-        "health": "불안정",
-        "score": -1025.6,
-        "rank": 26,
+        "health": "자동 강등",
+        "score": -1275.7,
+        "rank": 27,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -414,7 +414,7 @@
         "region": "미국",
         "model": "gemma-4-31b-it",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -424,16 +424,16 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 76,
-        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "fail": 77,
+        "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
         "success_rate": 0.013,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T23:57:47+09:00",
+        "last_at": "2026-12-21T00:04:51+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
-        "health": "불안정",
-        "score": -3096.4,
+        "health": "자동 격리",
+        "score": -4546.4,
         "rank": 32,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -1251.6,
-        "rank": 27,
+        "rank": 26,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -576,7 +576,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "tier": 2,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -592,9 +592,9 @@
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -587.3,
-        "rank": 22,
+        "health": "자동 강등",
+        "score": -837.3,
+        "rank": 23,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1052,12 +1052,12 @@
     ],
     "order": [
       "gemini-flash-lite-latest",
-      "gemini-35-flash-lite",
       "groq-gptoss-safeguard",
+      "groq-allam-2-7b",
       "aurora-gateway",
       "gemini-31-flash-lite",
-      "gemini-gemma-4-26b",
-      "gemini-gemma-4-31b"
+      "gemini-35-flash-lite",
+      "gemini-gemma-4-26b"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -1077,12 +1077,12 @@
         "groq-allam-2-7b",
         "openrouter-lfm3",
         "groq-gptoss-20b",
-        "openrouter-nemotron35-vl",
         "groq-gptoss-120b",
+        "openrouter-nemotron35-vl",
         "openrouter-nemotron3-ultra",
         "openrouter-flint",
-        "gemini-gemma-4-26b",
         "openrouter-auto-free",
+        "gemini-gemma-4-26b",
         "gemini-flash-latest",
         "gemini-37-flash",
         "gemini-36-flash",
@@ -1115,8 +1115,8 @@
           "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
           "cf-llama33-70b",
-          "openrouter-nemotron35-vl",
           "groq-gptoss-120b",
+          "openrouter-nemotron35-vl",
           "openrouter-nemotron3-ultra",
           "openrouter-auto-free",
           "gemini-flash-latest",
@@ -1136,16 +1136,11 @@
           "aurora-gateway",
           "openrouter-muse-ember",
           "cf-llama33-70b",
-          "openrouter-nemotron35-vl",
           "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
           "openrouter-flint",
-          "gemini-gemma-4-26b",
-          "gemini-flash-latest",
           "gemini-37-flash",
-          "gemini-36-flash",
-          "gemini-38-flash",
-          "gemini-gemma-4-31b"
+          "gemini-36-flash"
         ],
         "light": [
           "cf-llama31-8b",
@@ -1158,18 +1153,23 @@
           "groq-allam-2-7b",
           "openrouter-lfm3",
           "groq-gptoss-20b",
-          "openrouter-auto-free"
+          "openrouter-nemotron35-vl",
+          "openrouter-auto-free",
+          "gemini-gemma-4-26b",
+          "gemini-flash-latest",
+          "gemini-38-flash",
+          "gemini-gemma-4-31b"
         ],
         "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
-        "heavy_count": 13,
-        "light_count": 11
+        "heavy_count": 8,
+        "light_count": 16
       },
       "fastest": {
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
       "avg_success_rate": 0.312,
-      "healthy": 15,
+      "healthy": 12,
       "live": 24,
       "top5": [
         {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T00:02:17+09:00",
+    "updated_at": "2026-12-21T00:09:58+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1247,10 +1247,9 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 3,
+    "heavy_brains": 1,
     "providers": [
-      "Aurora",
-      "Google"
+      "Aurora"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1261,7 +1260,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T23:58:47+09:00",
+      "at": "2026-12-21T00:05:21+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
@@ -1271,14 +1270,14 @@
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 72144,
-      "chars": 1109,
+      "ms": 106347,
+      "chars": 1420,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 9715
+          "ms": 13894
         }
       ]
     },
@@ -1430,21 +1429,21 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T00:02:17+09:00",
+    "at": "2026-12-21T00:09:58+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
-        "gemini-36-flash",
+        "gemini-flash-latest",
         "gemini-38-flash",
         "gemini-gemma-4-26b",
-        "openrouter-muse-ember",
-        "aurora-gateway"
+        "gemini-gemma-4-31b",
+        "openrouter-nemotron35-vl"
       ],
       "demoted_count": 5,
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 15,
+      "direct_live": 14,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
@@ -1469,7 +1468,7 @@
       "필터",
       "발행"
     ],
-    "missing": 487,
+    "missing": 491,
     "sample": [
       {
         "file": "live-published.json",
@@ -1484,17 +1483,17 @@
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
+        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
+        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
+        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1780,7 +1779,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 117,
+      "pages": 121,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1794,10 +1793,7 @@
   "content": {
     "total": 4,
     "by_category": {
-      "content": 2,
-      "coupang": 1,
-      "growth": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [

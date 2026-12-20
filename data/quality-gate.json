@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:03:26+09:00",
+  "updated_at": "2026-12-21T00:10:51+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -67,14 +67,14 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 2,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 13,
+      "count": 14,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -87,50 +87,38 @@
   ],
   "counts": {
     "scored": 30,
-    "perfect": 13,
-    "regenerate": 2,
+    "perfect": 14,
+    "regenerate": 1,
     "hold": 0,
     "blocked": 0,
     "done": 15,
     "closed": 0,
-    "repaired": 2,
+    "repaired": 0,
     "discarded": 30
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 2,
+    "completed": 0,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 1,
-    "items": [
-      {
-        "id": "pp-20261221-0002-coup-0-12210001",
-        "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
-        "before": 92,
-        "after": 92
-      },
-      {
-        "id": "pp-20261221-0002-grow-0-12210001",
-        "title": "🛍 AIMarket24 — AI 에이전트·n8n 워크플로 판매 1건 제출 패키지",
-        "before": 94,
-        "after": 100
-      }
-    ]
+    "score_up": 0,
+    "items": []
   },
   "closed": [],
   "regen": [
     {
-      "id": "pp-20261221-0002-coup-0-12210001",
-      "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
+      "id": "pp-20261220-0650-coup-0-12201048",
+      "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
       "platform": "사이트 작업",
       "platform_key": "admin",
       "category": "coupang",
       "actor": "피클",
       "made_by": "나이트",
-      "status": "대기",
+      "status": "ready",
       "score": 92,
       "missing": [
-        "제휴 포맷 미달 — 섹션 제목"
+        "본문 1200자 미만(1152자)",
+        "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
       ],
       "security_ok": true,
       "security": {
@@ -143,38 +131,6 @@
       "reality_ok": true,
       "reality": "ok",
       "reality_findings": [],
-      "stage": "필터",
-      "badge": "[피클] 두뇌→필터",
-      "url": ""
-    },
-    {
-      "id": "pp-20261220-0650-coup-0-12201048",
-      "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
-      "platform": "사이트 작업",
-      "platform_key": "admin",
-      "category": "coupang",
-      "actor": "피클",
-      "made_by": "나이트",
-      "status": "ready",
-      "score": 84,
-      "missing": [
-        "본문 900자 미만(640자)",
-        "본문 링크 1개 — 2개 이상",
-        "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
-      ],
-      "security_ok": true,
-      "security": {
-        "비밀키": 0,
-        "개인정보": 0,
-        "개인생활": 0,
-        "실행코드": 0,
-        "의심URL": 0
-      },
-      "reality_ok": true,
-      "reality": "warn",
-      "reality_findings": [
-        "thin"
-      ],
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
