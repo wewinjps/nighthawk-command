@@ -118,6 +118,8 @@ def channel_report() -> dict:
             "last_ok_url": (last_ok or {}).get("url", ""),
             "last_try_at": (last_any or {}).get("at", ""),
             "last_error": "" if (last_any or {}).get("ok") else ((last_any or {}).get("error") or "")[:160],
+            # 2026-12-20: RSS 자동수입형(DEV.to)은 '차례 대기 중(note)'라 실패가 아니다 — 경보 제외에 쓴다.
+            "last_note": str((last_any or {}).get("note") or "")[:160],
         }
     return out
 
@@ -161,7 +163,11 @@ def build() -> dict:
     if now().hour >= ZERO_AFTER_HOUR:
         zero = [k for k in ready if chans[k].get("sent_today", 0) == 0]
         # '준비(ready) + 자동 업로드' 인데 오늘 한 건도 못 나간 채널 = 파이프가 붙었는데 안 도는 상태
-        real = [k for k in zero if chans[k].get("cap")]     # 하루 상한이 있는 실제 발행 채널만
+        #   단, RSS 자동수입 대기형(DEV.to)은 우리가 보내는 게 아니라 상대가 가져가는 구조라
+        #   '대기 중' 메모가 붙어 있는 오늘의 시도는 경보하지 않는다(2026-12-20).
+        pending_rss = (lambda k: str(chans[k].get("last_note") or "").startswith("RSS 자동수입 대기")
+                       and str(chans[k].get("last_try_at") or "").startswith(now().strftime("%Y-%m-%d")))
+        real = [k for k in zero if chans[k].get("cap") and not pending_rss(k)]     # 하루 상한이 있는 실제 발행 채널만
         if real:
             alerts.append({"key": "ready_but_zero_today", "level": "high",
                            "why": f"키가 연결된 채널인데 오늘 0건: {', '.join(real)} — "
