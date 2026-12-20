@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T20:45:00+09:00",
+ "updated_at": "2026-12-20T20:55:00+09:00",
  "by": "피클(서브에이전트)",
  "window": {
   "from": "2026-12-16",
@@ -25,8 +25,8 @@
   "candidate": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)"
  },
  "counts": {
-  "total": 60,
-  "awaiting_approval": 13
+  "total": 62,
+  "awaiting_approval": 14
  },
  "items": [
   {
@@ -2813,6 +2813,102 @@
    "produced_at": "2026-12-20T20:45:00+09:00",
    "note": "공모 슬로건: 내 생각대로 돌아가는 자원순환 아이디어 공모전. 0원 제작. 온라인 최종 제출 미대행(국민생각함 로그인 필요).",
    "evidence": "deliverables/contests/2026-12-31-자원순환-아이디어/00_공고-검증.md"
+  },
+  {
+   "id": "stellar-hacks-full-orbit-2026",
+   "title": "Stellar Hacks: Full Orbit (Stellar Development Foundation · DoraHacks) — 「GateFlow」 HTTP 402 에이전트 API 결제 게이트웨이",
+   "scope": "global",
+   "organizer": "Stellar Development Foundation (SDF) · DoraHacks",
+   "topic": "Stellar testnet에서 동작하는 HTTP 402 마이크로결제 API 게이트웨이 — 402 청구서(메모=청구서 GF1:…) → Stellar 결제 → tx 해시로 재요청 → 200·영수증. 서명 전 지출 한도 가드(호출당·일일·허용 목적지) AgentWallet, 선불 크레딧(memo GF-TOP), 남은 크레딧 claimable balance 환불(구매자만 claim).",
+   "deadline_iso": "2026-12-29T23:59:00+09:00",
+   "deadline_confirmed": true,
+   "deadline_note": "공식 페이지 'Submission Deadline: December 29, 2026'(시각 미기재) · DoraHacks 카운트다운 2026-12-20 20:20 KST '9 days left' → 늦어도 2026-12-29 23:59 KST로 가정 · 접수 개시 2026-12-14",
+   "prize_krw": 13500000,
+   "prize_text": "총 $10,000 (1위 $3,000 · 2위 $2,000 · 3위 $1,250 · 4위 $1,000 · 5위 $750 · 6~10위 $400씩, XLM 지급)",
+   "fee_krw": 0,
+   "eligibility": "만 18세 이상(거주지 성년) · 제재국(쿠바·이란·북한·시리아·러시아 점령지 등) 거주·시민 아님 · 암호화폐 보유가 불법인 곳 거주 아님 → 한국 거주 성인 개인 적격 · 개인/팀 · 온라인",
+   "deliverables": "공개 Git 저장소(전체 소스+README: 무엇·누구·실행법) · Stellar testnet/mainnet에서 실제 구동(컨트랙트 ID 또는 tx hash) · 실행 명령/라이브 링크 · 데모영상 선택",
+   "submission": "DoraHacks BUIDL 제출 (계정 필요 · 대표 승인 후)",
+   "submission_url": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+   "rights": "참가자 프로젝트 소유권 유지('You keep ownership of your project') · SDF·주최측은 비독점 홍보 라이선스만",
+   "rights_ok": true,
+   "ai_policy": "AI 도구 사용 제한 조항 없음 · 산출물은 Python+stellar-sdk로 직접 작성(오픈소스·공개 API만 사용)",
+   "status": "completed_awaiting_approval",
+   "approval_required": true,
+   "assigned_to": [
+    "새벽엔진",
+    "나이트호크"
+   ],
+   "artifact": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/README.md",
+   "artifact_title": "GateFlow — HTTP 402 metered API payments for AI agents on Stellar (testnet 실동작 · 31 tests · 실제 tx 6건)",
+   "preview": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/results/screenshots/07_claimable_balance_refund.png",
+   "packet": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/",
+   "produced": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/",
+   "produced_at": "2026-12-20T20:45:00+09:00",
+   "next_action": "완성본 — 대표 승인 후 ① 공개 GitHub 저장소 gateflow(MIT) 생성·push(.gateflow/ 제외) ② (선택) 데모영상 업로드 ③ DoraHacks 계정(@jangpyeongse2)으로 BUIDL 제출(마감 2026-12-29 · 12-29 12:00 KST 이전 권장). ⛔ 승인 전 공개 게시·제출 금지.",
+   "source": "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
+   "verified_at": "2026-12-20T20:20:00+09:00",
+   "verified_note": "2026-12-20 DoraHacks 공식 페이지 + Official Rules 원문 확인: 총 $10,000(1위 $3,000)·XLM 지급·접수 12-14~12-29·18+ 제재국 제외·무료(NO PURCHASE OR PAYMENT IS NECESSARY)·참가자 소유권 유지·제출=공개 repo+Stellar 실행 증거(tx hash/contract ID)+실행법·심사 Working 30/Innovation 25/Market fit 25/Code quality 20·제출 기간 내 작업만 점수.",
+   "discovered_at": "2026-12-20T20:15:00+09:00",
+   "discovered_by": "피클(서브에이전트) 해외 글로벌 탐색 (DoraHacks 목록)",
+   "score": 82,
+   "verification": {
+    "tests": "31 passed (python -m pytest -q · offline fake Horizon)",
+    "demo": "PYTHONPATH=src python -m gateflow demo --out results/testnet_run.json (2026-12-20T11:29Z)",
+    "tx_hashes": [
+     "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb",
+     "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1",
+     "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9",
+     "81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875",
+     "ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f",
+     "dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea"
+    ],
+    "accounts": {
+     "seller": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+     "buyer": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E"
+    },
+    "horizon_recheck": "6개 tx 전부 Horizon GET /transactions/<hash> 재조회: successful=true · memo(GF1:… / GF-TOP / GF-REFUND) · ledger 6348xxx 일치. claimable balance는 claim 후 404(소멸) 확인.",
+    "screenshots": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/results/screenshots/ (8장)",
+    "results_json": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/results/testnet_run.json",
+    "db_snapshot": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/gateflow/results/gateway_db_snapshot.json",
+    "submission_text": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/submission/dorahacks-buidl.md",
+    "checklist": "deliverables/contests/2026-12-29-stellar-hacks-full-orbit/submission/submission-checklist.md"
+   },
+   "judge": "자체 검수 — 31 오프라인 테스트 통과 · testnet 실제 tx 6건 Horizon 재확인 · Playwright UI 세션 추가 tx 3건 · 한계 섹션(테스트넷 전용·Soroban 미사용·x402 비호환·XLM 단일 자산) README에 정직 기재"
+  },
+  {
+   "id": "hackthefashion-global-26",
+   "title": "HackTheFashion Global'26 (Clothsy AI try-on API · Devpost) — $5,000",
+   "scope": "global",
+   "organizer": "ClothsyAI (FabricVTON) · Devpost",
+   "topic": "Clothsy AI 가상 피팅(try-on) API를 활용한 쇼핑·스타일링·지속가능 패션 웹/모바일 프로토타입 — 트랙: Try-On Commerce · Styling & Wardrobe · Fashion for Everyone",
+   "deadline_iso": "2027-01-01T08:45:00+09:00",
+   "deadline_confirmed": true,
+   "deadline_note": "공식 Rules: Submission Dec 8 – Dec 31, 2026 11:45 PM UTC (= 2027-01-01 08:45 KST) · Judging 01-01~01-08 · 수상 01-31경",
+   "prize_krw": 6750000,
+   "prize_text": "$5,000 (Winner $2,500 · 1st Runner-up $2,000 · 2nd Runner-up $500)",
+   "fee_krw": 0,
+   "eligibility": "거주지 성년 이상 개인·팀·법인(제재국 거주 제외) · 전세계 · 무료(No purchase necessary) → 한국 거주 성인 개인 적격",
+   "deliverables": "Clothsy AI try-on API 연동 웹/모바일 프로토타입 · 공개(또는 주최측 공유) repo · 1~3분 공개 데모영상(YouTube/Vimeo) · 스크린샷 · 테스트 접근 링크 · 팀 대표",
+   "submission": "Devpost 제출 (대표 승인 후)",
+   "submission_url": "https://hackthefashion-global-26.devpost.com/",
+   "rights": "You keep ownership of your submission (주최측은 비독점 사용 라이선스만)",
+   "rights_ok": true,
+   "ai_policy": "Clothsy AI try-on API 사용 필수 — 무료 100회 크레딧을 Google Form(forms.gle/2vWGy3oZnfDJRQwv8) 신청 후 최대 96h 내 이메일 발급",
+   "status": "blocked_waiting_consent",
+   "approval_required": true,
+   "blocked_reason": "Clothsy 무료 API 키 신청 Google Form이 팀장 실명·전화번호·대학명·국가 등 개인정보 입력을 요구 → 대표 개인정보 제공 결정 대기 (폼 미제출, API 키 없음)",
+   "next_action": "대표 승인 시 Google Form 신청(실명·전화 포함) → API 키 수령(최대 96h) → 프로토타입·데모영상 제작. 마감 2027-01-01 08:45 KST.",
+   "assigned_to": [
+    "새벽엔진",
+    "나이트호크"
+   ],
+   "source": "https://hackthefashion-global-26.devpost.com/",
+   "verified_at": "2026-12-20T20:25:00+09:00",
+   "verified_note": "2026-12-20 Devpost 페이지 + Rules 원문 확인: $5,000(대상 $2,500)·성인 전세계·무료·저작권 유지·Clothsy API 필수(무료 100 try-on)·1~3분 공개 데모영상·제출 12-31 23:45 UTC.",
+   "discovered_at": "2026-12-20T20:15:00+09:00",
+   "discovered_by": "피클(서브에이전트) 해외 글로벌 탐색 (Devpost open API)",
+   "score": 70
   }
  ],
  "excluded": [
@@ -3493,6 +3589,174 @@
    "reason": "2026-12-20 검토 제외 — 대상 300만 원이나 입상작 대한구강보건협회 귀속 및 AI 생성물이 전체 주요 부분 차지 시 제외 규정. 권리·AI 정책 충돌.",
    "excluded_at": "2026-12-20T20:45:00+09:00",
    "excluded_by": "피클(서브에이전트)"
+  },
+  {
+   "title": "GenHacks (Devpost)",
+   "deadline": "2026-12-26",
+   "reason": "2026-12-20 원문 확인: 'open to students age 13 and older, at any level of school · Companies and other professional organizations can't participate' → 학생 한정 → 성인 개인 자격 불가. 상금 CAD 1,050.",
+   "source": "https://genhacks-open.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Syntax Hacks 2026 (Devpost)",
+   "deadline": "2027-01-17",
+   "reason": "2026-12-20 원문 확인: 'All high school and college students 13 years old and older' → 학생 한정. 상금 $9,420.",
+   "source": "https://syntax-hacks-2026.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Cosmo Hacks 2026 (Devpost)",
+   "deadline": "2027-01-18",
+   "reason": "2026-12-20 원문 확인: 'open to students ages 13 and older, including middle school, high school, undergraduate, master’s, and PhD students' → 학생 한정 · 상금 $700.",
+   "source": "https://cosmohacks.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "HackOut! 2027 (Devpost · BranchOut!)",
+   "deadline": "2027-02-01",
+   "reason": "2026-12-20 Rules 확인: 고등학교 9~12학년 재학생 한정 · 2027-01-31까지 재학 유지 → 자격 불가. 총 $3,000.",
+   "source": "https://hackout-branchout.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Hackstead: Winterfest (Devpost)",
+   "deadline": "2026-12-20",
+   "reason": "2026-12-20 Rules 확인: 'You must be 13–18 years old' → 연령 제한 · 마감 12-20 14:00 PST.",
+   "source": "https://hackstead.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Build with AI - PICO Space Program (Devpost)",
+   "deadline": "2027-02-01",
+   "reason": "2026-12-20 페이지 확인: 'Open to individuals 18+ in the US, Canada (excl. Quebec), EU/EEA, UK, Switzerland, Türkiye, …' — 한국 미포함(팀 대표가 자격자여야 함) → 자격 불가. $65,000.",
+   "source": "https://pico-space-program.devpost.com/",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "AWS Partnerships re:Imagined - Agents and Automations Hackathon (Devpost)",
+   "deadline": "2027-01-20",
+   "reason": "2026-12-20 Rules 확인: AWS Partner Network 회원사(APN 연회비 납부·좋은 상태) 재직·위임 직원 한정 → 자격 불가. $40,000.",
+   "source": "https://awspartnerautomation.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "SLAY HACKS (Devpost)",
+   "deadline": "2026-12-25",
+   "reason": "2026-12-20 확인: 주최 'SLAY HACKS Student Community and Organization' · 홈페이지 마감 12-07 vs Devpost 12-25 불일치 · 자격 문구 불명확 → 신뢰 불가 제외. $5,000.",
+   "source": "https://slayy-hacks.devpost.com/",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "ConstructEd 2026 (Devpost)",
+   "deadline": "2026-12-28",
+   "reason": "2026-12-20 Rules 확인: 1st $250 · 2nd $150 · 3rd $100 → 최고상 $350 미만(50만 원 미만) → 제외.",
+   "source": "https://constructed-2026.devpost.com/rules",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Dark Factory Hackathon (Starfield Labs · BAND)",
+   "deadline": "2026-12-22",
+   "reason": "2026-12-20 확인: 18+ 전세계·무료·총 $3,500(Starfield 1위 $1,000·BAND 1위 $750)이나 'BAND Desktop에서 최소 3개 코딩 에이전트 좌석' 필수 + 마감 2026-12-22 02:00 KST(1d 5h) → 이 환경에서 실행 불가.",
+   "source": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zyrelyx Global AI Hackathon (Devpost)",
+   "deadline": "2026-12-31",
+   "reason": "2026-12-20 확인: Devpost 페이지·Rules에 참가 자격 조항이 없음 · 상금 안내에 'cash value represents the amount used to procure the credits'(크레딧 환산) 문구 혼재 · 주최 실체·지급 이력 확인 불가 → 자격·현금성 검증 전 제외. 표기 총 $15,000.",
+   "source": "https://zyrelyx-global-ai-hackathon.devpost.com/",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "CSAI RESEARCH | WINTER 26 (Devpost)",
+   "deadline": "2026-12-31",
+   "reason": "2026-12-20 확인: 자격 조항 미명시 · Cal Poly CS 심사진의 학생 연구 커뮤니티 성격(collegiate club scale·CSAI Journal) · 상금은 $1,000 장학 1명 + Distinction 3명 → 자격 불명확.",
+   "source": "https://csai-research-winter-26.devpost.com/",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU)",
+   "deadline": "2027-01-13",
+   "reason": "2026-12-20 Rules 확인: 'you thereby agree to assign all worldwide rights of copyright in and to such winning solution to Zindi' → 수상작 저작권 양도(절대요건⑥ 위반) → 제외. €25,000 · 24 days left.",
+   "source": "https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zindi AMD Global Physical AI Behavioral Safety Challenge",
+   "deadline": "2027-02-20",
+   "reason": "2026-12-20 확인: Zindi 공통 규칙 — 수상작 저작권 Zindi 양도 조항 → 제외. $10,000 · ~2 months left.",
+   "source": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zindi AI Agents for RAN Challenge by ITU",
+   "deadline": "2027-02-20",
+   "reason": "2026-12-20 확인: Zindi 공통 규칙 — 수상작 저작권 Zindi 양도 조항 → 제외. €30,000.",
+   "source": "https://zindi.world/competitions/ai-agents-for-ran-challenge",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zindi FarmEdge TinyML Challenge by ITU",
+   "deadline": "2027-02-20",
+   "reason": "2026-12-20 확인: Zindi 공통 규칙(저작권 양도) + $1,000 저상금 → 제외.",
+   "source": "https://zindi.world/competitions/farmedge-tinyml-challenge",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Zindi Green Rising Methane Innovation Challenge",
+   "deadline": "2027-01-15",
+   "reason": "2026-12-20 확인: 아직 시작 전('Starts in 26 days') + Zindi 저작권 양도 조항 → 제외. $10,000.",
+   "source": "https://zindi.world/competitions/green-rising-methane-innovation-challenge",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Kaggle Google - Agent Harness on Physical-Engineering's Last Exam",
+   "deadline": "2027-01-06",
+   "reason": "2026-12-20 확인: Kaggle 기존 3건이 blocked_identity(Kaggle 계정 신원인증 필요) · 56개 물리공학 태스크(태스크당 6시간 제한) 에이전트 하네스 — 최상 난도 → 이번 회차 제외.",
+   "source": "https://www.kaggle.com/competitions/physical-engineerings-last-exam",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Hugging Face Competitions (현행 대회 없음)",
+   "deadline": "",
+   "reason": "2026-12-20 확인: 공식 페이지 목록이 2024~25년 RadNLP·China3DV·SnakeCLEF 등으로 정체 — 진행 중 고상금 대회 없음.",
+   "source": "https://huggingface.co/competitions",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "FilmFreeway (전체) — 이번 회차 접근 불가",
+   "deadline": "",
+   "reason": "2026-12-20 확인: Cloudflare 보안 챌린지로 원문 접근 불가(리더 프록시도 차단) → 후보 없음.",
+   "source": "https://filmfreeway.com/festivals",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
+  },
+  {
+   "title": "Devpost 저상금·비현금 open 대회 다수 (2026-12~2027-02 마감)",
+   "deadline": "2027-02-12",
+   "reason": "2026-12-20 Devpost open API 51건 전수 확인 — 상금 $350 미만 또는 비현금: AccessED Hacks($225)·Global Perceive Drawing Challenge($50)·NeuroAI Hackathon($50)·HACKRISE'26(₹1,000)·Inceptrix 3.0(₹0)·InnovArt 2027($0)·CodeTheCure($0)·AI in Finance($0)·AQX Sports Analytics($0)·AGENTRA 2K26($0)·unihacks(학생·$0)·Teens in AI($0·학생) 등 20여 건 → 제외.",
+   "source": "https://devpost.com/api/hackathons?status[]=open",
+   "excluded_at": "2026-12-20T20:55:00+09:00",
+   "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
   }
  ],
  "artifacts": {
@@ -3522,5 +3786,5 @@
   "added": 6,
   "candidates": 6
  },
- "updated_by": "2026-12-20 20:45 — 신규 50만+ 임박 공모전 2건 발굴·제작 완료: ① 2027 SBS문화재단 극본공모 2부작 단막 「대역」 (1/18, 1억) ② 기후에너지환경부 자원순환 국민제안 「분리 없는 페트병」 (12/31, 80만) → completed_awaiting_approval"
+ "updated_by": "2026-12-20 20:55 — 해외 글로벌 미출품 50만+ 발굴·제작: ① Stellar Hacks: Full Orbit(12/29, $10,000) 「GateFlow」 완성본 → completed_awaiting_approval ② HackTheFashion Global'26(1/1 08:45 KST, $5,000) → blocked_waiting_consent(Clothsy 무료 API 키 폼에 실명·전화 필요 → 대표 결정) · 해외 후보 20건 excluded 기록"
 }
