@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:57:31+09:00",
- "day": "2026-12-20",
+ "updated_at": "2026-12-21T00:03:26+09:00",
+ "day": "2026-12-21",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
   "한 채널·한 분야 원칙 — 채널 소유권은 scripts/field_budget.py 한 곳에서 정하고, platform_rate_guard 가 발행 단계에서 막는다.",
@@ -93,7 +93,7 @@
    "role": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
    "lane": "전자책·굿즈·번역 상품 등록 · 스마트스토어",
    "daily_target": 6,
-   "produced_today": 122,
+   "produced_today": 1,
    "sectors": [
     {
      "key": "dbg-ebook",
@@ -156,7 +156,7 @@
    "role": "블로그 · 웹툴 · SEO/제휴 가이드",
    "lane": "네이버 블로그 · 티스토리 · Blogspot(영문) · Medium · Telegraph · DEV.to · Hashnode · IndexNow(색인 핑)",
    "daily_target": 6,
-   "produced_today": 6,
+   "produced_today": 1,
    "sectors": [
     {
      "key": "fa-blog",
@@ -231,9 +231,9 @@
      "daily": 5,
      "gap_min": 20,
      "exec": "자동(공개 API)",
-     "used": 5,
-     "remain": 0,
-     "blocked": "오늘 상한 도달(5/5건) — 내일 다시",
+     "used": 1,
+     "remain": 4,
+     "blocked": "간격 대기 — 00:22 이후 가능(최소 20분)",
      "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"
     },
     {
@@ -275,16 +275,16 @@
      "daily": 5,
      "gap_min": 20,
      "exec": "자동(Pages Direct Upload API)",
-     "used": 2,
-     "remain": 3,
+     "used": 0,
+     "remain": 5,
      "blocked": "",
      "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)"
     }
    ],
    "capacity": {
     "daily": 23,
-    "used": 8,
-    "remain": 15
+    "used": 2,
+    "remain": 21
    },
    "prompt": "믿음 AI — 하루 10건. 블로그 · 웹툴 · SEO/제휴 가이드. 입점처: 영문 Blogger, 티스토리, 네이버 블로그, 웹툴 허브. 기준: 본문 1,500자·링크 3개 이상 공개 글 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -296,7 +296,7 @@
    "role": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
    "lane": "유튜브(Haebom) · 유튜브(해피트리Music) · 유튜브(Elysian) · 유튜브(마음백과) · 인스타그램(릴스) · 틱톡 · 페이스북 · 스레드 · X(트위터) · SNS 묶음 · 핀터레스트",
    "daily_target": 6,
-   "produced_today": 6,
+   "produced_today": 1,
    "sectors": [
     {
      "key": "nh-video",
@@ -327,9 +327,9 @@
      "daily": 1,
      "gap_min": 240,
      "exec": "자동(YouTube API)",
-     "used": 1,
-     "remain": 0,
-     "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+     "used": 0,
+     "remain": 1,
+     "blocked": "",
      "why": "채널당 1일 1편 · 같은 영상 재업로드 금지"
     },
     {
@@ -371,8 +371,8 @@
      "daily": 3,
      "gap_min": 120,
      "exec": "자동(Graph API)",
-     "used": 1,
-     "remain": 2,
+     "used": 0,
+     "remain": 3,
      "blocked": "",
      "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"
     },
@@ -393,9 +393,9 @@
      "daily": 6,
      "gap_min": 120,
      "exec": "자동(Graph API)",
-     "used": 6,
-     "remain": 0,
-     "blocked": "오늘 상한 도달(6/6건) — 내일 다시",
+     "used": 0,
+     "remain": 6,
+     "blocked": "",
      "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지"
     },
     {
@@ -445,8 +445,8 @@
    ],
    "capacity": {
     "daily": 32,
-    "used": 8,
-    "remain": 24
+    "used": 0,
+    "remain": 32
    },
    "prompt": "나이트호크 — 하루 10건. 영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴. 입점처: 유튜브 4채널, 인스타 릴스, 틱톡, 핀터레스트. 기준: 업로드 완료 영상·숏폼·제휴 게시물 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -458,7 +458,7 @@
    "role": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
    "lane": "공모전 접수 · 사이트 작업(가입·링크·점검) · 제안·회신 메일",
    "daily_target": 6,
-   "produced_today": 6,
+   "produced_today": 1,
    "sectors": [
     {
      "key": "dw-contest",
@@ -511,16 +511,16 @@
      "daily": 3,
      "gap_min": 30,
      "exec": "피클(승인 뒤)",
-     "used": 1,
-     "remain": 2,
+     "used": 0,
+     "remain": 3,
      "blocked": "",
      "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"
     }
    ],
    "capacity": {
     "daily": 17,
-    "used": 1,
-    "remain": 16
+    "used": 0,
+    "remain": 17
    },
    "prompt": "새벽엔진 — 하루 10건. 글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지. 입점처: itch.io, 어도비 스톡, POD, 크몽/Fiverr, 공모전 접수처. 기준: 달러 상품·출품 패키지 제출 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   }
@@ -766,17 +766,18 @@
  },
  "field_budget": {
   "schema": 1,
-  "day": "2026-12-20",
-  "updated_at": "2026-12-20T23:57:31+09:00",
+  "day": "2026-12-21",
+  "updated_at": "2026-12-21T00:03:26+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
-  "used_total": 140,
+  "used_total": 4,
   "rule": "분야당 하루 6건 · 총 24건 상한(2026-12-18 #49916·#49930 — 실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "backpressure": {
-   "pending": 2,
+   "pending": 4,
    "limit": 15,
    "by_status": {
-    "대기(피클검수)": 2
+    "대기": 1,
+    "대기(피클검수)": 3
    },
    "limited": false
   },
@@ -799,7 +800,7 @@
     "prize_krw": 39000000,
     "next_action": "완성본 — EP02 「거꾸로 가는 시계」 v5(series_v5/EP02_거꾸로가는시계_1920x1080.mp4, 299.6초·1920×1080 30fps·-15.1 LUFS·무음 0) Drive 교체 완료 · 대표 승인 대기. Dobogó 출품은 EP01 v5(「열두 시의 이름」 314.2초, Drive 1cKlvOsnpYnHETlEB0ab9peZRPigiG7z-) + 시놉시스(02-본편-시놉시스.md v5) 1화 출품이 본선 요건. EP06~08은 Typecast 403 해소 시 tc_seq.py 6 7 8 로 이어서 완성. 2026-12-20 09:05 KST 재확인: Typecast API TTS 여전히 403 UNUSUAL_ACTIVITY_DETECTED(약 10시간 지속, 계정 plan free·잔여 크레딧 4,821로 57세그먼트 1,969자 충분) → 대표 '계속 대기' 선택. 30분 주기 감시 액션(🎬-태엽-검안관-typecast-차단-해제-감시, check.sh=Typecast TTS 1건 프로브) 준비, 등록되면 해제 시 EP06~08 자동 완결.",
     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-    "d_day": "D-10"
+    "d_day": "D-9"
    },
    "rule": "승인 대기 → 제작 순 1순위 · 승인 전 제출·발송·게시 금지"
   },
@@ -821,15 +822,13 @@
     ],
     "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 6건",
     "limit": 6,
-    "used": 122,
-    "remain": 0,
-    "percent": 100,
+    "used": 1,
+    "remain": 5,
+    "percent": 17,
     "by_category": {
-     "content": 118,
-     "storefront": 2,
-     "contest": 2
+     "content": 1
     },
-    "last_at": "2026-12-20T10:38:47+09:00"
+    "last_at": "2026-12-21T00:02:17+09:00"
    },
    {
     "key": "faith",
@@ -846,15 +845,13 @@
     ],
     "kpi": "본문 1,500자·링크 3개 이상 공개 글 6건",
     "limit": 6,
-    "used": 6,
-    "remain": 0,
-    "percent": 100,
+    "used": 1,
+    "remain": 5,
+    "percent": 17,
     "by_category": {
-     "content": 3,
-     "storefront": 1,
-     "contest": 2
+     "content": 1
     },
-    "last_at": "2026-12-20T01:40:08+09:00"
+    "last_at": "2026-12-21T00:02:17+09:00"
    },
    {
     "key": "nighthawk",
@@ -871,15 +868,13 @@
     ],
     "kpi": "업로드 완료 영상·숏폼·제휴 게시물 6건",
     "limit": 6,
-    "used": 6,
-    "remain": 0,
-    "percent": 100,
+    "used": 1,
+    "remain": 5,
+    "percent": 17,
     "by_category": {
-     "coupang": 3,
-     "youtube": 2,
-     "affiliate": 1
+     "coupang": 1
     },
-    "last_at": "2026-12-20T10:50:12+09:00"
+    "last_at": "2026-12-21T00:02:17+09:00"
    },
    {
     "key": "dawn",
@@ -897,15 +892,13 @@
     ],
     "kpi": "달러 상품·출품 패키지 제출 6건",
     "limit": 6,
-    "used": 6,
-    "remain": 0,
-    "percent": 100,
+    "used": 1,
+    "remain": 5,
+    "percent": 17,
     "by_category": {
-     "contest": 2,
-     "growth": 3,
-     "storefront": 1
+     "growth": 1
     },
-    "last_at": "2026-12-20T10:50:12+09:00"
+    "last_at": "2026-12-21T00:02:17+09:00"
    }
   ]
  },
@@ -913,9 +906,9 @@
   "actors": 4,
   "platforms": 25,
   "daily_target": 24,
-  "produced_today": 140,
+  "produced_today": 4,
   "daily_capacity": 78,
-  "used_today": 17,
+  "used_today": 2,
   "subsectors": 6
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."
