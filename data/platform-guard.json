@@ -1,37 +1,20 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T11:28:36+09:00",
+ "updated_at": "2026-12-20T11:39:24+09:00",
  "day": "2026-12-20",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
-  {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 1,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
-   "owner": "daebbang",
-   "owner_name": "대빵",
-   "owner_emoji": "📦",
-   "exec": "피클(로그인)"
-  },
   {
    "key": "devto",
    "label": "DEV.to",
    "daily": 1,
    "gap_min": 120,
-   "used": 0,
-   "remain": 1,
+   "used": 1,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크",
    "owner": "faith",
    "owner_name": "믿음",
@@ -139,6 +122,23 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "자동(YouTube API)"
+  },
+  {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 0,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "daebbang",
+   "owner_name": "대빵",
+   "owner_emoji": "📦",
+   "exec": "피클(로그인)"
   },
   {
    "key": "email",
@@ -415,7 +415,7 @@
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 1
+   "queued": 0
   }
  ],
  "by_owner": [
@@ -424,7 +424,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 8,
-   "used": 5,
+   "used": 6,
    "daily": 18
   },
   {
@@ -454,16 +454,22 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
-  "done": 15,
+  "pending": 0,
+  "done": 16,
   "archived": 2774,
   "archived_this_run": 0
  },
- "today_used": 13,
+ "today_used": 14,
  "today_cap": 65,
  "channels": 22,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-20T11:29:35+09:00",
+   "key": "devto",
+   "id": "pp-20261220-0650-stor-0-12201048",
+   "url": "https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5"
+  },
   {
    "at": "2026-12-20T08:45:47+09:00",
    "key": "facebook",
@@ -529,12 +535,6 @@
    "key": "telegraph",
    "id": "pr-pd-detailpage-copy-12192201",
    "url": "https://telegra.ph/상세페이지-카피-프롬프트-30--문제증거구성FAQ-12-19"
-  },
-  {
-   "at": "2026-12-20T00:03:26+09:00",
-   "key": "instagram",
-   "id": "maeum:mb-shortlife-1214-23",
-   "url": "https://www.instagram.com/p/DhImwWDjBa5/"
   }
  ]
 }

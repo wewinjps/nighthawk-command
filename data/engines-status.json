@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T11:28:21+09:00",
+  "updated_at": "2026-12-20T11:38:57+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 430,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+        "fail": 431,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.304,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T11:19:28+09:00",
+        "last_at": "2026-12-20T11:30:00+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1020.5,
+        "score": -1020.7,
         "rank": 22,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 7471,
         "ok": 35,
-        "fail": 48,
-        "last_error": "보안 위반:개인정보 · 휴대폰 번호",
-        "success_rate": 0.422,
+        "fail": 51,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.407,
         "last_ok_at": "2026-12-20T11:22:00+09:00",
-        "last_at": "2026-12-20T11:22:05+09:00",
+        "last_at": "2026-12-20T11:30:13+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 161.8,
+        "score": 158.1,
         "rank": 14,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1189,9 +1189,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 161.8,
+          "score": 158.1,
           "ms": 6373,
-          "rate": 0.48
+          "rate": 0.477
         },
         {
           "key": "openrouter-nemotron3-nano",
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T11:28:21+09:00",
+    "updated_at": "2026-12-20T11:38:57+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1266,14 +1266,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 4989,
+      "ms": 5073,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 4955
+          "ms": 5047
         }
       ]
     },
@@ -1425,7 +1425,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T11:28:21+09:00",
+    "at": "2026-12-20T11:38:57+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1464,32 +1464,32 @@
       "필터",
       "발행"
     ],
-    "missing": 483,
+    "missing": 484,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
+        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수"
+        "title": "가계부 3칸 템플릿 — 주 5분, 엑셀·노션 두 판"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식"
+        "title": "청약 가점 84점 계산 시트 — 내 점수와 남은 점수"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
+        "title": "주휴수당·연차수당 계산 — 알바생과 사장님 모두 같은 공식"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "상세페이지 카피 프롬프트 30 — 문제·증거·구성·FAQ"
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1778,7 +1778,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 113,
+      "pages": 114,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },

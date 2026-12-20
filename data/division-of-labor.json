@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T11:29:01+09:00",
+ "updated_at": "2026-12-20T11:39:50+09:00",
  "day": "2026-12-20",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -242,9 +242,9 @@
      "daily": 1,
      "gap_min": 120,
      "exec": "자동(API)",
-     "used": 0,
-     "remain": 1,
-     "blocked": "",
+     "used": 1,
+     "remain": 0,
+     "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
      "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크"
     },
     {
@@ -272,8 +272,8 @@
    ],
    "capacity": {
     "daily": 18,
-    "used": 5,
-    "remain": 13
+    "used": 6,
+    "remain": 12
    },
    "prompt": "믿음 AI — 하루 10건. 블로그 · 웹툴 · SEO/제휴 가이드. 입점처: 영문 Blogger, 티스토리, 네이버 블로그, 웹툴 허브. 기준: 본문 1,500자·링크 3개 이상 공개 글 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -500,16 +500,16 @@
      "daily": 3,
      "gap_min": 30,
      "exec": "피클(승인 뒤)",
-     "used": 0,
-     "remain": 3,
-     "blocked": "",
+     "used": 1,
+     "remain": 2,
+     "blocked": "간격 대기 — 11:59 이후 가능(최소 30분)",
      "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"
     }
    ],
    "capacity": {
     "daily": 17,
-    "used": 0,
-    "remain": 17
+    "used": 1,
+    "remain": 16
    },
    "prompt": "새벽엔진 — 하루 10건. 글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지. 입점처: itch.io, 어도비 스톡, POD, 크몽/Fiverr, 공모전 접수처. 기준: 달러 상품·출품 패키지 제출 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   }
@@ -756,16 +756,15 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-20",
-  "updated_at": "2026-12-20T11:29:01+09:00",
+  "updated_at": "2026-12-20T11:39:50+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
   "used_total": 140,
   "rule": "분야당 하루 6건 · 총 24건 상한(2026-12-18 #49916·#49930 — 실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "backpressure": {
-   "pending": 3,
+   "pending": 2,
    "limit": 15,
    "by_status": {
-    "대기": 1,
     "대기(피클검수)": 2
    },
    "limited": false
@@ -905,7 +904,7 @@
   "daily_target": 24,
   "produced_today": 140,
   "daily_capacity": 73,
-  "used_today": 13,
+  "used_today": 15,
   "subsectors": 6
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."
