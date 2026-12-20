@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T20:52:04+09:00",
+  "updated_at": "2026-12-20T21:01:50+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T20:52:04+09:00",
+    "at": "2026-12-20T21:01:50+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 1,
-    "pool_count": 4,
+    "brain_count": 2,
+    "pool_count": 3,
     "fused_by": {
-      "key": null
+      "key": "gemini-gemma-4-26b"
     },
     "verify_score": null,
     "reality_score": null,
-    "ms": 45223,
-    "chars": 1218,
+    "ms": 53218,
+    "chars": 1026,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 9697
+        "ms": 8948
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T21:01:50+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 3,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 53218,
+      "chars": 1026,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 8948
+        }
+      ]
+    },
     {
       "at": "2026-12-20T20:52:04+09:00",
       "ok": true,
@@ -427,28 +449,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 14984
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T18:54:14+09:00",
-      "ok": false,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 5,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": 15,
-      "reality_score": null,
-      "ms": 175712,
-      "chars": 1407,
-      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3279
         }
       ]
     }
