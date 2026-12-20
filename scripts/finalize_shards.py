@@ -811,6 +811,29 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001
         print(f"[finalize] 맥락 기억 갱신 생략({type(exc).__name__}: {exc})")
 
+    # ── 🌍 영문 데일리 가이드 (2026-12-20 신설) — 0원 해외 달러 유입 무인 파이프 ──────────
+    #   하루 1편 영어 가이드를 무료 AI로 써서 /en/guides/<slug>.html · Telegraph(영문) · IndexNow ·
+    #   RSS 피드(→ DEV.to RSS 자동수입) 까지 잇는다. 오늘 이미 했으면 스스로 건너뛴다(멱등).
+    #   만든 페이지는 아래 색인·구매 전환 단계의 `git add en` 이 함께 커밋·푸시한다.
+    try:
+        import en_daily_guide as EG
+        _eg = EG.run()
+        status["en_daily_guide"] = {
+            "ok": bool(_eg.get("ok")), "published": bool(_eg.get("published")),
+            "title": _eg.get("title") or "", "url": _eg.get("url") or "",
+            "telegraph_url": _eg.get("telegraph_url") or "", "engine": _eg.get("engine") or "",
+            "words": _eg.get("words") or 0,
+            "note": _eg.get("skipped") or _eg.get("why") or "",
+            "at": now.isoformat(timespec="seconds"),
+        }
+        if _eg.get("published"):
+            print(f"[finalize] 🌍 영문 데일리 가이드 발행 — {_eg.get('title')} · {_eg.get('url')} · "
+                  f"telegraph {_eg.get('telegraph_url') or '대기'} · {_eg.get('words')}단어")
+        else:
+            print(f"[finalize] 🌍 영문 데일리 가이드 — {_eg.get('skipped') or _eg.get('why') or '이번 회차 없음'}")
+    except Exception as exc:                              # noqa: BLE001 - 실패해도 회차는 계속
+        print(f"[finalize] 영문 가이드 생략({type(exc).__name__}: {exc})")
+
     # ── 4-G. 앞 단계 결과(preflight·브라우저·완제품)를 상태에 함께 남긴다(화면이 한 파일로 본다).
     for key, fname in (("preflight", "preflight.json"), ("browser", "browser-verify.json"),
                        ("deliverables", "deliverables.json")):

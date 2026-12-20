@@ -46,7 +46,7 @@ def cards(obj, out: list[dict]) -> list[dict]:
     return out
 
 
-def test_cards() -> int:
+def _cards_check() -> int:
     n = 0
     for card in cards(vars(P), []):
         n += 1
@@ -65,7 +65,7 @@ def build(slot: int) -> dict:
                            A.load_pop_signatures(), slot_shift=slot)
 
 
-def test_payload() -> dict:
+def _payload_check() -> dict:
     # 2026-12-18 #49916·#49930 — 하루 예산을 다 쓰면(백프레셔 포함) 회차 생산이 0건이어도
     #   금칙어 회귀 검사는 돌아야 한다. 이 검사에서만 회차 생산 칸을 고정으로 채운다.
     #   (생산 호출이 건드리는 실데이터 파일은 끝나면 되돌려 — 검사가 원장을 오염시키지 않는다)
@@ -108,7 +108,7 @@ def test_payload() -> dict:
     return first
 
 
-def test_guard_alive(payload: dict) -> None:
+def _guard_alive_check(payload: dict) -> None:
     """검사기를 끄지 않았는지 — 금칙어를 하나 더 넣으면 실제로 멈춰야 한다."""
     probe = (payload.get("notice") or payload.get("how") or "")[:4]
     if not probe:
@@ -152,11 +152,11 @@ def _side_restore(saved: dict) -> None:
 
 
 def main() -> int:
-    n = test_cards()
+    n = _cards_check()
     side = _side_snapshot()
     try:
-        payload = test_payload()
-        test_guard_alive(payload)
+        payload = _payload_check()
+        _guard_alive_check(payload)
     finally:
         _side_restore(side)
     print(f"[banned-copy] 카드 {n}장 · 금칙어 {len(BANNED)}개 · 실패 {len(fails)}건")

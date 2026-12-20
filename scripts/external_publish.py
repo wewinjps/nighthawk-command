@@ -434,9 +434,16 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
                                   "image": item.get("image") or "",
                                   "category": item.get("category") or "",
                                   "cta": item.get("cta") or []})
+            # RSS 자동수입 대기(DEV.to)는 실패가 아니라 '차례를 기다리는 중'이다 — 알림(파이프 경보)을
+            #   울리지 않도록 error 가 아니라 note 로 남긴다(2026-12-20).
+            _skipnote = str(out.get("skipped") or "")
+            _pending = (not out.get("ok")) and ("RSS 자동수입 대기" in _skipnote)
             entry = {"at": now().isoformat(timespec="seconds"), "channel": ch, "id": item["id"],
                      "title": (item["title"] or "")[:120], "ok": bool(out.get("ok")),
-                     "url": out.get("url", ""), "error": (out.get("error") or out.get("skipped") or "")[:200]}
+                     "url": out.get("url", ""),
+                     "error": "" if _pending else (out.get("error") or out.get("skipped") or "")[:200]}
+            if _pending:
+                entry["note"] = _skipnote[:200]
             if svc:
                 entry.update({"service": svc, "job_id": job_id, "factory_id": factory_id,
                               "funnel_url": tracked})

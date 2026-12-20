@@ -97,7 +97,11 @@ FIELDS: dict[str, dict] = {
         "slots": 1, "gap_min": 20,
         "lane": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
         "sites": ["유튜브 4채널", "인스타 릴스", "틱톡", "핀터레스트", "페이스북", "스레드/X"],
-        "quota": {"youtube": 1, "coupang": 2, "affiliate": 1, "content": 1, "contest": 1},
+        # 2026-12-20 번들 편중 수리: content 칸 1을 쿠팡파트너스로 넘겼다.
+        #   content 를 나이트호크 몫으로 남겨 두면 production_bank 가 그 카드를 대빵 상품으로
+        #   찍어(대빵 content 112건) 대빵 예산을 넘기고, 쿠팡·제휴가 뒤로 밀렸다.
+        #   이제 나이트호크는 자기 레인(영상·쿠팡·제휴·공모전)만 만든다.
+        "quota": {"youtube": 1, "coupang": 3, "affiliate": 1, "contest": 1},
         "kpi": "업로드 완료 영상·숏폼·제휴 게시물 6건",
     },
     "dawn": {
@@ -105,7 +109,9 @@ FIELDS: dict[str, dict] = {
         "slots": 1, "gap_min": 20,
         "lane": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
         "sites": ["itch.io", "어도비 스톡", "POD", "크몽/Fiverr", "공모전 접수처", "Gumroad", "Kickstarter"],
-        "quota": {"contest": 2, "growth": 2, "content": 1, "storefront": 1},
+        # 2026-12-20 번들 편중 수리: content 칸 1을 growth(글로벌 발굴·달러 틈새·B2B)로 넘겼다.
+        #   content 는 대빵·믿음 두 분야만 쓴다(CONTENT_FIELDS) — 새벽엔진은 달러 상품·발굴·공모전만.
+        "quota": {"contest": 2, "growth": 3, "storefront": 1},
         "kpi": "달러 상품·출품 패키지 제출 6건", 
     },
 }
@@ -316,6 +322,20 @@ def _contest_info(now: datetime | None = None) -> dict:
         return {"available": False, "priority": 0, "error": str(exc)[:120]}
 
 
+def allowed_categories(field: str) -> set:
+    """이 분야가 회차 계획에서 받을 수 있는 카테고리 — 번들 편중을 막는 한 겹.
+
+    2026-12-20 수리: content 는 대빵(상품)·믿음(블로그) 두 분야만 쓴다. 나이트호크·새벽엔진이
+    content 칸을 받으면 production_bank 가 그 카드를 대빵 상품으로 찍어 대빵 예산이 100건
+    넘게 새고 정작 자기 레인(쿠팡·제휴·달러 틈새)은 0건이 됐다.
+    """
+    quota = ((FIELDS.get(field) or {}).get("quota") or {})
+    cats = {c for c in quota if c in PRODUCIBLE}
+    if field not in CONTENT_FIELDS:
+        cats.discard("content")
+    return cats
+
+
 def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> str:
     """이 분야가 이번 회차에 채울 카테고리.
 
@@ -325,12 +345,13 @@ def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> 
     rec = (doc.get("fields") or {}).get(field) or {}
     used = rec.get("by_category") or {}
     quota = ((FIELDS.get(field) or {}).get("quota") or {})
-    if prefer and prefer in quota and prefer in PRODUCIBLE:
+    allowed = allowed_categories(field)
+    if prefer and prefer in quota and prefer in allowed:
         if int(quota[prefer]) - int(used.get(prefer) or 0) > 0:
             return prefer
     best, best_left = "", 0
-    for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items():
-        if cat not in PRODUCIBLE:
+    for cat, q in quota.items():
+        if cat not in allowed:
             continue
         if avoid and cat == avoid:
             continue
@@ -342,11 +363,12 @@ def _pick_category(field: str, doc: dict, prefer: str = "", avoid: str = "") -> 
     # 2026-12-17 #46716 — 칸 quota 가 다 찾는데 분야 하루 예상은 남아 있을 때 멈추지 않는다.
     #   (예: 공모전을 오늘 다 만든 뒤 contest 칸이 비면, 남은 12칸이 통째로 놀았다 → 0건.)
     #   남은 예산은 가장 큰 칸에 이어 담는다. 진짜 상한은 '분야 하루 상한(DAILY_PER_FIELD)'이다.
-    spare = [(cat, int(q)) for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items()
-             if cat in PRODUCIBLE and cat != avoid]
+    #   2026-12-20: 이 보충도 자기 레인(allowed) 안에서만 고른다 — content 로 새지 않게.
+    spare = [(cat, int(q)) for cat, q in (FIELDS.get(field) or {}).get("quota", {}).items()
+             if cat in allowed and cat != avoid]
     if not spare:
-        spare = [(cat, int(q)) for cat, q in ((FIELDS.get(field) or {}).get("quota") or {}).items()
-                 if cat in PRODUCIBLE]
+        spare = [(cat, int(q)) for cat, q in (FIELDS.get(field) or {}).get("quota", {}).items()
+                 if cat in allowed]
     return max(spare, key=lambda kv: kv[1])[0] if spare else ""
 
 

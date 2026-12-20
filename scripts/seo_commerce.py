@@ -817,7 +817,9 @@ def sitemap_entries() -> list[dict]:
     add("en/index.html", "0.8", "weekly", {"ko": SITE + "/", "en": SITE + "/en/index.html", "x-default": SITE + "/en/index.html"})
     add("privacy.html", "0.3", "yearly")
     for d, prio, freq in (("shop", "0.9", "weekly"), ("live-tools", "0.7", "weekly"),
-                          ("guides", "0.7", "weekly"), ("deals", "0.6", "weekly"), ("pop-templates", "0.5", "monthly")):
+                          ("guides", "0.7", "weekly"), ("deals", "0.6", "weekly"), ("pop-templates", "0.5", "monthly"),
+                          # 2026-12-20: 영문 데일리 가이드(en/guides/*.html)도 사이트맵에 싣는다
+                          ("en/guides", "0.7", "weekly")):
         base = os.path.join(ROOT, d)
         if not os.path.isdir(base):
             continue

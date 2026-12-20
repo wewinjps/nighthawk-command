@@ -74,7 +74,10 @@ ROBOTS_PATH = os.path.join(ROOT, "robots.txt")
 
 EN_DIR = os.path.join(ROOT, "en")
 EN_HUB_PATH = os.path.join(EN_DIR, "index.html")
-GIT_PATHS = ["live-tools", "guides", "pop-templates", "pop-catalog.html", "sitemap.xml", "robots.txt", "en"]
+GIT_PATHS = ["live-tools", "guides", "pop-templates", "pop-catalog.html", "sitemap.xml", "robots.txt", "en",
+             # 2026-12-20: feed·atom·json 피드가 GIT_PATHS 에서 빼져 있어 매 회차 생성만 되고 커밋되지 않았다
+             #   → 공개 피드는 12-16 에서 멈춘 상태(DEV.to RSS 자동수입도 새 글을 못 받음). 여기에 포함한다.
+             "feed.xml", "atom.xml", "feed.json"]
 
 # ── 개인정보·금칙 표현 정리 ──────────────────────────────────────────────────
 SCRUB = [

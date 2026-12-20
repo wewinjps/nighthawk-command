@@ -126,22 +126,74 @@ def blogger(post: dict) -> dict:
     return {"ok": False, "error": f"HTTP {st} {raw[:180]}"}
 
 
+DEVTO_PUBLIC_FEED = "https://dev.to/feed/moneyarchivelab"
+
+
+def _devto_rss_verify(title: str) -> dict:
+    """DEV.to 공개 피드에서 이 글(제목 앞부분)이 실제로 올라왔는지 확인한다 — 무키.
+
+    왜: DEV.to 는 대시보드의 RSS Import(feed_imports)가 우리 feed.xml 을 걸어 두면
+    2시간 안에 새 글을 자동으로 데려간다(2026-12-15 실적 1건). API 키를 화면에 노출하지 않고,
+    feed.xml 을 회차마다 새로 커밋하면(라이브 발행 GIT_PATHS) DEV.to 가 사실상 자동 발행 채널이 된다.
+    """
+    import xml.etree.ElementTree as ET
+
+    st, raw = _req(DEVTO_PUBLIC_FEED, headers={"User-Agent": "nighthawk-sync/1.0"}, timeout=25)
+    if st != 200 or not raw:
+        return {"ok": False, "skipped": f"DEV.to 피드 HTTP {st}"}
+    try:
+        root = ET.fromstring(raw)
+    except Exception as exc:                             # noqa: BLE001
+        return {"ok": False, "skipped": f"DEV.to 피드 해석 실패: {type(exc).__name__}"}
+    norm = lambda s: "".join(ch for ch in str(s or "").lower() if ch.isalnum())[:24]
+    mine = norm(title)
+    if not mine:
+        return {"ok": False, "skipped": "제목 없음"}
+    for it in (root.findall("./channel/item") or [])[:30]:
+        t = it.findtext("title") or ""
+        if mine and (mine in norm(t) or norm(t) in mine):
+            return {"ok": True, "url": (it.findtext("link") or "").strip(), "via": "rss-import"}
+    return {"ok": False, "skipped": "RSS 자동수입 대기 — feed.xml 갱신분이 DEV.to 에 들어오면 다음 회차에 확인"}
+
+
 def devto(post: dict) -> dict:
+    """DEV.to — ① API 키가 있으면 바로 게시 ② 없으면 RSS 자동수입(무키) 결과를 공개 피드로 확인."""
     key = _env("DEVTO_API_KEY")
     if not key:
-        return {"ok": False, "skipped": "키 없음(DEVTO_API_KEY)"}
+        return _devto_rss_verify(post.get("title") or "")
     st, raw = _req("https://dev.to/api/articles", method="POST",
                    headers={"api-key": key, "Content-Type": "application/json"},
-                   body={"article": {"title": post["title"], "published": False,
+                   body={"article": {"title": post["title"], "published": True,
                                      "body_markdown": post["body"],
                                      "tags": ["ai", "productivity", "automation"]}})
     if st in (200, 201):
         try:
             j = json.loads(raw)
-            return {"ok": True, "url": j.get("url", ""), "draft": True}
+            return {"ok": True, "url": j.get("url", ""), "via": "api"}
         except Exception:                                # noqa: BLE001
-            return {"ok": True, "url": ""}
+            return {"ok": True, "url": "", "via": "api"}
     return {"ok": False, "error": f"HTTP {st} {raw[:180]}"}
+
+
+def facebook(post: dict) -> dict:
+    """Facebook 페이지(머니아카이브랩) — META_ACCESS_TOKEN + FACEBOOK_PAGE_ID (2026-12-13 실게시 검증).
+
+    이미 social_crosspost 가 이 계정으로 하루 6건·2시간 간격 자동 게시 중이다
+    (2026-12-20 오늘 6건). 그동안 어댑터 표에 빠져 있어 '미가동'처럼 보였으므로 등록한다.
+    """
+    if not (_env("META_ACCESS_TOKEN") and _env("FACEBOOK_PAGE_ID")):
+        return {"ok": False, "skipped": "키 없음(META_ACCESS_TOKEN·FACEBOOK_PAGE_ID)"}
+    if HERE not in sys.path:
+        sys.path.insert(0, HERE)
+    try:
+        import social_publish as SP
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": f"social_publish 불러오기 실패: {type(exc).__name__}: {exc}"[:200]}
+    msg = ((post.get("title") or "").strip() + "\n\n" + (post.get("body") or "").strip()).strip()
+    r = SP.facebook_publish(msg[:5000], link=post.get("link") or DEALS, image=post.get("image") or "")
+    if r.get("ok"):
+        return {"ok": True, "url": r.get("url", ""), "post_id": r.get("post_id", "")}
+    return {"ok": False, "error": str(r.get("error") or r.get("skipped") or "facebook 게시 실패")[:200]}
 
 
 def hashnode(post: dict) -> dict:
@@ -341,9 +393,22 @@ def telegraph_edit(token: str, path: str, post: dict) -> dict:
 
 
 def indexnow_key() -> dict:
-    """IndexNow 키 — 비밀이 아니라 '소유 증명용 공개 파일'이다. 저장소 루트의 {key}.txt 로 서빙된다."""
+    """IndexNow 키 — 비밀이 아니라 '소유 증명용 공개 파일'이다. 저장소 루트의 {key}.txt 로 서빙된다.
+
+    2026-12-20 수리: 루트에 키 파일이 둘(e6be…·f38c…)이라 먼저 걸린 f38c 로 쐈더니
+    IndexNow 가 403(UserForbiddedToAccessSite)을 돌려줬다. seo_commerce 가 지금 쓰는
+    INDEXNOW_KEY(e6be…·200 OK 검증)를 먼저 쓰고, 없을 때만 glob 으로 찾는다.
+    """
     import glob
     import re as _re
+    try:
+        import seo_commerce as _SC
+        pk = str(getattr(_SC, "INDEXNOW_KEY", "") or "")
+        fp = os.path.join(ROOT, pk + ".txt")
+        if pk and os.path.isfile(fp):
+            return {"key": pk, "path": pk + ".txt", "file": fp}
+    except Exception:                                     # noqa: BLE001
+        pass
     for path in glob.glob(os.path.join(ROOT, "*.txt")):
         name = os.path.basename(path)
         if _re.fullmatch(r"[0-9a-f]{32}\.txt", name):
@@ -471,14 +536,18 @@ ADAPTERS: dict[str, dict] = {
         "note": "키·OAuth 0건(공개 피드만 읽음) · moneyarchivelab.blogspot.com",
     },
     "devto": {
-        "label": "DEV.to", "kind": "키 1회 연결", "cost": "0원",
-        "requires": ["DEVTO_API_KEY"], "fn": devto,
-        "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
-        "note": ("2026-12-15: 지금은 **RSS 자동수입(무키)** 으로 실제 게시 중이다 — "
-                 "dev.to/dashboard/feed_imports 가 우리 feed.xml 을 구독(Healthy). "
-                 "다만 피드 항목에 본문이 없어 매회 25건이 failed 로 버려지고 있었고, "
-                 "feed.xml·atom.xml·feed.json 에 요약(content_text)을 넣어 고쳤다. "
-                 "API 키는 화면 노출 이력 때문에 쓰지 않는다."),
+        "label": "DEV.to (RSS 자동수입·무키 · API 키 선택)", "kind": "무키 자동수입", "cost": "0원",
+        "requires": [], "fn": devto,
+        "how": "대시보드 RSS Import(feed_imports)가 우리 feed.xml 을 구독 — 회차마다 새 커밋된 글이 ~2시간 안에 자동 게시. API 키(DEVTO_API_KEY)가 있으면 즉시 게시",
+        "note": ("2026-12-20: feed.xml 이 GIT_PATHS 에서 빠져 12-16 이후 커밋이 멈춰 있었다(DEV.to 수입도 1편뿐). "
+                 "feed 를 회차마다 커밋하게 고치고, 어댑터는 API 키 없이도 공개 피드로 실제 게시 여부를 확인한다."),
+    },
+    "facebook": {
+        "label": "Facebook 페이지 (머니아카이브랩)", "kind": "키 연결 완료", "cost": "0원",
+        "requires": ["META_ACCESS_TOKEN", "FACEBOOK_PAGE_ID"], "fn": facebook,
+        "how": "Meta Graph v21 페이지 /feed — Secrets META_ACCESS_TOKEN·FACEBOOK_PAGE_ID (이미 등록됨)",
+        "note": ("2026-12-13 실게시 연결 · social_crosspost 가 하루 6건·2시간 간격으로 자동 게시 중 "
+                 "(2026-12-20 오늘 6건). 어댑터 표에 빠져 미가동처럼 보였다 → 등록."),
     },
     "hashnode": {
         "label": "Hashnode", "kind": "키 1회 연결", "cost": "0원",

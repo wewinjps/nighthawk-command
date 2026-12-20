@@ -7385,6 +7385,25 @@ def build_production(slot: int, now: datetime | None = None) -> list:
         ("growth", GROWTH, GROWTH_TRACKS, "growth"),
     ):
         by_id = {o["id"]: o for o in bank}
+        # 2026-12-20 번들 편중 수리 — 공유 카테고리(storefront·contest·growth) 카드에도 슬롯 주인을 단다.
+        #   예전에는 FIELD_OF 가 카테고리당 마지막 분야 하나만 남아, 같은 회차에 대빵·새벽이 둘 다
+        #   storefront 를 받으면 둘 다 한 분야로 찍혔다(예산은 한쪽만 줄고 한쪽은 넘쳤다).
+        try:
+            _slot_map = (FIELD_SLOTS(cat) or {}) if (FIELD_ENABLED and cat != "content") else {}
+        except Exception:                                  # noqa: BLE001
+            _slot_map = {}
+        slot_fields: list = []
+        for _f, _n in (_slot_map or {}).items():
+            slot_fields.extend([_f] * int(_n or 0))
+        _fcur = [0]
+
+        def _next_field():
+            if _fcur[0] < len(slot_fields):
+                f = slot_fields[_fcur[0]]
+                _fcur[0] += 1
+                return f
+            return None
+
         # 성장 칸은 은행 카드 + 피클 친구추천·글로벌 발굴·지원금 탐색(최대 3)로 구성된다.
         # 2026-12-16: 분야 예산이 작아져(회차 1건 수준) '음수 칸'이 생기지 않게 보정한다.
         extra_growth = min(3, max(0, int(CATEGORY_COUNT.get("growth", 0)))) if cat == "growth" else 0
@@ -7402,7 +7421,10 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                     items.append(card)
             if not need_n:
                 continue
-        elif need_n <= 0:
+        elif need_n <= 0 and cat != "growth":
+            # 2026-12-20 수리: growth 는 need_n 이 0이어도 아래 보강(글로벌 발굴·달러 틈새·지원금·
+            #   친구추천)을 채워야 한다. 예전엔 여기서 continue 해 growth 가 3건 이하인 날에는
+            #   보강 카드가 통째로 건너뛰어졌다(달러 틈새 카드가 영원히 0건이던 원인).
             continue
         if cat in ("content", "storefront") and PB is not None:
             # 상품 은행 — 회차마다 다른 상품이 나오고, 본문은 product_brain 이 상품 설계로 만든다.
@@ -7411,7 +7433,9 @@ def build_production(slot: int, now: datetime | None = None) -> list:
             picked = PB.idea_slice(slot + offset, need_n)
             for o in picked:
                 item = norm.get(o["id"], o)
-                add(item.get("title") or o["title"], item, cat)
+                # 2026-12-20 번들 편중 수리 — storefront 도 슬롯 주인(대빵·새벽 등)을 단다.
+                #   content 는 슬롯 주인이 없어 _next_field()=None → 기본값 대빵.
+                add(item.get("title") or o["title"], item, cat, field=_next_field())
             continue
         if cat == "contest":
             # 마감 지난 카드는 빼고 고른다. 남는 후보가 없을 때만 원래 은행을 쓴다.
@@ -7421,53 +7445,86 @@ def build_production(slot: int, now: datetime | None = None) -> list:
                 bank = [o for o in bank if o["id"] in live]
                 tracks = [(name, [i for i in ids if i in live]) for name, ids in tracks]
                 tracks = [(name, ids) for name, ids in tracks if ids]
-        # 회차마다 분야 순서를 돌려(limit) 뒤쪽 분야도 반드시 나오게 한다.
-        covered, chosen = _cover(tracks, by_id, slot, need_n)
-        if cat == "contest":
-            # 상금·마감·자격·권리 점수로 상위 2건을 자동 focus (2026-12-15 상금몰이 개편).
-            if CP is not None:
+        if need_n > 0:
+            # 회차마다 분야 순서를 돌려(limit) 뒤쪽 분야도 반드시 나오게 한다.
+            covered, chosen = _cover(tracks, by_id, slot, need_n)
+            if cat == "contest":
+                # 상금·마감·자격·권리 점수로 상위 2건을 자동 focus (2026-12-15 상금몰이 개편).
+                if CP is not None:
+                    try:
+                        CP.apply_focus(by_id, now, top=2)
+                    except Exception:                      # noqa: BLE001 - 계산 실패해도 기존 동작 유지
+                        pass
+                # 마감 임박·대표 지시 공모전을 앞세운다.
+                covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
+                chosen = {o["id"] for _, o in covered}
+                # 🏆 dawn 1순위 공모전은 **맨 앞자리** — 일반 콘텐츠보다 먼저, 회차마다 다른 건이 돈다.
+                if DC is not None:
+                    try:
+                        covered, chosen = DC.lead(covered, by_id, chosen, need_n, slot, now)
+                    except Exception:                  # noqa: BLE001 - 연결 실패해도 기존 순서로 돈다
+                        pass
+            for track, o in covered:
+                # 2026-12-14: 고전 수요 카드(TOP1 「…」 수요 → …)는 상품이 아니므로 content 칸에 넣지 않는다.
+                add(track, o, cat, "공모전 패키지" if cat == "contest" else None, field=_next_field())
+            if cat == "contest" and CP is not None and need_n - len(covered) > 0:
+                # 남는 칸도 라운드로빈이 아니라 '고상금 우선' 점수순으로 채운다.
                 try:
-                    CP.apply_focus(by_id, now, top=2)
-                except Exception:                      # noqa: BLE001 - 계산 실패해도 기존 동작 유지
-                    pass
-            # 마감 임박·대표 지시 공모전을 앞세운다.
-            covered = _contest_focus(covered, by_id, tracks, need_n, slot, now)
-            chosen = {o["id"] for _, o in covered}
-            # 🏆 dawn 1순위 공모전은 **맨 앞자리** — 일반 콘텐츠보다 먼저, 회차마다 다른 건이 돈다.
-            if DC is not None:
-                try:
-                    covered, chosen = DC.lead(covered, by_id, chosen, need_n, slot, now)
-                except Exception:                  # noqa: BLE001 - 연결 실패해도 기존 순서로 돈다
-                    pass
-        for track, o in covered:
-            # 2026-12-14: 고전 수요 카드(TOP1 「…」 수요 → …)는 상품이 아니므로 content 칸에 넣지 않는다.
-            add(track, o, cat, "공모전 패키지" if cat == "contest" else None)
-        if cat == "contest" and CP is not None and need_n - len(covered) > 0:
-            # 남는 칸도 라운드로빈이 아니라 '고상금 우선' 점수순으로 채운다.
-            try:
-                rest = CP.rank_excluding(bank, now, chosen, need_n - len(covered))
-            except Exception:                          # noqa: BLE001
-                rest = []
-            for o in rest:
-                add(_track_of(o, tracks), o, cat, "공모전 패키지")
-            chosen |= {o["id"] for o in rest}
-            for o in _fill(bank, need_n - len(covered) - len(rest), slot, salt, chosen):
-                add(_track_of(o, tracks), o, cat)
-        else:
-            for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
-                add(_track_of(o, tracks), o, cat)
+                    rest = CP.rank_excluding(bank, now, chosen, need_n - len(covered))
+                except Exception:                          # noqa: BLE001
+                    rest = []
+                for o in rest:
+                    add(_track_of(o, tracks), o, cat, "공모전 패키지", field=_next_field())
+                chosen |= {o["id"] for o in rest}
+                for o in _fill(bank, need_n - len(covered) - len(rest), slot, salt, chosen):
+                    add(_track_of(o, tracks), o, cat, field=_next_field())
+            else:
+                for o in _fill(bank, need_n - len(covered), slot, salt, chosen):
+                    add(_track_of(o, tracks), o, cat, field=_next_field())
         if cat == "growth":
             # 분야 예산이 허용한 만큼만 보강 카드를 붙인다(예전처럼 회차마다 3장 고정 금지).
-            left = int(CATEGORY_COUNT.get("growth", 0))
-            for label, maker, kind in (
-                ("피클 친구추천", build_referral, "친구추천 팩"),
-                ("🌐 글로벌 무인자동화", build_global_discovery, "글로벌 발굴"),
-                ("지원금·정책 공고", build_funding_scan, "지원금 탐색"),
-            ):
-                if left <= 0:
-                    break
-                add(label, maker(slot, now), "growth", kind, field="dawn")
-                left -= 1
+            # 2026-12-20 — 네 가지 보강(글로벌 발굴·달러 틈새·지원금·친구추천)을 회차(slot)로 돌려
+            #   "달러 틈새 7곳"이 영원히 0건이 되지 않게 한다(예전엔 앞 3개가 매번 차서 4번째가 굶었다).
+            left = int(extra_growth)
+            # 세 갈래(달러 틈새 채널 · 글로벌 발굴 · B2B 영업은행)를 회차 흐름으로 돌린다.
+            #   지원금·친구추천 보강 카드는 TOP50 주제 게이트에서 떨어져 실질 산출 0건이었으므로
+            #   (2026-12-20 실측) 돌리지 않고, 게이트를 통과하는 세 갈래만 쓴다.
+            rot = (int(slot or 0) // 5) % 3
+            keys = ("venue", "global", "b2b")
+            venue_used: set = set()
+            for k in range(left):
+                kindkey = keys[(rot + k) % 3]
+                fld = _next_field() or "dawn"
+                if kindkey == "venue":
+                    spec = None
+                    try:
+                        import revenue_desk as RD2
+                        for s in (RD2.build_venue_cards(slot, now) or []):
+                            if str(s.get("venue_key")) not in venue_used:
+                                spec = s
+                                break
+                    except Exception as _exc:          # noqa: BLE001
+                        print(f"[production] 달러 틈새 카드 건너뜀: {type(_exc).__name__}: {_exc}")
+                    if spec is None:
+                        add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴", field=fld)
+                    else:
+                        venue_used.add(str(spec.get("venue_key")))
+                        add(f"💵 달러 틈새 · {spec.get('venue_key')}", spec, "growth", "달러 틈새", field=fld)
+                elif kindkey == "b2b":
+                    # B2B·제휴 영업(TOP50 테마 판로) 카드 — 마지막 TOP50 게이트를 통과하는 문장으로 만든다.
+                    tg = []
+                    try:
+                        import top50 as _T50
+                        tg = _top50_growth_cards(1, _T50.load(), now)
+                    except Exception:                  # noqa: BLE001
+                        tg = []
+                    if tg:
+                        add(tg[0].get("track") or "TOP50 · 영업", tg[0], "growth",
+                            tg[0].get("kind") or "TOP50 영업", field=fld)
+                    else:
+                        add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴", field=fld)
+                else:
+                    add("🌐 글로벌 무인자동화", build_global_discovery(slot, now), "growth", "글로벌 발굴", field=fld)
             # 피클 홍보 영상/카드 생성 비활성화 (2026-12-12 #32039 대표 지시)
 
     # 유튜브 — 분야 예산이 허용한 만큼만(2026-12-16: 회차 3건 고정 → 하루 10건 안에서).
