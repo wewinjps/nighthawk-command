@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:48:43+09:00",
+  "updated_at": "2026-12-21T00:54:41+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 6473,
         "ok": 62,
-        "fail": 59,
-        "last_error": "",
-        "success_rate": 0.512,
+        "fail": 60,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.508,
         "last_ok_at": "2026-12-21T00:41:24+09:00",
-        "last_at": "2026-12-21T00:41:24+09:00",
+        "last_at": "2026-12-21T00:50:07+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 432.5,
+        "score": 365.1,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1168,7 +1168,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.31,
+      "avg_success_rate": 0.307,
       "healthy": 9,
       "live": 24,
       "top5": [
@@ -1186,9 +1186,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 432.5,
-          "ms": 3911,
-          "rate": 0.628
+          "score": 365.1,
+          "ms": 3989,
+          "rate": 0.565
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T00:48:43+09:00",
+    "updated_at": "2026-12-21T00:54:41+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1261,21 +1261,21 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 4195,
+      "ms": 4534,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 3336
+          "ms": 4520
         }
       ]
     },
@@ -1427,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T00:48:43+09:00",
+    "at": "2026-12-21T00:54:41+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1466,27 +1466,27 @@
       "필터",
       "발행"
     ],
-    "missing": 493,
+    "missing": 495,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서"
+        "title": "무료 웹툴로 반복 업무 줄이기 — 설치 없이 쓰는 계산기 5종"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지"
+        "title": "무료 웹툴로 반복 업무 줄이기 — 설치 없이 쓰는 계산기 5종"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
+        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
+        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지"
       },
       {
         "file": "live-published.json",
@@ -1777,7 +1777,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 123,
+      "pages": 125,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1791,7 +1791,10 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "content": 2,
+      "youtube": 1,
+      "growth": 1,
+      "total": 4
     }
   },
   "rules": [
