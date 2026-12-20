@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T19:47:17+09:00",
+  "updated_at": "2026-12-20T19:54:16+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -254,11 +254,11 @@
         ],
         "avg_ms": 8446,
         "ok": 48,
-        "fail": 1891,
-        "last_error": "",
+        "fail": 1892,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.025,
         "last_ok_at": "2026-12-19T18:50:48+09:00",
-        "last_at": "2026-12-20T11:54:57+09:00",
+        "last_at": "2026-12-20T19:50:22+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 457,
-        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "fail": 458,
+        "last_error": "재시도 1회 후 실패: HTTP 0 TimeoutError: The read operation timed out",
         "success_rate": 0.291,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T19:41:06+09:00",
+        "last_at": "2026-12-20T19:49:20+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1023.7,
+        "score": -1023.8,
         "rank": 25,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6867,
-        "ok": 51,
+        "avg_ms": 6901,
+        "ok": 52,
         "fail": 54,
         "last_error": "",
-        "success_rate": 0.486,
-        "last_ok_at": "2026-12-20T19:41:09+09:00",
-        "last_at": "2026-12-20T19:41:09+09:00",
+        "success_rate": 0.491,
+        "last_ok_at": "2026-12-20T19:50:34+09:00",
+        "last_at": "2026-12-20T19:50:34+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 377.8,
+        "score": 350.7,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1169,9 +1169,9 @@
       "top5": [
         {
           "key": "aurora-gateway",
-          "score": 377.8,
-          "ms": 6123,
-          "rate": 0.684
+          "score": 350.7,
+          "ms": 6688,
+          "rate": 0.685
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1202,7 +1202,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T19:47:17+09:00",
+    "updated_at": "2026-12-20T19:54:17+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1264,14 +1264,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 2843,
+      "ms": 8808,
       "chars": null,
       "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2715
+          "ms": 8674
         }
       ]
     },
@@ -1423,7 +1423,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T19:47:17+09:00",
+    "at": "2026-12-20T19:54:17+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
