@@ -1,26 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T01:19:45+09:00",
+ "updated_at": "2026-12-21T01:29:41+09:00",
  "day": "2026-12-21",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
-  {
-   "key": "youtube",
-   "label": "유튜브(쇼츠 포함)",
-   "daily": 1,
-   "gap_min": 240,
-   "used": 0,
-   "remain": 1,
-   "queued": 1,
-   "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
-   "owner": "nighthawk",
-   "owner_name": "나이트호크",
-   "owner_emoji": "🛰",
-   "exec": "자동(YouTube API)"
-  },
   {
    "key": "devto",
    "label": "DEV.to",
@@ -71,6 +54,23 @@
    "owner_name": "믿음",
    "owner_emoji": "🤖",
    "exec": "피클(로그인)"
+  },
+  {
+   "key": "youtube",
+   "label": "유튜브(쇼츠 포함)",
+   "daily": 1,
+   "gap_min": 240,
+   "used": 0,
+   "remain": 1,
+   "queued": 0,
+   "queue_cap": 2,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
+   "owner": "nighthawk",
+   "owner_name": "나이트호크",
+   "owner_emoji": "🛰",
+   "exec": "자동(YouTube API)"
   },
   {
    "key": "youtube_elysian",
@@ -336,8 +336,8 @@
    "remain": 2,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "01:29",
-   "blocked": "간격 대기 — 01:29 이후 가능(최소 20분)",
+   "next_at": "지금",
+   "blocked": "",
    "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)",
    "owner": "faith",
    "owner_name": "믿음",
@@ -353,8 +353,8 @@
    "remain": 2,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "01:29",
-   "blocked": "간격 대기 — 01:29 이후 가능(최소 20분)",
+   "next_at": "지금",
+   "blocked": "",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -422,7 +422,7 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 1
+   "queued": 0
   },
   {
    "key": "commerce",
@@ -471,7 +471,7 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
+  "pending": 0,
   "done": 14,
   "archived": 2774,
   "archived_this_run": 0

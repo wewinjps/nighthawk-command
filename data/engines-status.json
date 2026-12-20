@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T01:19:08+09:00",
+  "updated_at": "2026-12-21T01:29:04+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -196,7 +196,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 332.1,
-        "rank": 11,
+        "rank": 12,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1030,19 +1030,19 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6564,
-        "ok": 66,
+        "avg_ms": 6563,
+        "ok": 68,
         "fail": 60,
         "last_error": "",
-        "success_rate": 0.524,
-        "last_ok_at": "2026-12-21T01:16:02+09:00",
-        "last_at": "2026-12-21T01:16:02+09:00",
+        "success_rate": 0.531,
+        "last_ok_at": "2026-12-21T01:20:29+09:00",
+        "last_at": "2026-12-21T01:20:29+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 327.5,
-        "rank": 12,
+        "score": 449.5,
+        "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1051,9 +1051,9 @@
       }
     ],
     "order": [
-      "gemini-31-flash-lite",
-      "aurora-gateway",
       "gemini-flash-lite-latest",
+      "aurora-gateway",
+      "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "gemini-gemma-4-26b"
     ],
@@ -1064,8 +1064,8 @@
       "order": [
         "cf-llama31-8b",
         "openrouter-nemotron35-lightning",
-        "gemini-31-flash-lite",
         "aurora-gateway",
+        "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
         "openrouter-muse-ember",
@@ -1168,7 +1168,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.318,
+      "avg_success_rate": 0.323,
       "healthy": 10,
       "live": 24,
       "top5": [
@@ -1185,16 +1185,16 @@
           "rate": 1.0
         },
         {
+          "key": "aurora-gateway",
+          "score": 449.5,
+          "ms": 6166,
+          "rate": 0.758
+        },
+        {
           "key": "gemini-31-flash-lite",
           "score": 332.1,
           "ms": 2271,
           "rate": 0.446
-        },
-        {
-          "key": "aurora-gateway",
-          "score": 327.5,
-          "ms": 6070,
-          "rate": 0.631
         },
         {
           "key": "gemini-flash-lite-latest",
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T01:19:08+09:00",
+    "updated_at": "2026-12-21T01:29:04+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1260,22 +1260,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2026-12-21T01:20:46+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
       "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 93,
       "reality_score": null,
-      "ms": 3441,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 12370,
+      "chars": 1526,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2721
+          "ms": 9897
         }
       ]
     },
@@ -1427,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T01:19:08+09:00",
+    "at": "2026-12-21T01:29:04+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1442,7 +1444,7 @@
     },
     "queue": {
       "direct_live": 13,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1791,9 +1793,7 @@
   "content": {
     "total": 4,
     "by_category": {
-      "storefront": 3,
-      "coupang": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
