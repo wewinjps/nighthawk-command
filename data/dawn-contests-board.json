@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T17:18:56+09:00",
+ "updated_at": "2026-12-20T17:20:09+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 58,
-  "priority": 20,
+  "priority": 21,
   "awaiting_approval": 18,
-  "ready_for_creation": 0,
+  "ready_for_creation": 1,
   "blocked": 7,
   "done": 23,
   "by_status": {
@@ -18,7 +18,8 @@
    "blocked_identity": 4,
    "blocked_account": 1,
    "ready_for_submission": 2,
-   "candidate": 8
+   "candidate": 7,
+   "ready_for_creation": 1
   },
   "unassigned_priority": 0
  },
@@ -27,8 +28,8 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 3,
-   "ready_for_creation": 0,
+   "assigned": 4,
+   "ready_for_creation": 1,
    "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
@@ -104,7 +105,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T17:18:56+09:00",
+ "generated_at": "2026-12-20T17:20:09+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -530,7 +531,7 @@
    "from": "2026-12-16",
    "to": "2027-02-28"
   },
-  "candidates": 8,
+  "candidates": 7,
   "scout": {
    "at": "2026-12-20T17:16:30+09:00",
    "sources": 32,
@@ -953,6 +954,26 @@
    "award_score": 77.0,
    "award_grade": "A",
    "focus_selected": false
+  },
+  {
+   "id": "sangju-festival-idea-2027",
+   "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-15T18:00:00+09:00",
+   "d_day": "D-26",
+   "prize_krw": 60000000,
+   "prize_text": "총 6,000만 원 (대상 3,000만 · 최우수 2,000만 · 우수 1,000만)",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "저작재산권 양도·2차 PPT 발표 조건 대표 확인 후 제작 여부 결정",
+   "packet": "",
+   "award_score": 84.3,
+   "award_grade": "S",
+   "focus_selected": false
   }
  ],
  "focus_selection": {
@@ -1020,6 +1041,17 @@
     "grade": "S",
     "deadline_iso": "2027-01-17T23:59:00+09:00",
     "prize_krw": 20000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "sangju-festival-idea-2027",
+    "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
+    "award_score": 84.3,
+    "grade": "S",
+    "deadline_iso": "2027-01-15T18:00:00+09:00",
+    "prize_krw": 60000000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -1179,7 +1211,7 @@
     "deprioritized": true
    }
   ],
-  "total": 20,
+  "total": 21,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1502,16 +1534,6 @@
    ],
    "deadline_iso": "2027-01-13T23:59:00+09:00",
    "d_day": "D-24"
-  },
-  {
-   "id": "sangju-festival-idea-2027",
-   "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
-   "status": "candidate",
-   "status_label": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "why": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)",
-   "assigned_to": [],
-   "deadline_iso": "2027-01-15T18:00:00+09:00",
-   "d_day": "D-26"
   },
   {
    "id": "flick-ai-film-festival-2027",
