@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:54:41+09:00",
+  "updated_at": "2026-12-21T00:59:32+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T00:54:41+09:00",
+    "updated_at": "2026-12-21T00:59:32+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1260,22 +1260,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
+      "at": "2026-12-21T00:55:56+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 4534,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 19032,
+      "chars": 1707,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 4520
+          "ms": 17773
         }
       ]
     },
@@ -1427,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T00:54:41+09:00",
+    "at": "2026-12-21T00:59:32+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1441,12 +1443,12 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 12,
-      "waiting_login": 0,
+      "direct_live": 11,
+      "waiting_login": 3,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 0,
+    "blocked_login": 1,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
@@ -1791,10 +1793,7 @@
   "content": {
     "total": 4,
     "by_category": {
-      "content": 2,
-      "youtube": 1,
-      "growth": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
