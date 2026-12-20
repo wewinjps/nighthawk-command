@@ -1,29 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T18:54:29+09:00",
+  "updated_at": "2026-12-20T18:59:41+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
+    "at": "2026-12-20T18:59:41+09:00",
     "ok": true,
-    "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-    "brain_count": 1,
-    "pool_count": 1,
-    "fused_by": null,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 4,
+    "fused_by": {
+      "key": "gemini-gemma-4-26b"
+    },
     "verify_score": null,
     "reality_score": null,
-    "ms": 15179,
-    "chars": null,
-    "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+    "ms": 64195,
+    "chars": 1164,
+    "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 14984
+        "ms": 3067
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T18:59:41+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 4,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 64195,
+      "chars": 1164,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 3067
+        }
+      ]
+    },
     {
       "at": null,
       "ok": true,
@@ -428,28 +452,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
           "ms": 1382
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T16:31:25+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 3,
-      "fused_by": {
-        "key": "gemini-gemma-4-26b"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 110859,
-      "chars": 1250,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 4110
         }
       ]
     }
