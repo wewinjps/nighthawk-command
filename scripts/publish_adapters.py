@@ -109,11 +109,35 @@ def finalize(md: str, title: str = "", link: str = DEALS) -> dict:
 
 
 # ── 어댑터 ───────────────────────────────────────────────────────────────────
+def _google_bearer() -> str:
+    """Google OAuth 액세스 토큰 — ① 정적 GOOGLE_OAUTH_TOKEN(1시간 만료) ② 리프레시 토큰으로 매번 새 토큰.
+    2026-12-20: Blogger API v3 사용 설정 완료 · OAuth 동의(blogger scope) 뒤 발급되는
+    GOOGLE_REFRESH_TOKEN(+GOOGLE_CLIENT_ID/SECRET 또는 YOUTUBE_CLIENT_ID/SECRET)으로 자동 갱신한다."""
+    tok = _env("GOOGLE_OAUTH_TOKEN", "BLOGGER_OAUTH_TOKEN")
+    if tok:
+        return tok
+    rt = _env("GOOGLE_REFRESH_TOKEN", "BLOGGER_REFRESH_TOKEN")
+    cid = _env("GOOGLE_CLIENT_ID", "YOUTUBE_CLIENT_ID")
+    csec = _env("GOOGLE_CLIENT_SECRET", "YOUTUBE_CLIENT_SECRET")
+    if not (rt and cid and csec):
+        return ""
+    st, raw = _req("https://oauth2.googleapis.com/token", method="POST",
+                   headers={"Content-Type": "application/x-www-form-urlencoded"},
+                   body=urllib.parse.urlencode({"client_id": cid, "client_secret": csec,
+                                                "refresh_token": rt, "grant_type": "refresh_token"}).encode())
+    if st == 200:
+        try:
+            return str(json.loads(raw).get("access_token") or "")
+        except Exception:                                    # noqa: BLE001
+            return ""
+    return ""
+
+
 def blogger(post: dict) -> dict:
     blog_id = _env("BLOGGER_BLOG_ID")
-    token = _env("GOOGLE_OAUTH_TOKEN", "BLOGGER_OAUTH_TOKEN")
+    token = _google_bearer()
     if not (blog_id and token):
-        return {"ok": False, "skipped": "키 없음(BLOGGER_BLOG_ID·GOOGLE_OAUTH_TOKEN)"}
+        return {"ok": False, "skipped": "키 없음(BLOGGER_BLOG_ID·GOOGLE_OAUTH_TOKEN 또는 GOOGLE_REFRESH_TOKEN)"}
     url = f"https://www.googleapis.com/blogger/v3/blogs/{blog_id}/posts/"
     args = urllib.parse.urlencode({"isDraft": "false"} if os.environ.get("PUBLISH_IMMEDIATE") else {"isDraft": "true"})
     # 2026-12-16: 본문을 <pre> 로 감싸 보내면 마크다운·이미지가 글자로 나온다 → HTML 로 렌더해 보낸다.
@@ -755,9 +779,11 @@ ADAPTERS: dict[str, dict] = {
     },
     "blogger": {
         "label": "Google Blogger", "kind": "키 1회 연결", "cost": "0원",
-        "requires": ["BLOGGER_BLOG_ID", "GOOGLE_OAUTH_TOKEN"], "fn": blogger,
-        "how": "Secrets 에 블로그 ID·OAuth 토큰을 넣으면 초안으로 자동 발행",
-        "note": "Google 계정 1개로 100개 블로그까지 무료 · 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
+        "requires": ["BLOGGER_BLOG_ID", "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"], "fn": blogger,
+        "how": "Secrets 에 블로그 ID(1279264845123114658)·Google OAuth(리프레시 토큰)를 넣으면 자동 발행 — 액세스 토큰은 매번 자동 발급",
+        "note": ("2026-12-20: Blogger API v3 사용 설정 완료 · blogId 확인 · 남은 것은 Google OAuth 동의 1회"
+                 "(scope https://www.googleapis.com/auth/blogger). 테스트 모드라 refresh token 7일 만료 → 7일마다 재동의"
+                 " 또는 앱 게시(브랜딩 필요). 지금은 메일 게시(blogger_mail)로 이미 돌아간다"),
     },
     "blogger_mail": {
         "label": "Blogger 메일 게시 + 피드 확인", "kind": "무키 즉시 가동", "cost": "0원",

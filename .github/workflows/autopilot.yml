@@ -65,6 +65,8 @@ env:
   HASHNODE_PUBLICATION_ID: ${{ secrets.HASHNODE_PUBLICATION_ID }}
   BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
   GOOGLE_OAUTH_TOKEN: ${{ secrets.GOOGLE_OAUTH_TOKEN }}
+  # 2026-12-20: Blogger API v3 사용 설정 완료 · OAuth 동의 1회 뒤 refresh token 으로 액세스 토큰 자동 갱신
+  GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
   # 2026-12-15: Telegraph 토큰은 Secrets 에 이미 있었지만 **이 env 목록에 이름이 없어**
   #   러너에서는 늘 빈 값이었고, 어댑터는 영원히 '대기(키 필요)'로 남았다(실제 외부 발행 0건의 원인 중 하나).
   #   Secrets 에 있는 키는 반드시 여기 이름을 적어야 프로세스에 도달한다.
