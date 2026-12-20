@@ -1,29 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T19:04:44+09:00",
+  "updated_at": "2026-12-20T19:10:03+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "brain_count": null,
-    "pool_count": null,
-    "fused_by": null,
-    "verify_score": null,
+    "at": "2026-12-20T19:10:03+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 4,
+    "fused_by": {
+      "key": "gemini-gemma-4-26b"
+    },
+    "verify_score": 73,
     "reality_score": null,
-    "ms": 2994,
-    "chars": null,
-    "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+    "ms": 40824,
+    "chars": 937,
+    "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 2970
+        "ms": 2282
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-20T19:10:03+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 4,
+      "fused_by": {
+        "key": "gemini-gemma-4-26b"
+      },
+      "verify_score": 73,
+      "reality_score": null,
+      "ms": 40824,
+      "chars": 937,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 2282
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -426,28 +450,6 @@
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
           "ms": 1743
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T16:51:21+09:00",
-      "ok": false,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 6,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 65,
-      "reality_score": null,
-      "ms": 20976,
-      "chars": 872,
-      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1524
         }
       ]
     }
