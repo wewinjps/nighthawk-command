@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T01:58:43+09:00",
+  "updated_at": "2026-12-21T02:10:16+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 454.0,
-        "rank": 10,
+        "rank": 11,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1030,19 +1030,19 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6563,
-        "ok": 68,
+        "avg_ms": 6582,
+        "ok": 72,
         "fail": 60,
         "last_error": "",
-        "success_rate": 0.531,
-        "last_ok_at": "2026-12-21T01:20:29+09:00",
-        "last_at": "2026-12-21T01:20:29+09:00",
+        "success_rate": 0.545,
+        "last_ok_at": "2026-12-21T02:00:46+09:00",
+        "last_at": "2026-12-21T02:00:46+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
-        "health": "주의",
-        "score": 449.5,
-        "rank": 11,
+        "health": "양호",
+        "score": 477.5,
+        "rank": 10,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1063,8 +1063,8 @@
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
         "cf-llama31-8b",
-        "openrouter-nemotron35-lightning",
         "aurora-gateway",
+        "openrouter-nemotron35-lightning",
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
@@ -1111,8 +1111,8 @@
           "openrouter-lfm3"
         ],
         "2": [
-          "openrouter-nemotron35-lightning",
           "aurora-gateway",
+          "openrouter-nemotron35-lightning",
           "openrouter-muse-ember",
           "cf-llama33-70b",
           "groq-gptoss-120b",
@@ -1168,7 +1168,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.323,
+      "avg_success_rate": 0.326,
       "healthy": 10,
       "live": 24,
       "top5": [
@@ -1179,16 +1179,16 @@
           "rate": 1.0
         },
         {
+          "key": "aurora-gateway",
+          "score": 477.5,
+          "ms": 6928,
+          "rate": 0.824
+        },
+        {
           "key": "openrouter-nemotron35-lightning",
           "score": 454.0,
           "ms": 4921,
           "rate": 1.0
-        },
-        {
-          "key": "aurora-gateway",
-          "score": 449.5,
-          "ms": 6166,
-          "rate": 0.758
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T01:58:43+09:00",
+    "updated_at": "2026-12-21T02:10:16+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1260,24 +1260,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-21T01:50:30+09:00",
+      "at": null,
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
       "brain_count": 1,
       "pool_count": 1,
-      "fused_by": {
-        "key": null
-      },
-      "verify_score": 95,
+      "fused_by": null,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 4738,
-      "chars": 1784,
-      "note": "",
+      "ms": 4658,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 3450
+          "ms": 3732
         }
       ]
     },
@@ -1429,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T01:58:43+09:00",
+    "at": "2026-12-21T02:10:16+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1444,7 +1442,7 @@
     },
     "queue": {
       "direct_live": 13,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1793,7 +1791,9 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "contest": 1,
+      "growth": 2,
+      "total": 3
     }
   },
   "rules": [
