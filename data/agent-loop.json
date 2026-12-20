@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T00:21:41+09:00",
+ "updated_at": "2026-12-21T00:30:41+09:00",
  "run": {
-  "id": "50642660513",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50642660513",
+  "id": "50643747576",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50643747576",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,37 +26,32 @@
    "title": "AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 원두 종류·배전도 표기부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 100,
+   "retries": 101,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 aurora-gateway · 94→94"
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "본문 1200자 미만(1061자)",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "aurora-gateway",
     "critic_engine": null,
-    "verifier": "aurora-gateway",
-    "score_draft": 94,
-    "score_after": 94,
-    "gain": 0,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
     "revised": false,
-    "ms": 14234
+    "ms": 34295
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "at": "2026-12-20T19:10:03+09:00",
-   "after": 88,
-   "why": "본문 900자 미만(729자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
-  },
   {
    "id": "pp-20261220-0650-coup-0-12201048",
    "at": "2026-12-20T19:18:52+09:00",
@@ -290,6 +285,12 @@
    "at": "2026-12-21T00:21:41+09:00",
    "after": 92,
    "why": "제휴 포맷 미달 — 섹션 제목"
+  },
+  {
+   "id": "pp-20261220-0650-coup-0-12201048",
+   "at": "2026-12-21T00:30:41+09:00",
+   "after": 92,
+   "why": "본문 1200자 미만(1061자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
   }
  ],
  "retries": {
@@ -360,14 +361,14 @@
   "pp-20261219-1210-cont-0-12192008": 5,
   "pp-20261219-1214-cont-0-12192008": 3,
   "pp-20261220-0008-coup-0-12200008": 14,
-  "pp-20261220-0650-coup-0-12201048": 100,
+  "pp-20261220-0650-coup-0-12201048": 101,
   "pp-20261221-0002-coup-0-12210001": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 267,
+   "count": 268,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-21T00:05:21+09:00"
+   "last": "2026-12-21T00:30:41+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 229,
@@ -425,5 +426,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 14.3
+ "secs": 34.3
 }
