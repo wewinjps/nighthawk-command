@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T12:15:20+09:00",
-  "by": "피클(서브에이전트) 2026-12-20 — 착한꽃배달·왕건카레 v2 비주얼 개편",
+  "updated_at": "2026-12-20T12:22:00+09:00",
+  "by": "피클(서브에이전트) 2026-12-20 — 착한꽃배달 v4 화환 리본 인쇄·왕건카레 v4 실사·CM송",
   "window": {
     "from": "2026-12-16",
     "to": "2027-02-28"
@@ -361,9 +361,9 @@
       "artifact": "deliverables/contests/2027-01-10-goodflower-cmsong/04_영상/out/착한전국꽃배달_AI_CM송_숏폼_FINAL.mp4",
       "next_action": "완성본(영상·CM송·contact_sheet·제출문안) 확보 — 대표 승인 후 SNS 4채널 업로드(최소 6개월 공개 유지) + 오코콘 접수 URL 제출. ⛔ 승인 전 게시·제출 금지.",
       "source": "https://con.okko.kr/campaign.php?code=flower",
-      "artifact_title": "착한전국꽃배달 AI CM송 숏폼 FINAL v3 시네마틱 (50.10초 · 1080×1920 · 30fps · 128BPM 트로트 댄스)",
+      "artifact_title": "착한전국꽃배달 AI CM송 숏폼 FINAL v4 (50.10초 · 1080×1920 · 30fps · 128BPM 트로트 댄스 · 화환 왼쪽 리본 브랜드 인쇄)",
       "produced": "deliverables/contests/2027-01-10-goodflower-cmsong/",
-      "produced_at": "2026-12-20T10:55:00+09:00",
+      "produced_at": "2026-12-20T12:18:00+09:00",
       "preview": "deliverables/contests/2027-01-10-goodflower-cmsong/04_영상/out/contact_sheet.jpg",
       "contact_sheet": "deliverables/contests/2027-01-10-goodflower-cmsong/04_영상/out/contact_sheet.jpg",
       "packet": "deliverables/contests/2027-01-10-goodflower-cmsong/",
@@ -376,17 +376,19 @@
         "fps": 30,
         "loudness_lufs": -15.1,
         "true_peak_dbfs": -1.1,
-        "size_bytes": 33608090,
+        "size_bytes": 33933607,
         "audio": "03_음원/goodflower_cm_v4.mp3 (50.088s)",
         "qa": "05_검수-체크리스트.md",
         "required_lyrics": "착한전국꽃배달·삼만팔천원부터(38,000원)·일육팔팔에 팔구삼사(1688-8934) 충족",
         "note": "내장 music 생성물 상업적 이용 라이선스 증빙은 제출 전 준비 필요",
-        "visual_revision": "v3 (2026-12-20 오전, 최종) — 「태엽 검안관」식 시네마틱 필름 룩: 골든아워 광선·림라이트의 새 인물·배달 컷 7장(h01~h07, 내장 images) + v2 비인물 4컷 시네마틱 그레이딩(딥그린 섀도·웜골드·블룸·비네트·그레인). 잔여 4컷 무료 재생성(CF 429·HF flux 품질 미달) 후 그레이딩 통일안 채택",
+        "visual_revision": "v4 (2026-12-20 정오, 최종) — v3 시네마틱 필름 룩 유지 + 화환 컷 3컷(25.3s 축하·30.5s 근조·37.0s 축하) 왼쪽 리본에 '착한전국꽃배달'+'1688-8934' 인쇄 합성(리본 기울기·원근·재질·음영·주름에 맞춘 multiply 합성, 0원 PIL/OpenCV). 기존 지움 자국 클린업, 근조화환은 카드 크롭 확대(95~700·800px·전체 리본 노출) 및 배경 호실 표지판 벽면 클론 정리",
         "ai_tools": "캡틴 AI(donjul-api)·Pickle 내장 music(음원 v4)·Pickle 내장 images(시네마틱 컷 7장)·Python/FFmpeg(Pillow 시네마틱 그레이딩)",
-        "drive_links": "폴더 https://drive.google.com/drive/folders/1qwfzFoCMoQVsfE8txmro75q5IGaOVEhJ · 영상 https://drive.google.com/file/d/1-XijtOARy7U8Sr8zpFyJ2twaR3XwIwuA/view · contact_sheet https://drive.google.com/file/d/1P1bZNMmlk7TbRJExgCs4COlKYDdzBGf9/view"
+        "drive_links": "폴더 https://drive.google.com/drive/folders/1qwfzFoCMoQVsfE8txmro75q5IGaOVEhJ · 영상 https://drive.google.com/file/d/1-XijtOARy7U8Sr8zpFyJ2twaR3XwIwuA/view · contact_sheet https://drive.google.com/file/d/1P1bZNMmlk7TbRJExgCs4COlKYDdzBGf9/view",
+        "ribbon_print": "왼쪽 리본 3컷 모두 인쇄: 세로 명조 '착한전국꽃배달' + '1688-8934' (assets_v4/ribbon_congrats.jpg·ribbon_mourning.jpg, make_ribbon_v4.py)",
+        "backup": "04_영상/out/v3_backup/ (v3 MP4·contact_sheet·subs.ass·audio_norm.wav 보존)"
       },
-      "updated_note": "2026-12-20 10:55 KST — 추가 지시(태엽처럼 영화 같은 1등작) 반영 v3 시네마틱 필름 룩 재렌더, Drive 영상·contact_sheet v3 교체(파일 ID 동일), README Doc 갱신",
-      "updated_at": "2026-12-20T10:55:00+09:00"
+      "updated_note": "2026-12-20 12:22 KST — 대표 확인(화환 3컷 왼쪽 리본에 '착한전국꽃배달'+'1688-8934' 인쇄) 반영 v4 재빌드. v3 백업 보존, Drive 영상·contact_sheet v4 교체(파일 ID 동일), README·06_제출문안 Doc 갱신",
+      "updated_at": "2026-12-20T12:22:00+09:00"
     },
     {
       "id": "sme-shortform-2026-ongoing",
@@ -875,9 +877,9 @@
       "source": "https://linkareer.com/activity/371109",
       "verified_at": "2026-12-16T22:20:19+09:00",
       "verified_note": "링커리어 공고 + 주최 담당자 Q&A(참가 자격 확대) 확인 · 2026-12-16",
-      "artifact_title": "왕건카레 AI 숏폼 FINAL v3 시네마틱 (32.00초 · 1080×1920 · 30fps · 캐릭터 0컷 · 실사 푸드 CF)",
+      "artifact_title": "왕건카레 AI 숏폼 FINAL v4 실사·CM송 (32.00초 · 1080×1920 · 30fps · AI 이미지 0컷 · 공식 실사+CM송+내레이션)",
       "produced": "deliverables/contests/2027-01-11-wanggeon-curry/",
-      "produced_at": "2026-12-20T10:55:00+09:00",
+      "produced_at": "2026-12-20T12:10:00+09:00",
       "contact_sheet": "deliverables/contests/2027-01-11-wanggeon-curry/04_영상/out/contact_sheet.jpg",
       "drive_url": "https://drive.google.com/drive/folders/1t60Hi_PWVsS2uVF8fqGjdAqVIeD9Qqni",
       "drive_folder": "https://drive.google.com/drive/folders/1t60Hi_PWVsS2uVF8fqGjdAqVIeD9Qqni",
@@ -886,19 +888,25 @@
         "duration_s": 32.0,
         "resolution": "1080x1920",
         "fps": 30,
-        "loudness_lufs": -15.3,
-        "true_peak_dbfs": -0.8,
-        "size_bytes": 38688671,
+        "loudness_lufs": -14.3,
+        "true_peak_dbfs": -1.3,
+        "size_bytes": 38200054,
         "qa": "04_검수-체크리스트.md",
-        "brand_logo": "공식 로고 좌상단 상시(14컷)+엔드카드(엠블럼·글자) · 원본 PNG 변형 없음",
+        "brand_logo": "공식 로고 좌상단 상시(13컷)+엔드카드(엠블럼·글자) · 원본 PNG 변형 없음 · 부드러운 섀도",
         "hashtags": "@wanggeon_curry #왕건카레AI공모전 #왕건카레 엔드카드+캡션",
         "length_rule": "공식 포스터·링커리어·구글폼 모두 분량 제한 없음(기존 JSON의 세로 1분/가로 30초 표기는 오류로 정정)",
-        "ai_tools": "캡틴 AI(donjul-api)·Pickle 내장 images(푸드 매크로 8컷+금운문 배경, v3 그레이딩)·자체 합성 BGM(np/ffmpeg)·Python/FFmpeg",
-        "visual_revision": "v3 (2026-12-20 오전, 최종) — 「태엽 검안관」식 시네마틱 필름 룩 그레이딩(딥 섀도·웜 골드·대비 1.12·블룸·비네트 0.34·그레인 2.0)을 AI 푸드 9컷·공식 메뉴 크롭 3컷에 통일. 캐릭터 0컷 유지. 무료 재생성 경로(CF 429·HF flux 품질 미달) 확인 후 v2 자산 그레이딩 채택",
-        "drive_links": "폴더 https://drive.google.com/drive/folders/1t60Hi_PWVsS2uVF8fqGjdAqVIeD9Qqni · 영상 https://drive.google.com/file/d/1cf37vGk3ffuAY2U5h5dy7WR-C_aiXDrM/view · contact_sheet https://drive.google.com/file/d/1iV2XGz4HFDHN4e52pirh9t3rLMWMBJsO/view"
+        "ai_tools": "캡틴 AI(donjul-api) 기획·Pickle 내장 music(보컬 CM송 wg_cm_v7 31.344s)·Pickle 내장 speech(한국어 내레이션 2문장, ko-kr-assistant-5)·Python/FFmpeg — AI 이미지 0컷(공식 실사만 사용)",
+        "visual_revision": "v4 (2026-12-20 정오, 최종) — 대표 지시('가짜 같은 AI 카레 빼고 실제 메뉴·매장으로', '큼지막·작게 자막', '화환처럼 CM송') 반영. AI 카레 컷 전면 제거(AI 이미지 0컷): 공식 초고해상도 실사 메뉴 3종(9:16 크롭 6컷+골드 프레임 한 상 카드 3컷)·실제 신촌본점 외관/간판(낮·밤)/내부(곤룡포)·공식 로고만으로 14컷 재구성. 전용 CM송(128BPM K-트로트 퓨전 31.34s)+한국어 내레이션 2문장 조합, 기존 자체 합성 국악 BGM 대체",
+        "drive_links": "폴더 https://drive.google.com/drive/folders/1t60Hi_PWVsS2uVF8fqGjdAqVIeD9Qqni · 영상 https://drive.google.com/file/d/1cf37vGk3ffuAY2U5h5dy7WR-C_aiXDrM/view · contact_sheet https://drive.google.com/file/d/1iV2XGz4HFDHN4e52pirh9t3rLMWMBJsO/view",
+        "lra_lu": 2.9,
+        "cm_song": "wg_cm_FINAL_v7.mp3 · 128BPM K-트로트 퓨전 남녀 듀엣 · 31.344s · 가사 '천 년 만에 깨어난 태조 왕건…신촌본점에서 만나요, 왕건카레!' (Whisper 전 가사 인식 확인)",
+        "narration": "내장 speech ko-kr-assistant-5 — '천 년 만에 깨어난 태조 왕건,'(0.20s) / '그가 찾아간 곳은, 왕건카레 신촌본점!'(2.25s), 인트로 곡 덕킹 0.30",
+        "subtitle_rhythm": "3단 리듬 자막: 키커 44~52px / 헤드라인 116~196px / 디테일 44~50px (ASS 46이벤트)",
+        "forbidden_check": "최저가·1등·원조·타사 비교 0건(subs.ass grep) · 실제 주소·@wanggeon_curry·공식 메뉴명만 사용",
+        "backup": "04_영상/out/v3_backup/ (v3 MP4·contact_sheet·subs.ass·audio_norm.wav 보존)"
       },
-      "updated_note": "2026-12-20 10:55 KST — 추가 지시(태엽처럼 영화 같은 1등작) 반영 v3 시네마틱 그레이딩 재렌더, Drive 영상·contact_sheet v3 교체(파일 ID 동일), README·05_제출문안 Doc 갱신",
-      "updated_at": "2026-12-20T10:55:00+09:00"
+      "updated_note": "2026-12-20 12:22 KST — 대표 음성 지시(가짜 AI 카레 금지·큼지막/작게 자막·화환처럼 CM송) 반영 v4: AI 이미지 0컷 공식 실사 재구성 + 전용 CM송(보컬 31.34s)+한국어 내레이션, 3단 리듬 자막. v3 백업 보존, Drive 영상·contact_sheet v4 교체(파일 ID 동일), README·05_제출문안 Doc 갱신",
+      "updated_at": "2026-12-20T12:22:00+09:00"
     },
     {
       "id": "eobooks-logo-2026",
@@ -2807,5 +2815,5 @@
     "added": 1,
     "candidates": 0
   },
-  "updated_by": "피클 백그라운드(새벽엔진·나이트호크) — Flick AI Animation 신작·대성 AI 영상광고 완성(승인 대기)"
+  "updated_by": "피클 백그라운드(나이트호크) — 왕건카레 v4 실사·CM송 + 착한전국꽃배달 v4 화환 리본 인쇄 (대표 승인 대기)"
 }
