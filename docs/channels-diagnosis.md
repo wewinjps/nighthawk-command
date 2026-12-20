@@ -2,6 +2,7 @@
 
 `data/pipeline-health.json` 의 `external.ready_count` 는 **키가 연결돼 자동 발행이 실제로 되는 채널**
 (`ready and auto`)만 센다. 2026-12-20 10:52 KST 기준 **6 / 13** (아침 4 / 12 → +2).
+2026-12-20 23:05 KST Cloudflare Pages 개통 → **7 / 13**.
 
 | 채널 | 자동 발행 | 지금 상태 | 막혀 있는 원인 | 다음에 열려면 (0원 기준) |
 |---|---|---|---|---|
@@ -14,7 +15,7 @@
 | blogger | ❌ | 대기 | `BLOGGER_BLOG_ID` · `GOOGLE_OAUTH_TOKEN` 없음. Google OAuth 동의(사람 1회)와 테스트모드 7일 만료 | Google OAuth 1회 동의 후 두 Secrets 등록 |
 | hashnode | ❌ | 막힘(유료) | 2026-05-13부터 API 가 Pro($5/월) 전용 — 0원 원칙 위반 | $5/월 결제만 가능 → 0원으로는 불가 |
 | pinterest | ❌ | 막힘(심사 거절) | 앱·토큰 표준 접근 심사가 2026-12-17 거절됨 | 재심사 또는 사람이 직접 핀 게시(브라우저) |
-| cloudflare_pages | ❌ | 대기 | Actions Secrets 에 `CLOUDFLARE_API_TOKEN` · `CLOUDFLARE_ACCOUNT_ID` 없음. 게다가 가진 토큰은 Workers AI 전용(계정·Pages 접근 403/9109)이고, 어댑터의 업로드 단계도 미구현 | Cloudflare 대시보드에서 **Pages: Edit** 권한 토큰을 따로 발급(사람 로그인 필요) + Pages 프로젝트 생성 + 업로드 구현 |
+| cloudflare_pages | ✅ | **가동 (오늘 1 — 첫 실제 공개 글)** | — (2026-12-20 개통) | Pages:Edit(+Workers AI) 토큰 발급 → Secrets `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID` 등록 · 프로젝트 `moneyarchivelab` 생성 · Direct Upload 어댑터 구현 · 첫 글 https://moneyarchivelab.pages.dev/p/20261220-62272230 · 누적 보관 `data/cloudflare-pages-site/` |
 | github_pages | ⚪ (auto 아님) | 항상 가동 — 회차마다 라이브 페이지 생성·푸시 | 발행 '어댑터'가 아니라 자체 사이트라 준비(ready)만 집계 | — |
 | feeds | ⚪ (auto 아님) | 항상 가동 — RSS·Atom·JSON (수리 후 회차마다 커밋) | 위와 같음(자체 피드) | — |
 | blogger_mail | ⚪ (auto 아님) | 확인만 — Blogger 공개 피드 읽기 | mail-to-blogger 메일 경로는 12-02 부터 차단(5.7.0 Message blocked) | Blogger API(OAuth)가 열리면 부활 |
@@ -31,6 +32,6 @@
 
 ## 사람 손이 꼭 필요한 것 (자동 불가)
 1. Blogger OAuth 동의 1회 (Google 계정 로그인).
-2. Cloudflare **Pages 권한** 토큰 발급 (대시보드 로그인) — 있으면 Cloudflare Pages 업로드 구현 가능.
+2. ~~Cloudflare **Pages 권한** 토큰 발급~~ → 2026-12-20 개통 완료.
 3. Pinterest 심사 상태 확인/재신청.
 4. Hashnode 는 유료 전환하지 않으면 불가(0원 원칙상 제외).

@@ -1,9 +1,35 @@
 {
   "schema": 2,
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T23:04:29+09:00",
+  "updated_at": "2026-12-20T23:06:17+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
+    {
+      "at": "2026-12-20T16:38:21+09:00",
+      "slot": 998,
+      "runner": "github-actions",
+      "items": 0,
+      "counts": {
+        "total": 0
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
     {
       "at": "2026-12-20T16:50:02+09:00",
       "slot": 1010,
@@ -1203,32 +1229,6 @@
     {
       "at": "2026-12-20T22:58:55+09:00",
       "slot": 1378,
-      "runner": "github-actions",
-      "items": 0,
-      "counts": {
-        "total": 0
-      },
-      "quality": {
-        "scored": 0,
-        "passed": 0,
-        "rate": 0
-      },
-      "bundles": {
-        "① 쿠팡파트너스 2트랙 18종": 0,
-        "② 블로그·티스토리·영문블로그": 0,
-        "③ 유튜브 3채널": 0,
-        "④ 전자책·디지털스토어": 0,
-        "⑤ 고상금 공모전": 0,
-        "⑥ 영업·제휴·B2B": 0,
-        "⑦ 피클 친구추천": 0,
-        "⑧ 글로벌 무인자동화 발굴": 0,
-        "⑩ 글로벌 달러 틈새 7곳": 0,
-        "⑨ 해외 제휴·광고수익 무인화": 0
-      }
-    },
-    {
-      "at": "2026-12-20T23:04:29+09:00",
-      "slot": 1384,
       "runner": "github-actions",
       "items": 0,
       "counts": {
@@ -3691,21 +3691,43 @@
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     },
     {
-      "key": "live:2026-12-20:catalog:1384",
-      "at": "2026-12-20T23:04:29+09:00",
-      "kind": "자동",
+      "key": "pending:eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5",
+      "at": "2026-12-20T23:05:55+09:00",
+      "bundle": "📮 실제 게시 · DEV.to",
+      "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용",
+      "status": "게시 완료",
+      "link": "https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5",
+      "evidence": "pending-publish eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5 → 실제 발행 URL 기록",
+      "kind": "실행",
       "actor": "나이트",
-      "made_by": "나이트",
-      "stage": "발행",
-      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
-      "bundle": "🌐 라이브 발행",
-      "status": "생성 완료(커밋 대기)",
-      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
-      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
-      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      "made_by": "나이트"
+    },
+    {
+      "key": "pending:pp-20261220-0605-cont-0-12201004",
+      "at": "2026-12-20T23:06:17+09:00",
+      "bundle": "📮 실제 게시 · Cloudflare Pages",
+      "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트",
+      "status": "게시 완료",
+      "link": "https://moneyarchivelab.pages.dev/p/20261220-62272230",
+      "evidence": "pending-publish pp-20261220-0605-cont-0-12201004 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
     }
   ],
   "auto": [
+    {
+      "at": "2026-12-20T14:59:22+09:00",
+      "key": "round:2026-12-20:899",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #899 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50588463901",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
     {
       "at": "2026-12-20T15:08:17+09:00",
       "key": "round:2026-12-20:908",
@@ -4413,18 +4435,6 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50634163460",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-    },
-    {
-      "at": "2026-12-20T23:04:29+09:00",
-      "key": "round:2026-12-20:1384",
-      "kind": "자동",
-      "actor": "나이트",
-      "made_by": "나이트",
-      "bundle": "🤖 무인 회차 반영",
-      "title": "회차 #1384 — 자체 앱·채널 17/17곳 응답 정상",
-      "status": "반영 완료",
-      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50634326963",
-      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -4439,7 +4449,7 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 91,
+      "rounds": 90,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
@@ -4461,7 +4471,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 91,
+      "rounds": 90,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -5023,8 +5033,8 @@
   ],
   "totals": {
     "runs": 48,
-    "done": 176,
-    "done_exec": 7,
+    "done": 177,
+    "done_exec": 9,
     "done_auto": 60,
     "queued": 13,
     "direct_live": 16,
