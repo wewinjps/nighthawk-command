@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T19:32:46+09:00",
+ "generated_at": "2026-12-20T19:41:10+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,19 +17,20 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 185,
-  "scored": 185,
+  "scanned": 186,
+  "scored": 186,
   "top": 30,
-  "contest": 24,
-  "work": 6
+  "contest": 23,
+  "work": 7
  },
  "by_app": {
-  "나이트호크": 4,
   "대빵": 5,
   "새벽엔진": 14,
+  "나이트호크": 3,
   "믿음": 1,
   "dawn": 5,
-  "nighthawk": 1
+  "nighthawk": 1,
+  "faith": 1
  },
  "field_remaining": {
   "daebbang": 0,
@@ -38,26 +39,6 @@
   "dawn": 0
  },
  "top": [
-  {
-   "id": "sejong-ai-spark-track2-2026",
-   "kind": "contest",
-   "app": "나이트호크",
-   "title": "2026 전 국민 AI 공모전 「AI 불씨」 — TRACK 2 · AI 활용 (트랙1은 12-03 기출품)",
-   "category": "contest",
-   "deadline_iso": "2026-12-20T23:59:00+09:00",
-   "value": 15000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 15,
-    "freshness": 10
-   },
-   "why": "공모전 상금 15,000,000원 · 마감 2026-12-20",
-   "action": "완성본 v3 — 영상(out/AI불씨_트랙2_월급쟁이점장의자가용AI_1080p.mp4, 177.28초·1080p·-15.5 LUFS·무음 0) + 양식 답변 6문항(03-양식-답변서.md, Before 271/500·How 992/1000·After 383/500 글자수 검증) — 대표",
-   "risk": "",
-   "score": 90
-  },
   {
    "id": "gling-christmas-female-2026",
    "kind": "contest",
@@ -194,7 +175,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 37,125,000원 · 마감 2027-01-16",
-   "action": "승인 후 ① 워터마크 포함본을 공개 SNS(YouTube·Instagram·TikTok·X)에 게시하며 @Flickart-ai 등 태그(2027-02-20까지 공개 유지) ② flick.art/festival AI Animation 부문 출품. 승인 전 게시·제출 절대 금지.",
+   "action": "승인 시 워터마크 포함본 공개 SNS 게시(@Flickart-ai 등) + flick.art/festival AI Animation 접수(2027-01-16 16:59 KST). 단 2026-12-20 사용자 지시로 Flick 신규 출품은 중단 상태 — 대표가 원할 때만 진행.",
    "risk": "",
    "score": 81
   },
@@ -649,10 +630,31 @@
    "risk": "스팸 방지: 1일 소량·수신거부 안내",
    "needs_signup": "없음",
    "score": 71
+  },
+  {
+   "id": "FA-23",
+   "kind": "work",
+   "app": "faith",
+   "title": "쿠팡파트너스 비교 글 — 겨울 가전 3종 실사용 기준표",
+   "category": "seo_review",
+   "deadline_iso": "",
+   "value": 30000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 15,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 8,
+   "why": "쿠팡파트너스 3%(상품별 예외) · 단가/수수료 결제금액 3% · 24시간 실적 · 최소지급 ₩10,000 · 월 3,000만원 한도",
+   "action": "비교표(용량·소비전력·가격대) + 제휴 링크 3개 + 대가성 문구 상단 고정",
+   "risk": "체험하지 않은 후기 금지 · 최저가 단정 금지 · 대가성 문구 필수",
+   "needs_signup": "승인심사",
+   "score": 70
   }
  ],
  "top_ids": [
-  "sejong-ai-spark-track2-2026",
   "gling-christmas-female-2026",
   "dobogo-ai-series-ep02-2027",
   "omni-tokyo-animation-guardians-2027",
@@ -681,7 +683,8 @@
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-10",
-  "DW-13"
+  "DW-13",
+  "FA-23"
  ],
- "updated_at": "2026-12-20T19:32:46+09:00"
+ "updated_at": "2026-12-20T19:41:10+09:00"
 }
