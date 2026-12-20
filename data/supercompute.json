@@ -1,31 +1,71 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T14:41:32+09:00",
+  "updated_at": "2026-12-20T14:49:27+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
   "last": {
-    "at": "2026-12-20T14:41:32+09:00",
-    "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
-    "brain_count": 2,
-    "pool_count": 3,
-    "fused_by": {
-      "key": "gemini-gemma-4-26b"
-    },
+    "at": null,
+    "ok": false,
+    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "brain_count": null,
+    "pool_count": null,
+    "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 114626,
-    "chars": 1143,
-    "note": "",
+    "ms": 9142,
+    "chars": null,
+    "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 8942
+        "ms": 9119
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 9142,
+      "chars": null,
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 9119
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T14:49:18+09:00",
+      "ok": false,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 45,
+      "reality_score": null,
+      "ms": 130950,
+      "chars": 1309,
+      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 4378
+        }
+      ]
+    },
     {
       "at": "2026-12-20T14:41:32+09:00",
       "ok": true,
@@ -407,48 +447,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 8096
-        }
-      ]
-    },
-    {
-      "at": "2026-12-20T12:20:53+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 4,
-      "fused_by": {
-        "key": "gemini-gemma-4-26b"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 81023,
-      "chars": 1376,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 2860
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 3209,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3179
         }
       ]
     }
