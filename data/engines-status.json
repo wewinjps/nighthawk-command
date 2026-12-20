@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T04:58:48+09:00",
+  "updated_at": "2026-12-21T05:10:04+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -30,9 +30,9 @@
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -581.2,
-        "rank": 19,
+        "health": "불안정",
+        "score": 18.8,
+        "rank": 15,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -172.7,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -31.7,
-        "rank": 16,
+        "rank": 17,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 2.6,
-        "rank": 15,
+        "rank": 16,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -819,7 +819,7 @@
         "probe_ok": false,
         "health": "쿨다운",
         "score": -215.0,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 1100,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1052,6 +1052,7 @@
     ],
     "order": [
       "gemini-flash-lite-latest",
+      "groq-gptoss-20b",
       "groq-gptoss-120b",
       "aurora-gateway",
       "gemini-31-flash-lite",
@@ -1070,11 +1071,11 @@
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
+        "groq-gptoss-20b",
         "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
         "groq-gptoss-120b",
         "cf-llama33-70b",
-        "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
         "groq-gptoss-safeguard",
         "openrouter-nemotron3-ultra",
@@ -1091,7 +1092,6 @@
       ],
       "cooling": [
         "cf-llama33-70b",
-        "groq-gptoss-20b",
         "groq-gptoss-safeguard",
         "openrouter-lfm3",
         "openrouter-auto-free",
@@ -1105,8 +1105,8 @@
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
-          "openrouter-nemotron3-nano",
           "groq-gptoss-20b",
+          "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "openrouter-lfm3"
         ],
@@ -1148,8 +1148,8 @@
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
-          "openrouter-nemotron3-nano",
           "groq-gptoss-20b",
+          "openrouter-nemotron3-nano",
           "openrouter-nemotron35-vl",
           "groq-gptoss-safeguard",
           "openrouter-lfm3",
@@ -1169,7 +1169,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.326,
-      "healthy": 12,
+      "healthy": 13,
       "live": 24,
       "top5": [
         {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T04:58:48+09:00",
+    "updated_at": "2026-12-21T05:10:04+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1247,7 +1247,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 3,
+    "heavy_brains": 4,
     "providers": [
       "Aurora",
       "Google",
@@ -1288,7 +1288,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-20T22:58:58+09:00",
+    "updated_at": "2026-12-21T04:59:10+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1299,9 +1299,9 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 0,
-      "amazon_business": 0,
-      "amazon_selfhelp": 20,
-      "amazon_cooking": 0,
+      "amazon_business": 20,
+      "amazon_selfhelp": 0,
+      "amazon_cooking": 20,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1313,33 +1313,33 @@
         "rank": 1
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 8,
+        "id": "business",
+        "ko": "사업·마케팅",
+        "count": 7,
         "rank": 2
       },
       {
-        "id": "health",
-        "ko": "건강·수면",
-        "count": 1,
+        "id": "cooking",
+        "ko": "요리·레시피",
+        "count": 6,
         "rank": 3
       },
       {
-        "id": "kids",
-        "ko": "육아·아이",
-        "count": 1,
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 3,
         "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
-        "count": 0,
+        "count": 1,
         "rank": 5
       },
       {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 0,
+        "id": "health",
+        "ko": "건강·수면",
+        "count": 1,
         "rank": 6
       }
     ],
@@ -1362,7 +1362,7 @@
       },
       {
         "rank": 3,
-        "title": "The Calamity Club",
+        "title": "Mad Mabel",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1379,12 +1379,10 @@
       },
       {
         "rank": 5,
-        "title": "State of Mind, A First Family Novel",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
-          "fiction",
-          "selfhelp",
-          "kids"
+          "fiction"
         ]
       },
       {
@@ -1397,7 +1395,7 @@
       },
       {
         "rank": 7,
-        "title": "Mad Mabel",
+        "title": "Theo of Golden",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1413,10 +1411,12 @@
       },
       {
         "rank": 9,
-        "title": "Theo of Golden",
+        "title": "State of Mind, A First Family Novel",
         "source": "Apple Books 유료 US",
         "themes": [
-          "fiction"
+          "fiction",
+          "selfhelp",
+          "kids"
         ]
       },
       {
@@ -1429,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T04:58:48+09:00",
+    "at": "2026-12-21T05:10:04+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
