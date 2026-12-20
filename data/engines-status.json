@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T22:39:36+09:00",
+  "updated_at": "2026-12-20T22:48:51+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -1202,7 +1202,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T22:39:37+09:00",
+    "updated_at": "2026-12-20T22:48:51+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1241,7 +1241,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "heavy_brains": 4,
     "providers": [
       "Aurora",
@@ -1257,24 +1257,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T22:30:51+09:00",
+      "at": "2026-12-20T22:41:20+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 3,
+      "brain_count": 2,
+      "pool_count": 4,
       "fused_by": {
-        "key": null
+        "key": "aurora-gateway"
       },
-      "verify_score": 85,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 75508,
-      "chars": 1296,
+      "ms": 47153,
+      "chars": 999,
       "note": "",
       "brains": [
         {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 10349
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 1434
         }
       ]
     },
@@ -1426,7 +1426,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T22:39:37+09:00",
+    "at": "2026-12-20T22:48:51+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
