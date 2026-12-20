@@ -10,7 +10,7 @@
 | indexnow | ✅ | 가동 (200 응답) | (수리) 키 파일 2개 중 f38c 로 쏨 → 403. seo_commerce 의 e6be 키를 먼저 쓰게 고쳤다 | — |
 | instagram (@hamster.711739) | ✅ | 가동 (오늘 1) | — | — |
 | **facebook** (머니아카이브랩) | ✅ | **가동 (오늘 6)** | 어댑터 표에 빠져 미가동처럼 보였다 → 등록 | — |
-| **devto** | ✅ | **무키 RSS 자동수입 모드로 열림** (오늘 0 — 수입 대기) | ① feed.xml 이 `live_publish.GIT_PATHS` 에 없어 12-16 이후 커밋이 멈춤 → 수입원 피드가 낡음 ② API 키는 화면 노출 이력으로 미사용 | (수리됨) 피드 회차 커밋 → DEV.to RSS Import 가 새 글을 데려가면 `sync_devto` 가 실적으로 기록. API 키를 쓰려면 Settings → Extensions → Generate API Key 로 새 키를 발급해 Secrets `DEVTO_API_KEY` 에 넣으면 즉시 게시 모드로 바뀐다 |
+| **devto** | ✅ | **가동 (오늘 1 — 첫 실제 공개 글)** | ① API 키가 없어 RSS 수입으로만 확인하느라 '대기'였음 → **새 API 키를 발급해 Secrets `DEVTO_API_KEY` 등록** ② 첫 시도 403(빈 본문)의 원인은 `_req` 가 User-Agent 없이(urllib 기본값) 보낸 것 → 기본 UA 추가 후 201 성공 ③ RSS Import 는 정상 동작하지만 **가져온 글을 초안(Draft)으로만** 만든다(오늘 한국어 글 40여 건이 초안으로 들어옴) | (수리됨) API 키로 `published: True` 즉시 게시. 오늘 테스트: https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5 |
 | blogger | ❌ | 대기 | `BLOGGER_BLOG_ID` · `GOOGLE_OAUTH_TOKEN` 없음. Google OAuth 동의(사람 1회)와 테스트모드 7일 만료 | Google OAuth 1회 동의 후 두 Secrets 등록 |
 | hashnode | ❌ | 막힘(유료) | 2026-05-13부터 API 가 Pro($5/월) 전용 — 0원 원칙 위반 | $5/월 결제만 가능 → 0원으로는 불가 |
 | pinterest | ❌ | 막힘(심사 거절) | 앱·토큰 표준 접근 심사가 2026-12-17 거절됨 | 재심사 또는 사람이 직접 핀 게시(브라우저) |

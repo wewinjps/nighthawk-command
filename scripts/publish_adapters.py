@@ -68,7 +68,11 @@ def _req(url: str, *, method="GET", headers=None, body=None, timeout=25):
     data = None
     if body is not None:
         data = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
-    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    # 2026-12-20: 헤더에 User-Agent 가 없으면 urllib 기본값(Python-urllib/…)으로 나가
+    #   DEV.to 가 403(빈 본문)을 돌려줬다. 기본 UA 를 반영한다.
+    h = dict(headers or {})
+    h.setdefault("User-Agent", "nighthawk-autopilot/1.0")
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw = r.read().decode("utf-8", "ignore")
