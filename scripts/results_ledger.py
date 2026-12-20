@@ -65,6 +65,7 @@ PLATFORMS = {
     "mediastat.or.kr": ("미디어스탯 공모", "출품"),
     "flick.art": ("Flick", "출품"),
     "telegra.ph": ("Telegraph", "글"),
+    "pages.dev": ("Cloudflare Pages", "글"),
     "itch.io": ("itch.io", "상품"),
     "payhip.com": ("Payhip", "상품"),
     "etsy.com": ("Etsy", "상품"),

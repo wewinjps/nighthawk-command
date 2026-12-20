@@ -12,7 +12,7 @@
   [1] 분야는 4개(대빵·믿음·나이트호크·새벽엔진)이고 캡틴은 없다
   [2] 회차 계획이 분야당 1건·합계 4건을 넘지 않는다
   [3] 회차를 계속 돌려도 분야당 상한·합계 상한에서 멈춘다
-  [4] 채널 소유권이 겹치지 않고 24개 채널이 모두 한 분야에 속한다
+  [4] 채널 소유권이 겹치지 않고 25개 채널이 모두 한 분야에 속한다
   [5] 발행 게이트가 분야당 상한을 넘기면 막는다(field_cap)
   [6] data/division.json 검사(division_labor --validate)가 통과한다
 """
@@ -84,10 +84,11 @@ def main() -> int:
         after = FB.plan()
         ok(after["total"] == 0, f"예산이 없으면 회차 계획이 0건(실제 {after['total']})")
 
-        print("[4] 채널 소유권 — 겹침 0 · 24채널")
+        print("[4] 채널 소유권 — 겹침 0 · 25채널")
         import platform_rate_guard as G
         owners = list(G.OWNER.values())
-        ok(len(G.OWNER) == 24, f"채널 {len(G.OWNER)}곳")
+        # 2026-12-20: cloudflare_pages 추가(무료 정적 블로그) — 24 → 25
+        ok(len(G.OWNER) == 25, f"채널 {len(G.OWNER)}곳")
         ok(set(owners) == {"daebbang", "faith", "nighthawk", "dawn"}, f"모든 채널이 4분야 중 하나 {sorted(set(owners))}")
         ok(all(G.cap(ch)["owner"] == ow for ch, ow in G.OWNER.items()), "채널별 담당이 표와 일치")
 

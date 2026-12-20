@@ -33,6 +33,12 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 KST = timezone(timedelta(hours=9))
+
+
+def now() -> datetime:
+    return datetime.now(KST)
+
+
 SITE = "https://wewinjps.github.io/nighthawk-command"
 DEALS = SITE + "/deals.html"
 STATUS = os.path.join(ROOT, "data", "publish-adapters.json")
@@ -244,13 +250,233 @@ def youtube(post: dict) -> dict:
     return {"ok": False, "skipped": r.get("skipped", ""), "error": r.get("error", "")}
 
 
+# ── Cloudflare Pages Direct Upload (2026-12-20 개통) ─────────────────────────
+#   0원 무료 정적 호스팅. wrangler 없이 Pages REST API 로 직접 배포한다:
+#     ① GET  /accounts/{acct}/pages/projects/{proj}/upload-token   → 업로드 JWT
+#     ② POST /pages/assets/upload                                   → 자산(키=해시 32 hex)
+#     ③ POST /accounts/{acct}/pages/projects/{proj}/deployments     → multipart(manifest)
+#   배포는 매번 '사이트 전체 스냅숏'이다 → 지난 글은 data/cloudflare-pages-site/p/ 에
+#   보관해 두고 매 배포에 함께 올린다(주소가 죽지 않는다). 색인(index.html)도 매번 다시 만든다.
+CF_SITE_DIR = os.path.join(ROOT, "data", "cloudflare-pages-site")
+CF_ARCHIVE = os.path.join(ROOT, "data", "cloudflare-pages-archive.json")
+CF_DEFAULT_PROJECT = "moneyarchivelab"
+
+
+def _cf_json(raw: str) -> dict:
+    try:
+        out = json.loads(raw)
+        return out if isinstance(out, dict) else {}
+    except Exception:                                        # noqa: BLE001
+        return {}
+
+
+def _cf_key(name: str, raw: bytes) -> str:
+    """Pages 에셋 키 = BLAKE3(base64(bytes)+ext) 앞 32자 hex. blake3 모듈이 없으면 sha256 32자 hex
+    (2026-12-20 실측: Pages 자산 저장소는 32자 hex 키를 그대로 받아 서빙한다)."""
+    import base64
+    import hashlib
+    ext = name.rsplit(".", 1)[-1] if "." in name else ""
+    payload = base64.b64encode(raw) + ext.encode("utf-8")
+    try:
+        import blake3                                        # noqa: PLC0415
+        return blake3.blake3(payload).hexdigest()[:32]
+    except Exception:                                        # noqa: BLE001
+        return hashlib.sha256(payload).hexdigest()[:32]
+
+
+def _cf_slug(title: str) -> str:
+    import hashlib
+    h = hashlib.sha1((title or "post").encode("utf-8")).hexdigest()[:8]
+    return f"{now().strftime('%Y%m%d')}-{h}"
+
+
+_CF_CSS = ("body{font-family:'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;"
+           "max-width:760px;margin:0 auto;padding:24px 18px;line-height:1.75;color:#111827;"
+           "word-break:keep-all}header a{color:#111827;text-decoration:none;font-weight:800}"
+           "article h1{font-size:1.7rem;line-height:1.35;margin:.4em 0 .8em}"
+           "article h2{font-size:1.25rem;margin:1.6em 0 .6em}"
+           "article img{max-width:100%;height:auto;border-radius:10px}"
+           "blockquote{margin:1em 0;padding:.6em 1em;border-left:4px solid #cbd5e1;background:#f8fafc;color:#334155}"
+           "table{border-collapse:collapse}"
+           "footer{margin-top:40px;padding-top:16px;border-top:1px solid #e5e7eb;font-size:.85rem;color:#64748b}"
+           "ul.posts{list-style:none;padding:0}ul.posts li{padding:10px 0;border-bottom:1px solid #f1f5f9}"
+           "ul.posts a{font-weight:700;color:#0f172a;text-decoration:none}ul.posts span{color:#64748b;font-size:.85rem;margin-left:6px}")
+
+
+def _cf_esc(s: str) -> str:
+    return (str(s or "").replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def _cf_page_html(title: str, body_html: str, *, desc: str, canonical: str,
+                  site_root: str, hero: str = "", hero_link: str = "") -> str:
+    """글 1편 → 완결 HTML 문서(Pages 정적 호스팅). script 0건·외부 의존 0건.
+
+    대표 이미지는 body_html(hero_layout) 안에 이미 들어 있으므로 여기서 또 넣지 않는다(중복 금지).
+    """
+    hero_html = ""
+    canon_url = str(canonical or "").split("?")[0].split("#")[0]   # UTM 붙은 주소는 canonical 에서 뺸다
+    canon = f'<link rel="canonical" href="{_cf_esc(canon_url)}">' if canon_url.startswith("https://") else ""
+    return ("<!doctype html><html lang='ko'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            f"<title>{_cf_esc(title)}</title>"
+            f"<meta name='description' content='{_cf_esc(desc[:155])}'>"
+            f"<meta property='og:title' content='{_cf_esc(title)}'>"
+            f"<meta property='og:description' content='{_cf_esc(desc[:180])}'>"
+            + (f"<meta property='og:image' content='{_cf_esc(hero)}'>" if hero.startswith("https://") else "")
+            + canon +
+            f"<style>{_CF_CSS}</style></head><body>"
+            "<header><a href='/'>💰 MoneyArchiveLab 머니아카이브랩</a></header>"
+            f"<article><h1>{_cf_esc(title)}</h1>{hero_html}{body_html}"
+            "</article><footer>© 2026 MoneyArchiveLab — "
+            f"<a href='{_cf_esc(site_root)}'>"
+            "원문 사이트</a></footer></body></html>")
+
+
+def _cf_index_html(items: list[dict], site_root: str, site_url: str) -> str:
+    lis = "".join(
+        f"<li><a href='/p/{_cf_esc(it.get('slug', ''))}'>{_cf_esc(it.get('title', ''))}</a>"
+        f"<span>{_cf_esc(str(it.get('date', ''))[:10])}</span></li>"
+        for it in items if it.get("slug"))
+    return ("<!doctype html><html lang='ko'><head><meta charset='utf-8'>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            "<title>MoneyArchiveLab — 생활비·제휴·자동화 노트</title>"
+            "<meta name='description' content='생활비 절약·제휴·자동화 가이드를 정리한 MoneyArchiveLab의 무료 블로그입니다.'>"
+            f"<link rel='canonical' href='{_cf_esc(site_root)}/'>"
+            f"<style>{_CF_CSS}</style></head><body>"
+            "<header><a href='/'>💰 MoneyArchiveLab 머니아카이브랩</a></header>"
+            "<h1>생활비·제휴·자동화 노트</h1>"
+            f"<ul class='posts'>{lis}</ul>"
+            f"<footer>전체 글·도구: <a href='{_cf_esc(site_root)}'>원발행 사이트</a> · "
+            "© 2026 MoneyArchiveLab — 저작권·재산권 100% 창작자 귀속.</footer></body></html>")
+
+
+def _cf_multipart(fields: dict, boundary: str) -> bytes:
+    parts = []
+    for name, val in fields.items():
+        parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{val}\r\n".encode("utf-8"))
+    parts.append(f"--{boundary}--\r\n".encode())
+    return b"".join(parts)
+
+
 def cloudflare_pages(post: dict) -> dict:
-    """Cloudflare Pages 직접 업로드 — 토큰·계정·프로젝트가 필요. wrangler 없이는 대기."""
+    """Cloudflare Pages Direct Upload — 0원 정적 블로그 이중 노출(2026-12-20 개통).
+
+    CLOUDFLARE 키: CLOUDFLARE_API_TOKEN(Pages:Edit 포함) · CLOUDFLARE_ACCOUNT_ID.
+    프로젝트 기본값 moneyarchivelab(https://moneyarchivelab.pages.dev).
+    """
+    import uuid
     token = _env("CLOUDFLARE_API_TOKEN")
     acct = _env("CLOUDFLARE_ACCOUNT_ID")
     if not (token and acct):
         return {"ok": False, "skipped": "키 없음(CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID)"}
-    return {"ok": False, "skipped": "wrangler CLI 업로드 단계 필요(토큰 확인됨) — 대시보드에서 실행"}
+    project = _env("CLOUDFLARE_PAGES_PROJECT") or CF_DEFAULT_PROJECT
+    api = "https://api.cloudflare.com/client/v4"
+    auth = {"Authorization": "Bearer " + token}
+    title = (post.get("title") or "머니아카이브랩").strip()
+    link = str(post.get("link") or DEALS)
+    site_root = SITE
+    site_url = f"https://{project}.pages.dev"
+    slug = _cf_slug(title)
+    page_url = f"{site_url}/p/{slug}"
+
+    # ① 본문 HTML 렌더(hero_layout) — 없으면 이스케이프한 pre
+    if HL is not None:
+        try:
+            body_html = HL.to_html({"body": post.get("body") or "", "title": title,
+                                    "image": post.get("image") or "", "link": link,
+                                    "category": post.get("category") or "",
+                                    "cta": post.get("cta") or []}, "cloudflare_pages")
+        except Exception:                                    # noqa: BLE001
+            body_html = "<pre style='white-space:pre-wrap'>" + _esc(post.get("body") or "") + "</pre>"
+    else:
+        body_html = "<pre style='white-space:pre-wrap'>" + _esc(post.get("body") or "") + "</pre>"
+    desc = " ".join(str(post.get("body") or "").replace("#", " ").split())[:180]
+    page_html = _cf_page_html(title, body_html, desc=desc, canonical=link, site_root=site_root,
+                              hero=str(post.get("image") or ""), hero_link=link)
+
+    # ② 보관함 — data/cloudflare-pages-site/p/<slug>.html 에 쌓는다(다음 배포에도 함께 업로드)
+    os.makedirs(os.path.join(CF_SITE_DIR, "p"), exist_ok=True)
+    with open(os.path.join(CF_SITE_DIR, "p", slug + ".html"), "w", encoding="utf-8") as f:
+        f.write(page_html)
+    arch = {}
+    try:
+        with open(CF_ARCHIVE, encoding="utf-8") as f:
+            arch = json.load(f) or {}
+    except Exception:                                        # noqa: BLE001
+        arch = {}
+    items = [it for it in (arch.get("items") or []) if isinstance(it, dict) and it.get("slug") != slug]
+    items.insert(0, {"slug": slug, "title": title[:120], "date": now().isoformat(timespec="seconds"),
+                     "url": page_url, "desc": desc[:120]})
+    items = items[:60]
+    arch = {"schema": 1, "site": site_url, "updated_at": now().isoformat(timespec="seconds"),
+            "items": items}
+    tmp = CF_ARCHIVE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(arch, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    os.replace(tmp, CF_ARCHIVE)
+
+    # ③ 이번 배포에 올릴 파일 전체(색인·글·404)
+    files: dict[str, bytes] = {}
+    for it in items:
+        sl = str(it.get("slug") or "")
+        if not sl:
+            continue
+        fp = os.path.join(CF_SITE_DIR, "p", sl + ".html")
+        if os.path.isfile(fp):
+            with open(fp, "rb") as f:
+                files["/p/" + sl + ".html"] = f.read()
+    files["/index.html"] = _cf_index_html(items, site_root, site_url).encode("utf-8")
+    files["/404.html"] = ("<!doctype html><html lang='ko'><head><meta charset='utf-8'>"
+                          "<title>없는 페이지</title></head><body><h1>404</h1>"
+                          "<p><a href='/'>MoneyArchiveLab 홈으로</a></p></body></html>").encode("utf-8")
+
+    # ④ 업로드 토큰(JWT)
+    st, raw = _req(f"{api}/accounts/{acct}/pages/projects/{project}/upload-token", headers=auth)
+    j = _cf_json(raw)
+    jwt = str(((j.get("result") or {}).get("jwt")) or "")
+    if st != 200 or not jwt:
+        return {"ok": False, "error": f"upload-token HTTP {st} {raw[:160]}"}
+
+    # ⑤ 자산 업로드(키=32hex 해시)
+    manifest: dict[str, str] = {}
+    assets = []
+    for path, data in files.items():
+        key = _cf_key(path.lstrip("/"), data)
+        manifest[path] = key
+        assets.append({"base64": True, "key": key, "metadata": {"contentType": "text/html; charset=utf-8"},
+                       "value": __import__("base64").b64encode(data).decode("ascii")})
+    st, raw = _req(f"{api}/pages/assets/upload", method="POST",
+                   headers={"Authorization": "Bearer " + jwt, "Content-Type": "application/json"},
+                   body=assets)
+    if st != 200:
+        return {"ok": False, "error": f"assets/upload HTTP {st} {raw[:160]}"}
+
+    # ⑥ 배포(multipart: manifest 는 평문 필드)
+    boundary = "----nighthawk" + uuid.uuid4().hex
+    body = _cf_multipart({"manifest": json.dumps(manifest, ensure_ascii=False),
+                          "branch": "main", "commit_message": ("nighthawk: " + slug)[:120]}, boundary)
+    st, raw = _req(f"{api}/accounts/{acct}/pages/projects/{project}/deployments", method="POST",
+                   headers=dict(auth, **{"Content-Type": f"multipart/form-data; boundary={boundary}"}),
+                   body=body)
+    j = _cf_json(raw)
+    if st != 200 or not j.get("success", False):
+        return {"ok": False, "error": f"deployments HTTP {st} {raw[:180]}"}
+    dep = j.get("result") or {}
+
+    # ⑦ 실제 공개 확인(프로덕션 별칭이 200 을 돌려줄 때까지 잠깐 기다린다)
+    live = False
+    for _ in range(6):
+        st2, raw2 = _req(page_url, headers={"User-Agent": "nighthawk-verify/1.0"})
+        if st2 == 200 and title[:12] in raw2:
+            live = True
+            break
+        import time as _t
+        _t.sleep(2.5)
+    return {"ok": True, "url": page_url, "deployment_url": dep.get("url", ""),
+            "deployment_id": dep.get("id", ""), "slug": slug, "live": live,
+            "files": len(files)}
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -567,10 +793,11 @@ ADAPTERS: dict[str, dict] = {
         "note": "2026-12-13 실업로드 검증. 기본 비공개(private), YT_PRIVACY 로 조정. 7일마다 리프레시 재승인 필요(테스트 모드)",
     },
     "cloudflare_pages": {
-        "label": "Cloudflare Pages", "kind": "키 1회 연결", "cost": "0원",
+        "label": "Cloudflare Pages", "kind": "키 연결 완료", "cost": "0원",
         "requires": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"], "fn": cloudflare_pages,
-        "how": "Cloudflare 대시보드 → API 토큰 → Secrets",
-        "note": "우리 사이트와 별도 도메인으로 같은 콘텐츠 이중 노출(무료 플랜)",
+        "how": "Pages REST API Direct Upload(업로드 JWT → 자산 → 배포 multipart) · 프로젝트 moneyarchivelab",
+        "note": ("2026-12-20 개통: Pages:Edit(+Workers AI) 토큰 발급 → Secrets 등록 · "
+                 "https://moneyarchivelab.pages.dev · 글은 /p/<slug> 로 누적 보관, index.html 자동 색인"),
     },
     # ── 2026-12-13 신규: 0원 공식 API 발행 채널 ──────────────────────────
     "telegraph": {

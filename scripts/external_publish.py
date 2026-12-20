@@ -52,6 +52,7 @@ CHANNELS = {
     "hashnode": "Hashnode",
     "devto": "DEV.to",
     "telegraph": "Telegraph(무료·무캡차)",          # 2026-12-13 신규: 0원 즉시 공개
+    "cloudflare_pages": "Cloudflare Pages",        # 2026-12-20 신규: 무료 정적 호스팅 이중 노출
 }
 
 BAD_PATTERNS = [
@@ -262,7 +263,9 @@ def candidates() -> list[dict]:
     except Exception:                                     # noqa: BLE001 - 게이트가 없어도 기존 잠금은 그대로 돈다
         _APG = None
     for x in q:
-        if x.get("status") != "대기":
+        # 2026-12-20: queue_reverify 가 2단계 재검증 뒤 'ready'(발행 대기열 최우선 후보)로 올린
+        #   카드를 후보에서 빼먹고 있었다(필터가 '대기'만 봐서 외부 발행 후보가 0건으로 굳음).
+        if x.get("status") not in ("대기", "ready"):
             continue
         # 🏆 공모전 승인 잠금 — 대표 승인이 기록되기 전에는 외부 발행 후보에 올리지 않는다.
         #   (#49434) 다만 0원·저위험 디지털 상품은 aurora_productization 게이트가 APPROVED_AUTO 로

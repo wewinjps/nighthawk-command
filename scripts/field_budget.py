@@ -148,6 +148,7 @@ OWNER: dict[str, str] = {
     # 믿음 — 글·블로그·색인
     "naver_blog": "faith", "tistory": "faith", "blogger": "faith", "medium": "faith",
     "telegraph": "faith", "devto": "faith", "hashnode": "faith", "indexnow": "faith",
+    "cloudflare_pages": "faith",
     # 나이트호크 — 영상·숏폼·제휴 유입
     "youtube": "nighthawk", "youtube_happytree_music": "nighthawk", "youtube_elysian": "nighthawk",
     "youtube_maeum": "nighthawk", "instagram": "nighthawk", "tiktok": "nighthawk",

@@ -111,6 +111,9 @@ CAPS: dict[str, dict] = {
     # 2026-12-13 대표 지시로 4 → 5 (20분 간격 유지, 같은 원고 1회)
     "telegraph": {"label": "Telegraph(무료 공개)", "daily": 5, "gap_min": 20, "per_source": True, "group": "blog",
                   "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"},
+    # 2026-12-20: Cloudflare Pages Direct Upload(무료 정적 블로그) — 하루 5건·20분 간격
+    "cloudflare_pages": {"label": "Cloudflare Pages(무료 정적 블로그)", "daily": 5, "gap_min": 20, "per_source": True, "group": "blog",
+                         "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)"},
     "indexnow": {"label": "IndexNow(색인 핑)", "daily": None, "gap_min": 0, "per_source": True, "group": "index",
                  "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"},
     # ── 게시가 아닌 작업(가입·링크·점검) ──
@@ -136,7 +139,7 @@ OWNER: dict[str, str] = {
 # 채널별 실행 주체 — '누가 버튼/API 를 실제로 누르는가'. 자동화는 문안·한도까지.
 EXEC: dict[str, str] = {
     "blogger": "자동(Blogger API)", "telegraph": "자동(공개 API)", "devto": "자동(API)",
-    "hashnode": "자동(API)", "medium": "피클(로그인)", "youtube": "자동(YouTube API)",
+    "hashnode": "자동(API)", "cloudflare_pages": "자동(Pages Direct Upload API)", "medium": "피클(로그인)", "youtube": "자동(YouTube API)",
     "youtube_happytree_music": "자동(YouTube API)", "youtube_elysian": "자동(YouTube API)",
     "youtube_maeum": "자동(YouTube API)", "indexnow": "자동(핑)",
     "naver_blog": "피클(로그인)", "tistory": "피클(로그인)",
@@ -468,7 +471,7 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
     # 3) 개인정보·실명 0건(글 채널은 필수, 그 외는 경고)
     hits = pii_hits(f"{title} {text}")
     if hits:
-        if c["key"] in ("naver_blog", "tistory", "blogger", "medium", "telegraph", "devto", "hashnode"):
+        if c["key"] in ("naver_blog", "tistory", "blogger", "medium", "telegraph", "devto", "hashnode", "cloudflare_pages"):
             return stop("pii", f"실명·개인정보 의심 {', '.join(hits)} — 글 채널은 0건이어야 발행")
         out["warnings"].append(f"개인정보 의심({', '.join(hits)}) — 본문에서 확인")
 
@@ -493,7 +496,7 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
                 return stop("same_text", f"같은 문구가 오늘 {cap(k)['label']}에 이미 올라감 — 채널별로 다시 써야 함")
 
     # 6) 같은 제목 도배(최근 30일) — 같은 제목에 본문만 바꿔 반복하면 도배로 잡힌다
-    if c["key"] in ("blogger", "naver_blog", "tistory", "telegraph") and title:
+    if c["key"] in ("blogger", "naver_blog", "tistory", "telegraph", "cloudflare_pages") and title:
         if _title_seen(d.get("days") or {}, title, c["key"]):
             return stop("title_repeat", "같은 제목이 이미 나갔음 — 제목을 바꿔 다시(도배 판정 방지)")
 

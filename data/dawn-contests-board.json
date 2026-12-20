@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:06:11+09:00",
+ "updated_at": "2026-12-20T23:07:25+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 64,
-  "priority": 12,
-  "awaiting_approval": 10,
+  "priority": 11,
+  "awaiting_approval": 9,
   "ready_for_creation": 0,
   "blocked": 9,
-  "done": 43,
+  "done": 44,
   "by_status": {
-   "completed_awaiting_approval": 10,
-   "submitted": 40,
+   "completed_awaiting_approval": 9,
+   "submitted": 41,
    "blocked_waiting_consent": 3,
    "submitted_partial": 3,
    "blocked_identity": 4,
@@ -26,19 +26,19 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 3,
+   "assigned": 2,
    "ready_for_creation": 0,
-   "awaiting_approval": 2,
+   "awaiting_approval": 1,
    "ready_for_submission": 1,
    "top": {
-    "id": "kamco-covid-debt-name-2026",
-    "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
+    "id": "dobogo-ai-series-ep02-2027",
+    "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
     "status": "completed_awaiting_approval",
-    "deadline_iso": "2026-12-29T23:59:00+09:00",
-    "prize_krw": 2600000,
-    "next_action": "⛔ 아직 미제출 — 네이버 로그인이 필요한 폼인데 이 원격 브라우저 환경은 네이버 로그인이 차단됨(\"이 환경에서는 로그인할 수 없어요\"). 대안: ① 사용자가 본인 휴대폰(네이버 로그인 상태)에서 https://form.naver.com/response/EvI2yz9ZKV7 직접 제출 — 명칭 「다시, 봄」 + 제안 배경 300자 문안(01-명칭-제안서.md) + 장평세·010-9101-3262·wewinjps@gmail.com ② 며칠 뒤 다른 네트워크에서 재시도. 마감 2026-12-29 23:59.",
+    "deadline_iso": "2026-12-30T23:59:00+09:00",
+    "prize_krw": 39000000,
+    "next_action": "완성본 — EP02 「거꾸로 가는 시계」 v5(series_v5/EP02_거꾸로가는시계_1920x1080.mp4, 299.6초·1920×1080 30fps·-15.1 LUFS·무음 0) Drive 교체 완료 · 대표 승인 대기. Dobogó 출품은 EP01 v5(「열두 시의 이름」 314.2초, Drive 1cKlvOsnpYnHETlEB0ab9peZRPigiG7z-) + 시놉시스(02-본편-시놉시스.md v5) 1화 출품이 본선 요건. EP06~08은 Typecast 403 해소 시 tc_seq.py 6 7 8 로 이어서 완성. 2026-12-20 09:05 KST 재확인: Typecast API TTS 여전히 403 UNUSUAL_ACTIVITY_DETECTED(약 10시간 지속, 계정 plan free·잔여 크레딧 4,821로 57세그먼트 1,969자 충분) → 대표 '계속 대기' 선택. 30분 주기 감시 액션(🎬-태엽-검안관-typecast-차단-해제-감시, check.sh=Typecast TTS 1건 프로브) 준비, 등록되면 해제 시 EP06~08 자동 완결.",
     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-    "d_day": "D-9"
+    "d_day": "D-10"
    },
    "note": ""
   },
@@ -103,7 +103,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T23:06:11+09:00",
+ "generated_at": "2026-12-20T23:07:25+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -170,23 +170,6 @@
   "revert": "data/focus-mode.json 의 contest_only 를 false 로 바꾸거나 python3 scripts/focus_mode.py --off"
  },
  "approval_queue": [
-  {
-   "id": "kamco-covid-debt-name-2026",
-   "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "daebbang"
-   ],
-   "d_day": "D-9",
-   "deadline_iso": "2026-12-29T23:59:00+09:00",
-   "prize_text": "최우수 1명 200만원 · 우수 3명 각 20만원 · 응모자 100명 커피쿠폰 추첨 (총 260만원+상품)",
-   "artifact": "deliverables/contests/2026-12-29-kamco-debt-name/",
-   "preview": "",
-   "packet": "deliverables/contests/2026-12-29-kamco-debt-name/",
-   "next_action": "⛔ 아직 미제출 — 네이버 로그인이 필요한 폼인데 이 원격 브라우저 환경은 네이버 로그인이 차단됨(\"이 환경에서는 로그인할 수 없어요\"). 대안: ① 사용자가 본인 휴대폰(네이버 로그인 상태)에서 https://form.naver.com/response/EvI2yz9ZKV7 직접 제출 — 명칭 「다시, 봄」 + 제안 배경 300자 문안(01-명칭-제안서.md) + 장평세·010-9101-3262·wewinjps@gmail.com ② 며칠 뒤 다른 네트워크에서 재시도. 마감 2026-12-29 23:59.",
-   "approved": false
-  },
   {
    "id": "dobogo-ai-series-ep02-2027",
    "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
@@ -400,26 +383,6 @@
   "rule": "매 회차 신규 국내+전세계 공모전을 발굴해 candidate 로 넣고, 원문 확인 뒤 승격한다."
  },
  "items": [
-  {
-   "id": "kamco-covid-debt-name-2026",
-   "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2026-12-29T23:59:00+09:00",
-   "d_day": "D-9",
-   "prize_krw": 2600000,
-   "prize_text": "최우수 1명 200만원 · 우수 3명 각 20만원 · 응모자 100명 커피쿠폰 추첨 (총 260만원+상품)",
-   "assigned_to": [
-    "daebbang"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "⛔ 아직 미제출 — 네이버 로그인이 필요한 폼인데 이 원격 브라우저 환경은 네이버 로그인이 차단됨(\"이 환경에서는 로그인할 수 없어요\"). 대안: ① 사용자가 본인 휴대폰(네이버 로그인 상태)에서 https://form.naver.com/response/EvI2yz9ZKV7 직접 제출 — 명칭 「다시, 봄」 + 제안 배경 300자 문안(01-명칭-제안서.md) + 장평세·010-9101-3262·wewinjps@gmail.com ② 며칠 뒤 다른 네트워크에서 재시도. 마감 2026-12-29 23:59.",
-   "packet": "deliverables/contests/2026-12-29-kamco-debt-name/",
-   "award_score": 71.1,
-   "award_grade": "A",
-   "focus_selected": false
-  },
   {
    "id": "dobogo-ai-series-ep02-2027",
    "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
@@ -764,17 +727,6 @@
     "deprioritized": true
    },
    {
-    "id": "kamco-covid-debt-name-2026",
-    "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
-    "award_score": 71.1,
-    "grade": "A",
-    "deadline_iso": "2026-12-29T23:59:00+09:00",
-    "prize_krw": 2600000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "resource-circulation-idea-2026",
     "title": "일상 속 불필요한 플라스틱 및 재활용 걸림돌 개선 국민제안 — 「뚜껑은 붙이고, 라벨은 떼이고」 분리 없는 페트병 포장기준",
     "award_score": 67.3,
@@ -786,7 +738,7 @@
     "deprioritized": true
    }
   ],
-  "total": 12,
+  "total": 11,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1025,6 +977,18 @@
    ],
    "deadline_iso": "2026-12-25T23:59:00+09:00",
    "d_day": "D-5"
+  },
+  {
+   "id": "kamco-covid-debt-name-2026",
+   "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "daebbang"
+   ],
+   "deadline_iso": "2026-12-29T23:59:00+09:00",
+   "d_day": "D-9"
   },
   {
    "id": "stellar-hacks-full-orbit-2026",

@@ -55,7 +55,7 @@ DAILY = int(getattr(FB, "DAILY_PER_FIELD", 10)) if FB is not None else 10   # �
 PLATFORM_FIELD = {
     "대빵": ["Gumroad", "크티", "그로블", "부크크", "유페이퍼", "마플샵", "네이버 스마트스토어",
              "itch.io", "Payhip", "Etsy", "Redbubble", "Spreadshirt", "Printful", "Amazon KDP", "리틀리"],
-    "믿음": ["네이버 블로그", "티스토리", "Blogger", "Medium", "DEV.to", "Hashnode", "Substack", "Telegraph"],
+    "믿음": ["네이버 블로그", "티스토리", "Blogger", "Medium", "DEV.to", "Hashnode", "Substack", "Telegraph", "Cloudflare Pages"],
     "나이트호크": ["유튜브", "인스타그램", "틱톡", "페이스북", "스레드", "핀터레스트", "X"],
     "새벽엔진": ["Devpost", "Chroma Awards", "미디어스탯 공모", "Flick", "크몽"],
 }
