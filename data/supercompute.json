@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:05:21+09:00",
+  "updated_at": "2026-12-21T00:11:15+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-21T00:05:21+09:00",
+    "at": "2026-12-21T00:11:15+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 1,
-    "pool_count": 3,
+    "pool_count": 1,
     "fused_by": {
       "key": null
     },
-    "verify_score": null,
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 106347,
-    "chars": 1420,
+    "ms": 19828,
+    "chars": 1478,
     "note": "",
     "brains": [
       {
         "provider": "Aurora",
         "model": "auto",
-        "ms": 13894
+        "ms": 10161
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-21T00:11:15+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 19828,
+      "chars": 1478,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Aurora",
+          "model": "auto",
+          "ms": 10161
+        }
+      ]
+    },
     {
       "at": "2026-12-21T00:05:21+09:00",
       "ok": true,
@@ -433,26 +455,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 3183
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 3530,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3368
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-21",
- "generated_at": "2026-12-21T00:05:22+09:00",
+ "generated_at": "2026-12-21T00:11:16+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -28,10 +28,10 @@
   "나이트호크": 2,
   "새벽엔진": 7,
   "믿음": 1,
-  "dawn": 14,
+  "dawn": 13,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 1
+  "daebbang": 2
  },
  "field_remaining": {
   "daebbang": 5,
@@ -178,28 +178,6 @@
    "why": "공모전 상금 45,500,000원 · 마감 2027-01-23",
    "action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.ht",
    "risk": "",
-   "score": 78
-  },
-  {
-   "id": "DW-09",
-   "kind": "work",
-   "app": "dawn",
-   "title": "브랜드 영상·UGC 공모전",
-   "category": "video_contest",
-   "deadline_iso": "",
-   "value": 30000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 14,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩100만~₩3,000만",
-   "action": "15~60초 영상 1편 제작·출품",
-   "risk": "",
-   "needs_signup": "무료가입",
    "score": 78
   },
   {
@@ -369,26 +347,26 @@
    "score": 72
   },
   {
-   "id": "DW-10",
+   "id": "DW-09",
    "kind": "work",
    "app": "dawn",
-   "title": "사진 공모전(자체 촬영)",
-   "category": "photo_contest",
+   "title": "브랜드 영상·UGC 공모전",
+   "category": "video_contest",
    "deadline_iso": "",
-   "value": 10000000.0,
+   "value": 30000000.0,
    "parts": {
     "revenue": 35,
-    "demand": 10,
-    "automation": 10,
+    "demand": 12,
+    "automation": 14,
     "urgency": 7,
-    "freshness": 10
+    "freshness": 3
    },
    "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩50만~₩1,000만",
-   "action": "테마 맞춘 자체 촬영 5장 선별·출품",
+   "why": "상금 · 단가/수수료 대회별 ₩100만~₩3,000만",
+   "action": "15~60초 영상 1편 제작·출품",
    "risk": "",
    "needs_signup": "무료가입",
-   "score": 72
+   "score": 71
   },
   {
    "id": "DW-13",
@@ -523,28 +501,6 @@
    "score": 69
   },
   {
-   "id": "DW-11",
-   "kind": "work",
-   "app": "dawn",
-   "title": "소셜벤처·임팩트 그랜트 신청",
-   "category": "grant",
-   "deadline_iso": "",
-   "value": 100000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 8,
-   "why": "지원금 · 단가/수수료 프로그램별 ₩500만~₩1억",
-   "action": "자격 확인 → 사업계획서 목차·예산표 작성",
-   "risk": "중복수혜 제한 확인",
-   "needs_signup": "승인심사",
-   "score": 68
-  },
-  {
    "id": "DW-21",
    "kind": "work",
    "app": "dawn",
@@ -655,6 +611,28 @@
    "score": 66
   },
   {
+   "id": "DW-10",
+   "kind": "work",
+   "app": "dawn",
+   "title": "사진 공모전(자체 촬영)",
+   "category": "photo_contest",
+   "deadline_iso": "",
+   "value": 10000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 10,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "상금 · 단가/수수료 대회별 ₩50만~₩1,000만",
+   "action": "테마 맞춘 자체 촬영 5장 선별·출품",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 65
+  },
+  {
    "id": "DW-12",
    "kind": "work",
    "app": "dawn",
@@ -675,6 +653,28 @@
    "risk": "",
    "needs_signup": "승인심사",
    "score": 63
+  },
+  {
+   "id": "DB-35",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 25650.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
+   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
+   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
+   "needs_signup": "무료가입",
+   "score": 63
   }
  ],
  "top_ids": [
@@ -685,7 +685,6 @@
   "visionpsy-hackathon-2027",
   "adobaro-beyond-imagination-2027",
   "norc-fact-forward-2027",
-  "DW-09",
   "comon-ai-game-2027",
   "doridang-content-contest-2027",
   "DW-07",
@@ -694,20 +693,21 @@
   "bloom-aicontest-2027-sumihana",
   "redbutton-boardgame-2027",
   "NH-30",
-  "DW-10",
+  "DW-09",
   "DW-13",
   "FA-23",
   "DW-06",
   "NH-11",
   "DW-03",
   "DW-17",
-  "DW-11",
   "DW-21",
   "DB-26",
   "DW-01",
   "DW-23",
   "DW-16",
-  "DW-12"
+  "DW-10",
+  "DW-12",
+  "DB-35"
  ],
- "updated_at": "2026-12-21T00:05:22+09:00"
+ "updated_at": "2026-12-21T00:11:16+09:00"
 }
