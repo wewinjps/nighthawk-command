@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T23:06:14+09:00",
+ "updated_at": "2026-12-20T23:12:55+09:00",
  "today": "2026-12-20",
  "ok": true,
  "alert_count": 0,
@@ -17,13 +17,14 @@
    "devto",
    "facebook",
    "youtube",
+   "cloudflare_pages",
    "telegraph",
    "indexnow",
    "instagram"
   ],
-  "ready_count": 6,
+  "ready_count": 7,
   "total_channels": 13,
-  "sent_today_total": 14
+  "sent_today_total": 15
  },
  "channels": {
   "github_pages": {
@@ -123,14 +124,14 @@
    "last_note": ""
   },
   "cloudflare_pages": {
-   "ready": false,
+   "ready": true,
    "auto": true,
-   "state": "대기(키 필요)",
-   "cap": null,
-   "sent_today": 0,
-   "last_ok_at": "",
-   "last_ok_url": "",
-   "last_try_at": "",
+   "state": "가동",
+   "cap": 5,
+   "sent_today": 1,
+   "last_ok_at": "2026-12-20T23:06:17+09:00",
+   "last_ok_url": "https://moneyarchivelab.pages.dev/p/20261220-62272230",
+   "last_try_at": "2026-12-20T23:06:17+09:00",
    "last_error": "",
    "last_note": ""
   },
@@ -185,10 +186,9 @@
  },
  "contests": {
   "available": true,
-  "awaiting": 10,
-  "queue": 12,
+  "awaiting": 9,
+  "queue": 11,
   "ids": [
-   "kamco-covid-debt-name-2026",
    "dobogo-ai-series-ep02-2027",
    "resource-circulation-idea-2026",
    "adobaro-beyond-imagination-2027",
@@ -202,17 +202,6 @@
    "redbutton-boardgame-2027"
   ],
   "items": [
-   {
-    "id": "kamco-covid-debt-name-2026",
-    "title": "캠코 「코로나 피해 소상공인 특별채무조정 프로그램」 대국민 명칭 공모전",
-    "status": "completed_awaiting_approval",
-    "assigned_to": [
-     "daebbang"
-    ],
-    "d_day": "D-9",
-    "packet": "deliverables/contests/2026-12-29-kamco-debt-name/",
-    "next_action": "⛔ 아직 미제출 — 네이버 로그인이 필요한 폼인데 이 원격 브라우저 환경은 네이버 로그인이 차단됨(\"이 환경에서는 로그인할 수 없어요\"). 대안: ① 사용자가 본인 휴대폰(네이버 로그인 상태)에서 https://form.naver.com/response/EvI2yz9ZKV7 직접 제출 — 명칭 「다시, 봄」 + 제안 배경 300자 문안(01-명칭-제안서.md) + 장평세·010-9101-3262·wewinjps@gmail.com ② 며칠 뒤 다른 네트워크에서 재시도. 마감 2026-12-29 23:59."
-   },
    {
     "id": "dobogo-ai-series-ep02-2027",
     "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
@@ -346,20 +335,20 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-20T23:06:11+09:00",
+  "updated_at": "2026-12-20T23:12:53+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T23:06:14+09:00",
+   "updated_at": "2026-12-20T23:12:55+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 13,
+   "today_count": 14,
    "today": "2026-12-20",
-   "recent_count": 76,
+   "recent_count": 77,
    "by_platform": {
     "Telegraph": 33,
     "페이스북": 20,
@@ -367,6 +356,7 @@
     "Blogger": 7,
     "유튜브": 3,
     "DEV.to": 2,
+    "Cloudflare Pages": 1,
     "미디어스탯 공모": 1,
     "Devpost": 1
    }
@@ -374,17 +364,17 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T23:04:30+09:00",
+   "updated_at": "2026-12-20T23:11:25+09:00",
    "age_min": 1,
    "stale_after_min": 90,
    "stale": false,
-   "ready": 9,
+   "ready": 10,
    "count": 13
   },
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T23:04:30+09:00",
+   "updated_at": "2026-12-20T23:11:25+09:00",
    "age_min": 1,
    "stale_after_min": 90,
    "stale": false
@@ -392,7 +382,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T23:04:30+09:00",
+   "updated_at": "2026-12-20T23:11:23+09:00",
    "age_min": 1,
    "stale_after_min": 90,
    "stale": false
