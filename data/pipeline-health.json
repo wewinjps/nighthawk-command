@@ -1,18 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T11:21:55+09:00",
+ "updated_at": "2026-12-20T11:30:07+09:00",
  "today": "2026-12-20",
- "ok": false,
- "alert_count": 1,
- "alerts": [
-  {
-   "key": "devto_last_error",
-   "level": "medium",
-   "why": "devto 마지막 시도 실패: HTTP 403 ",
-   "path": "data/external-publish.json",
-   "field": "items[0].error"
-  }
- ],
+ "ok": true,
+ "alert_count": 0,
+ "alerts": [],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -31,7 +23,7 @@
   ],
   "ready_count": 6,
   "total_channels": 13,
-  "sent_today_total": 13
+  "sent_today_total": 14
  },
  "channels": {
   "github_pages": {
@@ -87,12 +79,12 @@
    "auto": true,
    "state": "즉시 가동(키 불필요)",
    "cap": 1,
-   "sent_today": 0,
-   "last_ok_at": "",
-   "last_ok_url": "",
-   "last_try_at": "2026-12-20T11:18:43+09:00",
-   "last_error": "HTTP 403 ",
-   "last_note": ""
+   "sent_today": 1,
+   "last_ok_at": "2026-12-20T11:29:35+09:00",
+   "last_ok_url": "https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5",
+   "last_try_at": "2026-12-20T11:29:35+09:00",
+   "last_error": "",
+   "last_note": "2026-12-20 수동 확인 발행(UA 헤더 수리 후 API 경로 성공)"
   },
   "facebook": {
    "ready": true,
@@ -355,27 +347,27 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-20T11:21:52+09:00",
+  "updated_at": "2026-12-20T11:30:05+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:21:55+09:00",
+   "updated_at": "2026-12-20T11:30:07+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 12,
+   "today_count": 13,
    "today": "2026-12-20",
-   "recent_count": 75,
+   "recent_count": 76,
    "by_platform": {
     "Telegraph": 33,
     "페이스북": 20,
     "인스타그램": 9,
     "Blogger": 7,
     "유튜브": 3,
-    "DEV.to": 1,
+    "DEV.to": 2,
     "미디어스탯 공모": 1,
     "Devpost": 1
    }
@@ -383,8 +375,8 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:18:43+09:00",
-   "age_min": 3,
+   "updated_at": "2026-12-20T11:28:23+09:00",
+   "age_min": 1,
    "stale_after_min": 90,
    "stale": false,
    "ready": 9,
@@ -393,16 +385,16 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:18:43+09:00",
-   "age_min": 3,
+   "updated_at": "2026-12-20T11:29:35+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false
   },
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-20T11:18:41+09:00",
-   "age_min": 3,
+   "updated_at": "2026-12-20T11:29:35+09:00",
+   "age_min": 0,
    "stale_after_min": 90,
    "stale": false
   }
