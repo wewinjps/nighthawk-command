@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T14:01:30+09:00",
+  "updated_at": "2026-12-20T14:08:24+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23502,
         "ok": 188,
-        "fail": 440,
+        "fail": 441,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.299,
         "last_ok_at": "2026-12-19T22:29:12+09:00",
-        "last_at": "2026-12-20T13:51:30+09:00",
+        "last_at": "2026-12-20T14:02:55+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1021.7,
+        "score": -1021.9,
         "rank": 22,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 7033,
-        "ok": 42,
+        "avg_ms": 6952,
+        "ok": 43,
         "fail": 51,
         "last_error": "",
-        "success_rate": 0.452,
-        "last_ok_at": "2026-12-20T13:51:33+09:00",
-        "last_at": "2026-12-20T13:51:33+09:00",
+        "success_rate": 0.457,
+        "last_ok_at": "2026-12-20T14:02:59+09:00",
+        "last_at": "2026-12-20T14:02:59+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 386.6,
+        "score": 379.2,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1171,9 +1171,9 @@
       "top5": [
         {
           "key": "aurora-gateway",
-          "score": 386.6,
-          "ms": 4526,
-          "rate": 0.613
+          "score": 379.2,
+          "ms": 4704,
+          "rate": 0.614
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T14:01:30+09:00",
+    "updated_at": "2026-12-20T14:08:24+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1258,24 +1258,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T13:56:58+09:00",
+      "at": null,
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
       "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": null
-      },
+      "pool_count": 1,
+      "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 123957,
-      "chars": 1343,
-      "note": "",
+      "ms": 3621,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2713
+          "ms": 3587
         }
       ]
     },
@@ -1427,7 +1425,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T14:01:30+09:00",
+    "at": "2026-12-20T14:08:24+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
