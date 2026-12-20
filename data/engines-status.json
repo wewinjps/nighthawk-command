@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T15:19:07+09:00",
+  "updated_at": "2026-12-20T15:23:43+09:00",
   "engines_total": 43,
   "engines_ready": 31,
   "ai": {
@@ -424,11 +424,11 @@
         ],
         "avg_ms": 55992,
         "ok": 1,
-        "fail": 64,
+        "fail": 65,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.015,
         "last_ok_at": "2026-12-13T18:08:21+09:00",
-        "last_at": "2026-12-20T15:09:16+09:00",
+        "last_at": "2026-12-20T15:20:27+09:00",
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
@@ -1204,7 +1204,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-20T15:19:07+09:00",
+    "updated_at": "2026-12-20T15:23:43+09:00",
     "axes": {
       "성능": {
         "엔진": 22,
@@ -1258,24 +1258,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-20T15:09:46+09:00",
+      "at": "2026-12-20T15:20:57+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
       "pool_count": 3,
       "fused_by": {
-        "key": null
+        "key": "gemini-gemma-4-26b"
       },
       "verify_score": null,
       "reality_score": null,
-      "ms": 41973,
-      "chars": 1242,
+      "ms": 62246,
+      "chars": 1149,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 9557
+          "ms": 16064
         }
       ]
     },
@@ -1427,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-20T15:19:07+09:00",
+    "at": "2026-12-20T15:23:43+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
