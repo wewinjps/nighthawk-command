@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-20",
- "generated_at": "2026-12-20T20:18:05+09:00",
+ "generated_at": "2026-12-20T20:24:31+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,21 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 181,
-  "scored": 181,
+  "scanned": 174,
+  "scored": 174,
   "top": 30,
-  "contest": 19,
-  "work": 11
+  "contest": 14,
+  "work": 16
  },
  "by_app": {
   "대빵": 5,
-  "새벽엔진": 11,
-  "나이트호크": 2,
+  "나이트호크": 1,
+  "새벽엔진": 7,
   "믿음": 1,
-  "dawn": 8,
+  "dawn": 12,
   "nighthawk": 2,
-  "faith": 1
+  "faith": 1,
+  "daebbang": 1
  },
  "field_remaining": {
   "daebbang": 0,
@@ -80,46 +81,6 @@
    "score": 84
   },
   {
-   "id": "omni-tokyo-animation-guardians-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "OMNI AI FILM FESTIVAL TOKYO 2027 — Animation 부문 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤",
-   "category": "contest",
-   "deadline_iso": "2027-01-01T16:59:59+09:00",
-   "value": 4650000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 4,650,000원 · 마감 2027-01-01",
-   "action": "대표 승인 후 FilmFreeway에서 프로젝트 생성(04-FilmFreeway-제출-패킷.md 값) → Category Animation → 업로드 out/THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_screener_1080p.mp4(23.1MB) → $0 제출 →",
-   "risk": "",
-   "score": 84
-  },
-  {
-   "id": "albrecht-duerer-ai-video-2026",
-   "kind": "contest",
-   "app": "나이트호크",
-   "title": "ALBRECHT DÜRER AI VIDEO PRIZE (알브레히트 뒤러 AI 영상 공모전)",
-   "category": "contest",
-   "deadline_iso": "2026-12-31T18:00:00+09:00",
-   "value": 4630000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 4,630,000원 · 마감 2026-12-31",
-   "action": "완성 — 「FORGED」(39.33초·1920×1080·-15.1 LUFS·무음 0·39.1MB, AI 스틸 6+클립 6+AI 나레이션+AI 스코어) 대표 승인 대기. 제출 전 공식 프라이빗 채팅/이메일로 길이·규격·이용권 조건 확인 → 12-31 18:00 이전 제출(승인 후).",
-   "risk": "",
-   "score": 84
-  },
-  {
    "id": "scene-shortdrama-2026",
    "kind": "contest",
    "app": "나이트호크",
@@ -156,26 +117,6 @@
    },
    "why": "공모전 상금 60,000,000원 · 마감 2027-01-15",
    "action": "완성본(28쪽 제안서·3쪽 요약본·서식 1·4·5·6) 대표 승인 대기 — 승인 후 서명·날짜(일) 기입 및 sangjufestival.com 온라인 접수(자동 제출 금지). 기존 접수작 D-20261207-0029(「삼백밥상」)과 별개 출품작(복수 제출 가능·중복 수상 불가).",
-   "risk": "",
-   "score": 81
-  },
-  {
-   "id": "flick-ai-animation-guardians-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
-   "category": "contest",
-   "deadline_iso": "2027-01-16T16:59:00+09:00",
-   "value": 37125000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 6,
-    "freshness": 10
-   },
-   "why": "공모전 상금 37,125,000원 · 마감 2027-01-16",
-   "action": "승인 시 워터마크 포함본 공개 SNS 게시(@Flickart-ai 등) + flick.art/festival AI Animation 접수(2027-01-16 16:59 KST). 단 2026-12-20 사용자 지시로 Flick 신규 출품은 중단 상태 — 대표가 원할 때만 진행.",
    "risk": "",
    "score": 81
   },
@@ -220,26 +161,6 @@
    "score": 81
   },
   {
-   "id": "chroma-s2-lantern-ferry-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "Chroma Awards S2 신규 트랙 — Film & TV · Experimental & Open Format 「THE LANTERN FERRY」",
-   "category": "contest",
-   "deadline_iso": "2027-01-08T16:45:00+09:00",
-   "value": 5070000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 6,
-    "freshness": 10
-   },
-   "why": "공모전 상금 5,070,000원 · 마감 2027-01-08",
-   "action": "대표 승인 후 ① YouTube 공개 업로드(Haebom Studio) ② Google Drive 다운로드 링크 ③ submit.chromaawards.com → Film & TV → Experimental & Open Format 접수(2027-01-08 16:45 KST 마감). 무",
-   "risk": "",
-   "score": 81
-  },
-  {
    "id": "visionpsy-hackathon-2027",
    "kind": "contest",
    "app": "새벽엔진",
@@ -255,7 +176,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 3,700,000원 · 마감 2027-01-18",
-   "action": "완성본(RESULTS.md·데모영상·공개 저장소 준비 완료) — 대표 승인 후 ① GitHub 공개 저장소 push ② YouTube 공개 영상 업로드 ③ 2027-01-11 12:00 UTC 제출 창 열리면 DoraHacks 제출(마감 2027-01-18 01:00 KST). ⛔ 승인",
+   "action": "공개 게시 완료(GitHub https://github.com/wewinjps/labelle-ai · YouTube https://youtu.be/4rNJP3kD0e0) — DoraHacks 제출 창이 2027-01-11 12:00 UTC(=21:00 KST)에 열림(마감 2027-01",
    "risk": "",
    "score": 81
   },
@@ -335,7 +256,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 45,500,000원 · 마감 2027-01-23",
-   "action": "초안 완성(554 Golden Gap 카운티·지도/차트/기사 초안) — 대표가 영문 원고 본인 재작성 → 공개 게시 승인 → 응모 제출 승인 (마감 1/23 14:59 KST)",
+   "action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.ht",
    "risk": "",
    "score": 78
   },
@@ -378,26 +299,6 @@
    },
    "why": "공모전 상금 20,000,000원 · 마감 2027-02-25",
    "action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
-   "risk": "",
-   "score": 78
-  },
-  {
-   "id": "hkust-ai-film-festival-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANTERN FERRY」",
-   "category": "contest",
-   "deadline_iso": "2027-03-01T16:59:00+09:00",
-   "value": 3400000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 3,
-    "freshness": 10
-   },
-   "why": "공모전 상금 3,400,000원 · 마감 2027-03-01",
-   "action": "대표 승인 후 FilmFreeway(HKUST-AI-Film) 0원 계정 생성 → AI Film Main Competition 등록 → YouTube 공개 링크 + 05_HKUST_AI_Workflow_and_Tools.pdf 업로드 → 제출(2027-03-01 16:59 KST 마감)",
    "risk": "",
    "score": 78
   },
@@ -660,19 +561,125 @@
    "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
    "needs_signup": "없음",
    "score": 69
+  },
+  {
+   "id": "DW-11",
+   "kind": "work",
+   "app": "dawn",
+   "title": "소셜벤처·임팩트 그랜트 신청",
+   "category": "grant",
+   "deadline_iso": "",
+   "value": 100000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 8,
+   "why": "지원금 · 단가/수수료 프로그램별 ₩500만~₩1억",
+   "action": "자격 확인 → 사업계획서 목차·예산표 작성",
+   "risk": "중복수혜 제한 확인",
+   "needs_signup": "승인심사",
+   "score": 68
+  },
+  {
+   "id": "DW-21",
+   "kind": "work",
+   "app": "dawn",
+   "title": "입찰·지원사업 공고 스캔 → B2B 리드 후보 10건(data/b2b-leads.json)",
+   "category": "growth",
+   "deadline_iso": "",
+   "value": 300000.0,
+   "parts": {
+    "revenue": 25,
+    "demand": 12,
+    "automation": 14,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "B2B 제안 → 수주 · 단가/수수료 제안 1건 성사 시 ₩300,000~ (외주 단가 기준)",
+   "action": "나라장터·기업마당 공개 목록에서 우리 역량과 맞는 공고 10건 확인 → 기관명·공고번호·마감·요구사항만 DB에 기록",
+   "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
+   "needs_signup": "없음",
+   "score": 68
+  },
+  {
+   "id": "DB-26",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "공모전·지원사업 사업계획서 템플릿(배점표 대응형)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 150000.0,
+   "parts": {
+    "revenue": 20,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "템플릿 판매 + 크몽 외주 유입 · 단가/수수료 ₩19,000 · 크몽 외주 1건 ₩150,000~",
+   "action": "평가항목(문제정의·차별성·실행계획·예산·기대효과) 5단 구조 문서 + 작성 예시 1개",
+   "risk": "특정 공고 전용이 아닌 범용임을 명시",
+   "needs_signup": "무료가입",
+   "score": 68
+  },
+  {
+   "id": "DW-01",
+   "kind": "work",
+   "app": "dawn",
+   "title": "Devpost 글로벌 해커톤 출품",
+   "category": "hackathon",
+   "deadline_iso": "",
+   "value": 67500000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 13,
+    "automation": 9,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "상금·크레딧 · 단가/수수료 대회별 $1,000~$50,000 · 참가 0원",
+   "action": "진행 중 해커톤 1건 선정 → 요구 산출물 체크리스트 → 제출",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 67
+  },
+  {
+   "id": "DW-23",
+   "kind": "work",
+   "app": "dawn",
+   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 2000000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
+   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
+   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
+   "needs_signup": "없음",
+   "score": 66
   }
  ],
  "top_ids": [
   "gling-christmas-female-2026",
   "dobogo-ai-series-ep02-2027",
-  "omni-tokyo-animation-guardians-2027",
-  "albrecht-duerer-ai-video-2026",
   "scene-shortdrama-2026",
   "sangju-festival-idea-2027",
-  "flick-ai-animation-guardians-2027",
   "daesung-heatpump-ai-ad-2027",
   "genrank-video-2027",
-  "chroma-s2-lantern-ferry-2027",
   "visionpsy-hackathon-2027",
   "adobaro-beyond-imagination-2027",
   "kamco-covid-debt-name-2026",
@@ -680,7 +687,6 @@
   "norc-fact-forward-2027",
   "DW-09",
   "comon-ai-game-2027",
-  "hkust-ai-film-festival-2027",
   "DW-07",
   "DW-08",
   "mpm-gukmin-chucheon-2026",
@@ -692,7 +698,12 @@
   "DW-06",
   "NH-11",
   "DW-03",
-  "DW-17"
+  "DW-17",
+  "DW-11",
+  "DW-21",
+  "DB-26",
+  "DW-01",
+  "DW-23"
  ],
- "updated_at": "2026-12-20T20:18:05+09:00"
+ "updated_at": "2026-12-20T20:24:31+09:00"
 }
