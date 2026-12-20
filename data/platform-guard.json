@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T00:10:25+09:00",
+ "updated_at": "2026-12-21T00:20:53+09:00",
  "day": "2026-12-21",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -9,12 +9,12 @@
    "label": "DEV.to",
    "daily": 1,
    "gap_min": 120,
-   "used": 1,
-   "remain": 0,
+   "used": 0,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+   "next_at": "지금",
+   "blocked": "",
    "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크",
    "owner": "faith",
    "owner_name": "믿음",
@@ -166,8 +166,8 @@
    "remain": 2,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "02:07",
-   "blocked": "간격 대기 — 02:07 이후 가능(최소 120분)",
+   "next_at": "02:12",
+   "blocked": "간격 대기 — 02:12 이후 가능(최소 120분)",
    "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -332,12 +332,12 @@
    "label": "Cloudflare Pages(무료 정적 블로그)",
    "daily": 5,
    "gap_min": 20,
-   "used": 0,
-   "remain": 5,
+   "used": 1,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "00:40",
+   "blocked": "간격 대기 — 00:40 이후 가능(최소 20분)",
    "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)",
    "owner": "faith",
    "owner_name": "믿음",
@@ -353,8 +353,8 @@
    "remain": 4,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "00:22",
-   "blocked": "간격 대기 — 00:22 이후 가능(최소 20분)",
+   "next_at": "00:40",
+   "blocked": "간격 대기 — 00:40 이후 가능(최소 20분)",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -383,12 +383,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 1,
-   "remain": 5,
+   "used": 0,
+   "remain": 6,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "02:07",
-   "blocked": "간격 대기 — 02:07 이후 가능(최소 120분)",
+   "next_at": "지금",
+   "blocked": "",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -449,7 +449,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 1,
    "daily": 32
   },
   {
@@ -476,82 +476,28 @@
   "archived": 2774,
   "archived_this_run": 0
  },
- "today_used": 4,
+ "today_used": 3,
  "today_cap": 70,
  "channels": 23,
  "admin_used": 0,
  "log": [
   {
-   "at": "2026-12-21T00:07:57+09:00",
+   "at": "2026-12-21T00:20:14+09:00",
+   "key": "cloudflare_pages",
+   "id": "pr-pd-credit-score-12210001",
+   "url": "https://moneyarchivelab.pages.dev/p/20261221-829c4db5"
+  },
+  {
+   "at": "2026-12-21T00:20:09+09:00",
+   "key": "telegraph",
+   "id": "fb-secondhand-safe-12210001",
+   "url": "https://telegra.ph/중고거래-사기-예방--돈을-보내기-전에-확인하는-5가지-12-20"
+  },
+  {
+   "at": "2026-12-21T00:12:11+09:00",
    "key": "instagram",
    "id": "maeum:mb-shortlife-1214-24",
-   "url": "https://www.instagram.com/p/DhLMESjlOZM/"
-  },
-  {
-   "at": "2026-12-21T00:07:38+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-richdad-1214-44",
-   "url": "https://www.facebook.com/1507113559152434_122106444771581643"
-  },
-  {
-   "at": "2026-12-21T00:02:18+09:00",
-   "key": "telegraph",
-   "id": "pp-20261220-0605-cont-1-12201004",
-   "url": "https://telegra.ph/자영업-마진-대시보드--메뉴별로-남는-돈이-보이는-시트-12-20"
-  },
-  {
-   "at": "2026-12-21T00:02:18+09:00",
-   "key": "devto",
-   "id": "pp-20261220-0248-cont-0-12200408",
-   "url": "https://dev.to/moneyarchivelab/etf-ribaelreonsing-siteu-mogpyo-bijung-ital-gyeonggo-fc1"
-  },
-  {
-   "at": "2026-12-20T23:29:16+09:00",
-   "key": "cloudflare_pages",
-   "id": "pp-20261220-0248-cont-1-12200408",
-   "url": "https://moneyarchivelab.pages.dev/p/20261220-93d66efa"
-  },
-  {
-   "at": "2026-12-20T23:06:17+09:00",
-   "key": "cloudflare_pages",
-   "id": "pp-20261220-0605-cont-0-12201004",
-   "url": "https://moneyarchivelab.pages.dev/p/20261220-62272230"
-  },
-  {
-   "at": "2026-12-20T11:29:35+09:00",
-   "key": "devto",
-   "id": "pp-20261220-0650-stor-0-12201048",
-   "url": "https://dev.to/moneyarchivelab/eobmu-peurompeuteu-100-imeilhoeyirogsangsepeiji-bogsayong-mk5"
-  },
-  {
-   "at": "2026-12-20T08:45:47+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-nvc-1214-43",
-   "url": "https://www.facebook.com/1507113559152434_122105700297581643"
-  },
-  {
-   "at": "2026-12-20T08:41:03+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-nvc-1214-43",
-   "url": "https://www.facebook.com/1507113559152434_122105698179581643"
-  },
-  {
-   "at": "2026-12-20T06:32:19+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-courage-1214-42",
-   "url": "https://www.facebook.com/1507113559152434_122105614905581643"
-  },
-  {
-   "at": "2026-12-20T04:21:19+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-reverse-1214-41",
-   "url": "https://www.facebook.com/1507113559152434_122105495127581643"
-  },
-  {
-   "at": "2026-12-20T03:22:43+09:00",
-   "key": "youtube",
-   "id": "pp-20261220-0040-yout-0-12200038",
-   "url": "https://youtu.be/tgdAyql-sXw"
+   "url": "https://www.instagram.com/p/DhLMjkfjwqU/"
   }
  ]
 }
