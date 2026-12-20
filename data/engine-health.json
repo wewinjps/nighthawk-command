@@ -127,8 +127,8 @@
     "probe_at": "2026-12-13T07:15:17+09:00",
     "probe_ok": false,
     "probe_err": "HTTP 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Pl",
-    "streak_fail": 170,
-    "cooldown_until": 1797776153.0143945,
+    "streak_fail": 176,
+    "cooldown_until": 1797779277.3536696,
     "last_ok_at": "2026-12-19T22:29:12+09:00",
     "cooldown_why": "180s + jitter",
     "bad400": 0
@@ -138,9 +138,12 @@
     "probe_at": "2026-12-13T07:15:32+09:00",
     "probe_ok": false,
     "probe_err": "HTTP 0 TimeoutError: The read operation timed out",
-    "streak_fail": 131,
-    "cooldown_until": 1797778413.2686305,
-    "cooldown_why": "180s + jitter"
+    "streak_fail": 137,
+    "cooldown_until": 1797779240.3002272,
+    "cooldown_why": "120s + jitter",
+    "quarantine_until": 1797799590.0679438,
+    "quarantine_why": "최근 20회 성공률 0.00 — 지속 실패 자동 격리(6시간)",
+    "quarantine_at": "2026-12-21T00:05:22+09:00"
   },
   "openrouter-lfm3": {
     "probe_ms": 2391,

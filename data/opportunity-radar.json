@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "day": "2026-12-20",
- "generated_at": "2026-12-20T23:50:51+09:00",
+ "day": "2026-12-21",
+ "generated_at": "2026-12-21T00:05:22+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,27 +17,27 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 171,
-  "scored": 171,
+  "scanned": 172,
+  "scored": 172,
   "top": 30,
-  "contest": 11,
-  "work": 19
+  "contest": 12,
+  "work": 18
  },
  "by_app": {
   "대빵": 2,
-  "나이트호크": 1,
+  "나이트호크": 2,
   "새벽엔진": 7,
   "믿음": 1,
   "dawn": 14,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 2
+  "daebbang": 1
  },
  "field_remaining": {
-  "daebbang": 0,
-  "faith": 0,
-  "nighthawk": 0,
-  "dawn": 0
+  "daebbang": 5,
+  "faith": 5,
+  "nighthawk": 5,
+  "dawn": 5
  },
  "top": [
   {
@@ -219,6 +219,26 @@
    },
    "why": "공모전 상금 20,000,000원 · 마감 2027-02-25",
    "action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
+   "risk": "",
+   "score": 78
+  },
+  {
+   "id": "doridang-content-contest-2027",
+   "kind": "contest",
+   "app": "나이트호크",
+   "title": "닭도리탕은 도리당 콘텐츠 공모전 (주식회사 도리당) — 「한 그릇이면, 소중한 사람이 가까워집니다」",
+   "category": "contest",
+   "deadline_iso": "2027-01-31T23:59:00+09:00",
+   "value": 5000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 5,000,000원 · 마감 2027-01-31",
+   "action": "대표 승인 대기 — ① 도리당 실제 이용 고객 자격 확인 ② 완성 영상 확인·승인 ③ 인스타그램·네이버 클립·유튜브 중 공개 계정에 해시태그(#도리당 #도리당콘텐츠공모전)와 공개 게시 ④ 카카오채널 '도리당' 친구 추가 → 접수 버튼 → 네이버폼에 작품 제목·작품 의도·이름·연락처·게시",
    "risk": "",
    "score": 78
   },
@@ -655,28 +675,6 @@
    "risk": "",
    "needs_signup": "승인심사",
    "score": 63
-  },
-  {
-   "id": "DB-35",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 25650.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
-   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
-   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
-   "needs_signup": "무료가입",
-   "score": 63
   }
  ],
  "top_ids": [
@@ -689,6 +687,7 @@
   "norc-fact-forward-2027",
   "DW-09",
   "comon-ai-game-2027",
+  "doridang-content-contest-2027",
   "DW-07",
   "DW-08",
   "resource-circulation-idea-2026",
@@ -708,8 +707,7 @@
   "DW-01",
   "DW-23",
   "DW-16",
-  "DW-12",
-  "DB-35"
+  "DW-12"
  ],
- "updated_at": "2026-12-20T23:50:51+09:00"
+ "updated_at": "2026-12-21T00:05:22+09:00"
 }
