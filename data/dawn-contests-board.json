@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T20:11:11+09:00",
+ "updated_at": "2026-12-20T20:15:40+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 58,
-  "priority": 26,
-  "awaiting_approval": 24,
+  "priority": 14,
+  "awaiting_approval": 11,
   "ready_for_creation": 0,
   "blocked": 8,
-  "done": 24,
+  "done": 36,
   "by_status": {
-   "completed_awaiting_approval": 24,
-   "submitted": 21,
+   "completed_awaiting_approval": 11,
+   "submitted": 33,
    "blocked_waiting_consent": 2,
    "submitted_partial": 3,
    "blocked_identity": 4,
    "blocked_account": 2,
-   "ready_for_submission": 2
+   "ready_for_submission": 3
   },
   "unassigned_priority": 0
  },
@@ -26,9 +26,9 @@
    "key": "daebbang",
    "name": "대빵 AI",
    "emoji": "📦",
-   "assigned": 6,
+   "assigned": 5,
    "ready_for_creation": 0,
-   "awaiting_approval": 5,
+   "awaiting_approval": 4,
    "ready_for_submission": 1,
    "top": {
     "id": "gling-christmas-female-2026",
@@ -46,9 +46,9 @@
    "key": "faith",
    "name": "믿음 AI",
    "emoji": "🤖",
-   "assigned": 2,
+   "assigned": 1,
    "ready_for_creation": 0,
-   "awaiting_approval": 2,
+   "awaiting_approval": 1,
    "ready_for_submission": 0,
    "top": {
     "id": "norc-fact-forward-2027",
@@ -56,7 +56,7 @@
     "status": "completed_awaiting_approval",
     "deadline_iso": "2027-01-23T14:59:00+09:00",
     "prize_krw": 45500000,
-    "next_action": "초안 완성(554 Golden Gap 카운티·지도/차트/기사 초안) — 대표가 영문 원고 본인 재작성 → 공개 게시 승인 → 응모 제출 승인 (마감 1/23 14:59 KST)",
+    "next_action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST). C라인은 임의 게시·제출하지 않음.",
     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
     "d_day": "D-34"
    },
@@ -66,10 +66,10 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 18,
+   "assigned": 7,
    "ready_for_creation": 0,
-   "awaiting_approval": 17,
-   "ready_for_submission": 1,
+   "awaiting_approval": 5,
+   "ready_for_submission": 2,
    "top": {
     "id": "dobogo-ai-series-ep02-2027",
     "title": "「태엽 검안관」 EP.02 제작 (Dobogó AI Series 2화)",
@@ -86,10 +86,10 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 16,
+   "assigned": 7,
    "ready_for_creation": 0,
-   "awaiting_approval": 16,
-   "ready_for_submission": 0,
+   "awaiting_approval": 6,
+   "ready_for_submission": 1,
    "top": {
     "id": "sejong-digital-hosinsul-2026",
     "title": "나를 지키는 1분, 디지털 호신술 챌린지 공모전",
@@ -103,7 +103,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-20T20:11:11+09:00",
+ "generated_at": "2026-12-20T20:15:40+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -223,23 +223,6 @@
    "approved": false
   },
   {
-   "id": "albrecht-duerer-ai-video-2026",
-   "title": "ALBRECHT DÜRER AI VIDEO PRIZE (알브레히트 뒤러 AI 영상 공모전)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "d_day": "D-11",
-   "deadline_iso": "2026-12-31T18:00:00+09:00",
-   "prize_text": "1등 313만 원 + 다이아몬드 아이웨어 FORGED 증정 · 2등 100만 원 · 3등 50만 원 · 참가자 전원 브랜드 카페 메뉴",
-   "artifact": "deliverables/contests/2026-12-31-albrecht-duerer-ai-video/out/ALBRECHT_DURER_FORGED_AI_VIDEO_1080p.mp4",
-   "preview": "deliverables/contests/2026-12-31-albrecht-duerer-ai-video/contact_sheet.jpg",
-   "packet": "deliverables/contests/2026-12-31-albrecht-duerer-ai-video/",
-   "next_action": "완성 — 「FORGED」(39.33초·1920×1080·-15.1 LUFS·무음 0·39.1MB, AI 스틸 6+클립 6+AI 나레이션+AI 스코어) 대표 승인 대기. 제출 전 공식 프라이빗 채팅/이메일로 길이·규격·이용권 조건 확인 → 12-31 18:00 이전 제출(승인 후).",
-   "approved": false
-  },
-  {
    "id": "scene-shortdrama-2026",
    "title": "2026 SCENE 숏드라마 공모전 (일반 공모전) — 「MOM'S VOICE」 5부작",
    "status": "ready_for_submission",
@@ -291,60 +274,6 @@
    "approved": false
   },
   {
-   "id": "omni-tokyo-animation-guardians-2027",
-   "title": "OMNI AI FILM FESTIVAL TOKYO 2027 — Animation 부문 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-12",
-   "deadline_iso": "2027-01-01T16:59:59+09:00",
-   "prize_text": "¥50만+ (Animation 1등 ¥100,000 · Short ¥100,000 · Commercial ¥50,000 · 특별상 각 ¥50,000)",
-   "artifact": "deliverables/contests/2027-01-01-omni-tokyo/out/THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_1080p.mp4 (206.8초·1920×1080·30fps·Flick 워터마크 제거 재렌더, 186MB) · 업로드본: out/THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_screener_1080p.mp4 (23.1MB)",
-   "preview": "deliverables/contests/2027-01-01-omni-tokyo/qa/sheet.jpg",
-   "packet": "deliverables/contests/2027-01-01-omni-tokyo/",
-   "next_action": "대표 승인 후 FilmFreeway에서 프로젝트 생성(04-FilmFreeway-제출-패킷.md 값) → Category Animation → 업로드 out/THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_screener_1080p.mp4(23.1MB) → $0 제출 → 주문번호 캡처·이 항목에 기록. 승인 전 제출 금지.",
-   "approved": false
-  },
-  {
-   "id": "chroma-s2-lantern-ferry-2027",
-   "title": "Chroma Awards S2 신규 트랙 — Film & TV · Experimental & Open Format 「THE LANTERN FERRY」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-19",
-   "deadline_iso": "2027-01-08T16:45:00+09:00",
-   "prize_text": "$3,500 — Film & TV Division · Experimental & Open Format (1위 $2,000 · 2위 $1,000 · 3위 $500)",
-   "artifact": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "preview": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/contact_sheet.jpg",
-   "packet": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "next_action": "대표 승인 후 ① YouTube 공개 업로드(Haebom Studio) ② Google Drive 다운로드 링크 ③ submit.chromaawards.com → Film & TV → Experimental & Open Format 접수(2027-01-08 16:45 KST 마감). 무단 제출 금지.",
-   "approved": false
-  },
-  {
-   "id": "aimmovie-ai-film-2027",
-   "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-21",
-   "deadline_iso": "2027-01-10T23:59:00+09:00",
-   "prize_text": "현금 730만(대상 300·베스트 100·우수 2×50·장려 11×20) + TapNow 크레딧 20만(약 280만)",
-   "artifact": "deliverables/contests/2027-01-10-aimmovie/",
-   "preview": "deliverables/contests/2027-01-10-aimmovie/03_보완-자산/poster_landscape_1920x1080.png",
-   "packet": "deliverables/contests/2027-01-10-aimmovie/02_제출-패키지.md",
-   "next_action": "완성·승인 대기 — 「MOM'S VOICE」 5부작 출품 가능 판정(기존작 허용). 03_보완-자산: MOMS_VOICE_5eps_EN_FINAL_audiofix.mp4(1080×1920·496.5s·AAC 복원·261.6MB)+720p(78.6MB)+EN/KO SRT(72큐)+가로/세로 포스터. 대표 승인 후 ① audiofix 공개 링크 업로드(YouTube/Drive) ② https://awards.aimmovie.com/apply 3단계 폼 접수(초안 02_제출-패키지.md)",
-   "approved": false
-  },
-  {
    "id": "adobaro-beyond-imagination-2027",
    "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
    "status": "completed_awaiting_approval",
@@ -363,24 +292,6 @@
    "approved": false
   },
   {
-   "id": "kind-flower-cm-song-2027",
-   "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-21",
-   "deadline_iso": "2027-01-10T23:59:00+09:00",
-   "prize_text": "총 100만(대상 50·최우수 20·우수 10·추첨 20명 각 1만)",
-   "artifact": "deliverables/contests/2027-01-10-goodflower-cmsong/04_영상/out/착한전국꽃배달_AI_CM송_숏폼_FINAL.mp4",
-   "preview": "deliverables/contests/2027-01-10-goodflower-cmsong/04_영상/out/contact_sheet.jpg",
-   "packet": "deliverables/contests/2027-01-10-goodflower-cmsong/",
-   "next_action": "완성본(영상·CM송·contact_sheet·제출문안) 확보 — 대표 승인 후 SNS 4채널 업로드(최소 6개월 공개 유지) + 오코콘 접수 URL 제출. ⛔ 승인 전 게시·제출 금지.",
-   "approved": false
-  },
-  {
    "id": "genrank-video-2027",
    "title": "GenRank.com 개발·영상 공모전 2027 — 영상 트랙 「AI 추천 1위, 다 같은 1위일까?」",
    "status": "completed_awaiting_approval",
@@ -395,25 +306,8 @@
    "artifact": "deliverables/contests/2027-01-11-genrank-video/",
    "preview": "deliverables/contests/2027-01-11-genrank-video/contact_sheet.jpg",
    "packet": "",
-   "next_action": "완성·검수·독립심사 93점. 대표 승인 후 ① 참가 등록(Google 로그인 wewinjps@gmail.com + 문자 인증 010-9101-3262) ② YouTube Shorts/Reels 공개 게시(#젠랭크 #GenRank, 인스타면 @genrank.ko 태그) ③ Drive 원본 업로드(모든 사용자 링크) ④ 제출(마감 2027-01-11 23:59). 공개 게시·문자 인증·제출은 대표 승인 필요.",
-   "approved": false
-  },
-  {
-   "id": "wanggeon-curry-shortform-2027",
-   "title": "왕건카레 전국 AI 숏폼 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "d_day": "D-22",
-   "deadline_iso": "2027-01-11T23:59:00+09:00",
-   "prize_text": "총 200만원 (대상 100만·최우수 50만·우수 2×20만 + 장려 6팀 식사권)",
-   "artifact": "deliverables/contests/2027-01-11-wanggeon-curry/04_영상/out/왕건카레_AI_숏폼_FINAL.mp4",
-   "preview": "deliverables/contests/2027-01-11-wanggeon-curry/04_영상/out/contact_sheet.jpg",
-   "packet": "deliverables/contests/2027-01-11-wanggeon-curry/",
-   "next_action": "완성본(영상·contact_sheet·제출문안) 확보 — 대표 승인 후 SNS 전체공개 업로드 + @wanggeon_curry 태그·해시태그 → 구글폼 접수(영상 링크·작품 소개·AI 도구·프롬프트·작업 캡처). ⛔ 승인 전 게시·제출 금지.",
-   "approved": false
+   "next_action": "준비 완료·등록 개시 2026-12-21 00:00 KST — genrank.com/ko-kr/contest/entry → Google 로그인(wewinjps@gmail.com) + 휴대전화 문자 인증(010-9101-3262, 사용자 수신 필요) → 영상 트랙 등록 → 공개 영상 https://youtu.be/JAnm37hrEr8 · Drive 원본 https://drive.google.com/file/d/1dd8ashWwEFMlBExzuOaaGxOfCoqUY5cD/view 제출 (마감 2027-01-11 23:59).",
+   "approved": true
   },
   {
    "id": "sangju-festival-idea-2027",
@@ -433,60 +327,6 @@
    "approved": false
   },
   {
-   "id": "jeju-aic-awards-2027-marks",
-   "title": "제1회 제주AI국제시네마어워즈 2027 — 「MARKS / 문틀의 키」 (가상 브랜드 스펙 광고, 신규)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-26",
-   "deadline_iso": "2027-01-15T23:59:00+09:00",
-   "prize_text": "트로피·상장 9개 부문(대상·심사위원 특별상·감독상·각본상·연기상·AI 시각효과상·AI 혁신상·제주상·학생 작품상) — 현금 상금 없음",
-   "artifact": "deliverables/contests/2027-flick-ai-film-2/",
-   "preview": "deliverables/contests/2027-flick-ai-film-2/contact_sheet_MARKS.jpg",
-   "packet": "",
-   "next_action": "승인 후 ① 비공개 업로드로 스크리너 링크 확보 ② 신청서 접수(제주 어워즈 2편 한도 소진) ③ 접수 증빙 보관·장부 갱신. 승인 전 업로드·접수 금지.",
-   "approved": false
-  },
-  {
-   "id": "jeju-aic-awards-2027-subisori",
-   "title": "제1회 제주AI국제시네마어워즈 2027 — 「SUBI-SORI / 숨비소리」 (신규 대회 첫 출품)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-26",
-   "deadline_iso": "2027-01-15T23:59:00+09:00",
-   "prize_text": "트로피·상장 9개 부문(대상·심사위원 특별상·감독상·각본상·연기상·AI 시각효과상·AI 혁신상·제주상·학생 작품상) — 현금 상금 없음",
-   "artifact": "deliverables/contests/2027-flick-ai-film-2/",
-   "preview": "deliverables/contests/2027-flick-ai-film-2/contact_sheet_SUBI-SORI.jpg",
-   "packet": "",
-   "next_action": "승인 후 ① 클린 마스터를 비공개(unlisted)로 업로드해 스크리너 링크 확보 ② 홈페이지 신청서에 작품 정보·AI 사용 내역(AI_TOOLS.md) 기재 후 2편 중 1편으로 접수 ③ 접수 확인 캡처·메일 보관, 장부 submitted 갱신. 승인 전 업로드·접수·공개 게시 금지.",
-   "approved": false
-  },
-  {
-   "id": "flick-ai-animation-guardians-2027",
-   "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-27",
-   "deadline_iso": "2027-01-16T16:59:00+09:00",
-   "prize_text": "총 $27,500 (Best Film $10,000 · Best Animation $5,000 · Best Direction $2,500 · 기타 5개 부문 $2,000)",
-   "artifact": "deliverables/contests/2027-01-16-flick-animation/",
-   "preview": "deliverables/contests/2027-01-16-flick-animation/contact_sheet.jpg",
-   "packet": "",
-   "next_action": "승인 시 워터마크 포함본 공개 SNS 게시(@Flickart-ai 등) + flick.art/festival AI Animation 접수(2027-01-16 16:59 KST). 단 2026-12-20 사용자 지시로 Flick 신규 출품은 중단 상태 — 대표가 원할 때만 진행.",
-   "approved": false
-  },
-  {
    "id": "daesung-heatpump-ai-ad-2027",
    "title": "제1회 대성 AI 영상 광고 공모전 — 대성 공기열 히트펌프 16kW 「겨울을 데우는 새로운 방법」",
    "status": "completed_awaiting_approval",
@@ -501,14 +341,14 @@
    "artifact": "deliverables/contests/2027-01-17-daesung-ai-ad/",
    "preview": "deliverables/contests/2027-01-17-daesung-ai-ad/contact_sheet.jpg",
    "packet": "",
-   "next_action": "승인 후 ① SNS(YouTube 등) 전체공개 게시 — 필수 해시태그 #대성AI공모전 #AI공모전 #대성히트펌프 #히트펌프지원사업 ② 공식 Google Form 접수(영상 URL·참가 정보). ⚠️ 수상 시 영상 저작권 기업 일괄 양도 조항 있음 — 대표 결정 필요. 승인 전 게시·제출 금지.",
+   "next_action": "대표 결정 필요(수상작 저작권 양도 조항 감수 여부) + 2026-12-21 접수 오픈. 승인 시 SNS 전체공개 게시(해시태그 #대성AI공모전 #AI공모전 #대성히트펌프 #히트펌프지원사업)+공식 Google Form 접수(마감 2027-01-17).",
    "approved": false
   },
   {
    "id": "visionpsy-hackathon-2027",
    "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "assigned_to": [
     "dawn",
     "nighthawk"
@@ -519,8 +359,8 @@
    "artifact": "deliverables/contests/2027-01-17-visionpsy-hackathon/app/demo/LabelLens_demo_1080p.mp4",
    "preview": "deliverables/contests/2027-01-17-visionpsy-hackathon/app/demo/contact_sheet.jpg",
    "packet": "deliverables/contests/2027-01-17-visionpsy-hackathon/",
-   "next_action": "완성본(RESULTS.md·데모영상·공개 저장소 준비 완료) — 대표 승인 후 ① GitHub 공개 저장소 push ② YouTube 공개 영상 업로드 ③ 2027-01-11 12:00 UTC 제출 창 열리면 DoraHacks 제출(마감 2027-01-18 01:00 KST). ⛔ 승인 전 공개 게시·제출 금지.",
-   "approved": false
+   "next_action": "공개 게시 완료(GitHub https://github.com/wewinjps/labelle-ai · YouTube https://youtu.be/4rNJP3kD0e0) — DoraHacks 제출 창이 2027-01-11 12:00 UTC(=21:00 KST)에 열림(마감 2027-01-18 01:00 KST). 창이 열리면 DoraHacks Build 폼(장평세 @jangpyeongse2 로그인 필요 · 계정/프로젝트 등록)에 docs/dorahacks-project.md 본문 붙여넣기 + + GitHub Repo(labelle-ai) + + Video(4rNJP3kD0e0) + Track 01 Everyday apps 제출. 제출 전 로그아웃 상태에서 두 링크 열림 확인. 2027-01-11 이전에는 제출 불가(창 미오픈).",
+   "approved": true
   },
   {
    "id": "norc-fact-forward-2027",
@@ -536,43 +376,7 @@
    "artifact": "deliverables/contests/2027-01-23-norc-fact-forward/",
    "preview": "deliverables/contests/2027-01-23-norc-fact-forward/site/index.html",
    "packet": "deliverables/contests/2027-01-23-norc-fact-forward/",
-   "next_action": "초안 완성(554 Golden Gap 카운티·지도/차트/기사 초안) — 대표가 영문 원고 본인 재작성 → 공개 게시 승인 → 응모 제출 승인 (마감 1/23 14:59 KST)",
-   "approved": false
-  },
-  {
-   "id": "storyleague-trailer-2027",
-   "title": "STORY LEAGUE 2026–27 AI 영상 예고편 공모전(S0) — 「밤 11시 52분」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-41",
-   "deadline_iso": "2027-01-30T23:59:00+09:00",
-   "prize_text": "총 400만 원 (대상 200만·최우수 스토리 100만·크리에이터 발견 50만·장면의 발견 50만)",
-   "artifact": "deliverables/contests/2027-01-30-storyleague-trailer/",
-   "preview": "deliverables/contests/2027-01-30-storyleague-trailer/contact_sheet.jpg",
-   "packet": "",
-   "next_action": "완성·검수 완료(독립심사 83점으로 90 게이트 미달 — 개선안 기록됨). 대표 승인 후 storyleague.co.kr Google 로그인(wewinjps@gmail.com) → 참가 신청 → 작품 정보·MP4 업로드 접수. 접수 전까지 영상 외부 공개 금지(미공개 오리지널 요건).",
-   "approved": false
-  },
-  {
-   "id": "cheotseon-ai-debut-2027",
-   "title": "첫선 — 제1회 AI 창작·메이커 등단전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "daebbang",
-    "faith"
-   ],
-   "d_day": "D-42",
-   "deadline_iso": "2027-01-31T23:59:00+09:00",
-   "prize_text": "총 20만원 (1등 10만·2등 6만·3등 4만) + 출품·수상 확인서(발급번호·QR)",
-   "artifact": "https://wewinjps.github.io/nighthawk-command/live-tools/munja-3sec.html",
-   "preview": "deliverables/contests/2027-01-cheotseon-ai-debut/representative.jpg",
-   "packet": "deliverables/contests/2027-01-cheotseon-ai-debut/",
-   "next_action": "완성 웹 도구·대표 이미지·출품서 초안 확보 — 대표 승인 후 cheotseon.com 출품하기 탭에서 출품서 제출(제작자 꿀팁노트·비공개 이메일 wewinjps@gmail.com·유형 AI 서비스/도구·분야 생활). ⛔ 승인 전 출품·공유·투표 요청 금지.",
+   "next_action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST). C라인은 임의 게시·제출하지 않음.",
    "approved": false
   },
   {
@@ -590,8 +394,8 @@
    "artifact": "deliverables/contests/2027-02-25-com2us-comon-ai-game/",
    "preview": "deliverables/contests/2027-02-25-com2us-comon-ai-game/contact_sheet.jpg",
    "packet": "",
-   "next_action": "기획서·소개 영상(94.27초)·프로토타입 완성(독립심사 85 — 시각·청각 완성도·보상체계 보완안 기록). ⚠ 프로토타입 브라우저 실기 미검증(libnspr4 부재). 대표 승인 후 contest.com2us.com 가입·참가신청서·기획서 PDF·영상 Drive 업로드·접수.",
-   "approved": false
+   "next_action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
+   "approved": true
   },
   {
    "id": "redbutton-boardgame-2027",
@@ -607,25 +411,7 @@
    "artifact": "deliverables/contests/레드버튼-보드게임/",
    "preview": "deliverables/contests/레드버튼-보드게임/04-카드시안/card_01_무너져라.png",
    "packet": "deliverables/contests/레드버튼-보드게임/",
-   "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송",
-   "approved": false
-  },
-  {
-   "id": "hkust-ai-film-festival-2027",
-   "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANTERN FERRY」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "d_day": "D-71",
-   "deadline_iso": "2027-03-01T16:59:00+09:00",
-   "prize_text": "HKD 30,000 풀(AI Film + AI Music 합산) · 필름 부문 약 HKD 20,000 추정 — Best Film 등 8개 상",
-   "artifact": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "preview": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/contact_sheet.jpg",
-   "packet": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "next_action": "대표 승인 후 FilmFreeway(HKUST-AI-Film) 0원 계정 생성 → AI Film Main Competition 등록 → YouTube 공개 링크 + 05_HKUST_AI_Workflow_and_Tools.pdf 업로드 → 제출(2027-03-01 16:59 KST 마감). 무단 제출 금지.",
+   "next_action": "접수 창 2027-01-01 오픈 확인만 남음(12-20 현재 열려 있지 않음) — 1/1 이후 이메일 제출(참가신청서·기획안·규칙서) → 접수번호 → 실물 프로토타입 택배. 서명·날짜 기입·실물 제작 필요.",
    "approved": false
   }
  ],
@@ -707,26 +493,6 @@
    "focus_selected": false
   },
   {
-   "id": "albrecht-duerer-ai-video-2026",
-   "title": "ALBRECHT DÜRER AI VIDEO PRIZE (알브레히트 뒤러 AI 영상 공모전)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2026-12-31T18:00:00+09:00",
-   "d_day": "D-11",
-   "prize_krw": 4630000,
-   "prize_text": "1등 313만 원 + 다이아몬드 아이웨어 FORGED 증정 · 2등 100만 원 · 3등 50만 원 · 참가자 전원 브랜드 카페 메뉴",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성 — 「FORGED」(39.33초·1920×1080·-15.1 LUFS·무음 0·39.1MB, AI 스틸 6+클립 6+AI 나레이션+AI 스코어) 대표 승인 대기. 제출 전 공식 프라이빗 채팅/이메일로 길이·규격·이용권 조건 확인 → 12-31 18:00 이전 제출(승인 후).",
-   "packet": "deliverables/contests/2026-12-31-albrecht-duerer-ai-video/",
-   "award_score": 69.0,
-   "award_grade": "A",
-   "focus_selected": false
-  },
-  {
    "id": "scene-shortdrama-2026",
    "title": "2026 SCENE 숏드라마 공모전 (일반 공모전) — 「MOM'S VOICE」 5부작",
    "status": "ready_for_submission",
@@ -787,69 +553,6 @@
    "focus_selected": false
   },
   {
-   "id": "omni-tokyo-animation-guardians-2027",
-   "title": "OMNI AI FILM FESTIVAL TOKYO 2027 — Animation 부문 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-01T16:59:59+09:00",
-   "d_day": "D-12",
-   "prize_krw": 4650000,
-   "prize_text": "¥50만+ (Animation 1등 ¥100,000 · Short ¥100,000 · Commercial ¥50,000 · 특별상 각 ¥50,000)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "대표 승인 후 FilmFreeway에서 프로젝트 생성(04-FilmFreeway-제출-패킷.md 값) → Category Animation → 업로드 out/THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_screener_1080p.mp4(23.1MB) → $0 제출 → 주문번호 캡처·이 항목에 기록. 승인 전 제출 금지.",
-   "packet": "deliverables/contests/2027-01-01-omni-tokyo/",
-   "award_score": 67.0,
-   "award_grade": "A",
-   "focus_selected": false
-  },
-  {
-   "id": "chroma-s2-lantern-ferry-2027",
-   "title": "Chroma Awards S2 신규 트랙 — Film & TV · Experimental & Open Format 「THE LANTERN FERRY」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-08T16:45:00+09:00",
-   "d_day": "D-19",
-   "prize_krw": 5070000,
-   "prize_text": "$3,500 — Film & TV Division · Experimental & Open Format (1위 $2,000 · 2위 $1,000 · 3위 $500)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "대표 승인 후 ① YouTube 공개 업로드(Haebom Studio) ② Google Drive 다운로드 링크 ③ submit.chromaawards.com → Film & TV → Experimental & Open Format 접수(2027-01-08 16:45 KST 마감). 무단 제출 금지.",
-   "packet": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "award_score": 73.3,
-   "award_grade": "A",
-   "focus_selected": false
-  },
-  {
-   "id": "aimmovie-ai-film-2027",
-   "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-10T23:59:00+09:00",
-   "d_day": "D-21",
-   "prize_krw": 7300000,
-   "prize_text": "현금 730만(대상 300·베스트 100·우수 2×50·장려 11×20) + TapNow 크레딧 20만(약 280만)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성·승인 대기 — 「MOM'S VOICE」 5부작 출품 가능 판정(기존작 허용). 03_보완-자산: MOMS_VOICE_5eps_EN_FINAL_audiofix.mp4(1080×1920·496.5s·AAC 복원·261.6MB)+720p(78.6MB)+EN/KO SRT(72큐)+가로/세로 포스터. 대표 승인 후 ① audiofix 공개 링크 업로드(YouTube/Drive) ② https://awards.aimmovie.com/apply 3단계 폼 접수(초안 02_제출-패키지.md)",
-   "packet": "deliverables/contests/2027-01-10-aimmovie/02_제출-패키지.md",
-   "award_score": 85.5,
-   "award_grade": "S",
-   "focus_selected": true
-  },
-  {
    "id": "adobaro-beyond-imagination-2027",
    "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
    "status": "completed_awaiting_approval",
@@ -871,27 +574,6 @@
    "focus_selected": false
   },
   {
-   "id": "kind-flower-cm-song-2027",
-   "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-10T23:59:00+09:00",
-   "d_day": "D-21",
-   "prize_krw": 1000000,
-   "prize_text": "총 100만(대상 50·최우수 20·우수 10·추첨 20명 각 1만)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성본(영상·CM송·contact_sheet·제출문안) 확보 — 대표 승인 후 SNS 4채널 업로드(최소 6개월 공개 유지) + 오코콘 접수 URL 제출. ⛔ 승인 전 게시·제출 금지.",
-   "packet": "deliverables/contests/2027-01-10-goodflower-cmsong/",
-   "award_score": 79.0,
-   "award_grade": "A",
-   "focus_selected": false
-  },
-  {
    "id": "genrank-video-2027",
    "title": "GenRank.com 개발·영상 공모전 2027 — 영상 트랙 「AI 추천 1위, 다 같은 1위일까?」",
    "status": "completed_awaiting_approval",
@@ -905,32 +587,12 @@
     "nighthawk"
    ],
    "approval_required": true,
-   "approved": false,
-   "next_action": "완성·검수·독립심사 93점. 대표 승인 후 ① 참가 등록(Google 로그인 wewinjps@gmail.com + 문자 인증 010-9101-3262) ② YouTube Shorts/Reels 공개 게시(#젠랭크 #GenRank, 인스타면 @genrank.ko 태그) ③ Drive 원본 업로드(모든 사용자 링크) ④ 제출(마감 2027-01-11 23:59). 공개 게시·문자 인증·제출은 대표 승인 필요.",
+   "approved": true,
+   "next_action": "준비 완료·등록 개시 2026-12-21 00:00 KST — genrank.com/ko-kr/contest/entry → Google 로그인(wewinjps@gmail.com) + 휴대전화 문자 인증(010-9101-3262, 사용자 수신 필요) → 영상 트랙 등록 → 공개 영상 https://youtu.be/JAnm37hrEr8 · Drive 원본 https://drive.google.com/file/d/1dd8ashWwEFMlBExzuOaaGxOfCoqUY5cD/view 제출 (마감 2027-01-11 23:59).",
    "packet": "",
    "award_score": 86.5,
    "award_grade": "S",
    "focus_selected": true
-  },
-  {
-   "id": "wanggeon-curry-shortform-2027",
-   "title": "왕건카레 전국 AI 숏폼 공모전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-11T23:59:00+09:00",
-   "d_day": "D-22",
-   "prize_krw": 2000000,
-   "prize_text": "총 200만원 (대상 100만·최우수 50만·우수 2×20만 + 장려 6팀 식사권)",
-   "assigned_to": [
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성본(영상·contact_sheet·제출문안) 확보 — 대표 승인 후 SNS 전체공개 업로드 + @wanggeon_curry 태그·해시태그 → 구글폼 접수(영상 링크·작품 소개·AI 도구·프롬프트·작업 캡처). ⛔ 승인 전 게시·제출 금지.",
-   "packet": "deliverables/contests/2027-01-11-wanggeon-curry/",
-   "award_score": 81.3,
-   "award_grade": "S",
-   "focus_selected": false
   },
   {
    "id": "sangju-festival-idea-2027",
@@ -953,69 +615,6 @@
    "focus_selected": false
   },
   {
-   "id": "jeju-aic-awards-2027-marks",
-   "title": "제1회 제주AI국제시네마어워즈 2027 — 「MARKS / 문틀의 키」 (가상 브랜드 스펙 광고, 신규)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-15T23:59:00+09:00",
-   "d_day": "D-26",
-   "prize_krw": 0,
-   "prize_text": "트로피·상장 9개 부문(대상·심사위원 특별상·감독상·각본상·연기상·AI 시각효과상·AI 혁신상·제주상·학생 작품상) — 현금 상금 없음",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "승인 후 ① 비공개 업로드로 스크리너 링크 확보 ② 신청서 접수(제주 어워즈 2편 한도 소진) ③ 접수 증빙 보관·장부 갱신. 승인 전 업로드·접수 금지.",
-   "packet": "",
-   "award_score": 64.0,
-   "award_grade": "B",
-   "focus_selected": false
-  },
-  {
-   "id": "jeju-aic-awards-2027-subisori",
-   "title": "제1회 제주AI국제시네마어워즈 2027 — 「SUBI-SORI / 숨비소리」 (신규 대회 첫 출품)",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-15T23:59:00+09:00",
-   "d_day": "D-26",
-   "prize_krw": 0,
-   "prize_text": "트로피·상장 9개 부문(대상·심사위원 특별상·감독상·각본상·연기상·AI 시각효과상·AI 혁신상·제주상·학생 작품상) — 현금 상금 없음",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "승인 후 ① 클린 마스터를 비공개(unlisted)로 업로드해 스크리너 링크 확보 ② 홈페이지 신청서에 작품 정보·AI 사용 내역(AI_TOOLS.md) 기재 후 2편 중 1편으로 접수 ③ 접수 확인 캡처·메일 보관, 장부 submitted 갱신. 승인 전 업로드·접수·공개 게시 금지.",
-   "packet": "",
-   "award_score": 64.0,
-   "award_grade": "B",
-   "focus_selected": false
-  },
-  {
-   "id": "flick-ai-animation-guardians-2027",
-   "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-16T16:59:00+09:00",
-   "d_day": "D-27",
-   "prize_krw": 37125000,
-   "prize_text": "총 $27,500 (Best Film $10,000 · Best Animation $5,000 · Best Direction $2,500 · 기타 5개 부문 $2,000)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "승인 시 워터마크 포함본 공개 SNS 게시(@Flickart-ai 등) + flick.art/festival AI Animation 접수(2027-01-16 16:59 KST). 단 2026-12-20 사용자 지시로 Flick 신규 출품은 중단 상태 — 대표가 원할 때만 진행.",
-   "packet": "",
-   "award_score": 84.8,
-   "award_grade": "S",
-   "focus_selected": false
-  },
-  {
    "id": "daesung-heatpump-ai-ad-2027",
    "title": "제1회 대성 AI 영상 광고 공모전 — 대성 공기열 히트펌프 16kW 「겨울을 데우는 새로운 방법」",
    "status": "completed_awaiting_approval",
@@ -1030,7 +629,7 @@
    ],
    "approval_required": true,
    "approved": false,
-   "next_action": "승인 후 ① SNS(YouTube 등) 전체공개 게시 — 필수 해시태그 #대성AI공모전 #AI공모전 #대성히트펌프 #히트펌프지원사업 ② 공식 Google Form 접수(영상 URL·참가 정보). ⚠️ 수상 시 영상 저작권 기업 일괄 양도 조항 있음 — 대표 결정 필요. 승인 전 게시·제출 금지.",
+   "next_action": "대표 결정 필요(수상작 저작권 양도 조항 감수 여부) + 2026-12-21 접수 오픈. 승인 시 SNS 전체공개 게시(해시태그 #대성AI공모전 #AI공모전 #대성히트펌프 #히트펌프지원사업)+공식 Google Form 접수(마감 2027-01-17).",
    "packet": "",
    "award_score": 84.8,
    "award_grade": "S",
@@ -1039,8 +638,8 @@
   {
    "id": "visionpsy-hackathon-2027",
    "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+   "status": "ready_for_submission",
+   "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
    "deadline_iso": "2027-01-18T01:00:00+09:00",
    "d_day": "D-29",
    "prize_krw": 3700000,
@@ -1050,8 +649,8 @@
     "nighthawk"
    ],
    "approval_required": true,
-   "approved": false,
-   "next_action": "완성본(RESULTS.md·데모영상·공개 저장소 준비 완료) — 대표 승인 후 ① GitHub 공개 저장소 push ② YouTube 공개 영상 업로드 ③ 2027-01-11 12:00 UTC 제출 창 열리면 DoraHacks 제출(마감 2027-01-18 01:00 KST). ⛔ 승인 전 공개 게시·제출 금지.",
+   "approved": true,
+   "next_action": "공개 게시 완료(GitHub https://github.com/wewinjps/labelle-ai · YouTube https://youtu.be/4rNJP3kD0e0) — DoraHacks 제출 창이 2027-01-11 12:00 UTC(=21:00 KST)에 열림(마감 2027-01-18 01:00 KST). 창이 열리면 DoraHacks Build 폼(장평세 @jangpyeongse2 로그인 필요 · 계정/프로젝트 등록)에 docs/dorahacks-project.md 본문 붙여넣기 + + GitHub Repo(labelle-ai) + + Video(4rNJP3kD0e0) + Track 01 Everyday apps 제출. 제출 전 로그아웃 상태에서 두 링크 열림 확인. 2027-01-11 이전에는 제출 불가(창 미오픈).",
    "packet": "deliverables/contests/2027-01-17-visionpsy-hackathon/",
    "award_score": 77.3,
    "award_grade": "A",
@@ -1071,53 +670,11 @@
    ],
    "approval_required": true,
    "approved": false,
-   "next_action": "초안 완성(554 Golden Gap 카운티·지도/차트/기사 초안) — 대표가 영문 원고 본인 재작성 → 공개 게시 승인 → 응모 제출 승인 (마감 1/23 14:59 KST)",
+   "next_action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST). C라인은 임의 게시·제출하지 않음.",
    "packet": "deliverables/contests/2027-01-23-norc-fact-forward/",
    "award_score": 85.4,
    "award_grade": "S",
-   "focus_selected": false
-  },
-  {
-   "id": "storyleague-trailer-2027",
-   "title": "STORY LEAGUE 2026–27 AI 영상 예고편 공모전(S0) — 「밤 11시 52분」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-30T23:59:00+09:00",
-   "d_day": "D-41",
-   "prize_krw": 4000000,
-   "prize_text": "총 400만 원 (대상 200만·최우수 스토리 100만·크리에이터 발견 50만·장면의 발견 50만)",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성·검수 완료(독립심사 83점으로 90 게이트 미달 — 개선안 기록됨). 대표 승인 후 storyleague.co.kr Google 로그인(wewinjps@gmail.com) → 참가 신청 → 작품 정보·MP4 업로드 접수. 접수 전까지 영상 외부 공개 금지(미공개 오리지널 요건).",
-   "packet": "",
-   "award_score": 83.5,
-   "award_grade": "S",
-   "focus_selected": false
-  },
-  {
-   "id": "cheotseon-ai-debut-2027",
-   "title": "첫선 — 제1회 AI 창작·메이커 등단전",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-01-31T23:59:00+09:00",
-   "d_day": "D-42",
-   "prize_krw": 200000,
-   "prize_text": "총 20만원 (1등 10만·2등 6만·3등 4만) + 출품·수상 확인서(발급번호·QR)",
-   "assigned_to": [
-    "daebbang",
-    "faith"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "완성 웹 도구·대표 이미지·출품서 초안 확보 — 대표 승인 후 cheotseon.com 출품하기 탭에서 출품서 제출(제작자 꿀팁노트·비공개 이메일 wewinjps@gmail.com·유형 AI 서비스/도구·분야 생활). ⛔ 승인 전 출품·공유·투표 요청 금지.",
-   "packet": "deliverables/contests/2027-01-cheotseon-ai-debut/",
-   "award_score": 73.8,
-   "award_grade": "A",
-   "focus_selected": false
+   "focus_selected": true
   },
   {
    "id": "comon-ai-game-2027",
@@ -1133,8 +690,8 @@
     "nighthawk"
    ],
    "approval_required": true,
-   "approved": false,
-   "next_action": "기획서·소개 영상(94.27초)·프로토타입 완성(독립심사 85 — 시각·청각 완성도·보상체계 보완안 기록). ⚠ 프로토타입 브라우저 실기 미검증(libnspr4 부재). 대표 승인 후 contest.com2us.com 가입·참가신청서·기획서 PDF·영상 Drive 업로드·접수.",
+   "approved": true,
+   "next_action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
    "packet": "",
    "award_score": 88.8,
    "award_grade": "S",
@@ -1154,30 +711,9 @@
    ],
    "approval_required": true,
    "approved": false,
-   "next_action": "기획서·규칙서·카드 시안 최종 검수 → 대표 승인 → 2027-01-01 접수 시작 후 실물 발송",
+   "next_action": "접수 창 2027-01-01 오픈 확인만 남음(12-20 현재 열려 있지 않음) — 1/1 이후 이메일 제출(참가신청서·기획안·규칙서) → 접수번호 → 실물 프로토타입 택배. 서명·날짜 기입·실물 제작 필요.",
    "packet": "deliverables/contests/레드버튼-보드게임/",
    "award_score": 76.3,
-   "award_grade": "A",
-   "focus_selected": false
-  },
-  {
-   "id": "hkust-ai-film-festival-2027",
-   "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANTERN FERRY」",
-   "status": "completed_awaiting_approval",
-   "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-   "deadline_iso": "2027-03-01T16:59:00+09:00",
-   "d_day": "D-71",
-   "prize_krw": 3400000,
-   "prize_text": "HKD 30,000 풀(AI Film + AI Music 합산) · 필름 부문 약 HKD 20,000 추정 — Best Film 등 8개 상",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "approval_required": true,
-   "approved": false,
-   "next_action": "대표 승인 후 FilmFreeway(HKUST-AI-Film) 0원 계정 생성 → AI Film Main Competition 등록 → YouTube 공개 링크 + 05_HKUST_AI_Workflow_and_Tools.pdf 업로드 → 제출(2027-03-01 16:59 KST 마감). 무단 제출 금지.",
-   "packet": "deliverables/contests/2027-01-08-chroma-s2-lantern-ferry/",
-   "award_score": 77.0,
    "award_grade": "A",
    "focus_selected": false
   }
@@ -1207,39 +743,17 @@
     "selected": true
    },
    {
-    "id": "aimmovie-ai-film-2027",
-    "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
-    "award_score": 85.5,
-    "grade": "S",
-    "deadline_iso": "2027-01-10T23:59:00+09:00",
-    "prize_krw": 7300000,
-    "focus_rank": 3,
-    "selected": true
-   }
-  ],
-  "deprioritized": [
-   {
     "id": "norc-fact-forward-2027",
     "title": "NORC Fact Forward Awards 2027 — 데이터 저널리즘 공모",
     "award_score": 85.4,
     "grade": "S",
     "deadline_iso": "2027-01-23T14:59:00+09:00",
     "prize_krw": 45500000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "flick-ai-animation-guardians-2027",
-    "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / ",
-    "award_score": 84.8,
-    "grade": "S",
-    "deadline_iso": "2027-01-16T16:59:00+09:00",
-    "prize_krw": 37125000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
+    "focus_rank": 3,
+    "selected": true
+   }
+  ],
+  "deprioritized": [
    {
     "id": "daesung-heatpump-ai-ad-2027",
     "title": "제1회 대성 AI 영상 광고 공모전 — 대성 공기열 히트펌프 16kW 「겨울을 데우는 새로운 방법」",
@@ -1263,17 +777,6 @@
     "deprioritized": true
    },
    {
-    "id": "storyleague-trailer-2027",
-    "title": "STORY LEAGUE 2026–27 AI 영상 예고편 공모전(S0) — 「밤 11시 52분」",
-    "award_score": 83.5,
-    "grade": "S",
-    "deadline_iso": "2027-01-30T23:59:00+09:00",
-    "prize_krw": 4000000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "adobaro-beyond-imagination-2027",
     "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
     "award_score": 83.1,
@@ -1285,45 +788,12 @@
     "deprioritized": true
    },
    {
-    "id": "wanggeon-curry-shortform-2027",
-    "title": "왕건카레 전국 AI 숏폼 공모전",
-    "award_score": 81.3,
-    "grade": "S",
-    "deadline_iso": "2027-01-11T23:59:00+09:00",
-    "prize_krw": 2000000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "kind-flower-cm-song-2027",
-    "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
-    "award_score": 79.0,
-    "grade": "A",
-    "deadline_iso": "2027-01-10T23:59:00+09:00",
-    "prize_krw": 1000000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "visionpsy-hackathon-2027",
     "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
     "award_score": 77.3,
     "grade": "A",
     "deadline_iso": "2027-01-18T01:00:00+09:00",
     "prize_krw": 3700000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "hkust-ai-film-festival-2027",
-    "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANT",
-    "award_score": 77.0,
-    "grade": "A",
-    "deadline_iso": "2027-03-01T16:59:00+09:00",
-    "prize_krw": 3400000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -1351,28 +821,6 @@
     "deprioritized": true
    },
    {
-    "id": "cheotseon-ai-debut-2027",
-    "title": "첫선 — 제1회 AI 창작·메이커 등단전",
-    "award_score": 73.8,
-    "grade": "A",
-    "deadline_iso": "2027-01-31T23:59:00+09:00",
-    "prize_krw": 200000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "chroma-s2-lantern-ferry-2027",
-    "title": "Chroma Awards S2 신규 트랙 — Film & TV · Experimental & Open Format 「THE LANTERN FER",
-    "award_score": 73.3,
-    "grade": "A",
-    "deadline_iso": "2027-01-08T16:45:00+09:00",
-    "prize_krw": 5070000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "scene-shortdrama-2026",
     "title": "2026 SCENE 숏드라마 공모전 (일반 공모전) — 「MOM'S VOICE」 5부작",
     "award_score": 72.3,
@@ -1395,34 +843,12 @@
     "deprioritized": true
    },
    {
-    "id": "albrecht-duerer-ai-video-2026",
-    "title": "ALBRECHT DÜRER AI VIDEO PRIZE (알브레히트 뒤러 AI 영상 공모전)",
-    "award_score": 69.0,
-    "grade": "A",
-    "deadline_iso": "2026-12-31T18:00:00+09:00",
-    "prize_krw": 4630000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "sejong-digital-hosinsul-2026",
     "title": "나를 지키는 1분, 디지털 호신술 챌린지 공모전",
     "award_score": 68.3,
     "grade": "A",
     "deadline_iso": "2026-12-31T23:59:00+09:00",
     "prize_krw": 1100000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "omni-tokyo-animation-guardians-2027",
-    "title": "OMNI AI FILM FESTIVAL TOKYO 2027 — Animation 부문 「THE NIGHT THE GUARDIANS DANCED ",
-    "award_score": 67.0,
-    "grade": "A",
-    "deadline_iso": "2027-01-01T16:59:59+09:00",
-    "prize_krw": 4650000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -1448,31 +874,9 @@
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
-   },
-   {
-    "id": "jeju-aic-awards-2027-marks",
-    "title": "제1회 제주AI국제시네마어워즈 2027 — 「MARKS / 문틀의 키」 (가상 브랜드 스펙 광고, 신규)",
-    "award_score": 64.0,
-    "grade": "B",
-    "deadline_iso": "2027-01-15T23:59:00+09:00",
-    "prize_krw": 0,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
-    "id": "jeju-aic-awards-2027-subisori",
-    "title": "제1회 제주AI국제시네마어워즈 2027 — 「SUBI-SORI / 숨비소리」 (신규 대회 첫 출품)",
-    "award_score": 64.0,
-    "grade": "B",
-    "deadline_iso": "2027-01-15T23:59:00+09:00",
-    "prize_krw": 0,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
    }
   ],
-  "total": 26,
+  "total": 14,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1713,6 +1117,18 @@
    "d_day": "D-10"
   },
   {
+   "id": "albrecht-duerer-ai-video-2026",
+   "title": "ALBRECHT DÜRER AI VIDEO PRIZE (알브레히트 뒤러 AI 영상 공모전)",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "deadline_iso": "2026-12-31T18:00:00+09:00",
+   "d_day": "D-11"
+  },
+  {
    "id": "bomnaln-ai-dessert-2026",
    "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
    "status": "submitted",
@@ -1728,6 +1144,19 @@
   {
    "id": "omni-tokyo-2027",
    "title": "OMNI AI FILM FESTIVAL TOKYO 2027",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-01T16:59:59+09:00",
+   "d_day": "D-12"
+  },
+  {
+   "id": "omni-tokyo-animation-guardians-2027",
+   "title": "OMNI AI FILM FESTIVAL TOKYO 2027 — Animation 부문 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
    "status": "submitted",
    "status_label": "기출품 — 결과 대기",
    "why": "기출품 — 결과 대기",
@@ -1762,6 +1191,57 @@
    ],
    "deadline_iso": "2027-01-08T16:45:00+09:00",
    "d_day": "D-19"
+  },
+  {
+   "id": "chroma-s2-lantern-ferry-2027",
+   "title": "Chroma Awards S2 신규 트랙 — Film & TV · Experimental & Open Format 「THE LANTERN FERRY」",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-08T16:45:00+09:00",
+   "d_day": "D-19"
+  },
+  {
+   "id": "aimmovie-ai-film-2027",
+   "title": "제1회 에임무비 AI 영화 공모전 (1st AIMMOVIE AI Film Awards)",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-10T23:59:00+09:00",
+   "d_day": "D-21"
+  },
+  {
+   "id": "kind-flower-cm-song-2027",
+   "title": "제1회 착한전국꽃배달 AI CM송 SNS 홍보 공모전",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-10T23:59:00+09:00",
+   "d_day": "D-21"
+  },
+  {
+   "id": "wanggeon-curry-shortform-2027",
+   "title": "왕건카레 전국 AI 숏폼 공모전",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-11T23:59:00+09:00",
+   "d_day": "D-22"
   },
   {
    "id": "open-agentic-web-2026",
@@ -1800,6 +1280,32 @@
    "d_day": "D-24"
   },
   {
+   "id": "jeju-aic-awards-2027-subisori",
+   "title": "제1회 제주AI국제시네마어워즈 2027 — 「SUBI-SORI / 숨비소리」 (신규 대회 첫 출품)",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-15T23:59:00+09:00",
+   "d_day": "D-26"
+  },
+  {
+   "id": "jeju-aic-awards-2027-marks",
+   "title": "제1회 제주AI국제시네마어워즈 2027 — 「MARKS / 문틀의 키」 (가상 브랜드 스펙 광고, 신규)",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-15T23:59:00+09:00",
+   "d_day": "D-26"
+  },
+  {
    "id": "flick-ai-film-festival-2027",
    "title": "Flick AI Film Festival 2027",
    "status": "submitted_partial",
@@ -1820,6 +1326,19 @@
    "why": "계정·결제수단 등록 필요(대표 결정)",
    "assigned_to": [
     "dawn"
+   ],
+   "deadline_iso": "2027-01-16T16:59:00+09:00",
+   "d_day": "D-27"
+  },
+  {
+   "id": "flick-ai-animation-guardians-2027",
+   "title": "Flick AI Film Festival 2027 — AI Animation 신작 「THE NIGHT THE GUARDIANS DANCED / 장승이 춤춘 밤」",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
    ],
    "deadline_iso": "2027-01-16T16:59:00+09:00",
    "d_day": "D-27"
@@ -1862,6 +1381,32 @@
    "d_day": "D-39"
   },
   {
+   "id": "storyleague-trailer-2027",
+   "title": "STORY LEAGUE 2026–27 AI 영상 예고편 공모전(S0) — 「밤 11시 52분」",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-01-30T23:59:00+09:00",
+   "d_day": "D-41"
+  },
+  {
+   "id": "cheotseon-ai-debut-2027",
+   "title": "첫선 — 제1회 AI 창작·메이커 등단전",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "daebbang",
+    "faith"
+   ],
+   "deadline_iso": "2027-01-31T23:59:00+09:00",
+   "d_day": "D-42"
+  },
+  {
    "id": "jindo-tidal-road-ai-song-2027",
    "title": "2027 제47회 진도신비의바닷길축제 AI 창작 노래 영상 공모전 — 「바닷길 편지」 v2 (기접수)",
    "status": "submitted",
@@ -1873,6 +1418,19 @@
    ],
    "deadline_iso": "2027-02-28T23:59:00+09:00",
    "d_day": "D-70"
+  },
+  {
+   "id": "hkust-ai-film-festival-2027",
+   "title": "HKUST AI Film Festival 2027 (3rd · Pulsant) — AI Film Main Competition 「THE LANTERN FERRY」",
+   "status": "submitted",
+   "status_label": "기출품 — 결과 대기",
+   "why": "기출품 — 결과 대기",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "deadline_iso": "2027-03-01T16:59:00+09:00",
+   "d_day": "D-71"
   },
   {
    "id": "nebius-ai-builder-hackathon-2027",
