@@ -4,9 +4,9 @@
     "probe_at": "2026-12-13T07:15:11+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 4,
-    "cooldown_until": 1797729621.3422053,
-    "last_ok_at": "2026-12-20T10:19:25+09:00",
+    "streak_fail": 0,
+    "cooldown_until": 0,
+    "last_ok_at": "2026-12-20T10:29:46+09:00",
     "cooldown_why": "45s + jitter",
     "bad400": 0
   },
@@ -146,10 +146,10 @@
     "probe_at": "2026-12-13T07:15:32+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 99,
-    "cooldown_until": 1797710519.6187527,
+    "streak_fail": 103,
+    "cooldown_until": 1797730217.880827,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "cooldown_why": "21600s + jitter"
+    "cooldown_why": "45s + jitter"
   },
   "openrouter-nemotron3-nano": {
     "probe_ms": 2515,
@@ -180,7 +180,10 @@
     "cooldown_until": 1797729888.0223227,
     "last_ok_at": "2026-12-13T10:18:50+09:00",
     "cooldown_why": "300s + jitter",
-    "bad400": 1
+    "bad400": 2,
+    "quarantine_until": 1797751793.4731312,
+    "quarantine_why": "HTTP 400 반복 — 요청 형식·모델 오류로 지속 실패",
+    "quarantine_at": "2026-12-20T10:29:35+09:00"
   },
   "openrouter-nemotron35-vl": {
     "probe_ms": 2164,
