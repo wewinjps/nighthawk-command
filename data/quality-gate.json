@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T11:19:27+09:00",
+  "updated_at": "2026-12-20T11:29:00+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -114,10 +114,12 @@
       "category": "coupang",
       "actor": "피클",
       "made_by": "나이트",
-      "status": "대기",
-      "score": 92,
+      "status": "ready",
+      "score": 84,
       "missing": [
-        "제휴 포맷 미달 — 섹션 제목"
+        "본문 900자 미만(640자)",
+        "본문 링크 1개 — 2개 이상",
+        "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
       ],
       "security_ok": true,
       "security": {
@@ -128,8 +130,10 @@
         "의심URL": 0
       },
       "reality_ok": true,
-      "reality": "ok",
-      "reality_findings": [],
+      "reality": "warn",
+      "reality_findings": [
+        "thin"
+      ],
       "stage": "필터",
       "badge": "[피클] 두뇌→필터",
       "url": ""
