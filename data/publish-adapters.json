@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T10:39:37+09:00",
-  "count": 12,
-  "ready": 7,
+  "updated_at": "2026-12-20T10:50:15+09:00",
+  "count": 13,
+  "ready": 9,
   "adapters": [
     {
       "key": "github_pages",
@@ -80,24 +80,40 @@
     },
     {
       "key": "devto",
-      "label": "DEV.to",
-      "kind": "키 1회 연결",
+      "label": "DEV.to (RSS 자동수입·무키 · API 키 선택)",
+      "kind": "무키 자동수입",
       "cost": "0원",
-      "requires": [
-        "DEVTO_API_KEY"
-      ],
-      "ready": false,
-      "missing": [
-        "DEVTO_API_KEY"
-      ],
+      "requires": [],
+      "ready": true,
+      "missing": [],
       "auto": true,
-      "state": "대기(키 필요)",
-      "how": "Settings → Extensions → DEV Community API Keys → Secrets 등록",
-      "note": "2026-12-15: 지금은 **RSS 자동수입(무키)** 으로 실제 게시 중이다 — dev.to/dashboard/feed_imports 가 우리 feed.xml 을 구독(Healthy). 다만 피드 항목에 본문이 없어 매회 25건이 failed 로 버려지고 있었고, feed.xml·atom.xml·feed.json 에 요약(content_text)을 넣어 고쳤다. API 키는 화면 노출 이력 때문에 쓰지 않는다.",
+      "state": "즉시 가동(키 불필요)",
+      "how": "대시보드 RSS Import(feed_imports)가 우리 feed.xml 을 구독 — 회차마다 새 커밋된 글이 ~2시간 안에 자동 게시. API 키(DEVTO_API_KEY)가 있으면 즉시 게시",
+      "note": "2026-12-20: feed.xml 이 GIT_PATHS 에서 빠져 12-16 이후 커밋이 멈춰 있었다(DEV.to 수입도 1편뿐). feed 를 회차마다 커밋하게 고치고, 어댑터는 API 키 없이도 공개 피드로 실제 게시 여부를 확인한다.",
       "actor": "나이트",
       "made_by": "나이트",
       "stage": "발행",
       "badge": "[나이트] 두뇌→필터→발행 · devto"
+    },
+    {
+      "key": "facebook",
+      "label": "Facebook 페이지 (머니아카이브랩)",
+      "kind": "키 연결 완료",
+      "cost": "0원",
+      "requires": [
+        "META_ACCESS_TOKEN",
+        "FACEBOOK_PAGE_ID"
+      ],
+      "ready": true,
+      "missing": [],
+      "auto": true,
+      "state": "가동",
+      "how": "Meta Graph v21 페이지 /feed — Secrets META_ACCESS_TOKEN·FACEBOOK_PAGE_ID (이미 등록됨)",
+      "note": "2026-12-13 실게시 연결 · social_crosspost 가 하루 6건·2시간 간격으로 자동 게시 중 (2026-12-20 오늘 6건). 어댑터 표에 빠져 미가동처럼 보였다 → 등록.",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · facebook"
     },
     {
       "key": "hashnode",

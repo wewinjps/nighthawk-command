@@ -1,9 +1,26 @@
 {
  "schema": 1,
- "updated_at": "2026-12-20T10:39:07+09:00",
+ "updated_at": "2026-12-20T10:50:29+09:00",
  "day": "2026-12-20",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
+  {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 1,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "daebbang",
+   "owner_name": "대빵",
+   "owner_emoji": "📦",
+   "exec": "피클(로그인)"
+  },
   {
    "key": "devto",
    "label": "DEV.to",
@@ -122,23 +139,6 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "자동(YouTube API)"
-  },
-  {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 0,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
-   "owner": "daebbang",
-   "owner_name": "대빵",
-   "owner_emoji": "📦",
-   "exec": "피클(로그인)"
   },
   {
    "key": "email",
@@ -410,12 +410,12 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 0
+   "queued": 1
   },
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 0
+   "queued": 1
   }
  ],
  "by_owner": [
@@ -454,8 +454,8 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 0,
-  "done": 17,
+  "pending": 2,
+  "done": 15,
   "archived": 2774,
   "archived_this_run": 0
  },
