@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T00:20:05+09:00",
+  "updated_at": "2026-12-21T00:29:06+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -298,7 +298,7 @@
         "probe_ok": true,
         "health": "자동 강등",
         "score": -1787.0,
-        "rank": 28,
+        "rank": 29,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -364,9 +364,9 @@
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -1881.1,
-        "rank": 29,
+        "health": "불안정",
+        "score": -1281.1,
+        "rank": 28,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1057,7 +1057,8 @@
       "aurora-gateway",
       "gemini-31-flash-lite",
       "gemini-35-flash-lite",
-      "gemini-gemma-4-26b"
+      "gemini-gemma-4-26b",
+      "gemini-37-flash"
     ],
     "routing": {
       "mode": "dynamic-speed-quality",
@@ -1083,8 +1084,8 @@
         "openrouter-flint",
         "openrouter-auto-free",
         "gemini-gemma-4-26b",
-        "gemini-flash-latest",
         "gemini-37-flash",
+        "gemini-flash-latest",
         "gemini-36-flash",
         "gemini-38-flash",
         "gemini-gemma-4-31b"
@@ -1095,7 +1096,6 @@
         "groq-gptoss-120b",
         "openrouter-auto-free",
         "gemini-flash-latest",
-        "gemini-37-flash",
         "gemini-36-flash",
         "gemini-38-flash"
       ],
@@ -1169,7 +1169,7 @@
         "ms": 419
       },
       "avg_success_rate": 0.312,
-      "healthy": 12,
+      "healthy": 13,
       "live": 24,
       "top5": [
         {
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T00:20:05+09:00",
+    "updated_at": "2026-12-21T00:29:06+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1247,9 +1247,10 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 1,
+    "heavy_brains": 2,
     "providers": [
-      "Aurora"
+      "Aurora",
+      "Google"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1260,7 +1261,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-21T00:11:15+09:00",
+      "at": "2026-12-21T00:21:41+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
@@ -1268,16 +1269,16 @@
       "fused_by": {
         "key": null
       },
-      "verify_score": 95,
+      "verify_score": 94,
       "reality_score": null,
-      "ms": 19828,
-      "chars": 1478,
+      "ms": 14234,
+      "chars": 1813,
       "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 10161
+          "ms": 12642
         }
       ]
     },
@@ -1429,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T00:20:05+09:00",
+    "at": "2026-12-21T00:29:06+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1468,17 +1469,17 @@
       "필터",
       "발행"
     ],
-    "missing": 491,
+    "missing": 493,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
+        "title": "신용점수 관리 체크리스트 — 점수 오르는 순서"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
+        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지"
       },
       {
         "file": "live-published.json",
@@ -1488,12 +1489,12 @@
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
+        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "자영업 마진 대시보드 — 메뉴별로 남는 돈이 보이는 시트"
+        "title": "ETF 리밸런싱 시트 — 목표 비중 이탈 경고"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1779,7 +1780,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 121,
+      "pages": 123,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1793,7 +1794,11 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "content": 1,
+      "storefront": 1,
+      "coupang": 1,
+      "growth": 1,
+      "total": 4
     }
   },
   "rules": [
