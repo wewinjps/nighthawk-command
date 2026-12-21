@@ -13,7 +13,10 @@
     소스별 결과(HTTP 코드·추출 건수·실패 사유)를 `data/contest-scout-report.json` 에 남긴다.
   · 자동으로 긁은 제목·마감은 **틀릴 수 있다**. 그래서 후보는 `candidate` 이고, 요강 원문·권리 조항을
     사람(또는 에이전트)이 확인한 뒤에만 `--promote <id>` 로 `ready_for_creation` 이 된다.
-  · 거르는 기준은 data/contest-sources.json 의 block_* 목록 — 대학생 전용·참가비·권리 양도·AI 금지.
+  · 거르는 기준은 data/contest-sources.json 의 block_* 목록 — 대학생 전용·참가비·AI 금지.
+    2026-12-21 대표 지시 #56267("저작권은 내창업관련 아니면 포기해도 좋다.앞으로"):
+    권리 양도(block_rights)는 내 창업·자사 사업(rights_strict_keywords) 관련 공모전에만 적용한다.
+    일반 영상·디자인·문예·아이디어 공모전은 주최측 귀속·양도 조항이 있어도 후보로 올린다.
   · 이미 접수한 건(dawn-contests.json 전체 + memory/topics/money-pipelines/docs/contests.md)과 제목이
     겹치면 넣지 않는다(대표가 싫어한 '중복 추천' 방지).
 
@@ -254,12 +257,22 @@ def not_a_contest(cand: dict) -> str:
     return ""
 
 
+def startup_related(cand: dict, reg: dict) -> bool:
+    """내 창업·자사 사업(㈜선행·GACHI ON·캡틴·마트팝·돈줄스캐너 등)과 직접 관련된 공모전인가."""
+    text = f"{cand.get('title', '')} {cand.get('text', '')}".lower()
+    return any(str(w).lower() in text for w in reg.get("rights_strict_keywords") or [])
+
+
 def blocked(cand: dict, reg: dict) -> str:
     text = f"{cand.get('title', '')} {cand.get('text', '')}"
     low = text.lower()
-    for w in reg.get("block_rights") or []:
-        if w.lower() in low:
-            return f"권리 양도·독점 조항 의심('{w}')"
+    # 2026-12-21 대표 지시 #56267 — "저작권은 내창업관련 아니면 포기해도 좋다.앞으로"
+    #   저작권 비양도(100% 본인 귀속)는 내 창업·자사 사업 관련 공모전에만 필수로 본다.
+    #   일반 영상·디자인·문예·아이디어 공모전은 권리 양도·주최측 귀속 조항이 있어도 자동 차단하지 않는다.
+    if startup_related(cand, reg):
+        for w in reg.get("block_rights") or []:
+            if w.lower() in low:
+                return f"창업·자사 사업 관련 — 권리 양도·독점 조항('{w}')"
     for w in reg.get("block_ai") or []:
         if w.lower() in low:
             return f"AI 사용 제한('{w}')"
