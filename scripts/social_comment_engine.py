@@ -979,6 +979,7 @@ def run_part_a(live: bool = False, only: tuple[str, ...] | None = None,
         else:
             my_username = str(acct.get("username") or "")
             run_quota_ig = int(per_run.get("instagram") or 3)
+            cta_ig_left = 2                                     # 인스타 첫 댓글은 이번 회차 2건까지(유튜브 CTA 와 별도)
             write_blocked = False
             media_list = ig_recent_media(limit=int((pol.get("recent_items") or {}).get("instagram") or 3))
             for m in media_list:
@@ -988,7 +989,7 @@ def run_part_a(live: bool = False, only: tuple[str, ...] | None = None,
                 # ① 첫 댓글 CTA (권한 instagram_manage_comments 필요 — 없으면 오류를 기록만 하고 중단)
                 cta_key = f"instagram:{mid}"
                 if (cta_pol.get("enabled", True) and cta_key not in (ledger.get("cta") or {})
-                        and not write_blocked and cta_left_run > 0
+                        and not write_blocked and cta_ig_left > 0
                         and day_count(ledger, day, "youtube", "ctas") + day_count(ledger, day, "instagram", "ctas") < int(cta_pol.get("daily_cap") or 8)):
                     try:
                         import sns_omnibus as OMNI
@@ -1009,7 +1010,7 @@ def run_part_a(live: bool = False, only: tuple[str, ...] | None = None,
                                 ledger["cta"][cta_key] = {"at": _iso(now_dt), "comment_id": r.get("comment_id")}
                                 d = _day(ledger, day).setdefault("instagram", {})
                                 d["ctas"] = int(d.get("ctas", 0)) + 1
-                                cta_left_run -= 1
+                                cta_ig_left -= 1
                                 out["ctas"].append(rec)
                             else:
                                 out["skipped"].append({"channel": "instagram", "media_id": mid,
