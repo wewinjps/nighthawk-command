@@ -378,7 +378,7 @@ def _won(n) -> str:
 def markdown_row(it: dict, today: date) -> str:
     d = days_left(it, today)
     d_txt = f"D-{d}" if d > 0 else "D-DAY"
-    short = str(it.get("value_basis") or "").split(" — ")[0]
+    short = str(it.get("value_short") or str(it.get("value_basis") or "").split(" — ")[0])
     how = {
         "sns_comment": "SNS 댓글",
         "app_event": "앱 응모",
