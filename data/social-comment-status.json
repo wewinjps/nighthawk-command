@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T23:20:37+09:00",
+ "updated_at": "2026-12-21T23:31:50+09:00",
  "day": "2026-12-21",
  "today": {
   "youtube_replies": 0,
-  "youtube_ctas": 0,
+  "youtube_ctas": 3,
   "instagram_replies": 0,
   "instagram_ctas": 0,
   "facebook_replies": 0,
-  "drafts": 0
+  "drafts": 3
  },
- "drafts_pending": 0,
+ "drafts_pending": 3,
  "channels": {
   "youtube": {
-   "auto_reply": false,
+   "auto_reply": true,
    "force_ssl_note": "Haebom 토큰은 youtube.force-ssl 재동의 완료(2026-12-21) — 댓글 읽기·쓰기 가능. 마음백과 토큰은 force-ssl 미동의(재동의 1회 필요).",
    "note": "고정(pin)은 API 미지원 — 첫 댓글 자동 게시 후 Studio에서 1클릭 고정."
   },
@@ -66,6 +66,12 @@
    ]
   }
  },
- "recent_blocked": [],
+ "recent_blocked": [
+  {
+   "at": "2026-12-21T23:31:41+09:00",
+   "channel": "facebook",
+   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
+  }
+ ],
  "rule": "내 채널 응대(PART A)만 자동 게시. 외부 채널 댓글(PART B)은 초안 생성까지만 — 승인대기 큐에 쌓고 대표 승인 뒤에만 1건씩 게시한다. 봇 도배 0건."
 }
