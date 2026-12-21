@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T02:49:17+09:00",
+  "updated_at": "2026-12-22T02:59:33+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": 256.7,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -356,17 +356,17 @@
         ],
         "avg_ms": 26492,
         "ok": 19,
-        "fail": 419,
+        "fail": 420,
         "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
         "success_rate": 0.043,
         "last_ok_at": "2026-12-19T20:39:33+09:00",
-        "last_at": "2026-12-22T02:21:59+09:00",
+        "last_at": "2026-12-22T02:50:45+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -1258.5,
-        "rank": 25,
+        "score": -1276.4,
+        "rank": 26,
         "speed_ms": 22076,
         "actor": "나이트",
         "made_by": "나이트",
@@ -400,7 +400,7 @@
         "probe_ok": false,
         "health": "자동 강등",
         "score": -1275.7,
-        "rank": 26,
+        "rank": 25,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1030,19 +1030,19 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 7382,
-        "ok": 92,
-        "fail": 67,
-        "last_error": "너무 짧음(539자)",
-        "success_rate": 0.579,
-        "last_ok_at": "2026-12-22T02:23:02+09:00",
-        "last_at": "2026-12-22T02:23:04+09:00",
+        "avg_ms": 7476,
+        "ok": 93,
+        "fail": 68,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.578,
+        "last_ok_at": "2026-12-22T02:50:44+09:00",
+        "last_at": "2026-12-22T02:50:49+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 281.2,
-        "rank": 11,
+        "score": 127.2,
+        "rank": 12,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1053,11 +1053,11 @@
     "order": [
       "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
-      "aurora-gateway",
       "gemini-35-flash-lite",
+      "aurora-gateway",
       "gemini-flash-latest",
-      "gemini-37-flash",
       "gemini-gemma-4-26b",
+      "gemini-37-flash",
       "gemini-36-flash",
       "gemini-38-flash",
       "gemini-gemma-4-31b"
@@ -1069,8 +1069,8 @@
       "order": [
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
-        "aurora-gateway",
         "gemini-35-flash-lite",
+        "aurora-gateway",
         "cf-llama31-8b",
         "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
@@ -1083,8 +1083,8 @@
         "openrouter-lfm3",
         "gemini-flash-latest",
         "openrouter-auto-free",
-        "gemini-37-flash",
         "gemini-gemma-4-26b",
+        "gemini-37-flash",
         "gemini-36-flash",
         "groq-allam-2-7b",
         "openrouter-flint",
@@ -1127,8 +1127,8 @@
           "openrouter-nemotron3-ultra"
         ],
         "3": [
-          "gemini-37-flash",
           "gemini-gemma-4-26b",
+          "gemini-37-flash",
           "groq-allam-2-7b",
           "openrouter-flint",
           "gemini-38-flash",
@@ -1172,7 +1172,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.321,
+      "avg_success_rate": 0.318,
       "healthy": 8,
       "live": 24,
       "top5": [
@@ -1189,16 +1189,16 @@
           "rate": 0.344
         },
         {
-          "key": "aurora-gateway",
-          "score": 281.2,
-          "ms": 8520,
-          "rate": 0.707
-        },
-        {
           "key": "gemini-35-flash-lite",
           "score": 256.7,
           "ms": 2027,
           "rate": 0.358
+        },
+        {
+          "key": "aurora-gateway",
+          "score": 127.2,
+          "ms": 10344,
+          "rate": 0.644
         },
         {
           "key": "cf-llama31-8b",
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T02:49:17+09:00",
+    "updated_at": "2026-12-22T02:59:33+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1267,20 +1267,25 @@
     "last": {
       "at": null,
       "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
       "brain_count": null,
       "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 2118,
+      "ms": 3866,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
+          "provider": "Google",
+          "model": "gemini-3.7-flash",
+          "ms": 546
+        },
+        {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 2102
+          "ms": 3850
         }
       ]
     },
@@ -1432,7 +1437,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T02:49:17+09:00",
+    "at": "2026-12-22T02:59:33+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1446,8 +1451,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 7,
-      "waiting_login": 1,
+      "direct_live": 6,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
