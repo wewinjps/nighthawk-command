@@ -15,8 +15,8 @@
     "probe_at": "2026-12-13T07:15:11+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 13,
-    "cooldown_until": 1797804989.0785558,
+    "streak_fail": 14,
+    "cooldown_until": 1797888537.534396,
     "last_ok_at": "2026-12-13T07:15:11+09:00",
     "bad400": 0,
     "cooldown_why": "21600s + jitter"
@@ -40,11 +40,11 @@
     "streak_fail": 6,
     "cooldown_until": 1797636236.651624,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "bad400": 11,
+    "bad400": 12,
     "cooldown_why": "300s + jitter",
-    "quarantine_until": 1797802168.5086322,
+    "quarantine_until": 1797887022.719606,
     "quarantine_why": "HTTP 400 반복 — 요청 형식·모델 오류로 지속 실패",
-    "quarantine_at": "2026-12-21T00:41:12+09:00"
+    "quarantine_at": "2026-12-22T00:27:15+09:00"
   },
   "gemini-35-flash-lite": {
     "probe_ms": 869,
@@ -263,7 +263,7 @@
     "streak_fail": 0,
     "cooldown_until": 0,
     "bad400": 0,
-    "last_ok_at": "2026-12-21T02:30:32+09:00"
+    "last_ok_at": "2026-12-22T00:27:18+09:00"
   },
   "cf-llama33-70b": {
     "streak_fail": 5,
@@ -273,7 +273,12 @@
   "provider:Cloudflare": {
     "cooldown_until": 1797897600.0,
     "why": "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식",
-    "at": "2026-12-22T00:10:30+09:00",
+    "at": "2026-12-22T00:27:23+09:00",
     "resume_at": "2026-12-22T09:00:00+09:00"
+  },
+  "cf-llama31-8b": {
+    "streak_fail": 2,
+    "cooldown_until": 1797888669.6711073,
+    "cooldown_why": "21600s + jitter"
   }
 }
