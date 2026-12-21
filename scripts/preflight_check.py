@@ -44,6 +44,7 @@ CORE = ["autopilot_sync", "production_bank", "track_runner", "finalize_shards", 
 # 있으면 함께 검사하는 모듈(실패는 경고)
 EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", "top50", "revenue_desk",
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
+         "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
          "hero_layout", "hero_cards"]
 

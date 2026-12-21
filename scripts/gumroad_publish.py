@@ -347,6 +347,19 @@ def publish_one(tok: str, item: dict, dry: bool = False) -> dict:
     up = upload_file(tok, pdf)
     if not up.get("ok"):
         return up
+    # 2026-12-21: 전자책 옆의 EPUB·오디오북 ZIP 같은 추가 파일도 함께 첨부한다(있을 때만).
+    extra_urls = []
+    extra_errors = []
+    for ep in (item.get("extra_files") or []):
+        eabs = _abs(ep)
+        if not (eabs and os.path.isfile(eabs)):
+            extra_errors.append("추가 파일 없음: %s" % ep)
+            continue
+        eu = upload_file(tok, eabs)
+        if eu.get("ok"):
+            extra_urls.append(eu["file_url"])
+        else:
+            extra_errors.append("%s: %s" % (os.path.basename(eabs), eu.get("error", "upload 실패"))[:160])
     fields = [
         ("access_token", tok), ("native_type", "digital"),
         ("name", item.get("title") or "MoneyArchiveLab"),
@@ -355,8 +368,14 @@ def publish_one(tok: str, item: dict, dry: bool = False) -> dict:
         ("custom_permalink", item.get("slug") or ""),
         ("published", "true"),
         ("files[][url]", up["file_url"]),
-    ] + [f for f in listing_fields(tok, item) if f[0] != "access_token"]
+    ] + [("files[][url]", u) for u in extra_urls] + [f for f in listing_fields(tok, item) if f[0] != "access_token"]
     res = api_post("/products", fields)
+    if not res.get("success") and extra_urls:
+        # 추가 파일이 원인으로 보이면 PDF 하나로 다시 시도한다(기존 동작 보장)
+        fields = [f for f in fields if f[0] != "files[][url]"] + [("files[][url]", up["file_url"])]
+        res = api_post("/products", fields)
+        if res.get("success"):
+            extra_errors.append("추가 파일 첨부가 거절되어 PDF 하나로만 게시")
     if not res.get("success"):
         return {"ok": False, "error": "product: " + str(res.get("message") or res)[:200], "file_url": up.get("file_url")}
     prod = res.get("product") or {}
@@ -376,7 +395,8 @@ def publish_one(tok: str, item: dict, dry: bool = False) -> dict:
             "warning": prod.get("warning") or res.get("warning") or "",
             "file_url": up.get("file_url", ""), "gate_score": g.get("score"),
             "covers_added": imgs.get("covers_added", 0), "thumbnail": imgs.get("thumbnail", False),
-            "image_errors": imgs.get("errors", [])}
+            "image_errors": imgs.get("errors", []), "extra_files": len(extra_urls),
+            "extra_errors": extra_errors}
 
 
 def enhance_one(tok: str, item: dict, product_id: str, rebuild_covers: bool = False, dry: bool = False) -> dict:

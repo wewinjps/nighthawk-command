@@ -1047,6 +1047,29 @@ PRODUCT_I18N: dict[str, dict[str, dict]] = {
 }
 
 
+# 2026-12-21 고전 오디오북 6개 언어 사전 — data/classics-i18n.json 에서 자동 병합
+#   (scripts/classics_engine.py 가 새 고전을 만들 때마다 이 파일을 갱신한다 — 수작업 없음)
+def _merge_classics() -> int:
+    import json
+    import os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "classics-i18n.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            doc = json.load(f)
+    except Exception:                                            # noqa: BLE001 - 파일이 없으면 그냥 넘어간다
+        return 0
+    n = 0
+    for slug, langs in (doc.get("products") or {}).items():
+        row = {c: langs.get(c) for c in CODE_LANGS if isinstance(langs.get(c), dict)}
+        if row:
+            PRODUCT_I18N[slug] = row
+            n += 1
+    return n
+
+
+CLASSICS_MERGED = _merge_classics()
+
+
 def get(slug: str, lang: str = "en") -> dict:
     """상품 하나의 번역. 없으면 빈 dict(호출한 쪽이 한국어 원문으로 떨어진다)."""
     if lang == "ko":
