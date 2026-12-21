@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T05:29:10+09:00",
+  "updated_at": "2026-12-22T05:38:55+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 7642,
-        "ok": 103,
-        "fail": 73,
-        "last_error": "",
-        "success_rate": 0.585,
-        "last_ok_at": "2026-12-22T05:20:48+09:00",
-        "last_at": "2026-12-22T05:20:48+09:00",
+        "avg_ms": 7675,
+        "ok": 104,
+        "fail": 74,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.584,
+        "last_ok_at": "2026-12-22T05:30:44+09:00",
+        "last_at": "2026-12-22T05:30:54+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 309.6,
+        "score": 306.1,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1172,7 +1172,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.318,
+      "avg_success_rate": 0.316,
       "healthy": 8,
       "live": 24,
       "top5": [
@@ -1190,9 +1190,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 309.6,
-          "ms": 9234,
-          "rate": 0.771
+          "score": 306.1,
+          "ms": 8050,
+          "rate": 0.709
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T05:29:10+09:00",
+    "updated_at": "2026-12-22T05:38:55+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1250,7 +1250,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "heavy_brains": 3,
     "providers": [
       "Aurora",
@@ -1266,21 +1266,21 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 3982,
+      "ms": 6032,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 3911
+          "ms": 6010
         }
       ]
     },
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T05:29:10+09:00",
+    "at": "2026-12-22T05:38:55+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
