@@ -123,12 +123,25 @@ def test_gumroad_queue():
     import ebook_gate as EG
     q = _load("data/gumroad-queue.json")
     ids = {x.get("id"): x for x in (q.get("items") or [])}
-    for iid in ("gb-meditations", "gb-walden"):
+    for iid, slug in (("gb-meditations", "meditations-korean"), ("gb-walden", "walden-korean")):
         assert iid in ids, "큐에 없음: %s" % iid
-        r = EG.check_item(ids[iid])
+        it = ids[iid]
+        r = EG.check_item(it)
+        if not r["ok"]:
+            # CI 러너에서는 상품 원본(WS/products/...)이 없다 → 저장소 사본(assets/classics)으로 같은 검수를 한다.
+            repo_dir = os.path.join(ROOT, "assets", "classics", slug)
+            alt = dict(it)
+            alt["file"] = os.path.join(repo_dir, "book.pdf")
+            alt["cover_images"] = [os.path.join(repo_dir, "cover-1400x1980.jpg"),
+                                   os.path.join(repo_dir, "preview-1600x1200.jpg"),
+                                   os.path.join(repo_dir, "preview-page3.jpg")]
+            alt["thumbnail_image"] = os.path.join(repo_dir, "thumbnail-900.jpg")
+            r = EG.check_item(alt)
         assert r["ok"] and r["score"] == 100, "%s 게이트 미달: %s" % (iid, r.get("missing"))
-        assert ids[iid].get("extra_files"), "EPUB·오디오 ZIP extra_files 없음"
-        assert ids[iid].get("price_cents", 0) > 0 and len(ids[iid].get("tags") or []) >= 3
+        assert it.get("extra_files"), "EPUB·오디오 ZIP extra_files 없음"
+        assert it.get("price_cents", 0) > 0 and len(it.get("tags") or []) >= 3
+        # 큐 경로 규칙: products/classics/<slug>/... (로컬 상품 원본)
+        assert str(it.get("file", "")).startswith("products/classics/%s/" % slug)
 
 
 def test_security():
