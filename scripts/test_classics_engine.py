@@ -132,6 +132,7 @@ def test_gumroad_queue():
             repo_dir = os.path.join(ROOT, "assets", "classics", slug)
             alt = dict(it)
             alt["file"] = os.path.join(repo_dir, "book.pdf")
+            alt["cover_image"] = os.path.join(repo_dir, "cover-1400x1980.jpg")
             alt["cover_images"] = [os.path.join(repo_dir, "cover-1400x1980.jpg"),
                                    os.path.join(repo_dir, "preview-1600x1200.jpg"),
                                    os.path.join(repo_dir, "preview-page3.jpg")]
