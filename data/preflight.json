@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T23:40:13+09:00",
+ "generated_at": "2026-12-21T23:34:37+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,9 +13,9 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 153,
+   "checked": 152,
    "bad": [],
-   "note": "153개 파일 중 문법 오류 0건"
+   "note": "152개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
@@ -26,11 +26,11 @@
   {
    "name": "JSON 파싱·복구",
    "ok": true,
-   "checked": 133,
+   "checked": 129,
    "bad": [],
    "repaired": [],
    "missing": [],
-   "note": "133개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
+   "note": "129개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
   },
   {
    "name": "스키마(필수 키)",
@@ -152,14 +152,8 @@
    "name": "SNS 옴니버스·댓글 자동화",
    "ok": true,
    "note": "통과 — 옴니버스 54항목 · 댓글 71항목"
-  },
-  {
-   "name": "유튜브 업로드 컴플라이언스",
-   "ok": true,
-   "note": "통과 — containsSyntheticMedia=True · 폴백 기록 · 다양성 게이트 · 채널 개편 점검 53항목",
-   "detail": []
   }
  ],
- "elapsed_ms": 12135,
+ "elapsed_ms": 59019,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
