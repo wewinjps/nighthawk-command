@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T22:27:57+09:00",
+ "generated_at": "2026-12-21T22:29:37+09:00",
  "offline": false,
  "source_status": {
   "google_trends_kr": 10,
@@ -9,60 +9,74 @@
   "google_news_ai_tools": 8,
   "google_news_life_tips": 8,
   "google_news_pop_biz": 8,
-  "google_news_health": 0,
+  "google_news_health": 8,
   "google_news_cooking": 8,
   "youtube_popular_kr": "키 없음(YOUTUBE_CLIENT_ID·YOUTUBE_REFRESH_TOKEN)"
  },
- "total": 57,
+ "total": 65,
  "analysis": {
-  "analyzed_at": "2026-12-21T22:27:57+09:00",
-  "item_count": 57,
+  "analyzed_at": "2026-12-21T22:29:37+09:00",
+  "item_count": 65,
   "sources": {
    "google_trends_kr": 10,
-   "google_news": 47
+   "google_news": 55
   },
   "patterns": [
    {
     "formula_id": "HF01",
     "name": "숫자 약속형",
     "group": "숫자·구체",
-    "count": 13,
-    "share": 0.619
+    "count": 15,
+    "share": 0.6
    },
    {
     "formula_id": "HF19",
     "name": "공짜 조건형",
     "group": "가격",
     "count": 3,
-    "share": 0.1429
+    "share": 0.12
    },
    {
     "formula_id": "HF09",
     "name": "하수 vs 고수 비교형",
     "group": "비교",
     "count": 2,
-    "share": 0.0952
+    "share": 0.08
    },
    {
     "formula_id": "HF10",
     "name": "체크리스트 확인형",
     "group": "체크리스트",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
+   },
+   {
+    "formula_id": "HF11",
+    "name": "실패담 고백형",
+    "group": "실패담",
+    "count": 1,
+    "share": 0.04
    },
    {
     "formula_id": "HF14",
     "name": "시간 압축형",
     "group": "시간압축",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
+   },
+   {
+    "formula_id": "HF18",
+    "name": "마지막 반전형",
+    "group": "반전·대비",
+    "count": 1,
+    "share": 0.04
    },
    {
     "formula_id": "HF25",
     "name": "새는 돈 계산형",
     "group": "숫자·구체",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
    },
    {
     "formula_id": "HF02",
@@ -114,13 +128,6 @@
     "share": 0.0
    },
    {
-    "formula_id": "HF11",
-    "name": "실패담 고백형",
-    "group": "실패담",
-    "count": 0,
-    "share": 0.0
-   },
-   {
     "formula_id": "HF12",
     "name": "AI 실험 기록형",
     "group": "실험",
@@ -152,13 +159,6 @@
     "formula_id": "HF17",
     "name": "권위 경고형",
     "group": "권위",
-    "count": 0,
-    "share": 0.0
-   },
-   {
-    "formula_id": "HF18",
-    "name": "마지막 반전형",
-    "group": "반전·대비",
     "count": 0,
     "share": 0.0
    },
@@ -210,43 +210,57 @@
     "formula_id": "HF01",
     "name": "숫자 약속형",
     "group": "숫자·구체",
-    "count": 13,
-    "share": 0.619
+    "count": 15,
+    "share": 0.6
    },
    {
     "formula_id": "HF19",
     "name": "공짜 조건형",
     "group": "가격",
     "count": 3,
-    "share": 0.1429
+    "share": 0.12
    },
    {
     "formula_id": "HF09",
     "name": "하수 vs 고수 비교형",
     "group": "비교",
     "count": 2,
-    "share": 0.0952
+    "share": 0.08
    },
    {
     "formula_id": "HF10",
     "name": "체크리스트 확인형",
     "group": "체크리스트",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
+   },
+   {
+    "formula_id": "HF11",
+    "name": "실패담 고백형",
+    "group": "실패담",
+    "count": 1,
+    "share": 0.04
    },
    {
     "formula_id": "HF14",
     "name": "시간 압축형",
     "group": "시간압축",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
+   },
+   {
+    "formula_id": "HF18",
+    "name": "마지막 반전형",
+    "group": "반전·대비",
+    "count": 1,
+    "share": 0.04
    },
    {
     "formula_id": "HF25",
     "name": "새는 돈 계산형",
     "group": "숫자·구체",
     "count": 1,
-    "share": 0.0476
+    "share": 0.04
    }
   ],
   "niches": [
@@ -268,6 +282,11 @@
    {
     "category": "pop_biz",
     "ko": "소상공인 POP",
+    "count": 8
+   },
+   {
+    "category": "health",
+    "ko": "건강·수면",
     "count": 8
    },
    {
@@ -319,8 +338,20 @@
     "n": 6
    },
    {
+    "k": "가지",
+    "n": 5
+   },
+   {
+    "k": "습관",
+    "n": 5
+   },
+   {
     "k": "전인화",
     "n": 5
+   },
+   {
+    "k": "수면",
+    "n": 4
    },
    {
     "k": "시흥시",
@@ -333,6 +364,10 @@
    {
     "k": "지원금",
     "n": 4
+   },
+   {
+    "k": "건강",
+    "n": 3
    },
    {
     "k": "뉴스",
@@ -385,22 +420,6 @@
    {
     "k": "편스토랑",
     "n": 3
-   },
-   {
-    "k": "com",
-    "n": 2
-   },
-   {
-    "k": "가구",
-    "n": 2
-   },
-   {
-    "k": "가지",
-    "n": 2
-   },
-   {
-    "k": "꿀팁",
-    "n": 2
    }
   ],
   "rule": "제목 원문은 저장하지 않는다(남의 영상 복제 금지) — 공식 분포·키워드 통계만 남긴다.",
@@ -530,6 +549,31 @@
      ],
      [
       "물",
+      1
+     ]
+    ]
+   },
+   {
+    "category": "health",
+    "keywords": [
+     [
+      "습관",
+      7
+     ],
+     [
+      "수면",
+      4
+     ],
+     [
+      "건강",
+      4
+     ],
+     [
+      "걷기",
+      1
+     ],
+     [
+      "숙면",
       1
      ]
     ]

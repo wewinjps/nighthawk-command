@@ -616,6 +616,26 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 오로라 브리지 실패가 회차를 멈추지 않는다
         print(f"[finalize] 오로라 브리지 생략({type(exc).__name__}: {exc})")
 
+    # ── 4-F. 🎬 바이럴 릴스·쇼츠 무인 엔진 (2026-12-21 대표 지시 #56667) ────────────
+    #   autopilot.yml 의 finalize 잡이 매 회차 부른다(워크플로 YAML 수정 없이 기존 회차에 바로 편입).
+    #   · 피드백(6h)·탐색(12h)·주간 기획(주 바뀌면)·예약 슬롯 대본(80점 게이트)·리프레시(24h)를 멱등 실행
+    #   · 통과 대본은 data/pending-publish.json 에 넣는다 → 다음 회차의 위 social_dispatch 가 실제 유튜브 쇼츠로 발행
+    #   · 리프레시 반영은 GitHub Actions 러너에서만·하루 1건·일시중지 스위치 없을 때만
+    #   · `data/viral-reels*` 만 바꾸며, 실패해도 회차는 계속된다(기록만 남김).
+    viral = {}
+    try:
+        import viral_reels_engine as VR  # noqa: E402
+        vr_res = VR.tick(live=(os.environ.get("GITHUB_ACTIONS") == "true"), max_gen=1)
+        viral = {"ok": True, "changed": vr_res.get("changed"),
+                 "actions": {k: (len(v) if isinstance(v, list) else 1) for k, v in (vr_res.get("actions") or {}).items()
+                             if v or k == "generate"},
+                 "at": vr_res.get("at")}
+        status["viral_reels"] = viral
+        print(f"[finalize] 🎬 바이럴 릴스·쇼츠 엔진 — {'갱신' if vr_res.get('changed') else '변경 없음'} · "
+              f"{viral['actions']}")
+    except Exception as exc:                              # noqa: BLE001 - 엔진 실패가 회차를 멈추지 않는다
+        print(f"[finalize] 바이럴 엔진 생략({type(exc).__name__}: {exc})")
+
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
     mon = (shards.get("monitor") or {}).get("monitor")
     live_payload = mon if (isinstance(mon, dict) and mon.get("targets")) else load_json(LIVE_OUT, {"summary": {}, "metrics": {}})

@@ -455,55 +455,6 @@ jobs:
           done
           echo "::warning::기록 푸시 실패 — 다음 회차에 다시 기록"
 
-  # ── 🎬 바이럴 릴스·쇼츠 무인 엔진 (2026-12-21 신설 · 대표 지시 #56667) ─────────────
-  #   탐색(Google Trends·News RSS·YouTube 인기) → 26 후킹 공식 → 사전 점수 게이트(80점+) →
-  #   주간 7일 예약 스케줄 → 통과 대본을 data/pending-publish.json 에 넣어 **다음 회차 finalize 의
-  #   social_dispatch 가 실제 유튜브 쇼츠로 제작·업로드**한다(하루 한도·일시중지·보안 게이트 그대로).
-  #   · 우리 유튜브 채널 RSS/API·인스타 Graph·발행 장부에서 조회수를 읽어 공식·길이·시간대를 학습
-  #   · 저조회 옛 영상 제목·설명·태그 리프레시 후보(A/B) 추출 — Actions 에서 하루 1건만 실제 반영
-  #   · 0원(무키 소스 우선) · 남의 영상 복제 0 · 개인 생활·피클 홍보 0 · 실패해도 다른 잡을 막지 않는다
-  #   · data/viral-reels-* 와 폴더 data/viral-reels/ 만 커밋한다(기존 워크플로 데이터 무손상).
-  viral-reels:
-    needs: [gate, finalize]
-    if: always() && needs.gate.outputs.run == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: 바이럴 릴스·쇼츠 무인 엔진 (피드백·탐색·주간기획·대본·리프레시)
-        run: python scripts/viral_reels_engine.py --tick --live
-        continue-on-error: true
-      - name: 엔진 자체 점검
-        run: python scripts/test_viral_reels_engine.py
-        continue-on-error: true
-      - name: 엔진 상태 요약
-        run: python scripts/viral_reels_engine.py --status
-        continue-on-error: true
-      - name: 기록 커밋
-        if: always()
-        run: |
-          git config user.name nighthawk-autopilot
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add -A data/viral-reels data/viral-reels-queue.json data/viral-reels-weekly-plan.json data/viral-reels-feedback.json data/viral-reels-channel-stats.json data/viral-reels-trends.json data/viral-reels-refresh.json data/viral-reels-state.json data/pending-publish.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "바뀔 기록 없음"
-            exit 0
-          fi
-          git commit -m "chore(viral): 바이럴 릴스·쇼츠 엔진 회차 $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              exit 0
-            fi
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 3))
-          done
-          echo "::warning::기록 푸시 실패 — 다음 회차에 다시 기록"
-
   # ── 헤드리스 브라우저 실제 렌더링 검증 + 완제품(PDF·HTML·DOCX·MD·PNG) 생성 (2026-12-13 신설) ──
   #   finalize 뒤에 돈다. 배포된 자사 앱·최근 라이브 페이지를 Chromium 으로 실제로 열어
   #   응답·제목·본문·한글·콘솔오류·깨진 이미지·가로넘침·빈 화면을 확인하고 캡처를 남긴다.

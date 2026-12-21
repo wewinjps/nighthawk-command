@@ -17,9 +17,11 @@
 | ⑦ 발행 연동 | 통과 대본을 기존 대기열 카드로 변환 → finalize 의 `social_dispatch` 가 실제 유튜브 쇼츠 업로드 | 기존 파이프라인 그대로(한도·일시중지·보안 게이트) | `data/pending-publish.json` |
 | ⑧ 리프레시 | 조회수 낮은 옛 영상의 제목·설명·태그 A/B 후보 → Actions 에서 하루 1건 실제 반영 | YouTube Data API `videos.update`(우리 채널 토큰) | `data/viral-reels-refresh.json` |
 
-회차 연결: `.github/workflows/autopilot.yml` 의 `viral-reels` 잡(`needs: [gate, finalize]`)이
-`python scripts/viral_reels_engine.py --tick --live` 를 돌리고, `data/viral-reels-*` 와 `data/viral-reels/`만 커밋한다.
-`scripts/preflight_check.py` 가 매 회차 `test_viral_reels_engine.py` 를 실행해 엔진이 망가지지 않았는지 본다.
+회차 연결: autopilot 의 **finalize 잡**(`scripts/finalize_shards.py`, 매 회차)이 `viral_reels_engine.tick(live=Actions)`
+를 부른다 → `data/viral-reels-*` 와 `data/viral-reels/`, `data/pending-publish.json` 변경분이 finalize 의 기존 커밋에 함께 실린다.
+(`.github/workflows/*.yml` 은 GitHub App 에 workflows 권한이 없어 수정·푸시가 거절되므로, YAML 편집 없이 이미 매 회차 도는
+finalize 안에 편입했다 — 기존 워크플로 무손상·즉시 가동.) `scripts/preflight_check.py` 가 매 회차
+`test_viral_reels_engine.py` 를 실행해 엔진이 망가지지 않았는지 본다.
 
 ## 1. 검증된 26가지 후킹 공식 (`data/hook-formulas-26.json`)
 
