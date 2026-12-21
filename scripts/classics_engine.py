@@ -193,6 +193,7 @@ def refresh_catalog() -> dict:
     doc["items"] = sorted(doc.get("items") or [], key=lambda r: (
         0 if r.get("in_bestseller") else 1, 0 if r.get("rank") else 1,
         r.get("rank") or 999, -(r.get("downloads") or 0)))
+    doc["count"] = len(doc.get("items") or [])
     doc["updated_at"] = doc.get("updated_at") or now_iso()
     doc["produced_gids"] = sorted(made_gids)
     doc["auto_added"] = int(doc.get("auto_added", 0)) + added
@@ -1077,6 +1078,10 @@ def tick(build: bool = False) -> dict:
             m = load(os.path.join(BOOKS_DIR, s, "manifest.json"), {})
             if int(m.get("gid") or 0) == gid:
                 slug_guess = s
+        if slug_guess is None:
+            for x in req.get("items") or []:
+                if int(x.get("gid") or 0) == gid and x.get("ko") != nxt.get("ko"):
+                    x["ko"], x["en"] = nxt.get("ko"), nxt.get("en")
         if slug_guess is None and not any(int(x.get("gid") or 0) == gid for x in req.get("items") or []):
             req.setdefault("items", []).append({
                 "gid": gid, "en": nxt.get("en"), "ko": nxt.get("ko"), "rank": nxt.get("rank"),
