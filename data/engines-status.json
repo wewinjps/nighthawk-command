@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T05:00:55+09:00",
+  "updated_at": "2026-12-22T05:09:12+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T05:00:55+09:00",
+    "updated_at": "2026-12-22T05:09:12+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1291,7 +1291,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-21T23:01:45+09:00",
+    "updated_at": "2026-12-22T05:02:22+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1302,10 +1302,10 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 20,
-      "amazon_business": 20,
-      "amazon_selfhelp": 0,
-      "amazon_cooking": 20,
-      "amazon_ai": 20
+      "amazon_business": 0,
+      "amazon_selfhelp": 20,
+      "amazon_cooking": 0,
+      "amazon_ai": 0
     },
     "stale": false,
     "themes": [
@@ -1316,40 +1316,40 @@
         "rank": 1
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 6,
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 7,
         "rank": 2
+      },
+      {
+        "id": "health",
+        "ko": "건강·수면",
+        "count": 1,
+        "rank": 3
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
-        "count": 6,
-        "rank": 3
-      },
-      {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 4,
+        "count": 1,
         "rank": 4
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 2,
+        "id": "kids",
+        "ko": "육아·아이",
+        "count": 1,
         "rank": 5
       },
       {
         "id": "money",
         "ko": "돈·재테크",
-        "count": 1,
+        "count": 0,
         "rank": 6
       }
     ],
     "top10": [
       {
         "rank": 1,
-        "title": "The Calamity Club",
+        "title": "Mad Mabel",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1365,7 +1365,7 @@
       },
       {
         "rank": 3,
-        "title": "Mad Mabel",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1390,22 +1390,6 @@
       },
       {
         "rank": 6,
-        "title": "We Tell Lies",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 7,
-        "title": "Dune",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 8,
         "title": "Everything was Beautiful and Nothing Hurt",
         "source": "Apple Books 유료 GB",
         "themes": [
@@ -1413,7 +1397,7 @@
         ]
       },
       {
-        "rank": 9,
+        "rank": 7,
         "title": "Theo of Golden",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1421,9 +1405,25 @@
         ]
       },
       {
-        "rank": 10,
-        "title": "Off-Piste",
+        "rank": 8,
+        "title": "Dune",
         "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 9,
+        "title": "We Tell Lies",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 10,
+        "title": "Secret Wars",
+        "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
         ]
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T05:00:55+09:00",
+    "at": "2026-12-22T05:09:12+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1447,7 +1447,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
