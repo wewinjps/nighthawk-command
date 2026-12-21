@@ -1,37 +1,37 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-22T07:51:35+09:00",
+ "updated_at": "2026-12-22T08:01:05+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-22T07:51:35+09:00",
+  "at": "2026-12-22T08:01:05+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 1044,
+   "ms": 2030,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-22T07:51:35+09:00",
+   "at": "2026-12-22T08:01:06+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
    "factories": 7,
    "factories_available": 7,
    "apps": 21,
-   "providers": 11,
+   "providers": 13,
    "models": 18,
    "public_apis": 13
   },
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 258,
+   "ms": 215,
    "warm": true,
-   "at": "2026-12-21 22:51:36",
+   "at": "2026-12-21 23:01:08",
    "build": "2026-12-21-universal-router-6-ovh-keyless",
    "prewarm": {
     "ok": 7,
@@ -42,16 +42,16 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 25923,
-   "recovered": 0,
-   "optimizer_at": "2026-12-22T07:51:37+09:00",
-   "optimizer_runs": 2,
-   "providers_weighted": 11
+   "ms": 27497,
+   "recovered": 3,
+   "optimizer_at": "2026-12-22T08:01:08+09:00",
+   "optimizer_runs": 3,
+   "providers_weighted": 13
   },
   "selftest": {
    "ok": false,
    "status": 200,
-   "ms": 1875,
+   "ms": 1527,
    "pass": 7,
    "fail": 1,
    "skip": 0,
@@ -59,22 +59,10 @@
     "brain"
    ],
    "isolated": [],
-   "took_ms": 1351
+   "took_ms": 936
   }
  },
  "history": [
-  {
-   "at": "2026-12-22T02:11:03+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 0,
-   "selftest_ok": false,
-   "selftest_failed": [
-    "brain"
-   ]
-  },
   {
    "at": "2026-12-22T02:21:24+09:00",
    "auth": "error",
@@ -468,30 +456,44 @@
    "selftest_failed": [
     "brain"
    ]
+  },
+  {
+   "at": "2026-12-22T08:01:05+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 3,
+   "selftest_ok": false,
+   "selftest_failed": [
+    "brain"
+   ]
   }
  ],
  "weights": {
-  "at": "2026-12-22T07:51:37+09:00",
-  "runs": 2,
+  "at": "2026-12-22T08:01:08+09:00",
+  "runs": 3,
   "weights": {
    "cache": {
     "exact": 1.0,
-    "hit_rate": 0.0,
-    "knowledge": 0.85,
-    "semantic": 0.9
+    "hit_rate": 0.5,
+    "knowledge": 0.925,
+    "semantic": 0.95
    },
    "providers": {
-    "cerebras": 35.91,
-    "cloudflare_workers_ai": 34.2,
-    "cohere": 34.2,
-    "gemini": 78.66,
-    "groq": 76.63,
-    "huggingface": 33.34,
-    "mistral": 35.05,
-    "nvidia_nim": 35.91,
-    "openrouter": 74.05,
-    "pollinations": 53.46,
-    "sambanova": 34.2
+    "cerebras": 37.91,
+    "cloudflare": 63.18,
+    "cloudflare_workers_ai": 36.1,
+    "cohere": 72.2,
+    "gemini": 83.03,
+    "groq": 80.88,
+    "huggingface": 35.2,
+    "mistral": 37.0,
+    "nvidia_nim": 37.91,
+    "openrouter": 39.08,
+    "ovh": 63.18,
+    "pollinations": 28.21,
+    "sambanova": 36.1
    },
    "workers": {
     "browser-1": 1.0,
