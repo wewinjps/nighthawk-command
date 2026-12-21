@@ -762,6 +762,19 @@ THEME_FOR_CHANNEL = {"haebom_studio": "productivity", "maeum": "books",
                      "happytree_music": "music", "elysian": "music"}
 
 
+def _find_my_cta(items: list[dict], my_cid: str) -> dict | None:
+    """이미 내 채널이 단 참여형 CTA 댓글이 있는지(장부 유실 대비 멱등성)."""
+    for th in items or []:
+        top = (th.get("snippet") or {}).get("topLevelComment") or {}
+        ts = top.get("snippet") or {}
+        if ((ts.get("authorChannelId") or {}).get("value") or "") != my_cid:
+            continue
+        t = str(ts.get("textOriginal") or ts.get("textDisplay") or "").strip()
+        if t.startswith("Q.") and ("👉" in t or "다음 편" in t):
+            return {"id": top.get("id") or th.get("id"), "text": t}
+    return None
+
+
 def _next_teaser(ch_key: str, video_title: str) -> str:
     """채널 문안 목록(data/youtube-channels.json)에서 실제 '다음 편' 제목을 찾는다. 없으면 ''(테마 기본 예고)."""
     cfg = load(YT_CHANNELS_PATH, {}) or {}
@@ -831,8 +844,23 @@ def run_part_a(live: bool = False, only: tuple[str, ...] | None = None,
             vids = yt_recent_videos(token, mine.get("uploads", ""), limit=recent_n)
             for v in vids:
                 vid, vtitle = v["video_id"], v["title"]
-                # ① 참여형 고정 CTA — 영상당 평생 1회
+                # ① 댓글 스레드를 먼저 읽는다 — 권한(force-ssl) 없으면 여기서 이번 채널 응대를 중단한다.
+                threads = yt_comment_threads(token, vid, max_results=30)
+                if not threads.get("ok"):
+                    out["blocked"].append({"channel": f"youtube:{brand_ch}", "reason": threads.get("error")})
+                    log_blocked(ledger, f"youtube:{brand_ch}", threads.get("error", ""))
+                    break                                         # 권한(force-ssl) 부족 등 — 이 채널 응대는 이번 회차 중단
+                items = threads.get("items") or []
+                # ② 참여형 고정 CTA — 영상당 평생 1회.
+                #    장부가 비어 있어도(기록 유실 대비) 내 채널이 이미 단 CTA 댓글이 있으면 다시 달지 않고 채택한다.
                 cta_key = f"youtube:{vid}"
+                if cta_key not in (ledger.get("cta") or {}):
+                    adopt = _find_my_cta(items, my_cid)
+                    if adopt:
+                        ledger["cta"][cta_key] = {"at": _iso(now_dt), "comment_id": adopt["id"], "video_id": vid,
+                                                  "pin_manual": True, "adopted": True}
+                        out["skipped"].append({"channel": "youtube", "video_id": vid,
+                                               "why": f"이미 고정 CTA 댓글 있음({adopt['id']}) — 장부에 채택(중복 게시 안 함)"})
                 if (cta_pol.get("enabled", True) and cta_key not in (ledger.get("cta") or {})
                         and cta_left_run > 0
                         and day_count(ledger, day, "youtube", "ctas") < int(cta_pol.get("daily_cap") or 8)):
@@ -874,14 +902,9 @@ def run_part_a(live: bool = False, only: tuple[str, ...] | None = None,
                                                    "video_title": vtitle, "text": text})
                     else:
                         out["skipped"].append({"channel": "youtube", "video_id": vid, "why": f"CTA 검사: {why}"})
-                # ② 시청자 댓글 → 맞춤 답글
-                threads = yt_comment_threads(token, vid, max_results=30)
-                if not threads.get("ok"):
-                    out["blocked"].append({"channel": f"youtube:{brand_ch}", "reason": threads.get("error")})
-                    log_blocked(ledger, f"youtube:{brand_ch}", threads.get("error", ""))
-                    break                                         # 권한(force-ssl) 부족 등 — 이 채널 응대는 이번 회차 중단
+                # ③ 시청자 댓글 → 맞춤 답글
                 per_video_done = 0
-                for th in threads["items"]:
+                for th in items:
                     sn = (th.get("snippet") or {})
                     top = sn.get("topLevelComment") or {}
                     ts = top.get("snippet") or {}

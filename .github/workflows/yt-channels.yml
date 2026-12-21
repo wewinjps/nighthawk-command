@@ -99,7 +99,11 @@ jobs:
           git config user.name nighthawk-autopilot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           # 2026-12-21(#57009): 옴니버스 대기열·reels/omni-*.mp4 도 함께 커밋 — 다음 옴니버스 회차가 인스타 릴스·틱톡/X 큐로 분배
-          git add -A data/yt-channels-publish.json data/youtube-channels-status.json data/sns-omnibus-queue.json reels 2>/dev/null || true
+          # (없는 파일 경로를 섞으면 git add 전체가 실패해 기록이 날아간다 — 있는 것만 add)
+          for f in data/yt-channels-publish.json data/youtube-channels-status.json data/sns-omnibus-queue.json; do
+            if [ -e "$f" ]; then git add -A -- "$f" || true; fi
+          done
+          if [ -d reels ]; then git add -A -- reels || true; fi
           if git diff --cached --quiet; then
             echo "바뀔 기록 없음"
             exit 0

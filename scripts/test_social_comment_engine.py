@@ -262,6 +262,18 @@ def test_part_a(T, tmp: str) -> None:
         res6 = T.run_part_a(live=True, only=("youtube",), max_replies=5, now_dt=NOW, use_llm=False)
         ok(len(res6["replied"]) == 0 and any("상한" in str(s.get("why")) for s in res6["skipped"]),
            "하루 답글 상한이면 더 달지 않는다")
+
+        # 장부 유실 대비 — 내가 이미 단 CTA 댓글이 스레드에 있으면 다시 달지 않고 장부에 채택
+        my_cta_items = [{"snippet": {"isPublic": True, "topLevelComment": {"id": "myCta1", "snippet": {
+            "authorChannelId": {"value": "UC_ME"},
+            "textOriginal": "Q. 오늘 영상 3가지 중 제일 먼저 해볼 건 몇 번이에요?\n다음 편은 ‘앱 3개로 끝내는 정리’ 예정이에요.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!"}}}}]
+        calls = _fake_yt(T, threads_items=my_cta_items)
+        T.save(tp.LEDGER_PATH, {"schema": 1, "replied": {}, "cta": {}, "days": {}, "items": [], "blocked": []})
+        res7 = T.run_part_a(live=True, only=("youtube",), max_replies=5, now_dt=NOW, use_llm=False)
+        ok(not calls["comment"], "이미 단 CTA 댓글이 있으면 새로 달지 않는다(장부 유실 대비)")
+        led7 = T.load(tp.LEDGER_PATH, {})
+        ok(led7["cta"].get("youtube:vid1", {}).get("comment_id") == "myCta1" and led7["cta"]["youtube:vid1"].get("adopted") is True,
+           "기존 CTA 댓글을 장부에 채택")
         os.environ.pop("NH_SOCIAL_ALLOW_LOCAL", None)
 
 
