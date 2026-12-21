@@ -223,17 +223,26 @@ def parse_judge_response(text) -> dict:
 
 
 def default_judge_panel(*, producer_provider: str = "", panel: int = 3, max_tokens: int = 700) -> list:
-    """무료 LLM 게이트웨이(nighthawk factory_engines) 심사위원 n명 — 제작 AI 와 다른 계열 우선.
+    """무료 LLM 심사위원 n명 — 🌊 에코(FreeHub) 1순위 → 기존 무료 게이트웨이(factory_engines) 폴백.
 
     반환: callable 리스트 — 각 callable(prompt) -> str. 엔진 정보는 callable.engine 에 붙는다.
+    에코 호출기 생성은 네트워크 0(실제 호출은 심사 때) · 에코가 꺼져 있거나 부족하면 기존 엔진으로 채운다.
     엔진이 없으면 빈 목록(오프라인 루브릭으로 계속).
     """
+    out: list = []
+    # 🌊 에코 1순위 — 공모전 기획·제작·심사 직결(#57133). 실패하면 아래 기존 패널로 폴백.
+    try:
+        import contest_echo as CE
+        out = list(CE.echo_judge_callers(panel=panel, producer_provider=producer_provider, max_tokens=max_tokens) or [])
+    except Exception:                                        # noqa: BLE001 - 에코 모듈 문제로 심사가 막히면 안 된다
+        out = []
+    if len(out) >= panel:
+        return out[:panel]
     try:
         import factory_engines as FE
     except Exception:                                        # noqa: BLE001
-        return []
-    engines = FE.judge_panel_engines(panel, exclude_providers=(producer_provider,) if producer_provider else ())
-    out = []
+        return out
+    engines = FE.judge_panel_engines(max(0, panel - len(out)), exclude_providers=(producer_provider,) if producer_provider else ())
     for eng in engines:
         def _make(e=eng):
             def _call(prompt: str, _system: str = JUDGE_SYSTEM_PROMPT) -> str:
@@ -453,8 +462,21 @@ def judge_review(card: dict, now=None, llm=None, *, judges=None, use_llm: bool =
             "rubric": rubric, "llm_judge_used": llm_score is not None,
             "llm_judge_panel": {"used": bool(panel_out.get("used")), "judges": int(panel_out.get("panel") or 0),
                                 "valid_scores": int(panel_out.get("valid_scores") or 0),
-                                "scores": list(panel_out.get("scores") or [])},
+                                "scores": list(panel_out.get("scores") or []),
+                                "engines": [str((j.get("engine") or {}).get("key") if isinstance(j.get("engine"), dict) else (j.get("engine") or "")) for j in (panel_out.get("judges") or [])]},
             "llm_judge_prompt": JUDGE_SYSTEM_PROMPT[:80], "at": _now(now).isoformat(timespec="seconds")}
+    # 🌊 에코 1등 게이트(#57133) — 창의성·규격·금칙어·보안·현실성 검수 + 90/95점 ready 게이트(추가형).
+    #   판정(verdict)은 그대로 두고, 'ready'(90점 이상 + 검수 통과) · 'final_candidate'(95점 이상)를 따로 붙인다.
+    try:
+        import contest_echo as CE
+        audit = CE.audit_card(c)
+        ready, final, ready_why = CE.gate_ready(ret, audit)
+        ret["audit"] = audit
+        ret["ready"] = ready
+        ret["final_candidate"] = final
+        ret["ready_reasons"] = ready_why
+    except Exception:                                    # noqa: BLE001 - 게이트 실패가 심사를 막지 않는다
+        pass
     # 🧬 Captain AI ULTIMATE — Red Team(약점 공격) + Decision Auditor 기록 (추가형 · 비영속 기본)
     try:
         import ultimate_brain as UB
@@ -508,6 +530,8 @@ def judge_pipeline(candidates: list, *, now=None, judges=None, use_llm=None, pro
         results.append({"id": c.get("id") or c.get("job_id") or "", "title": str(c.get("title") or "")[:80],
                         "pre_score": pre, "judge_score": jr["judge_score"], "verdict": jr["verdict"],
                         "verdict_label": jr["verdict_label"],
+                        "ready": bool(jr.get("ready")), "final_candidate": bool(jr.get("final_candidate")),
+                        "ready_reasons": list(jr.get("ready_reasons") or [])[:4],
                         "action": {"DISCARD": "폐기", "AUTO_IMPROVE": "자동 개선",
                                    "IMPROVE_TO_95": "개선(90~94)", "FINAL_CANDIDATE": "최종 후보"}[jr["verdict"]],
                         "why_reject": list(jr["why_reject"])[:4], "improve_actions": list(jr["improve_actions"])[:4],
@@ -527,6 +551,8 @@ def judge_compact(jr: dict) -> dict:
     j = jr or {}
     return {"build": j.get("build"), "independent": True, "judge_score": j.get("judge_score"),
             "verdict": j.get("verdict"), "verdict_label": j.get("verdict_label"),
+            "ready": bool(j.get("ready")), "final_candidate": bool(j.get("final_candidate")),
+            "ready_reasons": list(j.get("ready_reasons") or [])[:4],
             "why_reject": list(j.get("why_reject") or [])[:4],
             "improve_actions": list(j.get("improve_actions") or [])[:4],
             "llm_judge_used": bool(j.get("llm_judge_used")),

@@ -49,6 +49,12 @@ MEMORY_CONTESTS = os.path.join(os.path.dirname(ROOT), "memory", "topics",
                                "money-pipelines", "docs", "contests.md")
 KST = timezone(timedelta(hours=9))
 UA = "Mozilla/5.0 (compatible; PickleContestScout/1.0; +https://wewinjps.github.io/nighthawk-command/)"
+# 🌊 에코(FreeHub) — 공모전 발굴 검증 1순위 엔진 (#57133 · 2026-12-21). 실패 시 규칙 기반 그대로.
+try:
+    import contest_echo as CE
+except Exception:                                             # noqa: BLE001
+    CE = None
+SCOUT_ECHO_ENV = "NH_CONTEST_ECHO_SCOUT"
 
 # 마감 후보 — 2026-12-17 ~ 2027-03-31 사이 날짜만 받는다(이미 지난 공고·먼 미래 공고 제외).
 WIN_FROM = "2026-12-17"
@@ -338,6 +344,41 @@ def slug(s: str) -> str:
 
 
 # ── 실행 ────────────────────────────────────────────────────────────────────
+def echo_scout_enabled() -> bool:
+    """발굴 후보를 🌊 에코로 1차 검증할지 — 에코 켜짐 + NH_CONTEST_ECHO_SCOUT≠0."""
+    if CE is None:
+        return False
+    if str(os.environ.get(SCOUT_ECHO_ENV, "1")).strip().lower() in ("0", "off", "false", "no"):
+        return False
+    try:
+        return bool(CE.echo_enabled())
+    except Exception:                                             # noqa: BLE001
+        return False
+
+
+def echo_review(cand: dict) -> dict:
+    """🌊 에코 발굴 검증 — 공고 원문 일부로 공모전 여부·요강 핵심(마감·상금·자격·참가비·AI·권리)을 JSON 정리.
+
+    실패하면 ok:false + fallback:"existing" → 호출자는 기존 규칙(scout) 추출값을 그대로 쓴다.
+    """
+    if not echo_scout_enabled():
+        return {"ok": False, "via": "none", "fallback": "existing", "error": "echo_disabled", "data": {}}
+    prompt = ("[공모전 발굴 검증]\n제목: %s\n출처: %s\n원문 일부:\n%s\n\n"
+              "이 글이 실제 공모전인지, 그리고 요강의 핵심(마감일 YYYY-MM-DD·상금·자격·참가비·AI 허용·권리 조항)을 "
+              "원문에 있는 그대로만 뽑아 JSON 하나로. 확인 못 한 값은 빈 문자열."
+              % (str(cand.get("title") or "")[:200], str(cand.get("url") or cand.get("source") or "")[:200],
+                 str(cand.get("text") or "")[:3000]))
+    system = ("너는 공모전 공고 검증 심사위원이다. 원문에 없는 내용은 지어내지 않는다.\n"
+              'JSON: {"is_contest":true,"deadline":"","prize":"","eligibility":"","fee":"","ai_allowed":"","rights":""}')
+    r = CE.echo_chat(prompt, system=system, max_tokens=500, temperature=0.1, json_mode=True)
+    data = r.get("data") if isinstance(r.get("data"), dict) else {}
+    if not r.get("ok") or "is_contest" not in data:
+        return {"ok": False, "via": "echo", "fallback": "existing",
+                "error": str(r.get("error") or "schema_invalid")[:160], "data": {}}
+    return {"ok": True, "via": "echo", "fallback": "", "data": data,
+            "engine": r.get("engine"), "routed_via": r.get("routed_via") or ""}
+
+
 def run(max_new: int = 12, only: str = "") -> dict:
     reg = _load(REGISTRY, {})
     doc = _load(SOURCE, {})
@@ -377,10 +418,15 @@ def run(max_new: int = 12, only: str = "") -> dict:
     cands.sort(key=lambda c: -int(c.get("score") or 0))
     picked = cands[:max(0, max_new)]
     added = []
+    echo_used = 0
     for c in picked:
         cid = f"scout-{slug(c['title'])[:34]}"
         if any(x.get("id") == cid for x in items):
             continue
+        # 🌊 에코 1순위 발굴 검증 — 실패해도 규칙 기반 후보는 그대로 올라간다.
+        er = echo_review(c) if echo_scout_enabled() else None
+        if isinstance(er, dict) and er.get("ok"):
+            echo_used += 1
         ds = sorted(set(dates_in(str(c.get("raw_date") or "") + " " + c.get("text", ""))))
         items.append({
             "id": cid, "title": c["title"].strip()[:120], "scope": c.get("scope", "domestic"),
@@ -399,6 +445,7 @@ def run(max_new: int = 12, only: str = "") -> dict:
             "source": c.get("url") or "", "discovered_at": now_kst().isoformat(timespec="seconds"),
             "discovered_by": c.get("source_name", ""), "score": c.get("score", 0),
             "verified_at": "", "verified_note": "자동 발굴 후보",
+            **({"echo_review": {"via": er.get("via"), "data": er.get("data") or {}}} if isinstance(er, dict) and er.get("ok") else {}),
         })
         added.append(cid)
     doc["items"] = items
@@ -412,7 +459,7 @@ def run(max_new: int = 12, only: str = "") -> dict:
         "sources_ok": sum(1 for s in per_source if s.get("status") == 200),
         "sources_failed": sum(1 for s in per_source if s.get("status") not in (200, None)),
         "manual": sum(1 for s in per_source if s["kind"] == "manual"),
-        "candidates_seen": len(cands), "added": added,
+        "candidates_seen": len(cands), "added": added, "echo_reviewed": echo_used,
         "note": ("자동 발굴 후보는 status=candidate 이며 제작·제출 대상이 아니다. "
                  "요강 원문 확인 뒤에만 승격한다."),
         "per_source": per_source,

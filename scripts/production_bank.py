@@ -7229,6 +7229,15 @@ def _focus_card(app: str, item: dict | None, slot: int, now: datetime,
         "audience": "internal", "artifact": "work-card", "up": up,
     }
     row.update(extra)
+    # 🌊 에코 1순위 기획·초안 (#57133) — NH_CONTEST_ECHO_DRAFT=1 이고 에코가 켜져 있을 때만.
+    #   (테스트·비상용 기본 0 → 네트워크 0 · 기존 템플릿 카드 그대로. 실패 시에도 원본 유지)
+    if kind == "제작":
+        try:
+            import contest_echo as CE
+            if CE.draft_enabled():
+                row = CE.enrich_card(row, now=now)
+        except Exception:                                # noqa: BLE001 - 에코 실패로 카드 생산을 막지 않는다
+            pass
     row["quality"] = quality_of(row)
     return row
 

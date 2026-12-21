@@ -79,6 +79,12 @@ try:
 except Exception:                                              # noqa: BLE001
     UB = None
 
+# 🌊 에코(FreeHub) — 공모전 1등 엔진(기획·초안·고도화·독립 심사위원) + 90/95 ready 게이트 (#57133).
+try:
+    import contest_echo as CE
+except Exception:                                              # noqa: BLE001 - 없으면 기존 심사만
+    CE = None
+
 KST = timezone(timedelta(hours=9))
 
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
@@ -890,17 +896,34 @@ def build(content: dict | None = None) -> dict:
                             rec["judge_verdict"] = jr["verdict"]
                             rec["judge_why_reject"] = list(jr["why_reject"])[:4]
                             rec["rework_actions"] = list(jr["improve_actions"])[:5]
+                            # 🌊 에코 1등 게이트(#57133) — 창의성·규격·금칙어·보안·현실성 검수 + 90/95점.
+                            #   ready = 95점 이상(FINAL_CANDIDATE) + 검수 5종 통과 → 그때만 '승인대기'(ready)로 올린다.
+                            echo_pstat = ""
+                            if CE is not None:
+                                try:
+                                    aud = CE.audit_card(rec)
+                                    echo_pstat, echo_why = CE.promote_status(jr, aud)
+                                    rec["echo_ready"] = bool(echo_pstat == "ready")
+                                    rec["echo_verdict"] = echo_pstat
+                                    rec["echo_audit"] = {"ok": bool(aud.get("ok")),
+                                                         "missing": list(aud.get("missing") or [])[:5],
+                                                         "creativity_score": (aud.get("checks") or {}).get("creativity", {}).get("score")}
+                                    rec["echo_reasons"] = list(echo_why or [])[:5]
+                                    rec["echo_panel"] = (jr.get("llm_judge_panel") or {}).get("engines") or []
+                                except Exception:                    # noqa: BLE001 - 검수 실패가 심사 판정을 지우지 않는다
+                                    echo_pstat = ""
                             if jr["verdict"] == "DISCARD":
                                 rec["status"] = "폐기"
                                 rec["approval_state"] = "discarded"
                                 rec["note"] = ("⚖️ 독립 심사위원 게이트: %s점 — 80점 미만 폐기. "
                                                % jr["judge_score"]) + "; ".join(jr["why_reject"][:2])
-                            elif rec["status"] == "승인대기" and jr["verdict"] != "FINAL_CANDIDATE":
+                            elif rec["status"] == "승인대기" and (jr["verdict"] != "FINAL_CANDIDATE" or echo_pstat in ("재생성", "폐기")):
                                 rec["status"] = "재생성"
                                 rec["approval_state"] = "regenerate"
                                 rec["premium_missing"] = list(rec.get("premium_missing") or [])[:5] or list(jr["why_reject"])[:5]
-                                rec["note"] = ("⚖️ 독립 심사위원 %s점 — 95점 이상만 최종 후보. 자동 개선 뒤 다시 심사합니다."
-                                               % jr["judge_score"])
+                                why_more = (" · 검수: " + "; ".join(list(rec.get("echo_reasons") or [])[:2])) if echo_pstat == "재생성" else ""
+                                rec["note"] = (("⚖️ 독립 심사위원 %s점 — 95점 이상 + 창의성·규격·금칙어·보안·현실성 검수 통과만 최종 후보. "
+                                               "자동 개선 뒤 다시 심사합니다." % jr["judge_score"]) + why_more)
                         except Exception:                    # noqa: BLE001 - 심사 실패가 카드 생성을 막지 않는다
                             pass
                     old[apid] = rec

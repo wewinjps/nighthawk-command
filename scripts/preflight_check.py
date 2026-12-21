@@ -46,7 +46,8 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
          "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
-         "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine"]
+         "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine",
+         "free_hub_client", "contest_echo", "contest_judge"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],

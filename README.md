@@ -537,3 +537,13 @@ python3 scripts/test_parallel_speedup.py --n 6   # 카드 6장 순차 vs 병렬(
 ```
 - `transient` 10/10 · 6/6 누락 0 (모의 호출 26회 · 429 3 · 500 3)
 - `provider_down`(Gemini 전면 차단) 10/10 · 6/6 누락 0 — Groq 로 교차 폴백
+
+## 🌊 에코(FreeHub) — 공모전 1등 엔진 직결 (2026-12-21 #57133)
+- **에코(구 프리허브, https://captain-free-hub.pages.dev)** 는 오로라 관제 7공장이자 **공모전 기획·고도화·초안·독립 AI 심사위원 다중 검수**의 1순위 무료 AI 허브다(0원 · 중국계 모델 0%).
+- `scripts/contest_echo.py` — 🌊 공모전 1등 엔진
+  - `plan(card)` 기획(배점표 1:1 대응 JSON) · `draft(card, plan)` 초안 · `improve(card, judge)` 고도화(감점 사유 반영) · `judge_contest(card)` 독립 심사위원 panel(기본 3명, 서로 다른 모델 계열) 병렬 합의 · `produce(card)` 전체 파이프라인.
+  - `audit_card(card)` 검수 5종 — **규격**(1,200자↑·배점표·요강·근거·상투어/자리표시 0) · **금칙어**(개인정보·과장 보장·도박·비속어) · **창의성**(문장 다양성·반복·구조·수치·출처) · 보안 · 현실성.
+  - **90/95 1등 ready 게이트** — 점수 90점 이상 + 검수 5종 통과 = `ready`, 95점 이상 = `final_candidate`. 80점 미만 폐기, 90~94점은 고도화 뒤 재심사. 실패하면 예외 없이 `fallback:"existing"` → 기존 루브릭·무료 패널·템플릿 그대로.
+- 직결 지점: `contest_judge.default_judge_panel`(에코 1순위 → factory_engines 폴백) · `judge_review`(audit·ready·final_candidate 부착) · `pending_publish`(검수 미달·95점 미만은 승인대기 금지) · `dawn_contests --echo-plan/--echo-produce` · `production_bank._focus_card`(제작 카드에 에코 기획·초안 반영, `NH_CONTEST_ECHO_DRAFT=1`) · `contest_scout`(발굴 후보 1차 검증, `NH_CONTEST_ECHO_SCOUT`).
+- 워크플로 env: `autopilot.yml` · `yt-channels.yml` · `sns-omnibus.yml` · `classics.yml` 에 `FREE_HUB_URL` · `FREE_HUB_TOKEN`(Secrets) + `autopilot.yml` 에 `NH_CONTEST_ECHO=1` · `NH_CONTEST_ECHO_DRAFT=1` · `NH_CONTEST_ECHO_SCOUT=1` · `NH_CONTEST_JUDGE_LLM=1`.
+- 검증: `python3 scripts/test_contest_echo_wiring.py` (네트워크 0) · `python3 scripts/contest_echo.py --selftest` · `python3 scripts/test_free_hub_wiring.py` · `python3 scripts/test_contest_judge_llm.py`.

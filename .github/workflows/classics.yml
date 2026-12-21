@@ -34,6 +34,9 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"
+  # ── 🌊 에코(FreeHub) — 고전 번역·해설 1순위 무료 AI 허브 (#57133) ──────────
+  FREE_HUB_URL: ${{ secrets.FREE_HUB_URL }}
+  FREE_HUB_TOKEN: ${{ secrets.FREE_HUB_TOKEN }}
 
 jobs:
   classics:

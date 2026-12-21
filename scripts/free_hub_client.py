@@ -39,6 +39,9 @@ import urllib.error
 import urllib.request
 
 FACTORY_ROLE = "youtube-sns-viral-factory"
+# 2026-12-21 #57133 — 에코는 공모전 기획·제작·심사(1등 게이트)의 1순위 엔진이다.
+CONTEST_ROLE = "contest-1st-engine"
+FACTORY_ROLES = (FACTORY_ROLE, CONTEST_ROLE)
 DEFAULT_URL = "https://captain-free-hub.pages.dev"
 CLIENT_UA = "CaptainFreeHubClient/1.0"
 TOKEN_ENV_NAMES = ("FREE_HUB_TOKEN", "CAPTAIN_FREE_HUB_TOKEN")
@@ -86,6 +89,8 @@ def status() -> dict:
     return {
         "ok": True,
         "role": FACTORY_ROLE,
+        "roles": list(FACTORY_ROLES),
+        "contest_role": CONTEST_ROLE,
         "configured": c["configured"],
         "enabled": enabled(),
         "url": c["url"],
@@ -309,6 +314,49 @@ def ask(prompt: str, system: str = "", **kw) -> str:
     return str(chat(prompt, system=system, **kw).get("text") or "")
 
 
+def _get_json(path: str, *, timeout: int = 15) -> dict:
+    """GET {url}{path} — 인증·UA 규격 동일(bot 보호 우회) · 실패해도 예외 없음."""
+    cfg = config()
+    if not cfg["configured"]:
+        return {"ok": False, "error": "not_configured"}
+    try:
+        req = urllib.request.Request(cfg["url"] + path, method="GET", headers={
+            "Accept": "application/json", "User-Agent": CLIENT_UA,
+            "Authorization": "Bearer " + cfg["token"], "X-Hub-Privacy": DEFAULT_PRIVACY,
+            "HTTP-Referer": SITE, "X-Title": DEFAULT_TITLE,
+        })
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", "ignore")
+        doc = json.loads(raw or "{}")
+        return doc if isinstance(doc, dict) else {"ok": False, "error": "bad_json"}
+    except urllib.error.HTTPError as exc:
+        return {"ok": False, "error": f"http_{exc.code}"}
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": _scrub(f"{type(exc).__name__}: {exc}", cfg["token"])[:160]}
+
+
+def models(timeout: int = 15) -> dict:
+    """GET /v1/models — 허용 모델 목록(id·provider·tier·privacy)."""
+    doc = _get_json("/v1/models", timeout=timeout)
+    data = doc.get("data") if isinstance(doc, dict) else None
+    if isinstance(data, list):
+        return {"ok": True, "models": data, "build": str(doc.get("build") or ""), "error": ""}
+    return {"ok": False, "models": [], "build": "", "error": str((doc or {}).get("error") or "models_failed")[:160]}
+
+
+def health(timeout: int = 10) -> dict:
+    """GET /healthz (인증 불필요) — 생존·build·요청 통계."""
+    cfg = config()
+    try:
+        req = urllib.request.Request(cfg["url"] + "/healthz", method="GET", headers={
+            "Accept": "application/json", "User-Agent": CLIENT_UA})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            doc = json.loads(resp.read().decode("utf-8", "ignore") or "{}")
+        return doc if isinstance(doc, dict) else {"ok": False, "error": "bad_json"}
+    except Exception as exc:                              # noqa: BLE001
+        return {"ok": False, "error": _scrub(f"{type(exc).__name__}: {exc}", cfg["token"])[:160]}
+
+
 def routed_label(res: dict) -> str:
     """결과 dict 에서 기록용 모델 라벨 — 'freehub:제공사/모델' 또는 ''."""
     rv = str((res or {}).get("routed_via") or "").strip()
@@ -368,8 +416,9 @@ def selftest() -> int:
                 os.environ.pop(n, None)
             else:
                 os.environ[n] = v
-    # 5) 라벨
+    # 5) 라벨 · 공모전 1순위 역할 상수
     checks["label"] = routed_label(r200) == "freehub:gemini/gemini-3.5-flash-lite" and routed_label({"ok": False}) == ""
+    checks["contest_role"] = CONTEST_ROLE == "contest-1st-engine" and CONTEST_ROLE in status()["roles"]
     ok = all(checks.values())
     print(json.dumps({"ok": ok, "role": FACTORY_ROLE, "checks": checks}, ensure_ascii=False, indent=1))
     return 0 if ok else 1

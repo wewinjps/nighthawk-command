@@ -62,6 +62,13 @@ try:
 except Exception:                                            # noqa: BLE001 - 없으면 기존 그대로
     CJ = None
 
+# 🌊 에코(FreeHub) — 공모전 기획·초안·고도화·심사 1순위 엔진 (#57133 · 2026-12-21).
+#   실패하면 예외 없이 ok:false + fallback:"existing" → 기존 템플릿·무료 엔진 그대로.
+try:
+    import contest_echo as CE
+except Exception:                                            # noqa: BLE001
+    CE = None
+
 
 # ── 4종 ─────────────────────────────────────────────────────────────────────
 #   앱 키는 나머지 파이프라인이 쓰는 키 그대로다(dispatcher·field_budget·production_bank 와 동일).
@@ -690,6 +697,67 @@ def write_board(now: datetime | None = None, path: str | None = None) -> dict:
     return board
 
 
+# ── 🌊 에코 1순위 엔진 직결 (#57133) — 기획·초안·고도화·심사 ─────────────────────
+def _echo_card(item: dict, app: str = "dawn", now: datetime | None = None) -> dict:
+    """공모전 1순위 항목 → 카드 모양(contest_judge·contest_echo 가 그대로 읽는다)."""
+    it = item if isinstance(item, dict) else {}
+    keys = apps_of(it) or [app]
+    a = app if app in APP_KEYS else (keys[0] if keys[0] in APP_KEYS else "dawn")
+    c = card_for(it, a, now)
+    c.update({"category": "contest", "body": _body(it, now),
+              "topic": it.get("topic") or "", "deliverables": it.get("deliverables") or "",
+              "eligibility": it.get("eligibility") or "", "submission": it.get("submission") or "",
+              "rights": it.get("rights") or "", "ai_policy": it.get("ai_policy") or "",
+              "fee_krw": int(it.get("fee_krw") or 0), "prize_krw": int(it.get("prize_krw") or 0),
+              "scope": it.get("scope") or "", "deadline_iso": it.get("deadline_iso") or ""})
+    return c
+
+
+def echo_plan(item: dict, now: datetime | None = None) -> dict:
+    """🌊 에코 기획 — 공모전 1등 전략·배점 대응표·차별화·목차(JSON). 실패 시 fallback:"existing"."""
+    if CE is None:
+        return {"ok": False, "used": False, "via": "none", "fallback": "existing", "error": "contest_echo_missing", "plan": {}}
+    return CE.plan(_echo_card(item, now=now))
+
+
+def echo_draft(item: dict, plan_doc: dict | None = None, now: datetime | None = None) -> dict:
+    """🌊 에코 초안 — 1등 프리미엄 본문 + 게이트(규격·금칙어·창의성·보안·현실성)."""
+    if CE is None:
+        return {"ok": False, "used": False, "via": "none", "fallback": "existing", "error": "contest_echo_missing", "text": ""}
+    return CE.draft(_echo_card(item, now=now), plan_doc)
+
+
+def echo_improve(item: dict, judge_result: dict | None = None, plan_doc: dict | None = None,
+                 now: datetime | None = None) -> dict:
+    """🌊 에코 고도화 — 독립 심사위원의 감점 사유·개선 지시를 본문에 반영."""
+    if CE is None:
+        return {"ok": False, "used": False, "via": "none", "fallback": "existing", "error": "contest_echo_missing", "text": ""}
+    return CE.improve(_echo_card(item, now=now), judge_result, plan_doc)
+
+
+def echo_judge(item: dict, now: datetime | None = None, **kw) -> dict:
+    """🌊 에코 독립 심사위원 다중 검수 + 1등 ready 게이트(90점 이상 + 검수 5종 통과)."""
+    if CE is None:
+        return {"ok": False, "error": "contest_echo_missing", "ready": False, "final_candidate": False,
+                "judge_score": 0.0, "verdict": "DISCARD", "fallback": "existing"}
+    return CE.judge_contest(_echo_card(item, now=now), now=now, **kw)
+
+
+def echo_produce(item: dict, rounds: int = 2, now: datetime | None = None, **kw) -> dict:
+    """🌊 에코 공모전 1등 파이프라인 — 기획 → 초안 → 심사 → 고도화 → ready/재생성/폐기."""
+    if CE is None:
+        return {"ok": False, "error": "contest_echo_missing", "status": "재생성", "ready": False, "fallback": "existing"}
+    return CE.produce(_echo_card(item, now=now), rounds=rounds, now=now, **kw)
+
+
+def find_item(cid: str, doc: dict | None = None) -> dict | None:
+    """id 로 공모전 항목 1건 찾기(에코 CLI 용)."""
+    for x in items(doc):
+        if str(x.get("id") or "") == str(cid):
+            return x
+    return None
+
+
 # ── 출력 ────────────────────────────────────────────────────────────────────
 def status_text(now: datetime | None = None) -> str:
     now = now or now_kst()
@@ -773,7 +841,18 @@ def main() -> int:
     ap.add_argument("--json", action="store_true", help="data/dawn-contests-board.json 갱신")
     ap.add_argument("--app", default="", help="daebbang·faith·nighthawk·dawn")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--echo-plan", default="", help="🌊 에코 기획(1순위) — 공모전 id")
+    ap.add_argument("--echo-produce", default="", help="🌊 에코 1등 파이프라인(기획→초안→심사→고도화) — 공모전 id")
     a = ap.parse_args()
+    if a.echo_plan or a.echo_produce:
+        cid = a.echo_plan or a.echo_produce
+        it = find_item(cid)
+        if not it:
+            print(f"없는 id: {cid}")
+            return 1
+        out = echo_plan(it) if a.echo_plan else echo_produce(it)
+        print(json.dumps(out, ensure_ascii=False, indent=1)[:4000])
+        return 0 if out.get("ok") else 1
     if a.verify:
         return verify()
     if a.app:
