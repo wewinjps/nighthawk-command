@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T02:11:33+09:00",
+ "updated_at": "2026-12-22T02:21:56+09:00",
  "day": "2026-12-22",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -93,7 +93,7 @@
    "role": "전자책 · 명저 완역 · 고단가 문서/사업계획서/템플릿",
    "lane": "전자책·굿즈·번역 상품 등록 · 스마트스토어",
    "daily_target": 6,
-   "produced_today": 5,
+   "produced_today": 6,
    "sectors": [
     {
      "key": "dbg-ebook",
@@ -156,7 +156,7 @@
    "role": "블로그 · 웹툴 · SEO/제휴 가이드",
    "lane": "네이버 블로그 · 티스토리 · Blogspot(영문) · Medium · Telegraph · DEV.to · Hashnode · IndexNow(색인 핑)",
    "daily_target": 6,
-   "produced_today": 5,
+   "produced_today": 6,
    "sectors": [
     {
      "key": "fa-blog",
@@ -296,7 +296,7 @@
    "role": "영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴",
    "lane": "유튜브(Haebom) · 유튜브(해피트리Music) · 유튜브(Elysian) · 유튜브(마음백과) · 인스타그램(릴스) · 틱톡 · 페이스북 · 스레드 · X(트위터) · SNS 묶음 · 핀터레스트",
    "daily_target": 6,
-   "produced_today": 5,
+   "produced_today": 6,
    "sectors": [
     {
      "key": "nh-video",
@@ -458,7 +458,7 @@
    "role": "글로벌 달러 상품 · 스톡 · 이모티콘 · 공모전/외주 패키지",
    "lane": "공모전 접수 · 사이트 작업(가입·링크·점검) · 제안·회신 메일",
    "daily_target": 6,
-   "produced_today": 5,
+   "produced_today": 6,
    "sectors": [
     {
      "key": "dw-contest",
@@ -772,17 +772,16 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-22",
-  "updated_at": "2026-12-22T02:11:33+09:00",
+  "updated_at": "2026-12-22T02:21:56+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
-  "used_total": 20,
+  "used_total": 24,
   "rule": "분야당 하루 6건 · 총 24건 상한(2026-12-18 #49916·#49930 — 실제 발행 가능량에 맞춘 제작=발매 균형). 예산이 없거나 대기열이 차면 생산하지 않고(0건), 발행도 막는다. 만든 뒤 버리는 낭비 생성 금지.",
   "backpressure": {
-   "pending": 2,
+   "pending": 1,
    "limit": 15,
    "by_status": {
-    "대기": 1,
-    "대기(피클검수)": 1
+    "대기": 1
    },
    "limited": false
   },
@@ -827,15 +826,16 @@
     ],
     "kpi": "유료 상품 등록(가격·구성·미리보기 완비) 6건",
     "limit": 6,
-    "used": 5,
-    "remain": 1,
-    "percent": 83,
+    "used": 6,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "content": 2,
      "storefront": 2,
-     "contest": 1
+     "contest": 1,
+     "growth": 1
     },
-    "last_at": "2026-12-22T01:52:59+09:00"
+    "last_at": "2026-12-22T02:20:21+09:00"
    },
    {
     "key": "faith",
@@ -852,15 +852,16 @@
     ],
     "kpi": "본문 1,500자·링크 3개 이상 공개 글 6건",
     "limit": 6,
-    "used": 5,
-    "remain": 1,
-    "percent": 83,
+    "used": 6,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "content": 3,
      "storefront": 1,
-     "contest": 1
+     "contest": 1,
+     "growth": 1
     },
-    "last_at": "2026-12-22T01:52:59+09:00"
+    "last_at": "2026-12-22T02:20:21+09:00"
    },
    {
     "key": "nighthawk",
@@ -877,15 +878,16 @@
     ],
     "kpi": "업로드 완료 영상·숏폼·제휴 게시물 6건",
     "limit": 6,
-    "used": 5,
-    "remain": 1,
-    "percent": 83,
+    "used": 6,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "coupang": 3,
      "youtube": 1,
-     "affiliate": 1
+     "affiliate": 1,
+     "contest": 1
     },
-    "last_at": "2026-12-22T01:52:59+09:00"
+    "last_at": "2026-12-22T02:20:21+09:00"
    },
    {
     "key": "dawn",
@@ -903,14 +905,15 @@
     ],
     "kpi": "달러 상품·출품 패키지 제출 6건",
     "limit": 6,
-    "used": 5,
-    "remain": 1,
-    "percent": 83,
+    "used": 6,
+    "remain": 0,
+    "percent": 100,
     "by_category": {
      "contest": 2,
-     "growth": 3
+     "growth": 3,
+     "storefront": 1
     },
-    "last_at": "2026-12-22T01:52:59+09:00"
+    "last_at": "2026-12-22T02:20:21+09:00"
    }
   ]
  },
@@ -918,7 +921,7 @@
   "actors": 4,
   "platforms": 25,
   "daily_target": 24,
-  "produced_today": 20,
+  "produced_today": 24,
   "daily_capacity": 78,
   "used_today": 11,
   "subsectors": 6

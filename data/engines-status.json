@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T02:10:16+09:00",
+  "updated_at": "2026-12-22T02:20:21+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -254,11 +254,11 @@
         ],
         "avg_ms": 8446,
         "ok": 48,
-        "fail": 1899,
+        "fail": 1900,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.025,
         "last_ok_at": "2026-12-19T18:50:48+09:00",
-        "last_at": "2026-12-22T02:04:58+09:00",
+        "last_at": "2026-12-22T02:11:52+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -356,11 +356,11 @@
         ],
         "avg_ms": 26492,
         "ok": 19,
-        "fail": 417,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.044,
+        "fail": 418,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "success_rate": 0.043,
         "last_ok_at": "2026-12-19T20:39:33+09:00",
-        "last_at": "2026-12-22T02:03:52+09:00",
+        "last_at": "2026-12-22T02:11:51+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T02:10:16+09:00",
+    "updated_at": "2026-12-22T02:20:22+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1265,22 +1265,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2026-12-22T02:11:58+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 8162,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 21286,
+      "chars": 1208,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 8049
+          "ms": 9923
         }
       ]
     },
@@ -1432,7 +1434,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T02:10:16+09:00",
+    "at": "2026-12-22T02:20:22+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1796,7 +1798,10 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "storefront": 1,
+      "contest": 1,
+      "growth": 2,
+      "total": 4
     }
   },
   "rules": [
