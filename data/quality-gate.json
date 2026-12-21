@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T00:52:49+09:00",
+  "updated_at": "2026-12-22T01:03:57+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -74,35 +74,60 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 13,
+      "count": 12,
       "hint": "100점 통과 · 무인 배포"
     },
     {
       "key": "blocked",
       "label": "처리불능·피클 돌파 대기",
       "role": "피클",
-      "count": 0,
+      "count": 1,
       "hint": "로그인·캡차·접수 — 24시간 상시 돌파"
     }
   ],
   "counts": {
     "scored": 25,
-    "perfect": 13,
+    "perfect": 12,
     "regenerate": 1,
     "hold": 0,
-    "blocked": 0,
+    "blocked": 1,
     "done": 11,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 4,
     "discarded": 35
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 4,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
-    "items": []
+    "score_up": 2,
+    "items": [
+      {
+        "id": "pp-20261222-0061-yout-0-12220100",
+        "title": "해피트리Music 롱폼 — 「비 오는 밤 창가」 1시간 수면·힐링 8트랙",
+        "before": 82,
+        "after": 94
+      },
+      {
+        "id": "pp-20261222-0061-cont-0-12220100",
+        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "id": "pp-20261222-0061-cont-1-12220100",
+        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것",
+        "before": 100,
+        "after": 100
+      },
+      {
+        "id": "pp-20261222-0061-grow-0-12220100",
+        "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
+        "before": 94,
+        "after": 100
+      }
+    ]
   },
   "closed": [],
   "regen": [
@@ -142,8 +167,17 @@
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
     "applied": 7,
     "with_image": 11,
-    "violations": 0,
-    "items": []
+    "violations": 1,
+    "items": [
+      {
+        "id": "pp-20261222-0061-yout-0-12220100",
+        "channel": "youtube",
+        "title": "해피트리Music 롱폼 — 「비 오는 밤 창가」 1시간 수면·힐링 8트랙",
+        "why": [
+          "대표 이미지 없음 — 넣으면 클릭률이 올라간다"
+        ]
+      }
+    ]
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
