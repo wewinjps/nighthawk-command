@@ -573,9 +573,27 @@ def _send_youtube(asset: dict, payload: dict) -> dict:
             "comment": res.get("comment") or {}}
 
 
+def _url_ok(url: str, timeout: int = 15) -> bool:
+    """공개 URL 이 지금 열리는가(200) — 유튜브·Meta 가 가져갈 영상 URL 확인용."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-1023"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return int(r.status) == 200
+    except Exception:                                        # noqa: BLE001
+        return False
+
+
 def _send_instagram(asset: dict, payload: dict) -> dict:
     import social_publish as SP
     url = payload.get("video_url") or ""
+    rel = str(payload.get("video_file") or "")
+    if url and rel and not _url_ok(url):
+        # GitHub Pages 반영이 늦으면 404 — 푸시 즉시 열리는 raw URL 로 폴백한다.
+        raw_url = f"{RAW}/{rel}"
+        if _url_ok(raw_url):
+            url = raw_url
+        else:
+            return {"ok": False, "skipped": f"공개 영상 URL 미확인(pages·raw 모두 안 열림) — {rel}"}
     if url and re.search(r"\.(mp4|mov)(\?|$)", url, re.I):
         res = SP.instagram_publish_reel(url, payload.get("caption") or "", comment="")
         if not res.get("ok"):

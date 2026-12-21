@@ -242,6 +242,34 @@ def test_pause(O, tmp: str) -> None:
         os.environ.pop("NH_SOCIAL_ALLOW_LOCAL", None)
 
 
+def test_instagram_url_fallback(O) -> None:
+    print("[6] 인스타 릴스 URL 폴백(Pages 404 → raw)")
+    import social_publish as SP
+    real_ok, real_pub = O._url_ok, SP.instagram_publish_reel
+    calls: dict = {}
+
+    def fake_ok(url, timeout=15):
+        return url.startswith("https://raw.githubusercontent.com")
+
+    def fake_pub(video_url, caption, comment=""):
+        calls["url"] = video_url
+        return {"ok": True, "permalink": "https://www.instagram.com/reel/TEST/", "media_id": "m1"}
+
+    O._url_ok, SP.instagram_publish_reel = fake_ok, fake_pub
+    try:
+        payload = {"video_url": "https://wewinjps.github.io/nighthawk-command/reels/x.mp4",
+                   "video_file": "reels/x.mp4", "caption": "cap", "image_url": ""}
+        r = O._send_instagram({}, payload)
+        ok(bool(r.get("ok")) and calls.get("url", "").startswith(
+            "https://raw.githubusercontent.com/wewinjps/nighthawk-command/main/reels/x.mp4"),
+           "Pages 404 면 raw URL 로 폴백해 릴스 게시")
+        O._url_ok = lambda url, timeout=15: False
+        r2 = O._send_instagram({}, payload)
+        ok(not r2.get("ok") and "공개 영상 URL 미확인" in str(r2.get("skipped")), "둘 다 안 열리면 게시 안 하고 사유 기록")
+    finally:
+        O._url_ok, SP.instagram_publish_reel = real_ok, real_pub
+
+
 def main() -> int:
     import sns_omnibus as O
     tmp = tempfile.mkdtemp(prefix="omni-test-")
@@ -251,6 +279,7 @@ def main() -> int:
         test_capability(O)
         test_register_and_tick(O, tmp)
         test_pause(O, tmp)
+        test_instagram_url_fallback(O)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print()
