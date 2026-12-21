@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T07:29:02+09:00",
+  "updated_at": "2026-12-22T07:41:17+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -64,7 +64,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -874.4,
-        "rank": 23,
+        "rank": 24,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -825.3,
-        "rank": 22,
+        "rank": 23,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -286,19 +286,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 24596,
-        "ok": 21,
+        "avg_ms": 24705,
+        "ok": 22,
         "fail": 408,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-        "success_rate": 0.049,
-        "last_ok_at": "2026-12-20T02:59:48+09:00",
-        "last_at": "2026-12-22T07:21:25+09:00",
+        "last_error": "",
+        "success_rate": 0.051,
+        "last_ok_at": "2026-12-22T07:30:43+09:00",
+        "last_at": "2026-12-22T07:30:43+09:00",
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -974.6,
-        "rank": 25,
+        "score": -790.5,
+        "rank": 22,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -562,7 +562,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -902.9,
-        "rank": 24,
+        "rank": 25,
         "speed_ms": 2713,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1079,10 +1079,10 @@
         "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
         "openrouter-auto-free",
+        "gemini-flash-latest",
         "groq-gptoss-120b",
         "groq-gptoss-safeguard",
         "openrouter-nemotron3-ultra",
-        "gemini-flash-latest",
         "gemini-gemma-4-26b",
         "openrouter-flint",
         "gemini-38-flash",
@@ -1107,9 +1107,9 @@
           "cf-llama33-70b",
           "openrouter-nemotron35-vl",
           "openrouter-auto-free",
+          "gemini-flash-latest",
           "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "gemini-36-flash"
         ],
         "1": [
@@ -1137,9 +1137,9 @@
           "openrouter-muse-ember",
           "cf-llama33-70b",
           "openrouter-nemotron35-vl",
+          "gemini-flash-latest",
           "groq-gptoss-120b",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "gemini-gemma-4-26b",
           "openrouter-flint",
           "gemini-38-flash",
@@ -1168,7 +1168,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.322,
+      "avg_success_rate": 0.324,
       "healthy": 17,
       "live": 24,
       "top5": [
@@ -1207,7 +1207,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T07:29:03+09:00",
+    "updated_at": "2026-12-22T07:41:17+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1269,16 +1269,10 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 8024,
+      "ms": 8081,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 6076
-        }
-      ]
+      "brains": []
     },
     "runs": 20
   },
@@ -1428,7 +1422,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T07:29:03+09:00",
+    "at": "2026-12-22T07:41:18+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
