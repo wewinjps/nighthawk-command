@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T01:42:59+09:00",
+  "updated_at": "2026-12-22T01:52:59+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -275,6 +275,35 @@
         "⑧ 글로벌 무인자동화 발굴": 0,
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-22T01:52:59+09:00",
+      "slot": 112,
+      "runner": "github-actions",
+      "items": 4,
+      "counts": {
+        "affiliate": 1,
+        "contest": 2,
+        "growth": 1,
+        "total": 4
+      },
+      "quality": {
+        "scored": 4,
+        "passed": 4,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 2,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 1
       }
     }
   ],
@@ -556,6 +585,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-22:catalog:112",
+      "at": "2026-12-22T01:52:59+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -678,9 +721,36 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50847945311",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-22T01:52:59+09:00",
+      "key": "round:2026-12-22:112",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #112 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50849917583",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-22T01:51:06+09:00",
+      "category": "contest",
+      "track": "해외 해커톤",
+      "title": "Codegeist 2026 ($120K) — Marketplace 보너스 요건 점검",
+      "site": "공모전 공식 접수 페이지",
+      "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+      "proof": "접수번호·제출 화면",
+      "score": 100,
+      "safety": {},
+      "status": "업로드 대기",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
     {
       "at": "2026-12-22T01:22:06+09:00",
       "category": "storefront",
@@ -743,7 +813,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 5,
+      "rounds": 6,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
@@ -810,6 +880,23 @@
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-22T01:51:15+09:00",
+      "category": "affiliate",
+      "track": "해외 K-상품 · K-뷰티·스킨케어 · 전환형",
+      "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+      "site": "Blogspot(영문) · X · 스레드",
+      "how": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
+      "proof": "게시 URL + 클릭",
+      "score": 95,
+      "safety": {},
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "블로그·SNS",
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
@@ -910,7 +997,7 @@
       "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
-      "at": "2026-12-22T00:31:28+09:00",
+      "at": "2026-12-22T01:51:06+09:00",
       "category": "contest",
       "track": "🏆 1순위 공모전",
       "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」 — 1등 출품 패키지",
@@ -920,7 +1007,7 @@
       "score": 88,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 5,
+      "rounds": 6,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -971,22 +1058,22 @@
     }
   ],
   "totals": {
-    "runs": 10,
-    "done": 21,
+    "runs": 11,
+    "done": 22,
     "done_exec": 8,
-    "done_auto": 10,
-    "queued": 7,
+    "done_auto": 11,
+    "queued": 9,
     "direct_live": 7,
-    "blocked_login": 3,
-    "produced": 16,
-    "produced_rounds": 16,
-    "rounds_sum_raw": 16,
+    "blocked_login": 4,
+    "produced": 20,
+    "produced_rounds": 20,
+    "rounds_sum_raw": 20,
     "published": 9,
     "listed": 9,
-    "pending_field": 12,
-    "quality_checked": 16,
-    "quality_pass": 16,
-    "queue_cards": 14,
-    "queue_quality_pass": 11
+    "pending_field": 11,
+    "quality_checked": 20,
+    "quality_pass": 20,
+    "queue_cards": 16,
+    "queue_quality_pass": 13
   }
 }
