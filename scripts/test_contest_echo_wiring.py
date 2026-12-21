@@ -413,6 +413,51 @@ def test_wiring() -> None:
     os.environ.pop("GITHUB_ACTIONS", None)
 
 
+def test_enrich() -> None:
+    print("[8] production_bank enrich_card — 게이트 통과분만 카드에 반영, 실패·꺼짐은 원본 유지")
+    import contest_echo as CE
+    card = {"id": "fc-x", "category": "contest", "title": "공모전 제작 카드", "body": "기존 템플릿 본문 " * 20,
+            "kind": "제작", "deadline_iso": "2027-01-25T23:59:00+09:00"}
+    saved_env = {k: os.environ.get(k) for k in ("NH_CONTEST_ECHO_DRAFT", "GITHUB_ACTIONS", "NH_CONTEST_ECHO")}
+    saved = CE.produce
+    try:
+        os.environ.pop("GITHUB_ACTIONS", None)
+        os.environ.pop("NH_CONTEST_ECHO_DRAFT", None)
+        os.environ["FREE_HUB_TOKEN"] = "test-token"
+        os.environ.pop("NH_CONTEST_ECHO", None)
+        same = CE.enrich_card(dict(card))
+        ok(same.get("body") == card["body"] and "echo_ready" not in same, "초안 훅 OFF(로컬) → 원본 카드 그대로")
+        os.environ["NH_CONTEST_ECHO_DRAFT"] = "1"
+        CE.produce = lambda c, **kw: {"ok": True, "status": "ready", "ready": True, "final_candidate": True,
+                                      "judge_score": 96.0, "verdict": "FINAL_CANDIDATE", "reasons": [],
+                                      "steps": [{"stage": "plan", "via": "echo"}],
+                                      "card": dict(c, body=GOOD_BODY)}
+        r = CE.enrich_card(dict(card))
+        ok(r.get("echo_ready") is True and r.get("echo_final_candidate") is True and r.get("echo_judge_score") == 96.0,
+           "에코 produce ok → echo_ready·echo_final_candidate·점수 표식")
+        ok(GOOD_BODY[:60] in r.get("body", "") and "🌊 에코 1순위 기획·초안" in r.get("body", ""),
+           "카드 본문에 에코 초안 부착(기존 템플릿 유지 + 초안 블록)")
+        ok(r.get("echo_draft") == GOOD_BODY and (r.get("echo") or {}).get("plan_via") == "echo", "echo_draft·plan_via 기록")
+        CE.produce = lambda c, **kw: {"ok": False, "status": "재생성", "ready": False, "final_candidate": False,
+                                      "judge_score": 88.0, "verdict": "AUTO_IMPROVE", "reasons": ["검수 미달"],
+                                      "steps": [], "card": c}
+        r2 = CE.enrich_card(dict(card))
+        ok(r2.get("echo_ready") is False and r2.get("body") == card["body"] and "echo_draft" not in r2,
+           "게이트 미달(88) → 본문 유지 · echo_ready False")
+        def boom(c, **kw):
+            raise RuntimeError("hub down")
+        CE.produce = boom
+        r3 = CE.enrich_card(dict(card))
+        ok(r3.get("body") == card["body"] and r3.get("echo", {}).get("ok") is False, "예외 발생 → 원본 유지 · echo.ok False")
+    finally:
+        CE.produce = saved
+        for k, v in saved_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 def main() -> int:
     saved = {k: os.environ.get(k) for k in ENV_KEYS}
     try:
@@ -425,6 +470,7 @@ def main() -> int:
         test_echo_judges()
         test_plan_draft_improve()
         test_produce()
+        test_enrich()
         test_wiring()
     finally:
         for k, v in saved.items():
