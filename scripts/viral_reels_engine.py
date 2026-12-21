@@ -1895,6 +1895,12 @@ def tick(live: bool = False, offline: bool = False, max_gen: int = 2, force: boo
         r_apply = apply_refresh(live=live, now=now)
         if r_apply.get("applied") or force:
             actions["refresh_apply"] = r_apply
+            # apply_refresh 가 STATE_PATH 에 적어 둔 '오늘 반영일'을, tick 이 처음 읽어 둔 state 로 다시 저장하며
+            # 지워 버리면 '하루 1건' 상한이 풀린다(2026-12-21 실측: 반영 직후 같은 회차에서 값이 사라짐).
+            # 저장 직전에 다시 읽어 반영일만 합친다.
+            _st_after = load(STATE_PATH, {}) or {}
+            if _st_after.get("last_refresh_apply_date"):
+                state["last_refresh_apply_date"] = _st_after["last_refresh_apply_date"]
         # 반영 0건(스코프 부족·점수 미달)은 회차 '변경'으로 세지 않는다 — 매 회차 불필요한 커밋 방지
 
     did_something = force or any(bool(v) for v in actions.values())
