@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T01:03:17+09:00",
+ "updated_at": "2026-12-22T01:13:16+09:00",
  "day": "2026-12-22",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -37,40 +37,6 @@
    "owner_name": "새벽엔진",
    "owner_emoji": "🌅",
    "exec": "피클(승인 뒤)"
-  },
-  {
-   "key": "naver_blog",
-   "label": "네이버 블로그",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 1,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
-  },
-  {
-   "key": "tistory",
-   "label": "티스토리",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 1,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
   },
   {
    "key": "devto",
@@ -209,6 +175,23 @@
    "exec": "자동(Graph API)"
   },
   {
+   "key": "naver_blog",
+   "label": "네이버 블로그",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 3,
+   "queued": 0,
+   "queue_cap": 6,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
+  },
+  {
    "key": "tiktok",
    "label": "틱톡",
    "daily": 3,
@@ -224,6 +207,23 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "피클(앱)"
+  },
+  {
+   "key": "tistory",
+   "label": "티스토리",
+   "daily": 3,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 3,
+   "queued": 0,
+   "queue_cap": 6,
+   "next_at": "지금",
+   "blocked": "",
+   "why": "1일 1~2건 · 네이버 글과 제목·첫 문단을 다르게",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
+   "exec": "피클(로그인)"
   },
   {
    "key": "blogger",
@@ -332,12 +332,12 @@
    "label": "Cloudflare Pages(무료 정적 블로그)",
    "daily": 5,
    "gap_min": 20,
-   "used": 2,
-   "remain": 3,
+   "used": 3,
+   "remain": 2,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "01:32",
+   "blocked": "간격 대기 — 01:32 이후 가능(최소 20분)",
    "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)",
    "owner": "faith",
    "owner_name": "믿음",
@@ -349,12 +349,12 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 2,
-   "remain": 3,
+   "used": 3,
+   "remain": 2,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "01:32",
+   "blocked": "간격 대기 — 01:32 이후 가능(최소 20분)",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -441,7 +441,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 9,
-   "used": 5,
+   "used": 7,
    "daily": 23
   },
   {
@@ -471,16 +471,28 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 4,
-  "done": 11,
+  "pending": 2,
+  "done": 13,
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 7,
+ "today_used": 9,
  "today_cap": 70,
  "channels": 23,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-22T01:12:26+09:00",
+   "key": "cloudflare_pages",
+   "id": "fb-insurance-compare-12220100",
+   "url": "https://moneyarchivelab.pages.dev/p/20261222-687eb281"
+  },
+  {
+   "at": "2026-12-22T01:12:22+09:00",
+   "key": "telegraph",
+   "id": "pp-20261222-0061-cont-0-12220100",
+   "url": "https://telegra.ph/실손보험-갈아타기-전-확인--세대별로-달라지는-것-12-21"
+  },
   {
    "at": "2026-12-22T00:42:18+09:00",
    "key": "cloudflare_pages",
@@ -540,18 +552,6 @@
    "key": "facebook",
    "id": "maeum:mb-grit-1214-50",
    "url": "https://www.facebook.com/1507113559152434_122106753495581643"
-  },
-  {
-   "at": "2026-12-21T08:42:23+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-atomic-1214-49",
-   "url": "https://www.facebook.com/1507113559152434_122106717969581643"
-  },
-  {
-   "at": "2026-12-21T06:37:50+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-subtle-1214-48",
-   "url": "https://www.facebook.com/1507113559152434_122106685701581643"
   }
  ]
 }
