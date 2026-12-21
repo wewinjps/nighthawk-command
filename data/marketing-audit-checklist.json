@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21",
+  "title": "마케팅·카피·SEO·가상 구매자·UI 점검 체크리스트 (오픈소스 규칙 흡수)",
+  "note": "MIT·Apache-2.0 저장소의 공개 규칙을 우리 말로 요약·재구성하고 출처를 표기했다. 원문 코드는 복사하지 않았다. 원문 라이선스는 docs/third-party/에 보관한다.",
+  "allowed_licenses": ["MIT", "Apache-2.0", "CC0-1.0", "BSD-3-Clause"],
+  "sources": [
+    {
+      "id": "marketingskills",
+      "name": "Marketing Skills",
+      "repo": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 Corey Haines",
+      "used_for": ["copy", "cro", "seo"],
+      "skills": ["cro", "copywriting", "copy-editing", "seo-audit", "offers"]
+    },
+    {
+      "id": "claude-seo",
+      "name": "Claude SEO",
+      "repo": "AgriciDaniel/claude-seo",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 agricidaniel",
+      "used_for": ["seo"],
+      "skills": ["seo", "seo-audit"]
+    },
+    {
+      "id": "founder-skill",
+      "name": "Founder Skill",
+      "repo": "Jakeschincariol/founder-skill",
+      "url": "https://github.com/Jakeschincariol/founder-skill",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Jake Schincariol",
+      "used_for": ["buyer"],
+      "skills": ["founder-consumer", "founder-offer", "founder-marketing"]
+    },
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "copyright": "Copyright 2025 Paul Bakaus",
+      "used_for": ["ui"],
+      "skills": ["impeccable"]
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Leonxlnx",
+      "used_for": ["ui", "copy"],
+      "skills": ["design-taste-frontend", "taste-copywriting"]
+    },
+    {
+      "id": "social-media-skills",
+      "name": "Social Media Skills (Charlie Hills)",
+      "repo": "charlie947/social-media-skills",
+      "url": "https://github.com/charlie947/social-media-skills",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Charlie Hills",
+      "used_for": ["social", "copy"],
+      "skills": ["hook-generator", "post-writer", "post-scorer", "pinned-comment"]
+    }
+  ],
+  "categories": [
+    {
+      "id": "copy",
+      "label": "카피·문안",
+      "goal": "5초 안에 이해되고, 결과를 구체적으로 약속하며, AI 티가 나지 않는 문장",
+      "sources": ["marketingskills", "taste-skill", "social-media-skills"],
+      "checks": [
+        {"id": "copy.clarity", "title": "명료함이 재치보다 먼저", "prompt": "처음 온 사람이 5초 안에 '무엇을, 왜 신경 써야 하는지' 이해하는가? 읽는 사람이 한 번 더 해석해야 하는 문장을 지웠는가?", "severity": "high"},
+        {"id": "copy.benefit", "title": "기능이 아니라 결과", "prompt": "기능(무엇을 하는지)을 고객이 얻는 결과(그래서 무엇이 달라지는지)로 바꿔 썼는가?", "severity": "high"},
+        {"id": "copy.specific", "title": "구체 숫자·시간·장면", "prompt": "'시간 절약' 대신 '4시간 → 15분'처럼 숫자·기간·장면을 넣었는가?", "severity": "high"},
+        {"id": "copy.customer_language", "title": "고객이 쓰는 말", "prompt": "회사 용어·전문어 대신 고객 후기·문의·리뷰에 실제로 나오는 말을 쓰는가?", "severity": "medium"},
+        {"id": "copy.one_idea", "title": "한 섹션 한 가지 주장", "prompt": "문단·섹션마다 메시지가 하나뿐인가? 뒤 문장이 앞 문장과 같은 일을 하지 않는가?", "severity": "medium"},
+        {"id": "copy.claims_support", "title": "근거 있는 주장만 · 조건 빼지 않기", "prompt": "근거 자료가 뒷받침하는 주장만 썼는가? '최대 40%', '~까지' 같은 조건을 헤드라인에서 빼지 않았는가? 근거가 없으면 지어내지 말고 [NEED: 증거]로 표시했는가?", "severity": "high"},
+        {"id": "copy.ai_tell_contrast", "title": "'~이 아니라 ~' 대조 공개문 금지", "prompt": "'It's not X, it's Y', '단순한 ~가 아니라 ~입니다' 같은 대조 공개문을 쓰지 않았는가? 결론 Y를 이유와 함께 바로 쓴다.", "severity": "medium", "auto": "contrast_reveal"},
+        {"id": "copy.ai_tell_negation", "title": "부정 나열 금지", "prompt": "'~없이, ~없이, ~없이'를 늘어놓지 않았는가? 실제로 일어나는 일을 쓰고, 꼭 필요한 부재 하나만 CTA 근처에 둔다.", "severity": "medium"},
+        {"id": "copy.ai_tell_stock", "title": "진부한 오프너·상투어 금지", "prompt": "'In today's fast-paced world', 'Here's the thing', 'Unlock the power of', '세상이 빠르게 변하는 오늘날', '놀라운·혁신적인' 같은 상투어를 지웠는가?", "severity": "medium", "auto": "stock_phrase"},
+        {"id": "copy.ai_tell_selfq", "title": "자문자답·콜론 공개 금지", "prompt": "'결과는? 3배 빠릅니다', 'The best part: ...' 같은 자문자답·콜론 공개를 쓰지 않았는가? 질문을 지우고 답만 쓴다.", "severity": "medium", "auto": "self_answered_q"},
+        {"id": "copy.ai_tell_emdash", "title": "짧은 카피엔 엠대시(—) 금지", "prompt": "헤드라인·서브헤드·CTA·SNS 문구에 엠대시(—)가 없는가? 마침표·쉼표·콜론으로 바꾼다.", "severity": "low", "auto": "em_dash"},
+        {"id": "copy.filler", "title": "약한 강조어·군더더기 삭제", "prompt": "very, really, just, actually, basically / 정말·매우·진짜·그냥 같은 군더더기를 지웠는가?", "severity": "low", "auto": "filler"},
+        {"id": "copy.buzzword", "title": "뜬구름 어휘 → 사실로 교체", "prompt": "seamless·robust·powerful·leverage·streamline·innovative처럼 뜻이 흐린 말을 사실(수치·단계·시간)로 바꿨는가?", "severity": "medium", "auto": "buzzword"},
+        {"id": "copy.sentence_length", "title": "문장은 짧게 · 한 문장 한 아이디어", "prompt": "한 문장에 합접속사 3개 이하, 영어 25단어 이하(한국어 약 70자 이하)로 썼는가? 문장 길이에 변화를 주었는가?", "severity": "medium", "auto": "long_sentence"},
+        {"id": "copy.active_voice", "title": "능동태 · 간결한 동사", "prompt": "수동태·명사화('결정을 하다' → '결정하다')를 줄였는가?", "severity": "low", "auto": "passive_voice"},
+        {"id": "copy.cta_value", "title": "버튼 문구는 행동이 아니라 가치", "prompt": "'제출·신청·더보기·Sign Up·Submit' 대신 '내 보고서 받기·무료로 확인하기'처럼 누르면 생기는 일을 썼는가?", "severity": "high", "auto": "weak_cta"},
+        {"id": "copy.swap_test", "title": "경쟁사 이름으로 바꿔도 말이 되면 다시 쓴다", "prompt": "문장을 경쟁사 사이트에 그대로 붙여도 말이 되면 차별점이 없다는 뜻이다. 차별점을 쓰거나 [NEED: 차별점]으로 표시했는가?", "severity": "medium"}
+      ]
+    },
+    {
+      "id": "cro",
+      "label": "전환율(CRO)",
+      "goal": "첫 화면에서 가치·증거·행동이 보이고, 망설임(이의)을 없애고, 마찰을 줄인다",
+      "sources": ["marketingskills"],
+      "checks": [
+        {"id": "cro.value_prop", "title": "가치 제안 명료성 (최우선)", "prompt": "5초 안에 '이게 무엇이고 왜 중요하나'를 알 수 있는가? 기능 위주·너무 영리·전부 말하려는 문구를 덜어냈는가?", "severity": "high"},
+        {"id": "cro.headline", "title": "헤드라인 효과", "prompt": "헤드라인이 핵심 가치를 말하고, 구체적(숫자·기간)이며, 유입 채널 메시지와 맞는가?", "severity": "high"},
+        {"id": "cro.cta_primary", "title": "주 행동 하나 · 스크롤 없이 보이게", "prompt": "명확한 주 CTA가 하나이고 첫 화면(스크롤 전)에 보이는가? 주·보조 CTA 위계가 분명한가?", "severity": "high"},
+        {"id": "cro.phone_first_screen", "title": "폰 첫 화면: 약속 + 증거 + 행동", "prompt": "휴대폰 폭에서 스크롤 전에 약속·증거 최소 1개·전화번호 또는 주 행동이 모두 보이는가?", "severity": "high"},
+        {"id": "cro.visual_hierarchy", "title": "시각 위계와 스캔", "prompt": "훑어봐도 메시지가 잡히는가? 가장 중요한 요소가 시각적으로 두드러지고, 여백이 충분하며, 이미지가 방해하지 않는가?", "severity": "medium"},
+        {"id": "cro.trust_signals", "title": "신뢰 신호·사회적 증거", "prompt": "구체적 사례·후기(이름·사진)·리뷰 점수·보안 배지가 CTA 근처와 주장 뒤에 있는가? 폰 첫 화면에 증거 1개 이상 있는가?", "severity": "high"},
+        {"id": "cro.objections", "title": "이의 해소", "prompt": "가격/가치, '내 상황에 되나', 실행 난이도, '안 되면?' 네 가지 의문을 FAQ·환불·비교·과정 안내로 답했는가?", "severity": "medium"},
+        {"id": "cro.friction", "title": "마찰 지점", "prompt": "폼 칸 과다·다음 단계 불명·불필요한 필수 입력·모바일 문제·느린 로딩이 없는가?", "severity": "medium"},
+        {"id": "cro.form", "title": "폼 최적화", "prompt": "꼭 알아야 하는 것만 묻고, 남은 칸 수와 이유를 보여주며, 오류 시 무엇이 잘못됐는지 알려주는가?", "severity": "medium"},
+        {"id": "cro.output", "title": "권고는 Quick Wins / High-Impact / Test / Copy 대안 순", "prompt": "바로 할 일, 큰 개선, A/B 테스트 가설, 헤드라인·CTA 대안(이유 포함)을 나눠 적었는가?", "severity": "low"}
+      ]
+    },
+    {
+      "id": "seo",
+      "label": "SEO·검색 노출",
+      "goal": "기술 → 페이지 → 콘텐츠 → AI 검색(GEO) 순으로 진단하고, 측정 못 한 값은 비워 둔다",
+      "sources": ["claude-seo", "marketingskills"],
+      "checks": [
+        {"id": "seo.title", "title": "타이틀 태그", "prompt": "타이틀이 15~60자이고 핵심 키워드·의도·혜택이 앞쪽에 있는가?", "severity": "high", "auto": "title_length"},
+        {"id": "seo.meta", "title": "메타 설명", "prompt": "메타 설명이 50~160자이고 페이지 약속을 요약하는가?", "severity": "medium", "auto": "meta_description"},
+        {"id": "seo.h1", "title": "H1 하나 · 검색 의도", "prompt": "H1이 정확히 하나이고 페이지 주제·검색 의도와 맞는가?", "severity": "high", "auto": "h1_single"},
+        {"id": "seo.canonical", "title": "canonical·OG·언어·뷰포트", "prompt": "canonical, og:title/description/image, html lang, viewport가 있는가?", "severity": "medium", "auto": "head_basics"},
+        {"id": "seo.images", "title": "이미지 대체텍스트", "prompt": "모든 이미지에 의미 있는 alt가 있는가?", "severity": "medium", "auto": "image_alt"},
+        {"id": "seo.schema", "title": "구조화 데이터(JSON-LD)", "prompt": "페이지 유형에 맞는 스키마(Article·Product·FAQ·Organization 등)가 있고, 실제 페이지 내용과 일치하는가?", "severity": "medium", "auto": "jsonld"},
+        {"id": "seo.answer_first", "title": "답 우선(answer-first) 구조", "prompt": "첫 단락에 결론을 먼저 쓰고 그 아래에서 근거를 풀었는가?", "severity": "medium"},
+        {"id": "seo.eeat", "title": "E-E-A-T: 경험·전문성·권위·신뢰", "prompt": "저자·경험·근거 자료·날짜·출처가 보이고, 과장·미확인 주장이 없는가?", "severity": "high"},
+        {"id": "seo.internal_links", "title": "내부 링크·앵커", "prompt": "관련 글을 자연스러운 앵커 텍스트로 연결했고 고아 페이지가 없는가?", "severity": "medium"},
+        {"id": "seo.robots_sitemap", "title": "robots.txt · sitemap.xml · llms.txt", "prompt": "robots.txt와 sitemap.xml이 열리고, AI 검색 대비 llms.txt·크롤러 접근 정책을 확인했는가?", "severity": "medium", "auto": "resource_paths"},
+        {"id": "seo.geo", "title": "GEO/AEO: 인용 가능한 문장", "prompt": "AI 답변에 인용되기 좋게 사실·숫자·정의가 독립 문장으로 들어 있는가? 측정 못 한 수치는 null/'N/A'로 두었는가?", "severity": "medium"},
+        {"id": "seo.priority_order", "title": "진단 우선순위", "prompt": "기술(크롤·색인·속도) → 온페이지 → 콘텐츠 → 오프사이트 순으로 보고, 각 항목에 verify/falsify 확인법이 있는가?", "severity": "low"}
+      ]
+    },
+    {
+      "id": "buyer",
+      "label": "가상 구매자 검증",
+      "goal": "실제 사람 데이터를 바탕으로 구매자 페르소나를 만들고, 같은 피치를 보여 '누가 사고 누가 안 사는지'를 집계한다",
+      "sources": ["founder-skill"],
+      "checks": [
+        {"id": "buyer.target", "title": "타깃 고객 한 줄", "prompt": "타깃 고객을 한 줄로 구체적으로 썼는가? 세그먼트 2~4개(비중·소득범위), 구매행동 4~8개, 이의 4~8개가 있는가?", "severity": "high"},
+        {"id": "buyer.grounded", "title": "실제 데이터 우선", "prompt": "인터뷰·리뷰·설문 등 실제 고객 데이터를 먼저 쓰고, 추측인 부분은 추측이라고 표시했는가?", "severity": "high"},
+        {"id": "buyer.pitch", "title": "피치 3~6줄 · 최상급 없음", "prompt": "구매자가 실제로 보는 3~6줄의 피치를 썼는가? 최상급·제공 못 하는 약속 없이 모두에게 똑같은 피치를 보여 주는가?", "severity": "high"},
+        {"id": "buyer.anti_sycophancy", "title": "동조 금지 · 사실 창작 금지", "prompt": "구매자 역할에게 '동의하지 말 것, 없는 사실을 지어내지 말 것'을 지시했는가?", "severity": "high"},
+        {"id": "buyer.answer_schema", "title": "구매자 답: 살까/첫 달 수량/이유/이의/바꿀 점/가격 4문항", "prompt": "각 구매자에게 buys, 첫 달 구매 수, 이유 코드, 본인 말투의 이유, 주 이의, 바꾸면 살지, 가격 4문항(너무 싸다·적당·비싸다·너무 비싸다)을 받았는가?", "severity": "medium"},
+        {"id": "buyer.tally", "title": "집계: 세그먼트별 구매율·이유 Top3·전환 조건", "prompt": "구매율, 가장 차이나는 세그먼트, 안 사는 이유 Top3(인용 포함), no를 바꿀 답, 돈 쓰기 전 바꿀 한 문장을 정리했는가?", "severity": "medium"},
+        {"id": "buyer.honest_limit", "title": "정직한 한계: 구매율은 상한선", "prompt": "시뮬레이션 구매자는 동조 편향이 있어 구매율을 상한선으로 보고, 실제 사람(웨이트리스트·선판매·가격 건 랜딩)으로 확인한다고 밝혔는가? 패널 인용을 고객 후기처럼 쓰지 않았는가?", "severity": "high"},
+        {"id": "buyer.size", "title": "패널 규모 100명(빠른 20명)", "prompt": "기본 100명/빠른 20명, 10명씩 웨이브, 같은 씨드면 같은 카드가 나오게 기록했는가?", "severity": "low"}
+      ]
+    },
+    {
+      "id": "ui",
+      "label": "UI 다듬기",
+      "goal": "실제 렌더 화면을 확인하고, 표면 모드에 맞게 위계·문구·접근성·일관성을 다듬고, AI 티 나는 장식은 덜어낸다",
+      "sources": ["impeccable", "taste-skill"],
+      "checks": [
+        {"id": "ui.mode", "title": "표면 모드 정하기", "prompt": "Persuade(랜딩)·Operate(앱·대시보드)·Read(문서)·Experience(작품) 중 이 화면의 모드를 정하고 그 모드에 맞게 디자인했는가?", "severity": "medium"},
+        {"id": "ui.brief_wins", "title": "브리프 우선", "prompt": "지정된 색·글꼴·분위기·정체성을 바꾸지 않았는가? 개편이면 기존 정체성·문구·범위를 보존했는가?", "severity": "high"},
+        {"id": "ui.rendered_check", "title": "실제 렌더 크기로 확인", "prompt": "모바일·데스크톱 실제 크기에서 렌더 화면(스크린샷)을 보고 고쳤는가? 30% 축소(썸네일)에서도 텍스트 뭉침이 없는가?", "severity": "high"},
+        {"id": "ui.above_fold", "title": "첫 화면 3초: 오퍼와 다음 행동", "prompt": "3초 안에 오퍼와 다음 행동이 명확한가? 한 가지 주제·타이포그래피 아이디어가 화면을 지배하고 산만한 요소가 없는가?", "severity": "high"},
+        {"id": "ui.buttons", "title": "버튼 라벨 2~4단어 · 동작+대상", "prompt": "버튼 라벨이 짧고 동작과 대상을 이름으로 말하는가? 라벨 하나만 읽어도 무슨 일이 생기는지 아는가?", "severity": "medium"},
+        {"id": "ui.errors", "title": "오류·빈 상태 문구", "prompt": "오류 시 바뀐 것·가장 작은 수정·재시도 버튼 대상을 말하는가? 모르면 모른다고 하고, 성공을 추측하지 않는가?", "severity": "medium"},
+        {"id": "ui.typography", "title": "타이포·여백·위계", "prompt": "폰트 크기·줄 길이·줄바꿈·여백을 먼저 고쳤는가? 대비가 충분하고 라벨과 값이 한 덩어리로 읽히는가?", "severity": "medium"},
+        {"id": "ui.anti_slop", "title": "AI 티 나는 장식 덜어내기", "prompt": "의미 없는 구분선·화살표·01/02 숫자·똑같은 카드 3개·과한 배지/글로우·보라/네온 그라데이션을 덜어냈는가?", "severity": "medium"},
+        {"id": "ui.assets", "title": "자산은 원본·라이선스만", "prompt": "사진·폰트·아이콘은 원본이거나 라이선스가 있는 것인가? 색은 재료·빛에서 가져왔고 사진 조명이 일치하는가?", "severity": "medium"},
+        {"id": "ui.a11y", "title": "접근성 기본", "prompt": "키보드 포커스가 보이고, 입력에 라벨이 있으며, 대체텍스트·모션 축소(prefers-reduced-motion)·네이티브 스크롤/키/터치를 지켰는가?", "severity": "high"},
+        {"id": "ui.ui_copy", "title": "UI 문구는 평범한 말로", "prompt": "내비게이션·버튼·폼·오류 문구가 평범한 말인가? 가격은 조건과 함께 선택하는 지점에 두었는가?", "severity": "medium"},
+        {"id": "ui.interaction", "title": "상호작용은 예시부터", "prompt": "작업 예시를 먼저 보여주고, 컨트롤은 결과 옆에, 선택은 복원되며, 애니메이션은 결과로 가는 길에만 쓰였는가?", "severity": "low"}
+      ]
+    },
+    {
+      "id": "social",
+      "label": "SNS 훅·게시글 점수",
+      "goal": "스크롤을 멈추는 훅과 게시글 점수표로 SNS 문구를 다듬는다",
+      "sources": ["social-media-skills"],
+      "checks": [
+        {"id": "social.hook", "title": "훅: 첫 줄 40자 이내 · 질문 금지 · 숫자", "prompt": "첫 줄이 짧고(영문 40자 이내) 질문이 아니며, 숫자·구체 사실로 호기심을 만드는가? 둘째 줄이 첫 줄을 뒤집거나 다른 각도로 받치는가?", "severity": "high"},
+        {"id": "social.hook_angles", "title": "6가지 각도 훑기", "prompt": "숫자·역발상·변화 전후·권위/브랜드·고백·미래 예측 6각도에서 최소 3개 이상 변형을 만들어 비교했는가?", "severity": "medium"},
+        {"id": "social.truth", "title": "사실·수치만 (지어내기 금지)", "prompt": "훅에 쓴 수치와 경험이 실제 근거가 있는가? 불확실함을 유지하고 결과·확신을 지어내지 않았는가?", "severity": "high"},
+        {"id": "social.score", "title": "게시글 5항목 점수(1~10)", "prompt": "훅 강도·보이스 일치·가치 밀도·구조/형식·게시 준비도를 1~10으로 점수 매기고, 측정 자료가 없으면 '편집 판단'이라고 표시했는가?", "severity": "medium"},
+        {"id": "social.pinned", "title": "고정 댓글·CTA 한 줄", "prompt": "본문 끝이나 고정 댓글에 다음 행동(링크·저장·댓글)을 하나만 적었는가?", "severity": "low"}
+      ]
+    }
+  ],
+  "manual_categories_for": {
+    "text": ["copy"],
+    "html": ["copy", "cro", "seo", "ui"],
+    "url": ["copy", "cro", "seo", "ui"],
+    "buyer": ["buyer"]
+  }
+}
