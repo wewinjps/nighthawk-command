@@ -49,9 +49,16 @@ DEFAULT_ACCENT = {"bg1": (12, 18, 24), "bg2": (24, 34, 42), "gold": (186, 143, 8
 # ── 1. 콘텐츠 로더 ───────────────────────────────────────────────────────────
 def load_book(book_dir: str) -> dict:
     """meta.py · ch_*.py · back.py → 하나의 사전. CHAPTERS 는 파일 순서대로 합친다."""
+    import re as _re
     names = sorted(n for n in os.listdir(book_dir) if n.endswith(".py") and not n.startswith("_"))
+
+    def _part_key(n):
+        # ch_1_9.py · ch_10_18.py 처럼 밑줄 앞 숫자로 정렬한다(문자열 정렬로는 10이 1보다 앞에 온다).
+        m = _re.match(r"(?:ch|content)_(\d+)", n)
+        return (0, int(m.group(1)), n) if m else (1, 0, n)
+
     ordered = [n for n in names if n == "meta.py"] + \
-              [n for n in names if n.startswith("ch_") or n.startswith("content_")] + \
+              sorted([n for n in names if n.startswith("ch_") or n.startswith("content_")], key=_part_key) + \
               [n for n in names if n not in ("meta.py",) and not (n.startswith("ch_") or n.startswith("content_"))]
     book: dict = {"CHAPTERS": []}
     for name in ordered:
@@ -66,6 +73,11 @@ def load_book(book_dir: str) -> dict:
                     book["CHAPTERS"].extend(val)
                 else:
                     book[attr] = val
+    # 장 번호가 숫자면 오름차순으로 고정한다
+    try:
+        book["CHAPTERS"].sort(key=lambda c: int(str(c.get("num", "0")).strip() or 0))
+    except Exception:                                        # noqa: BLE001
+        pass
     book["BOOK_DIR"] = book_dir
     return book
 
