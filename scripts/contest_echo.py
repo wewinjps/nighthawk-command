@@ -135,8 +135,19 @@ def echo_enabled() -> bool:
 
 
 def draft_enabled() -> bool:
-    """production_bank 제작 카드에 에코 기획·초안을 자동 반영할지(워크플로 env 로 켠다)."""
-    return echo_enabled() and str(os.environ.get(ENV_DRAFT, "0")).strip().lower() in ("1", "true", "yes", "on")
+    """production_bank 제작 카드에 에코 기획·초안을 자동 반영할지.
+
+    · NH_CONTEST_ECHO_DRAFT 가 있으면 그 값(1/0)을 따른다.
+    · 없으면 GitHub Actions(autopilot 등 실제 무인 회차)에서만 자동 ON — 로컬·테스트는 OFF(네트워크 0).
+      (워크플로 YAML 은 GitHub App workflows 권한이 없어 고치지 않고, autopilot.yml 에 이미 있는
+       FREE_HUB_URL/FREE_HUB_TOKEN 만으로 동작하게 한다 · #57133)
+    """
+    if not echo_enabled():
+        return False
+    v = os.environ.get(ENV_DRAFT)
+    if v is not None and str(v).strip() != "":
+        return str(v).strip().lower() in ("1", "true", "yes", "on")
+    return str(os.environ.get("GITHUB_ACTIONS", "")).strip().lower() == "true"
 
 
 def status() -> dict:

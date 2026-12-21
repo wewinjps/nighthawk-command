@@ -63,13 +63,6 @@ env:
   #   캡틴 라우터와 별개인 0원 독립 게이트웨이. 토큰은 Secrets 에만 있다.
   FREE_HUB_URL: ${{ secrets.FREE_HUB_URL }}
   FREE_HUB_TOKEN: ${{ secrets.FREE_HUB_TOKEN }}
-  # ── 🌊 에코 공모전 1등 엔진 (#57133) — 기획·초안·고도화·독립 심사위원 다중 검수 ──
-  #   NH_CONTEST_ECHO_DRAFT=1: production_bank 제작 카드에 에코 기획·초안 반영(게이트 통과분만)
-  #   NH_CONTEST_ECHO_SCOUT=1: contest_scout 발굴 후보 1차 검증에 에코 1순위 사용
-  NH_CONTEST_ECHO: "1"
-  NH_CONTEST_ECHO_DRAFT: "1"
-  NH_CONTEST_ECHO_SCOUT: "1"
-  NH_CONTEST_JUDGE_LLM: "1"
   # ── 무료 외부 발행 채널 키 (없으면 어댑터가 '대기'로 남는다 — 조용한 실패 없음) ──
   DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
   HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}

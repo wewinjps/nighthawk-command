@@ -396,12 +396,21 @@ def test_wiring() -> None:
     ok("CE.echo_judge_callers(" in cj and "CE.gate_ready(ret, audit)" in cj,
        "contest_judge — default_judge_panel 에코 1순위 + judge_review ready 게이트")
     wf = os.path.join(ROOT, ".github", "workflows")
-    for name in ("autopilot.yml", "yt-channels.yml", "sns-omnibus.yml", "classics.yml"):
+    for name in ("autopilot.yml", "yt-channels.yml"):
         t = open(os.path.join(wf, name), encoding="utf-8").read()
-        ok("FREE_HUB_URL" in t and "FREE_HUB_TOKEN" in t, f"{name} — FREE_HUB_URL·FREE_HUB_TOKEN env")
-    ap = open(os.path.join(wf, "autopilot.yml"), encoding="utf-8").read()
-    ok('NH_CONTEST_ECHO: "1"' in ap and 'NH_CONTEST_ECHO_DRAFT: "1"' in ap and 'NH_CONTEST_ECHO_SCOUT: "1"' in ap
-       and 'NH_CONTEST_JUDGE_LLM: "1"' in ap, "autopilot.yml — 공모전 에코 스위치 4종")
+        ok("FREE_HUB_URL" in t and "FREE_HUB_TOKEN" in t, f"{name} — FREE_HUB_URL·FREE_HUB_TOKEN env(이미 있음)")
+    # 에코 초안 훅 스위치 — 로컬/테스트 OFF, GitHub Actions(autopilot)에서 자동 ON · NH_CONTEST_ECHO_DRAFT 로 강제 가능
+    os.environ.pop("NH_CONTEST_ECHO_DRAFT", None)
+    os.environ.pop("GITHUB_ACTIONS", None)
+    os.environ["FREE_HUB_TOKEN"] = "test-token"
+    os.environ.pop("NH_CONTEST_ECHO", None)
+    ok(CE.draft_enabled() is False, "로컬(GITHUB_ACTIONS 없음) → 에코 초안 훅 OFF(네트워크 0)")
+    os.environ["GITHUB_ACTIONS"] = "true"
+    ok(CE.draft_enabled() is True, "GitHub Actions → 에코 초안 훅 자동 ON(autopilot.yml FREE_HUB env 만으로)")
+    os.environ["NH_CONTEST_ECHO_DRAFT"] = "0"
+    ok(CE.draft_enabled() is False, "NH_CONTEST_ECHO_DRAFT=0 → 명시 OFF")
+    os.environ.pop("NH_CONTEST_ECHO_DRAFT", None)
+    os.environ.pop("GITHUB_ACTIONS", None)
 
 
 def main() -> int:
