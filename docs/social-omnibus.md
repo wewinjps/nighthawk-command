@@ -123,6 +123,7 @@ python3 scripts/sns_omnibus.py --status              # 채널 연결 현황(자�
 python3 scripts/sns_omnibus.py --dry-run             # 무엇이 어디로 나갈지만 확인
 python3 scripts/sns_omnibus.py --live --max 2        # 실제 분배(Actions 안에서만)
 python3 scripts/sns_omnibus.py --board               # 1클릭 게시 보드(MD) 재생성
+python3 scripts/sns_omnibus.py --ingest --live --max 2   # 최근 유튜브 업로드 기록을 대기열로 가져와 분배(선택)
 
 python3 scripts/social_comment_engine.py --status
 python3 scripts/social_comment_engine.py --dry-run --part all
