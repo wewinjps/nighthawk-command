@@ -82,3 +82,68 @@ python3 scripts/yt_channels.py --dry-run --channel haebom_studio --style punch_s
 - 0원: 모든 도구 무료·로컬(ffmpeg, numpy, Pillow, faster-whisper, edge-tts, Gemini 무료 등급 선택)
 - 저작권: 참고 릴스의 **편집 문법 수치**(컷 간격·모션 강도·색감·소리 밀도)만 차용 — 문구·캐릭터·영상·음원 복제 0건, 효과음·BGM 자체 합성
 - 발행 전 완성본 확인: 기존 규칙대로 `완성본/` 영상을 사람이 보고 승인 후 올린다.
+
+---
+
+# 후속 릴스 2건 흡수 (2026-12-21, `@grit_park_`)
+
+## A. AI 영상 제작 오픈소스 7가지 (`DgEzU2BNDSc`, 55초)
+
+릴스가 소개한 저장소 7개(제목·역할만 인용, 코드·프롬프트·데모는 가져오지 않음):
+
+| # | 저장소 | 무엇 | 우리가 흡수한 패턴 |
+|---|---|---|---|
+| 1 | awesome-opus5-5-videos (yihui-dev) | 700+ 영상 프롬프트 모음 | '프롬프트 = 후킹 + 스타일 규칙' 구조 → reel_style 스타일 문서·프롬프트 3종 |
+| 2 | lemo-opuscar (lemomo-ai) | 99개 필름 스타일(STYLE.md) + 스킬 | '이름 붙은 스타일 = 수치 규칙' → style.json 프리셋 체계(4→10종) |
+| 3 | Beat Movie 계열 | 음악에 맞춘 가사 영상(리릭 비디오) | **`scripts/lyric_video.py`** — BPM 펄스 + 단어별 가사 강조(ASS) |
+| 4 | mg-styles-15 (Vincentwei1021) | 15가지 10초 모션디자인 스타일 | **`scripts/motion_patterns.py`** — 12 패턴 배경 |
+| 5 | ClaudeAnimationBase (JohnHeibel) | 손그림 캐릭터·감정 31종(p5.js) | 라인보일(손그림 떨림) 패턴 + 스타일 프리셋 `lineboil_doodle` |
+| 6 | awesome-claude-5-5-videos (athemeroy) | 출처 중심 사례 아카이브 | '카테고리 + 출처 기록' → 스타일 문서의 `from_refs` 기록 방식 |
+| 7 | opus-video-prompts (joeseesun) | 한 줄 프롬프트 모음 | 한 줄 지시 → 완성본(`reel_studio render --head/--audio`) |
+
+### A-1. `scripts/motion_patterns.py` — 모션그래픽 배경 패턴 12종
+`bauhaus · synthwave · hud · iso · pixel · glass · collage · liquid · lineboil · rays · waves · minimal`
+- `cinema.render(style=...)` 의 `style.pattern`(또는 `ch.theme.pattern`)을 읽어 배경을 패턴으로 그린다.
+  예: `python3 scripts/cinema.py --selftest --no-images --style synthwave_grid --out /tmp/t.mp4`
+- 새 프리셋 6종: `synthwave_grid · hud_cyber · bauhaus_flat · pixel_arcade · glass_soft · lineboil_doodle`
+  (기존 `punch_studio · cinema_calm · finance_fast · book_warm` 포함 총 10종, `python3 scripts/reel_style.py presets`)
+- 모든 패턴은 Pillow+numpy 로 결정적 생성(같은 입력 → 같은 그림), 채널 테마 색(accent·bg·ink)을 그대로 쓴다.
+
+### A-2. `scripts/lyric_video.py` — 음악 맞춤 리릭 비디오(가사 영상)
+해피트리Music·Elysian 등 음악 채널용. 가사(LRC 또는 일반 텍스트) + 음원 → 단어별 강조 + 박자 펄스.
+
+```bash
+python3 scripts/lyric_video.py --audio song.mp3 --lyrics lyrics.lrc \
+  --title "Good Night" --channel happytree_music --preset synthwave_grid --out lyric.mp4
+# 16:9 롱폼: --size 1920x1080 · 타임스탬프 없는 가사: --whisper small
+```
+
+- 타임라인: LRC `[mm:ss.xx]` 우선 → 없으면 Whisper 단어 시각(옵션) → 없으면 음절 비례 배분
+- 자막: ASS(libass) — 현재 단어 강조색 + 팝 스케일(`\fscx116`), 지난/다음 단어는 흐리게, 반투명 띠 + 두꺼운 외곽선
+- 박자: `reel_style.audio_stats` BPM → `zoompan` z식 `abs(sin(PI*on*bpm/60/fps))` 로 배경이 살짝 뛴다
+- 검증: `cinema.verify` (h264·해상도·aac·-14 LUFS·무음·모션·글자 픽셀) 통과 필수
+- 이 환경엔 `/etc/fonts` 가 없어 libass 가 멈추므로 렌더 시 최소 fontconfig(fonts.conf)를 작업 폴더에 만들어 준다.
+
+## B. 구글 무료 AI 툴 15가지 (`Dedx-rqN4Ai`, 55초)
+
+본편 카드 5개: **① Pomelli(사이트→마케팅) ② Stitch(문장→화면 디자인) ③ Opal(말로 자동화 미니앱)
+④ Gemini Spark(개인 비서) ⑤ Mixboard(텍스트→이미지 생성·편집)**. 나머지 10개와 현재 상태·우리 반영은
+[`docs/google-free-ai-tools.md`](google-free-ai-tools.md) 에 정리.
+
+- **`scripts/brand_kit.py`** (포멜리-라이트): 사이트 URL → 브랜드 DNA(색·글꼴·키워드) → Gemini 무료 문안
+  (훅·캡션·광고문구 3·블로그 도입·해시태그·CTA) → `motion_patterns` 배경 카드 1080×1080 · 1080×1920.
+  키가 없으면 템플릿 폴백. 로그인·유료 0.
+- 이미 쓰던 것: Gemini 무료 등급(제미나이·AI 스튜디오) / 자체 합성 BGM(Flow 대체) / 자동화(Opal 대체).
+
+## 검증 (2026-12-21, 후속 포함)
+
+- `python3 scripts/motion_patterns.py --selftest` → 12 패턴 결정적·index 가변 → `ok: true`
+- `python3 scripts/lyric_video.py --selftest` → 12초 리릭 비디오 1080×1920 h264+aac, 검증 통과(BPM 103.4, motion 4.0, 글자 0.069, -14.0 LUFS)
+- `python3 scripts/brand_kit.py --selftest` → 추출·DNA·문안·카드 2종 → `ok: true` (실사이트 1건 fetch 확인)
+- `python3 scripts/test_motion_lyric.py` → 6개 테스트 PASS (패턴·프리셋·가사 파싱/타임라인·브랜드키트·리릭 렌더·패턴 프리셋 시네마 렌더)
+- 기존 `test_reel_style.py` 7개 · `reel_style selftest` · `reel_studio selftest` 재통과(무손상)
+
+바뀐 파일(후속): `scripts/motion_patterns.py`(신규) · `scripts/lyric_video.py`(신규) · `scripts/brand_kit.py`(신규) ·
+`scripts/test_motion_lyric.py`(신규) · `docs/google-free-ai-tools.md`(신규) · `scripts/reel_style.py`(프리셋 6종·pattern) ·
+`scripts/cinema.py`(render_scene 패턴 배경).
+

@@ -567,7 +567,20 @@ def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
             except Exception as exc:                                # noqa: BLE001
                 log(f"배경 이미지 사용 실패({type(exc).__name__}) — 그라데이션으로 대체")
         if bg_source == "paint":
-            paint_background(ch, size=(bw, bh), index=index, seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
+            # 스타일·테마에 배경 패턴(motion_patterns: synthwave · hud · bauhaus …)이 있으면 그걸로 그린다.
+            pat = str(st.get("pattern") or (ch.get("theme") or {}).get("pattern") or "").strip().lower()
+            painted = False
+            if pat and pat != "minimal":
+                try:
+                    import motion_patterns as MP
+                    MP.paint(pat, ch, size=(bw, bh), index=index,
+                             seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
+                    bg_source = f"pattern:{pat}"
+                    painted = True
+                except Exception as exc:                        # noqa: BLE001
+                    log(f"패턴 배경 건너뜀({type(exc).__name__}) — 그라데이션으로 대체")
+            if not painted:
+                paint_background(ch, size=(bw, bh), index=index, seed=index * 7 + 3).save(bg_path, "PNG", optimize=False)
 
     align = str((ch.get("theme") or {}).get("layout") or "center")
     align = "center" if align == "center" else "left"

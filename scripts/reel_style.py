@@ -67,6 +67,7 @@ DEFAULT_STYLE: dict = {
     "color": {"contrast": 1.05, "saturation": 1.06, "gamma": 0.985, "grain": 5, "vignette": "PI/4.6"},
     "caption": {"bar": False, "pop": False, "highlight": True, "chunk_chars": 14, "scale": 1.0},
     "sound": {"sfx": False, "sfx_kind": "pop", "sfx_gain_db": -13.0},
+    "pattern": "",
     "rules": [],
     "summary": "",
 }
@@ -136,6 +137,86 @@ PRESETS: dict[str, dict] = {
         "sound": {"sfx": False, "sfx_kind": "pop", "sfx_gain_db": -16.0},
         "rules": ["0.42초 페이드로 감정의 호흡을 살린다", "하단 자막 띠는 차분하게(팝 없음)", "핵심 어절만 강조색"],
         "summary": "책 소개·여운형 숏폼 — 중간 템포와 따뜻한 색감.",
+    },
+    # ── 오픈소스 모션 패턴 릴스(2026-12-21 @grit_park_ '오픈소스 7가지' 흡수) ──
+    #   배경은 motion_patterns.py 의 패턴으로 그린다. 색은 채널 테마(accent·bg·ink)를 그대로 쓴다.
+    "synthwave_grid": {
+        "name": "synthwave_grid", "label": "신스웨이브 — 지평선 격자·줄무늬 태양",
+        "pattern": "synthwave",
+        "rhythm": {"tempo": "medium", "xfade_seconds": 0.32,
+                   "transitions": ["fade", "smoothup", "fadeblack", "slideleft"],
+                   "fade_seconds": 0.28, "sfx_on_phrase": False},
+        "motion": {"scale": 1.2},
+        "color": {"contrast": 1.08, "saturation": 1.18, "gamma": 0.98, "grain": 6, "vignette": "PI/4.4"},
+        "caption": {"bar": True, "pop": True, "highlight": True, "chunk_chars": 14, "scale": 0.98},
+        "sound": {"sfx": False, "sfx_kind": "whoosh", "sfx_gain_db": -16.0},
+        "rules": ["신스웨이브 격자 배경", "번짐 없는 0.32초 전환", "하단 자막 띠·팝", "채도 높은 색보정"],
+        "summary": "레트로 신스웨이브 — 지평선 격자와 태양 위로 가사·자막이 뜨는 음악·라이프스타일 스타일.",
+    },
+    "hud_cyber": {
+        "name": "hud_cyber", "label": "사이버펑크 HUD — 브래킷·스캔라인",
+        "pattern": "hud",
+        "rhythm": {"tempo": "fast", "xfade_seconds": 0.2,
+                   "transitions": ["fade", "wipeleft", "slideleft", "circleopen"],
+                   "fade_seconds": 0.2, "sfx_on_phrase": True},
+        "motion": {"scale": 1.3},
+        "color": {"contrast": 1.1, "saturation": 1.12, "gamma": 0.97, "grain": 6, "vignette": "PI/4.3"},
+        "caption": {"bar": True, "pop": True, "highlight": True, "chunk_chars": 12, "scale": 0.96},
+        "sound": {"sfx": True, "sfx_kind": "tick", "sfx_gain_db": -15.0},
+        "rules": ["HUD 모서리 브래킷·스캔라인 배경", "0.2초 빠른 전환", "'톡'하는 틱 효과음"],
+        "summary": "테크·AI 뉴스 — HUD 화면 안에서 정보가 찍히는 듯한 빠른 스타일.",
+    },
+    "bauhaus_flat": {
+        "name": "bauhaus_flat", "label": "바우하우스 평면 — 기하 도형",
+        "pattern": "bauhaus",
+        "rhythm": {"tempo": "medium", "xfade_seconds": 0.35,
+                   "transitions": ["fade", "smoothleft", "fadeblack", "smoothup"],
+                   "fade_seconds": 0.3, "sfx_on_phrase": False},
+        "motion": {"scale": 1.05},
+        "color": {"contrast": 1.06, "saturation": 1.1, "gamma": 1.0, "grain": 4, "vignette": "PI/5.0"},
+        "caption": {"bar": True, "pop": False, "highlight": True, "chunk_chars": 14, "scale": 0.95},
+        "sound": {"sfx": False, "sfx_kind": "pop", "sfx_gain_db": -16.0},
+        "rules": ["바우하우스 도형 배경", "차분한 0.35초 전환", "강조색은 핵심어에만"],
+        "summary": "설명형·브랜드 — 기하 도형으로 조용하지만 세련된 인상.",
+    },
+    "pixel_arcade": {
+        "name": "pixel_arcade", "label": "픽셀 아트 — 8비트 모자이크",
+        "pattern": "pixel",
+        "rhythm": {"tempo": "fast", "xfade_seconds": 0.16,
+                   "transitions": ["fade", "slideleft", "wipeleft", "circleopen"],
+                   "fade_seconds": 0.18, "sfx_on_phrase": True},
+        "motion": {"scale": 1.25},
+        "color": {"contrast": 1.1, "saturation": 1.2, "gamma": 0.97, "grain": 5, "vignette": "PI/4.3"},
+        "caption": {"bar": True, "pop": True, "highlight": True, "chunk_chars": 12, "scale": 1.0},
+        "sound": {"sfx": True, "sfx_kind": "pop", "sfx_gain_db": -14.0},
+        "rules": ["픽셀 블록 배경", "0.16초 빠른 전환", "'팩' 효과음"],
+        "summary": "게임·리뷰 — 8비트 픽셀 분위기의 빠른 편집.",
+    },
+    "glass_soft": {
+        "name": "glass_soft", "label": "글래스모피즘 — 번진 빛·유리 패널",
+        "pattern": "glass",
+        "rhythm": {"tempo": "slow", "xfade_seconds": 0.5,
+                   "transitions": ["fade", "smoothleft", "fadeblack", "smoothup"],
+                   "fade_seconds": 0.42, "sfx_on_phrase": False},
+        "motion": {"scale": 0.95},
+        "color": {"contrast": 1.04, "saturation": 1.1, "gamma": 1.0, "grain": 5, "vignette": "PI/4.8"},
+        "caption": {"bar": False, "pop": False, "highlight": True, "chunk_chars": 16, "scale": 0.95},
+        "sound": {"sfx": False, "sfx_kind": "pop", "sfx_gain_db": -18.0},
+        "rules": ["글래스 패널 배경", "쉼표 같은 0.5초 전환", "자막 띠 없이 큰 헤드라인만"],
+        "summary": "수면·힐링·앰비언트 음악 — 번진 빛과 유리 패널의 조용한 화면.",
+    },
+    "lineboil_doodle": {
+        "name": "lineboil_doodle", "label": "라인보일 — 손그림처럼 떨리는 선",
+        "pattern": "lineboil",
+        "rhythm": {"tempo": "medium", "xfade_seconds": 0.3,
+                   "transitions": ["fade", "smoothup", "fadeblack", "smoothleft"],
+                   "fade_seconds": 0.26, "sfx_on_phrase": False},
+        "motion": {"scale": 1.05},
+        "color": {"contrast": 1.05, "saturation": 1.08, "gamma": 1.0, "grain": 7, "vignette": "PI/4.9"},
+        "caption": {"bar": True, "pop": False, "highlight": True, "chunk_chars": 14, "scale": 0.96},
+        "sound": {"sfx": False, "sfx_kind": "tick", "sfx_gain_db": -17.0},
+        "rules": ["손그림처럼 떨리는 선 배경", "0.3초 전환", "잔잔한 자막 띠"],
+        "summary": "이야기·육아·에세이 — 손그림 낙서 분위기의 따뜻한 스타일.",
     },
 }
 
@@ -756,6 +837,7 @@ def normalize_style(style: dict | None) -> dict:
             out[sec] = copy.deepcopy(base.get(sec) or {})
     out.setdefault("schema", 1)
     out.setdefault("name", "custom")
+    out["pattern"] = str(out.get("pattern") or "").strip().lower()
     out.setdefault("rules", [])
     out.setdefault("summary", "")
     r = out["rhythm"]
@@ -811,7 +893,8 @@ def list_presets() -> list[dict]:
     for k, v in PRESETS.items():
         out.append({"name": k, "label": v.get("label", ""), "tempo": v["rhythm"]["tempo"],
                     "xfade": v["rhythm"]["xfade_seconds"], "caption_bar": v["caption"]["bar"],
-                    "pop": v["caption"]["pop"], "sfx": v["sound"]["sfx"]})
+                    "pop": v["caption"]["pop"], "sfx": v["sound"]["sfx"],
+                    "pattern": v.get("pattern", "")})
     if os.path.isdir(PRESET_DIR):
         for f in sorted(os.listdir(PRESET_DIR)):
             if f.endswith(".json"):
@@ -844,6 +927,7 @@ def style_doc_md(style: dict) -> str:
         f"핵심어 강조 {'켬' if cap.get('highlight') else '끔'} · 한 덩이 {cap.get('chunk_chars')}자",
         f"- **소리**: 효과음 {'켬' if s.get('sfx') else '끔'} ({s.get('sfx_kind')}, {s.get('sfx_gain_db')}dB) · "
         f"배경음 {s.get('bpm', '-')} BPM",
+        f"- **배경 패턴**: {style.get('pattern') or 'minimal(그라데이션)'}",
     ]
     if style.get("hooks"):
         lines += ["", "## 이 스타일로 만들 후킹 예시", *[f"- {h}" for h in style["hooks"]]]
