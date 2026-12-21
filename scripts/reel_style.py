@@ -11,8 +11,8 @@
 
 0원 원칙
   · 분석은 ffmpeg + numpy + Pillow 로컬 계산. Whisper 는 로컬(faster-whisper) 무료 모델.
-  · 스타일 문서 문장화만 Gemini 무료 등급(기존 GEMINI_API_KEY)을 '선택'으로 쓴다 — 키/한도가 없으면
-    계산값 기반 규칙 문장으로 자동 폴백한다.
+  · 스타일 문서 문장화는 FreeHub(독립 무료 AI 허브 · 1순위 · X-Hub-Privacy: public)로 부르고,
+    허브가 비었거나 실패하면 Gemini 무료 등급(기존 GEMINI_API_KEY) → 계산값 기반 규칙 문장 순으로 폴백한다.
   · 효과음('팩')은 numpy 로 직접 합성한다(저작권 0건, 외부 음원 0원).
 
 사용
@@ -624,9 +624,25 @@ def transcribe(path: str, *, model: str = "", language: str = "", word_timestamp
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 4. 스타일 문서 — 계산값을 '내 스타일 규칙'으로 (Gemini 무료 등급 선택 + 규칙 폴백)
+# 4. 스타일 문서 — 계산값을 '내 스타일 규칙'으로 (FreeHub 1순위 → Gemini → 규칙 폴백)
 # ─────────────────────────────────────────────────────────────────────────────
 GEMINI_MODELS = ("gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.1-flash-lite")
+
+
+def _free_hub():
+    """FreeHub 클라이언트(같은 scripts 폴더) — 없거나 깨져도 None 으로 조용히 폴백."""
+    try:
+        import free_hub_client as FH
+        return FH
+    except Exception:                                     # noqa: BLE001
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path:
+            sys.path.insert(0, here)
+        try:
+            import free_hub_client as FH
+            return FH
+        except Exception:                                 # noqa: BLE001
+            return None
 
 STYLE_SYSTEM = """너는 숏폼 영상 편집 디렉터다. 참고 릴스에서 잰 수치(컷 리듬·모션·색감·소리·받아쓴 말)를 보고,
 '다음 영상도 같은 느낌으로 나오게 하는' 편집 스타일 규칙을 정리한다.
@@ -635,17 +651,42 @@ STYLE_SYSTEM = """너는 숏폼 영상 편집 디렉터다. 참고 릴스에서 
  "hooks": ["이 스타일로 만들 다음 영상의 후킹 문장 예시 3개"]}"""
 
 
+def _style_prompt(metrics_summary: dict, transcript_text: str = "") -> str:
+    return (f"측정값(JSON): {json.dumps(metrics_summary, ensure_ascii=False)[:3500]}\n\n"
+            f"참고 릴스 받아쓴 말(일부): {transcript_text[:800] or '(없음)'}\n\n"
+            "이 참고 릴스의 스타일 규칙 JSON 을 출력해라.")
+
+
+def free_hub_style_notes(metrics_summary: dict, transcript_text: str = "", *, timeout: int = 45) -> dict:
+    """FreeHub 1순위로 스타일 문서 문장을 다듬는다. 비설정·실패면 {} (다음 폴백)."""
+    FH = _free_hub()
+    if FH is None or not FH.enabled():
+        return {}
+    r = FH.chat_json(_style_prompt(metrics_summary, transcript_text), system=STYLE_SYSTEM,
+                     max_tokens=700, temperature=0.5, timeout=timeout)
+    if not r.get("ok"):
+        return {}
+    obj = r.get("data") or {}
+    out = {"summary": str(obj.get("summary") or "").strip(),
+           "rules": [str(x).strip() for x in (obj.get("rules") or []) if str(x).strip()][:10],
+           "hooks": [str(x).strip() for x in (obj.get("hooks") or []) if str(x).strip()][:5],
+           "model": FH.routed_label(r) or "freehub:auto",
+           "routed_via": str(r.get("routed_via") or "")}
+    return out if (out["rules"] or out["summary"]) else {}
+
+
 def gemini_style_notes(metrics_summary: dict, transcript_text: str = "", *, timeout: int = 45) -> dict:
-    """Gemini 무료 등급으로 스타일 문서 문장을 다듬는다. 키·한도가 없으면 {} (규칙 폴백)."""
+    """스타일 문서 문장 다듬기 — FreeHub 1순위 → Gemini 무료 등급 폴백. 둘 다 없으면 {} (규칙 폴백)."""
     if str(os.environ.get("REEL_NO_GEMINI", "0")) == "1":
         return {}
+    fh = free_hub_style_notes(metrics_summary, transcript_text, timeout=timeout)
+    if fh:
+        return fh
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
            or os.environ.get("GEMINI_API_KEYS") or "").split(",")[0].strip()
     if not key:
         return {}
-    prompt = (f"측정값(JSON): {json.dumps(metrics_summary, ensure_ascii=False)[:3500]}\n\n"
-              f"참고 릴스 받아쓴 말(일부): {transcript_text[:800] or '(없음)'}\n\n"
-              "이 참고 릴스의 스타일 규칙 JSON 을 출력해라.")
+    prompt = _style_prompt(metrics_summary, transcript_text)
     body = {"systemInstruction": {"parts": [{"text": STYLE_SYSTEM}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.5, "maxOutputTokens": 700,

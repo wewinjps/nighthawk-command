@@ -27,6 +27,8 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+# 자체 점검은 네트워크 0회 — FreeHub 대본 다듬기(1순위)는 실제 회차에서만 돌린다.
+os.environ["VIRAL_REELS_FREEHUB"] = "0"
 KST = timezone(timedelta(hours=9))
 
 FAILS: list[str] = []

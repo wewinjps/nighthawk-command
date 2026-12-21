@@ -12,6 +12,8 @@
   ② 구조 분석  발견한 제목을 26개 후킹 공식으로 분류 → 어떤 공식·니치·키워드가 뜨는지 집계
   ③ 대본 생성  100% 자체 작성: `data/viral-reels-topics.json`(우리 사실 항목) × `data/hook-formulas-26.json`
               → 훅(첫 3초) · 약속 · 팩트 3 · 핵심 · CTA · 캡션 · 해시태그 · 고정 댓글
+              → FreeHub(독립 무료 AI 허브 · 1순위 · X-Hub-Privacy: public)로 훅·제목·캡션·해시태그·
+                사실 문장을 다듬고, 게이트·점수가 떨어지지 않을 때만 채택(실패 시 템플릿 그대로).
   ④ 점수 게이트 첫 3초 흡입력·구체성·호기심 갭·모바일 가독성·행동유도·약속이행·실적적합 + 하드 게이트
               (보안·금칙·TOP50·인사 도입부 0) → 80점 이상만 통과. 미달은 공식 바꿔 재생성, 계속 미달이면 탈락.
   ⑤ 실적 피드백 우리 유튜브 채널 RSS(무키)·YouTube Data API(토큰)·인스타 Graph(토큰)·발행 장부에서
@@ -44,6 +46,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -942,6 +945,137 @@ def generate_script(topic: dict, formula: dict, slot: dict, variant: int = 0) ->
     }
 
 
+# ── ③-b FreeHub 바이럴 공장 연결 — 대본·후킹·제목·캡션·해시태그 1순위 (2026-12-21 #56917) ──
+#   유튜브·릴스·쇼츠·SNS 는 전부 공개 콘텐츠 → 허브에 X-Hub-Privacy: public 으로 보낸다.
+#   템플릿 대본이 먼저 게이트를 통과하면, 허브가 표현만 다듬고 — 보안·정책·TOP50·금칙·길이 게이트를
+#   다시 통과하고 점수가 떨어지지 않을 때만 교체한다. 비설정·실패·게이트 미달이면 템플릿 그대로.
+FACTORY_ROLE = "youtube-sns-viral-factory"
+
+REFINE_SYSTEM = """너는 한국어 유튜브 쇼츠·인스타 릴스 바이럴 대본 편집자다.
+주어진 사실 항목만 쓴다 — 없는 숫자·효과·경험을 지어내지 않는다.
+인사말(안녕하세요·오늘은·여러분)로 시작하지 않는다. 금칙 표현(수익 보장·100% 보장·최고)을 쓰지 않는다.
+출력은 JSON 하나:
+{"hook": "첫 3초 후킹 한 줄(24자 안팎, 40자 이내 — 주어진 공식의 패턴과 틀을 살린다)",
+ "title": "유튜브 제목(95자 이내, #Shorts 금지)",
+ "caption": "캡션 2~3문장 — 첫 문장은 hook 으로 시작",
+ "hashtags": ["#해시태그", "5~8개, #Shorts 포함"],
+ "lines": ["사실 항목 1을 말하는 1문장", "..."]}"""
+
+
+def free_hub_llm_enabled() -> bool:
+    """FreeHub 로 대본을 다듬어도 되는가 — VIRAL_REELS_FREEHUB=0 이면 끔(오프라인 시험)."""
+    if str(os.environ.get("VIRAL_REELS_FREEHUB", "1")).strip() == "0":
+        return False
+    try:
+        import free_hub_client as FH
+        return FH.enabled()
+    except Exception:                                     # noqa: BLE001
+        return False
+
+
+def _free_hub_refine_prompt(topic: dict, formula: dict, script: dict) -> str:
+    facts = list(topic.get("facts") or [])
+    return (
+        f"주제: {topic.get('title') or ''}\n분야: {topic.get('category') or ''}\n"
+        f"후킹 공식: {formula.get('name')} — 패턴 {formula.get('pattern')} · 틀 {formula.get('template')}\n"
+        f"기존 훅(틀을 지켜 더 세게 다듬어라): {script.get('hook')}\n"
+        f"기존 제목: {script.get('title_yt')}\n기존 캡션: {script.get('caption')}\n"
+        f"기존 해시태그: {' '.join(script.get('hashtags') or [])}\n"
+        f"사실 항목 {len(facts)}개:\n" + "\n".join(f"{i + 1}. {f}" for i, f in enumerate(facts)) + "\n\n"
+        "위 주제의 바이럴 쇼츠 대본 JSON 을 출력해라. lines 는 사실 항목과 같은 개수·같은 순서다."
+    )
+
+
+def _clean_tags(raw, base: list[str] | None = None, limit: int = 8) -> list[str]:
+    out: list[str] = []
+    for t in list(raw or []) + list(base or []):
+        s = re.sub(r"\s+", "", str(t or "")).strip()
+        if not s:
+            continue
+        if not s.startswith("#"):
+            s = "#" + s
+        if len(s) < 2 or s.lower() in {x.lower() for x in out}:
+            continue
+        out.append(s)
+    if not any(x.lower() == "#shorts" for x in out) and len(out) < limit:
+        out.append("#Shorts")
+    return out[:limit]
+
+
+def free_hub_refine_script(script: dict, topic: dict, formula: dict, *, weights: dict | None = None,
+                           best_len: str = "", timeout: int = 30) -> dict:
+    """FreeHub 1순위로 훅·제목·캡션·해시태그·사실 문장을 다듬는다.
+
+    반환: {used, script, reason, routed_via}. 게이트 미달·점수 하락·오류면 원본 script 그대로(폴백).
+    """
+    if not free_hub_llm_enabled():
+        return {"used": False, "script": script, "reason": "freehub_off"}
+    try:
+        import free_hub_client as FH
+    except Exception:                                     # noqa: BLE001
+        return {"used": False, "script": script, "reason": "client_missing"}
+    r = FH.chat_json(_free_hub_refine_prompt(topic, formula, script), system=REFINE_SYSTEM,
+                     max_tokens=900, temperature=0.6, timeout=timeout)
+    routed = str(r.get("routed_via") or "")
+    if not r.get("ok"):
+        return {"used": False, "script": script, "reason": "hub_error:" + str(r.get("error") or "")[:60],
+                "routed_via": routed}
+    d = r.get("data") or {}
+    hook = re.sub(r"\s+", " ", str(d.get("hook") or "")).strip().strip('\"')
+    title = re.sub(r"\s+", " ", str(d.get("title") or "")).strip().strip('\"')
+    caption = str(d.get("caption") or "").strip().strip('\"')
+    if not hook or _syll(hook) > 40 or not caption:
+        return {"used": False, "script": script, "reason": "hub_bad_fields", "routed_via": routed}
+
+    cand = copy.deepcopy(script)
+    cand["hook"] = hook
+    beats = cand.get("beats") or []
+    if beats:
+        beats[0]["line"] = hook
+        beats[0]["head"] = hook
+    facts = list(cand.get("facts") or [])
+    lines = d.get("lines")
+    if isinstance(lines, list) and len(lines) == len(facts):
+        new_facts = [re.sub(r"\s+", " ", str(x)).strip() for x in lines]
+        if all(len(x) >= 6 for x in new_facts):
+            for i, nf in enumerate(new_facts):
+                facts[i] = nf
+                if len(beats) > 2 + i:
+                    beats[2 + i]["line"] = nf
+            cand["facts"] = facts
+
+    tags = _clean_tags(d.get("hashtags"), script.get("hashtags") or [])
+    cand["hashtags"] = tags
+    base_title = (title or hook).strip()
+    cand["title_yt"] = (base_title if "#shorts" in base_title.lower()
+                        else (base_title[:84].rstrip() + " #Shorts"))[:95]
+    cap_core = re.sub(r"\s+", " ", caption).strip()
+    if not cap_core.startswith(hook):
+        cap_core = f"{hook} {cap_core}".strip()
+    cand["caption"] = (cap_core + " " + " ".join(tags)).strip()[:900]
+    cand["caption_oneline"] = cand["caption"]
+    cta_line = str(cand.get("cta") or (beats[-1].get("line") if beats else ""))
+    why_line = str(beats[-2].get("line") if len(beats) >= 2 else "")
+    cand["desc_yt"] = "\n".join([
+        hook, "", *[f"{i + 1}. {facts[i]}" for i in range(len(facts))], "",
+        str(topic.get("cta") or cta_line), "더 자세한 정리는 고정 댓글에 있어요.",
+        f"무료 계산기·자료: {TOOLS_URL}", f"{GUMROAD} · {LINKTREE}", "", " ".join(tags),
+    ])
+    cand["pinned_comment"] = f"{hook} — 자세한 정리와 무료 도구는 고정 댓글에 있어요. {TOOLS_URL}"
+    cand["full_text"] = "\n".join([hook, str(cand.get("promise") or ""), *facts, why_line, cta_line,
+                                    cand["caption"], cand["desc_yt"], cand["pinned_comment"]])
+
+    base_gate = score_script(script, formula, weights or {}, best_len)
+    new_gate = score_script(cand, formula, weights or {}, best_len)
+    if (not new_gate["hard_ok"]) or new_gate["total"] < max(base_gate["total"], PASS_SCORE):
+        return {"used": False, "script": script, "reason": "gate_rejected", "routed_via": routed,
+                "score": new_gate["total"], "base_score": base_gate["total"]}
+    cand["llm"] = {"engine": "freehub", "via": FACTORY_ROLE, "routed_via": routed,
+                   "model": FH.routed_label(r) or "freehub:auto",
+                   "score_before": base_gate["total"], "score_after": new_gate["total"]}
+    return {"used": True, "script": cand, "routed_via": routed, "score": new_gate["total"]}
+
+
 # ── ④ 후킹 점수 게이트 ──────────────────────────────────────────────────────────
 def _hard_gates(script: dict) -> tuple[bool, list[str]]:
     """통과/탈락 하드 게이트 — 하나라도 걸리면 점수와 무관하게 탈락."""
@@ -1145,8 +1279,12 @@ def ordered_formulas(topic: dict, fb: dict | None, lib: dict, seed: str = "",
     return [x[2] for x in cands]
 
 
-def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int = 12) -> dict:
-    """슬롯 1개 → 공식 바꿔가며 재생성, 80점 이상 첫 통과작 채택. 전부 미달이면 탈락 기록."""
+def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int = 12,
+                      use_llm: bool | None = None) -> dict:
+    """슬롯 1개 → 공식 바꿔가며 재생성, 80점 이상 첫 통과작 채택. 전부 미달이면 탈락 기록.
+
+    통과작은 FreeHub(1순위)로 훅·제목·캡션·해시태그·사실 문장을 다듬는다(use_llm=None 이면 FreeHub 설정 시 자동).
+    """
     tdoc = load_topics()
     topic = tdoc["by_id"].get(slot.get("topic_id") or "")
     if not topic:
@@ -1168,6 +1306,16 @@ def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int = 1
                          "hard_ok": gate["hard_ok"], "hard_reasons": gate["hard_reasons"][:2]})
         rec = {"script": script, "gate": gate}
         if gate["pass"]:
+            # FreeHub 1순위 — 통과한 템플릿 대본을 훅·제목·캡션·해시태그·사실 문장까지 다듬는다.
+            #   게이트를 다시 통과하고 점수가 떨어지지 않을 때만 교체, 실패하면 템플릿 그대로(무중단).
+            v_llm = free_hub_llm_enabled() if use_llm is None else bool(use_llm)
+            if v_llm:
+                ref = free_hub_refine_script(script, topic, f, weights=weights, best_len=best_len)
+                if ref.get("used"):
+                    script, gate = ref["script"], score_script(ref["script"], f, weights, best_len)
+                    attempts[-1]["llm"] = ref.get("routed_via") or "freehub"
+                else:
+                    attempts[-1]["llm_skipped"] = str(ref.get("reason") or "")[:60]
             return {"ok": True, "script": script, "gate": gate, "attempts": attempts}
         if best is None or gate["total"] > best["gate"]["total"]:
             best = rec

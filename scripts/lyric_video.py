@@ -9,6 +9,8 @@
   · 가사에 타임스탬프가 없으면 — ① Whisper(무료 로컬) 로 단어 시각을 받아 맞추거나
     ② 음절 수 비례로 고르게 배분한다. LRC(`[mm:ss.xx] 가사`) 는 그대로 읽는다.
   · 결과는 cinema.verify(해상도·h264·aac·음량 -14 LUFS·무음·모션·글자 픽셀)를 통과해야 완성이다.
+  · --meta(또는 render(meta=True)): 제목·후킹·캡션·해시태그를 FreeHub(독립 무료 AI 허브 · 1순위 ·
+    X-Hub-Privacy: public)로 만들고, 허브가 비거나 실패하면 가사 첫 줄 기반 템플릿으로 폴백한다.
 
 사용
     python3 scripts/lyric_video.py --audio song.mp3 --lyrics lyrics.txt \\
@@ -307,7 +309,7 @@ def _fontconfig(wd: str) -> str:
 def render(audio: str, lyrics: str = "", *, out: str = "", title: str = "", handle: str = "",
            channel: str = "", preset: str = "", pattern: str = "", size=(1080, 1920),
            start: float = 0.0, seconds: float | None = None, whisper: str = "",
-           workdir: str = "", fps: int = 30, keep: bool = True) -> dict:
+           workdir: str = "", fps: int = 30, keep: bool = True, meta: bool = False) -> dict:
     """음악 + 가사 → 리릭 비디오 mp4. lyrics 는 가사 본문 또는 파일 경로."""
     import cinema
     import motion_patterns as MP
@@ -344,6 +346,11 @@ def render(audio: str, lyrics: str = "", *, out: str = "", title: str = "", hand
                 x["t"] = max(0.0, float(x["t"]) - start)
         parsed = [x for x in parsed if x.get("t") is None or x["t"] < dur]
     timed = build_timed(parsed, dur, whisper=whisper, audio=seg_wav if os.path.exists(seg_wav) else audio)
+    meta_info = None
+    if meta:
+        meta_info = lyric_meta(lyrics, title=title, channel=channel, preset=preset)
+        if not title and meta_info.get("title"):
+            title = str(meta_info["title"])[:60]        # 오버레이 제목도 FreeHub 결과로
     W, H = int(size[0]), int(size[1])
     # 배경 패턴(2배 슈퍼샘플)
     bg = os.path.join(wd, "bg.png")
@@ -386,10 +393,81 @@ def render(audio: str, lyrics: str = "", *, out: str = "", title: str = "", hand
            "verify": {"ok": ver.get("ok"), "problems": ver.get("problems"),
                       "motion": ver.get("motion"), "text_ink": ver.get("text_ink"),
                       "loudness": (ver.get("loudness") or {}).get("integrated_lufs")},
-           "ass": ass_path, "at": now().isoformat(timespec="seconds")}
+           "ass": ass_path, "at": now().isoformat(timespec="seconds"), "title": title}
+    if meta_info is not None:
+        res["meta"] = meta_info
     if not keep:
         shutil.rmtree(wd, ignore_errors=True)
     return res
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 5. 리릭 비디오 메타(제목·후킹·캡션·해시태그) — FreeHub 1순위 → 가사 기반 템플릿 폴백
+# ─────────────────────────────────────────────────────────────────────────────
+LYRIC_META_SYSTEM = """너는 음악·가사 숏폼(리릭 비디오) 메타데이터 편집자다.
+가사에 있는 말만 쓴다. 없는 사실을 지어내지 않는다. 출력은 JSON 하나:
+{"title": "제목(95자 이내)", "hook": "한 줄 후킹(40자 이내)",
+ "caption": "캡션 2~3문장 — 첫 문장은 hook 으로 시작",
+ "hashtags": ["#해시태그 5~8개 — #Shorts 포함"]}"""
+
+
+def _norm_lyric_tags(raw, limit: int = 8) -> list[str]:
+    out: list[str] = []
+    for t in raw or []:
+        s = re.sub(r"\s+", "", str(t or "")).strip()
+        if not s:
+            continue
+        if not s.startswith("#"):
+            s = "#" + s
+        if len(s) < 2 or s.lower() in {x.lower() for x in out}:
+            continue
+        out.append(s[:30])
+    if not any(x.lower() == "#shorts" for x in out) and len(out) < limit:
+        out.append("#Shorts")
+    return out[:limit]
+
+
+def lyric_meta(lyrics: str = "", *, title: str = "", channel: str = "", preset: str = "",
+               timeout: int = 30) -> dict:
+    """리릭 비디오 제목·후킹·캡션·해시태그 — FreeHub 1순위, 실패 시 가사 첫 줄 템플릿."""
+    lines = [x["text"] for x in parse_lyrics(lyrics)][:20]
+    txt = "\n".join(lines) or str(lyrics or "")
+    ch = _channel(channel)
+    ch_name = str(ch.get("name") or channel or "")
+    out = {"title": title or "", "hook": "", "caption": "", "hashtags": [],
+           "meta_model": "template", "routed_via": ""}
+    if str(os.environ.get("LYRIC_FREEHUB", "1")).strip() != "0":
+        try:
+            import free_hub_client as FH
+            if FH.enabled():
+                prompt = (f"채널: {ch_name}\n프리셋: {preset or ''}\n기존 제목: {title or '(없음)'}\n"
+                          f"가사:\n{txt[:1500]}\n\n이 리릭 비디오의 제목·후킹·캡션·해시태그 JSON 을 출력해라.")
+                r = FH.chat_json(prompt, system=LYRIC_META_SYSTEM, max_tokens=500, temperature=0.6,
+                                 timeout=timeout)
+                if r.get("ok"):
+                    d = r.get("data") or {}
+                    hook = re.sub(r"\s+", " ", str(d.get("hook") or "")).strip().strip('"')[:60]
+                    t = re.sub(r"\s+", " ", str(d.get("title") or "")).strip().strip('"')[:95] or title
+                    cap = str(d.get("caption") or "").strip().strip('"')[:1500]
+                    tags = _norm_lyric_tags(d.get("hashtags"))
+                    if hook and cap and not cap.startswith(hook):
+                        cap = f"{hook} {cap}".strip()
+                    if tags and cap and tags[0] not in cap:
+                        cap = (cap + " " + " ".join(tags)).strip()
+                    if t or cap:
+                        out.update({"title": t or hook or (lines[0][:40] if lines else "Lyric Video"),
+                                    "hook": hook, "caption": cap, "hashtags": tags,
+                                    "meta_model": FH.routed_label(r) or "freehub:auto",
+                                    "routed_via": str(r.get("routed_via") or "")})
+                        return out
+        except Exception:                                 # noqa: BLE001 - 허브 오류는 템플릿 폴백
+            pass
+    first = (lines[0][:40] if lines else "") or title or "Lyric Video"
+    out["title"] = title or first
+    out["hook"] = first
+    out["caption"] = f"{first} — 가사 전체는 영상에서 확인하세요."
+    out["hashtags"] = ["#Shorts", "#LyricVideo", "#가사영상", "#음악"]
+    return out
 
 
 def selftest() -> int:
@@ -438,6 +516,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seconds", type=float, default=None)
     ap.add_argument("--whisper", default="", help="타임스탬프 없는 가사를 Whisper 로 맞추기(tiny·small·auto)")
     ap.add_argument("--workdir", default="")
+    ap.add_argument("--meta", action="store_true", help="제목·후킹·캡션·해시태그를 FreeHub 1순위로 생성(실패 시 템플릿)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
     if a.selftest:
@@ -448,7 +527,7 @@ def main(argv: list[str] | None = None) -> int:
     size = tuple(int(x) for x in a.size.lower().split("x"))
     res = render(a.audio, a.lyrics, out=a.out, title=a.title, handle=a.handle, channel=a.channel,
                  preset=a.preset, pattern=a.pattern, size=size, start=a.start, seconds=a.seconds,
-                 whisper=a.whisper, workdir=a.workdir)
+                 whisper=a.whisper, workdir=a.workdir, meta=a.meta)
     print(json.dumps(res, ensure_ascii=False, indent=1))
     return 0 if res.get("ok") else 1
 

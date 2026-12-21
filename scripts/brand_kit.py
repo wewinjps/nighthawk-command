@@ -6,8 +6,8 @@
   · 릴스가 소개한 ① 포멜리(Pomelli: 웹사이트 주소 → 브랜드 분석 → 광고 카피·SNS 이미지) 흐름을
     로그인·유료 없이 우리 0원 파이프라인으로 옮긴 '포멜리-라이트'다.
   · 분석: 사이트 HTML 만 읽어(읽기 전용) 색·테마색·글꼴·제목·설명·헤드라인 키워드를 뽑는다.
-  · 문안: Gemini 무료 등급(기존 GEMINI_API_KEY)으로 후킹·캡션·광고 문구·블로그 도입·해시태그를 만들고,
-    키가 없으면 템플릿으로 폴폭한다.
+  · 문안: FreeHub(독립 무료 AI 허브 · 1순위 · X-Hub-Privacy: public)로 후킹·캡션·광고 문구·블로그 도입·해시태그를,
+    허브가 비거나 실패하면 Gemini 무료 등급(기존 GEMINI_API_KEY) → 템플릿 순으로 폴백한다.
   · 이미지: motion_patterns 배경 + 브랜드 팔레트로 1080×1080(피드) · 1080×1920(스토리·릴스 커버) 카드를
     Pillow 로 그린다(외부 이미지 생성 0원).
   · 그 밖의 구글 무료 툴(스티치·노트북LM·제미나이 태스크·구글 AI 스튜디오 …) 정리는 docs/google-free-ai-tools.md.
@@ -220,8 +220,28 @@ def build_dna(brand: dict) -> dict:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 마케팅 문안 — Gemini 무료 등급(선택) + 템플릿 폴백
+# 마케팅 문안 — FreeHub 1순위 → Gemini 무료 등급 폴백 → 템플릿 폴백
 # ─────────────────────────────────────────────────────────────────────────────
+def _free_hub_json(prompt: str, system: str, *, timeout: int = 45) -> dict:
+    """FreeHub 1순위 호출 → JSON dict(모델 라벨 `_model`·`_routed_via` 포함). 비설정·실패면 {}"""
+    try:
+        import free_hub_client as FH
+    except Exception:                                     # noqa: BLE001
+        return {}
+    if not FH.enabled():
+        return {}
+    r = FH.chat_json(prompt, system=system, max_tokens=900, temperature=0.7, timeout=timeout)
+    if not r.get("ok"):
+        return {}
+    obj = r.get("data") or {}
+    if not isinstance(obj, dict) or not obj:
+        return {}
+    obj = dict(obj)
+    obj["_model"] = FH.routed_label(r) or "freehub:auto"
+    obj["_routed_via"] = str(r.get("routed_via") or "")
+    return obj
+
+
 def _gemini_json(prompt: str, system: str, *, timeout: int = 45) -> dict:
     key = (os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
            or os.environ.get("GEMINI_API_KEYS") or "").split(",")[0].strip()
@@ -284,7 +304,9 @@ def marketing_copy(dna: dict, topic: str = "") -> dict:
               f"설명: {dna.get('description')}\n키워드: {', '.join(dna.get('keywords') or [])}\n"
               f"팔레트: {json.dumps(dna.get('palette'), ensure_ascii=False)}\n"
               f"이번에 알릴 주제: {topic or '(사이트 소개)'}\n\n위 브랜드의 마케팅 문안 JSON 을 써라.")
-    out = _gemini_json(prompt, MARKETING_SYSTEM)
+    out = _free_hub_json(prompt, MARKETING_SYSTEM)
+    if not out or not out.get("caption"):
+        out = _gemini_json(prompt, MARKETING_SYSTEM)
     if not out or not out.get("caption"):
         return draft_copy_fallback(dna, topic)
     base = draft_copy_fallback(dna, topic)

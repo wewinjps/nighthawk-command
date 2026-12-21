@@ -1240,25 +1240,123 @@ def _trim(text: str, limit: int) -> str:
     return cut.rstrip()
 
 
+# ── FreeHub 메타 생성(제목·캡션·해시태그·검색 태그) 1순위 — 유튜브·SNS 바이럴 공장 (2026-12-21 #56917) ──
+#   유튜브 영상 메타는 공개 콘텐츠 → FreeHub 에 X-Hub-Privacy: public 으로 보낸다.
+#   비설정·실패·게이트 미달이면 아래 기존 템플릿 메타가 그대로 나온다(무중단).
+META_SYSTEM = """너는 한국어 유튜브 쇼츠·릴스 메타데이터 편집자다.
+주어진 대본 사실만 쓴다 — 없는 숫자·효과·경험을 지어내지 않는다.
+과장·금칙 표현(수익 보장·100% 보장·최고)을 쓰지 않는다. 말머리 인사로 시작하지 않는다.
+출력은 JSON 하나:
+{"title": "한국어 제목(95자 이내, #Shorts 금지)",
+ "title_en": "영문 제목(95자 이내, 원어가 한국어일 때)",
+ "caption": "설명 첫 2~3줄(한국어, 핵심을 한 문장으로 시작)",
+ "caption_en": "영문 설명 2~3줄",
+ "hashtags": ["#해시태그 5~8개 — #Shorts 포함"],
+ "tags": ["검색 태그 6~10개(영문·한국어 혼합)"]}"""
+
+
+def free_hub_meta_enabled() -> bool:
+    """FreeHub 로 영상 메타를 다듬어도 되는가 — YT_FREEHUB=0 이면 끔."""
+    if str(os.environ.get("YT_FREEHUB", "1")).strip() == "0":
+        return False
+    try:
+        import free_hub_client as FH
+        return FH.enabled()
+    except Exception:                                     # noqa: BLE001
+        return False
+
+
+def _norm_hashtags(raw, limit: int = 8) -> list[str]:
+    out: list[str] = []
+    for t in raw or []:
+        s = re.sub(r"\s+", "", str(t or "")).strip()
+        if not s:
+            continue
+        if not s.startswith("#"):
+            s = "#" + s
+        if len(s) < 2 or s.lower() in {x.lower() for x in out}:
+            continue
+        out.append(s[:30])
+    return out[:limit]
+
+
+def _meta_prompt(ch: dict, script: dict) -> str:
+    slides = [f"- {s.get('kicker', '')} | {s.get('head', '')} | {s.get('sub', '')}"
+              for s in (script.get("slides") or [])[:8]]
+    return (f"채널: {ch.get('name') or ''} ({ch.get('handle') or ''})\n"
+            f"주 언어: {ch.get('language') or 'ko'}\n"
+            f"대본 제목(초안): {script.get('title') or ''}\n"
+            f"대본 캡션(초안): {script.get('caption') or ''}\n"
+            f"장면:\n" + "\n".join(slides) + "\n\n이 영상의 유튜브 제목·캡션·해시태그·검색 태그 JSON 을 출력해라.")
+
+
+def free_hub_meta(ch: dict, script: dict, *, timeout: int = 30) -> dict:
+    """FreeHub 1순위로 제목·캡션·해시태그·검색 태그를 만든다. 비설정·실패·게이트 미달이면 {}."""
+    if not free_hub_meta_enabled():
+        return {}
+    try:
+        import free_hub_client as FH
+    except Exception:                                     # noqa: BLE001
+        return {}
+    r = FH.chat_json(_meta_prompt(ch, script), system=META_SYSTEM, max_tokens=700,
+                     temperature=0.6, timeout=timeout)
+    if not r.get("ok"):
+        return {}
+    d = r.get("data") or {}
+    title = re.sub(r"\s+", " ", str(d.get("title") or "")).strip().strip('"')[:95]
+    title_en = re.sub(r"\s+", " ", str(d.get("title_en") or "")).strip().strip('"')[:95]
+    caption = str(d.get("caption") or "").strip().strip('"')[:1800]
+    caption_en = str(d.get("caption_en") or "").strip().strip('"')[:1800]
+    hashtags = _norm_hashtags(d.get("hashtags"), limit=8)
+    tags = [re.sub(r"\s+", " ", str(t)).strip()[:100] for t in (d.get("tags") or []) if str(t).strip()][:10]
+    if not title and not caption:
+        return {}
+    gate_text = "\n".join([title, title_en, caption, caption_en, " ".join(hashtags), " ".join(tags)])
+    try:
+        import security_gate as SG
+        if not SG.scan(gate_text).get("ok"):
+            return {}
+        import content_policy as CP
+        if not CP.promo_block(gate_text)[0]:
+            return {}
+    except Exception:                                     # noqa: BLE001 - 검수기 오류는 탬플릿 폴백
+        return {}
+    return {"title": title, "title_en": title_en, "caption": caption, "caption_en": caption_en,
+            "hashtags": hashtags, "tags": tags, "routed_via": str(r.get("routed_via") or ""),
+            "meta_model": FH.routed_label(r) or "freehub:auto"}
+
+
 def _meta(ch: dict, script: dict) -> dict:
     """업로드 머리말 — 제목(한/영 병기)·설명(요약+링크+#해시태그)·태그 10개 이상·현지화.
 
     2026-12-13 대표 지시: "올릴때 영상설명이나 이런것도 매번해라 · 국제설정 자기나라위주로".
+    2026-12-21: 제목·캡션·해시태그·검색 태그는 FreeHub 1순위 → 실패 시 기존 템플릿.
     """
     g = ch.get("global") or {}
     mode = g.get("mode") or ("english" if ch.get("language") == "en" else "bilingual")
     lang = g.get("primary") or ch.get("language") or "ko"
     title_ko = str(script.get("title") or "").strip()
     title_en = str(script.get("title_en") or "").strip()
+    caption = _strip_hash_lines(script.get("caption"))
+    caption_en = _strip_hash_lines(script.get("caption_en"))
+    fh = free_hub_meta(ch, script)
+    meta_model = "template"
+    if fh:
+        title_ko = fh.get("title") or title_ko
+        title_en = fh.get("title_en") or title_en
+        caption = _strip_hash_lines(fh.get("caption")) or caption
+        caption_en = _strip_hash_lines(fh.get("caption_en")) or caption_en
+        meta_model = str(fh.get("meta_model") or "freehub")
     if mode == "bilingual" and title_en:
         title = _trim(f"{title_ko} | {title_en}", 95)
     else:
         title = _trim(title_ko or title_en, 95)
 
-    hashtags = _hash_tags(ch)
+    ch_tags = ch
+    if fh and fh.get("hashtags"):
+        ch_tags = dict(ch, hashtags=_norm_hashtags(fh["hashtags"]) + list(ch.get("hashtags") or []))
+    hashtags = _hash_tags(ch_tags)
     tagline = " ".join(hashtags)
-    caption = _strip_hash_lines(script.get("caption"))
-    caption_en = _strip_hash_lines(script.get("caption_en"))
     parts = [caption]
     if caption_en and caption_en not in caption and mode == "bilingual":
         parts.append("— In English —\n" + caption_en)
@@ -1281,6 +1379,15 @@ def _meta(ch: dict, script: dict) -> dict:
     desc = desc.strip()[:4800]
     comment = book_comment(ch_book) if (ch_book.get("book") or {}) else ""
 
+    tags = _search_tags(ch, script)
+    if fh and fh.get("tags"):
+        merged: list[str] = []
+        for t in list(fh["tags"]) + tags:
+            s = str(t).strip()[:100]
+            if s and s.lower() not in {x.lower() for x in merged}:
+                merged.append(s)
+        tags = merged[:15]
+
     # 현지화 — 자기 나라 언어로 보이게(기준 언어는 제외, YouTube 규칙).
     locs: dict[str, dict] = {}
     for code in (g.get("locales") or []):
@@ -1293,13 +1400,13 @@ def _meta(ch: dict, script: dict) -> dict:
             continue
         locs[code] = {"title": t[:95], "description": (d + "\n\n" + tagline + "\n" + _cta(code, ch_book))[:4800]}
 
-    return {"title": title, "desc": desc, "tags": _search_tags(ch, script),
+    return {"title": title, "desc": desc, "tags": tags,
             "hashtags": hashtags, "localizations": locs,
             "comment": comment, "book_title": script.get("book_title") or (ch.get("book") or {}).get("title", ""),
             "book_author": script.get("book_author") or (ch.get("book") or {}).get("author", ""),
             "default_language": g.get("defaultLanguage") or ("en-US" if lang == "en" else "ko-KR"),
             "default_audio_language": g.get("defaultAudioLanguage") or ("en-US" if lang == "en" else "ko-KR"),
-            "mode": mode, "primary": lang}
+            "mode": mode, "primary": lang, "meta_model": meta_model}
 
 
 def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:

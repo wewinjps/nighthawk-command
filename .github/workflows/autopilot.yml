@@ -59,6 +59,10 @@ env:
   SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
   AURORA_ADMIN_PIN: ${{ secrets.AURORA_ADMIN_PIN }}
   AURORA_BASE_URL: https://donjul-api.onrender.com
+  # ── FreeHub — 유튜브·릴스·쇼츠·SNS 바이럴 전문 공장 1순위 무료 AI 허브 (2026-12-21 #56917) ──
+  #   캡틴 라우터와 별개인 0원 독립 게이트웨이. 토큰은 Secrets 에만 있다.
+  FREE_HUB_URL: ${{ secrets.FREE_HUB_URL }}
+  FREE_HUB_TOKEN: ${{ secrets.FREE_HUB_TOKEN }}
   # ── 무료 외부 발행 채널 키 (없으면 어댑터가 '대기'로 남는다 — 조용한 실패 없음) ──
   DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
   HASHNODE_TOKEN: ${{ secrets.HASHNODE_TOKEN }}
