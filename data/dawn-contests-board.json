@@ -1,23 +1,24 @@
 {
  "schema": 1,
- "updated_at": "2026-12-21T18:39:50+09:00",
+ "updated_at": "2026-12-21T18:40:52+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 77,
-  "priority": 11,
+  "total": 79,
+  "priority": 12,
   "awaiting_approval": 9,
-  "ready_for_creation": 0,
-  "blocked": 9,
+  "ready_for_creation": 1,
+  "blocked": 10,
   "done": 57,
   "by_status": {
    "completed_awaiting_approval": 9,
    "submitted": 54,
    "blocked_waiting_consent": 3,
    "submitted_partial": 3,
-   "blocked_identity": 4,
+   "blocked_identity": 5,
    "blocked_account": 2,
-   "ready_for_submission": 2
+   "ready_for_submission": 2,
+   "ready_for_creation": 1
   },
   "unassigned_priority": 0
  },
@@ -66,8 +67,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 9,
-   "ready_for_creation": 0,
+   "assigned": 10,
+   "ready_for_creation": 1,
    "awaiting_approval": 8,
    "ready_for_submission": 1,
    "top": {
@@ -86,8 +87,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 8,
-   "ready_for_creation": 0,
+   "assigned": 9,
+   "ready_for_creation": 1,
    "awaiting_approval": 7,
    "ready_for_submission": 1,
    "top": {
@@ -103,7 +104,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-21T18:39:50+09:00",
+ "generated_at": "2026-12-21T18:40:52+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -611,6 +612,27 @@
    "award_score": 76.3,
    "award_grade": "A",
    "focus_selected": false
+  },
+  {
+   "id": "reelflix-ai-series-2026",
+   "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "d_day": "D-10",
+   "prize_krw": 152250000,
+   "prize_text": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-21 #56267 재심사로 부활·제작 착수 — 현재 EP01~03(3/45화) 완성, 0원 파이프라인(images·edge-tts·ffmpeg) 준비 완료. EP04~45 제작 재개(하루 1~2화 → 20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31. ⛔ 대표 승인 전 제출 금지.",
+   "packet": "deliverables/contests/reelflix-ai-series-2026/",
+   "award_score": 68.0,
+   "award_grade": "A",
+   "focus_selected": false
   }
  ],
  "focus_selection": {
@@ -727,6 +749,17 @@
     "deprioritized": true
    },
    {
+    "id": "reelflix-ai-series-2026",
+    "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
+    "award_score": 68.0,
+    "grade": "A",
+    "deadline_iso": "2026-12-31T23:59:00+09:00",
+    "prize_krw": 152250000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "resource-circulation-idea-2026",
     "title": "일상 속 불필요한 플라스틱 및 재활용 걸림돌 개선 국민제안 — 「뚜껑은 붙이고, 라벨은 떼이고」 분리 없는 페트병 포장기준",
     "award_score": 67.3,
@@ -738,7 +771,7 @@
     "deprioritized": true
    }
   ],
-  "total": 11,
+  "total": 12,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1271,6 +1304,18 @@
    ],
    "deadline_iso": "2027-01-10T23:59:00+09:00",
    "d_day": "D-20"
+  },
+  {
+   "id": "vivid-replay-25-2027",
+   "title": "VIVID RE:PLAY VOL.2.5 AI 영상 창작 공모전 (아캐인)",
+   "status": "blocked_identity",
+   "status_label": "본인 신원확인 필요",
+   "why": "본인 신원확인 필요",
+   "assigned_to": [
+    "dawn"
+   ],
+   "deadline_iso": "2027-01-11T11:00:00+09:00",
+   "d_day": "D-21"
   },
   {
    "id": "wanggeon-curry-shortform-2027",
