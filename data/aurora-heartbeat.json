@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-21T11:39:09+09:00",
+ "updated_at": "2026-12-21T11:49:50+09:00",
  "base": "https://donjul-api.onrender.com",
- "admin_auth": "secret",
+ "admin_auth": "error",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-21T11:39:09+09:00",
+  "at": "2026-12-21T11:49:50+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 340,
+   "ms": 251,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-21T11:39:09+09:00",
+   "at": "2026-12-21T11:49:50+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 291,
+   "ms": 265,
    "warm": true,
-   "at": "2026-12-21 02:39:09",
+   "at": "2026-12-21 02:49:51",
    "build": "2026-12-19-universal-router-5-429-quarantine",
    "prewarm": {
     "ok": 7,
@@ -40,41 +40,17 @@
    }
   },
   "tick": {
-   "ok": true,
-   "status": 200,
-   "ms": 27379,
-   "recovered": 0,
-   "optimizer_at": "2026-12-21T11:39:10+09:00",
-   "optimizer_runs": 85,
-   "providers_weighted": 12
-  },
-  "selftest": {
    "ok": false,
-   "status": 200,
-   "ms": 1480,
-   "pass": 7,
-   "fail": 1,
-   "skip": 0,
-   "failed": [
-    "brain"
-   ],
-   "isolated": [],
-   "took_ms": 940
+   "status": 0,
+   "ms": 30039,
+   "recovered": 0,
+   "optimizer_at": null,
+   "optimizer_runs": null,
+   "providers_weighted": 0,
+   "error": "TimeoutError: The read operation timed out"
   }
  },
  "history": [
-  {
-   "at": "2026-12-21T06:09:42+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 2,
-   "selftest_ok": false,
-   "selftest_failed": [
-    "brain"
-   ]
-  },
   {
    "at": "2026-12-21T06:14:14+09:00",
    "auth": "secret",
@@ -538,6 +514,16 @@
    "selftest_failed": [
     "brain"
    ]
+  },
+  {
+   "at": "2026-12-21T11:49:50+09:00",
+   "auth": "error",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": false,
+   "recovered": 0,
+   "selftest_ok": null,
+   "selftest_failed": []
   }
  ],
  "weights": {
@@ -573,5 +559,5 @@
   },
   "note": "Free Optimizer — 성공률·속도·Cache Hit 기반 가중치(추정치)"
  },
- "mode": "full_tick"
+ "mode": "public_only"
 }
