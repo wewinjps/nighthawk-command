@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T23:51:21+09:00",
+ "generated_at": "2026-12-21T23:58:10+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,15 +13,15 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 153,
+   "checked": 155,
    "bad": [],
-   "note": "153개 파일 중 문법 오류 0건"
+   "note": "155개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
    "ok": true,
    "bad": [],
-   "note": "핵심 10개 · 추가 23개 → 실패 0건(핵심 0건)"
+   "note": "핵심 10개 · 추가 26개 → 실패 0건(핵심 0건)"
   },
   {
    "name": "JSON 파싱·복구",
@@ -160,6 +160,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 25467,
+ "elapsed_ms": 50701,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
