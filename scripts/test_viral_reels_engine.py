@@ -91,21 +91,32 @@ def test_library(V) -> None:
 def test_score_gate(V, lib) -> None:
     print("[2] 사전 점수 게이트")
     ok(abs(sum(V.WEIGHTS.values()) - 1.0) < 1e-9, "가중치 합 1.0")
-    strong = V.score_hook_text("3가지, 수면 루틴. 마지막이 제일 중요합니다")
-    weak = V.score_hook_text("안녕하세요 오늘은 수면에 대해 알아볼게요")
-    ok(strong["total"] >= V.PASS_SCORE and strong["verdict"] == "pass",
-       f"강한 훅 통과 ({strong['total']}점, {strong['verdict']})")
-    ok(weak["total"] < V.RETRY_SCORE and weak["verdict"] == "reject",
-       f"인사 도입부 약한 훅 탈락 ({weak['total']}점, {weak['verdict']})")
-    keys = {c["key"] for c in strong["criteria"]}
-    ok(keys == {"first3", "specificity", "curiosity", "readability", "cta", "promise", "feedback"},
-       "채점 항목 7개(첫3초·구체성·호기심·가독성·행동유도·약속이행·실적)")
-    ok(0 <= weak["total"] <= 100 and 0 <= strong["total"] <= 100, "점수 범위 0~100")
-    # 약한 문장에 공식만 바꿔 얹어도 인사 감점이 유지되는지
-    g = V.score_script(V.generate_script(V.load_topics()["by_id"]["health-01"], lib["by_id"]["HF18"],
-                                         {"date": "2026-12-22", "time": "12:30", "platform": "youtube_shorts"}),
-                       lib["by_id"]["HF18"], {},  "")
-    ok(g["hard_ok"] and g["total"] >= V.PASS_SCORE, f"정상 생성 대본 통과 ({g['total']}점)")
+    # 점수 시험은 실시간 TOP50 순위와 무관하게 같은 결과가 나와야 한다 —
+    # TOP50 상위 6개 테마가 시간마다 바뀌면 '건강·수면' 훅이 하드 게이트에서 끊겨
+    # 회차 preflight 가 통째로 막힌다(2026-12-21 실측: health 가 7위로 밀려 2회 연속 차단).
+    # 이 시험 동안만 테마 목록을 고정한다(실제 TOP50 게이트 자체는 그대로 동작).
+    import top50 as T50
+    _orig_load = T50.load
+    T50.load = lambda force=False: {"themes": [{"id": t, "count": 5} for t in
+                                                ("health", "selfhelp", "money", "ai", "business", "cooking")], "items": []}
+    try:
+        strong = V.score_hook_text("3가지, 수면 루틴. 마지막이 제일 중요합니다")
+        weak = V.score_hook_text("안녕하세요 오늘은 수면에 대해 알아볼게요")
+        ok(strong["total"] >= V.PASS_SCORE and strong["verdict"] == "pass",
+           f"강한 훅 통과 ({strong['total']}점, {strong['verdict']})")
+        ok(weak["total"] < V.RETRY_SCORE and weak["verdict"] == "reject",
+           f"인사 도입부 약한 훅 탈락 ({weak['total']}점, {weak['verdict']})")
+        keys = {c["key"] for c in strong["criteria"]}
+        ok(keys == {"first3", "specificity", "curiosity", "readability", "cta", "promise", "feedback"},
+           "채점 항목 7개(첫3초·구체성·호기심·가독성·행동유도·약속이행·실적)")
+        ok(0 <= weak["total"] <= 100 and 0 <= strong["total"] <= 100, "점수 범위 0~100")
+        # 약한 문장에 공식만 바꿔 얹어도 인사 감점이 유지되는지
+        g = V.score_script(V.generate_script(V.load_topics()["by_id"]["health-01"], lib["by_id"]["HF18"],
+                                             {"date": "2026-12-22", "time": "12:30", "platform": "youtube_shorts"}),
+                           lib["by_id"]["HF18"], {},  "")
+        ok(g["hard_ok"] and g["total"] >= V.PASS_SCORE, f"정상 생성 대본 통과 ({g['total']}점)")
+    finally:
+        T50.load = _orig_load
 
 
 def test_generation_and_hard_gates(V, lib, tmp) -> None:
