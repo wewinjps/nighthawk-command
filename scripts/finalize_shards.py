@@ -1125,6 +1125,22 @@ def main() -> int:
         print(f"[finalize] 📅 오늘 일거리 배정 생략: {type(_ddp_exc).__name__}: {_ddp_exc}")
     _run("daily_self_upgrade.py", ["--if-due"])   # 하루 1회 자가 성능 업글
 
+    # ── ⚙️ 에코 1~10호 24시간 무유휴 스필오버 보드 (2026-12-22 대표 지시 #58021) ──────
+    #   주임무를 오늘 안전 상한까지 소진 → 상한 도달·토큰/로그인/승인 대기면 부가임무 자동 전환 판정.
+    #   채널별 오늘 실발행/일일 안전상한/누적/현재 모드/auth → data/fleet-live-board.json
+    #   (본사 홈피 captain-command/hq.html 이 읽는다 · 아래 _push 로 함께 커밋된다).
+    #   워크플로 YAML 은 GitHub App 의 workflows 권한이 없어 고칠 수 없어, 매 회차 도는 이 지점에 붙인다.
+    #   실패해도 회차는 계속 간다.
+    try:
+        import fleet_spillover as FS
+        _fb = FS.write_board()
+        _fs = _fb.get("summary") or {}
+        print(f"[finalize] ⚙️ 에코 10대 스필오버 보드 — 오늘 {_fs.get('today_published', 0)}/{_fs.get('today_safe_cap', 0)}건 "
+              f"· 주임무 {_fs.get('primary_mode', 0)} · 자동전환 {_fs.get('spillover_mode', 0)} "
+              f"· 누적 {_fs.get('total_published_unique', 0)}")
+    except Exception as _fs_exc:                               # noqa: BLE001 - 보드 실패로 회차를 멈추지 않는다
+        print(f"[finalize] ⚙️ 스필오버 보드 생략: {type(_fs_exc).__name__}: {_fs_exc}")
+
     _push("최종")
 
     # ── 📦 내 상품 보완 요청 → 재발행 큐 (2026-12-16 대표 지시 #41363 · #41387) ──────────
