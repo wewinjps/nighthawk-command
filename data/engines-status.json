@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T01:12:19+09:00",
+  "updated_at": "2026-12-22T01:22:38+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 454.0,
-        "rank": 10,
+        "rank": 9,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -680,16 +680,16 @@
         ],
         "avg_ms": 16273,
         "ok": 4,
-        "fail": 24,
-        "last_error": "",
-        "success_rate": 0.143,
+        "fail": 26,
+        "last_error": "빈 응답(reasoning만 소모)",
+        "success_rate": 0.133,
         "last_ok_at": "2026-12-13T07:15:32+09:00",
-        "last_at": "2026-12-19T10:32:47+09:00",
+        "last_at": "2026-12-22T01:17:06+09:00",
         "probe_ms": 9100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -970.8,
+        "score": -980.3,
         "rank": 24,
         "speed_ms": 17098,
         "actor": "나이트",
@@ -1030,19 +1030,19 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6642,
-        "ok": 77,
+        "avg_ms": 6890,
+        "ok": 79,
         "fail": 61,
         "last_error": "",
-        "success_rate": 0.558,
-        "last_ok_at": "2026-12-22T00:27:18+09:00",
-        "last_at": "2026-12-22T00:27:18+09:00",
+        "success_rate": 0.564,
+        "last_ok_at": "2026-12-22T01:14:19+09:00",
+        "last_at": "2026-12-22T01:14:19+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "양호",
-        "score": 470.0,
-        "rank": 9,
+        "score": 381.4,
+        "rank": 10,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1052,8 +1052,8 @@
     ],
     "order": [
       "gemini-flash-lite-latest",
-      "aurora-gateway",
       "openrouter-nemotron35-lightning",
+      "aurora-gateway",
       "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "openrouter-nemotron3-nano",
@@ -1073,8 +1073,8 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "aurora-gateway",
         "openrouter-nemotron35-lightning",
+        "aurora-gateway",
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
@@ -1107,8 +1107,8 @@
       ],
       "tiers": {
         "2": [
-          "aurora-gateway",
           "openrouter-nemotron35-lightning",
+          "aurora-gateway",
           "openrouter-muse-ember",
           "cf-llama33-70b",
           "openrouter-auto-free",
@@ -1174,21 +1174,21 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.325,
+      "avg_success_rate": 0.324,
       "healthy": 12,
       "live": 24,
       "top5": [
-        {
-          "key": "aurora-gateway",
-          "score": 470.0,
-          "ms": 7140,
-          "rate": 0.827
-        },
         {
           "key": "openrouter-nemotron35-lightning",
           "score": 454.0,
           "ms": 4921,
           "rate": 1.0
+        },
+        {
+          "key": "aurora-gateway",
+          "score": 381.4,
+          "ms": 8943,
+          "rate": 0.829
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T01:12:19+09:00",
+    "updated_at": "2026-12-22T01:22:38+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1252,7 +1252,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
     "heavy_brains": 4,
     "providers": [
       "Aurora",
@@ -1269,23 +1269,17 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 22328,
+      "ms": 8063,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3157
-        }
-      ]
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": []
     },
     "runs": 20
   },
@@ -1435,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T01:12:19+09:00",
+    "at": "2026-12-22T01:22:38+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1449,8 +1443,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 10,
-      "waiting_login": 4,
+      "direct_live": 12,
+      "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1474,27 +1468,27 @@
       "필터",
       "발행"
     ],
-    "missing": 505,
+    "missing": 507,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "첫 디지털 상품 올리기 — 3일 안에 팔 수 있는 형태로"
+        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "첫 디지털 상품 올리기 — 3일 안에 팔 수 있는 형태로"
+        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "부업 시작 전 3일 점검 — 세금·시간·지속가능성"
+        "title": "첫 디지털 상품 올리기 — 3일 안에 팔 수 있는 형태로"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "부가세 신고 준비 체크리스트 — 1월 25일 전 18항목"
+        "title": "첫 디지털 상품 올리기 — 3일 안에 팔 수 있는 형태로"
       },
       {
         "file": "live-published.json",
@@ -1785,7 +1779,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 135,
+      "pages": 137,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1799,7 +1793,10 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "storefront": 2,
+      "coupang": 1,
+      "growth": 1,
+      "total": 4
     }
   },
   "rules": [
