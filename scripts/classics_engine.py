@@ -526,8 +526,28 @@ def write_i18n(extra_manifests: list | None = None) -> dict:
 
 
 def build_shop_page(slug: str, *, gumroad_url: str = "") -> dict:
-    """shop/<slug>.html — 7개 언어 자동 전환 + 챕터 오디오 플레이어 + 미리보기 + 구매 CTA."""
+    """shop/<slug>.html — 7개 언어 자동 전환 + 챕터 오디오 플레이어 + 미리보기 + 구매 CTA.
+
+    가능하면 scripts/seo_commerce.py 의 표준 상품 페이지(광고 블록·JSON-LD·hreflang 공통)로 만든다.
+    그쪽 audio_block() 이 assets/audio/<slug>/tracks_meta.json 을 보고 오디오 플레이어를 붙인다.
+    """
     man = load(os.path.join(BOOKS_DIR, slug, "manifest.json"), {})
+    entry = _catalog_entry(slug, gumroad_url)
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import seo_commerce as SC
+        page_html = SC.build_product_page(entry)
+        os.makedirs(SHOP, exist_ok=True)
+        out = os.path.join(SHOP, slug + ".html")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(page_html)
+        save(os.path.join(ASSETS_CLASSICS, slug, "manifest.json"),
+             dict(man, gumroad_url=entry["url"], page_url="%s/shop/%s.html" % (SITE, slug)))
+        return {"ok": True, "page": out, "url": "%s/shop/%s.html" % (SITE, slug),
+                "bytes": len(page_html.encode()), "via": "seo_commerce"}
+    except Exception as e:                                   # noqa: BLE001
+        print("[shop] seo_commerce 페이지 생성 실패 → 자체 템플릿:", type(e).__name__, str(e)[:120])
     R, book, _ = load_book_bundle(slug)
     tmeta = load(os.path.join(ASSETS_AUDIO, slug, "tracks_meta.json"), {}) or load(
         os.path.join(CLASSICS_OUT_FOR(slug), "tracks_meta.json"), {})
@@ -754,13 +774,10 @@ footer a{{color:#0f6b4f}}
 CLASSICS_OUT_FOR = lambda slug: os.path.join(ASSETS_CLASSICS, slug)  # noqa: E731
 
 
-def register_in_shop(slug: str, gumroad_url: str) -> dict:
-    """data/purchase-catalog.json · data/shop-presentation.json 갱신(기존 항목 보존)."""
+def _catalog_entry(slug: str, gumroad_url: str = "") -> dict:
+    """purchase-catalog.json 항목 한 건 — 페이지·쇼핑 목록·seo_commerce 가 같이 쓰는 형식."""
     man = load(os.path.join(BOOKS_DIR, slug, "manifest.json"), {})
-    R, book, _ = load_book_bundle(slug)
-    cats = load(CATALOG, {"products": []})
-    prods = [p for p in (cats.get("products") or []) if p.get("slug") != slug]
-    entry = {
+    return {
         "id": man.get("id") or ("gb-" + _slug_base(slug)),
         "slug": slug, "type": "Book",
         "title": "%s — %s 정선 완역" % (man.get("title_ko", ""), man.get("title_en", "")),
@@ -768,11 +785,19 @@ def register_in_shop(slug: str, gumroad_url: str) -> dict:
         "pain": man.get("pain", ""), "outcomes": man.get("outcomes", []), "value": man.get("value", ""),
         "trust": ["결제 즉시 다운로드", "Gumroad 안전 결제 · 카드·페이팔",
                   "오디오북 MP3 + PDF + EPUB 포함"],
-        "store": "Gumroad", "url": gumroad_url, "price": int(man.get("price_cents") or 900) // 100,
+        "store": "Gumroad", "url": gumroad_url or ("https://moneyarchivelab.gumroad.com/l/%s" % slug),
+        "price": int(man.get("price_cents") or 900) // 100,
         "currency": "usd", "price_label": man.get("price_label", "$9"),
         "verified": now().strftime("%Y-%m-%d") + " 발행",
         "alt": [], "tags": man.get("tags", []),
     }
+
+
+def register_in_shop(slug: str, gumroad_url: str) -> dict:
+    """data/purchase-catalog.json · data/shop-presentation.json 갱신(기존 항목 보존)."""
+    cats = load(CATALOG, {"products": []})
+    prods = [p for p in (cats.get("products") or []) if p.get("slug") != slug]
+    entry = _catalog_entry(slug, gumroad_url)
     prods.append(entry)
     cats["products"] = prods
     cats["updated_at"] = now().strftime("%Y-%m-%d")

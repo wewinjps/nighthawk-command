@@ -382,6 +382,7 @@ footer a{{color:#0f6b4f}}
   {cover}
   <h1 data-slot="title">{title}</h1>
   <p class="lede" data-slot="pain">{pain}</p>
+{audio}
 {ad}
   <section class="card">
     <h2 data-i18n="p_what">이 자료에 들어 있는 것</h2>
@@ -432,6 +433,93 @@ DISCLOSURE = ("대가성 고지 — 이 페이지의 구매 링크는 각 판매
               "구매가 이루어지면 판매 수수료를 받을 수 있습니다. 가격은 확인일 기준입니다.")
 
 
+def _hms(sec) -> str:
+    sec = int(round(float(sec or 0)))
+    h, r = divmod(sec, 3600)
+    m, s2 = divmod(r, 60)
+    return ("%d시간 %d분" % (h, m)) if h else ("%d분 %d초" % (m, s2))
+
+
+def audio_block(p: dict) -> str:
+    """고전 오디오북 — 챕터별 MP3 플레이어 + 7개 언어 문구 + PDF 미리보기.
+    assets/audio/<slug>/tracks_meta.json 이 있을 때만 붙는다(일반 전자책은 빈 문자열).
+    """
+    slug = str(p.get("slug") or "")
+    base = os.path.join(ROOT, "assets", "audio", slug)
+    mp = os.path.join(base, "tracks_meta.json")
+    if not os.path.isfile(mp):
+        return ""
+    try:
+        with open(mp, encoding="utf-8") as f:
+            tm = json.load(f)
+    except Exception:                                        # noqa: BLE001
+        return ""
+    rows = []
+    for t in tm.get("tracks") or []:
+        i = int(t.get("idx", 0)) + 1
+        rows.append('<button type="button" class="trk" data-src="../assets/audio/%s/%s" data-title="%s">'
+                    '<span class="tn">%02d</span><span class="tt">%s</span><span class="td">%s</span></button>'
+                    % (esc(slug), esc(t.get("web", "")), esc(t.get("title", "")), i,
+                       esc(t.get("title", "")), esc(_hms(t.get("duration_s")))))
+    if not rows:
+        return ""
+    tracks_html = "\n".join(rows)
+    ch_n, ch_unit, title_ko = "", "장", ""
+    manp = os.path.join(ROOT, "data", "classics-books", slug, "manifest.json")
+    try:
+        with open(manp, encoding="utf-8") as f:
+            man = json.load(f)
+        title_ko = str(man.get("title_ko") or "")
+        ch_unit = str(man.get("unit") or "장")
+        ch_n = str(man.get("chapters") or "")
+        if not ch_n:
+            bp = os.path.join(ROOT, "assets", "classics", slug, "build.json")
+            if os.path.isfile(bp):
+                ch_n = str((json.load(open(bp, encoding="utf-8")).get("features") or {}).get("chapters") or "")
+    except Exception:                                        # noqa: BLE001
+        pass
+    has_pdf = os.path.isfile(os.path.join(ROOT, "assets", "classics", slug, "book.pdf"))
+    vars_json = esc(json.dumps({"title": title_ko, "ch": ch_n, "unit": ch_unit}, ensure_ascii=False))
+    dur_vars = esc(json.dumps({"dur": _hms(tm.get("duration_s") or 0)}, ensure_ascii=False))
+    pdf_link = ("<a class=\"pv\" href=\"../assets/classics/%s/book.pdf\" target=\"_blank\" rel=\"noopener\" "
+                "data-i18n=\"preview_link\">PDF 미리보기 열기 (원문 대조·요약표 포함)</a>" % esc(slug)) if has_pdf else ""
+    return (
+        '<style>'
+        '.player{background:#0f1a17;color:#e9f2ed;border-radius:16px;padding:14px 14px 10px;margin:14px 0 4px}'
+        '.player h2{font-size:15px;margin:0 0 8px;color:#9fd4b8}'
+        '.player audio{width:100%%;margin:6px 0 8px}'
+        '.trk{display:flex;width:100%%;gap:10px;align-items:center;background:#152521;color:#e9f2ed;'
+        'border:1px solid #1f3a33;border-radius:10px;padding:9px 11px;margin:6px 0;font-size:13.5px;'
+        'text-align:left;cursor:pointer}'
+        '.trk:hover,.trk.on{background:#1d3a32;border-color:#3e7d68}'
+        '.trk .tn{color:#8fc9aa;font-weight:800;min-width:22px}'
+        '.trk .tt{flex:1;font-weight:700}'
+        '.trk .td{color:#9fb8ad;font-size:12px;white-space:nowrap}'
+        '.playnote{font-size:12px;color:#9fb8ad;margin:4px 0 2px}'
+        'a.pv{display:block;font-size:13px;color:#0f6b4f;margin-top:8px}'
+        '</style>'
+        '<div class="player" id="player">'
+        '<h2 data-i18n="audio_title">오디오북 미리듣기 · 전체 재생</h2>'
+        '<audio id="au" controls preload="none" src="../assets/audio/%s/track-01.mp3"></audio>'
+        '<p class="playnote" id="nowplaying" data-i18n="audio_pick">트랙을 누르면 바로 재생됩니다.</p>'
+        '<div id="tracks">%s</div>'
+        '<p class="playnote" data-i18n="audio_note" data-vars=\'%s\'>자연 성우 음성 · MP3 24kHz 모노 48kbps · '
+        'EBU R128 -14 LUFS 정규화 · 총 %s</p>'
+        '</div>'
+        '<section class="card"><h2 data-i18n="story_title">이 책을 읽는 순서</h2>'
+        '<p class="notice" data-i18n="story_body" data-vars=\'%s\'>%s %s%s을 순서대로 읽고, 각 %s 끝의 2026년 실전 해설과 '
+        '오늘 해볼 것 3개를 따라간다. 부록에는 4주 실천 노트, 한눈에 보기, 원문 대조 24문장, 실전 워크시트가 들어 있다.</p>%s</section>'
+        '<script>(function(){var au=document.getElementById("au"),np=document.getElementById("nowplaying");'
+        'var btns=document.querySelectorAll("#tracks .trk");'
+        'function play(b){var src=b.getAttribute("data-src");btns.forEach(function(x){x.classList.remove("on");});'
+        'b.classList.add("on");au.src=src;au.play();if(np){np.textContent=b.getAttribute("data-title");}}'
+        'btns.forEach(function(b){b.addEventListener("click",function(){play(b);});});'
+        'au.addEventListener("ended",function(){var c=document.querySelector("#tracks .trk.on");if(!c)return;'
+        'var n=c.nextElementSibling;if(n&&n.classList.contains("trk")){play(n);}});})();</script>'
+        % (esc(slug), tracks_html, dur_vars, esc(_hms(tm.get("duration_s") or 0)),
+           vars_json, esc(title_ko), esc(ch_n), esc(ch_unit), esc(ch_unit), pdf_link))
+
+
 def build_product_page(p: dict) -> str:
     ld = "\n".join([ld_json({"@context": "https://schema.org", **product_ld(p)}),
                     ld_json(breadcrumb_ld(p)), ld_json(faq_ld(p))])
@@ -447,7 +535,7 @@ def build_product_page(p: dict) -> str:
         value=esc(p.get("value", "")), store=esc(p.get("store", "")), price=esc(price_txt(p)),
         verified=esc(p.get("verified", "")),
         out1=esc(p["outcomes"][0]), out2=esc(p["outcomes"][1] if len(p["outcomes"]) > 1 else ""),
-        disclosure=esc(DISCLOSURE))
+        disclosure=esc(DISCLOSURE), audio=audio_block(p))
 
 
 def _card(p: dict, hero: bool = False) -> str:
