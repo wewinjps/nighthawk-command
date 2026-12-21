@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T01:52:59+09:00",
+  "updated_at": "2026-12-22T02:02:24+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -254,11 +254,11 @@
         ],
         "avg_ms": 8446,
         "ok": 48,
-        "fail": 1895,
+        "fail": 1897,
         "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.025,
         "last_ok_at": "2026-12-19T18:50:48+09:00",
-        "last_at": "2026-12-22T01:45:59+09:00",
+        "last_at": "2026-12-22T01:54:59+09:00",
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
@@ -356,11 +356,11 @@
         ],
         "avg_ms": 26492,
         "ok": 19,
-        "fail": 414,
-        "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+        "fail": 416,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
         "success_rate": 0.044,
         "last_ok_at": "2026-12-19T20:39:33+09:00",
-        "last_at": "2026-12-22T01:44:11+09:00",
+        "last_at": "2026-12-22T01:54:57+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T01:52:59+09:00",
+    "updated_at": "2026-12-22T02:02:24+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1250,7 +1250,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 3,
     "providers": [
       "Aurora",
@@ -1265,22 +1265,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
+      "at": "2026-12-22T01:55:30+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 3,
+      "fused_by": {
+        "key": null
+      },
       "verify_score": null,
       "reality_score": null,
-      "ms": 4192,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 53241,
+      "chars": 1207,
+      "note": "",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 4176
+          "ms": 15759
         }
       ]
     },
@@ -1432,7 +1434,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T01:52:59+09:00",
+    "at": "2026-12-22T02:02:24+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1447,11 +1449,11 @@
     },
     "queue": {
       "direct_live": 12,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 1,
+    "blocked_login": 0,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
@@ -1796,10 +1798,7 @@
   "content": {
     "total": 4,
     "by_category": {
-      "affiliate": 1,
-      "contest": 2,
-      "growth": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
