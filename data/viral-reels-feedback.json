@@ -1,35 +1,35 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T22:29:36+09:00",
+ "generated_at": "2026-12-22T04:33:28+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 3.0,
-   "sample": 15
+   "sample": 25
   },
   "happytree_music": {
-   "median_views": 50.0,
-   "sample": 15
+   "median_views": 59.0,
+   "sample": 23
   },
   "elysian": {
    "median_views": 59.0,
    "sample": 11
   },
   "maeum": {
-   "median_views": 94.0,
-   "sample": 10
+   "median_views": 115.0,
+   "sample": 12
   }
  },
- "rows_with_views": 51,
- "rows_total": 57,
+ "rows_with_views": 71,
+ "rows_total": 101,
  "formula_weights": {
-  "HF01": 0.942,
+  "HF01": 0.953,
   "HF02": 1.201,
   "HF03": 1.0,
   "HF04": 1.25,
   "HF05": 1.0,
   "HF06": 1.25,
   "HF07": 1.0,
-  "HF08": 1.0,
+  "HF08": 0.8,
   "HF09": 1.0,
   "HF10": 1.0,
   "HF11": 1.0,
@@ -54,7 +54,7 @@
    "formula_id": "HF04",
    "name": "결과 선행형",
    "n": 1,
-   "avg_views": 170.0,
+   "avg_views": 167.0,
    "avg_norm": 4.0,
    "win_rate": 1.0,
    "weight": 1.25
@@ -63,7 +63,7 @@
    "formula_id": "HF06",
    "name": "질문 던지기형",
    "n": 1,
-   "avg_views": 195.0,
+   "avg_views": 194.0,
    "avg_norm": 4.0,
    "win_rate": 1.0,
    "weight": 1.25
@@ -72,7 +72,7 @@
    "formula_id": "HF19",
    "name": "공짜 조건형",
    "n": 1,
-   "avg_views": 83.0,
+   "avg_views": 82.0,
    "avg_norm": 4.0,
    "win_rate": 1.0,
    "weight": 1.25
@@ -89,11 +89,20 @@
   {
    "formula_id": "HF01",
    "name": "숫자 약속형",
-   "n": 9,
-   "avg_views": 33.0,
-   "avg_norm": 0.783,
-   "win_rate": 0.222,
-   "weight": 0.942
+   "n": 8,
+   "avg_views": 37.1,
+   "avg_norm": 0.815,
+   "win_rate": 0.25,
+   "weight": 0.953
+  },
+  {
+   "formula_id": "HF08",
+   "name": "비밀 공개형",
+   "n": 2,
+   "avg_views": 0.0,
+   "avg_norm": 0.0,
+   "win_rate": 0.0,
+   "weight": 0.8
   },
   {
    "formula_id": "HF17",
@@ -105,23 +114,44 @@
    "weight": 0.8
   }
  ],
- "length_stats": [],
- "best_length": "21-40s",
+ "length_stats": [
+  {
+   "bucket": "41-60s",
+   "n": 17,
+   "avg_norm": 1.634
+  },
+  {
+   "bucket": "21-40s",
+   "n": 5,
+   "avg_norm": 1.385
+  },
+  {
+   "bucket": ">60s",
+   "n": 27,
+   "avg_norm": 1.366
+  },
+  {
+   "bucket": "<=20s",
+   "n": 9,
+   "avg_norm": 0.96
+  }
+ ],
+ "best_length": "41-60s",
  "hour_stats": [
+  {
+   "hour": 2,
+   "n": 1,
+   "avg_norm": 4.0
+  },
   {
    "hour": 4,
    "n": 1,
-   "avg_norm": 2.457
-  },
-  {
-   "hour": 22,
-   "n": 6,
-   "avg_norm": 2.214
+   "avg_norm": 2.222
   },
   {
    "hour": 23,
    "n": 3,
-   "avg_norm": 2.19
+   "avg_norm": 2.112
   },
   {
    "hour": 21,
@@ -129,9 +159,14 @@
    "avg_norm": 2.0
   },
   {
-   "hour": 20,
-   "n": 3,
-   "avg_norm": 1.862
+   "hour": 5,
+   "n": 1,
+   "avg_norm": 2.0
+  },
+  {
+   "hour": 13,
+   "n": 6,
+   "avg_norm": 1.873
   },
   {
    "hour": 11,
@@ -140,43 +175,43 @@
   },
   {
    "hour": 8,
-   "n": 1,
-   "avg_norm": 1.737
+   "n": 3,
+   "avg_norm": 1.844
+  },
+  {
+   "hour": 22,
+   "n": 10,
+   "avg_norm": 1.722
+  },
+  {
+   "hour": 20,
+   "n": 5,
+   "avg_norm": 1.505
+  },
+  {
+   "hour": 10,
+   "n": 2,
+   "avg_norm": 1.5
   },
   {
    "hour": 19,
-   "n": 12,
-   "avg_norm": 1.516
+   "n": 16,
+   "avg_norm": 1.164
   },
   {
-   "hour": 13,
-   "n": 5,
-   "avg_norm": 1.444
+   "hour": 1,
+   "n": 2,
+   "avg_norm": 0.966
   },
   {
    "hour": 15,
    "n": 1,
-   "avg_norm": 1.0
+   "avg_norm": 0.766
   },
   {
    "hour": 9,
    "n": 5,
-   "avg_norm": 0.715
-  },
-  {
-   "hour": 14,
-   "n": 1,
-   "avg_norm": 0.685
-  },
-  {
-   "hour": 3,
-   "n": 2,
-   "avg_norm": 0.641
-  },
-  {
-   "hour": 1,
-   "n": 1,
-   "avg_norm": 0.553
+   "avg_norm": 0.668
   },
   {
    "hour": 16,
@@ -184,14 +219,24 @@
    "avg_norm": 0.535
   },
   {
+   "hour": 3,
+   "n": 2,
+   "avg_norm": 0.523
+  },
+  {
    "hour": 18,
    "n": 2,
    "avg_norm": 0.5
   },
   {
+   "hour": 14,
+   "n": 1,
+   "avg_norm": 0.451
+  },
+  {
    "hour": 0,
-   "n": 2,
-   "avg_norm": 0.488
+   "n": 4,
+   "avg_norm": 0.285
   },
   {
    "hour": 17,
@@ -200,15 +245,15 @@
   }
  ],
  "best_hours": [
+  2,
   4,
-  22,
   23
  ],
  "category_stats": [
   {
    "category": "ai_tools",
-   "n": 19,
-   "avg_norm": 1.675
+   "n": 30,
+   "avg_norm": 1.606
   },
   {
    "category": "money",
@@ -221,18 +266,23 @@
    "avg_norm": 1.0
   },
   {
-   "category": "health",
-   "n": 5,
-   "avg_norm": 0.701
+   "category": "productivity",
+   "n": 8,
+   "avg_norm": 0.973
   },
   {
-   "category": "productivity",
-   "n": 7,
-   "avg_norm": 0.571
+   "category": "health",
+   "n": 6,
+   "avg_norm": 0.858
+  },
+  {
+   "category": "pop_biz",
+   "n": 1,
+   "avg_norm": 0.164
   },
   {
    "category": "life_tips",
-   "n": 1,
+   "n": 3,
    "avg_norm": 0.0
   }
  ],
@@ -242,11 +292,11 @@
    "channel": "haebom_studio",
    "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
    "hook": "이 문자, 누르면 끝?",
-   "views": 926,
+   "views": 921,
    "norm": 4.0,
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-   "published_at": "2026-12-20T12:38:09+00:00"
+   "published_at": "2026-12-20T12:38:09Z"
   },
   {
    "video_id": "8xFZ2LCop8o",
@@ -257,58 +307,59 @@
    "norm": 4.0,
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
-   "published_at": "2025-10-09T14:59:21+00:00"
+   "published_at": "2025-10-09T14:59:21Z"
+  },
+  {
+   "video_id": "DXlpsQj_S0Q",
+   "channel": "happytree_music",
+   "title": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sleep & Study (비 오는 날)",
+   "hook": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sl",
+   "views": 608,
+   "norm": 4.0,
+   "formula_id": "UNCLASSIFIED",
+   "url": "https://www.youtube.com/shorts/DXlpsQj_S0Q",
+   "published_at": "2023-08-17T17:41:17Z"
   },
   {
    "video_id": "JAnm37hrEr8",
    "channel": "haebom_studio",
    "title": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
    "hook": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
-   "views": 195,
+   "views": 194,
    "norm": 4.0,
    "formula_id": "HF06",
    "url": "https://www.youtube.com/shorts/JAnm37hrEr8",
-   "published_at": "2026-12-20T11:01:26+00:00"
+   "published_at": "2026-12-20T11:01:26Z"
   },
   {
    "video_id": "p8NQPEfZlHM",
    "channel": "haebom_studio",
    "title": "천 년 만에 깨어난 태조 왕건, 신촌 왕건카레에 가다! | 왕건카레 AI 숏폼 #왕건카레AI공모전 #왕건카레",
    "hook": "천 년 만에 깨어난 태조 왕건, 신촌 왕건카레에 가다!",
-   "views": 170,
+   "views": 167,
    "norm": 4.0,
    "formula_id": "HF04",
    "url": "https://www.youtube.com/shorts/p8NQPEfZlHM",
-   "published_at": "2026-12-20T10:41:40+00:00"
-  },
-  {
-   "video_id": "Nomk79wI2LY",
-   "channel": "haebom_studio",
-   "title": "38,000원 화환? 착한전국꽃배달 AI CM송 🎵 #착한전국꽃배달 #AICM송",
-   "hook": "38,000원 화환? 착한전국꽃배달 AI CM송 🎵 #착한전국꽃배달 #AICM송",
-   "views": 83,
-   "norm": 4.0,
-   "formula_id": "HF19",
-   "url": "https://www.youtube.com/shorts/Nomk79wI2LY",
-   "published_at": "2026-12-20T10:36:40+00:00"
+   "published_at": "2026-12-20T10:41:40Z"
   }
  ],
  "recommendations": [
   "우리 채널에서 '결과 선행형'(HF 최상위) 공식이 평균 4.0배 — 다음 기획 가중치 상향",
-  "잘 나온 게시 시간대(KST): 4시, 22시, 23시",
-  "상위 첫 마디: 이 문자, 누르면 끝? / 2025년 10월 9일 / AI 추천 1위, 다 같은 1위일까? #젠랭크 #G"
+  "잘 나온 길이 구간은 41-60s — 대본 길이를 이 구간에 맞춘다",
+  "잘 나온 게시 시간대(KST): 2시, 4시, 23시",
+  "상위 첫 마디: 이 문자, 누르면 끝? / 2025년 10월 9일 / Heavy Rain for 5 Hours • Coz"
  ],
  "rule": "우리 채널 영상의 실제 조회수·반응만 학습한다. 남의 영상 지표는 가져오지 않는다.",
  "source_status": {
   "youtube_rss:haebom_studio": 15,
-  "youtube_api:haebom_studio": "키 없음(YOUTUBE_CLIENT_ID·YOUTUBE_REFRESH_TOKEN)",
+  "youtube_api:haebom_studio": 25,
   "youtube_rss:happytree_music": 15,
-  "youtube_api:happytree_music": "키 없음(YOUTUBE_CLIENT_ID·YOUTUBE_REFRESH_TOKEN_HAPPYTREE)",
+  "youtube_api:happytree_music": 23,
   "youtube_rss:elysian": 11,
-  "youtube_api:elysian": "키 없음(YOUTUBE_CLIENT_ID·YOUTUBE_REFRESH_TOKEN_ELYSIAN)",
-  "youtube_rss:maeum": 10,
-  "youtube_api:maeum": "키 없음(YOUTUBE_CLIENT_ID·YOUTUBE_REFRESH_TOKEN_MAEUM)",
-  "instagram_graph": "키 없음(META_ACCESS_TOKEN·IG_USER_ID)",
-  "ledger": 23
+  "youtube_api:elysian": "키 없음(YOUTUBE_REFRESH_TOKEN_ELYSIAN)",
+  "youtube_rss:maeum": 12,
+  "youtube_api:maeum": 12,
+  "instagram_graph": 25,
+  "ledger": 26
  }
 }
