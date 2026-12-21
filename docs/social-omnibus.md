@@ -84,7 +84,7 @@ scripts/social_comment_engine.py  PART A(내 채널 맞춤 답글·고정 CTA �
 ```
 
 ### 흐름
-1. `social_dispatch.publish_youtube()` 또는 `yt_channels.publish()` 가 업로드 성공 시
+1. `social_dispatch.publish_youtube()` · `yt_channels.publish()` · `maeum_queue.process()` · TOP50 쇼츠가 업로드 성공 시
    `sns_omnibus.register_from_video()` 를 호출 → mp4를 `reels/omni-*.mp4` 로 복사하고 대기열에 등록
    (같은 회차 커밋에 포함 → 다음 옴니버스 회차가 공개 URL `SITE/reels/…` 확보).
    ※ Haebom Studio 는 공모전 출품작 전용이라 옴니버스 등록에서 제외(마음백과·해피트리·Elysian·social_dispatch 만).
