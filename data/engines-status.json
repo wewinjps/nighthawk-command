@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-21T23:59:01+09:00",
+  "updated_at": "2026-12-22T00:09:13+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -278,7 +278,7 @@
         "region": "미국",
         "model": "gemini-flash-latest",
         "tier": 2,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -296,9 +296,9 @@
         "probe_ms": 4808,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -937.0,
-        "rank": 26,
+        "health": "자동 강등",
+        "score": -1187.0,
+        "rank": 27,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -312,7 +312,7 @@
         "region": "미국",
         "model": "gemini-3.8-flash",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -330,8 +330,8 @@
         "probe_ms": 4304,
         "probe_at": "2026-12-13T07:15:16+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -1653.9,
+        "health": "자동 강등",
+        "score": -1903.9,
         "rank": 31,
         "speed_ms": 13434,
         "actor": "나이트",
@@ -380,7 +380,7 @@
         "region": "미국",
         "model": "gemma-4-26b-a4b-it",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -398,8 +398,8 @@
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
-        "health": "불안정",
-        "score": -1025.7,
+        "health": "자동 강등",
+        "score": -1275.7,
         "rank": 28,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -414,7 +414,7 @@
         "region": "미국",
         "model": "gemma-4-31b-it",
         "tier": 3,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -432,8 +432,8 @@
         "probe_ms": 0,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": false,
-        "health": "불안정",
-        "score": -3096.4,
+        "health": "자동 강등",
+        "score": -3346.4,
         "rank": 32,
         "speed_ms": 34358,
         "actor": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -651.6,
-        "rank": 24,
+        "rank": 23,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -576,7 +576,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "tier": 2,
-        "class": "heavy",
+        "class": "light",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -592,9 +592,9 @@
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -587.3,
-        "rank": 23,
+        "health": "자동 강등",
+        "score": -837.3,
+        "rank": 24,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -690,7 +690,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -970.8,
-        "rank": 27,
+        "rank": 26,
         "speed_ms": 17098,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 6534,
-        "ok": 74,
+        "avg_ms": 6577,
+        "ok": 75,
         "fail": 61,
         "last_error": "",
-        "success_rate": 0.548,
-        "last_ok_at": "2026-12-21T02:30:32+09:00",
-        "last_at": "2026-12-21T02:30:32+09:00",
+        "success_rate": 0.551,
+        "last_ok_at": "2026-12-22T00:00:23+09:00",
+        "last_at": "2026-12-22T00:00:23+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "양호",
-        "score": 520.4,
+        "score": 517.8,
         "rank": 10,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1064,11 +1064,11 @@
       "groq-gptoss-safeguard",
       "groq-allam-2-7b",
       "openrouter-lfm3",
-      "openrouter-nemotron35-vl",
       "openrouter-auto-free",
+      "openrouter-nemotron35-vl",
       "openrouter-nemotron3-ultra",
-      "gemini-flash-latest",
       "openrouter-flint",
+      "gemini-flash-latest",
       "gemini-gemma-4-26b",
       "gemini-37-flash",
       "gemini-36-flash",
@@ -1094,11 +1094,11 @@
         "groq-gptoss-safeguard",
         "groq-allam-2-7b",
         "openrouter-lfm3",
-        "openrouter-nemotron35-vl",
         "openrouter-auto-free",
+        "openrouter-nemotron35-vl",
         "openrouter-nemotron3-ultra",
-        "gemini-flash-latest",
         "openrouter-flint",
+        "gemini-flash-latest",
         "gemini-gemma-4-26b",
         "gemini-37-flash",
         "gemini-36-flash",
@@ -1123,8 +1123,8 @@
           "cf-llama33-70b",
           "openrouter-muse-ember",
           "groq-gptoss-120b",
-          "openrouter-nemotron35-vl",
           "openrouter-auto-free",
+          "openrouter-nemotron35-vl",
           "openrouter-nemotron3-ultra",
           "gemini-flash-latest",
           "gemini-36-flash"
@@ -1144,15 +1144,10 @@
           "cf-llama33-70b",
           "openrouter-muse-ember",
           "groq-gptoss-120b",
-          "openrouter-nemotron35-vl",
           "openrouter-nemotron3-ultra",
-          "gemini-flash-latest",
           "openrouter-flint",
-          "gemini-gemma-4-26b",
           "gemini-37-flash",
-          "gemini-36-flash",
-          "gemini-38-flash",
-          "gemini-gemma-4-31b"
+          "gemini-36-flash"
         ],
         "light": [
           "cf-llama31-8b",
@@ -1165,18 +1160,23 @@
           "groq-gptoss-safeguard",
           "groq-allam-2-7b",
           "openrouter-lfm3",
-          "openrouter-auto-free"
+          "openrouter-auto-free",
+          "openrouter-nemotron35-vl",
+          "gemini-flash-latest",
+          "gemini-gemma-4-26b",
+          "gemini-38-flash",
+          "gemini-gemma-4-31b"
         ],
         "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
-        "heavy_count": 13,
-        "light_count": 11
+        "heavy_count": 8,
+        "light_count": 16
       },
       "fastest": {
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
       "avg_success_rate": 0.326,
-      "healthy": 23,
+      "healthy": 18,
       "live": 24,
       "top5": [
         {
@@ -1187,8 +1187,8 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 520.4,
-          "ms": 6083,
+          "score": 517.8,
+          "ms": 6152,
           "rate": 0.825
         },
         {
@@ -1214,7 +1214,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-21T23:59:02+09:00",
+    "updated_at": "2026-12-22T00:09:13+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1254,7 +1254,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 13,
+    "heavy_brains": 8,
     "providers": [
       "Aurora",
       "Cloudflare",
@@ -1438,7 +1438,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-21T23:59:02+09:00",
+    "at": "2026-12-22T00:09:13+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1477,7 +1477,7 @@
       "필터",
       "발행"
     ],
-    "missing": 498,
+    "missing": 499,
     "sample": [
       {
         "file": "live-published.json",
@@ -1788,7 +1788,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 128,
+      "pages": 129,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1800,9 +1800,12 @@
     "deals": "https://wewinjps.github.io/nighthawk-command/deals/index.html"
   },
   "content": {
-    "total": 1,
+    "total": 4,
     "by_category": {
-      "total": 0
+      "content": 2,
+      "coupang": 1,
+      "contest": 1,
+      "total": 4
     }
   },
   "rules": [
