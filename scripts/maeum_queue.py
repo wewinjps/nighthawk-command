@@ -287,6 +287,19 @@ def process(live: bool = False, only_id: str = "") -> dict:
                  url=r.get("url") or "", source=str(it.get("id") or ""))
     except Exception as exc:                                    # noqa: BLE001 - 장부 실패가 업로드를 되돌리지 않는다
         print(f"[maeum_queue] guard record 실패: {type(exc).__name__}: {exc}", file=sys.stderr)
+    # 2026-12-21(#57009): 한 번 만든 영상을 전 채널로 — 마음백과 숏폼을 옴니버스 대기열에 넘긴다.
+    #   (yt-channels.yml 커밋 단계가 reels/omni-*.mp4·대기열을 함께 올려 다음 옴니버스 회차가 인스타 릴스·틱톡/X 큐로 분배)
+    try:
+        import sns_omnibus as OMNI
+        OMNI.register_from_video(
+            ver.get("path") or "", title=m["title"], caption=m["title"],
+            hashtags=m.get("hashtags") or [], theme="books", brand="maeum", aspect="9:16",
+            source="maeum_queue", source_id=f"mq:{it.get('id')}:{r.get('video_id')}",
+            done={"youtube": {"ok": True, "url": r.get("url") or "", "video_id": r.get("video_id") or ""}},
+            keyword=str(sc.get("title") or m["title"]), language="ko",
+            localizations=m.get("localizations") or None)
+    except Exception as exc:                                    # noqa: BLE001 - 옴니버스 등록 실패가 업로드를 되돌리지 않는다
+        print(f"[maeum_queue] 옴니버스 등록 실패(계속): {type(exc).__name__}: {exc}", file=sys.stderr)
     it["status"] = "업로드 완료"
     it["url"] = r.get("url") or ""
     it["video_id"] = r.get("video_id") or ""

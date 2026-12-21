@@ -1277,10 +1277,21 @@ def publish_top50_short(privacy: str = "public", dry: bool = False) -> dict:
     save(LEDGER, ledger)
     if not up.get("ok"):
         return {"ok": False, "stage": "업로드", "error": rec["error"], "checks": rc["checks"]}
+    # 2026-12-21(#57009): TOP50 쇼츠도 한 번 만든 영상 → 전 채널 분배 대상(옴니버스).
+    try:
+        import sns_omnibus as OMNI
+        OMNI.register_from_video(
+            short["path"], title=title, caption=desc, hashtags=["#구독료", "#구독정리", "#가계부", "#재테크"],
+            theme="money", brand="moneyarchivelab", aspect="9:16", source="social_dispatch:top50",
+            source_id=f"sd:top50:{up.get('video_id')}",
+            done={"youtube": {"ok": True, "url": up.get("url"), "video_id": up.get("video_id")}},
+            keyword="구독료 점검", language="ko")
+    except Exception as exc:                              # noqa: BLE001 - 옴니버스 등록 실패가 업로드를 되돌리지 않는다
+        print(f"[social] 옴니버스 등록 실패(top50·계속): {type(exc).__name__}: {exc}")
     # 하루 보고(kind:실행) + 한도 장부 기록 — 대시보드 게시·제출 완료가 오른다.
     try:
         import pending_publish as PP
-        PP._record_daily({"id": "top50-subs-check", "platform": "유튜브 쇼츠(TOP50)",
+        PP._record_daily({"id": "top50-subs-check", "platform": "유튜브 쇼츠(TOP50)", 
                           "title": title, "publish_url": up.get("url"),
                           "actor": "피클", "made_by": "나이트", "done_at": _iso()})
     except Exception as exc:                              # noqa: BLE001
