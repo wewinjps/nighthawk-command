@@ -47,7 +47,7 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
          "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine",
-         "free_hub_client", "contest_echo", "contest_judge"]
+         "free_hub_client", "contest_echo", "contest_judge", "revenue_centers"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -476,6 +476,39 @@ def check_revenue_desk() -> dict:
                 "note": f"검사 중 오류: {type(exc).__name__}: {exc}"[:160]}
 
 
+def check_revenue_centers() -> dict:
+    """🏢 10개 무인수익센터 · 1,000개 업무 파이프라인 검사 (2026-12-22).
+
+    카탈로그 1,000개(10센터×100) · 공개 스냅샷 data/revenue-centers.json 이 있으면 스키마와
+    금칙(내부 메모 note 미저장) 확인. 스냅샷이 아직 없으면 경고만(차단 아님).
+    """
+    try:
+        sys.path.insert(0, HERE)
+        import revenue_centers as RC
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "10개 무인수익센터 · 1천 업무", "ok": True, "warning": True,
+                "note": f"검사기 사용 불가: {type(exc).__name__}"}
+    try:
+        cat = RC.catalog()
+        tasks = sum(int(c.get("task_count") or 0) for c in cat.get("centers") or [])
+        if len(cat.get("centers") or []) != 10 or tasks != 1000:
+            return {"name": "10개 무인수익센터 · 1천 업무", "ok": False,
+                    "note": f"카탈로그 이상: 센터 {len(cat.get('centers') or [])} · 업무 {tasks}"}
+        if not os.path.exists(RC.STATE_PATH):
+            return {"name": "10개 무인수익센터 · 1천 업무", "ok": True, "warning": True,
+                    "note": "data/revenue-centers.json 없음 — 다음 스캔 회차가 만듭니다(차단 아님) · 카탈로그 1,000개 확인"}
+        doc = json.load(open(RC.STATE_PATH, encoding="utf-8"))
+        opps = doc.get("opportunities") or {}
+        leaks = [k for k, v in opps.items() if isinstance(v, dict) and "note" in v]
+        awaiting = sum(1 for v in opps.values() if isinstance(v, dict) and v.get("status") == "awaiting_approval")
+        return {"name": "10개 무인수익센터 · 1천 업무", "ok": not leaks, "leaks": leaks[:5],
+                "note": (f"카탈로그 {tasks}개 · 기회 {len(opps)}건 · 정예 {len(doc.get('elite_ids') or [])} · "
+                         f"승인대기 {awaiting} · 내부 메모 노출 {len(leaks)}건")}
+    except Exception as exc:                             # noqa: BLE001
+        return {"name": "10개 무인수익센터 · 1천 업무", "ok": False,
+                "note": f"검사 중 오류: {type(exc).__name__}: {exc}"[:160]}
+
+
 def check_top50() -> dict:
     """현재 카드가 TOP50 테마에 닿는지 — 경고만 남긴다(차단 아님)."""
     try:
@@ -693,7 +726,7 @@ def run(repair: bool = True, strict: bool = False) -> dict:
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
               check_engine_routing(), check_pending_dedupe(), check_viral_reels(), check_sns_omnibus(),
-              check_yt_compliance()]
+              check_yt_compliance(), check_revenue_centers()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

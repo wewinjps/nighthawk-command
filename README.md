@@ -547,3 +547,19 @@ python3 scripts/test_parallel_speedup.py --n 6   # 카드 6장 순차 vs 병렬(
 - 직결 지점: `contest_judge.default_judge_panel`(에코 1순위 → factory_engines 폴백) · `judge_review`(audit·ready·final_candidate 부착) · `pending_publish`(검수 미달·95점 미만은 승인대기 금지) · `dawn_contests --echo-plan/--echo-produce` · `production_bank._focus_card`(제작 카드에 에코 기획·초안 반영 — GitHub Actions 자동 ON, `NH_CONTEST_ECHO_DRAFT` 로 강제) · `contest_scout`(발굴 후보 1차 검증, `NH_CONTEST_ECHO_SCOUT`, 기본 ON).
 - 워크플로 env: `autopilot.yml` · `yt-channels.yml` 에 이미 있는 `FREE_HUB_URL` · `FREE_HUB_TOKEN`(Secrets)을 그대로 쓴다(워크플로 YAML 은 GitHub App workflows 권한이 없어 수정하지 않음 · 추가 env 불필요 — 에코 스위치 기본값 ON, 초안 훅은 GitHub Actions 에서 자동 ON).
 - 검증: `python3 scripts/test_contest_echo_wiring.py` (네트워크 0) · `python3 scripts/contest_echo.py --selftest` · `python3 scripts/test_free_hub_wiring.py` · `python3 scripts/test_contest_judge_llm.py`.
+
+## 🏢 10개 무인수익센터 · 1,000개 업무 파이프라인 (2026-12-22 · #57369)
+
+「CAPTAIN AI — 10개 무인수익센터 / 1,000개 자동화 업무 설계」를 나이트호크 공장에서 도는 엔진으로 옮겼다.
+
+- **`scripts/revenue_centers.py`** — WORLD SCANNER → OPPORTUNITY DB → 수익성 Scoring →
+  10개 센터 Queue(정예 10~30) → 다중 검수(Critic1·Critic2·법/권리·ROI) → 90/95 게이트 →
+  대표 승인함(승인/보완/반려) → 실제 현금 매출(verified만 `actual_revenue`) → 학습.
+  · `data/revenue-centers-catalog.json` = **10센터 × 100 = 1,000개 업무** (1센터 공모전 · 2센터 공공조달 · 3센터 B2B 자동화 · 4센터 콘텐츠·미디어 · 5센터 전자상거래 · 6센터 데이터·정보상품 · 7센터 제휴·리드·영업 · 8센터 디지털 제품 · 9센터 글로벌 · 10센터 컨트롤타워).
+  · 실데이터 소스(0원·무료): `data/dawn-contests.json`(공모전 카드) · presignal 나라장터 공개 목록(환경변수 `DATA_GO_KR_SERVICE_KEY` 있으면 공식 API) · `data/yt-shorts-queue.json` · `data/ig-reels-queue.json` · 나머지 센터는 카탈로그 기준 후보(추정 표시).
+  · **통합 품질 게이트** `quality_gate(kind, payload)` — `contest_echo.audit_card`(90/95) · `marketing_audit.audit_text`(64항목) · `viral_reels_engine.score_script`(26후킹·하드게이트) · `yt_channels.copy_gate`·`diversity_gate`(53항목·다양성) 직결.
+  · 비용 0원(`ai_cost` 기본 0) · 선생산 금지(점수화 상위만) · 지어낸 실적 금지(actual은 verified만) · 공개 저장소이므로 `data/revenue-centers.json` 에 내부 메모(note) 미기록.
+  · 센터 ↔ 🌊 에코 허브 1:1: 1센터=에코2호(새벽엔진) · 2센터=에코6호(믿음 AI) · 3센터=에코5호(대빵 AI) · 4센터=에코1호(유튜브·SNS) · 5센터=에코10호(마트팝 프로) · 6센터=에코9호(돈줄스캐너) · 7센터=에코7호(나이트호크) · 8센터=에코3호(디지털 제품) · 9센터=에코8호(세계) · 10센터=에코4호(캡틴 AI).
+- 실행: `python3 scripts/revenue_centers.py --selftest` · `--scan --offline` · `--status` · `--decide <id> approved|revise|rejected` · `--revenue <id> <원> --verified`
+- 시험: `python3 scripts/test_revenue_centers.py` (네트워크 0 · 6 tests) · preflight 체크 `10개 무인수익센터 · 1천 업무` 추가.
+- 관제 API(돈줄서버): `/api/aurora/centers`(관리자) · `/api/aurora/centers/public` · `/api/aurora/centers/scan` · `/api/aurora/centers/<id>/decision` · `/api/aurora/centers/<id>/revenue` · `/api/aurora/echo-fleet` · 본사 홈 `captain-command/hq.html`.
