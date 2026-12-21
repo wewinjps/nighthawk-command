@@ -880,8 +880,16 @@ def publish_pending(live: bool = False, max_n: int = 1, day: str | None = None,
            "preview": [], "queue": len(items), "total": len(items), "ready": threads_ready()}
     if not threads_ready():
         res["reason"] = "THREADS_ACCESS_TOKEN·THREADS_USER_ID 미연결 — 1클릭 큐로 생성(자동 게시 안 함)"
-        write_queue_md(q, now_dt=now_dt)
-        sync_omnibus_board(q)
+        # 이미 오늘 큐가 파일로 있으면 다시 쓰지 않는다(30분 회차마다 갱신 시각만 바뀌는 churn 방지).
+        # 새 날짜·파일 유실일 때만 생성한다(ensure_day 가 새 날짜는 이미 기록한다).
+        board_txt = ""
+        if os.path.exists(OMNIBUS_BOARD):
+            with open(OMNIBUS_BOARD, encoding="utf-8") as f:
+                board_txt = f.read()
+        if not os.path.exists(QUEUE_MD):
+            write_queue_md(q, now_dt=now_dt)
+        if MARK_START not in board_txt:
+            sync_omnibus_board(q)
         return res
     res["mode"] = "auto"
     if live and os.path.exists(PAUSE_PATH):
