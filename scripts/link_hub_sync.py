@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "link-hub-products.json"
 CAPTIONS = ROOT / "data" / "link-hub-captions.md"
 REEL_PACK = ROOT / "data" / "coupang-reel-pack.json"
+POPULARITY_BOARD = ROOT / "data" / "coupang-v2-board.json"
 DEFAULT_OUT = Path(os.environ.get("LINK_HUB_ITEMS", str(ROOT.parent / "captain-command" / "links" / "items.json")))
 
 KST = timezone(timedelta(hours=9))
@@ -61,10 +62,20 @@ PUBLIC_ITEM_FIELDS = (
 
 ACCOUNT = {
     "tiktok": "@dangahunter_kr",
+    "brand_position": ("당아헌터 = 인터넷에서 살 만한 상품을 AI가 찾아주는 쇼핑 발견 채널 / "
+                       "번호 검색형 쇼핑 엔진"),
     "profile_link_current": "https://litt.ly/moneyarchivelab",
     "profile_link_new": "https://wewinjps.github.io/captain-command/links/",
-    "profile_name_suggest": "꿀팁노트",
-    "profile_bio_suggest": "영상 속 👆N번 아래 링크에서 번호 검색!",
+    "profile_name_suggest": "당아헌터 · 살 만한 것만",
+    "profile_bio_suggest": ("인터넷에서 살 만한 상품을 AI가 찾아 알려드려요. "
+                            "영상 속 번호(예: 06)를 프로필 링크 검색창에 넣으면 바로 나와요. "
+                            "이 채널의 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. "
+                            "(쿠팡 파트너스 활동)"),
+    "profile_bio_short": ("살 만한 것만 AI가 찾아요 · 번호 검색 쇼핑 · "
+                          "제휴 링크 구매 시 수수료 제공(쿠팡 파트너스)"),
+    "legacy_video_policy": ("기존 @dangahunter_kr 주방세제 영상 1개는 삭제하지 않고 비공개 유지한다"
+                            " (2026-12-22 #58309) — 새 번호 검색형 쇼핑 엔진 실가동을 확인한 뒤 "
+                            "폐기 여부를 다시 판단한다."),
     "note": ("틱톡 프로필 클릭 링크는 계정에 로그인해야 바꿀 수 있다. "
              "한국 틱톡 일반 계정은 팔로워 1,000명 미만이면 프로필 클릭 링크가 열리지 않을 수 있으니 "
              "소개글에 URL 텍스트를 함께 적고, 인스타그램 프로필 링크에도 같은 허브 URL을 넣는다. "
@@ -174,10 +185,35 @@ def validate(src: dict) -> tuple:
     return errs, warns
 
 
+def load_popularity() -> dict:
+    """🔥 쿠팡 수익공장 V2 보드의 인기순(popularity_ranking)을 허브 정렬용으로 읽는다.
+
+    2026-12-22 #58334 "판매는 인기순으로" — 초기에는 추정 인기순, 실판매 데이터가 쌓이면
+    엔진이 실판매 인기순으로 자동 승격한다(허브는 그 값을 그대로 표시만 한다).
+    """
+    try:
+        doc = json.loads(POPULARITY_BOARD.read_text(encoding="utf-8"))
+    except Exception:                                      # noqa: BLE001 - 보드 없어도 번호순으로 동작
+        return {}
+    out = {}
+    for p in (doc.get("popularity_ranking") or []):
+        try:
+            out[int(p.get("product_id"))] = p
+        except Exception:                                  # noqa: BLE001
+            continue
+    return out
+
+
 def public_items(src: dict) -> list:
+    pop = load_popularity()
     out = []
     for it in src.get("items") or []:
         o = {k: it[k] for k in PUBLIC_ITEM_FIELDS if k in it and it[k] is not None}
+        p = pop.get(int(it.get("id") or 0))
+        if p:
+            o["popularity_rank"] = p.get("popularity_rank")
+            o["popularity_score"] = p.get("popularity_score")
+            o["sort_basis"] = p.get("sort_basis") or "초기 추정 인기순(실측 아님)"
         out.append(o)
     return out
 
@@ -297,8 +333,14 @@ def render_md(src: dict, pack: dict) -> str:
         a(f"- [ ] {c}")
     a("")
     a("### 계정 메모 — 틱톡 `@dangahunter_kr`")
+    a(f"- **브랜드 포지션**: {ACCOUNT['brand_position']}")
+    a(f"- **이름 제안**: {ACCOUNT['profile_name_suggest']}")
+    a(f"- **소개글(안)**: {ACCOUNT['profile_bio_suggest']}")
+    a(f"- **짧은 소개(안)**: {ACCOUNT['profile_bio_short']}")
     a(f"- 현재 프로필 링크: `{ACCOUNT['profile_link_current']}` → **`{ACCOUNT['profile_link_new']}` 로 교체**한다.")
-    a(f"- 이름 제안: **{ACCOUNT['profile_name_suggest']}** · 소개글 제안: **{ACCOUNT['profile_bio_suggest']}**")
+    a(f"- **기존 영상 방침**: {ACCOUNT['legacy_video_policy']}")
+    a("- **번호 검색 호환**: `6` · `06` · `0006` 어떤 형식으로 입력해도 같은 번호로 바로 매칭(앞자리 0 정규화 · `0001~9999` 확장 호환).")
+    a("- **허브 기본 정렬**: 인기순(기본) / 번호순 / 할인순 토글 — 기본 인기순은 실제 판매 데이터가 쌓이면 자동으로 실판매 인기순으로 승격된다.")
     a("- " + ACCOUNT["note"])
     a("- 실제 틱톡 앱 게시물 삭제·프로필 수정은 **계정 로그인/인증이 필요**하므로 자동으로 됐다고 보고하지 않는다.")
     a("")

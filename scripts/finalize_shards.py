@@ -1141,6 +1141,26 @@ def main() -> int:
     except Exception as _fs_exc:                               # noqa: BLE001 - 보드 실패로 회차를 멈추지 않는다
         print(f"[finalize] ⚙️ 스필오버 보드 생략: {type(_fs_exc).__name__}: {_fs_exc}")
 
+    # ── 🔥 쿠팡 수익공장 V2 — ACTUAL COMMISSION 폐쇄형 학습 루프 (2026-12-22 #58293·#58309·#58334) ──
+    #   상품 → 10앵글 콘텐츠(180개) → QA → 인기순 렌더 큐 → 번호 허브 → 쿠팡 클릭 → 실제 커미션 → 승자 복제.
+    #   18종×10앵글 180원본 · 인기순 추정(실판매 발생 시 자동 승격) · Winner(cold_start) →
+    #   data/coupang-v2-board.json (본사 홈피 captain-command/hq.html 이 읽는다 · 아래 _push 로 함께 커밋된다).
+    #   실측 0원 유지 — 실제 주문·커미션은 쿠팡파트너스 리포트 --import-report 로만 들어온다.
+    #   실패해도 회차는 계속 간다.
+    try:
+        import coupang_revenue_engine as CRE
+        _cv2_paths = {"products": CRE.PRODUCTS_PATH, "matrix": CRE.MATRIX_PATH,
+                      "content": CRE.CONTENT_PATH, "db": CRE.DB_PATH,
+                      "winners": CRE.WINNERS_PATH, "board": CRE.BOARD_PATH}
+        _cv2 = CRE.run_build(_cv2_paths, write=True)
+        _ck = _cv2["board"].get("kpi") or {}
+        print(f"[finalize] 🔥 쿠팡 수익공장 V2 — 콘텐츠 {len(_cv2['contents'])}개 · QA {_ck.get('passed_qa', 0)} · "
+              f"중복 {_ck.get('dup_flagged', 0)} · 렌더 큐 {_ck.get('render_queued', 0)} · "
+              f"winners {_cv2['winners'].get('status')} · 실커미션 {_ck.get('commission_krw', 0)}원 "
+              f"· 정렬 {_cv2['board'].get('sort_mode')}")
+    except Exception as _cv2_exc:                               # noqa: BLE001 - 보드 실패로 회차를 멈추지 않는다
+        print(f"[finalize] 🔥 쿠팡 수익공장 V2 생략: {type(_cv2_exc).__name__}: {_cv2_exc}")
+
     _push("최종")
 
     # ── 📦 내 상품 보완 요청 → 재발행 큐 (2026-12-16 대표 지시 #41363 · #41387) ──────────

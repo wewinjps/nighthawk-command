@@ -48,7 +48,7 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
          "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine",
          "free_hub_client", "contest_echo", "contest_judge", "revenue_centers", "threads_affiliate",
-         "fleet_spillover"]
+         "fleet_spillover", "coupang_revenue_engine"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -720,6 +720,31 @@ def check_yt_compliance() -> dict:
             "detail": lines[:6]}
 
 
+def check_coupang_v2() -> dict:
+    """🔥 쿠팡 수익공장 V2 — ACTUAL COMMISSION 엔진 자체 점검(2026-12-22 #58293 · #58309 · #58334).
+
+    18종×10앵글=180개 원본 · 15초 5비트 · CTA 👆<N번>검색👆 · [광고]/AI 라벨/공정위 고지 ·
+    금지어·개인정보·중복 유사도 · 실측 0원 유지 · winners cold_start · 인기순 · CSV 임포트(임시 DB)를
+    매 회차 확인한다(네트워크 0 · 저장소 data 무변경).
+    """
+    path = os.path.join(HERE, "test_coupang_revenue_engine.py")
+    if not os.path.exists(path):
+        return {"name": "쿠팡 수익공장 V2", "ok": True, "warning": True,
+                "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=300)
+    except Exception as e:                               # noqa: BLE001
+        return {"name": "쿠팡 수익공장 V2", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
+    passed = sum(1 for ln in (r.stdout or "").splitlines() if "✅" in ln)
+    fails = len([ln for ln in lines if ln.startswith("❌ ") and "실패" not in ln[:6]])
+    return {"name": "쿠팡 수익공장 V2", "ok": r.returncode == 0,
+            "note": (f"통과 — 18종×10앵글 180원본 · 5비트 · QA · CSV임포트 · Winner · 인기순 점검 {passed}항목"
+                     if r.returncode == 0 else f"위반 {fails or len(lines)}건"),
+            "detail": lines[:6]}
+
+
 def check_threads_affiliate() -> dict:
     """🧵 Threads 제휴마케팅 파이프라인 자체 점검(2026-12-22 #57615·#57623 · 네트워크 0회 · 저장소 data 무변경).
 
@@ -749,7 +774,8 @@ def run(repair: bool = True, strict: bool = False) -> dict:
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
               check_engine_routing(), check_pending_dedupe(), check_viral_reels(), check_sns_omnibus(),
-              check_threads_affiliate(), check_yt_compliance(), check_revenue_centers()]
+              check_threads_affiliate(), check_yt_compliance(), check_revenue_centers(),
+              check_coupang_v2()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

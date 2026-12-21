@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T07:57:45+09:00",
+ "generated_at": "2026-12-22T08:04:58+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,24 +13,24 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 161,
+   "checked": 163,
    "bad": [],
-   "note": "161개 파일 중 문법 오류 0건"
+   "note": "163개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
    "ok": true,
    "bad": [],
-   "note": "핵심 10개 · 추가 29개 → 실패 0건(핵심 0건)"
+   "note": "핵심 10개 · 추가 30개 → 실패 0건(핵심 0건)"
   },
   {
    "name": "JSON 파싱·복구",
    "ok": true,
-   "checked": 142,
+   "checked": 146,
    "bad": [],
    "repaired": [],
    "missing": [],
-   "note": "142개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
+   "note": "146개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
   },
   {
    "name": "스키마(필수 키)",
@@ -170,8 +170,14 @@
    "ok": true,
    "leaks": [],
    "note": "카탈로그 1000개 · 기회 68건 · 정예 30 · 승인대기 25 · 내부 메모 노출 0건"
+  },
+  {
+   "name": "쿠팡 수익공장 V2",
+   "ok": true,
+   "note": "통과 — 18종×10앵글 180원본 · 5비트 · QA · CSV임포트 · Winner · 인기순 점검 41항목",
+   "detail": []
   }
  ],
- "elapsed_ms": 19731,
+ "elapsed_ms": 13099,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
