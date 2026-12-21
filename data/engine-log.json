@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T04:23:05+09:00",
+  "updated_at": "2026-12-22T04:51:22+09:00",
   "items": [
+    {
+      "at": "2026-12-22T04:51:22+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 4402,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-22T04:51:17+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 7159,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-22T04:51:13+09:00",
+      "engine": "gemini-37-flash",
+      "ok": false,
+      "ms": 3565,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-22T04:51:09+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 15986,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-22T04:23:05+09:00",
       "engine": "aurora-gateway",
@@ -3564,42 +3600,6 @@
       "ms": 6909,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T09:14:35+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 5592,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:52:51+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 818,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:52:51+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 1343,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T08:52:50+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 1986,
-      "err": "",
-      "quality": "",
       "stage": "gen"
     }
   ]
