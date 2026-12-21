@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T02:02:23+09:00",
+  "updated_at": "2026-12-22T02:10:16+09:00",
   "run": {
-    "id": "50851879680",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50851879680",
+    "id": "50853878071",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50853878071",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -30,7 +30,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-22T02:00:11+09:00",
+      "last_at": "2026-12-22T02:09:42+09:00",
       "note": "",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -46,7 +46,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-22T02:00:11+09:00",
+      "last_at": "2026-12-22T02:09:42+09:00",
       "note": "",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -62,7 +62,7 @@
       "ok": true,
       "count": 2,
       "target": 0,
-      "last_at": "2026-12-22T02:00:10+09:00",
+      "last_at": "2026-12-22T02:09:29+09:00",
       "note": "2건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -78,7 +78,7 @@
       "ok": true,
       "count": 1,
       "target": 0,
-      "last_at": "2026-12-22T02:00:09+09:00",
+      "last_at": "2026-12-22T02:09:30+09:00",
       "note": "1건",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-22T02:00:08+09:00",
+      "last_at": "2026-12-22T02:09:37+09:00",
       "note": "",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -106,12 +106,12 @@
       "owner": "나이트호크",
       "stage": "finalize(social_dispatch) → crosspost(페이스북·스레드·인스타)",
       "track": "",
-      "state": "대기",
-      "ok": false,
-      "count": 0,
+      "state": "완료",
+      "ok": true,
+      "count": 2,
       "target": 1,
-      "last_at": "",
-      "note": "오늘 게시 0건 — 후보·한도 확인",
+      "last_at": "2026-12-22T02:06:39+09:00",
+      "note": "오늘 게시 2건 (facebook 1, instagram 1)",
       "next": "funding",
       "handoff": "병렬 동시 실행 — funding와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -126,7 +126,7 @@
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-22T02:00:06+09:00",
+      "last_at": "2026-12-22T02:09:38+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -208,26 +208,19 @@
       "pop": 0,
       "seo": 3
     },
-    "queued_external": 2,
-    "queued_needs_login": 2,
+    "queued_external": 1,
+    "queued_needs_login": 1,
     "blocked_for_pickle": 0,
     "posted_today": 8,
-    "done_queue_today": 23,
+    "done_queue_today": 24,
     "direct_live_today": 7,
-    "sns_posted_today": 0,
+    "sns_posted_today": 2,
     "pop_cadence": "주 1회",
     "pop_next_gen_at": "2026-12-26T10:09:49+09:00",
     "flow": "생산 → 합치기(finalize) → 라이브 발행(웹툴·가이드·POP) → 외부 업로드 대기 → 공식 API 게시(SNS)",
     "note": "앞 단계 산출물이 비면 다음 단계는 자동으로 비운다 — 그래서 막힌 곳을 gaps에 남긴다."
   },
   "gaps": [
-    {
-      "key": "sns",
-      "type": "no_post",
-      "owner": "나이트호크",
-      "why": "오늘 게시 0건 — 후보·한도 확인",
-      "how": "공식 API 토큰·하루 상한·후보를 social_crosspost --status 로 확인"
-    },
     {
       "key": "funding",
       "type": "no_output",
@@ -237,17 +230,17 @@
     }
   ],
   "next": {
-    "key": "sns",
-    "owner": "나이트호크",
-    "why": "오늘 게시 0건 — 후보·한도 확인"
+    "key": "funding",
+    "owner": "새벽엔진",
+    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-22T02:02:23+09:00",
+    "last_round_at": "2026-12-22T02:10:16+09:00",
     "minutes_since_last": 0.0,
-    "max_gap_min": 12.7,
-    "avg_gap_min": 9.6,
+    "max_gap_min": 11.8,
+    "avg_gap_min": 9.3,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
