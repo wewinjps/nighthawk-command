@@ -488,6 +488,24 @@ def decide(m: dict, rows: list[dict], field: dict | None, meas: dict) -> dict:
             "live_channels": len(live_rows), "queue_channels": len(queue_rows), "token_channels": len(token_rows)}
 
 
+# ── 담당 매핑 검증 — 채널 24곳은 에코 1~10호 중 정확히 한 기계만 담당(중복 0) ─────────
+def assignment_summary(matrix: dict) -> dict:
+    declared = {str(k): int(v) for k, v in (matrix.get("channel_assignment") or {}).items()}
+    actual: dict[str, list[int]] = {}
+    for m in matrix.get("echoes") or []:
+        for k in m.get("channels") or []:
+            actual.setdefault(str(k), []).append(int(m.get("echo_no") or 0))
+    dup = sorted(k for k, v in actual.items() if len(v) > 1)
+    mismatch = sorted(k for k in set(declared) | set(actual)
+                      if declared.get(k) != ((actual.get(k) or [None])[0]))
+    caps_keys = (set(G.CAPS) - {"admin"}) if G is not None else set(actual)
+    unassigned = sorted(caps_keys - set(actual))
+    unknown = sorted(set(actual) - (set(G.CAPS) if G is not None else set(actual)))
+    return {"channels": len(actual), "assigned_exactly_once": sum(1 for v in actual.values() if len(v) == 1),
+            "duplicates": dup, "declared_mismatch": mismatch, "unassigned": unassigned, "unknown": unknown,
+            "ok": not dup and not mismatch and not unassigned and not unknown}
+
+
 # ── 보드 생성 ────────────────────────────────────────────────────────────────
 def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
     matrix = matrix if isinstance(matrix, dict) else load_json(MATRIX_PATH, {}) or {}
@@ -527,6 +545,9 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
             "spillover_rule": m.get("spillover_rule") or "", "unconnected": m.get("unconnected") or [],
         }
         e.update(d)
+        e["live_remaining_channels"] = [
+            {"key": r["key"], "label": r["label"], "used": r["used"], "cap": r["cap"], "remain": r["remain"]}
+            for r in rows if r["live"] and r["cap"] is not None and int(r["remain"] or 0) > 0]
         echoes.append(e)
         if d["active_mode"] == "secondary_spillover":
             spillover_queue.append({"echo_no": no, "echo_name": e["echo_name"], "reason": d["reason"],
@@ -534,6 +555,7 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
 
     total_today = sum(e["today_published"] for e in echoes)
     total_cap = sum(e["daily_safe_cap"] for e in echoes if e["daily_safe_cap"])
+    assign = assignment_summary(matrix)
     unconnected = []
     for r in channel_rows:
         if r["auth"] in ("needs_token", "queue_only"):
@@ -547,7 +569,11 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
         "auth_live": auth_cnt.get("live", 0), "auth_mixed": auth_cnt.get("mixed", 0),
         "auth_queue_only": auth_cnt.get("queue_only", 0), "auth_needs_token": auth_cnt.get("needs_token", 0),
         "today_published": total_today, "today_safe_cap": total_cap,
+        "today_remaining": max(0, total_cap - total_today),
         "today_cap_pct": (round(100.0 * total_today / total_cap) if total_cap else None),
+        "today_live_remaining": sum(int(e.get("today_remaining_live") or 0) for e in echoes),
+        "channels_duplicated": len(assign["duplicates"]), "channels_unassigned": len(assign["unassigned"]),
+        "assignment_ok": bool(assign["ok"]),
         "total_published_unique": cum_meta.get("total_unique", 0),
         "external_channels_total": len(channel_rows),
         "external_channels_live": sum(1 for r in channel_rows if r["auth"] == "live"),
@@ -559,7 +585,7 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
         "schema": 1, "build": BUILD, "generated_at": iso(), "day": day,
         "rule": matrix.get("rule") or "",
         "caps_source": matrix.get("caps_source") or "scripts/platform_rate_guard.py CAPS",
-        "summary": summary, "echoes": echoes, "external_channels": channel_rows,
+        "summary": summary, "assignment": assign, "echoes": echoes, "external_channels": channel_rows,
         "spillover_queue": spillover_queue, "unconnected": unconnected,
         "shared_spillover_pool": matrix.get("shared_spillover_pool") or [],
     }
@@ -575,13 +601,15 @@ def write_board(board: dict | None = None) -> dict:
 def status_text(b: dict) -> str:
     s = b["summary"]
     lines = ["⚙️ 에코 1~10호 · 24시간 무유휴 스필오버 보드 — %s" % b["day"],
-             "   오늘 실발행 %d / 안전상한 %d%s · 누적 고유 URL %d · 주임무 %d · 자동전환 %d" % (
-                 s["today_published"], s["today_safe_cap"],
-                 (" (%d%%)" % s["today_cap_pct"]) if s["today_cap_pct"] is not None else "",
+             "   오늘 실발행 %d / 안전상한 %d (남은 상한 %d · LIVE 여력 %d)%s · 누적 고유 URL %d · 주임무 %d · 자동전환 %d" % (
+                 s["today_published"], s["today_safe_cap"], s.get("today_remaining", 0),
+                 s.get("today_live_remaining", 0),
+                 (" · %d%%" % s["today_cap_pct"]) if s["today_cap_pct"] is not None else "",
                  s["total_published_unique"], s["primary_mode"], s["spillover_mode"]),
-             "   채널 %d곳 — 자동 LIVE %d · 1클릭 큐 %d · 토큰 필요 %d" % (
+             "   채널 %d곳 — 자동 LIVE %d · 1클릭 큐 %d · 토큰 필요 %d · 중복배정 %d · 미배정 %d" % (
                  s["external_channels_total"], s["external_channels_live"],
-                 s["external_channels_queue_only"], s["external_channels_needs_token"])]
+                 s["external_channels_queue_only"], s["external_channels_needs_token"],
+                 s.get("channels_duplicated", 0), s.get("channels_unassigned", 0))]
     for e in b["echoes"]:
         capv = "무제한" if e["daily_safe_cap"] is None else "%s" % e["daily_safe_cap"]
         lines.append("  %s %-16s %s %-10s %s  오늘 %s/%s · 누적 %s · %s" % (
@@ -614,10 +642,15 @@ def selftest() -> int:
         for k in e.get("channels") or []:
             seen[k] += 1
     check(all(v == 1 for v in seen.values()), "채널 중복 배정 0건(에코 간 합산 부풀림 방지)")
+    asg = assignment_summary(mx)
+    check(asg["ok"], "channel_assignment 1:1 매핑 검증(선언=실제 · 미배정 0 · 중복 0 · 미지 0)")
+    if not asg["ok"]:
+        print("    ↳", asg)
     if G is not None:
         check(all(k in G.CAPS for k in seen), "매트릭스 채널 전부 platform_rate_guard CAPS 에 존재")
     b = build_board(mx)
     check(len(b.get("echoes") or []) == 10 and len(b.get("external_channels") or []) == len(seen), "보드 에코 10 · 채널 전부 실측")
+    check(b["summary"].get("assignment_ok") is True and b["summary"].get("channels_duplicated") == 0, "보드 담당 매핑 OK(중복 0)")
     check(all(e.get("active_mode") in ("primary", "secondary_spillover") for e in b["echoes"]), "모드 값 유효")
     check(all(e.get("auth_status") in ("live", "mixed", "queue_only", "needs_token") for e in b["echoes"]), "auth 값 유효")
     check(sum(e["today_published"] for e in b["echoes"]) == b["summary"]["today_published"], "오늘 실발행 합계 일치")

@@ -5,6 +5,16 @@
   "source_request": "대표 지시 2026-12-22 #58021 — 각 기계당 주임무+부가임무를 성능대비에 맞게 구성하고 24시간 풀가동(사이트 제재 0건 선 · 상한이 적으면 다른 일로 자동 전환)",
   "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
   "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
+  "assignment_rule": "채널 24곳은 에코 1~10호 중 정확히 한 기계만 담당한다(중복 0 · 합산 부풀림 0). 채널이 없는 내부 전용 에코(4·6·8·9·10호)는 외부 상한 없이 자체 허브·고서·검수·조사 무제한 트랙을 돈다.",
+  "channel_assignment": {
+    "youtube": 1, "youtube_happytree_music": 1, "youtube_maeum": 1, "youtube_elysian": 1,
+    "instagram": 1, "facebook": 1, "tiktok": 1,
+    "contest": 2,
+    "store": 3, "smartstore": 3,
+    "email": 5,
+    "telegraph": 7, "cloudflare_pages": 7, "devto": 7, "blogger": 7, "hashnode": 7, "medium": 7,
+    "naver_blog": 7, "tistory": 7, "threads": 7, "sns": 7, "x": 7, "pinterest": 7, "indexnow": 7
+  },
   "center_mapping_source": "data/revenue-centers-catalog.json (center.echo_hub·echo_name) · hq.html 담당 에코 허브 1:1",
   "echoes": [
     {
@@ -16,8 +26,8 @@
       "center_no": 4,
       "center_name": "콘텐츠·미디어",
       "assigned_app": "유튜브·SNS 바이럴 공장",
-      "primary_mission": "유튜브 4채널(해봄 스튜디오·해피트리Music·마음백과·Elysian) 쇼츠·롱폼을 채널별 일일 안전 상한까지 업로드 + 인스타·페북·틱톡 옴니버스 배포 및 AI 합성 미디어 고지 보강",
-      "primary_short": "유튜브 4채널 + 인스타·페북·틱톡 일일 상한 업로드",
+      "primary_mission": "유튜브 4채널(해봄 스튜디오·해피트리Music·마음백과·Elysian) 쇼츠·롱폼을 채널별 일일 안전 상한까지 업로드 + 인스타·페북·틱톡 옴니버스 배포 및 AI 합성 미디어 고지 보강 — 틱톡·릴스·쇼츠 캡션은 100% 쿠팡파트너스 상품 전용 번호 검색형 링크 허브와 자동 매칭(`(AI활용) 👆<N번>검색👆 … [광고] #쿠팡파트너스` · AI 생성 미디어 포함 라벨)",
+      "primary_short": "유튜브 4채널 + 인스타·페북·틱톡 일일 상한 업로드 (쿠팡 번호 링크 허브 연동)",
       "channels": ["youtube", "youtube_happytree_music", "youtube_maeum", "youtube_elysian", "instagram", "facebook", "tiktok"],
       "daily_safe_cap": {
         "total": 16,
@@ -30,7 +40,7 @@
       "secondary_missions": [
         {"rank": 1, "key": "shorts_scripts", "mission": "26후킹 쇼츠·릴스 대본·제목·썸네일 A/B·리릭비디오 생성 (외부 상한 0 소모 · 내부 제작)", "kind": "internal", "evidence": "data/viral-reels-queue.json · data/yt-shorts-queue.json"},
         {"rank": 2, "key": "title_refresh", "mission": "기발행 영상 제목·설명·태그 리프레시 및 해설·자막 보강", "kind": "internal", "evidence": "data/viral-reels-refresh.json"},
-        {"rank": 3, "key": "sns_caption", "mission": "SNS 옴니버스 캡션·댓글 초안·해시태그 세트 생성 (토큰 연결 시 자동 게시)", "kind": "internal", "evidence": "data/social-comment-drafts.json"}
+        {"rank": 3, "key": "sns_caption", "mission": "SNS 옴니버스 캡션·댓글 초안·해시태그 세트 생성 — 100% 쿠팡 번호 링크 허브 번호(`👆<N번>검색👆`)·`[광고]`·AI 생성 미디어 라벨 자동 매칭(토큰 연결 시 자동 게시)", "kind": "internal", "evidence": "data/social-comment-drafts.json"}
       ],
       "spillover_rule": "유튜브 4채널·인스타·페북·틱톡의 오늘 안전 상한이 모두 차거나(상한 도달) 토큰·간격으로 막히면 유휴 0분으로 부가임무 1→2→3순위 전환. 부가임무는 외부 발행 상한을 쓰지 않는 내부 제작·검수 트랙.",
       "unconnected": ["Elysian Healing Music — YOUTUBE_REFRESH_TOKEN_ELYSIAN OAuth 1회 동의 필요", "TikTok — Content Posting API 감사 통과 + TIKTOK_ACCESS_TOKEN 필요"]
@@ -184,8 +194,8 @@
       "center_no": 7,
       "center_name": "제휴·리드·영업",
       "assigned_app": "나이트호크",
-      "primary_mission": "쿠팡파트너스·해외 제휴 세트 — 블로그·Telegraph·Cloudflare·DEV.to 채널별 일일 상한 분산 발행(공정위 대가성 고지 100%) + Threads·SNS 제휴 큐",
-      "primary_short": "쿠팡파트너스·제휴 글 블로그·SNS 분산 발행",
+      "primary_mission": "쿠팡파트너스·해외 제휴 세트 — 블로그·Telegraph·Cloudflare·DEV.to 채널별 일일 상한 분산 발행(공정위 대가성 고지 100%) + 100% 쿠팡파트너스 상품 전용 자체 「번호 검색형 링크 허브」 연동(캡션 `(AI활용) 👆<N번>검색👆 … [광고] #쿠팡파트너스`, AI 생성 미디어 포함 라벨) + Threads·SNS 제휴 큐",
+      "primary_short": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
       "channels": ["telegraph", "cloudflare_pages", "devto", "blogger", "hashnode", "medium", "naver_blog", "tistory", "threads", "sns", "x", "pinterest", "indexnow"],
       "daily_safe_cap": {
         "total": 39,
@@ -196,7 +206,7 @@
       "field_key": "nighthawk",
       "internal_target": null,
       "secondary_missions": [
-        {"rank": 1, "key": "copy_hook", "mission": "고전환 카피·후킹 변형(26후킹) 및 대가성 고지·금칙어 자동 검수", "kind": "internal", "evidence": "data/marketing-audit-checklist.json"},
+        {"rank": 1, "key": "copy_hook", "mission": "고전환 카피·후킹 변형(26후킹) 및 대가성 고지·`[광고]`·AI 생성 미디어 라벨·금칙어 자동 검수", "kind": "internal", "evidence": "data/marketing-audit-checklist.json"},
         {"rank": 2, "key": "product_queue", "mission": "신규 상품 큐 발굴 — 쿠팡·해외 제휴 상품 비교표·후보 갱신", "kind": "internal", "evidence": "data/pending-publish.json"},
         {"rank": 3, "key": "lead_outreach", "mission": "B2B 리드·지역업체 제휴 제안 후보 발굴(발송은 대표 승인 뒤)", "kind": "internal", "evidence": "data/b2b-leads.json"}
       ],
