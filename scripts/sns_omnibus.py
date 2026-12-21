@@ -578,7 +578,8 @@ def _url_ok(url: str, timeout: int = 15) -> bool:
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-1023"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return int(r.status) == 200
+            # GitHub raw 는 Range 요청에 206 Partial Content 로 답한다(200 만 보면 항상 실패로 오판).
+            return int(r.status) in (200, 206)
     except Exception:                                        # noqa: BLE001
         return False
 
@@ -733,7 +734,7 @@ def tick(live: bool = False, max_assets: int = 2, only: tuple[str, ...] | None =
     """대기열의 자산을 채널별로 분배한다. live=False 면 아무 것도 올리지 않고 계획만 반환."""
     now_dt = now_dt or now()
     out = {"ok": True, "at": _iso(now_dt), "live": False, "sent": [], "queued": [], "skipped": [],
-           "preview": [], "assets": 0}
+           "preview": [], "retry": [], "assets": 0}
     if live and os.path.exists(PAUSE_PATH):
         why = (load(PAUSE_PATH, {}) or {}).get("note") or "업로드 일시중지(data/social-upload-pause.json)"
         out["skipped"].append({"channel": "all", "why": why})
@@ -801,7 +802,11 @@ def tick(live: bool = False, max_assets: int = 2, only: tuple[str, ...] | None =
                 _guard_record(ch, payload, res.get("url") or "", guard_override=_guard_key_for(asset, ch))
             else:
                 out["skipped"].append({"id": asset.get("id"), "channel": ch, "why": rec["error"]})
-                asset_done[ch] = {"ok": False, "error": rec["error"], "at": _iso(now_dt)}
+                # 공개 영상 URL 미확인 같은 '일시적' 사유는 완료로 굳히지 않는다 — 다음 회차에 다시 시도.
+                if "공개 영상 URL" in str(res.get("skipped") or ""):
+                    out.setdefault("retry", []).append({"id": asset.get("id"), "channel": ch, "why": rec["error"]})
+                else:
+                    asset_done[ch] = {"ok": False, "error": rec["error"], "at": _iso(now_dt)}
         asset["done"] = asset_done
         all_planned = plan_channels(asset.get("aspect"))
         if all(c in asset_done for c in all_planned):

@@ -242,6 +242,39 @@ def test_pause(O, tmp: str) -> None:
         os.environ.pop("NH_SOCIAL_ALLOW_LOCAL", None)
 
 
+def test_transient_skip_retry(O, tmp: str) -> None:
+    print("[7] 일시적 사유(공개 영상 URL 미확인)는 완료로 굴히지 않고 재시도")
+    with TempPaths(O, tmp) as tp:
+        O.save(tp.QUEUE_PATH, {"schema": 1, "items": [
+            {"id": "omni-r1", "status": "대기", "aspect": "9:16", "title": "t", "caption": "c",
+             "done": {"youtube": {"ok": True, "url": "u"}}}]})
+        real_ready, real_auto, real_outbox = O.channel_auto_ready, O._dispatch_auto, O.add_outbox
+        real_guard, real_guard_rec = O._guard_check, O._guard_record
+        O.channel_auto_ready = lambda ch, env=None: ch in ("youtube", "instagram", "facebook")
+        O._guard_check = lambda *a, **k: {"ok": True, "remain": 1}
+        O._guard_record = lambda *a, **k: None
+
+        def fake_auto(ch, asset, payload):
+            if ch == "instagram":
+                return {"ok": False, "skipped": "공개 영상 URL 미확인(pages·raw 모두 안 열림) — reels/x.mp4"}
+            return {"ok": True, "url": f"https://example.test/{ch}", "via": ch}
+
+        O._dispatch_auto = fake_auto
+        O.add_outbox = real_outbox
+        os.environ["NH_SOCIAL_ALLOW_LOCAL"] = "1"
+        try:
+            res = O.tick(live=True, max_assets=1)
+            q = O.load(tp.QUEUE_PATH, {})
+            it = q["items"][0]
+            ok("instagram" not in (it.get("done") or {}), "인스타 미확인은 done 에 굴히지 않는다")
+            ok(it.get("status") == "대기", "자산 상태 대기 유지(다음 회차 재시도)")
+            ok(len(res.get("retry") or []) == 1, "retry 목록에 기록")
+        finally:
+            O.channel_auto_ready, O._dispatch_auto, O.add_outbox = real_ready, real_auto, real_outbox
+            O._guard_check, O._guard_record = real_guard, real_guard_rec
+            os.environ.pop("NH_SOCIAL_ALLOW_LOCAL", None)
+
+
 def test_instagram_url_fallback(O) -> None:
     print("[6] 인스타 릴스 URL 폴백(Pages 404 → raw)")
     import social_publish as SP
@@ -280,6 +313,7 @@ def main() -> int:
         test_register_and_tick(O, tmp)
         test_pause(O, tmp)
         test_instagram_url_fallback(O)
+        test_transient_skip_retry(O, tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print()
