@@ -58,9 +58,9 @@ python3 scripts/longform_ambient.py --minutes 30 \
 
 | 채널 | 토큰 env | 상태 |
 | --- | --- | --- |
-| Haebom Studio | `YOUTUBE_REFRESH_TOKEN` | **연결됨** — `channels?mine=true` 200, 구독 2·영상 34 |
-| 해피트리Music | `YOUTUBE_REFRESH_TOKEN_HAPPYTREE` | 없음 — 계정 OAuth 1회 필요 |
-| ELYSIAN SOUND | `YOUTUBE_REFRESH_TOKEN_ELYSIAN` | 없음 — 계정 OAuth 1회 필요 |
-| 마음백과 | `YOUTUBE_REFRESH_TOKEN_MAEUM` | 없음 — 계정 OAuth 1회 필요 |
+| Haebom Studio | `YOUTUBE_REFRESH_TOKEN` | **연결됨** — `force-ssl` 포함 (2026-12-21 재동의) |
+| 해피트리Music | `YOUTUBE_REFRESH_TOKEN_HAPPYTREE` | **연결됨** — 2026-12-21 `wewinjps100458@gmail.com` OAuth (영상 23편) |
+| ELYSIAN SOUND | `YOUTUBE_REFRESH_TOKEN_ELYSIAN` | 없음 — `vudtpvudtp@naver.com` Google 로그인 미보유(비밀번호 없음) |
+| 마음백과 | `YOUTUBE_REFRESH_TOKEN_MAEUM` | **연결됨** — `force-ssl` 포함 (2026-12-21 재동의, 영상 11편) |
 
-OAuth 는 **각 채널의 Google 계정으로 1회 동의**해야 하고(클라이언트는 Haebom 과 동일: `621484276433-…apps.googleusercontent.com`, 리디렉션 `https://developers.google.com/oauthplayground`), 앱이 테스트 모드라 refresh token 은 7일마다 만료된다. 동의 절차: OAuth Playground → 오른쪽 톱니 → *Use your own OAuth credentials* 에 클라이언트 ID/Secret 입력 → 스코프 `https://www.googleapis.com/auth/youtube.upload` + `youtube.readonly` → Authorize(해당 채널 계정 선택) → 코드 교환 → `refresh_token` 을 GitHub Secrets 의 위 env 에 등록.
+OAuth 는 **각 채널의 Google 계정으로 1회 동의**해야 한다(클라이언트는 Haebom 과 동일: `621484276433-…apps.googleusercontent.com`, 리디렉션 `https://developers.google.com/oauthplayground`). 2026-12-21 기준 앱 게시 상태는 **프로덕션(미인증)** 이라 refresh token 7일 만료는 없다. 스코프는 `youtube.force-ssl` + `youtube.upload` + `youtube.readonly` 3개를 한 번에 요청한다. 동의 절차: 인증 URL을 브라우저로 열어 해당 계정 선택 → 동의 → 리디렉션된 `code` 를 `https://oauth2.googleapis.com/token` 에서 교환 → `refresh_token` 을 GitHub Secrets 의 위 env 와 vault 에 등록.

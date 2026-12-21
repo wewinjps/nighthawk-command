@@ -9,23 +9,29 @@
 | Google 계정 | `wewinjps@gmail.com` (표시 이름 Studio Haebom) |
 | Cloud 프로젝트 | `Default Gemini Project` · `gen-lang-client-0665999849` |
 | API | YouTube Data API v3 — **사용 설정 완료** |
-| OAuth 동의화면 | 앱 이름 `MoneyArchiveLab`, External, 게시 상태 **테스트 중**, 테스트 사용자 `wewinjps@gmail.com` |
+| OAuth 동의화면 | 앱 이름 `MoneyArchiveLab`, External, 게시 상태 **프로덕션**(미인증 — 사용자 한도 100명 중 4명 사용, 2026-12-21 콘솔 확인) |
 | OAuth 클라이언트 | `nighthawk-youtube-playground` (웹 애플리케이션), 리디렉션 `https://developers.google.com/oauthplayground` |
 | 클라이언트 ID | `621484276433-nspcndddvi00v9t6auoqs9cj8t30giq8.apps.googleusercontent.com` |
-| 스코프 | `youtube.upload`, `youtube.readonly` |
+| 스코프 | `youtube.upload`, `youtube.readonly`, `youtube.force-ssl` (2026-12-21 재동의 — 영상 제목·설명·상태 수정, 댓글 가능) |
 | 대상 채널 | **Haebom Studio** `UC1aFEGEGIhqMEPNaHsW4egg` |
-| Secrets | `YOUTUBE_CLIENT_ID` · `YOUTUBE_CLIENT_SECRET` · `YOUTUBE_REFRESH_TOKEN` (등록 완료) |
-| vault | `YOUTUBE_CLIENT_SECRET` · `YOUTUBE_REFRESH_TOKEN` |
+| Secrets | `YOUTUBE_CLIENT_ID` · `YOUTUBE_CLIENT_SECRET` · `YOUTUBE_REFRESH_TOKEN` · `YOUTUBE_REFRESH_TOKEN_MAEUM` · `YOUTUBE_REFRESH_TOKEN_HAPPYTREE` (등록 완료) |
+| vault | `YOUTUBE_CLIENT_SECRET` · `YOUTUBE_REFRESH_TOKEN` · `YOUTUBE_REFRESH_TOKEN_MAEUM` · `YOUTUBE_REFRESH_TOKEN_HAPPYTREE` |
 
 검증(2026-12-13):
 - refresh token → access token 재발급 200, `scope` = youtube.upload + youtube.readonly
 - `channels?mine=true` → Haebom Studio, 영상 31개
 - 실제 업로드 3회 성공(요청한 공개범위 그대로 반영: `private`→비공개, `unlisted`→일부공개)
-- `videos.update`/`videos.delete`는 **403 insufficient scopes** — `youtube.upload`만으로는 공개상태 변경·삭제 불가. 필요하면 `https://www.googleapis.com/auth/youtube` 추가 동의 1회.
+- ~~`videos.update`/`videos.delete`는 403 insufficient scopes~~ → 2026-12-21 `youtube.force-ssl` 재동의로 해소.
+
+검증(2026-12-21 재동의):
+- Haebom Studio(`wewinjps@gmail.com`)·마음백과(`wewinjps1@gmail.com`)·해피트리Music(`wewinjps100458@gmail.com`) 토큰 모두 `youtube.force-ssl` + `youtube.upload` + `youtube.readonly` 스코프로 재발급.
+- `viral_reels_engine.py` 리프레시가 Actions 러너에서 `videos.update` 200 — `JQ4m1C88y7g` 제목 교체 완료(63.2→83.1점).
+- 기존 영상 `status.containsSyntheticMedia=true` 일괄 보강: Haebom 79편 · 마음백과 11편 · 해피트리Music 4편(2026-12 최신 AI 작품) 200. (`videos.list`는 이 필드를 돌려주지 않는다 — 쓰기 응답에만 echo.)
+- 앱 게시 상태 **프로덕션**(미인증) → 토큰 응답에 `refresh_token_expires_in` 없음 = 7일 만료 없음. 사용자 한도 100명.
 
 한계(확인된 사실):
-- 앱이 `테스트 중`이라 **refresh token 7일 만료**(토큰 응답 `refresh_token_expires_in: 604799`). 7일마다 재승인 1회 필요.
-- 영구화하려면 앱 게시가 필요한데, 게시하려면 브랜딩(로고·홈페이지·개인정보처리방침·**소유 도메인 인증**)이 필요하다. 현재 계정에 인증 가능한 도메인이 없다.
+- 앱이 미인증이라 동의 화면에 '인증되지 않은 앱' 경고가 뜬다. 사용자 한도 100명 중 4명 사용.
+- ELYSIAN SOUND(`vudtpvudtp@naver.com`)는 Google 계정이 브라우저에 로그인돼 있지 않고 비밀번호도 보관돼 있지 않아 토큰 미보유.
 - 업로드 영상이 무조건 비공개로 고정되는 현상은 **없었다**(unlisted 요청이 그대로 unlisted).
 
 ## 2. 핀터레스트 — 앱 생성 완료 · 심사 대기
