@@ -3,7 +3,7 @@
  "build": "coupang-revenue-engine-v2-2026-12-22",
  "brand": "꿀팁노트",
  "hub_url": "https://wewinjps.github.io/captain-command/links/",
- "generated_at": "2026-12-22T08:11:02+09:00",
+ "generated_at": "2026-12-22T08:11:42+09:00",
  "honesty": {
   "actual_only": true,
   "notice": "주문·커미션은 실제 확인된 값만 기록합니다. 초기값은 0 — 추정치로 채우지 않습니다."
@@ -22,7 +22,269 @@
   "number_searches": 0,
   "coupang_clicks": 0,
   "orders": 0,
-  "commission_krw": 0
+  "commission_krw": 0,
+  "discarded": 0,
+  "rework": 60,
+  "publish_queue": 120,
+  "winners": 0,
+  "actual_clicks": 0,
+  "actual_orders": 0,
+  "actual_commission_krw": 0,
+  "actual_refund_krw": 0,
+  "net_revenue_krw": 0
+ },
+ "revenue_attribution": {
+  "actual_clicks": 0,
+  "actual_orders": 0,
+  "actual_commission_krw": 0,
+  "actual_refund_krw": 0,
+  "net_revenue_krw": 0,
+  "expected_revenue_krw": 0,
+  "expected_revenue_note": "예상(expected)은 실제(actual)와 합산하지 않는다 — 현재 예상치 미산정(0), 실제 확인된 값만 기록",
+  "formula": "net_revenue_krw = actual_commission_krw − actual_refund_krw",
+  "actual_only": true
+ },
+ "failure_hunter": {
+  "classes": [
+   "HOOK_PROBLEM",
+   "CTA_PRODUCT_PROBLEM",
+   "PRICE_COMPETITIVENESS_PROBLEM",
+   "WINNER",
+   "NO_DATA_YET"
+  ],
+  "rules": {
+   "NO_DATA_YET": "views·link_clicks·hub_visits·coupang_clicks·orders 모두 0 — 실제 데이터 축적 대기",
+   "HOOK_PROBLEM": "views > 0 이고 views < 100 — 첫 1.5초 훅 교체 대상",
+   "CTA_PRODUCT_PROBLEM": "views ≥ 100 인데 link_clicks/views < 3% (또는 link_clicks 0 · coupang_clicks 0) — CTA/상품 소구 개선",
+   "PRICE_COMPETITIVENESS_PROBLEM": "coupang_clicks > 0 인데 orders/coupang_clicks < 2% — 가격·할인 경쟁력 재점검",
+   "WINNER": "orders > 0 — 승자(증폭 대상)"
+  },
+  "thresholds": {
+   "hook_view_min": 100,
+   "link_rate_min": 0.03,
+   "order_rate_min": 0.02
+  },
+  "counts": {
+   "HOOK_PROBLEM": 0,
+   "CTA_PRODUCT_PROBLEM": 0,
+   "PRICE_COMPETITIVENESS_PROBLEM": 0,
+   "WINNER": 0,
+   "NO_DATA_YET": 180
+  },
+  "queue": {
+   "HOOK_PROBLEM": [],
+   "CTA_PRODUCT_PROBLEM": [],
+   "PRICE_COMPETITIVENESS_PROBLEM": [],
+   "WINNER": []
+  },
+  "notice": "실측 데이터가 0건인 콘텐츠는 정직하게 NO_DATA_YET — 추정치로 실패 판정을 만들지 않습니다."
+ },
+ "quality_gate": {
+  "rules": {
+   "DISCARD": "quality_score < 70",
+   "REWORK": "70 <= quality_score < 85",
+   "PUBLISH_QUEUE": "quality_score >= 85",
+   "WINNER": "orders > 0"
+  },
+  "thresholds": {
+   "discard_below": 70,
+   "publish_from": 85
+  },
+  "formula": "quality_score = QA 30% + 앵글 우선순위 30% + 인기 25% + 훅 품질 15%",
+  "counts": {
+   "DISCARD": 0,
+   "REWORK": 60,
+   "PUBLISH_QUEUE": 120,
+   "WINNER": 0
+  },
+  "avg_quality_score": 87.0,
+  "publish_queue_top": [
+   {
+    "content_id": "01-04",
+    "product_id": 1,
+    "product_title": "스타벅스 다크 로스트 홀빈 200g",
+    "angle": "A-04",
+    "quality_score": 99.2,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "13-04",
+    "product_id": 13,
+    "product_title": "바세린 코코아 래디언트 바디로션 600ml",
+    "angle": "A-04",
+    "quality_score": 97.3,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "15-08",
+    "product_id": 15,
+    "product_title": "큐큣토 클리어 주방세제 녹차향 1.25L×2",
+    "angle": "A-08",
+    "quality_score": 95.9,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "02-04",
+    "product_id": 2,
+    "product_title": "칼디 포션 커피 무설탕 18g×20입",
+    "angle": "A-04",
+    "quality_score": 95.6,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "15-04",
+    "product_id": 15,
+    "product_title": "큐큣토 클리어 주방세제 녹차향 1.25L×2",
+    "angle": "A-04",
+    "quality_score": 95.3,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "10-04",
+    "product_id": 10,
+    "product_title": "닥터스베스트 비타민 D3 5000IU 360정",
+    "angle": "A-04",
+    "quality_score": 94.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "01-08",
+    "product_id": 1,
+    "product_title": "스타벅스 다크 로스트 홀빈 200g",
+    "angle": "A-08",
+    "quality_score": 94.4,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "02-08",
+    "product_id": 2,
+    "product_title": "칼디 포션 커피 무설탕 18g×20입",
+    "angle": "A-08",
+    "quality_score": 94.4,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "13-08",
+    "product_id": 13,
+    "product_title": "바세린 코코아 래디언트 바디로션 600ml",
+    "angle": "A-08",
+    "quality_score": 94.3,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "16-08",
+    "product_id": 16,
+    "product_title": "큐큣토 내추럴 데이즈 주방세제 1.25L×2",
+    "angle": "A-08",
+    "quality_score": 94.2,
+    "orders": 0,
+    "commission_krw": 0
+   }
+  ],
+  "rework_top": [
+   {
+    "content_id": "12-02",
+    "product_id": 12,
+    "product_title": "하다라보 고쿠쥰 히알루론액 170ml",
+    "angle": "A-02",
+    "quality_score": 84.9,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "17-10",
+    "product_id": 17,
+    "product_title": "제트스트림 4&1 멀티펜 0.5mm 2자루",
+    "angle": "A-10",
+    "quality_score": 84.8,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "03-02",
+    "product_id": 3,
+    "product_title": "AGF 조금 사치스러운 커피 80g",
+    "angle": "A-02",
+    "quality_score": 84.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "04-02",
+    "product_id": 4,
+    "product_title": "네스카페 골드 디럭스 오리지널 200g",
+    "angle": "A-02",
+    "quality_score": 84.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "07-06",
+    "product_id": 7,
+    "product_title": "메이지 카카오 72% 대용량팩 225g",
+    "angle": "A-06",
+    "quality_score": 84.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "12-04",
+    "product_id": 12,
+    "product_title": "하다라보 고쿠쥰 히알루론액 170ml",
+    "angle": "A-04",
+    "quality_score": 84.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "18-03",
+    "product_id": 18,
+    "product_title": "파이롯트 키레나 형광펜 5색 세트",
+    "angle": "A-03",
+    "quality_score": 84.7,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "17-07",
+    "product_id": 17,
+    "product_title": "제트스트림 4&1 멀티펜 0.5mm 2자루",
+    "angle": "A-07",
+    "quality_score": 84.6,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "03-06",
+    "product_id": 3,
+    "product_title": "AGF 조금 사치스러운 커피 80g",
+    "angle": "A-06",
+    "quality_score": 84.5,
+    "orders": 0,
+    "commission_krw": 0
+   },
+   {
+    "content_id": "04-06",
+    "product_id": 4,
+    "product_title": "네스카페 골드 디럭스 오리지널 200g",
+    "angle": "A-06",
+    "quality_score": 84.5,
+    "orders": 0,
+    "commission_krw": 0
+   }
+  ],
+  "discard_top": [],
+  "winner_list": [],
+  "notice": "QA 180/180 통과·추정 인기순 초기 상태 — 실주문이 들어오면 WINNER 로 승격됩니다."
  },
  "sort_mode": "estimated_popularity",
  "sort_basis": "초기 추정 인기순 — 할인율·생활 필수성·단가 경쟁력·수요 키워드 기반 추정치(실측 아님). 실제 쿠팡 클릭·주문·커미션이 쌓이면 실판매 인기순으로 자동 승격.",
@@ -58,6 +320,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 1,
    "actual_commission_rank": 1
   },
@@ -92,6 +359,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 2,
    "actual_commission_rank": 2
   },
@@ -126,6 +398,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 3,
    "actual_commission_rank": 3
   },
@@ -160,6 +437,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 4,
    "actual_commission_rank": 4
   },
@@ -194,6 +476,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 5,
    "actual_commission_rank": 5
   },
@@ -228,6 +515,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 6,
    "actual_commission_rank": 6
   },
@@ -262,6 +554,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 7,
    "actual_commission_rank": 7
   },
@@ -296,6 +593,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 8,
    "actual_commission_rank": 8
   },
@@ -330,6 +632,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 9,
    "actual_commission_rank": 9
   },
@@ -364,6 +671,11 @@
    "orders": 0,
    "coupang_clicks": 0,
    "sales_krw": 0,
+   "actual_clicks": 0,
+   "actual_orders": 0,
+   "actual_commission_krw": 0,
+   "actual_refund_krw": 0,
+   "net_revenue_krw": 0,
    "rank": 10,
    "actual_commission_rank": 10
   }
@@ -798,7 +1110,7 @@
    "허브 번호 검색·쿠팡 클릭 이벤트(?q=N&src=..&cid=..)가 쌓이면 --analyze-winners 재실행",
    "실데이터 0건 구간에서는 Revenue Score 상위 상품만 렌더 큐(render_queued)로 순차 제작"
   ],
-  "updated_at": "2026-12-22T08:11:02+09:00"
+  "updated_at": "2026-12-22T08:11:42+09:00"
  },
  "render_queue": [
   {

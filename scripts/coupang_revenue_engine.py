@@ -185,6 +185,30 @@ STATUSES = ("queued", "approved", "published")
 METRIC_FIELDS = ("views", "link_clicks", "hub_visits", "number_searches",
                  "coupang_clicks", "orders", "sales_krw", "commission_krw")
 
+# ── 2026-12-22 #58387 — Failure Hunter · Quality Gate · Revenue Attribution ──
+# Revenue Attribution: 예상(expected)과 완전 분리한 실제(actual) 순수익 필드들
+ATTRIBUTION_FIELDS = ("actual_clicks", "actual_orders", "actual_commission_krw",
+                      "actual_refund_krw", "net_revenue_krw")
+
+# Failure Hunter — 실패 원인 자동 분류(0건 데이터는 NO_DATA_YET 정직 표기)
+FAILURE_CLASSES = ["HOOK_PROBLEM", "CTA_PRODUCT_PROBLEM", "PRICE_COMPETITIVENESS_PROBLEM",
+                   "WINNER", "NO_DATA_YET"]
+FAILURE_HOOK_VIEW_MIN = 100          # views < 100 → 훅 교체 대상
+FAILURE_LINK_RATE_MIN = 0.03         # link_clicks / views < 3% → CTA·상품 소구 개선
+FAILURE_ORDER_RATE_MIN = 0.02        # orders / coupang_clicks < 2% → 가격·할인 경쟁력 재점검
+FAILURE_RULES = {
+    "NO_DATA_YET": "views·link_clicks·hub_visits·coupang_clicks·orders 모두 0 — 실제 데이터 축적 대기",
+    "HOOK_PROBLEM": f"views > 0 이고 views < {FAILURE_HOOK_VIEW_MIN} — 첫 1.5초 훅 교체 대상",
+    "CTA_PRODUCT_PROBLEM": f"views ≥ {FAILURE_HOOK_VIEW_MIN} 인데 link_clicks/views < {int(FAILURE_LINK_RATE_MIN*100)}% (또는 link_clicks 0 · coupang_clicks 0) — CTA/상품 소구 개선",
+    "PRICE_COMPETITIVENESS_PROBLEM": f"coupang_clicks > 0 인데 orders/coupang_clicks < {int(FAILURE_ORDER_RATE_MIN*100)}% — 가격·할인 경쟁력 재점검",
+    "WINNER": "orders > 0 — 승자(증폭 대상)",
+}
+
+# Quality Gate — 엄격 3단 분류(+ 실주문 WINNER)
+QUALITY_DISCARD_BELOW = 70
+QUALITY_PUBLISH_FROM = 85
+QUALITY_CLASSES = ["DISCARD", "REWORK", "PUBLISH_QUEUE", "WINNER"]
+
 
 # ── 공통 유틸 ────────────────────────────────────────────────────────────────
 def now_kst() -> datetime:
@@ -648,6 +672,9 @@ def build_contents(products_doc: dict, actual_by_pid: dict | None = None) -> tup
     qa = qa_check(contents)
     for c in contents:
         c["qa"] = qa["by_content"].get(c["content_id"], {"ok": False, "errors": ["QA 누락"]})
+        c["quality_score"] = quality_score(c)
+        c["quality_status"] = quality_status(c["quality_score"], 0)
+        c["failure_class"] = "NO_DATA_YET"
 
     summary = {
         "schema": 1, "build": BUILD, "generated_at": created,
@@ -659,6 +686,11 @@ def build_contents(products_doc: dict, actual_by_pid: dict | None = None) -> tup
         "similarity_pairs_checked": qa["pairs_checked"],
         "sort_mode": ("actual_sales_popularity" if active_actual else "estimated_popularity"),
         "sort_basis": sort_basis,
+        "quality_gate": {
+            "discard_below": QUALITY_DISCARD_BELOW, "publish_from": QUALITY_PUBLISH_FROM,
+            "counts": {k: sum(1 for c in contents if c["quality_status"] == k) for k in QUALITY_CLASSES},
+            "avg_quality_score": round(sum(c["quality_score"] for c in contents) / len(contents), 1) if contents else 0,
+        },
         "popularity_ranking": [{"popularity_rank": pop_rank[it["id"]], "product_id": it["id"],
                                 "code": it.get("code"), "title": it.get("title"),
                                 "popularity_score": scored[it["id"]]["popularity_score"],
@@ -790,8 +822,78 @@ def _zero_metrics() -> dict:
             "coupang_clicks": 0, "orders": 0, "sales_krw": 0, "commission_krw": 0}
 
 
+def _zero_attribution() -> dict:
+    return {f: 0 for f in ATTRIBUTION_FIELDS}
+
+
+def hook_quality(hook: str) -> float:
+    """훅 품질(0~100) — 길이·질문·숫자·호기심 표현 기반 (결정적·외부 API 0)."""
+    h = str(hook or "")
+    s = 0.0
+    if 12 <= len(h) <= 45:
+        s += 40
+    elif len(h) >= 8:
+        s += 20
+    if "?" in h or "？" in h:
+        s += 15
+    if re.search(r"\d", h):
+        s += 15
+    if any(w in h for w in ("이거", "왜", "진짜", "3초", "체크", "리뷰", "쓸 때마다", "그거", "만에", "비교", "차이")):
+        s += 30
+    return min(100.0, s)
+
+
+def quality_score(content: dict) -> float:
+    """Quality Gate 점수(0~100) = QA 30% + 앵글 우선순위 30% + 인기 25% + 훅 품질 15%."""
+    qa = content.get("qa") or {}
+    qa_pt = 100.0 if qa.get("ok") else (60.0 if not qa.get("dup_flagged") else 30.0)
+    q = (0.30 * qa_pt + 0.30 * float(content.get("angle_priority") or 0)
+         + 0.25 * float(content.get("popularity_score") or 0)
+         + 0.15 * hook_quality(content.get("hook") or ""))
+    return round(clamp(q), 1)
+
+
+def quality_status(score: float, orders: int = 0) -> str:
+    """엄격 3단 분류 — <70 DISCARD · 70≤q<85 REWORK · ≥85 PUBLISH_QUEUE · orders>0 WINNER."""
+    if int(orders or 0) > 0:
+        return "WINNER"
+    if float(score or 0) < QUALITY_DISCARD_BELOW:
+        return "DISCARD"
+    if float(score or 0) < QUALITY_PUBLISH_FROM:
+        return "REWORK"
+    return "PUBLISH_QUEUE"
+
+
+def failure_class_for(row: dict) -> str:
+    """Failure Hunter — 실패 원인 자동 분류(데이터 0건 → NO_DATA_YET)."""
+    views = int(row.get("views") or 0)
+    lc = int(row.get("link_clicks") or 0)
+    hv = int(row.get("hub_visits") or 0)
+    cc = int(row.get("coupang_clicks") or 0)
+    orders = int(row.get("orders") or 0)
+    if orders > 0:
+        return "WINNER"
+    if views == 0 and lc == 0 and hv == 0 and cc == 0:
+        return "NO_DATA_YET"
+    if views > 0 and views < FAILURE_HOOK_VIEW_MIN:
+        return "HOOK_PROBLEM"
+    base = views if views > 0 else hv
+    if lc == 0 or (base > 0 and (lc / base) < FAILURE_LINK_RATE_MIN):
+        return "CTA_PRODUCT_PROBLEM"
+    if cc == 0:
+        return "CTA_PRODUCT_PROBLEM"
+    if (orders / cc) < FAILURE_ORDER_RATE_MIN:
+        return "PRICE_COMPETITIVENESS_PROBLEM"
+    return "WINNER"
+
+
 def build_db(products_doc: dict, contents: list[dict], existing: dict | None = None) -> dict:
-    """DB 생성/병합 — 기존 실측 지표(views·orders·commission…)는 content_id 로 보존한다."""
+    """DB 생성/병합 — 기존 실측 지표(views·orders·commission…)는 content_id 로 보존한다.
+
+    2026-12-22 #58387 — 행마다 Failure Hunter 분류(failure_class) · Quality Gate(quality_score/
+    quality_status) · Revenue Attribution(actual_clicks/actual_orders/actual_commission_krw/
+    actual_refund_krw/net_revenue_krw) 을 함께 기록한다.
+    """
     existing = existing if isinstance(existing, dict) else {}
     old_rows = {str(r.get("content_id")): r for r in (existing.get("contents") or [])
                 if isinstance(r, dict)}
@@ -799,8 +901,11 @@ def build_db(products_doc: dict, contents: list[dict], existing: dict | None = N
     for c in contents:
         e = old_rows.get(c["content_id"], {})
         m = {f: int(e.get(f) or 0) for f in METRIC_FIELDS}
+        att = {f: int(e.get(f) or 0) for f in ATTRIBUTION_FIELDS}
+        att["net_revenue_krw"] = att["actual_commission_krw"] - att["actual_refund_krw"]
         status = e.get("status") if e.get("status") in STATUSES else "queued"
-        rows.append({
+        qscore = float(c.get("quality_score") if c.get("quality_score") is not None else 0)
+        row = {
             "product_id": c["product_id"],
             "content_id": c["content_id"],
             "content_alt_id": c["content_alt_id"],
@@ -809,15 +914,25 @@ def build_db(products_doc: dict, contents: list[dict], existing: dict | None = N
             "platform": c["platform"],
             "product_title": c["product_title"],
             "revenue_score": c["revenue_score"],
+            "popularity_score": c.get("popularity_score", 0),
             "render_queued": bool(c.get("render_queued")),
             "render_queue_rank": c.get("render_queue_rank"),
             **m,
+            "actual_clicks": att["actual_clicks"],
+            "actual_orders": att["actual_orders"],
+            "actual_commission_krw": att["actual_commission_krw"],
+            "actual_refund_krw": att["actual_refund_krw"],
+            "net_revenue_krw": att["net_revenue_krw"],
             "rating_stars": float(e.get("rating_stars") or 0),
+            "quality_score": qscore,
             "status": status,
             "created_at": e.get("created_at") or c.get("created_at"),
             "updated_at": iso_now(),
             "last_report_at": e.get("last_report_at") or "",
-        })
+        }
+        row["failure_class"] = failure_class_for(row)
+        row["quality_status"] = quality_status(qscore, row["orders"])
+        rows.append(row)
 
     # 상품 롤업(앵글 미상 리포트 — 앵글에 억지 귀속하지 않는다)
     rollups: dict[str, dict] = {}
@@ -825,7 +940,10 @@ def build_db(products_doc: dict, contents: list[dict], existing: dict | None = N
     for it in (products_doc.get("items") or []):
         key = str(it["id"])
         prev = old_roll.get(key) or {}
+        att = {f: int(prev.get(f) or 0) for f in ATTRIBUTION_FIELDS}
+        att["net_revenue_krw"] = att["actual_commission_krw"] - att["actual_refund_krw"]
         rollups[key] = {**{f: int(prev.get(f) or 0) for f in METRIC_FIELDS},
+                        **att,
                         "rating_stars": float(prev.get("rating_stars") or 0),
                         "last_report_at": prev.get("last_report_at") or ""}
 
@@ -838,6 +956,8 @@ def build_db(products_doc: dict, contents: list[dict], existing: dict | None = N
         "actual_only": True,
         "notice": ("실제 확인된 주문·커미션만 기록한다. 추정치를 채우지 않는다. "
                    "쿠팡파트너스 실적 CSV/JSON 을 --import-report 로 넣으면 즉시 귀속된다."),
+        "revenue_attribution_note": ("expected(예상)와 분리된 실제(actual) 순수익 — "
+                                     "net_revenue_krw = actual_commission_krw − actual_refund_krw"),
         "counts": {"products": len(products_doc.get("items") or []), "contents": len(rows)},
         "currency": "KRW",
         "contents": rows,
@@ -850,14 +970,15 @@ def build_db(products_doc: dict, contents: list[dict], existing: dict | None = N
 
 
 def compute_totals(db: dict) -> dict:
-    totals = _zero_metrics()
+    totals = {**_zero_metrics(), **_zero_attribution()}
     for r in (db.get("contents") or []):
-        for f in METRIC_FIELDS:
+        for f in METRIC_FIELDS + ATTRIBUTION_FIELDS:
             totals[f] += int(r.get(f) or 0)
     for r in (db.get("product_rollups") or {}).values():
         if isinstance(r, dict):
-            for f in METRIC_FIELDS:
+            for f in METRIC_FIELDS + ATTRIBUTION_FIELDS:
                 totals[f] += int(r.get(f) or 0)
+    totals["net_revenue_krw"] = totals["actual_commission_krw"] - totals["actual_refund_krw"]
     return totals
 
 
@@ -865,8 +986,9 @@ def product_totals(db: dict) -> dict[int, dict]:
     out: dict[int, dict] = {}
     for r in (db.get("contents") or []):
         pid = int(r.get("product_id") or 0)
-        row = out.setdefault(pid, {**{f: 0 for f in METRIC_FIELDS}, "rating_stars": 0.0})
-        for f in METRIC_FIELDS:
+        row = out.setdefault(pid, {**{f: 0 for f in METRIC_FIELDS + ATTRIBUTION_FIELDS},
+                                    "rating_stars": 0.0})
+        for f in METRIC_FIELDS + ATTRIBUTION_FIELDS:
             row[f] += int(r.get(f) or 0)
     for k, v in (db.get("product_rollups") or {}).items():
         if not isinstance(v, dict):
@@ -875,8 +997,9 @@ def product_totals(db: dict) -> dict[int, dict]:
             pid = int(k)
         except Exception:                                  # noqa: BLE001
             continue
-        row = out.setdefault(pid, {**{f: 0 for f in METRIC_FIELDS}, "rating_stars": 0.0})
-        for f in METRIC_FIELDS:
+        row = out.setdefault(pid, {**{f: 0 for f in METRIC_FIELDS + ATTRIBUTION_FIELDS},
+                                    "rating_stars": 0.0})
+        for f in METRIC_FIELDS + ATTRIBUTION_FIELDS:
             row[f] += int(v.get(f) or 0)
     return out
 
@@ -898,6 +1021,9 @@ _HEADER_ALIASES = {
     "sales_krw": ["구매금액", "구매금액원", "매출", "매출액", "saleskrw", "sales"],
     "commission_krw": ["수수료", "수수료원", "커미션", "커미션원", "commissionkrw", "commission",
                        "예상수수료", "확정수수료"],
+    "refund_krw": ["환불", "환불금액", "환불금액원", "환불수수료", "환불수수료원", "취소수수료",
+                   "취소금액", "반품금액", "refund", "refundkrw", "refundcommission", "차감수수료"],
+    "row_status": ["상태", "구분", "유형", "구분명", "type", "status"],
     "rating_stars": ["별점", "평점", "ratingstars", "rating"],
 }
 _HEADER_LOOKUP: dict[str, str] = {}
@@ -1069,6 +1195,9 @@ def apply_report_rows(db: dict, rows: list[dict], products_doc: dict,
     log = {"at": now, "file": str(source_label)[:200], "format": fmt, "rows": len(rows),
            "matched_contents": 0, "matched_products_only": 0, "unmatched": 0,
            "orders": 0, "commission_krw": 0, "sales_krw": 0, "coupang_clicks": 0,
+           "refunds": 0, "refund_krw": 0,
+           "actual_clicks": 0, "actual_orders": 0, "actual_commission_krw": 0,
+           "actual_refund_krw": 0, "net_revenue_krw": 0,
            "unmatched_examples": []}
     for row in rows:
         res = resolve_report_row(row, products, valid_ids)
@@ -1085,22 +1214,53 @@ def apply_report_rows(db: dict, rows: list[dict], products_doc: dict,
             continue
         metrics = {f: _to_int(row.get(f)) for f in METRIC_FIELDS}
         rating = _to_float(row.get("rating_stars"))
+        refund_in = _to_int(row.get("refund_krw"))
+        row_status = str(row.get("row_status") or "").strip().lower()
+        has_normal_amt = any(metrics[f] for f in ("orders", "commission_krw", "sales_krw"))
+        is_refund = (any(w in row_status for w in ("환불", "취소", "반품", "refund", "cancel"))
+                     or (refund_in > 0 and not has_normal_amt))
         if res["kind"] == "content":
             target = by_cid[res["content_id"]]
             log["matched_contents"] += 1
         else:
-            target = db["product_rollups"].setdefault(str(res["product_id"]), {**_zero_metrics(),
-                                                                                "rating_stars": 0.0,
-                                                                                "last_report_at": ""})
+            target = db["product_rollups"].setdefault(str(res["product_id"]),
+                                                        {**_zero_metrics(), **_zero_attribution(),
+                                                         "rating_stars": 0.0, "last_report_at": ""})
             log["matched_products_only"] += 1
-        for f in METRIC_FIELDS:
-            target[f] = int(target.get(f) or 0) + metrics[f]
+        if is_refund:
+            # 2026-12-22 #58387 — 환불 행/컬럼은 자동 차감(순수익 = 커미션 − 환불)
+            refund_amt = refund_in if refund_in > 0 else metrics["commission_krw"]
+            ro = metrics["orders"] if metrics["orders"] > 0 else (1 if refund_amt > 0 else 0)
+            target["actual_refund_krw"] = int(target.get("actual_refund_krw") or 0) + refund_amt
+            target["orders"] = max(0, int(target.get("orders") or 0) - ro)
+            target["actual_orders"] = max(0, int(target.get("actual_orders") or 0) - ro)
+            log["refunds"] += 1
+            log["refund_krw"] += refund_amt
+            log["actual_refund_krw"] += refund_amt
+            log["actual_orders"] -= ro
+        else:
+            for f in METRIC_FIELDS:
+                target[f] = int(target.get(f) or 0) + metrics[f]
+            target["actual_clicks"] = int(target.get("actual_clicks") or 0) + metrics["coupang_clicks"]
+            target["actual_orders"] = int(target.get("actual_orders") or 0) + metrics["orders"]
+            target["actual_commission_krw"] = int(target.get("actual_commission_krw") or 0) + metrics["commission_krw"]
+            if refund_in > 0:
+                target["actual_refund_krw"] = int(target.get("actual_refund_krw") or 0) + refund_in
+                log["refund_krw"] += refund_in
+                log["actual_refund_krw"] += refund_in
+            log["actual_clicks"] += metrics["coupang_clicks"]
+            log["actual_orders"] += metrics["orders"]
+            log["actual_commission_krw"] += metrics["commission_krw"]
+            for f in ("orders", "commission_krw", "sales_krw", "coupang_clicks"):
+                log[f] += metrics[f]
+        target["net_revenue_krw"] = (int(target.get("actual_commission_krw") or 0)
+                                      - int(target.get("actual_refund_krw") or 0))
         if rating > 0:
             old = float(target.get("rating_stars") or 0)
             target["rating_stars"] = round(rating if old <= 0 else (old + rating) / 2.0, 2)
         target["last_report_at"] = now
-        for f in ("orders", "commission_krw", "sales_krw", "coupang_clicks"):
-            log[f] += metrics[f]
+    log["net_revenue_krw"] = log["actual_commission_krw"] - log["actual_refund_krw"]
+    log["actual_orders"] = max(0, log["actual_orders"])
     db["imports"] = (list(db.get("imports") or []) + [log])[-50:]
     db["updated_at"] = now
     db["totals"] = compute_totals(db)
@@ -1334,7 +1494,7 @@ def build_board(products_doc: dict, contents: list[dict], qa_summary: dict,
     for it in products:
         pid = int(it["id"])
         sc = scores.get(pid, {})
-        pt = p_tot.get(pid, {**_zero_metrics(), "rating_stars": 0})
+        pt = p_tot.get(pid, {**_zero_metrics(), **_zero_attribution(), "rating_stars": 0})
         rq = sum(1 for c in contents if c["product_id"] == pid and c.get("render_queued"))
         c0 = cats.get(it.get("category"), {})
         prod_rows.append({
@@ -1355,6 +1515,12 @@ def build_board(products_doc: dict, contents: list[dict], qa_summary: dict,
             "orders": int(pt.get("orders") or 0),
             "coupang_clicks": int(pt.get("coupang_clicks") or 0),
             "sales_krw": int(pt.get("sales_krw") or 0),
+            "actual_clicks": int(pt.get("actual_clicks") or 0),
+            "actual_orders": int(pt.get("actual_orders") or 0),
+            "actual_commission_krw": int(pt.get("actual_commission_krw") or 0),
+            "actual_refund_krw": int(pt.get("actual_refund_krw") or 0),
+            "net_revenue_krw": (int(pt.get("actual_commission_krw") or 0)
+                                - int(pt.get("actual_refund_krw") or 0)),
         })
     # 인기순 정렬 — 실판매(주문·클릭·커미션) 발생 시 실판매 우선, 초기엔 인기 추정치 최우선
     prod_rows.sort(key=lambda x: (x["popularity_rank"], x["product_id"]))
@@ -1402,6 +1568,74 @@ def build_board(products_doc: dict, contents: list[dict], qa_summary: dict,
         })
 
     totals = compute_totals(db)
+    drows_all = db["contents"]
+
+    # ── Failure Hunter (실패 원인 자동 분류) ──────────────────────────────
+    fail_counts = {k: 0 for k in FAILURE_CLASSES}
+    fail_rows: dict[str, list] = {k: [] for k in FAILURE_CLASSES}
+    for r in drows_all:
+        fc = r.get("failure_class") or failure_class_for(r)
+        fail_counts[fc] = fail_counts.get(fc, 0) + 1
+        fail_rows.setdefault(fc, []).append(r)
+    fail_queue = {}
+    for k in ("HOOK_PROBLEM", "CTA_PRODUCT_PROBLEM", "PRICE_COMPETITIVENESS_PROBLEM", "WINNER"):
+        rows_k = sorted(fail_rows.get(k) or [],
+                        key=lambda x: (-int(x.get("orders") or 0), -int(x.get("coupang_clicks") or 0),
+                                       -int(x.get("link_clicks") or 0), -int(x.get("views") or 0),
+                                       -float(x.get("popularity_score") or 0), x["content_id"]))[:10]
+        fail_queue[k] = [{"content_id": x["content_id"], "product_id": x["product_id"],
+                          "product_title": x.get("product_title"), "angle": x["angle"],
+                          "views": int(x.get("views") or 0), "link_clicks": int(x.get("link_clicks") or 0),
+                          "coupang_clicks": int(x.get("coupang_clicks") or 0),
+                          "orders": int(x.get("orders") or 0)} for x in rows_k]
+    failure_hunter = {
+        "classes": list(FAILURE_CLASSES), "rules": dict(FAILURE_RULES),
+        "thresholds": {"hook_view_min": FAILURE_HOOK_VIEW_MIN,
+                       "link_rate_min": FAILURE_LINK_RATE_MIN,
+                       "order_rate_min": FAILURE_ORDER_RATE_MIN},
+        "counts": fail_counts,
+        "queue": fail_queue,
+        "notice": ("실측 데이터가 0건인 콘텐츠는 정직하게 NO_DATA_YET — 추정치로 실패 판정을 만들지 않습니다."
+                   if fail_counts.get("NO_DATA_YET", 0) == len(drows_all)
+                   else "views·link_clicks·coupang_clicks·orders 실측으로 자동 분류한 결과입니다."),
+    }
+
+    # ── Quality Gate (엄격 3단 분류 + WINNER) ───────────────────────────
+    q_counts = {k: 0 for k in QUALITY_CLASSES}
+    q_rows: dict[str, list] = {k: [] for k in QUALITY_CLASSES}
+    for r in drows_all:
+        qs = float(r.get("quality_score") or 0)
+        st = r.get("quality_status") or quality_status(qs, r.get("orders"))
+        q_counts[st] = q_counts.get(st, 0) + 1
+        q_rows.setdefault(st, []).append(r)
+
+    def _qlist(rows_in, n=10, desc=True):
+        return [{"content_id": x["content_id"], "product_id": x["product_id"],
+                 "product_title": x.get("product_title"), "angle": x["angle"],
+                 "quality_score": x.get("quality_score"),
+                 "orders": int(x.get("orders") or 0),
+                 "commission_krw": int(x.get("commission_krw") or 0)} for x in
+                sorted(rows_in, key=lambda y: (-float(y.get("quality_score") or 0) if desc else float(y.get("quality_score") or 0),
+                                               y["content_id"]))[:n]]
+
+    quality_gate = {
+        "rules": {"DISCARD": f"quality_score < {QUALITY_DISCARD_BELOW}",
+                  "REWORK": f"{QUALITY_DISCARD_BELOW} <= quality_score < {QUALITY_PUBLISH_FROM}",
+                  "PUBLISH_QUEUE": f"quality_score >= {QUALITY_PUBLISH_FROM}",
+                  "WINNER": "orders > 0"},
+        "thresholds": {"discard_below": QUALITY_DISCARD_BELOW, "publish_from": QUALITY_PUBLISH_FROM},
+        "formula": "quality_score = QA 30% + 앵글 우선순위 30% + 인기 25% + 훅 품질 15%",
+        "counts": q_counts,
+        "avg_quality_score": round(sum(float(r.get("quality_score") or 0) for r in drows_all)
+                                   / max(1, len(drows_all)), 1),
+        "publish_queue_top": _qlist(q_rows.get("PUBLISH_QUEUE") or [], 10),
+        "rework_top": _qlist(q_rows.get("REWORK") or [], 10),
+        "discard_top": _qlist(q_rows.get("DISCARD") or [], 10, desc=False),
+        "winner_list": _qlist(q_rows.get("WINNER") or [], 10),
+        "notice": ("QA 180/180 통과·추정 인기순 초기 상태 — 실주문이 들어오면 WINNER 로 승격됩니다."
+                   if q_counts.get("WINNER", 0) == 0 else "실주문 WINNER 를 포함한 품질 분류입니다."),
+    }
+
     kpi = {
         "generated_contents": len(contents),
         "passed_qa": int(qa_summary.get("passed_qa") or 0),
@@ -1412,6 +1646,29 @@ def build_board(products_doc: dict, contents: list[dict], qa_summary: dict,
         "hub_visits": totals["hub_visits"], "number_searches": totals["number_searches"],
         "coupang_clicks": totals["coupang_clicks"], "orders": totals["orders"],
         "commission_krw": totals["commission_krw"],
+        # 2026-12-22 #58387 — Quality Gate 상태별 개수
+        "discarded": q_counts.get("DISCARD", 0),
+        "rework": q_counts.get("REWORK", 0),
+        "publish_queue": q_counts.get("PUBLISH_QUEUE", 0),
+        "winners": q_counts.get("WINNER", 0),
+        # Revenue Attribution(actual) — 예상과 분리된 실제 순수익
+        "actual_clicks": totals["actual_clicks"],
+        "actual_orders": totals["actual_orders"],
+        "actual_commission_krw": totals["actual_commission_krw"],
+        "actual_refund_krw": totals["actual_refund_krw"],
+        "net_revenue_krw": totals["net_revenue_krw"],
+    }
+    revenue_attribution = {
+        "actual_clicks": totals["actual_clicks"],
+        "actual_orders": totals["actual_orders"],
+        "actual_commission_krw": totals["actual_commission_krw"],
+        "actual_refund_krw": totals["actual_refund_krw"],
+        "net_revenue_krw": totals["net_revenue_krw"],
+        "expected_revenue_krw": 0,
+        "expected_revenue_note": ("예상(expected)은 실제(actual)와 합산하지 않는다 — "
+                                  "현재 예상치 미산정(0), 실제 확인된 값만 기록"),
+        "formula": "net_revenue_krw = actual_commission_krw − actual_refund_krw",
+        "actual_only": True,
     }
     steps, eco_roles = _pipeline_steps(matrix_doc)
     board = {
@@ -1422,6 +1679,9 @@ def build_board(products_doc: dict, contents: list[dict], qa_summary: dict,
         "product_count": len(products),
         "angle_count": len(ANGLES),
         "kpi": kpi,
+        "revenue_attribution": revenue_attribution,
+        "failure_hunter": failure_hunter,
+        "quality_gate": quality_gate,
         "sort_mode": ("actual_sales_popularity" if active_actual else "estimated_popularity"),
         "sort_basis": sort_basis,
         "top_products": prod_rows[:10],
@@ -1638,37 +1898,83 @@ def selftest() -> int:
         ok(all(c.get("popularity_rank") and c.get("sort_basis") for c in contents),
            "모든 콘텐츠에 popularity_rank · sort_basis 표기")
 
-        # ── 가상 쿠팡파트너스 CSV (임시 /tmp) ──
+        # ── 2026-12-22 #58387 — Failure Hunter · Quality Gate · Revenue Attribution 초기(0건) ──
+        fh0 = board.get("failure_hunter") or {}
+        ok(fh0.get("counts", {}).get("NO_DATA_YET") == 180,
+           f"Failure Hunter 초기 — NO_DATA_YET 180 (정직 표기): {fh0.get('counts')}")
+        qg0 = board.get("quality_gate") or {}
+        ok(sum((qg0.get("counts") or {}).values()) == 180 and
+           all(k in (qg0.get("counts") or {}) for k in ("DISCARD", "REWORK", "PUBLISH_QUEUE", "WINNER")),
+           f"Quality Gate 3단 집계 — {qg0.get('counts')}")
+        k0 = board["kpi"]
+        ok(k0.get("discarded") == qg0["counts"]["DISCARD"] and k0.get("rework") == qg0["counts"]["REWORK"]
+           and k0.get("publish_queue") == qg0["counts"]["PUBLISH_QUEUE"] and k0.get("winners") == qg0["counts"]["WINNER"],
+           f"kpi Quality Gate — discarded {k0.get('discarded')} · rework {k0.get('rework')} · publish_queue {k0.get('publish_queue')} · winners {k0.get('winners')}")
+        ra0 = board.get("revenue_attribution") or {}
+        ok(all(ra0.get(f) == 0 for f in ATTRIBUTION_FIELDS) and ra0.get("expected_revenue_krw") == 0,
+           f"Revenue Attribution 초기 0원 — { {f: ra0.get(f) for f in ATTRIBUTION_FIELDS} }")
+        row0 = db["contents"][0]
+        ok(all(f in row0 for f in ATTRIBUTION_FIELDS) and row0.get("quality_score") and row0.get("failure_class") == "NO_DATA_YET",
+           f"DB 행 필드 — actual_* 5필드 · quality_score {row0.get('quality_score')} · failure_class {row0.get('failure_class')}")
+
+        # ── 가상 쿠팡파트너스 CSV (임시 /tmp) — 정상 + 상품롤업 + 미매칭 + 환불 행 ──
         csv_path = tdp / "partners-sample.csv"
         csv_path.write_text(
-            "일자,상품명,콘텐츠ID,클릭수,주문수,구매금액,수수료\n"
-            f"2026-12-22,{contents[3]['product_title']},{contents[3]['content_id']},12,2,17020,510\n"
-            "2026-12-22,바세린 코코아 래디언트 바디로션 600ml,,8,1,8960,269\n"
-            "2026-12-22,존재하지 않는 상품,,1,0,0,0\n",
+            "일자,상품명,콘텐츠ID,클릭수,주문수,구매금액,수수료,상태\n"
+            f"2026-12-22,{contents[3]['product_title']},{contents[3]['content_id']},12,2,17020,510,정상\n"
+            "2026-12-22,바세린 코코아 래디언트 바디로션 600ml,,8,1,8960,269,정상\n"
+            "2026-12-22,존재하지 않는 상품,,1,0,0,0,정상\n"
+            f"2026-12-22,{contents[3]['product_title']},{contents[3]['content_id']},0,1,0,100,환불\n",
             encoding="utf-8")
         imp = run_import(paths, str(csv_path))
         log = imp["import"]
-        ok(log["rows"] == 3 and log["matched_contents"] == 1 and log["matched_products_only"] == 1
-           and log["unmatched"] == 1,
-           f"CSV 임포트 귀속 — 행 {log['rows']} · 콘텐츠 {log['matched_contents']} · 상품롤업 {log['matched_products_only']} · 미매칭 {log['unmatched']}")
+        ok(log["rows"] == 4 and log["matched_contents"] == 2 and log["matched_products_only"] == 1
+           and log["unmatched"] == 1 and log["refunds"] == 1 and log["refund_krw"] == 100,
+           f"CSV 임포트 귀속 — 행 {log['rows']} · 콘텐츠 {log['matched_contents']} · 상품롤업 {log['matched_products_only']} · 미매칭 {log['unmatched']} · 환불 {log['refunds']}({log['refund_krw']}원)")
         db2 = imp["db"]
         hit = next(r for r in db2["contents"] if r["content_id"] == contents[3]["content_id"])
-        ok(hit["commission_krw"] == 510 and hit["orders"] == 2 and hit["coupang_clicks"] == 12,
-           f"{hit['content_id']} 귀속 — 커미션 {hit['commission_krw']} · 주문 {hit['orders']} · 클릭 {hit['coupang_clicks']}")
+        ok(hit["commission_krw"] == 510 and hit["orders"] == 1 and hit["coupang_clicks"] == 12,
+           f"{hit['content_id']} 귀속 — 커미션 {hit['commission_krw']} · 주문 {hit['orders']}(환불 1 차감) · 클릭 {hit['coupang_clicks']}")
+        ok(hit["actual_clicks"] == 12 and hit["actual_orders"] == 1 and hit["actual_commission_krw"] == 510
+           and hit["actual_refund_krw"] == 100 and hit["net_revenue_krw"] == 410,
+           f"Revenue Attribution — actual_clicks {hit['actual_clicks']} · actual_orders {hit['actual_orders']} · actual_commission {hit['actual_commission_krw']} · refund {hit['actual_refund_krw']} · net {hit['net_revenue_krw']}")
         ok(db2["product_rollups"]["13"]["commission_krw"] == 269 and
-           db2["product_rollups"]["13"]["orders"] == 1,
+           db2["product_rollups"]["13"]["orders"] == 1 and
+           db2["product_rollups"]["13"]["net_revenue_krw"] == 269,
            "앵글 미상 행 → 상품 롤업에만 귀속(억지 앵글 귀속 0)")
         w2 = imp["winners"]
         ok(w2["status"] == "active" and w2["winner_angles"] and
            w2["winner_angles"][0]["angle"] == contents[3]["angle"],
            f"Winner 추출 — status {w2['status']} · 1위 앵글 {w2['winner_angles'][0]['angle'] if w2['winner_angles'] else None}")
         ok(len(w2.get("replication_queue") or []) > 0, "Winner Replication 증폭 큐 생성")
-        ok(imp["board"]["sort_mode"] == "actual_sales_popularity" and
-           imp["board"]["kpi"]["commission_krw"] == 779,
-           f"ACTUAL COMMISSION ↑ 실판매 인기순 승격 — sort_mode {imp['board']['sort_mode']} · 커미션 {imp['board']['kpi']['commission_krw']}")
-        ok(imp["board"]["top_products"][0]["product_id"] == contents[3]["product_id"],
+        b2 = imp["board"]
+        ok(b2["sort_mode"] == "actual_sales_popularity" and
+           b2["kpi"]["commission_krw"] == 779 and b2["kpi"]["net_revenue_krw"] == 679 and
+           b2["kpi"]["actual_refund_krw"] == 100,
+           f"ACTUAL COMMISSION ↑ 실판매 인기순 승격 — sort_mode {b2['sort_mode']} · 커미션 {b2['kpi']['commission_krw']} · 환불 {b2['kpi']['actual_refund_krw']} · 순수익 {b2['kpi']['net_revenue_krw']}")
+        ok(b2["top_products"][0]["product_id"] == contents[3]["product_id"],
            "실판매 발생 상품이 인기순 1위로 자동 승격")
-        ok(len(imp["board"].get("actual_commission_ranking") or []) >= 1, "실제 커미션 랭킹 표시")
+        ok(len(b2.get("actual_commission_ranking") or []) >= 1, "실제 커미션 랭킹 표시")
+        ok(b2["failure_hunter"]["counts"].get("WINNER", 0) >= 1 and
+           b2["quality_gate"]["counts"].get("WINNER", 0) >= 1 and b2["kpi"].get("winners", 0) >= 1,
+           f"Failure Hunter·Quality Gate WINNER — fh {b2['failure_hunter']['counts'].get('WINNER')} · qg {b2['quality_gate']['counts'].get('WINNER')} · kpi.winners {b2['kpi'].get('winners')}")
+        ok(b2["revenue_attribution"]["net_revenue_krw"] == 679 and b2["revenue_attribution"]["actual_commission_krw"] == 779,
+           f"보드 revenue_attribution — { {f: b2['revenue_attribution'].get(f) for f in ATTRIBUTION_FIELDS} }")
+
+        # ── Failure Hunter 분류 단위 검증(가상 지표) ──
+        ok(failure_class_for({"views": 50}) == "HOOK_PROBLEM", "Failure Hunter — views<100 → HOOK_PROBLEM")
+        ok(failure_class_for({"views": 1000, "link_clicks": 10}) == "CTA_PRODUCT_PROBLEM",
+           "Failure Hunter — views↑ link_clicks 1% → CTA_PRODUCT_PROBLEM")
+        ok(failure_class_for({"views": 1000, "link_clicks": 100, "coupang_clicks": 30, "orders": 0})
+           == "PRICE_COMPETITIVENESS_PROBLEM",
+           "Failure Hunter — coupang_clicks↑ orders 0 → PRICE_COMPETITIVENESS_PROBLEM")
+        ok(failure_class_for({"views": 1000, "link_clicks": 100, "coupang_clicks": 30, "orders": 1})
+           == "WINNER", "Failure Hunter — orders>0 → WINNER")
+        ok(failure_class_for({**_zero_metrics()}) == "NO_DATA_YET", "Failure Hunter — 0건 → NO_DATA_YET")
+        ok(quality_status(69.9) == "DISCARD" and quality_status(70) == "REWORK" and
+           quality_status(84.9) == "REWORK" and quality_status(85) == "PUBLISH_QUEUE" and
+           quality_status(10, orders=1) == "WINNER",
+           "Quality Gate 경계값 — <70 DISCARD · 70~85 REWORK · ≥85 PUBLISH_QUEUE · orders>0 WINNER")
 
         # ── JSON 리포트 형식도 확인 ──
         jpath = tdp / "partners-sample.json"
@@ -1682,8 +1988,9 @@ def selftest() -> int:
     real_db = load_json(DB_PATH, None)
     if real_db:
         t = real_db.get("totals") or compute_totals(real_db)
-        ok(t["commission_krw"] == 0 and t["orders"] == 0 and t["coupang_clicks"] == 0,
-           "실제 data/coupang-revenue-db.json 실측 0원 유지")
+        ok(t["commission_krw"] == 0 and t["orders"] == 0 and t["coupang_clicks"] == 0
+           and all(int(t.get(f) or 0) == 0 for f in ATTRIBUTION_FIELDS),
+           "실제 data/coupang-revenue-db.json 실측·순수익 0원 유지")
     print("\n" + ("✅ selftest 통과" if not fails else f"❌ selftest 실패 {len(fails)}건: {fails}"))
     return 1 if fails else 0
 

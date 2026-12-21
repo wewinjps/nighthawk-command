@@ -97,14 +97,44 @@ def main() -> int:
     row0 = (db.get("contents") or [{}])[0]
     for f in ("product_id", "content_id", "angle", "platform", "views", "link_clicks", "hub_visits",
               "number_searches", "coupang_clicks", "orders", "sales_krw", "commission_krw",
-              "rating_stars", "status"):
+              "rating_stars", "status", "actual_clicks", "actual_orders", "actual_commission_krw",
+              "actual_refund_krw", "net_revenue_krw", "quality_score", "quality_status",
+              "failure_class"):
         if f not in row0:
             ok(False, f"DB 행 필수 필드 누락: {f}")
             break
     else:
-        ok(True, "DB 행 스키마 필드 완비")
+        ok(True, "DB 행 스키마 필드 완비(Failure·Quality·Attribution 포함)")
     ok(all(r.get("status") in ("queued", "approved", "published") for r in db.get("contents") or []),
        "DB status 값 유효(queued|approved|published)")
+
+    # 4-b) 2026-12-22 #58387 — Failure Hunter · Quality Gate · Revenue Attribution
+    fh = board.get("failure_hunter") or {}
+    ok(set(fh.get("classes") or []) == {"HOOK_PROBLEM", "CTA_PRODUCT_PROBLEM",
+                                        "PRICE_COMPETITIVENESS_PROBLEM", "WINNER", "NO_DATA_YET"},
+       "Failure Hunter 5분류 클래스")
+    ok((fh.get("counts") or {}).get("NO_DATA_YET") == 180 and
+       sum((fh.get("counts") or {}).values()) == 180,
+       f"Failure Hunter 초기 NO_DATA_YET 180 — {fh.get('counts')}")
+    ok("views" in str(fh.get("rules", {})) and "link_clicks" in str(fh.get("rules", {})) and
+       "orders" in str(fh.get("rules", {})), "Failure Hunter 규칙 4종 문서화")
+    qg = board.get("quality_gate") or {}
+    qc = qg.get("counts") or {}
+    ok(all(k in qc for k in ("DISCARD", "REWORK", "PUBLISH_QUEUE", "WINNER")) and
+       sum(qc.values()) == 180, f"Quality Gate 3단 집계 — {qc}")
+    ok(qg.get("thresholds") == {"discard_below": 70, "publish_from": 85},
+       "Quality Gate 임계값 — <70 DISCARD · 70~85 REWORK · ≥85 PUBLISH_QUEUE · orders>0 WINNER")
+    ok(k.get("discarded") == qc.get("DISCARD") and k.get("rework") == qc.get("REWORK") and
+       k.get("publish_queue") == qc.get("PUBLISH_QUEUE") and k.get("winners") == qc.get("WINNER"),
+       f"kpi 상태별 개수 — discarded {k.get('discarded')} · rework {k.get('rework')} · publish_queue {k.get('publish_queue')} · winners {k.get('winners')}")
+    ra = board.get("revenue_attribution") or {}
+    ok(all(ra.get(f) == 0 for f in ("actual_clicks", "actual_orders", "actual_commission_krw",
+                                     "actual_refund_krw", "net_revenue_krw")) and
+       ra.get("expected_revenue_krw") == 0 and ra.get("actual_only") is True,
+       "Revenue Attribution 초기 0원(actual_* 5필드 · expected 별도 분리)")
+    ok(k.get("actual_clicks") == 0 and k.get("actual_orders") == 0 and k.get("actual_commission_krw") == 0
+       and k.get("actual_refund_krw") == 0 and k.get("net_revenue_krw") == 0,
+       "kpi actual_* · net_revenue_krw 0원 유지")
 
     # 5) Winner Replication (cold_start 정직 표기)
     ok(winners.get("status") == "cold_start", f"winners cold_start ({winners.get('status')})")
@@ -141,8 +171,10 @@ def main() -> int:
     # 8) selftest 후에도 실제 DB 가 0원 깨끗한지 재확인
     db_after = json.load(open(DB, encoding="utf-8"))
     ta = db_after.get("totals") or {}
-    ok(ta.get("commission_krw") == 0 and ta.get("orders") == 0,
-       "selftest 후 실제 DB 실측 0원 유지")
+    ok(ta.get("commission_krw") == 0 and ta.get("orders") == 0 and
+       all(int(ta.get(f) or 0) == 0 for f in ("actual_clicks", "actual_orders", "actual_commission_krw",
+                                              "actual_refund_krw", "net_revenue_krw")),
+       "selftest 후 실제 DB 실측·순수익 0원 유지")
 
     print("\n" + ("✅ 통과" if not FAILS else "❌ 실패 %d건: %s" % (len(FAILS), "; ".join(FAILS))))
     return 1 if FAILS else 0
