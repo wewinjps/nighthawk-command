@@ -502,12 +502,17 @@ def decode_pcm16k(path: str):
 
 
 def transcribe(path: str, *, model: str = "", language: str = "", word_timestamps: bool = True) -> dict:
-    """Whisper(무료·로컬 faster-whisper)로 받아쓰기. 모델은 환경변수 REEL_WHISPER_MODEL(기본 tiny)."""
+    """Whisper(무료·로컬 faster-whisper)로 받아쓰기. 모델은 REEL_WHISPER_MODEL 또는 기본 small.
+
+    기본 small 인 이유(2026-12-21 실측, 같은 한국어 TTS 3문장):
+      tiny 2.4초·오타 3곳('리스'·'폴더색'·'완성분') / base 5.8초·오타 2곳 / small 17초·오타 0곳.
+    자막·헤드라인이 곧 화면 문구가 되므로 정확도 우선. 빠른 반복은 --whisper tiny.
+    """
     if not os.path.exists(path):
         return {"ok": False, "error": f"파일 없음: {path}"}
     if not _ensure_whisper():
         return {"ok": False, "error": "faster-whisper 없음(설치 실패 또는 REEL_STUDIO_INSTALL=0)"}
-    model = model or os.environ.get("REEL_WHISPER_MODEL", "tiny")
+    model = model or os.environ.get("REEL_WHISPER_MODEL", "small")
     audio = decode_pcm16k(path)
     if len(audio) < 1600:
         return {"ok": False, "error": "오디오가 너무 짧음"}
@@ -882,7 +887,7 @@ def build_prompts(ws_name: str = "릴스 공장") -> dict[str, str]:
 
 
 def analyze_workspace(ws: str, *, refs: list[str] | None = None, name: str = "",
-                      use_gemini: bool = True, whisper: str = "tiny",
+                      use_gemini: bool = True, whisper: str = "small",
                       save_preset: bool = True) -> dict:
     """작업실의 '스타일 참고' 폴더(또는 지정 refs)를 분석해 style.json·스타일 문서.md 를 만든다."""
     ws = os.path.abspath(ws)
@@ -1242,7 +1247,7 @@ def main(argv: list[str] | None = None) -> int:
     p_an.add_argument("--ref", action="append", default=[], help="참고 영상 경로(여러 번)")
     p_an.add_argument("--name", default="", help="프리셋 이름으로도 저장")
     p_an.add_argument("--no-gemini", action="store_true")
-    p_an.add_argument("--whisper", default="tiny", help="tiny·base·small·medium·skip")
+    p_an.add_argument("--whisper", default="small", help="small(기본·정확)·base·tiny(빠름)·medium·skip")
     sub.add_parser("presets", help="내장 프리셋 목록")
     sub.add_parser("selftest", help="합성 참고 영상으로 전체 자체 시험")
     a = ap.parse_args(argv)

@@ -374,7 +374,7 @@ def main(argv: list[str] | None = None) -> int:
     p_r.add_argument("--channel", default="", help="테마를 빌릴 채널 키(haebom_studio 등)")
     p_r.add_argument("--out", default="")
     p_r.add_argument("--max-scenes", type=int, default=8)
-    p_r.add_argument("--whisper", default="", help="tiny·base·small·medium (기본 tiny)")
+    p_r.add_argument("--whisper", default="", help="small(기본·정확)·base·tiny(빠름)·medium")
     p_r.add_argument("--no-tts", action="store_true")
     p_r.add_argument("--no-images", action="store_true")
     p_r.add_argument("--max-images", type=int, default=2)

@@ -34,7 +34,7 @@
 - **모션**: 샘플 프레임 간 평균 차분 → `motion.scale`(0.8~2.2)
 - **색감**: 밝기·대비·채도·색온도·주색 → `contrast/saturation/gamma/grain/vignette`
 - **소리**: RMS 포락선으로 온셋·타격음 밀도, 자기상관 BPM(60~180), 통합 라우드니스
-- **말**: Whisper(기본 `tiny`, 로컬 캐시) 세그먼트·단어 시각 → 초당 단어 수, 장면 분할
+- **말**: Whisper(기본 `small`, 로컬 캐시 — 같은 3문장 실측: tiny 2.4초·오타 3 / base 5.8초·오타 2 / small 17초·오타 0) 세그먼트·단어 시각 → 초당 단어 수, 장면 분할. 빠른 반복은 `--whisper tiny`, 환경변수 `REEL_WHISPER_MODEL`
 
 ## 쓰는 법
 
