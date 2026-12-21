@@ -486,28 +486,36 @@ def paint_dust(size=(1080, 1920), seed: int = 0):
     return img.filter(ImageFilter.GaussianBlur(0.7))
 
 
-def _motion(index: int, dur: float) -> dict:
-    """장면별 카메라 움직임. 첫 장면은 '펀치 인'으로 2초 안에 시선을 잡는다."""
+def _motion(index: int, dur: float, scale: float = 1.0) -> dict:
+    """장면별 카메라 움직임. 첫 장면은 '펀치 인'으로 2초 안에 시선을 잡는다.
+
+    scale 은 스타일 규칙(reel_style motion.scale)의 무빙 강도 — 1.0 이면 기존과 똑같다.
+    """
+    s = max(0.5, min(2.2, float(scale or 1.0)))
     pick = index % 4
     if index == 0:
         return {"kind": "punch", "dx": 0, "dy": 0}
     if pick == 1:
-        return {"kind": "zoom_in", "dx": 26, "dy": -18}
+        return {"kind": "zoom_in", "dx": round(26 * s), "dy": round(-18 * s)}
     if pick == 2:
-        return {"kind": "zoom_out", "dx": -22, "dy": 16}
+        return {"kind": "zoom_out", "dx": round(-22 * s), "dy": round(16 * s)}
     if pick == 3:
-        return {"kind": "pan_left", "dx": -46, "dy": 0}
-    return {"kind": "pan_right", "dx": 46, "dy": 0}
+        return {"kind": "pan_left", "dx": round(-46 * s), "dy": 0}
+    return {"kind": "pan_right", "dx": round(46 * s), "dy": 0}
 
 
-def _zoom_expr(kind: str, frames: int) -> str:
+def _zoom_expr(kind: str, frames: int, scale: float = 1.0) -> str:
+    s = max(0.5, min(2.2, float(scale or 1.0)))
     if kind == "punch":
-        return f"if(lte(on,{max(1, int(frames * 0.18))}),1.15-0.13*on/{max(1, int(frames * 0.18))},1.02+0.06*(on-{max(1, int(frames * 0.18))})/{max(1, frames)})"
+        n1 = max(1, int(frames * 0.18))
+        p0, p1 = 1 + 0.15 * s, 1 + 0.02 * s
+        return (f"if(lte(on,{n1}),{p0:.4f}-{(0.13 * s):.4f}*on/{n1},"
+                f"{p1:.4f}+{(0.06 * s):.4f}*(on-{n1})/{max(1, frames)})")
     if kind == "zoom_out":
-        return f"1.12-0.10*on/{max(1, frames)}"
+        return f"{1 + 0.12 * s:.4f}-{(0.10 * s):.4f}*on/{max(1, frames)}"
     if kind in ("pan_left", "pan_right"):
-        return "1.08"
-    return f"1.01+0.09*on/{max(1, frames)}"
+        return f"{1.08 + 0.05 * max(0.0, s - 1.0):.4f}" if s != 1.0 else "1.08"
+    return f"1.01+{(0.09 * s):.4f}*on/{max(1, frames)}"
 
 
 def _pan_expr(motion: dict, frames: int) -> tuple[str, str]:
@@ -521,14 +529,31 @@ def _pan_expr(motion: dict, frames: int) -> tuple[str, str]:
 
 def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
                  dur: float, size=(1080, 1920), tag: str = "s",
-                 bg_image: str = "") -> dict:
-    """장면 1개 → 무음 mp4(글자·무빙 포함). bg_image 가 있으면 생성 이미지를 배경으로 쓴다."""
+                 bg_image: str = "", style: dict | None = None) -> dict:
+    """장면 1개 → 무음 mp4(글자·무빙 포함). bg_image 가 있으면 생성 이미지를 배경으로 쓴다.
+
+    style(릴스 스타일 규칙)이 있으면 컷 페이드·무빙 강도·색보정·하단 자막 띠(팝)를 따른다.
+    style=None 이면 지금까지의 기본값 그대로(기존 결과 무손상).
+    """
     ff = ffmpeg()
     if not ff:
         return {"ok": False, "error": "ffmpeg 없음"}
     W, H = size
     durs = max(1.0, float(dur))
     frames = max(2, int(round(durs * FPS)))
+    # ── 스타일 규칙(없으면 기본값 = 기존 상수) ──
+    try:
+        import reel_style as RS
+        st = RS.normalize_style(style)
+    except Exception:                                     # noqa: BLE001
+        RS = None
+        st = {"name": "default", "rhythm": {"fade_seconds": FADE},
+              "motion": {"scale": 1.0},
+              "color": {"contrast": 1.05, "saturation": 1.06, "gamma": 0.985,
+                        "grain": 5, "vignette": "PI/4.6"},
+              "caption": {"bar": False, "pop": False}}
+    fade_sec = float(st["rhythm"].get("fade_seconds") or FADE)
+    m_scale = float(st["motion"].get("scale") or 1.0)
 
     bw, bh = int(round(W * BG_SUPERSAMPLE)), int(round(H * BG_SUPERSAMPLE))
     bg_path = os.path.join(workdir, f"{tag}{index}_bg.png")
@@ -589,17 +614,41 @@ def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
             phrases.append(" ".join(lines[prev:upto]))
             prev = upto
             a = i * each
-            b = durs if i == len(groups) - 1 else (i + 1) * each + FADE * 0.5
+            b = durs if i == len(groups) - 1 else (i + 1) * each + fade_sec * 0.5
             layers.append({"path": p, "a": round(a, 3), "b": round(min(durs, b), 3), "drift": 22})
 
-    motion = _motion(index, durs)
-    zexpr = _zoom_expr(motion["kind"], frames)
+    # ── 하단 자막 띠 — 참고 릴스에서 잰 '통통 튀는 굵은 자막' 규칙이 있을 때만 ──
+    cap_layers = 0
+    cap_cfg = st.get("caption") or {}
+    if RS is not None and cap_cfg.get("bar") and phrases:
+        try:
+            n_g = max(1, len(phrases))
+            each_g = durs / n_g
+            for i, ph in enumerate(phrases):
+                a = i * each_g
+                b = durs if i == n_g - 1 else (i + 1) * each_g + fade_sec * 0.5
+                b = round(min(durs, b), 3)
+                pc = os.path.join(workdir, f"{tag}{index}_cap{i}.png")
+                RS.paint_caption_layer(ch, ph, style=st, size=(W, H), scale=1.0).save(pc, "PNG")
+                layers.append({"path": pc, "a": round(a, 3), "b": b, "drift": 0})
+                cap_layers += 1
+                if cap_cfg.get("pop"):
+                    pp = os.path.join(workdir, f"{tag}{index}_cap{i}_pop.png")
+                    RS.paint_caption_layer(ch, ph, style=st, size=(W, H), scale=1.09).save(pp, "PNG")
+                    layers.append({"path": pp, "a": round(a, 3), "b": round(min(durs, a + 0.11), 3), "drift": 0})
+        except Exception as exc:                          # noqa: BLE001 - 자막 띠 실패가 장면을 막지 않는다
+            log(f"자막 띠 건너뜀({type(exc).__name__}: {str(exc)[:80]})")
+
+    motion = _motion(index, durs, scale=m_scale)
+    zexpr = _zoom_expr(motion["kind"], frames, scale=m_scale)
     xexpr, yexpr = _pan_expr(motion, frames)
 
-    cmd = [ff, "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-t", f"{durs:.3f}",
-           "-i", bg_path]
+    # -threads 1: 1080×1920 PNG 레이어를 여러 장 겹칠 때 ffmpeg 스레드별 프레임 버퍼가
+    #   메모리를 크게 잡아 "Cannot allocate memory"(thread_get_buffer)로 죽는 환경이 있다(2026-12-21 실측).
+    cmd = [ff, "-y", "-v", "error", "-threads", "1", "-loop", "1", "-framerate", str(FPS),
+           "-t", f"{durs:.3f}", "-i", bg_path]
     for lay in layers:
-        cmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{durs:.3f}", "-i", lay["path"]]
+        cmd += ["-threads", "1", "-loop", "1", "-framerate", str(FPS), "-t", f"{durs:.3f}", "-i", lay["path"]]
 
     fc = [f"[0:v]scale={bw}:{bh},zoompan=z='{zexpr}':x='{xexpr}':y='{yexpr}':d={frames}:"
           f"s={W}x{H}:fps={FPS},setsar=1[bgv]"]
@@ -619,32 +668,46 @@ def render_scene(ch: dict, scene: dict, workdir: str, *, index: int, total: int,
         fc.append(f"[{last}][l{i}]overlay=x=0:y={yexpr_l}:enable='between(t,{a:.3f},{b:.3f})'[o{i}]")
         last = f"o{i}"
 
-    # 필름 텍스처 — 약한 그레인 + 비네트 + 색보정. 마지막에 yuv420p.
-    fc.append(f"[{last}]eq=contrast=1.05:saturation=1.06:gamma=0.985,"
-              f"vignette=angle=PI/4.6,noise=alls=5:allf=t+u,format=yuv420p[vout]")
+    # 필름 텍스처 — 약한 그레인 + 비네트 + 색보정(스타일 규칙의 color 값을 따른다). 마지막에 yuv420p.
+    col = st.get("color") or {}
+    fc.append(f"[{last}]eq=contrast={float(col.get('contrast', 1.05)):.3f}:"
+              f"saturation={float(col.get('saturation', 1.06)):.3f}:"
+              f"gamma={float(col.get('gamma', 0.985)):.3f},"
+              f"vignette=angle={col.get('vignette', 'PI/4.6')},"
+              f"noise=alls={int(col.get('grain', 5))}:allf=t+u,format=yuv420p[vout]")
 
     seg = os.path.join(workdir, f"{tag}{index}.mp4")
-    seg = os.path.join(workdir, f"{tag}{index}.mp4")
+    mark = os.path.join(workdir, f"{tag}{index}.style")
+    want = str(st.get("name") or "default")
     if os.path.exists(seg) and os.path.getsize(seg) > 20000:
-        return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
-                "phrases": phrases, "motion": motion["kind"], "bg": bg_path,
-                "bg_source": bg_source, "resumed": True}
+        same_style = (style is None) or (os.path.exists(mark) and open(mark, encoding="utf-8").read().strip() == want)
+        if same_style:
+            return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
+                    "phrases": phrases, "motion": motion["kind"], "bg": bg_path,
+                    "bg_source": bg_source, "resumed": True, "caption_layers": cap_layers}
     cmd += ["-filter_complex", ";".join(fc), "-map", "[vout]", "-t", f"{durs:.3f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
             "-profile:v", "high", "-movflags", "+faststart", seg]
     r = run(cmd)
     if r.returncode != 0:
         return {"ok": False, "error": f"장면 {index + 1} 인코딩 실패: {(r.stderr or '')[-400:]}"}
+    try:
+        with open(mark, "w", encoding="utf-8") as f:
+            f.write(want)
+    except OSError:
+        pass
     return {"ok": True, "path": seg, "seconds": durs, "layers": len(layers),
-            "phrases": phrases, "motion": motion["kind"], "bg": bg_path, "bg_source": bg_source}
+            "phrases": phrases, "motion": motion["kind"], "bg": bg_path, "bg_source": bg_source,
+            "caption_layers": cap_layers}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 5. 이어 붙이기 — 하드컷이 아니라 xfade 전환
 # ─────────────────────────────────────────────────────────────────────────────
-def _join_pass(segments: list[str], durs: list[float], out_mp4: str, *, xfade: float) -> dict:
+def _join_pass(segments: list[str], durs: list[float], out_mp4: str, *, xfade: float,
+               transitions: list[str] | None = None) -> dict:
     ff = ffmpeg()
-    trans = ["fade", "smoothleft", "fadeblack", "smoothup"]
+    trans = list(transitions) if transitions else ["fade", "smoothleft", "fadeblack", "smoothup"]
     cmd = [ff, "-y", "-v", "error"]
     for s in segments:
         cmd += ["-i", s]
@@ -668,7 +731,8 @@ def _join_pass(segments: list[str], durs: list[float], out_mp4: str, *, xfade: f
 
 
 def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
-                *, xfade: float = XFADE, batch: int = 6, level: int = 0) -> dict:
+                *, xfade: float = XFADE, batch: int = 6, level: int = 0,
+                transitions: list[str] | None = None) -> dict:
     """장면들을 xfade 로 잇는다.
 
     xfade 를 한 줄에 10개 이상 이으면 필터가 프레임을 쌓아 메모리가 터진다(실측: 8개에서
@@ -682,7 +746,7 @@ def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
         r = run([ff, "-y", "-v", "error", "-i", segments[0], "-c", "copy", out_mp4])
         return {"ok": True, "path": out_mp4} if r.returncode == 0 else {"ok": False, "error": r.stderr[-300:]}
     if len(segments) <= batch:
-        return _join_pass(segments, durs, out_mp4, xfade=xfade)
+        return _join_pass(segments, durs, out_mp4, xfade=xfade, transitions=transitions)
 
     workdir = os.path.dirname(out_mp4) or "."
     tmp_segs: list[str] = []
@@ -696,12 +760,13 @@ def join_scenes(segments: list[str], durs: list[float], out_mp4: str,
             tmp_segs.append(dst)
             tmp_durs.append(pd[0])
             continue
-        r = _join_pass(part, pd, dst, xfade=xfade)
+        r = _join_pass(part, pd, dst, xfade=xfade, transitions=transitions)
         if not r.get("ok"):
             return r
         tmp_segs.append(dst)
         tmp_durs.append(float(r["seconds"]))
-    return join_scenes(tmp_segs, tmp_durs, out_mp4, xfade=xfade, batch=batch, level=level + 1)
+    return join_scenes(tmp_segs, tmp_durs, out_mp4, xfade=xfade, batch=batch, level=level + 1,
+                       transitions=transitions)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1339,11 +1404,27 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
            size=(1080, 1920), narration: dict | None = None, with_narration: bool = True,
            keep: bool = True, with_images: bool = True, max_images: int = 2,
            prompts: list[str] | None = None,
-           ch_key: str = "") -> dict:
-    """채널·문안 → 시네마틱 mp4. 내레이션은 narration(dict)을 주거나 여기서 만든다."""
+           ch_key: str = "", style: dict | None = None) -> dict:
+    """채널·문안 → 시네마틱 mp4. 내레이션은 narration(dict)을 주거나 여기서 만든다.
+
+    style(릴스 스타일 규칙, reel_style.py)이 있으면 컷 리듬·전환·무빙·색감·하단 자막 띠·
+    효과음을 그 규칙대로 바꾼다. style=None 이면 기존 결과와 똑같다.
+    """
     os.makedirs(workdir, exist_ok=True)
     if not ffmpeg():
         return {"ok": False, "stage": "환경", "error": "ffmpeg 없음"}
+    # ── 스타일 규칙 해석(없으면 기본 상수 그대로) ──
+    styled = style is not None
+    try:
+        import reel_style as RS
+        st = RS.normalize_style(style)
+    except Exception:                                     # noqa: BLE001
+        RS = None
+        st = {"name": "default", "rhythm": {"xfade_seconds": XFADE, "transitions": None,
+                                           "fade_seconds": FADE, "sfx_on_phrase": False},
+              "sound": {"sfx": False}}
+    xfade = float(st["rhythm"].get("xfade_seconds") or XFADE)
+    transitions = (st["rhythm"].get("transitions") or None) if styled else None
     slides = list(script.get("slides") or [])
     if not slides:
         return {"ok": False, "stage": "문안", "error": "장면 없음"}
@@ -1394,14 +1475,16 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
             visuals = []
     for i, sl in enumerate(slides):
         r = render_scene(ch, sl, workdir, index=i, total=len(slides), dur=durs[i], size=size,
-                         bg_image=(visuals[i] if i < len(visuals) else ""))
+                         bg_image=(visuals[i] if i < len(visuals) else ""),
+                         style=(st if styled else None))
         if not r.get("ok"):
             return {"ok": False, "stage": f"장면 {i + 1}", "error": r.get("error")}
         scenes.append(r)
-        log(f"장면 {i + 1}/{len(slides)} · {durs[i]:.1f}s · {r.get('motion')} · 구절 {len(r.get('phrases') or [])}")
+        log(f"장면 {i + 1}/{len(slides)} · {durs[i]:.1f}s · {r.get('motion')} · 구절 {len(r.get('phrases') or [])}"
+            + (f" · 자막띠 {r.get('caption_layers')}" if r.get("caption_layers") else ""))
 
     silent = os.path.join(workdir, "silent.mp4")
-    j = join_scenes([s["path"] for s in scenes], durs, silent)
+    j = join_scenes([s["path"] for s in scenes], durs, silent, xfade=xfade, transitions=transitions)
     if not j.get("ok"):
         return {"ok": False, "stage": "전환", "error": j.get("error")}
     total = float(j.get("seconds") or sum(durs))
@@ -1428,7 +1511,7 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
         narr_wav = os.path.join(workdir, "narration.wav")
         starts, acc = [], 0.0
         for i, d in enumerate(durs):
-            starts.append(max(0.0, acc - i * XFADE))
+            starts.append(max(0.0, acc - i * xfade))
             acc += d
         bn = build_narration_wav(narration["clips"], durs, narr_wav, starts=starts)
         if not bn.get("ok"):
@@ -1437,6 +1520,27 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
     mx = mix_audio(music_wav, narr_wav, premix)
     if not mx.get("ok"):
         return {"ok": False, "stage": "오디오 믹스", "error": mx.get("error")}
+    # ── 효과음 — 스타일 규칙이 켜져 있으면 장면 전환·구절 등장에 '팩'을 얹는다 ──
+    sfx_info: dict = {}
+    if styled and RS is not None and (st.get("sound") or {}).get("sfx"):
+        events: list[float] = []
+        acc_e = 0.0
+        for i, d in enumerate(durs):
+            at = max(0.0, acc_e - i * xfade)
+            events.append(round(at, 3))
+            if st["rhythm"].get("sfx_on_phrase"):
+                nph = len(scenes[i].get("phrases") or [])
+                for k in range(1, nph):
+                    events.append(round(at + float(d) * k / nph, 3))
+            acc_e += float(d)
+        sfx_wav = os.path.join(workdir, "premix_sfx.wav")
+        sf = RS.add_sfx(premix, events, sfx_wav,
+                        kind=str(st["sound"].get("sfx_kind") or "pop"),
+                        gain_db=float(st["sound"].get("sfx_gain_db") or -14.0))
+        if sf.get("ok"):
+            premix = sfx_wav
+            sfx_info = {"events": sf.get("events"), "kind": sf.get("kind"), "gain_db": sf.get("gain_db")}
+            log(f"효과음 {sf.get('events')}개 · {sf.get('kind')} {sf.get('gain_db')}dB")
     mastered = os.path.join(workdir, "mastered.wav")
     mt = master(premix, mastered)
     if not mt.get("ok"):
@@ -1451,7 +1555,8 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
     result = {"ok": bool(ver["ok"]), "video": out_mp4, "seconds": round(total, 2),
               "bytes": os.path.getsize(out_mp4) if os.path.exists(out_mp4) else 0,
               "verify": ver, "scenes": [{"motion": s["motion"], "phrases": s["phrases"],
-                                          "seconds": s["seconds"], "bg": s.get("bg_source")} for s in scenes],
+                                          "seconds": s["seconds"], "bg": s.get("bg_source"),
+                                          "caption_layers": s.get("caption_layers", 0)} for s in scenes],
               "visuals": visual_info,
               "narration": ({"voice": narration.get("voice"), "rate": narration.get("rate"),
                              "lang": narration.get("lang"), "voice_source": narration.get("voice_source"),
@@ -1461,6 +1566,12 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
               "audio": {"style": style, "mood": mood, "track": music_src,
                         "mastered": mt.get("measured")},
               "size": list(size), "at": now().isoformat(timespec="seconds")}
+    if styled:
+        result["style"] = {"name": st.get("name"), "tempo": st["rhythm"].get("tempo"),
+                           "xfade_seconds": xfade, "transitions": st["rhythm"].get("transitions"),
+                           "motion_scale": st["motion"].get("scale"),
+                           "caption_bar": bool(st["caption"].get("bar")),
+                           "caption_pop": bool(st["caption"].get("pop")), "sfx": sfx_info}
     if not keep:
         for s in scenes:
             for f in [s["path"], s["bg"]] + [p for p in os.listdir(workdir) if p.startswith("_")]:
@@ -1503,6 +1614,7 @@ def main() -> int:
     ap.add_argument("--workdir", default="", help="중간 산출물 경로(기본 /tmp)")
     ap.add_argument("--no-images", action="store_true", help="생성 이미지 배경 없이(그라데이션만)")
     ap.add_argument("--max-images", type=int, default=2, help="이미지 생성 최대 장수")
+    ap.add_argument("--style", default="", help="릴스 스타일 규칙 — 프리셋 이름(punch_studio 등) 또는 style.json 경로")
     a = ap.parse_args()
 
     size = tuple(int(x) for x in a.size.lower().split("x"))  # type: ignore[assignment]
@@ -1524,8 +1636,18 @@ def main() -> int:
     if a.workdir:
         wd = a.workdir
 
+    style = None
+    if a.style:
+        try:
+            import reel_style as RS
+            style = RS.get_style(a.style)
+        except Exception:                                     # noqa: BLE001
+            style = None
+        if style is None:
+            print(f"스타일 없음: {a.style} — python3 scripts/reel_style.py presets 로 목록 확인")
+            return 2
     res = render(ch, script, out, wd, size=size, with_narration=(not a.no_narration),
-                 with_images=(not a.no_images), max_images=a.max_images, ch_key=a.channel)
+                 with_images=(not a.no_images), max_images=a.max_images, ch_key=a.channel, style=style)
     print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
     if a.json:
         save(a.json, res)

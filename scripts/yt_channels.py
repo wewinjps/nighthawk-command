@@ -1328,13 +1328,23 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
             import cinema
             mp4_path = os.path.join(workdir, f"{ch_key}-{script.get('id')}.mp4")
             want_nar = bool((ch.get("audio") or {}).get("narration")) and script.get("narration", True)
+            # 2026-12-21 — 릴스 스타일 규칙(REEL_STYLE 환경변수 또는 채널 설정 style)이 있으면 cinema 에 넘긴다.
+            #   없으면 None → 기존과 같은 결과(무손상).
+            style = None
+            _style_spec = os.environ.get("REEL_STYLE") or ch.get("style")
+            if _style_spec:
+                try:
+                    import reel_style as _RS
+                    style = _RS.get_style(_style_spec)
+                except Exception:                          # noqa: BLE001
+                    style = None
             cin = cinema.render(
                 ch, script, mp4_path, os.path.join(workdir, "cinema"),
                 size=(1080, 1920), narration=None,
                 with_narration=want_nar,
                 with_images=(os.environ.get("YT_CINEMA_IMAGES", "1") != "0"),
                 max_images=int(os.environ.get("YT_CINEMA_MAX_IMAGES", "2") or 2),
-                ch_key=ch_key)
+                ch_key=ch_key, style=style)
             if cin.get("ok"):
                 cv = cin.get("verify") or {}
                 ver = {"ok": True, "problems": [], "frame_ink": cv.get("text_ink"),
@@ -1531,7 +1541,10 @@ def main() -> int:
     ap.add_argument("--channel", default="")
     ap.add_argument("--script", default="", help="문안 id(예: hb-01)")
     ap.add_argument("--max", type=int, default=1, help="채널당 이번 실행 건수")
+    ap.add_argument("--style", default="", help="릴스 스타일 규칙(프리셋 이름 또는 style.json) — REEL_STYLE")
     a = ap.parse_args()
+    if a.style:
+        os.environ["REEL_STYLE"] = a.style
 
     if a.fonts:
         texts = {k: "".join(f"{s.get('head', '')}{s.get('sub', '')}{s.get('kicker', '')}"
