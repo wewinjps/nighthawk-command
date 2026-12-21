@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-21",
- "generated_at": "2026-12-21T18:39:50+09:00",
+ "generated_at": "2026-12-21T18:44:25+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,21 +17,21 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 171,
-  "scored": 171,
+  "scanned": 172,
+  "scored": 172,
   "top": 30,
-  "contest": 11,
-  "work": 19
+  "contest": 12,
+  "work": 18
  },
  "by_app": {
+  "새벽엔진": 7,
   "대빵": 2,
   "나이트호크": 2,
-  "새벽엔진": 6,
   "믿음": 1,
   "dawn": 13,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 3
+  "daebbang": 2
  },
  "field_remaining": {
   "daebbang": 0,
@@ -40,6 +40,26 @@
   "dawn": 0
  },
  "top": [
+  {
+   "id": "reelflix-ai-series-2026",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
+   "category": "contest",
+   "deadline_iso": "2026-12-31T23:59:00+09:00",
+   "value": 152250000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 9,
+    "freshness": 10
+   },
+   "why": "공모전 상금 152,250,000원 · 마감 2026-12-31",
+   "action": "2026-12-21 #56267 재심사로 부활·제작 착수 — 현재 EP01~03(3/45화) 완성, 0원 파이프라인(images·edge-tts·ffmpeg) 준비 완료. EP04~45 제작 재개(하루 1~2화 → 20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31.",
+   "risk": "",
+   "score": 84
+  },
   {
    "id": "dobogo-ai-series-ep02-2027",
    "kind": "contest",
@@ -655,31 +675,10 @@
    "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
    "needs_signup": "무료가입",
    "score": 63
-  },
-  {
-   "id": "DB-33",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "소상공인 매입·매출·재고 3시트 엑셀 장부(월 마감 자동화)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 20250.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "템플릿 판매(엑셀) · 단가/수수료 ₩19,000 · Gumroad $15 · 크티 14.68%",
-   "action": "매입·매출·재고 시트 + 월 마감 요약(회전율·마진) → 더미 데이터 1개월분 → 등록",
-   "risk": "특정 점포·거래처 정보 0건(전부 더미)",
-   "needs_signup": "무료가입",
-   "score": 63
   }
  ],
  "top_ids": [
+  "reelflix-ai-series-2026",
   "dobogo-ai-series-ep02-2027",
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
@@ -708,8 +707,7 @@
   "DW-16",
   "DW-10",
   "DW-12",
-  "DB-35",
-  "DB-33"
+  "DB-35"
  ],
- "updated_at": "2026-12-21T18:39:50+09:00"
+ "updated_at": "2026-12-21T18:44:25+09:00"
 }
