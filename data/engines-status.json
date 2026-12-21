@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T05:38:55+09:00",
+  "updated_at": "2026-12-22T05:48:55+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1030,18 +1030,18 @@
         "state": "가동",
         "key_source": "키 불필요",
         "env": [],
-        "avg_ms": 7675,
-        "ok": 104,
-        "fail": 74,
+        "avg_ms": 7656,
+        "ok": 105,
+        "fail": 75,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.584,
-        "last_ok_at": "2026-12-22T05:30:44+09:00",
-        "last_at": "2026-12-22T05:30:54+09:00",
+        "success_rate": 0.583,
+        "last_ok_at": "2026-12-22T05:40:10+09:00",
+        "last_at": "2026-12-22T05:40:14+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 306.1,
+        "score": 294.8,
         "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1172,7 +1172,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.316,
+      "avg_success_rate": 0.313,
       "healthy": 8,
       "live": 24,
       "top5": [
@@ -1190,9 +1190,9 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 306.1,
-          "ms": 8050,
-          "rate": 0.709
+          "score": 294.8,
+          "ms": 7021,
+          "rate": 0.646
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T05:38:55+09:00",
+    "updated_at": "2026-12-22T05:48:55+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1273,14 +1273,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 6032,
+      "ms": 2933,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Aurora",
           "model": "auto",
-          "ms": 6010
+          "ms": 2918
         }
       ]
     },
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T05:38:55+09:00",
+    "at": "2026-12-22T05:48:55+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1447,7 +1447,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
