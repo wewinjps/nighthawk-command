@@ -116,16 +116,16 @@
   },
   "gemini-38-flash": {
     "ok": 15,
-    "fail": 217,
+    "fail": 218,
     "avg_ms": 24908,
     "last_error": "",
-    "success_rate": 0.065,
-    "last_at": "2026-12-22T06:31:12+09:00",
+    "success_rate": 0.064,
+    "last_at": "2026-12-22T06:40:44+09:00",
     "last_ok_at": "2026-12-22T06:31:12+09:00",
     "quality": "ok",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2026-12-20T23:42:50+09:00"
+    "resolved_error": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on thi",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-22T06:40:44+09:00"
   },
   "gemini-37-flash": {
     "ok": 19,
@@ -272,14 +272,14 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 107,
-    "fail": 75,
+    "ok": 108,
+    "fail": 76,
     "avg_ms": 7657,
-    "last_ok_at": "2026-12-22T06:31:01+09:00",
-    "success_rate": 0.588,
-    "last_at": "2026-12-22T06:31:01+09:00",
-    "quality": "ok",
-    "last_error": "",
+    "last_ok_at": "2026-12-22T06:40:43+09:00",
+    "success_rate": 0.587,
+    "last_at": "2026-12-22T06:40:49+09:00",
+    "quality": "같은 구절 되풀이",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
