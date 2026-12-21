@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T01:46:10+09:00",
+ "updated_at": "2026-12-22T01:55:30+09:00",
  "run": {
-  "id": "50847945311",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50847945311",
+  "id": "50849917583",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50849917583",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -11,13 +11,13 @@
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 1,
+ "workers": 2,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 2,
+  "attempted": 2,
+  "repaired": 2,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 41
  },
  "attempts": [
@@ -25,32 +25,75 @@
    "id": "pp-20261222-0009-coup-0-12220008",
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
-   "after": 92,
-   "retries": 3,
+   "after": 94,
+   "retries": 4,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "본문 1200자 미만(920자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "본문 1200자 미만(1146자)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
+    "route": "draft→critic→verify",
+    "draft_engine": "aurora-gateway",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 26620
+   }
+  },
+  {
+   "id": "pp-20261222-0112-affi-0-12220151",
+   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 — · —→—"
+   ],
+   "missing": [
+    "본문 1200자 미만(1075자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "aurora-gateway",
+    "critic_engine": null,
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": false,
+    "ms": 53241
    }
   }
  ],
- "open": [],
- "closed": [
+ "open": [
   {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "at": "2026-12-20T20:18:05+09:00",
-   "after": 94,
-   "why": "본문 1200자 미만(1028자)"
-  },
+   "id": "pp-20261222-0112-affi-0-12220151",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(1075자)",
+    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
+    "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "why": "본문 1200자 미만(1075자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목, 레이아웃 미달 — 본문 최"
+  }
+ ],
+ "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
    "at": "2026-12-20T20:24:31+09:00",
@@ -284,6 +327,12 @@
    "at": "2026-12-22T01:46:10+09:00",
    "after": 92,
    "why": "본문 1200자 미만(920자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  },
+  {
+   "id": "pp-20261222-0009-coup-0-12220008",
+   "at": "2026-12-22T01:55:03+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1146자)"
   }
  ],
  "retries": {
@@ -358,7 +407,8 @@
   "pp-20261221-0002-coup-0-12210001": 1,
   "pp-20261221-0029-cont-0-12210028": 1,
   "pp-20261221-0103-affi-0-12210142": 3,
-  "pp-20261222-0009-coup-0-12220008": 3
+  "pp-20261222-0009-coup-0-12220008": 4,
+  "pp-20261222-0112-affi-0-12220151": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -367,9 +417,9 @@
    "last": "2026-12-21T02:00:31+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
-   "count": 229,
+   "count": 230,
    "first": "2026-12-16T05:45:15+09:00",
-   "last": "2026-12-20T10:58:35+09:00"
+   "last": "2026-12-22T01:55:30+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
    "count": 97,
@@ -422,5 +472,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 107.9
+ "secs": 53.3
 }
