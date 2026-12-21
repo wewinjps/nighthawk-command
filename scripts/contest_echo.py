@@ -254,9 +254,9 @@ def echo_judge_callers(panel: int = 3, producer_provider: str = "", max_tokens: 
                 sys_p = (base_sys + "\n[심사위원 성향] " + persona +
                          "\n한국어로 감점 사유를 목록으로 먼저, 마지막 줄에 '점수: 0~100' 숫자만 적는다.")
                 r = FH.chat(prompt, system=sys_p, max_tokens=max_tokens, temperature=0.2,
-                            model=(hint or "auto"))
+                            model=(hint or "auto"), timeout=30)
                 if (not r.get("ok") or not r.get("text")) and hint:
-                    r = FH.chat(prompt, system=sys_p, max_tokens=max_tokens, temperature=0.2, model="auto")
+                    r = FH.chat(prompt, system=sys_p, max_tokens=max_tokens, temperature=0.2, model="auto", timeout=30)
                 if not r.get("ok") or not r.get("text"):
                     raise RuntimeError(str(r.get("error") or "echo_judge_failed")[:120])
                 _call.last = {"routed_via": r.get("routed_via") or "", "model": r.get("model") or ""}
