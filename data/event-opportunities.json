@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21T23:40:00+09:00",
+  "title": "🎁 고액 경품·공식 이벤트·실사용 체험단 원장",
+  "policy": {
+    "min_value_krw": 50000,
+    "currency": "KRW",
+    "rules": [
+      "체감 가치 5만 원 이상(최고 경품 기준). 1천 원짜리 저수익 스팸·낚시·무확인 출처는 뺀다.",
+      "공식 브랜드·기관 페이지 또는 공식 계정·공식 폼만 등록한다(제3자 정리글은 교차 확인용).",
+      "사연·네이밍·아이디어·퀴즈·설문 공식 폼 이벤트는 직접 쓴 창작 초안을 함께 둔다(표절·타인 권리 침해 금지).",
+      "실사용 무료 체험단은 제품을 먼저 받아 실제로 쓴 뒤 후기·협찬 표기·유지 기간을 지킨다. 미사용·과장·허위 후기는 절대 금지.",
+      "무차별 SNS 댓글 봇·매크로·다계정·자동응모는 금지. SNS 공개 댓글·팔로우·방문·결제·실사용 약정이 필요한 항목은 맞춤형 초안과 공식 링크만 준비하고 대표님 승인 후 실행한다.",
+      "참가비·배송비 요구, 본인인증 외 민감정보(비밀번호·계좌비밀번호·주민번호) 요구는 즉시 탈락."
+    ],
+    "auto_execute_allowed": [
+      "creative_form (공식 폼·이메일로 자체 창작 응모만 하는 경우)"
+    ],
+    "approval_required": [
+      "sns_comment",
+      "follow",
+      "app_login",
+      "offline_visit",
+      "purchase",
+      "identity_verification",
+      "trial_review"
+    ],
+    "forbidden_risk_flags": [
+      "macro_or_bot",
+      "multi_account",
+      "fake_review",
+      "unverified_operator"
+    ]
+  },
+  "categories": {
+    "sns_comment": "SNS 공개 댓글·팔로우 이벤트 (초안만 준비, 대표님 승인 후 실행)",
+    "app_event": "앱·은행 이벤트 페이지 응모",
+    "visit_event": "매장 방문·적립 자동 응모",
+    "creative_form": "사연·문구·네이밍·아이디어 창작 공식 폼 공모",
+    "trial_review": "실사용 무료 체험단 (실제 사용 후 후기)",
+    "shopping_cart_event": "장바구니·구매 없이 누구나 참여하는 브랜드 이벤트"
+  },
+  "items": [
+    {
+      "id": "daegu-shinsegae-10th-2026",
+      "title": "대구신세계 개점 10주년 축하 댓글 이벤트",
+      "organizer": "대구신세계 (신세계백화점 대구점)",
+      "category": "sns_comment",
+      "channel": "Instagram @daegu_shinsegae",
+      "value_krw": 1000000,
+      "value_basis": "1등 신세계상품권 100만원 (1명)",
+      "prizes": [
+        {"rank": "1등", "item": "신세계상품권 100만원", "count": 1, "value_krw": 1000000},
+        {"rank": "2등", "item": "르라보 핸드 포마드·향 랜덤", "count": 10, "value_krw": 30000},
+        {"rank": "3등", "item": "스타벅스 모바일 기프트카드 3만원권", "count": 10, "value_krw": 30000}
+      ],
+      "total_winners": 21,
+      "start_at": "2026-12-04T00:00:00+09:00",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "announced_at": "2027-01-06",
+      "official_url": "https://www.instagram.com/p/DgghxmOH7Rg/",
+      "source_urls": [
+        "https://www.idaegu.co.kr/news/articleView.html?idxno=567360",
+        "https://www.mk.co.kr/news/society/12225138",
+        "https://hanpun.xyz/e/eventhouse-322097.html"
+      ],
+      "eligibility": "인스타그램 이용자 누구나 (별도 조건 없음)",
+      "how_to_enter": [
+        "인스타그램에서 대구신세계 공식 계정(@daegu_shinsegae) 팔로우",
+        "이벤트 게시물에 친구를 태그하고 개점 10주년 축하 댓글 1개 작성"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 2,
+      "risk_flags": ["sns_comment", "follow", "onsite_pickup_daegu", "tax_22pct_winner"],
+      "requires_approval": true,
+      "approval_reason": "SNS 공개 댓글·팔로우 — 대표님 계정 명의 활동이라 승인 후 실행",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "대구신문·매일경제 보도(12-03)로 개점 10주년 댓글 이벤트 12/4~12/31 진행 확인. 경품·조건은 공식 인스타 게시물 원문을 정리한 한푼줍줍(12-07) 기준. 인스타 원문은 403으로 직접 열람 불가.",
+      "draft": {
+        "format": "comment",
+        "fields": [
+          {"label": "댓글 (기본안)", "text": "대구신세계 개점 10주년 축하합니다! 대구에서 10년 동안 좋은 공간이 되어 줘서 고마워요. 앞으로 10년도 기대할게요. @{친구아이디}", "required_tag": "@{친구아이디}"},
+          {"label": "댓글 (대안)", "text": "10년이라는 시간 동안 대구 시민 곁을 지켜 줘서 감사합니다. 개점 10주년 진심으로 축하드려요! @{친구아이디}", "required_tag": "@{친구아이디}"}
+        ],
+        "notes": "친구 태그(@아이디)는 실제 지인 계정으로 바꿔 한 댓글에 넣기. 팔로우는 발표일(2027-01-06)까지 유지. 1·2등은 대구신세계 현장 수령만 가능(대표님 대구 거주라 적합), 1등 상품권은 제세공과금 22%(약 22만원) 당첨자 부담 — 당첨 시 납부 기한 확인. 같은 댓글 반복·여러 계정 응모는 부정 처리."
+      }
+    },
+    {
+      "id": "nh-allonebank-yearend-2026",
+      "title": "NH올원뱅크 '올원 연말 감사제'",
+      "organizer": "NH농협은행",
+      "category": "app_event",
+      "channel": "NH올원뱅크 앱 이벤트 페이지",
+      "value_krw": 2000000,
+      "value_basis": "반클리프 스위트 알함브라 펜던트(수백만 원대, 1명) · 골드바 3돈(11.25g, 약 200만원, 1명) — 3돈 시가는 12-21 기준 추정",
+      "prizes": [
+        {"rank": "1등", "item": "반클리프 스위트 알함브라 펜던트", "count": 1, "value_krw": 2000000},
+        {"rank": "2등", "item": "골드바 3돈(11.25g)", "count": 1, "value_krw": 2000000},
+        {"rank": "3등", "item": "닌텐도 스위치2", "count": 4, "value_krw": 600000},
+        {"rank": "4등", "item": "NH올원뱅크 10주년 기념 위글위글 기프트 박스", "count": 400, "value_krw": 30000},
+        {"rank": "5등", "item": "투썸플레이스 스초생 케이크", "count": 500, "value_krw": 30000},
+        {"rank": "6등", "item": "맥도날드 불고기 버거 세트", "count": 800, "value_krw": 10000},
+        {"rank": "댓글 이벤트", "item": "메가커피 카페라떼", "count": 320, "value_krw": 4000}
+      ],
+      "total_winners": 2346,
+      "start_at": "2026-12-08T00:00:00+09:00",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "announced_at": "2027-01 (앱 공지·개별 안내)",
+      "official_url": "https://nhallonebank.nonghyup.com/service/html/abgateway.html?WEB=Y&SRV_ID=ABCUP1820R&event_no=5451&JNOW_CRT_SQNO=1792302",
+      "source_urls": [
+        "https://www.yna.co.kr/view/AKR20261208088200002",
+        "https://www.jasm.co.kr/news/view/327709/NH%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89-%EC%98%AC%EC%9B%90-%EC%97%B0%EB%A7%90-%EA%B0%90%EC%82%AC%EC%A0%9C-%EC%8B%A4%EC%8B%9C-2026%EB%AA%85-%EA%B2%BD%ED%92%88-2026"
+      ],
+      "eligibility": "NH올원뱅크 이용 고객 누구나 (앱 로그인 필요)",
+      "how_to_enter": [
+        "NH올원뱅크 앱 → 이벤트 메뉴 → '올원 연말 감사제' 배너",
+        "'경품 응모' 버튼 누르면 자동 신청(별도 서류·코드 없음)",
+        "아래로 스크롤해 한 해 동안 수고한 자신에게 남기는 격려 메시지 댓글 작성(댓글 320명 메가커피 카페라떼 별도 추첨)"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 1,
+      "risk_flags": ["app_login", "tax_22pct_winner"],
+      "requires_approval": true,
+      "approval_reason": "NH올원뱅크 앱 로그인·응모 — 대표님 계정에서 1분 실행이면 되므로 [참가] 선택 시 바로 가능",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "연합뉴스·중앙신문·메가경제(12-08) 보도로 기간(12/31까지)·경품·인원·응모 방법 확인. 공식 이벤트 URL은 정리글에 실린 링크 그대로(앱 내 이벤트 페이지).",
+      "draft": {
+        "format": "comment",
+        "fields": [
+          {"label": "격려 메시지 댓글 (기본안)", "text": "올해 한 해도 쉬지 않고 버텨 낸 나에게. 내년에는 더 자주 웃고, 더 편하게 쉬자. 수고했어!"},
+          {"label": "격려 메시지 댓글 (대안)", "text": "2026년 한 해, 크고 작은 일 다 견뎌낸 내가 자랑스럽다. 2027년은 좀 더 여유롭게 가자."}
+        ],
+        "notes": "응모 버튼과 댓글은 각각 따로 추첨 → 둘 다 하면 기회 2번. 다른 사람 댓글 복사는 심사에서 걸러질 수 있음. 골드바·펜던트 등 5만원 초과 경품은 제세공과금 22% 당첨자 부담. NH스마트뱅킹이 아니라 NH올원뱅크 앱에서 응모."
+      }
+    },
+    {
+      "id": "hanchon-yearend-2026",
+      "title": "한촌설렁탕 연말 고객 감사 경품 대잔치",
+      "organizer": "한촌설렁탕",
+      "category": "visit_event",
+      "channel": "전국 한촌설렁탕 매장 (매장 QR 멤버십)",
+      "value_krw": 3500000,
+      "value_basis": "바디프랜드 안마의자 350만원 (1명)",
+      "prizes": [
+        {"rank": "1등", "item": "바디프랜드 안마의자", "count": 1, "value_krw": 3500000},
+        {"rank": "2등", "item": "비스포크 AI 냉장고", "count": 1, "value_krw": 2000000},
+        {"rank": "3등", "item": "갤럭시 Z 폴드8", "count": 1, "value_krw": 2000000},
+        {"rank": "4등", "item": "비스포크 워시타워", "count": 1, "value_krw": 2000000},
+        {"rank": "5등", "item": "다이슨 에어랩 코안다 2X", "count": 3, "value_krw": 800000},
+        {"rank": "6등", "item": "에어팟 프로 3세대", "count": 10, "value_krw": 300000},
+        {"rank": "7등", "item": "한촌 1만원 상품권", "count": 100, "value_krw": 10000}
+      ],
+      "total_winners": 117,
+      "start_at": "2026-12-01T00:00:00+09:00",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "announced_at": "2027-01 초 개별 안내",
+      "official_url": "https://www.instagram.com/p/DgY9bpukpCQ/",
+      "source_urls": [
+        "https://www.daangn.com/kr/business-post/%EC%84%A4%EB%A0%81%ED%83%95-%EB%A8%B9%EA%B3%A0-%EC%95%88%EB%A7%88%EC%9D%98%EC%9E%90-%EB%B0%9B%EC%9E%90-5rvk3i8qdsj3/",
+        "https://ssalmuk.com/community/CATE_community225/detail?code=B261201192"
+      ],
+      "eligibility": "한촌설렁탕 매장에서 식사하고 멤버십을 적립한 고객",
+      "how_to_enter": [
+        "매장 내 QR 코드로 한촌 멤버십 간편 가입(결제 전)",
+        "한촌설렁탕에서 식사(한상세트 주문 시 응모권 2장)",
+        "결제 시 멤버십 적립 → 자동 응모 (구매 1건당 1장, 하루 최대 2회)"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 5,
+      "risk_flags": ["offline_visit", "purchase_required", "tax_22pct_winner"],
+      "requires_approval": true,
+      "approval_reason": "매장 방문·식사 결제가 필요해 대표님 일정에 맞춰 선택. 응모 자체는 별도 비용 없음.",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "한촌설렁탕 가맹점 당근 비즈 공지(12-08)·쌀먹닷컴 정리(12-01)로 경품·기간·방법 확인. 공식 인스타 게시물 링크는 쌀먹닷컴 기재 링크 그대로(인스타 원문 403).",
+      "draft": {
+        "format": "checklist",
+        "fields": [
+          {"label": "1", "text": "가까운 한촌설렁탕 매장 확인 (대구·인근 매장 여부는 지도·공식 홈페이지에서 확인)"},
+          {"label": "2", "text": "결제 전 매장 QR로 멤버십 간편 가입 → '한촌 멤버십 적립해 주세요' 말하고 영수증에 적립 내역 확인"},
+          {"label": "3", "text": "한상세트 주문 시 응모권 2장 · 하루 최대 2회(최대 4장) — 식사 계획에 맞춰 12/31 전 방문"}
+        ],
+        "notes": "적립을 빠뜨리면 응모권 없음. 경품 5만원 초과분은 제세공과금 22% 당첨자 부담(안마의자 350만원 → 약 77만원). 당첨 안내는 2027년 1월 초 개별 안내."
+      }
+    },
+    {
+      "id": "mpm-national-recommendation-sentence-2026",
+      "title": "인사혁신처 「우리가 쓰는 국민추천제 첫 문장」 공모",
+      "organizer": "인사혁신처 (인재정보담당관실)",
+      "category": "creative_form",
+      "channel": "인사혁신처 누리집 공지 + 네이버폼",
+      "value_krw": 100000,
+      "value_basis": "최우수작 2점 10만원 상당 · 우수작 3점 5만원 상당 · 참여자 165명 1만원 커피쿠폰",
+      "prizes": [
+        {"rank": "최우수", "item": "상금(선물) 10만원 상당", "count": 2, "value_krw": 100000},
+        {"rank": "우수", "item": "상금(선물) 5만원 상당", "count": 3, "value_krw": 50000},
+        {"rank": "추첨", "item": "1만원 상당 커피 쿠폰", "count": 165, "value_krw": 10000}
+      ],
+      "total_winners": 170,
+      "start_at": "2026-11-30T00:00:00+09:00",
+      "deadline": "2026-12-31T23:30:00+09:00",
+      "announced_at": "2027-01 (국민추천제 누리집 공지)",
+      "official_url": "https://www.mpm.go.kr/mpm/comm/newsInnoNotice/?cntId=1931&mode=view",
+      "apply_url": "https://naver.me/GprML2S8",
+      "source_urls": [
+        "https://www.mpm.go.kr/mpm/comm/newsInnoNotice/?cntId=1931&mode=view",
+        "https://blog.naver.com/PostView.naver?blogId=mirae_saram&logNo=224511051337"
+      ],
+      "eligibility": "국민 누구나 (네이버폼 로그인 필요)",
+      "how_to_enter": [
+        "네이버폼(https://naver.me/GprML2S8) 접속",
+        "대표 문구(20자 내외) · 부가 문구(50자 내외) · 제안 사유(300자 이내) 작성 후 제출"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 10,
+      "risk_flags": ["identity_verification", "public_credit"],
+      "requires_approval": true,
+      "approval_reason": "공식 폼 창작 응모만으로 가능하지만, 선정 시 문구가 인사혁신처 누리집 첫 화면에 공개 게시되므로 대표님 승인 후 제출",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "인사혁신처 공지사항 원문(11-30)에서 기간(11.30~12.31), 분량, 시상(최우수 2점 10만원·우수 3점 5만원·커피 165명), 네이버폼 링크까지 직접 확인.",
+      "form_spec": [
+        {"key": "headline", "label": "대표 문구 (20자 내외)", "max_chars": 25, "min_chars": 8},
+        {"key": "subline", "label": "부가 문구 (50자 내외)", "max_chars": 60, "min_chars": 25},
+        {"key": "reason", "label": "제안 사유 (300자 이내)", "max_chars": 300, "min_chars": 100}
+      ],
+      "angles": [
+        "추천의 주체가 '국민'이라는 점",
+        "내 곁의 전문가가 공직에서 일한다는 결과",
+        "쉬운 낱말로 누구나 한 줄에 이해"
+      ],
+      "draft": {
+        "format": "fields",
+        "fields": [
+          {
+            "key": "headline",
+            "label": "대표 문구 (20자 내외)",
+            "text": "국민이 알아본 인재, 나라가 맡기는 일",
+            "max_chars": 25
+          },
+          {
+            "key": "subline",
+            "label": "부가 문구 (50자 내외)",
+            "text": "내 곁의 전문가를 공직으로 추천하는 국민추천제. 당신의 눈이 대한민국의 인재를 발굴합니다.",
+            "max_chars": 60
+          },
+          {
+            "key": "reason",
+            "label": "제안 사유 (300자 이내)",
+            "text": "좋은 인재는 가까이에서 오래 지켜본 사람이 가장 잘 압니다. 앞의 '국민이 알아본 인재'는 추천의 주체가 국민이라는 국민추천제의 특징을 그대로 담았고, 뒤의 '나라가 맡기는 일'은 그 추천이 실제 공직 기회로 이어진다는 결과를 보여줍니다. 처음 방문한 사람도 한 줄만 읽고 누가, 무엇을, 왜 추천하는지 이해할 수 있도록 쉬운 말로 짧게 썼습니다.",
+            "max_chars": 300
+          }
+        ],
+        "alternatives": [
+          "대표: 국민의 눈이 인재를 찾고, 나라가 그 능력을 씁니다",
+          "대표: 숨은 인재, 국민이 알아보고 공직이 이어받습니다"
+        ],
+        "notes": "네이버폼 응답 기간 12-31 23:30까지. 선정작은 인사혁신처 국민추천제 누리집 첫 화면에 대표 문구로 실제 게시됨. 내부 심사 우수작 최대 5작 → 국민 투표로 최우수 2작 선정. 응모 문구는 직접 창작물이어야 하며 타인 권리 침해 금지."
+      }
+    },
+    {
+      "id": "damhyewon-scalp-lounge-trial-2026-12",
+      "title": "담혜원 스칼프라운지 기능성 샴푸 + 두피팩/트리트먼트 체험단",
+      "organizer": "담혜원 스칼프라운지 (POPOMON 캠페인)",
+      "category": "trial_review",
+      "channel": "POPOMON (포포몬) 체험단",
+      "value_krw": 70000,
+      "value_basis": "7만원 상당 기능성 샴푸(지성 or 건성) + 두피팩 or 트리트먼트 제공",
+      "prizes": [
+        {"rank": "체험", "item": "기능성 샴푸 + 두피팩 or 트리트먼트 (7만원 상당)", "count": 5, "value_krw": 70000}
+      ],
+      "total_winners": 5,
+      "start_at": "2026-12-16T00:00:00+09:00",
+      "deadline": "2026-12-23T23:59:00+09:00",
+      "announced_at": "상시 선정 (개별 안내)",
+      "review_deadline": "2027-01-06",
+      "official_url": "https://popomon.com/next/campaign/364398",
+      "source_urls": [
+        "https://popomon.com/next/campaign/364398",
+        "https://beautys.co.kr/trial/10485"
+      ],
+      "eligibility": "블로그·구글리뷰 후기를 쓸 수 있는 성인 남녀 (지성·건성 샴푸 중 선택)",
+      "how_to_enter": [
+        "POPOMON 로그인 후 캠페인 신청 (12/16~12/23, 상시 선정 5명)",
+        "선정 시 제품 수령 → 실제 사용 → 리뷰 마감 2027-01-06까지",
+        "촬영: 패키지컷·재형컷·사용컷·비포애프터 컷, 협찬 표기, 전체 공개 6개월 유지"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 30,
+      "risk_flags": ["trial_review", "review_disclosure_required"],
+      "requires_approval": true,
+      "approval_reason": "실사용 후기 약정 — 대표님이 직접 써 보고 후기를 남겨야 하므로 [참가] 선택 시 신청",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "포포몬 캠페인 페이지(364398) 직접 확인: 7만원 상당, 모집 12/16~12/23, 5명, 신청 286명, 리뷰 마감 2027-01-06, 촬영 가이드·유의사항.",
+      "draft": {
+        "format": "fields",
+        "fields": [
+          {"label": "신청 한 줄 (기본안)", "text": "44세 남성, 매일 쓰는 두피 관리가 오래된 고민입니다. [지성/건성] 두피에 맞춰 2주 이상 실제로 써 보고, 사진과 함께 솔직한 후기를 남기겠습니다."},
+          {"label": "후기 목차", "text": "① 사용 전 두피 상태와 고민 → ② 향·거품·세정력 첫인상 → ③ 사용 2주 후 변화(비포·애프터 사진) → ④ 두피팩/트리트먼트 사용법과 느낌 → ⑤ 아쉬운 점과 추천 대상"}
+        ],
+        "notes": "[지성/건성]은 본인 두피에 맞게 바꿔 신청. 협찬 사실을 본문 첫머리에 반드시 표시, 미사용·과장 후기 금지, 6개월간 비공개·삭제 없이 유지. 미선정 시 비용 없음. 12-21 현재 286명 신청 / 선정 5명."
+      }
+    },
+    {
+      "id": "ts-membership-december-2026",
+      "title": "TS 멤버십 클럽 12월 댓글 이벤트 (LG 코드제로 로봇청소기)",
+      "organizer": "TS 멤버십 클럽 (SK텔레콤 TS대리점 유튜브)",
+      "category": "sns_comment",
+      "channel": "YouTube TS 멤버십 클럽 본편 영상",
+      "value_krw": 700000,
+      "value_basis": "LG 코드제로 로봇청소기 (공식 설명문 기준; 일부 정리글은 에어팟 맥스 병기·2명 — 가액은 시중가 기준 추정)",
+      "prizes": [
+        {"rank": "경품", "item": "LG 코드제로 로봇청소기 (일부 정리글: 에어팟 맥스 병기, 총 2명)", "count": 2, "value_krw": 700000}
+      ],
+      "total_winners": 2,
+      "start_at": "2026-12-01T00:00:00+09:00",
+      "deadline": "2026-12-31T23:59:00+09:00",
+      "announced_at": "2027-01-04T18:00:00+09:00",
+      "official_url": "https://www.youtube.com/watch?v=Rp9uj4UxhaY",
+      "source_urls": [
+        "https://www.youtube.com/watch?v=Rp9uj4UxhaY",
+        "https://ssalmuk.com/community/CATE_community225/detail?code=B26120234",
+        "https://naemi.tistory.com/44"
+      ],
+      "eligibility": "유튜브 이용자 누구나 (본편 영상 댓글만 인정)",
+      "how_to_enter": [
+        "유튜브에서 'TS멤버십' 검색 → 12월 이벤트 본편 영상 확인",
+        "영상 댓글에 'LG 코드제로 로봇청소기 받고 싶은 이유'를 정성껏 작성 (구독 선택)",
+        "숏폼·인스타그램 댓글은 집계 안 됨 · AI 자동응모는 자동 탈락"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 3,
+      "risk_flags": ["sns_comment", "youtube_comment"],
+      "requires_approval": true,
+      "approval_reason": "유튜브 공개 댓글 — 대표님 계정 명의 활동이라 승인 후 실행",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "유튜브 본편 영상 페이지(설명란) 직접 확인: 기간 12/1~12/31, 발표 2027-01-04 18:00, 참여 방법, AI 자동응모 탈락 문구. 경품 명칭은 설명란에 'LG 코드제로 로봇청소기'로 표기(일부 정리글은 에어팟 맥스 병기 — 영상 고정댓글에서 확인 필요).",
+      "draft": {
+        "format": "comment",
+        "fields": [
+          {"label": "댓글 (기본안)", "text": "퇴근하고 집에 오면 설거지에 빨래, 청소기까지 하면 저녁 한 시간이 그냥 사라집니다. LG 코드제로가 거실 먼지부터 침대 밑까지 맡아 준다면 그 시간을 가족과 보내고 싶습니다. LG 코드제로 로봇청소기 꼭 받고 싶어요!"},
+          {"label": "댓글 (대안)", "text": "무릎이 아파서 매일 청소기가 부담이었습니다. LG 코드제로 로봇청소기가 집 안 구석구석을 대신 맡아 주면 저녁에 책 읽을 시간이 생길 것 같아요."}
+        ],
+        "notes": "본편 영상 댓글만 인정(숏폼·인스타 댓글 불인정). 구독은 선택이지만 안내상 채널 구독 권장. AI 자동응모 기능 사용 금지. 발표는 2027-01-04 18:00 유튜브 커뮤니티·개별 안내."
+      }
+    },
+    {
+      "id": "hurom-megafesta-cart-2026",
+      "title": "휴롬 메가페스타 장바구니 이벤트 (구매 없이 참여)",
+      "organizer": "휴롬 (Hurom)",
+      "category": "shopping_cart_event",
+      "channel": "휴롬 공식몰 기획전",
+      "value_krw": 1000000,
+      "value_basis": "1등 '내 장바구니 제품' 최대 100만원 상당 (1명)",
+      "prizes": [
+        {"rank": "1등", "item": "내 장바구니에 담은 제품 최대 100만원 상당", "count": 1, "value_krw": 1000000},
+        {"rank": "2등", "item": "휴롬샵 구매지원금 5만원", "count": 3, "value_krw": 50000},
+        {"rank": "3등", "item": "CU 모바일 상품권 3천원", "count": 10, "value_krw": 3000}
+      ],
+      "total_winners": 14,
+      "start_at": "2026-12-21T00:00:00+09:00",
+      "deadline": "2027-01-17T23:59:00+09:00",
+      "announced_at": "공지 미표기 (기획전 안내 확인)",
+      "official_url": "https://hurom.co.kr/goods/event_sale.php?sno=423",
+      "source_urls": [
+        "https://www.hurom.co.kr/board/view.php?bdId=event&sno=307",
+        "https://www.etoday.co.kr/news/view/2663280",
+        "https://infostoryblog.tistory.com/81"
+      ],
+      "eligibility": "누구나 (구매 고객이 아니어도 참여 가능, 휴롬 공식몰 로그인 필요)",
+      "how_to_enter": [
+        "휴롬 공식몰 메가페스타 기획전에서 대상 제품(H90·H75·H410·H420 착즙기, 헬시마스터 VM200) 확인",
+        "대상 제품을 합산 100만원 이하로 장바구니에 담기",
+        "기획전의 장바구니 이벤트에서 인증 — 추첨으로 장바구니 제품·휴롬샵 쿠폰·편의점 상품권"
+      ],
+      "cost_krw": 0,
+      "effort_minutes": 5,
+      "risk_flags": ["app_login", "tax_22pct_winner"],
+      "requires_approval": true,
+      "approval_reason": "휴롬 공식몰 로그인·장바구니 담기 필요 — 승인 후 실행",
+      "status": "open_verified",
+      "verified_at": "2026-12-21",
+      "verification_note": "이투데이·메트로신문(12-21) 보도로 기간(12/21~2027-01-17), 구매 없이 누구나 참여 가능한 장바구니·퀴즈 이벤트 확인. 세부 경품·인원(1등 1명·2등 3명·3등 10명)은 12-21 정리글 기준이므로 응모 전 공식 기획전에서 재확인.",
+      "draft": {
+        "format": "checklist",
+        "fields": [
+          {"label": "1", "text": "휴롬 공식몰 메가페스타 기획전(hurom.co.kr/goods/event_sale.php?sno=423) 접속 → 로그인"},
+          {"label": "2", "text": "대상 제품(H90·H75·H410·H420 착즙기, 헬시마스터 VM200)을 합산 100만원 이하로 장바구니에 담기"},
+          {"label": "3", "text": "기획전 '장바구니 이벤트'에서 인증 제출 (같은 기획전의 퀴즈 이벤트는 네이버폼에서 별도 참여 가능)"}
+        ],
+        "notes": "기간 2026-12-21~2027-01-17, 구매 없이 참여 가능. 로그인이 필요하므로 대표님 계정 사용 여부 승인 필요. 세부 경품·인원은 공식 기획전에서 한 번 더 확인."
+      }
+    }
+  ]
+}
