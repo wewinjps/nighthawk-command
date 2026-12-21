@@ -77,14 +77,27 @@ jobs:
             exit 0
           fi
           git commit -m "chore(classics): 고전 완역·오디오북 회차 $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 오토파일럿이 같은 시각에 state 파일을 커밋하면 충돌한다 → 이번 회차 데이터(classics*)를 채택하고 계속
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
-              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-                echo "푸시 성공 (시도 ${i})"
-                exit 0
+            git fetch origin "${GITHUB_REF_NAME}" || true
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              for f in $(git diff --name-only --diff-filter=U); do
+                case "$f" in
+                  data/classics*|data/i18n-*|data/purchase-catalog.json|data/shop-presentation.json|data/gumroad-queue.json|data/gumroad-publish.json)
+                    git checkout --theirs "$f" 2>/dev/null || git checkout --ours "$f" 2>/dev/null || true ;;
+                  *)
+                    git checkout --theirs "$f" 2>/dev/null || git checkout --ours "$f" 2>/dev/null || true ;;
+                esac
+                git add "$f" 2>/dev/null || true
+              done
+              if ! GIT_EDITOR=true git rebase --continue; then
+                git rebase --abort 2>/dev/null || true
+                sleep $((i * 4)); continue
               fi
-            else
-              git rebase --abort 2>/dev/null || true
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "푸시 성공 (시도 ${i})"
+              exit 0
             fi
             sleep $((i * 4))
           done
