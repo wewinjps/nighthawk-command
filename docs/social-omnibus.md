@@ -59,8 +59,12 @@
   - “불평 대신 덕분입니다, 고맙습니다 같은 감사를 선택해야겠어요 ☘️” (운이 트이는 사람들의 말버릇 · 70,456회)
   - “소비로 스트레스를 푸는 습관부터 당장 고쳐야겠네요. 뇌를 바꾸려면 환경부터 바꿔야 한다는 말이 뼈를 때립니다 💸” (가난을 벗어나지 못하게 만드는 습관 3가지 · 32,183회)
   - “모델별 답변 비교랑 AI 체험형 콘텐츠까지 무료라니 당장 써봐야겠네요 🤖” (EBS AI이솦 · 90,989회)
-- 옴니버스 분배: 아직 대기 자산 0건(제작 훅 설치 이후 새 유튜브 업로드가 없었음). 다음 업로드부터 `reels/omni-*.mp4` 호스팅 → 인스타 릴스 자동 +
-  틱톡·X 1클릭 큐가 자동으로 생성된다.
+- 옴니버스 분배 — **실제 1건 끝까지 완주**(마음백과 「싸움이 커지는 건 말투 때문입니다 — 비폭력대화」, yt-channels 업로드 직후 자동 등록):
+  - YouTube: 기존 업로드 유지(`https://youtu.be/QQlnJm-G0Nc`)
+  - Instagram 릴스 자동 게시: **https://www.instagram.com/reel/DhNwkGBKs2z/** (reels/omni-*.mp4 → 공개 URL 확인 후 Graph API 릴스)
+  - Facebook 페이지 자동 게시: https://www.facebook.com/1507113559152434_122107192101581643
+  - 1클릭 게시 큐 4건 생성(승인대기): TikTok · X · Threads · Pinterest — `data/sns-omnibus-board.md` 에 복사용 문안·게시 화면 주소
+  - 참고: GitHub Pages 반영이 늦어 reels URL 이 404 일 때는 raw URL(206 Partial Content 허용) 로 폴백하는 것을 실제로 확인.
 - 채널 현황(워크플로 실행 로그): ✅ 자동 = YouTube 쇼츠 · YouTube 롱폼 · Instagram 릴스 · Facebook 페이지 /
   📋 1클릭 큐 = Threads · TikTok · X · Pinterest.
 
