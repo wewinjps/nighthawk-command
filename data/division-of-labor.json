@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T06:20:56+09:00",
+ "updated_at": "2026-12-22T06:30:48+09:00",
  "day": "2026-12-22",
  "title": "4종 분야별 전담 — 대빵 · 믿음 · 나이트호크 · 새벽엔진 (캡틴 상용화 제외)",
  "principles": [
@@ -393,9 +393,9 @@
      "daily": 6,
      "gap_min": 120,
      "exec": "자동(Graph API)",
-     "used": 4,
-     "remain": 2,
-     "blocked": "",
+     "used": 5,
+     "remain": 1,
+     "blocked": "간격 대기 — 08:23 이후 가능(최소 120분)",
      "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지"
     },
     {
@@ -445,8 +445,8 @@
    ],
    "capacity": {
     "daily": 32,
-    "used": 6,
-    "remain": 26
+    "used": 7,
+    "remain": 25
    },
    "prompt": "나이트호크 — 하루 10건. 영상 · 음원 · 숏폼/릴스/유튜브 · 쿠팡/아마존 제휴. 입점처: 유튜브 4채널, 인스타 릴스, 틱톡, 핀터레스트. 기준: 업로드 완료 영상·숏폼·제휴 게시물 10건. 100점 미만·실명 노출·본문 1,500자 미만은 발행하지 않는다."
   },
@@ -772,7 +772,7 @@
  "field_budget": {
   "schema": 1,
   "day": "2026-12-22",
-  "updated_at": "2026-12-22T06:20:56+09:00",
+  "updated_at": "2026-12-22T06:30:48+09:00",
   "daily_per_field": 6,
   "daily_total": 24,
   "used_total": 24,
@@ -923,7 +923,7 @@
   "daily_target": 24,
   "produced_today": 24,
   "daily_capacity": 78,
-  "used_today": 13,
+  "used_today": 14,
   "subsectors": 6
  },
  "note": "이 파일은 data/division.json + scripts/platform_rate_guard.py 에서만 만든다(손으로 고치지 않는다). 채널 소유권이 겹치면 check(actor=...) 가 발행을 막고, preflight 가 이 검사를 매 회차 돌린다."
