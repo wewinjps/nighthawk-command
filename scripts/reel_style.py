@@ -166,6 +166,28 @@ PRESETS: dict[str, dict] = {
         "rules": ["HUD 모서리 브래킷·스캔라인 배경", "0.2초 빠른 전환", "'톡'하는 틱 효과음"],
         "summary": "테크·AI 뉴스 — HUD 화면 안에서 정보가 찍히는 듯한 빠른 스타일.",
     },
+    # ── elysian 실버버튼 도전 — 글로벌 AI 반전·미스터리 & 임팩트 숏폼 (2026-12-21 #56929) ──
+    #   첫 3초 시각 후킹(빠른 컷·번쩍 강조) → 7비트 반전/클리프행어 루프. HUD 스캔라인 위에
+    #   훅·반전 문장이 하단 띠에 팝으로 박히고, 장면이 바뀔 때 '톡' 틱이 붙는다.
+    "mystery_impact": {
+        "name": "mystery_impact", "label": "미스터리 임팩트 — HUD 스캔라인·0.18초 반전 컷·강한 자막",
+        "pattern": "hud",
+        "rhythm": {"tempo": "fast", "xfade_seconds": 0.18,
+                   "transitions": ["fade", "slideleft", "wipeleft", "circleopen"],
+                   "fade_seconds": 0.18, "sfx_on_phrase": True},
+        "motion": {"scale": 1.42},
+        "color": {"contrast": 1.14, "saturation": 1.12, "gamma": 0.97, "grain": 7, "vignette": "PI/4.1"},
+        "caption": {"bar": True, "pop": True, "highlight": True, "chunk_chars": 12, "scale": 1.0},
+        "sound": {"sfx": True, "sfx_kind": "tick", "sfx_gain_db": -15.0},
+        "rules": [
+            "첫 3초는 결론의 절반을 화면에 먼저 던진다 — 빠른 컷·강한 대비.",
+            "7비트(훅 · 비트4 · 반전 · 루프 CTA)마다 0.18초 슬라이드·와이프로 장면이 바뀐다.",
+            "하단 자막 띠에 핵심 단어 하나를 강조색으로 박고, 장면이 바뀔 때 팝으로 튀어 오른다.",
+            "장면 전환과 자막 등장에 '톡'하는 짧은 틱 효과음이 붙는다.",
+            "마지막 비트는 첫 장면으로 되돌아가는 클리프행어 + 구독 CTA 로 닫는다.",
+        ],
+        "summary": "글로벌 AI 반전·미스터리 숏폼 — HUD 스캔라인 배경, 0.18초 반전 컷, 강한 자막 띠와 틱 효과음.",
+    },
     "bauhaus_flat": {
         "name": "bauhaus_flat", "label": "바우하우스 평면 — 기하 도형",
         "pattern": "bauhaus",

@@ -176,6 +176,13 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
       · `localizations` (en·ko·ja·es …) 를 함께 보내면 시청자 언어 설정에 맞춰 제목·설명이 그 언어로 보인다.
       · `default_language`/`default_audio_language` 는 영상의 기준 언어(검색·자막 정렬에 쓰인다).
       · 설명이 비어 있으면 업로드하지 않는다(빈 설명 금지).
+
+    2026-12-21 대표 지시(#56974) — AI 생성물 의무 표시(YouTube A/S 정책):
+      · 우리 채널의 영상은 전부 AI 생성·합성물이다(자동 문안 · TTS 음성 · 합성 BGM · 생성 이미지).
+      · YouTube Data API v3 `status.containsSyntheticMedia`(Altered or Synthetic content 공개 플래그)를
+        videos.insert 의 status 파트에 함께 보낸다(기본 True). 업로드 URL 의 part=snippet,status 에 status 가 포함된다.
+      · API 스키마가 이 필드를 400 으로 거부하면(구 스키마 등) 이 필드만 빼고 한 번 더 시도하고
+        `synthetic_media_flag: "rejected_by_api"` 로 기록한다 — 조용히 사라지지 않는다.
     """
     token, err = youtube_access_token(token_env)
     if err:
@@ -192,9 +199,11 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
         snippet["defaultAudioLanguage"] = default_audio_language
     # 2026-12-21(대표 지시): AI 로 만든 영상은 업로드 때부터 '변경된/합성 콘텐츠' 플래그를 기본으로 넣는다.
     #   → YouTube Studio 에서 시청자에게 AI 생성 사실을 투명하게 알리고, 정책 위반 플래그를 예방한다.
+    # 2026-12-21 #56974: API 가 이 필드를 400 으로 거부하면(구 스키마) 필드만 빼고 재시도한다 — synthetic_flag 로 기록.
     status: dict = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                     "containsSyntheticMedia": bool(contains_synthetic_media)}
     meta: dict = {"snippet": snippet, "status": status}
+    synthetic_flag = "sent" if contains_synthetic_media else "off"
     loc = {k: v for k, v in (localizations or {}).items()
            if isinstance(v, dict) and (v.get("title") or v.get("description"))}
     if loc:
@@ -209,9 +218,17 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
                              "X-Upload-Content-Type": "video/mp4"},
                     body=meta),
         tries=3, base=4.0, cap=30.0)
-    # 현지화가 거절되면(400) 현지화 없이 한 번 다시 — 영상은 반드시 나가야 한다.
-    if loc and st not in (200,) and 400 <= int(st or 0) < 500:
-        meta.pop("localizations", None)
+    # 현지화·합성 표시가 거절되면(4xx) 그 필드만 빼고 한 번 다시 — 영상은 반드시 나가야 한다.
+    if st not in (200,) and 400 <= int(st or 0) < 500 and (loc or meta["status"].get("containsSyntheticMedia")):
+        dropped: list[str] = []
+        if loc:
+            meta.pop("localizations", None)
+            dropped.append("localizations")
+        if "containsSyntheticMedia" in meta["status"] and \
+                "containssyntheticmedia" in str(body).lower():
+            meta["status"].pop("containsSyntheticMedia", None)
+            synthetic_flag = "rejected_by_api"
+            dropped.append("containsSyntheticMedia")
         st, body, headers, s_tries = call_retry(
             lambda: req(YT_UPLOAD, method="POST",
                         headers={"Authorization": "Bearer " + token,
@@ -220,7 +237,7 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
                         body=meta),
             tries=2, base=3.0, cap=15.0)
         if st == 200 and headers.get("Location"):
-            print(f"[yt] 현지화 거절({str(body)[:80]}) → 현지화 없이 업로드")
+            print(f"[yt] 업로드 세션 거절 → {', '.join(dropped)} 없이 업로드")
     if st != 200 or not headers.get("Location"):
         return {"ok": False, "error": f"업로드 세션 실패 HTTP {st} {str(body)[:200]}",
                 "error_kind": classify(st, body), "attempts": s_tries}
@@ -235,10 +252,15 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
         vid = body2["id"]
         # 🔗 제휴 링크는 설명란 + 댓글창 두 곳 — 설명에 넣었어도 첫 댓글을 자동으로 남긴다.
         cmt = youtube_comment(vid, comment, token_env) if str(comment or "").strip() else {}
+        # 쓰기 응답은 containsSyntheticMedia 를 되돌려 준다(문서: echoed in write responses) — 기록으로 남긴다.
+        echoed = (body2.get("status") or {}).get("containsSyntheticMedia") if isinstance(body2.get("status"), dict) else None
+        sent_flag = synthetic_flag == "sent"
         return {"ok": True, "video_id": vid, "url": "https://youtu.be/" + vid, "comment": cmt,
                 "privacy": (body2.get("status") or {}).get("privacyStatus", ""),
                 "localizations": sorted(meta.get("localizations", {}).keys()),
                 "default_language": default_language or "",
+                "contains_synthetic_media": bool(echoed) if echoed is not None else sent_flag,
+                "synthetic_media_flag": synthetic_flag,
                 "attempts": s_tries + p_tries}
     return {"ok": False, "error": f"업로드 실패 HTTP {st2} {str(body2)[:200]}",
             "error_kind": classify(st2, body2), "attempts": s_tries + p_tries}

@@ -267,10 +267,11 @@ def youtube(post: dict) -> dict:
         return {"ok": False, "error": f"social_publish 불러오기 실패: {type(exc).__name__}: {exc}"[:200]}
     r = SP.youtube_upload(path, (post.get("title") or "")[:95], (post.get("body") or "")[:4900],
                           privacy=os.environ.get("YT_PRIVACY", "private"),
-                          tags=post.get("tags") or [])
+                          tags=post.get("tags") or [], contains_synthetic_media=True)
     if r.get("ok"):
         return {"ok": True, "url": r.get("url", ""), "video_id": r.get("video_id", ""),
-                "privacy": r.get("privacy", ""), "via": "social_publish.youtube_upload"}
+                "privacy": r.get("privacy", ""), "via": "social_publish.youtube_upload",
+                "contains_synthetic_media": r.get("contains_synthetic_media")}
     return {"ok": False, "skipped": r.get("skipped", ""), "error": r.get("error", "")}
 
 

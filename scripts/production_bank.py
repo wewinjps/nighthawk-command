@@ -3972,9 +3972,9 @@ def build_pop_templates(slot: int, now: datetime | None = None, seen: set | None
 # ── 유튜브 4채널 역할 분리 · 채널별 자동 제작 ────────────────────────────────
 # 2026-12-11 사용자 지시로 역할을 확정했다.
 #  ① Haebom Studio        = 공모전 전용(자동 제작·자동 업로드 대상에서 제외)
-#  ② 해피트리Music        = 수면·힐링 롱폼 플레이리스트 + 숏츠
-#  ③ Elysian Healing Music = 부담 없이 계속 틀어두기 좋은 '듣기 좋은 음악'
-#                            (감성 피아노·어쿠스틱·로파이·재즈·수면/휴식/집중) + 숏츠
+#  ② 해피트리Music        = 음악 전량 통합(2026-12-21) — 수면·힐링 앰비언트/로파이 롱폼 + 3~4분 창작곡 + 리릭 비디오 + 숏츠
+#  ③ Elysian              = 실버버튼(10만 구독자) 도전 — 글로벌 AI 반전·미스터리 & 임팩트 숏폼
+#                            (25~40초 · 영문 메인 + 다국어 자막 · 첫 3초 시각 후킹 + 7비트 클리프행어/반전 루프 + 구독 CTA)
 #  ④ 마음백과(구 장대양봉)  = 1분 생활심리·인간관계 팩트 숏츠 + 10~12분 해설 롱폼
 # 곡은 배경음(BGM)이 아니라 대중화를 노리는 '곡'으로 만든다 — 8마디 훅, 따라 부를 수 있는 후렴,
 # 서정적 가사, 코드 진행·편곡·믹스까지 적고 숏츠용 15초 킬링파트를 따로 설계한다.
@@ -3996,11 +3996,12 @@ YOUTUBE_CHANNELS = [
     },
     {
         "key": "elysian", "name": "Elysian Healing Music", "handle": "@elysian1004music",
-        "account": "vudtpvudtp@naver.com", "role": "듣기 좋은 음악", "produce": True,
-        "flavor": "easy",
+        "account": "vudtpvudtp@naver.com", "role": "실버버튼 도전 — 글로벌 AI 반전·미스터리 숏폼", "produce": True,
+        "flavor": "mystery",
         "url": "https://www.youtube.com/@elysian1004music",
-        "note": "감성 피아노·어쿠스틱·로파이·재즈를 부담 없이 계속 틀어두는 채널. 화면 표시 이름은 ELYSIAN SOUND.",
-        "channel_id": "",
+        "note": ("실버버튼(10만 구독자) 도전 — 글로벌 AI 반전·미스터리 & 임팩트 숏폼(25~40초 · 영문 메인 + 다국어 자막 · "
+                 "첫 3초 시각 후킹 + 7비트 클리프행어/반전 루프 + 구독 CTA)."),
+        "channel_id": "UCJdK5nlAcw4nQr6YFQuXjeQ",
     },
     {
         "key": "maeumbaekgwa", "name": "마음백과", "handle": "@maeumbaekgwa",
@@ -4032,26 +4033,26 @@ HAPPYTREE_THEMES = [
     ("장마", "felt piano · rain on window · low pad", "58", "F minor", "비 오는 날 종일", "라-도-시-라, 창문을 두드리는 4음"),
 ]
 
-# Elysian Healing Music — 듣기 좋은 음악 (테마, 장르, 코드 진행, 편성, 듣는 상황, 훅 포인트, 보컬)
-ELYSIAN_THEMES = [
-    ("새벽 카페의 재즈", "jazz ballad", "Fmaj7 – Em7 – Dm7 – Cmaj7", "Rhodes · upright bass · brushed drums", "일하기 좋은 오후", "후렴에서 Fmaj7이 Cmaj7으로 내려앉는 두 마디", "연주"),
-    ("비 오는 날의 어쿠스틱", "acoustic", "G – D/F# – Em7 – C", "nylon guitar · shaker · cello", "비 오는 오후", "기타 도입 4마디를 그대로 반복하는 편곡", "연주"),
-    ("로파이 공부방", "lo-fi", "Am7 – D9 – Gmaj7 – Cmaj7", "lo-fi piano · vinyl noise · soft kick", "공부·작업", "한 옥타브만 오르내리는 세 음 멜로디", "연주"),
-    ("일요일 아침 피아노", "emotional piano", "C – G/B – Am7 – F", "felt piano · string pad", "주말 아침", "후렴 첫 음을 3도 위로 올리는 전환", "연주"),
-    ("퇴근길 재즈", "smooth jazz", "Dm9 – G7 – Cmaj9 – Am7", "electric piano · soprano sax · bass", "저녁 이동", "멜로디를 반 박자 늦게 시작하는 여유", "연주"),
-    ("너에게 쓰는 노래", "pop ballad", "E♭ – B♭/D – Cm7 – A♭", "piano · strings · light drums", "늦은 밤", "후렴 첫 소절의 6도 점프", "보컬"),
-    ("오래된 카메라", "indie acoustic", "C – Am – F – G", "steel guitar · brushed snare · bass", "주말 오후", "1절 끝에서 3도 화음을 겹치는 부분", "보컬"),
-    ("겨울 편지", "ballad", "A♭ – E♭/G – Fm7 – D♭", "piano · cello · soft pad", "겨울밤", "브리지에서 조성을 반음 올리는 두 마디", "보컬"),
-    ("카페 라떼", "bossa nova", "C6/9 – A7 – Dm7 – G7", "nylon guitar · brushes · flute", "낮 시간", "보사 노바 리듬 위 짧은 두 음 훅", "연주"),
-    ("밤 바다 재즈", "jazz waltz", "Bm7♭5 – E7 – Am7 – Fmaj7", "piano · upright bass · ride cymbal", "늦은 밤", "3박자 후렴에서 한 번 멈추는 쉼", "연주"),
-    ("아침 창문", "easy listening", "D – A/C# – Bm7 – G", "acoustic piano · strings · light percussion", "아침", "도입 8마디를 2절에서 한 옥타브 위로", "연주"),
-    ("너의 계절", "pop", "F – C/E – Dm7 – B♭", "piano · band · strings", "드라이브", "후렴 마지막 두 마디 상승 멜로디", "보컬"),
-    ("골목 끝 찻집", "acoustic", "Em7 – A7 – Dmaj7 – Bm7", "nylon guitar · harmonica · bass", "비 오는 날", "하모니카 4마디 인트로를 후렴에 다시", "연주"),
-    ("여름 저녁 산책", "city pop", "Gmaj7 – F#m7 – Bm7 – Em7", "electric piano · chorus guitar · synth", "여름 저녁", "신스 아르페지오가 후렴에서 두 배로", "보컬"),
-    ("밤샘 로파이", "lo-fi", "Dmaj7 – C#m7 – Bm7 – A6/9", "muted piano · tape hiss · soft beat", "야근·공부", "한 마디에 두 번 나오는 같은 음 반복", "연주"),
-    ("달빛 왈츠", "piano waltz", "A minor – E/G# – F – E", "solo piano + strings", "명상·휴식", "왼손 3박자 패턴 위 세 음 멜로디", "연주"),
+# Elysian — 실버버튼 도전: 글로벌 AI 반전·미스터리 & 임팩트 숏폼 7비트 케이스 (2026-12-21 개편)
+# (제목, 첫 3초 훅, 반전, 루프 질문, 장면 모티프)
+ELYSIAN_CASES = [
+    ("The Photo From Tomorrow", "This photo is dated tomorrow.", "The picture changed — it was her, holding the camera.",
+     "If she takes it tomorrow, who took it yesterday?", "old film camera on a dark table, dust in a beam of light"),
+    ("The Hallway Clock", "The hallway clock runs backwards.", "It stopped at 2:14 the night she passed — then it ran forward.",
+     "Whose night is it counting?", "hallway wall clock in dim light, long shadow"),
+    ("The Last Bus", "The last bus stopped for no one.", "The seat behind her was still warm.",
+     "Who sits behind you tonight?", "empty bus at midnight, single headlight in fog"),
+    ("The Floor 13 Button", "This elevator has a button for floor 13.", "Through the peephole she saw herself leaving for work.",
+     "Who pressed it first?", "old elevator buttons glowing in a dim lobby"),
+    ("The Radio That Knew", "The radio read the news one day early.", "The anchor said her name — before she told anyone.",
+     "What does tomorrow's broadcast say?", "old radio on a kitchen counter at night, warm dial light"),
+    ("The Letter From Tomorrow", "The letter was postmarked tomorrow.", "The handwriting was her own — ten years older.",
+     "Who is writing back?", "sealed envelope and a pen on a wooden desk, low lamp light"),
+    ("The Weekly Recap", "Seven cases. One question.", "Every twist from this week points to the same town.",
+     "Which door opens next?", "foggy small-town street at night, one streetlight"),
 ]
 
+# 해피트리Music — 수면·힐링 (테마, 편성, BPM, 조성, 듣는 상황, 4음 모티프) 은 그대로 두고 아래에서 이어 쓴다.
 # 마음백과 — 1분 생활심리·인간관계 (주제, 심리 개념, 관찰 포인트, 반전 한 줄)
 MIND_TOPICS = [
     ("연락을 먼저 안 하는 사람", "관계 주도권과 애착", "먼저 연락하면 관계에서 밀린다고 느끼는 감각", "기다리는 시간이 길수록 상대는 실제보다 커진다"),
@@ -4254,6 +4255,45 @@ def _yt_music_short_body(ch: dict, t: tuple, salt: int) -> str:
     )
 
 
+
+def _yt_mystery_short_body(ch: dict, t: tuple, salt: int) -> str:
+    """Elysian 7비트 AI 반전·미스터리 숏폼 — 제작 카드(25~40초 · 영문 메인 + 다국어 자막)."""
+    title, hook, twist, loop, motif = t
+    return (
+        f"**채널** {ch['name']} (`@elysian1004music`) · **실버버튼 도전** 글로벌 AI 반전·미스터리 & 임팩트 숏폼 · **케이스** 「{title}」\n"
+        f"**형식** `impact_mystery_7beat` · 25~40초 · 세로 1080×1920 · 영문 메인 + 다국어 자막(en·ko·ja·es) · `mystery_impact` 스타일(HUD 스캔라인·0.18초 반전 컷·틱)\n"
+        f"**첫 3초 시각 후킹** “{hook}” — 결론의 절반을 화면에 먼저 던진다.\n\n"
+        f"**7비트 구성**\n"
+        f"| 비트 | 화면(영문 메인) | 내레이션(영문, 짧게) |\n|---|---|---|\n"
+        f"| 1 HOOK (0~3초) | {hook} | {hook} |\n"
+        f"| 2 BEAT 1 | 사건의 시작 — 사물 하나를 클로즈업 | 한 문장(8~12단어) |\n"
+        f"| 3 BEAT 2 | 시각·숫자 하나가 단서 | 한 문장 |\n"
+        f"| 4 BEAT 3 | 눈에 보이는 이상한 점 | 한 문장 |\n"
+        f"| 5 BEAT 4 | 인물이 확인하려는 순간 | 한 문장 |\n"
+        f"| 6 TWIST | {twist} | {twist} |\n"
+        f"| 7 PART 2? | {loop} + Subscribe for Part 2 | {loop} Subscribe for part two. |\n\n"
+        f"**자막** en(화면 메인) · ko · ja · es 4개 트랙을 같은 타임라인에 올린다. 화면 글자는 한 줄 16자 이내, 2~3줄.\n"
+        f"**장면 모티프** {motif} — `cinema_assets.MOTIFS['elysian']` (얼굴 특정·실제 인물·실제 사건 0).\n"
+        f"**소리** 영문 신경망 음성(en-US-AndrewNeural · 자연 톤) 내레이션 + 합성 BGM `motivation_emotional` 고정.\n"
+        f"**제목** {hook} — AI Mystery Short\n"
+        f"**태그** mystery short, ai story, twist ending, cliffhanger, storytime, unexplained, ai shorts, plot twist, suspense\n"
+        f"**업로드** 매일 19:00 KST · `status.containsSyntheticMedia: True`(AI 생성물 공개 · 2026-12-21 #56974) · 현지화 ko·ja·es.\n\n"
+        f"**검수** 창작 소설(실제 사건·인물 아님) 표기 · 7비트 = 25~40초 · 첫 3초 안에 훅 · 마지막 문장이 첫 장면으로 되돌아가는 루프 · 구독 CTA · 개인정보·피클 홍보 0건\n"
+    )
+
+
+def _yt_mystery_slot_body(ch: dict, salt: int) -> str:
+    """Elysian 주간 슬롯 카드 — 월~일 19:00, 7케이스 순환."""
+    rows = "\n".join(f"| {d} | 19:00 | {c[0]} | {c[1]} |" for d, c in
+                     zip(("월", "화", "수", "목", "금", "토", "일"), ELYSIAN_CASES))
+    return (
+        f"**채널** {ch['name']} · **슬롯** 매일 19:00 KST · 시리즈 `UNSOLVED FILES`\n"
+        f"**구조** 25~40초 · 영문 메인 + 다국어 자막(en·ko·ja·es) · 첫 3초 시각 후킹 · 7비트 클리프행어/반전 루프 · 구독 유도 CTA\n\n"
+        f"| 요일 | 시각 | 케이스 | 첫 3초 훅 |\n|---|---|---|---|\n{rows}\n\n"
+        f"**주간 운영** 주 7편 = 7케이스 1회전. 같은 문안·제목·설명·장면 반복은 다양성 게이트(14일 쿨다운·유사도 0.90)가 막는다.\n"
+        f"**성장 목표** 실버버튼(10만 구독자) — 첫 3초 이탈을 줄이고(훅 문장), 루프로 재시청·체류를 늘리고, 마지막 비트 구독 CTA 로 유입을 전환한다.\n"
+    )
+
 def _yt_mind_long_body(t: tuple, salt: int) -> str:
     topic, concept, observe, twist = t
     return (
@@ -4423,9 +4463,9 @@ def _yt_book_items(ch: dict, slot: int, wave: int, stamp: str, now: datetime, li
 
 
 def build_youtube_packages(slot: int, now: datetime | None = None, wave: int = 1) -> list:
-    """유튜브 3채널(해피트리·엘리시안·마음백과) 자동 제작 패키지 8건(한 겹).
+    """유튜브 3채널(해피트리·엘리시안·마음백과) 자동 제작 패키지 7건(한 겹).
 
-    해피트리 3(플레이리스트·싱글·숏츠) + 엘리시안 3 + 마음백과 2(롱폼·숏츠) = 8건.
+    해피트리 3(플레이리스트·싱글·숏츠) + 엘리시안 2(7비트 미스터리 대본·주간 슬롯) + 마음백과 2(롱폼·숏츠) = 7건.
     Haebom Studio 는 공모전 전용이라 여기서 만들지 않는다.
     회차 안에서 3겹을 돌리므로 겹마다 slot 이 달라져 테마·가사·장면이 바뀐다(24건/회차).
     """
@@ -4463,14 +4503,13 @@ def build_youtube_packages(slot: int, now: datetime | None = None, wave: int = 1
     add(happy, "숏츠", f"해피트리Music 숏츠 — 「{ht[0]}」 후렴 15초 클립",
         _yt_music_short_body(happy, ht, slot), ["유튜브", "숏츠", "수면"], 20, "유튜브 스튜디오 열기")
 
-    el = _yt(ELYSIAN_THEMES, slot + 5)
-    add(ely, "롱폼 플레이리스트", f"Elysian 롱폼 — 「{el[0]}」 듣기 좋은 음악 1시간 ({el[1]})",
-        _yt_playlist_body(ely, (el[0], el[3], "66", "C major", el[4], el[5]), slot + 5),
-        ["유튜브", "롱폼", "듣기좋은음악", el[1]], 45, "유튜브 스튜디오 열기")
-    add(ely, "싱글 곡", f"Elysian 싱글 — 「{el[0]}」 {el[1]} ({el[6]})",
-        _yt_song_body(ely, el, slot + 5), ["유튜브", "싱글", "작곡", el[1]], 40, "유튜브 스튜디오 열기")
-    add(ely, "숏츠", f"Elysian 숏츠 — 「{el[0]}」 킬링파트 15초",
-        _yt_music_short_body(ely, el, slot + 5), ["유튜브", "숏츠", el[1]], 20, "유튜브 스튜디오 열기")
+    el = _yt(ELYSIAN_CASES, slot + 5)
+    add(ely, "숏폼 대본(7비트)", f"Elysian AI 미스터리 — 「{el[0]}」 7비트 대본",
+        _yt_mystery_short_body(ely, el, slot + 5),
+        ["유튜브", "숏츠", "미스터리", "AI"], 25, "유튜브 스튜디오 열기")
+    add(ely, "주간 슬롯", "Elysian 주간 슬롯 — 19:00 7케이스(UNSOLVED FILES)",
+        _yt_mystery_slot_body(ely, slot + 5),
+        ["유튜브", "숏츠", "주간슬롯"], 20, "유튜브 스튜디오 열기")
 
     mt = _yt(MIND_TOPICS, slot + 11)
     book_items = _yt_book_items(mind, slot, wave, stamp, now)

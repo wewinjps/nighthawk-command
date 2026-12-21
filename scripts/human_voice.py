@@ -497,6 +497,12 @@ def humanize(script: dict, ch: dict, *, use_llm: bool = True, budget_s: float = 
         else:
             old.append(_clean(sl.get("head") or ""))
     bad = sum(1 for s in old if s and flags(s))
+    # 2026-12-21 — 영문 등 비한국어 채널은 한국어 말투 규칙(어미·명사형 종결)을 적용하지 않고 원문을 그대로 둔다.
+    #   (영문 문장에 '이에요' 가 붙거나 단어가 바뀌는 사고 방지 — elysian 영문 내레이션)
+    if not lang.startswith("ko"):
+        return {"ok": True, "source": "kept", "says": old,
+                "heads": [_clean(s.get("head") or "") for s in slides],
+                "before": old, "after": old, "flags_before": 0, "flags_after": 0, "lang": lang}
     if not force and bad == 0 and sum(1 for s in old if s) >= max(3, n // 2):
         return {"ok": True, "source": "kept", "says": old, "heads": [_clean(s.get("head") or "")
                                                                   for s in slides],

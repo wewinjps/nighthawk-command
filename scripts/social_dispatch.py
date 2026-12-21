@@ -944,7 +944,7 @@ def publish_youtube(item: dict, dry: bool = False) -> dict:
                 "desc_len": len(desc)}
     res = SP.youtube_upload(mp4, title, desc, privacy="public", tags=tags_yt[:15],
                             localizations=locs, default_language="ko-KR",
-                            default_audio_language="ko-KR")
+                            default_audio_language="ko-KR", contains_synthetic_media=True)
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "video": mp4}
     # 2026-12-21(#57009): 한 번 만든 영상을 전 채널로 — mp4 를 reels/ 로 넘겨 옴니버스가
@@ -963,7 +963,8 @@ def publish_youtube(item: dict, dry: bool = False) -> dict:
         print(f"[social] 옴니버스 등록 실패(계속): {type(exc).__name__}: {exc}")
     return {"ok": True, "url": res.get("url"), "video_id": res.get("video_id"),
             "privacy": res.get("privacy"), "title": title, "seconds": built["seconds"],
-            "localizations": res.get("localizations"), "tags": len(tags_yt)}
+            "localizations": res.get("localizations"), "tags": len(tags_yt),
+            "contains_synthetic_media": res.get("contains_synthetic_media")}
 
 
 def _draft_title(item: dict) -> str:
@@ -1260,9 +1261,11 @@ def publish_top50_short(privacy: str = "public", dry: bool = False) -> dict:
     import social_publish as SP
     up = SP.youtube_upload(short["path"], title, desc, privacy=privacy,
                            tags=tags_t50, localizations=locs,
-                           default_language="ko-KR", default_audio_language="ko-KR")
+                           default_language="ko-KR", default_audio_language="ko-KR",
+                           contains_synthetic_media=True)
     rec = {"at": _iso(), "channel": "youtube", "id": "top50-subs-check", "source": "top50:money:subs",
            "title": title, "ok": bool(up.get("ok")), "url": up.get("url") or "",
+           "contains_synthetic_media": up.get("contains_synthetic_media"),
            "error": up.get("error") or up.get("skipped") or "", "asset": short["path"],
            "checks": rc["checks"], "privacy": up.get("privacy")}
     ledger = load_ledger()

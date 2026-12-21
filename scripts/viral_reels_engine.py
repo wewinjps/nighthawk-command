@@ -19,6 +19,8 @@
   ⑤ 실적 피드백 우리 유튜브 채널 RSS(무키)·YouTube Data API(토큰)·인스타 Graph(토큰)·발행 장부에서
               영상 목록·조회수·반응을 읽어 공식별 가중치·잘 터진 첫 마디·길이·시간대를 학습
               → 다음 영상의 첫 마디·캡션·설명·주간 배치에 자동 반영 (`data/viral-reels-feedback.json`)
+              (2026-12-21 개편: 유튜브 4채널 = haebom_studio · happytree_music(음악 통합) ·
+               elysian(글로벌 AI 미스터리 숏폼) · maeum — 채널별 지표를 그대로 비교·학습한다)
   ⑥ 주간 기획  7일 × 2슬롯(12:30 유튜브 쇼츠 / 19:00 인스타 릴스) 예약 스케줄 표
               → `data/viral-reels-weekly-plan.json` + `data/viral-reels/weekly-plan-*.md`
   ⑦ 발행 연동  통과 대본을 기존 `data/pending-publish.json` 에 넣어 finalize 의 social_dispatch 가
@@ -1563,8 +1565,27 @@ def enqueue_pending(script: dict, slot: dict) -> dict:
 REFRESH_MIN_AGE_DAYS = 3     # 쇼츠는 48시간 안에 조회가 대부분 끝난다 — 3일 지난 저조회 영상이 리프레시 대상
 REFRESH_MIN_SCORE = 80.0
 REFRESH_MIN_GAIN = 5.0
-# 음악·100% 영문 채널(해피트리Music·Elysian)은 한국어 훅 공식을 얹으면 오히려 어색하다 — 리프레시 대상에서 뺀다.
+# 2026-12-21 개편(#56929·#56952) — happytree_music = 음악 전량 통합(수면·앰비언트 + 3~4분 창작곡 + 리릭),
+#   elysian = 실버버튼 도전 글로벌 AI 반전·미스터리 숏폼(영문 메인 + 다국어 자막).
+#   두 채널은 100% 영문·음악/미스터리 톤이라 한국어 훅 공식(refresh)을 얹으면 오히려 어색하다 — 리프레시 대상에서 뺀다.
 REFRESH_SKIP_CHANNELS = ("happytree_music", "elysian")
+
+
+def refresh_skip_channels() -> tuple[str, ...]:
+    """리프레시(한국어 훅 공식 제목 A/B)를 적용하지 않는 채널 — 기본 목록 + 영문 전용·음악 채널을 자동 포함.
+
+    채널 설정(data/youtube-channels.json)의 primary 언어가 한국어가 아니거나 song 블록이 있으면
+    (해피트리Music · Elysian) 한국어 훅 공식을 얹지 않는다 — 채널 설정이 단일 출처다.
+    """
+    skip = set(REFRESH_SKIP_CHANNELS)
+    cfg = (load(YT_CHANNELS_PATH, {}) or {}).get("channels") or {}
+    for key, ch in cfg.items():
+        if not isinstance(ch, dict):
+            continue
+        primary = str(((ch.get("global") or {}).get("primary")) or ch.get("language") or "ko")
+        if primary != "ko" or ch.get("song"):
+            skip.add(str(key))
+    return tuple(sorted(skip))
 
 
 def _clean_old_title(title: str) -> str:
@@ -1597,10 +1618,11 @@ def build_refresh_candidates(rows: list[dict], fb: dict | None, now: datetime | 
     prev = load(REFRESH_PATH, {}) or {}
     done_ids = {c.get("video_id"): c for c in prev.get("candidates") or [] if c.get("status") == "applied"}
     cands: list[dict] = []
+    skip_channels = refresh_skip_channels()
     for r in rows:
         if r.get("platform") != "youtube" or not r.get("video_id") or r.get("views") is None:
             continue
-        if str(r.get("channel") or "") in REFRESH_SKIP_CHANNELS:
+        if str(r.get("channel") or "") in skip_channels:
             continue
         if "공모전" in str(r.get("title") or "") or "수상" in str(r.get("title") or ""):
             continue        # 공모전 출품작은 제목을 바꾸면 출품 조건과 어긋날 수 있다 — 건드리지 않는다
@@ -1662,7 +1684,7 @@ def build_refresh_candidates(rows: list[dict], fb: dict | None, now: datetime | 
     doc = {"schema": 1, "generated_at": iso(now), "min_age_days": REFRESH_MIN_AGE_DAYS,
            "min_score": REFRESH_MIN_SCORE, "min_gain": REFRESH_MIN_GAIN,
            "count": len(cands), "candidates": cands,
-           "rule": ("조회수가 채널 중앙값의 절반 미만이고 올린 지 3일 이상 지난 유튜브 영상만 후보로 본다(공모전 출품작·음악 채널 제외). "
+           "rule": ("조회수가 채널 중앙값의 절반 미만이고 올린 지 3일 이상 지난 유튜브 영상만 후보로 본다(공모전 출품작·음악·영문 채널 제외). "
                     "제목·설명·태그는 우리 주제·공식으로 새로 만든 A/B 후보이며, --live 로 실행해도 "
                     "Actions 러너에서·일시중지 스위치가 없을 때·하루 1건만 실제 반영한다.")}
     save(REFRESH_PATH, doc)

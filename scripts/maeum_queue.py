@@ -264,7 +264,7 @@ def process(live: bool = False, only_id: str = "") -> dict:
         localizations=m.get("localizations"),
         default_language=m.get("default_language") or "",
         default_audio_language=m.get("default_audio_language") or "",
-        comment=m.get("comment") or "")
+        comment=m.get("comment") or "", contains_synthetic_media=True)
     caps: dict = {}
     if r.get("ok") and r.get("video_id"):
         caps = _upload_captions(r["video_id"], ch, sc)

@@ -14,9 +14,14 @@
 
 사용
     python3 scripts/lyric_video.py --audio song.mp3 --lyrics lyrics.txt \\
-        --title "Stay" --preset synthwave_grid --channel elysian --out lyric.mp4
+        --title "Stay" --preset synthwave_grid --channel happytree_music --out lyric.mp4
     python3 scripts/lyric_video.py --audio song.mp3 --lyrics lyrics.lrc --size 1920x1080 --out lyric-wide.mp4
     python3 scripts/lyric_video.py --selftest
+
+채널 연결 (2026-12-21 #56929·#56952)
+    · 리릭 비디오는 음악 통합 채널 `happytree_music` 전용이다(elysian 은 글로벌 AI 미스터리 숏폼으로 개편).
+    · `--channel happytree_music` 을 주면 그 채널의 `lyric_video.preset`(기본 glass_soft)과
+      `lyric_video.pattern`(기본 glass)을 자동으로 빌린다 — 채널 설정이 렌더 스타일의 단일 출처다.
 """
 from __future__ import annotations
 
@@ -319,10 +324,16 @@ def render(audio: str, lyrics: str = "", *, out: str = "", title: str = "", hand
     if lyrics and os.path.isfile(lyrics):
         lyrics = open(lyrics, encoding="utf-8").read()
     ch = _channel(channel)
-    style = RS.get_style(preset) if preset else RS.normalize_style(None)
+    lv = ch.get("lyric_video") if isinstance(ch.get("lyric_video"), dict) else {}
+    style = RS.get_style(preset) if preset else None
+    if style is None and channel and lv.get("preset"):
+        style = RS.get_style(str(lv.get("preset")))
+    if style is None:
+        style = RS.normalize_style(None)
     if style is None:
         return {"ok": False, "stage": "스타일", "error": f"프리셋 없음: {preset}"}
-    pat = (pattern or style.get("pattern") or (ch.get("theme") or {}).get("pattern") or "waves").lower()
+    pat = (pattern or style.get("pattern") or str(lv.get("pattern") or "")
+           or (ch.get("theme") or {}).get("pattern") or "waves").lower()
     pr = RS.probe(audio)
     if not pr.get("ok") or not pr.get("duration"):
         return {"ok": False, "stage": "입력", "error": "음원 길이를 읽을 수 없음"}
@@ -486,7 +497,7 @@ def selftest() -> int:
               "[00:06.40] 별이 뜨는 밤이 오면\n"
               "[00:09.30] 조용히 잠이 들어")
     out = os.path.join(wd, "lyric.mp4")
-    res = render(music, lyrics, out=out, title="Good Night", handle="@happytree.music",
+    res = render(music, lyrics, out=out, title="Good Night", handle="", channel="happytree_music",
                  preset="synthwave_grid", seconds=12.0, workdir=os.path.join(wd, "w"))
     checks = {"render_ok": bool(res.get("ok")), "lines": res.get("lines") == 4,
               "motion": (res.get("verify") or {}).get("motion", 0) is not None
@@ -508,7 +519,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="")
     ap.add_argument("--title", default="")
     ap.add_argument("--handle", default="")
-    ap.add_argument("--channel", default="", help="테마를 빌릴 채널 키(happytree_music·elysian …)")
+    ap.add_argument("--channel", default="", help="테마·리릭 스타일을 빌릴 채널 키(happytree_music 등)")
     ap.add_argument("--preset", default="", help="reel_style 프리셋(synthwave_grid·glass_soft …)")
     ap.add_argument("--pattern", default="", help="배경 패턴 덮어쓰기(synthwave·hud·waves …)")
     ap.add_argument("--size", default="1080x1920")

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ELYSIAN 창작곡 → 롱폼(3~4분) + 훅 쇼츠 영상 제작기.
+"""해피트리Music 창작곡 → 롱폼(3~4분) + 훅 쇼츠 영상 제작기.
 
-2026-12-14 대표 지시(영구 반영)
-  · ELYSIAN SOUND 는 3~4분짜리 트렌디 창작곡(롱폼)과 같은 곡의 훅 쇼츠를 함께 낸다.
+2026-12-14 대표 지시(영구 반영) · 2026-12-21 #56929 통합
+  · 3~4분 트렌디 창작곡(롱폼)과 같은 곡의 훅 쇼츠 역할은 해피트리Music 으로 합쳤다
+    (기존 elysian 의 음악 역할을 해피트리Music 으로 통합 — elysian 은 글로벌 AI 미스터리 숏폼으로 개편).
   · 곡은 `music` 명령으로 100% 새로 생성한 것만 쓴다(외부 음원·샘플·커버 0).
     생성물의 저작권은 대표(사용자)에게 귀속되고, 상업화(광고·유료 판매·OST)가 가능하다.
   · 영상은 생성 이미지 + 천천히 움직이는 카메라(Ken Burns) + 타이틀/엔드 카드로 만든다.
@@ -11,9 +12,9 @@
 
 사용
     python3 scripts/song_video.py \
-        --song deliverables/.../elysian-stay.mp3 --title "Stay" \
+        --song deliverables/.../happytree-stay.mp3 --title "Stay" \
         --images a.png b.png c.png --lyric "Stay, stay — let the world go loud" \
-        --out deliverables/youtube/2026-12-14/elysian-stay
+        --out deliverables/youtube/2026-12-21/happytree-stay
 """
 from __future__ import annotations
 
@@ -33,13 +34,15 @@ FONTS = os.path.join(ROOT, "assets", "fonts")
 KST = timezone(timedelta(hours=9))
 
 PROFILE = {
-    "elysian": {
-        "name": "ELYSIAN SOUND", "handle": "@elysian1004music",
-        "bg_top": (27, 20, 48), "bg_bottom": (8, 5, 18),
-        "accent": (232, 180, 160), "ink": (247, 243, 255), "ink_sub": (189, 178, 214),
+    "happytree_music": {
+        "name": "해피트리Music", "handle": "@해피트리music",
+        "bg_top": (11, 16, 38), "bg_bottom": (4, 6, 15),
+        "accent": (255, 207, 138), "ink": (242, 244, 255), "ink_sub": (168, 176, 208),
         "font_head": "IBMPlexSansKR-Bold.ttf", "font_body": "IBMPlexSansKR-Regular.ttf",
     }
 }
+# 옛 이름 — elysian 음악 역할을 합치기 전 호출과 호환한다(새 기본값은 happytree_music).
+PROFILE["elysian"] = PROFILE["happytree_music"]
 
 
 def now() -> datetime:
@@ -206,13 +209,13 @@ def shorts_cut(img_path: str, audio: str, out: str, *, start: float, seconds: fl
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="ELYSIAN 창작곡 → 롱폼 + 쇼츠")
+    ap = argparse.ArgumentParser(description="해피트리Music 창작곡 → 롱폼 + 쇼츠")
     ap.add_argument("--song", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--subtitle", default="original song")
     ap.add_argument("--images", nargs="+", required=True)
     ap.add_argument("--lyric", default="")
-    ap.add_argument("--profile", default="elysian")
+    ap.add_argument("--profile", default="happytree_music")
     ap.add_argument("--shorts-start", type=float, default=38.0)
     ap.add_argument("--shorts-seconds", type=float, default=32.0)
     ap.add_argument("--out", required=True, help="출력 폴더")

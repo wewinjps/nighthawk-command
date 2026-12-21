@@ -32,6 +32,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -1084,14 +1085,19 @@ def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[floa
             return HV.pace(i, HV.role_of(slides[i], i, len(slides)), txt, base_pitch=int(TTS_PITCH.split("Hz")[0]))
         return {"rate": "-6%", "pitch": TTS_PITCH, "gap": 0.24}
 
+    def _out(txt: str, rate: str, pitch: str) -> str:
+        # 2026-12-21 — 캐시 파일명을 결정적으로(md5) — 프로세스마다 달라지는 hash() 로는 재실행 시 캐시가 안 맞았다.
+        key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:32]
+        tag = re.sub(r"[^0-9A-Za-z]+", "", voice)[-10:]
+        digest = hashlib.md5(txt.encode("utf-8")).hexdigest()[:8]
+        return os.path.join(cache, f"{lang}-{tag}-{digest}-{key}-"
+                                   f"{rate.strip('%+-')}-{pitch.strip('Hz+-').replace('-', 'm')}.mp3")
+
     def _one(job):
         i, txt, rate, pitch = job
         if not txt:
             return (i, "", 0.0, "")
-        key = re.sub(r"[^0-9A-Za-z가-힣]+", "", txt)[:32]
-        tag = re.sub(r"[^0-9A-Za-z]+", "", voice)[-10:]
-        out = os.path.join(cache, f"{lang}-{tag}-{abs(hash(txt)) % 99999}-{key}-"
-                                  f"{rate.strip('%+-')}-{pitch.strip('Hz+-').replace('-', 'm')}.mp3")
+        out = _out(txt, rate, pitch)
         c = speak(txt, out, lang=lang, rate=rate, pitch=pitch)
         if not c.get("ok"):
             return (i, "", 0.0, c.get("error") or "")
@@ -1106,6 +1112,20 @@ def plan_narration(script: dict, ch: dict, workdir: str, *, base_durs: list[floa
         with ThreadPoolExecutor(max_workers=6) as pool:
             rows = list(pool.map(_one, jobs))
         rows.sort(key=lambda r: r[0])
+        # 2026-12-21 — 병렬 6개 호출에서 레이트리밋·타임아웃으로 0바이트가 나오면 한 줄씩 다시 시도한다
+        #   (영문 elysian 내레이션처럼 장면 7개를 짧게 부를 때 한 장면이 비지 않게).
+        for k, row in enumerate(rows):
+            if row[1] or not row[3]:
+                continue
+            i, txt, rate, pitch = jobs[row[0]]
+            if not txt:
+                continue
+            for _try in range(2):
+                c = speak(txt, _out(txt, rate, pitch), lang=lang, rate=rate, pitch=pitch)
+                if c.get("ok"):
+                    rows[k] = (i, c["path"], audio_seconds(c["path"]), "")
+                    break
+                last_err = c.get("error") or last_err
         clips, durs = [], []
         for i, sl in enumerate(slides):
             row = rows[i]
@@ -1510,7 +1530,9 @@ def render(ch: dict, script: dict, out_mp4: str, workdir: str, *,
     mood, music_src = style, "compose_music"
     try:
         import bgm_library as BG
-        mood = BG.pick_mood(topic_text, default=BG.mood_for_style(style))
+        # 2026-12-21 — 채널 audio.mood 가 있으면 그 분위기로 고정한다(elysian=motivation_emotional 등).
+        mood = str((ch.get("audio") or {}).get("mood") or "").strip() or \
+            BG.pick_mood(topic_text, default=BG.mood_for_style(style))
         bt = BG.build_track(mood, total + 0.6, music_wav)
         if bt.get("ok"):
             music_src = str(bt.get("source") or "library")

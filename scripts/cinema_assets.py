@@ -52,10 +52,11 @@ MOTIFS = {
                         "blurred city lights through rain, bokeh, deep indigo night",
                         "moonlit clouds drifting, soft gradient sky, dreamlike calm",
                         "cozy bedroom window at 3am, warm lamp, gentle rain outside"],
-    "elysian": ["empty road at golden hour, soft haze, warm pastel sky, cinematic wide shot",
-                "slow waves on a quiet beach at dawn, warm highlights, minimal composition",
-                "sunlit curtains moving in a breeze, warm dusty light, intimate mood",
-                "lone bench under autumn trees, soft bokeh, warm amber grade"],
+    # 2026-12-21 — elysian 개편: 글로벌 AI 반전·미스터리 & 임팩트 숏폼(첫 3초 시각 후킹).
+    "elysian": ["empty foggy street at midnight, single streetlight, long shadows, deep teal and black grade",
+                "old letter and a film camera on a dark wooden table, dust in a single beam of light",
+                "old lighthouse in a storm, lightning far on the horizon, dark navy sky",
+                "rain-streaked window, empty chair by the glass, cold blue light, suspense film still"],
     "default": ["cinematic still, soft volumetric light, shallow depth of field, muted color grade",
                 "quiet atmospheric scene, gentle haze, film grain, dark negative space for text",
                 "abstract light and shadow on a textured wall, warm accents, minimal",
@@ -228,7 +229,9 @@ def motifs_for(ch: dict, ch_key: str = "") -> list[str]:
         if k and k in MOTIFS:
             return MOTIFS[k]
     concept = str(ch.get("concept") or "").lower()
-    if "수면" in concept or "힐링" in concept or "sleep" in concept:
+    if "미스터리" in concept or "mystery" in concept or "실버버튼" in concept:
+        return MOTIFS["elysian"]
+    if "수면" in concept or "힐링" in concept or "sleep" in concept or "창작곡" in concept:
         return MOTIFS["happytree_music"]
     if "책" in concept or "book" in concept:
         return MOTIFS["maeum"]

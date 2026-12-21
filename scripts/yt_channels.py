@@ -2,10 +2,16 @@
 # -*- coding: utf-8 -*-
 """유튜브 4채널 맞춤 자동화 — 채널 컨셉별 영상 생성 → 픽셀·오디오 검증 → 공식 API 업로드.
 
+채널 역할 (2026-12-21 개편 · 대표 지시 #56929·#56947·#56952)
+  · haebom_studio  — 공모전·해커톤 출품작 전용
+  · happytree_music — 음악 전량 통합 : 수면·명상·힐링 앰비언트/로파이 + 3~4분 트렌디 창작곡(롱폼) + 훅 쇼츠 + 리릭 비디오
+  · elysian         — 실버버튼(10만 구독자) 도전 : 글로벌 AI 반전·미스터리 & 임팩트 숏폼
+                      (25~40초 · 영문 메인 + 다국어 자막 · 첫 3초 강한 시각 후킹 + 7비트 클리프행어/반전 루프 + 구독 CTA)
+  · maeum           — 1분 생활심리·명저 인사이트 → 도서·전자책 즉시 구매 연동
+
 왜 필요한가 (2026-12-13 대표 지시)
-  채널이 4개인데( Haebom Studio · 해피트리Music · Elysian Healing Music · 마음백과 ) 지금까지는
-  Haebom Studio 한 곳의 refresh token 만 있었고, 숏폼은 '글자 없는 빈 영상 / 무음'이 나갈 위험이 있었다.
-  이 파일은 ① 채널별 컨셉 규칙(색·폰트·문안·오디오)을 `data/youtube-channels.json` 에서 읽고
+  채널이 4개인데 지금까지는 Haebom Studio 한 곳의 refresh token 만 있었고, 숏폼은 '글자 없는 빈 영상 / 무음'이
+  나갈 위험이 있었다. 이 파일은 ① 채널별 컨셉 규칙(색·폰트·문안·오디오)을 `data/youtube-channels.json` 에서 읽고
   ② 저장소 `assets/fonts/` 의 실제 한글 TTF 로 Pillow 슬라이드를 렌더하고
   ③ ffmpeg 로 오디오를 합성해 넣은 뒤
   ④ **글자 픽셀·오디오 스트림·영상 스트림 검증을 모두 통과한 영상만** 업로드한다.
@@ -16,6 +22,8 @@
   ③ 오디오        — ffprobe 로 aac 스트림 존재 + volumedetect 로 무음 아님(피크 > -30dB, 평균 > -50dB).
   ④ 영상          — h264 1080×1920, 길이 ≥ 15초, 인코딩된 프레임에서도 글자 픽셀 0.4% 이상.
   ⑤ 문안          — content_policy(피클·AI비서·친추 금지) + security_gate(개인정보·실명) + TOP50(해당 채널).
+  ⑥ 다양성        — 같은 문안·제목·설명·장면 반복 차단(inauthentic content 제재 방지, diversity_gate).
+  ⑦ 합성 표시     — 업로드 시 `status.containsSyntheticMedia: True` (AI 생성·합성물 공개, 2026-12-21 #56974).
 
 사용
     python3 scripts/yt_channels.py --fonts             # 번들 폰트 커버리지 확인
@@ -61,6 +69,21 @@ MIN_SECONDS = 15
 MAX_SECONDS = 61
 LANGS = ("ko", "en", "ja", "es")
 LANG_NAME = {"ko": "한국어", "en": "English", "ja": "日本語", "es": "Español"}
+
+# ── 업로드 컴플라이언스 (2026-12-21 대표 지시 #56974) ─────────────────────────
+#   · 우리 채널 영상은 전부 AI 생성·합성물이다(자동 문안·TTS 음성·합성 BGM·생성 이미지).
+#   · YouTube Data API v3 `status.containsSyntheticMedia`(Altered or Synthetic content 공개)를
+#     videos.insert 의 status 파트에 False 로 둘 이유가 없다 — 기본 True 로 항상 보낸다.
+AI_SYNTHETIC_MEDIA_FLAG = True
+
+# ── 반복성/저품질(inauthentic content) 차단 — 다양성 게이트 ────────────────────
+#   같은 문안·제목·설명·장면을 짧은 주기로 다시 올리면 '대량 생산 반복 콘텐츠'로 잡혀 수익화·노출이 막힌다.
+DIVERSITY_COOLDOWN_DAYS = 14      # 같은 문안(스크립트 id) 재사용 금지 기간
+DIVERSITY_HISTORY_DAYS = 30       # 비교 대상: 최근 30일 업로드 기록
+DIVERSITY_TITLE_RATIO = 0.90      # 제목 단어 유사도(Jaccard) 상한
+DIVERSITY_DESC_RATIO = 0.90       # 설명 유사도 상한
+DIVERSITY_SCENE_RATIO = 0.90      # 장면 헤드라인 유사도 상한
+WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
 
 def now() -> datetime:
@@ -1032,15 +1055,19 @@ def probe_channel(key: str, ch: dict) -> dict:
 def status(write: bool = True) -> dict:
     out = {"schema": 1, "updated_at": _iso(), "channels": {}}
     for key, ch in channels().items():
+        ws_ok, ws_problems = weekly_slots_ok(ch)
         out["channels"][key] = {
             "name": ch.get("name"), "handle": ch.get("handle"), "account": ch.get("account"),
             "concept": ch.get("concept"), "token_env": ch.get("token_env"),
+            "weekly_slots_ok": ws_ok, "weekly_slots_problems": ws_problems,
+            "contains_synthetic_media": AI_SYNTHETIC_MEDIA_FLAG,
             **probe_channel(key, ch),
         }
     out["ready"] = sum(1 for c in out["channels"].values() if c.get("authorized"))
     out["total"] = len(out["channels"])
     out["rule"] = ("업로드는 채널별 토큰이 있어야 한다. 토큰이 없는 채널은 '무엇이 필요한지'만 남기고 "
-                   "아무 것도 올리지 않는다(조용한 실패 없음).")
+                   "아무 것도 올리지 않는다(조용한 실패 없음). AI 생성물은 업로드 때 "
+                   "status.containsSyntheticMedia=True 를 항상 보낸다.")
     if write:
         save(STATUS, out)
     return out
@@ -1111,11 +1138,148 @@ def _search_tags(ch: dict, script: dict, limit: int = 15) -> list[str]:
     return out[:limit]
 
 
+# ── 주간 슬롯 · 다양성 게이트 (2026-12-21) ──────────────────────────────────
+def weekly_slots_ok(ch: dict) -> tuple[bool, list[str]]:
+    """주간 슬롯표(월~일 7개)가 채널 schedule 과 맞는가 — 어긋나면 상태에 이유를 남긴다."""
+    ws = ch.get("weekly_slots")
+    if not isinstance(ws, list) or not ws:
+        return False, ["weekly_slots 없음"]
+    problems: list[str] = []
+    days = [str(x.get("day") or "") for x in ws if isinstance(x, dict)]
+    if sorted(days) != sorted(WEEKDAYS):
+        problems.append("월~일 7개 슬롯이 아님: " + ",".join(days))
+    at = str((ch.get("schedule") or {}).get("at") or "")
+    if at:
+        bad = [str(x.get("day") or "?") for x in ws
+               if isinstance(x, dict) and str(x.get("at") or "") != at]
+        if bad:
+            problems.append(f"schedule.at({at}) 과 다른 시각의 슬롯: " + ",".join(bad))
+    return not problems, problems
+
+
+def _norm_words(text: str) -> set[str]:
+    """유사도 비교용 단어 집합 — 영문·숫자·한글 단어(2자 이상)."""
+    t = re.sub(r"[^0-9a-z가-힣]+", " ", str(text or "").lower())
+    return {w for w in t.split() if len(w) >= 2}
+
+
+def _jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    return len(a & b) / max(1, len(a | b))
+
+
+def _channel_history(ch_key: str, days: int = DIVERSITY_HISTORY_DAYS) -> list[dict]:
+    """최근 N일 이 채널에 실제로 올라간(ok) 기록 — 업로드 장부 + 렌더 장부."""
+    cutoff = now() - timedelta(days=days)
+    seen = set()
+    out: list[dict] = []
+    for src in (_ledger().get("items") or [], (load(RENDERED, {}) or {}).get("items") or []):
+        for it in src:
+            if it.get("channel") != ch_key or not it.get("ok"):
+                continue
+            key = (str(it.get("script") or ""), str(it.get("title") or ""))
+            if key in seen:
+                continue
+            try:
+                dt = datetime.fromisoformat(str(it.get("at") or ""))
+            except ValueError:
+                continue
+            if dt >= cutoff:
+                seen.add(key)
+                out.append(it)
+    return out
+
+
+def _template_title(ch: dict, script: dict) -> str:
+    """LLM 없이 계산하는 기본 제목 — 다양성 게이트가 네트워크(FreeHub)를 타지 않게 한다.
+
+    `_meta` 는 FreeHub 메타 다듬기를 부르지만, 게이트는 템플릿 제목으로만 결정적으로 비교한다.
+    """
+    g = ch.get("global") or {}
+    mode = g.get("mode") or ("english" if ch.get("language") == "en" else "bilingual")
+    title_ko = str(script.get("title") or "").strip()
+    title_en = str(script.get("title_en") or "").strip()
+    if mode == "bilingual" and title_en:
+        return _trim(f"{title_ko} | {title_en}", 95)
+    return _trim(title_ko or title_en, 95)
+
+
+def diversity_gate(ch_key: str, ch: dict, script: dict) -> dict:
+    """반복성·저품질(inauthentic content) 제재를 막는 다양성 게이트 — 제목·설명·장면·태그.
+
+    · 같은 문안 id 를 DIVERSITY_COOLDOWN_DAYS(14일) 안에 다시 올리면 차단
+    · 최근 30일 같은 채널 업로드와 제목 단어 유사도 ≥ 0.90 → 차단
+    · 설명(캡션) 유사도 ≥ 0.90 → 차단 · 장면 헤드라인 묶음 유사도 ≥ 0.90 → 차단
+    · 태그 세트가 최근 업로드와 완전히 같으면 경고(채널 공통 태그 때문에 차단은 아니다)
+    · 네트워크 0회 — 제목은 _template_title 로만 비교한다(FreeHub 메타 다듬기 없이).
+    """
+    problems: list[str] = []
+    warnings: list[str] = []
+    hist = _channel_history(ch_key)
+    now_dt = now()
+    sid = str(script.get("id") or "")
+    by_id = {str(s.get("id") or ""): s for s in (ch.get("scripts") or [])}
+    cur_title = _template_title(ch, script)
+    cur_desc = str(script.get("caption") or "")
+    cur_heads = " ".join(str(sl.get("head") or "") for sl in (script.get("slides") or []))
+    cur_tags = set(_search_tags(ch, script))
+
+    # 1) 같은 문안 쿨다운
+    for it in hist:
+        if str(it.get("script") or "") != sid or not sid:
+            continue
+        try:
+            age = (now_dt - datetime.fromisoformat(str(it.get("at") or ""))).total_seconds() / 86400.0
+        except ValueError:
+            age = 0.0
+        if age < DIVERSITY_COOLDOWN_DAYS:
+            problems.append(f"같은 문안({sid})을 {age:.1f}일 전에 올림 — {DIVERSITY_COOLDOWN_DAYS}일 재사용 금지")
+            break
+
+    # 2) 제목·설명·장면 유사도
+    for it in hist:
+        old = by_id.get(str(it.get("script") or ""))
+        if old and str(old.get("id") or "") == sid:
+            continue
+        # 실제 올라간 제목(it.title)과 템플릿 제목을 모두 비교 — LLM 다듬기로 제목이 바뀌었어도 반복을 놓치지 않는다.
+        old_titles = [str(it.get("title") or "")]
+        if old:
+            old_titles.append(_template_title(ch, old))
+        r_title = max([_jaccard(_norm_words(cur_title), _norm_words(t)) for t in old_titles] or [0.0])
+        if r_title >= DIVERSITY_TITLE_RATIO:
+            problems.append(f"제목이 최근 업로드와 {r_title:.0%} 같음 — 제목을 바꿔야 함")
+            break
+    for it in hist:
+        old = by_id.get(str(it.get("script") or ""))
+        if not old or str(old.get("id") or "") == sid:
+            continue
+        r_desc = _jaccard(_norm_words(cur_desc), _norm_words(str(old.get("caption") or "")))
+        if r_desc >= DIVERSITY_DESC_RATIO:
+            problems.append(f"설명이 최근 문안({old.get('id')})과 {r_desc:.0%} 같음 — 설명을 새로 써야 함")
+            break
+        old_heads = " ".join(str(sl.get("head") or "") for sl in (old.get("slides") or []))
+        r_scene = _jaccard(_norm_words(cur_heads), _norm_words(old_heads))
+        if r_scene >= DIVERSITY_SCENE_RATIO:
+            problems.append(f"장면 헤드라인이 최근 문안({old.get('id')})과 {r_scene:.0%} 같음 — 장면을 새로 써야 함")
+            break
+        if cur_tags and cur_tags == set(_search_tags(ch, old)):
+            warnings.append(f"태그 세트가 최근 문안({old.get('id')})과 완전히 같음")
+            break
+
+    return {"ok": not problems, "problems": problems, "warnings": warnings,
+            "checked": len(hist)}
+
+
 def _cta(lang: str, ch: dict | None = None) -> str:
     ch = ch or {}
     # 책 소개 채널은 구입 경로 한 줄만 남긴다 — 계산기·디지털 자료 허브는 책 영상과 결이 다르다.
     if str(ch.get("format") or "") == "book_fact_20s" and (ch.get("book") or {}):
         return _book_cta(lang, ch).strip()
+    # 채널별 CTA 문구(cta_i18n)가 있으면 그것을 우선한다 — elysian 은 '구독 유도 CTA' 문구.
+    custom = (ch.get("cta_i18n") or {}).get(lang)
+    if str(custom or "").strip():
+        return str(custom).strip() + _book_cta(lang, ch or {})
     label = {"en": "Free calculators & digital downloads",
              "ko": "무료 계산기 · 디지털 자료",
              "ja": "無料ツール・ダウンロード",
@@ -1411,6 +1575,11 @@ def _meta(ch: dict, script: dict) -> dict:
 
 def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     """영상 1편 생성 + 검증. 업로드는 하지 않는다."""
+    # 반복성/저품질 차단 — 같은 문안·제목·설명·장면을 짧은 주기에 재업로드하지 않는다.
+    div = diversity_gate(ch_key, ch, script)
+    if not div.get("ok"):
+        return {"ok": False, "stage": "다양성 게이트", "error": "; ".join(div.get("problems") or [])[:300],
+                "diversity": div}
     workdir = os.path.join(OUT, ch_key, str(script.get("id") or "x"))
     os.makedirs(workdir, exist_ok=True)
     # 내레이션(중저음·느린 호흡) — 길이를 먼저 정하고, 그 길이에 맞춰 장면을 자른다.
@@ -1491,8 +1660,10 @@ def make(ch_key: str, ch: dict, script: dict, *, keep: bool = True) -> dict:
     mood = style
     try:
         # 2026-12-16 — 주제로 분위기 BGM 자동 선택(자체 합성 라이브러리)
+        # 2026-12-21 — 채널 audio.mood 가 있으면 그것을 고정한다(elysian=motivation_emotional 등).
         import bgm_library as BG
-        mood = BG.pick_mood(topic_text, default=BG.mood_for_style(style))
+        mood = str((ch.get("audio") or {}).get("mood") or "").strip() or \
+            BG.pick_mood(topic_text, default=BG.mood_for_style(style))
         bt = BG.build_track(mood, seconds, bgm_wav)
         if not bt.get("ok"):
             raise RuntimeError(bt.get("error") or "BGM 생성 실패")
@@ -1575,7 +1746,9 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
                           default_audio_language=made.get("default_audio_language") or "",
                           comment=book_comment(dict(ch, book=dict(ch.get("book") or {},
                                                                    search=script.get("book_search") or (ch.get("book") or {}).get("search", ""),
-                                                                   title=script.get("book_title") or (ch.get("book") or {}).get("title", "")))))
+                                                                   title=script.get("book_title") or (ch.get("book") or {}).get("title", "")))),
+                          # 2026-12-21 #56974 — AI 생성·합성물 공개 플래그(YouTube A/S 정책).
+                          contains_synthetic_media=AI_SYNTHETIC_MEDIA_FLAG)
     # ── 자막 트랙(이중언어) — 영상은 이미 살아 있다. 자막 실패는 기록만 하고 계속한다. ──
     caps: dict = {}
     if r.get("ok") and r.get("video_id"):
@@ -1605,6 +1778,8 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
         "localizations": sorted((made.get("localizations") or {}).keys()),
         "default_language": made.get("default_language"), "captions": caps,
         "desc_len": len(made["desc"]),
+        "contains_synthetic_media": r.get("contains_synthetic_media"),
+        "synthetic_media_flag": r.get("synthetic_media_flag") or "",
     }]
     ledger["items"] = ledger["items"][-200:]
     ledger["updated_at"] = _iso()
@@ -1635,14 +1810,18 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
     return {"ok": True, "url": r.get("url"), "video_id": r.get("video_id"),
             "privacy": r.get("privacy"), "title": made["title"], "seconds": made["seconds"],
             "verify": made["verify"], "localizations": r.get("localizations"),
-            "captions": caps, "tags": len(made["tags"]), "hashtags": made["hashtags"]}
+            "captions": caps, "tags": len(made["tags"]), "hashtags": made["hashtags"],
+            "contains_synthetic_media": r.get("contains_synthetic_media"),
+            "synthetic_media_flag": r.get("synthetic_media_flag") or ""}
 
 
 def next_script(ch_key: str, ch: dict) -> dict:
-    """아직 안 올린 문안 중 첫 번째. 전부 올렸으면 가장 오래된 것부터 다시(주기 순환).
+    """아직 안 올린 문안 중 첫 번째. 전부 올렸으면 쿨다운(14일)이 지난 것만 가장 오래된 순으로 다시.
 
     업로드가 막혀(토큰 없음) 장부가 안 쌓이는 동안에도 회차가 제자리걸음하지 않도록,
     '이미 렌더·검증된 문안'(data/yt-rendered.json)은 건너뛴다.
+    2026-12-21 — 다양성 게이트: 최근 14일 안에 올린 같은 문안·같은 제목·같은 설명·같은 장면은
+    다시 고르지 않는다(반복성/저품질 제재 방지). 쓸 수 있는 문안이 없으면 {} 을 돌려준다.
     """
     done = [i.get("script") for i in (_ledger().get("items") or [])
             if i.get("channel") == ch_key and i.get("ok")]
@@ -1651,8 +1830,19 @@ def next_script(ch_key: str, ch: dict) -> dict:
     scripts = ch.get("scripts") or []
     for s in scripts:
         if s.get("id") not in done and s.get("id") not in rendered:
-            return s
-    return scripts[0] if scripts else {}
+            if diversity_gate(ch_key, ch, s).get("ok"):
+                return s
+    # 전부 쓴 채널 — 쿨다운이 지나 다시 쓸 수 있게 된 문안 중 가장 오래된 것부터(주기 순환).
+    last_at: dict[str, str] = {}
+    for src in (_ledger().get("items") or [], (load(RENDERED, {}) or {}).get("items") or []):
+        for it in src:
+            if it.get("channel") == ch_key and it.get("ok") and it.get("script"):
+                at = str(it.get("at") or "")
+                if at > last_at.get(str(it["script"]), ""):
+                    last_at[str(it["script"])] = at
+    reusable = [s for s in scripts if diversity_gate(ch_key, ch, s).get("ok")]
+    reusable.sort(key=lambda s: last_at.get(str(s.get("id") or ""), ""))
+    return reusable[0] if reusable else {}
 
 
 def main() -> int:
@@ -1726,7 +1916,15 @@ def main() -> int:
                 print(f"[yt] maeum 대기열 오류 — {type(exc).__name__}: {exc}")
                 continue
         script = next((s for s in ch.get("scripts") or [] if s.get("id") == a.script), None) if a.script else None
+        explicit_script = script is not None
         script = script or next_script(k, ch)
+        if not script and not explicit_script:
+            # 쓸 수 있는 새 문안이 없다 — 최근 14일 안에 쓴 문안·같은 제목·설명·장면뿐이다(다양성 게이트).
+            # 같은 영상을 다시 올리는 대신 건너뛴다(반복성/저품질 제재 방지).
+            result["channels"][k] = {"ok": True, "stage": "건너뜀",
+                                     "skipped": f"다양성 게이트 — 최근 {DIVERSITY_COOLDOWN_DAYS}일 안에 쓴 문안·같은 제목뿐이라 새 문안 없음"}
+            print(f"[yt] {k} 건너뜀 — 다양성 게이트(최근 {DIVERSITY_COOLDOWN_DAYS}일 같은 문안·제목 반복 차단), 새 문안 필요")
+            continue
         if a.live:
             pr = probe_channel(k, ch)
             if not pr.get("authorized"):
