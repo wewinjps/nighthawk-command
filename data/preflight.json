@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-21T18:48:09+09:00",
+ "generated_at": "2026-12-21T18:58:17+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -13,24 +13,24 @@
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 130,
+   "checked": 133,
    "bad": [],
-   "note": "130개 파일 중 문법 오류 0건"
+   "note": "133개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
    "ok": true,
    "bad": [],
-   "note": "핵심 10개 · 추가 17개 → 실패 0건(핵심 0건)"
+   "note": "핵심 10개 · 추가 20개 → 실패 0건(핵심 0건)"
   },
   {
    "name": "JSON 파싱·복구",
    "ok": true,
-   "checked": 110,
+   "checked": 114,
    "bad": [],
    "repaired": [],
    "missing": [],
-   "note": "110개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
+   "note": "114개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
   },
   {
    "name": "스키마(필수 키)",
@@ -143,6 +143,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 31095,
+ "elapsed_ms": 33876,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
