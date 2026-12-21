@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T00:09:13+09:00",
+  "updated_at": "2026-12-22T00:20:56+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -29,6 +29,32 @@
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 1,
         "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-22T00:20:56+09:00",
+      "slot": 20,
+      "runner": "github-actions",
+      "items": 0,
+      "counts": {
+        "total": 0
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
@@ -90,6 +116,68 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:pp-20261222-0009-cont-0-12220008",
+      "at": "2026-12-22T00:21:00+09:00",
+      "bundle": "📮 실제 게시 · DEV.to",
+      "title": "부업 시작 전 3일 점검 — 세금·시간·지속가능성",
+      "status": "게시 완료",
+      "link": "https://dev.to/moneyarchivelab/bueob-sijag-jeon-3il-jeomgeom-segeumsiganjisogganeungseong-2882",
+      "evidence": "pending-publish pp-20261222-0009-cont-0-12220008 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "pending:fb-side-income-review-12220008",
+      "at": "2026-12-22T00:21:01+09:00",
+      "bundle": "📮 실제 게시 · Telegraph(무료·무캡차)",
+      "title": "부업 시작 전 3일 점검 — 세금·시간·지속가능성",
+      "status": "게시 완료",
+      "link": "https://telegra.ph/부업-시작-전-3일-점검--세금시간지속가능성-12-21",
+      "evidence": "pending-publish fb-side-income-review-12220008 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "pending:pr-pd-vat-check-12220008",
+      "at": "2026-12-22T00:21:05+09:00",
+      "bundle": "📮 실제 게시 · Cloudflare Pages",
+      "title": "부가세 신고 준비 체크리스트 — 1월 25일 전 18항목",
+      "status": "게시 완료",
+      "link": "https://moneyarchivelab.pages.dev/p/20261222-9bffd049",
+      "evidence": "pending-publish pr-pd-vat-check-12220008 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "pending:bueob-sijag-jeon-3il-jeomgeom-segeumsiganjisogganeungseong-2882",
+      "at": "2026-12-22T00:21:06+09:00",
+      "bundle": "📮 실제 게시 · DEV.to",
+      "title": "부업 시작 전 3일 점검 — 세금·시간·지속가능성",
+      "status": "게시 완료",
+      "link": "https://dev.to/moneyarchivelab/bueob-sijag-jeon-3il-jeomgeom-segeumsiganjisogganeungseong-2882",
+      "evidence": "pending-publish bueob-sijag-jeon-3il-jeomgeom-segeumsiganjisogganeungseong-2882 → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "live:2026-12-22:catalog:20",
+      "at": "2026-12-22T00:20:56+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -103,6 +191,18 @@
       "title": "회차 #9 — 자체 앱·채널 17/17곳 응답 정상",
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50829823593",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-22T00:20:56+09:00",
+      "key": "round:2026-12-22:20",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #20 — 자체 앱·채널 16/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/50831886923",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
@@ -123,7 +223,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "배포 완료",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "link": "https://telegra.ph/부가세-신고-준비-체크리스트--1월-25일-전-18항목-12-15",
@@ -141,7 +241,7 @@
       "score": 100,
       "safety": {},
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "사이트 작업",
@@ -162,12 +262,15 @@
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "로그인 필요",
-      "rounds": 1,
+      "status": "배포 완료",
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://dev.to/moneyarchivelab/bueob-sijag-jeon-3il-jeomgeom-segeumsiganjisogganeungseong-2882",
+      "done_at": "2026-12-22T00:21:51+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
     },
     {
       "at": "2026-12-22T00:08:31+09:00",
@@ -180,25 +283,25 @@
       "score": 88,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴"
     }
   ],
   "totals": {
-    "runs": 1,
-    "done": 4,
-    "done_exec": 0,
-    "done_auto": 1,
-    "queued": 3,
-    "direct_live": 1,
-    "blocked_login": 2,
+    "runs": 2,
+    "done": 9,
+    "done_exec": 4,
+    "done_auto": 2,
+    "queued": 2,
+    "direct_live": 2,
+    "blocked_login": 1,
     "produced": 4,
     "produced_rounds": 4,
     "rounds_sum_raw": 4,
-    "published": 2,
-    "listed": 0,
-    "pending_field": 16,
+    "published": 5,
+    "listed": 2,
+    "pending_field": 14,
     "quality_checked": 4,
     "quality_pass": 4,
     "queue_cards": 4,
