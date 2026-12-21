@@ -1,0 +1,91 @@
+name: Classics Audiobook Pipeline (고전 완역·오디오북)
+
+# 📚 무저작권 고서 다국어·음성 전자책 무인 파이프라인 (2026-12-21 대표 지시 #56125)
+#   "전자책은 완벽히 저작권없는 고서. 인기많을순. 베스트셀러급. 번역(전세계 자동번역/음성지원)해서 계속 만들어 올려"
+#
+# 한 회차
+#   ① data/classics.json — Project Gutenberg Top 100(last 30 days) 를 실제로 받아 인기순 후보·다음 차례 갱신
+#   ② data/classics-books/<slug>/ 원고가 있으면 PDF·EPUB·표지·챕터 MP3(edge-tts 자연 성우, -14 LUFS) 제작 + ebook_gate 100점 검수
+#   ③ assets/classics/<slug>/ · assets/audio/<slug>/ · shop/<slug>.html(7개 언어 + 오디오 플레이어) 갱신
+#   ④ data/gumroad-queue.json 적재(0원 자동 업로드 후보 — 검로드 실게시는 피클 셸/vault 토큰에서)
+#   ⑤ 바뀐 것을 커밋·푸시 → GitHub Pages 자동 배포
+#
+# 0원: 유료 API 0 · 결제 0. 키는 Secrets 로만 들어오고 로그·저장소에 쓰지 않는다.
+on:
+  schedule:
+    - cron: "23 */6 * * *"      # 6시간마다 한 회차(인기순 갱신 + 다음 책 제작)
+  workflow_dispatch:
+    inputs:
+      build:
+        description: "콘텐츠가 있는 다음 책을 실제로 제작할지 (true/false)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nighthawk-classics
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  classics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 (조판 reportlab · 이미지 Pillow · PDF검사 pypdf · 음성 edge-tts · ffmpeg)
+        run: |
+          python -m pip install --quiet --disable-pip-version-check reportlab pillow pypdf edge-tts
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
+          ffmpeg -version | head -1
+      - name: 회차 실행 (인기순 갱신 → 다음 책 선택 → 가능하면 제작)
+        run: |
+          if [ "${IN_BUILD}" = "true" ]; then
+            python scripts/classics_engine.py --tick --build
+          else
+            python scripts/classics_engine.py --tick
+          fi
+        env:
+          IN_BUILD: ${{ github.event.inputs.build || 'false' }}
+      - name: 검수 (ebook_gate 100점 · 오디오 -14 LUFS · 7개 언어 페이지 · 검로드 큐)
+        run: python scripts/test_classics_engine.py
+      - name: 바뀐 것 커밋 · 푸시 (최대 5회 재시도)
+        run: |
+          set -u
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A data/classics.json data/classics-state.json data/classics-output.json \
+                     data/classics-requests.json data/classics-i18n.json data/classics-books \
+                     data/gumroad-queue.json data/purchase-catalog.json data/shop-presentation.json \
+                     data/i18n-catalog.js data/i18n-strings.js data/gumroad-publish.json \
+                     shop assets/classics assets/audio 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "바뀐 것이 없습니다."
+            exit 0
+          fi
+          git commit -m "chore(classics): 고전 완역·오디오북 회차 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "푸시 성공 (시도 ${i})"
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 4))
+          done
+          echo "::warning::고전 파이프라인 기록 푸시 실패 — 다음 회차에 다시"
