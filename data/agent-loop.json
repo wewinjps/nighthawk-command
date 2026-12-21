@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T02:11:58+09:00",
+ "updated_at": "2026-12-22T02:22:53+09:00",
  "run": {
-  "id": "50853878071",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50853878071",
+  "id": "50855889715",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/50855889715",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -16,26 +16,23 @@
   "picked": 1,
   "attempted": 1,
   "repaired": 1,
-  "promoted": 0,
+  "promoted": 1,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
  "attempts": [
   {
    "id": "pp-20261222-0009-coup-0-12220008",
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
-   "after": 92,
-   "retries": 6,
-   "outcome": "재시도 상한(3회) — 보류",
+   "after": 100,
+   "retries": 7,
+   "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
     "교차검수 기록: 쓰기 aurora-gateway · 비판 — · 검증 — · —→—"
    ],
-   "missing": [
-    "본문 1200자 미만(928자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
@@ -46,7 +43,7 @@
     "score_after": null,
     "gain": null,
     "revised": false,
-    "ms": 21286
+    "ms": 44151
    }
   }
  ],
@@ -365,7 +362,7 @@
   "pp-20261221-0002-coup-0-12210001": 1,
   "pp-20261221-0029-cont-0-12210028": 1,
   "pp-20261221-0103-affi-0-12210142": 3,
-  "pp-20261222-0009-coup-0-12220008": 6,
+  "pp-20261222-0009-coup-0-12220008": 7,
   "pp-20261222-0112-affi-0-12220151": 2
  },
  "avoid": {
@@ -430,5 +427,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 21.3
+ "secs": 44.2
 }
