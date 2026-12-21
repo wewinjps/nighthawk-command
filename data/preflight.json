@@ -1,36 +1,40 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T01:21:19+09:00",
+ "generated_at": "2026-12-22T01:32:14+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
   {
    "name": "보안(중국계 0 · 개인정보 0 · 금칙 0)",
    "note": "위반 0건 · 참고 2건"
+  },
+  {
+   "name": "TOP50 주제 dry-run",
+   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
   }
  ],
  "checks": [
   {
    "name": "문법(py_compile)",
    "ok": true,
-   "checked": 157,
+   "checked": 159,
    "bad": [],
-   "note": "157개 파일 중 문법 오류 0건"
+   "note": "159개 파일 중 문법 오류 0건"
   },
   {
    "name": "import(NameError·ImportError)",
    "ok": true,
    "bad": [],
-   "note": "핵심 10개 · 추가 27개 → 실패 0건(핵심 0건)"
+   "note": "핵심 10개 · 추가 28개 → 실패 0건(핵심 0건)"
   },
   {
    "name": "JSON 파싱·복구",
    "ok": true,
-   "checked": 137,
+   "checked": 138,
    "bad": [],
    "repaired": [],
    "missing": [],
-   "note": "137개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
+   "note": "138개 중 깨짐 0건(핵심 0건) · 자동 복구 0건"
   },
   {
    "name": "스키마(필수 키)",
@@ -113,10 +117,12 @@
   {
    "name": "TOP50 주제 dry-run",
    "ok": true,
-   "warning": false,
-   "outside": [],
+   "warning": true,
+   "outside": [
+    "🛒 쿠팡파트너스 2트랙 — 최우선 중점 (①국내 직구 · ②해외 K-상품) — 이번 회차 생성이 막혀 다음 "
+   ],
    "checked": 4,
-   "note": "카드 4건 중 TOP50 밖 0건(경고만)"
+   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
   },
   {
    "name": "4분야 예산 상한",
@@ -154,6 +160,12 @@
    "note": "통과 — 옴니버스 59항목 · 댓글 71항목"
   },
   {
+   "name": "Threads 제휴마케팅",
+   "ok": true,
+   "note": "통과 — 5세트 구성·대가성 고지·허위과장 0·1클릭 큐·무인 게시(가짜 API) 점검 405항목",
+   "detail": []
+  },
+  {
    "name": "유튜브 업로드 컴플라이언스",
    "ok": true,
    "note": "통과 — containsSyntheticMedia=True · 폴백 기록 · 다양성 게이트 · 채널 개편 점검 53항목",
@@ -166,6 +178,6 @@
    "note": "카탈로그 1000개 · 기회 68건 · 정예 30 · 승인대기 25 · 내부 메모 노출 0건"
   }
  ],
- "elapsed_ms": 42783,
+ "elapsed_ms": 56245,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
