@@ -947,6 +947,20 @@ def publish_youtube(item: dict, dry: bool = False) -> dict:
                             default_audio_language="ko-KR")
     if not res.get("ok"):
         return {"ok": False, "error": res.get("error") or res.get("skipped"), "video": mp4}
+    # 2026-12-21(#57009): 한 번 만든 영상을 전 채널로 — mp4 를 reels/ 로 넘겨 옴니버스가
+    #   인스타 릴스 자동 게시 · 틱톡/X 1클릭 큐까지 이어 받는다(유튜브는 이미 올라감).
+    try:
+        import sns_omnibus as OMNI
+        hay = f"{title} {desc}"
+        theme = "money" if re.search(r"재테크|돈|구독료|가계부|세금|적금|카드|월세|연말정산", hay) else "productivity"
+        OMNI.register_from_video(
+            mp4, title=title, caption=desc, hashtags=tags_yt, theme=theme, brand="moneyarchivelab",
+            aspect="9:16", source="social_dispatch:youtube",
+            source_id=f"sd:{item.get('id')}:{res.get('video_id')}",
+            done={"youtube": {"ok": True, "url": res.get("url"), "video_id": res.get("video_id")}},
+            keyword=str(item.get("title") or ""), language="ko")
+    except Exception as exc:                              # noqa: BLE001 - 옴니버스 등록 실패가 업로드를 되돌리지 않는다
+        print(f"[social] 옴니버스 등록 실패(계속): {type(exc).__name__}: {exc}")
     return {"ok": True, "url": res.get("url"), "video_id": res.get("video_id"),
             "privacy": res.get("privacy"), "title": title, "seconds": built["seconds"],
             "localizations": res.get("localizations"), "tags": len(tags_yt)}

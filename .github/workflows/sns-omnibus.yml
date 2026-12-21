@@ -1,0 +1,150 @@
+name: SNS Omnibus — 전 채널 무인 분배 · 친밀 댓글 자동화
+
+# 2026-12-21 대표 지시 #57009
+#   "유튜브 및 틱톡·인스타·그외 전부 … 자동화업로드, 팔로우 유입을 위한 댓글작업"
+#   · 한 번 만든 영상 1개를 채널별 규격(9:16 숏폼 · 16:9 롱폼)으로 분배한다(scripts/sns_omnibus.py)
+#     - 지금 키가 연결된 채널: 유튜브(쇼츠) · 인스타 릴스 · 페이스북 페이지 · 스레드(토큰 있을 때) → 공식 API 자동 업로드
+#     - 키·심사가 없는 채널: TikTok · X · Pinterest → 1클릭 게시 큐(완성 문안·영상 링크)
+#   · 내 채널 시청자 댓글 맞춤 답글 + 참여형 고정 CTA 댓글(scripts/social_comment_engine.py PART A) — 자동 게시
+#   · 외부 인기 영상 소통 댓글은 '초안'만 만들어 승인 큐에 쌓는다(PART B) — 자동 게시 안 함(스팸 제재 0건)
+#
+# 안전 스위치
+#   · data/social-upload-pause.json 이 있으면 아무 것도 게시하지 않는다(대표 승인 전 정지)
+#   · 하루 상한·간격은 scripts/platform_rate_guard.py, 댓글 한도는 data/social-comment-policy.json
+#   · 실제 게시는 GitHub Actions 안에서만(로컬 실행은 시험 모드로 내려간다)
+on:
+  schedule:
+    - cron: "23 */2 * * *"      # 매 2시간 (매 짝수시 23분 UTC = KST 홀수시 23분… 2시간 주기)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "live(실제 분배·게시) / dry-run(계획만)"
+        type: choice
+        default: "live"
+        options: ["live", "dry-run"]
+      part:
+        description: "all / omnibus / comments / drafts"
+        type: choice
+        default: "all"
+        options: ["all", "omnibus", "comments", "drafts"]
+      max:
+        description: "이번 실행에 처리할 자산 수(기본 2)"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sns-omnibus
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  # ── 무료 LLM (댓글 문안) ────────────────────────────────────────────────
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  # ── 유튜브 4채널 (Haebom 은 2026-12-21 youtube.force-ssl 재동의 완료) ────
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+  YOUTUBE_REFRESH_TOKEN_HAPPYTREE: ${{ secrets.YOUTUBE_REFRESH_TOKEN_HAPPYTREE }}
+  YOUTUBE_REFRESH_TOKEN_ELYSIAN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_ELYSIAN }}
+  YOUTUBE_REFRESH_TOKEN_MAEUM: ${{ secrets.YOUTUBE_REFRESH_TOKEN_MAEUM }}
+  # ── Meta (인스타그램·페이스북 페이지·스레드) ────────────────────────────
+  META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+  IG_USER_ID: ${{ secrets.IG_USER_ID }}
+  FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+  THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+  THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+  # ── 핀터레스트 (앱 심사 통과 후 토큰이 들어오면 자동으로 켜진다) ────────
+  PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+  PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+  PINTEREST_CLIENT_ID: ${{ secrets.PINTEREST_CLIENT_ID }}
+  PINTEREST_CLIENT_SECRET: ${{ secrets.PINTEREST_CLIENT_SECRET }}
+  # ── 틱톡 · X (심사·토큰이 있을 때만 자동 — 없으면 1클릭 게시 큐) ─────────
+  TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+  TIKTOK_AUDIT_OK: ${{ secrets.TIKTOK_AUDIT_OK }}
+  X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+  X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+
+jobs:
+  omnibus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 채널 현황 (자동 vs 1클릭 큐)
+        run: python scripts/sns_omnibus.py --status --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: ① 전 채널 분배 — 한 영상 → 채널별 규격(옴니버스)
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_PART: ${{ github.event.inputs.part }}
+          IN_MAX: ${{ github.event.inputs.max }}
+        run: |
+          if [ -n "$IN_PART" ] && [ "$IN_PART" != "all" ] && [ "$IN_PART" != "omnibus" ]; then
+            echo "part=$IN_PART — 옴니버스 분배 건너뜀"; exit 0
+          fi
+          FLAG="--live"; MAX="2"
+          if [ "$IN_MODE" = "dry-run" ]; then FLAG="--dry-run"; fi
+          if [ -n "$IN_MAX" ]; then MAX="$IN_MAX"; fi
+          python scripts/sns_omnibus.py "$FLAG" --max "$MAX"
+
+      - name: ② 시청자 댓글 친밀 답글 + 참여형 고정 CTA (PART A · 내 채널만 자동)
+        env:
+          IN_MODE: ${{ github.event.inputs.mode }}
+          IN_PART: ${{ github.event.inputs.part }}
+        run: |
+          if [ -n "$IN_PART" ] && [ "$IN_PART" != "all" ] && [ "$IN_PART" != "comments" ]; then
+            echo "part=$IN_PART — 댓글 응대 건너뜀"; exit 0
+          fi
+          FLAG="--live"
+          if [ "$IN_MODE" = "dry-run" ]; then FLAG="--dry-run"; fi
+          python scripts/social_comment_engine.py "$FLAG" --part a --max-replies 5
+
+      - name: ③ 외부 인기 영상 소통 댓글 '초안' (PART B · 승인 큐 · 자동 게시 아님)
+        env:
+          IN_PART: ${{ github.event.inputs.part }}
+        run: |
+          if [ -n "$IN_PART" ] && [ "$IN_PART" != "all" ] && [ "$IN_PART" != "drafts" ]; then
+            echo "part=$IN_PART — 외부 초안 건너뜀"; exit 0
+          fi
+          python scripts/social_comment_engine.py --part b --drafts 3
+
+      - name: 댓글 엔진 현황
+        if: always()
+        run: python scripts/social_comment_engine.py --status --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: 기록 커밋 (옴니버스 대기열·장부·게시 보드·댓글 장부·초안)
+        if: always()
+        run: |
+          set -u
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add data/sns-omnibus-queue.json data/sns-omnibus-ledger.json data/sns-omnibus-outbox.json \
+                  data/sns-omnibus-status.json data/sns-omnibus-board.md \
+                  data/social-comment-ledger.json data/social-comment-drafts.json \
+                  data/social-comment-status.json data/social-comment-drafts.md \
+                  data/platform-rate-guard.json data/platform-guard.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "바뀔 기록 없음"
+            exit 0
+          fi
+          git commit -m "chore(sns-omnibus): 전 채널 분배·댓글 기록 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "푸시 성공 (시도 ${i})"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "::warning::기록 푸시 실패 — 다음 회차에 다시 기록"

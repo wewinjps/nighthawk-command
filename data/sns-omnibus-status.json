@@ -1,0 +1,77 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-21T23:20:37+09:00",
+ "day": "2026-12-21",
+ "channels": {
+  "youtube": {
+   "label": "YouTube 쇼츠(9:16)",
+   "api": "YouTube Data API v3",
+   "exec": "자동(YouTube API)",
+   "auto": false,
+   "need": "YOUTUBE_CLIENT_ID·YOUTUBE_CLIENT_SECRET·YOUTUBE_REFRESH_TOKEN (Haebom Studio, force-ssl 동의 완료)",
+   "token_env": "YOUTUBE_REFRESH_TOKEN",
+   "today": 0
+  },
+  "youtube_long": {
+   "label": "YouTube 롱폼(16:9)",
+   "api": "YouTube Data API v3",
+   "exec": "자동(YouTube API)",
+   "auto": false,
+   "need": "해피트리Music(wewinjps100458@gmail.com)·Elysian(vudtpvudtp@naver.com) 각 계정 OAuth 1회 → YOUTUBE_REFRESH_TOKEN_HAPPYTREE · YOUTUBE_REFRESH_TOKEN_ELYSIAN 등록 (롱폼 전용)",
+   "token_env": "YOUTUBE_REFRESH_TOKEN_HAPPYTREE / _ELYSIAN",
+   "today": 0
+  },
+  "instagram": {
+   "label": "Instagram 릴스(9:16)",
+   "api": "Instagram Graph API",
+   "exec": "자동(Graph API)",
+   "auto": false,
+   "need": "META_ACCESS_TOKEN + IG_USER_ID (등록됨 · @hamster.711739). 댓글 답글은 instagram_manage_comments 권한 추가 후",
+   "today": 0
+  },
+  "facebook": {
+   "label": "Facebook 페이지",
+   "api": "Graph API v21.0",
+   "exec": "자동(Graph API)",
+   "auto": true,
+   "need": "META_ACCESS_TOKEN(pages_manage_posts — 등록됨 · 페이지 머니아카이브랩). 댓글은 pages_manage_engagement 권한 추가 후",
+   "today": 0
+  },
+  "threads": {
+   "label": "Threads",
+   "api": "Threads API v1.0",
+   "exec": "1클릭 큐",
+   "auto": false,
+   "need": "THREADS_ACCESS_TOKEN·THREADS_USER_ID — Threads 테스터 초대 수락 뒤 사용자 토큰 60일 발급(1회)",
+   "today": 0
+  },
+  "tiktok": {
+   "label": "TikTok(9:16)",
+   "api": "TikTok Content Posting API(앱 심사 필요)",
+   "exec": "1클릭 큐",
+   "auto": false,
+   "need": "TikTok 개발자 앱 등록 + Content Posting API 감사(audit) 통과 → TIKTOK_ACCESS_TOKEN·TIKTOK_CLIENT_KEY·TIKTOK_CLIENT_SECRET (감사 전에는 비공개·자기계정 전용 게시만 가능해 자동 업로드를 켜지 않는다)",
+   "today": 0
+  },
+  "x": {
+   "label": "X(트위터)",
+   "api": "X API v2(유료/무료 한도 제한)",
+   "exec": "1클릭 큐",
+   "auto": false,
+   "need": "X API 앱 토큰(X_ACCESS_TOKEN·X_ACCESS_TOKEN_SECRET) — 현재 X 연결은 읽기 전용이라 게시 불가",
+   "today": 0
+  },
+  "pinterest": {
+   "label": "Pinterest 핀(9:16)",
+   "api": "Pinterest API v5",
+   "exec": "1클릭 큐",
+   "auto": false,
+   "need": "Pinterest Trial/Standard 액세스 심사 통과 후 PINTEREST_ACCESS_TOKEN(+보드 ID 등록) — 현재 앱 심사 대기",
+   "today": 0
+  }
+ },
+ "today_sent": 0,
+ "outbox_pending": 0,
+ "queue_pending": 0,
+ "note": "자동 = 공식 API 로 지금 바로 올라가는 채널. 1클릭 큐 = 공식 API 키·심사가 없어 완성 문안·영상 링크만 만들어 두는 채널(자동 아님)."
+}

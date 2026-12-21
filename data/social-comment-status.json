@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-21T23:20:37+09:00",
+ "day": "2026-12-21",
+ "today": {
+  "youtube_replies": 0,
+  "youtube_ctas": 0,
+  "instagram_replies": 0,
+  "instagram_ctas": 0,
+  "facebook_replies": 0,
+  "drafts": 0
+ },
+ "drafts_pending": 0,
+ "channels": {
+  "youtube": {
+   "auto_reply": false,
+   "force_ssl_note": "Haebom 토큰은 youtube.force-ssl 재동의 완료(2026-12-21) — 댓글 읽기·쓰기 가능. 마음백과 토큰은 force-ssl 미동의(재동의 1회 필요).",
+   "note": "고정(pin)은 API 미지원 — 첫 댓글 자동 게시 후 Studio에서 1클릭 고정."
+  },
+  "instagram": {
+   "auto_reply": true,
+   "note": "댓글 읽기 가능(instagram_basic). 답글·첫 댓글 쓰기는 instagram_manage_comments 권한 추가 후."
+  },
+  "facebook": {
+   "auto_reply": true,
+   "note": "댓글 읽기 pages_read_user_content · 답글 pages_manage_engagement 권한 추가 후."
+  },
+  "threads": {
+   "auto_reply": false,
+   "note": "THREADS_ACCESS_TOKEN 발급(1회) 후."
+  }
+ },
+ "policy": {
+  "reply_caps": {
+   "youtube": 25,
+   "instagram": 12,
+   "facebook": 8,
+   "threads": 6
+  },
+  "per_video_reply_cap": 8,
+  "per_run": {
+   "youtube": 5,
+   "instagram": 3,
+   "facebook": 2,
+   "threads": 2
+  },
+  "cta": {
+   "enabled": true,
+   "daily_cap": 8,
+   "max_per_run": 3
+  },
+  "external_drafts": {
+   "daily_cap": 5,
+   "min_views": 10000,
+   "max_age_days": 14,
+   "queries_per_run": 2,
+   "max_per_run": 3,
+   "queries": [
+    "자기계발 습관",
+    "재테크 돈 관리",
+    "책 요약 심리",
+    "생산성 루틴",
+    "돈 절약 방법",
+    "수면 음악",
+    "무료 AI 도구"
+   ]
+  }
+ },
+ "recent_blocked": [],
+ "rule": "내 채널 응대(PART A)만 자동 게시. 외부 채널 댓글(PART B)은 초안 생성까지만 — 승인대기 큐에 쌓고 대표 승인 뒤에만 1건씩 게시한다. 봇 도배 0건."
+}

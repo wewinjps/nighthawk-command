@@ -168,7 +168,8 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
                    tags: list[str] | None = None, category_id: str = "22",
                    token_env: str = "YOUTUBE_REFRESH_TOKEN",
                    *, localizations: dict | None = None, default_language: str = "",
-                   default_audio_language: str = "", comment: str = "") -> dict:
+                   default_audio_language: str = "", comment: str = "",
+                   contains_synthetic_media: bool = True) -> dict:
     """영상 1편 업로드. privacy: private|unlisted|public. token_env 로 채널을 고른다.
 
     2026-12-13 대표 지시 — "올릴때 영상설명이나 이런것도 매번해라 · 국제설정 자기나라위주로":
@@ -189,8 +190,11 @@ def youtube_upload(path: str, title: str, desc: str = "", privacy: str = "privat
         snippet["defaultLanguage"] = default_language
     if default_audio_language:
         snippet["defaultAudioLanguage"] = default_audio_language
-    meta: dict = {"snippet": snippet,
-                  "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+    # 2026-12-21(대표 지시): AI 로 만든 영상은 업로드 때부터 '변경된/합성 콘텐츠' 플래그를 기본으로 넣는다.
+    #   → YouTube Studio 에서 시청자에게 AI 생성 사실을 투명하게 알리고, 정책 위반 플래그를 예방한다.
+    status: dict = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                    "containsSyntheticMedia": bool(contains_synthetic_media)}
+    meta: dict = {"snippet": snippet, "status": status}
     loc = {k: v for k, v in (localizations or {}).items()
            if isinstance(v, dict) and (v.get("title") or v.get("description"))}
     if loc:

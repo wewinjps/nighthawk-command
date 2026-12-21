@@ -1615,6 +1615,23 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
         G.record(guard_key, script.get("id") or "", made["title"], made["desc"], url=r.get("url") or "")
     except Exception:                                     # noqa: BLE001
         pass
+    # 2026-12-21(#57009): 한 번 만든 영상을 전 채널로 — Haebom 은 공모전 출품작 전용이라 제외하고,
+    #   마음백과(책)·해피트리Music·Elysian 영상만 옴니버스 대기열에 넘겨 인스타 릴스·틱톡/X 큐로 이어준다.
+    if ch_key != "haebom_studio":
+        try:
+            import sns_omnibus as OMNI
+            theme = "books" if ch_key == "maeum" else "music"
+            brand = ch_key
+            OMNI.register_from_video(
+                made["video"], title=made["title"], caption=made["title"], hashtags=made.get("hashtags") or [],
+                theme=theme, brand=brand, aspect="9:16", source=f"yt_channels:{ch_key}",
+                source_id=f"ytc:{ch_key}:{script.get('id')}:{r.get('video_id')}",
+                done={"youtube": {"ok": True, "url": r.get("url"), "video_id": r.get("video_id")}},
+                keyword=script.get("title") or "",
+                language="ko" if ch_key == "maeum" else "en",
+                localizations=made.get("localizations") or None)
+        except Exception as exc:                          # noqa: BLE001 - 옴니버스 등록 실패가 업로드를 되돌리지 않는다
+            print(f"[yt] 옴니버스 등록 실패(계속): {type(exc).__name__}: {exc}")
     return {"ok": True, "url": r.get("url"), "video_id": r.get("video_id"),
             "privacy": r.get("privacy"), "title": made["title"], "seconds": made["seconds"],
             "verify": made["verify"], "localizations": r.get("localizations"),

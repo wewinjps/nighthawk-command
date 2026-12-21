@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-21T23:30:00+09:00",
+ "note": "SNS 댓글 자동화 정책 — 내 채널 응대(PART A)만 자동 게시, 외부 채널(PART B)은 초안 → 대표 승인 뒤 1건씩 게시. 한도는 보수적으로 잡는다(스팸·섀도밴 0건).",
+ "reply_caps": {
+  "youtube": 25,
+  "instagram": 12,
+  "facebook": 8,
+  "threads": 6
+ },
+ "per_video_reply_cap": 8,
+ "per_run": {
+  "youtube": 5,
+  "instagram": 3,
+  "facebook": 2,
+  "threads": 2
+ },
+ "recent_items": {
+  "youtube": 3,
+  "instagram": 3,
+  "facebook": 2
+ },
+ "cta": {
+  "enabled": true,
+  "daily_cap": 8,
+  "max_per_run": 3
+ },
+ "external_drafts": {
+  "daily_cap": 5,
+  "min_views": 10000,
+  "max_age_days": 14,
+  "queries_per_run": 2,
+  "max_per_run": 3,
+  "queries": ["자기계발 습관", "재테크 돈 관리", "책 요약 심리", "생산성 루틴", "돈 절약 방법", "수면 음악", "무료 AI 도구"]
+ },
+ "reply_rules": {
+  "max_chars": 200,
+  "max_emoji": 1
+ },
+ "banned_in_reply": [
+  "http://", "https://", "www.", "피클", "pickle", "친구추천", "추천코드", "추천인",
+  "초대링크", "카톡", "카카오톡", "오픈채팅", "텔레그램", "구독", "팔로우", "좋아요 눌러",
+  "제 채널", "저 채널", "내 채널", "광고", "협찬"
+ ],
+ "banned_in_external": [
+  "http://", "https://", "www.", "피클", "pickle", "친구추천", "추천코드", "추천인",
+  "초대링크", "카톡", "카카오톡", "오픈채팅", "텔레그램", "구독", "팔로우", "좋아요 눌러",
+  "제 채널", "저 채널", "내 채널", "머니아카이브랩", "moneyarchivelab", "캡틴 ai", "마트팝",
+  "광고", "협찬"
+ ],
+ "llm": {
+  "enabled": true,
+  "timeout": 20
+ },
+ "rule": "내 채널 응대(PART A)만 자동 게시. 외부 채널 댓글(PART B)은 초안 생성까지만 — 승인대기 큐에 쌓고 대표 승인 뒤에만 1건씩 게시한다. 봇 도배 0건."
+}

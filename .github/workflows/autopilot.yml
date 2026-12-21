@@ -395,7 +395,9 @@ jobs:
           set -u
           git config user.name nighthawk-autopilot
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          # 2026-12-21(#57009): 옴니버스가 넘긴 영상(reels/omni-*.mp4)도 함께 커밋 — 다음 옴니버스 회차가 전 채널로 분배
           git add -A data
+          git add -A reels 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "바뀐 데이터가 없습니다."
             exit 0

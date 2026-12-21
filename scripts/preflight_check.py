@@ -46,7 +46,7 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
          "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
-         "hero_layout", "hero_cards", "viral_reels_engine"]
+         "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -632,12 +632,43 @@ def check_viral_reels() -> dict:
             "detail": lines[:6]}
 
 
+def check_sns_omnibus() -> dict:
+    """SNS 옴니버스 · 친밀 댓글 자동화 엔진 자체 점검(2026-12-21 · 네트워크 0회 · 저장소 data 무변경).
+
+    전 채널 규격 분배(9:16·16:9) · 유입 퍼널 · 고정 CTA · 정직한 auto/queue 구분 ·
+    댓글 안전 검사 · PART A 응대/중복 방지 · PART B 승인 큐를 매 회차 확인한다.
+    """
+    out = {"name": "SNS 옴니버스·댓글 자동화", "ok": True, "note": ""}
+    details = []
+    for fname, label in (("test_sns_omnibus.py", "옴니버스"),
+                         ("test_social_comment_engine.py", "댓글")):
+        p = os.path.join(HERE, fname)
+        if not os.path.exists(p):
+            details.append(f"{label} 검사 스크립트 없음")
+            continue
+        try:
+            r = subprocess.run([sys.executable, p], capture_output=True, text=True, timeout=180)
+        except Exception as e:                             # noqa: BLE001
+            out["ok"] = False
+            details.append(f"{label} 실행 실패({e.__class__.__name__})")
+            continue
+        passed = sum(1 for ln in (r.stdout or "").splitlines() if "✅" in ln)
+        if r.returncode != 0:
+            out["ok"] = False
+            fails = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln][:3]
+            details.append(f"{label} 실패({'; '.join(fails)[:160]})")
+        else:
+            details.append(f"{label} {passed}항목")
+    out["note"] = (("통과 — " if out["ok"] else "위반 — ") + " · ".join(details))
+    return out
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
-              check_engine_routing(), check_pending_dedupe(), check_viral_reels()]
+              check_engine_routing(), check_pending_dedupe(), check_viral_reels(), check_sns_omnibus()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)
