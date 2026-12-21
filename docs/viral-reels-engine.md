@@ -124,6 +124,11 @@ signals · requires(필요한 자리표시자) · flags(tool/money) · why · ex
 - 실제 반영(`--apply-refresh --live`): **80점 이상 + 개선폭 +5 이상 + 하루 1건**, `GITHUB_ACTIONS=true` 이고
   `data/social-upload-pause.json`·`data/yt4-live.off` 가 없을 때만. 채널의 refresh token 으로
   `videos.list(part=snippet)` → 제목(100자)·설명(4900자)·태그(15개)만 바꿔 `videos.update` 한다(공개상태·기타 메타 유지).
+- 2026-12-21 실측: 첫 Actions 회차에서 `videos.update` 까지 실제로 호출됐으나 **HTTP 403 insufficient authentication scopes** —
+  현재 YouTube OAuth 토큰에 영상 수정 스코프(`youtube.force-ssl`)가 없다(업로드 스코프만 보유).
+  엔진은 그 후보를 `status: needs_scope` 로 보관하고 같은 토큰으로 반복 호출하지 않는다.
+  해결: Google OAuth 동의를 `youtube.force-ssl` 포함으로 1회 다시 받아 채널 refresh token Secrets를 갱신하면
+  다음 스캔부터 자동 반영된다(코드 변경 0). 그때까지 후보·대안 제목·설명은 `data/viral-reels-refresh.json` 에 그대로 남는다.
 
 ## 7. 파일 · 명령
 

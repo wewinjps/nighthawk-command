@@ -1596,6 +1596,17 @@ def apply_refresh(live: bool = False, now: datetime | None = None, max_apply: in
             out["applied"].append({"video_id": c["video_id"], "old_title": c["old"]["title"], "new_title": sn["title"],
                                    "old_score": c["old"]["hook_score"], "new_score": c["best_score"],
                                    "formula_id": best.get("formula_id")})
+        elif st2 == 403:
+            # 대부분 OAuth 토큰에 youtube 쓰기 스코프(youtube.force-ssl)가 없는 경우 — 같은 토큰으로는 반복해도 소용없다.
+            txt = str(body2)
+            if "insufficient authentication scopes" in txt or "insufficientPermissions" in txt:
+                c["status"] = "needs_scope"
+                c["apply_error"] = ("videos.update 403 — 현재 YouTube OAuth 토큰에 영상 수정 스코프(youtube.force-ssl)가 없다 "
+                                    "— 토큰 재동의 1회 필요(사람). 후보·대안 제목·설명은 그대로 보관")
+            else:
+                c["apply_error"] = f"videos.update HTTP 403 {txt[:120]}"
+            doc_changed = True
+            out["skipped"].append({"video_id": c.get("video_id"), "why": c["apply_error"]})
         else:
             msg = f"videos.update HTTP {st2} {str(body2)[:120]}"
             if c.get("apply_error") != msg:
@@ -1732,10 +1743,11 @@ def tick(live: bool = False, offline: bool = False, max_gen: int = 2, force: boo
         rdoc = build_refresh_candidates(stats.get("rows") or [], fb, now)
         state["last_refresh_scan_at"] = iso(now)
         actions["refresh_scan"] = {"candidates": rdoc.get("count"), "best": (rdoc.get("candidates") or [{}])[:1]}
-    if live:
-        actions["refresh_apply"] = apply_refresh(live=True, now=now)
-    elif force:
-        actions["refresh_apply"] = apply_refresh(live=False, now=now)
+    if live or force:
+        r_apply = apply_refresh(live=live, now=now)
+        if r_apply.get("applied") or force:
+            actions["refresh_apply"] = r_apply
+        # 반영 0건(스코프 부족·점수 미달)은 회차 '변경'으로 세지 않는다 — 매 회차 불필요한 커밋 방지
 
     did_something = force or any(bool(v) for v in actions.values())
     if did_something:
@@ -1780,7 +1792,9 @@ def status() -> dict:
                   "rejected": sum(1 for s in queue.get("scripts") or [] if s.get("status") == "rejected")},
         "pending_viral": len(active_viral_pending()),
         "refresh": {"at": refresh.get("generated_at"), "candidates": refresh.get("count"),
-                    "applied": sum(1 for c in refresh.get("candidates") or [] if c.get("status") == "applied")},
+                    "applied": sum(1 for c in refresh.get("candidates") or [] if c.get("status") == "applied"),
+                    "needs_scope": sum(1 for c in refresh.get("candidates") or [] if c.get("status") == "needs_scope"),
+                    "statuses": sorted({str(c.get("status")) for c in refresh.get("candidates") or []})},
         "state": state.get("last_summary") or {},
     }
 
