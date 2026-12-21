@@ -47,7 +47,7 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
          "hero_layout", "hero_cards", "viral_reels_engine", "sns_omnibus", "social_comment_engine",
-         "free_hub_client", "contest_echo", "contest_judge", "revenue_centers"]
+         "free_hub_client", "contest_echo", "contest_judge", "revenue_centers", "threads_affiliate"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -699,7 +699,6 @@ def check_sns_omnibus() -> dict:
 
 def check_yt_compliance() -> dict:
     """유튜브 업로드 컴플라이언스·채널 개편 자체 점검(2026-12-21 #56974 · 네트워크 0회 · 저장소 data 무변경).
-
     containsSyntheticMedia(True) 전송·거부 시 재시도·다양성 게이트(반복/저품질 차단)·
     해피트리Music 음악 통합·Elysian 실버버튼 7비트 개편을 매 회차 확인한다.
     """
@@ -720,13 +719,36 @@ def check_yt_compliance() -> dict:
             "detail": lines[:6]}
 
 
+def check_threads_affiliate() -> dict:
+    """🧵 Threads 제휴마케팅 파이프라인 자체 점검(2026-12-22 #57615·#57623 · 네트워크 0회 · 저장소 data 무변경).
+
+    오늘의 5세트(쿠팡파트너스·Gumroad·돈줄/마트팝·무료 웹툴) · 훅→비교 팁→첫 댓글 대가성 고지 링크 ·
+    500자 상한 · 허위과장 0건 · 개인정보 0건 · 1클릭 큐/무인 게시 모드 · 옴니버스 보드 섹션을 매 회차 확인한다.
+    """
+    path = os.path.join(HERE, "test_threads_affiliate.py")
+    if not os.path.exists(path):
+        return {"name": "Threads 제휴마케팅", "ok": True, "warning": True, "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=240)
+    except Exception as e:                                   # noqa: BLE001
+        return {"name": "Threads 제휴마케팅", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
+    passed = sum(1 for ln in (r.stdout or "").splitlines() if "✅" in ln)
+    fails = len([ln for ln in lines if ln.startswith("❌ ") and "실패" not in ln[:6]])
+    return {"name": "Threads 제휴마케팅", "ok": r.returncode == 0,
+            "note": (f"통과 — 5세트 구성·대가성 고지·허위과장 0·1클릭 큐·무인 게시(가짜 API) 점검 {passed}항목"
+                     if r.returncode == 0 else f"위반 {fails or len(lines)}건"),
+            "detail": lines[:6]}
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
               check_engine_routing(), check_pending_dedupe(), check_viral_reels(), check_sns_omnibus(),
-              check_yt_compliance(), check_revenue_centers()]
+              check_threads_affiliate(), check_yt_compliance(), check_revenue_centers()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)

@@ -636,6 +636,29 @@ def main() -> int:
     except Exception as exc:                              # noqa: BLE001 - 엔진 실패가 회차를 멈추지 않는다
         print(f"[finalize] 바이럴 엔진 생략({type(exc).__name__}: {exc})")
 
+    # ── 4-G. 🧵 Threads 제휴마케팅 파이프라인 (2026-12-22 대표 지시 #57615·#57623) ──
+    #   autopilot.yml 의 finalize 잡이 매 회차 부른다(워크플로 YAML 무수정 — GitHub App 에 workflows 권한 없음).
+    #   · 매일 5세트(쿠팡파트너스 2 · Gumroad 고서 오디오북 · 돈줄/마트팝 · 무료 웹툴)를 날짜 시드로 생성
+    #   · 본문 = 1줄 훅 → 비교·실사용 팁, 첫 댓글 = 대가성 고지 + 제휴 링크 (scripts/threads_affiliate.py)
+    #   · THREADS_ACCESS_TOKEN·THREADS_USER_ID 가 env 에 있으면 공식 Threads API 로 본문+첫 댓글 무인 게시.
+    #     하루 자동 상한 4건 · 최소 60분 간격은 platform_rate_guard 가 막는다(30분 회차여도 1시간 1건).
+    #   · 토큰이 없으면 data/threads-affiliate-queue.md · data/sns-omnibus-board.md 에 1클릭 큐만 만든다(게시 0).
+    #   · 회차 시간이 넉넉할 때만 실제 게시(8분 잡 보호) — 큐 생성은 항상 한다.
+    threads_aff = {}
+    try:
+        import threads_affiliate as TA  # noqa: E402
+        _ta_live = (os.environ.get("GITHUB_ACTIONS") == "true") and ((time.perf_counter() - t0) < 300)
+        tr = TA.publish_pending(live=_ta_live, max_n=1, day=TA.today_kst())
+        threads_aff = {"ok": bool(tr.get("ok")), "mode": tr.get("mode"), "day": tr.get("day"),
+                       "total": tr.get("total"), "published": len(tr.get("published") or []),
+                       "skipped": [str(s.get("why") or "")[:120] for s in (tr.get("skipped") or [])][:3],
+                       "reason": tr.get("reason") or ""}
+        status["threads_affiliate"] = threads_aff
+        print(f"[finalize] 🧵 Threads 제휴 — 모드 {tr.get('mode')} · 세트 {tr.get('total')} · "
+              f"게시 {len(tr.get('published') or [])}" + (f" · {threads_aff['reason']}" if threads_aff["reason"] else ""))
+    except Exception as exc:                              # noqa: BLE001 - 제휴 파이프라인 실패가 회차를 멈추지 않는다
+        print(f"[finalize] Threads 제휴 생략({type(exc).__name__}: {exc})")
+
     # ── 5. 파일 쓰기 (여기까지 왔으면 무조건 100% 기록을 남긴다)
     mon = (shards.get("monitor") or {}).get("monitor")
     live_payload = mon if (isinstance(mon, dict) and mon.get("targets")) else load_json(LIVE_OUT, {"summary": {}, "metrics": {}})

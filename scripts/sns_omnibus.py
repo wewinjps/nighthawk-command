@@ -713,6 +713,16 @@ def render_board(outbox: dict | None = None) -> str:
                       "```", (r.get("copy_text") or "").strip(), "```", ""]
     with open(BOARD_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+    # 🧵 Threads 제휴마케팅 1클릭 큐(오늘 5세트) — 같은 보드에 합친다.
+    #    옴니버스가 2시간마다 보드를 다시 써도 Threads 제휴 섹션이 사라지지 않게 여기서 붙인다.
+    try:
+        import threads_affiliate as TA
+        sec = TA.board_section()
+        if sec:
+            with open(BOARD_PATH, "a", encoding="utf-8") as f:
+                f.write("\n" + sec)
+    except Exception:                                      # noqa: BLE001 - 제휴 큐가 없어도 옴니버스 보드는 써진다
+        pass
     return BOARD_PATH
 
 
