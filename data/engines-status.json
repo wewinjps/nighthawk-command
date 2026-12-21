@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T03:32:40+09:00",
+  "updated_at": "2026-12-22T03:40:20+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -356,11 +356,11 @@
         ],
         "avg_ms": 26492,
         "ok": 19,
-        "fail": 420,
+        "fail": 421,
         "last_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
         "success_rate": 0.043,
         "last_ok_at": "2026-12-19T20:39:33+09:00",
-        "last_at": "2026-12-22T02:50:45+09:00",
+        "last_at": "2026-12-22T03:34:39+09:00",
         "probe_ms": 5538,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": true,
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 7476,
         "ok": 93,
-        "fail": 68,
+        "fail": 69,
         "last_error": "같은 구절 되풀이",
-        "success_rate": 0.578,
+        "success_rate": 0.574,
         "last_ok_at": "2026-12-22T02:50:44+09:00",
-        "last_at": "2026-12-22T02:50:49+09:00",
+        "last_at": "2026-12-22T03:34:38+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 127.2,
+        "score": 126.3,
         "rank": 12,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1196,7 +1196,7 @@
         },
         {
           "key": "aurora-gateway",
-          "score": 127.2,
+          "score": 126.3,
           "ms": 10344,
           "rate": 0.644
         },
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T03:32:40+09:00",
+    "updated_at": "2026-12-22T03:40:21+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1273,19 +1273,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 3866,
+      "ms": 8031,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.7-flash",
-          "ms": 546
-        },
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3850
+          "ms": 923
         }
       ]
     },
@@ -1437,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T03:32:40+09:00",
+    "at": "2026-12-22T03:40:21+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
