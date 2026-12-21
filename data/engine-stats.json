@@ -141,15 +141,15 @@
     "resolved_at": "2026-12-20T18:53:53+09:00"
   },
   "gemini-gemma-4-26b": {
-    "ok": 188,
+    "ok": 189,
     "fail": 475,
-    "avg_ms": 23502,
-    "last_ok_at": "2026-12-19T22:29:12+09:00",
-    "success_rate": 0.284,
-    "last_at": "2026-12-21T00:03:50+09:00",
-    "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+    "avg_ms": 23482,
+    "last_ok_at": "2026-12-22T07:42:46+09:00",
+    "success_rate": 0.285,
+    "last_at": "2026-12-22T07:42:46+09:00",
+    "last_error": "",
     "quality": "ok",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "resolved_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-15T07:03:05+09:00"
   },
@@ -208,11 +208,11 @@
     "last_ok_at": "2026-12-13T10:18:50+09:00",
     "success_rate": 0.062,
     "last_at": "2026-12-22T00:10:30+09:00",
-    "last_error": "HTTP 400 {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id",
+    "last_error": "",
     "quality": "검수 미달",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-19T16:19:17+09:00"
+    "resolved_error": "HTTP 400 {'error': {'message': 'Provider returned error', 'code': 400, 'metadata': {'raw': '{\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id",
+    "resolved": "일일 무료한도 소진 — 6시간 격리(재호출 안 함)",
+    "resolved_at": "2026-12-22T07:43:03+09:00"
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
@@ -272,14 +272,14 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 109,
+    "ok": 112,
     "fail": 78,
-    "avg_ms": 7706,
-    "last_ok_at": "2026-12-22T07:21:35+09:00",
-    "success_rate": 0.583,
-    "last_at": "2026-12-22T07:21:44+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_error": "같은 구절 되풀이",
+    "avg_ms": 7739,
+    "last_ok_at": "2026-12-22T07:42:58+09:00",
+    "success_rate": 0.589,
+    "last_at": "2026-12-22T07:42:58+09:00",
+    "quality": "ok",
+    "last_error": "",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
