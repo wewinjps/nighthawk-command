@@ -1,7 +1,34 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T08:30:16+09:00",
+  "updated_at": "2026-12-22T08:30:48+09:00",
   "items": [
+    {
+      "at": "2026-12-22T08:30:48+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 3226,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-22T08:30:41+09:00",
+      "engine": "aurora-gateway",
+      "ok": true,
+      "ms": 4305,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-22T08:30:36+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 20262,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-22T08:30:16+09:00",
       "engine": "gemini-gemma-4-26b",
@@ -3573,33 +3600,6 @@
       "ms": 2068,
       "err": "너무 짧음(545자)",
       "quality": "너무 짧음(545자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T16:19:20+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 59,
-      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T16:19:20+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 55,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T16:19:20+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 3134,
-      "err": "",
-      "quality": "",
       "stage": "gen"
     }
   ]
