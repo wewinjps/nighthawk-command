@@ -379,6 +379,13 @@ jobs:
       - name: 쌀먹 레이더 (0원 이벤트·설문 패널 수집)
         run: python scripts/survey_radar.py --daily
         continue-on-error: true
+      # 고전 다국어·음성 전자책 큐 (2026-12-21 대표 지시 #56125) — 인기순 다음 차례 갱신.
+      #   콘텐츠(정선 완역·해설)가 준비된 책은 scripts/classics_engine.py --tick --build 로 제작한다
+      #   (.github/workflows/classics.yml · 6시간 주기, 60분 한도 — PDF·EPUB·챕터 MP3·상품 페이지).
+      #   여기서는 가벼운 갱신만: classics.json 순위·produced/next, 요청 큐.
+      - name: 고전 큐 갱신 (인기순 다음 차례 · 다음 책 요청)
+        run: python scripts/classics_engine.py --tick
+        continue-on-error: true
       - name: 커밋 · 푸시 (최대 5회 재시도)
         run: |
           set -u
