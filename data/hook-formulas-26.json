@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "version": "2026-12-21",
+  "title": "검증된 26가지 후킹 공식 라이브러리 (바이럴 릴스·쇼츠 무인 엔진)",
+  "source_note": "공개된 숏폼 후킹 패턴 연구(릴스 후킹 유형 분포·첫 3초 이탈 구간·완주율 신호)와 우리 채널 실적을 바탕으로 이 엔진을 위해 100% 자체 작성한 문장 틀이다. 타 크리에이터의 문장·영상은 복제하지 않는다.",
+  "rule": [
+    "첫 문장(훅)은 3초 안에 읽히게 30자 안팎, 화면 상단 큰 자막과 같은 문구로 띄운다.",
+    "훅이 약속한 것(개수·결과·질문)은 본문에서 반드시 지킨다(낚시 금지).",
+    "숫자·시간·비용은 확인한 값만 쓴다 — 모르면 개수(가지)·단계처럼 실제로 전달하는 값만 쓴다.",
+    "인사·브랜드 소개·오늘은~ 같은 도입부로 시작하지 않는다.",
+    "같은 문구를 여러 채널에 복사하지 않는다(채널별 지문 다르게)."
+  ],
+  "placeholders": {
+    "target": "주제 구(예: 수면 루틴)",
+    "n": "실제로 전달하는 개수(본문 항목 수와 일치)",
+    "time": "걸리는 시간(예: 10분)",
+    "period": "기간(예: 한 달)",
+    "result": "얻는 결과(예: 숙면 루틴)",
+    "wrong": "흔한 잘못(명사형)",
+    "loss": "그대로 두면 잃는 것",
+    "old_action": "옛 방식",
+    "twist": "반전 내용",
+    "pain": "겪는 고통",
+    "job": "전문가 호칭",
+    "cost": "든 비용",
+    "before": "전 상태",
+    "after": "후 상태",
+    "event": "가정 상황",
+    "common": "흔한 오해(~다고)",
+    "mistake": "처음에 했던 실수(문장)",
+    "tool": "도구 이름(도구 주제만)",
+    "ai": "AI 이름(도구 주제만)",
+    "request": "시켜 본 부탁(도구 주제만)"
+  },
+  "formulas": [
+    {
+      "id": "HF01",
+      "name": "숫자 약속형",
+      "group": "숫자·구체",
+      "template": "{n}가지, {target}. 마지막이 제일 중요합니다",
+      "alt_templates": [
+        "{target} {n}가지, 마지막 하나가 제일 중요합니다"
+      ],
+      "pattern": "(?:\\d+|[한두세네다섯])\\s*(?:가지|개|단계)",
+      "signals": [
+        "가지",
+        "단계",
+        "마지막",
+        "개"
+      ],
+      "requires": [
+        "target",
+        "n"
+      ],
+      "why": "개수는 내용의 길이와 가치를 예측하게 만들고 '마지막'이 완주율을 끌어올린다.",
+      "example": "3가지, 잠들기 전 수면 루틴. 마지막이 제일 중요합니다",
+      "best_for": [
+        "health",
+        "cooking",
+        "money",
+        "gov_support",
+        "ai_tools",
+        "life_tips",
+        "pop_biz",
+        "productivity"
+      ],
+      "risk": "개수를 실제 항목 수와 다르게 쓰면 낚시가 된다 — n 은 본문 항목 수와 일치시킨다."
+    },
+    {
+      "id": "HF02",
+      "name": "손실 회피 질문형",
+      "group": "손실회피",
+      "template": "{target}, 아직도 {wrong}? 그대로면 {loss}",
+      "alt_templates": [
+        "아직도 {wrong}? {target}, 그대로면 {loss}"
+      ],
+      "pattern": "아직도.{0,20}(?:하세요|하나요|그렇게)|그대로면|손해|놓칩니다|날립니다",
+      "signals": [
+        "아직도",
+        "그대로면",
+        "손해",
+        "놓치",
+        "날리",
+        "새는"
+      ],
+      "requires": [
+        "target",
+        "wrong",
+        "loss"
+      ],
+      "why": "이미 하고 있는 습관을 콕 집어 '손해'로 프레임하면 스크롤이 멈춘다.",
+      "example": "잠들기 전 수면 루틴, 아직도 잠들기 전 폰 보기? 그대로면 숙면을 놓칩니다",
+      "best_for": [
+        "money",
+        "gov_support",
+        "health",
+        "life_tips",
+        "pop_biz"
+      ],
+      "risk": "겁주기만 하고 해결책을 바로 주지 않으면 이탈이 커진다 — 2번째 문장에서 해결을 예고한다."
+    },
+    {
+      "id": "HF03",
+      "name": "판 바뀜 경고형",
+      "group": "판바뀜",
+      "template": "이제 {old_action}, 큰일 납니다",
+      "alt_templates": [
+        "이제 {old_action} — 그대로 두면 안 됩니다"
+      ],
+      "pattern": "이제.{0,24}(?:큰일|초토화|바뀝|달라집|안 됩니다|위험)",
+      "signals": [
+        "이제",
+        "큰일",
+        "바뀌",
+        "달라",
+        "초토화"
+      ],
+      "requires": [
+        "old_action"
+      ],
+      "why": "늘 하던 방식이 달라진다는 소식은 즉시 확인 본능을 건드린다.",
+      "example": "이제 잠들기 전 폰 보는 방식, 큰일 납니다",
+      "best_for": [
+        "gov_support",
+        "ai_tools",
+        "money",
+        "pop_biz"
+      ],
+      "risk": "실제 변화·근거가 없으면 낚시다 — 2번째 문장에서 이유를 한 줄로 바로 댄다."
+    },
+    {
+      "id": "HF04",
+      "name": "결과 선행형",
+      "group": "결과선행",
+      "template": "{result}, 이제 {time}이면 됩니다",
+      "alt_templates": [
+        "이제 {result}, {time}이면 됩니다"
+      ],
+      "pattern": "이제.{0,20}(?:만에|이면 됩니다|할 수 있)",
+      "signals": [
+        "이제",
+        "이면 됩니다",
+        "만에",
+        "됩니다"
+      ],
+      "requires": [
+        "result",
+        "time"
+      ],
+      "why": "완성된 결과를 먼저 보여 주면 '나도 되겠다'는 기대가 생긴다.",
+      "example": "숙면 루틴, 이제 10분이면 됩니다",
+      "best_for": [
+        "ai_tools",
+        "productivity",
+        "cooking",
+        "life_tips",
+        "pop_biz"
+      ],
+      "risk": "시간을 지어내지 않는다 — 실제로 따라 하는 데 걸리는 시간만 쓴다."
+    },
+    {
+      "id": "HF05",
+      "name": "감탄 시작형",
+      "group": "호기심",
+      "template": "진짜 미쳤습니다. {target} {n}가지, 바로 알려드릴게요",
+      "alt_templates": [
+        "와, 이건 진짜 미쳤습니다. {target} {n}가지 바로 갑니다"
+      ],
+      "pattern": "^(?:와|진짜|이거).{0,14}(?:미쳤|대박|소름|놀랍)",
+      "signals": [
+        "미쳤",
+        "대박",
+        "소름",
+        "놀랍"
+      ],
+      "requires": [
+        "target",
+        "n"
+      ],
+      "why": "감탄으로 시작해 바로 '무엇을 받는지(개수)'를 붙이면 호기심이 이탈로 이어지지 않는다.",
+      "example": "진짜 미쳤습니다. 잠들기 전 수면 루틴 3가지, 바로 알려드릴게요",
+      "best_for": [
+        "ai_tools",
+        "life_tips",
+        "cooking",
+        "productivity"
+      ],
+      "risk": "결과가 평범하면 과장으로 들린다 — 감탄 뒤 2번째 문장에서 받을 것을 즉시 명시한다."
+    },
+    {
+      "id": "HF06",
+      "name": "질문 던지기형",
+      "group": "질문",
+      "template": "{target}, 왜 다들 {common} 생각할까요?",
+      "alt_templates": [
+        "왜 다들 {target}, {common} 생각할까요?"
+      ],
+      "pattern": "왜.{0,24}(?:\\?|까요|일까)|뭐가 맞을까|진짜.*있을까",
+      "signals": [
+        "왜",
+        "까요",
+        "일까",
+        "맞을까"
+      ],
+      "requires": [
+        "target",
+        "common"
+      ],
+      "why": "통념을 의심하는 질문은 답을 확인하고 싶게 만든다.",
+      "example": "수면 루틴, 왜 다들 어렵다고 생각할까요?",
+      "best_for": [
+        "health",
+        "money",
+        "gov_support",
+        "ai_tools",
+        "life_tips"
+      ],
+      "risk": "질문만 던지고 답을 미루면 넘어간다 — 2번째 문장에서 관점을 바로 준다."
+    },
+    {
+      "id": "HF07",
+      "name": "반전 예고형",
+      "group": "반전·대비",
+      "template": "{target}인 줄 알았는데… 사실 {twist}",
+      "alt_templates": [
+        "{target}, 순서인 줄 알았는데… 사실 {twist}"
+      ],
+      "pattern": "줄 알았는데|사실은|반대로|의외로",
+      "signals": [
+        "줄 알았는데",
+        "사실",
+        "반대",
+        "의외"
+      ],
+      "requires": [
+        "target",
+        "twist"
+      ],
+      "why": "예상을 한 번 어긋나게 하면 '그게 무슨 말이지' 하는 궁금증 갭이 생긴다.",
+      "example": "수면 루틴인 줄 알았는데… 사실 순서가 반대였습니다",
+      "best_for": [
+        "health",
+        "cooking",
+        "money",
+        "gov_support",
+        "pop_biz"
+      ],
+      "risk": "반전이 뻔하면 실망한다 — 본문에서 실제 이유를 설명할 수 있을 때만 쓴다."
+    },
+    {
+      "id": "HF08",
+      "name": "비밀 공개형",
+      "group": "비밀공개",
+      "template": "아무도 안 알려주는 {target}",
+      "alt_templates": [
+        "아무도 안 알려주는 {target} {n}가지"
+      ],
+      "pattern": "아무도.{0,12}(?:안 알려|모르는)|숨겨진|비밀",
+      "signals": [
+        "아무도",
+        "모르는",
+        "숨겨진",
+        "비밀"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "남들은 모른다는 설정은 정보 우위를 얻는 기분을 만든다.",
+      "example": "아무도 안 알려주는 정부지원금 신청",
+      "best_for": [
+        "gov_support",
+        "money",
+        "ai_tools",
+        "life_tips",
+        "pop_biz"
+      ],
+      "risk": "실제로 잘 알려진 내용이면 신뢰를 잃는다 — 덜 알려진 실무 포인트를 본문에 담는다."
+    },
+    {
+      "id": "HF09",
+      "name": "하수 vs 고수 비교형",
+      "group": "비교",
+      "template": "하수 vs 고수 — {target}, 이렇게 갈립니다",
+      "alt_templates": [
+        "{target}, 하수와 고수는 이 한 줄이 다릅니다"
+      ],
+      "pattern": "하수|고수|vs|차이|비교",
+      "signals": [
+        "하수",
+        "고수",
+        "vs",
+        "차이",
+        "비교"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "같은 도구·주제를 쓰는 두 습관을 나란히 놓으면 '나는 어느 쪽?' 하고 끝까지 본다.",
+      "example": "하수 vs 고수 — 수면 루틴, 이렇게 갈립니다",
+      "best_for": [
+        "ai_tools",
+        "productivity",
+        "money",
+        "pop_biz",
+        "cooking"
+      ],
+      "risk": "비교만 나열하지 말고 중간에 이유를 한 줄 넣어야 납득된다."
+    },
+    {
+      "id": "HF10",
+      "name": "체크리스트 확인형",
+      "group": "체크리스트",
+      "template": "{target} 하기 전, 딱 {n}가지만 확인하세요",
+      "alt_templates": [
+        "{target} 전에 이 {n}가지만 확인하세요"
+      ],
+      "pattern": "확인하세요|체크|하기 전|전에.{0,10}(?:확인|보세요)",
+      "signals": [
+        "확인하세요",
+        "체크",
+        "하기 전"
+      ],
+      "requires": [
+        "target",
+        "n"
+      ],
+      "why": "실행 전 확인 목록은 저장·공유를 부르고, 손실을 막는다는 느낌을 준다.",
+      "example": "정부지원금 신청 하기 전, 딱 3가지만 확인하세요",
+      "best_for": [
+        "gov_support",
+        "money",
+        "pop_biz",
+        "cooking",
+        "health"
+      ],
+      "risk": "항목이 추상적이면 저장할 이유가 없다 — 구체 행동으로 3가지를 채운다."
+    },
+    {
+      "id": "HF11",
+      "name": "실패담 고백형",
+      "group": "실패담",
+      "template": "{period} 해보고 알게 된 {target}의 진실",
+      "alt_templates": [
+        "{period} 해보고 알게 된 {target} {n}가지"
+      ],
+      "pattern": "해보고 알게|해봤는데|실패|진실|후회",
+      "signals": [
+        "해보고",
+        "알게 된",
+        "진실",
+        "실패",
+        "후회"
+      ],
+      "requires": [
+        "period",
+        "target"
+      ],
+      "why": "1인칭 경험은 광고가 아니라 경험담으로 들려 방어심을 낮춘다.",
+      "example": "한 달 해보고 알게 된 수면 루틴의 진실",
+      "best_for": [
+        "health",
+        "money",
+        "life_tips",
+        "cooking",
+        "pop_biz"
+      ],
+      "risk": "없는 경험을 지어내지 않는다 — 우리가 실제로 정리·검증한 내용만 경험처럼 말한다."
+    },
+    {
+      "id": "HF12",
+      "name": "AI 실험 기록형",
+      "group": "실험",
+      "template": "{ai}한테 {request} 시켜봤습니다. 결과는…",
+      "alt_templates": [
+        "{ai}한테 {request} 시켜봤더니, 결과는…"
+      ],
+      "pattern": "한테.{0,20}시켜|시켜봤|해봤는데|결과는",
+      "signals": [
+        "시켜봤",
+        "해봤",
+        "결과는"
+      ],
+      "requires": [
+        "ai",
+        "request"
+      ],
+      "why": "직접 시켜 본 실험은 따라 해 보고 싶은 부탁이면 완주율이 높다.",
+      "example": "챗GPT한테 오늘 할 일 정리해달라고 시켜봤습니다. 결과는…",
+      "best_for": [
+        "ai_tools",
+        "productivity"
+      ],
+      "risk": "질문만 던지고 답을 끝까지 미루면 넘어간다 — 2번째 문장에서 반응을 바로 준다.",
+      "flags": [
+        "tool"
+      ]
+    },
+    {
+      "id": "HF13",
+      "name": "금지 경고형",
+      "group": "금지",
+      "template": "{target}, 이렇게 하면 오히려 손해입니다",
+      "alt_templates": [
+        "{target}, 이렇게 하지 마세요"
+      ],
+      "pattern": "하지 마세요|이렇게 하면|손해입니다|그만두세요",
+      "signals": [
+        "하지 마세요",
+        "이렇게 하면",
+        "손해"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "금지 문장은 이유를 궁금하게 만들어 다음 문장을 보게 한다.",
+      "example": "수면 루틴, 이렇게 하면 오히려 손해입니다",
+      "best_for": [
+        "health",
+        "money",
+        "gov_support",
+        "cooking",
+        "pop_biz"
+      ],
+      "risk": "무조건 금지라고 하면 반감 — 왜 손해인지 본문에서 근거를 준다."
+    },
+    {
+      "id": "HF14",
+      "name": "시간 압축형",
+      "group": "시간압축",
+      "template": "{time} 만에 끝내는 {target}",
+      "alt_templates": [
+        "{time} 안에 끝내는 {target}"
+      ],
+      "pattern": "\\d+\\s*(?:초|분)\\s*(?:만에|안에|면)",
+      "signals": [
+        "만에",
+        "안에",
+        "끝내는"
+      ],
+      "requires": [
+        "time",
+        "target"
+      ],
+      "why": "짧은 시간 약속은 '지금 볼 수 있다'는 부담 낮추기를 만든다.",
+      "example": "10분 만에 끝내는 수면 루틴",
+      "best_for": [
+        "cooking",
+        "life_tips",
+        "productivity",
+        "pop_biz",
+        "health"
+      ],
+      "risk": "시간을 지어내지 않는다 — 실제로 따라 하는 데 걸리는 시간만 쓴다."
+    },
+    {
+      "id": "HF15",
+      "name": "가격 대비 경험형",
+      "group": "가격",
+      "template": "{cost} 쓰고 알게 된 {target} {n}가지",
+      "alt_templates": [
+        "{cost} 아끼고 알게 된 {target} {n}가지"
+      ],
+      "pattern": "(?:원|만원|\\d+원)\\s*(?:쓰고|아끼고)|가격|비용",
+      "signals": [
+        "쓰고",
+        "아끼고",
+        "비용",
+        "가격"
+      ],
+      "requires": [
+        "cost",
+        "target",
+        "n"
+      ],
+      "why": "돈을 들이거나 아낀 경험은 구체성과 신뢰를 동시에 준다.",
+      "example": "0원 쓰고 알게 된 수면 루틴 3가지",
+      "best_for": [
+        "money",
+        "gov_support",
+        "pop_biz",
+        "ai_tools"
+      ],
+      "risk": "금액은 확인된 값만 — 모르면 '돈 0원'처럼 실제 지출만 쓴다."
+    },
+    {
+      "id": "HF16",
+      "name": "공감 못 박기형",
+      "group": "공감",
+      "template": "{target} 하다가 {pain} 겪은 분만 보세요",
+      "alt_templates": [
+        "{target} 하다가 {pain} 겪은 분, 이거 보세요"
+      ],
+      "pattern": "분만 보세요|겪은 분|나만 이런가요|해당되시면",
+      "signals": [
+        "분만",
+        "겪은",
+        "나만"
+      ],
+      "requires": [
+        "target",
+        "pain"
+      ],
+      "why": "구체적인 고통을 콕 집으면 '나 얘기다' 싶어 멈춘다.",
+      "example": "수면 루틴 하다가 눈만 감았다 뜨는 밤 겪은 분만 보세요",
+      "best_for": [
+        "health",
+        "life_tips",
+        "money",
+        "pop_biz",
+        "cooking"
+      ],
+      "risk": "타깃이 너무 좁으면 확산이 제한된다 — 보편적인 고통을 고른다."
+    },
+    {
+      "id": "HF17",
+      "name": "권위 경고형",
+      "group": "권위",
+      "template": "{job}도 절대 안 하는 {target} 실수",
+      "alt_templates": [
+        "현직 {job}도 절대 안 하는 {target} 실수"
+      ],
+      "pattern": "절대 안 하는|10년 차|현직|전문가도",
+      "signals": [
+        "절대 안",
+        "현직",
+        "전문가"
+      ],
+      "requires": [
+        "job",
+        "target"
+      ],
+      "why": "전문가가 피하는 실수는 손실 회피와 신뢰를 함께 자극한다.",
+      "example": "수면 코치도 절대 안 하는 수면 루틴 실수",
+      "best_for": [
+        "health",
+        "money",
+        "pop_biz",
+        "cooking",
+        "gov_support"
+      ],
+      "risk": "없는 경력·허위 권위는 신뢰를 크게 훼손한다 — '현직 ○○도'는 일반 원칙을 말할 때만 쓴다."
+    },
+    {
+      "id": "HF18",
+      "name": "마지막 반전형",
+      "group": "반전·대비",
+      "template": "{target} {n}가지 — 마지막 하나가 진짜입니다",
+      "alt_templates": [
+        "{target} {n}가지, 마지막이 진짜입니다"
+      ],
+      "pattern": "마지막.{0,10}(?:진짜|중요|제일)|끝까지 보면",
+      "signals": [
+        "마지막",
+        "진짜",
+        "제일 중요"
+      ],
+      "requires": [
+        "target",
+        "n"
+      ],
+      "why": "리스트형에 결말 기대를 붙여 완주율을 끌어올린다.",
+      "example": "수면 루틴 3가지 — 마지막 하나가 진짜입니다",
+      "best_for": [
+        "health",
+        "cooking",
+        "money",
+        "ai_tools",
+        "pop_biz",
+        "productivity"
+      ],
+      "risk": "마지막 항목이 정말 핵심이어야 한다 — 순서를 실제로 배치한다."
+    },
+    {
+      "id": "HF19",
+      "name": "공짜 조건형",
+      "group": "가격",
+      "template": "{target}, 돈 한 푼 안 들이고 하는 법",
+      "alt_templates": [
+        "{target}, 무료로 확인하는 법"
+      ],
+      "pattern": "돈 한 푼|무료로|0원|공짜",
+      "signals": [
+        "돈 한 푼",
+        "무료",
+        "0원",
+        "공짜"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "비용 0원 조건은 시도 부담을 확 낮춘다.",
+      "example": "고정비 점검, 돈 한 푼 안 들이고 하는 법",
+      "best_for": [
+        "money",
+        "gov_support",
+        "ai_tools",
+        "life_tips",
+        "productivity"
+      ],
+      "risk": "'무료로 시작' 같은 앱 설치 유도 문구는 금지(콘텐츠 정책). 정보 제공으로만 쓴다."
+    },
+    {
+      "id": "HF20",
+      "name": "남들은 이미형",
+      "group": "호기심",
+      "template": "남들은 이미 다 해봤다는 {target}, 나만 몰랐다면",
+      "alt_templates": [
+        "남들은 이미 아는 {target}, 나만 몰랐다면"
+      ],
+      "pattern": "남들은 이미|나만 몰랐|다들 아는데",
+      "signals": [
+        "남들은",
+        "나만 몰랐",
+        "다들 아는데"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "뒤처졌다는 느낌은 즉시 확인 본능을 만든다.",
+      "example": "남들은 이미 다 해봤다는 정부지원금 신청, 나만 몰랐다면",
+      "best_for": [
+        "gov_support",
+        "ai_tools",
+        "money",
+        "life_tips"
+      ],
+      "risk": "실제로 널리 알려진 상식이면 억지스럽다 — 덜 알려진 꿀팁에만 쓴다."
+    },
+    {
+      "id": "HF21",
+      "name": "도구 약점 꼬집기형",
+      "group": "호기심",
+      "template": "{tool}, 이 기능 모르면 반만 쓰는 겁니다",
+      "alt_templates": [
+        "{tool}, 이거 모르면 반만 쓰는 겁니다"
+      ],
+      "pattern": "반만 쓰|이 기능 모르면|숨은 기능",
+      "signals": [
+        "반만",
+        "기능 모르면",
+        "숨은 기능"
+      ],
+      "requires": [],
+      "why": "이미 쓰는 도구의 숨은 기능은 지금 바로 확인할 이유를 만든다.",
+      "example": "챗GPT, 이 기능 모르면 반만 쓰는 겁니다",
+      "best_for": [
+        "ai_tools",
+        "productivity"
+      ],
+      "risk": "없는 기능을 지어내지 않는다 — 실제로 확인한 사용법만 말한다.",
+      "flags": [
+        "tool"
+      ]
+    },
+    {
+      "id": "HF22",
+      "name": "전·후 비교형",
+      "group": "반전·대비",
+      "template": "{before} → {after}, 방법은 {n}단계",
+      "alt_templates": [
+        "{before}에서 {after}까지, 방법은 {n}단계"
+      ],
+      "pattern": "→|에서.{0,16}(?:로|으로)|단계",
+      "signals": [
+        "→",
+        "단계"
+      ],
+      "requires": [
+        "before",
+        "after",
+        "n"
+      ],
+      "why": "변화를 한눈에 보여 주고 단계 수로 실행 가능성을 알려 준다.",
+      "example": "뒤척이는 밤 → 10분 안에 잠드는 밤, 방법은 3단계",
+      "best_for": [
+        "health",
+        "cooking",
+        "life_tips",
+        "productivity",
+        "pop_biz"
+      ],
+      "risk": "결과를 과장하면 실망한다 — 우리가 안내하는 절차 범위에서만 약속한다."
+    },
+    {
+      "id": "HF23",
+      "name": "긴급 가정형",
+      "group": "공감",
+      "template": "만약 {event}, {n}가지만 기억하세요",
+      "alt_templates": [
+        "혹시 {event}, {n}가지만 기억하세요"
+      ],
+      "pattern": "만약|혹시.{0,24}(?:기억|준비)",
+      "signals": [
+        "만약",
+        "혹시",
+        "기억하세요"
+      ],
+      "requires": [
+        "event",
+        "n"
+      ],
+      "why": "곤란한 상황을 가정하면 미리 저장해 둘 이유가 생긴다.",
+      "example": "만약 오늘 밤 갑자기 잠이 안 온다면, 3가지만 기억하세요",
+      "best_for": [
+        "gov_support",
+        "money",
+        "health",
+        "life_tips",
+        "pop_biz"
+      ],
+      "risk": "공포를 키우는 표현은 피한다 — 해결 가능한 범위의 상황만 다룬다."
+    },
+    {
+      "id": "HF24",
+      "name": "루프 예고형",
+      "group": "루프",
+      "template": "끝까지 보면 {target} 첫 단추가 보입니다",
+      "alt_templates": [
+        "끝까지 보면 {target}, 첫 단추가 보입니다"
+      ],
+      "pattern": "끝까지 보면|마지막까지",
+      "signals": [
+        "끝까지",
+        "첫 단추"
+      ],
+      "requires": [
+        "target"
+      ],
+      "why": "결말에 대한 기대를 걸면 완주율과 재시청이 올라간다.",
+      "example": "끝까지 보면 수면 루틴 첫 단추가 보입니다",
+      "best_for": [
+        "health",
+        "cooking",
+        "money",
+        "productivity",
+        "life_tips"
+      ],
+      "risk": "마지막 장면을 첫 장면과 이어 루프처럼 닫아야 한다."
+    },
+    {
+      "id": "HF25",
+      "name": "새는 돈 계산형",
+      "group": "숫자·구체",
+      "template": "{target} 안 하면 {period} 동안 새는 돈부터 봅니다",
+      "alt_templates": [
+        "{target} 안 하면 {period} 동안 새는 돈, 먼저 보세요"
+      ],
+      "pattern": "새는 돈|아끼는 돈|고정비|계산해",
+      "signals": [
+        "새는 돈",
+        "고정비",
+        "계산"
+      ],
+      "requires": [
+        "target",
+        "period"
+      ],
+      "why": "구체적인 손실 계산은 저장·공유가 많고 재테크 주제에서 특히 강하다.",
+      "example": "고정비 점검 안 하면 한 달 동안 새는 돈부터 봅니다",
+      "best_for": [
+        "money",
+        "gov_support",
+        "pop_biz"
+      ],
+      "risk": "금액을 지어내지 않는다 — 구조만 말하고 숫자는 계산 도구·명세서 확인으로 넘긴다.",
+      "flags": [
+        "money"
+      ]
+    },
+    {
+      "id": "HF26",
+      "name": "1인칭 자백형",
+      "group": "실패담",
+      "template": "솔직히 {target}, 처음엔 저도 {mistake}",
+      "alt_templates": [
+        "{target}, 솔직히 처음엔 저도 {mistake}"
+      ],
+      "pattern": "솔직히|처음엔|저도.{0,12}(?:했|했습)",
+      "signals": [
+        "솔직히",
+        "처음엔",
+        "저도"
+      ],
+      "requires": [
+        "target",
+        "mistake"
+      ],
+      "why": "1인칭 자백은 광고가 아닌 경험담으로 들려 방어심을 낮춘다.",
+      "example": "솔직히 수면 루틴, 처음엔 저도 그냥 참았습니다",
+      "best_for": [
+        "health",
+        "money",
+        "life_tips",
+        "cooking",
+        "pop_biz"
+      ],
+      "risk": "실제 경험과 다른 자백은 신뢰를 잃는다 — 우리가 안내하는 일반적 실수만 다룬다."
+    }
+  ]
+}

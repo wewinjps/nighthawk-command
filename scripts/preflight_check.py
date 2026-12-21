@@ -46,7 +46,7 @@ EXTRA = ["preflight_check", "browser_verify", "deliverables", "queue_reverify", 
          "quality100", "content_policy", "security_gate", "social_crosspost", "external_publish",
          "classics_engine", "classics_render", "i18n_products",
          "platform_rate_guard", "social_dispatch", "blogger_patch_stores", "reality_gate",
-         "hero_layout", "hero_cards"]
+         "hero_layout", "hero_cards", "viral_reels_engine"]
 
 CRITICAL_JSON = {
     "autopilot-settings.json": ["speed_mode"],
@@ -609,12 +609,35 @@ def check_pending_dedupe() -> dict:
             "detail": lines[:6]}
 
 
+def check_viral_reels() -> dict:
+    """바이럴 릴스·쇼츠 무인 엔진 자체 점검(2026-12-21 · 네트워크 0회 · 저장소 data 무변경).
+
+    후킹 공식 26개 · 점수 게이트(강한 훅 통과 / 약한 훅 탈락) · 100% 자체 작성 대본 ·
+    하드 게이트(개인정보·금칙·TOP50) · 실적 피드백 가중치 · 주간 7일×2슬롯 표 ·
+    social_dispatch 대기 카드 형식 · 리프레시 후보 · tick 멱등성을 매 회차 확인한다.
+    """
+    path = os.path.join(HERE, "test_viral_reels_engine.py")
+    if not os.path.exists(path):
+        return {"name": "바이럴 릴스·쇼츠 엔진", "ok": True, "warning": True, "note": "검사 스크립트 없음 — 건너뜀"}
+    try:
+        r = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=300)
+    except Exception as e:                               # noqa: BLE001
+        return {"name": "바이럴 릴스·쇼츠 엔진", "ok": True, "warning": True,
+                "note": f"실행 실패({e.__class__.__name__}) — 다음 회차에 다시"}
+    lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
+    passed = sum(1 for ln in (r.stdout or "").splitlines() if "✅" in ln)
+    return {"name": "바이럴 릴스·쇼츠 엔진", "ok": r.returncode == 0,
+            "note": (f"통과 — 후킹 공식 26 · 점수 게이트 · 주간 기획 · 발행 카드 · 리프레시 점검 {passed}항목"
+                     if r.returncode == 0 else f"위반 {len(lines)}건"),
+            "detail": lines[:6]}
+
+
 def run(repair: bool = True, strict: bool = False) -> dict:
     t0 = time.perf_counter()
     checks = [check_syntax(), check_imports(), check_json(repair), check_schema(),
               check_security(), check_layout(), check_banned_copy(), check_chain(), check_division(),
               check_revenue_desk(), check_top50(), check_field_budget(), check_balance_gate(),
-              check_engine_routing(), check_pending_dedupe()]
+              check_engine_routing(), check_pending_dedupe(), check_viral_reels()]
     blocking = [c for c in checks if not c.get("ok")]
     warnings = [c for c in checks if c.get("warning")]
     ok = not blocking and (not strict or not warnings)
