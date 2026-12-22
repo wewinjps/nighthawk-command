@@ -1,0 +1,59 @@
+{
+ "schema": 1,
+ "id": "gpb_original_only",
+ "updated_at": "2026-12-23T08:15:00+09:00",
+ "status": "blocked_for_classics_original_track_ready",
+ "rule": "Google Play Books 전용 트랙(gpb_original_only) — 고서(퍼블릭 도메인) 0건 차단. GPB 파트너 계정 비승인(suspended_appeal)·고서 정책 위반 이력 때문에 고서 트랙에서는 완전히 제외한다. GPB 에는 100% 자체 창작 실용 단행본(단권·100쪽+)만 올린다.",
+ "public_domain_allowed": false,
+ "requires_original": true,
+ "min_pages": 100,
+ "single_volume": true,
+ "self_authored": true,
+ "classics_platform_status": "suspended_appeal",
+ "classics_track": "blocked",
+ "classics_note": "data/classics-distribution.json blocked_platforms.google_play_books 참조 — 고서 제출 패키지에 GPB 채널은 들어가지 않는다.",
+ "tracks": [
+  {
+   "id": "gpb-track-1",
+   "name": "1인 사업자·소상공인 마진/세금/운영",
+   "audience": "1인 사업자 · 소상공인 · 소규모 매장 운영자",
+   "topics": ["마진 계산", "부가세·종합소득세 신고", "사업자 비용 처리", "재고·발주·현금흐름", "매장 운영 체크리스트"],
+   "lang_default": "ko",
+   "formats": ["ebook_only"],
+   "min_pages": 100,
+   "self_authored": true
+  },
+  {
+   "id": "gpb-track-2",
+   "name": "AI·무인 자동화·생산성 플레이북",
+   "audience": "AI 도구로 업무를 줄이려는 실무자 · 프리랜서",
+   "topics": ["무료 AI 도구 활용", "자동화 워크플로", "프롬프트 설계", "업무 시간 줄이기", "무인 발행·콘텐츠 파이프라인"],
+   "lang_default": "en",
+   "formats": ["ebook_only"],
+   "min_pages": 100,
+   "self_authored": true
+  },
+  {
+   "id": "gpb-track-3",
+   "name": "한국 생활·부동산·금융 체크리스트",
+   "audience": "한국 생활 제도(청약·대출·연금·보험)를 준비하는 사람",
+   "topics": ["청약·주택", "대출·대환", "연금·IRP", "보험 전환", "생활비·절약 체크리스트"],
+   "lang_default": "ko",
+   "formats": ["ebook_only"],
+   "min_pages": 100,
+   "self_authored": true
+  }
+ ],
+ "gate": {
+  "function": "classics_policy.gpb_original_only_violations",
+  "work_fields": ["origin", "public_domain", "self_authored", "track_id", "pages"],
+  "blocked_reasons": ["gpb_public_domain_blocked", "gpb_not_self_authored", "gpb_track_not_allowed", "gpb_pages_below_100"]
+ },
+ "rules": [
+  "퍼블릭 도메인 고서·고전 번역·Gutenberg 원문 기반 산출물은 GPB 트랙에서 0건 — 차단한다.",
+  "100% 자체 창작(self_authored=true)만 올린다. 남의 원문·번역·요약 복제 0건.",
+  "단권 1권 · 100쪽+ · 자체 표지·내지 디자인.",
+  "GPB 는 전자책만(ebook_only) — 오디오 트랙은 별도 판매처 매트릭스(audio_only)를 따른다.",
+  "실제 GPB 업로드는 파트너 계정 상태 확인·로그인 1회가 사람 손에 있고, 이 트랙은 그 준비(설정·게이트)까지만 한다."
+ ]
+}

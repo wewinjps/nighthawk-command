@@ -1,0 +1,55 @@
+{
+ "schema": 1,
+ "version": "2026-12-23.1",
+ "updated_at": "2026-12-23T08:15:00+09:00",
+ "title": "고서·전자책 0원 공장 품질 기준",
+ "source": "2026-12-22 대표 지시(단권 1권 · 100쪽+ · 영어 단일 기본 · 언어별 1:1 음성 · 출판사급 표지+내지 디자인) + 2026-12-23 공장 정비",
+ "standards": {
+  "single_volume": {
+   "required": true,
+   "rule": "단권(1권짜리)만 — 분책·시리즈·몇부작(Part/Vol./1부/2부작/Box Set) 금지. 제목·슬러그·메타데이터에서 차단한다.",
+   "gate": "classics_policy.multi_volume_markers / is_single_volume"
+  },
+  "min_pages": {
+   "required": true,
+   "pages": 100,
+   "rule": "실제 PDF 페이지 수 100쪽 이상. 글자 크기·줄간격·여백·저밀도(페이지당 120단어 미만)로 페이지를 부풀리면 차단한다.",
+   "gate": "classics_policy.pages_gate / density_gate / typography_violations"
+  },
+  "default_lang": {
+   "value": "en",
+   "rule": "기본 언어는 영어(en) 단일 판본. 한 파일 안 다국어 혼재 금지(모국어 글자 비중 95% 이상). 다른 국가에서는 UI만 자동 전환하고 본문·음성은 판본 언어 그대로 1:1.",
+   "gate": "classics_policy.language_mix_violations / detect_script_lang"
+  },
+  "audio_lang_1to1": {
+   "required": true,
+   "rule": "언어 = 음성 1:1 — 판본 언어와 TTS 보이스 로케일(edge-tts 접두)·Web Speech lang 이 같아야 한다. 자연 성우 톤(기계식 TTS 금지), -14 LUFS 정규화.",
+   "voices": {"en": "en-US-GuyNeural", "ko": "ko-KR-SunHiNeural", "ja": "ja-JP-KeitaNeural", "es": "es-ES-AlvaroNeural", "zh": "zh-CN-YunxiNeural", "de": "de-DE-ConradNeural", "fr": "fr-FR-HenriNeural"},
+   "gate": "classics_policy.audio_lang_violations / voice_matches_lang"
+  },
+  "cover": {
+   "required": true,
+   "rule": "출판사급 표지 — 클래식 양장·금박 엠보싱·보태니컬/조각 일러스트 감성, 제목·저자 가독성 최상. 고해상도 앞표지(cover-1400x1980.jpg) + 3D 목업(cover_mockup). 경쟁 서점 상품과 나란히 놓여도 밀리지 않는 수준.",
+   "checks": ["앞표지 고해상도 1400x1980", "썸네일 900", "3D 목업", "육안 검수 PASS"]
+  },
+  "interior": {
+   "required": true,
+   "rule": "출판사 단행본 수준 내지 — 하프타이틀·타이틀·판권(퍼블릭 도메인 출처)·쪽번호 연동 목차(TOC)·챕터 오프닝 장식 페이지·드롭캡·러닝 헤더·하단 쪽번호·고아/과부줄 방지.",
+   "checks": ["하프타이틀", "타이틀", "판권·출처", "TOC 쪽번호 연동", "챕터 오프너", "드롭캡", "러닝 헤더", "하단 쪽번호"]
+  },
+  "design_review": {
+   "required": true,
+   "rule": "최종 PDF 주요 페이지 4~6장(표지·목차·장 오프너·본문·끝)을 이미지로 렌더링해 직접 육안 검수(read_file) PASS 한 것만 발행한다."
+  },
+  "publisher_grade": {
+   "required": true,
+   "rule": "판매 전 품질 게이트(policy_ok + ebook_gate)를 통과하고 표지·내지 육안 검수를 마친 판본만 상품 페이지·판매 큐에 올린다."
+  }
+ },
+ "enforced_by": ["scripts/classics_policy.py", "scripts/classics_engine.py", "scripts/test_classics_policy.py", "docs/classics-factory-rules.md"],
+ "related": {
+  "exclusions": "data/classics-exclusions.json",
+  "gpb_track": "data/gpb-original-track.json",
+  "distribution": "data/classics-distribution.json"
+ }
+}

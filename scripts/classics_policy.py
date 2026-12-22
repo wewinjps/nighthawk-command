@@ -15,6 +15,13 @@
   · 단일 언어 판본 — 한 파일 안에 여러 언어 혼재 금지, 기본 언어 en
   · 언어 = 음성 1:1 일치 — 판본 언어와 TTS 보이스 언어(edge-tts 접두 + Web Speech lang) 일치
   · 국가/언어별 판매처 매트릭스(data/classics-distribution.json) — 검증 안 된 채널을 live 로 적지 않는다
+
+2026-12-23 공장 정비 추가
+  · 중복 제외 — Muse AI 기존 고전 25권(확인 20종)·기제작본·선행 5종은 만들지 않는다(data/classics-exclusions.json)
+  · 품질 기준 — 단권 1권 · 100쪽+ · 영어 단일 기본 · 언어별 1:1 음성 · 출판사급 표지+내지 디자인
+    (data/classics-quality-standards.json → quality_standards_violations())
+  · Google Play Books 전용 트랙(gpb_original_only) — 고서(퍼블릭 도메인) 0건 차단,
+    100% 자체 창작 실용 단행본 100쪽+ 3트랙만(data/gpb-original-track.json → gpb_original_only_violations())
 """
 from __future__ import annotations
 
@@ -508,6 +515,106 @@ def validate_submission_package(pkg: dict, dist: dict) -> list[str]:
         if cst == "live" and not ev:
             errs.append("live_without_evidence:%s" % cid)
     return errs
+
+
+# ── 7. 중복 제외 목록 · 품질 기준 · Google Play Books 원작 전용 트랙 (2026-12-23) ─ ───
+EXCLUSIONS_PATH = os.path.join(ROOT, "data", "classics-exclusions.json")
+QUALITY_STANDARDS_PATH = os.path.join(ROOT, "data", "classics-quality-standards.json")
+GPB_TRACK_PATH = os.path.join(ROOT, "data", "gpb-original-track.json")
+GPB_TRACK_ID = "gpb_original_only"
+
+
+def load_exclusions(path: str | None = None) -> dict:
+    with open(path or EXCLUSIONS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_quality_standards(path: str | None = None) -> dict:
+    with open(path or QUALITY_STANDARDS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_gpb_track(path: str | None = None) -> dict:
+    with open(path or GPB_TRACK_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _norm_title(s: str) -> str:
+    return " ".join(re.sub(r"[^0-9a-z\uac00-\ud7a3]+", " ", str(s or "").lower()).split())
+
+
+def exclusion_hit(en: str = "", ko: str = "", gt_title: str = "", aliases: tuple = ()) -> str:
+    """중복 제외 목록(Muse AI 25권·기제작본·선행 5종)에 걸리면 그 id 를, 아니면 공백을 돌려준다.
+
+    대조: 소문자·구두점 제거 후 ① 제목 완전 일치 ② 제목 앞부분 일치 ③ 12자 이상 키의 포함 일치.
+    (「The Prince」 같은 짧은 제목이 다른 책 제목 중간에 우연히 걸리지 않게 ③은 긴 키만)
+    """
+    doc = load_exclusions()
+    titles = [_norm_title(x) for x in (en, ko, gt_title, *aliases) if x]
+    if not titles:
+        return ""
+    for row in doc.get("excluded") or []:
+        keys = [_norm_title(row.get("en")), _norm_title(row.get("ko"))]
+        keys += [_norm_title(a) for a in (row.get("aliases") or [])]
+        for k in [k for k in keys if k]:
+            for t in titles:
+                if t == k or t.startswith(k + " ") or (len(k) >= 12 and k in t):
+                    return str(row.get("id") or row.get("en") or k)
+    return ""
+
+
+def quality_standards_violations(work: dict) -> list[str]:
+    """고서·전자책 0원 공장 품질 기준(data/classics-quality-standards.json) 게이트.
+
+    work 예: {"pages": 117, "single_volume": True, "lang": "en", "voice": "en-US-GuyNeural",
+              "cover_grade": True, "interior_grade": True, "design_review": True}
+    표지·내지·육안 검수 플래그는 빠뜨리면 '미확인'으로 통과시키지 않는다.
+    """
+    doc = load_quality_standards()
+    std = doc.get("standards") or {}
+    out: list[str] = []
+    if (std.get("single_volume") or {}).get("required") and work.get("single_volume") is not True:
+        out.append("quality:single_volume_required")
+    min_pages = int((std.get("min_pages") or {}).get("pages") or MIN_PAGES)
+    pages = work.get("pages")
+    if not isinstance(pages, int) or pages < min_pages:
+        out.append("quality:pages_below_%d:%s" % (min_pages, pages))
+    lang = str(work.get("lang") or (std.get("default_lang") or {}).get("value") or DEFAULT_LANG).lower()
+    if lang not in SUPPORTED_LANGS:
+        out.append("quality:unsupported_lang:%s" % lang)
+    if (std.get("audio_lang_1to1") or {}).get("required") and work.get("voice") is not None \
+            and not voice_matches_lang(str(work.get("voice")), lang):
+        out.append("quality:voice_lang_mismatch:%s!=%s" % (work.get("voice"), lang))
+    for flag in ("cover_grade", "interior_grade", "design_review"):
+        if work.get(flag) is not True:
+            out.append("quality:%s_%s" % (flag, "failed" if flag in work else "unverified"))
+    return out
+
+
+def gpb_original_only_violations(work: dict) -> list[str]:
+    """Google Play Books 전용 트랙(gpb_original_only) — 고서(퍼블릭 도메인) 0건 차단.
+
+    GPB 파트너 계정은 비승인(suspended_appeal)·고서 정책 위반 상태라 고서 트랙에서는 완전히 뺀다.
+    GPB 에 올릴 수 있는 것은 100% 자체 창작 실용 단행본(단권 · 100쪽+) 3트랙뿐이다.
+    work 예: {"origin": "original", "public_domain": False, "self_authored": True,
+              "track_id": "gpb-track-1", "pages": 120}
+    """
+    doc = load_gpb_track()
+    tracks = {t.get("id") for t in doc.get("tracks") or []}
+    min_pages = int(doc.get("min_pages") or MIN_PAGES)
+    out: list[str] = []
+    origin = str(work.get("origin") or "").lower()
+    if doc.get("public_domain_allowed") is False and (
+            work.get("public_domain") is True or origin in ("public_domain", "classics", "gutenberg", "translation")):
+        out.append("gpb_public_domain_blocked")
+    if doc.get("requires_original") and work.get("self_authored") is not True:
+        out.append("gpb_not_self_authored")
+    if work.get("track_id") not in tracks:
+        out.append("gpb_track_not_allowed:%s" % work.get("track_id"))
+    pages = work.get("pages")
+    if not isinstance(pages, int) or pages < min_pages:
+        out.append("gpb_pages_below_%d:%s" % (min_pages, pages))
+    return out
 
 
 def distribution_report(dist: dict) -> dict:

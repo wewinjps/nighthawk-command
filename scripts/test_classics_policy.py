@@ -467,11 +467,95 @@ def test_submission_packages():
     assert any("channel_not_for_lang" in x for x in CP.validate_submission_package(wrong4, dist))
 
 
+# ── ⑧ 중복 제외 목록 · 품질 기준 · GPB 원작 전용 트랙 (2026-12-23) ──────────────
+def test_muse_exclusions():
+    doc = CP.load_exclusions()
+    ids = {r["id"] for r in doc["excluded"]}
+    for want in ("pride-and-prejudice", "frankenstein", "alice-in-wonderland", "sherlock-holmes", "dracula",
+                 "walden", "crime-and-punishment", "the-yellow-wallpaper", "little-women", "a-christmas-carol",
+                 "the-picture-of-dorian-gray", "the-great-gatsby", "jekyll-and-hyde", "jane-eyre", "the-prince",
+                 "wuthering-heights", "huckleberry-finn", "treasure-island", "the-time-machine",
+                 "anne-of-green-gables", "meditations"):
+        assert want in ids, want
+    assert doc.get("muse_ai_count") == 20
+    # 대조 — 문장형 제목·별칭·국문 제목 모두 걸린다. 동명 일부만 맞는 일반 고전은 통과
+    assert CP.exclusion_hit("Pride and Prejudice", "오만과 편견") == "pride-and-prejudice"
+    assert CP.exclusion_hit("The Adventures of Sherlock Holmes", "셜록 홈즈") == "sherlock-holmes"
+    assert CP.exclusion_hit("Walden, and On The Duty Of Civil Disobedience", "월든") == "walden"
+    assert CP.exclusion_hit("The Prince", "군주론") == "the-prince"
+    assert CP.exclusion_hit("Meditations", "명상록") == "meditations"
+    assert CP.exclusion_hit("The Republic", "국가") == ""
+    # 현재 카탈로그 — 제외 항목은 queued 가 아니라 excluded, next 에 없다
+    cat = _load("data/classics.json")
+    st = _load("data/classics-state.json")
+    excluded = {it["gid"] for it in cat["items"] if it.get("status") == "excluded"}
+    assert 1232 in excluded, "군주론(The Prince) 이 제외되지 않았다"
+    assert cat.get("exclusions") == "data/classics-exclusions.json" and cat.get("excluded_count") == len(excluded)
+    assert all(n.get("gid") not in excluded for n in st.get("next") or [])
+    prod = {it["gid"] for it in cat["items"] if it.get("status") == "produced"}
+    assert {205, 2680} <= prod
+    rq = _load("data/classics-requests.json")
+    assert all(x.get("status") == "excluded" for x in rq.get("items") or [] if int(x.get("gid") or 0) in excluded)
+
+
+def test_quality_standards():
+    doc = CP.load_quality_standards()
+    std = doc["standards"]
+    assert std["single_volume"]["required"] is True
+    assert std["min_pages"]["pages"] == CP.MIN_PAGES == 100
+    assert std["default_lang"]["value"] == CP.DEFAULT_LANG == "en"
+    assert std["audio_lang_1to1"]["required"] is True
+    assert std["cover"]["required"] is True and std["interior"]["required"] is True
+    assert std["design_review"]["required"] is True
+    good = {"pages": 120, "single_volume": True, "lang": "en", "voice": "en-US-GuyNeural",
+            "cover_grade": True, "interior_grade": True, "design_review": True}
+    assert CP.quality_standards_violations(good) == []
+    bad = {"pages": 99, "single_volume": False, "lang": "ko", "voice": "en-US-GuyNeural"}
+    reasons = CP.quality_standards_violations(bad)
+    assert any("single_volume" in r for r in reasons)
+    assert any("pages_below_100" in r for r in reasons)
+    assert any("voice_lang_mismatch" in r for r in reasons)
+    assert any("cover_grade_unverified" in r for r in reasons)
+    assert any("design_review_unverified" in r for r in reasons)
+
+
+def test_gpb_original_only_track():
+    doc = CP.load_gpb_track()
+    assert doc["id"] == "gpb_original_only"
+    assert doc["public_domain_allowed"] is False and doc["requires_original"] is True
+    assert doc["min_pages"] == 100 and doc["classics_track"] == "blocked"
+    assert {t["id"] for t in doc["tracks"]} == {"gpb-track-1", "gpb-track-2", "gpb-track-3"}
+    # 고서(퍼블릭 도메인) 0건 차단
+    for w in ({"origin": "public_domain", "public_domain": True, "self_authored": False, "track_id": None, "pages": 117},
+              {"origin": "classics", "public_domain": False, "self_authored": True, "track_id": "gpb-track-1", "pages": 120},
+              {"origin": "original", "public_domain": True, "self_authored": True, "track_id": "gpb-track-1", "pages": 120}):
+        assert any("gpb_public_domain_blocked" in r for r in CP.gpb_original_only_violations(w))
+    # 자체 창작 실용 단행본 3트랙만 통과
+    for t in ("gpb-track-1", "gpb-track-2", "gpb-track-3"):
+        assert CP.gpb_original_only_violations({"origin": "original", "public_domain": False, "self_authored": True,
+                                                "track_id": t, "pages": 120}) == []
+    bad = CP.gpb_original_only_violations({"origin": "original", "public_domain": False, "self_authored": False,
+                                           "track_id": "gpb-track-9", "pages": 60})
+    assert any("gpb_not_self_authored" in r for r in bad)
+    assert any("gpb_track_not_allowed" in r for r in bad)
+    assert any("gpb_pages_below_100" in r for r in bad)
+    # 배포 매트릭스에는 GPB 가 여전히 없다
+    dist = CP.load_distribution()
+    for lang in CP.SUPPORTED_LANGS:
+        assert "google_play_books" not in [r["channel"] for r in dist["matrix"][lang]]
+    assert any("gpb_original_only" in r for r in dist["rules"])
+    for slug in ("meditations-en", "walden-en"):
+        for fmt in CP.FORMAT_SUPPORTS:
+            pkg = _load("data/classics-packages/%s_en_%s.json" % (slug, fmt))
+            assert "google_play_books" not in [c["channel"] for c in pkg["channels"]]
+
+
 def main() -> int:
     fails = []
     fns = [test_single_volume_gate, test_min_pages_gate, test_single_language_gate, test_audio_lang_match,
            test_rebuilt_editions, test_web_page_static, test_web_page_auto_switch_playwright,
-           test_distribution_matrix, test_submission_packages]
+           test_distribution_matrix, test_submission_packages,
+           test_muse_exclusions, test_quality_standards, test_gpb_original_only_track]
     for fn in fns:
         try:
             fn()

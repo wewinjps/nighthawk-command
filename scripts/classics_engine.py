@@ -193,6 +193,16 @@ def refresh_catalog() -> dict:
                 it["author"] = hint.get("author", it.get("author", ""))
                 it["year"] = hint.get("year", it.get("year", ""))
         it["status"] = "produced" if int(it.get("gid") or 0) in made_gids else "queued"
+    # 중복 제외 — Muse AI 기존 고전 25권 · 기제작본 · 선행 5종 (data/classics-exclusions.json, 2026-12-23)
+    excl_hits = 0
+    for it in doc.get("items") or []:
+        if it.get("status") == "produced":
+            continue
+        hit = CP.exclusion_hit(it.get("en", ""), it.get("ko", ""), it.get("gt_title", ""))
+        if hit:
+            it["status"] = "excluded"
+            it["excluded_by"] = hit
+            excl_hits += 1
     # 인기순 정렬 — ① 지금 피드에서 팔리는(역주행) ② 순위 있는 것 ③ 순위 오름차순 ④ 다운로드 많은 순
     doc["items"] = sorted(doc.get("items") or [], key=lambda r: (
         0 if r.get("in_bestseller") else 1, 0 if r.get("rank") else 1,
@@ -202,11 +212,13 @@ def refresh_catalog() -> dict:
     doc["produced_gids"] = sorted(made_gids)
     doc["auto_added"] = int(doc.get("auto_added", 0)) + added
     doc["already_made_series"] = sorted(ALREADY)
+    doc["excluded_count"] = excl_hits
+    doc["exclusions"] = "data/classics-exclusions.json"
     doc["engine"] = "scripts/classics_engine.py"
     save(CLASSICS, {k: v for k, v in doc.items() if not k.startswith("_")})
 
-    # 다음 차례 — 인기순(순위 있는 것 먼저) · 아직 안 만든 것
-    pending = [it for it in doc.get("items") or [] if it.get("status") != "produced"]
+    # 다음 차례 — 인기순(순위 있는 것 먼저) · 아직 안 만든 것(중복 제외 excluded 도 뺸다)
+    pending = [it for it in doc.get("items") or [] if it.get("status") not in ("produced", "excluded")]
     pending.sort(key=lambda r: (0 if r.get("rank") else 1, r.get("rank") or 999, -(r.get("downloads") or 0)))
     state["next"] = [{"gid": it.get("gid"), "en": it.get("en"), "ko": it.get("ko"),
                       "author": it.get("author"), "rank": it.get("rank"), "downloads": it.get("downloads")}
@@ -1457,6 +1469,7 @@ def status() -> dict:
             "produced": list((state.get("produced") or {}).keys()),
             "outputs": out.get("items", []),
             "rejected": state.get("rejected") or {},
+            "excluded": sum(1 for it in (cat.get("items") or []) if it.get("status") == "excluded"),
             "distribution_ok": not CP.validate_distribution(dist),
             "queued": [x.get("id") for x in (load(QUEUE, {}).get("items") or []) if str(x.get("id", "")).startswith("gb-") and "meditations" in str(x.get("slug")) or "walden" in str(x.get("slug"))]}
 

@@ -44,7 +44,8 @@
    "gt_title": "The Prince",
    "in_bestseller": "",
    "theme_fit": true,
-   "status": "queued"
+   "status": "excluded",
+   "excluded_by": "the-prince"
   },
   {
    "gid": 3300,
@@ -175,7 +176,8 @@
    "gt_title": "How to Live on 24 Hours a Day",
    "in_bestseller": "",
    "theme_fit": true,
-   "status": "queued"
+   "status": "excluded",
+   "excluded_by": "how-to-live-on-24-hours-a-day"
   },
   {
    "gid": 4507,
@@ -189,7 +191,8 @@
    "gt_title": "As a Man Thinketh",
    "in_bestseller": "",
    "theme_fit": true,
-   "status": "queued"
+   "status": "excluded",
+   "excluded_by": "as-a-man-thinketh"
   },
   {
    "gid": 216,
@@ -234,5 +237,7 @@
   "twenty-four-hours",
   "why-life-is-so-short"
  ],
- "engine": "scripts/classics_engine.py"
+ "engine": "scripts/classics_engine.py",
+ "excluded_count": 3,
+ "exclusions": "data/classics-exclusions.json"
 }
