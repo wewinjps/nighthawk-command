@@ -157,7 +157,8 @@ def _tags(v: dict) -> list[str]:
 def build_youtube(v: dict) -> dict:
     no = int(v["no"])
     head = f"(AI활용) 👆<{no}번>검색👆 {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
-    title = f"(AI활용) 👆<{no}번>검색👆 {v['title']} {v.get('unit', '')} [광고] #Shorts"[:95]
+    # YouTube 제목은 "<" ">" 를 금지한다(HTTP 400 invalid video title) — 제목만 꺾쇠 없이 쓴다.
+    title = f"(AI활용) 👆{no}번 검색👆 {v['title']} {v.get('unit', '')} [광고] #Shorts"[:95]
     desc = "\n".join([
         head, "",
         f"👆<{no}번>검색👆 설명란 링크에서 번호를 검색하면 이 상품이 바로 열려요.",
