@@ -51,6 +51,10 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import classics_policy as CP          # 단권·100쪽+·단일언어·음성일치·판매처 매트릭스(2026-12-22)
+
 DATA = os.path.join(ROOT, "data")
 CLASSICS = os.path.join(DATA, "classics.json")
 STATE = os.path.join(DATA, "classics-state.json")
@@ -249,9 +253,11 @@ def _clean_tts(s) -> str:
     return s
 
 
-def book_tracks(book: dict, man: dict) -> list:
-    """챕터별 오디오 트랙 텍스트 — 오프닝·옮긴이의 말·읽는 방법·약력·본문·맺음말·에필로그."""
-    unit = man.get("unit", "장")
+def book_tracks(book: dict, man: dict, lang: str | None = None) -> list:
+    """챕터별 오디오 트랙 텍스트 — 판본 언어와 같은 언어로만 쓴다(기본 en)."""
+    lang = (lang or book_lang(man) or "ko").lower()
+    EN = (lang == "en")
+    unit = man.get("unit", "Book" if EN else "장")
     TITLE = book.get("TITLE", "")
     SUB = book.get("SUB", "")
     AUTHOR = book.get("AUTHOR", "")
@@ -262,6 +268,40 @@ def book_tracks(book: dict, man: dict) -> list:
         txt = _clean_tts(text)
         if txt:
             tracks.append({"idx": len(tracks), "title": title, "text": txt})
+
+    if EN:
+        add("Opening", "%s. %s. %s. %s. This audiobook reads the MoneyArchiveLab edition." % (TITLE, SUB, AUTHOR, TRANS))
+        add("A Note on This Edition", " ".join([book.get("TRANSLATOR_NOTE_TITLE", "A Note on This Edition")]
+                                                + list(book.get("TRANSLATOR_NOTE") or [])))
+        how = [book.get("HOW_TO_READ_TITLE", "How to Read This Book")]
+        for t, d in book.get("HOW_TO_READ") or []:
+            how += [t, d]
+        if book.get("HOW_TO_READ_NOTE"):
+            how.append(book["HOW_TO_READ_NOTE"])
+        add("How to Read This Book", " ".join(how))
+        bio = [book.get("BIO_TITLE", "About the Author")] + list(book.get("BIO") or [])
+        for y, e in book.get("CHRONO") or []:
+            bio.append("%s, %s" % (y, e))
+        add("About the Author", " ".join(bio))
+        for ch in book.get("CHAPTERS") or []:
+            title = str(ch.get("title", ""))
+            parts = ["%s." % title, ch.get("lead", "")]
+            parts += list(ch.get("body") or [])
+            parts.append("A practical note for today's reader.")
+            parts += list(ch.get("note") or [])
+            acts = [str(a) for a in (ch.get("actions") or []) if a]
+            if acts:
+                ords = ["First", "Second", "Third", "Fourth", "Fifth"]
+                parts.append("Try this today.")
+                for i, a in enumerate(acts):
+                    parts.append((ords[i] + ", " if i < len(ords) else "") + a)
+            if ch.get("caution"):
+                parts.append("Caution. " + str(ch["caution"]))
+            add(title, " ".join(parts))
+        if book.get("CLOSING"):
+            add(book.get("CLOSING_TITLE", "Closing Note"), " ".join([book.get("CLOSING_TITLE", "Closing Note")] + list(book["CLOSING"])))
+        add("Epilogue", "This audiobook ends here. %s. MoneyArchiveLab. Thank you for listening." % TITLE)
+        return tracks
 
     add("오프닝", "%s. %s. %s. %s. 이 오디오북은 머니아카이브랩이 번역과 해설을 맡은 판본을 소리로 읽은 것입니다." % (TITLE, SUB, AUTHOR, TRANS))
     add("옮긴이의 말", " ".join([book.get("TRANSLATOR_NOTE_TITLE", "옮긴이의 말")] + list(book.get("TRANSLATOR_NOTE") or [])))
@@ -368,7 +408,7 @@ def _probe_duration(path: str) -> float:
         return 0.0
 
 
-def _loudnorm_2pass(inp: str, outp: str) -> None:
+def _loudnorm_2pass(inp: str, outp: str, bitrate: str = "48k") -> None:
     af = "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json"
     r = _run(["ffmpeg", "-hide_banner", "-nostats", "-i", inp, "-af", af, "-f", "null", "-"])
     m = re.search(r"\{\s*\"input_i\".*?\}", r.stderr, re.S)
@@ -379,15 +419,23 @@ def _loudnorm_2pass(inp: str, outp: str) -> None:
            "measured_thresh=%s:offset=%s:linear=true"
            % (d["input_i"], d["input_lra"], d["input_tp"], d["input_thresh"], d["target_offset"]))
     r2 = _run(["ffmpeg", "-y", "-hide_banner", "-nostats", "-i", inp, "-af", af2,
-               "-ar", "24000", "-ac", "1", "-b:a", "48k", outp])
+               "-ar", "24000", "-ac", "1", "-b:a", bitrate, outp])
     if r2.returncode != 0:
         raise RuntimeError("loudnorm pass2 실패: " + r2.stderr[-200:])
 
 
-def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str) -> dict:
-    """챕터별 MP3 생성(48kbps, -14 LUFS) → out_dir/audio(한글 파일명) + web_dir(track-NN.mp3)."""
-    voice = man.get("voice") or "ko-KR-SunHiNeural"
-    tracks = book_tracks(book, man)
+def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str, lang: str | None = None) -> dict:
+    """챕터별 MP3 생성(48kbps, -14 LUFS) → out_dir/audio + web_dir(track-NN.mp3).
+
+    판본 언어 = 음성 언어 1:1 — 한국어 판본에 영어 음성(또는 반대)이 들어가면 즉시 중단한다.
+    """
+    lang = (lang or book_lang(man) or "ko").lower()
+    voice = man.get("voice") or CP.DEFAULT_VOICE.get(lang, "ko-KR-SunHiNeural")
+    if not CP.voice_matches_lang(voice, lang):
+        raise ValueError("voice_lang_mismatch: voice=%s lang=%s" % (voice, lang))
+    # 영어 완본은 분량이 많아 자연 성우 음질을 지키는 선에서 32kbps 모노로 인코딩(0원·저장소 보호)
+    bitrate = "32k" if lang == "en" else "48k"
+    tracks = book_tracks(book, man, lang)
     work = os.path.join(out_dir, "_chunks")
     audio_dir = os.path.join(out_dir, "audio")
     os.makedirs(work, exist_ok=True)
@@ -397,7 +445,7 @@ def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str) ->
     plan = []
     jobs = []
     for t in tracks:
-        chunks = _chunk_text(t["text"])
+        chunks = _chunk_text(t["text"], target=1200)
         plan.append((t, chunks))
         for i, c in enumerate(chunks):
             cp = os.path.join(work, "t%02d_c%03d.mp3" % (t["idx"], i))
@@ -433,7 +481,7 @@ def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str) ->
             r = _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", files_list, "-c", "copy", joined])
             if r.returncode != 0:
                 raise RuntimeError("concat 실패: " + r.stderr[-200:])
-            _loudnorm_2pass(joined, outp)
+            _loudnorm_2pass(joined, outp, bitrate)
             try:
                 os.remove(joined); os.remove(files_list)
             except OSError:
@@ -443,7 +491,7 @@ def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str) ->
             if tp is not None and float(tp) >= -0.3:
                 lim = outp + ".lim.mp3"
                 r = _run(["ffmpeg", "-y", "-hide_banner", "-nostats", "-i", outp,
-                          "-af", "alimiter=limit=0.75:level=disabled", "-ar", "24000", "-ac", "1", "-b:a", "48k", lim])
+                          "-af", "alimiter=limit=0.75:level=disabled", "-ar", "24000", "-ac", "1", "-b:a", bitrate, lim])
                 if r.returncode == 0 and os.path.exists(lim):
                     os.replace(lim, outp)
                     lufs, tp = _measure_lufs(outp)
@@ -469,8 +517,9 @@ def synth_audio(slug: str, book: dict, man: dict, out_dir: str, web_dir: str) ->
                             "web": "track-%02d.mp3" % (t["idx"] + 1),
                             "duration_s": rec.get("duration_s"), "lufs": rec.get("lufs"),
                             "true_peak": rec.get("true_peak"), "ok": rec.get("ok")})
-    out = {"voice": voice, "tracks": tracks_meta, "duration_s": round(total, 1),
-           "n_tracks": len(tracks_meta), "all_ok": all(x.get("ok") for x in tracks_meta)}
+    out = {"voice": voice, "lang": lang, "speech_lang": CP.SPEECH_LANG.get(lang), "tracks": tracks_meta,
+           "duration_s": round(total, 1), "n_tracks": len(tracks_meta),
+           "all_ok": all(x.get("ok") for x in tracks_meta)}
     save(os.path.join(out_dir, "tracks_meta.json"), out)
     return out
 
@@ -502,6 +551,27 @@ def _slug_base(slug: str) -> str:
     return slug[:-len("-korean")] if slug.endswith("-korean") else slug
 
 
+def book_lang(man_or_book: dict) -> str:
+    """판본 언어 — manifest.lang 우선, 없으면 슬러그 접미사(-korean/-en)로 판정(기본 en)."""
+    d = man_or_book or {}
+    lang = str(d.get("lang") or d.get("LANG") or "").lower()
+    if lang in CP.SUPPORTED_LANGS:
+        return lang
+    slug = str(d.get("slug") or "").lower()
+    if slug.endswith("-korean"):
+        return "ko"
+    if slug.endswith("-en") or slug.endswith("-english"):
+        return "en"
+    return CP.DEFAULT_LANG
+
+
+def edition_files(slug: str, lang: str) -> dict:
+    """언어별 단일 언어 파일 경로 — 한 파일에 여러 언어를 섞지 않는다."""
+    base = os.path.join(ASSETS_CLASSICS, slug)
+    return {"pdf": os.path.join(base, "book_%s.pdf" % lang), "epub": os.path.join(base, "book_%s.epub" % lang),
+            "audio_dir": os.path.join(ASSETS_AUDIO, slug, lang)}
+
+
 def write_i18n(extra_manifests: list | None = None) -> dict:
     """data/classics-i18n.json — 6개 비한국어 언어 상품 사전(i18n_products.py 가 병합)."""
     i18n = {}
@@ -526,13 +596,41 @@ def write_i18n(extra_manifests: list | None = None) -> dict:
             "strings_kb": info.get("strings_kb"), "catalog_kb": info.get("catalog_kb")}
 
 
+def _build_localized_shop_page(slug: str, man: dict, lang: str) -> dict:
+    """영어 기본 단일 언어 판본 페이지 — classics_web (기본 en · 브라우저 언어 자동 전환 · 같은 언어 음성)."""
+    import importlib
+    import classics_web as CW
+    R, book, _ = load_book_bundle(slug)
+    bjson = load(os.path.join(ASSETS_CLASSICS, slug, "build.json"), {}) or load(
+        os.path.join(WORK_OUT, slug, "build.json"), {})
+    pages = bjson.get("pages")
+    am = load(os.path.join(ASSETS_AUDIO, slug, lang, "tracks_meta.json"), {})
+    dist = CP.load_distribution()
+    page_html = CW.build_page(slug=slug, book=book, man=man, pages=pages, audio_meta=am,
+                              distribution=dist, lang=lang)
+    os.makedirs(SHOP, exist_ok=True)
+    out = os.path.join(SHOP, slug + ".html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(page_html)
+    page_url = "%s/shop/%s.html" % (SITE, slug)
+    save(os.path.join(ASSETS_CLASSICS, slug, "manifest.json"),
+         dict(man, page_url=page_url, lang=lang, edition_lang=lang, pages=pages,
+              pdf="book_%s.pdf" % lang, epub="book_%s.epub" % lang,
+              audio_dir="assets/audio/%s/%s" % (slug, lang)))
+    return {"ok": True, "page": out, "url": page_url, "bytes": len(page_html.encode()),
+            "lang": lang, "via": "classics_web"}
+
+
 def build_shop_page(slug: str, *, gumroad_url: str = "") -> dict:
     """shop/<slug>.html — 7개 언어 자동 전환 + 챕터 오디오 플레이어 + 미리보기 + 구매 CTA.
 
-    가능하면 scripts/seo_commerce.py 의 표준 상품 페이지(광고 블록·JSON-LD·hreflang 공통)로 만든다.
-    그쪽 audio_block() 이 assets/audio/<slug>/tracks_meta.json 을 보고 오디오 플레이어를 붙인다.
+    가능하면 scripts/seo_commerce.py 의 표준 상품 페이지로 만든다(한국어 전용 구버전 판본).
+    2026-12-22 이후 새 단일 언어(en) 판본은 classics_web 페이지(기본 en · 언어 자동 전환 · 같은 언어 음성)로 만든다.
     """
     man = load(os.path.join(BOOKS_DIR, slug, "manifest.json"), {})
+    lang = book_lang(man)
+    if man.get("lang") and lang == "en":
+        return _build_localized_shop_page(slug, man, lang)
     entry = _catalog_entry(slug, gumroad_url)
     try:
         if HERE not in sys.path:
@@ -872,41 +970,93 @@ def _listing_desc(slug: str, man: dict, book: dict, tmeta: dict, n_pages, n_tr, 
     return html
 
 
+def _listing_desc_en(slug: str, man: dict, book: dict, tmeta: dict, n_pages, n_tr, dur) -> str:
+    """Gumroad/Kobo/Google Play 등 영어 채널용 영문 상세 설명 — 단일 언어(en) 메타데이터."""
+    outs = (list(man.get("outcomes") or []) + ["", "", ""])[:3]
+    chs = book.get("CHAPTERS") or []
+    toc = "".join("<li>%s — %s</li>" % (_esc(c.get("title", "")), _esc(c.get("lead", ""))) for c in chs)
+    dur_text = hms(dur or 0) if dur else "0m"
+    html = (
+        "<p><strong>%s</strong></p>"
+        "<p>%s</p>"
+        "<p>%s</p>"
+        "<h3>Who it is for</h3><ul><li>%s</li><li>%s</li><li>%s</li></ul>"
+        "<h3>What you get</h3><ul>"
+        "<li>A %s-page single-language English PDF and EPUB — complete, unabridged text.</li>"
+        "<li>%s audio tracks in English (%s), normalized to EBU R128 -14 LUFS.</li>"
+        "<li>A short practical note and three Try This Today prompts after every chapter.</li>"
+        "<li>A four-week reading plan, summary table, fact sheet, three modern cases and a 30-item worksheet.</li></ul>"
+        "<h3>Contents</h3><ul>%s</ul>"
+        "<h3>FAQ</h3><ul>"
+        "<li><b>What language is this edition?</b> English only. One language in one file; other language editions are separate files.</li>"
+        "<li><b>Is the text complete?</b> Yes — the complete public-domain text, not a selection.</li>"
+        "<li><b>How is it delivered?</b> Instant download after payment: PDF, EPUB and MP3 audio.</li>"
+        "<li><b>What is the source?</b> Project Gutenberg #%s. The original text is in the public domain; the editorial notes belong to MoneyArchiveLab.</li></ul>"
+        % (_esc(man.get("meta_title", "")), _esc(man.get("pain", "")), _esc(man.get("value", "")),
+           _esc(outs[0]), _esc(outs[1]), _esc(outs[2]),
+           _esc(str(n_pages or "?")), _esc(str(n_tr or 0)), _esc(dur_text), toc, _esc(str(man.get("gid", ""))))
+    )
+    return html
+
+
 def queue_item(slug: str, gumroad_url: str = "") -> dict:
-    """data/gumroad-queue.json 에 항목 적재 — ebook_gate·gumroad_publish 공통 형식."""
+    """data/gumroad-queue.json 에 항목 적재 — ebook_gate·gumroad_publish 공통 형식.
+
+    2026-12-22: 정책 게이트(단권·100쪽+·단일언어·같은 언어 음성)를 통과하지 못하면 적재하지 않는다.
+    언어별 판본은 그 언어의 메타데이터·통화로만 적재한다(영어판 = 영어 설명·USD, 한국어판 = 한국어·KRW).
+    """
     man = load(os.path.join(BOOKS_DIR, slug, "manifest.json"), {})
-    out_dir = CLASSICS_OUT_FOR(slug)
-    meta = load(os.path.join(out_dir, "build.json"), {})
+    lang = book_lang(man)
+    assets_dir = ASSETS_CLASSICS if False else os.path.join(ASSETS_CLASSICS, slug)
+    meta = load(os.path.join(assets_dir, "build.json"), {})
     R, book, _ = load_book_bundle(slug)
+    pol = CP.publication_gate(slug, man, book, pages=meta.get("pages"), plain_text=R._plain(book),
+                              lang=lang, voice=(meta.get("voice") or man.get("voice")))
+    if not pol["ok"]:
+        return {"ok": False, "skipped": True, "reasons": pol["reasons"], "slug": slug}
     q = load(QUEUE, {"schema": 1, "items": [], "updated_at": ""})
     items = [x for x in (q.get("items") or []) if x.get("id") != man.get("id")]
-    pdf_rel = "products/classics/%s/%s" % (slug, os.path.basename(meta.get("pdf") or ("%s.pdf" % slug)))
+    pdf_rel = "products/classics/%s/%s" % (slug, meta.get("pdf_name") or ("%s.pdf" % slug))
     epub_rel = "products/classics/%s/%s" % (slug, meta.get("epub_name") or ("%s.epub" % slug))
     zip_rel = "products/classics/%s/%s.zip" % (slug, man.get("zip_slug", slug))
     cover_rel = "products/classics/%s/cover-1400x1980.jpg" % slug
     thumb_rel = "products/classics/%s/thumbnail-900.jpg" % slug
     pv1_rel = "products/classics/%s/preview-1600x1200.jpg" % slug
     pv2_rel = "products/classics/%s/preview-page3.jpg" % slug
-    tmeta = load(os.path.join(ASSETS_AUDIO, slug, "tracks_meta.json"), {}) or {}
+    tmeta = load(os.path.join(ASSETS_AUDIO, slug, lang, "tracks_meta.json"), {}) or load(
+        os.path.join(ASSETS_AUDIO, slug, "tracks_meta.json"), {}) or {}
     n_tr = tmeta.get("n_tracks") or 0
     dur = tmeta.get("duration_s") or 0
-    desc = _listing_desc(slug, man, book, tmeta, meta.get("pages"), n_tr, dur)
+    if lang == "en":
+        desc = _listing_desc_en(slug, man, book, tmeta, meta.get("pages"), n_tr, dur)
+        title = "%s — Complete Unabridged English Edition (PDF + EPUB + Audiobook)" % man.get("title_en", "")
+        details = [
+            {"name": "Language", "value": "English (single language)"},
+            {"name": "Pages", "value": "%s" % (meta.get("pages") or "?")},
+            {"name": "Audio", "value": "MP3 %d tracks · %s · -14 LUFS" % (n_tr, hms(dur)) if n_tr else "pending"},
+            {"name": "Source", "value": "Public domain · Project Gutenberg #%s" % man.get("gid", "")},
+            {"name": "Editorial notes", "value": "MoneyArchiveLab"},
+        ]
+    else:
+        desc = _listing_desc(slug, man, book, tmeta, meta.get("pages"), n_tr, dur)
+        title = "%s — %s 정선 완역·해설 (PDF+EPUB+오디오북)" % (man.get("title_ko", ""), man.get("title_en", ""))
+        details = [
+            {"name": "형태", "value": man.get("value", "")},
+            {"name": "쪽수", "value": "%s쪽" % (meta.get("pages") or "?")},
+            {"name": "오디오", "value": "MP3 %d트랙 · %s · -14 LUFS" % (n_tr, hms(dur)) if n_tr else "준비 중"},
+            {"name": "원문", "value": "퍼블릭 도메인 · Project Gutenberg #%s" % man.get("gid", "")},
+            {"name": "옮기고 해설", "value": "머니아카이브랩 (MoneyArchiveLab)"},
+        ]
     item = {
-        "id": man.get("id"), "slug": slug, "kind": "ebook",
-        "title": "%s — %s 정선 완역·해설 (PDF+EPUB+오디오북)" % (man.get("title_ko", ""), man.get("title_en", "")),
+        "id": man.get("id"), "slug": slug, "kind": "ebook", "lang": lang,
+        "title": title,
         "price_cents": int(man.get("price_cents") or 900), "currency": man.get("currency", "usd"),
         "file": pdf_rel, "epub": epub_rel, "bundle_zip": zip_rel,
         "extra_files": [epub_rel, zip_rel],
         "cover_image": cover_rel, "cover_images": [cover_rel, pv1_rel, pv2_rel],
         "thumbnail_image": thumb_rel, "tags": man.get("tags", []),
         "description_html": desc,
-        "additional_details": [
-            {"name": "형태", "value": man.get("value", "")},
-            {"name": "쪽수", "value": "%s쪽" % (meta.get("pages") or "?")},
-            {"name": "오디오", "value": "MP3 %d트랙 · %s · -14 LUFS" % (n_tr, hms(dur)) if n_tr else "준비 중"},
-            {"name": "원문", "value": "퍼블릭 도메인 · Project Gutenberg #%s" % man.get("gid", "")},
-            {"name": "옮기고 해설", "value": "머니아카이브랩 (MoneyArchiveLab)"},
-        ],
+        "additional_details": details,
         "gumroad_url": gumroad_url or "",
         "added_at": now_iso(),
     }
@@ -917,22 +1067,38 @@ def queue_item(slug: str, gumroad_url: str = "") -> dict:
     save(QUEUE, q)
     return item
 
+
 # ════════════════════════════════════════════════════════════════════════════
 # ⑥ 제작 — 렌더 · 오디오 · 패키지 · 산출물
 # ════════════════════════════════════════════════════════════════════════════
 def build_book(slug: str, *, with_audio: bool = True, force: bool = False) -> dict:
-    """한 권 제작 — 표지·PDF·EPUB·챕터 MP3·패키지·검수. 저장소 자산은 assets/, 작업물은 WORK_OUT."""
+    """한 권 제작 — 표지·PDF·EPUB·챕터 MP3·패키지·검수. 저장소 자산은 assets/, 작업물은 WORK_OUT.
+
+    2026-12-22 대표 지시 정책: 단권 · 실제 PDF 100쪽 이상 · 한 파일 한 언어(en 기본) ·
+    판본 언어 = 음성 언어(1:1) 를 모두 통과해야만 저장소에 발행한다.
+    """
     R, book, man = load_book_bundle(slug)
+    lang = book_lang(man)
     out_dir = os.path.join(WORK_OUT, slug)            # 작업용(저장소 밖)
     assets_dir = os.path.join(ASSETS_CLASSICS, slug)   # 저장소: 표지·PDF·EPUB·미리보기
-    audio_web = os.path.join(ASSETS_AUDIO, slug)       # 저장소: 웹 플레이어 MP3
+    audio_web = os.path.join(ASSETS_AUDIO, slug, lang)  # 저장소: 언어별 웹 플레이어 MP3 (audio/<lang>/)
     for d in (out_dir, assets_dir, audio_web):
         os.makedirs(d, exist_ok=True)
     build_path = os.path.join(out_dir, "build.json")
 
+    # 0) 단권 게이트 — 분책·시리즈·몇부작 표시가 있으면 만들지 않는다
+    mv = CP.multi_volume_markers(slug, man, book)
+    if mv:
+        rec = {"slug": slug, "built_at": now_iso(), "lang": lang, "policy_ok": False, "gate_ok": False,
+               "policy_reasons": ["multi_volume:" + x for x in mv], "gate_score": 0,
+               "gate_missing": ["단권 아님"], "pages": None, "chars": 0, "published": False}
+        save(build_path, rec)
+        print("[gate] %s 단권 게이트 차단: %s" % (slug, mv))
+        return rec
+
     # 1) 표지·썸네일·미리보기
     cov = R.make_cover(book, out_dir)
-    # 2) PDF · EPUB
+    # 2) PDF · EPUB (한 파일 한 언어 — 파일 이름도 book_<lang>)
     pdf_name = "%s.pdf" % man.get("file_prefix", slug)
     epub_name = "%s.epub" % man.get("file_prefix", slug)
     pdf_path = os.path.join(out_dir, pdf_name)
@@ -956,24 +1122,62 @@ def build_book(slug: str, *, with_audio: bool = True, force: bool = False) -> di
         except Exception:                                    # noqa: BLE001
             preview3 = cov["preview"]
 
-    # 3) 검수 — PDF 게이트
+    # 3) 검수 — 기존 PDF 게이트(90점) + 2026-12-22 정책 게이트(단권·100쪽+·밀도·단일언어·조판)
     g = gate_pdf(pdf_path, cov["cover_1400"])
-    rec = {"slug": slug, "built_at": now_iso(), "work_dir": out_dir,
+    try:
+        import ebook_gate as _EG
+        ex = _EG.extract_pdf(pdf_path)
+        pdf_text = ex.get("text") or ""
+    except Exception:                                        # noqa: BLE001
+        pdf_text = ""
+    pdf_words = len(pdf_text.split())
+    plain = R._plain(book)
+    pol = CP.publication_gate(slug, man, book, pages=pdf.get("pages"), plain_text=plain, words=pdf_words,
+                              lang=lang, voice=None, typography=R.typography_for(book))
+    rec = {"slug": slug, "built_at": now_iso(), "work_dir": out_dir, "lang": lang,
            "pdf": pdf_path, "epub": epub_path,
            "pdf_name": os.path.basename(pdf_path), "epub_name": os.path.basename(epub_path),
-           "pages": pdf.get("pages"), "chars": g.get("text_chars"), "gate_ok": bool(g.get("ok")),
+           "pages": pdf.get("pages"), "chars": g.get("text_chars"), "pdf_words": pdf_words,
+           # 영어 고서 완본은 한국어 자기계발 전자책 기준(ebook_gate 90점)이 아니라 2026-12-22 고서 정책
+           # 게이트(단권·100쪽+·밀도·단일언어·조판)로 판정한다. ebook_gate 점수는 참고값으로만 남긴다.
+           "gate_ok": bool(pol["ok"] and (g.get("ok") or lang != "ko")), "ebook_gate_ok": bool(g.get("ok")),
            "gate_score": g.get("score"), "gate_missing": g.get("missing", []),
+           "policy_ok": pol["ok"], "policy_reasons": pol["reasons"], "primary_ratio": pol["primary_ratio"],
+           "edition_pdf": "book_%s.pdf" % lang, "edition_epub": "book_%s.epub" % lang,
            "cover": cov["cover"], "thumbnail": cov["thumbnail"], "preview": cov["preview"],
            "preview_page3": preview3, "features": R.gate_features(book),
            "html_checks": g.get("checks", [])}
 
-    # 4) 오디오 — edge-tts 자연 성우 · -14 LUFS
+    if not rec["gate_ok"]:
+        rec["published"] = False
+        save(build_path, rec)
+        state = load(STATE, {"schema": 1, "produced": {}, "next": [], "requests": []})
+        state.setdefault("rejected", {})[slug] = {
+            "lang": lang, "pages": rec["pages"], "reasons": rec["policy_reasons"] + ["ebook_gate:" + str(m) for m in rec["gate_missing"]],
+            "at": rec["built_at"]}
+        state["updated_at"] = now_iso()
+        save(STATE, state)
+        print("[gate] %s 발행 차단: policy=%s ebook_gate=%s" % (slug, rec["policy_reasons"], rec["gate_missing"]),
+              flush=True)
+        return rec
+
+    # 4) 오디오 — edge-tts 자연 성우 · -14 LUFS · 판본과 같은 언어의 음성만
     if with_audio:
-        aman = synth_audio(slug, book, man, out_dir, audio_web)
+        aman = synth_audio(slug, book, man, out_dir, audio_web, lang=lang)
+        av = CP.audio_lang_violations(aman.get("voice", ""), lang, aman.get("speech_lang"))
+        if av:
+            rec["policy_ok"] = rec["gate_ok"] = False
+            rec["policy_reasons"] = rec.get("policy_reasons", []) + av
+            rec["published"] = False
+            save(build_path, rec)
+            print("[gate] %s 음성 언어 불일치 차단: %s" % (slug, av), flush=True)
+            return rec
         rec["audio"] = aman
         rec["n_tracks"] = aman.get("n_tracks")
         rec["duration_s"] = aman.get("duration_s")
         rec["audio_ok"] = aman.get("all_ok")
+        rec["voice"] = aman.get("voice")
+        rec["speech_lang"] = aman.get("speech_lang")
     else:
         rec["audio_ok"] = None
 
@@ -982,18 +1186,26 @@ def build_book(slug: str, *, with_audio: bool = True, force: bool = False) -> di
         if src != dst and os.path.exists(src):
             shutil.copy2(src, dst)
 
-    # 5) 저장소 자산 — assets/classics/<slug> · assets/audio/<slug>
+    # 5) 저장소 자산 — 언어별 단일 언어 파일(book_<lang>.pdf/.epub) + audio/<lang>/
     cp(cov["cover"], os.path.join(assets_dir, "cover.jpg"))
     cp(cov["cover_1400"], os.path.join(assets_dir, "cover-1400x1980.jpg"))
     cp(cov["thumbnail"], os.path.join(assets_dir, "thumbnail-900.jpg"))
     cp(cov["preview"], os.path.join(assets_dir, "preview-1600x1200.jpg"))
     cp(preview3, os.path.join(assets_dir, "preview-page3.jpg"))
-    cp(pdf_path, os.path.join(assets_dir, "book.pdf"))
-    cp(epub_path, os.path.join(assets_dir, "book.epub"))
+    cp(pdf_path, os.path.join(assets_dir, "book_%s.pdf" % lang))
+    cp(epub_path, os.path.join(assets_dir, "book_%s.epub" % lang))
     if with_audio:
         cp(os.path.join(out_dir, "tracks_meta.json"), os.path.join(assets_dir, "tracks_meta.json"))
         cp(os.path.join(out_dir, "tracks_meta.json"), os.path.join(audio_web, "tracks_meta.json"))
         cp(os.path.join(out_dir, "audio_manifest.json"), os.path.join(assets_dir, "audio_manifest.json"))
+        idx_path = os.path.join(ASSETS_AUDIO, slug, "index.json")
+        idx = load(idx_path, {"langs": [], "default": lang})
+        if lang not in idx.setdefault("langs", []):
+            idx["langs"].append(lang)
+        idx.setdefault("default", lang)
+        idx["updated_at"] = now_iso()
+        save(idx_path, idx)
+        rec["audio_dir"] = "assets/audio/%s/%s" % (slug, lang)
 
     # 6) 상품 원본(WS/products/classics/<slug>) — gumroad_publish·ebook_gate 가 읽는 경로
     prod = os.path.join(PRODUCTS, slug)
@@ -1005,10 +1217,10 @@ def build_book(slug: str, *, with_audio: bool = True, force: bool = False) -> di
     cp(cov["preview"], os.path.join(prod, "preview-1600x1200.jpg"))
     cp(preview3, os.path.join(prod, "preview-page3.jpg"))
 
-    # 7) 다운로드 패키지(ZIP: PDF + EPUB + 오디오) — 작업 폴더·상품 원본에만 둔다(저장소 밖)
+    # 7) 다운로드 패키지(ZIP: PDF + EPUB + 같은 언어 오디오) — 작업 폴더·상품 원본(저장소 밖)
     zip_path = os.path.join(out_dir, "%s.zip" % man.get("zip_slug", slug))
     if with_audio and os.path.isdir(os.path.join(out_dir, "audio")):
-        root = "『%s』-오디오북" % man.get("title_ko", "")
+        root = ("%s - Audiobook (English Edition)" % man.get("title_en", "")) if lang == "en" else ("『%s』-오디오북" % man.get("title_ko", ""))
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             z.write(pdf_path, root + "/" + pdf_name)
             z.write(epub_path, root + "/" + epub_name)
@@ -1020,28 +1232,45 @@ def build_book(slug: str, *, with_audio: bool = True, force: bool = False) -> di
         rec["zip"] = zip_path
         rec["zip_bytes"] = os.path.getsize(zip_path)
 
-    # 8) 기록 — build.json(작업) · state · output
+    # 8) 기록 — build.json(작업) · assets manifest/build · state · output
+    rec["published"] = True
     save(build_path, rec)
     save(os.path.join(assets_dir, "build.json"), {k: v for k, v in rec.items() if k != "audio"})
+    man_out = dict(man)
+    man_out.update({"lang": lang, "edition_lang": lang, "pages": rec["pages"], "compliant": True,
+                    "voice": rec.get("voice"), "speech_lang": CP.SPEECH_LANG.get(lang),
+                    "pdf": "book_%s.pdf" % lang, "epub": "book_%s.epub" % lang,
+                    "audio_dir": "assets/audio/%s/%s" % (slug, lang)})
+    save(os.path.join(assets_dir, "manifest.json"), man_out)
     state = load(STATE, {"schema": 1, "produced": {}, "next": [], "requests": []})
+    if isinstance(state.get("rejected"), dict):
+        state["rejected"].pop(slug, None)
     state.setdefault("produced", {})[slug] = {
-        "gid": man.get("gid"), "title": man.get("title_ko"), "built_at": rec["built_at"],
+        "gid": man.get("gid"), "title": man.get("title_ko") or man.get("title_en"),
+        "title_en": man.get("title_en"), "lang": lang, "built_at": rec["built_at"],
         "pages": rec["pages"], "chars": rec["chars"], "gate_ok": rec["gate_ok"], "gate_score": rec["gate_score"],
+        "policy_ok": rec["policy_ok"], "compliant": True,
         "n_tracks": rec.get("n_tracks"), "duration_s": rec.get("duration_s"), "audio_ok": rec.get("audio_ok"),
+        "voice": rec.get("voice"), "edition_pdf": "book_%s.pdf" % lang, "edition_epub": "book_%s.epub" % lang,
         "built": True,
     }
     state["updated_at"] = now_iso()
     save(STATE, state)
     outputs = load(OUTPUT, {"schema": 1, "items": []})
     outputs["items"] = [x for x in (outputs.get("items") or []) if x.get("slug") != slug] + [{
-        "slug": slug, "title": man.get("title_ko"), "en": man.get("title_en"), "gid": man.get("gid"),
+        "slug": slug, "title": man.get("title_ko") or man.get("title_en"), "en": man.get("title_en"),
+        "lang": lang, "gid": man.get("gid"),
         "rank": man.get("rank"), "downloads": man.get("downloads"), "pages": rec["pages"],
         "chars": rec["chars"], "gate_score": rec["gate_score"], "gate_ok": rec["gate_ok"],
+        "policy_ok": rec["policy_ok"], "compliant": True,
         "n_tracks": rec.get("n_tracks"), "duration_text": hms(rec.get("duration_s")), "audio_ok": rec.get("audio_ok"),
-        "voice": (rec.get("audio") or {}).get("voice"), "built_at": rec["built_at"]}]
+        "voice": rec.get("voice"), "speech_lang": CP.SPEECH_LANG.get(lang),
+        "edition_pdf": "book_%s.pdf" % lang, "edition_epub": "book_%s.epub" % lang,
+        "built_at": rec["built_at"]}]
     outputs["updated_at"] = now_iso()
     save(OUTPUT, outputs)
     return rec
+
 
 # ════════════════════════════════════════════════════════════════════════════
 # ⑦ tick — 무인 연속 파이프라인 한 회차
@@ -1059,13 +1288,26 @@ def tick(build: bool = False) -> dict:
     for s in todo:
         if build:
             rec = build_book(s, with_audio=True)
-            result["built"].append({"slug": s, "gate_score": rec["gate_score"], "pages": rec["pages"],
+            result["built"].append({"slug": s, "lang": rec.get("lang"), "gate_score": rec.get("gate_score"),
+                                    "gate_ok": rec.get("gate_ok"), "policy_ok": rec.get("policy_ok"),
+                                    "policy_reasons": rec.get("policy_reasons"), "pages": rec.get("pages"),
                                     "n_tracks": rec.get("n_tracks"), "audio_ok": rec.get("audio_ok")})
-            # 콘텐츠가 있는 책은 페이지·큐까지 바로 잇는다
+            if not rec.get("gate_ok"):
+                result.setdefault("blocked", []).append({"slug": s, "reasons": rec.get("policy_reasons")})
+                continue
+            # 정책 게이트를 통과한 책만 페이지·큐·i18n 까지 잇는다
             build_shop_page(s)
             queue_item(s)
             write_i18n()
-            register_in_shop(s, "https://moneyarchivelab.gumroad.com/l/%s" % s)
+            try:
+                build_submission_package(s)     # 언어·포맷별 판매처 제출 패키지 3형식
+            except Exception as e:              # noqa: BLE001
+                print("[package] %s 실패: %s %s" % (s, type(e).__name__, str(e)[:120]), flush=True)
+            man = load(os.path.join(BOOKS_DIR, s, "manifest.json"), {})
+            # 검증된 라이브 URL 이 있는 판본만 카탈로그에 등록(영어 신판은 라이브 URL 확정 전 등록 보류)
+            if man.get("gumroad_url") or book_lang(man) != "en":
+                register_in_shop(s, man.get("gumroad_url") or ("https://moneyarchivelab.gumroad.com/l/%s" % s))
+            result.setdefault("published", []).append(s)
         else:
             result.setdefault("waiting", []).append(s)
     # 다음 차례가 콘텐츠 없는 고전이면 요청 큐에 남긴다
@@ -1086,26 +1328,141 @@ def tick(build: bool = False) -> dict:
             req.setdefault("items", []).append({
                 "gid": gid, "en": nxt.get("en"), "ko": nxt.get("ko"), "rank": nxt.get("rank"),
                 "downloads": nxt.get("downloads"), "status": "needs_content", "asked_at": now_iso(),
-                "note": "다음 회차 콘텐츠(정선 완역·해설) 원고 대상 — data/classics-books/<slug>/ 에 meta/ch/back 추가"})
+                "note": "다음 회차 영어 완본 원고 대상 — scripts/classics_gutenberg_en.py 로 생성(단권·100쪽+)"})
     req["updated_at"] = now_iso()
     save(REQUEST, req)
     result["requests"] = len(req.get("items") or [])
     return result
 
 
+# ════════════════════════════════════════════════════════════════════════════
+# ⑧ 판매처 매트릭스 · 언어별 제출 패키지 (2026-12-22 대표 지시 "각 나라 판매사이트에 맞게")
+# ════════════════════════════════════════════════════════════════════════════
+PACKAGES_DIR = os.path.join(DATA, "classics-packages")
+
+
+def distribution_summary() -> dict:
+    """국가·언어·포맷별 판매처 매트릭스 요약(검증 포함)."""
+    dist = CP.load_distribution()
+    errs = CP.validate_distribution(dist)
+    return {"ok": not errs, "errors": errs, "updated_at": dist.get("updated_at"),
+            "report": CP.distribution_report(dist)}
+
+
+def _edition_title(man: dict, lang: str) -> str:
+    if lang == "en":
+        return "%s — Complete Unabridged English Edition" % (man.get("title_en") or man.get("TITLE", ""))
+    row = (man.get("i18n") or {}).get(lang) or {}
+    if row.get("title"):
+        return row["title"]
+    return man.get("title_ko") or man.get("title_en") or man.get("slug", "")
+
+
+def build_submission_package(slug: str, lang: str | None = None) -> dict:
+    """한 언어 판본의 판매처 제출 패키지 3형식(ebook_only / ebook_and_audio / audio_only)을 만든다.
+
+    · 각 패키지는 그 언어 단일 판본만 담는다(다른 언어 파일·다국어 혼재 0건).
+    · 판매처는 matrix[lang] 에서 format_support 가 일치하는 채널만 붙는다.
+    · 실제 판본이 없거나 100쪽 미달이면 blocked — 거짓 ready 를 만들지 않는다.
+    """
+    man = load(os.path.join(BOOKS_DIR, slug, "manifest.json"), {})
+    lang = (lang or book_lang(man)).lower()
+    state = load(STATE, {})
+    rec = (state.get("produced") or {}).get(slug) or {}
+    bjson = load(os.path.join(ASSETS_CLASSICS, slug, "build.json"), {})
+    pages = rec.get("pages") or bjson.get("pages")
+    dist = CP.load_distribution()
+    base = os.path.join(ASSETS_CLASSICS, slug)
+    pdf_rel = "assets/classics/%s/book_%s.pdf" % (slug, lang)
+    epub_rel = "assets/classics/%s/book_%s.epub" % (slug, lang)
+    pdf_abs = os.path.join(ROOT, pdf_rel)
+    epub_abs = os.path.join(ROOT, epub_rel)
+    audio_dir = os.path.join(ASSETS_AUDIO, slug, lang)
+    audio_meta = load(os.path.join(audio_dir, "tracks_meta.json"), {})
+    audio_files = sorted(f for f in (os.listdir(audio_dir) if os.path.isdir(audio_dir) else [])
+                         if f.endswith(".mp3"))
+    audio_ok = bool(audio_meta and audio_meta.get("lang") == lang
+                    and CP.voice_matches_lang(audio_meta.get("voice", ""), lang) and audio_files)
+
+    reasons = []
+    if book_lang(man) != lang:
+        reasons.append("edition_lang_mismatch:%s!=%s" % (book_lang(man), lang))
+    if not (os.path.isfile(pdf_abs) and os.path.isfile(epub_abs)):
+        reasons.append("missing_edition_files:%s" % lang)
+    if not rec.get("compliant"):
+        reasons.append("edition_not_compliant")
+    if pages is not None and pages < CP.MIN_PAGES:
+        reasons.append("pages_below_%d:%s" % (CP.MIN_PAGES, pages))
+
+    meta_doc = {
+        "title": _edition_title(man, lang),
+        "title_original": man.get("title_en") or man.get("TITLE", ""),
+        "author": man.get("author_en") or man.get("AUTHOR", ""),
+        "description": (man.get("meta_desc") if lang == "en" else
+                        ((man.get("i18n") or {}).get(lang) or {}).get("pain") or man.get("meta_desc", "")),
+        "language": lang, "metadata_lang": lang,
+        "price_cents": int(man.get("price_cents") or 900), "currency": CP.LANG_CURRENCY[lang],
+        "price_label": man.get("price_label", "$9") if lang == "en" else None,
+        "pages": pages, "slug": slug, "single_volume": CP.is_single_volume(slug, man),
+    }
+
+    out = {"slug": slug, "lang": lang, "pages": pages, "reasons": reasons, "formats": {}}
+    os.makedirs(PACKAGES_DIR, exist_ok=True)
+    for fmt in CP.FORMAT_SUPPORTS:
+        files = []
+        if fmt in ("ebook_only", "ebook_and_audio"):
+            files += [{"kind": "pdf", "lang": lang, "path": pdf_rel},
+                      {"kind": "epub", "lang": lang, "path": epub_rel}]
+        if fmt in ("ebook_and_audio", "audio_only"):
+            for fn in audio_files:
+                files.append({"kind": "audio", "lang": lang, "path": "assets/audio/%s/%s/%s" % (slug, lang, fn)})
+        files.append({"kind": "metadata", "lang": lang, "path": "data/classics-packages/%s_%s_%s.meta.json" % (slug, lang, fmt)})
+        channels = [{"channel": r.get("channel"), "status": r.get("status"),
+                     "format_support": r.get("format_support"), "optional": bool(r.get("optional")),
+                     "markets": r.get("markets") or [],
+                     "evidence": r.get("evidence") or CP.channel_info(dist, r.get("channel")).get("evidence") or ""}
+                    for r in CP.channels_for_format(dist, lang, fmt)]
+        freasons = list(reasons)
+        if fmt in ("ebook_and_audio", "audio_only") and not audio_ok:
+            freasons.append("missing_audio:%s" % lang)
+        pkg = {"schema": 1, "slug": slug, "lang": lang, "metadata_lang": lang,
+               "format_support": fmt, "currency": CP.LANG_CURRENCY[lang],
+               "pages": pages, "mixed_language": False, "single_volume": CP.is_single_volume(slug, man),
+               "files": files, "channels": channels, "warnings": [],
+               "metadata": meta_doc,
+               "status": "blocked" if freasons else "ready_for_upload"}
+        verrs = CP.validate_submission_package(pkg, dist)
+        if verrs and pkg["status"] == "ready_for_upload":
+            pkg["status"] = "blocked"
+            pkg["validate_errors"] = verrs
+        if freasons:
+            pkg["blocked_reasons"] = freasons
+        path = os.path.join(PACKAGES_DIR, "%s_%s_%s.json" % (slug, lang, fmt))
+        save(path, pkg)
+        save(os.path.join(PACKAGES_DIR, "%s_%s_%s.meta.json" % (slug, lang, fmt)),
+             dict(meta_doc, format_support=fmt))
+        out["formats"][fmt] = {"status": pkg["status"], "channels": [c["channel"] for c in channels],
+                               "n_files": len(files), "path": os.path.relpath(path, ROOT),
+                               "reasons": pkg.get("blocked_reasons") or verrs}
+    return out
+
+
 def status() -> dict:
     state = load(STATE, {})
     out = load(OUTPUT, {})
     cat = load(CLASSICS, {})
+    dist = CP.load_distribution()
     return {"updated_at": now_iso(), "catalog_items": cat.get("count") or len(cat.get("items") or []),
             "catalog_checked": cat.get("checked"), "next": state.get("next", [])[:3],
             "produced": list((state.get("produced") or {}).keys()),
             "outputs": out.get("items", []),
+            "rejected": state.get("rejected") or {},
+            "distribution_ok": not CP.validate_distribution(dist),
             "queued": [x.get("id") for x in (load(QUEUE, {}).get("items") or []) if str(x.get("id", "")).startswith("gb-") and "meditations" in str(x.get("slug")) or "walden" in str(x.get("slug"))]}
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="고전 다국어·음성 전자책 무인 파이프라인")
+    ap = argparse.ArgumentParser(description="고전 단권·100쪽+·영어 기본 자동번역·음성 파이프라인")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--tick", action="store_true")
     ap.add_argument("--build", nargs="?", const="__ALL__", default=None, help="<slug> 또는 생략 시 tick")
@@ -1113,8 +1470,24 @@ def main(argv=None) -> int:
     ap.add_argument("--page", help="shop/<slug>.html 생성")
     ap.add_argument("--queue", help="gumroad-queue.json 항목 적재")
     ap.add_argument("--i18n", action="store_true", help="data/classics-i18n.json · i18n 자산 갱신")
+    ap.add_argument("--distribution", action="store_true", help="판매처 매트릭스 요약(포맷 지원 포함)")
+    ap.add_argument("--package", help="<slug> — 언어별 판매처 제출 패키지 3형식 생성")
+    ap.add_argument("--packages-all", action="store_true", help="정책 통과한 모든 판본의 제출 패키지 3형식 갱신")
+    ap.add_argument("--package-lang", default="", help="패키지 언어(기본: 판본 언어)")
     a = ap.parse_args(argv)
 
+    if a.distribution:
+        print(json.dumps(distribution_summary(), ensure_ascii=False, indent=1))
+        return 0
+    if a.package:
+        print(json.dumps(build_submission_package(a.package, a.package_lang or None), ensure_ascii=False, indent=1))
+        return 0
+    if a.packages_all:
+        st = load(STATE, {})
+        res = [build_submission_package(s) for s, r in (st.get("produced") or {}).items()
+               if r.get("compliant")]
+        print(json.dumps(res, ensure_ascii=False, indent=1)[:3000])
+        return 0
     if a.status or not (a.tick or a.build or a.page or a.queue or a.i18n):
         print(json.dumps(status(), ensure_ascii=False, indent=1))
         return 0
@@ -1126,13 +1499,14 @@ def main(argv=None) -> int:
         print(json.dumps(queue_item(a.queue), ensure_ascii=False)[:500])
     if a.build and a.build != "__ALL__":
         rec = build_book(a.build, with_audio=not a.no_audio)
-        print(json.dumps({k: rec.get(k) for k in ("slug", "pages", "chars", "gate_ok", "gate_score",
-                                                    "gate_missing", "n_tracks", "audio_ok", "duration_s")},
+        print(json.dumps({k: rec.get(k) for k in ("slug", "lang", "pages", "chars", "gate_ok", "policy_ok",
+                                                    "policy_reasons", "gate_score", "gate_missing", "n_tracks",
+                                                    "audio_ok", "duration_s", "published")},
                          ensure_ascii=False))
         return 0 if rec.get("gate_ok") else 1
     if a.tick:
         res = tick(build=bool(a.build))
-        print(json.dumps(res, ensure_ascii=False, indent=1)[:2500])
+        print(json.dumps(res, ensure_ascii=False, indent=1)[:3000])
         return 0
     return 0
 

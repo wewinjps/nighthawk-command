@@ -9,6 +9,9 @@
 | `NanumGothic-Regular.ttf` | 나눔고딕 Regular | SIL Open Font License 1.1 | 본문·출처 |
 | `IBMPlexSansKR-Bold.ttf` | IBM Plex Sans KR Bold | SIL Open Font License 1.1 | 영문 제목·숫자 |
 | `IBMPlexSansKR-Regular.ttf` | IBM Plex Sans KR Regular | SIL Open Font License 1.1 | 영문 본문 |
+| `LiberationSerif-Regular.ttf` | Liberation Serif Regular | SIL Open Font License 1.1 | 영어 고서 본문 (2026-12-22) |
+| `LiberationSerif-Bold.ttf` | Liberation Serif Bold | SIL Open Font License 1.1 | 영어 고서 제목·소제목 |
+| `LiberationSerif-Italic.ttf` | Liberation Serif Italic | SIL Open Font License 1.1 | 영어 고서 리드문·표지 |
 
 OFL 1.1 은 재배포·번들·상업적 사용을 허용한다(폰트 파일 자체를 단독 판매하는 것만 금지).
 폰트 이름·저작권 표기는 원본 파일 메타데이터에 그대로 남아 있다.

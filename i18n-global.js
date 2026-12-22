@@ -22,7 +22,10 @@
 
   var LANGS = S.langs;                          // [{code,hreflang,html,flag,native,og}]
   var CODES = LANGS.map(function (l) { return l.code; });
-  var state = { lang: S.default || "ko", auto: true };
+  /* 페이지가 기본 언어를 달리 둘 수 있다 — 고서 영어판은 <html data-nh-lang-default="en"> (2026-12-22) */
+  var PAGE_DEFAULT = (document.documentElement && document.documentElement.getAttribute("data-nh-lang-default")) || S.default || "ko";
+  if (CODES.indexOf(PAGE_DEFAULT) < 0) { PAGE_DEFAULT = S.default || "ko"; }
+  var state = { lang: PAGE_DEFAULT, auto: true };
 
   /* ── 언어 판정 ─────────────────────────────────────────────────────────── */
   function normalize(tag) {
@@ -71,16 +74,16 @@
     var q = fromQuery();
     if (q) { state.auto = false; return q; }
     var st = fromStore();
-    if (st === "auto") { state.auto = true; return fromBrowser() || (S.default || "ko"); }
+    if (st === "auto") { state.auto = true; return fromBrowser() || PAGE_DEFAULT; }
     if (st) { state.auto = false; return st; }
     state.auto = true;
-    return fromBrowser() || (S.default || "ko");
+    return fromBrowser() || PAGE_DEFAULT;
   }
 
   /* ── 문구 ─────────────────────────────────────────────────────────────── */
   function t(key, vars) {
     var row = (S.ui || {})[key];
-    var txt = row ? (row[state.lang] || row[S.default || "ko"] || "") : "";
+    var txt = row ? (row[state.lang] || row[PAGE_DEFAULT] || "") : "";
     if (!txt) { return ""; }
     if (vars) {
       txt = txt.replace(/\{(\w+)\}/g, function (m, k) {
@@ -312,7 +315,7 @@
   /* ── 페이지 전체 ───────────────────────────────────────────────────────── */
   function applyTexts() {
     var els = document.querySelectorAll("[data-i18n]");
-    var ko = (state.lang === S.default);
+    var ko = (state.lang === PAGE_DEFAULT);
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       var key = el.getAttribute("data-i18n");
@@ -340,7 +343,7 @@
     /* 카테고리·원산지·가격 표기는 사전에서 직접 찾는다(딜 허브 카드) */
     var cats = document.querySelectorAll("[data-nh-cat]");
     for (var c = 0; c < cats.length; c++) {
-      var cel = cats[c], ko = (state.lang === S.default);
+      var cel = cats[c], ko = (state.lang === PAGE_DEFAULT);
       if (ko) { restore(cel, "TXT"); continue; }
       var map = (S.cats || {})[cel.getAttribute("data-nh-cat")] || {};
       var label = map[state.lang];
@@ -348,7 +351,7 @@
     }
     var orgs = document.querySelectorAll("[data-nh-origin]");
     for (var o = 0; o < orgs.length; o++) {
-      var oel = orgs[o], ko2 = (state.lang === S.default);
+      var oel = orgs[o], ko2 = (state.lang === PAGE_DEFAULT);
       if (ko2) { restore(oel, "TXT"); continue; }
       var omap = (S.origin || {})[oel.getAttribute("data-nh-origin")] || {};
       var olab = omap[state.lang];
@@ -380,7 +383,7 @@
       title = t("shop_title", bvars);
       var h1 = document.querySelector('[data-slot="shop-h1"]');
       var lede = document.querySelector('[data-slot="shop-lede"]');
-      if (state.lang !== S.default) {
+      if (state.lang !== PAGE_DEFAULT) {
         if (h1 && bvars.n) { setText(h1, t("shop_h1", bvars)); }
         if (lede) { setText(lede, t("shop_lede")); }
       } else {
@@ -529,7 +532,7 @@
   function updateUrl(code) {
     try {
       var u = new URL(location.href);
-      if (!code || code === S.default) { u.searchParams.delete("lang"); }
+      if (!code || code === PAGE_DEFAULT) { u.searchParams.delete("lang"); }
       else { u.searchParams.set("lang", code); }
       var next = u.pathname + (u.search || "") + (u.hash || "");
       history.replaceState(null, "", next);
@@ -540,7 +543,7 @@
     if (code === "auto") {
       state.auto = true;
       try { localStorage.setItem(KEY, "auto"); } catch (e) {}
-      state.lang = fromBrowser() || (S.default || "ko");
+      state.lang = fromBrowser() || PAGE_DEFAULT;
       updateUrl(state.lang);
     } else {
       if (CODES.indexOf(code) < 0) { return; }
