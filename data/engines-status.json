@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T01:30:25+09:00",
+  "updated_at": "2026-12-23T01:40:33+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -229,7 +229,7 @@
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 437.3,
+        "score": 287.3,
         "rank": 10,
         "speed_ms": 889,
         "actor": "나이트",
@@ -1183,7 +1183,7 @@
         },
         {
           "key": "gemini-flash-lite-latest",
-          "score": 437.3,
+          "score": 287.3,
           "ms": 7515,
           "rate": 0.813
         },
@@ -1210,7 +1210,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-23T01:30:25+09:00",
+    "updated_at": "2026-12-23T01:40:33+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1263,7 +1263,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-23T01:21:48+09:00",
+      "at": "2026-12-23T01:31:50+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
@@ -1271,16 +1271,16 @@
       "fused_by": {
         "key": "gemini-flash-lite-latest"
       },
-      "verify_score": 95,
+      "verify_score": 100,
       "reality_score": null,
-      "ms": 11309,
-      "chars": 1228,
+      "ms": 37152,
+      "chars": 1443,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 2424
+          "ms": 2606
         }
       ]
     },
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-23T01:30:26+09:00",
+    "at": "2026-12-23T01:40:33+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1447,12 +1447,12 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 0,
+      "direct_live": 1,
       "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
-    "blocked_login": 1,
+    "blocked_login": 0,
     "guards": [
       "100점 품질 게이트",
       "보안 게이트(비밀키·개인정보·XSS·의심 URL)",
@@ -1472,22 +1472,22 @@
       "필터",
       "발행"
     ],
-    "missing": 512,
+    "missing": 513,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "블로그 글 검색에 걸리게 쓰는 법 — 제목·첫 문단·링크"
+        "title": "구독·고정비 정리 시트 — 연 40만원 찾는 30분"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "쿠팡파트너스 처음 시작 — 고지 문구부터 첫 링크까지"
+        "title": "블로그 글 검색에 걸리게 쓰는 법 — 제목·첫 문단·링크"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인"
+        "title": "쿠팡파트너스 처음 시작 — 고지 문구부터 첫 링크까지"
       },
       {
         "file": "live-published.json",
@@ -1497,7 +1497,7 @@
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것"
+        "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1783,7 +1783,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 142,
+      "pages": 143,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
