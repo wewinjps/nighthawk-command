@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T01:14:06+09:00",
+  "updated_at": "2026-12-23T01:21:31+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -93,16 +93,29 @@
     "blocked": 1,
     "done": 1,
     "closed": 0,
-    "repaired": 0,
+    "repaired": 2,
     "discarded": 51
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
-    "completed": 0,
+    "completed": 2,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 0,
-    "items": []
+    "score_up": 2,
+    "items": [
+      {
+        "id": "pp-20261223-0080-stor-0-12230119",
+        "title": "구독·고정비 정리 시트 — 연 40만원 찾는 30분",
+        "before": 88,
+        "after": 100
+      },
+      {
+        "id": "pp-20261223-0053-yout-0-12230052",
+        "title": "해피트리Music 롱폼 — 「달빛 정원」 1시간 수면·힐링 8트랙",
+        "before": 90,
+        "after": 100
+      }
+    ]
   },
   "closed": [],
   "regen": [
@@ -143,17 +156,8 @@
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
     "applied": 2,
     "with_image": 3,
-    "violations": 1,
-    "items": [
-      {
-        "id": "pp-20261223-0053-yout-0-12230052",
-        "channel": "youtube",
-        "title": "해피트리Music 롱폼 — 「달빛 정원」 1시간 수면·힐링 8트랙",
-        "why": [
-          "대표 이미지 없음 — 넣으면 클릭률이 올라간다"
-        ]
-      }
-    ]
+    "violations": 0,
+    "items": []
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
