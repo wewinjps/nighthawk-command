@@ -938,6 +938,21 @@ def main() -> int:
         print(f"  ✅ {s['channel']} {s['url']}")
     for s in res["skipped"][:8]:
         print(f"  ⏭ {s.get('channel')} — {str(s.get('why'))[:140]}")
+    if a.live:
+        # 2026-12-22 대표 지시 #58702 — 쿠팡 꿀템 01~18번 9:16 릴스를 번호 순서대로 자동 업로드한다.
+        #   안전 상한은 같은 platform_rate_guard.check() 를 통과한 것만 · 성공한 건만 장부에 남긴다.
+        #   (채널별 enabled 는 data/sns-omnibus-coupang-reels.json 에서 조절)
+        try:
+            import coupang_reel_upload as CRU
+            cres = CRU.tick(live=True, max_channels=5, max_per_channel=1)
+            print(f"[쿠팡릴스] 성공 {len(cres['sent'])} · 건너뜀 {len(cres['skipped'])} · "
+                  f"미리보기 {len(cres['preview'])} · 틱톡 큐 {len(cres['queued'])}")
+            for s in cres["sent"][:8]:
+                print(f"  ✅ {s['channel']} #{s['no']:02d} {s['url']}")
+            for s in cres["skipped"][:8]:
+                print(f"  ⏭ {s.get('channel')} #{s.get('no', '-')} — {str(s.get('why'))[:140]}")
+        except Exception as exc:                          # noqa: BLE001 - 쿠팡 릴스가 옴니버스 기록을 막지 않는다
+            print(f"[쿠팡릴스] 생략({type(exc).__name__}: {exc})")
     if a.summary:
         with open(a.summary, "a", encoding="utf-8") as f:
             f.write(summary_md(refresh_status(save_it=True)) + "\n")

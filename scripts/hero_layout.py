@@ -497,7 +497,8 @@ def audit(post_or_text) -> dict:
     longest = max((len(re.sub(r"\s+", " ", p)) for p in prose), default=0)
     plain_hero = HERO_MARK in body and "▸ 이미지 클릭 주소:" in body
     return {
-        "image": bool(re.search(r"!\[|<img\s", body)) or HERO_MARK in body,
+        # 영상 게시물(릴스·쇼츠)은 영상 자체가 ①대표 이미지 역할을 한다 — media="video" 로 표시한다.
+        "image": bool(re.search(r"!\[|<img\s", body)) or HERO_MARK in body or str(post.get("media") or "") == "video",
         "image_link": (bool(re.search(r"\[!\[[^\]]*\]\([^)]+\)\]\(https?://", body))
                        or bool(re.search(r"<a[^>]+>\s*<img", body)) or plain_hero),
         "link": bool(re.search(r"https?://", body)),

@@ -413,7 +413,7 @@ def _last_at(items: list[dict]) -> datetime | None:
 
 def check(key: str, title: str = "", text: str = "", source: str = "",
           d: dict | None = None, *, actor: str = "", category: str = "",
-          url: str = "", verify_url: bool | None = None) -> dict:
+          url: str = "", verify_url: bool | None = None, media: str = "") -> dict:
     """지금 이 채널에 이 카드를 '올려도 되는가'를 판정한다.
 
     돌려주는 값
@@ -540,7 +540,8 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
     #   제휴(쿠팡·동종) 카드는 빠짐없이 막고, 그 밖의 글은 보완 권고(warn)만 남긴다.
     if HL is not None:
         try:
-            verdicts = HL.compliance(c["key"], {"title": title, "body": text, "category": category})
+            verdicts = HL.compliance(c["key"], {"title": title, "body": text, "category": category,
+                                         "media": media})
             bad = [v for v in verdicts if not v["ok"] and v["level"] == "block"]
             if bad:
                 return stop("format", f"{bad[0]['why']} — 사이트 규정(상단이미지·진입로·고지)")
