@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T00:04:39+09:00",
+ "updated_at": "2026-12-23T00:15:19+09:00",
  "run": {
-  "id": "51088734514",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51088734514",
+  "id": "51090999441",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51090999441",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,7 +15,7 @@
  "counts": {
   "picked": 1,
   "attempted": 1,
-  "repaired": 0,
+  "repaired": 1,
   "promoted": 0,
   "still_open": 1,
   "closed": 40
@@ -26,23 +26,34 @@
    "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-35-flash-lite · 검증 — · 95→—"
    ],
    "missing": [
     "제휴 포맷 미달 — 섹션 제목"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "gemini-35-flash-lite",
+    "verifier": null,
+    "score_draft": 95,
+    "score_after": null,
+    "gain": null,
+    "revised": true,
+    "ms": 58572
+   }
   }
  ],
  "open": [
   {
    "id": "pp-20261223-0002-coup-0-12230000",
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "missing": [
     "제휴 포맷 미달 — 섹션 제목"
    ],
@@ -365,7 +376,7 @@
   "pp-20261221-0103-affi-0-12210142": 3,
   "pp-20261222-0009-coup-0-12220008": 7,
   "pp-20261222-0112-affi-0-12220151": 2,
-  "pp-20261223-0002-coup-0-12230000": 1
+  "pp-20261223-0002-coup-0-12230000": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -429,5 +440,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 44.9
+ "secs": 58.6
 }
