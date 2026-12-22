@@ -1,29 +1,33 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T16:40:39+09:00",
+ "generated_at": "2026-12-22T22:50:49+09:00",
  "channels": {
   "haebom_studio": {
-   "median_views": 3.0,
-   "sample": 25
+   "median_views": 1.0,
+   "sample": 15
   },
   "happytree_music": {
-   "median_views": 57.5,
-   "sample": 24
+   "median_views": 24.0,
+   "sample": 15
   },
   "elysian": {
    "median_views": 59.0,
    "sample": 11
+  },
+  "maeum": {
+   "median_views": 123.0,
+   "sample": 13
   }
  },
- "rows_with_views": 60,
- "rows_total": 103,
+ "rows_with_views": 54,
+ "rows_total": 88,
  "formula_weights": {
-  "HF01": 0.936,
-  "HF02": 1.201,
+  "HF01": 0.944,
+  "HF02": 1.0,
   "HF03": 1.0,
   "HF04": 1.25,
   "HF05": 1.0,
-  "HF06": 1.25,
+  "HF06": 1.158,
   "HF07": 1.0,
   "HF08": 0.8,
   "HF09": 1.0,
@@ -34,7 +38,7 @@
   "HF14": 1.0,
   "HF15": 1.0,
   "HF16": 1.0,
-  "HF17": 1.0,
+  "HF17": 0.8,
   "HF18": 1.0,
   "HF19": 1.25,
   "HF20": 1.0,
@@ -50,16 +54,7 @@
    "formula_id": "HF04",
    "name": "결과 선행형",
    "n": 1,
-   "avg_views": 167.0,
-   "avg_norm": 4.0,
-   "win_rate": 1.0,
-   "weight": 1.25
-  },
-  {
-   "formula_id": "HF06",
-   "name": "질문 던지기형",
-   "n": 1,
-   "avg_views": 195.0,
+   "avg_views": 168.0,
    "avg_norm": 4.0,
    "win_rate": 1.0,
    "weight": 1.25
@@ -74,71 +69,64 @@
    "weight": 1.25
   },
   {
-   "formula_id": "HF02",
-   "name": "손실 회피 질문형",
-   "n": 1,
-   "avg_views": 4.0,
-   "avg_norm": 1.322,
-   "win_rate": 1.0,
-   "weight": 1.201
+   "formula_id": "HF06",
+   "name": "질문 던지기형",
+   "n": 2,
+   "avg_views": 106.5,
+   "avg_norm": 2.0,
+   "win_rate": 0.5,
+   "weight": 1.158
   },
   {
    "formula_id": "HF01",
    "name": "숫자 약속형",
-   "n": 6,
-   "avg_views": 18.7,
-   "avg_norm": 0.847,
-   "win_rate": 0.167,
-   "weight": 0.936
+   "n": 7,
+   "avg_views": 35.4,
+   "avg_norm": 0.67,
+   "win_rate": 0.286,
+   "weight": 0.944
   },
   {
    "formula_id": "HF08",
    "name": "비밀 공개형",
-   "n": 2,
+   "n": 1,
    "avg_views": 0.0,
+   "avg_norm": 0.0,
+   "win_rate": 0.0,
+   "weight": 0.8
+  },
+  {
+   "formula_id": "HF17",
+   "name": "권위 경고형",
+   "n": 1,
+   "avg_views": 29.0,
    "avg_norm": 0.0,
    "win_rate": 0.0,
    "weight": 0.8
   }
  ],
- "length_stats": [
-  {
-   "bucket": "41-60s",
-   "n": 5,
-   "avg_norm": 2.712
-  },
-  {
-   "bucket": "21-40s",
-   "n": 5,
-   "avg_norm": 1.393
-  },
-  {
-   "bucket": ">60s",
-   "n": 26,
-   "avg_norm": 1.327
-  },
-  {
-   "bucket": "<=20s",
-   "n": 11,
-   "avg_norm": 0.786
-  }
- ],
- "best_length": "41-60s",
+ "length_stats": [],
+ "best_length": "21-40s",
  "hour_stats": [
-  {
-   "hour": 2,
-   "n": 1,
-   "avg_norm": 4.0
-  },
   {
    "hour": 4,
    "n": 1,
-   "avg_norm": 2.259
+   "avg_norm": 3.485
   },
   {
    "hour": 23,
    "n": 3,
-   "avg_norm": 2.124
+   "avg_norm": 2.533
+  },
+  {
+   "hour": 20,
+   "n": 3,
+   "avg_norm": 2.195
+  },
+  {
+   "hour": 15,
+   "n": 1,
+   "avg_norm": 2.029
   },
   {
    "hour": 21,
@@ -146,44 +134,34 @@
    "avg_norm": 2.0
   },
   {
-   "hour": 5,
+   "hour": 14,
    "n": 1,
-   "avg_norm": 2.0
+   "avg_norm": 1.714
   },
   {
    "hour": 22,
    "n": 7,
-   "avg_norm": 1.673
-  },
-  {
-   "hour": 20,
-   "n": 4,
-   "avg_norm": 1.637
-  },
-  {
-   "hour": 10,
-   "n": 2,
-   "avg_norm": 1.629
-  },
-  {
-   "hour": 13,
-   "n": 5,
-   "avg_norm": 1.452
-  },
-  {
-   "hour": 8,
-   "n": 2,
-   "avg_norm": 1.399
+   "avg_norm": 1.6
   },
   {
    "hour": 19,
    "n": 12,
-   "avg_norm": 1.194
+   "avg_norm": 1.426
   },
   {
-   "hour": 1,
+   "hour": 13,
+   "n": 6,
+   "avg_norm": 1.306
+  },
+  {
+   "hour": 3,
    "n": 2,
-   "avg_norm": 0.984
+   "avg_norm": 1.155
+  },
+  {
+   "hour": 9,
+   "n": 4,
+   "avg_norm": 1.037
   },
   {
    "hour": 11,
@@ -191,19 +169,19 @@
    "avg_norm": 0.93
   },
   {
-   "hour": 15,
+   "hour": 0,
+   "n": 3,
+   "avg_norm": 0.912
+  },
+  {
+   "hour": 18,
+   "n": 3,
+   "avg_norm": 0.667
+  },
+  {
+   "hour": 1,
    "n": 1,
-   "avg_norm": 0.802
-  },
-  {
-   "hour": 9,
-   "n": 5,
-   "avg_norm": 0.793
-  },
-  {
-   "hour": 3,
-   "n": 2,
-   "avg_norm": 0.542
+   "avg_norm": 0.553
   },
   {
    "hour": 16,
@@ -211,55 +189,50 @@
    "avg_norm": 0.535
   },
   {
-   "hour": 18,
-   "n": 2,
-   "avg_norm": 0.5
-  },
-  {
-   "hour": 14,
+   "hour": 17,
    "n": 1,
-   "avg_norm": 0.487
-  },
-  {
-   "hour": 0,
-   "n": 3,
-   "avg_norm": 0.325
+   "avg_norm": 0.0
   }
  ],
  "best_hours": [
-  2,
   4,
-  23
+  23,
+  20
  ],
  "category_stats": [
   {
-   "category": "ai_tools",
-   "n": 26,
-   "avg_norm": 1.591
-  },
-  {
    "category": "gov_support",
    "n": 1,
-   "avg_norm": 1.585
+   "avg_norm": 2.807
   },
   {
-   "category": "money",
+   "category": "ai_tools",
+   "n": 20,
+   "avg_norm": 1.616
+  },
+  {
+   "category": "health",
+   "n": 4,
+   "avg_norm": 0.825
+  },
+  {
+   "category": "pop_biz",
    "n": 1,
-   "avg_norm": 1.322
+   "avg_norm": 0.76
   },
   {
    "category": "productivity",
    "n": 6,
-   "avg_norm": 1.22
-  },
-  {
-   "category": "health",
-   "n": 6,
-   "avg_norm": 0.877
+   "avg_norm": 0.274
   },
   {
    "category": "life_tips",
    "n": 3,
+   "avg_norm": 0.0
+  },
+  {
+   "category": "money",
+   "n": 1,
    "avg_norm": 0.0
   }
  ],
@@ -273,7 +246,7 @@
    "norm": 4.0,
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-   "published_at": "2026-12-20T12:38:09Z"
+   "published_at": "2026-12-20T12:38:09+00:00"
   },
   {
    "video_id": "8xFZ2LCop8o",
@@ -284,59 +257,58 @@
    "norm": 4.0,
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
-   "published_at": "2025-10-09T14:59:21Z"
-  },
-  {
-   "video_id": "DXlpsQj_S0Q",
-   "channel": "happytree_music",
-   "title": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sleep & Study (비 오는 날)",
-   "hook": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sl",
-   "views": 608,
-   "norm": 4.0,
-   "formula_id": "UNCLASSIFIED",
-   "url": "https://www.youtube.com/shorts/DXlpsQj_S0Q",
-   "published_at": "2023-08-17T17:41:17Z"
+   "published_at": "2025-10-09T14:59:21+00:00"
   },
   {
    "video_id": "JAnm37hrEr8",
    "channel": "haebom_studio",
    "title": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
    "hook": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
-   "views": 195,
+   "views": 196,
    "norm": 4.0,
    "formula_id": "HF06",
    "url": "https://www.youtube.com/shorts/JAnm37hrEr8",
-   "published_at": "2026-12-20T11:01:26Z"
+   "published_at": "2026-12-20T11:01:26+00:00"
   },
   {
    "video_id": "p8NQPEfZlHM",
    "channel": "haebom_studio",
    "title": "천 년 만에 깨어난 태조 왕건, 신촌 왕건카레에 가다! | 왕건카레 AI 숏폼 #왕건카레AI공모전 #왕건카레",
    "hook": "천 년 만에 깨어난 태조 왕건, 신촌 왕건카레에 가다!",
-   "views": 167,
+   "views": 168,
    "norm": 4.0,
    "formula_id": "HF04",
    "url": "https://www.youtube.com/shorts/p8NQPEfZlHM",
-   "published_at": "2026-12-20T10:41:40Z"
+   "published_at": "2026-12-20T10:41:40+00:00"
+  },
+  {
+   "video_id": "Nomk79wI2LY",
+   "channel": "haebom_studio",
+   "title": "38,000원 화환? 착한전국꽃배달 AI CM송 🎵 #착한전국꽃배달 #AICM송",
+   "hook": "38,000원 화환? 착한전국꽃배달 AI CM송 🎵 #착한전국꽃배달 #AICM송",
+   "views": 83,
+   "norm": 4.0,
+   "formula_id": "HF19",
+   "url": "https://www.youtube.com/shorts/Nomk79wI2LY",
+   "published_at": "2026-12-20T10:36:40+00:00"
   }
  ],
  "recommendations": [
   "우리 채널에서 '결과 선행형'(HF 최상위) 공식이 평균 4.0배 — 다음 기획 가중치 상향",
-  "잘 나온 길이 구간은 41-60s — 대본 길이를 이 구간에 맞춘다",
-  "잘 나온 게시 시간대(KST): 2시, 4시, 23시",
-  "상위 첫 마디: 이 문자, 누르면 끝? / 2025년 10월 9일 / Heavy Rain for 5 Hours • Coz"
+  "잘 나온 게시 시간대(KST): 4시, 23시, 20시",
+  "상위 첫 마디: 이 문자, 누르면 끝? / 2025년 10월 9일 / AI 추천 1위, 다 같은 1위일까? #젠랭크 #G"
  ],
  "rule": "우리 채널 영상의 실제 조회수·반응만 학습한다. 남의 영상 지표는 가져오지 않는다.",
  "source_status": {
-  "youtube_rss:haebom_studio": 0,
-  "youtube_api:haebom_studio": 25,
+  "youtube_rss:haebom_studio": 15,
+  "youtube_api:haebom_studio": "playlistItems HTTP 403",
   "youtube_rss:happytree_music": 15,
-  "youtube_api:happytree_music": 24,
+  "youtube_api:happytree_music": "channels HTTP 403",
   "youtube_rss:elysian": 11,
   "youtube_api:elysian": "키 없음(YOUTUBE_REFRESH_TOKEN_ELYSIAN)",
-  "youtube_rss:maeum": 0,
-  "youtube_api:maeum": "videos HTTP 403",
+  "youtube_rss:maeum": 13,
+  "youtube_api:maeum": "channels HTTP 403",
   "instagram_graph": 25,
-  "ledger": 28
+  "ledger": 29
  }
 }
