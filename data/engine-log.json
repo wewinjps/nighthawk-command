@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T14:20:15+09:00",
+  "updated_at": "2026-12-22T14:20:27+09:00",
   "items": [
+    {
+      "at": "2026-12-22T14:20:27+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 12205,
+      "err": "보안 위반:개인정보 · 카드번호,의심 URL · 비암호화(http)",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-22T14:20:15+09:00",
       "engine": "gemini-gemma-4-26b",
@@ -3589,15 +3598,6 @@
       "engine": "gemini-flash-lite-latest",
       "ok": true,
       "ms": 531,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T16:50:52+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 465,
       "err": "",
       "quality": "",
       "stage": "gen"
