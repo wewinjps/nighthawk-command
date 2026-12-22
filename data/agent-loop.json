@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T00:23:20+09:00",
+ "updated_at": "2026-12-23T00:44:49+09:00",
  "run": {
-  "id": "51093314495",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51093314495",
+  "id": "51097913021",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51097913021",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,40 +17,49 @@
   "attempted": 1,
   "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
-  "closed": 41
+  "still_open": 1,
+  "closed": 40
  },
  "attempts": [
   {
-   "id": "pp-20261223-0002-coup-0-12230000",
+   "id": "pp-20261223-0042-coup-0-12230000",
    "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
-   "before": 84,
-   "after": 88,
-   "retries": 3,
-   "outcome": "재시도 상한(3회) — 보류",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-35-flash-lite · 검증 gemini-flash-lite-latest · 85→90"
    ],
    "missing": [
-    "본문 900자 미만(746자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
+    "제휴 포맷 미달 — 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
+    "critic_engine": "gemini-35-flash-lite",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 85,
+    "score_after": 90,
+    "gain": 5,
     "revised": true,
-    "ms": 13766
+    "ms": 91409
    }
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "pp-20261223-0042-coup-0-12230000",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "why": "제휴 포맷 미달 — 섹션 제목"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
@@ -367,7 +376,8 @@
   "pp-20261221-0103-affi-0-12210142": 3,
   "pp-20261222-0009-coup-0-12220008": 7,
   "pp-20261222-0112-affi-0-12220151": 2,
-  "pp-20261223-0002-coup-0-12230000": 3
+  "pp-20261223-0002-coup-0-12230000": 3,
+  "pp-20261223-0042-coup-0-12230000": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -431,5 +441,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 13.8
+ "secs": 91.5
 }
