@@ -1865,12 +1865,29 @@ def main() -> int:
                             for sc in (ch.get("scripts") or []) for s in (sc.get("slides") or []))
                  for k, ch in channels().items()}
         alltext = "".join(texts.values()) + "가나다라마바사아자차카타파하0123456789"
+        latin_text = "".join(c for c in alltext if ord(c) < 0x2E80)
+        used_fonts = set()
+        for ch in channels().values():
+            th = ch.get("theme") or {}
+            used_fonts.add(th.get("font_head", "NanumGothic-Bold"))
+            used_fonts.add(th.get("font_body", "NanumGothic-Regular"))
         rows = []
         for name in sorted({os.path.splitext(f)[0] for f in os.listdir(FONTS) if f.endswith((".ttf", ".otf"))}):
             miss = font_coverage(alltext, name)
-            rows.append({"font": name, "missing": "".join(miss)[:20], "ok": not miss})
-        print(json.dumps({"fonts": rows, "ok": all(r["ok"] for r in rows)}, ensure_ascii=False, indent=1))
-        return 0 if all(r["ok"] for r in rows) else 1
+            # 한글 글리프가 아예 없는 영문 전용 번들 폰트(LiberationSerif — 영어 고서 조판용)는
+            # 유튜브 4채널 렌더에 쓰지 않으므로 라틴 문자·숫자 커버리지만 확인한다.
+            # (2026-12-23: 한글 커버리지 검사에 걸려 유튜브 워크플로가 통째로 죽던 것 수정)
+            latin_only = bool(miss) and name not in used_fonts and bool(font_coverage("가나", name))
+            if latin_only:
+                miss_en = font_coverage(latin_text, name)
+                rows.append({"font": name, "scope": "latin", "latin_only": True,
+                             "missing": "".join(miss_en)[:20], "ok": not miss_en})
+            else:
+                rows.append({"font": name, "scope": "all", "used_by_yt": name in used_fonts,
+                             "missing": "".join(miss)[:20], "ok": not miss})
+        ok = all(r["ok"] for r in rows)
+        print(json.dumps({"fonts": rows, "ok": ok}, ensure_ascii=False, indent=1))
+        return 0 if ok else 1
 
     if a.status:
         print(json.dumps(status(), ensure_ascii=False, indent=1)[:4000])
