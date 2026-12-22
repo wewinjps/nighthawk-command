@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T19:57:29+09:00",
+  "updated_at": "2026-12-22T20:02:22+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -32,7 +32,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -483.2,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -64,7 +64,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -888.4,
-        "rank": 23,
+        "rank": 24,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -835.1,
-        "rank": 21,
+        "rank": 22,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -750.8,
-        "rank": 20,
+        "rank": 21,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -298,7 +298,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -877.1,
-        "rank": 22,
+        "rank": 23,
         "speed_ms": 10329,
         "actor": "나이트",
         "made_by": "나이트",
@@ -464,9 +464,9 @@
         "probe_ms": 2391,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -940.7,
-        "rank": 24,
+        "health": "불안정",
+        "score": -340.7,
+        "rank": 17,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -594,7 +594,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -592.0,
-        "rank": 19,
+        "rank": 20,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -364.9,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1075,6 +1075,7 @@
         "aurora-gateway",
         "openrouter-nemotron35-lightning",
         "gemini-38-flash",
+        "openrouter-lfm3",
         "openrouter-muse-ember",
         "groq-gptoss-20b",
         "openrouter-nemotron35-vl",
@@ -1082,7 +1083,6 @@
         "groq-gptoss-120b",
         "gemini-flash-latest",
         "groq-gptoss-safeguard",
-        "openrouter-lfm3",
         "cf-llama33-70b",
         "openrouter-flint",
         "openrouter-auto-free",
@@ -1098,7 +1098,6 @@
         "groq-gptoss-20b",
         "groq-gptoss-120b",
         "groq-gptoss-safeguard",
-        "openrouter-lfm3",
         "cf-llama33-70b",
         "openrouter-auto-free",
         "openrouter-nemotron3-ultra"
@@ -1110,9 +1109,9 @@
           "gemini-31-flash-lite",
           "cf-llama31-8b",
           "openrouter-nemotron3-nano",
+          "openrouter-lfm3",
           "groq-gptoss-20b",
-          "groq-gptoss-safeguard",
-          "openrouter-lfm3"
+          "groq-gptoss-safeguard"
         ],
         "2": [
           "aurora-gateway",
@@ -1158,9 +1157,9 @@
           "cf-llama31-8b",
           "openrouter-nemotron3-nano",
           "openrouter-nemotron35-lightning",
+          "openrouter-lfm3",
           "groq-gptoss-20b",
           "groq-gptoss-safeguard",
-          "openrouter-lfm3",
           "openrouter-auto-free",
           "groq-allam-2-7b"
         ],
@@ -1173,7 +1172,7 @@
         "ms": 568
       },
       "avg_success_rate": 0.316,
-      "healthy": 14,
+      "healthy": 15,
       "live": 24,
       "top5": [
         {
@@ -1211,7 +1210,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T19:57:29+09:00",
+    "updated_at": "2026-12-22T20:02:22+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1441,7 +1440,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T19:57:29+09:00",
+    "at": "2026-12-22T20:02:22+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1456,7 +1455,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
