@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T00:34:56+09:00",
+ "updated_at": "2026-12-23T00:42:58+09:00",
  "day": "2026-12-23",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -349,12 +349,12 @@
    "label": "Telegraph(무료 공개)",
    "daily": 5,
    "gap_min": 20,
-   "used": 0,
-   "remain": 5,
+   "used": 1,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 10,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "01:02",
+   "blocked": "간격 대기 — 01:02 이후 가능(최소 20분)",
    "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회",
    "owner": "faith",
    "owner_name": "믿음",
@@ -383,12 +383,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 0,
-   "remain": 6,
+   "used": 1,
+   "remain": 5,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:38",
+   "blocked": "간격 대기 — 02:38 이후 가능(최소 120분)",
    "why": "1일 6건(대표 승인 2026-12-13) · 최소 2시간 간격(2026-12-14) · 같은 본문 2회 게시 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -427,7 +427,7 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 0
+   "queued": 1
   },
   {
    "key": "digital",
@@ -441,7 +441,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 9,
-   "used": 0,
+   "used": 1,
    "daily": 23
   },
   {
@@ -449,7 +449,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 1,
+   "used": 2,
    "daily": 32
   },
   {
@@ -471,16 +471,28 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 0,
+  "pending": 1,
   "done": 1,
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 1,
+ "today_used": 3,
  "today_cap": 70,
  "channels": 23,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-23T00:42:16+09:00",
+   "key": "telegraph",
+   "id": "fb-affiliate-guide-12230028",
+   "url": "https://telegra.ph/쿠팡파트너스-처음-시작--고지-문구부터-첫-링크까지-12-22"
+  },
+  {
+   "at": "2026-12-23T00:38:20+09:00",
+   "key": "facebook",
+   "id": "maeum:mb-richdad-1214-27",
+   "url": "https://www.facebook.com/1507113559152434_122107624065581643"
+  },
   {
    "at": "2026-12-23T00:17:00+09:00",
    "key": "instagram",
