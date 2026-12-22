@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T01:20:45+09:00",
+  "updated_at": "2026-12-23T01:30:25+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -161,8 +161,8 @@
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 187.5,
-        "rank": 11,
+        "score": 37.5,
+        "rank": 12,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -852,7 +852,7 @@
         "probe_ok": false,
         "health": "쿨다운",
         "score": 71.6,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1067,8 +1067,8 @@
       "order": [
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
-        "gemini-35-flash-lite",
         "cf-llama31-8b",
+        "gemini-35-flash-lite",
         "gemini-38-flash",
         "cf-llama33-70b",
         "aurora-gateway",
@@ -1106,8 +1106,8 @@
         "1": [
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
-          "gemini-35-flash-lite",
           "cf-llama31-8b",
+          "gemini-35-flash-lite",
           "openrouter-nemotron3-nano",
           "groq-gptoss-20b",
           "groq-gptoss-safeguard",
@@ -1147,8 +1147,8 @@
         "light": [
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
-          "gemini-35-flash-lite",
           "cf-llama31-8b",
+          "gemini-35-flash-lite",
           "aurora-gateway",
           "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-nano",
@@ -1188,16 +1188,16 @@
           "rate": 0.813
         },
         {
-          "key": "gemini-35-flash-lite",
-          "score": 187.5,
-          "ms": 8421,
-          "rate": 0.609
-        },
-        {
           "key": "cf-llama31-8b",
           "score": 71.6,
           "ms": 568,
           "rate": 1.0
+        },
+        {
+          "key": "gemini-35-flash-lite",
+          "score": 37.5,
+          "ms": 8421,
+          "rate": 0.609
         },
         {
           "key": "gemini-38-flash",
@@ -1210,7 +1210,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-23T01:20:45+09:00",
+    "updated_at": "2026-12-23T01:30:25+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1263,27 +1263,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+      "at": "2026-12-23T01:21:48+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
+      "pool_count": 7,
+      "fused_by": {
+        "key": "gemini-flash-lite-latest"
+      },
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 5777,
-      "chars": null,
-      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+      "ms": 11309,
+      "chars": 1228,
+      "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 2497
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 5718
+          "ms": 2424
         }
       ]
     },
@@ -1435,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-23T01:20:45+09:00",
+    "at": "2026-12-23T01:30:26+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1451,7 +1448,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1800,10 +1797,7 @@
   "content": {
     "total": 3,
     "by_category": {
-      "storefront": 2,
-      "coupang": 1,
-      "growth": 1,
-      "total": 4
+      "total": 0
     }
   },
   "rules": [
