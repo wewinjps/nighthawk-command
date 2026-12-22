@@ -1,7 +1,88 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T08:17:10+09:00",
+  "updated_at": "2026-12-23T08:17:45+09:00",
   "items": [
+    {
+      "at": "2026-12-23T08:17:45+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 1693,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:44+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 93,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:44+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 613,
+      "err": "너무 짧음(436자)",
+      "quality": "너무 짧음(436자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:43+09:00",
+      "engine": "openrouter-nemotron3-nano",
+      "ok": false,
+      "ms": 115,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:43+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 107,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:43+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 2449,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:41+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 3323,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:40+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 1255,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T08:17:39+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 1360,
+      "err": "현실성 미달:overpromise",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-23T08:17:10+09:00",
       "engine": "openrouter-nemotron3-ultra",
@@ -3517,87 +3598,6 @@
       "engine": "aurora-gateway",
       "ok": true,
       "ms": 3226,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T08:30:41+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 4305,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T08:30:36+09:00",
-      "engine": "aurora-gateway",
-      "ok": false,
-      "ms": 20262,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T08:30:16+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": false,
-      "ms": 448,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:42:58+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 3452,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:42:51+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 4797,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:42:45+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 18720,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:30:43+09:00",
-      "engine": "gemini-flash-latest",
-      "ok": true,
-      "ms": 26997,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:21:44+09:00",
-      "engine": "aurora-gateway",
-      "ok": false,
-      "ms": 6076,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-22T07:21:35+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 13032,
       "err": "",
       "quality": "ok",
       "stage": "gen"
