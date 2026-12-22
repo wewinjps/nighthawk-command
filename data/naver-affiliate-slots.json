@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "brand": "꿀팁노트",
+ "channel": "naver",
+ "programs": ["naver_shopping_connect", "naver_adpost"],
+ "status": "slots_ready_login_pending",
+ "updated_at": "2026-12-23T08:20:00+09:00",
+ "hub_url": "https://wewinjps.github.io/captain-command/links/",
+ "account": {
+  "login_saved": "vault naver.com",
+  "login_state": "captcha_pending",
+  "verified": false,
+  "note": "2026-12-23 08:06 KST 네이버 보안 캡차(가상 영수증) 대기 — 대표가 원격 화면에서 직접 통과 후 로그인. 로그인 전까지 쇼핑 커넥트·애드포스트 내부 상태는 확인하지 않았다."
+ },
+ "disclosure": {
+  "shopping_connect": "이 페이지의 제휴 링크를 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다. 네이버 쇼핑 커넥트 활동의 일환입니다.",
+  "adpost": "본문·블로그에 게재된 광고 수익은 네이버 애드포스트를 통해 정산됩니다."
+ },
+ "rules": [
+  "실제 발급된 네이버 쇼핑 커넥트 제휴 링크(또는 공식 단축 링크)만 url 에 넣는다 — 추정·복제·임의 링크 생성 금지.",
+  "status=empty 인 슬롯은 url·title·price 모두 null 로 두고 화면에 노출하지 않는다.",
+  "status=verified 로 바꾸려면 url + verified_at + evidence(발급 화면 캡처 등)가 있어야 한다.",
+  "id 는 재사용·재번호 금지 — 쿠팡 링크 허브(items.json 1~18)와 겹치지 않게 nv- 접두를 쓴다.",
+  "네이버 블로그 자동 포스팅은 하지 않는다 — 대표가 '버드'로 직접 작성. 이 파일은 링크 데이터만 보관한다.",
+  "애드포스트는 블로그 미디어 등록·심사 상태만 기록한다 — 자동 결제·클릭 유도 문구 금지.",
+  "input(발급 링크) 확인 전에는 어떤 화면·상품 카드에도 네이버 상품을 노출하지 않는다."
+ ],
+ "slots": [
+  {"id": "nv-01", "code": "N01", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-02", "code": "N02", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-03", "code": "N03", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-04", "code": "N04", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-05", "code": "N05", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-06", "code": "N06", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-07", "code": "N07", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-08", "code": "N08", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-09", "code": "N09", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-10", "code": "N10", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-11", "code": "N11", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"},
+  {"id": "nv-12", "code": "N12", "program": "naver_shopping_connect", "status": "empty", "category": null, "title": null, "full_title": null, "hook": null, "price": null, "original_price": null, "discount_pct": null, "url": null, "image": null, "keywords": [], "hashtags": [], "verified_at": null, "evidence": null, "note": "빈 슬롯 — 쇼핑 커넥트 링크 발급 후 채운다"}
+ ],
+ "adpost": {
+  "status": "email_key_received_login_pending",
+  "email_verified": false,
+  "media": [],
+  "note": "2026-12-22 21:39 Gmail로 네이버 애드포스트 메일 인증키 메일 수신 — 인증 완료 여부는 로그인 캡차 통과 후 확인. 블로그 글 자동 발행·광고 클릭 유도 금지."
+ },
+ "counts": {"slots_total": 12, "slots_empty": 12, "slots_verified": 0}
+}
