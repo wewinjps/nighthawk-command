@@ -1,31 +1,9 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-22T12:12:18+09:00 · 대기 22건 (최근 40건 표시)
+- 갱신: 2026-12-22T14:12:55+09:00 · 대기 30건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
-
-### [쿠팡 꿀템 09번] 센트룸 실버 우먼 50+ 200정
-- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/09-01_centrum_silver_women_9x16.mp4
-- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
-```
-(AI활용) 👆<9번>검색👆 센트룸 실버 우먼 50+ 200정 1정당 157원 [광고] AI 생성 미디어 포함 #건강 #영양제 #멀티비타민 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
-👆<9번>검색👆 프로필 링크에서 바로 확인!
-🔗 https://wewinjps.github.io/captain-command/links/?q=9
-이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-```
-
-### [쿠팡 꿀템 10번] 닥터스베스트 비타민 D3 5000IU 360정
-- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/10-01_doctors_best_vitamin_d3_9x16.mp4
-- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
-```
-(AI활용) 👆<10번>검색👆 닥터스베스트 비타민 D3 360정 1정당 37원 [광고] AI 생성 미디어 포함 #건강 #비타민D #영양제 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
-👆<10번>검색👆 프로필 링크에서 바로 확인!
-🔗 https://wewinjps.github.io/captain-command/links/?q=10
-이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-```
 
 ### [쿠팡 꿀템 11번] 솔가 마그네슘 + 비타민B6 100정
 - 게시 화면: https://www.tiktok.com/tiktokstudio/upload
@@ -115,6 +93,28 @@
 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 ```
 
+### 3 a.m. — When Sleep Won't Come
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-01-ylio66yzhso.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 대가성 고지 확인 → 게시. (TikTok Content Posting API 는 개발자 앱 심사·감사 통과 후에만 자동 게시 가능)
+```
+3 a.m. — When Sleep Won't Come
+
+#sleepmusic #ambient #calmmusic #focusmusic #healing
+🔗 플레이리스트·전곡 듣기는 프로필 링크에 모아뒀어요 → https://litt.ly/moneyarchivelab
+```
+
+### 월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-richdad-1214-44-rfelxfr-3ky.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 대가성 고지 확인 → 게시. (TikTok Content Posting API 는 개발자 앱 심사·감사 통과 후에만 자동 게시 가능)
+```
+월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+
+#부자아빠가난한아빠 #로버트기요사키 #경제도서 #재테크 #자산과부채
+🔗 전자책·고서 오디오북는 프로필 링크에 모아뒀어요 → https://litt.ly/moneyarchivelab
+```
+
 ## X(트위터)
 
 ### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
@@ -125,6 +125,28 @@
 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
 
 #Shorts #비폭력대화 #마샬로젠버그
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 3 a.m. — When Sleep Won't Come
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-01-ylio66yzhso.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+3 a.m. — When Sleep Won't Come
+
+#sleepmusic #ambient #calmmusic
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-richdad-1214-44-rfelxfr-3ky.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+
+#부자아빠가난한아빠 #로버트기요사키 #경제도서
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
@@ -141,6 +163,28 @@
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
+### 3 a.m. — When Sleep Won't Come
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-01-ylio66yzhso.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+3 a.m. — When Sleep Won't Come
+
+#sleepmusic #ambient #calmmusic #focusmusic
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-richdad-1214-44-rfelxfr-3ky.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+
+#부자아빠가난한아빠 #로버트기요사키 #경제도서 #재테크
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
 ## Pinterest 핀(9:16)
 
 ### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
@@ -151,6 +195,30 @@
 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
 
 #Shorts #비폭력대화 #마샬로젠버그 #대화법 #갈등해결 #관계심리학 #책스타그램 #책추천 #북스타그램 #독서
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 3 a.m. — When Sleep Won't Come
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-01-ylio66yzhso.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+3 a.m. — When Sleep Won't Come
+
+#sleepmusic #ambient #calmmusic #focusmusic #healing #shorts #수면음악 #힐링음악 #ambientmusic #relaxing
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-richdad-1214-44-rfelxfr-3ky.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+월급이 오르는데 왜 더 가난해질까요 — 부자 아빠 가난한 아빠 | Why does getting a raise make you poorer?
+
+#부자아빠가난한아빠 #로버트기요사키 #경제도서 #재테크 #자산과부채 #도서리뷰 #Shorts #책추천 #북스타그램 #독서
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
