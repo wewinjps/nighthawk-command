@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T00:44:49+09:00",
+ "updated_at": "2026-12-23T00:54:34+09:00",
  "run": {
-  "id": "51097913021",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51097913021",
+  "id": "51100173691",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51100173691",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -24,40 +24,44 @@
   {
    "id": "pp-20261223-0042-coup-0-12230000",
    "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
-   "before": 92,
-   "after": 92,
-   "retries": 1,
+   "before": 90,
+   "after": 87,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-35-flash-lite · 검증 gemini-flash-lite-latest · 85→90"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · —→100"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "본문 1200자 미만(968자)",
+    "소제목·단계 구분 없음",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-35-flash-lite",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 85,
-    "score_after": 90,
-    "gain": 5,
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": null,
+    "score_after": 100,
+    "gain": null,
     "revised": true,
-    "ms": 91409
+    "ms": 8340
    }
   }
  ],
  "open": [
   {
    "id": "pp-20261223-0042-coup-0-12230000",
-   "after": 92,
-   "retries": 1,
+   "after": 87,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "본문 1200자 미만(968자)",
+    "소제목·단계 구분 없음",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
    ],
-   "why": "제휴 포맷 미달 — 섹션 제목"
+   "why": "본문 1200자 미만(968자), 소제목·단계 구분 없음, 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목"
   }
  ],
  "closed": [
@@ -377,7 +381,7 @@
   "pp-20261222-0009-coup-0-12220008": 7,
   "pp-20261222-0112-affi-0-12220151": 2,
   "pp-20261223-0002-coup-0-12230000": 3,
-  "pp-20261223-0042-coup-0-12230000": 1
+  "pp-20261223-0042-coup-0-12230000": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -411,9 +415,9 @@
    "last": "2026-12-15T15:39:02+09:00"
   },
   "소제목·단계 구분 없음": {
-   "count": 18,
+   "count": 19,
    "first": "2026-12-17T07:09:06+09:00",
-   "last": "2026-12-21T00:50:07+09:00"
+   "last": "2026-12-23T00:54:34+09:00"
   },
   "본문 1200자 미만(1159자)": {
    "count": 16,
@@ -441,5 +445,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 91.5
+ "secs": 8.4
 }
