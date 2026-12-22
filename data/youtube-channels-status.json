@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-22T19:42:03+09:00",
+ "updated_at": "2026-12-23T08:20:52+09:00",
  "channels": {
   "haebom_studio": {
    "name": "Haebom Studio",
@@ -13,14 +13,10 @@
     "weekly_slots 없음"
    ],
    "contains_synthetic_media": true,
-   "authorized": true,
-   "state": "연결됨",
-   "token_channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
-   "token_channel_title": "Haebom Studio",
-   "subscribers": "3",
-   "videos": "63",
-   "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg",
-   "need": ""
+   "authorized": false,
+   "state": "토큰 오류",
+   "error": "채널 조회 HTTP 403 {'error': {'code': 403, 'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'e",
+   "channel_id": "UC1aFEGEGIhqMEPNaHsW4egg"
   },
   "happytree_music": {
    "name": "해피트리Music",
@@ -31,14 +27,10 @@
    "weekly_slots_ok": true,
    "weekly_slots_problems": [],
    "contains_synthetic_media": true,
-   "authorized": true,
-   "state": "연결됨",
-   "token_channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
-   "token_channel_title": "해피트리Music",
-   "subscribers": "80",
-   "videos": "21",
-   "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g",
-   "need": ""
+   "authorized": false,
+   "state": "토큰 오류",
+   "error": "채널 조회 HTTP 403 {'error': {'code': 403, 'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'e",
+   "channel_id": "UC4cQt1L8MTdHUtU_gUlVC1g"
   },
   "elysian": {
    "name": "Elysian Healing Music",
@@ -65,17 +57,13 @@
     "weekly_slots 없음"
    ],
    "contains_synthetic_media": true,
-   "authorized": true,
-   "state": "연결됨",
-   "token_channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw",
-   "token_channel_title": "마음백과",
-   "subscribers": "0",
-   "videos": "12",
-   "channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw",
-   "need": ""
+   "authorized": false,
+   "state": "토큰 오류",
+   "error": "채널 조회 HTTP 403 {'error': {'code': 403, 'message': 'The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.', 'e",
+   "channel_id": "UCG81Uwh3Yx_fMdt6AdCYqmw"
   }
  },
- "ready": 3,
+ "ready": 0,
  "total": 4,
  "rule": "업로드는 채널별 토큰이 있어야 한다. 토큰이 없는 채널은 '무엇이 필요한지'만 남기고 아무 것도 올리지 않는다(조용한 실패 없음). AI 생성물은 업로드 때 status.containsSyntheticMedia=True 를 항상 보낸다."
 }
