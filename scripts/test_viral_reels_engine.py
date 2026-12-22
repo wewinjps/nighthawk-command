@@ -34,6 +34,33 @@ KST = timezone(timedelta(hours=9))
 FAILS: list[str] = []
 
 
+PINNED_TOP50_THEMES = ("health", "selfhelp", "money", "ai", "business", "cooking")
+
+
+def pinned_top50():
+    """실시간 TOP50 상위 테마가 시간마다 바뀌어도 시험 결과는 같아야 한다.
+
+    2026-12-21: health 가 7위로 밀려 점수 시험이 preflight 를 막음 → 고정.
+    2026-12-23: TOP50 상위 6개가 fiction·health·kids 로 바뀌어 '게이트 통과 주제 6개(<7)' 로
+    preflight(=오토파일럿 전체)가 또 막힘 → 주제 은행·생성 시험도 같은 고정 테마로 검사한다.
+    (실제 TOP50 게이트 allowed() 코드는 그대로 돌린다 — 데이터만 고정)
+    """
+    import top50 as T50
+
+    class _Pin:
+        def __enter__(self):
+            self._orig = T50.load
+            T50.load = lambda force=False: {"themes": [{"id": t, "count": 5} for t in PINNED_TOP50_THEMES],
+                                            "items": []}
+            return T50
+
+        def __exit__(self, *exc):
+            T50.load = self._orig
+            return False
+
+    return _Pin()
+
+
 def ok(cond: bool, msg: str) -> None:
     print(("  ✅ " if cond else "  ❌ ") + msg)
     if not cond:
@@ -86,7 +113,8 @@ def test_library(V) -> None:
         if not SG.scan(txt)["ok"] or not CP.promo_block(txt)[0]:
             bad.append(t["id"])
     ok(not bad, f"주제 문안 보안·정책 위반 0건 (위반 {bad})")
-    elig = V.eligible_topics(tdoc)
+    with pinned_top50():
+        elig = V.eligible_topics(tdoc)
     ok(len(elig) >= 7, f"TOP50 게이트 통과 주제 {len(elig)}개 (7개 이상)")
 
 
@@ -97,11 +125,7 @@ def test_score_gate(V, lib) -> None:
     # TOP50 상위 6개 테마가 시간마다 바뀌면 '건강·수면' 훅이 하드 게이트에서 끊겨
     # 회차 preflight 가 통째로 막힌다(2026-12-21 실측: health 가 7위로 밀려 2회 연속 차단).
     # 이 시험 동안만 테마 목록을 고정한다(실제 TOP50 게이트 자체는 그대로 동작).
-    import top50 as T50
-    _orig_load = T50.load
-    T50.load = lambda force=False: {"themes": [{"id": t, "count": 5} for t in
-                                                ("health", "selfhelp", "money", "ai", "business", "cooking")], "items": []}
-    try:
+    with pinned_top50():
         strong = V.score_hook_text("3가지, 수면 루틴. 마지막이 제일 중요합니다")
         weak = V.score_hook_text("안녕하세요 오늘은 수면에 대해 알아볼게요")
         ok(strong["total"] >= V.PASS_SCORE and strong["verdict"] == "pass",
@@ -117,14 +141,11 @@ def test_score_gate(V, lib) -> None:
                                              {"date": "2026-12-22", "time": "12:30", "platform": "youtube_shorts"}),
                            lib["by_id"]["HF18"], {},  "")
         ok(g["hard_ok"] and g["total"] >= V.PASS_SCORE, f"정상 생성 대본 통과 ({g['total']}점)")
-    finally:
-        T50.load = _orig_load
 
 
 def test_generation_and_hard_gates(V, lib, tmp) -> None:
     print("[3] 대본 생성 · 하드 게이트")
     tdoc = V.load_topics()
-    elig = V.eligible_topics(tdoc)
     import security_gate as SG
     import content_policy as CP
     import autopilot_sync as A
@@ -132,63 +153,65 @@ def test_generation_and_hard_gates(V, lib, tmp) -> None:
             "scheduled_at": "2026-12-22T12:30:00+09:00"}
     passed, generated = 0, 0
     bad = []
-    for t in elig[:6]:
-        res = V.generate_for_slot(dict(slot, topic_id=t["id"]), {}, lib)
-        if not res.get("ok"):
-            continue
-        passed += 1
-        sc = res["script"]
-        generated += 1
-        txt = sc["full_text"]
-        if not SG.scan(txt)["ok"] or not CP.promo_block(txt)[0]:
-            bad.append((t["id"], "보안/정책"))
-        if any(w in txt for w in A.BANNED):
-            bad.append((t["id"], "금칙어"))
-        if sc["hook"] not in sc["beats"][0]["line"]:
-            bad.append((t["id"], "첫 비트≠훅"))
-        if str(len(sc["facts"])) not in sc["promise"] and f"{len(sc['facts'])}가지" not in sc["promise"]:
-            bad.append((t["id"], "개수 불일치"))
-        if sc["originality"].get("copied") is not False:
-            bad.append((t["id"], "복제 표시"))
-        if res["gate"]["verdict"] != "pass" or res["gate"]["total"] < V.PASS_SCORE:
-            bad.append((t["id"], "미달인데 채택"))
-        if V._syll(sc["hook"]) > 40:
-            bad.append((t["id"], "훅 40자 초과"))
-    ok(passed >= 5, f"주제 6개 중 {passed}개 게이트 통과 대본 생성")
-    ok(not bad, f"생성 대본 품질 위반 0건 (위반 {bad})")
+    with pinned_top50():
+        elig = V.eligible_topics(tdoc)
+        for t in elig[:6]:
+            res = V.generate_for_slot(dict(slot, topic_id=t["id"]), {}, lib)
+            if not res.get("ok"):
+                continue
+            passed += 1
+            sc = res["script"]
+            generated += 1
+            txt = sc["full_text"]
+            if not SG.scan(txt)["ok"] or not CP.promo_block(txt)[0]:
+                bad.append((t["id"], "보안/정책"))
+            if any(w in txt for w in A.BANNED):
+                bad.append((t["id"], "금칙어"))
+            if sc["hook"] not in sc["beats"][0]["line"]:
+                bad.append((t["id"], "첫 비트≠훅"))
+            if str(len(sc["facts"])) not in sc["promise"] and f"{len(sc['facts'])}가지" not in sc["promise"]:
+                bad.append((t["id"], "개수 불일치"))
+            if sc["originality"].get("copied") is not False:
+                bad.append((t["id"], "복제 표시"))
+            if res["gate"]["verdict"] != "pass" or res["gate"]["total"] < V.PASS_SCORE:
+                bad.append((t["id"], "미달인데 채택"))
+            if V._syll(sc["hook"]) > 40:
+                bad.append((t["id"], "훅 40자 초과"))
+        ok(passed >= 5, f"주제 6개 중 {passed}개 게이트 통과 대본 생성")
+        ok(not bad, f"생성 대본 품질 위반 0건 (위반 {bad})")
 
-    # 하드 게이트: 개인정보(근무 매장) · 금칙어 · 인사 도입부
-    base = V.generate_script(tdoc["by_id"]["health-01"], lib["by_id"]["HF18"], slot)
-    dirty = copy.deepcopy(base)
-    dirty["full_text"] = dirty["full_text"] + "\n그린마트 점장이 알려줍니다."
-    ok(not V.score_script(dirty, lib["by_id"]["HF18"], {}, "")["hard_ok"], "개인 생활 키워드(그린마트) → 하드 탈락")
-    dirty2 = copy.deepcopy(base)
-    dirty2["full_text"] = dirty2["full_text"] + "\n수익 보장 되는 방법"
-    ok(not V.score_script(dirty2, lib["by_id"]["HF18"], {}, "")["hard_ok"], "금칙어(수익 보장) → 하드 탈락")
-    dirty3 = copy.deepcopy(base)
-    dirty3["hook"] = "안녕하세요 오늘은 수면 루틴 3가지 알려드릴게요"
-    dirty3["full_text"] = dirty3["hook"] + "\n" + dirty3["full_text"]
-    g3 = V.score_script(dirty3, lib["by_id"]["HF18"], {}, "")
-    ok(g3["verdict"] != "pass", f"인사 도입부 훅 → 통과 불가 ({g3['total']}점 {g3['verdict']})")
+        # 하드 게이트: 개인정보(근무 매장) · 금칙어 · 인사 도입부
+        base = V.generate_script(tdoc["by_id"]["health-01"], lib["by_id"]["HF18"], slot)
+        dirty = copy.deepcopy(base)
+        dirty["full_text"] = dirty["full_text"] + "\n그린마트 점장이 알려줍니다."
+        ok(not V.score_script(dirty, lib["by_id"]["HF18"], {}, "")["hard_ok"], "개인 생활 키워드(그린마트) → 하드 탈락")
+        dirty2 = copy.deepcopy(base)
+        dirty2["full_text"] = dirty2["full_text"] + "\n수익 보장 되는 방법"
+        ok(not V.score_script(dirty2, lib["by_id"]["HF18"], {}, "")["hard_ok"], "금칙어(수익 보장) → 하드 탈락")
+        dirty3 = copy.deepcopy(base)
+        dirty3["hook"] = "안녕하세요 오늘은 수면 루틴 3가지 알려드릴게요"
+        dirty3["full_text"] = dirty3["hook"] + "\n" + dirty3["full_text"]
+        g3 = V.score_script(dirty3, lib["by_id"]["HF18"], {}, "")
+        ok(g3["verdict"] != "pass", f"인사 도입부 훅 → 통과 불가 ({g3['total']}점 {g3['verdict']})")
 
-    # 생성 결과를 임시 큐에 저장해 대기열 카드 형식 검증
-    with TempPaths(V, tmp) as tp:
-        res = V.generate_for_slot(dict(slot, topic_id=elig[0]["id"]), {}, lib)
-        sc = res["script"]
-        it = V.pending_item(sc, dict(slot, hook_score=res["gate"]["total"]))
-        vok, vwhy = V.validate_pending_item(it)
-        ok(vok, f"발행 대기 카드 형식 통과 — {vwhy}")
-        import social_dispatch as SD
-        hook, _ = SD._hook(it)
-        ok(hook == sc["hook"], "social_dispatch 가 한 줄 소구(훅)를 그대로 읽음")
-        cap = SD._caption(it, "youtube")
-        norm = lambda x: " ".join(str(x).split())  # noqa: E731
-        ok(norm(cap).startswith(norm(sc["hook"])) and sc["hashtags"][0] in cap,
-           "social_dispatch 캡션 첫 줄 = 훅 · 해시태그 유지")
-        ok(it["platform_key"] == "youtube" and it["status"] == "대기", "유튜브 대기 카드(platform_key=youtube)")
-        e1 = V.enqueue_pending(sc, dict(slot, hook_score=res["gate"]["total"]))
-        e2 = V.enqueue_pending(sc, dict(slot, hook_score=res["gate"]["total"]))
-        ok(e1.get("ok") and not e2.get("ok"), "대기열 입장 1회 · 중복 입장 차단")
+        # 생성 결과를 임시 큐에 저장해 대기열 카드 형식 검증
+        with TempPaths(V, tmp) as tp:
+            res = V.generate_for_slot(dict(slot, topic_id=elig[0]["id"]), {}, lib)
+            sc = res["script"]
+            it = V.pending_item(sc, dict(slot, hook_score=res["gate"]["total"]))
+            vok, vwhy = V.validate_pending_item(it)
+            ok(vok, f"발행 대기 카드 형식 통과 — {vwhy}")
+            import social_dispatch as SD
+            hook, _ = SD._hook(it)
+            ok(hook == sc["hook"], "social_dispatch 가 한 줄 소구(훅)를 그대로 읽음")
+            cap = SD._caption(it, "youtube")
+            norm = lambda x: " ".join(str(x).split())  # noqa: E731
+            ok(norm(cap).startswith(norm(sc["hook"])) and sc["hashtags"][0] in cap,
+               "social_dispatch 캡션 첫 줄 = 훅 · 해시태그 유지")
+            ok(it["platform_key"] == "youtube" and it["status"] == "대기", "유튜브 대기 카드(platform_key=youtube)")
+            e1 = V.enqueue_pending(sc, dict(slot, hook_score=res["gate"]["total"]))
+            e2 = V.enqueue_pending(sc, dict(slot, hook_score=res["gate"]["total"]))
+            ok(e1.get("ok") and not e2.get("ok"), "대기열 입장 1회 · 중복 입장 차단")
 
 
 def test_feedback(V, lib) -> None:
