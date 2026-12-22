@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-22T23:54:43+09:00",
- "day": "2026-12-22",
+ "generated_at": "2026-12-23T00:04:41+09:00",
+ "day": "2026-12-23",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
  "summary": {
   "echoes": 10,
-  "primary_mode": 5,
-  "spillover_mode": 5,
+  "primary_mode": 7,
+  "spillover_mode": 3,
   "auth_live": 5,
   "auth_mixed": 2,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 17,
+  "today_published": 0,
   "today_safe_cap": 70,
-  "today_remaining": 53,
-  "today_cap_pct": 24,
-  "today_live_remaining": 6,
+  "today_remaining": 70,
+  "today_cap_pct": 0,
+  "today_live_remaining": 23,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
@@ -52,16 +52,16 @@
     {
      "key": "youtube",
      "label": "유튜브(쇼츠 포함)",
-     "used": 1,
+     "used": 0,
      "cap": 1,
-     "remain": 0,
+     "remain": 1,
      "auth": "live",
      "auth_why": "Haebom Studio 연결됨(@@haebom.studio · 구독 3)",
      "auth_basis": "youtube-channels-status.json",
      "live": true,
-     "remain_live": 0,
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+     "remain_live": 1,
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(YouTube API)",
      "owner_name": "나이트호크"
@@ -120,16 +120,16 @@
     {
      "key": "instagram",
      "label": "인스타그램(릴스)",
-     "used": 3,
+     "used": 0,
      "cap": 3,
-     "remain": 0,
+     "remain": 3,
      "auth": "live",
      "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 0,
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
+     "remain_live": 3,
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
@@ -137,16 +137,16 @@
     {
      "key": "facebook",
      "label": "페이스북",
-     "used": 6,
+     "used": 0,
      "cap": 6,
-     "remain": 0,
+     "remain": 6,
      "auth": "live",
      "auth_why": "자동 발행 가동(Facebook 페이지)",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 0,
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+     "remain_live": 6,
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
@@ -187,16 +187,16 @@
     "Elysian Healing Music — YOUTUBE_REFRESH_TOKEN_ELYSIAN OAuth 1회 동의 필요",
     "TikTok — Content Posting API 감사 통과 + TIKTOK_ACCESS_TOKEN 필요"
    ],
-   "today_published": 10,
+   "today_published": 0,
    "daily_safe_cap": 16,
-   "cap_used_pct": 62,
-   "today_remaining_live": 2,
+   "cap_used_pct": 0,
+   "today_remaining_live": 12,
    "auth_status": "mixed",
    "auth_label": "일부 자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
    "active_mission": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
-   "reason": "주임무 자동 LIVE 채널 5곳에 오늘 여력 2건 남음 → 주임무 가동 중",
+   "reason": "주임무 자동 LIVE 채널 5곳에 오늘 여력 12건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -228,6 +228,13 @@
    "token_channels": 2,
    "live_remaining_channels": [
     {
+     "key": "youtube",
+     "label": "유튜브(쇼츠 포함)",
+     "used": 0,
+     "cap": 1,
+     "remain": 1
+    },
+    {
      "key": "youtube_happytree_music",
      "label": "유튜브(해피트리Music)",
      "used": 0,
@@ -240,6 +247,20 @@
      "used": 0,
      "cap": 1,
      "remain": 1
+    },
+    {
+     "key": "instagram",
+     "label": "인스타그램(릴스)",
+     "used": 0,
+     "cap": 3,
+     "remain": 3
+    },
+    {
+     "key": "facebook",
+     "label": "페이스북",
+     "used": 0,
+     "cap": 6,
+     "remain": 6
     }
    ]
   },
@@ -274,9 +295,9 @@
    ],
    "field_budget": {
     "key": "dawn",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 61,
    "total_label": "누적 출품 완료(제출 기준)",
@@ -302,7 +323,7 @@
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -454,11 +475,11 @@
    "field_budget": null,
    "total_published": 68,
    "total_label": "누적 점수화 기회(정예·승인 대기 포함)",
-   "today_outputs": 68,
+   "today_outputs": 0,
    "today_outputs_label": "오늘 스캔·점수화",
    "backlog": 30,
    "backlog_label": "정예 Queue",
-   "note": "정예 30 · 승인 대기 25 · 오늘 스캔 68건 · 자가 업그레이드 점수 79",
+   "note": "정예 30 · 승인 대기 25 · 오늘 스캔 0건 · 자가 업그레이드 점수 78",
    "evidence": [
     "revenue-centers.json",
     "upgrade-log.json",
@@ -472,10 +493,10 @@
    "today_remaining_live": 0,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
-   "active_mode": "secondary_spillover",
-   "mode_label": "부가임무 자동 전환",
-   "active_mission": "자가 업그레이드(upgrade-log) — 측정→자동 수리→자동 조정→기록",
-   "reason": "오늘 목표 30건 달성(68건) → 부가임무 자동 전환",
+   "active_mode": "primary",
+   "mode_label": "주임무 가동 중",
+   "active_mission": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -483,7 +504,7 @@
      "mission": "자가 업그레이드(upgrade-log) — 측정→자동 수리→자동 조정→기록",
      "kind": "internal",
      "evidence": "data/upgrade-log.json",
-     "state": "가동 중(자동 전환됨)"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 2,
@@ -491,7 +512,7 @@
      "mission": "오류 자동 수리·파이프 상태 점검 (pipeline-health·selfheal)",
      "kind": "internal",
      "evidence": "data/pipeline-health.json · data/selfheal.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 3,
@@ -499,7 +520,7 @@
      "mission": "AI 플랫폼 정책·약관 변화 감시 + 무료 키·엔진 상태 감시(429 라운드로빈·키 쿨다운)",
      "kind": "internal",
      "evidence": "data/engine-health.json · data/live-status.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
    "live_channels": 0,
@@ -538,17 +559,17 @@
    ],
    "field_budget": {
     "key": "daebbang",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 0,
    "total_label": "누적 B2B 리드",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(대빵)",
    "backlog": 0,
    "backlog_label": "대빵 대기 카드",
-   "note": "오늘 생산 6/6 · 발행 0 · 목록 0 · B2B 리드 0",
+   "note": "오늘 생산 1/6 · 발행 0 · 목록 0 · B2B 리드 0",
    "evidence": [
     "b2b-leads.json",
     "app-count.json",
@@ -567,7 +588,7 @@
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -612,17 +633,17 @@
    "channels_measured": [],
    "field_budget": {
     "key": "faith",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 19,
    "total_label": "누적 조달 기회(이 저장소 반영분)",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(믿음)",
    "backlog": 16,
    "backlog_label": "미검수 조달 기회",
-   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 6/6 · 발행 7",
+   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 1/6 · 발행 0",
    "evidence": [
     "revenue-centers.json",
     "app-count.json",
@@ -638,10 +659,10 @@
    "today_remaining_live": 0,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
-   "active_mode": "secondary_spillover",
-   "mode_label": "부가임무 자동 전환",
-   "active_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
-   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "active_mode": "primary",
+   "mode_label": "주임무 가동 중",
+   "active_mission": "나라장터·누리장터 입찰 기회 발굴·제안서 초안",
+   "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -649,7 +670,7 @@
      "mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
      "kind": "internal",
      "evidence": "data/opportunity-radar.json",
-     "state": "가동 중(자동 전환됨)"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 2,
@@ -657,7 +678,7 @@
      "mission": "2027 중기부·소셜벤처 요건 업데이트·증빙 체크리스트 갱신",
      "kind": "internal",
      "evidence": "data/revenue-centers.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 3,
@@ -665,7 +686,7 @@
      "mission": "타 에코 산출물 교차검수 — 팩트체크·보안·금칙어 0건 감사(믿음 AI)",
      "kind": "internal",
      "evidence": "data/three-gate.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
    "live_channels": 0,
@@ -687,14 +708,14 @@
     {
      "key": "telegraph",
      "label": "Telegraph(무료 공개)",
-     "used": 3,
+     "used": 0,
      "cap": 5,
-     "remain": 2,
+     "remain": 5,
      "auth": "live",
      "auth_why": "자동 발행 가동(가동)",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 2,
+     "remain_live": 5,
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -704,14 +725,14 @@
     {
      "key": "cloudflare_pages",
      "label": "Cloudflare Pages(무료 정적 블로그)",
-     "used": 3,
+     "used": 0,
      "cap": 5,
-     "remain": 2,
+     "remain": 5,
      "auth": "live",
      "auth_why": "자동 발행 가동(가동)",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 2,
+     "remain_live": 5,
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -721,16 +742,16 @@
     {
      "key": "devto",
      "label": "DEV.to",
-     "used": 1,
+     "used": 0,
      "cap": 1,
-     "remain": 0,
+     "remain": 1,
      "auth": "live",
      "auth_why": "자동 발행 가동(즉시 가동(키 불필요))",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 0,
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+     "remain_live": 1,
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(API)",
      "owner_name": "믿음"
@@ -908,17 +929,17 @@
    ],
    "field_budget": {
     "key": "nighthawk",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 57,
    "total_label": "누적 블로그·제휴 글(고유 URL)",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(나이트호크)",
    "backlog": 6,
    "backlog_label": "제휴 큐(Threads 1클릭·대기 카드)",
-   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 1건 · 오늘 생산 6/6",
+   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 1건 · 오늘 생산 1/6",
    "evidence": [
     "external-publish.json",
     "blogger-send.json",
@@ -933,16 +954,16 @@
     "Hashnode — HASHNODE_TOKEN·HASHNODE_PUBLICATION_ID",
     "네이버 블로그·티스토리·Medium — 피클 로그인 1클릭"
    ],
-   "today_published": 7,
+   "today_published": 0,
    "daily_safe_cap": 39,
-   "cap_used_pct": 18,
-   "today_remaining_live": 4,
+   "cap_used_pct": 0,
+   "today_remaining_live": 11,
    "auth_status": "mixed",
    "auth_label": "일부 자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
    "active_mission": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
-   "reason": "주임무 자동 LIVE 채널 4곳에 오늘 여력 4건 남음 → 주임무 가동 중",
+   "reason": "주임무 자동 LIVE 채널 4곳에 오늘 여력 11건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -976,16 +997,23 @@
     {
      "key": "telegraph",
      "label": "Telegraph(무료 공개)",
-     "used": 3,
+     "used": 0,
      "cap": 5,
-     "remain": 2
+     "remain": 5
     },
     {
      "key": "cloudflare_pages",
      "label": "Cloudflare Pages(무료 정적 블로그)",
-     "used": 3,
+     "used": 0,
      "cap": 5,
-     "remain": 2
+     "remain": 5
+    },
+    {
+     "key": "devto",
+     "label": "DEV.to",
+     "used": 0,
+     "cap": 1,
+     "remain": 1
     }
    ]
   },
@@ -1199,16 +1227,16 @@
   {
    "key": "youtube",
    "label": "유튜브(쇼츠 포함)",
-   "used": 1,
+   "used": 0,
    "cap": 1,
-   "remain": 0,
+   "remain": 1,
    "auth": "live",
    "auth_why": "Haebom Studio 연결됨(@@haebom.studio · 구독 3)",
    "auth_basis": "youtube-channels-status.json",
    "live": true,
-   "remain_live": 0,
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+   "remain_live": 1,
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(YouTube API)",
    "owner_name": "나이트호크",
@@ -1275,16 +1303,16 @@
   {
    "key": "instagram",
    "label": "인스타그램(릴스)",
-   "used": 3,
+   "used": 0,
    "cap": 3,
-   "remain": 0,
+   "remain": 3,
    "auth": "live",
    "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 0,
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
+   "remain_live": 3,
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
@@ -1294,16 +1322,16 @@
   {
    "key": "facebook",
    "label": "페이스북",
-   "used": 6,
+   "used": 0,
    "cap": 6,
-   "remain": 0,
+   "remain": 6,
    "auth": "live",
    "auth_why": "자동 발행 가동(Facebook 페이지)",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 0,
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+   "remain_live": 6,
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
@@ -1408,14 +1436,14 @@
   {
    "key": "telegraph",
    "label": "Telegraph(무료 공개)",
-   "used": 3,
+   "used": 0,
    "cap": 5,
-   "remain": 2,
+   "remain": 5,
    "auth": "live",
    "auth_why": "자동 발행 가동(가동)",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 2,
+   "remain_live": 5,
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1427,14 +1455,14 @@
   {
    "key": "cloudflare_pages",
    "label": "Cloudflare Pages(무료 정적 블로그)",
-   "used": 3,
+   "used": 0,
    "cap": 5,
-   "remain": 2,
+   "remain": 5,
    "auth": "live",
    "auth_why": "자동 발행 가동(가동)",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 2,
+   "remain_live": 5,
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1446,16 +1474,16 @@
   {
    "key": "devto",
    "label": "DEV.to",
-   "used": 1,
+   "used": 0,
    "cap": 1,
-   "remain": 0,
+   "remain": 1,
    "auth": "live",
    "auth_why": "자동 발행 가동(즉시 가동(키 불필요))",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 0,
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+   "remain_live": 1,
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(API)",
    "owner_name": "믿음",
@@ -1657,7 +1685,7 @@
   {
    "echo_no": 2,
    "echo_name": "에코 2호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "next_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)"
   },
   {
@@ -1667,22 +1695,10 @@
    "next_mission": "기출간 책 7개국어 소개·미리듣기·챕터 MP3 보강 + SEO 메타 최적화 (shop/*.html·sitemap)"
   },
   {
-   "echo_no": 4,
-   "echo_name": "에코 4호",
-   "reason": "오늘 목표 30건 달성(68건) → 부가임무 자동 전환",
-   "next_mission": "자가 업그레이드(upgrade-log) — 측정→자동 수리→자동 조정→기록"
-  },
-  {
    "echo_no": 5,
    "echo_name": "에코 5호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "next_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)"
-  },
-  {
-   "echo_no": 6,
-   "echo_name": "에코 6호",
-   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
-   "next_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)"
   }
  ],
  "unconnected": [
