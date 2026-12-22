@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "updated_at": "2026-12-23T08:35:00+09:00",
+ "title": "3각 제휴 현황 — 쿠팡파트너스 · 아마존 어소시에이트 · 네이버 쇼핑 커넥트",
+ "principle": "확인한 값만 적는다 — 수익·클릭·판매 수치는 실측 전에는 0으로 두고 추정하지 않는다.",
+ "channels": {
+  "coupang": {
+   "status": "active",
+   "program": "쿠팡파트너스",
+   "hub_url": "https://wewinjps.github.io/captain-command/links/",
+   "hub_http": 200,
+   "hub_items": 18,
+   "hub_updated_at": "2026-12-22T07:45:00+09:00",
+   "reels": {
+    "state_file": "data/sns-omnibus-coupang-reels.json",
+    "day": "2026-12-23",
+    "youtube_done": [
+     1,
+     2,
+     3
+    ],
+    "instagram_done": [
+     1
+    ],
+    "facebook_done": [],
+    "last_upload": "2026-12-23T02:10:18+09:00 (youtube #3)",
+    "next_no": 4,
+    "today_caps": {
+     "youtube": "오늘 1/1 상한 도달 — #4 는 내일",
+     "instagram": "오늘 3/3 상한 도달",
+     "facebook": "간격 대기 — 09:01 이후 가능(최소 120분)"
+    }
+   },
+   "revenue": {
+    "actual_revenue": 0,
+    "note": "실측 커미션 기록 없음 — actual_revenue=0 유지"
+   }
+  },
+  "amazon": {
+   "status": "active_limited",
+   "program": "Amazon Associates",
+   "store_id": "moneyarchivel-20",
+   "account_opened": "2026-12-12",
+   "tax": "W-8BEN 검증 완료 · 미국 원천징수율 0.0%",
+   "two_step_verification": true,
+   "payment": "Amazon 기프트카드($10~ · 수수료 0원) — 한국 계좌 자동 입금 불가",
+   "deals_url": "https://wewinjps.github.io/nighthawk-command/deals.html",
+   "links": [
+    "https://www.amazon.com/?tag=moneyarchivel-20"
+   ],
+   "product_links": 0,
+   "pa_api": {
+    "open": false,
+    "constraint": "Product Advertising API(PA API) 는 적격 판매 3건 이후 개방 — 현재 0건",
+    "sales_needed": 3,
+    "sales_current": 0
+   },
+   "sales": 0,
+   "revenue_usd": 0.0,
+   "disclosure": "As an Amazon Associate I earn from qualifying purchases.",
+   "note": "수동 tag 링크(?tag=moneyarchivel-20)만 가능 — 가격·재고 표시 금지, 자동 리디렉션 금지"
+  },
+  "naver": {
+   "status": "active",
+   "program": "네이버 쇼핑 커넥트",
+   "slot_file": "data/naver-affiliate-slots.json",
+   "slots_total": 12,
+   "slots_verified": 1,
+   "slots_empty": 11,
+   "first": {
+    "id": "nv-01",
+    "code": "N01",
+    "title": "스테나 하토 레인 초음파 가습기 (1L · 사용면적 10㎡)",
+    "url": "https://naver.me/FIcDPbAe",
+    "source_url": "https://m.blog.naver.com/vudtpvudtp/224527141902",
+    "verified_at": "2026-12-23T08:35:00+09:00"
+   },
+   "disclosure": "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
+   "adpost": "메일 인증키 수신 · 인증 완료 여부는 로그인 캡차 통과 후 확인(미확인)",
+   "note": "로그인 캡차 통과 전까지 자동 수집 없음 — 대표가 전달한 실링크만 기록"
+  }
+ },
+ "gaps": [
+  "쿠팡 릴스: 유튜브·인스타 오늘 상한 도달로 다음 회차는 내일 #4 부터, 페이스북은 09:01 이후 간격 해제 대기",
+  "아마존: PA API 미개방(판매 3건 필요) — 현재 수동 tag 링크만, 상품 링크 0건",
+  "네이버: 자동화 브라우저 로그인 캡차 미통과 — 링크는 대표가 전달해 수동 반영, 빈 슬롯 11개 남음",
+  "어느 채널도 실측 수익 0원(actual_revenue=0) — 정직 집계 유지"
+ ]
+}
