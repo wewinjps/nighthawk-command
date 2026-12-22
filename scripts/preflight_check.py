@@ -785,7 +785,7 @@ def check_naver_affiliate() -> dict:
     lines = [ln.strip() for ln in (r.stdout or "").splitlines() if "❌" in ln]
     passed = sum(1 for ln in (r.stdout or "").splitlines() if "✅" in ln)
     return {"name": "네이버 제휴 슬롯", "ok": r.returncode == 0,
-            "note": (f"통과 — 빈 슬롯 12개·추정 링크 0건·네이버 도메인 검증·대가성 고지·블로그 자동 포스팅 금지 {passed}항목"
+            "note": (f"통과 — 슬롯 12개(실링크 1·빈 슬롯 11)·추정 링크 0건·네이버 도메인 검증·대가성 고지·블로그 자동 포스팅 금지 {passed}항목"
                      if r.returncode == 0 else f"위반 {len(lines)}건"),
             "detail": lines[:6]}
 

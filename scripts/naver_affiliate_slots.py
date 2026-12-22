@@ -56,6 +56,11 @@ def _host(url: str) -> str:
     return m.group(1).lower() if m else ""
 
 
+def _strip_urls(text: str) -> str:
+    """URL 안의 긴 숫자(상품 번호 등)가 전화번호 패턴에 오탐하지 않게 URL 을 빼고 검사한다."""
+    return re.sub(r"https?://\S+", " ", str(text or ""))
+
+
 def validate(doc: dict) -> list[str]:
     errs: list[str] = []
     for k in REQUIRED_KEYS:
@@ -70,8 +75,9 @@ def validate(doc: dict) -> list[str]:
         if want not in progs:
             errs.append("programs 에 %s 없음" % want)
     disc = doc.get("disclosure") or {}
-    if "제휴" not in str(disc.get("shopping_connect") or "") or "수수료" not in str(disc.get("shopping_connect") or ""):
-        errs.append("disclosure.shopping_connect 에 제휴·수수료 고지 없음")
+    sc_disc = str(disc.get("shopping_connect") or "")
+    if "수수료" not in sc_disc or ("제휴" not in sc_disc and "쇼핑 커넥트" not in sc_disc):
+        errs.append("disclosure.shopping_connect 에 쇼핑 커넥트·수수료 고지 없음")
     if "애드포스트" not in str(disc.get("adpost") or ""):
         errs.append("disclosure.adpost 에 애드포스트 고지 없음")
     rules = " ".join(str(r) for r in doc.get("rules") or [])
@@ -133,7 +139,7 @@ def validate(doc: dict) -> list[str]:
         errs.append("adpost email_verified=true 인데 verified_at 없음")
 
     hay = json.dumps(doc, ensure_ascii=False)
-    if PHONE_RX.search(hay):
+    if PHONE_RX.search(_strip_urls(hay)):
         errs.append("전화번호 의심 문자열 발견")
     if EMAIL_RX.search(hay):
         errs.append("이메일 의심 문자열 발견")

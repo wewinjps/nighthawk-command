@@ -10,6 +10,15 @@
 2026-12-23 08:06 KST 로그인은 네이버 보안 캡차(가상 영수증)에서 멈춰 있다.
 로그인 전에는 상품·수수료·링크를 확인할 수 없으므로 **추정 링크를 만들지 않는다** — 빈 슬롯과 스키마만 둔다.
 
+## 현재 상태 (2026-12-23 08:35 KST)
+
+- **nv-01 (N01) — 첫 실데이터 `verified`**: 스테나 하토 레인 초음파 가습기 (1L · 사용면적 10㎡) · 링크 `https://naver.me/FIcDPbAe`
+  - 원글: `https://m.blog.naver.com/vudtpvudtp/224527141902` (증거로만 기록 — 블로그 글 자동 발행·수정 없음)
+  - 실측: `https://naver.me/FIcDPbAe` → HTTP 307 → `https://brandconnect.naver.com/affiliates/1030734147632096?channelProductNo=13832672019` → 200
+  - 가격은 확인 전이라 `null` (추정 금지)
+- nv-02 … nv-12: 빈 슬롯 11개 (`status: empty`, url·title·price null)
+- 필수 대가성 문구: "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다."
+
 ## 스키마
 
 | 필드 | 내용 |
