@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T03:52:03+09:00",
+  "updated_at": "2026-12-23T04:04:13+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 102.4,
-        "rank": 11,
+        "rank": 12,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -656,9 +656,9 @@
         "probe_ms": 5100,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -346.0,
-        "rank": 15,
+        "health": "양호",
+        "score": 254.0,
+        "rank": 11,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -819,7 +819,7 @@
         "probe_ok": false,
         "health": "쿨다운",
         "score": -255.0,
-        "rank": 13,
+        "rank": 14,
         "speed_ms": 1100,
         "actor": "나이트",
         "made_by": "나이트",
@@ -852,7 +852,7 @@
         "probe_ok": false,
         "health": "쿨다운",
         "score": 85.8,
-        "rank": 12,
+        "rank": 13,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1042,7 +1042,7 @@
         "probe_ok": false,
         "health": "자동 강등",
         "score": -318.9,
-        "rank": 14,
+        "rank": 15,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1067,11 +1067,11 @@
       "order": [
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
+        "openrouter-nemotron35-lightning",
         "gemini-35-flash-lite",
         "cf-llama31-8b",
         "cf-llama33-70b",
         "aurora-gateway",
-        "openrouter-nemotron35-lightning",
         "gemini-38-flash",
         "openrouter-nemotron3-nano",
         "gemini-36-flash",
@@ -1093,7 +1093,6 @@
       "cooling": [
         "cf-llama31-8b",
         "cf-llama33-70b",
-        "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
         "groq-gptoss-20b",
         "groq-gptoss-120b",
@@ -1114,9 +1113,9 @@
           "openrouter-lfm3"
         ],
         "2": [
+          "openrouter-nemotron35-lightning",
           "cf-llama33-70b",
           "aurora-gateway",
-          "openrouter-nemotron35-lightning",
           "gemini-36-flash",
           "openrouter-muse-ember",
           "openrouter-nemotron35-vl",
@@ -1147,10 +1146,10 @@
         "light": [
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
+          "openrouter-nemotron35-lightning",
           "gemini-35-flash-lite",
           "cf-llama31-8b",
           "aurora-gateway",
-          "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-nano",
           "groq-gptoss-20b",
           "openrouter-muse-ember",
@@ -1172,7 +1171,7 @@
         "ms": 284
       },
       "avg_success_rate": 0.348,
-      "healthy": 7,
+      "healthy": 8,
       "live": 24,
       "top5": [
         {
@@ -1188,6 +1187,12 @@
           "rate": 0.697
         },
         {
+          "key": "openrouter-nemotron35-lightning",
+          "score": 254.0,
+          "ms": 4921,
+          "rate": 0.8
+        },
+        {
           "key": "gemini-35-flash-lite",
           "score": 102.4,
           "ms": 9624,
@@ -1198,19 +1203,13 @@
           "score": 85.8,
           "ms": 284,
           "rate": 1.0
-        },
-        {
-          "key": "cf-llama33-70b",
-          "score": -255.0,
-          "ms": 1100,
-          "rate": 0.7
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-23T03:52:03+09:00",
+    "updated_at": "2026-12-23T04:04:14+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1430,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-23T03:52:03+09:00",
+    "at": "2026-12-23T04:04:14+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1445,8 +1444,8 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 1,
-      "waiting_login": 0,
+      "direct_live": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
