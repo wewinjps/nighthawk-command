@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T09:00:21+09:00",
+  "updated_at": "2026-12-22T09:09:11+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": 256.7,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1032,17 +1032,17 @@
         "env": [],
         "avg_ms": 7668,
         "ok": 114,
-        "fail": 79,
-        "last_error": "",
-        "success_rate": 0.591,
+        "fail": 80,
+        "last_error": "같은 구절 되풀이",
+        "success_rate": 0.588,
         "last_ok_at": "2026-12-22T08:30:48+09:00",
-        "last_at": "2026-12-22T08:30:48+09:00",
+        "last_at": "2026-12-22T09:01:56+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": 274.4,
-        "rank": 11,
+        "score": 189.5,
+        "rank": 12,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1053,10 +1053,13 @@
     "order": [
       "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
-      "aurora-gateway",
       "gemini-35-flash-lite",
+      "aurora-gateway",
+      "openrouter-nemotron3-nano",
+      "openrouter-nemotron35-vl",
       "gemini-flash-latest",
       "gemini-gemma-4-26b",
+      "openrouter-flint",
       "gemini-36-flash",
       "gemini-37-flash",
       "gemini-gemma-4-31b"
@@ -1068,8 +1071,8 @@
       "order": [
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
-        "aurora-gateway",
         "gemini-35-flash-lite",
+        "aurora-gateway",
         "cf-llama31-8b",
         "openrouter-muse-ember",
         "openrouter-nemotron3-nano",
@@ -1172,7 +1175,7 @@
         "key": "groq-gptoss-safeguard",
         "ms": 419
       },
-      "avg_success_rate": 0.327,
+      "avg_success_rate": 0.324,
       "healthy": 13,
       "live": 24,
       "top5": [
@@ -1189,16 +1192,16 @@
           "rate": 0.344
         },
         {
-          "key": "aurora-gateway",
-          "score": 274.4,
-          "ms": 7466,
-          "rate": 0.648
-        },
-        {
           "key": "gemini-35-flash-lite",
           "score": 256.7,
           "ms": 2027,
           "rate": 0.358
+        },
+        {
+          "key": "aurora-gateway",
+          "score": 189.5,
+          "ms": 7899,
+          "rate": 0.584
         },
         {
           "key": "cf-llama31-8b",
@@ -1211,7 +1214,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-22T09:00:21+09:00",
+    "updated_at": "2026-12-22T09:09:11+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1250,11 +1253,12 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "heavy_brains": 6,
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
+    "heavy_brains": 8,
     "providers": [
       "Aurora",
-      "Google"
+      "Google",
+      "OpenRouter"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1266,23 +1270,17 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 8121,
+      "ms": 26230,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3226
-        }
-      ]
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "brains": []
     },
     "runs": 20
   },
@@ -1432,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-22T09:00:21+09:00",
+    "at": "2026-12-22T09:09:11+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
