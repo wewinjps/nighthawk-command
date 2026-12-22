@@ -468,6 +468,37 @@ def tick(live: bool = False, only: tuple[str, ...] | None = None, max_channels: 
                 out["skipped"].append({"channel": ch, "no": no2, "why": g.get("reason") or "가드 차단"})
                 break
 
+    # 업로드 직후에는 영상 공개 반영 전이라 첫 댓글이 404 일 수 있다 → 다음 회차에 같은 영상의 첫 댓글을 다시 단다.
+    if allowed:
+        for ch in AUTO_KEYS:
+            cfg = CHANNELS[ch]
+            if cfg["kind"] != "youtube":
+                continue
+            done = state["channels"].get(ch, {}).get("done") or {}
+            for k, rec in list(done.items()):
+                if not rec.get("ok"):
+                    continue
+                cm = rec.get("comment") or {}
+                if cm.get("ok") or int(rec.get("comment_tries") or 0) >= 3:
+                    continue
+                v = next((x for x in pack if int(x["no"]) == int(k)), None)
+                if not v or not rec.get("video_id"):
+                    continue
+                try:
+                    import social_publish as SP
+                    r = SP.youtube_comment(rec["video_id"], BUILDERS["youtube"](v)["comment"],
+                                           cfg.get("token_env") or "YOUTUBE_REFRESH_TOKEN")
+                except Exception as exc:                   # noqa: BLE001
+                    r = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                rec["comment_tries"] = int(rec.get("comment_tries") or 0) + 1
+                rec["comment"] = r
+                if r.get("ok"):
+                    out.setdefault("comments", []).append({"channel": ch, "no": int(k), "ok": True,
+                                                            "video_id": rec["video_id"]})
+                else:
+                    out.setdefault("comments", []).append({"channel": ch, "no": int(k), "ok": False,
+                                                            "error": str(r.get("error") or "")[:160]})
+
     # TikTok — 자동 API 없음 → 1클릭 게시 큐(outbox)로 완성 문안·영상 URL 을 남긴다.
     if allowed and (only is None or "tiktok" in only):
         for v in pack:
