@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T08:25:00+09:00",
+  "updated_at": "2026-12-22T19:05:00+09:00",
   "by": "피클(서브에이전트) — 2026-12-22 08:25 KST: LangChain 「살핌」 v3 AIFactory #2 재제출 완료(submitted, salpim-submission-2026-langchain-v3.zip 22.4MB · commit 87ae73e · 마감 12-22 20:00)",
   "window": {
     "from": "2026-12-16",
@@ -25,18 +25,18 @@
     "candidate": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)"
   },
   "counts": {
-    "total": 79,
-    "priority": 12,
-    "awaiting_approval": 9,
+    "total": 80,
+    "priority": 7,
+    "awaiting_approval": 4,
     "ready_for_creation": 1,
-    "blocked": 10,
-    "done": 57,
+    "blocked": 12,
+    "done": 61,
     "by_status": {
-      "completed_awaiting_approval": 9,
-      "submitted": 55,
-      "blocked_waiting_consent": 3,
+      "submitted": 59,
+      "completed_awaiting_approval": 4,
+      "blocked_waiting_consent": 4,
       "submitted_partial": 2,
-      "blocked_identity": 5,
+      "blocked_identity": 6,
       "blocked_account": 2,
       "ready_for_submission": 2,
       "ready_for_creation": 1
@@ -63,7 +63,7 @@
       "rights_ok": true,
       "ai_policy": "AI 제작",
       "verified": "2026-12-17 대표 지시 #45694 반영 — 피클 크레딧 미사용, 내 앱(대빵·나이트호크) 전담 제작",
-      "status": "completed_awaiting_approval",
+      "status": "submitted",
       "priority": 1,
       "approval_required": true,
       "assigned_to": [
@@ -87,9 +87,9 @@
         },
         "story_rule": "1화에서 떡밥으로 남긴 천기탑·24명 충신의 목숨·아버지 표식·거꾸로 가는 시계 의미를 2화 초반에 누구나 단번에 이해할 수 있게 자연스럽고 쉽게 풀면서 긴장감 있게 전개할 것"
       },
-      "next_action": "완성본 — EP02 「거꾸로 가는 시계」 v5(series_v5/EP02_거꾸로가는시계_1920x1080.mp4, 299.6초·1920×1080 30fps·-15.1 LUFS·무음 0) Drive 교체 완료 · 대표 승인 대기. Dobogó 출품은 EP01 v5(「열두 시의 이름」 314.2초, Drive 1cKlvOsnpYnHETlEB0ab9peZRPigiG7z-) + 시놉시스(02-본편-시놉시스.md v5) 1화 출품이 본선 요건. EP06~08은 Typecast 403 해소 시 tc_seq.py 6 7 8 로 이어서 완성. 2026-12-20 09:05 KST 재확인: Typecast API TTS 여전히 403 UNUSUAL_ACTIVITY_DETECTED(약 10시간 지속, 계정 plan free·잔여 크레딧 4,821로 57세그먼트 1,969자 충분) → 대표 '계속 대기' 선택. 30분 주기 감시 액션(🎬-태엽-검안관-typecast-차단-해제-감시, check.sh=Typecast TTS 1건 프로브) 준비, 등록되면 해제 시 EP06~08 자동 완결.",
+      "next_action": "제출 완료 — 예선 2027-01-04~01-18(전 출품작 공개·좋아요 70%), 본선 01-25~02-09(EP02~03 추가 업로드), 결선 02-16~03-01(EP04). 예선 발표 01-19 · 시상 03-05. 마감 전(2026-12-30 23:59)까지 출품작 수정 가능.",
       "source": "https://studio.dobogo.app/awards/",
-      "updated_at": "2026-12-20T09:05:00+09:00",
+      "updated_at": "2026-12-22T19:05:00+09:00",
       "artifact": "deliverables/contests/2026-12-17-dobogo-ai-series/series_v5/EP02_거꾸로가는시계_1920x1080.mp4",
       "artifact_title": "「태엽 검안관」 EP02 「거꾸로 가는 시계」 v5 (5:00 · 1920×1080 · 30fps · -15.1 LUFS)",
       "produced": "deliverables/contests/2026-12-17-dobogo-ai-series/series_v5/",
@@ -105,7 +105,12 @@
         "qa": "series_v5/qa/EP02_qa.json"
       },
       "v5_update": "2026-12-19 23:25 KST — #51047 전면 개편(무영 복선 정리·스승 살해 연관·EP06~08 재구성) 반영: EP01~05 새 시나리오·새 제목으로 완성(speech CLI·edge TTS 새 대사, 30fps·-15.1 LUFS·무음 0) → Google Drive 폴더 교체 완료. EP06~08은 대본·이미지·비(非)Typecast TTS 완료, Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED로 잔여 57세그먼트 대기 (series_v5/태엽검안관_1-8편_챗지피티검수용.txt · build/tc_seq.py 1워커 재시도 준비). 2026-12-20 09:05 KST: Typecast 403 지속 확인(08:58 테스트) → 대표 '계속 대기' 선택, 감시 액션 준비(30분 주기·해제 시에만 기상).",
-      "tc_wait_note": "2026-12-20 09:05 KST — Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED 지속. 원인 추정: free 동시성 한도 2인데 4워커 병렬 호출. 잔여 크레딧 4,821(충분). speech CLI 대체는 대표가 '계속 대기' 선택으로 보류."
+      "tc_wait_note": "2026-12-20 09:05 KST — Typecast 무료 API 403 UNUSUAL_ACTIVITY_DETECTED 지속. 원인 추정: free 동시성 한도 2인데 4워커 병렬 호출. 잔여 크레딧 4,821(충분). speech CLI 대체는 대표가 '계속 대기' 선택으로 보류.",
+      "submitted_at": "2026-12-21T22:50:00+09:00",
+      "submission_ref": "Dobogó AI Series Awards 2027 출품작 01a298c0-dbab-7e0f-838d-b18eb46e2df7 · 에피소드 01a298ce-74e7-7154-b3d9-3bf09df1e92e · 디렉터 해봄스튜디오 (Haebom Studio) · 2026-12-21 22:50 KST 접수 완료(예선작 EP01 업로드, v7 EP01~08 완성분이 출품작에 포함)",
+      "receipt": "https://studio.dobogo.app/studio/awards?received=01a298c0-dbab-7e0f-838d-b18eb46e2df7",
+      "evidence": "deliverables/contests/2026-12-17-dobogo-ai-series/qa/dobogo-v7-submitted-2026-12-21.png · qa/dobogo-v7-submission-record-2026-12-21.md",
+      "v7_note": "2026-12-21 v7 전 8편 완성(series_v7/EP01~EP08, 1920×1080) — EP02 「거꾸로 가는 시계」 v7 = deliverables/contests/2026-12-17-dobogo-ai-series/series_v7/EP02_거꾸로가는시계_1920x1080.mp4. 출품은 v7 EP01 업로드본으로 접수 완료(출품작 01a298c0…)."
     },
     {
       "id": "busan-ai-video-2026",
@@ -905,7 +910,7 @@
       "submission_url": "https://www.norc.org/fact-forward-awards.html",
       "rights": "저작권은 저자 보유 + NORC에 비독점·영구·무상 라이선스(규칙 §13)",
       "rights_ok": true,
-      "status": "completed_awaiting_approval",
+      "status": "blocked_waiting_consent",
       "approval_required": true,
       "assigned_to": [
         "믿음"
@@ -913,13 +918,13 @@
       "artifact": "deliverables/contests/2027-01-23-norc-fact-forward/",
       "preview": "deliverables/contests/2027-01-23-norc-fact-forward/site/index.html",
       "packet": "deliverables/contests/2027-01-23-norc-fact-forward/",
-      "next_action": "⛔ 미제출(보류) — 규칙 §7: 출품자의 실질적 창작·표현 내용을 본인이 작성해야 하며 AI 실질 생성물은 부적격. → 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST). C라인은 임의 게시·제출하지 않음.",
+      "next_action": "⛔ 미제출 — 대표가 article/the-golden-gap-DRAFT.md를 자기 말로 재작성(취재·인용 1개 이상 권장) → 2026년 내 영어 공개 게시(site/index.html, GitHub Pages 등) → 응모 양식(entry-form/answers-draft.md) 제출 승인 (마감 2027-01-23 14:59 KST).",
       "source": "https://www.norc.org/fact-forward-awards.html",
       "verified_at": "2026-12-20T02:15:00+09:00",
       "verified_note": "공식 규칙·Entry Guide PDF 원문 확인: 2025/2026년 영어 공개 발표작이어야 함 · AI는 제한적 사용+공개(§7) · 1인 1출품 · 마감 2027-01-22 23:59 CT",
-      "status_note": "⛔ 2026-12-20 C라인 확인 — 규칙상 지금 상태로는 제출 불가: NORC 규칙 §7은 생성형 AI를 \"제한적 사용+공개\"만 허용하며 \"실질적 창작·표현 내용은 출품자 본인이 작성해야 하고, AI가 실질 부분을 생성한 출품은 공개 여부와 무관하게 부적격\"이라고 명시. 현재 영문 원고(article/the-golden-gap-DRAFT.md)는 AI 보조 초안이므로 대표가 자기 말로 재작성해야 함. 또한 2025/2026년 내 영어 공개 게시(공개 URL)가 응모 자격 요건(마감 2027-01-23 14:59 KST).",
+      "status_note": "2026-12-22 공식 규칙 PDF 원문 재확인(§7 Use of artificial intelligence): \"The substantial creative and expressive content of the submission must be authored by you. A submission generated in substantial part by an AI tool is not eligible, whether or not it is disclosed.\" + 2025/2026년 영어 공개 게시물(공개 URL)이어야 응모 가능. 현재 영문 원고(article/the-golden-gap-DRAFT.md)는 AI 보조 초안이라 그대로 제출 시 부적격 → 제출 안 함. 대표님이 직접 자기 말로 재작성 + 2026년 내 영어 공개 게시 후에만 응모 가능(게시·양식 문안은 준비됨).",
       "blocked_reason": "rule_§7_authorship + publication_in_2026_required",
-      "updated_at": "2026-12-20T20:20:00+09:00"
+      "updated_at": "2026-12-22T19:05:00+09:00"
     },
     {
       "id": "wanggeon-curry-shortform-2027",
@@ -2926,7 +2931,7 @@
       "rights_ok": true,
       "ai_policy": "아이디어 제안 공모 — AI 활용 규정 없음",
       "verified": "2026-12-20 기후에너지환경부 보도자료(KDI 경제교육·정보센터 2026-06-24)·지자체 공고(춘천·고양·괴산·완주 등) 교차 확인 · 국민생각함 공모 페이지(1AE-2606-0001092) 확인 · dawn-contests·excluded 미등록 신규 · 공식 공모 양식은 로그인 후 다운로드 필요(미확인)",
-      "status": "completed_awaiting_approval",
+      "status": "blocked_identity",
       "priority": 2,
       "approval_required": true,
       "assigned_to": [
@@ -2938,13 +2943,17 @@
       "preview": "deliverables/contests/2026-12-31-자원순환-아이디어/미리보기/자원순환_제안서_장평세_미리보기.pdf",
       "spec": "HWPX/HWP5 4쪽 · 바탕 11pt·장평 100·줄간격 160 · 온라인 입력용 요약 문안 별도",
       "judge": "별도 독립 AI 심사 미실시 (기획 아이디어 제안서)",
-      "next_action": "대표 승인 후 국민생각함 로그인 → 공모 페이지(ideaRegNo=1AE-2606-0001092)에서 공모 양식 내려받아 02_국민생각함_붙여넣기_문안.md 내용 옮겨 적고 첨부 제출 → 접수 캡처. 12-31 전 제출 권장(공식은 연중 수시).",
+      "next_action": "대표 승인(토스 간편인증 1회) 후 epeople.go.kr 공모 페이지(ideaRegNo=1AE-2606-0001092) → 참여하기 → 로그인 → 제출용/자원순환_개선제안서_공식양식_장평세.hwpx 첨부 → 제출 → 접수 캡처. 마감 2026-12-31.",
       "source": "https://www.epeople.go.kr/cmmn/idea/redirect.do?ideaRegNo=1AE-2606-0001092",
-      "updated_at": "2026-12-20T20:45:00+09:00",
+      "updated_at": "2026-12-22T19:05:00+09:00",
       "discovered_at": "2026-12-20",
       "produced_at": "2026-12-20T20:45:00+09:00",
       "note": "공모 슬로건: 내 생각대로 돌아가는 자원순환 아이디어 공모전. 0원 제작. 온라인 최종 제출 미대행(국민생각함 로그인 필요).",
-      "evidence": "deliverables/contests/2026-12-31-자원순환-아이디어/00_공고-검증.md"
+      "evidence": "deliverables/contests/2026-12-31-자원순환-아이디어/00_공고-검증.md",
+      "status_note": "2026-12-22 19:00 KST — epeople.go.kr 공식 공모 페이지 원문 확인: 참여기간 2026-06-25~2026-12-31 진행중(2회차), 공식 첨부 「개선제안 양식.hwpx」 확보. 제안 내용을 전부 작성한 공식 양식 제출본 완성 — deliverables/contests/2026-12-31-자원순환-아이디어/제출용/자원순환_개선제안서_공식양식_장평세.hwpx (+ 미리보기/…_미리보기.pdf, 2쪽 · 이름·생년월일·휴대폰·부문·제안명·대상제품·배경·내용·사례 기재). \"참여하기\" 클릭 시 \"로그인 후 참여하실 수 있습니다\" → 국민신문고/정부통합로그인 필요, 저장된 로그인 방식은 토스 간편인증(휴대폰 승인 1회). SNS 로그인은 국민생각함 생각쓰기에 사용 불가 명시. → 대표님 토스 간편인증 1회 승인(또는 로그인) 후 첨부·제출만 남음. 인증 요청은 미발송.",
+      "blocked_reason": "epeople_login_toss_identity (휴대폰 승인 1회 필요)",
+      "official_form": "deliverables/contests/2026-12-31-자원순환-아이디어/제출용/자원순환_개선제안서_공식양식_장평세.hwpx",
+      "official_form_preview": "deliverables/contests/2026-12-31-자원순환-아이디어/미리보기/자원순환_개선제안서_공식양식_장평세_미리보기.pdf"
     },
     {
       "id": "stellar-hacks-full-orbit-2026",
@@ -3135,7 +3144,7 @@
       "rights": "저작권은 응모자 귀속(제8조1항 · 양도 아님). 공동 주최사에 무기한·전 세계·전 매체 비독점 무상 홍보 이용허락(홍보·상영·아카이브·차기 대회·관련 사업, 트리밍·자막·로고 추가 가능). 판매·유료배포·서브라이선스·2차적저작물은 별도 협의(제9조7항)",
       "rights_ok": true,
       "ai_policy": "생성AI를 제작의 주요 요소로 사용 필수 · 사용한 모든 생성AI 툴(서비스·모델명)·주요 공정·주요 소재/참조 신고 · 오리지널 · 타 공모전 수상작 불가 · 각 툴 이용약관 준수",
-      "status": "completed_awaiting_approval",
+      "status": "submitted",
       "priority": 1,
       "approval_required": true,
       "assigned_to": [
@@ -3148,7 +3157,7 @@
       "packet": "deliverables/contests/2027-02-08-bloom-aicontest/",
       "produced": "deliverables/contests/2027-02-08-bloom-aicontest/",
       "produced_at": "2026-12-20T22:20:00+09:00",
-      "next_action": "완성본 — 대표 승인 후 ① YouTube 한정공개 업로드(out/INK_BLOOM_1080p.mp4) ② bloom-aicontest.com/entry 폼 제출(04-출품-정리.md 입력값: 実写部門·2분31초·시놉시스·제작공정·AI툴·소재 신고) ③ 1차 통과 시 메일 요청 MP4 제출(마감 2027-02-08 23:59 JST). ⛔ 승인 전 업로드·제출 금지. 그랑프리 수상 시 2027-04 도쿄 시상식 참석 의무(교통비 최대 ¥30,000).",
+      "next_action": "제출 완료(Entry ID BLM-0281) — 1차 통과 시 info@bloom-aicontest.com에서 MP4(H.264) 데이터 제출 요청 메일(2027년 2월 상~중순) → 기한 내 제출(미제출 시 실격). 3월 중순 수상 개별 통지 · 그랑프리 수상 시 2027년 4월 상순 도쿄 시상식 참석 의무(교통비 최대 ¥30,000). YouTube 한정공개 https://youtu.be/QHJ1hMuYIPg 는 2027-04-30까지 유지.",
       "source": "https://bloom-aicontest.com/",
       "verified_at": "2026-12-20T22:25:00+09:00",
       "verified_note": "2026-12-20 공식 사이트·募集要項·エントリー規約·응모 폼 원문 확인: 제1회 · C3Film×LightKing · 실사/애니 1~3분 · 실사 GP ¥300,000 + 특별상 ¥80,000×5 = 총 ¥1,000,000 · 접수 2026-12-04~2027-02-08 23:59 JST · 무료 · 나이·국적·거주지 무제한 · 저작권 응모자 귀속(비독점 홍보 라이선스) · 심사기준 6항목 · 2027-04 도쿄 시상식.",
@@ -3185,7 +3194,15 @@
         ]
       },
       "submission_form": "deliverables/contests/2027-02-08-bloom-aicontest/04-출품-정리.md",
-      "decision_points": "그랑프리 수상 시 2027-04 도쿄 시상식 참석 의무(교통비 최대 ¥30,000) · Public creator name 선택 · 홍보 이용허락(비독점·무기한)"
+      "decision_points": "그랑프리 수상 시 2027-04 도쿄 시상식 참석 의무(교통비 최대 ¥30,000) · Public creator name 선택 · 홍보 이용허락(비독점·무기한)",
+      "submitted_at": "2026-12-22T18:48:00+09:00",
+      "submission_ref": "BLOOM 공식 응모 폼 Entry ID BLM-0281 · 실사 부문(Live-Action) · 공개 작가명 Haebom Studio (해봄스튜디오) · 접수 확인 메일 Gmail messageId 1a29d26eedc8890a (info@bloom-aicontest.com, 2026-12-22 18:48 KST)",
+      "receipt": "https://bloom-aicontest.com/entry/thanks?id=BLM-0281 · Gmail messageId 1a29d26eedc8890a",
+      "youtube_url": "https://youtu.be/QHJ1hMuYIPg",
+      "youtube_video_id": "QHJ1hMuYIPg",
+      "youtube_privacy": "unlisted",
+      "evidence": "deliverables/contests/2027-02-08-bloom-aicontest/qa/bloom-entry-complete-BLM-0281-2026-12-22.png",
+      "updated_at": "2026-12-22T19:05:00+09:00"
     },
     {
       "id": "doridang-content-contest-2027",
@@ -3215,7 +3232,7 @@
         "새벽엔진"
       ],
       "priority": 1,
-      "next_action": "대표 승인 대기 — ① 도리당 실제 이용 고객 자격 확인 ② 완성 영상 확인·승인 ③ 인스타그램·네이버 클립·유튜브 중 공개 계정에 해시태그(#도리당 #도리당콘텐츠공모전)와 공개 게시 ④ 카카오채널 '도리당' 친구 추가 → 접수 버튼 → 네이버폼에 작품 제목·작품 의도·이름·연락처·게시물 링크 제출. 온라인 게시·제출은 승인 전 금지",
+      "next_action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-01-31.",
       "source": "https://www.theteams.kr/activities/page/367578/lc",
       "work_title": "한 그릇이면, 소중한 사람이 가까워집니다",
       "spec": "9:16 1080×1920 · 24fps · 54.40초 · H.264 High yuv420p · AAC 192k 48kHz 스테레오 · -14.0 LUFS · TP -1.4 dBFS · 무음 0건 · 블랙 0건",
@@ -3227,7 +3244,8 @@
       "produced_at": "2026-12-20T23:50:00+09:00",
       "qa": "deliverables/contests/2027-01-31-doridang-contest/03-검수시트.md",
       "bonus_expected": "다양한 도리당 메뉴 소개 가점 +5점(수비드 닭도리탕·폭탄치즈·치즈폭탄 감자채전·라면사리·셀프바·가마솥 볶음밥·미나리 새우전 노출) · 조회수·좋아요·댓글 반응 가점 +10점은 게시 후",
-      "updated_at": "2026-12-20T23:50:00+09:00"
+      "updated_at": "2026-12-22T19:05:00+09:00",
+      "status_note": "2026-12-22 검수 완료(영상 54.40초 9:16·문안·해시태그·검수시트 준비됨) — ⛔ 공고 자격 \"도리당 매장·포장·배달 이용 고객\" 해당 여부 대표님 확인 대기. 확인 전 SNS 공개 게시·접수 금지."
     },
     {
       "id": "sedaff-2027-sumgyeol",
@@ -3249,7 +3267,7 @@
       "rights_ok": true,
       "ai_policy": "생성형 AI 활용작품 출품 가능 — 활용 여부·구체적 범위(영상·이미지·음악·음성·움직임 생성 등)·주요 AI 도구·창작자 역할을 신청서에 명시. AI 활용 여부 자체는 선정·시상의 우대·불이익 없음. 심사: 춤과 움직임의 표현·영화적 완성도·예술적 독창성",
       "verified": "2026-12-20~21 · 공식 홈페이지 sedaff.com/contest/apply.asp 원문·Google Form 필드 추출·씽굿 112394·위비티·linkareer 360534 교차 확인",
-      "status": "completed_awaiting_approval",
+      "status": "submitted",
       "approval_required": true,
       "assigned_to": [
         "새벽엔진",
@@ -3265,8 +3283,8 @@
       "packet": "deliverables/contests/2027-01-31-seoul-dance-film-festival/",
       "produced": "deliverables/contests/2027-01-31-seoul-dance-film-festival/",
       "produced_at": "2026-12-21T01:10:00+09:00",
-      "updated_at": "2026-12-21T01:10:00+09:00",
-      "next_action": "완성본(v2) — 대표 승인 후 ① YouTube 한정공개(Unlisted) 업로드(out/SUMGYEOL_BREATH_1080p.mp4 · 2027-04-30까지 유지) ② sedaff.com/contest/apply.asp → Google Form 제출(04-출품-정리.md 입력값: 장르 드라마+스크린댄스·단편·혼합·한국어·자막 있음·시놉시스·연출의도·AI 활용 상세·감독/안무가 김하늘). ⛔ 승인 전 업로드·제출 금지. ※ 독립 AI 심사 73.6점(작품상 라인 미달) — 미디어 생성 크레딧 복구 시 스틸 9컷(14~17·19·22~25)을 AI 클립으로 바꿔 v3 업그레이드 후 제출 권장(마감 D-42).",
+      "updated_at": "2026-12-22T19:05:00+09:00",
+      "next_action": "제출 완료(v2, 73.6점) — 심사 5인·3단계(마감 2027-01-31 23:59 후) · 심사용 링크 2027-04-30까지 유효 유지 · 선정 시 사무국이 상영·홍보용 파일 별도 요청 가능(30초 클린 영상·스틸 ≥3장·프로필 등) · 영화제 2027-04-16~18. v3 업그레이드(스틸 9컷→AI 클립)는 크레딧 복구 시 가능하나 마감 전 재제출은 공식 폼 재응답으로 검토.",
       "source": "http://www.sedaff.com/contest/apply.asp",
       "discovered_at": "2026-12-20T22:39:00+09:00",
       "discovered_by": "피클(서브에이전트) 🏆 신규 고상금 임박 1건 추가 집중 제작 — 씽굿 접수중 191건·위비티 12페이지·Laurelume AI영화제 35건·Devpost 50건 전수 대조 후 신규 선정",
@@ -3302,7 +3320,14 @@
           "04-출품-정리.md"
         ]
       },
-      "submission_form": "deliverables/contests/2027-01-31-seoul-dance-film-festival/04-출품-정리.md"
+      "submission_form": "deliverables/contests/2027-01-31-seoul-dance-film-festival/04-출품-정리.md",
+      "submitted_at": "2026-12-22T18:53:00+09:00",
+      "submission_ref": "제10회 서울무용영화제 출품신청서 Google Form 제출 완료(2026-12-22 18:53 KST · \"응답이 기록되었습니다\") · 심사용 스크리너 Google Drive(다운로드 가능, anyone-with-link) 1vmXa6zYdz9bSM6C4a5m2jTqKG5rNr1cZ",
+      "screener_url": "https://drive.google.com/file/d/1vmXa6zYdz9bSM6C4a5m2jTqKG5rNr1cZ/view",
+      "youtube_url": "https://youtu.be/L46ISGrVkRk",
+      "youtube_video_id": "L46ISGrVkRk",
+      "youtube_privacy": "unlisted",
+      "evidence": "deliverables/contests/2027-01-31-seoul-dance-film-festival/qa/sedaff-form-submitted-2026-12-22.png"
     },
     {
       "id": "kwater-ai-2026",
@@ -3669,6 +3694,46 @@
       "source": "https://vivid.ing/contest/detail/26",
       "verified_at": "2026-12-21T17:20:00+09:00",
       "verified_note": "2026-12-21 요강·약관 원문 확인: VIVID 툴 필수·9:16·리장르 60초↑·수상작 저작권 양도(제9조②). 0원 웰컴 크레딧 정확 수량은 가입 후 확인 필요."
+    },
+    {
+      "id": "dark-factory-hackathon",
+      "title": "Dark Factory Hackathon (Starfield Labs · BAND) — 「Haebom Dark Factory — Exposure stage 1」",
+      "scope": "global",
+      "organizer": "Starfield Labs (BAND 후원)",
+      "topic": "BAND 3석 밴드(Lead Coordinator·Implementer·Reviewer)가 Stage-1 Exposure 서비스를 제작·자체 검증·승인 — 1,179줄 표준 라이브러리 Python, 8/8 체크 통과, $0 지출",
+      "deadline_iso": "2026-12-23T02:00:00+09:00",
+      "deadline_confirmed": true,
+      "deadline_note": "공식 마감 Dec 22, 2026 18:00 GMT+1 (= 2026-12-23 02:00 KST) · 2026-12-22 18:30 KST 제출 완료",
+      "prize_krw": 4900000,
+      "prize_text": "총 $3,500 — BAND 1위 $1,500(top 3) + Starfield 1위 $2,000(top 3)",
+      "fee_krw": 0,
+      "eligibility": "18세 이상 전세계 · 무료 · 1~6인 팀(1인 팀 허용) · BAND Desktop 최소 3개 코딩 에이전트 좌석",
+      "deliverables": "exposure Stage 1 — stage-1/ 소스(server.py·Dockerfile·RUN.md) + room.json(Band 콘솔 불변 export) + README/FACTORY.md + 프레젠테이션 PDF + YouTube 데모 영상 + 공개 GitHub 저장소",
+      "submission": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon — 제출 위저드 6단계(Team·Project·Presentation·Video·Links·Review) 온라인 제출",
+      "submission_url": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
+      "rights": "출품작 권리는 팀(해봄스튜디오) 귀속",
+      "rights_ok": true,
+      "ai_policy": "AI 코딩 에이전트(BAND 3석)+생성형 AI 활용 해커톤",
+      "verified": "2026-12-22 Starfield Labs 이벤트 페이지·제출 위저드 6단계 확인 · harness check repo(게이트1·2·4 통과) · 제출 완료(Submitted 6/6)",
+      "status": "submitted",
+      "approval_required": true,
+      "assigned_to": [
+        "새벽엔진",
+        "나이트호크"
+      ],
+      "artifact": "deliverables/contests/2026-12-22-dark-factory-hackathon/repo",
+      "preview": "deliverables/contests/2026-12-22-dark-factory-hackathon/cover.png",
+      "packet": "deliverables/contests/2026-12-22-dark-factory-hackathon/",
+      "produced_at": "2026-12-22T17:31:00+09:00",
+      "submitted_at": "2026-12-22T18:30:00+09:00",
+      "submission_ref": "Starfield Labs 제출 완료 — 상태 Submitted(6/6 단계 체크: Team·Project·Presentation·Video·Links·Review) · GitHub https://github.com/wewinjps/haebom-dark-factory-exposure (승인 커밋 e0929f1) · YouTube https://youtu.be/qdFxwS_ZF1k",
+      "receipt": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon/project?step=review",
+      "evidence": "deliverables/contests/2026-12-22-dark-factory-hackathon/submitted-2026-12-22-183040.png",
+      "github_repo": "https://github.com/wewinjps/haebom-dark-factory-exposure",
+      "youtube_url": "https://youtu.be/qdFxwS_ZF1k",
+      "youtube_video_id": "qdFxwS_ZF1k",
+      "updated_at": "2026-12-22T18:30:00+09:00",
+      "next_action": "제출 완료(Submitted, 2026-12-22 18:30 KST — 마감 2026-12-23 02:00 KST 전) — 결과 발표·수상 통지 메일 확인(마감 전까지 수정 가능)."
     }
   ],
   "excluded": [
@@ -4423,14 +4488,6 @@
       "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
     },
     {
-      "title": "Dark Factory Hackathon (Starfield Labs · BAND)",
-      "deadline": "2026-12-22",
-      "reason": "2026-12-20 확인: 18+ 전세계·무료·총 $3,500(Starfield 1위 $1,000·BAND 1위 $750)이나 'BAND Desktop에서 최소 3개 코딩 에이전트 좌석' 필수 + 마감 2026-12-22 02:00 KST(1d 5h) → 이 환경에서 실행 불가.",
-      "source": "https://starfieldlabs.ai/ai-hackathons/dark-factory-hackathon",
-      "excluded_at": "2026-12-20T20:55:00+09:00",
-      "excluded_by": "피클(서브에이전트) 해외 글로벌 탐색"
-    },
-    {
       "title": "Zyrelyx Global AI Hackathon (Devpost)",
       "deadline": "2026-12-31",
       "reason": "2026-12-20 확인: Devpost 페이지·Rules에 참가 자격 조항이 없음 · 상금 안내에 'cash value represents the amount used to procure the credits'(크레딧 환산) 문구 혼재 · 주최 실체·지급 이력 확인 불가 → 자격·현금성 검증 전 제외. 표기 총 $15,000.",
@@ -4718,5 +4775,5 @@
     "added": 6,
     "candidates": 6
   },
-  "updated_by": "피클(서브에이전트) — 2026-12-21 보류·제외 공모전 재심사(#56267): ReelFlix 부활(ready_for_creation)·VIVID RE:PLAY 2.5 blocked_identity 등록·저작권 정책 개편 반영"
+  "updated_by": "피클(서브에이전트) 2026-12-22 19:05 — BLOOM(BLM-0281)·서울무용영화제 「숨결」(Google Form)·도보고 EP02(v7)·GenRank(0096)·대성 AI광고·Dark Factory(Submitted) 제출 완료 동기화 / 자원순환=epeople 토스 간편인증 1회 대기(공식 양식 작성본 완성) / NORC=규칙 §7 부적격 보류 / 도리당=이용 고객 자격 확인 대기"
 }
