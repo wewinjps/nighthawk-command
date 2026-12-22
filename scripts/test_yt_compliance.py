@@ -256,6 +256,38 @@ def test_channel_reorg() -> None:
        "viral_reels_engine 리프레시 제외 채널에 elysian·happytree_music")
 
 
+
+
+def test_caption_upload_wraps_snippet_resource() -> None:
+    print('[6] 자막 업로드(captions.insert) — 본문을 {"snippet": {...}} 리소스로 감싼다 (2026-12-22 400 원인)')
+    import social_publish as SP
+    saved_token, saved_req = SP.youtube_access_token, SP.req
+    calls: list[dict] = []
+
+    def fake_token(token_env="YOUTUBE_REFRESH_TOKEN"):
+        return "tok", ""
+
+    def fake_req(url, *, method="GET", headers=None, body=None, timeout=60):
+        calls.append({"url": url, "method": method, "headers": dict(headers or {}), "body": body})
+        return 200, {"id": "CAP-1"}, {}
+
+    SP.youtube_access_token, SP.req = fake_token, fake_req
+    try:
+        res = SP.youtube_caption_upload("VID123", "1\n00:00:00,000 --> 00:00:01,000\n안녕\n",
+                                        language="ko", name="한국어", is_draft=False)
+    finally:
+        SP.youtube_access_token, SP.req = saved_token, saved_req
+    ok(bool(calls), "captions.insert 호출")
+    c = calls[0] if calls else {}
+    body = c.get("body") or b""
+    ok(c.get("method") == "POST" and "captions" in str(c.get("url")) and "part=snippet" in str(c.get("url")),
+       "captions.insert URL · part=snippet")
+    ok(b'"snippet"' in body and b'"videoId": "VID123"' in body and b'"language": "ko"' in body,
+       "자막 메타데이터가 {\"snippet\": {videoId, language, name}} 로 감싸져 있다")
+    ok(body.count(b'name="file"') == 1 and b"caption.srt" in body, "자막 파일 파트 포함")
+    ok(res.get("ok") is True and res.get("caption_id") == "CAP-1", "성공 응답 기록")
+
+
 def main() -> int:
     # 시험은 결정적으로 — FreeHub 메타 다듬기(네트워크)를 끄고 템플릿 제목·설명으로 검사한다.
     os.environ["YT_FREEHUB"] = "0"
@@ -266,6 +298,7 @@ def main() -> int:
         test_call_sites_pass_flag()
         test_diversity_gate(tmp)
         test_channel_reorg()
+        test_caption_upload_wraps_snippet_resource()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print()

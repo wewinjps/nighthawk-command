@@ -293,7 +293,11 @@ def youtube_caption_upload(video_id: str, srt_text: str, *, language: str = "en"
     if not video_id or not (srt_text or "").strip():
         return {"ok": False, "skipped": "자막 본문 없음"}
     snippet = {"videoId": video_id, "language": language, "name": name[:150], "isDraft": bool(is_draft)}
-    body, ctype = _multipart([("application/json; charset=UTF-8", "", json.dumps(snippet).encode("utf-8")),
+    # captions.insert 요청 본문은 Caption 리소스 — 반드시 {"snippet": {...}} 로 감싸야 한다.
+    #   2026-12-22: 재동의(force-ssl) 후 403 이 400 으로 바뀌었는데 원인이 이 누락이었다
+    #   ("Confirm that the request specifies valid values for the snippet.language, snippet.name, snippet.videoId").
+    meta = {"snippet": snippet}
+    body, ctype = _multipart([("application/json; charset=UTF-8", "", json.dumps(meta).encode("utf-8")),
                               ("application/octet-stream", 'form-data; name="file"; filename="caption.srt"',
                                srt_text.encode("utf-8"))])
     st, res, _hd, tries = call_retry(
