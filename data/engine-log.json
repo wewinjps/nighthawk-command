@@ -1,7 +1,16 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T12:32:23+09:00",
+  "updated_at": "2026-12-22T12:37:48+09:00",
   "items": [
+    {
+      "at": "2026-12-22T12:37:48+09:00",
+      "engine": "cf-llama33-70b",
+      "ok": false,
+      "ms": 76,
+      "err": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, pleas",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-22T12:32:23+09:00",
       "engine": "openrouter-nemotron35-vl",
@@ -3589,15 +3598,6 @@
       "engine": "gemini-flash-lite-latest",
       "ok": true,
       "ms": 635,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-19T16:19:39+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2573,
       "err": "",
       "quality": "",
       "stage": "gen"
