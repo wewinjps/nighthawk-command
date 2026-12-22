@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T14:37:42+09:00",
+  "updated_at": "2026-12-22T14:43:23+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -51,7 +51,7 @@
     "en": "Target: 1st place only — premium quality only, zero generic filler. No sloppy drafts, vague praise or placeholders; match the host's scoring rubric, brief and real evidence 1:1.",
     "source": "scripts/premium_gate.py · 대표 지시 #43570·#43583",
     "locked": "공모전은 100점 미만이면 승인대기·돌파 대기로 올리지 않고 재생성·보완한다",
-    "contest_checked": 58,
+    "contest_checked": 59,
     "contest_locked": 0
   },
   "watch": "24시간 상시(회차마다) 감시 — 아침 1회 몰아서가 아니라 막힘이 생기면 바로 큐에 뜬다",
@@ -74,7 +74,7 @@
       "key": "publish",
       "label": "나이트 결과물 발행",
       "role": "나이트",
-      "count": 6,
+      "count": 5,
       "hint": "100점 통과 · 무인 배포"
     },
     {
@@ -86,15 +86,15 @@
     }
   ],
   "counts": {
-    "scored": 7,
-    "perfect": 6,
+    "scored": 6,
+    "perfect": 5,
     "regenerate": 0,
     "hold": 0,
     "blocked": 0,
     "done": 1,
     "closed": 0,
     "repaired": 0,
-    "discarded": 53
+    "discarded": 54
   },
   "repair": {
     "rule": "채점 전 1차 보완(캡틴·믿음) — 카드에 실행 순서·점검·증빙을 채우고, 설계 카드(기획서투) 본문은 손님용 상세페이지 글로 다시 쓴다. 이미 있으면 건드리지 않는다(멱등).",
@@ -110,20 +110,20 @@
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
-    "applied": 1,
-    "with_image": 1,
+    "applied": 0,
+    "with_image": 0,
     "violations": 0,
     "items": []
   },
   "security": {
     "rule": "필수 통과 — 비밀키·개인정보·XSS·의심 URL 중 하나라도 있으면 점수 0 · 폐기(발행 0건)",
-    "scanned": 7,
+    "scanned": 6,
     "blocked": 0,
     "items": []
   },
   "reality": {
     "rule": "필수 통과(2·3차) — 껍데기·제목/본문 불일치·복붙 템플릿·상품군 밖 주제·구매자 없음·수요 근거 없음·전환 경로 없음·과장/보증은 점수 0 · 폐기",
-    "scanned": 7,
+    "scanned": 6,
     "blocked": 0,
     "items": [],
     "codes": {
