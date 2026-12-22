@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T00:42:13+09:00",
+  "updated_at": "2026-12-23T00:53:26+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -137,6 +137,35 @@
         "⑥ 영업·제휴·B2B": 0,
         "⑦ 피클 친구추천": 0,
         "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
+    },
+    {
+      "at": "2026-12-23T00:53:26+09:00",
+      "slot": 53,
+      "runner": "github-actions",
+      "items": 4,
+      "counts": {
+        "content": 2,
+        "youtube": 1,
+        "growth": 1,
+        "total": 4
+      },
+      "quality": {
+        "scored": 4,
+        "passed": 4,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 2,
+        "③ 유튜브 3채널": 1,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
@@ -290,6 +319,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-23:catalog:53",
+      "at": "2026-12-23T00:53:26+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -352,9 +395,63 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51097913021",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-23T00:53:26+09:00",
+      "key": "round:2026-12-23:53",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #53 — 자체 앱·채널 17/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51100173691",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-23T00:51:44+09:00",
+      "category": "content",
+      "track": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
+      "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "업로드 대기",
+      "rounds": 4,
+      "actor": "피클",
+      "made_by": "캡틴"
+    },
+    {
+      "at": "2026-12-23T00:51:44+09:00",
+      "category": "growth",
+      "track": "🌐 글로벌 무인자동화",
+      "title": "🌐 글로벌 무인자동화 발굴 — Gumroad: Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
+      "site": "Gumroad",
+      "how": "https://gumroad.com/discover 열기 → 모집·수수료 조건 확인 → 자체 상품 1종 등록 → 링크·조회 기록",
+      "proof": "Gumroad 상품 URL + 조회·클릭 수",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1개",
+        "gap": "상품 간 30분",
+        "dedupe": "같은 파일 재등록·가격만 바꾼 중복 금지",
+        "legal": "자체 제작·퍼블릭 도메인만, 표지 타인 이미지 금지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "제안 메일",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
     {
       "at": "2026-12-23T00:28:50+09:00",
       "category": "storefront",
@@ -393,14 +490,36 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-23T00:00:29+09:00",
+      "at": "2026-12-23T00:52:13+09:00",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "title": "해피트리Music 롱폼 — 「달빛 정원」 1시간 수면·힐링 8트랙",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "로그인 필요",
+      "rounds": 1,
+      "actor": "피클",
+      "made_by": "나이트",
+      "blocked": "유튜브 업로드",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+    },
+    {
+      "at": "2026-12-23T00:51:44+09:00",
       "category": "content",
-      "track": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
-      "title": "첫 디지털 상품 기획 체크리스트 — 3일 안에 올리기",
+      "track": "블로그·SEO 가이드",
+      "title": "블로그 글 검색에 걸리게 쓰는 법 — 제목·첫 문단·링크",
       "site": "해당 판매·게시 사이트",
       "how": "문안 확정 → 게시 → URL 저장",
       "proof": "게시 URL",
-      "score": 100,
+      "score": 90,
       "safety": {
         "daily": "1일 1건",
         "gap": "최소 30분",
@@ -408,7 +527,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 3,
+      "rounds": 1,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -469,22 +588,22 @@
     }
   ],
   "totals": {
-    "runs": 5,
-    "done": 11,
+    "runs": 6,
+    "done": 12,
     "done_exec": 3,
-    "done_auto": 5,
-    "queued": 6,
+    "done_auto": 6,
+    "queued": 9,
     "direct_live": 0,
-    "blocked_login": 1,
-    "produced": 8,
-    "produced_rounds": 8,
-    "rounds_sum_raw": 8,
+    "blocked_login": 3,
+    "produced": 12,
+    "produced_rounds": 12,
+    "rounds_sum_raw": 12,
     "published": 3,
-    "listed": 2,
-    "pending_field": 6,
-    "quality_checked": 8,
-    "quality_pass": 8,
-    "queue_cards": 6,
-    "queue_quality_pass": 6
+    "listed": 4,
+    "pending_field": 8,
+    "quality_checked": 12,
+    "quality_pass": 12,
+    "queue_cards": 9,
+    "queue_quality_pass": 9
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T00:42:13+09:00",
+  "updated_at": "2026-12-23T00:53:26+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -30,9 +30,9 @@
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -483.2,
-        "rank": 18,
+        "health": "주의",
+        "score": 116.8,
+        "rank": 13,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -64,7 +64,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -288.4,
-        "rank": 14,
+        "rank": 15,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 175.8,
-        "rank": 11,
+        "rank": 12,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -195,8 +195,8 @@
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 618.4,
-        "rank": 8,
+        "score": 468.4,
+        "rank": 10,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -230,7 +230,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 232.5,
-        "rank": 10,
+        "rank": 11,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -332,7 +332,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -232.2,
-        "rank": 13,
+        "rank": 14,
         "speed_ms": 13434,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -458.8,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -346.0,
-        "rank": 16,
+        "rank": 17,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -850,9 +850,9 @@
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
-        "health": "쿨다운",
-        "score": 71.6,
-        "rank": 12,
+        "health": "양호",
+        "score": 671.6,
+        "rank": 7,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -884,7 +884,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 620.0,
-        "rank": 7,
+        "rank": 8,
         "speed_ms": 2400,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1042,7 +1042,7 @@
         "probe_ok": false,
         "health": "자동 강등",
         "score": -318.9,
-        "rank": 15,
+        "rank": 16,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1051,6 +1051,7 @@
       }
     ],
     "order": [
+      "groq-gptoss-20b",
       "groq-gptoss-safeguard",
       "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
@@ -1066,16 +1067,16 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
+        "cf-llama31-8b",
         "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
         "gemini-35-flash-lite",
-        "cf-llama31-8b",
+        "groq-gptoss-20b",
         "gemini-38-flash",
         "groq-gptoss-safeguard",
         "aurora-gateway",
         "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
-        "groq-gptoss-20b",
         "openrouter-muse-ember",
         "gemini-36-flash",
         "groq-gptoss-120b",
@@ -1092,10 +1093,8 @@
         "gemini-gemma-4-31b"
       ],
       "cooling": [
-        "cf-llama31-8b",
         "openrouter-nemotron35-lightning",
         "openrouter-nemotron3-nano",
-        "groq-gptoss-20b",
         "groq-gptoss-120b",
         "openrouter-lfm3",
         "cf-llama33-70b",
@@ -1104,13 +1103,13 @@
       ],
       "tiers": {
         "1": [
+          "cf-llama31-8b",
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
-          "cf-llama31-8b",
+          "groq-gptoss-20b",
           "groq-gptoss-safeguard",
           "openrouter-nemotron3-nano",
-          "groq-gptoss-20b",
           "openrouter-lfm3"
         ],
         "3": [
@@ -1145,15 +1144,15 @@
           "gemini-gemma-4-31b"
         ],
         "light": [
+          "cf-llama31-8b",
           "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
-          "cf-llama31-8b",
+          "groq-gptoss-20b",
           "groq-gptoss-safeguard",
           "aurora-gateway",
           "openrouter-nemotron35-lightning",
           "openrouter-nemotron3-nano",
-          "groq-gptoss-20b",
           "openrouter-muse-ember",
           "openrouter-nemotron35-vl",
           "openrouter-lfm3",
@@ -1172,12 +1171,18 @@
         "ms": 568
       },
       "avg_success_rate": 0.31,
-      "healthy": 8,
+      "healthy": 10,
       "live": 24,
       "top5": [
         {
+          "key": "cf-llama31-8b",
+          "score": 671.6,
+          "ms": 568,
+          "rate": 1.0
+        },
+        {
           "key": "gemini-31-flash-lite",
-          "score": 618.4,
+          "score": 468.4,
           "ms": 6573,
           "rate": 0.947
         },
@@ -1194,23 +1199,17 @@
           "rate": 0.546
         },
         {
-          "key": "cf-llama31-8b",
-          "score": 71.6,
-          "ms": 568,
-          "rate": 1.0
-        },
-        {
-          "key": "gemini-38-flash",
-          "score": -232.2,
-          "ms": 8965,
-          "rate": 0.516
+          "key": "groq-gptoss-20b",
+          "score": 116.8,
+          "ms": 1242,
+          "rate": 0.479
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-23T00:42:13+09:00",
+    "updated_at": "2026-12-23T00:53:26+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1250,9 +1249,10 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 7,
+    "heavy_brains": 8,
     "providers": [
-      "Google"
+      "Google",
+      "Groq"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1263,24 +1263,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-23T00:23:20+09:00",
+      "at": "2026-12-23T00:44:49+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
       "pool_count": 7,
       "fused_by": {
-        "key": "gemini-flash-lite-latest"
+        "key": "gemini-35-flash-lite"
       },
-      "verify_score": 100,
+      "verify_score": 90,
       "reality_score": null,
-      "ms": 13766,
-      "chars": 956,
+      "ms": 91409,
+      "chars": 2356,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
-          "ms": 3636
+          "ms": 68334
         }
       ]
     },
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-23T00:42:13+09:00",
+    "at": "2026-12-23T00:53:26+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1448,7 +1448,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1472,12 +1472,12 @@
       "필터",
       "발행"
     ],
-    "missing": 510,
+    "missing": 511,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인"
+        "title": "쿠팡파트너스 처음 시작 — 고지 문구부터 첫 링크까지"
       },
       {
         "file": "live-published.json",
@@ -1487,7 +1487,7 @@
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것"
+        "title": "매장 원가 계산 — 팔수록 남는지 3분 만에 확인"
       },
       {
         "file": "live-published.json",
@@ -1497,7 +1497,7 @@
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "첫 디지털 상품 올리기 — 3일 안에 팔 수 있는 형태로"
+        "title": "실손보험 갈아타기 전 확인 — 세대별로 달라지는 것"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1783,7 +1783,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 140,
+      "pages": 141,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1797,7 +1797,10 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "content": 2,
+      "youtube": 1,
+      "growth": 1,
+      "total": 4
     }
   },
   "rules": [
