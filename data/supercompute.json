@@ -1,29 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T01:14:11+09:00",
+  "updated_at": "2026-12-23T01:14:55+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (0개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "brain_count": null,
-    "pool_count": null,
-    "fused_by": null,
-    "verify_score": null,
+    "at": "2026-12-23T01:14:55+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 7,
+    "fused_by": {
+      "key": "gemini-flash-lite-latest"
+    },
+    "verify_score": 98,
     "reality_score": null,
-    "ms": 60,
-    "chars": null,
-    "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+    "ms": 39755,
+    "chars": 1426,
+    "note": "",
     "brains": [
       {
-        "provider": "Groq",
-        "model": "openai/gpt-oss-120b",
-        "ms": 35
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite",
+        "ms": 3118
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-23T01:14:55+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 7,
+      "fused_by": {
+        "key": "gemini-flash-lite-latest"
+      },
+      "verify_score": 98,
+      "reality_score": null,
+      "ms": 39755,
+      "chars": 1426,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 3118
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -407,20 +431,6 @@
       "verify_score": null,
       "reality_score": null,
       "ms": 8073,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": []
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 8077,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": []

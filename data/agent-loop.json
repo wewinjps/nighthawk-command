@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-23T01:06:14+09:00",
+ "updated_at": "2026-12-23T01:14:55+09:00",
  "run": {
-  "id": "51102440311",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51102440311",
+  "id": "51104729324",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51104729324",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,38 +25,33 @@
    "id": "pp-20261223-0042-coup-0-12230000",
    "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
    "before": 90,
-   "after": 94,
-   "retries": 3,
+   "after": 92,
+   "retries": 4,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-35-flash-lite · 검증 gemini-flash-lite-latest · 100→98"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 93→98"
    ],
    "missing": [
-    "본문 1200자 미만(1110자)"
+    "본문 1200자 미만(1084자)",
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-35-flash-lite",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 93,
     "score_after": 98,
-    "gain": -2,
+    "gain": 5,
     "revised": true,
-    "ms": 13594
+    "ms": 39755
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "at": "2026-12-20T20:52:04+09:00",
-   "after": 92,
-   "why": "본문 1200자 미만(973자), 제휴 포맷 미달 — 섹션 제목"
-  },
   {
    "id": "pp-20261220-0650-coup-0-12201048",
    "at": "2026-12-20T21:01:50+09:00",
@@ -290,6 +285,12 @@
    "at": "2026-12-23T01:06:14+09:00",
    "after": 94,
    "why": "본문 1200자 미만(1110자)"
+  },
+  {
+   "id": "pp-20261223-0042-coup-0-12230000",
+   "at": "2026-12-23T01:14:55+09:00",
+   "after": 92,
+   "why": "본문 1200자 미만(1084자), 제휴 포맷 미달 — 비교 포인트 3개(번호)"
   }
  ],
  "retries": {
@@ -367,7 +368,7 @@
   "pp-20261222-0009-coup-0-12220008": 7,
   "pp-20261222-0112-affi-0-12220151": 2,
   "pp-20261223-0002-coup-0-12230000": 3,
-  "pp-20261223-0042-coup-0-12230000": 3
+  "pp-20261223-0042-coup-0-12230000": 4
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -431,5 +432,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 13.6
+ "secs": 39.8
 }
