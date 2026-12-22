@@ -1,19 +1,118 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-22T10:30:47+09:00 · 대기 4건 (최근 40건 표시)
+- 갱신: 2026-12-22T11:21:22+09:00 · 대기 22건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
-## TikTok(9:16)
+## TikTok(9:16) · @dangahunter_kr
 
-### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
+### [쿠팡 꿀템 09번] 센트룸 실버 우먼 50+ 200정
 - 게시 화면: https://www.tiktok.com/tiktokstudio/upload
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-nvc-1214-43-qqlnjm-g0nc.mp4
-- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 대가성 고지 확인 → 게시. (TikTok Content Posting API 는 개발자 앱 심사·감사 통과 후에만 자동 게시 가능)
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/09-01_centrum_silver_women_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
 ```
-싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
+(AI활용) 👆<9번>검색👆 센트룸 실버 우먼 50+ 200정 1정당 157원 [광고] AI 생성 미디어 포함 #건강 #영양제 #멀티비타민 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<9번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=9
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
 
-#Shorts #비폭력대화 #마샬로젠버그 #대화법 #갈등해결
-🔗 전자책·고서 오디오북는 프로필 링크에 모아뒀어요 → https://litt.ly/moneyarchivelab
+### [쿠팡 꿀템 10번] 닥터스베스트 비타민 D3 5000IU 360정
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/10-01_doctors_best_vitamin_d3_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<10번>검색👆 닥터스베스트 비타민 D3 360정 1정당 37원 [광고] AI 생성 미디어 포함 #건강 #비타민D #영양제 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<10번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=10
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 11번] 솔가 마그네슘 + 비타민B6 100정
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/11-01_solgar_magnesium_b6_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<11번>검색👆 솔가 마그네슘+B6 100정 1정당 97원 [광고] AI 생성 미디어 포함 #건강 #마그네슘 #영양제 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<11번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=11
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 12번] 하다라보 고쿠쥰 히알루론액 170ml
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/12-01_hadalabo_gokujun_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<12번>검색👆 하다라보 히알루론액 170ml 100ml당 4,941원 [광고] AI 생성 미디어 포함 #뷰티 #스킨케어 #히알루론 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<12번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=12
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 13번] 바세린 코코아 래디언트 바디로션 600ml
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/13-01_vaseline_cocoa_lotion_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<13번>검색👆 바세린 바디로션 600ml 100ml당 1,493원 [광고] AI 생성 미디어 포함 #뷰티 #바디로션 #바세린 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<13번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=13
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 14번] 카오 큐큣토 핸드 마일드 카모마일 680ml
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/14-01_kao_cucute_chamomile_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<14번>검색👆 큐큣토 카모마일 680ml 1L당 10,765원 [광고] AI 생성 미디어 포함 #주방 #주방세제 #큐큣토 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<14번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=14
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 15번] 큐큣토 클리어 주방세제 녹차향 1.25L×2
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/15-01_cucute_clear_greentea_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<15번>검색👆 큐큣토 클리어 녹차 1.25L×2 1L당 5,336원 [광고] AI 생성 미디어 포함 #주방 #주방세제 #큐큣토 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<15번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=15
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 16번] 큐큣토 내추럴 데이즈 주방세제 1.25L×2
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/16-01_cucute_natural_days_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<16번>검색👆 큐큣토 내추럴 데이즈 1.25L×2 1L당 5,356원 [광고] AI 생성 미디어 포함 #주방 #주방세제 #큐큣토 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<16번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=16
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 17번] 제트스트림 4&1 멀티펜 0.5mm 2자루
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/17-01_jetstream_4in1_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<17번>검색👆 제트스트림 4&1 2자루 1자루당 6,790원 [광고] AI 생성 미디어 포함 #문구 #볼펜 #제트스트림 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<17번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=17
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### [쿠팡 꿀템 18번] 파이롯트 키레나 형광펜 5색 세트
+- 게시 화면: https://www.tiktok.com/tiktokstudio/upload
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/coupang/18-01_pilot_kirena_9x16.mp4
+- 방법: 틱톡 앱 또는 tiktok.com 업로드 → 영상 선택 → 캡션 붙여넣기 → 「AI 생성 콘텐츠」 라벨 ON → 프로필 링크(꿀팁노트 허브) 확인 → 게시. (TikTok Content Posting API 는 앱 감사(audit) 통과 전까지 자동 게시 불가)
+```
+(AI활용) 👆<18번>검색👆 파이롯트 키레나 형광펜 5색 1색당 1,238원 [광고] AI 생성 미디어 포함 #문구 #형광펜 #파이롯트 #쿠팡꿀템 #쿠팡추천 #살림템 #쿠팡파트너스
+👆<18번>검색👆 프로필 링크에서 바로 확인!
+🔗 https://wewinjps.github.io/captain-command/links/?q=18
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 ```
 
 ## X(트위터)
