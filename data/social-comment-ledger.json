@@ -93,6 +93,12 @@
    "comment_id": "UgzY4ttJorFliZK0L8t4AaABAg",
    "video_id": "QHJ1hMuYIPg",
    "pin_manual": true
+  },
+  "youtube:qdFxwS_ZF1k": {
+   "at": "2026-12-22T22:27:25+09:00",
+   "comment_id": "UgxdRVMk0KTLMTZpwf14AaABAg",
+   "video_id": "qdFxwS_ZF1k",
+   "pin_manual": true
   }
  },
  "days": {
@@ -103,7 +109,7 @@
   },
   "2026-12-22": {
    "youtube": {
-    "ctas": 6
+    "ctas": 7
    }
   }
  },
@@ -410,6 +416,45 @@
    "ok": false,
    "comment_id": "",
    "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2026-12-22T22:27:25+09:00",
+   "kind": "cta",
+   "channel": "youtube",
+   "channel_key": "haebom_studio",
+   "video_id": "qdFxwS_ZF1k",
+   "video_title": "Haebom Dark Factory — Exposure Stage 1 (Dark Factory Hackathon 2026)",
+   "text": "Q. 여러분만의 Haebom Dark 루틴이 있다면 댓글로도 공유해 주세요!\n다음 편에서도 시간을 되찾는 팁으로 이어집니다.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!",
+   "ok": true,
+   "comment_id": "UgxdRVMk0KTLMTZpwf14AaABAg",
+   "error": "",
+   "pin_manual": true,
+   "pin_url": "https://www.youtube.com/watch?v=qdFxwS_ZF1k&lc=UgxdRVMk0KTLMTZpwf14AaABAg"
+  },
+  {
+   "at": "2026-12-22T22:27:25+09:00",
+   "kind": "cta",
+   "channel": "youtube",
+   "channel_key": "happytree_music",
+   "video_id": "zdXb1mgIH8c",
+   "video_title": "비 갠 뒤 골목에서 보낸 20초의 휴식",
+   "text": "Q. 잠들기 전에 어떤 소리가 제일 편하게 느껴지세요?\n다음 편엔 더 깊이 잠드는 새 트랙으로 찾아올게요.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!",
+   "ok": false,
+   "comment_id": "",
+   "error": "댓글 게시 HTTP 403 The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>.",
+   "pin_manual": true,
+   "pin_url": ""
+  },
+  {
+   "at": "2026-12-22T22:27:25+09:00",
+   "kind": "cta",
+   "channel": "instagram",
+   "media_id": "18121692448816305",
+   "permalink": "https://www.instagram.com/reel/DhO94ncuCqJ/",
+   "text": "Q. 오늘 하나만 해본다면 어떤 걸 골라보실래요?\n다음 편에도 바로 써먹는 팁으로 돌아옵니다.\n👉 저장해두고 필요할 때 다시 보고, 팔로우하면 다음 편도 바로 올라와요!",
+   "ok": false,
+   "comment_id": "",
+   "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
   }
  ],
  "blocked": [
@@ -537,8 +582,23 @@
    "at": "2026-12-22T20:05:08+09:00",
    "channel": "facebook",
    "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
+  },
+  {
+   "at": "2026-12-22T22:27:28+09:00",
+   "channel": "youtube:maeum",
+   "reason": "댓글 조회 HTTP 403 The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+  },
+  {
+   "at": "2026-12-22T22:27:29+09:00",
+   "channel": "instagram",
+   "reason": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2026-12-22T22:27:31+09:00",
+   "channel": "facebook",
+   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
   }
  ],
- "updated_at": "2026-12-22T20:05:03+09:00",
+ "updated_at": "2026-12-22T22:27:25+09:00",
  "note": "내 채널 응대 기록 — 맞춤 답글(PART A)·참여형 고정 CTA. 유튜브 고정(pin)은 API 미지원 → pin_manual=true(첫 댓글 게시까지 자동)."
 }
