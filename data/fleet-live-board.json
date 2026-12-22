@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-22T09:15:37+09:00",
+ "generated_at": "2026-12-22T09:22:01+09:00",
  "day": "2026-12-22",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -1087,9 +1087,9 @@
    "total_label": "누적 데이터 기회(이 저장소 반영분)",
    "today_outputs": null,
    "today_outputs_label": "",
-   "backlog": 14,
+   "backlog": 27,
    "backlog_label": "오늘 마감 경품·이벤트(쌀먹 레이더)",
-   "note": "쌀먹 레이더 오늘 마감 14건(전체 122건·고당첨 19건) · 돈줄스캐너 앱 실측은 별도",
+   "note": "쌀먹 레이더 오늘 마감 27건(전체 141건·고당첨 19건) · 돈줄스캐너 앱 실측은 별도",
    "evidence": [
     "survey-radar-today.json",
     "revenue-centers.json"
