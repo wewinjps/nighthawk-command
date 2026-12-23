@@ -1,33 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T04:11:11+09:00",
+  "updated_at": "2026-12-24T04:11:27+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-24T04:11:11+09:00",
+    "at": "2026-12-24T04:11:27+09:00",
     "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-    "brain_count": 1,
-    "pool_count": 2,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 9,
     "fused_by": {
-      "key": "gemini-flash-lite-latest",
-      "provider": "Google",
-      "model": "gemini-flash-lite-latest"
+      "key": "aurora-gateway"
     },
-    "verify_score": 100,
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 10119,
-    "chars": 1017,
+    "ms": 12166,
+    "chars": 1592,
     "note": "",
     "brains": [
       {
         "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 1666
+        "model": "gemini-flash-lite-latest",
+        "ms": 4603
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T04:11:27+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 12166,
+      "chars": 1592,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 4603
+        }
+      ]
+    },
     {
       "at": "2026-12-24T04:11:11+09:00",
       "ok": true,
@@ -456,20 +476,6 @@
           "ms": 7782
         }
       ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 8069,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": []
     }
   ]
 }
