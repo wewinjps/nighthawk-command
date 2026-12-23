@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T04:10:39+09:00",
+ "updated_at": "2026-12-24T04:20:49+09:00",
  "day": "2026-12-24",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -94,12 +94,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 0,
-   "remain": 1,
+   "used": 1,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
    "owner": "nighthawk",
    "owner_name": "나이트호크",
@@ -449,7 +449,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -476,11 +476,17 @@
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 3,
+ "today_used": 4,
  "today_cap": 70,
  "channels": 23,
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-24T04:19:07+09:00",
+   "key": "youtube",
+   "id": "coupang-reel:05",
+   "url": "https://youtu.be/m6S28aehQFs"
+  },
   {
    "at": "2026-12-24T02:44:43+09:00",
    "key": "facebook",
