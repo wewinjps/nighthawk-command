@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T23:30:32+09:00",
+  "updated_at": "2026-12-23T23:37:37+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -184,19 +184,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2893,
-        "ok": 798,
-        "fail": 191,
+        "avg_ms": 2904,
+        "ok": 805,
+        "fail": 192,
         "last_error": "",
         "success_rate": 0.807,
-        "last_ok_at": "2026-12-23T23:03:21+09:00",
-        "last_at": "2026-12-23T23:03:21+09:00",
+        "last_ok_at": "2026-12-23T23:31:55+09:00",
+        "last_at": "2026-12-23T23:31:55+09:00",
         "probe_ms": 663,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 692.6,
-        "rank": 7,
+        "score": 611.3,
+        "rank": 9,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -218,19 +218,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3133,
-        "ok": 304,
+        "avg_ms": 3157,
+        "ok": 307,
         "fail": 156,
         "last_error": "",
-        "success_rate": 0.661,
-        "last_ok_at": "2026-12-23T23:03:20+09:00",
-        "last_at": "2026-12-23T23:03:20+09:00",
+        "success_rate": 0.663,
+        "last_ok_at": "2026-12-23T23:32:00+09:00",
+        "last_at": "2026-12-23T23:32:00+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "주의",
-        "score": 612.8,
-        "rank": 9,
+        "health": "양호",
+        "score": 639.6,
+        "rank": 7,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1052,8 +1052,8 @@
     ],
     "order": [
       "groq-gptoss-20b",
-      "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
+      "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-gemma-4-26b",
@@ -1068,8 +1068,8 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
+        "gemini-31-flash-lite",
         "gemini-35-flash-lite",
         "groq-gptoss-20b",
         "aurora-gateway",
@@ -1103,8 +1103,8 @@
       ],
       "tiers": {
         "1": [
-          "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
+          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
@@ -1150,8 +1150,8 @@
           "gemini-gemma-4-31b"
         ],
         "light": [
-          "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
+          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
@@ -1175,16 +1175,16 @@
       "live": 24,
       "top5": [
         {
-          "key": "gemini-31-flash-lite",
-          "score": 692.6,
-          "ms": 3933,
-          "rate": 0.889
+          "key": "gemini-flash-lite-latest",
+          "score": 639.6,
+          "ms": 4274,
+          "rate": 0.853
         },
         {
-          "key": "gemini-flash-lite-latest",
-          "score": 612.8,
-          "ms": 3548,
-          "rate": 0.79
+          "key": "gemini-31-flash-lite",
+          "score": 611.3,
+          "ms": 4311,
+          "rate": 0.827
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1209,7 +1209,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-23T23:30:32+09:00",
+    "updated_at": "2026-12-23T23:37:37+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1248,7 +1248,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 10,
     "providers": [
       "Aurora",
@@ -1263,31 +1263,26 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-23T23:03:21+09:00",
+      "at": "2026-12-23T23:32:00+09:00",
       "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+      "brain_count": 1,
       "pool_count": 2,
       "fused_by": {
-        "key": "gemini-flash-lite-latest",
+        "key": "gemini-31-flash-lite",
         "provider": "Google",
-        "model": "gemini-flash-lite-latest"
+        "model": "gemini-3.1-flash-lite"
       },
-      "verify_score": 85,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 10385,
-      "chars": 900,
+      "ms": 22456,
+      "chars": 1545,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 2647
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 7466
+          "ms": 7231
         }
       ]
     },
@@ -1298,7 +1293,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-23T17:31:38+09:00",
+    "updated_at": "2026-12-23T23:32:16+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1310,8 +1305,8 @@
       "google_trends_kr": 10,
       "amazon_books": 20,
       "amazon_business": 20,
-      "amazon_selfhelp": 0,
-      "amazon_cooking": 0,
+      "amazon_selfhelp": 20,
+      "amazon_cooking": 20,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1319,36 +1314,36 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 23,
+        "count": 24,
         "rank": 1
-      },
-      {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 7,
-        "rank": 2
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 2,
+        "count": 6,
+        "rank": 2
+      },
+      {
+        "id": "business",
+        "ko": "사업·마케팅",
+        "count": 6,
         "rank": 3
+      },
+      {
+        "id": "cooking",
+        "ko": "요리·레시피",
+        "count": 6,
+        "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
         "count": 1,
-        "rank": 4
+        "rank": 5
       },
       {
         "id": "health",
         "ko": "건강·수면",
-        "count": 1,
-        "rank": 5
-      },
-      {
-        "id": "cooking",
-        "ko": "요리·레시피",
         "count": 1,
         "rank": 6
       }
@@ -1364,9 +1359,10 @@
       },
       {
         "rank": 2,
-        "title": "The Best Christmas Ever",
+        "title": "While They Sleep",
         "source": "Apple Books 유료 GB",
         "themes": [
+          "health",
           "fiction"
         ]
       },
@@ -1380,31 +1376,14 @@
       },
       {
         "rank": 4,
-        "title": "While They Sleep",
+        "title": "The Best Christmas Ever",
         "source": "Apple Books 유료 GB",
         "themes": [
-          "health",
           "fiction"
         ]
       },
       {
         "rank": 5,
-        "title": "The Hard Line",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 6,
-        "title": "Everything was Beautiful and Nothing Hurt",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 7,
         "title": "Private Monaco",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1412,7 +1391,7 @@
         ]
       },
       {
-        "rank": 8,
+        "rank": 6,
         "title": "May We Feed the King",
         "source": "Apple Books 유료 GB",
         "themes": [
@@ -1420,8 +1399,24 @@
         ]
       },
       {
+        "rank": 7,
+        "title": "The Hard Line",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 8,
+        "title": "Everything was Beautiful and Nothing Hurt",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
         "rank": 9,
-        "title": "Theo of Golden",
+        "title": "All In",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1429,7 +1424,7 @@
       },
       {
         "rank": 10,
-        "title": "Royal Witch",
+        "title": "The Shadow Step",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1439,7 +1434,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-23T23:30:32+09:00",
+    "at": "2026-12-23T23:37:37+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1455,7 +1450,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
