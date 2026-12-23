@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T03:17:28+09:00",
+ "updated_at": "2026-12-24T03:39:57+09:00",
  "run": {
-  "id": "51402451302",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51402451302",
+  "id": "51406573726",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51406573726",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,37 +26,31 @@
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 92,
-   "retries": 9,
+   "retries": 10,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 aurora-gateway · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 85→100"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "aurora-gateway",
-    "score_draft": 100,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 85,
     "score_after": 100,
-    "gain": 0,
-    "revised": false,
-    "ms": 36663
+    "gain": 15,
+    "revised": true,
+    "ms": 13781
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "at": "2026-12-20T22:11:57+09:00",
-   "after": 88,
-   "why": "본문 900자 미만(786자)"
-  },
   {
    "id": "pp-20261220-0650-coup-0-12201048",
    "at": "2026-12-20T22:19:49+09:00",
@@ -290,6 +284,12 @@
    "at": "2026-12-24T03:17:28+09:00",
    "after": 92,
    "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  },
+  {
+   "id": "pp-20261224-0101-affi-0-12240136",
+   "at": "2026-12-24T03:39:57+09:00",
+   "after": 92,
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
   }
  ],
  "retries": {
@@ -372,7 +372,7 @@
   "pp-20261224-0012-coup-0-12240009": 1,
   "pp-20261224-0029-coup-0-12240009": 3,
   "pp-20261224-0060-coup-0-12240009": 2,
-  "pp-20261224-0101-affi-0-12240136": 9
+  "pp-20261224-0101-affi-0-12240136": 10
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -436,5 +436,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 36.7
+ "secs": 13.8
 }
