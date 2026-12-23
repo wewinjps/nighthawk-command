@@ -109,14 +109,37 @@
    "category": "cooking",
    "topic_id": "cooking-01",
    "topic_title": "일주일 반찬 걱정 줄이는 3가지",
-   "formula_id": "HF10",
-   "formula_name": "체크리스트 확인형",
-   "status": "planned",
-   "script_id": "",
-   "hook_score": null,
-   "verdict": "",
+   "formula_id": "HF04",
+   "formula_name": "결과 선행형",
+   "status": "scripted",
+   "script_id": "vr-2026-12-23-1900-cooking-01-HF04-v1",
+   "hook_score": 81.9,
+   "verdict": "pass",
    "pending_id": "",
-   "note": ""
+   "note": "인스타 릴스 대본·캡션 준비 완료(부계정 제휴 전용 규칙상 자동 게시 보류)",
+   "attempts": [
+    {
+     "try": 1,
+     "formula_id": "HF10",
+     "formula_name": "체크리스트 확인형",
+     "script_id": "vr-2026-12-23-1900-cooking-01-HF10-v0",
+     "score": 76.6,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 2,
+     "formula_id": "HF04",
+     "formula_name": "결과 선행형",
+     "script_id": "vr-2026-12-23-1900-cooking-01-HF04-v1",
+     "score": 81.9,
+     "verdict": "pass",
+     "hard_ok": true,
+     "hard_reasons": [],
+     "llm_skipped": "gate_rejected"
+    }
+   ]
   },
   {
    "slot_id": "vr-20261224-1230",
