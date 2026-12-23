@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T01:31:30+09:00",
+ "updated_at": "2026-12-24T01:42:34+09:00",
  "run": {
-  "id": "51381548572",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51381548572",
-  "event": "workflow_dispatch",
+  "id": "51382027058",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51382027058",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -13,15 +13,55 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 40
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20261224-0101-affi-0-12240136",
+   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 92→90"
+   ],
+   "missing": [
+    "본문 1200자 미만(1148자)",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 92,
+    "score_after": 90,
+    "gain": -2,
+    "revised": true,
+    "ms": 8450
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20261224-0101-affi-0-12240136",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "본문 1200자 미만(1148자)",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+   ],
+   "why": "본문 1200자 미만(1148자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
@@ -343,7 +383,8 @@
   "pp-20261223-0111-affi-0-12230150": 2,
   "pp-20261224-0012-coup-0-12240009": 1,
   "pp-20261224-0029-coup-0-12240009": 3,
-  "pp-20261224-0060-coup-0-12240009": 2
+  "pp-20261224-0060-coup-0-12240009": 2,
+  "pp-20261224-0101-affi-0-12240136": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -407,5 +448,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 8.5
 }
