@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T00:22:12+09:00",
+ "updated_at": "2026-12-24T00:32:15+09:00",
  "run": {
-  "id": "51366459820",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51366459820",
+  "id": "51368635306",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51368635306",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,15 +13,53 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 40
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20261224-0029-coup-0-12240009",
+   "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 92→90"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 92,
+    "score_after": 90,
+    "gain": -2,
+    "revised": true,
+    "ms": 16378
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20261224-0029-coup-0-12240009",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "why": "제휴 포맷 미달 — 섹션 제목"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
@@ -341,7 +379,8 @@
   "pp-20261223-0002-coup-0-12230000": 3,
   "pp-20261223-0042-coup-0-12230000": 7,
   "pp-20261223-0111-affi-0-12230150": 2,
-  "pp-20261224-0012-coup-0-12240009": 1
+  "pp-20261224-0012-coup-0-12240009": 1,
+  "pp-20261224-0029-coup-0-12240009": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -405,5 +444,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 16.4
 }
