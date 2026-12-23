@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T01:01:45+09:00",
+ "updated_at": "2026-12-24T01:11:42+09:00",
  "run": {
-  "id": "51375068429",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51375068429",
+  "id": "51377206115",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51377206115",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -24,16 +24,16 @@
   {
    "id": "pp-20261224-0060-coup-0-12240009",
    "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
-   "before": 92,
-   "after": 92,
-   "retries": 1,
+   "before": 90,
+   "after": 94,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 88→95"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+    "본문 1200자 미만(1060자)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
@@ -41,23 +41,23 @@
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 88,
-    "score_after": 95,
-    "gain": 7,
+    "score_draft": 100,
+    "score_after": 100,
+    "gain": 0,
     "revised": true,
-    "ms": 39154
+    "ms": 18341
    }
   }
  ],
  "open": [
   {
    "id": "pp-20261224-0060-coup-0-12240009",
-   "after": 92,
-   "retries": 1,
+   "after": 94,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+    "본문 1200자 미만(1060자)"
    ],
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+   "why": "본문 1200자 미만(1060자)"
   }
  ],
  "closed": [
@@ -381,7 +381,7 @@
   "pp-20261223-0111-affi-0-12230150": 2,
   "pp-20261224-0012-coup-0-12240009": 1,
   "pp-20261224-0029-coup-0-12240009": 3,
-  "pp-20261224-0060-coup-0-12240009": 1
+  "pp-20261224-0060-coup-0-12240009": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -445,5 +445,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 39.2
+ "secs": 18.4
 }
