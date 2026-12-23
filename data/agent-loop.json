@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T01:11:42+09:00",
+ "updated_at": "2026-12-24T01:21:27+09:00",
  "run": {
-  "id": "51377206115",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51377206115",
+  "id": "51379376733",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51379376733",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,53 +13,15 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 0,
+  "attempted": 0,
+  "repaired": 0,
   "promoted": 0,
-  "still_open": 1,
+  "still_open": 0,
   "closed": 40
  },
- "attempts": [
-  {
-   "id": "pp-20261224-0060-coup-0-12240009",
-   "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
-   "before": 90,
-   "after": 94,
-   "retries": 2,
-   "outcome": "미달 — 다음 회차 재시도",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
-   ],
-   "missing": [
-    "본문 1200자 미만(1060자)"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
-    "revised": true,
-    "ms": 18341
-   }
-  }
- ],
- "open": [
-  {
-   "id": "pp-20261224-0060-coup-0-12240009",
-   "after": 94,
-   "retries": 2,
-   "missing": [
-    "본문 1200자 미만(1060자)"
-   ],
-   "why": "본문 1200자 미만(1060자)"
-  }
- ],
+ "attempts": [],
+ "open": [],
  "closed": [
   {
    "id": "pp-20261220-0650-coup-0-12201048",
@@ -445,5 +407,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 18.4
+ "secs": 0.0
 }
