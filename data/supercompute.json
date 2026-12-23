@@ -1,29 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T00:47:45+09:00",
+  "updated_at": "2026-12-24T00:48:20+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
+    "at": "2026-12-24T00:48:20+09:00",
     "ok": true,
-    "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-    "brain_count": 1,
-    "pool_count": 2,
-    "fused_by": null,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 2,
+    "pool_count": 8,
+    "fused_by": {
+      "key": "aurora-gateway"
+    },
     "verify_score": null,
     "reality_score": null,
-    "ms": 3710,
-    "chars": null,
-    "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+    "ms": 30884,
+    "chars": 1106,
+    "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 2155
+        "ms": 2259
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T00:48:20+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 8,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 30884,
+      "chars": 1106,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2259
+        }
+      ]
+    },
     {
       "at": null,
       "ok": true,
@@ -461,35 +485,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 3345
-        }
-      ]
-    },
-    {
-      "at": "2026-12-23T21:42:19+09:00",
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-31-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite"
-      },
-      "verify_score": 100,
-      "reality_score": null,
-      "ms": 15846,
-      "chars": 1732,
-      "note": "검수 100점 · 현실성 None점 · 보안 True — 기준(85점) 미달로 발행 보류",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 3681
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 4443
         }
       ]
     }
