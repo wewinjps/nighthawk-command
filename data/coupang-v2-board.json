@@ -3,7 +3,7 @@
  "build": "coupang-revenue-engine-v2-2026-12-22",
  "brand": "꿀팁노트",
  "hub_url": "https://wewinjps.github.io/captain-command/links/",
- "generated_at": "2026-12-24T08:28:04+09:00",
+ "generated_at": "2026-12-24T08:33:52+09:00",
  "honesty": {
   "actual_only": true,
   "notice": "주문·커미션은 실제 확인된 값만 기록합니다. 초기값은 0 — 추정치로 채우지 않습니다."
@@ -1110,7 +1110,7 @@
    "허브 번호 검색·쿠팡 클릭 이벤트(?q=N&src=..&cid=..)가 쌓이면 --analyze-winners 재실행",
    "실데이터 0건 구간에서는 Revenue Score 상위 상품만 렌더 큐(render_queued)로 순차 제작"
   ],
-  "updated_at": "2026-12-24T08:28:04+09:00"
+  "updated_at": "2026-12-24T08:33:52+09:00"
  },
  "render_queue": [
   {
@@ -1290,7 +1290,7 @@
    "eco_name": "에코 7호",
    "center": "제휴·리드·영업",
    "assigned_app": "나이트호크",
-   "eco_role": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
+   "eco_role": "전자책+실용 PDF 가이드(K2 연결)",
    "what": "링크 허브 검증 상품 18종·Revenue Score 재산정·우선순위(할인·단가·영상성·수요·수수료 효율)",
    "evidence": "data/link-hub-products.json"
   },
@@ -1301,7 +1301,7 @@
    "eco_name": "에코 1호",
    "center": "콘텐츠·미디어",
    "assigned_app": "유튜브·SNS 바이럴 공장",
-   "eco_role": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "eco_role": "엑셀 자동화+Notion 템플릿",
    "what": "18종×10앵글 — 15초 5비트 스토리보드·훅·3줄 포인트·CTA·캡션·플랫폼 적합도",
    "evidence": "data/coupang-v2-content.json"
   },
@@ -1310,9 +1310,9 @@
    "stage": "품질·정책·중복성 QA",
    "eco_no": 4,
    "eco_name": "에코 4호",
-   "center": "수익기회 발굴·컨트롤타워",
+   "center": "수익기회 발굴·컨트롤타워 · Winner 복제 연구소",
    "assigned_app": "캡틴 AI",
-   "eco_role": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "eco_role": "AI 프롬프트팩+AI 업무 매뉴얼",
    "what": "금지어·개인정보·[광고]/AI 라벨/공정위 고지 누락 + 동일 상품 내 앵글 간 유사도 검사",
    "evidence": "data/coupang-v2-content.json · qa"
   },
@@ -1323,7 +1323,7 @@
    "eco_name": "에코 1호",
    "center": "콘텐츠·미디어",
    "assigned_app": "유튜브·SNS 바이럴 공장",
-   "eco_role": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "eco_role": "엑셀 자동화+Notion 템플릿",
    "what": "Revenue Score 상위 6종 × 상위 2앵글 = 12건 순차 큐(무료 렌더 한도·용량 보호)",
    "evidence": "data/coupang-v2-board.json · render_queue"
   },
@@ -1334,7 +1334,7 @@
    "eco_name": "에코 1호",
    "center": "콘텐츠·미디어",
    "assigned_app": "유튜브·SNS 바이럴 공장",
-   "eco_role": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "eco_role": "엑셀 자동화+Notion 템플릿",
    "what": "틱톡·릴스·쇼츠·스레드·블로그 — platform_rate_guard 일일 안전 상한 준수(대량생산≠대량게시)",
    "evidence": "scripts/platform_rate_guard.py"
   },
@@ -1345,7 +1345,7 @@
    "eco_name": "에코 7호",
    "center": "제휴·리드·영업",
    "assigned_app": "나이트호크",
-   "eco_role": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
+   "eco_role": "전자책+실용 PDF 가이드(K2 연결)",
    "what": "👆N번검색👆 → 허브 ?q=N&src=..&cid=.. — 6·06·0006 정규화, 0원 클라이언트 집계(개인정보 0)",
    "evidence": "captain-command/links/app.js"
   },
@@ -1356,7 +1356,7 @@
    "eco_name": "에코 10호",
    "center": "전자상거래·상품",
    "assigned_app": "마트팝 프로",
-   "eco_role": "실수요 웹툴·POP 소재 제작·라이브 배포",
+   "eco_role": "B2B 콘텐츠+상품등록·상품설명 제작",
    "what": "허브 '쿠팡에서 보기' → 쿠팡 파트너스 링크 → 주문(실측만 기록)",
    "evidence": "data/coupang-revenue-db.json"
   },
@@ -1367,7 +1367,7 @@
    "eco_name": "에코 9호",
    "center": "데이터·정보상품",
    "assigned_app": "돈줄스캐너",
-   "eco_role": "KR/US 후보 스캔·가상 모의 검증",
+   "eco_role": "디자인 에셋+SNS 디자인팩",
    "what": "--import-report CSV/JSON → content_id 귀속(앵글 미상은 상품 롤업) → ACTUAL COMMISSION ↑ 재정렬",
    "evidence": "scripts/coupang_revenue_engine.py --import-report"
   },
@@ -1376,9 +1376,9 @@
    "stage": "Winner Replication",
    "eco_no": 4,
    "eco_name": "에코 4호",
-   "center": "수익기회 발굴·컨트롤타워",
+   "center": "수익기회 발굴·컨트롤타워 · Winner 복제 연구소",
    "assigned_app": "캡틴 AI",
-   "eco_role": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "eco_role": "AI 프롬프트팩+AI 업무 매뉴얼",
    "what": "commission_krw>0·CTR 상위 승자 앵글·훅·가격대·플랫폼 추출 → 유사 상품 증폭 큐잉(0건이면 cold_start)",
    "evidence": "data/coupang-winners.json"
   },
@@ -1389,7 +1389,7 @@
    "eco_name": "에코 7호",
    "center": "제휴·리드·영업",
    "assigned_app": "나이트호크",
-   "eco_role": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
+   "eco_role": "전자책+실용 PDF 가이드(K2 연결)",
    "what": "상품 번호 0001~9999 확장 호환 · 다국어·글로벌·디지털 상품에 승자 패턴 복제",
    "evidence": "data/coupang-v2-board.json · pipeline_10_steps"
   }
@@ -1400,7 +1400,7 @@
    "eco_name": "에코 1호",
    "center": "콘텐츠·미디어",
    "assigned_app": "유튜브·SNS 바이럴 공장",
-   "role": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "role": "엑셀 자동화+Notion 템플릿",
    "in_pipeline": true,
    "steps": [
     2,
@@ -1413,7 +1413,7 @@
    "eco_name": "에코 2호",
    "center": "공모전·콘테스트",
    "assigned_app": "새벽엔진",
-   "role": "현금 50만+ 신규 공모전 발굴·90/95점 완성작",
+   "role": "PPT·보고서+기업 문서팩",
    "in_pipeline": false,
    "steps": []
   },
@@ -1422,16 +1422,16 @@
    "eco_name": "에코 3호",
    "center": "디지털 제품·서비스 공장",
    "assigned_app": "디지털 제품 공장",
-   "role": "무저작권 고서 다국어·음성 전자책 제작·등록",
+   "role": "소상공인 홍보물+메뉴·전단(마트팝 프로 직결)",
    "in_pipeline": false,
    "steps": []
   },
   {
    "eco_no": 4,
    "eco_name": "에코 4호",
-   "center": "수익기회 발굴·컨트롤타워",
+   "center": "수익기회 발굴·컨트롤타워 · Winner 복제 연구소",
    "assigned_app": "캡틴 AI",
-   "role": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "role": "AI 프롬프트팩+AI 업무 매뉴얼",
    "in_pipeline": true,
    "steps": [
     3,
@@ -1443,7 +1443,7 @@
    "eco_name": "에코 5호",
    "center": "B2B AI 자동화 대행",
    "assigned_app": "대빵 AI",
-   "role": "B2B 제안서·사업계획서·상세페이지 카피 초안",
+   "role": "시장조사+경쟁사 리포트",
    "in_pipeline": false,
    "steps": []
   },
@@ -1452,7 +1452,7 @@
    "eco_name": "에코 6호",
    "center": "공공조달·입찰",
    "assigned_app": "믿음 AI",
-   "role": "나라장터·누리장터 입찰 기회 발굴·제안서 초안",
+   "role": "SNS 콘텐츠팩+쇼츠·릴스 대본(K3 연결)",
    "in_pipeline": false,
    "steps": []
   },
@@ -1461,7 +1461,7 @@
    "eco_name": "에코 7호",
    "center": "제휴·리드·영업",
    "assigned_app": "나이트호크",
-   "role": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
+   "role": "전자책+실용 PDF 가이드(K2 연결)",
    "in_pipeline": true,
    "steps": [
     1,
@@ -1474,7 +1474,7 @@
    "eco_name": "에코 8호",
    "center": "글로벌 수익센터",
    "assigned_app": "세계 (글로벌클리너)",
-   "role": "글로벌 고상금 공모전·달러 바운티 패키지",
+   "role": "교육자료+워크북",
    "in_pipeline": false,
    "steps": []
   },
@@ -1483,7 +1483,7 @@
    "eco_name": "에코 9호",
    "center": "데이터·정보상품",
    "assigned_app": "돈줄스캐너",
-   "role": "KR/US 후보 스캔·가상 모의 검증",
+   "role": "디자인 에셋+SNS 디자인팩",
    "in_pipeline": true,
    "steps": [
     8
@@ -1494,7 +1494,7 @@
    "eco_name": "에코 10호",
    "center": "전자상거래·상품",
    "assigned_app": "마트팝 프로",
-   "role": "실수요 웹툴·POP 소재 제작·라이브 배포",
+   "role": "B2B 콘텐츠+상품등록·상품설명 제작",
    "in_pipeline": true,
    "steps": [
     7
