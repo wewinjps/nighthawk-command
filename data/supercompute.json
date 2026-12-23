@@ -1,34 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T05:02:14+09:00",
+  "updated_at": "2026-12-24T05:02:36+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+    "at": "2026-12-24T05:02:36+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
-    "fused_by": null,
-    "verify_score": null,
+    "pool_count": 9,
+    "fused_by": {
+      "key": "gemini-31-flash-lite"
+    },
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 8569,
-    "chars": null,
-    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+    "ms": 18207,
+    "chars": 1738,
+    "note": "",
     "brains": [
       {
         "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 3317
-      },
-      {
-        "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 4364
+        "ms": 3176
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T05:02:36+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 18207,
+      "chars": 1738,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 3176
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -486,26 +505,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2848
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 4993,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 4951
         }
       ]
     }
