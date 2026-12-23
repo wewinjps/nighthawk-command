@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T06:27:50+09:00",
+ "updated_at": "2026-12-24T06:32:52+09:00",
  "run": {
-  "id": "51440237798",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51440237798",
-  "event": "schedule",
+  "id": "51441955300",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51441955300",
+  "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -13,44 +13,14 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 0,
+  "attempted": 0,
+  "repaired": 0,
   "promoted": 0,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
- "attempts": [
-  {
-   "id": "pp-20261224-0290-affi-0-12240136",
-   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 88,
-   "after": 88,
-   "retries": 10,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
-   ],
-   "missing": [
-    "본문 1200자 미만(1133자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)",
-    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 100,
-    "gain": 0,
-    "revised": true,
-    "ms": 14085
-   }
-  }
- ],
+ "attempts": [],
  "open": [],
  "closed": [
   {
@@ -439,5 +409,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 14.1
+ "secs": 0.0
 }
