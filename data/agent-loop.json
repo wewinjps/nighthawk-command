@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T03:54:39+09:00",
+ "updated_at": "2026-12-24T04:01:23+09:00",
  "run": {
-  "id": "51410636540",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51410636540",
+  "id": "51412624165",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51412624165",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -18,36 +18,40 @@
   "repaired": 1,
   "promoted": 0,
   "still_open": 0,
-  "closed": 40
+  "closed": 41
  },
  "attempts": [
   {
    "id": "pp-20261224-0101-affi-0-12240136",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 100,
-   "retries": 12,
-   "outcome": "100점이나 게이트 미통과 — 현실성:title_body_mismatch",
+   "after": 88,
+   "retries": 13,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
    ],
-   "missing": [],
+   "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 95,
+    "score_after": 95,
+    "gain": 0,
+    "revised": true,
+    "ms": 13952
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261220-0650-coup-0-12201048",
-   "at": "2026-12-20T22:30:51+09:00",
-   "after": 92,
-   "why": "본문 1200자 미만(1056자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
-  },
   {
    "id": "pp-20261220-0650-coup-0-12201048",
    "at": "2026-12-20T22:41:20+09:00",
@@ -281,6 +285,12 @@
    "at": "2026-12-24T03:46:38+09:00",
    "after": 88,
    "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  },
+  {
+   "id": "pp-20261224-0101-affi-0-12240136",
+   "at": "2026-12-24T04:01:23+09:00",
+   "after": 88,
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "retries": {
@@ -363,13 +373,13 @@
   "pp-20261224-0012-coup-0-12240009": 1,
   "pp-20261224-0029-coup-0-12240009": 3,
   "pp-20261224-0060-coup-0-12240009": 2,
-  "pp-20261224-0101-affi-0-12240136": 12
+  "pp-20261224-0101-affi-0-12240136": 13
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 276,
+   "count": 277,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-24T00:40:26+09:00"
+   "last": "2026-12-24T04:01:23+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 231,
@@ -427,5 +437,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 42.0
+ "secs": 14.0
 }
