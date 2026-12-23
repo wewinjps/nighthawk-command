@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T08:41:12+09:00",
+  "updated_at": "2026-12-24T08:41:48+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-24T08:41:12+09:00",
+    "at": "2026-12-24T08:41:48+09:00",
     "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
+    "pool_count": 10,
     "fused_by": {
-      "key": "gemini-flash-lite-latest",
-      "provider": "Google",
-      "model": "gemini-flash-lite-latest"
+      "key": "gemini-35-flash-lite"
     },
-    "verify_score": 85,
-    "reality_score": 85,
-    "ms": 10992,
-    "chars": 1417,
+    "verify_score": 100,
+    "reality_score": null,
+    "ms": 32199,
+    "chars": 2463,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 1708
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite",
-        "ms": 4984
+        "ms": 4464
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T08:41:48+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "gemini-35-flash-lite"
+      },
+      "verify_score": 100,
+      "reality_score": null,
+      "ms": 32199,
+      "chars": 2463,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 4464
+        }
+      ]
+    },
     {
       "at": "2026-12-24T08:41:12+09:00",
       "ok": true,
@@ -558,35 +573,6 @@
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
           "ms": 3171
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T08:01:22+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
-      },
-      "verify_score": 92,
-      "reality_score": 90,
-      "ms": 9680,
-      "chars": 1879,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 3001
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 5194
         }
       ]
     }
