@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T08:28:03+09:00",
+ "updated_at": "2026-12-24T08:29:35+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 80,
+  "total": 79,
   "priority": 7,
   "awaiting_approval": 4,
   "ready_for_creation": 1,
-  "blocked": 12,
+  "blocked": 11,
   "done": 61,
   "by_status": {
    "submitted": 59,
    "completed_awaiting_approval": 4,
-   "blocked_waiting_consent": 4,
    "submitted_partial": 2,
    "blocked_identity": 6,
    "blocked_account": 2,
    "ready_for_submission": 2,
+   "blocked_waiting_consent": 3,
    "ready_for_creation": 1
   },
   "unassigned_priority": 0
@@ -95,7 +95,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-24T08:28:03+09:00",
+ "generated_at": "2026-12-24T08:29:35+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -781,18 +781,6 @@
    ],
    "deadline_iso": "2026-12-23T23:59:00+09:00",
    "d_day": "마감 1일 지남"
-  },
-  {
-   "id": "sme-shortform-2026-ongoing",
-   "title": "2026 지역 중소기업 숏폼 영상 공모전 「우리 지역 알짜 챔피언」",
-   "status": "blocked_waiting_consent",
-   "status_label": "기업 동의서 등 외부 회신 대기",
-   "why": "기업 동의서 등 외부 회신 대기",
-   "assigned_to": [
-    "dawn"
-   ],
-   "deadline_iso": "2026-12-24T12:00:00+09:00",
-   "d_day": "D-DAY"
   },
   {
    "id": "ycu-shortform-2026",

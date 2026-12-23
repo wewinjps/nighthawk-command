@@ -67,14 +67,21 @@ CAPS: dict[str, dict] = {
                 "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)"},
     "hashnode": {"label": "Hashnode", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
                  "why": "개발 글 커뮤니티 — 하루 1편, 원문 재작성·캐노니컬"},
+    # 2026-12-24 08:11 대표 보정: "지금 당장 유입 없다고 포기하지 마라 — 꾸준히 해야 빛을 본다"
+    #   → devto 는 도메인 누적 SEO 자산이므로 덤프를 끊고 '고품질 1/일' 소량 꾸준 발행만 유지한다.
     "devto": {"label": "DEV.to", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
-              "why": "하루 1편 · 같은 글 복사 대신 캐노니컬 링크"},
+              "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
+              "why": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지 · 같은 글 복사 대신 캐노니컬 링크"},
     "medium": {"label": "Medium", "daily": 1, "gap_min": 60, "per_source": False, "group": "blog",
                "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"},
     # ── 숏폼·SNS ──
     # 2026-12-13 대표 선택: 인스타 상한 2 → 3 (같은 캡션·해시태그 세트 반복은 계속 금지)
+    # 2026-12-24: 레인 상한 — crosspost(컨셉 카드)가 새벽에 3건을 다 써서 쿠팡 릴스 #2~#5 가 이틀째 못 올라갔다.
+    #   crosspost 2건 상한 + 다른 레인 합계 2건 상한(reserved_lanes: 쿠팡 릴스 1자리 예약) → 쿠팡 릴스 몫 1건 확보(총 상한 3건은 그대로).
     "instagram": {"label": "인스타그램(릴스)", "daily": 3, "gap_min": 120, "per_source": False, "group": "shortform",
-                  "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지"},
+                  "lane_caps": {"crosspost": 2},
+                  "reserved_lanes": {"coupang_reel": 1},
+                  "why": "상한 3건(대표 승인 2026-12-13) · 2시간 간격 · 같은 캡션·해시태그 세트 반복 금지 · crosspost 레인 2건 상한(쿠팡 릴스 몫 1건 확보)"},
     "tiktok": {"label": "틱톡", "daily": 3, "gap_min": 120, "per_source": False, "group": "shortform",
                "why": "상한 3건 · 타 계정 영상 재업로드 금지"},
     "youtube": {"label": "유튜브(쇼츠 포함)", "daily": 1, "gap_min": 240, "per_source": False, "group": "video",
@@ -109,11 +116,14 @@ CAPS: dict[str, dict] = {
               "why": "1건씩 · 같은 곳에 하루 2통 이상 보내지 않는다(스팸 판정)"},
     # ── 0원 공식 API 발행(2026-12-13) ──
     # 2026-12-13 대표 지시로 4 → 5 (20분 간격 유지, 같은 원고 1회)
-    "telegraph": {"label": "Telegraph(무료 공개)", "daily": 5, "gap_min": 20, "per_source": True, "group": "blog",
-                  "why": "로그인·캡차 없이 공개되지만 같은 글 반복 발행은 저품질 — 하루 4건·같은 원고 1회"},
-    # 2026-12-20: Cloudflare Pages Direct Upload(무료 정적 블로그) — 하루 5건·20분 간격
-    "cloudflare_pages": {"label": "Cloudflare Pages(무료 정적 블로그)", "daily": 5, "gap_min": 20, "per_source": True, "group": "blog",
-                         "why": "0원 Direct Upload — 하루 5건·20분 간격·같은 원고 1회(정적 호스팅 중복 게시는 저품질)"},
+    "telegraph": {"label": "Telegraph(무료 공개)", "daily": 0, "gap_min": 20, "per_source": True, "group": "blog",
+                  "paused": True,
+                  "paused_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
+                  "why": "무유입 중단(0건/일) — 검색·구매 유입 거의 없는 페이지 대량 발행 중단(2026-12-24 대표 승인)"},
+    # 2026-12-24 08:11 대표 보정: cloudflare_pages 는 자체 도메인 SEO/아카이브 자산 → 0건 중단 대신 '고품질 1/일' 소량 꾸준 발행
+    "cloudflare_pages": {"label": "Cloudflare Pages(무료 정적 블로그)", "daily": 1, "gap_min": 120, "per_source": True, "group": "blog",
+                         "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
+                         "why": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지 — 20분 간격 5건 덤프 중단"},
     "indexnow": {"label": "IndexNow(색인 핑)", "daily": None, "gap_min": 0, "per_source": True, "group": "index",
                  "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"},
     # ── 게시가 아닌 작업(가입·링크·점검) ──
@@ -413,7 +423,7 @@ def _last_at(items: list[dict]) -> datetime | None:
 
 def check(key: str, title: str = "", text: str = "", source: str = "",
           d: dict | None = None, *, actor: str = "", category: str = "",
-          url: str = "", verify_url: bool | None = None, media: str = "") -> dict:
+          url: str = "", verify_url: bool | None = None, media: str = "", lane: str = "") -> dict:
     """지금 이 채널에 이 카드를 '올려도 되는가'를 판정한다.
 
     돌려주는 값
@@ -439,6 +449,13 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
         out["reason"] = why
         return out
 
+    # 0-a) 중단(paused / daily 0) — 무유입 페이지 대량 발행 0건(2026-12-24 대표 승인)
+    if c.get("paused") or (c["daily"] is not None and int(c["daily"]) <= 0):
+        out["paused"] = True
+        out["cap"] = 0
+        out["remain"] = 0
+        return stop("paused", c.get("paused_reason") or "발행 중단(일일 상한 0건)")
+
     # 0) 채널 소유권 — 한 채널은 한 주체만. 담당이 아닌 주체가 올리려 하면 막는다.
     if actor:
         want = norm_actor(actor)
@@ -460,6 +477,30 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
         if u["count"] >= int(c["daily"]):
             return stop("daily_cap", f"오늘 상한 도달({u['count']}/{c['daily']}건) — 내일 다시")
         out["rules"].append({"rule": "daily_cap", "ok": True, "why": f"{u['count']}/{c['daily']}"})
+
+    # 1-b) 같은 채널 안 레인별 상한 — 한 레인이 하루 몫을 다 먹지 않게 한다(인스타 crosspost 2건 → 쿠팡 릴스 몫 1건 확보)
+    lane_caps = c.get("lane_caps") or {}
+    lane_k = str(lane or "").strip().lower()
+    if lane_k:
+        out["lane"] = lane_k
+    if lane_k and lane_k in lane_caps:
+        used_lane = sum(1 for i in u["items"]
+                        if isinstance(i, dict) and str(i.get("lane") or "").strip().lower() == lane_k)
+        out["lane_cap"] = int(lane_caps[lane_k])
+        out["lane_used"] = used_lane
+        if used_lane >= int(lane_caps[lane_k]):
+            return stop("lane_cap", f"{c['label']} '{lane_k}' 레인 오늘 상한 도달({used_lane}/{lane_caps[lane_k]}건) — "
+                                     f"다른 레인(쿠팡 릴스 등)에 자리를 남긴다")
+        out["rules"].append({"rule": "lane_cap", "ok": True, "why": f"{lane_k} {used_lane}/{lane_caps[lane_k]}"})
+
+    # 1-c) 예약 자리 — 쿠팡 릴스 몫을 남겨 둔다(reserved_lanes 밖의 레인은 daily − 예약 자리까지만 쓴다)
+    reserved = c.get("reserved_lanes") or {}
+    if reserved and lane_k not in reserved and c["daily"] is not None:
+        reserve_n = sum(int(x) for x in reserved.values())
+        other_limit = max(0, int(c["daily"]) - reserve_n)
+        if u["count"] >= other_limit:
+            return stop("lane_reserve", f"{c['label']} 다른 레인 오늘 몫 도달({u['count']}/{other_limit}건) — "
+                                        f"{', '.join(reserved)} 몫 {reserve_n}건은 남긴다(쿠팡 릴스가 올라갈 자리)")
 
     # 2) 유튜브 채널 성격 분리
     pok, pwhy = persona_verdict(c, title, text)
@@ -582,7 +623,7 @@ def norm_actor(v) -> str:
 
 
 def record(key: str, item_id: str = "", title: str = "", text: str = "", url: str = "",
-           source: str = "", d: dict | None = None) -> dict:
+           source: str = "", d: dict | None = None, *, lane: str = "") -> dict:
     """실제로 올라간 1건을 장부에 남긴다(--done · 외부 발행 성공 시).
 
     같은 URL 을 두 번 기록하면(발행 기록 + 보고 백필) 개수는 한 번만 올린다 —
@@ -598,7 +639,8 @@ def record(key: str, item_id: str = "", title: str = "", text: str = "", url: st
     entry = {"id": str(item_id or "")[:60], "title": str(title or "")[:90],
              "at": now().isoformat(timespec="seconds"), "url": str(url or "")[:300],
              "fp": fp(title, text), "source": str(source or "")[:80],
-             "owner": c.get("owner", ""), "owner_name": c.get("owner_name", "")}
+             "owner": c.get("owner", ""), "owner_name": c.get("owner_name", ""),
+             "lane": str(lane or "").strip().lower()}
     url_key = str(url or "").strip()
     title_key = str(title or "").strip()[:90]
     for i in row.get("items") or []:
@@ -788,6 +830,10 @@ def state(queue: dict | None = None) -> dict:
             "queue_cap": (int(c["daily"]) * QUEUE_DAYS) if c["daily"] is not None else None,
             "next_at": _next_slot(c, u),
             "blocked": "" if verdict.get("ok") else verdict.get("reason", ""),
+            "paused": bool(c.get("paused")),
+            "paused_reason": c.get("paused_reason") or "",
+            "lane_caps": c.get("lane_caps") or {},
+            "reserved_lanes": c.get("reserved_lanes") or {},
             "why": c.get("why", ""),
             # 담당 주체 — 한 채널은 한 주체만 쓴다(2026-12-14 분담)
             "owner": c.get("owner", ""), "owner_name": c.get("owner_name", ""),
@@ -828,6 +874,8 @@ def state(queue: dict | None = None) -> dict:
         "today_used": used_total,
         "today_cap": cap_total,
         "channels": active_channels,
+        "paused_channels": [r["key"] for r in rows if r.get("paused")],
+        "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 는 고품질 1/일 유지(08:11 보정)",
         "admin_used": admin["count"],
         "log": (d.get("log") or [])[:12],
     }
@@ -844,7 +892,7 @@ def status_text() -> str:
     lines = [f"🚦 플랫폼 안전 한도 — {st['day']} · 오늘 발행 {st['today_used']}건 / 채널 {st['channels']}곳",
              f"   대기열 {st['queue']['pending']}건(보관 누적 {st['queue']['archived']}건)"]
     for r in st["platforms"]:
-        capv = "공고별 1회" if r["daily"] is None else f"{r['used']}/{r['daily']}"
+        capv = "중단(0/일)" if r.get("paused") else ("공고별 1회" if r["daily"] is None else f"{r['used']}/{r['daily']}")
         flag = "⛔" if r["blocked"] else "✅"
         who = (r.get("owner_emoji") or "") + (r.get("owner_name") or "")
         lines.append(f"  {flag} {r['label']:<22} {capv:>9} · {(who or '—'):<6} · 대기 {r['queued']:>2}"

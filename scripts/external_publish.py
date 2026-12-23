@@ -392,7 +392,12 @@ def run(only: str = "", per_channel: int = 1, dry: bool = False) -> dict:
         #   "실제 올린 양"이 늘지 않았다(대표 지적). 이제 둘을 따로 센다:
         #     회차당(per_channel, 기본 1건) · 하루 상한(daily_cap, 예: Telegraph 5 · Blogger 4)
         #   간격(gap_min)과 같은 문구 중복은 G.check 가 그대로 막는다(제재 방지 유지).
-        daily_cap = int(G.cap(ch).get("daily") or per_channel)
+        c_cap = G.cap(ch)
+        # 2026-12-24: 중단(paused / daily 0) 채널은 per_channel 폴백으로 새지 않게 먼저 막는다.
+        if c_cap.get("paused") or (c_cap.get("daily") is not None and int(c_cap.get("daily") or 0) <= 0):
+            res["skipped"].append({"channel": ch, "why": c_cap.get("paused_reason") or "발행 중단(일일 상한 0건)"})
+            continue
+        daily_cap = int(c_cap.get("daily") or per_channel)
         per_run = max(1, int(per_channel))
         sent_now = 0
         while idx < len(posts) and sent_now < per_run:

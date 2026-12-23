@@ -1,0 +1,122 @@
+{
+ "schema": 1,
+ "rule_version": "2026-12-24",
+ "generated_at": "2026-12-24T08:29:05+09:00",
+ "day": "2026-12-24",
+ "hard_gate": "LIVE_SELLABLE_3",
+ "min_verified_stores": 3,
+ "a_grade_definition": "로그인+판매자승인+등록+결제+정산 5조건 모두 충족",
+ "grade_definition": {
+  "A": "로그인+판매자승인+등록+결제+정산 5조건 모두 충족",
+  "B": "이름/계정 일부만 확인 — A로 세지 않음",
+  "C": "가입·심사 진행 중 — A로 세지 않음",
+  "D": "1단계(인증·OTP·W-8BEN) 대기 — A로 세지 않음",
+  "E": "차단·유료·거절 — A로 세지 않음"
+ },
+ "source": "data/verified-storefronts.json",
+ "source_present": false,
+ "source_note": "verified-storefronts.json 미도착(병렬 실측 장부 대기) — 단순 플랫폼 이름 발견≠확보, A등급 0곳으로 정직 계산 → 전 카테고리 PAUSED_NO_LIVE_SELLABLE_3",
+ "categories": {
+  "ebook": {
+   "key": "ebook",
+   "label": "전자책",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  },
+  "audiobook": {
+   "key": "audiobook",
+   "label": "오디오북",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  },
+  "digital_template": {
+   "key": "digital_template",
+   "label": "디지털 템플릿",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  },
+  "stock_image": {
+   "key": "stock_image",
+   "label": "스톡·이미지",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  },
+  "goods_pod": {
+   "key": "goods_pod",
+   "label": "굿즈·POD",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  },
+  "affiliate": {
+   "key": "affiliate",
+   "label": "제휴(쿠팡·네이버 쇼핑커넥트·아마존)",
+   "a_grade_names": [],
+   "a_grade_count": 0,
+   "non_a_names": [],
+   "non_a_count": 0,
+   "min_required": 3,
+   "passed": false,
+   "status": "PAUSED_NO_LIVE_SELLABLE_3",
+   "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+  }
+ },
+ "passed_categories": [],
+ "paused_categories": [
+  "ebook",
+  "audiobook",
+  "digital_template",
+  "stock_image",
+  "goods_pod",
+  "affiliate"
+ ],
+ "all_paused": true,
+ "blocked_storefronts": {
+  "Google Play Books": "suspended_appeal — 2026-12-22 비승인, 이의신청 1회 준비",
+  "Kobo W.L.": "pd_banned",
+  "D2D": "pd_banned",
+  "PublishDrive": "pd_banned",
+  "B&N": "pd_banned",
+  "유페이퍼": "거절·무회신",
+  "StreetLib": "유료"
+ },
+ "profit_formula": "expected_net_profit = price - platform_fee - payment_fee - production_cost - api_cost - ad_cost",
+ "profit_fields": [
+  "price",
+  "platform_fee",
+  "payment_fee",
+  "production_cost",
+  "api_cost",
+  "ad_cost"
+ ],
+ "entries": []
+}

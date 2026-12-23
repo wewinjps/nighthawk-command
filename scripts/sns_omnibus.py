@@ -531,23 +531,23 @@ def brand_of_channel(asset: dict) -> str:
     return str(asset.get("brand") or "moneyarchivelab")
 
 
-def _guard_check(channel: str, payload: dict, guard_override: str = "") -> dict:
+def _guard_check(channel: str, payload: dict, guard_override: str = "", lane: str = "omnibus") -> dict:
     try:
         import platform_rate_guard as G
         key = guard_override or GUARD_KEY.get(channel, channel)
         return G.check(key, title=payload.get("title") or "", text=payload.get("caption") or "",
                        source=str(payload.get("source") or ""), url=payload.get("link") or "",
-                       category=("coupang" if payload.get("affiliate") else ""))
+                       category=("coupang" if payload.get("affiliate") else ""), lane=lane)
     except Exception as exc:                                  # noqa: BLE001
         return {"ok": True, "reason": f"가드 생략({type(exc).__name__})", "remain": None}
 
 
-def _guard_record(channel: str, payload: dict, url: str, guard_override: str = "") -> None:
+def _guard_record(channel: str, payload: dict, url: str, guard_override: str = "", lane: str = "omnibus") -> None:
     try:
         import platform_rate_guard as G
         key = guard_override or GUARD_KEY.get(channel, channel)
         G.record(key, item_id=str(payload.get("asset_id") or ""), title=payload.get("title") or "",
-                 text=payload.get("caption") or "", url=url, source=str(payload.get("source") or ""))
+                 text=payload.get("caption") or "", url=url, source=str(payload.get("source") or ""), lane=lane)
     except Exception:                                         # noqa: BLE001
         pass
 

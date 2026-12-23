@@ -50,6 +50,16 @@ try:                                                              # 한도표(�
 except Exception:                                                 # noqa: BLE001
     G = None
 
+try:                                                              # 판매처 게이트(LIVE_SELLABLE_3, 2026-12-24 대표 지시)
+    import storefront_gate as SG                                   # noqa: E402
+except Exception:                                                 # noqa: BLE001
+    SG = None
+
+try:                                                              # Winner·Rewrite 감사(실측 기준, 2026-12-24 대표 지시)
+    import winner_audit as WA                                      # noqa: E402
+except Exception:                                                 # noqa: BLE001
+    WA = None
+
 
 # ── 공통 ────────────────────────────────────────────────────────────────────
 def now_kst() -> datetime:
@@ -178,6 +188,7 @@ def build_auth_map() -> dict:
 def channel_snapshot(keys: list[str], auth: dict, guard_rows: dict) -> list[dict]:
     out = []
     for k in keys:
+        paused_flag, paused_reason_, c = False, "", {}
         if G is not None:
             c = G.cap(k)
             v = G.check(k)
@@ -185,6 +196,8 @@ def channel_snapshot(keys: list[str], auth: dict, guard_rows: dict) -> list[dict
             capv = v.get("cap")
             ok, reason, nxt = bool(v.get("ok", True)), str(v.get("reason") or ""), str(v.get("next_at") or "")
             label, exec_, owner = str(c.get("label") or k), str(c.get("exec") or ""), str(c.get("owner_name") or "")
+            paused_flag = bool(c.get("paused") or v.get("paused"))
+            paused_reason_ = str(c.get("paused_reason") or "")
         else:
             row = guard_rows.get(k) or {}
             used = int(row.get("used") or 0)
@@ -195,11 +208,17 @@ def channel_snapshot(keys: list[str], auth: dict, guard_rows: dict) -> list[dict
             label = str(row.get("label") or k)
             exec_ = str(row.get("exec") or "")
             owner = str(row.get("owner_name") or "")
+            paused_flag = bool(row.get("paused"))
+            paused_reason_ = str(row.get("paused_reason") or "")
         a = auth.get(k) or {"auth": "needs_token", "why": "연결 정보 없음", "basis": ""}
         remain = (max(0, int(capv) - used) if capv is not None else None)
-        live = a.get("auth") == "live"
+        paused = bool(paused_flag) or (capv is not None and int(capv) <= 0)
+        paused_reason = paused_reason_ or (reason if paused else "")
+        live = (a.get("auth") == "live") and not paused
         remain_live = int(remain) if (live and remain is not None) else 0
-        if not live:
+        if paused:
+            state = "중단(0건/일)"
+        elif not live:
             state = "대기 — " + ("토큰 필요" if a.get("auth") == "needs_token" else "1클릭 큐")
         elif remain == 0:
             state = "상한 도달"
@@ -211,7 +230,9 @@ def channel_snapshot(keys: list[str], auth: dict, guard_rows: dict) -> list[dict
             "key": k, "label": label, "used": used, "cap": capv, "remain": remain,
             "auth": a.get("auth") or "needs_token", "auth_why": a.get("why") or "",
             "auth_basis": a.get("basis") or "", "live": live, "remain_live": remain_live,
-            "state": state, "blocked_reason": (reason if (live and not ok) else ""),
+            "paused": paused, "paused_reason": paused_reason if paused else "",
+            "quality_floor": (str(c.get("quality_floor") or "") if G is not None else ""),
+            "state": state, "blocked_reason": (reason if ((live or paused) and not ok) else ""),
             "next_at": nxt, "exec": exec_, "owner_name": owner,
         })
     return out
@@ -416,8 +437,9 @@ def decide(m: dict, rows: list[dict], field: dict | None, meas: dict) -> dict:
     cap_total = sum(caps) if caps else None
     pct = (round(100.0 * today_pub / cap_total) if cap_total else None)
     live_rows = [r for r in rows if r["live"]]
-    queue_rows = [r for r in rows if r["auth"] == "queue_only"]
-    token_rows = [r for r in rows if r["auth"] == "needs_token"]
+    paused_rows = [r for r in rows if r.get("paused")]
+    queue_rows = [r for r in rows if r["auth"] == "queue_only" and not r.get("paused")]
+    token_rows = [r for r in rows if r["auth"] == "needs_token" and not r.get("paused")]
     live_remain = sum(int(r["remain_live"]) for r in live_rows)
 
     if not rows:
@@ -448,6 +470,9 @@ def decide(m: dict, rows: list[dict], field: dict | None, meas: dict) -> dict:
             reason = "주임무 자동 LIVE 채널 %d곳에 오늘 여력 %d건 남음 → 주임무 가동 중" % (len(live_rows), live_remain)
         else:
             bits = []
+            if paused_rows:
+                bits.append("일회성 덤프 중단 %d곳(%s)" % (len(paused_rows),
+                                                        ", ".join(str(r["key"]) for r in paused_rows)))
             if not live_rows:
                 bits.append("자동 LIVE 채널 0곳")
             elif all(r["cap"] is not None and int(r["used"]) >= int(r["cap"]) for r in live_rows):
@@ -485,7 +510,9 @@ def decide(m: dict, rows: list[dict], field: dict | None, meas: dict) -> dict:
             "active_mode": mode, "mode_label": "주임무 가동 중" if mode == "primary" else "부가임무 자동 전환",
             "active_mission": active_mission, "reason": reason,
             "secondary_missions": secs,
-            "live_channels": len(live_rows), "queue_channels": len(queue_rows), "token_channels": len(token_rows)}
+            "live_channels": len(live_rows), "paused_channels": len(paused_rows),
+            "paused_channel_keys": [str(r["key"]) for r in paused_rows],
+            "queue_channels": len(queue_rows), "token_channels": len(token_rows)}
 
 
 # ── 담당 매핑 검증 — 채널 24곳은 에코 1~10호 중 정확히 한 기계만 담당(중복 0) ─────────
@@ -516,6 +543,8 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
     cum, cum_meta = cumulative_published()
     fb = load_json("field-budget.json", {}) or {}
     fields = fb.get("fields") or {}
+    gate_doc = SG.build() if SG is not None else {}
+    audit_doc = WA.build(now_dt=now_kst()) if WA is not None else {}
 
     echoes, channel_rows, spillover_queue = [], [], []
     for m in matrix.get("echoes") or []:
@@ -543,8 +572,50 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
             "backlog": meas.get("backlog"), "backlog_label": meas.get("backlog_label") or "",
             "note": meas.get("note") or "", "evidence": meas.get("evidence") or [],
             "spillover_rule": m.get("spillover_rule") or "", "unconnected": m.get("unconnected") or [],
+            "store_categories": m.get("store_categories") or [],
+            "gate_exempt_reason": m.get("gate_exempt_reason") or "",
+            "pair_rule": m.get("pair_rule") or {},
+            "zero_view_policy": m.get("zero_view_policy") or "",
+            "role": m.get("role") or "",
+            # 2026-12-24 08:17·08:31 — 16대(6머리 K1~K6 + 10손) · 가변업무 · 9조건 PRODUCTION_GATE
+            "focus_group": m.get("focus_group") or "",
+            "market_code": m.get("market_code") or "",
+            "mission_16": m.get("mission_16") or "",
+            "head_role": m.get("head_role") or {},
+            "hand_pair": m.get("hand_pair") or {},
+            "flexible_slot": bool(m.get("flexible_slot")),
+            "production_gate_9": m.get("production_gate_9") or {},
         }
         e.update(d)
+        # ── 판매처 게이트(LIVE_SELLABLE_3) · blocker/next_action 정직 표기 (2026-12-24 대표 지시) ──
+        g = SG.echo_gate(m, gate_doc) if SG is not None else {}
+        auth_blockers = []
+        for r in rows:
+            if r.get("paused"):
+                continue
+            if r["auth"] in ("needs_token", "queue_only") and r.get("auth_why"):
+                auth_blockers.append("%s — %s" % (r["label"], r["auth_why"]))
+        if g:
+            e["gate_status"] = g.get("status") or ""
+            e["gate_code"] = g.get("gate_code") or ""
+            e["readiness"] = g.get("readiness") or ""
+            e["storefront_gate"] = g
+            if g.get("production_gate_9"):
+                e["production_gate_9"] = g["production_gate_9"]
+            e["blocker"] = (g.get("blocker") or (" · ".join(auth_blockers[:4]) if auth_blockers else ""))[:600]
+            e["next_action"] = (g.get("next_action") or
+                                (d.get("active_mission") if d["active_mode"] == "secondary_spillover"
+                                 else "주임무 자동 채널 여력 소진까지 계속 발행 — 상한은 platform_rate_guard"))[:400]
+        if no == 4 and audit_doc:
+            e["winner_summary"] = {
+                "winner_count": audit_doc.get("winner_count", 0),
+                "revenue_confirmed": audit_doc.get("revenue_confirmed", False),
+                "actual": audit_doc.get("actual") or {},
+                "counts": audit_doc.get("counts") or {},
+                "traffic_proven_top": (audit_doc.get("traffic_proven_top") or [])[:3],
+                "coupang_reels": audit_doc.get("coupang_reels") or [],
+                "funnel_rule": audit_doc.get("funnel_rule") or "",
+            }
         e["live_remaining_channels"] = [
             {"key": r["key"], "label": r["label"], "used": r["used"], "cap": r["cap"], "remain": r["remain"]}
             for r in rows if r["live"] and r["cap"] is not None and int(r["remain"] or 0) > 0]
@@ -556,6 +627,12 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
     total_today = sum(e["today_published"] for e in echoes)
     total_cap = sum(e["daily_safe_cap"] for e in echoes if e["daily_safe_cap"])
     assign = assignment_summary(matrix)
+    paused_keys = sorted({r["key"] for r in channel_rows if r.get("paused")})
+    gate_cats = gate_doc.get("categories") or {}
+    gate_passed = list(gate_doc.get("passed_categories") or [])
+    gate_paused = list(gate_doc.get("paused_categories") or [])
+    audit_counts = audit_doc.get("counts") or {}
+    audit_actual = audit_doc.get("actual") or {}
     unconnected = []
     for r in channel_rows:
         if r["auth"] in ("needs_token", "queue_only"):
@@ -580,13 +657,63 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
         "external_channels_queue_only": sum(1 for r in channel_rows if r["auth"] == "queue_only"),
         "external_channels_needs_token": sum(1 for r in channel_rows if r["auth"] == "needs_token"),
         "unconnected_count": len(unconnected),
+        # ── 2026-12-24 개편: 무유입 중단 · 판매처 게이트 · 실매출 퍼널(정직 KPI) ──
+        "paused_channels": len(paused_keys),
+        "paused_channel_keys": paused_keys,
+        "paused_0_per_day": ["telegraph"],
+        "steady_1_per_day": ["cloudflare_pages", "devto"],
+        "storefront_gate_code": gate_doc.get("hard_gate") or "LIVE_SELLABLE_3",
+        "storefront_source_present": bool(gate_doc.get("source_present")),
+        "storefront_categories_passed": len(gate_passed),
+        "storefront_categories_paused": len(gate_paused),
+        "a_grade_storefronts_total": sum(int((c or {}).get("a_grade_count") or 0) for c in gate_cats.values()),
+        "revenue_confirmed": int(audit_doc.get("revenue_confirmed_count") or 0),
+        "winner_count": int(audit_doc.get("winner_count") or 0),
+        "traffic_views": int(audit_actual.get("views") or 0),
+        "actual_clicks": int(audit_actual.get("link_clicks") or 0),
+        "actual_orders": int(audit_actual.get("orders") or 0),
+        "net_revenue_krw": int(audit_actual.get("net_revenue_krw") or 0),
+        "optimize_and_continue": int(audit_counts.get("OPTIMIZE_AND_CONTINUE") or 0),
+        "warming_up": int(audit_counts.get("WARMING_UP") or 0),
+        "rewrite_needed": int(audit_counts.get("REWRITE_NEEDED") or 0),
+        "heads": 6,
+        "hands": len(echoes),
+        "flexible_slots": sum(1 for e in echoes if e.get("flexible_slot")),
+        "production_gate_hold": sum(1 for e in echoes
+                                    if (e.get("production_gate_9") or {}).get("status") == "HOLD_GATE"),
     }
+    compact_gate = {k: v for k, v in gate_doc.items() if k != "entries"} if gate_doc else {}
+    if compact_gate:
+        compact_gate["entries_count"] = len(gate_doc.get("entries") or [])
+    heads_doc = json.loads(json.dumps(matrix.get("heads_2026_12_24") or {}))
+    for h in (heads_doc.get("heads") or []):
+        if h.get("code") == "K6":
+            h["kpi"] = {"winner_count": int(audit_doc.get("winner_count") or 0),
+                        "revenue_confirmed": int(audit_doc.get("revenue_confirmed_count") or 0),
+                        "actual": audit_actual, "counts": audit_counts,
+                        "funnel_rule": audit_doc.get("funnel_rule") or ""}
     return {
         "schema": 1, "build": BUILD, "generated_at": iso(), "day": day,
         "rule": matrix.get("rule") or "",
         "caps_source": matrix.get("caps_source") or "scripts/platform_rate_guard.py CAPS",
+        "policy_2026_12_24": matrix.get("policy_2026_12_24") or {},
         "summary": summary, "assignment": assign, "echoes": echoes, "external_channels": channel_rows,
         "spillover_queue": spillover_queue, "unconnected": unconnected,
+        "structure_2026_12_24": {"model": "6대 핵심 머리(K1~K6) + 10대 동일성능 생산공장(손, 가변업무)",
+                                  "flexible_slot": True,
+                                  "production_gate_9_rule": matrix.get("production_gate_9") or {}},
+        "heads": heads_doc,
+        "storefront_gate": compact_gate,
+        "winner_audit": audit_doc,
+        "honest_kpi": {
+            "funnel": audit_doc.get("funnel") or [],
+            "funnel_rule": audit_doc.get("funnel_rule") or "",
+            "winner_count": int(audit_doc.get("winner_count") or 0),
+            "revenue_confirmed_count": int(audit_doc.get("revenue_confirmed_count") or 0),
+            "actual": audit_actual,
+            "counts": audit_counts,
+            "not_used_for_winner": ["상품수", "등록수", "작업수", "단순조회수"],
+        },
         "shared_spillover_pool": matrix.get("shared_spillover_pool") or [],
     }
 
@@ -656,6 +783,29 @@ def selftest() -> int:
     check(sum(e["today_published"] for e in b["echoes"]) == b["summary"]["today_published"], "오늘 실발행 합계 일치")
     caps = [e["daily_safe_cap"] for e in b["echoes"] if e["daily_safe_cap"]]
     check(sum(caps) == b["summary"]["today_safe_cap"], "안전상한 합계 일치")
+
+    # 2026-12-24 개편 — telegraph 0건/일 중단 · cloudflare_pages·devto 1/일 · 판매처 게이트 · 정직 KPI
+    if G is not None:
+        check(G.cap("telegraph")["daily"] == 0 and bool(G.cap("telegraph").get("paused")),
+              "에코 7호: telegraph 0건/일 중단(paused)")
+        check(G.cap("cloudflare_pages")["daily"] == 1 and G.cap("devto")["daily"] == 1,
+              "에코 7호: cloudflare_pages·devto 고품질 1/일 유지(08:11 보정)")
+    check(b["summary"].get("storefront_gate_code") == "LIVE_SELLABLE_3", "판매처 게이트 LIVE_SELLABLE_3 요약")
+    check(all(e.get("gate_status") for e in b["echoes"]), "에코 10대 전부 gate_status 산출")
+    check(b["summary"].get("winner_count") == 0 and b["summary"].get("revenue_confirmed") == 0,
+          "WINNER·REVENUE_CONFIRMED 0건 정직 표기")
+    check(any(r.get("paused") for r in b["external_channels"]), "보드 채널에 중단(paused) 표시")
+    check(len((b.get("honest_kpi") or {}).get("funnel") or []) == 7, "정직 KPI 퍼널 7단계")
+    e4 = [e for e in b["echoes"] if e["echo_no"] == 4][0]
+    check(isinstance(e4.get("winner_summary"), dict) and (e4.get("head_role") or {}).get("code") == "K4",
+          "에코 4호 = 손(프롬프트팩+매뉴얼) · winner_summary 유지")
+    heads = (b.get("heads") or {}).get("heads") or []
+    k6 = [h for h in heads if h.get("code") == "K6"]
+    check(len(heads) == 6 and bool(k6) and (k6[0].get("kpi") or {}).get("winner_count") == 0
+          and k6[0].get("app") == "캡틴 AI", "6대 머리 K1~K6 · K6 캡틴 AI = 수익관제·승자복제(WINNER 0)")
+    check(all(e.get("flexible_slot") is True and bool(e.get("hand_pair")) for e in b["echoes"]),
+          "10손 전부 flexible_slot=true · hand_pair(업무 A+B)")
+    check(all(isinstance(e.get("production_gate_9"), dict) for e in b["echoes"]), "10손 전부 9조건 PRODUCTION_GATE 산출")
 
     # 전환 판정 단위 검증
     m = {"echo_no": 99, "primary_short": "주임무", "secondary_missions": [{"rank": 1, "mission": "부가1"}]}

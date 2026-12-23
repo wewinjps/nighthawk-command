@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -154,18 +155,74 @@ def _tags(v: dict) -> list[str]:
     return [str(t).lstrip("#") for t in (v.get("hashtags") or []) if str(t).strip()]
 
 
+def _clean_hook(v: dict) -> str:
+    """사람이 누르는 후킹 1줄 — 팩의 hook_1s 를 쓰고, 옛 0뷰 도배 토큰이 섞여 있으면 걷어낸다."""
+    h = str(v.get("hook_1s") or "").strip()
+    h = re.sub(r"\(AI활용\)|👆\s*<?\d+번>?\s*검색\s*👆|#Shorts|\[광고\]|AI 생성 미디어 포함", " ", h)
+    h = re.sub(r"\s+", " ", h).strip(" -·—")
+    if not h:
+        h = f"{v.get('title', '')} {v.get('unit', '')} 이 가격?".strip()
+    return h
+
+
+TITLE_BODY_MIN = 25            # 훅 본문 목표 길이(자) — 너무 짧으면 상품명을 붙인다
+TITLE_BODY_MAX = 45            # 훅 본문 상한(자) — 넘으면 단어 경계에서 자른다
+TITLE_SUFFIX = "[광고] #Shorts"
+
+
+def build_youtube_title(v: dict) -> str:
+    """사람이 누르는 제목 — 호기심/혜택/비교/단가 충격 1줄 훅(25~45자) + 끝 [광고] #Shorts.
+
+    2026-12-24 대표 승인으로 폐기한 0뷰 패턴:
+      `(AI활용) 👆5번 검색👆 상품명 100g당 X원 [광고] #Shorts`
+    제목 앞을 망가뜨리던 `(AI활용) 👆N번 검색👆` 도배만 걷어내고, 법적 표시(공정위 대가성 고지·
+    AI 생성 미디어 포함·번호 허브 검색 안내)는 설명란·고정 댓글·API 플래그(containsSyntheticMedia)로 100% 유지한다.
+    """
+    hook = _clean_hook(v)
+    name_full = str(v.get("title") or "").strip()
+    unit = str(v.get("unit") or "").strip()
+
+    def _nk(x: str) -> str:
+        return re.sub(r"[\s,]", "", str(x or "")).lower()
+
+    hook_n = _nk(hook)
+
+    def compose(name: str = "") -> str:
+        # 훅에 이미 단가가 들어 있으면 같은 숫자를 두 번 쓰지 않는다(예: "1정당 37원? … 1정당 37원" X)
+        parts = [hook]
+        if name:
+            parts.append(name)
+        if unit and _nk(unit) not in hook_n and _nk(unit) not in _nk(name):
+            parts.append(unit)
+        return " ".join(x for x in parts if x).strip()
+
+    body = compose("")
+    if len(body) < TITLE_BODY_MIN and name_full:
+        # 훅만으로 짧으면 상품명을 앞에서부터 붙인다 — 45자를 넘지 않게 단어 경계에서 멈춘다.
+        name = ""
+        for w in name_full.split():
+            cand = (name + " " + w).strip()
+            if len(compose(cand)) > TITLE_BODY_MAX and name:
+                break
+            name = cand
+        body = compose(name)
+    body = body[:TITLE_BODY_MAX].rstrip(" ,-·—")
+    return f"{body} {TITLE_SUFFIX}".strip()[:95]
+
+
 def build_youtube(v: dict) -> dict:
     no = int(v["no"])
     # YouTube 는 제목·설명 모두 "<" ">" 를 금지한다(HTTP 400 invalid video title/description) — 꺾쇠 없이 쓴다.
-    head = f"(AI활용) 👆{no}번 검색👆 {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
-    title = f"(AI활용) 👆{no}번 검색👆 {v['title']} {v.get('unit', '')} [광고] #Shorts"[:95]
+    hook = _clean_hook(v)
+    title = build_youtube_title(v)
     desc = "\n".join([
-        head, "",
+        f"{hook} {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip(), "",
         f"👆{no}번 검색👆 설명란 링크에서 번호를 검색하면 이 상품이 바로 열려요.",
         f"🔗 꿀팁노트 번호 허브: {v['hub_deeplink']}", "",
         "\n".join(f"· {p}" for p in _points(v)),
         f"· 가격 확인 {v.get('checked_at') or '2026-12-22'} · 쿠팡 화면 기준 (가격·구성은 달라질 수 있어요)", "",
         v["disclosure"], "",
+        "AI 생성 미디어 포함 — 이 영상은 AI로 만든 미디어를 포함합니다.",
         " ".join(v.get("hashtags") or []) + " #Shorts",
     ])
     comment = "\n".join([
@@ -179,7 +236,8 @@ def build_youtube(v: dict) -> dict:
 
 def build_instagram(v: dict) -> dict:
     no = int(v["no"])
-    head = f"(AI활용) 👆<{no}번>검색👆 {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
+    hook = _clean_hook(v)
+    head = f"{hook} {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
     tags = list(v.get("hashtags") or [])[:7] + ["#꿀팁노트", "#릴스", "#쇼핑꿀템", "#AI생성", "#광고"]
     cap = "\n".join([
         head, "",
@@ -196,7 +254,8 @@ def build_instagram(v: dict) -> dict:
 
 def build_facebook(v: dict) -> dict:
     no = int(v["no"])
-    head = f"(AI활용) 👆<{no}번>검색👆 {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
+    hook = _clean_hook(v)
+    head = f"{hook} {v['title']} {v.get('unit', '')} [광고] AI 생성 미디어 포함".strip()
     msg = "\n".join([
         head, "",
         f"👆<{no}번>검색👆 꿀팁노트 번호 허브에서 {no}번을 검색하세요 → {v['hub_deeplink']}",
@@ -296,7 +355,7 @@ def _guard(key: str, payload: dict, v: dict) -> dict:
     import platform_rate_guard as G
     return G.check(key, title=payload.get("title") or "", text=payload.get("text") or "",
                    source=f"coupang-reel:{int(v['no']):02d}", url=v.get("hub_deeplink") or "",
-                   category="coupang", media="video")
+                   category="coupang", media="video", lane="coupang_reel")
 
 
 def _dispatch(channel: str, cfg: dict, v: dict, payload: dict) -> dict:
@@ -447,7 +506,7 @@ def tick(live: bool = False, only: tuple[str, ...] | None = None, max_channels: 
                 try:
                     import platform_rate_guard as G
                     G.record(cfg["guard_key"], f"coupang-reel:{no:02d}", rec["title"], payload["text"],
-                             url=rec["url"], source="coupang-reels")
+                             url=rec["url"], source="coupang-reels", lane="coupang_reel")
                 except Exception:                          # noqa: BLE001
                     pass
                 out["sent"].append({"channel": ch, "no": no, **rec})

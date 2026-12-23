@@ -838,7 +838,8 @@ def candidates(channel: str, ledger: dict) -> list[dict]:
 
 def _guarded(channel: str, item: dict) -> dict:
     import platform_rate_guard as G
-    chk = G.check(channel, item.get("title") or "", item.get("body") or "", source=item.get("source") or "")
+    chk = G.check(channel, item.get("title") or "", item.get("body") or "", source=item.get("source") or "",
+                  lane="dispatch")
     if not chk.get("ok"):
         return {"ok": False, "why": chk.get("reason") or "한도"}
     try:
@@ -1072,6 +1073,13 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             if res.get("ok") and not dry:
                 day_key = now().strftime("%Y-%m-%d")
                 ledger["days"][day_key] = int((ledger.get("days") or {}).get(day_key, 0)) + 1
+                # 2026-12-24: 실제 게시 성공을 한도 장부에 남긴다(인스타 하루 상한을 다른 레인이 넘지 않게).
+                try:
+                    import platform_rate_guard as G
+                    G.record(ch, str(item.get("id") or ""), item.get("title") or "", item.get("body") or "",
+                             url=res.get("url") or "", source=str(item.get("source") or ""), lane="dispatch")
+                except Exception:                     # noqa: BLE001
+                    pass
                 try:
                     import pending_publish as PP
                     PP.mark_done(item["id"], res["url"],

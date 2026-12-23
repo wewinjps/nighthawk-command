@@ -291,22 +291,54 @@ def blocked(cand: dict, reg: dict) -> str:
     return ""
 
 
-def dup_reason(title: str, existing: list[dict], memory_titles: set) -> str:
+def _norm_url(u) -> str:
+    """공식 URL 정규화 — 쿼리·조각·www·끝 슬래시 제거(스카우트 중복 스킵용)."""
+    from urllib.parse import urlparse
+    raw = str(u or "").strip()
+    if not raw:
+        return ""
+    if "://" not in raw:
+        raw = "https://" + raw
+    try:
+        p = urlparse(raw)
+    except Exception:                                             # noqa: BLE001
+        return raw.lower().rstrip("/")
+    host = (p.netloc or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return f"{host}{(p.path or '').rstrip('/')}".lower()
+
+
+def dup_reason(title: str, existing: list[dict], memory_titles: set, url: str = "") -> str:
+    """중복 스킵 — 기제출(submitted) + 제외(excluded) + 진행 중(owner 배정됨) 전부 대조한다.
+
+    2026-12-24 08:19 대표 지시: "공모전은 중복없게 진행시키라고"
+      · 예전에는 items 만 봐서 이미 제외(excluded)한 공모전을 다시 후보로 들여왔다.
+      · 공식 URL 이 같고 제목이 사실상 같은 후보도 막는다(같은 축제의 다른 출품작은 제목이 달라 통과).
+    """
     t = norm(title)
     if not t:
         return "제목 없음"
     if t in memory_titles:
         return "이미 접수한 공모전과 같은 제목"
     tt = tokens(title)
+    cu = _norm_url(url)
     for x in existing:
+        xid = x.get("id") or f"excluded:{str(x.get('title') or '')[:24]}"
+        st = str(x.get("status") or "")
+        tag = "기제출" if st in ("submitted", "submitted_partial") else (
+            f"진행 중(owner {x.get('owner')})" if x.get("owner") else "기존 항목")
         xa = norm(x.get("title") or "")
-        if not xa:
-            continue
-        if t in xa or xa in t:
-            return f"기존 항목과 중복({x.get('id')})"
-        share = len(tt & tokens(x.get("title") or ""))
-        if share >= 4 and share / max(1, len(tt)) >= 0.6:
-            return f"기존 항목과 유사({x.get('id')})"
+        if xa:
+            if t == xa or (t in xa or xa in t) and min(len(t), len(xa)) / max(1, len(xa), len(t)) >= 0.7:
+                return f"{tag}과 중복({xid})"
+            share = len(tt & tokens(x.get("title") or ""))
+            if share >= 4 and share / max(1, len(tt)) >= 0.6:
+                return f"{tag}과 유사({xid})"
+        if cu:
+            xu = _norm_url(x.get("submission_url") or x.get("source") or "")
+            if xu and cu == xu:
+                return f"{tag}과 같은 공식 URL({xid})"
     return ""
 
 
@@ -404,7 +436,7 @@ def run(max_new: int = 12, only: str = "") -> dict:
                 continue
             if not_a_contest(c):
                 continue
-            if dup_reason(c["title"], items + cands, mem):
+            if dup_reason(c["title"], items + list(doc.get("excluded") or []) + cands, mem, url=c.get("url") or ""):
                 continue
             sc = score(c, reg)
             if scope == "global" and sc < 12:

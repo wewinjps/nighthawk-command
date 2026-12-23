@@ -99,6 +99,161 @@ CAPTAIN_CONTEST_WORDS = ("텍스트", "기획서", "기획안", "아이디어", 
 CAPTAIN_CONTEST_HEAVY = ("영상", "음원", "음악", "작곡", "웹툰", "게임", "해커톤", "사업계획", "디자인", "포스터", "캐릭터")
 
 
+# ── 공모전 3대 무중복 잠금 (2026-12-24 08:17·08:19 대표 지시) ──────────────────────
+#   "공모전은 중복없게 진행시키라고"
+#   K1 새벽엔진 = 발굴·원문검수 · K4 대빵 AI = 국내 제작 · K6 캡틴 AI = 해외·글로벌 제작
+#   한 공모전 ID 는 단 하나의 owner 만 갖는다(단일 owner 원칙). 기출품(submitted)은 읽기 전용 SUBMITTED_LOCKED.
+SUBMITTED_LOCKED = "SUBMITTED_LOCKED"
+CONTEST3_OWNER_LABELS = ("새벽엔진", "대빵 AI", "캡틴 AI", SUBMITTED_LOCKED)
+# 생산 owner 로 점유할 수 있는 두 머리(국내=대빵 AI · 해외=캡틴 AI). 새벽엔진은 발굴·원문검수(K1) 역할.
+CONTEST3_PRODUCERS = {"daebbang": "대빵 AI", "captain": "캡틴 AI"}
+OWNER_ALIASES = {
+    "daebbang": "daebbang", "대빵": "daebbang", "대빵 ai": "daebbang", "대빵ai": "daebbang",
+    "captain": "captain", "캡틴": "captain", "캡틴 ai": "captain", "캡틴ai": "captain",
+    "dawn": "dawn", "새벽엔진": "dawn", "새벽": "dawn",
+}
+
+
+def _norm_title(s) -> str:
+    """중복키 — 유니코드 정규화 + 소문자 + 글자·숫자만(제목 도배·중복 등록 판정용)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(s or "")).lower()
+    return re.sub(r"[^0-9a-z가-힣]+", "", t)
+
+
+def _norm_url(u) -> str:
+    """공식 URL 정규화 — 쿼리·조각·www·끝 슬래시 제거."""
+    from urllib.parse import urlparse
+    s = str(u or "").strip()
+    if not s:
+        return ""
+    if "://" not in s:
+        s = "https://" + s
+    try:
+        p = urlparse(s)
+    except Exception:                                             # noqa: BLE001
+        return s.lower().rstrip("/")
+    host = (p.netloc or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = (p.path or "").rstrip("/")
+    return f"{host}{path}".lower()
+
+
+def _tokens(s) -> set:
+    import unicodedata
+    t = unicodedata.normalize("NFKC", str(s or "")).lower()
+    return set(re.findall(r"[0-9a-z]+|[가-힣]+", t))
+
+
+def title_similar(a: str, b: str) -> bool:
+    """같은 공모전으로 볼 만큼 제목이 같은가 — 정규화 일치·(포함 + 길이 0.9↑)·토큰 자카드 0.8↑."""
+    ta, tb = _norm_title(a), _norm_title(b)
+    if not ta or not tb:
+        return False
+    if ta == tb:
+        return True
+    short, long_ = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    if short in long_ and len(short) / max(1, len(long_)) >= 0.9:
+        return True
+    A, B = _tokens(a), _tokens(b)
+    return bool(A and B) and len(A & B) / max(1, len(A | B)) >= 0.8
+
+
+def expected_owner(item: dict) -> str:
+    """단일 owner 원칙 — 기출품은 SUBMITTED_LOCKED · 후보는 새벽엔진(K1) · 국내=대빵 AI · 글로벌=캡틴 AI."""
+    st = str(item.get("status") or "")
+    if st in DONE_STATUSES:
+        return SUBMITTED_LOCKED
+    if st == "candidate":
+        return "새벽엔진"
+    return "대빵 AI" if str(item.get("scope") or "domestic") == "domestic" else "캡틴 AI"
+
+
+def owner_key(name) -> str:
+    s = str(name or "").strip().lower()
+    return OWNER_ALIASES.get(s) or OWNER_ALIASES.get(s.replace(" ", "")) or ""
+
+
+def contest3_claims(item: dict) -> set:
+    """이 공모전 ID 를 동시에 점유(assign)한다고 주장하는 생산 owner 집합(단일 owner 검증용)."""
+    claims: set = set()
+    own = item.get("owner")
+    if isinstance(own, (list, tuple)):
+        for x in own:
+            k = owner_key(x)
+            if k in CONTEST3_PRODUCERS:
+                claims.add(k)
+    else:
+        k = owner_key(own)
+        if k in CONTEST3_PRODUCERS:
+            claims.add(k)
+    for a in (item.get("assigned_to") or []):
+        k = owner_key(a)
+        if k in CONTEST3_PRODUCERS:
+            claims.add(k)
+    return claims
+
+
+def dedup_audit(doc: dict | None = None) -> dict:
+    """공모전 3대 무중복 잠금 실측 — duplicate_ids · duplicate_urls · multi_owner · owner 누락.
+
+    · duplicate_ids   : 같은 id 가 두 번 등록
+    · duplicate_urls  : 같은 정규화 공식 URL + 같은 공모전으로 볼 제목(유사도) → 중복 등록
+                        (같은 축제 URL 에 서로 다른 출품작을 따로 관리하는 건 중복이 아니다)
+    · multi_owner     : 한 ID 를 생산 owner 가 둘 이상 점유(assigned_to·owner 합산)
+    """
+    doc = doc if isinstance(doc, dict) else load()
+    every = items(doc)
+    out = {"duplicate_ids": 0, "duplicate_urls": 0, "duplicate_titles": 0, "multi_owner": 0,
+           "owner_missing": 0, "owner_wrong": 0, "items": len(every),
+           "examples": [], "problems": []}
+    from collections import defaultdict
+    idc = defaultdict(list)
+    for x in every:
+        idc[str(x.get("id"))].append(x)
+    for k, v in idc.items():
+        if len(v) > 1:
+            out["duplicate_ids"] += len(v) - 1
+            out["problems"].append(f"id 중복: {k} × {len(v)}")
+    by_url = defaultdict(list)
+    by_title = defaultdict(list)
+    for x in every:
+        u = _norm_url(x.get("submission_url") or x.get("source") or "")
+        if u:
+            by_url[u].append(x)
+        by_title[_norm_title(x.get("title"))].append(x)
+    for t, v in by_title.items():
+        if t and len(v) > 1:
+            out["duplicate_titles"] += len(v) - 1
+            out["problems"].append(f"제목 중복: {v[0].get('title', '')[:40]} ({', '.join(str(a.get('id')) for a in v)})")
+    for u, v in by_url.items():
+        if len(v) < 2:
+            continue
+        for i in range(len(v)):
+            for j in range(i + 1, len(v)):
+                if title_similar(v[i].get("title") or "", v[j].get("title") or ""):
+                    out["duplicate_urls"] += 1
+                    out["problems"].append(f"공식 URL 중복: {u} — {v[i].get('id')} / {v[j].get('id')}")
+    for x in every:
+        claims = contest3_claims(x)
+        if len(claims) > 1:
+            out["multi_owner"] += 1
+            out["problems"].append(f"multi_owner: {x.get('id')} — {sorted(claims)}")
+        if isinstance(x.get("owner"), (list, tuple)) and len(x.get("owner")) > 1:
+            out["multi_owner"] += 1
+            out["problems"].append(f"multi_owner(owner 목록): {x.get('id')} — {x.get('owner')}")
+        own = x.get("owner")
+        exp = expected_owner(x)
+        if not own:
+            out["owner_missing"] += 1
+            out["problems"].append(f"owner 없음: {x.get('id')} (기대 {exp})")
+        elif isinstance(own, str) and own != exp:
+            out["owner_wrong"] += 1
+            out["problems"].append(f"owner 불일치: {x.get('id')} — {own} ≠ 기대 {exp}")
+    return out
+
+
 def is_simple_contest(item: dict) -> bool:
     """간단한 고상금 공모전인가 — work_contract.contest_simple_track 이 기준(없으면 같은 규칙 로컬)."""
     try:
@@ -814,6 +969,13 @@ def verify(now: datetime | None = None) -> int:
             problems.append(f"{x.get('id')}: 승인 전인데 외부 행동이 허용됩니다(잠금 실패)")
         if st in PRIORITY_STATUSES and not apps_of(x):
             problems.append(f"{x.get('id')}: assigned_to 를 4종 키로 해석하지 못했습니다")
+    # ── 공모전 3대 무중복 잠금(2026-12-24 08:19 대표 지시) ─────────────────────────
+    da = dedup_audit(doc)
+    for p in da["problems"]:
+        problems.append(p)
+    print(f"[공모전 무중복 잠금] duplicate_ids={da['duplicate_ids']} · duplicate_urls={da['duplicate_urls']} · "
+          f"duplicate_titles={da['duplicate_titles']} · multi_owner={da['multi_owner']} · "
+          f"owner_missing={da['owner_missing']} · owner_wrong={da['owner_wrong']} (대상 {da['items']}건)")
     c = counts(now, doc)
     # 중복 생성 방지 장부 — 원본에 없는 id·깨진 시간이 있으면 생산이 엉뚝한 곳으로 간다.
     led = load_produced()
@@ -831,7 +993,7 @@ def verify(now: datetime | None = None) -> int:
         for p in problems:
             print(f"  ✗ {p}")
         return 1
-    print("  ✓ 승인 잠금 유지 · 4종 배정 해석 · 상태값 정상")
+    print("  ✓ 승인 잠금 유지 · 4종 배정 해석 · 상태값 정상 · 공모전 중복 0 · 단일 owner")
     return 0
 
 

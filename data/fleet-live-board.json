@@ -1,10 +1,75 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-24T08:28:03+09:00",
+ "generated_at": "2026-12-24T08:29:35+09:00",
  "day": "2026-12-24",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
+ "policy_2026_12_24": {
+  "steering": "대표 2026-12-24 08:05·08:06·08:08·08:11 KST — 헛일 중단 + 판매처 우선(LIVE_SELLABLE_3) + 숏폼1·롱폼1 짝꿍 꾸준 누적",
+  "channel_policy": {
+   "telegraph": {
+    "action": "PAUSED_0_PER_DAY",
+    "reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일) — 계정·구독자·자체 도메인 누적이 없는 일회성 덤프"
+   },
+   "cloudflare_pages": {
+    "action": "STEADY_1_PER_DAY_HIGH_QUALITY",
+    "reason": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지"
+   },
+   "devto": {
+    "action": "STEADY_1_PER_DAY_HIGH_QUALITY",
+    "reason": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지"
+   },
+   "steady_channels": [
+    "youtube",
+    "blogger",
+    "tistory",
+    "naver_blog",
+    "instagram",
+    "facebook",
+    "threads",
+    "coupang_number_hub",
+    "naver_shopping_connect(nv-01)",
+    "amazon(moneyarchivel-20)"
+   ],
+   "rule": "일회성 덤프만 컷 · 누적형 채널은 고품질 소량 꾸준 발행 — 단기 0뷰/0원으로 채널을 끊지 않는다"
+  },
+  "shorts_longform_pair_rule": {
+   "rule": "동일 주제 1건 = 숏폼(9:16, ≤60초) 1편 + 롱폼(16:9, >60초) 1편 짝꿍 발행 — 서로 링크·CTA 연결",
+   "why": "대표 08:11: \"유튜브도 동일영상이 숏폼1개.롱폼1개 형식으로 꾸준히 한채널에 올라가야 어느순간 빛을보는거지\"",
+   "owner_echo": 1,
+   "fields": [
+    "topic_id",
+    "shorts_video_id",
+    "long_video_id",
+    "shorts_url",
+    "long_url",
+    "cross_link"
+   ],
+   "cadence": "채널별 1일 1편(platform_rate_guard) 안에서 같은 주제의 숏폼·롱폼을 같은 채널에 꾸준히 누적 — 단기 0뷰로 중단하지 않는다"
+  },
+  "zero_view_policy": {
+   "short_term": "OPTIMIZE_AND_CONTINUE — 제목·훅·포맷 다듬고 꾸준히 누적(실패·폐기 아님)",
+   "warming_up_days": {
+    "youtube": 14,
+    "blog": 30,
+    "ebook": 30
+   },
+   "rewrite_only_after": "최소 숙성 기간(유튜브 14일+ · 블로그/전자책 30일+) 경과 후에도 무반응일 때만 REWRITE_NEEDED",
+   "source": "scripts/winner_audit.py"
+  },
+  "title_policy": {
+   "forbidden": "(AI활용) 👆N번 검색👆 상품명 100g당 X원 [광고] #Shorts (0뷰 패턴 — 폐기)",
+   "new": "호기심/혜택/비교/단가 충격 1줄 훅(25~45자, 자연스러운 한국어) + 끝 [광고] #Shorts",
+   "legal_kept": [
+    "공정위 대가성 고지(설명란·고정 댓글 100%)",
+    "AI 생성 미디어 포함(설명란) + containsSyntheticMedia:true API 플래그",
+    "번호 허브 검색 안내(설명란·고정 댓글)"
+   ],
+   "source": "scripts/coupang_reel_upload.py:build_youtube_title"
+  },
+  "production_gate_9": "HOLD_GATE unless all 9 conditions pass/unverified=false — existing steady channels continue"
+ },
  "summary": {
   "echoes": 10,
   "primary_mode": 6,
@@ -14,10 +79,10 @@
   "auth_queue_only": 3,
   "auth_needs_token": 0,
   "today_published": 8,
-  "today_safe_cap": 70,
-  "today_remaining": 62,
-  "today_cap_pct": 11,
-  "today_live_remaining": 15,
+  "today_safe_cap": 61,
+  "today_remaining": 53,
+  "today_cap_pct": 13,
+  "today_live_remaining": 7,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
@@ -26,7 +91,36 @@
   "external_channels_live": 9,
   "external_channels_queue_only": 7,
   "external_channels_needs_token": 8,
-  "unconnected_count": 15
+  "unconnected_count": 15,
+  "paused_channels": 1,
+  "paused_channel_keys": [
+   "telegraph"
+  ],
+  "paused_0_per_day": [
+   "telegraph"
+  ],
+  "steady_1_per_day": [
+   "cloudflare_pages",
+   "devto"
+  ],
+  "storefront_gate_code": "LIVE_SELLABLE_3",
+  "storefront_source_present": false,
+  "storefront_categories_passed": 0,
+  "storefront_categories_paused": 6,
+  "a_grade_storefronts_total": 0,
+  "revenue_confirmed": 0,
+  "winner_count": 0,
+  "traffic_views": 7024,
+  "actual_clicks": 0,
+  "actual_orders": 0,
+  "net_revenue_krw": 0,
+  "optimize_and_continue": 5,
+  "warming_up": 10,
+  "rewrite_needed": 2,
+  "heads": 6,
+  "hands": 10,
+  "flexible_slots": 10,
+  "production_gate_hold": 10
  },
  "assignment": {
   "channels": 24,
@@ -46,8 +140,8 @@
    "center_no": 4,
    "center_name": "콘텐츠·미디어",
    "assigned_app": "유튜브·SNS 바이럴 공장",
-   "primary_mission": "유튜브 4채널(해봄 스튜디오·해피트리Music·마음백과·Elysian) 쇼츠·롱폼을 채널별 일일 안전 상한까지 업로드 + 인스타·페북·틱톡 옴니버스 배포 · 9:16 숏폼(굵은 자막·첫 1초 후킹) 제작은 AI 클립 생성은 무료 크레딧 한도(일 2~5편) 안에서만 쓰고, 편집·조립·자막·모션·음성 합성은 Google Drive 3폴더(원본·스타일 참고·완성) + FFmpeg/reel_studio.py 0원 무제한 편집으로 하루 10~20편+ 제작 → 채널별 안전 상한 분산 업로드 · 100% 쿠팡 번호 검색형 링크 허브(1번·2번·3번…) 1:1 매칭 @nanahome_s2급 숏폼 우선 공급(`(AI활용) 👆<N번>검색👆 … [광고] #쿠팡파트너스` · AI 생성 미디어 라벨)",
-   "primary_short": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "primary_mission": "[손 1호 · 가변업무] 엑셀 자동화 + Notion 템플릿 — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · A시장 디지털 상품 (템플릿·문서팩·PPT·엑셀/Notion) + 유튜브 숏폼1+롱폼1 지원 · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "엑셀 자동화+Notion 템플릿",
    "channels_measured": [
     {
      "key": "youtube",
@@ -60,6 +154,9 @@
      "auth_basis": "youtube-channels-status.json",
      "live": true,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "상한 도달",
      "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
      "next_at": "",
@@ -77,6 +174,9 @@
      "auth_basis": "youtube-channels-status.json",
      "live": true,
      "remain_live": 1,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -94,6 +194,9 @@
      "auth_basis": "youtube-channels-status.json",
      "live": true,
      "remain_live": 1,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -111,6 +214,9 @@
      "auth_basis": "youtube-channels-status.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -128,6 +234,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "상한 도달",
      "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
      "next_at": "",
@@ -145,6 +254,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
      "remain_live": 3,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "간격 대기",
      "blocked_reason": "간격 대기 — 08:54 이후 가능(최소 120분)",
      "next_at": "2026-12-24T08:54+09:00",
@@ -162,6 +274,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -182,11 +297,131 @@
     "social-crosspost.json",
     "yt-shorts-queue.json"
    ],
-   "spillover_rule": "유튜브 4채널·인스타·페북·틱톡의 오늘 안전 상한이 모두 차거나(상한 도달) 토큰·간격으로 막히면 유휴 0분으로 부가임무 1→2→3순위 전환. AI 클립 무료 크레딧이 소진(일 2~5편)돼도 Google Drive+FFmpeg/reel_studio.py 0원 편집 파이프라인은 계속 돈다. 부가임무는 외부 발행 상한을 쓰지 않는 내부 제작·검수 트랙.",
+   "spillover_rule": "손 1호 가변업무 — 엑셀 자동화+Notion 템플릿 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "Elysian Healing Music — YOUTUBE_REFRESH_TOKEN_ELYSIAN OAuth 1회 동의 필요",
     "TikTok — Content Posting API 감사 통과 + TIKTOK_ACCESS_TOKEN 필요"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {
+    "shorts": "9:16 ≤60초 1편",
+    "longform": "16:9 >60초 1편",
+    "same_topic": true,
+    "cross_link": true,
+    "fields": [
+     "topic_id",
+     "shorts_video_id",
+     "long_video_id",
+     "shorts_url",
+     "long_url",
+     "cross_link"
+    ],
+    "cadence": "같은 채널에 꾸준히 누적 — 숏폼 1 + 롱폼 1 짝꿍(서로 링크·CTA 연결), 단기 0뷰로 중단하지 않는다"
+   },
+   "zero_view_policy": "OPTIMIZE_AND_CONTINUE — 쿠팡 릴스 #1~#5(업로드 1~2일 차 0뷰)는 실패·폐기가 아니라 제목·훅 개선 테스트 + 꾸준 누적(숙성 유튜브 14일)",
+   "role": "",
+   "focus_group": "hand_10",
+   "market_code": "A",
+   "mission_16": "A시장 디지털 상품 (템플릿·문서팩·PPT·엑셀/Notion) + 유튜브 숏폼1+롱폼1 지원",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "엑셀 자동화",
+    "B": "Notion 템플릿"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 7,
    "daily_safe_cap": 16,
    "cap_used_pct": 44,
@@ -195,7 +430,7 @@
    "auth_label": "일부 자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
+   "active_mission": "엑셀 자동화+Notion 템플릿",
    "reason": "주임무 자동 LIVE 채널 5곳에 오늘 여력 5건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
@@ -224,8 +459,121 @@
     }
    ],
    "live_channels": 5,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 2,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": [
     {
      "key": "youtube_happytree_music",
@@ -258,8 +606,8 @@
    "center_no": 1,
    "center_name": "공모전·콘테스트",
    "assigned_app": "새벽엔진",
-   "primary_mission": "현금 50만 원 이상 신규 공모전 발굴 → 독립 심사 90/95점 게이트 통과 기획·완성작 제작 (대표 승인 전 제출 금지)",
-   "primary_short": "현금 50만+ 신규 공모전 발굴·90/95점 완성작",
+   "primary_mission": "[손 2호 · 가변업무] PPT·보고서 + 기업 문서팩 — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · B시장 글로벌 프리랜서·외주 업무형 (크몽·탈잉·Contra — 유료/수동 제외 필터) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "PPT·보고서+기업 문서팩",
    "channels_measured": [
     {
      "key": "contest",
@@ -272,6 +620,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -291,15 +642,121 @@
    "today_outputs_label": "",
    "backlog": 7,
    "backlog_label": "승인 대기·제출 준비",
-   "note": "승인 대기 4 · 제출 준비 2 · 제작 대기 1 · 후보 0 · 차단 12",
+   "note": "승인 대기 4 · 제출 준비 2 · 제작 대기 1 · 후보 0 · 차단 11",
    "evidence": [
     "dawn-contests.json",
     "dawn-contests-board.json"
    ],
-   "spillover_rule": "오늘 생산 예산(새벽엔진 6/6)이 차거나 접수 채널(contest)이 막히면 즉시 부가임무 1→2→3순위 전환. 공모전 접수·서명은 대표 승인 뒤 피클·대표가 1건씩.",
+   "spillover_rule": "손 2호 가변업무 — PPT·보고서+기업 문서팩 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "공모전 접수·서명 — 피클/대표 승인 뒤 (자동 제출 금지)"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "head_linked_hand_10",
+   "market_code": "B",
+   "mission_16": "B시장 글로벌 프리랜서·외주 업무형 (크몽·탈잉·Contra — 유료/수동 제외 필터)",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "PPT·보고서",
+    "B": "기업 문서팩"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": 6,
    "cap_used_pct": 0,
@@ -337,8 +794,121 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 1,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -349,8 +919,8 @@
    "center_no": 8,
    "center_name": "디지털 제품·서비스 공장",
    "assigned_app": "디지털 제품 공장",
-   "primary_mission": "구텐베르크 인기순 무저작권 고서 다국어·음성 전자책 제작 → GitHub Pages 상품 페이지 + Gumroad·스마트스토어 등록 (store 일 4건·smartstore 일 2건 안전 상한)",
-   "primary_short": "무저작권 고서 다국어·음성 전자책 제작·등록",
+   "primary_mission": "[손 3호 · 가변업무] 소상공인 홍보물 + 메뉴·전단(마트팝 프로 직결) — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · C시장 스톡 이미지 (Adobe Stock·Vecteezy — AI 허용·표시 조건만) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "소상공인 홍보물+메뉴·전단(마트팝 프로 직결)",
    "channels_measured": [
     {
      "key": "store",
@@ -363,6 +933,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -380,6 +953,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -401,11 +977,117 @@
     "gumroad-queue.json",
     "gumroad-publish.json"
    ],
-   "spillover_rule": "store 4/4·smartstore 2/2 도달 또는 로그인(피클 1클릭) 대기면 즉시 부가임무로 전환 — 고서 제작·다국어 페이지·SEO 보강은 외부 상한 0의 안전 트랙.",
+   "spillover_rule": "손 3호 가변업무 — 소상공인 홍보물+메뉴·전단(마트팝 프로 직결) 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "Gumroad 등록 — GUMROAD_ACCESS_TOKEN vault(피클 셸) 1클릭",
     "스마트스토어 — 피클 로그인"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "hand_10",
+   "market_code": "C",
+   "mission_16": "C시장 스톡 이미지 (Adobe Stock·Vecteezy — AI 허용·표시 조건만)",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "소상공인 홍보물",
+    "B": "메뉴·전단(마트팝 프로 직결)"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": 6,
    "cap_used_pct": 0,
@@ -443,8 +1125,121 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 2,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -453,10 +1248,10 @@
    "key": "tower",
    "hub_url": "https://captain-echo-4.pages.dev",
    "center_no": 10,
-   "center_name": "수익기회 발굴·컨트롤타워",
+   "center_name": "수익기회 발굴·컨트롤타워 · Winner 복제 연구소",
    "assigned_app": "캡틴 AI",
-   "primary_mission": "10개 무인수익센터 수익성 점수(OS) 재산정·정예 Queue 갱신 + 품질 반려 3단 개선(생성→검수→재검수)",
-   "primary_short": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "primary_mission": "[손 4호 · 가변업무] AI 프롬프트팩 + AI 업무 매뉴얼 — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · 글로벌 수익 발굴 연구소 (돈 되는 업무 TOP · Winner 복제 전파) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "AI 프롬프트팩+AI 업무 매뉴얼",
    "channels_measured": [],
    "field_budget": null,
    "total_published": 68,
@@ -471,8 +1266,114 @@
     "upgrade-log.json",
     "three-gate.json"
    ],
-   "spillover_rule": "외부 발행 0건 내부 전용 — 오늘 목표(정예 30건)를 채우면 즉시 2차(자가 업그레이드·자가 수리·정책·키 감시)로 전환. 제재 위험 0.",
+   "spillover_rule": "손 4호 가변업무 — AI 프롬프트팩+AI 업무 매뉴얼 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "20공장 연구소 — 글로벌 수익 발굴·Winner 복제 전담",
+   "focus_group": "hand_10",
+   "market_code": "RESEARCH",
+   "mission_16": "글로벌 수익 발굴 연구소 (돈 되는 업무 TOP · Winner 복제 전파)",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "AI 프롬프트팩",
+    "B": "AI 업무 매뉴얼"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": null,
    "cap_used_pct": null,
@@ -481,37 +1382,273 @@
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "10센터 수익성 점수 재산정·품질 3단 개선",
+   "active_mission": "AI 프롬프트팩+AI 업무 매뉴얼",
    "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
+     "key": "winner_audit",
+     "mission": "Winner/Rewrite 감사 — 실조회·실클릭·실매출(REVENUE_CONFIRMED) 기준 판정, 0뷰는 숙성/제목개선으로 분류(scripts/winner_audit.py)",
+     "kind": "internal",
+     "evidence": "data/winner-audit.json · data/viral-reels-channel-stats.json · data/coupang-revenue-db.json",
+     "state": "대기(주임무 상한 시 자동 전환)"
+    },
+    {
+     "rank": 2,
+     "key": "storefront_gate",
+     "mission": "판매처 게이트 LIVE_SELLABLE_3 점검 — A등급(5조건) 3곳 미만 카테고리 생산 중단·예상 순이익 계산식 적용(scripts/storefront_gate.py)",
+     "kind": "internal",
+     "evidence": "data/verified-storefronts.json · data/storefront-gate.json",
+     "state": "대기(주임무 상한 시 자동 전환)"
+    },
+    {
+     "rank": 3,
      "key": "self_upgrade",
      "mission": "자가 업그레이드(upgrade-log) — 측정→자동 수리→자동 조정→기록",
      "kind": "internal",
      "evidence": "data/upgrade-log.json",
      "state": "대기(주임무 상한 시 자동 전환)"
-    },
-    {
-     "rank": 2,
-     "key": "self_heal",
-     "mission": "오류 자동 수리·파이프 상태 점검 (pipeline-health·selfheal)",
-     "kind": "internal",
-     "evidence": "data/pipeline-health.json · data/selfheal.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
-    },
-    {
-     "rank": 3,
-     "key": "policy_key_watch",
-     "mission": "AI 플랫폼 정책·약관 변화 감시 + 무료 키·엔진 상태 감시(429 라운드로빈·키 쿨다운)",
-     "kind": "internal",
-     "evidence": "data/engine-health.json · data/live-status.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+   "winner_summary": {
+    "winner_count": 0,
+    "revenue_confirmed": false,
+    "actual": {
+     "views": 7024,
+     "link_clicks": 0,
+     "orders": 0,
+     "actual_commission_krw": 0,
+     "net_revenue_krw": 0
+    },
+    "counts": {
+     "WINNER": 0,
+     "TRAFFIC_PROVEN": 59,
+     "OPTIMIZE_AND_CONTINUE": 5,
+     "WARMING_UP": 10,
+     "REWRITE_NEEDED": 2,
+     "UNMEASURED": 0
+    },
+    "traffic_proven_top": [
+     {
+      "channel": "haebom_studio",
+      "video_id": "hSB6aIHFz84",
+      "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
+      "views": 921,
+      "likes": 1,
+      "age_days": 3,
+      "published_at": "2026-12-20T12:38:09Z",
+      "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 921회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+      "legacy_title": false
+     },
+     {
+      "channel": "happytree_music",
+      "video_id": "8xFZ2LCop8o",
+      "title": "2025년 10월 9일",
+      "views": 612,
+      "likes": 1,
+      "age_days": 440,
+      "published_at": "2025-10-09T14:59:21Z",
+      "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 612회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+      "legacy_title": false
+     },
+     {
+      "channel": "happytree_music",
+      "video_id": "DXlpsQj_S0Q",
+      "title": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sleep & Study (비 오는 날)",
+      "views": 608,
+      "likes": 57,
+      "age_days": 1224,
+      "published_at": "2023-08-17T17:41:17Z",
+      "url": "https://www.youtube.com/shorts/DXlpsQj_S0Q",
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 608회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+      "legacy_title": false
+     }
+    ],
+    "coupang_reels": [
+     {
+      "channel": "youtube",
+      "no": 1,
+      "url": "https://youtu.be/r7tCllHK3io",
+      "title": "(AI활용) 👆1번 검색👆 스타벅스 다크 로스트 홀빈 200g 100g당 4,255원 [광고] #Shorts",
+      "views": 0,
+      "age_days": 1,
+      "verdict": "OPTIMIZE_AND_CONTINUE",
+      "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+     },
+     {
+      "channel": "youtube",
+      "no": 2,
+      "url": "https://youtu.be/LnLleDgt0K4",
+      "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
+      "views": 0,
+      "age_days": 1,
+      "verdict": "OPTIMIZE_AND_CONTINUE",
+      "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+     },
+     {
+      "channel": "youtube",
+      "no": 3,
+      "url": "https://youtu.be/iYvCxKd4P0A",
+      "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
+      "views": 0,
+      "age_days": 1,
+      "verdict": "OPTIMIZE_AND_CONTINUE",
+      "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+     },
+     {
+      "channel": "youtube",
+      "no": 4,
+      "url": "https://youtu.be/KUSVJmvSChw",
+      "title": "(AI활용) 👆4번 검색👆 네스카페 골드 디럭스 오리지널 200g 100g당 6,985원 [광고] #Shorts",
+      "views": 0,
+      "age_days": 0,
+      "verdict": "OPTIMIZE_AND_CONTINUE",
+      "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+     },
+     {
+      "channel": "youtube",
+      "no": 5,
+      "url": "https://youtu.be/m6S28aehQFs",
+      "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
+      "views": 0,
+      "age_days": 0,
+      "verdict": "OPTIMIZE_AND_CONTINUE",
+      "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+     },
+     {
+      "channel": "instagram",
+      "no": 1,
+      "url": "https://www.instagram.com/reel/DhO94ncuCqJ/",
+      "title": "[쿠팡 꿀템 01번] 스타벅스 다크 로스트 홀빈 200g",
+      "views": null,
+      "age_days": null,
+      "verdict": "UNMEASURED",
+      "why": "인스타 조회 실측 없음"
+     }
+    ],
+    "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)"
+   },
    "live_remaining_channels": []
   },
   {
@@ -522,8 +1659,8 @@
    "center_no": 3,
    "center_name": "B2B AI 자동화 대행",
    "assigned_app": "대빵 AI",
-   "primary_mission": "B2B AI 자동화 대행 제안서·사업계획서·기획서·상세페이지 카피 초안 제작 (3센터 100개 업무)",
-   "primary_short": "B2B 제안서·사업계획서·상세페이지 카피 초안",
+   "primary_mission": "[손 5호 · 가변업무] 시장조사 + 경쟁사 리포트 — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · H시장 B2B 직접 거래 (소상공인·마트팝 프로·인바운드/승인 발송 전용 · 전화/대량 콜드메일 금지) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "시장조사+경쟁사 리포트",
    "channels_measured": [
     {
      "key": "email",
@@ -536,6 +1673,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -561,10 +1701,116 @@
     "app-count.json",
     "revenue-centers.json"
    ],
-   "spillover_rule": "오늘 생산 예산(대빵 6/6)·제안 메일 상한(email 3/3, 승인 뒤) 도달 시 즉시 부가임무 1→2→3순위 전환.",
+   "spillover_rule": "손 5호 가변업무 — 시장조사+경쟁사 리포트 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "제안·회신 메일 — 대표 승인 뒤 피클 발송 (email 일 3건 상한)"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "head_linked_hand_10",
+   "market_code": "H",
+   "mission_16": "H시장 B2B 직접 거래 (소상공인·마트팝 프로·인바운드/승인 발송 전용 · 전화/대량 콜드메일 금지)",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "시장조사",
+    "B": "경쟁사 리포트"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": 3,
    "cap_used_pct": 0,
@@ -602,8 +1848,121 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 1,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -614,8 +1973,8 @@
    "center_no": 2,
    "center_name": "공공조달·입찰",
    "assigned_app": "믿음 AI",
-   "primary_mission": "나라장터·누리장터 공공조달·입찰 기회 발굴 → 자격·면허 확인 → 제안서·입찰 문서 초안 제작",
-   "primary_short": "나라장터·누리장터 입찰 기회 발굴·제안서 초안",
+   "primary_mission": "[손 6호 · 가변업무] SNS 콘텐츠팩 + 쇼츠·릴스 대본(K3 연결) — 머리 K3 트래픽·유입(나이트호크) 연결 · F시장 출판·전자책·오디오북 유통 (A등급 통과 판매처만) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "SNS 콘텐츠팩+쇼츠·릴스 대본(K3 연결)",
    "channels_measured": [],
    "field_budget": {
     "key": "faith",
@@ -635,10 +1994,116 @@
     "app-count.json",
     "opportunity-radar.json"
    ],
-   "spillover_rule": "오늘 생산 예산(믿음 6/6)이 차면 즉시 부가임무 1→2→3순위 전환. 외부 발행·입찰 제출은 대표 승인 뒤.",
+   "spillover_rule": "손 6호 가변업무 — SNS 콘텐츠팩+쇼츠·릴스 대본(K3 연결) 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "나라장터 공식 API — DATA_GO_KR_SERVICE_KEY (없으면 presignal 공개 목록으로 대체 수집)"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "head_linked_hand_10",
+   "market_code": "F",
+   "mission_16": "F시장 출판·전자책·오디오북 유통 (A등급 통과 판매처만)",
+   "head_role": {
+    "code": "K3",
+    "name": "트래픽·유입",
+    "app": "나이트호크"
+   },
+   "hand_pair": {
+    "A": "SNS 콘텐츠팩",
+    "B": "쇼츠·릴스 대본(K3 연결)"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": null,
    "cap_used_pct": null,
@@ -676,8 +2141,121 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -688,22 +2266,25 @@
    "center_no": 7,
    "center_name": "제휴·리드·영업",
    "assigned_app": "나이트호크",
-   "primary_mission": "쿠팡파트너스·해외 제휴 세트 — 블로그·Telegraph·Cloudflare·DEV.to 채널별 일일 상한 분산 발행(공정위 대가성 고지 100%) + 100% 쿠팡파트너스 상품 전용 자체 「번호 검색형 링크 허브」 연동(캡션 `(AI활용) 👆<N번>검색👆 … [광고] #쿠팡파트너스`, AI 생성 미디어 포함 라벨) + Threads·SNS 제휴 큐",
-   "primary_short": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
+   "primary_mission": "[손 7호 · 가변업무] 전자책 + 실용 PDF 가이드(K2 연결) — 머리 K2 판매처·입점(세계(글로벌클리너)) 연결 · G시장 제휴판매 (쿠팡·네이버 쇼핑커넥트·아마존 + 블로그 유입 누적 · Telegraph=0) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "전자책+실용 PDF 가이드(K2 연결)",
    "channels_measured": [
     {
      "key": "telegraph",
      "label": "Telegraph(무료 공개)",
      "used": 1,
-     "cap": 5,
-     "remain": 4,
+     "cap": 0,
+     "remain": 0,
      "auth": "live",
      "auth_why": "자동 발행 가동(가동)",
      "auth_basis": "publish-adapters.json",
-     "live": true,
-     "remain_live": 4,
-     "state": "가동 중",
-     "blocked_reason": "",
+     "live": false,
+     "remain_live": 0,
+     "paused": true,
+     "paused_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
+     "quality_floor": "",
+     "state": "중단(0건/일)",
+     "blocked_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
      "next_at": "",
      "exec": "자동(공개 API)",
      "owner_name": "믿음"
@@ -712,13 +2293,16 @@
      "key": "cloudflare_pages",
      "label": "Cloudflare Pages(무료 정적 블로그)",
      "used": 0,
-     "cap": 5,
-     "remain": 5,
+     "cap": 1,
+     "remain": 1,
      "auth": "live",
      "auth_why": "자동 발행 가동(가동)",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 5,
+     "remain_live": 1,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -736,6 +2320,9 @@
      "auth_basis": "publish-adapters.json",
      "live": true,
      "remain_live": 1,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -753,6 +2340,9 @@
      "auth_basis": "publish-adapters.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -770,6 +2360,9 @@
      "auth_basis": "publish-adapters.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -787,6 +2380,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -804,6 +2400,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -821,6 +2420,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 1클릭 큐",
      "blocked_reason": "",
      "next_at": "",
@@ -838,6 +2440,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -855,6 +2460,9 @@
      "auth_basis": "기준표",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -872,6 +2480,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -889,6 +2500,9 @@
      "auth_basis": "sns-omnibus-status.json",
      "live": false,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "대기 — 토큰 필요",
      "blocked_reason": "",
      "next_at": "",
@@ -906,6 +2520,9 @@
      "auth_basis": "publish-adapters.json",
      "live": true,
      "remain_live": 0,
+     "paused": false,
+     "paused_reason": "",
+     "quality_floor": "",
      "state": "가동 중",
      "blocked_reason": "",
      "next_at": "",
@@ -931,7 +2548,7 @@
     "blogger-send.json",
     "threads-affiliate-queue.json"
    ],
-   "spillover_rule": "오늘 상한(telegraph 5·cloudflare 5·devto 1·blogger 4·naver 3·tistory 3 … 총 39건)이 모두 차거나 토큰·간격 대기면 즉시 부가임무 1→2→3순위 전환.",
+   "spillover_rule": "손 7호 가변업무 — 전자책+실용 PDF 가이드(K2 연결) 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "Threads — THREADS_ACCESS_TOKEN·THREADS_USER_ID",
     "X — X API 앱 토큰(현재 읽기 전용)",
@@ -940,16 +2557,122 @@
     "Hashnode — HASHNODE_TOKEN·HASHNODE_PUBLICATION_ID",
     "네이버 블로그·티스토리·Medium — 피클 로그인 1클릭"
    ],
+   "store_categories": [
+    "ebook"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "hand_10",
+   "market_code": "G",
+   "mission_16": "G시장 제휴판매 (쿠팡·네이버 쇼핑커넥트·아마존 + 블로그 유입 누적 · Telegraph=0)",
+   "head_role": {
+    "code": "K2",
+    "name": "판매처·입점",
+    "app": "세계(글로벌클리너)"
+   },
+   "hand_pair": {
+    "A": "전자책",
+    "B": "실용 PDF 가이드(K2 연결)"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 1,
-   "daily_safe_cap": 39,
+   "daily_safe_cap": 30,
    "cap_used_pct": 3,
-   "today_remaining_live": 10,
+   "today_remaining_live": 2,
    "auth_status": "mixed",
    "auth_label": "일부 자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "쿠팡파트너스·제휴 글 + 100% 쿠팡 상품 번호 링크 허브 분산 발행",
-   "reason": "주임무 자동 LIVE 채널 4곳에 오늘 여력 10건 남음 → 주임무 가동 중",
+   "active_mission": "전자책+실용 PDF 가이드(K2 연결)",
+   "reason": "주임무 자동 LIVE 채널 3곳에 오늘 여력 2건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -976,23 +2699,131 @@
      "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
-   "live_channels": 4,
+   "live_channels": 3,
+   "paused_channels": 1,
+   "paused_channel_keys": [
+    "telegraph"
+   ],
    "queue_channels": 3,
    "token_channels": 6,
-   "live_remaining_channels": [
-    {
-     "key": "telegraph",
-     "label": "Telegraph(무료 공개)",
-     "used": 1,
-     "cap": 5,
-     "remain": 4
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "ebook": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
     },
+    "passed_categories": [],
+    "blocked_categories": [
+     "ebook"
+    ],
+    "blocker": "전자책: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 전자책 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "전자책: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 전자책 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+   "live_remaining_channels": [
     {
      "key": "cloudflare_pages",
      "label": "Cloudflare Pages(무료 정적 블로그)",
      "used": 0,
-     "cap": 5,
-     "remain": 5
+     "cap": 1,
+     "remain": 1
     },
     {
      "key": "devto",
@@ -1011,8 +2842,8 @@
    "center_no": 9,
    "center_name": "글로벌 수익센터",
    "assigned_app": "세계 (글로벌클리너)",
-   "primary_mission": "글로벌 고상금 공모전·달러 바운티·해외 제휴 제출 패키지 제작 (영문 원문·규격)",
-   "primary_short": "글로벌 고상금 공모전·달러 바운티 패키지",
+   "primary_mission": "[손 8호 · 가변업무] 교육자료 + 워크북 — 머리 K4 상품기획·시장분석(대빵 AI) 연결 · D시장 스톡 영상 주문형 + 글로벌 바운티 보조 (0원·512MB 내 정예만) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "교육자료+워크북",
    "channels_measured": [],
    "field_budget": null,
    "total_published": 3,
@@ -1026,10 +2857,117 @@
     "revenue-centers.json",
     "global-radar.json"
    ],
-   "spillover_rule": "별도 저장소(global-cleaner)에서 자체 스케줄로 가동 — 이 보드는 이 저장소에 반영된 기회 큐 수치만 센다. 상한 도달·차단 시 부가임무 전환 규칙 동일.",
+   "spillover_rule": "손 8호 가변업무 — 교육자료+워크북 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "글로벌클리너(global-cleaner) 저장소 실발행 수치는 이 보드에 미연결"
    ],
+   "store_categories": [
+    "ebook",
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "head_linked_hand_10",
+   "market_code": "D",
+   "mission_16": "D시장 스톡 영상 주문형 + 글로벌 바운티 보조 (0원·512MB 내 정예만)",
+   "head_role": {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI"
+   },
+   "hand_pair": {
+    "A": "교육자료",
+    "B": "워크북"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": null,
    "cap_used_pct": null,
@@ -1038,7 +2976,7 @@
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "글로벌 고상금 공모전·달러 바운티 패키지",
+   "active_mission": "교육자료+워크북",
    "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
@@ -1067,8 +3005,128 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "ebook": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     },
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "ebook",
+     "digital_template"
+    ],
+    "blocker": "전자책: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음 / 디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 전자책, 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "전자책: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음 / 디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 전자책, 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -1079,8 +3137,8 @@
    "center_no": 6,
    "center_name": "데이터·정보상품",
    "assigned_app": "돈줄스캐너",
-   "primary_mission": "KR/US 급등·우상향 후보 스캔 + 가상 모의 검증 (매수·매도 단어 0건 · 빨강·파랑 표시만)",
-   "primary_short": "KR/US 후보 스캔·가상 모의 검증",
+   "primary_mission": "[손 9호 · 가변업무] 디자인 에셋 + SNS 디자인팩 — 머리 K3 트래픽·유입(나이트호크) 연결 · E시장 POD·굿즈 (Redbubble·TeePublic·Spreadshirt — 판매 확인 전 소수 정예) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "디자인 에셋+SNS 디자인팩",
    "channels_measured": [],
    "field_budget": null,
    "total_published": 3,
@@ -1094,10 +3152,116 @@
     "survey-radar-today.json",
     "revenue-centers.json"
    ],
-   "spillover_rule": "스캔·검증은 내부 전용(제재 0) — 장 마감·소스 차단 시 즉시 부가임무 1→2→3순위로 전환.",
+   "spillover_rule": "손 9호 가변업무 — 디자인 에셋+SNS 디자인팩 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "미국 일봉 무료 소스(Nasdaq) 보강 필요 — 미국 종목 스캔 공백"
    ],
+   "store_categories": [
+    "digital_template"
+   ],
+   "gate_exempt_reason": "",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "hand_10",
+   "market_code": "E",
+   "mission_16": "E시장 POD·굿즈 (Redbubble·TeePublic·Spreadshirt — 판매 확인 전 소수 정예)",
+   "head_role": {
+    "code": "K3",
+    "name": "트래픽·유입",
+    "app": "나이트호크"
+   },
+   "hand_pair": {
+    "A": "디자인 에셋",
+    "B": "SNS 디자인팩"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "FAIL"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [
+     "③ LIVE_SELLABLE >= 3"
+    ],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": null,
    "cap_used_pct": null,
@@ -1106,7 +3270,7 @@
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "KR/US 후보 스캔·가상 모의 검증",
+   "active_mission": "디자인 에셋+SNS 디자인팩",
    "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
@@ -1135,8 +3299,121 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 0,
+   "gate_status": "PAUSED_NO_STORE",
+   "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+   "readiness": "PAUSED_NO_STORE",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "PAUSED_NO_STORE",
+    "gate_code": "PAUSED_NO_LIVE_SELLABLE_3",
+    "readiness": "PAUSED_NO_STORE",
+    "categories": {
+     "digital_template": {
+      "passed": false,
+      "a_grade_count": 0,
+      "min_required": 3,
+      "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+     }
+    },
+    "passed_categories": [],
+    "blocked_categories": [
+     "digital_template"
+    ],
+    "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "FAIL"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [
+      "③ LIVE_SELLABLE >= 3"
+     ],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "디지털 템플릿: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
+   "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 디지털 템플릿 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
    "live_remaining_channels": []
   },
   {
@@ -1147,8 +3424,8 @@
    "center_no": 5,
    "center_name": "전자상거래·상품",
    "assigned_app": "마트팝 프로",
-   "primary_mission": "실수요 웹툴·디지털 템플릿·POP 소재 제작 → 라이브 배포 (mart-pop-studio·GitHub Pages)",
-   "primary_short": "실수요 웹툴·POP 소재 제작·라이브 배포",
+   "primary_mission": "[손 10호 · 가변업무] B2B 콘텐츠 + 상품등록·상품설명 제작 — 머리 K2 판매처·입점(세계(글로벌클리너)) 연결 · CHANNEL_HEALTH / SELLABILITY ENGINE (A~E 등급·LIVE_SELLABLE_3 실시간 검증 + 웹툴/POP 보조) · 9조건 PRODUCTION_GATE 통과 전 신규 생산 HOLD_GATE(단 기존 꾸준 누적 채널은 유지) · 판매처 게이트 LIVE_SELLABLE_3: A등급(5조건) 3곳 미만 카테고리는 생산 중단",
+   "primary_short": "B2B 콘텐츠+상품등록·상품설명 제작",
    "channels_measured": [],
    "field_budget": null,
    "total_published": 3,
@@ -1163,10 +3440,113 @@
     "revenue-centers.json",
     "live-status.json"
    ],
-   "spillover_rule": "POP 창고(최근 400종)는 주 1회 3종 보충 — 주간 생성 상한 도달 시 즉시 부가임무 1→2→3순위로 전환.",
+   "spillover_rule": "손 10호 가변업무 — B2B 콘텐츠+상품등록·상품설명 제작 생산이 게이트·상한·도구 대기로 막히면 부가임무 1→2→3순위 자동 전환. 채널 상한은 platform_rate_guard 한 곳에서만 온다.",
    "unconnected": [
     "마트팝 프로(mart-pop-studio) 저장소 실측은 이 보드에 미연결"
    ],
+   "store_categories": [],
+   "gate_exempt_reason": "B2B 콘텐츠·상품등록·상품설명 제작 — B2B 용역(판매처 불요)",
+   "pair_rule": {},
+   "zero_view_policy": "",
+   "role": "",
+   "focus_group": "hand_10",
+   "market_code": "CHANNEL_HEALTH",
+   "mission_16": "CHANNEL_HEALTH / SELLABILITY ENGINE (A~E 등급·LIVE_SELLABLE_3 실시간 검증 + 웹툴/POP 보조)",
+   "head_role": {
+    "code": "K2",
+    "name": "판매처·입점",
+    "app": "세계(글로벌클리너)"
+   },
+   "hand_pair": {
+    "A": "B2B 콘텐츠",
+    "B": "상품등록·상품설명 제작"
+   },
+   "flexible_slot": true,
+   "production_gate_9": {
+    "code": "PRODUCTION_GATE",
+    "status": "HOLD_GATE",
+    "passed": false,
+    "conditions": [
+     {
+      "no": 1,
+      "key": "real_demand",
+      "label": "① 실제 수요",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 2,
+      "key": "buyer",
+      "label": "② 구매자",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 3,
+      "key": "live_sellable_3",
+      "label": "③ LIVE_SELLABLE >= 3",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 4,
+      "key": "expected_price",
+      "label": "④ 예상 판매가",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 5,
+      "key": "fees_costs",
+      "label": "⑤ 수수료/비용",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 6,
+      "key": "expected_net_profit_gt0",
+      "label": "⑥ 예상 순이익 > 0",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 7,
+      "key": "competition",
+      "label": "⑦ 경쟁 분석",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 8,
+      "key": "ai_producible",
+      "label": "⑧ AI 제작 가능",
+      "state": "UNVERIFIED"
+     },
+     {
+      "no": 9,
+      "key": "qa_possible",
+      "label": "⑨ 품질검수 가능",
+      "state": "UNVERIFIED"
+     }
+    ],
+    "failed": [],
+    "unverified": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "missing": [
+     "① 실제 수요",
+     "② 구매자",
+     "③ LIVE_SELLABLE >= 3",
+     "④ 예상 판매가",
+     "⑤ 수수료/비용",
+     "⑥ 예상 순이익 > 0",
+     "⑦ 경쟁 분석",
+     "⑧ AI 제작 가능",
+     "⑨ 품질검수 가능"
+    ],
+    "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+   },
    "today_published": 0,
    "daily_safe_cap": null,
    "cap_used_pct": null,
@@ -1175,7 +3555,7 @@
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
-   "active_mission": "실수요 웹툴·POP 소재 제작·라이브 배포",
+   "active_mission": "B2B 콘텐츠+상품등록·상품설명 제작",
    "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
@@ -1204,8 +3584,109 @@
     }
    ],
    "live_channels": 0,
+   "paused_channels": 0,
+   "paused_channel_keys": [],
    "queue_channels": 0,
    "token_channels": 0,
+   "gate_status": "NOT_APPLICABLE",
+   "gate_code": "",
+   "readiness": "EXEMPT",
+   "storefront_gate": {
+    "hard_gate": "LIVE_SELLABLE_3",
+    "status": "NOT_APPLICABLE",
+    "readiness": "EXEMPT",
+    "gate_code": "",
+    "categories": {},
+    "blocker": "",
+    "next_action": "B2B 콘텐츠·상품등록·상품설명 제작 — B2B 용역(판매처 불요)",
+    "production_gate_9": {
+     "code": "PRODUCTION_GATE",
+     "status": "HOLD_GATE",
+     "passed": false,
+     "conditions": [
+      {
+       "no": 1,
+       "key": "real_demand",
+       "label": "① 실제 수요",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 2,
+       "key": "buyer",
+       "label": "② 구매자",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 3,
+       "key": "live_sellable_3",
+       "label": "③ LIVE_SELLABLE >= 3",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 4,
+       "key": "expected_price",
+       "label": "④ 예상 판매가",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 5,
+       "key": "fees_costs",
+       "label": "⑤ 수수료/비용",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 6,
+       "key": "expected_net_profit_gt0",
+       "label": "⑥ 예상 순이익 > 0",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 7,
+       "key": "competition",
+       "label": "⑦ 경쟁 분석",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 8,
+       "key": "ai_producible",
+       "label": "⑧ AI 제작 가능",
+       "state": "UNVERIFIED"
+      },
+      {
+       "no": 9,
+       "key": "qa_possible",
+       "label": "⑨ 품질검수 가능",
+       "state": "UNVERIFIED"
+      }
+     ],
+     "failed": [],
+     "unverified": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "missing": [
+      "① 실제 수요",
+      "② 구매자",
+      "③ LIVE_SELLABLE >= 3",
+      "④ 예상 판매가",
+      "⑤ 수수료/비용",
+      "⑥ 예상 순이익 > 0",
+      "⑦ 경쟁 분석",
+      "⑧ AI 제작 가능",
+      "⑨ 품질검수 가능"
+     ],
+     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
+    }
+   },
+   "blocker": "",
+   "next_action": "B2B 콘텐츠·상품등록·상품설명 제작 — B2B 용역(판매처 불요)",
    "live_remaining_channels": []
   }
  ],
@@ -1221,6 +3702,9 @@
    "auth_basis": "youtube-channels-status.json",
    "live": true,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "상한 도달",
    "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
    "next_at": "",
@@ -1240,6 +3724,9 @@
    "auth_basis": "youtube-channels-status.json",
    "live": true,
    "remain_live": 1,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1259,6 +3746,9 @@
    "auth_basis": "youtube-channels-status.json",
    "live": true,
    "remain_live": 1,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1278,6 +3768,9 @@
    "auth_basis": "youtube-channels-status.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1297,6 +3790,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "상한 도달",
    "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
    "next_at": "",
@@ -1316,6 +3812,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
    "remain_live": 3,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "간격 대기",
    "blocked_reason": "간격 대기 — 08:54 이후 가능(최소 120분)",
    "next_at": "2026-12-24T08:54+09:00",
@@ -1335,6 +3834,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1354,6 +3856,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1373,6 +3878,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1392,6 +3900,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1411,6 +3922,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1423,15 +3937,18 @@
    "key": "telegraph",
    "label": "Telegraph(무료 공개)",
    "used": 1,
-   "cap": 5,
-   "remain": 4,
+   "cap": 0,
+   "remain": 0,
    "auth": "live",
    "auth_why": "자동 발행 가동(가동)",
    "auth_basis": "publish-adapters.json",
-   "live": true,
-   "remain_live": 4,
-   "state": "가동 중",
-   "blocked_reason": "",
+   "live": false,
+   "remain_live": 0,
+   "paused": true,
+   "paused_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
+   "quality_floor": "",
+   "state": "중단(0건/일)",
+   "blocked_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
    "next_at": "",
    "exec": "자동(공개 API)",
    "owner_name": "믿음",
@@ -1442,13 +3959,16 @@
    "key": "cloudflare_pages",
    "label": "Cloudflare Pages(무료 정적 블로그)",
    "used": 0,
-   "cap": 5,
-   "remain": 5,
+   "cap": 1,
+   "remain": 1,
    "auth": "live",
    "auth_why": "자동 발행 가동(가동)",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 5,
+   "remain_live": 1,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1468,6 +3988,9 @@
    "auth_basis": "publish-adapters.json",
    "live": true,
    "remain_live": 1,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1487,6 +4010,9 @@
    "auth_basis": "publish-adapters.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1506,6 +4032,9 @@
    "auth_basis": "publish-adapters.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1525,6 +4054,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1544,6 +4076,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1563,6 +4098,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 1클릭 큐",
    "blocked_reason": "",
    "next_at": "",
@@ -1582,6 +4120,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1601,6 +4142,9 @@
    "auth_basis": "기준표",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1620,6 +4164,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1639,6 +4186,9 @@
    "auth_basis": "sns-omnibus-status.json",
    "live": false,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "대기 — 토큰 필요",
    "blocked_reason": "",
    "next_at": "",
@@ -1658,6 +4208,9 @@
    "auth_basis": "publish-adapters.json",
    "live": true,
    "remain_live": 0,
+   "paused": false,
+   "paused_reason": "",
+   "quality_floor": "",
    "state": "가동 중",
    "blocked_reason": "",
    "next_at": "",
@@ -1815,6 +4368,711 @@
    "echo_name": "에코 7호"
   }
  ],
+ "structure_2026_12_24": {
+  "model": "6대 핵심 머리(K1~K6) + 10대 동일성능 생산공장(손, 가변업무)",
+  "flexible_slot": true,
+  "production_gate_9_rule": {
+   "code": "PRODUCTION_GATE",
+   "conditions": [
+    "① 실제 수요",
+    "② 구매자",
+    "③ LIVE_SELLABLE >= 3",
+    "④ 예상 판매가",
+    "⑤ 수수료/비용",
+    "⑥ 예상 순이익 > 0",
+    "⑦ 경쟁 분석",
+    "⑧ AI 제작 가능",
+    "⑨ 품질검수 가능"
+   ],
+   "on_fail": "HOLD_GATE — 하나 이상 미충족·미검증이면 신규 생산 보류(단 기존 꾸준 누적 채널은 유지)",
+   "source": "scripts/storefront_gate.py:production_gate_9"
+  }
+ },
+ "heads": {
+  "model": "6대 핵심(머리 K1~K6) + 10대 동일성능 생산공장(손, 가변업무)",
+  "rule": "머리(K1~K6)는 역할 고정 · 손(에코 1~10호)은 동일 성능의 생산공장으로 flexible_slot=true(가변업무) · 채널 24곳 1:1 분담(channel_assignment)은 제재 방지용으로 유지",
+  "heads": [
+   {
+    "code": "K1",
+    "name": "발굴·거래처",
+    "app": "새벽엔진",
+    "echo_ref": 2,
+    "duties": [
+     "신규 고상금 공모전 발굴·원문검수·부적격 컷",
+     "중복 방지 키 관리(contest_3 dedup lock)",
+     "거래처 발굴"
+    ],
+    "keep": "공모전 3대 무중복 잠금의 발굴·검수 단독 담당"
+   },
+   {
+    "code": "K2",
+    "name": "판매처·입점",
+    "app": "세계(글로벌클리너)",
+    "echo_ref": 6,
+    "duties": [
+     "A~E 등급 판매처 실측(verified-storefronts)",
+     "전자책·오디오북 등록",
+     "LIVE_SELLABLE_3 실사"
+    ],
+    "keep": "무저작권 고서 단권 100쪽+ 영어 기본 + 언어별 1:1 음성 오디오북·전자책"
+   },
+   {
+    "code": "K3",
+    "name": "트래픽·유입",
+    "app": "나이트호크",
+    "echo_ref": 1,
+    "duties": [
+     "쿠팡 파트너스·제휴(네이버 쇼핑커넥트·아마존)",
+     "유튜브 숏폼 1 + 롱폼 1 짝꿍 꾸준 누적",
+     "telegraph=0 · cloudflare_pages/devto=1/일 고품질"
+    ],
+    "keep": "단기 0뷰여도 끊지 않는다 — OPTIMIZE_AND_CONTINUE/WARMING_UP"
+   },
+   {
+    "code": "K4",
+    "name": "상품기획·시장분석",
+    "app": "대빵 AI",
+    "echo_ref": 5,
+    "duties": [
+     "국내 고상금 공모전 기획·제작(SBS·뒤러·지역 숏폼 등)",
+     "상품기획",
+     "시장조사"
+    ],
+    "keep": "공모전 3대 무중복 잠금의 국내 제작 단독 담당"
+   },
+   {
+    "code": "K5",
+    "name": "품질검수·개선",
+    "app": "믿음 AI",
+    "echo_ref": 6,
+    "duties": [
+     "블로그·자체 도메인 SEO·유튜브(마음·해피트리) 꾸준 누적",
+     "3단 검수(생성→검수→재검수)"
+    ],
+    "keep": "숙성(WARMING_UP) 중인 자산을 성급히 폐기하지 않는다"
+   },
+   {
+    "code": "K6",
+    "name": "수익관제·승자복제",
+    "app": "캡틴 AI",
+    "echo_ref": 4,
+    "duties": [
+     "해외/글로벌 고상금·해커톤·달러 바운티(ReelFlix·Devpost 등 — 새벽·대빵과 중복 0)",
+     "Revenue OS 실매출·순이익 판정(REVENUE_CONFIRMED 만 WINNER)",
+     "숙성 14~30일 후 교체 여부 판정(Winner/Rewrite)"
+    ],
+    "keep": "공모전 3대 무중복 잠금의 해외·글로벌 제작 단독 담당 · winner_audit 총괄",
+    "kpi": {
+     "winner_count": 0,
+     "revenue_confirmed": 0,
+     "actual": {
+      "views": 7024,
+      "link_clicks": 0,
+      "orders": 0,
+      "actual_commission_krw": 0,
+      "net_revenue_krw": 0
+     },
+     "counts": {
+      "WINNER": 0,
+      "TRAFFIC_PROVEN": 59,
+      "OPTIMIZE_AND_CONTINUE": 5,
+      "WARMING_UP": 10,
+      "REWRITE_NEEDED": 2,
+      "UNMEASURED": 0
+     },
+     "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)"
+    }
+   }
+  ],
+  "contest_dedup_lock": {
+   "focus_group": "contest_3",
+   "owners": {
+    "새벽엔진": "발굴·원문검수",
+    "대빵 AI": "국내 제작",
+    "캡틴 AI": "해외·글로벌 제작"
+   },
+   "rule": "한 공모전 ID 는 단 하나의 owner 만 갖는다(단일 owner · multi_owner=0) · submitted 59건은 읽기 전용 SUBMITTED_LOCKED(재작업·재제출 금지)",
+   "verify": "python3 scripts/dawn_contests.py --verify → duplicate_ids=0 · duplicate_urls=0 · multi_owner=0",
+   "source": "scripts/dawn_contests.py:dedup_audit · scripts/contest_scout.py:dup_reason"
+  }
+ },
+ "storefront_gate": {
+  "schema": 1,
+  "rule_version": "2026-12-24",
+  "generated_at": "2026-12-24T08:29:35+09:00",
+  "day": "2026-12-24",
+  "hard_gate": "LIVE_SELLABLE_3",
+  "min_verified_stores": 3,
+  "a_grade_definition": "로그인+판매자승인+등록+결제+정산 5조건 모두 충족",
+  "grade_definition": {
+   "A": "로그인+판매자승인+등록+결제+정산 5조건 모두 충족",
+   "B": "이름/계정 일부만 확인 — A로 세지 않음",
+   "C": "가입·심사 진행 중 — A로 세지 않음",
+   "D": "1단계(인증·OTP·W-8BEN) 대기 — A로 세지 않음",
+   "E": "차단·유료·거절 — A로 세지 않음"
+  },
+  "source": "data/verified-storefronts.json",
+  "source_present": false,
+  "source_note": "verified-storefronts.json 미도착(병렬 실측 장부 대기) — 단순 플랫폼 이름 발견≠확보, A등급 0곳으로 정직 계산 → 전 카테고리 PAUSED_NO_LIVE_SELLABLE_3",
+  "categories": {
+   "ebook": {
+    "key": "ebook",
+    "label": "전자책",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   },
+   "audiobook": {
+    "key": "audiobook",
+    "label": "오디오북",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   },
+   "digital_template": {
+    "key": "digital_template",
+    "label": "디지털 템플릿",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   },
+   "stock_image": {
+    "key": "stock_image",
+    "label": "스톡·이미지",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   },
+   "goods_pod": {
+    "key": "goods_pod",
+    "label": "굿즈·POD",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   },
+   "affiliate": {
+    "key": "affiliate",
+    "label": "제휴(쿠팡·네이버 쇼핑커넥트·아마존)",
+    "a_grade_names": [],
+    "a_grade_count": 0,
+    "non_a_names": [],
+    "non_a_count": 0,
+    "min_required": 3,
+    "passed": false,
+    "status": "PAUSED_NO_LIVE_SELLABLE_3",
+    "blocker": "A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음"
+   }
+  },
+  "passed_categories": [],
+  "paused_categories": [
+   "ebook",
+   "audiobook",
+   "digital_template",
+   "stock_image",
+   "goods_pod",
+   "affiliate"
+  ],
+  "all_paused": true,
+  "blocked_storefronts": {
+   "Google Play Books": "suspended_appeal — 2026-12-22 비승인, 이의신청 1회 준비",
+   "Kobo W.L.": "pd_banned",
+   "D2D": "pd_banned",
+   "PublishDrive": "pd_banned",
+   "B&N": "pd_banned",
+   "유페이퍼": "거절·무회신",
+   "StreetLib": "유료"
+  },
+  "profit_formula": "expected_net_profit = price - platform_fee - payment_fee - production_cost - api_cost - ad_cost",
+  "profit_fields": [
+   "price",
+   "platform_fee",
+   "payment_fee",
+   "production_cost",
+   "api_cost",
+   "ad_cost"
+  ],
+  "entries_count": 0
+ },
+ "winner_audit": {
+  "schema": 1,
+  "rule_version": "2026-12-24",
+  "generated_at": "2026-12-24T08:29:35+09:00",
+  "day": "2026-12-24",
+  "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
+  "maturity_days": {
+   "youtube": 14,
+   "shorts": 14,
+   "reels": 14,
+   "blog": 30,
+   "ebook": 30,
+   "product": 30
+  },
+  "funnel": [
+   {
+    "stage": "TRAFFIC",
+    "value": 7024,
+    "passed": true,
+    "note": ""
+   },
+   {
+    "stage": "CLICK",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "CHECKOUT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "PAID",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "PAYOUT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "REVENUE_CONFIRMED",
+    "value": 0,
+    "passed": false,
+    "note": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)"
+   },
+   {
+    "stage": "NET_PROFIT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   }
+  ],
+  "actual": {
+   "views": 7024,
+   "link_clicks": 0,
+   "orders": 0,
+   "actual_commission_krw": 0,
+   "net_revenue_krw": 0
+  },
+  "revenue_confirmed": false,
+  "revenue_confirmed_count": 0,
+  "winner_count": 0,
+  "winners": [],
+  "counts": {
+   "WINNER": 0,
+   "TRAFFIC_PROVEN": 59,
+   "OPTIMIZE_AND_CONTINUE": 5,
+   "WARMING_UP": 10,
+   "REWRITE_NEEDED": 2,
+   "UNMEASURED": 0
+  },
+  "channel_rollups": [
+   {
+    "channel": "maeum",
+    "assets": 15,
+    "views": 2351,
+    "likes": 4,
+    "max_views": 548,
+    "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
+    "top_url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
+    "video_id": "Uh__MxFGwBI"
+   },
+   {
+    "channel": "happytree_music",
+    "assets": 25,
+    "views": 2166,
+    "likes": 234,
+    "max_views": 612,
+    "top_title": "2025년 10월 9일",
+    "top_url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
+    "video_id": "8xFZ2LCop8o"
+   },
+   {
+    "channel": "haebom_studio",
+    "assets": 25,
+    "views": 1422,
+    "likes": 4,
+    "max_views": 921,
+    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
+    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
+    "video_id": "hSB6aIHFz84"
+   },
+   {
+    "channel": "elysian",
+    "assets": 11,
+    "views": 1085,
+    "likes": 0,
+    "max_views": 459,
+    "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
+    "top_url": "https://www.youtube.com/shorts/mrM1vql7cVc",
+    "video_id": "mrM1vql7cVc"
+   }
+  ],
+  "traffic_proven_top": [
+   {
+    "channel": "haebom_studio",
+    "video_id": "hSB6aIHFz84",
+    "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
+    "views": 921,
+    "likes": 1,
+    "age_days": 3,
+    "published_at": "2026-12-20T12:38:09Z",
+    "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 921회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "happytree_music",
+    "video_id": "8xFZ2LCop8o",
+    "title": "2025년 10월 9일",
+    "views": 612,
+    "likes": 1,
+    "age_days": 440,
+    "published_at": "2025-10-09T14:59:21Z",
+    "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 612회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "happytree_music",
+    "video_id": "DXlpsQj_S0Q",
+    "title": "Heavy Rain for 5 Hours • Cozy Rainy Day Ambience for Deep Sleep & Study (비 오는 날)",
+    "views": 608,
+    "likes": 57,
+    "age_days": 1224,
+    "published_at": "2023-08-17T17:41:17Z",
+    "url": "https://www.youtube.com/shorts/DXlpsQj_S0Q",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 608회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "maeum",
+    "video_id": "Uh__MxFGwBI",
+    "title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
+    "views": 548,
+    "likes": 0,
+    "age_days": 3,
+    "published_at": "2026-12-20T13:39:54Z",
+    "url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 548회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "elysian",
+    "video_id": "mrM1vql7cVc",
+    "title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
+    "views": 459,
+    "likes": null,
+    "age_days": 257,
+    "published_at": "2026-04-10T04:03:54+00:00",
+    "url": "https://www.youtube.com/shorts/mrM1vql7cVc",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 459회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "maeum",
+    "video_id": "fZEZgXrdRK4",
+    "title": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여 | On the Shortness of Life — 세네카",
+    "views": 456,
+    "likes": 1,
+    "age_days": 3,
+    "published_at": "2026-12-20T04:25:24Z",
+    "url": "https://www.youtube.com/shorts/fZEZgXrdRK4",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 456회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "maeum",
+    "video_id": "CHI9SHQP2wk",
+    "title": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여 | On the Shortness of Life — 세네카",
+    "views": 410,
+    "likes": 0,
+    "age_days": 4,
+    "published_at": "2026-12-19T10:29:55Z",
+    "url": "https://www.youtube.com/shorts/CHI9SHQP2wk",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 410회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   },
+   {
+    "channel": "maeum",
+    "video_id": "p8J0awbM2u0",
+    "title": "관계가 힘든 건 사람 때문이 아닙니다 — 미움받을 용기 | The Courage to Be Disliked — 기시미 이치로 · 고가 후미타케",
+    "views": 217,
+    "likes": 1,
+    "age_days": 4,
+    "published_at": "2026-12-19T13:35:11Z",
+    "url": "https://www.youtube.com/shorts/p8J0awbM2u0",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 217회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
+   }
+  ],
+  "optimize_and_continue": [
+   {
+    "channel": "haebom_studio",
+    "video_id": "m6S28aehQFs",
+    "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
+    "views": 0,
+    "likes": 0,
+    "age_days": 0,
+    "published_at": "2026-12-23T19:19:21Z",
+    "url": "https://www.youtube.com/shorts/m6S28aehQFs",
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "legacy_title": true
+   },
+   {
+    "channel": "haebom_studio",
+    "video_id": "KUSVJmvSChw",
+    "title": "(AI활용) 👆4번 검색👆 네스카페 골드 디럭스 오리지널 200g 100g당 6,985원 [광고] #Shorts",
+    "views": 0,
+    "likes": 0,
+    "age_days": 0,
+    "published_at": "2026-12-23T15:12:56Z",
+    "url": "https://www.youtube.com/shorts/KUSVJmvSChw",
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "legacy_title": true
+   },
+   {
+    "channel": "haebom_studio",
+    "video_id": "iYvCxKd4P0A",
+    "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
+    "views": 0,
+    "likes": 0,
+    "age_days": 1,
+    "published_at": "2026-12-22T17:10:42Z",
+    "url": "https://www.youtube.com/shorts/iYvCxKd4P0A",
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "legacy_title": true
+   },
+   {
+    "channel": "haebom_studio",
+    "video_id": "LnLleDgt0K4",
+    "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
+    "views": 0,
+    "likes": 0,
+    "age_days": 1,
+    "published_at": "2026-12-22T15:10:30Z",
+    "url": "https://www.youtube.com/shorts/LnLleDgt0K4",
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "legacy_title": true
+   },
+   {
+    "channel": "haebom_studio",
+    "video_id": "r7tCllHK3io",
+    "title": "(AI활용) 👆1번 검색👆 스타벅스 다크 로스트 홀빈 200g 100g당 4,255원 [광고] #Shorts",
+    "views": 0,
+    "likes": 0,
+    "age_days": 1,
+    "published_at": "2026-12-22T02:24:33Z",
+    "url": "https://www.youtube.com/shorts/r7tCllHK3io",
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "legacy_title": true
+   }
+  ],
+  "warming_up_count": 10,
+  "rewrite_needed": [
+   {
+    "channel": "happytree_music",
+    "video_id": "99OHQ25FawA",
+    "title": "해피트리Music 라이브 스트리밍 중",
+    "views": 0,
+    "likes": 0,
+    "age_days": 440,
+    "published_at": "2025-10-09T15:59:41Z",
+    "url": "https://www.youtube.com/shorts/99OHQ25FawA",
+    "verdict": "REWRITE_NEEDED",
+    "why": "업로드 440일 경과(숙성 14일 초과)에도 0뷰 — 리라이트 필요",
+    "legacy_title": false
+   },
+   {
+    "channel": "happytree_music",
+    "video_id": "XzKW7pgdcH4",
+    "title": "주식 신세계(2기)",
+    "views": 0,
+    "likes": 0,
+    "age_days": 1123,
+    "published_at": "2023-11-26T07:27:09Z",
+    "url": "https://www.youtube.com/shorts/XzKW7pgdcH4",
+    "verdict": "REWRITE_NEEDED",
+    "why": "업로드 1123일 경과(숙성 14일 초과)에도 0뷰 — 리라이트 필요",
+    "legacy_title": false
+   }
+  ],
+  "coupang_reels": [
+   {
+    "channel": "youtube",
+    "no": 1,
+    "url": "https://youtu.be/r7tCllHK3io",
+    "title": "(AI활용) 👆1번 검색👆 스타벅스 다크 로스트 홀빈 200g 100g당 4,255원 [광고] #Shorts",
+    "views": 0,
+    "age_days": 1,
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+   },
+   {
+    "channel": "youtube",
+    "no": 2,
+    "url": "https://youtu.be/LnLleDgt0K4",
+    "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
+    "views": 0,
+    "age_days": 1,
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+   },
+   {
+    "channel": "youtube",
+    "no": 3,
+    "url": "https://youtu.be/iYvCxKd4P0A",
+    "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
+    "views": 0,
+    "age_days": 1,
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 1일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+   },
+   {
+    "channel": "youtube",
+    "no": 4,
+    "url": "https://youtu.be/KUSVJmvSChw",
+    "title": "(AI활용) 👆4번 검색👆 네스카페 골드 디럭스 오리지널 200g 100g당 6,985원 [광고] #Shorts",
+    "views": 0,
+    "age_days": 0,
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+   },
+   {
+    "channel": "youtube",
+    "no": 5,
+    "url": "https://youtu.be/m6S28aehQFs",
+    "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
+    "views": 0,
+    "age_days": 0,
+    "verdict": "OPTIMIZE_AND_CONTINUE",
+    "why": "업로드 0일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+   },
+   {
+    "channel": "instagram",
+    "no": 1,
+    "url": "https://www.instagram.com/reel/DhO94ncuCqJ/",
+    "title": "[쿠팡 꿀템 01번] 스타벅스 다크 로스트 홀빈 200g",
+    "views": null,
+    "age_days": null,
+    "verdict": "UNMEASURED",
+    "why": "인스타 조회 실측 없음"
+   }
+  ],
+  "source": "data/viral-reels-channel-stats.json · data/coupang-revenue-db.json · data/sns-omnibus-coupang-reels.json"
+ },
+ "honest_kpi": {
+  "funnel": [
+   {
+    "stage": "TRAFFIC",
+    "value": 7024,
+    "passed": true,
+    "note": ""
+   },
+   {
+    "stage": "CLICK",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "CHECKOUT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "PAID",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "PAYOUT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   },
+   {
+    "stage": "REVENUE_CONFIRMED",
+    "value": 0,
+    "passed": false,
+    "note": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)"
+   },
+   {
+    "stage": "NET_PROFIT",
+    "value": 0,
+    "passed": false,
+    "note": ""
+   }
+  ],
+  "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
+  "winner_count": 0,
+  "revenue_confirmed_count": 0,
+  "actual": {
+   "views": 7024,
+   "link_clicks": 0,
+   "orders": 0,
+   "actual_commission_krw": 0,
+   "net_revenue_krw": 0
+  },
+  "counts": {
+   "WINNER": 0,
+   "TRAFFIC_PROVEN": 59,
+   "OPTIMIZE_AND_CONTINUE": 5,
+   "WARMING_UP": 10,
+   "REWRITE_NEEDED": 2,
+   "UNMEASURED": 0
+  },
+  "not_used_for_winner": [
+   "상품수",
+   "등록수",
+   "작업수",
+   "단순조회수"
+  ]
+ },
  "shared_spillover_pool": [
   {
    "key": "realestate_followup",

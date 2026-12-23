@@ -423,7 +423,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             if made >= max_items:
                 break
             chk = G.check(ch, item.get("title") or "", item.get("body") or "",
-                          source=item.get("source") or "")
+                          source=item.get("source") or "", lane="crosspost")
             if not chk.get("ok"):
                 out["skipped"].append({"channel": ch, "id": item.get("id"), "why": chk.get("reason")})
                 print(f"[xpost] 건너뜀({ch}) {chk.get('reason')}")
@@ -443,7 +443,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                 made += 1
                 try:
                     G.record(ch, item.get("id") or "", item.get("title") or "",
-                             item.get("body") or "", url=res.get("url") or "")
+                             item.get("body") or "", url=res.get("url") or "", lane="crosspost")
                 except Exception:                         # noqa: BLE001
                     pass
                 print(f"[xpost] ✅ {ch} 실제 게시 · {res.get('url')}")
@@ -455,7 +455,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             nxt = _next_concept(ch, ledger)
             if nxt:
                 chk = G.check(ch, nxt[2].get("title") or "", nxt[2].get("caption") or "",
-                              source=f"{nxt[0]}:{nxt[2].get('id')}")
+                              source=f"{nxt[0]}:{nxt[2].get('id')}", lane="crosspost")
                 if not chk.get("ok"):
                     out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
                                            "why": chk.get("reason")})
@@ -473,7 +473,7 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                         out["sent"].append(rec)
                         try:
                             G.record(ch, f"{nxt[0]}:{nxt[2].get('id')}", nxt[2].get("title") or "",
-                                     nxt[2].get("caption") or "", url=res.get("url") or "")
+                                     nxt[2].get("caption") or "", url=res.get("url") or "", lane="crosspost")
                         except Exception:                 # noqa: BLE001
                             pass
                         print(f"[xpost] ✅ {ch} 컨셉 카드 게시 · {res.get('url')}")
