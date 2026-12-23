@@ -1,7 +1,124 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T19:36:52+09:00",
+  "updated_at": "2026-12-23T20:01:43+09:00",
   "items": [
+    {
+      "at": "2026-12-23T20:01:43+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 192,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:43+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 38,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:43+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 1647,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:41+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 2053,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:39+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 2083,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:39+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 1700,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:37+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 135,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:37+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 134,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:37+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 29822,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:07+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 1548,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:05+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 4027,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:05+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 5534,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-23T20:01:01+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 2058,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-23T19:36:52+09:00",
       "engine": "gemini-31-flash-lite",
@@ -3482,123 +3599,6 @@
       "ok": true,
       "ms": 9387,
       "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:32:03+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 8993,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:54+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 2167,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:53+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 1794,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:52+09:00",
-      "engine": "openrouter-auto-free",
-      "ok": false,
-      "ms": 90,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:51+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 25807,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:26+09:00",
-      "engine": "openrouter-nemotron3-ultra",
-      "ok": false,
-      "ms": 80,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:26+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 5748,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:24+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 3929,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:17+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 12542,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:12+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 4449,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:31:08+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 3795,
-      "err": "현실성 미달:overpromise",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:24:06+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": false,
-      "ms": 3153,
-      "err": "현실성 미달:overpromise",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-23T02:24:05+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 1771,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
       "quality": "",
       "stage": "gen"
     }
