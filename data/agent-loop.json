@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T00:32:15+09:00",
+ "updated_at": "2026-12-24T00:40:26+09:00",
  "run": {
-  "id": "51368635306",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51368635306",
-  "event": "workflow_dispatch",
+  "id": "51369044513",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51369044513",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,26 +26,19 @@
    "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 92→90"
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 92,
-    "score_after": 90,
-    "gain": -2,
-    "revised": true,
-    "ms": 16378
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
    }
   }
  ],
@@ -53,11 +46,11 @@
   {
    "id": "pp-20261224-0029-coup-0-12240009",
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
-   "why": "제휴 포맷 미달 — 섹션 제목"
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
   }
  ],
  "closed": [
@@ -380,13 +373,13 @@
   "pp-20261223-0042-coup-0-12230000": 7,
   "pp-20261223-0111-affi-0-12230150": 2,
   "pp-20261224-0012-coup-0-12240009": 1,
-  "pp-20261224-0029-coup-0-12240009": 1
+  "pp-20261224-0029-coup-0-12240009": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 275,
+   "count": 276,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-23T02:03:23+09:00"
+   "last": "2026-12-24T00:40:26+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 231,
@@ -444,5 +437,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 16.4
+ "secs": 92.4
 }
