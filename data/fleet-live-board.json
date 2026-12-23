@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-23T09:15:51+09:00",
+ "generated_at": "2026-12-23T09:21:07+09:00",
  "day": "2026-12-23",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
  "summary": {
   "echoes": 10,
-  "primary_mode": 6,
-  "spillover_mode": 4,
+  "primary_mode": 5,
+  "spillover_mode": 5,
   "auth_live": 5,
   "auth_mixed": 2,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 13,
+  "today_published": 14,
   "today_safe_cap": 70,
-  "today_remaining": 57,
-  "today_cap_pct": 19,
-  "today_live_remaining": 8,
+  "today_remaining": 56,
+  "today_cap_pct": 20,
+  "today_live_remaining": 7,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
@@ -137,17 +137,17 @@
     {
      "key": "facebook",
      "label": "페이스북",
-     "used": 5,
+     "used": 6,
      "cap": 6,
-     "remain": 1,
+     "remain": 0,
      "auth": "live",
      "auth_why": "자동 발행 가동(Facebook 페이지)",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 1,
-     "state": "간격 대기",
-     "blocked_reason": "간격 대기 — 11:11 이후 가능(최소 120분)",
-     "next_at": "2026-12-23T11:11+09:00",
+     "remain_live": 0,
+     "state": "상한 도달",
+     "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+     "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
     },
@@ -187,16 +187,16 @@
     "Elysian Healing Music — YOUTUBE_REFRESH_TOKEN_ELYSIAN OAuth 1회 동의 필요",
     "TikTok — Content Posting API 감사 통과 + TIKTOK_ACCESS_TOKEN 필요"
    ],
-   "today_published": 9,
+   "today_published": 10,
    "daily_safe_cap": 16,
-   "cap_used_pct": 56,
-   "today_remaining_live": 1,
+   "cap_used_pct": 62,
+   "today_remaining_live": 0,
    "auth_status": "mixed",
    "auth_label": "일부 자동 LIVE",
-   "active_mode": "primary",
-   "mode_label": "주임무 가동 중",
-   "active_mission": "유튜브 4채널 + 인스타·페북·틱톡 상한 업로드 (Google Drive+FFmpeg 무제한 편집 · 쿠팡 번호 링크 허브 1:1)",
-   "reason": "주임무 자동 LIVE 채널 2곳에 오늘 여력 1건 남음 → 주임무 가동 중",
+   "active_mode": "secondary_spillover",
+   "mode_label": "부가임무 자동 전환",
+   "active_mission": "26후킹 쇼츠·릴스 대본·제목·썸네일 A/B·리릭비디오 생성 (외부 상한 0 소모 · 내부 제작)",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 전부 상한 도달 · 토큰 필요 5곳 → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -204,7 +204,7 @@
      "mission": "26후킹 쇼츠·릴스 대본·제목·썸네일 A/B·리릭비디오 생성 (외부 상한 0 소모 · 내부 제작)",
      "kind": "internal",
      "evidence": "data/viral-reels-queue.json · data/yt-shorts-queue.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "가동 중(자동 전환됨)"
     },
     {
      "rank": 2,
@@ -212,7 +212,7 @@
      "mission": "Google Drive 3폴더(원본·스타일 참고·완성) + FFmpeg/reel_studio.py 0원 무제한 편집·조립·자막·모션·음성 합성 — AI 클립은 무료 크레딧 한도(일 2~5편) 안에서만 써서 하루 10~20편+ 제작",
      "kind": "internal",
      "evidence": "scripts/reel_studio.py · data/viral-reels-queue.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "대기"
     },
     {
      "rank": 3,
@@ -220,21 +220,13 @@
      "mission": "SNS 옴니버스 캡션·댓글 초안·해시태그 세트 생성 — 100% 쿠팡 번호 링크 허브 번호(`👆<N번>검색👆`)·`[광고]`·AI 생성 미디어 라벨 자동 매칭(토큰 연결 시 자동 게시)",
      "kind": "internal",
      "evidence": "data/social-comment-drafts.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "대기"
     }
    ],
    "live_channels": 2,
    "queue_channels": 0,
    "token_channels": 5,
-   "live_remaining_channels": [
-    {
-     "key": "facebook",
-     "label": "페이스북",
-     "used": 5,
-     "cap": 6,
-     "remain": 1
-    }
-   ]
+   "live_remaining_channels": []
   },
   {
    "echo_no": 2,
@@ -909,9 +901,9 @@
    "total_label": "누적 블로그·제휴 글(고유 URL)",
    "today_outputs": 6,
    "today_outputs_label": "오늘 생산 카드(나이트호크)",
-   "backlog": 5,
+   "backlog": 6,
    "backlog_label": "제휴 큐(Threads 1클릭·대기 카드)",
-   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 0건 · 오늘 생산 6/6",
+   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 1건 · 오늘 생산 6/6",
    "evidence": [
     "external-publish.json",
     "blogger-send.json",
@@ -1073,9 +1065,9 @@
    "total_label": "누적 데이터 기회(이 저장소 반영분)",
    "today_outputs": null,
    "today_outputs_label": "",
-   "backlog": 13,
+   "backlog": 14,
    "backlog_label": "오늘 마감 경품·이벤트(쌀먹 레이더)",
-   "note": "쌀먹 레이더 오늘 마감 13건(전체 122건·고당첨 17건) · 돈줄스캐너 앱 실측은 별도",
+   "note": "쌀먹 레이더 오늘 마감 14건(전체 131건·고당첨 17건) · 돈줄스캐너 앱 실측은 별도",
    "evidence": [
     "survey-radar-today.json",
     "revenue-centers.json"
@@ -1294,17 +1286,17 @@
   {
    "key": "facebook",
    "label": "페이스북",
-   "used": 5,
+   "used": 6,
    "cap": 6,
-   "remain": 1,
+   "remain": 0,
    "auth": "live",
    "auth_why": "자동 발행 가동(Facebook 페이지)",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 1,
-   "state": "간격 대기",
-   "blocked_reason": "간격 대기 — 11:11 이후 가능(최소 120분)",
-   "next_at": "2026-12-23T11:11+09:00",
+   "remain_live": 0,
+   "state": "상한 도달",
+   "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+   "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -1654,6 +1646,12 @@
   }
  ],
  "spillover_queue": [
+  {
+   "echo_no": 1,
+   "echo_name": "에코 1호",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 전부 상한 도달 · 토큰 필요 5곳 → 부가임무 자동 전환",
+   "next_mission": "26후킹 쇼츠·릴스 대본·제목·썸네일 A/B·리릭비디오 생성 (외부 상한 0 소모 · 내부 제작)"
+  },
   {
    "echo_no": 2,
    "echo_name": "에코 2호",
