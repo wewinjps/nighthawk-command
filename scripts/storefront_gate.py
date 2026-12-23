@@ -108,6 +108,26 @@ PRODUCTION_GATE_CONDITIONS: list[tuple[int, str, str]] = [
 PRODUCTION_GATE_RULE = ("하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 "
                         "(단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)")
 
+# AI 정책 감시(2026-12-24 08:33) — 상품 설명 템플릿·업로드 안전 규칙
+PRODUCT_COPY_SAFETY_RULES = {
+    "updated_at": "2026-12-24T08:33:00+09:00",
+    "gumroad_kofi": {
+        "effective": "Gumroad 약관 개정 2026-12-15(기존 계정 2027-01-14 적용) · Ko-fi 동일",
+        "forbidden": ["외부 실행형 AI 챗봇 접속권 판매", "입증 불가한 수익 보장 문구('수익 보장'·'무조건'·'확정 수익')",
+                      "AI 활용/편집 내역 미표기 저자 사칭"],
+        "required": ["AI 활용·편집 내역 표기(상품 설명란)", "실제 판매 실적·후기만 근거로 표기"],
+    },
+    "meta": {
+        "effective": "2026-12-02",
+        "rule": "실사형 AI 라벨 누락 시 추천 전면 차단(반복 시 계정 전체 차단)",
+        "required": ["캡션 첫 줄 'AI 생성 미디어 포함' 텍스트 라벨", "실사형 AI 영상은 앱에서 Meta 네이티브 AI 라벨 직접 표시(API 필드 없음)"],
+    },
+    "tiktok": {
+        "rule": "비AI 원본에 억지로 AI 라벨을 달면 약관 위반 삭제 가능",
+        "required": ["실제 AI 생성·합성물에만 AI 라벨 · 비AI 원본에는 라벨 없음"],
+    },
+}
+
 
 def now() -> datetime:
     return datetime.now(KST)
@@ -280,6 +300,7 @@ def build(repo_root: str = ROOT) -> dict:
         "paused_categories": paused_cats,
         "all_paused": not passed_cats,
         "blocked_storefronts": BLOCKED_STOREFRONTS,
+        "copy_safety_rules": PRODUCT_COPY_SAFETY_RULES,
         "profit_formula": PROFIT_FORMULA,
         "profit_fields": list(PROFIT_FIELDS),
         "entries": rows,

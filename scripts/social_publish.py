@@ -419,6 +419,15 @@ def instagram_wait(container_id: str, tok: str, ig: str, timeout: int = 90) -> t
     return False, f"컨테이너 처리 대기 초과({timeout}초) 마지막 상태 {last}"
 
 
+# ⚠️ AI 정책 감시 2026-12-24 08:33 — Meta(IG/FB) 2026-12-02 공식 정책:
+#    실사형 AI 라벨 누락 시 추천 전면 차단(반복 시 계정 전체 차단).
+#    Meta Graph API 에는 YouTube containsSyntheticMedia 같은 네이티브 AI 라벨 필드가 없다.
+#    → 캡션 첫 줄 'AI 생성 미디어 포함' 텍스트 라벨을 100% 유지하고, 실사형 AI 영상은
+#      인스타/페이스북 앱에서 'AI 라벨'을 직접 표시한다(자동 게시로 대체 불가).
+META_AI_LABEL_NOTE = ("Meta 2026-12-02: 실사형 AI 라벨 누락 시 추천 전면 차단 — 캡션 'AI 생성 미디어 포함' "
+                      "텍스트 라벨 필수 · 실사형 AI 영상은 앱에서 Meta 네이티브 AI 라벨 직접 표시(API 필드 없음)")
+
+
 def instagram_publish(image: str, caption: str, comment: str = "") -> dict:
     """공개 이미지 URL 1장을 인스타 피드로 게시(2단계: 컨테이너 → 처리 대기 → 게시)."""
     tok, ig = env("META_ACCESS_TOKEN"), env("IG_USER_ID")
