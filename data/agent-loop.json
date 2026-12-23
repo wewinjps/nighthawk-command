@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T07:41:17+09:00",
+ "updated_at": "2026-12-24T07:50:58+09:00",
  "run": {
-  "id": "51454855370",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51454855370",
+  "id": "51456582388",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51456582388",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -18,34 +18,32 @@
   "repaired": 1,
   "promoted": 0,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
  "attempts": [
   {
    "id": "pp-20261224-0440-affi-0-12240136",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 92,
-   "retries": 4,
-   "outcome": "재시도 상한(3회) — 보류",
+   "after": 100,
+   "retries": 5,
+   "outcome": "100점이나 게이트 미통과 — 현실성:title_body_mismatch",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 60→100"
    ],
-   "missing": [
-    "제휴 포맷 미달 — 비교 포인트 3개(번호)"
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
+    "score_draft": 60,
     "score_after": 100,
-    "gain": 0,
+    "gain": 40,
     "revised": true,
-    "ms": 9695
+    "ms": 12912
    }
   }
  ],
@@ -375,7 +373,7 @@
   "pp-20261224-0101-affi-0-12240136": 17,
   "pp-20261224-0290-affi-0-12240136": 10,
   "pp-20261224-0409-affi-0-12240136": 1,
-  "pp-20261224-0440-affi-0-12240136": 4
+  "pp-20261224-0440-affi-0-12240136": 5
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -429,9 +427,9 @@
    "last": "2026-12-19T15:39:16+09:00"
   },
   "현실성:title_body_mismatch": {
-   "count": 6,
+   "count": 7,
    "first": "2026-12-15T10:30:12+09:00",
-   "last": "2026-12-24T06:13:02+09:00"
+   "last": "2026-12-24T07:50:58+09:00"
   },
   "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1": {
    "count": 2,
@@ -439,5 +437,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 9.8
+ "secs": 13.0
 }
