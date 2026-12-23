@@ -1,31 +1,96 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T07:41:17+09:00",
+  "updated_at": "2026-12-24T07:41:47+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-24T07:41:17+09:00",
+    "at": "2026-12-24T07:41:47+09:00",
     "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
+    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "brain_count": 2,
-    "pool_count": 10,
+    "pool_count": 2,
     "fused_by": {
-      "key": "aurora-gateway"
+      "key": "gemini-35-flash-lite",
+      "provider": "Google",
+      "model": "gemini-3.5-flash-lite"
     },
-    "verify_score": 100,
-    "reality_score": null,
-    "ms": 9695,
-    "chars": 1507,
+    "verify_score": 90,
+    "reality_score": 90,
+    "ms": 10918,
+    "chars": 1167,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 2444
+        "ms": 1643
+      },
+      {
+        "provider": "Google",
+        "model": "gemini-flash-lite-latest",
+        "ms": 4650
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T07:41:47+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "gemini-35-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.5-flash-lite"
+      },
+      "verify_score": 90,
+      "reality_score": 90,
+      "ms": 10918,
+      "chars": 1167,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 1643
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 4650
+        }
+      ]
+    },
+    {
+      "at": "2026-12-24T07:41:36+09:00",
+      "ok": true,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": {
+        "key": "gemini-31-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "verify_score": 92,
+      "reality_score": 92,
+      "ms": 15250,
+      "chars": 1786,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 4468
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 4979
+        }
+      ]
+    },
     {
       "at": "2026-12-24T07:41:17+09:00",
       "ok": true,
@@ -481,64 +546,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2481
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T07:06:31+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-35-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite"
-      },
-      "verify_score": 85,
-      "reality_score": 90,
-      "ms": 11980,
-      "chars": 1553,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 1813
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 4796
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T07:06:19+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-35-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite"
-      },
-      "verify_score": 85,
-      "reality_score": 92,
-      "ms": 14337,
-      "chars": 2355,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 4936
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 5545
         }
       ]
     }
