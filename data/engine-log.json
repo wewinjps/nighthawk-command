@@ -1,7 +1,79 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T23:24:07+09:00",
+  "updated_at": "2026-12-24T23:37:35+09:00",
   "items": [
+    {
+      "at": "2026-12-24T23:37:35+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": false,
+      "ms": 60056,
+      "err": "HTTP 0 TimeoutError: The read operation timed out",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:35+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 3737,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:35+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 3322,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:31+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 302,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:31+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 154,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencin",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:31+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 2625,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:28+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 5589,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T23:36:27+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 4331,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-24T23:24:07+09:00",
       "engine": "gemini-31-flash-lite",
@@ -3526,78 +3598,6 @@
       "engine": "groq-gptoss-20b",
       "ok": true,
       "ms": 1343,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:09+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": false,
-      "ms": 544,
-      "err": "너무 짧음(276자)",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:09+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 45,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:09+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 3151,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:06+09:00",
-      "engine": "groq-gptoss-20b",
-      "ok": true,
-      "ms": 798,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:06+09:00",
-      "engine": "groq-allam-2-7b",
-      "ok": false,
-      "ms": 65,
-      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:06+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 58,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:05+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": true,
-      "ms": 2038,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T16:43:03+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 6751,
       "err": "",
       "quality": "ok",
       "stage": "gen"
