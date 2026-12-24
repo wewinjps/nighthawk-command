@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T18:44:33+09:00",
+  "updated_at": "2026-12-24T18:51:12+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -196,7 +196,7 @@
         "probe_ok": true,
         "health": "양호",
         "score": 575.1,
-        "rank": 9,
+        "rank": 10,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -218,19 +218,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3271,
-        "ok": 681,
-        "fail": 210,
-        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
-        "success_rate": 0.764,
-        "last_ok_at": "2026-12-24T18:06:08+09:00",
-        "last_at": "2026-12-24T18:31:35+09:00",
+        "avg_ms": 3269,
+        "ok": 685,
+        "fail": 213,
+        "last_error": "",
+        "success_rate": 0.763,
+        "last_ok_at": "2026-12-24T18:46:41+09:00",
+        "last_at": "2026-12-24T18:46:41+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "양호",
-        "score": 430.8,
-        "rank": 10,
+        "health": "주의",
+        "score": 587.1,
+        "rank": 8,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -722,7 +722,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 580.0,
-        "rank": 8,
+        "rank": 9,
         "speed_ms": 3200,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1051,8 +1051,8 @@
       }
     ],
     "order": [
-      "gemini-31-flash-lite",
       "gemini-flash-lite-latest",
+      "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-gemma-4-26b",
@@ -1067,8 +1067,8 @@
       "workers": 8,
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
-        "gemini-31-flash-lite",
         "gemini-flash-lite-latest",
+        "gemini-31-flash-lite",
         "gemini-35-flash-lite",
         "cf-llama33-70b",
         "aurora-gateway",
@@ -1103,8 +1103,8 @@
       ],
       "tiers": {
         "1": [
-          "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
+          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
           "cf-llama31-8b",
           "groq-gptoss-20b",
@@ -1150,8 +1150,8 @@
           "gemini-gemma-4-31b"
         ],
         "light": [
-          "gemini-31-flash-lite",
           "gemini-flash-lite-latest",
+          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
           "cf-llama31-8b",
           "groq-gptoss-20b",
@@ -1170,21 +1170,21 @@
         "key": "cf-llama31-8b",
         "ms": 284
       },
-      "avg_success_rate": 0.289,
+      "avg_success_rate": 0.284,
       "healthy": 16,
       "live": 24,
       "top5": [
+        {
+          "key": "gemini-flash-lite-latest",
+          "score": 587.1,
+          "ms": 3323,
+          "rate": 0.753
+        },
         {
           "key": "gemini-31-flash-lite",
           "score": 575.1,
           "ms": 7784,
           "rate": 0.964
-        },
-        {
-          "key": "gemini-flash-lite-latest",
-          "score": 430.8,
-          "ms": 2956,
-          "rate": 0.879
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1209,7 +1209,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-24T18:44:33+09:00",
+    "updated_at": "2026-12-24T18:51:12+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1248,7 +1248,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 10,
     "providers": [
       "Aurora",
@@ -1263,24 +1263,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-24T18:39:33+09:00",
+      "at": null,
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 95,
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 30652,
-      "chars": 2205,
-      "note": "",
+      "ms": 3959,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 6248
+          "ms": 3891
         }
       ]
     },
@@ -1430,7 +1428,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-24T18:44:34+09:00",
+    "at": "2026-12-24T18:51:12+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1443,7 +1441,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 2,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
