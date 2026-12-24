@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "day": "2026-12-24",
- "generated_at": "2026-12-24T23:54:09+09:00",
+ "day": "2026-12-25",
+ "generated_at": "2026-12-25T00:02:24+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -33,10 +33,10 @@
   "daebbang": 5
  },
  "field_remaining": {
-  "daebbang": 0,
-  "faith": 0,
-  "nighthawk": 0,
-  "dawn": 0
+  "daebbang": 6,
+  "faith": 6,
+  "nighthawk": 6,
+  "dawn": 6
  },
  "top": [
   {
@@ -51,13 +51,13 @@
     "revenue": 35,
     "demand": 12,
     "automation": 18,
-    "urgency": 9,
+    "urgency": 12,
     "freshness": 10
    },
    "why": "공모전 상금 152,250,000원 · 마감 2026-12-31",
    "action": "2026-12-21 #56267 재심사로 부활·제작 착수 — EP04 「The Gate Is Old」 완성(4/45화, 88.8초·1080×1920·30fps). EP05~45 제작 계속(20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31. ⛔ 대표 승인 전 제출 금",
    "risk": "",
-   "score": 84
+   "score": 87
   },
   {
    "id": "sbs-foundation-script-2027",
@@ -157,6 +157,28 @@
    "why": "공모전 상금 5,000,000원 · 마감 2027-01-31",
    "action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-0",
    "risk": "",
+   "score": 78
+  },
+  {
+   "id": "DW-13",
+   "kind": "work",
+   "app": "dawn",
+   "title": "B2B 콜드 제안(중소기업 자동화 패키지)",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 5000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "용역 매출 · 단가/수수료 건당 ₩100만~₩500만(협의)",
+   "action": "타깃 10곳 리스트 + 제안 메일 1건 발송",
+   "risk": "스팸 방지: 1일 소량·수신거부 안내",
+   "needs_signup": "없음",
    "score": 78
   },
   {
@@ -268,28 +290,6 @@
    "score": 71
   },
   {
-   "id": "DW-13",
-   "kind": "work",
-   "app": "dawn",
-   "title": "B2B 콜드 제안(중소기업 자동화 패키지)",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 5000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "용역 매출 · 단가/수수료 건당 ₩100만~₩500만(협의)",
-   "action": "타깃 10곳 리스트 + 제안 메일 1건 발송",
-   "risk": "스팸 방지: 1일 소량·수신거부 안내",
-   "needs_signup": "없음",
-   "score": 71
-  },
-  {
    "id": "FA-23",
    "kind": "work",
    "app": "faith",
@@ -308,6 +308,28 @@
    "why": "쿠팡파트너스 3%(상품별 예외) · 단가/수수료 결제금액 3% · 24시간 실적 · 최소지급 ₩10,000 · 월 3,000만원 한도",
    "action": "비교표(용량·소비전력·가격대) + 제휴 링크 3개 + 대가성 문구 상단 고정",
    "risk": "체험하지 않은 후기 금지 · 최저가 단정 금지 · 대가성 문구 필수",
+   "needs_signup": "승인심사",
+   "score": 70
+  },
+  {
+   "id": "DW-12",
+   "kind": "work",
+   "app": "dawn",
+   "title": "크몽·Fiverr 고단가 외주 수주",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 3000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 8,
+   "why": "용역 매출 · 단가/수수료 건당 ₩50만~₩300만 · 크몽 3~15% / Fiverr 20%",
+   "action": "제안서 1건 발송(고객 1곳 리서치 후)",
+   "risk": "",
    "needs_signup": "승인심사",
    "score": 70
   },
@@ -486,28 +508,6 @@
    "risk": "",
    "needs_signup": "무료가입",
    "score": 65
-  },
-  {
-   "id": "DW-12",
-   "kind": "work",
-   "app": "dawn",
-   "title": "크몽·Fiverr 고단가 외주 수주",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 3000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 8,
-   "why": "용역 매출 · 단가/수수료 건당 ₩50만~₩300만 · 크몽 3~15% / Fiverr 20%",
-   "action": "제안서 1건 발송(고객 1곳 리서치 후)",
-   "risk": "",
-   "needs_signup": "승인심사",
-   "score": 63
   },
   {
    "id": "DB-33",
@@ -693,13 +693,14 @@
   "adobaro-beyond-imagination-2027",
   "comon-ai-game-2027",
   "doridang-content-contest-2027",
+  "DW-13",
   "DW-07",
   "DW-08",
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-09",
-  "DW-13",
   "FA-23",
+  "DW-12",
   "DW-06",
   "NH-11",
   "DW-03",
@@ -708,7 +709,6 @@
   "DW-01",
   "DW-23",
   "DW-10",
-  "DW-12",
   "DB-33",
   "DB-06",
   "DB-31",
@@ -718,5 +718,5 @@
   "DW-21",
   "DB-23"
  ],
- "updated_at": "2026-12-24T23:54:09+09:00"
+ "updated_at": "2026-12-25T00:02:24+09:00"
 }

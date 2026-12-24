@@ -1,95 +1,84 @@
 {
   "schema": 1,
-  "at": "2026-12-24T00:02:24+09:00",
+  "at": "2026-12-25T00:02:25+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "gemini-flash-lite-latest",
-      "calls": 183,
-      "ok": 155,
-      "fail": 28,
-      "rate": 0.847,
-      "p50_ms": 2293,
-      "p90_ms": 5748,
-      "state": "쿨다운",
+      "calls": 225,
+      "ok": 190,
+      "fail": 35,
+      "rate": 0.844,
+      "p50_ms": 3194,
+      "p90_ms": 6318,
+      "state": "양호",
       "top_reason": "HTTP 503 {'error': {'code': 503, 'messag"
     },
     {
       "key": "gemini-31-flash-lite",
-      "calls": 166,
-      "ok": 152,
-      "fail": 14,
-      "rate": 0.916,
-      "p50_ms": 2222,
-      "p90_ms": 4326,
-      "state": "양호",
-      "top_reason": "현실성 미달:overpromise"
-    },
-    {
-      "key": "groq-gptoss-20b",
-      "calls": 11,
-      "ok": 3,
+      "calls": 119,
+      "ok": 111,
       "fail": 8,
-      "rate": 0.273,
-      "p50_ms": 1215,
-      "p90_ms": 1255,
-      "state": "불안정",
-      "top_reason": "같은 구절 되풀이"
-    },
-    {
-      "key": "openrouter-nemotron3-ultra",
-      "calls": 3,
-      "ok": 2,
-      "fail": 1,
-      "rate": 0.667,
-      "p50_ms": 39488,
-      "p90_ms": 39488,
-      "state": "주의",
-      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
-    },
-    {
-      "key": "gemini-35-flash-lite",
-      "calls": 2,
-      "ok": 1,
-      "fail": 1,
-      "rate": 0.5,
-      "p50_ms": 8302,
-      "p90_ms": 8302,
-      "state": "주의",
+      "rate": 0.933,
+      "p50_ms": 3033,
+      "p90_ms": 7846,
+      "state": "양호",
       "top_reason": "HTTP 503 {'error': {'code': 503, 'messag"
     },
     {
-      "key": "cf-llama33-70b",
-      "calls": 3,
-      "ok": 1,
-      "fail": 2,
-      "rate": 0.333,
-      "p50_ms": 9536,
-      "p90_ms": 9536,
-      "state": "불안정",
-      "top_reason": "너무 짧음(532자)"
+      "key": "gemini-35-flash-lite",
+      "calls": 26,
+      "ok": 21,
+      "fail": 5,
+      "rate": 0.808,
+      "p50_ms": 2672,
+      "p90_ms": 7349,
+      "state": "주의",
+      "top_reason": "같은 구절 되풀이"
     },
     {
       "key": "gemini-36-flash",
-      "calls": 1,
-      "ok": 1,
+      "calls": 3,
+      "ok": 3,
       "fail": 0,
       "rate": 1.0,
-      "p50_ms": 49155,
-      "p90_ms": 49155,
-      "state": "불안정",
+      "p50_ms": 13310,
+      "p90_ms": 16111,
+      "state": "주의",
       "top_reason": ""
     },
     {
       "key": "aurora-gateway",
-      "calls": 1,
-      "ok": 1,
-      "fail": 0,
-      "rate": 1.0,
-      "p50_ms": 11989,
-      "p90_ms": 11989,
+      "calls": 8,
+      "ok": 3,
+      "fail": 5,
+      "rate": 0.375,
+      "p50_ms": 24630,
+      "p90_ms": 34362,
       "state": "주의",
-      "top_reason": ""
+      "top_reason": "HTTP 0 TimeoutError: The read operation "
+    },
+    {
+      "key": "groq-gptoss-20b",
+      "calls": 5,
+      "ok": 2,
+      "fail": 3,
+      "rate": 0.4,
+      "p50_ms": 961,
+      "p90_ms": 961,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
+    },
+    {
+      "key": "openrouter-nemotron35-lightning",
+      "calls": 2,
+      "ok": 0,
+      "fail": 2,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "cf-llama31-8b",
@@ -103,10 +92,32 @@
       "top_reason": "HTTP 429 {'errors': [{'message': \"AiErro"
     },
     {
-      "key": "groq-gptoss-120b",
-      "calls": 3,
+      "key": "openrouter-nemotron3-nano",
+      "calls": 1,
       "ok": 0,
-      "fail": 3,
+      "fail": 1,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
+    },
+    {
+      "key": "cf-llama33-70b",
+      "calls": 1,
+      "ok": 0,
+      "fail": 1,
+      "rate": 0.0,
+      "p50_ms": 0,
+      "p90_ms": 0,
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'errors': [{'message': \"AiErro"
+    },
+    {
+      "key": "groq-gptoss-120b",
+      "calls": 1,
+      "ok": 0,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
@@ -115,25 +126,14 @@
     },
     {
       "key": "openrouter-auto-free",
-      "calls": 4,
+      "calls": 1,
       "ok": 0,
-      "fail": 4,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
       "state": "쿨다운",
-      "top_reason": "빈 응답(reasoning만 소모)"
-    },
-    {
-      "key": "groq-gptoss-safeguard",
-      "calls": 3,
-      "ok": 0,
-      "fail": 3,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "쿨다운",
-      "top_reason": "HTTP 413 {'error': {'message': 'Request "
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "groq-allam-2-7b",
@@ -144,40 +144,18 @@
       "p50_ms": 0,
       "p90_ms": 0,
       "state": "자동 격리",
-      "top_reason": "HTTP 400 {'error': {'message': 'Please r"
+      "top_reason": "JSON 아님"
     },
     {
-      "key": "openrouter-nemotron35-lightning",
-      "calls": 4,
+      "key": "openrouter-lfm3",
+      "calls": 1,
       "ok": 0,
-      "fail": 4,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "불안정",
-      "top_reason": "빈 응답(reasoning만 소모)"
-    },
-    {
-      "key": "openrouter-nemotron3-nano",
-      "calls": 2,
-      "ok": 0,
-      "fail": 2,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
       "state": "쿨다운",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
-    },
-    {
-      "key": "openrouter-nemotron35-vl",
-      "calls": 4,
-      "ok": 0,
-      "fail": 4,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "불안정",
-      "top_reason": "빈 응답(reasoning만 소모)"
     },
     {
       "key": "openrouter-muse-ember",
@@ -191,76 +169,68 @@
       "top_reason": "HTTP 404 {'error': {'message': 'This mod"
     },
     {
-      "key": "openrouter-lfm3",
-      "calls": 4,
+      "key": "openrouter-nemotron3-ultra",
+      "calls": 1,
       "ok": 0,
-      "fail": 4,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "불안정",
-      "top_reason": "빈 응답(reasoning만 소모)"
+      "state": "쿨다운",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     }
   ],
   "prompt_rules": [
-    "지난 반려 사유(현실성 미달:overpromise)를 반복하지 않는다.",
     "같은 소제목·같은 어구를 세 번 이상 되풀이하지 않는다 — 단계마다 표현과 구조를 바꾼다.",
-    "지난 반려 사유(빈 응답(reasoning만 소모))를 반복하지 않는다."
+    "지난 반려 사유(현실성 미달:overpromise)를 반복하지 않는다.",
+    "지난 반려 사유(보안 위반:개인정보 · 카드번호,의심 URL)를 반복하지 않는다."
   ],
   "rank": [
     {
       "rank": 1,
       "key": "gemini-31-flash-lite",
-      "speed_ms": 4253
+      "speed_ms": 2773
     },
     {
       "rank": 2,
-      "key": "gemini-35-flash-lite",
-      "speed_ms": 8302
+      "key": "gemini-flash-lite-latest",
+      "speed_ms": 4671
     },
     {
       "rank": 3,
-      "key": "aurora-gateway",
-      "speed_ms": 11989
+      "key": "gemini-35-flash-lite",
+      "speed_ms": 8175
     },
     {
       "rank": 4,
+      "key": "gemini-36-flash",
+      "speed_ms": 14099
+    },
+    {
+      "rank": 5,
+      "key": "aurora-gateway",
+      "speed_ms": 27342
+    },
+    {
+      "rank": 6,
       "key": "gemini-gemma-4-26b",
       "speed_ms": 9003
     },
     {
-      "rank": 5,
+      "rank": 7,
       "key": "gemini-flash-latest",
       "speed_ms": 10329
     },
     {
-      "rank": 6,
+      "rank": 8,
       "key": "gemini-38-flash",
       "speed_ms": 13434
-    },
-    {
-      "rank": 7,
-      "key": "gemini-37-flash",
-      "speed_ms": 22076
-    },
-    {
-      "rank": 8,
-      "key": "gemini-36-flash",
-      "speed_ms": 49155
     }
   ],
   "tune": {
     "schema": 1,
-    "at": "2026-12-24T00:02:24+09:00",
+    "at": "2026-12-25T00:02:25+09:00",
     "demoted": [
-      {
-        "key": "groq-gptoss-20b",
-        "why": "품질 성공률 0.38(3/8 · 한도실패 3건 제외) — 자동 강등"
-      },
-      {
-        "key": "openrouter-nemotron35-vl",
-        "why": "품질 성공률 0.00(0/4 · 한도실패 0건 제외) — 자동 강등"
-      },
       {
         "key": "openrouter-muse-ember",
         "why": "품질 성공률 0.00(0/4 · 한도실패 0건 제외) — 자동 강등"
@@ -268,11 +238,7 @@
     ],
     "promoted": [
       {
-        "key": "gemini-37-flash",
-        "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
-      },
-      {
-        "key": "gemini-gemma-4-26b",
+        "key": "groq-gptoss-20b",
         "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
       },
       {
@@ -282,19 +248,11 @@
       {
         "key": "openrouter-muse-ember",
         "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
-      },
-      {
-        "key": "openrouter-flint",
-        "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
-      },
-      {
-        "key": "aurora-gateway",
-        "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
       }
     ],
     "quarantined": [],
     "unquarantined": [],
-    "kept": 2
+    "kept": 5
   },
   "actions": [
     {
@@ -303,7 +261,7 @@
     },
     {
       "kind": "순위",
-      "what": "강등 3 · 승격 6"
+      "what": "강등 1 · 승격 3"
     }
   ]
 }
