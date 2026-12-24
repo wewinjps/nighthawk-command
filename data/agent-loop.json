@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T09:51:32+09:00",
+ "updated_at": "2026-12-24T10:02:47+09:00",
  "run": {
-  "id": "51476159171",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51476159171",
+  "id": "51477725854",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51477725854",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,38 +25,32 @@
    "id": "pp-20261224-0556-affi-0-12240136",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 92,
-   "retries": 4,
+   "after": 88,
+   "retries": 5,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 85→100"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 90→95"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-31-flash-lite",
+    "draft_engine": "gemini-35-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 85,
-    "score_after": 100,
-    "gain": 15,
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 90,
+    "score_after": 95,
+    "gain": 5,
     "revised": true,
-    "ms": 36363
+    "ms": 50007
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261221-0103-affi-0-12210142",
-   "at": "2026-12-21T02:00:31+09:00",
-   "after": 88,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-  },
   {
    "id": "pp-20261222-0009-coup-0-12220008",
    "at": "2026-12-22T01:46:10+09:00",
@@ -290,6 +284,12 @@
    "at": "2026-12-24T09:51:32+09:00",
    "after": 92,
    "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
+  },
+  {
+   "id": "pp-20261224-0556-affi-0-12240136",
+   "at": "2026-12-24T10:02:47+09:00",
+   "after": 88,
+   "why": "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "retries": {
@@ -377,7 +377,7 @@
   "pp-20261224-0409-affi-0-12240136": 1,
   "pp-20261224-0440-affi-0-12240136": 9,
   "pp-20261224-0519-affi-0-12240136": 3,
-  "pp-20261224-0556-affi-0-12240136": 4
+  "pp-20261224-0556-affi-0-12240136": 5
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -441,5 +441,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 36.4
+ "secs": 50.0
 }
