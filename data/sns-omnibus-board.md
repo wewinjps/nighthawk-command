@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-25T00:11:17+09:00 · 대기 60건 (최근 40건 표시)
+- 갱신: 2026-12-25T02:09:13+09:00 · 대기 63건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### 비 갠 뒤 골목에서 보낸 20초의 휴식
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-02-zdxb1mgih8c.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-비 갠 뒤 골목에서 보낸 20초의 휴식
-
-#Shorts #rainambient #calm
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### 집중이 안 될 때, 딱 20초만 준비해 보세요
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-03-zbsfybbm93q.mp4
@@ -227,18 +216,18 @@ The quiet hour
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### 비 갠 뒤 골목에서 보낸 20초의 휴식
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-02-zdxb1mgih8c.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-비 갠 뒤 골목에서 보낸 20초의 휴식
+다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
 
-#Shorts #rainambient #calm #sleepmusic
+#신경끄기의기술 #마크맨슨 #책스타그램
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### 집중이 안 될 때, 딱 20초만 준비해 보세요
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ The quiet hour
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### 비 갠 뒤 골목에서 보낸 20초의 휴식
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-02-zdxb1mgih8c.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-비 갠 뒤 골목에서 보낸 20초의 휴식
+다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
 
-#Shorts #rainambient #calm #sleepmusic #slowliving #비 #휴식 #수면음악 #힐링음악 #ambientmusic
-홈: https://wewinjps.github.io/nighthawk-command
+#신경끄기의기술 #마크맨슨 #책스타그램 #독서
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### 집중이 안 될 때, 딱 20초만 준비해 보세요
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ The quiet hour
 복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
 
 #미스터리 #AI스토리 #공포 #기묘한이야기 #Shorts #mystery #scarystories #수면음악 #힐링음악 #sleepmusic
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
+
+#신경끄기의기술 #마크맨슨 #책스타그램 #독서 #자기계발 #도서추천 #Shorts #책추천 #북스타그램 #책요약
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
