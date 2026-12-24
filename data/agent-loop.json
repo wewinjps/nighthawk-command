@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T20:02:38+09:00",
+ "updated_at": "2026-12-24T20:12:13+09:00",
  "run": {
-  "id": "51570286715",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51570286715",
+  "id": "51571929488",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51571929488",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,7 +17,7 @@
   "attempted": 1,
   "repaired": 1,
   "promoted": 0,
-  "still_open": 1,
+  "still_open": 0,
   "closed": 40
  },
  "attempts": [
@@ -25,43 +25,22 @@
    "id": "pp-20261224-1200-affi-0-12240136",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 88,
-   "retries": 1,
-   "outcome": "미달 — 다음 회차 재시도",
+   "after": 100,
+   "retries": 2,
+   "outcome": "100점이나 게이트 미통과 — 현실성:title_body_mismatch",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-31-flash-lite · 검증 aurora-gateway · 0→95"
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
    ],
-   "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "gemini-31-flash-lite",
-    "verifier": "aurora-gateway",
-    "score_draft": 0,
-    "score_after": 95,
-    "gain": 95,
-    "revised": true,
-    "ms": 68435
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
    }
   }
  ],
- "open": [
-  {
-   "id": "pp-20261224-1200-affi-0-12240136",
-   "after": 88,
-   "retries": 1,
-   "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-   ],
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-  }
- ],
+ "open": [],
  "closed": [
   {
    "id": "pp-20261224-0101-affi-0-12240136",
@@ -395,7 +374,7 @@
   "pp-20261224-1062-affi-0-12240136": 4,
   "pp-20261224-1110-affi-0-12240136": 6,
   "pp-20261224-1170-affi-0-12240136": 3,
-  "pp-20261224-1200-affi-0-12240136": 1
+  "pp-20261224-1200-affi-0-12240136": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -449,9 +428,9 @@
    "last": "2026-12-19T15:39:16+09:00"
   },
   "현실성:title_body_mismatch": {
-   "count": 8,
+   "count": 9,
    "first": "2026-12-15T10:30:12+09:00",
-   "last": "2026-12-24T11:00:53+09:00"
+   "last": "2026-12-24T20:12:13+09:00"
   },
   "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1": {
    "count": 2,
@@ -459,5 +438,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 68.5
+ "secs": 30.8
 }
