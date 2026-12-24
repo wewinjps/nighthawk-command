@@ -1,34 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T16:43:10+09:00",
+  "updated_at": "2026-12-24T16:43:30+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+    "at": "2026-12-24T16:43:30+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
-    "fused_by": null,
-    "verify_score": null,
+    "pool_count": 11,
+    "fused_by": {
+      "key": "gemini-31-flash-lite"
+    },
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 4515,
-    "chars": null,
-    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+    "ms": 15677,
+    "chars": 2079,
+    "note": "",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-20b",
-        "ms": 798
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 3151
+        "ms": 1248
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T16:43:30+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 11,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 15677,
+      "chars": 2079,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1248
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -466,26 +485,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2698
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 42369,
-      "chars": null,
-      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 2092
         }
       ]
     }
