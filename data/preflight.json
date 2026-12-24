@@ -1,16 +1,12 @@
 {
  "schema": 1,
- "generated_at": "2026-12-24T11:20:17+09:00",
+ "generated_at": "2026-12-24T16:40:44+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
   {
    "name": "보안(중국계 0 · 개인정보 0 · 금칙 0)",
    "note": "위반 0건 · 참고 2건"
-  },
-  {
-   "name": "TOP50 주제 dry-run",
-   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
   }
  ],
  "checks": [
@@ -117,12 +113,10 @@
   {
    "name": "TOP50 주제 dry-run",
    "ok": true,
-   "warning": true,
-   "outside": [
-    "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모"
-   ],
+   "warning": false,
+   "outside": [],
    "checked": 4,
-   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
+   "note": "카드 4건 중 TOP50 밖 0건(경고만)"
   },
   {
    "name": "4분야 예산 상한",
@@ -151,7 +145,7 @@
   {
    "name": "바이럴 릴스·쇼츠 엔진",
    "ok": true,
-   "note": "통과 — 후킹 공식 26 · 점수 게이트 · 주간 기획 · 발행 카드 · 리프레시 점검 52항목",
+   "note": "통과 — 후킹 공식 26 · 점수 게이트 · 주간 기획 · 발행 카드 · 리프레시 점검 53항목",
    "detail": []
   },
   {
@@ -190,6 +184,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 23178,
+ "elapsed_ms": 29357,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }

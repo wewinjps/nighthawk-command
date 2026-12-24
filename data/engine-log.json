@@ -1,7 +1,88 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T11:25:28+09:00",
+  "updated_at": "2026-12-24T16:43:09+09:00",
   "items": [
+    {
+      "at": "2026-12-24T16:43:09+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 544,
+      "err": "너무 짧음(276자)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:09+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 45,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:09+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 3151,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:06+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 798,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:06+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 65,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:06+09:00",
+      "engine": "groq-gptoss-safeguard",
+      "ok": false,
+      "ms": 58,
+      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:05+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 2038,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:43:03+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 6751,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-24T16:42:58+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 1005,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-24T11:25:28+09:00",
       "engine": "gemini-31-flash-lite",
@@ -3517,87 +3598,6 @@
       "engine": "gemini-31-flash-lite",
       "ok": true,
       "ms": 1944,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:58+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2925,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:57+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 1866,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:55+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 1240,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:55+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 4953,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:50+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 2971,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:47+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 5442,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:40:45+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3256,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:34:44+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 699,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T07:34:44+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 1045,
       "err": "",
       "quality": "",
       "stage": "gen"
