@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T08:30:37+09:00",
+ "updated_at": "2026-12-24T10:24:48+09:00",
  "day": "2026-12-24",
  "channels": {
   "youtube": {
@@ -46,11 +46,12 @@
    "today": 0
   },
   "tiktok": {
-   "label": "TikTok(9:16)",
-   "api": "TikTok Content Posting API(앱 심사 필요)",
-   "exec": "1클릭 큐",
-   "auto": false,
-   "need": "TikTok 개발자 앱 등록 + Content Posting API 감사(audit) 통과 → TIKTOK_ACCESS_TOKEN·TIKTOK_CLIENT_KEY·TIKTOK_CLIENT_SECRET (감사 전에는 비공개·자기계정 전용 게시만 가능해 자동 업로드를 켜지 않는다)",
+   "label": "TikTok(9:16) 초안함",
+   "api": "TikTok Content Posting API — Inbox Draft(video.upload · 공식)",
+   "exec": "자동(공식 Inbox Draft — 수신함 초안)",
+   "auto": true,
+   "draft_auto": true,
+   "need": "TikTok Inbox Draft 초안 자동 전송: TIKTOK_AUTO_DRAFT=1 + TIKTOK_REFRESH_TOKEN + 클라이언트 자격(등록됨). 공개 Direct Post 는 Content Posting API 감사(audit) 통과 전 금지 — 감사 전에는 초안함까지만 올린다",
    "today": 0
   },
   "x": {
