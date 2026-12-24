@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-25T00:37:12+09:00",
+  "generated_at": "2026-12-25T00:47:28+09:00",
   "edition": "2026-12-25",
-  "slot": 37,
+  "slot": 47,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -350,10 +350,10 @@
         "how": "① 링크를 새 창에서 열어 '피클 초대장' 페이지가 뜨는지 ② 피클 앱 → 사용량 → 초기화 티켓 획득 이력이 늘었는지 ③ 그 주에 쓴 문구·게시 위치를 바꿀지 — 이 3가지만 7일마다 확인한다.",
         "reset": "친구가 링크로 가입을 마치면 나와 친구 모두에게 전체 초기화 티켓이 들어온다. 티켓은 그날 바로 쓰지 말고 하루 업무가 몰릴 때 쓰면 한도를 두 배로 쓴다.",
         "http": 200,
-        "http_ms": 182,
+        "http_ms": 190,
         "http_error": "",
         "ok": true,
-        "checked_at": "2026-12-25T00:36:10+09:00"
+        "checked_at": "2026-12-25T00:45:42+09:00"
       }
     },
     "youtube": {
@@ -431,9 +431,9 @@
     "delivered_this_run": 4,
     "carried_this_run": 0,
     "daily_date": "2026-12-25",
-    "daily_total": 19,
-    "runs_today": 5,
-    "rolling_total": 29150,
+    "daily_total": 23,
+    "runs_today": 6,
+    "rolling_total": 29154,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -444,7 +444,7 @@
   },
   "revenue_desk": {
     "schema": 1,
-    "updated_at": "2026-12-25T00:36:10+09:00",
+    "updated_at": "2026-12-25T00:45:42+09:00",
     "day": "2026-12-25",
     "slot": 4308,
     "title": "8대 수익 사냥꾼 데스크",
@@ -1517,7 +1517,7 @@
       "approval_state": "auto_productized"
     },
     {
-      "id": "pr-dawn-reelflix-ai-series-2026-12250036",
+      "id": "pr-dawn-reelflix-ai-series-2026-12250045",
       "kind": "공모전 패키지",
       "category": "contest",
       "field": "dawn",
@@ -1536,7 +1536,7 @@
         "global"
       ],
       "est_min": 30,
-      "made_at": "2026-12-25T00:36:07+09:00",
+      "made_at": "2026-12-25T00:45:37+09:00",
       "audience": "internal",
       "artifact": "work-card",
       "up": {
@@ -1585,7 +1585,7 @@
         "reasons": [
           "품질 기준 미달(88점 < 80) 또는 자리표시·분량 부족"
         ],
-        "at": "2026-12-25T00:36:14+09:00"
+        "at": "2026-12-25T00:46:15+09:00"
       }
     },
     {
@@ -2114,15 +2114,15 @@
   "reports_index": [
     {
       "date": "2026-12-25",
-      "done": 11,
+      "done": 12,
       "done_exec": 3,
-      "done_auto": 5,
+      "done_auto": 6,
       "queued": 9,
-      "produced": 8,
-      "produced_rounds": 8,
-      "runs": 5,
-      "quality_pass": 8,
-      "updated_at": "2026-12-25T00:37:12+09:00"
+      "produced": 12,
+      "produced_rounds": 12,
+      "runs": 6,
+      "quality_pass": 12,
+      "updated_at": "2026-12-25T00:47:28+09:00"
     },
     {
       "date": "2026-12-24",
@@ -2295,23 +2295,23 @@
   ],
   "daily_report": {
     "date": "2026-12-25",
-    "updated_at": "2026-12-25T00:37:12+09:00",
+    "updated_at": "2026-12-25T00:47:28+09:00",
     "totals": {
-      "runs": 5,
-      "done": 11,
+      "runs": 6,
+      "done": 12,
       "done_exec": 3,
-      "done_auto": 5,
+      "done_auto": 6,
       "queued": 9,
       "direct_live": 0,
       "blocked_login": 1,
-      "produced": 8,
-      "produced_rounds": 8,
-      "rounds_sum_raw": 8,
+      "produced": 12,
+      "produced_rounds": 12,
+      "rounds_sum_raw": 12,
       "published": 8,
       "listed": 5,
       "pending_field": 6,
-      "quality_checked": 8,
-      "quality_pass": 8,
+      "quality_checked": 12,
+      "quality_pass": 12,
       "queue_cards": 9,
       "queue_quality_pass": 7
     },
@@ -2463,6 +2463,20 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2026-12-25:catalog:47",
+        "at": "2026-12-25T00:47:28+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 153종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ],
     "auto": [
@@ -2525,6 +2539,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51614849935",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-25T00:47:28+09:00",
+        "key": "round:2026-12-25:47",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #47 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51616289624",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -2544,7 +2570,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 1,
+        "rounds": 2,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -2559,7 +2585,7 @@
         "score": 100,
         "safety": {},
         "status": "로그인 필요",
-        "rounds": 4,
+        "rounds": 5,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "사이트 작업",
@@ -2616,7 +2642,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 1,
+        "rounds": 2,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -2641,7 +2667,7 @@
         "made_by": "캡틴"
       },
       {
-        "at": "2026-12-25T00:36:07+09:00",
+        "at": "2026-12-25T00:45:37+09:00",
         "category": "contest",
         "track": "🏆 1순위 공모전",
         "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」 — 1등 출품 패키지",
@@ -2651,7 +2677,7 @@
         "score": 88,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 4,
+        "rounds": 5,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -2797,6 +2823,36 @@
       {
         "at": "2026-12-25T00:37:12+09:00",
         "slot": 37,
+        "runner": "github-actions",
+        "items": 4,
+        "counts": {
+          "content": 1,
+          "storefront": 1,
+          "coupang": 1,
+          "contest": 1,
+          "total": 4
+        },
+        "quality": {
+          "scored": 4,
+          "passed": 4,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 1,
+          "② 블로그·티스토리·영문블로그": 1,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 1,
+          "⑤ 고상금 공모전": 1,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 1,
+          "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2026-12-25T00:47:28+09:00",
+        "slot": 47,
         "runner": "github-actions",
         "items": 4,
         "counts": {
