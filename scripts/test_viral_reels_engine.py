@@ -213,6 +213,18 @@ def test_generation_and_hard_gates(V, lib, tmp) -> None:
             e2 = V.enqueue_pending(sc, dict(slot, hook_score=res["gate"]["total"]))
             ok(e1.get("ok") and not e2.get("ok"), "대기열 입장 1회 · 중복 입장 차단")
 
+            # 회귀(2026-12-24): 최근 쓴 공식이 대기열에 쌓여 사용 감점으로 후보 순서가 밀려도,
+            # 12회에서 잘라 '전부 미달'로 버리지 않고 통과 공식(13~16위)까지 끝까지 시도한다.
+            V.save(V.QUEUE_PATH, {"schema": 1, "scripts":
+                                  [{"formula_id": "HF01", "topic_id": "x"}] * 4 +
+                                  [{"formula_id": "HF18", "topic_id": "y"}] * 4})
+            deep = V.generate_for_slot(dict(slot, topic_id="health-01"), {}, lib)
+            ok(deep.get("ok") and len(deep.get("attempts") or []) > 12,
+               f"후보 끝까지 시도 — 밀린 통과 공식도 채택 (시도 {len(deep.get('attempts') or [])}회 · "
+               f"{(deep.get('script') or {}).get('formula_id')} {(deep.get('gate') or {}).get('total')}점)")
+            # 회귀 시험용으로 채운 대기열은 다음 시험(tick)에 새지 않게 비운다
+            V.save(V.QUEUE_PATH, {"schema": 1, "scripts": []})
+
 
 def test_feedback(V, lib) -> None:
     print("[4] 실적 피드백 학습")

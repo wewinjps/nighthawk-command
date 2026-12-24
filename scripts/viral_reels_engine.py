@@ -1281,11 +1281,16 @@ def ordered_formulas(topic: dict, fb: dict | None, lib: dict, seed: str = "",
     return [x[2] for x in cands]
 
 
-def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int = 12,
+def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int | None = None,
                       use_llm: bool | None = None) -> dict:
     """슬롯 1개 → 공식 바꿔가며 재생성, 80점 이상 첫 통과작 채택. 전부 미달이면 탈락 기록.
 
     통과작은 FreeHub(1순위)로 훅·제목·캡션·해시태그·사실 문장을 다듬는다(use_llm=None 이면 FreeHub 설정 시 자동).
+
+    2026-12-24: 기본 12회 상한이 후보(주제에 따라 14~20개)를 다 시도하지 않고 '전부 미달'로 잘라
+    버렸다 — 대기열에 최근 쓴 공식이 쌓이면 사용 감점으로 후보 순서가 밀려, 통과하는 공식(HF01·HF18 등)이
+    13~16위에 있어도 시도하지 못했다(health-01~03 탈락 → preflight 차단). 기본은 후보 전부 시도,
+    max_tries 를 명시할 때만 그 횟수로 자른다. 점수 기준(80)·하드 게이트는 그대로다.
     """
     tdoc = load_topics()
     topic = tdoc["by_id"].get(slot.get("topic_id") or "")
@@ -1300,7 +1305,10 @@ def generate_for_slot(slot: dict, fb: dict | None, lib: dict, max_tries: int = 1
     pref = [lib["by_id"][slot["formula_id"]]] if slot.get("formula_id") in lib["by_id"] else []
     rest = [f for f in ordered_formulas(topic, fb, lib, slot.get("slot_id") or topic["id"], usage) if f not in pref]
     attempts, best = [], None
-    for i, f in enumerate((pref + rest)[:max_tries]):
+    cands = pref + rest
+    if max_tries is not None:
+        cands = cands[:max(1, int(max_tries))]
+    for i, f in enumerate(cands):
         script = generate_script(topic, f, slot, variant=i)
         gate = score_script(script, f, weights, best_len)
         attempts.append({"try": i + 1, "formula_id": f["id"], "formula_name": f["name"],
