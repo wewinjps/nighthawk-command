@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-25",
- "generated_at": "2026-12-25T00:02:24+09:00",
+ "generated_at": "2026-12-25T00:14:07+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -26,17 +26,17 @@
  "by_app": {
   "새벽엔진": 4,
   "나이트호크": 2,
-  "dawn": 15,
+  "dawn": 16,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 5
+  "daebbang": 4
  },
  "field_remaining": {
-  "daebbang": 6,
-  "faith": 6,
-  "nighthawk": 6,
-  "dawn": 6
+  "daebbang": 5,
+  "faith": 5,
+  "nighthawk": 5,
+  "dawn": 5
  },
  "top": [
   {
@@ -180,50 +180,6 @@
    "risk": "스팸 방지: 1일 소량·수신거부 안내",
    "needs_signup": "없음",
    "score": 78
-  },
-  {
-   "id": "DW-07",
-   "kind": "work",
-   "app": "dawn",
-   "title": "지자체·공공기관 아이디어 공모전",
-   "category": "grant",
-   "deadline_iso": "",
-   "value": 10000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩100만~₩1,000만",
-   "action": "마감 임박 1건 선정 → 5장 제안서 작성·접수",
-   "risk": "저작권 양도 조항 사전 확인",
-   "needs_signup": "무료가입",
-   "score": 76
-  },
-  {
-   "id": "DW-08",
-   "kind": "work",
-   "app": "dawn",
-   "title": "디자인 공모전(포스터·패키지)",
-   "category": "design_contest",
-   "deadline_iso": "",
-   "value": 10000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩100만~₩1,000만",
-   "action": "자체 제작 시안 1점 응모(원본 파일 보관)",
-   "risk": "권리 양도 조항 있으면 대표 확인 후 접수",
-   "needs_signup": "무료가입",
-   "score": 74
   },
   {
    "id": "redbutton-boardgame-2027",
@@ -378,6 +334,28 @@
    "score": 69
   },
   {
+   "id": "DW-07",
+   "kind": "work",
+   "app": "dawn",
+   "title": "지자체·공공기관 아이디어 공모전",
+   "category": "grant",
+   "deadline_iso": "",
+   "value": 10000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "상금 · 단가/수수료 대회별 ₩100만~₩1,000만",
+   "action": "마감 임박 1건 선정 → 5장 제안서 작성·접수",
+   "risk": "저작권 양도 조항 사전 확인",
+   "needs_signup": "무료가입",
+   "score": 69
+  },
+  {
    "id": "DW-03",
    "kind": "work",
    "app": "dawn",
@@ -462,6 +440,28 @@
    "why": "상금·크레딧 · 단가/수수료 대회별 $1,000~$50,000 · 참가 0원",
    "action": "진행 중 해커톤 1건 선정 → 요구 산출물 체크리스트 → 제출",
    "risk": "",
+   "needs_signup": "무료가입",
+   "score": 67
+  },
+  {
+   "id": "DW-08",
+   "kind": "work",
+   "app": "dawn",
+   "title": "디자인 공모전(포스터·패키지)",
+   "category": "design_contest",
+   "deadline_iso": "",
+   "value": 10000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "상금 · 단가/수수료 대회별 ₩100만~₩1,000만",
+   "action": "자체 제작 시안 1점 응모(원본 파일 보관)",
+   "risk": "권리 양도 조항 있으면 대표 확인 후 접수",
    "needs_signup": "무료가입",
    "score": 67
   },
@@ -664,26 +664,26 @@
    "score": 61
   },
   {
-   "id": "DB-23",
+   "id": "DW-14",
    "kind": "work",
-   "app": "daebbang",
-   "title": "명저 완역 3차 — 『생각하는 대로』(제임스 앨런) 완역+30일 실천 워크시트",
-   "category": "ebook",
+   "app": "dawn",
+   "title": "정부 창업지원사업 접수(2027)",
+   "category": "government",
    "deadline_iso": "",
-   "value": 12900.0,
+   "value": 100000000.0,
    "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 16,
+    "revenue": 35,
+    "demand": 13,
+    "automation": 9,
     "urgency": 7,
-    "freshness": 10
+    "freshness": 3
    },
-   "penalty": 0,
-   "why": "완역 전자책+워크시트 묶음 판매 · 단가/수수료 ₩7,900(단권) / ₩12,900(워크시트 묶음) · Gumroad $6~$9",
-   "action": "Gutenberg #4507 원문 완역(짧은 책 — 하루 완역 가능) → 워크시트 3장 → 판매 문구 작성",
-   "risk": "자기계발 표현 중 수익 보장·효과 단정 금지",
-   "needs_signup": "무료가입",
-   "score": 61
+   "penalty": 8,
+   "why": "지원금 · 단가/수수료 프로그램별 ₩3,000만~₩1억",
+   "action": "공고 모니터링 → 요건표·사업계획서 1건 작성",
+   "risk": "중복수혜·권리귀속 조항 확인",
+   "needs_signup": "승인심사",
+   "score": 59
   }
  ],
  "top_ids": [
@@ -694,8 +694,6 @@
   "comon-ai-game-2027",
   "doridang-content-contest-2027",
   "DW-13",
-  "DW-07",
-  "DW-08",
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-09",
@@ -703,10 +701,12 @@
   "DW-12",
   "DW-06",
   "NH-11",
+  "DW-07",
   "DW-03",
   "DW-17",
   "DB-26",
   "DW-01",
+  "DW-08",
   "DW-23",
   "DW-10",
   "DB-33",
@@ -716,7 +716,7 @@
   "DW-11",
   "DW-18",
   "DW-21",
-  "DB-23"
+  "DW-14"
  ],
- "updated_at": "2026-12-25T00:02:24+09:00"
+ "updated_at": "2026-12-25T00:14:07+09:00"
 }
