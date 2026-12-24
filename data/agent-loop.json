@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T17:44:04+09:00",
+ "updated_at": "2026-12-24T17:52:30+09:00",
  "run": {
-  "id": "51547062479",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51547062479",
+  "id": "51548698695",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51548698695",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -26,13 +26,14 @@
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 — · 90→—"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 93→100"
    ],
    "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
    "from": "quality-gate/재생성",
@@ -40,12 +41,12 @@
     "route": "draft→critic→verify",
     "draft_engine": "gemini-35-flash-lite",
     "critic_engine": "aurora-gateway",
-    "verifier": null,
-    "score_draft": 90,
-    "score_after": null,
-    "gain": null,
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 93,
+    "score_after": 100,
+    "gain": 7,
     "revised": true,
-    "ms": 37538
+    "ms": 42949
    }
   }
  ],
@@ -53,11 +54,12 @@
   {
    "id": "pp-20261224-1062-affi-0-12240136",
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
-   "why": "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
@@ -390,13 +392,13 @@
   "pp-20261224-0556-affi-0-12240136": 6,
   "pp-20261224-0632-affi-0-12240136": 3,
   "pp-20261224-1019-affi-0-12240136": 4,
-  "pp-20261224-1062-affi-0-12240136": 1
+  "pp-20261224-1062-affi-0-12240136": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 279,
+   "count": 280,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-24T09:25:11+09:00"
+   "last": "2026-12-24T17:52:30+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 233,
@@ -454,5 +456,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 37.6
+ "secs": 43.0
 }
