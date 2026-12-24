@@ -64,12 +64,12 @@
     "resolved_at": "2026-12-24T10:03:03+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1202,
+    "ok": 1204,
     "fail": 203,
-    "avg_ms": 2848,
-    "last_ok_at": "2026-12-24T10:38:28+09:00",
+    "avg_ms": 2845,
+    "last_ok_at": "2026-12-24T10:47:10+09:00",
     "success_rate": 0.856,
-    "last_at": "2026-12-24T10:38:28+09:00",
+    "last_at": "2026-12-24T10:47:10+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "같은 구절 되풀이",
@@ -179,12 +179,12 @@
   },
   "openrouter-nemotron3-nano": {
     "ok": 5,
-    "fail": 5,
+    "fail": 6,
     "avg_ms": 5461,
     "last_ok_at": "2026-12-20T10:30:04+09:00",
-    "success_rate": 0.5,
-    "last_at": "2026-12-24T05:27:29+09:00",
-    "last_error": "",
+    "success_rate": 0.455,
+    "last_at": "2026-12-24T10:47:37+09:00",
+    "last_error": "빈 응답(reasoning만 소모)",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-24T05:27:29+09:00"
@@ -276,15 +276,15 @@
     "resolved": "이후 호출 성공"
   },
   "aurora-gateway": {
-    "ok": 139,
+    "ok": 141,
     "fail": 97,
-    "avg_ms": 8579,
-    "last_ok_at": "2026-12-24T10:34:14+09:00",
-    "success_rate": 0.589,
-    "last_at": "2026-12-24T10:38:35+09:00",
+    "avg_ms": 8546,
+    "last_ok_at": "2026-12-24T10:47:11+09:00",
+    "success_rate": 0.592,
+    "last_at": "2026-12-24T10:47:11+09:00",
     "quality": "ok",
-    "last_error": "현실성 미달:overpromise",
-    "resolved_error": "보안 위반:개인정보 · 카드번호",
+    "last_error": "",
+    "resolved_error": "현실성 미달:overpromise",
     "resolved": "이후 호출 성공"
   },
   "cf-llama31-8b": {
@@ -300,16 +300,16 @@
     "resolved_at": "2026-12-23T21:11:24+09:00"
   },
   "cf-llama33-70b": {
-    "ok": 2,
+    "ok": 3,
     "fail": 6,
-    "avg_ms": 6110,
-    "last_error": "너무 짧음(370자)",
-    "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "avg_ms": 6371,
+    "last_error": "",
+    "resolved_error": "너무 짧음(370자)",
+    "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-24T03:40:09+09:00",
-    "success_rate": 0.25,
-    "last_at": "2026-12-24T10:38:54+09:00",
-    "last_ok_at": "2026-12-24T10:38:50+09:00",
+    "success_rate": 0.333,
+    "last_at": "2026-12-24T10:47:17+09:00",
+    "last_ok_at": "2026-12-24T10:47:17+09:00",
     "quality": "너무 짧음(532자)"
   }
 }
