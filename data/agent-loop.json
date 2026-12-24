@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T10:28:46+09:00",
+ "updated_at": "2026-12-24T11:00:53+09:00",
  "run": {
-  "id": "51480865442",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51480865442",
+  "id": "51485446365",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51485446365",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,14 +13,40 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
   "still_open": 0,
   "closed": 40
  },
- "attempts": [],
+ "attempts": [
+  {
+   "id": "pp-20261224-0632-affi-0-12240136",
+   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 100,
+   "retries": 1,
+   "outcome": "100점이나 게이트 미통과 — 현실성:title_body_mismatch",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 — · —→—"
+   ],
+   "missing": [],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": null,
+    "score_draft": null,
+    "score_after": null,
+    "gain": null,
+    "revised": true,
+    "ms": 96174
+   }
+  }
+ ],
  "open": [],
  "closed": [
   {
@@ -349,7 +375,8 @@
   "pp-20261224-0409-affi-0-12240136": 1,
   "pp-20261224-0440-affi-0-12240136": 9,
   "pp-20261224-0519-affi-0-12240136": 3,
-  "pp-20261224-0556-affi-0-12240136": 6
+  "pp-20261224-0556-affi-0-12240136": 6,
+  "pp-20261224-0632-affi-0-12240136": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -403,9 +430,9 @@
    "last": "2026-12-19T15:39:16+09:00"
   },
   "현실성:title_body_mismatch": {
-   "count": 7,
+   "count": 8,
    "first": "2026-12-15T10:30:12+09:00",
-   "last": "2026-12-24T07:50:58+09:00"
+   "last": "2026-12-24T11:00:53+09:00"
   },
   "창작 완성도 74점(기준 75) — AI 상투구 설명조 종결×1, 것입니다×1": {
    "count": 2,
@@ -413,5 +440,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 96.2
 }
