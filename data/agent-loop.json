@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-24T18:31:50+09:00",
+ "updated_at": "2026-12-24T18:39:33+09:00",
  "run": {
-  "id": "51555392416",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51555392416",
-  "event": "workflow_dispatch",
+  "id": "51555948863",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51555948863",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,29 +26,27 @@
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 aurora-gateway · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · 85→85"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 85→95"
    ],
    "missing": [
-    "본문 1200자 미만(954자)",
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "aurora-gateway",
-    "critic_engine": "gemini-31-flash-lite",
-    "verifier": "gemini-flash-lite-latest",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-31-flash-lite",
     "score_draft": 85,
-    "score_after": 85,
-    "gain": 0,
-    "revised": false,
-    "ms": 25014
+    "score_after": 95,
+    "gain": 10,
+    "revised": true,
+    "ms": 30652
    }
   }
  ],
@@ -56,14 +54,12 @@
   {
    "id": "pp-20261224-1110-affi-0-12240136",
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "본문 1200자 미만(954자)",
-    "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
-   "why": "본문 1200자 미만(954자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제"
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
@@ -397,7 +393,7 @@
   "pp-20261224-0632-affi-0-12240136": 3,
   "pp-20261224-1019-affi-0-12240136": 4,
   "pp-20261224-1062-affi-0-12240136": 4,
-  "pp-20261224-1110-affi-0-12240136": 1
+  "pp-20261224-1110-affi-0-12240136": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -411,9 +407,9 @@
    "last": "2026-12-24T18:31:50+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 113,
+   "count": 114,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-24T17:01:43+09:00"
+   "last": "2026-12-24T18:39:33+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 52,
@@ -461,5 +457,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 25.1
+ "secs": 30.7
 }
