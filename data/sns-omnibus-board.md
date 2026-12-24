@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-24T10:30:48+09:00 · 대기 42건 (최근 40건 표시)
+- 갱신: 2026-12-24T12:11:25+09:00 · 대기 45건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -194,6 +194,17 @@ A Night You Don't Have to Do Anything
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
 ## Threads
 
 ### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
@@ -270,6 +281,17 @@ A Night You Don't Have to Do Anything
 A Night You Don't Have to Do Anything
 
 #sleepmusic #nightambient #calm #breathe
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼 #심리학
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
@@ -355,6 +377,18 @@ A Night You Don't Have to Do Anything
 A Night You Don't Have to Do Anything
 
 #sleepmusic #nightambient #calm #breathe #Shorts #ambient #calmmusic #수면음악 #힐링음악 #ambientmusic
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼 #심리학 #독서 #책추천 #인간관계 #북스타그램 #책요약 #booktok
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
