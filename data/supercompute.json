@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T20:33:52+09:00",
+  "updated_at": "2026-12-24T20:34:36+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-24T20:33:52+09:00",
+    "at": "2026-12-24T20:34:36+09:00",
     "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
+    "pool_count": 10,
     "fused_by": {
-      "key": "gemini-flash-lite-latest",
-      "provider": "Google",
-      "model": "gemini-flash-lite-latest"
+      "key": "aurora-gateway"
     },
-    "verify_score": null,
-    "reality_score": 85,
-    "ms": 36942,
-    "chars": 1035,
+    "verify_score": 92,
+    "reality_score": null,
+    "ms": 38844,
+    "chars": 1561,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 1781
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 1787
+        "ms": 3270
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T20:34:36+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 92,
+      "reality_score": null,
+      "ms": 38844,
+      "chars": 1561,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 3270
+        }
+      ]
+    },
     {
       "at": "2026-12-24T20:33:52+09:00",
       "ok": true,
@@ -484,28 +499,6 @@
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
           "ms": 7102
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T19:48:36+09:00",
-      "ok": false,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "gemini-31-flash-lite"
-      },
-      "verify_score": 25,
-      "reality_score": null,
-      "ms": 61162,
-      "chars": 1576,
-      "note": "검증 미달 → 발행 보류(기준 완화 0건)",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 4082
         }
       ]
     }
