@@ -1,38 +1,49 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T23:36:31+09:00",
+  "updated_at": "2026-12-24T23:43:53+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-24T23:36:31+09:00",
-    "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "brain_count": 2,
-    "pool_count": 2,
-    "fused_by": {
-      "key": "gemini-31-flash-lite",
-      "provider": "Google",
-      "model": "gemini-3.1-flash-lite"
-    },
+    "at": null,
+    "ok": false,
+    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
+    "brain_count": 1,
+    "pool_count": 1,
+    "fused_by": null,
     "verify_score": null,
     "reality_score": null,
-    "ms": 8474,
-    "chars": 1705,
-    "note": "",
+    "ms": 17715,
+    "chars": null,
+    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
     "brains": [
       {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 4331
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest",
-        "ms": 5589
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b",
+        "ms": 961
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 17715,
+      "chars": null,
+      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 961
+        }
+      ]
+    },
     {
       "at": "2026-12-24T23:36:31+09:00",
       "ok": true,
@@ -509,35 +520,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2022
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T22:42:45+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 9912,
-      "chars": 2127,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 3797
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 6876
         }
       ]
     }
