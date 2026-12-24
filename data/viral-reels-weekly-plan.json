@@ -98,14 +98,77 @@
    "category": "gov_support",
    "topic_id": "gov-01",
    "topic_title": "정부지원금 신청 전 확인 3가지",
-   "formula_id": "HF19",
-   "formula_name": "공짜 조건형",
-   "status": "planned",
-   "script_id": "",
-   "hook_score": null,
-   "verdict": "",
+   "formula_id": "HF01",
+   "formula_name": "숫자 약속형",
+   "status": "scripted",
+   "script_id": "vr-2026-12-24-1900-gov-01-HF01-v11",
+   "hook_score": 80.5,
+   "verdict": "pass",
    "pending_id": "",
-   "note": ""
+   "note": "인스타 릴스 대본·캡션 준비 완료(부계정 제휴 전용 규칙상 자동 게시 보류)",
+   "attempts": [
+    {
+     "try": 7,
+     "formula_id": "HF13",
+     "formula_name": "금지 경고형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF13-v6",
+     "score": 74.5,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 8,
+     "formula_id": "HF20",
+     "formula_name": "남들은 이미형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF20-v7",
+     "score": 74.1,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 9,
+     "formula_id": "HF02",
+     "formula_name": "손실 회피 질문형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF02-v8",
+     "score": 71.2,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 10,
+     "formula_id": "HF23",
+     "formula_name": "긴급 가정형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF23-v9",
+     "score": 72.4,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 11,
+     "formula_id": "HF07",
+     "formula_name": "반전 예고형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF07-v10",
+     "score": 67.6,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 12,
+     "formula_id": "HF01",
+     "formula_name": "숫자 약속형",
+     "script_id": "vr-2026-12-24-1900-gov-01-HF01-v11",
+     "score": 80.5,
+     "verdict": "pass",
+     "hard_ok": true,
+     "hard_reasons": [],
+     "llm": "gemini/gemini-3.1-flash-lite"
+    }
+   ]
   },
   {
    "slot_id": "vr-20261225-1230",
