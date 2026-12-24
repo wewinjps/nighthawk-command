@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0",
   "title": "실전 판매처 전수 실측 장부 (verified-storefronts)",
-  "generated_at": "2026-12-24T09:10:00+09:00",
+  "generated_at": "2026-12-24T09:40:00+09:00",
   "generated_by": "handoff 🛒 실전 판매처 전수 확보 및 1단계 개통",
   "method": {
     "sources": [
@@ -1109,9 +1109,9 @@
       "CATEGORY": "전자책(국내 5대 서점 유통)",
       "PLATFORM": "작가와",
       "STOREFRONT_URL": "https://jakkawa.com",
-      "SELLER_APPROVAL": "가입·이메일 인증 완료 — 내 작업실 진입 확인(2026-12-24)",
-      "PAYMENT_AVAILABLE": "미완(휴대폰 본인인증·계좌 인증 전)",
-      "KYC_REQUIRED": "예 — 휴대폰 본인인증(실명+주민번호+문자)",
+      "SELLER_APPROVAL": "가입·이메일 인증 + 휴대폰 본인인증 완료(2026-12-24)",
+      "PAYMENT_AVAILABLE": "완료 — 계좌 소유 인증(농협 •••• 1524 · 1원 인증 NEW-5676) 완료(2026-12-24)",
+      "KYC_REQUIRED": "예 — 휴대폰 본인인증(실명+주민번호+문자) → 완료(2026-12-24)",
       "TAX_REQUIRED": "아니오",
       "AI_CONTENT_ALLOWED": "미확인",
       "API_AVAILABLE": "아니오",
@@ -1120,19 +1120,21 @@
       "COMPETITION": "중",
       "FEE": "0원·ISBN 무료·작가 몫 약 60%",
       "MINIMUM_PRICE": "1원~",
-      "PAYOUT_METHOD": "국내 계좌 월 자동 정산",
+      "PAYOUT_METHOD": "국내 계좌 월 자동 정산(농협 •••• 1524 등록 완료)",
       "PAYOUT_COUNTRY": "KR",
-      "ACCOUNT_STATUS": "PHONE_VERIFICATION_PENDING",
+      "ACCOUNT_STATUS": "ACTIVE_LIVE",
       "POLICY_RISK": "낮음",
-      "GRADE": "C",
-      "LIVE_SELLABLE": false,
+      "GRADE": "A",
+      "LIVE_SELLABLE": true,
       "LAST_VERIFIED": "2026-12-24",
+      "VERIFIED_AT": "2026-12-24T08:56:20+09:00",
       "EVIDENCE": [
-        "이메일 코드 로그인(2026-12-24) → /studio '장평세님' 작업실 확인",
-        "jakkawa.com/account/profile: 휴대폰 본인인증 미인증·계좌 소유 인증 미인증(둘 다 필요)",
-        "'휴대폰 본인인증 시작' 클릭 → 실명+주민등록번호 입력 창"
+        "2026-12-24 08:56 KST 라이브 캡처: browser/jakkawa-verified-2026-12-24-2026-12-24-085620.png",
+        "jakkawa.com/account/profile '본인인증 관리': 휴대폰 본인인증 √ 인증 완료",
+        "같은 화면: 계좌 소유 인증 √ 인증 완료 · 농협 **** 1524(1원 인증 NEW-5676)",
+        "계정 성명 장평세 · 미리닉 · wewinjps@gmail.com 표시 확인"
       ],
-      "NOTES": "1회 조치: 휴대폰 본인인증 → 계좌 인증(농협). 무료·ISBN 무료·1회 등록으로 5대 서점 100% 유통."
+      "NOTES": "인증 완료로 A등급 LIVE_SELLABLE 승격(2026-12-24 08:56 KST 실측). 무료·ISBN 무료·1회 등록으로 5대 서점(교보·예스24·알라딘·리디·북큐브) 유통 — 첫 전자책 등록만 남았다."
     },
     {
       "id": "bookk",
@@ -1717,21 +1719,23 @@
     "F": {
       "market": "F",
       "total_considered": 16,
-      "live_sellable_count": 2,
-      "distinct_platforms": 2,
+      "live_sellable_count": 3,
+      "distinct_platforms": 3,
       "live_sellable_ids": [
         "bookk",
-        "ctee"
+        "ctee",
+        "jakkawa"
       ],
       "live_sellable_platforms": [
         "부크크",
-        "크티 CTEE"
+        "크티 CTEE",
+        "작가와"
       ],
-      "live_sellable_3_pass": false,
+      "live_sellable_3_pass": true,
       "grade_counts": {
-        "A": 2,
+        "A": 3,
         "B": 1,
-        "C": 6,
+        "C": 5,
         "D": 0,
         "E": 7
       }
@@ -1775,13 +1779,25 @@
       }
     }
   },
-  "live_sellable_total": 8,
+  "live_sellable_total": 9,
   "counts_by_grade": {
-    "A": 8,
+    "A": 9,
     "B": 6,
-    "C": 13,
+    "C": 12,
     "D": 4,
     "E": 21
   },
-  "total_storefronts": 52
+  "total_storefronts": 52,
+  "f_gate_passed_at": "2026-12-24T08:56:20+09:00",
+  "promotions": [
+    {
+      "id": "jakkawa",
+      "platform": "작가와",
+      "from_grade": "C",
+      "to_grade": "A",
+      "verified_at": "2026-12-24T08:56:20+09:00",
+      "evidence": "browser/jakkawa-verified-2026-12-24-2026-12-24-085620.png",
+      "reason": "휴대폰 본인인증 + 계좌 소유 인증(농협 •••• 1524 · 1원 인증 NEW-5676) 완료"
+    }
+  ]
 }
