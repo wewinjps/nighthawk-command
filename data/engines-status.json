@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T18:38:09+09:00",
+  "updated_at": "2026-12-24T18:44:33+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1209,7 +1209,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-24T18:38:09+09:00",
+    "updated_at": "2026-12-24T18:44:33+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1263,18 +1263,26 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
+      "at": "2026-12-24T18:39:33+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 8085,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
-      "brains": []
+      "ms": 30652,
+      "chars": 2205,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 6248
+        }
+      ]
     },
     "runs": 20
   },
@@ -1422,7 +1430,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-24T18:38:09+09:00",
+    "at": "2026-12-24T18:44:34+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
