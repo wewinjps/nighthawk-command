@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T00:01:34+09:00",
+ "updated_at": "2026-12-25T00:12:10+09:00",
  "day": "2026-12-25",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -219,12 +219,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 0,
-   "remain": 3,
+   "used": 1,
+   "remain": 2,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:06",
+   "blocked": "간격 대기 — 02:06 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {
@@ -454,12 +454,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 0,
-   "remain": 6,
+   "used": 1,
+   "remain": 5,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:05",
+   "blocked": "간격 대기 — 02:05 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -527,7 +527,7 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 0
+   "queued": 1
   },
   {
    "key": "digital",
@@ -549,7 +549,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 0,
+   "used": 2,
    "daily": 32
   },
   {
@@ -571,12 +571,12 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
+  "pending": 2,
   "done": 1,
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 0,
+ "today_used": 2,
  "today_cap": 61,
  "channels": 23,
  "paused_channels": [
@@ -585,6 +585,18 @@
  "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 는 고품질 1/일 유지(08:11 보정)",
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-25T00:06:02+09:00",
+   "key": "instagram",
+   "id": "maeum:mb-courage-1214-42",
+   "url": "https://www.instagram.com/p/DhVfCAvlp9U/"
+  },
+  {
+   "at": "2026-12-25T00:05:45+09:00",
+   "key": "facebook",
+   "id": "elysian:ely-01",
+   "url": "https://www.facebook.com/1507113559152434_122108386065581643"
+  },
   {
    "at": "2026-12-24T14:16:05+09:00",
    "key": "tiktok",
@@ -644,18 +656,6 @@
    "key": "youtube",
    "id": "coupang-reel:05",
    "url": "https://youtu.be/m6S28aehQFs"
-  },
-  {
-   "at": "2026-12-24T02:44:43+09:00",
-   "key": "facebook",
-   "id": "maeum:mb-one-thing-1214-34",
-   "url": "https://www.facebook.com/1507113559152434_122108061267581643"
-  },
-  {
-   "at": "2026-12-24T02:31:11+09:00",
-   "key": "telegraph",
-   "id": "pp-20261224-0101-affi-0-12240136",
-   "url": "https://telegra.ph/수분-세럼-30ml--what-to-check-before-buying-3-point-comparison-12-23"
   }
  ]
 }
