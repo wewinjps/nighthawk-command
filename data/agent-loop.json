@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-25T00:49:41+09:00",
+ "updated_at": "2026-12-25T00:58:56+09:00",
  "run": {
-  "id": "51616289624",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51616289624",
+  "id": "51617950737",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51617950737",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -17,8 +17,8 @@
   "attempted": 1,
   "repaired": 1,
   "promoted": 0,
-  "still_open": 1,
-  "closed": 40
+  "still_open": 0,
+  "closed": 41
  },
  "attempts": [
   {
@@ -26,47 +26,31 @@
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 2,
-   "outcome": "미달 — 다음 회차 재시도",
+   "retries": 3,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 75→95"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 — · 90→—"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-flash-lite-latest",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 75,
-    "score_after": 95,
-    "gain": 20,
+    "verifier": null,
+    "score_draft": 90,
+    "score_after": null,
+    "gain": null,
     "revised": true,
-    "ms": 38292
+    "ms": 34350
    }
   }
  ],
- "open": [
-  {
-   "id": "pp-20261225-0037-coup-0-12250010",
-   "after": 92,
-   "retries": 2,
-   "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
-   ],
-   "why": "제휴 포맷 미달 — 섹션 제목"
-  }
- ],
+ "open": [],
  "closed": [
-  {
-   "id": "pp-20261224-0101-affi-0-12240136",
-   "at": "2026-12-24T03:05:31+09:00",
-   "after": 88,
-   "why": "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-  },
   {
    "id": "pp-20261224-0101-affi-0-12240136",
    "at": "2026-12-24T03:17:28+09:00",
@@ -300,6 +284,12 @@
    "at": "2026-12-24T22:57:23+09:00",
    "after": 88,
    "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  },
+  {
+   "id": "pp-20261225-0037-coup-0-12250010",
+   "at": "2026-12-25T00:58:56+09:00",
+   "after": 92,
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
   }
  ],
  "retries": {
@@ -400,13 +390,13 @@
   "pp-20261224-1361-affi-0-12240136": 3,
   "pp-20261224-1392-affi-0-12240136": 3,
   "pp-20261225-0011-coup-0-12250010": 2,
-  "pp-20261225-0037-coup-0-12250010": 2
+  "pp-20261225-0037-coup-0-12250010": 3
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 282,
+   "count": 283,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-24T20:52:32+09:00"
+   "last": "2026-12-25T00:58:56+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 236,
@@ -464,5 +454,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 38.3
+ "secs": 34.4
 }
