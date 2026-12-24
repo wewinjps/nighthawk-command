@@ -18,6 +18,9 @@
   ③ 키·심사가 없어 자동 게시가 안 되는 채널(TikTok·X·Pinterest)은 **1클릭 게시 큐**로 보낸다.
      — 영상 공개 링크 · 붙여넣을 캡션 · 게시 페이지 주소를 data/sns-omnibus-outbox.json +
        data/sns-omnibus-board.md 에 남긴다. (없는 기능을 있는 것처럼 꾸미지 않는다)
+     — 단 TikTok 은 `TIKTOK_AUTO_DRAFT=1` + refresh 토큰·클라이언트 자격이 있으면 공식
+       **Inbox Draft**(`video.upload`, scripts/tiktok_upload.py)로 사용자의 TikTok 수신함에
+       **초안만** 올린다(공개 Direct Post 는 감사 전 금지 — 1초 게시는 사용자가 폰에서).
   ④ 유입 퍼널: 숏폼 → 프로필/설명란(고서 오디오북·전자책·캡틴 AI·마트팝 프로·본채널) 링크를
      data/sns-funnel.json 템플릿으로 채널별로 다르게 붙인다(같은 문구 복사 도배 방지).
   ⑤ 안전장치: data/social-upload-pause.json 이 있으면 아무 것도 올리지 않는다 · 하루 상한·간격은
@@ -197,11 +200,27 @@ def channel_auto_ready(channel: str, env: dict | None = None) -> bool:
         board = str((funnel().get("pinterest_board_id") or "")).strip()
         return bool(has_tok and board)
     if channel == "tiktok":
-        # 감사 통과한 TikTok Content Posting API 앱이 있을 때만 자동(기본은 1클릭 큐)
-        return bool(env.get("TIKTOK_ACCESS_TOKEN") and env.get("TIKTOK_AUDIT_OK") == "1")
+        # ① 감사 통과한 Direct Post(공개 게시) ② 공식 Inbox Draft 초안 자동 전송(TIKTOK_AUTO_DRAFT=1)
+        #    둘 다 아니면 기본은 1클릭 큐.
+        return bool(env.get("TIKTOK_ACCESS_TOKEN") and env.get("TIKTOK_AUDIT_OK") == "1") or tiktok_draft_ready(env)
     if channel == "x":
         return bool(env.get("X_ACCESS_TOKEN") and env.get("X_ACCESS_TOKEN_SECRET"))
     return False
+
+
+def tiktok_draft_ready(env: dict | None = None) -> bool:
+    """TikTok 공식 Inbox Draft(video.upload) 초안 자동 전송이 켜져 있는가.
+
+    기본은 꺼짐(1클릭 큐 유지). `TIKTOK_AUTO_DRAFT=1` + refresh_token + 클라이언트 시크릿이
+    있을 때만 '초안 자동 전송'으로 들인다 — 공개 Direct Post 는 감사(audit) 통과 전 금지.
+    """
+    env = os.environ if env is None else env
+    if str(env.get("TIKTOK_AUTO_DRAFT") or "") != "1":
+        return False
+    if str(env.get("TIKTOK_MODE") or "inbox_draft").strip().lower() not in ("inbox_draft", ""):
+        return False
+    has_secret = bool(env.get("TIKTOK_SANDBOX_CLIENT_SECRET") or env.get("TIKTOK_CLIENT_SECRET"))
+    return bool(env.get("TIKTOK_REFRESH_TOKEN") and has_secret)
 
 
 def capability_matrix(env: dict | None = None, today_used: dict | None = None) -> dict:
@@ -239,10 +258,13 @@ def capability_matrix(env: dict | None = None, today_used: dict | None = None) -
             "need": "THREADS_ACCESS_TOKEN·THREADS_USER_ID — Threads 테스터 초대 수락 뒤 사용자 토큰 60일 발급(1회)",
         },
         "tiktok": {
-            "label": "TikTok(9:16)", "api": "TikTok Content Posting API(앱 심사 필요)",
-            "exec": "1클릭 큐", "auto": channel_auto_ready("tiktok", env),
-            "need": "TikTok 개발자 앱 등록 + Content Posting API 감사(audit) 통과 → TIKTOK_ACCESS_TOKEN·TIKTOK_CLIENT_KEY·TIKTOK_CLIENT_SECRET "
-                    "(감사 전에는 비공개·자기계정 전용 게시만 가능해 자동 업로드를 켜지 않는다)",
+            "label": "TikTok(9:16) 초안함",
+            "api": "TikTok Content Posting API — Inbox Draft(video.upload · 공식)",
+            "exec": ("자동(공식 Direct Post)" if (env.get("TIKTOK_ACCESS_TOKEN") and env.get("TIKTOK_AUDIT_OK") == "1")
+                     else ("자동(공식 Inbox Draft — 수신함 초안)" if tiktok_draft_ready(env) else "1클릭 큐")),
+            "auto": channel_auto_ready("tiktok", env), "draft_auto": tiktok_draft_ready(env),
+            "need": "TikTok Inbox Draft 초안 자동 전송: TIKTOK_AUTO_DRAFT=1 + TIKTOK_REFRESH_TOKEN + 클라이언트 자격(등록됨). "
+                    "공개 Direct Post 는 Content Posting API 감사(audit) 통과 전 금지 — 감사 전에는 초안함까지만 올린다",
         },
         "x": {
             "label": "X(트위터)", "api": "X API v2(유료/무료 한도 제한)",
@@ -509,6 +531,10 @@ def ingest_yt_ledger(hours: float = 24.0, now_dt: datetime | None = None) -> dic
                                  "video_id": it["video_id"], "at": it.get("at")}},
             "language": "ko" if ch_key == "maeum" else "en",
         }
+        if it.get("contains_synthetic_media") is not None:
+            # AI 생성/합성 미디어 표시를 대기열 자산에도 그대로 넘긴다(TikTok AI 라벨 판정용)
+            asset["is_aigc"] = bool(it.get("contains_synthetic_media"))
+            asset["contains_synthetic_media"] = bool(it.get("contains_synthetic_media"))
         r = enqueue(asset)
         if r.get("ok") and not r.get("duplicate"):
             added.append(r.get("id"))
@@ -629,6 +655,25 @@ def _send_threads(asset: dict, payload: dict) -> dict:
     return {"ok": True, "url": res.get("url"), "media_id": res.get("media_id"), "via": "threads"}
 
 
+def _send_tiktok_draft(asset: dict, payload: dict) -> dict:
+    """TikTok 공식 Inbox Draft(video.upload) 초안 전송 — scripts/tiktok_upload.py.
+
+    공개 게시가 아니라 사용자의 TikTok 수신함(임시저장함)에 초안을 올린다. 공개 Direct Post 는
+    감사 통과 전이므로 이 경로만 쓴다(공식 API·정책 준수).
+    """
+    import tiktok_upload as TU
+    res = TU.upload_asset_draft(asset, payload)
+    if not res.get("ok"):
+        return {"ok": False,
+                "error": res.get("error") or res.get("skipped") or "틱톡 초안 전송 실패",
+                "skipped": res.get("skipped") or ("틱톡 초안 전송 실패" if res.get("error") else ""),
+                "retryable": bool(res.get("retryable"))}
+    return {"ok": True, "url": "", "via": "tiktok_inbox_draft",
+            "publish_id": res.get("publish_id") or "", "status": res.get("status") or "",
+            "note": res.get("note") or "", "caption": res.get("caption") or "",
+            "is_aigc": bool(res.get("is_aigc")), "retryable": False}
+
+
 def _send_pinterest(asset: dict, payload: dict) -> dict:
     import social_publish as SP
     board = str(asset.get("pinterest_board_id") or funnel().get("pinterest_board_id") or "").strip()
@@ -655,6 +700,8 @@ def _dispatch_auto(channel: str, asset: dict, payload: dict) -> dict:
         return _send_threads(asset, payload)
     if channel == "pinterest":
         return _send_pinterest(asset, payload)
+    if channel == "tiktok":
+        return _send_tiktok_draft(asset, payload)
     return {"ok": False, "skipped": f"{channel} 자동 어댑터 없음"}
 
 
@@ -759,8 +806,16 @@ def tick(live: bool = False, max_assets: int = 2, only: tuple[str, ...] | None =
     ledger.setdefault("items", [])
 
     done_ids = {it.get("id") for it in q.get("items") or [] if it.get("status") == "완료"}
-    picked = [it for it in (q.get("items") or []) if it.get("status") == "대기" and it.get("id") not in done_ids]
-    picked = picked[: max(1, int(max_assets))]
+
+    def _pending_channels(a: dict) -> list[str]:
+        done = a.get("done") or {}
+        return [c for c in plan_channels(a.get("aspect")) if c not in done]
+
+    pool = [it for it in (q.get("items") or []) if it.get("status") == "대기"
+            and it.get("id") not in done_ids and _pending_channels(it)]
+    # 남은 채널이 많은 자산부터 — 앞쪽 자산 하나가 가드(하루 상한·간격)에 막혀도 뒤 자산이 굶지 않게 한다.
+    pool.sort(key=lambda a: (-len(_pending_channels(a)), str(a.get("created_at") or "")))
+    picked = pool[: max(1, int(max_assets))]
     out["assets"] = len(picked)
 
     for asset in picked:
@@ -804,16 +859,18 @@ def tick(live: bool = False, max_assets: int = 2, only: tuple[str, ...] | None =
                    "title": payload.get("title") or asset.get("title") or "",
                    "ok": bool(res.get("ok")), "url": res.get("url") or "",
                    "error": res.get("error") or res.get("skipped") or "",
-                   "via": res.get("via") or "", "suggestion": res.get("note") or ""}
+                   "via": res.get("via") or "", "suggestion": res.get("note") or "",
+                   "publish_id": res.get("publish_id") or ""}
             ledger["items"] = (ledger.get("items") or []) + [rec]
             if res.get("ok"):
                 out["sent"].append(rec)
-                asset_done[ch] = {"ok": True, "url": res.get("url") or "", "at": _iso(now_dt), "via": res.get("via") or ""}
+                asset_done[ch] = {"ok": True, "url": res.get("url") or "", "at": _iso(now_dt), "via": res.get("via") or "",
+                                  "publish_id": res.get("publish_id") or ""}
                 _guard_record(ch, payload, res.get("url") or "", guard_override=_guard_key_for(asset, ch))
             else:
                 out["skipped"].append({"id": asset.get("id"), "channel": ch, "why": rec["error"]})
-                # 공개 영상 URL 미확인 같은 '일시적' 사유는 완료로 굳히지 않는다 — 다음 회차에 다시 시도.
-                if "공개 영상 URL" in str(res.get("skipped") or ""):
+                # 공개 영상 URL 미확인·일일 상한 같은 '일시적' 사유는 완료로 굳히지 않는다 — 다음 회차에 다시 시도.
+                if res.get("retryable") or "공개 영상 URL" in str(res.get("skipped") or ""):
                     out.setdefault("retry", []).append({"id": asset.get("id"), "channel": ch, "why": rec["error"]})
                 else:
                     asset_done[ch] = {"ok": False, "error": rec["error"], "at": _iso(now_dt)}
@@ -826,7 +883,7 @@ def tick(live: bool = False, max_assets: int = 2, only: tuple[str, ...] | None =
     ledger["items"] = (ledger.get("items") or [])[-500:]
     ledger["updated_at"] = _iso(now_dt)
     ledger["note"] = ("옴니버스 분배 기록 — 유튜브·인스타·페이스북·스레드는 공식 API 실제 업로드, "
-                      "틱톡·X·핀터레스트는 1클릭 게시 큐(outbox).")
+                      "틱톡은 초안 자동 전송(TIKTOK_AUTO_DRAFT=1) 또는 1클릭 큐, X·핀터레스트는 1클릭 게시 큐(outbox).")
     if allowed or (q.get("items") and any(a.get("done") for a in picked)):
         save(LEDGER_PATH, ledger)
         q["updated_at"] = _iso(now_dt)
