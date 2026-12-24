@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-24T14:16:05+09:00 · 대기 51건 (최근 40건 표시)
+- 갱신: 2026-12-24T16:36:23+09:00 · 대기 54건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-nvc-1214-43-qqlnjm-g0nc.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
-
-#Shorts #비폭력대화 #마샬로젠버그
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### 3 a.m. — When Sleep Won't Come
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-01-ylio66yzhso.mp4
@@ -227,18 +216,18 @@ This Photo Is Dated Tomorrow — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-nvc-1214-43-qqlnjm-g0nc.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
+시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
 
-#Shorts #비폭력대화 #마샬로젠버그 #대화법
+#Shorts #몰입 #시간관리
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### 3 a.m. — When Sleep Won't Come
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ This Photo Is Dated Tomorrow — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### 싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-nvc-1214-43-qqlnjm-g0nc.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-싸움이 커지는 건 말투 때문입니다 — 비폭력대화 | Why Arguments Grow Due to Tone — Nonviolent Communication
+시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
 
-#Shorts #비폭력대화 #마샬로젠버그 #대화법 #갈등해결 #관계심리학 #책스타그램 #책추천 #북스타그램 #독서
-홈: https://wewinjps.github.io/nighthawk-command
+#Shorts #몰입 #시간관리 #도전과실력
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### 3 a.m. — When Sleep Won't Come
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ You don't have to be fast
 This Photo Is Dated Tomorrow — AI Mystery Short
 
 #mystery #twist #storytime #cliffhanger #unexplained #AIShorts #Shorts #수면음악 #힐링음악 #sleepmusic
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+
+#Shorts #몰입 #시간관리 #도전과실력 #목표설정 #피드백 #책추천 #북스타그램 #독서 #책요약
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
