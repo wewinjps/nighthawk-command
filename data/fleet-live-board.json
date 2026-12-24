@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-25T05:21:45+09:00",
+ "generated_at": "2026-12-25T05:26:41+09:00",
  "day": "2026-12-25",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -134,12 +134,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6299,
+  "traffic_views": 6401,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
   "optimize_and_continue": 5,
-  "warming_up": 15,
+  "warming_up": 14,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -1568,7 +1568,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6299,
+     "views": 6401,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1576,9 +1576,9 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 60,
+     "TRAFFIC_PROVEN": 61,
      "OPTIMIZE_AND_CONTINUE": 5,
-     "WARMING_UP": 15,
+     "WARMING_UP": 14,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
@@ -1679,10 +1679,10 @@
       "no": 6,
       "url": "https://youtu.be/lYnmXEI2-e0",
       "title": "초코파이에 말차가 들어 있다고? 100g당 3,337원 [광고] #Shorts",
-      "views": null,
-      "age_days": null,
-      "verdict": "UNMEASURED",
-      "why": "통계 매칭 없음"
+      "views": 0,
+      "age_days": 0,
+      "verdict": "WARMING_UP",
+      "why": "업로드 0일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
      },
      {
       "channel": "instagram",
@@ -4499,7 +4499,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6299,
+      "views": 6401,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4507,9 +4507,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 60,
+      "TRAFFIC_PROVEN": 61,
       "OPTIMIZE_AND_CONTINUE": 5,
-      "WARMING_UP": 15,
+      "WARMING_UP": 14,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4532,7 +4532,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T05:21:45+09:00",
+  "generated_at": "2026-12-25T05:26:41+09:00",
   "day": "2026-12-25",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4683,7 +4683,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T05:21:45+09:00",
+  "generated_at": "2026-12-25T05:26:41+09:00",
   "day": "2026-12-25",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4697,7 +4697,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6299,
+    "value": 6401,
     "passed": true,
     "note": ""
    },
@@ -4739,7 +4739,7 @@
    }
   ],
   "actual": {
-   "views": 6299,
+   "views": 6401,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4751,9 +4751,9 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 60,
+   "TRAFFIC_PROVEN": 61,
    "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 15,
+   "WARMING_UP": 14,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
@@ -4761,8 +4761,8 @@
    {
     "channel": "maeum",
     "assets": 18,
-    "views": 2370,
-    "likes": 4,
+    "views": 2470,
+    "likes": 5,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
     "top_url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
@@ -4771,7 +4771,7 @@
    {
     "channel": "haebom_studio",
     "assets": 25,
-    "views": 1423,
+    "views": 1424,
     "likes": 4,
     "max_views": 920,
     "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
@@ -4791,7 +4791,7 @@
    {
     "channel": "elysian",
     "assets": 14,
-    "views": 1093,
+    "views": 1094,
     "likes": 54,
     "max_views": 459,
     "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
@@ -4972,7 +4972,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 15,
+  "warming_up_count": 14,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5057,10 +5057,10 @@
     "no": 6,
     "url": "https://youtu.be/lYnmXEI2-e0",
     "title": "초코파이에 말차가 들어 있다고? 100g당 3,337원 [광고] #Shorts",
-    "views": null,
-    "age_days": null,
-    "verdict": "UNMEASURED",
-    "why": "통계 매칭 없음"
+    "views": 0,
+    "age_days": 0,
+    "verdict": "WARMING_UP",
+    "why": "업로드 0일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
    },
    {
     "channel": "instagram",
@@ -5089,7 +5089,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6299,
+    "value": 6401,
     "passed": true,
     "note": ""
    },
@@ -5134,7 +5134,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6299,
+   "views": 6401,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5142,9 +5142,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 60,
+   "TRAFFIC_PROVEN": 61,
    "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 15,
+   "WARMING_UP": 14,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
