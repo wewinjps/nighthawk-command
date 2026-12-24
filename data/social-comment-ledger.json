@@ -177,6 +177,12 @@
    "comment_id": "Ugy-Zvdp2ltzF7dFNUx4AaABAg",
    "video_id": "Feik8QeTKLY",
    "pin_manual": true
+  },
+  "youtube:61_kmYlxF5s": {
+   "at": "2026-12-24T14:16:06+09:00",
+   "comment_id": "UgyGob3UO0nXgJPIXEd4AaABAg",
+   "video_id": "61_kmYlxF5s",
+   "pin_manual": true
   }
  },
  "days": {
@@ -197,7 +203,7 @@
   },
   "2026-12-24": {
    "youtube": {
-    "ctas": 7
+    "ctas": 8
    }
   }
  },
@@ -934,6 +940,20 @@
    "ok": false,
    "comment_id": "",
    "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2026-12-24T14:16:06+09:00",
+   "kind": "cta",
+   "channel": "youtube",
+   "channel_key": "maeum",
+   "video_id": "61_kmYlxF5s",
+   "video_title": "시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow",
+   "text": "Q. 여러분이라면 이 장면에서 어떤 선택을 하셨을까요?\n다음 편에서도 책 한 권을 1분 안에 정리해 드릴게요.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!",
+   "ok": true,
+   "comment_id": "UgyGob3UO0nXgJPIXEd4AaABAg",
+   "error": "",
+   "pin_manual": true,
+   "pin_url": "https://www.youtube.com/watch?v=61_kmYlxF5s&lc=UgyGob3UO0nXgJPIXEd4AaABAg"
   }
  ],
  "blocked": [
@@ -1276,8 +1296,23 @@
    "at": "2026-12-24T12:11:31+09:00",
    "channel": "facebook",
    "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
+  },
+  {
+   "at": "2026-12-24T14:16:07+09:00",
+   "channel": "youtube:happytree_music",
+   "reason": "댓글 조회 HTTP 403 The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+  },
+  {
+   "at": "2026-12-24T14:16:08+09:00",
+   "channel": "youtube:maeum",
+   "reason": "댓글 조회 HTTP 403 The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+  },
+  {
+   "at": "2026-12-24T14:16:11+09:00",
+   "channel": "facebook",
+   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
   }
  ],
- "updated_at": "2026-12-24T12:11:25+09:00",
+ "updated_at": "2026-12-24T14:16:06+09:00",
  "note": "내 채널 응대 기록 — 맞춤 답글(PART A)·참여형 고정 CTA. 유튜브 고정(pin)은 API 미지원 → pin_manual=true(첫 댓글 게시까지 자동)."
 }
