@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T00:58:56+09:00",
+  "updated_at": "2026-12-25T01:07:49+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-25T00:58:56+09:00",
+    "at": "2026-12-25T01:07:49+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
@@ -12,20 +12,42 @@
     "fused_by": {
       "key": "aurora-gateway"
     },
-    "verify_score": null,
+    "verify_score": 98,
     "reality_score": null,
-    "ms": 34350,
-    "chars": 2139,
+    "ms": 41357,
+    "chars": 1792,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 5171
+        "ms": 9768
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-25T01:07:49+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 10,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 98,
+      "reality_score": null,
+      "ms": 41357,
+      "chars": 1792,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 9768
+        }
+      ]
+    },
     {
       "at": "2026-12-25T00:58:56+09:00",
       "ok": true,
@@ -466,26 +488,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2962
-        }
-      ]
-    },
-    {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합·합성 실패)",
-      "brain_count": 1,
-      "pool_count": 1,
-      "fused_by": null,
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 17715,
-      "chars": null,
-      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 961
         }
       ]
     }
