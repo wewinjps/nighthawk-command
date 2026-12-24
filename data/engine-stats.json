@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 217,
-    "fail": 1628,
-    "avg_ms": 1022,
-    "last_at": "2026-12-24T16:43:09+09:00",
+    "ok": 219,
+    "fail": 1630,
+    "avg_ms": 1023,
+    "last_at": "2026-12-24T17:02:03+09:00",
     "quality": "ok",
-    "last_ok_at": "2026-12-24T16:43:06+09:00",
+    "last_ok_at": "2026-12-24T17:02:02+09:00",
     "success_rate": 0.118,
-    "last_error": "너무 짧음(276자)",
+    "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-24T06:06:21+09:00"
+    "resolved_at": "2026-12-24T17:02:03+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 5,
@@ -64,12 +64,12 @@
     "resolved_at": "2026-12-24T10:03:03+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1220,
+    "ok": 1221,
     "fail": 205,
     "avg_ms": 2838,
-    "last_ok_at": "2026-12-24T16:43:09+09:00",
+    "last_ok_at": "2026-12-24T17:02:01+09:00",
     "success_rate": 0.856,
-    "last_at": "2026-12-24T16:43:09+09:00",
+    "last_at": "2026-12-24T17:02:01+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "같은 구절 되풀이",
@@ -191,15 +191,15 @@
   },
   "openrouter-auto-free": {
     "ok": 4,
-    "fail": 115,
+    "fail": 116,
     "avg_ms": 7740,
     "last_ok_at": "2026-12-13T07:15:32+09:00",
-    "success_rate": 0.034,
-    "last_at": "2026-12-24T07:50:33+09:00",
+    "success_rate": 0.033,
+    "last_at": "2026-12-24T17:02:03+09:00",
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-24T07:50:33+09:00"
+    "resolved_at": "2026-12-24T17:02:03+09:00"
   },
   "openrouter-nemotron3-ultra": {
     "ok": 7,
@@ -289,12 +289,12 @@
   },
   "cf-llama31-8b": {
     "ok": 2,
-    "fail": 1,
+    "fail": 2,
     "avg_ms": 284,
     "last_ok_at": "2026-12-21T01:15:45+09:00",
-    "success_rate": 0.667,
-    "last_at": "2026-12-23T21:11:24+09:00",
-    "last_error": "",
+    "success_rate": 0.5,
+    "last_at": "2026-12-24T17:02:03+09:00",
+    "last_error": "JSON 아님",
     "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily ",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-23T21:11:24+09:00"
