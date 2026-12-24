@@ -1,34 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T10:59:13+09:00",
+  "updated_at": "2026-12-24T11:00:53+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": null,
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+    "at": "2026-12-24T11:00:53+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
-    "fused_by": null,
+    "pool_count": 9,
+    "fused_by": {
+      "key": "aurora-gateway"
+    },
     "verify_score": null,
     "reality_score": null,
-    "ms": 16953,
-    "chars": null,
-    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+    "ms": 96174,
+    "chars": 1834,
+    "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 1783
-      },
-      {
-        "provider": "Aurora",
-        "model": "auto",
-        "ms": 2820
+        "ms": 2906
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-24T11:00:53+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 96174,
+      "chars": 1834,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2906
+        }
+      ]
+    },
     {
       "at": null,
       "ok": false,
@@ -448,35 +467,6 @@
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
           "ms": 4022
-        }
-      ]
-    },
-    {
-      "at": "2026-12-24T10:01:53+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-35-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.5-flash-lite"
-      },
-      "verify_score": 90,
-      "reality_score": null,
-      "ms": 7351,
-      "chars": 1733,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 2400
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 4524
         }
       ]
     }
