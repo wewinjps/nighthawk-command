@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T00:21:58+09:00",
+  "updated_at": "2026-12-26T00:22:04+09:00",
   "items": [
+    {
+      "at": "2026-12-26T00:22:04+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 59,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:22:04+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 69,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:22:04+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 1707,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:22:04+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 1277,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-26T00:21:58+09:00",
       "engine": "groq-gptoss-20b",
@@ -3563,42 +3599,6 @@
       "ok": true,
       "ms": 2539,
       "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:05:48+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3416,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:05:48+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 3220,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:05:09+09:00",
-      "engine": "aurora-gateway",
-      "ok": false,
-      "ms": 90200,
-      "err": "HTTP 0 TimeoutError: The read operation timed out",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:05:01+09:00",
-      "engine": "aurora-gateway",
-      "ok": false,
-      "ms": 90091,
-      "err": "HTTP 0 TimeoutError: The read operation timed out",
       "quality": "",
       "stage": "gen"
     }
