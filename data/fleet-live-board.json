@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-26T06:39:46+09:00",
+ "generated_at": "2026-12-26T06:48:02+09:00",
  "day": "2026-12-26",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -102,10 +102,10 @@
   "auth_mixed": 1,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 14,
+  "today_published": 15,
   "today_safe_cap": 61,
-  "today_remaining": 47,
-  "today_cap_pct": 23,
+  "today_remaining": 46,
+  "today_cap_pct": 25,
   "today_live_remaining": 4,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
@@ -270,7 +270,7 @@
     {
      "key": "facebook",
      "label": "페이스북",
-     "used": 6,
+     "used": 7,
      "cap": 6,
      "remain": 0,
      "auth": "live",
@@ -282,7 +282,7 @@
      "paused_reason": "",
      "quality_floor": "",
      "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+     "blocked_reason": "오늘 상한 도달(7/6건) — 내일 다시",
      "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
@@ -446,9 +446,9 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 12,
+   "today_published": 13,
    "daily_safe_cap": 16,
-   "cap_used_pct": 75,
+   "cap_used_pct": 81,
    "today_remaining_live": 4,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
@@ -3860,7 +3860,7 @@
   {
    "key": "facebook",
    "label": "페이스북",
-   "used": 6,
+   "used": 7,
    "cap": 6,
    "remain": 0,
    "auth": "live",
@@ -3872,7 +3872,7 @@
    "paused_reason": "",
    "quality_floor": "",
    "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
+   "blocked_reason": "오늘 상한 도달(7/6건) — 내일 다시",
    "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
@@ -4545,7 +4545,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-26T06:39:46+09:00",
+  "generated_at": "2026-12-26T06:48:02+09:00",
   "day": "2026-12-26",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4696,7 +4696,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-26T06:39:46+09:00",
+  "generated_at": "2026-12-26T06:48:02+09:00",
   "day": "2026-12-26",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
