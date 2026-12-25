@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-25T23:51:29+09:00",
- "day": "2026-12-25",
+ "generated_at": "2026-12-26T00:04:39+09:00",
+ "day": "2026-12-26",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
  "policy_2026_12_24": {
@@ -96,21 +96,21 @@
  },
  "summary": {
   "echoes": 10,
-  "primary_mode": 5,
-  "spillover_mode": 5,
+  "primary_mode": 7,
+  "spillover_mode": 3,
   "auth_live": 6,
   "auth_mixed": 1,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 17,
+  "today_published": 4,
   "today_safe_cap": 61,
-  "today_remaining": 44,
-  "today_cap_pct": 28,
-  "today_live_remaining": 3,
+  "today_remaining": 57,
+  "today_cap_pct": 7,
+  "today_live_remaining": 14,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
-  "total_published_unique": 198,
+  "total_published_unique": 201,
   "external_channels_total": 24,
   "external_channels_live": 11,
   "external_channels_queue_only": 7,
@@ -250,66 +250,66 @@
     {
      "key": "instagram",
      "label": "인스타그램(릴스)",
-     "used": 3,
+     "used": 1,
      "cap": 3,
-     "remain": 0,
+     "remain": 2,
      "auth": "live",
      "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 0,
+     "remain_live": 2,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
-     "next_at": "",
+     "state": "간격 대기",
+     "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+     "next_at": "2026-12-26T02:03+09:00",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
     },
     {
      "key": "facebook",
      "label": "페이스북",
-     "used": 6,
+     "used": 1,
      "cap": 6,
-     "remain": 0,
+     "remain": 5,
      "auth": "live",
      "auth_why": "자동 발행 가동(Facebook 페이지)",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 0,
+     "remain_live": 5,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
-     "next_at": "",
+     "state": "간격 대기",
+     "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+     "next_at": "2026-12-26T02:03+09:00",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
     },
     {
      "key": "tiktok",
      "label": "틱톡",
-     "used": 3,
+     "used": 1,
      "cap": 3,
-     "remain": 0,
+     "remain": 2,
      "auth": "live",
      "auth_why": "자동 발행 가동(TikTok(9:16) 초안함)",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 0,
+     "remain_live": 2,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
-     "next_at": "",
+     "state": "간격 대기",
+     "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+     "next_at": "2026-12-26T02:03+09:00",
      "exec": "피클(앱)",
      "owner_name": "나이트호크"
     }
    ],
    "field_budget": null,
-   "total_published": 123,
+   "total_published": 126,
    "total_label": "누적 공개 발행(고유 URL) — 유튜브·인스타·페북",
    "today_outputs": null,
    "today_outputs_label": "",
@@ -446,16 +446,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 13,
+   "today_published": 4,
    "daily_safe_cap": 16,
-   "cap_used_pct": 81,
-   "today_remaining_live": 3,
+   "cap_used_pct": 25,
+   "today_remaining_live": 12,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
    "active_mission": "엑셀 자동화+Notion 템플릿",
-   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 3건 남음 → 주임무 가동 중",
+   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 12건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -619,6 +619,27 @@
      "used": 0,
      "cap": 1,
      "remain": 1
+    },
+    {
+     "key": "instagram",
+     "label": "인스타그램(릴스)",
+     "used": 1,
+     "cap": 3,
+     "remain": 2
+    },
+    {
+     "key": "facebook",
+     "label": "페이스북",
+     "used": 1,
+     "cap": 6,
+     "remain": 5
+    },
+    {
+     "key": "tiktok",
+     "label": "틱톡",
+     "used": 1,
+     "cap": 3,
+     "remain": 2
     }
    ]
   },
@@ -636,9 +657,9 @@
     {
      "key": "contest",
      "label": "공모전 접수",
-     "used": 1,
+     "used": 0,
      "cap": 6,
-     "remain": 5,
+     "remain": 6,
      "auth": "queue_only",
      "auth_why": "대표 승인·서명 뒤 접수(자동 제출 금지)",
      "auth_basis": "기준표",
@@ -656,9 +677,9 @@
    ],
    "field_budget": {
     "key": "dawn",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 61,
    "total_label": "누적 출품 완료(제출 기준)",
@@ -781,16 +802,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 1,
+   "today_published": 0,
    "daily_safe_cap": 6,
-   "cap_used_pct": 17,
+   "cap_used_pct": 0,
    "today_remaining_live": 0,
    "auth_status": "queue_only",
    "auth_label": "1클릭 큐 대기",
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -1588,7 +1609,7 @@
       "title": "2025년 10월 9일",
       "views": 612,
       "likes": 1,
-      "age_days": 441,
+      "age_days": 442,
       "published_at": "2025-10-09T14:59:21Z",
       "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
       "verdict": "TRAFFIC_PROVEN",
@@ -1671,6 +1692,16 @@
       "why": "업로드 0일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
      },
      {
+      "channel": "youtube",
+      "no": 7,
+      "url": "https://youtu.be/uvnB0-6qj6I",
+      "title": "카카오 72%, 이게 진짜 다크초코 100g당 6,502원 [광고] #Shorts",
+      "views": null,
+      "age_days": null,
+      "verdict": "UNMEASURED",
+      "why": "통계 매칭 없음"
+     },
+     {
       "channel": "instagram",
       "no": 1,
       "url": "https://www.instagram.com/reel/DhO94ncuCqJ/",
@@ -1709,9 +1740,9 @@
     {
      "key": "email",
      "label": "제안·회신 메일",
-     "used": 1,
+     "used": 0,
      "cap": 3,
-     "remain": 2,
+     "remain": 3,
      "auth": "queue_only",
      "auth_why": "대표 승인 뒤 발송",
      "auth_basis": "기준표",
@@ -1729,17 +1760,17 @@
    ],
    "field_budget": {
     "key": "daebbang",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 0,
    "total_label": "누적 B2B 리드",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(대빵)",
    "backlog": 0,
    "backlog_label": "대빵 대기 카드",
-   "note": "오늘 생산 6/6 · 발행 0 · 목록 0 · B2B 리드 0",
+   "note": "오늘 생산 1/6 · 발행 0 · 목록 0 · B2B 리드 0",
    "evidence": [
     "b2b-leads.json",
     "app-count.json",
@@ -1855,16 +1886,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 1,
+   "today_published": 0,
    "daily_safe_cap": 3,
-   "cap_used_pct": 33,
+   "cap_used_pct": 0,
    "today_remaining_live": 0,
    "auth_status": "queue_only",
    "auth_label": "1클릭 큐 대기",
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -2022,17 +2053,17 @@
    "channels_measured": [],
    "field_budget": {
     "key": "faith",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 19,
    "total_label": "누적 조달 기회(이 저장소 반영분)",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(믿음)",
    "backlog": 16,
    "backlog_label": "미검수 조달 기회",
-   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 6/6 · 발행 2",
+   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 1/6 · 발행 0",
    "evidence": [
     "revenue-centers.json",
     "app-count.json",
@@ -2154,10 +2185,10 @@
    "today_remaining_live": 0,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
-   "active_mode": "secondary_spillover",
-   "mode_label": "부가임무 자동 전환",
-   "active_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
-   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "active_mode": "primary",
+   "mode_label": "주임무 가동 중",
+   "active_mission": "SNS 콘텐츠팩+쇼츠·릴스 대본(K3 연결)",
+   "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -2165,7 +2196,7 @@
      "mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
      "kind": "internal",
      "evidence": "data/opportunity-radar.json",
-     "state": "가동 중(자동 전환됨)"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 2,
@@ -2173,7 +2204,7 @@
      "mission": "2027 중기부·소셜벤처 요건 업데이트·증빙 체크리스트 갱신",
      "kind": "internal",
      "evidence": "data/revenue-centers.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 3,
@@ -2181,7 +2212,7 @@
      "mission": "타 에코 산출물 교차검수 — 팩트체크·보안·금칙어 0건 감사(믿음 AI)",
      "kind": "internal",
      "evidence": "data/three-gate.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
    "live_channels": 0,
@@ -2336,19 +2367,19 @@
     {
      "key": "cloudflare_pages",
      "label": "Cloudflare Pages(무료 정적 블로그)",
-     "used": 1,
+     "used": 0,
      "cap": 1,
-     "remain": 0,
+     "remain": 1,
      "auth": "live",
      "auth_why": "자동 발행 가동(가동)",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 0,
+     "remain_live": 1,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(Pages Direct Upload API)",
      "owner_name": "믿음"
@@ -2356,19 +2387,19 @@
     {
      "key": "devto",
      "label": "DEV.to",
-     "used": 1,
+     "used": 0,
      "cap": 1,
-     "remain": 0,
+     "remain": 1,
      "auth": "live",
      "auth_why": "자동 발행 가동(즉시 가동(키 불필요))",
      "auth_basis": "publish-adapters.json",
      "live": true,
-     "remain_live": 0,
+     "remain_live": 1,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-     "state": "상한 도달",
-     "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+     "state": "가동 중",
+     "blocked_reason": "",
      "next_at": "",
      "exec": "자동(API)",
      "owner_name": "믿음"
@@ -2576,17 +2607,17 @@
    ],
    "field_budget": {
     "key": "nighthawk",
-    "used": 6,
+    "used": 1,
     "limit": 6,
-    "remain": 0
+    "remain": 5
    },
    "total_published": 69,
    "total_label": "누적 블로그·제휴 글(고유 URL)",
-   "today_outputs": 6,
+   "today_outputs": 1,
    "today_outputs_label": "오늘 생산 카드(나이트호크)",
-   "backlog": 5,
+   "backlog": 6,
    "backlog_label": "제휴 큐(Threads 1클릭·대기 카드)",
-   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 0건 · 오늘 생산 6/6",
+   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 1건 · 오늘 생산 1/6",
    "evidence": [
     "external-publish.json",
     "blogger-send.json",
@@ -2707,16 +2738,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 2,
+   "today_published": 0,
    "daily_safe_cap": 30,
-   "cap_used_pct": 7,
-   "today_remaining_live": 0,
+   "cap_used_pct": 0,
+   "today_remaining_live": 2,
    "auth_status": "mixed",
    "auth_label": "일부 자동 LIVE",
-   "active_mode": "secondary_spillover",
-   "mode_label": "부가임무 자동 전환",
-   "active_mission": "고전환 카피·후킹 변형(26후킹) 및 대가성 고지·`[광고]`·AI 생성 미디어 라벨·금칙어 자동 검수",
-   "reason": "주임무 여력 0건 — 일회성 덤프 중단 1곳(telegraph) · 1클릭 큐 대기 3곳(사람 손 대기) · 토큰 필요 6곳 · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "active_mode": "primary",
+   "mode_label": "주임무 가동 중",
+   "active_mission": "전자책+실용 PDF 가이드(K2 연결)",
+   "reason": "주임무 자동 LIVE 채널 3곳에 오늘 여력 2건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -2724,7 +2755,7 @@
      "mission": "고전환 카피·후킹 변형(26후킹) 및 대가성 고지·`[광고]`·AI 생성 미디어 라벨·금칙어 자동 검수",
      "kind": "internal",
      "evidence": "data/marketing-audit-checklist.json",
-     "state": "가동 중(자동 전환됨)"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 2,
@@ -2732,7 +2763,7 @@
      "mission": "신규 상품 큐 발굴 — 쿠팡·해외 제휴 상품 비교표·후보 갱신",
      "kind": "internal",
      "evidence": "data/pending-publish.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     },
     {
      "rank": 3,
@@ -2740,7 +2771,7 @@
      "mission": "B2B 리드·지역업체 제휴 제안 후보 발굴(발송은 대표 승인 뒤)",
      "kind": "internal",
      "evidence": "data/b2b-leads.json",
-     "state": "대기"
+     "state": "대기(주임무 상한 시 자동 전환)"
     }
    ],
    "live_channels": 3,
@@ -2861,7 +2892,22 @@
    },
    "blocker": "전자책: A등급(5조건 충족) 판매처 0/3곳 — 비A등급 0곳은 세지 않음",
    "next_action": "병렬 실측 작업(data/verified-storefronts.json)으로 A등급 판매처 3곳 확보 전까지 전자책 자동 생산 중단 — 이미 열린 채널(유튜브·블로그·제휴·Gumroad/Payhip 등)의 고품질 소량 꾸준 발행은 계속",
-   "live_remaining_channels": []
+   "live_remaining_channels": [
+    {
+     "key": "cloudflare_pages",
+     "label": "Cloudflare Pages(무료 정적 블로그)",
+     "used": 0,
+     "cap": 1,
+     "remain": 1
+    },
+    {
+     "key": "devto",
+     "label": "DEV.to",
+     "used": 0,
+     "cap": 1,
+     "remain": 1
+    }
+   ]
   },
   {
    "echo_no": 8,
@@ -3811,20 +3857,20 @@
   {
    "key": "instagram",
    "label": "인스타그램(릴스)",
-   "used": 3,
+   "used": 1,
    "cap": 3,
-   "remain": 0,
+   "remain": 2,
    "auth": "live",
    "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 0,
+   "remain_live": 2,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
-   "next_at": "",
+   "state": "간격 대기",
+   "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+   "next_at": "2026-12-26T02:03+09:00",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -3833,20 +3879,20 @@
   {
    "key": "facebook",
    "label": "페이스북",
-   "used": 6,
+   "used": 1,
    "cap": 6,
-   "remain": 0,
+   "remain": 5,
    "auth": "live",
    "auth_why": "자동 발행 가동(Facebook 페이지)",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 0,
+   "remain_live": 5,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
-   "next_at": "",
+   "state": "간격 대기",
+   "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+   "next_at": "2026-12-26T02:03+09:00",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -3855,20 +3901,20 @@
   {
    "key": "tiktok",
    "label": "틱톡",
-   "used": 3,
+   "used": 1,
    "cap": 3,
-   "remain": 0,
+   "remain": 2,
    "auth": "live",
    "auth_why": "자동 발행 가동(TikTok(9:16) 초안함)",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 0,
+   "remain_live": 2,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(3/3건) — 내일 다시",
-   "next_at": "",
+   "state": "간격 대기",
+   "blocked_reason": "간격 대기 — 02:03 이후 가능(최소 120분)",
+   "next_at": "2026-12-26T02:03+09:00",
    "exec": "피클(앱)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -3877,9 +3923,9 @@
   {
    "key": "contest",
    "label": "공모전 접수",
-   "used": 1,
+   "used": 0,
    "cap": 6,
-   "remain": 5,
+   "remain": 6,
    "auth": "queue_only",
    "auth_why": "대표 승인·서명 뒤 접수(자동 제출 금지)",
    "auth_basis": "기준표",
@@ -3943,9 +3989,9 @@
   {
    "key": "email",
    "label": "제안·회신 메일",
-   "used": 1,
+   "used": 0,
    "cap": 3,
-   "remain": 2,
+   "remain": 3,
    "auth": "queue_only",
    "auth_why": "대표 승인 뒤 발송",
    "auth_basis": "기준표",
@@ -3987,19 +4033,19 @@
   {
    "key": "cloudflare_pages",
    "label": "Cloudflare Pages(무료 정적 블로그)",
-   "used": 1,
+   "used": 0,
    "cap": 1,
-   "remain": 0,
+   "remain": 1,
    "auth": "live",
    "auth_why": "자동 발행 가동(가동)",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 0,
+   "remain_live": 1,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(Pages Direct Upload API)",
    "owner_name": "믿음",
@@ -4009,19 +4055,19 @@
   {
    "key": "devto",
    "label": "DEV.to",
-   "used": 1,
+   "used": 0,
    "cap": 1,
-   "remain": 0,
+   "remain": 1,
    "auth": "live",
    "auth_why": "자동 발행 가동(즉시 가동(키 불필요))",
    "auth_basis": "publish-adapters.json",
    "live": true,
-   "remain_live": 0,
+   "remain_live": 1,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-   "state": "상한 도달",
-   "blocked_reason": "오늘 상한 도달(1/1건) — 내일 다시",
+   "state": "가동 중",
+   "blocked_reason": "",
    "next_at": "",
    "exec": "자동(API)",
    "owner_name": "믿음",
@@ -4253,7 +4299,7 @@
   {
    "echo_no": 2,
    "echo_name": "에코 2호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "next_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)"
   },
   {
@@ -4265,20 +4311,8 @@
   {
    "echo_no": 5,
    "echo_name": "에코 5호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
    "next_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)"
-  },
-  {
-   "echo_no": 6,
-   "echo_name": "에코 6호",
-   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
-   "next_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)"
-  },
-  {
-   "echo_no": 7,
-   "echo_name": "에코 7호",
-   "reason": "주임무 여력 0건 — 일회성 덤프 중단 1곳(telegraph) · 1클릭 큐 대기 3곳(사람 손 대기) · 토큰 필요 6곳 · 생산 예산 6/6 도달 → 부가임무 자동 전환",
-   "next_mission": "고전환 카피·후킹 변형(26후킹) 및 대가성 고지·`[광고]`·AI 생성 미디어 라벨·금칙어 자동 검수"
   }
  ],
  "unconnected": [
@@ -4518,8 +4552,8 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T23:51:29+09:00",
-  "day": "2026-12-25",
+  "generated_at": "2026-12-26T00:04:39+09:00",
+  "day": "2026-12-26",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
   "a_grade_definition": "로그인+판매자승인+등록+결제+정산 5조건 모두 충족",
@@ -4669,8 +4703,8 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T23:51:29+09:00",
-  "day": "2026-12-25",
+  "generated_at": "2026-12-26T00:04:39+09:00",
+  "day": "2026-12-26",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
    "youtube": 14,
@@ -4805,7 +4839,7 @@
     "title": "2025년 10월 9일",
     "views": 612,
     "likes": 1,
-    "age_days": 441,
+    "age_days": 442,
     "published_at": "2025-10-09T14:59:21Z",
     "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
     "verdict": "TRAFFIC_PROVEN",
@@ -5047,6 +5081,16 @@
     "age_days": 0,
     "verdict": "WARMING_UP",
     "why": "업로드 0일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
+   },
+   {
+    "channel": "youtube",
+    "no": 7,
+    "url": "https://youtu.be/uvnB0-6qj6I",
+    "title": "카카오 72%, 이게 진짜 다크초코 100g당 6,502원 [광고] #Shorts",
+    "views": null,
+    "age_days": null,
+    "verdict": "UNMEASURED",
+    "why": "통계 매칭 없음"
    },
    {
     "channel": "instagram",
