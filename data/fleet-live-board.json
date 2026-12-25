@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-25T17:21:45+09:00",
+ "generated_at": "2026-12-25T17:31:54+09:00",
  "day": "2026-12-25",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -134,12 +134,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6406,
+  "traffic_views": 6384,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
   "optimize_and_continue": 5,
-  "warming_up": 14,
+  "warming_up": 15,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -1554,7 +1554,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6406,
+     "views": 6384,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1562,9 +1562,9 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 61,
+     "TRAFFIC_PROVEN": 62,
      "OPTIMIZE_AND_CONTINUE": 5,
-     "WARMING_UP": 14,
+     "WARMING_UP": 15,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
@@ -4485,7 +4485,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6406,
+      "views": 6384,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4493,9 +4493,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 61,
+      "TRAFFIC_PROVEN": 62,
       "OPTIMIZE_AND_CONTINUE": 5,
-      "WARMING_UP": 14,
+      "WARMING_UP": 15,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4518,7 +4518,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T17:21:45+09:00",
+  "generated_at": "2026-12-25T17:31:54+09:00",
   "day": "2026-12-25",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4669,7 +4669,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-25T17:21:45+09:00",
+  "generated_at": "2026-12-25T17:31:54+09:00",
   "day": "2026-12-25",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4683,7 +4683,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6406,
+    "value": 6384,
     "passed": true,
     "note": ""
    },
@@ -4725,7 +4725,7 @@
    }
   ],
   "actual": {
-   "views": 6406,
+   "views": 6384,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4737,17 +4737,17 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 61,
+   "TRAFFIC_PROVEN": 62,
    "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 14,
+   "WARMING_UP": 15,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
   "channel_rollups": [
    {
     "channel": "maeum",
-    "assets": 18,
-    "views": 2473,
+    "assets": 19,
+    "views": 2479,
     "likes": 5,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
@@ -4767,8 +4767,8 @@
    {
     "channel": "happytree_music",
     "assets": 25,
-    "views": 1413,
-    "likes": 147,
+    "views": 1336,
+    "likes": 134,
     "max_views": 612,
     "top_title": "2025년 10월 9일",
     "top_url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
@@ -4776,8 +4776,8 @@
    },
    {
     "channel": "elysian",
-    "assets": 14,
-    "views": 1096,
+    "assets": 15,
+    "views": 1145,
     "likes": 54,
     "max_views": 459,
     "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
@@ -4958,7 +4958,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 14,
+  "warming_up_count": 15,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5075,7 +5075,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6406,
+    "value": 6384,
     "passed": true,
     "note": ""
    },
@@ -5120,7 +5120,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6406,
+   "views": 6384,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5128,9 +5128,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 61,
+   "TRAFFIC_PROVEN": 62,
    "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 14,
+   "WARMING_UP": 15,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
