@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T00:03:45+09:00",
+ "updated_at": "2026-12-26T00:12:04+09:00",
  "day": "2026-12-26",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -9,12 +9,12 @@
    "label": "Cloudflare Pages(무료 정적 블로그)",
    "daily": 1,
    "gap_min": 120,
-   "used": 0,
-   "remain": 1,
+   "used": 1,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -30,12 +30,12 @@
    "label": "DEV.to",
    "daily": 1,
    "gap_min": 120,
-   "used": 0,
-   "remain": 1,
+   "used": 1,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -93,12 +93,12 @@
    "label": "유튜브(쇼츠 포함)",
    "daily": 1,
    "gap_min": 240,
-   "used": 0,
-   "remain": 1,
+   "used": 1,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 2,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -219,12 +219,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 0,
-   "remain": 3,
+   "used": 1,
+   "remain": 2,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:03",
+   "blocked": "간격 대기 — 02:03 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {
@@ -265,12 +265,12 @@
    "label": "틱톡",
    "daily": 3,
    "gap_min": 120,
-   "used": 0,
-   "remain": 3,
+   "used": 1,
+   "remain": 2,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:03",
+   "blocked": "간격 대기 — 02:03 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -454,12 +454,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 0,
-   "remain": 6,
+   "used": 2,
+   "remain": 4,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:07",
+   "blocked": "간격 대기 — 02:07 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -541,7 +541,7 @@
    "name": "믿음",
    "emoji": "🤖",
    "channels": 9,
-   "used": 0,
+   "used": 2,
    "daily": 14
   },
   {
@@ -549,7 +549,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 0,
+   "used": 5,
    "daily": 32
   },
   {
@@ -576,7 +576,7 @@
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 0,
+ "today_used": 7,
  "today_cap": 61,
  "channels": 23,
  "paused_channels": [
@@ -585,6 +585,48 @@
  "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 는 고품질 1/일 유지(08:11 보정)",
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-26T00:11:46+09:00",
+   "key": "cloudflare_pages",
+   "id": "pr-pd-rent-settle-12260002",
+   "url": "https://moneyarchivelab.pages.dev/p/20261226-36510527"
+  },
+  {
+   "at": "2026-12-26T00:11:42+09:00",
+   "key": "devto",
+   "id": "fb-yearend-tax-12260002",
+   "url": "https://dev.to/moneyarchivelab/yeonmaljeongsan-12weol-junbi-1weole-du-beon-ilhaji-anhneun-sunseo-380j"
+  },
+  {
+   "at": "2026-12-26T00:07:38+09:00",
+   "key": "facebook",
+   "id": "happytree_music:ht-02",
+   "url": "https://www.facebook.com/1507113559152434_122108774961581643"
+  },
+  {
+   "at": "2026-12-26T00:03:43+09:00",
+   "key": "youtube",
+   "id": "coupang-reel:07",
+   "url": "https://youtu.be/uvnB0-6qj6I"
+  },
+  {
+   "at": "2026-12-26T00:03:41+09:00",
+   "key": "tiktok",
+   "id": "omni-ytc-happytree-music-ht-08-cyi7dz9vlfw",
+   "url": ""
+  },
+  {
+   "at": "2026-12-26T00:03:23+09:00",
+   "key": "facebook",
+   "id": "omni-ytc-happytree-music-ht-08-cyi7dz9vlfw",
+   "url": "https://www.facebook.com/1507113559152434_122108774091581643"
+  },
+  {
+   "at": "2026-12-26T00:03:16+09:00",
+   "key": "instagram",
+   "id": "omni-ytc-happytree-music-ht-08-cyi7dz9vlfw",
+   "url": "https://www.instagram.com/reel/DhYDdV2AXZc/"
+  },
   {
    "at": "2026-12-25T08:34:18+09:00",
    "key": "facebook",
@@ -614,48 +656,6 @@
    "key": "instagram",
    "id": "coupang-reel:02",
    "url": "https://www.instagram.com/reel/DhV7YvVI8vk/"
-  },
-  {
-   "at": "2026-12-25T04:13:35+09:00",
-   "key": "tiktok",
-   "id": "omni-ytc-happytree-music-ht-03-zbsfybbm93q",
-   "url": ""
-  },
-  {
-   "at": "2026-12-25T02:15:31+09:00",
-   "key": "facebook",
-   "id": "elysian:ely-02",
-   "url": "https://www.facebook.com/1507113559152434_122108432793581643"
-  },
-  {
-   "at": "2026-12-25T02:09:13+09:00",
-   "key": "facebook",
-   "id": "omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk",
-   "url": "https://www.facebook.com/1507113559152434_122108431185581643"
-  },
-  {
-   "at": "2026-12-25T02:09:02+09:00",
-   "key": "instagram",
-   "id": "omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk",
-   "url": "https://www.instagram.com/reel/DhVtCE6Bd4n/"
-  },
-  {
-   "at": "2026-12-25T00:23:04+09:00",
-   "key": "cloudflare_pages",
-   "id": "pr-pd-prompt-100-12250010",
-   "url": "https://moneyarchivelab.pages.dev/p/20261225-8f46c036"
-  },
-  {
-   "at": "2026-12-25T00:23:00+09:00",
-   "key": "devto",
-   "id": "fb-contest-package-12250010",
-   "url": "https://dev.to/moneyarchivelab/gongmojeon-culpum-paekiji-baejeompyoreul-ilgeumyeon-junbi-sunseoga-boinda-1e9c"
-  },
-  {
-   "at": "2026-12-25T00:11:17+09:00",
-   "key": "youtube",
-   "id": "coupang-reel:06",
-   "url": "https://youtu.be/lYnmXEI2-e0"
   }
  ]
 }
