@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T00:32:39+09:00",
+ "updated_at": "2026-12-26T00:42:06+09:00",
  "run": {
-  "id": "51806954036",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51806954036",
+  "id": "51808197322",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51808197322",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,42 +13,14 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 0,
+  "attempted": 0,
+  "repaired": 0,
   "promoted": 0,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
- "attempts": [
-  {
-   "id": "pp-20261226-0003-coup-0-12260002",
-   "title": "큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 리필 호환(전용 펌프 필요 여부)부터 확인하는 구매 기준 3가지",
-   "before": 90,
-   "after": 94,
-   "retries": 4,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 93→95"
-   ],
-   "missing": [
-    "본문 1200자 미만(1105자)"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "groq-gptoss-20b",
-    "critic_engine": "gemini-flash-lite-latest",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 93,
-    "score_after": 95,
-    "gain": 2,
-    "revised": true,
-    "ms": 88265
-   }
-  }
- ],
+ "attempts": [],
  "open": [],
  "closed": [
   {
@@ -456,5 +428,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 88.3
+ "secs": 0.0
 }
