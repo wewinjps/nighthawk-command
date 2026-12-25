@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-26T00:03:43+09:00 · 대기 78건 (최근 40건 표시)
+- 갱신: 2026-12-25T22:17:45+09:00 · 대기 72건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,6 +117,28 @@
 
 ## X(트위터)
 
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### You don't have to be fast
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+You don't have to be fast
+
+#sleepmusic #ambient #calmmusic
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-01-ztfj3f-esms.mp4
@@ -205,29 +227,29 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-### 작은 방, 큰 평온
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-작은 방, 큰 평온
-
-#Shorts #slowliving #calm
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### This Elevator Has a Floor 13 — AI Mystery Short
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-This Elevator Has a Floor 13 — AI Mystery Short
-
-#mystery #twist #storytime
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ## Threads
+
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼 #심리학
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### You don't have to be fast
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+You don't have to be fast
+
+#sleepmusic #ambient #calmmusic #focusmusic
+전체 링크: https://litt.ly/moneyarchivelab
+```
 
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://www.threads.net/
@@ -317,29 +339,31 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-### 작은 방, 큰 평온
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
-```
-작은 방, 큰 평온
-
-#Shorts #slowliving #calm #home
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### This Elevator Has a Floor 13 — AI Mystery Short
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
-```
-This Elevator Has a Floor 13 — AI Mystery Short
-
-#mystery #twist #storytime #cliffhanger
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ## Pinterest 핀(9:16)
+
+### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
+
+#Shorts #생각에관한생각 #대니얼카너먼 #심리학 #독서 #책추천 #인간관계 #북스타그램 #책요약 #booktok
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### You don't have to be fast
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+You don't have to be fast
+
+#sleepmusic #ambient #calmmusic #focusmusic #healing #shorts #수면음악 #힐링음악 #ambientmusic #relaxing
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
 
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -437,138 +461,113 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-### 작은 방, 큰 평온
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
-```
-작은 방, 큰 평온
-
-#Shorts #slowliving #calm #home #minimalism #happytreemusic #sleepmusic #수면음악 #힐링음악 #ambientmusic
-홈: https://wewinjps.github.io/nighthawk-command
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### This Elevator Has a Floor 13 — AI Mystery Short
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
-```
-This Elevator Has a Floor 13 — AI Mystery Short
-
-#mystery #twist #storytime #cliffhanger #unexplained #AIShorts #Shorts #수면음악 #힐링음악 #sleepmusic
-홈: https://wewinjps.github.io/nighthawk-command
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-
 <!-- THREADS-AFFILIATE:START -->
-## 🧵 Threads 제휴 1클릭 큐 — 2026-12-25 (오늘 5세트)
+## 🧵 Threads 제휴 1클릭 큐 — 2026-12-26 (오늘 5세트)
 
 - 모드: 📋 1클릭 큐 — THREADS_ACCESS_TOKEN·THREADS_USER_ID 연결 시 100% 무인 게시
 - 상세 보드: `data/threads-affiliate-queue.md` · 게시 화면: https://www.threads.net/
 - 방법: 아래 블록의 본문을 붙여넣어 게시 → 같은 글의 첫 댓글에 '— 첫 댓글 —' 아래를 붙여넣기(링크·대가성 고지 포함).
 
-### 1. [쿠팡파트너스] 리세스 피넛 버터 컵 밀크 초콜릿, 297g — 대기
-- 링크(첫 댓글): https://link.coupang.com/a/jowmsPPwFE · 게시 화면: https://www.threads.net/
+### 1. [쿠팡파트너스] 일본과자 메이지 초콜릿 카카오 72% 대용량팩, 225g — 대기
+- 링크(첫 댓글): https://link.coupang.com/a/jowoUy4RW0 · 게시 화면: https://www.threads.net/
 ```
-리세스 297g, 100g당 얼마인지 아세요?
+카카오 72%, 숫자가 높으면 무작정 좋을까요?
 
-가격표 숫자보다 단가·표기가 먼저 보여야 총액이 안 새어 나갑니다.
+같은 가격대라도 총액이 갈리는 건 이 세 줄을 안 봤기 때문입니다.
 
+· 카카오 함량 표기
 · 100g당 단가
 · 원재료·알레르기 표기
+
+표기 가격: 14,630원(20% · 정가 18,290원) · 가격은 상품 페이지 기준 · 링크는 첫 댓글에
+
+#광고 #쿠팡파트너스
+
+— 첫 댓글 —
+🔗 상품 링크 → https://link.coupang.com/a/jowoUy4RW0
+가격·배송·구성은 상품 페이지 기준이며 달라질 수 있습니다.
+이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+```
+
+### 2. [쿠팡파트너스] AGF 조금 사치스러운 커피점 스페셜 블랜드, 80g — 대기
+- 링크(첫 댓글): https://link.coupang.com/a/jov7iUlI8O · 게시 화면: https://www.threads.net/
+```
+이름이 특이한 커피, 맛보다 먼저 볼 것은
+
+같은 가격대라도 총액이 갈리는 건 이 세 줄을 안 봤기 때문입니다.
+
+· 원두 종류·배전도 표기
+· 총 중량
 · 소비기한
 
-표기 가격: 14,560원(5% · 정가 15,330원) · 가격·구성은 상품 페이지 기준 · 링크는 첫 댓글에
+표기 가격: 11,150원(10% · 정가 12,390원) · 가격은 상품 페이지 기준 · 링크는 첫 댓글에
 
 #광고 #쿠팡파트너스
 
 — 첫 댓글 —
-🔗 상품 링크 → https://link.coupang.com/a/jowmsPPwFE
+🔗 상품 링크 → https://link.coupang.com/a/jov7iUlI8O
 가격·배송·구성은 상품 페이지 기준이며 달라질 수 있습니다.
 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 ```
 
-### 2. [쿠팡파트너스] 큐큣토 내추럴 데이즈 + 주방세제 리필용, 1.25L, 2개 — 대기
-- 링크(첫 댓글): https://link.coupang.com/a/jokGHLpRtc · 게시 화면: https://www.threads.net/
+### 3. [Gumroad 고서 오디오북] 명상록 — Meditations 정선 완역·해설 (PDF+EPUB+오디오북) — 대기
+- 링크(첫 댓글): https://moneyarchivelab.gumroad.com/l/meditations-korean · 게시 화면: https://www.threads.net/
 ```
-주방세제, 국내 거랑 뭐가 다르길래 직구할까요?
+흔들리는 순간 꺼내 볼 문장이 없다면 — 전장에서 쓴 12권의 노트.
 
-가격표 숫자보다 단가·표기가 먼저 보여야 총액이 안 새어 나갑니다.
+마르쿠스 아우렐리우스가 전장에서 자기만을 위해 쓴 12권의 기록입니다.
 
-· 리필 호환(전용 펌프 필요 여부)
-· 향·성분 표기
-· 1L당 단가
-
-표기 가격: 13,390원(33% · 정가 19,990원) (2026-12-14 쿠팡 화면 기준) · 가격·구성은 상품 페이지 기준 · 링크는 첫 댓글에
-
-#광고 #쿠팡파트너스
-
-— 첫 댓글 —
-🔗 상품 링크 → https://link.coupang.com/a/jokGHLpRtc
-가격·배송·구성은 상품 페이지 기준이며 달라질 수 있습니다.
-이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-```
-
-### 3. [Gumroad 고서 오디오북] 월든 — Walden 정선 완역·해설 (PDF+EPUB+오디오북) — 대기
-- 링크(첫 댓글): https://moneyarchivelab.gumroad.com/l/walden-korean · 게시 화면: https://www.threads.net/
-```
-바쁜 주에 독서를 포기했다면, 월든을 69분 오디오북으로 만나보세요.
-
-소로가 월든 호숫가에서 혼자 보낸 2년 2개월의 기록입니다.
-
-· 원서 18장 핵심 문단을 옮긴 정선 완역 + 장마다 실전 해설
-· 54쪽 PDF·EPUB + 자연 성우 오디오북 24트랙(약 69분)
+· 핵심 단락을 옮긴 정선 완역 + 권마다 실전 해설
+· 42쪽 PDF·EPUB + 자연 성우 오디오북 18트랙(약 70분)
 · 원문 대조 24문장 · 4주 실천 노트 28문항 수록
 
 판매 링크는 첫 댓글에 · $9
 
-#광고 #월든 #소로 #고전 #오디오북
+#광고 #명상록 #스토아 #고전 #오디오북
 
 — 첫 댓글 —
-🔗 월든 구매 페이지 → https://moneyarchivelab.gumroad.com/l/walden-korean
+🔗 명상록 구매 페이지 → https://moneyarchivelab.gumroad.com/l/meditations-korean
 ※ 자사 상품 판매 링크가 포함된 광고입니다(대가성 수수료 없음).
 $9 · 결제 즉시 다운로드.
 ```
 
-### 4. [마트팝 프로] 마트팝 프로 — 매장 가격표·POP 스튜디오 — 대기
-- 링크(첫 댓글): https://wewinjps.github.io/mart-pop-studio/ · 게시 화면: https://www.threads.net/
+### 4. [돈줄스캐너] 돈줄스캐너 — 무료 주식분석기 — 대기
+- 링크(첫 댓글): https://wewinjps.github.io/donjul-scanner/ · 게시 화면: https://www.threads.net/
 ```
-오늘 들어온 특가, 가격표 뽑느라 저녁 다 보내고 있다면.
+종목 지표를 빨강·파랑 두 가지 색으로만 표시한다면 어떨까요?
 
-마트팝 프로는 마트 이름·품목명·판매가가 가장 크게 나오는 가격표·POP 스튜디오입니다.
+돈줄스캐너는 돈이 흐르는 줄을 먼저 읽는 무료 주식분석기입니다.
 
-· 가격 강조 틀 + 초신선 실사 사진
-· 일러스트 배경 틀 6종 · 카톡 전단지까지
-· 매장 POP는 1MB 이하 초고화질 JPEG
-· 0원 · 결제 정보 입력 없음
+· 실시간 스캔 — 모멘텀·수급·기술적 지표를 한 화면에
+· 4대 점수와 차트·기업 재무를 종목별로
+· 빨강(모멘텀·돌파 관찰) / 파랑(과열·이탈 주의)으로만 표시
+· 결제·구독·광고 없는 0원
 
-오늘의 특가를 오늘 바로 붙여야 할 때 쓰세요.
+※ 참고용 정보이며 투자 권유가 아닙니다. 모든 판단과 책임은 이용자 본인에게 있습니다.
 
-#마트 #POP #가격표
+#무료도구 #주식분석
 
 — 첫 댓글 —
-🔗 마트팝 프로 무료로 열기 → https://wewinjps.github.io/mart-pop-studio/
-※ 자사 무료 도구 안내입니다(대가성 수수료 없음). 0원 · 결제 정보 입력 없음.
+🔗 돈줄스캐너 무료로 열기 → https://wewinjps.github.io/donjul-scanner/
+※ 자사 무료 도구 안내입니다(대가성 수수료 없음). 참고용 정보이며 투자 권유가 아닙니다.
 ```
 
-### 5. [무료 웹툴] 알바 인건비 계산기 — 무료 웹툴 — 대기
+### 5. [무료 웹툴] 카드·플랫폼 수수료 정산 계산기 — 무료 웹툴 — 대기
 - 링크(첫 댓글): https://wewinjps.github.io/nighthawk-command/live-tools/index.html · 게시 화면: https://www.threads.net/
 ```
-알바생과 사장님 모두 같은 공식으로 인건비를 계산해 보세요.
+카드 결제 후 실제 입금액, 수수료 부가세까지 뺀 값인가요?
 
-알바 인건비 계산기 — 머니아카이브랩 무료 계산기·가이드 18종 중 하나입니다.
+카드·플랫폼 수수료 정산 계산기 — 머니아카이브랩 무료 계산기·가이드 18종 중 하나입니다.
 
-· 시급·근무시간으로 주 급여·주휴수당·월 예상·사업주 부담을 계산
+· 결제액과 수수료율로 실입금액을 계산(수수료 부가세 반영 실수수료율 포함)
 · 무료 · 설치 없이 브라우저에서 바로
 
-근로계약서 쓰기 전에 확인해 보세요.
+정산 대조할 때 써보세요.
 
-#주휴수당 #인건비
+#수수료정산 #무료계산기
 
 — 첫 댓글 —
-🔗 알바 인건비 계산기 무료로 쓰기 → https://wewinjps.github.io/nighthawk-command/live-tools/index.html
+🔗 카드·플랫폼 수수료 정산 계산기 무료로 쓰기 → https://wewinjps.github.io/nighthawk-command/live-tools/index.html
 ※ 자사 무료 도구 안내입니다(대가성 수수료 없음). 설치 없이 브라우저에서 바로 계산합니다.
 ```
 
