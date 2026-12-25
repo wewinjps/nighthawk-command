@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T07:00:55+09:00",
+ "updated_at": "2026-12-26T07:12:13+09:00",
  "run": {
-  "id": "51853844409",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51853844409",
+  "id": "51855005985",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51855005985",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -24,42 +24,35 @@
   {
    "id": "pp-20261226-0420-affi-0-12260149",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 92,
-   "after": 88,
-   "retries": 1,
+   "before": 88,
+   "after": 75,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 98→98"
+    "창작 리라이팅(66→79)"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "본문 1200자 미만(1039자)",
+    "소제목·단계 구분 없음",
+    "본문 안 링크 없음(주소를 입혀야 합니다)",
+    "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 98,
-    "score_after": 98,
-    "gain": 0,
-    "revised": true,
-    "ms": 14157
-   }
+   "ensemble": {}
   }
  ],
  "open": [
   {
    "id": "pp-20261226-0420-affi-0-12260149",
-   "after": 88,
-   "retries": 1,
+   "after": 75,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "본문 1200자 미만(1039자)",
+    "소제목·단계 구분 없음",
+    "본문 안 링크 없음(주소를 입혀야 합니다)",
+    "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
    ],
-   "why": "제휴 포맷 미달 — 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "본문 1200자 미만(1039자), 소제목·단계 구분 없음, 본문 안 링크 없음(주소를 입혀야 합니다), 제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), 누구에게 맞고 누구"
   }
  ],
  "closed": [
@@ -414,7 +407,7 @@
   "pp-20261226-0310-affi-0-12260149": 2,
   "pp-20261226-0338-affi-0-12260149": 3,
   "pp-20261226-0366-affi-0-12260149": 5,
-  "pp-20261226-0420-affi-0-12260149": 1
+  "pp-20261226-0420-affi-0-12260149": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -443,9 +436,9 @@
    "last": "2026-12-16T02:10:02+09:00"
   },
   "소제목·단계 구분 없음": {
-   "count": 21,
+   "count": 22,
    "first": "2026-12-17T07:09:06+09:00",
-   "last": "2026-12-24T19:11:54+09:00"
+   "last": "2026-12-26T07:12:13+09:00"
   },
   "본문 900자 미만": {
    "count": 20,
@@ -478,5 +471,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 14.2
+ "secs": 26.5
 }
