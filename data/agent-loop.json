@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T02:36:04+09:00",
+ "updated_at": "2026-12-26T02:42:27+09:00",
  "run": {
-  "id": "51821753703",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51821753703",
+  "id": "51822972187",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51822972187",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -13,43 +13,14 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 0,
+  "attempted": 0,
+  "repaired": 0,
   "promoted": 0,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
- "attempts": [
-  {
-   "id": "pp-20261226-0136-affi-0-12260149",
-   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 92,
-   "after": 88,
-   "retries": 3,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-35-flash-lite · 검증 gemini-31-flash-lite · 95→95"
-   ],
-   "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "gemini-35-flash-lite",
-    "verifier": "gemini-31-flash-lite",
-    "score_draft": 95,
-    "score_after": 95,
-    "gain": 0,
-    "revised": true,
-    "ms": 13785
-   }
-  }
- ],
+ "attempts": [],
  "open": [],
  "closed": [
   {
@@ -460,5 +431,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 13.9
+ "secs": 0.0
 }
