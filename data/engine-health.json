@@ -26,9 +26,9 @@
     "probe_at": "2026-12-13T07:15:12+09:00",
     "probe_ok": true,
     "probe_err": "",
-    "streak_fail": 8,
-    "cooldown_until": 1798146392.8140087,
-    "last_ok_at": "2026-12-24T03:30:09+09:00",
+    "streak_fail": 0,
+    "cooldown_until": 0,
+    "last_ok_at": "2026-12-26T00:04:31+09:00",
     "cooldown_why": "21600s + jitter",
     "bad400": 0
   },
@@ -40,11 +40,11 @@
     "streak_fail": 10,
     "cooldown_until": 1798120615.770578,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
-    "bad400": 28,
+    "bad400": 30,
     "cooldown_why": "45s + jitter",
-    "quarantine_until": 1798142322.1692302,
+    "quarantine_until": 0,
     "quarantine_why": "HTTP 400 반복 — 요청 형식·모델 오류로 지속 실패",
-    "quarantine_at": "2026-12-24T22:57:35+09:00"
+    "quarantine_at": "2026-12-26T00:04:37+09:00"
   },
   "gemini-35-flash-lite": {
     "probe_ms": 869,
@@ -289,24 +289,12 @@
   "provider:Cloudflare": {
     "cooldown_until": 1798243200.0,
     "why": "일일 무료한도 소진(429) — 리셋까지 제공사 전체 휴식",
-    "at": "2026-12-25T11:02:01+09:00",
+    "at": "2026-12-26T00:04:38+09:00",
     "resume_at": "2026-12-26T09:00:00+09:00"
   },
   "cf-llama31-8b": {
-    "streak_fail": 20,
-    "cooldown_until": 1798144351.3356535,
+    "streak_fail": 21,
+    "cooldown_until": 1798235785.2792456,
     "cooldown_why": "21600s + jitter"
-  },
-  "gemkey:2aa86258cbbe|gemini-flash-lite-latest": {
-    "cooldown_until": 1798185600.0,
-    "why": "이 프로젝트 키 한도 소진(429)",
-    "model": "gemini-flash-lite-latest",
-    "resume_at": "2026-12-25T17:00:00+09:00"
-  },
-  "gemkey:2aa86258cbbe|gemini-3.5-flash-lite": {
-    "cooldown_until": 1798185600.0,
-    "why": "이 프로젝트 키 한도 소진(429)",
-    "model": "gemini-3.5-flash-lite",
-    "resume_at": "2026-12-25T17:00:00+09:00"
   }
 }

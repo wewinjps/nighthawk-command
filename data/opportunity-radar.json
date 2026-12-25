@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "day": "2026-12-25",
- "generated_at": "2026-12-25T23:58:32+09:00",
+ "day": "2026-12-26",
+ "generated_at": "2026-12-26T00:04:38+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -26,17 +26,17 @@
  "by_app": {
   "새벽엔진": 4,
   "나이트호크": 2,
-  "dawn": 16,
+  "dawn": 15,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 4
+  "daebbang": 5
  },
  "field_remaining": {
-  "daebbang": 0,
-  "faith": 0,
-  "nighthawk": 0,
-  "dawn": 0
+  "daebbang": 5,
+  "faith": 5,
+  "nighthawk": 5,
+  "dawn": 5
  },
  "top": [
   {
@@ -180,6 +180,28 @@
    "risk": "스팸 방지: 1일 소량·수신거부 안내",
    "needs_signup": "없음",
    "score": 78
+  },
+  {
+   "id": "DW-17",
+   "kind": "work",
+   "app": "dawn",
+   "title": "글로벌 마이크로 그랜트 1건 — 지원서 초안(영문)",
+   "category": "grant",
+   "deadline_iso": "",
+   "value": 6750000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "그랜트 수주 · 단가/수수료 건별 $500~$5,000대 · 재단별 상이",
+   "action": "마감 임박 그랜트 3건 요강 확인 → 자격 1:1 대조 → 1건 지원서 초안(대표 승인 대기)",
+   "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
+   "needs_signup": "없음",
+   "score": 76
   },
   {
    "id": "redbutton-boardgame-2027",
@@ -378,26 +400,26 @@
    "score": 69
   },
   {
-   "id": "DW-17",
+   "id": "DW-18",
    "kind": "work",
    "app": "dawn",
-   "title": "글로벌 마이크로 그랜트 1건 — 지원서 초안(영문)",
-   "category": "grant",
+   "title": "크몽 외주 상품 1건 등록 — 'AI 전자책 제작 패키지'",
+   "category": "b2b_outreach",
    "deadline_iso": "",
-   "value": 6750000.0,
+   "value": 400000.0,
    "parts": {
-    "revenue": 35,
+    "revenue": 25,
     "demand": 14,
-    "automation": 10,
+    "automation": 12,
     "urgency": 7,
-    "freshness": 3
+    "freshness": 10
    },
    "penalty": 0,
-   "why": "그랜트 수주 · 단가/수수료 건별 $500~$5,000대 · 재단별 상이",
-   "action": "마감 임박 그랜트 3건 요강 확인 → 자격 1:1 대조 → 1건 지원서 초안(대표 승인 대기)",
-   "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
-   "needs_signup": "없음",
-   "score": 69
+   "why": "외주 판매 · 단가/수수료 ₩150,000~₩400,000 · 크몽 수수료 별도",
+   "action": "작업 범위·납기·수정 3회 확정 → 포트폴리오 3장 → 등록 폼 제출",
+   "risk": "1위·최저가·무제한 표현 금지",
+   "needs_signup": "무료가입",
+   "score": 68
   },
   {
    "id": "DB-26",
@@ -532,6 +554,28 @@
    "score": 63
   },
   {
+   "id": "DB-15",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "소상공인 SNS 콘텐츠 캘린더(월 30일 세트)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 12150.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "월간 콘텐츠 세트 판매 · 단가/수수료 $9 · Payhip 무료플랜 5%",
+   "action": "업종 1개(예: 베이커리) 30일 캘린더 + 캡션 예시 → Payhip 등록",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 63
+  },
+  {
    "id": "DB-06",
    "kind": "work",
    "app": "daebbang",
@@ -620,28 +664,6 @@
    "score": 61
   },
   {
-   "id": "DW-18",
-   "kind": "work",
-   "app": "dawn",
-   "title": "크몽 외주 상품 1건 등록 — 'AI 전자책 제작 패키지'",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 400000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "외주 판매 · 단가/수수료 ₩150,000~₩400,000 · 크몽 수수료 별도",
-   "action": "작업 범위·납기·수정 3회 확정 → 포트폴리오 3장 → 등록 폼 제출",
-   "risk": "1위·최저가·무제한 표현 금지",
-   "needs_signup": "무료가입",
-   "score": 61
-  },
-  {
    "id": "DW-21",
    "kind": "work",
    "app": "dawn",
@@ -662,28 +684,6 @@
    "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
    "needs_signup": "없음",
    "score": 61
-  },
-  {
-   "id": "DW-14",
-   "kind": "work",
-   "app": "dawn",
-   "title": "정부 창업지원사업 접수(2027)",
-   "category": "government",
-   "deadline_iso": "",
-   "value": 100000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 13,
-    "automation": 9,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 8,
-   "why": "지원금 · 단가/수수료 프로그램별 ₩3,000만~₩1억",
-   "action": "공고 모니터링 → 요건표·사업계획서 1건 작성",
-   "risk": "중복수혜·권리귀속 조항 확인",
-   "needs_signup": "승인심사",
-   "score": 59
   }
  ],
  "top_ids": [
@@ -694,6 +694,7 @@
   "comon-ai-game-2027",
   "doridang-content-contest-2027",
   "DW-13",
+  "DW-17",
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-09",
@@ -703,20 +704,19 @@
   "NH-11",
   "DW-07",
   "DW-03",
-  "DW-17",
+  "DW-18",
   "DB-26",
   "DW-01",
   "DW-08",
   "DW-23",
   "DW-10",
   "DB-33",
+  "DB-15",
   "DB-06",
   "DB-31",
   "DW-05",
   "DW-11",
-  "DW-18",
-  "DW-21",
-  "DW-14"
+  "DW-21"
  ],
- "updated_at": "2026-12-25T23:58:32+09:00"
+ "updated_at": "2026-12-26T00:04:38+09:00"
 }

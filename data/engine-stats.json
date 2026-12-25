@@ -26,12 +26,12 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 259,
+    "ok": 260,
     "fail": 1345,
-    "avg_ms": 2165,
-    "last_ok_at": "2026-12-24T16:43:05+09:00",
-    "success_rate": 0.161,
-    "last_at": "2026-12-24T23:12:42+09:00",
+    "avg_ms": 2163,
+    "last_ok_at": "2026-12-26T00:04:31+09:00",
+    "success_rate": 0.162,
+    "last_at": "2026-12-26T00:04:31+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
@@ -78,15 +78,15 @@
   },
   "gemini-flash-lite-latest": {
     "ok": 861,
-    "fail": 244,
+    "fail": 245,
     "avg_ms": 3221,
     "last_ok_at": "2026-12-25T02:01:22+09:00",
-    "success_rate": 0.779,
-    "last_at": "2026-12-25T02:01:22+09:00",
-    "last_error": "",
+    "success_rate": 0.778,
+    "last_at": "2026-12-26T00:04:37+09:00",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
-    "quality": "ok",
+    "quality": "같은 구절 되풀이",
     "resolved_at": "2026-12-24T08:53:38+09:00"
   },
   "gemini-36-flash": {

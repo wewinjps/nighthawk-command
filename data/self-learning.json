@@ -1,40 +1,40 @@
 {
   "schema": 1,
-  "at": "2026-12-25T00:02:25+09:00",
+  "at": "2026-12-26T00:04:38+09:00",
   "rule": "최근 호출 로그·상태판만 근거로 튜닝한다(지어낸 값 0건). 강등·격리·보관 포함.",
   "engines": [
     {
       "key": "gemini-flash-lite-latest",
-      "calls": 225,
-      "ok": 190,
-      "fail": 35,
+      "calls": 231,
+      "ok": 195,
+      "fail": 36,
       "rate": 0.844,
-      "p50_ms": 3194,
-      "p90_ms": 6318,
+      "p50_ms": 3133,
+      "p90_ms": 6137,
       "state": "양호",
       "top_reason": "HTTP 503 {'error': {'code': 503, 'messag"
     },
     {
       "key": "gemini-31-flash-lite",
-      "calls": 119,
-      "ok": 111,
-      "fail": 8,
-      "rate": 0.933,
-      "p50_ms": 3033,
+      "calls": 130,
+      "ok": 119,
+      "fail": 11,
+      "rate": 0.915,
+      "p50_ms": 2974,
       "p90_ms": 7846,
       "state": "양호",
       "top_reason": "HTTP 503 {'error': {'code': 503, 'messag"
     },
     {
       "key": "gemini-35-flash-lite",
-      "calls": 26,
-      "ok": 21,
-      "fail": 5,
-      "rate": 0.808,
-      "p50_ms": 2672,
-      "p90_ms": 7349,
+      "calls": 12,
+      "ok": 8,
+      "fail": 4,
+      "rate": 0.667,
+      "p50_ms": 6022,
+      "p90_ms": 38532,
       "state": "주의",
-      "top_reason": "같은 구절 되풀이"
+      "top_reason": "너무 짧음(436자)"
     },
     {
       "key": "gemini-36-flash",
@@ -49,35 +49,57 @@
     },
     {
       "key": "aurora-gateway",
-      "calls": 8,
-      "ok": 3,
+      "calls": 7,
+      "ok": 2,
       "fail": 5,
-      "rate": 0.375,
-      "p50_ms": 24630,
+      "rate": 0.286,
+      "p50_ms": 34362,
       "p90_ms": 34362,
       "state": "주의",
       "top_reason": "HTTP 0 TimeoutError: The read operation "
     },
     {
+      "key": "groq-gptoss-120b",
+      "calls": 2,
+      "ok": 1,
+      "fail": 1,
+      "rate": 0.5,
+      "p50_ms": 1887,
+      "p90_ms": 1887,
+      "state": "불안정",
+      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
+    },
+    {
+      "key": "groq-gptoss-safeguard",
+      "calls": 1,
+      "ok": 1,
+      "fail": 0,
+      "rate": 1.0,
+      "p50_ms": 1895,
+      "p90_ms": 1895,
+      "state": "불안정",
+      "top_reason": ""
+    },
+    {
       "key": "groq-gptoss-20b",
-      "calls": 5,
-      "ok": 2,
-      "fail": 3,
-      "rate": 0.4,
+      "calls": 2,
+      "ok": 1,
+      "fail": 1,
+      "rate": 0.5,
       "p50_ms": 961,
       "p90_ms": 961,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "openrouter-nemotron35-lightning",
-      "calls": 2,
+      "calls": 1,
       "ok": 0,
-      "fail": 2,
+      "fail": 1,
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
@@ -99,7 +121,7 @@
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "주의",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
@@ -110,19 +132,8 @@
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'errors': [{'message': \"AiErro"
-    },
-    {
-      "key": "groq-gptoss-120b",
-      "calls": 1,
-      "ok": 0,
-      "fail": 1,
-      "rate": 0.0,
-      "p50_ms": 0,
-      "p90_ms": 0,
-      "state": "쿨다운",
-      "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
       "key": "openrouter-auto-free",
@@ -132,7 +143,7 @@
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
@@ -154,7 +165,7 @@
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     },
     {
@@ -176,7 +187,7 @@
       "rate": 0.0,
       "p50_ms": 0,
       "p90_ms": 0,
-      "state": "쿨다운",
+      "state": "불안정",
       "top_reason": "HTTP 429 {'error': {'message': 'Rate lim"
     }
   ],
@@ -188,71 +199,71 @@
   "rank": [
     {
       "rank": 1,
-      "key": "gemini-31-flash-lite",
-      "speed_ms": 2773
+      "key": "groq-gptoss-20b",
+      "speed_ms": 961
     },
     {
       "rank": 2,
       "key": "gemini-flash-lite-latest",
-      "speed_ms": 4671
+      "speed_ms": 2988
     },
     {
       "rank": 3,
       "key": "gemini-35-flash-lite",
-      "speed_ms": 8175
+      "speed_ms": 8575
     },
     {
       "rank": 4,
+      "key": "gemini-31-flash-lite",
+      "speed_ms": 8443
+    },
+    {
+      "rank": 5,
+      "key": "groq-gptoss-120b",
+      "speed_ms": 1887
+    },
+    {
+      "rank": 6,
       "key": "gemini-36-flash",
       "speed_ms": 14099
     },
     {
-      "rank": 5,
-      "key": "aurora-gateway",
-      "speed_ms": 27342
-    },
-    {
-      "rank": 6,
-      "key": "gemini-gemma-4-26b",
-      "speed_ms": 9003
-    },
-    {
       "rank": 7,
-      "key": "gemini-flash-latest",
-      "speed_ms": 10329
+      "key": "openrouter-nemotron35-vl",
+      "speed_ms": 3018
     },
     {
       "rank": 8,
-      "key": "gemini-38-flash",
-      "speed_ms": 13434
+      "key": "openrouter-flint",
+      "speed_ms": 17098
     }
   ],
   "tune": {
     "schema": 1,
-    "at": "2026-12-25T00:02:25+09:00",
+    "at": "2026-12-26T00:04:38+09:00",
     "demoted": [
       {
         "key": "openrouter-muse-ember",
         "why": "품질 성공률 0.00(0/4 · 한도실패 0건 제외) — 자동 강등"
+      },
+      {
+        "key": "aurora-gateway",
+        "why": "품질 성공률 0.40(2/5 · 한도실패 2건 제외) — 자동 강등"
       }
     ],
     "promoted": [
-      {
-        "key": "groq-gptoss-20b",
-        "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
-      },
-      {
-        "key": "openrouter-nemotron35-vl",
-        "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
-      },
       {
         "key": "openrouter-muse-ember",
         "why": "강등 유효기간(6시간) 만료 — 재검증 복귀"
       }
     ],
     "quarantined": [],
-    "unquarantined": [],
-    "kept": 5
+    "unquarantined": [
+      {
+        "key": "groq-allam-2-7b"
+      }
+    ],
+    "kept": 4
   },
   "actions": [
     {
@@ -261,7 +272,7 @@
     },
     {
       "kind": "순위",
-      "what": "강등 1 · 승격 3"
+      "what": "강등 2 · 승격 1"
     }
   ]
 }
