@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-26T04:56:35+09:00",
+ "updated_at": "2026-12-26T05:04:32+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-26T04:56:35+09:00",
+  "at": "2026-12-26T05:04:32+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 2135,
+   "ms": 1149,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2026-12-26T04:56:36+09:00",
+   "at": "2026-12-26T05:04:32+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 304,
+   "ms": 199,
    "warm": true,
-   "at": "2026-12-25 19:56:38",
+   "at": "2026-12-25 20:04:33",
    "build": "2026-12-24-os-governor-shadow-v1",
    "prewarm": {
     "ok": 7,
@@ -42,16 +42,16 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 10125,
+   "ms": 7818,
    "recovered": 5,
-   "optimizer_at": "2026-12-26T04:56:38+09:00",
-   "optimizer_runs": 77,
+   "optimizer_at": "2026-12-26T05:04:34+09:00",
+   "optimizer_runs": 78,
    "providers_weighted": 13
   },
   "selftest": {
    "ok": false,
    "status": 200,
-   "ms": 1960,
+   "ms": 1825,
    "pass": 7,
    "fail": 1,
    "skip": 0,
@@ -59,20 +59,10 @@
     "brain"
    ],
    "isolated": [],
-   "took_ms": 1320
+   "took_ms": 1325
   }
  },
  "history": [
-  {
-   "at": "2026-12-25T23:19:08+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 4,
-   "selftest_ok": true,
-   "selftest_failed": []
-  },
   {
    "at": "2026-12-25T23:25:19+09:00",
    "auth": "secret",
@@ -520,11 +510,23 @@
    "selftest_failed": [
     "brain"
    ]
+  },
+  {
+   "at": "2026-12-26T05:04:32+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 5,
+   "selftest_ok": false,
+   "selftest_failed": [
+    "brain"
+   ]
   }
  ],
  "weights": {
-  "at": "2026-12-26T04:56:38+09:00",
-  "runs": 77,
+  "at": "2026-12-26T05:04:34+09:00",
+  "runs": 78,
   "weights": {
    "cache": {
     "exact": 1.0,

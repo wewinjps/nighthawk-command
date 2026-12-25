@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T04:55:07+09:00",
+  "updated_at": "2026-12-26T05:04:09+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -150,18 +150,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2700,
-        "ok": 850,
+        "avg_ms": 2703,
+        "ok": 855,
         "fail": 300,
         "last_error": "",
-        "success_rate": 0.739,
-        "last_ok_at": "2026-12-26T04:47:56+09:00",
-        "last_at": "2026-12-26T04:47:56+09:00",
+        "success_rate": 0.74,
+        "last_ok_at": "2026-12-26T04:57:20+09:00",
+        "last_at": "2026-12-26T04:57:20+09:00",
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 730.3,
+        "score": 723.1,
         "rank": 3,
         "speed_ms": 711,
         "actor": "나이트",
@@ -218,18 +218,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3215,
-        "ok": 938,
+        "avg_ms": 3216,
+        "ok": 943,
         "fail": 257,
         "last_error": "",
-        "success_rate": 0.785,
-        "last_ok_at": "2026-12-26T04:47:55+09:00",
-        "last_at": "2026-12-26T04:47:55+09:00",
+        "success_rate": 0.786,
+        "last_ok_at": "2026-12-26T04:57:19+09:00",
+        "last_at": "2026-12-26T04:57:19+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 776.4,
+        "score": 771.5,
         "rank": 1,
         "speed_ms": 889,
         "actor": "나이트",
@@ -1180,15 +1180,15 @@
       "top5": [
         {
           "key": "gemini-flash-lite-latest",
-          "score": 776.4,
-          "ms": 3397,
+          "score": 771.5,
+          "ms": 3500,
           "rate": 0.946
         },
         {
           "key": "gemini-35-flash-lite",
-          "score": 730.3,
-          "ms": 2840,
-          "rate": 0.872
+          "score": 723.1,
+          "ms": 2990,
+          "rate": 0.873
         },
         {
           "key": "groq-gptoss-20b",
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T04:55:07+09:00",
+    "updated_at": "2026-12-26T05:04:09+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1266,31 +1266,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T04:47:56+09:00",
+      "at": "2026-12-26T04:57:36+09:00",
       "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 2,
+      "pool_count": 9,
       "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
+        "key": "gemini-flash-lite-latest"
       },
-      "verify_score": 85,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 8973,
-      "chars": 824,
+      "ms": 12184,
+      "chars": 1271,
       "note": "",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 3439
-        },
-        {
-          "provider": "Google",
           "model": "gemini-3.5-flash-lite",
-          "ms": 5642
+          "ms": 4760
         }
       ]
     },
@@ -1301,7 +1294,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-25T23:00:35+09:00",
+    "updated_at": "2026-12-26T05:04:09+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1314,7 +1307,7 @@
       "amazon_books": 0,
       "amazon_business": 0,
       "amazon_selfhelp": 0,
-      "amazon_cooking": 20,
+      "amazon_cooking": 0,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1322,36 +1315,36 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 20,
+        "count": 18,
         "rank": 1
       },
       {
-        "id": "cooking",
-        "ko": "요리·레시피",
-        "count": 7,
-        "rank": 2
-      },
-      {
-        "id": "business",
-        "ko": "사업·마케팅",
+        "id": "productivity",
+        "ko": "생산성·시간관리",
         "count": 1,
-        "rank": 3
+        "rank": 2
       },
       {
         "id": "health",
         "ko": "건강·수면",
         "count": 1,
-        "rank": 4
+        "rank": 3
       },
       {
         "id": "kids",
         "ko": "육아·아이",
         "count": 1,
-        "rank": 5
+        "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
+        "count": 0,
+        "rank": 5
+      },
+      {
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
         "count": 0,
         "rank": 6
       }
@@ -1359,7 +1352,7 @@
     "top10": [
       {
         "rank": 1,
-        "title": "All In",
+        "title": "The Whole Truth",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1391,21 +1384,21 @@
       },
       {
         "rank": 5,
-        "title": "Twas The Night Before Christmas",
+        "title": "All In",
         "source": "Apple Books 유료 US",
-        "themes": []
-      },
-      {
-        "rank": 6,
-        "title": "Things I Told My Notes App",
-        "source": "Apple Books 유료 GB",
         "themes": [
-          "kids"
+          "fiction"
         ]
       },
       {
+        "rank": 6,
+        "title": "Project Hail Mary",
+        "source": "Apple Books 유료 GB",
+        "themes": []
+      },
+      {
         "rank": 7,
-        "title": "Mad Mabel",
+        "title": "Unsheltered",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1413,16 +1406,15 @@
       },
       {
         "rank": 8,
-        "title": "While They Sleep",
+        "title": "Watch the Quiet Snow",
         "source": "Apple Books 유료 GB",
         "themes": [
-          "health",
           "fiction"
         ]
       },
       {
         "rank": 9,
-        "title": "Unsheltered",
+        "title": "Big Little Truths: Reese's Book Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1440,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T04:55:07+09:00",
+    "at": "2026-12-26T05:04:09+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1452,7 +1444,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
