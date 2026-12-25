@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T23:40:23+09:00",
+ "generated_at": "2026-12-26T05:44:37+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 0.0,
@@ -15,14 +15,14 @@
    "sample": 17
   },
   "maeum": {
-   "median_views": 64.0,
+   "median_views": 95.0,
    "sample": 21
   }
  },
  "rows_with_views": 88,
  "rows_total": 124,
  "formula_weights": {
-  "HF01": 1.137,
+  "HF01": 1.12,
   "HF02": 1.0,
   "HF03": 1.0,
   "HF04": 0.852,
@@ -38,9 +38,9 @@
   "HF14": 1.0,
   "HF15": 1.0,
   "HF16": 1.0,
-  "HF17": 0.824,
-  "HF18": 1.0,
-  "HF19": 0.912,
+  "HF17": 0.8,
+  "HF18": 0.8,
+  "HF19": 1.0,
   "HF20": 1.0,
   "HF21": 1.0,
   "HF22": 1.0,
@@ -55,18 +55,9 @@
    "name": "숫자 약속형",
    "n": 4,
    "avg_views": 62.5,
-   "avg_norm": 1.832,
+   "avg_norm": 1.691,
    "win_rate": 0.5,
-   "weight": 1.137
-  },
-  {
-   "formula_id": "HF19",
-   "name": "공짜 조건형",
-   "n": 1,
-   "avg_views": 84.0,
-   "avg_norm": 1.0,
-   "win_rate": 0.0,
-   "weight": 0.912
+   "weight": 1.12
   },
   {
    "formula_id": "HF04",
@@ -81,24 +72,33 @@
    "formula_id": "HF06",
    "name": "질문 던지기형",
    "n": 2,
-   "avg_views": 107.5,
+   "avg_views": 108.0,
    "avg_norm": 0.5,
    "win_rate": 0.0,
    "weight": 0.852
+  },
+  {
+   "formula_id": "HF08",
+   "name": "비밀 공개형",
+   "n": 3,
+   "avg_views": 0.0,
+   "avg_norm": 0.0,
+   "win_rate": 0.0,
+   "weight": 0.8
   },
   {
    "formula_id": "HF17",
    "name": "권위 경고형",
    "n": 1,
    "avg_views": 38.0,
-   "avg_norm": 0.263,
+   "avg_norm": 0.0,
    "win_rate": 0.0,
-   "weight": 0.824
+   "weight": 0.8
   },
   {
-   "formula_id": "HF08",
-   "name": "비밀 공개형",
-   "n": 3,
+   "formula_id": "HF18",
+   "name": "마지막 반전형",
+   "n": 1,
    "avg_views": 0.0,
    "avg_norm": 0.0,
    "win_rate": 0.0,
@@ -113,18 +113,18 @@
   },
   {
    "bucket": "41-60s",
-   "n": 24,
-   "avg_norm": 1.227
+   "n": 23,
+   "avg_norm": 1.083
   },
   {
    "bucket": "21-40s",
    "n": 12,
-   "avg_norm": 0.765
+   "avg_norm": 0.726
   },
   {
    "bucket": "<=20s",
-   "n": 19,
-   "avg_norm": 0.188
+   "n": 20,
+   "avg_norm": 0.178
   }
  ],
  "best_length": ">60s",
@@ -167,7 +167,7 @@
   {
    "hour": 22,
    "n": 14,
-   "avg_norm": 1.146
+   "avg_norm": 1.132
   },
   {
    "hour": 11,
@@ -177,17 +177,17 @@
   {
    "hour": 13,
    "n": 12,
-   "avg_norm": 1.039
-  },
-  {
-   "hour": 0,
-   "n": 7,
-   "avg_norm": 0.982
+   "avg_norm": 0.905
   },
   {
    "hour": 20,
    "n": 8,
-   "avg_norm": 0.847
+   "avg_norm": 0.81
+  },
+  {
+   "hour": 0,
+   "n": 8,
+   "avg_norm": 0.789
   },
   {
    "hour": 1,
@@ -195,14 +195,14 @@
    "avg_norm": 0.787
   },
   {
-   "hour": 19,
-   "n": 19,
-   "avg_norm": 0.741
-  },
-  {
    "hour": 16,
    "n": 2,
    "avg_norm": 0.652
+  },
+  {
+   "hour": 19,
+   "n": 18,
+   "avg_norm": 0.65
   },
   {
    "hour": 18,
@@ -237,28 +237,28 @@
    "avg_norm": 1.764
   },
   {
+   "category": "pop_biz",
+   "n": 4,
+   "avg_norm": 1.004
+  },
+  {
    "category": "gov_support",
    "n": 1,
    "avg_norm": 1.0
   },
   {
    "category": "ai_tools",
-   "n": 33,
-   "avg_norm": 0.966
-  },
-  {
-   "category": "pop_biz",
-   "n": 4,
-   "avg_norm": 0.795
+   "n": 32,
+   "avg_norm": 0.898
   },
   {
    "category": "productivity",
    "n": 5,
-   "avg_norm": 0.648
+   "avg_norm": 0.483
   },
   {
    "category": "life_tips",
-   "n": 11,
+   "n": 12,
    "avg_norm": 0.0
   },
   {
@@ -278,17 +278,6 @@
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/8xFZ2LCop8o",
    "published_at": "2025-10-09T14:59:21Z"
-  },
-  {
-   "video_id": "Uh__MxFGwBI",
-   "channel": "maeum",
-   "title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
-   "hook": "2000년 전 황제도 같은 고민을 했습니다",
-   "views": 548,
-   "norm": 4.0,
-   "formula_id": "UNCLASSIFIED",
-   "url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
-   "published_at": "2026-12-20T13:39:54Z"
   },
   {
    "video_id": "mrM1vql7cVc",
@@ -322,13 +311,24 @@
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/qIWWl5wcbt4",
    "published_at": "2023-09-09T19:10:13Z"
+  },
+  {
+   "video_id": "VIn_YUsZ0sY",
+   "channel": "happytree_music",
+   "title": "(힐링영상)꿀벌 행진곡",
+   "hook": "(힐링영상)꿀벌 행진곡",
+   "views": 88,
+   "norm": 4.0,
+   "formula_id": "UNCLASSIFIED",
+   "url": "https://www.youtube.com/shorts/VIn_YUsZ0sY",
+   "published_at": "2023-09-10T14:52:53Z"
   }
  ],
  "recommendations": [
-  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.832배 — 다음 기획 가중치 상향",
+  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.691배 — 다음 기획 가중치 상향",
   "잘 나온 길이 구간은 >60s — 대본 길이를 이 구간에 맞춘다",
   "잘 나온 게시 시간대(KST): 15시, 14시, 3시",
-  "상위 첫 마디: 2025년 10월 9일 / 2000년 전 황제도 같은 고민을 했습니다 / 나의 처음...ai로 만든 영상입니다.구독자가 아직"
+  "상위 첫 마디: 2025년 10월 9일 / 나의 처음...ai로 만든 영상입니다.구독자가 아직 / Ocean Waves at Night • 3.5 H"
  ],
  "rule": "우리 채널 영상의 실제 조회수·반응만 학습한다. 남의 영상 지표는 가져오지 않는다.",
  "source_status": {
