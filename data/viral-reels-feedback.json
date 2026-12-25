@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T11:30:24+09:00",
+ "generated_at": "2026-12-25T17:31:41+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 0.0,
@@ -12,20 +12,20 @@
   },
   "elysian": {
    "median_views": 58.0,
-   "sample": 14
+   "sample": 15
   },
   "maeum": {
-   "median_views": 93.5,
-   "sample": 18
+   "median_views": 92.0,
+   "sample": 19
   }
  },
- "rows_with_views": 82,
- "rows_total": 118,
+ "rows_with_views": 84,
+ "rows_total": 120,
  "formula_weights": {
-  "HF01": 1.121,
+  "HF01": 1.122,
   "HF02": 1.0,
   "HF03": 1.0,
-  "HF04": 0.912,
+  "HF04": 0.852,
   "HF05": 1.0,
   "HF06": 0.852,
   "HF07": 1.0,
@@ -55,18 +55,9 @@
    "name": "숫자 약속형",
    "n": 4,
    "avg_views": 62.5,
-   "avg_norm": 1.696,
+   "avg_norm": 1.703,
    "win_rate": 0.5,
-   "weight": 1.121
-  },
-  {
-   "formula_id": "HF04",
-   "name": "결과 선행형",
-   "n": 1,
-   "avg_views": 168.0,
-   "avg_norm": 1.0,
-   "win_rate": 0.0,
-   "weight": 0.912
+   "weight": 1.122
   },
   {
    "formula_id": "HF19",
@@ -76,6 +67,15 @@
    "avg_norm": 1.0,
    "win_rate": 0.0,
    "weight": 0.912
+  },
+  {
+   "formula_id": "HF04",
+   "name": "결과 선행형",
+   "n": 2,
+   "avg_views": 86.5,
+   "avg_norm": 0.5,
+   "win_rate": 0.0,
+   "weight": 0.852
   },
   {
    "formula_id": "HF06",
@@ -99,7 +99,7 @@
    "formula_id": "HF17",
    "name": "권위 경고형",
    "n": 1,
-   "avg_views": 36.0,
+   "avg_views": 37.0,
    "avg_norm": 0.0,
    "win_rate": 0.0,
    "weight": 0.8
@@ -108,23 +108,23 @@
  "length_stats": [
   {
    "bucket": ">60s",
-   "n": 34,
-   "avg_norm": 1.781
+   "n": 33,
+   "avg_norm": 1.736
   },
   {
    "bucket": "41-60s",
-   "n": 21,
-   "avg_norm": 1.089
+   "n": 22,
+   "avg_norm": 1.05
   },
   {
    "bucket": "21-40s",
-   "n": 9,
-   "avg_norm": 0.803
+   "n": 10,
+   "avg_norm": 0.799
   },
   {
    "bucket": "<=20s",
-   "n": 16,
-   "avg_norm": 0.125
+   "n": 17,
+   "avg_norm": 0.118
   }
  ],
  "best_length": ">60s",
@@ -145,11 +145,6 @@
    "avg_norm": 4.0
   },
   {
-   "hour": 10,
-   "n": 1,
-   "avg_norm": 4.0
-  },
-  {
    "hour": 23,
    "n": 3,
    "avg_norm": 2.93
@@ -157,7 +152,7 @@
   {
    "hour": 3,
    "n": 2,
-   "avg_norm": 2.131
+   "avg_norm": 2.5
   },
   {
    "hour": 4,
@@ -177,12 +172,7 @@
   {
    "hour": 22,
    "n": 11,
-   "avg_norm": 1.25
-  },
-  {
-   "hour": 13,
-   "n": 9,
-   "avg_norm": 1.071
+   "avg_norm": 1.259
   },
   {
    "hour": 11,
@@ -190,19 +180,24 @@
    "avg_norm": 0.943
   },
   {
+   "hour": 13,
+   "n": 12,
+   "avg_norm": 0.871
+  },
+  {
    "hour": 0,
    "n": 7,
-   "avg_norm": 0.778
+   "avg_norm": 0.781
   },
   {
    "hour": 20,
    "n": 7,
-   "avg_norm": 0.718
+   "avg_norm": 0.721
   },
   {
    "hour": 19,
    "n": 17,
-   "avg_norm": 0.657
+   "avg_norm": 0.66
   },
   {
    "hour": 1,
@@ -244,12 +239,7 @@
   {
    "category": "health",
    "n": 6,
-   "avg_norm": 1.689
-  },
-  {
-   "category": "ai_tools",
-   "n": 30,
-   "avg_norm": 1.004
+   "avg_norm": 1.812
   },
   {
    "category": "gov_support",
@@ -257,14 +247,19 @@
    "avg_norm": 1.0
   },
   {
+   "category": "ai_tools",
+   "n": 32,
+   "avg_norm": 0.967
+  },
+  {
    "category": "pop_biz",
    "n": 3,
-   "avg_norm": 0.7
+   "avg_norm": 0.716
   },
   {
    "category": "productivity",
    "n": 5,
-   "avg_norm": 0.405
+   "avg_norm": 0.409
   },
   {
    "category": "life_tips",
@@ -335,7 +330,7 @@
   }
  ],
  "recommendations": [
-  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.696배 — 다음 기획 가중치 상향",
+  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.703배 — 다음 기획 가중치 상향",
   "잘 나온 길이 구간은 >60s — 대본 길이를 이 구간에 맞춘다",
   "잘 나온 게시 시간대(KST): 15시, 14시, 8시",
   "상위 첫 마디: 2025년 10월 9일 / Ocean Waves at Night • 3.5 H / (힐링영상)해변의노래"
@@ -346,11 +341,11 @@
   "youtube_api:haebom_studio": 25,
   "youtube_rss:happytree_music": 15,
   "youtube_api:happytree_music": 25,
-  "youtube_rss:elysian": 14,
-  "youtube_api:elysian": 14,
+  "youtube_rss:elysian": 15,
+  "youtube_api:elysian": 15,
   "youtube_rss:maeum": 15,
-  "youtube_api:maeum": 18,
+  "youtube_api:maeum": 19,
   "instagram_graph": 25,
-  "ledger": 39
+  "ledger": 42
  }
 }
