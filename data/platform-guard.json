@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T01:40:26+09:00",
+ "updated_at": "2026-12-26T01:50:43+09:00",
  "day": "2026-12-26",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
   {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
+   "key": "naver_blog",
+   "label": "네이버 블로그",
+   "daily": 3,
    "gap_min": 30,
    "used": 0,
-   "remain": 2,
+   "remain": 3,
    "queued": 1,
-   "queue_cap": 4,
+   "queue_cap": 6,
    "next_at": "지금",
    "blocked": "",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
    "reserved_lanes": {},
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
-   "owner": "daebbang",
-   "owner_name": "대빵",
-   "owner_emoji": "📦",
+   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
+   "owner": "faith",
+   "owner_name": "믿음",
+   "owner_emoji": "🤖",
    "exec": "피클(로그인)"
   },
   {
@@ -194,6 +194,27 @@
    "exec": "자동(YouTube API)"
   },
   {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 0,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "paused": false,
+   "paused_reason": "",
+   "lane_caps": {},
+   "reserved_lanes": {},
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "daebbang",
+   "owner_name": "대빵",
+   "owner_emoji": "📦",
+   "exec": "피클(로그인)"
+  },
+  {
    "key": "email",
    "label": "제안·회신 메일",
    "daily": 3,
@@ -238,27 +259,6 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "자동(Graph API)"
-  },
-  {
-   "key": "naver_blog",
-   "label": "네이버 블로그",
-   "daily": 3,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 3,
-   "queued": 0,
-   "queue_cap": 6,
-   "next_at": "지금",
-   "blocked": "",
-   "paused": false,
-   "paused_reason": "",
-   "lane_caps": {},
-   "reserved_lanes": {},
-   "why": "1일 1~3건 · 같은 글 재게시·복붙은 저품질 판정 · 실명·개인정보 0건",
-   "owner": "faith",
-   "owner_name": "믿음",
-   "owner_emoji": "🤖",
-   "exec": "피클(로그인)"
   },
   {
    "key": "tiktok",
@@ -527,12 +527,12 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 0
+   "queued": 1
   },
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 1
+   "queued": 0
   }
  ],
  "by_owner": [
