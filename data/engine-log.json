@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T01:33:34+09:00",
+  "updated_at": "2026-12-26T01:34:18+09:00",
   "items": [
+    {
+      "at": "2026-12-26T01:34:18+09:00",
+      "engine": "openrouter-nemotron35-vl",
+      "ok": false,
+      "ms": 35653,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T01:34:09+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 4674,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T01:33:47+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 2808,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T01:33:44+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 1778,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-26T01:33:34+09:00",
       "engine": "gemini-flash-lite-latest",
@@ -3564,42 +3600,6 @@
       "ms": 2985,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:51:51+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 3837,
-      "err": "같은 구절 되풀이",
-      "quality": "같은 구절 되풀이",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:51:50+09:00",
-      "engine": "gemini-31-flash-lite",
-      "ok": true,
-      "ms": 2778,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:46:41+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 2787,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:46:38+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 1104,
-      "err": "너무 짧음(450자)",
-      "quality": "너무 짧음(450자)",
       "stage": "gen"
     }
   ]
