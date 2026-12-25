@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-25T14:17:44+09:00 · 대기 69건 (최근 40건 표시)
+- 갱신: 2026-12-25T16:36:40+09:00 · 대기 72건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### A Night You Don't Have to Do Anything
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-04-iaol4qw23fy.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-A Night You Don't Have to Do Anything
-
-#sleepmusic #nightambient #calm
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
@@ -227,18 +216,18 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### A Night You Don't Have to Do Anything
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-04-iaol4qw23fy.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-atomic-1214-49-7u3voj29sds.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-A Night You Don't Have to Do Anything
+1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
 
-#sleepmusic #nightambient #calm #breathe
+#Shorts #습관 #작은습관
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### A Night You Don't Have to Do Anything
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-04-iaol4qw23fy.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-atomic-1214-49-7u3voj29sds.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-A Night You Don't Have to Do Anything
+1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
 
-#sleepmusic #nightambient #calm #breathe #Shorts #ambient #calmmusic #수면음악 #힐링음악 #ambientmusic
-홈: https://wewinjps.github.io/nighthawk-command
+#Shorts #습관 #작은습관 #자기계발
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ The quiet hour
 The Last Bus Stopped for No One — AI Mystery Short
 
 #Shorts #Mystery #AIStory #GhostBus #Suspense #ShortsMystery #twist #수면음악 #힐링음악 #sleepmusic
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-atomic-1214-49-7u3voj29sds.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
+
+#Shorts #습관 #작은습관 #자기계발 #JamesClear #복리 #마음백과 #책추천 #북스타그램 #독서
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
