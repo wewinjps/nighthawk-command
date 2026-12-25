@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T08:12:26+09:00",
+ "updated_at": "2026-12-26T08:20:09+09:00",
  "run": {
-  "id": "51861828596",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51861828596",
-  "event": "workflow_dispatch",
+  "id": "51862786866",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51862786866",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,26 +26,27 @@
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · —→95"
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 gemini-35-flash-lite · 검증 gemini-flash-lite-latest · 90→100"
    ],
    "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
+    "draft_engine": "aurora-gateway",
+    "critic_engine": "gemini-35-flash-lite",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": null,
-    "score_after": 95,
-    "gain": null,
+    "score_draft": 90,
+    "score_after": 100,
+    "gain": 10,
     "revised": true,
-    "ms": 21700
+    "ms": 20287
    }
   }
  ],
@@ -53,11 +54,12 @@
   {
    "id": "pp-20261226-0491-affi-0-12260149",
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
-   "why": "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
@@ -414,7 +416,7 @@
   "pp-20261226-0366-affi-0-12260149": 5,
   "pp-20261226-0420-affi-0-12260149": 2,
   "pp-20261226-0446-affi-0-12260149": 4,
-  "pp-20261226-0491-affi-0-12260149": 1
+  "pp-20261226-0491-affi-0-12260149": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -428,9 +430,9 @@
    "last": "2026-12-26T07:42:35+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 122,
+   "count": 123,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-26T07:51:17+09:00"
+   "last": "2026-12-26T08:20:09+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 58,
@@ -478,5 +480,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 21.8
+ "secs": 20.4
 }
