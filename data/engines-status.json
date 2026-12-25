@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-25T10:39:56+09:00",
+  "updated_at": "2026-12-25T10:48:28+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1212,7 +1212,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-25T10:39:56+09:00",
+    "updated_at": "2026-12-25T10:48:28+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1304,7 +1304,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-25T04:45:05+09:00",
+    "updated_at": "2026-12-25T10:48:28+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1314,8 +1314,8 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 20,
-      "amazon_business": 20,
+      "amazon_books": 0,
+      "amazon_business": 0,
       "amazon_selfhelp": 20,
       "amazon_cooking": 20,
       "amazon_ai": 20
@@ -1325,7 +1325,7 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 21,
+        "count": 20,
         "rank": 1
       },
       {
@@ -1335,9 +1335,9 @@
         "rank": 2
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 6,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 5,
         "rank": 3
       },
       {
@@ -1347,15 +1347,15 @@
         "rank": 4
       },
       {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 4,
-        "rank": 5
-      },
-      {
         "id": "kids",
         "ko": "육아·아이",
         "count": 2,
+        "rank": 5
+      },
+      {
+        "id": "health",
+        "ko": "건강·수면",
+        "count": 1,
         "rank": 6
       }
     ],
@@ -1370,12 +1370,9 @@
       },
       {
         "rank": 2,
-        "title": "While They Sleep",
+        "title": "The Scene of the Crime",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "health",
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 3,
@@ -1387,9 +1384,12 @@
       },
       {
         "rank": 4,
-        "title": "The Scene of the Crime",
+        "title": "While They Sleep",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "health",
+          "fiction"
+        ]
       },
       {
         "rank": 5,
@@ -1409,14 +1409,22 @@
       },
       {
         "rank": 7,
-        "title": "The Best Christmas Ever",
-        "source": "Apple Books 유료 GB",
+        "title": "Unsheltered",
+        "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
         ]
       },
       {
         "rank": 8,
+        "title": "Things I Told My Notes App",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "kids"
+        ]
+      },
+      {
+        "rank": 9,
         "title": "Theo of Golden",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1424,17 +1432,9 @@
         ]
       },
       {
-        "rank": 9,
-        "title": "Every Little Lie",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
         "rank": 10,
-        "title": "Private Monaco",
-        "source": "Apple Books 유료 US",
+        "title": "The Best Christmas Ever",
+        "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
         ]
@@ -1443,7 +1443,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-25T10:39:56+09:00",
+    "at": "2026-12-25T10:48:28+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
