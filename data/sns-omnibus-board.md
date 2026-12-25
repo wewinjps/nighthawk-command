@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-25T22:17:45+09:00 · 대기 72건 (최근 40건 표시)
+- 갱신: 2026-12-26T00:03:43+09:00 · 대기 78건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,28 +117,6 @@
 
 ## X(트위터)
 
-### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-
-#Shorts #생각에관한생각 #대니얼카너먼
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### You don't have to be fast
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-You don't have to be fast
-
-#sleepmusic #ambient #calmmusic
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-01-ztfj3f-esms.mp4
@@ -227,29 +205,29 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
+### 작은 방, 큰 평온
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+작은 방, 큰 평온
+
+#Shorts #slowliving #calm
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### This Elevator Has a Floor 13 — AI Mystery Short
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
+```
+This Elevator Has a Floor 13 — AI Mystery Short
+
+#mystery #twist #storytime
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
 ## Threads
-
-### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
-```
-당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-
-#Shorts #생각에관한생각 #대니얼카너먼 #심리학
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### You don't have to be fast
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
-```
-You don't have to be fast
-
-#sleepmusic #ambient #calmmusic #focusmusic
-전체 링크: https://litt.ly/moneyarchivelab
-```
 
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://www.threads.net/
@@ -339,31 +317,29 @@ The Last Bus Stopped for No One — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
+### 작은 방, 큰 평온
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+작은 방, 큰 평온
+
+#Shorts #slowliving #calm #home
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### This Elevator Has a Floor 13 — AI Mystery Short
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+```
+This Elevator Has a Floor 13 — AI Mystery Short
+
+#mystery #twist #storytime #cliffhanger
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
 ## Pinterest 핀(9:16)
-
-### 당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-thinking-1214-46-yti0u-174ei.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
-```
-당신의 판단은 생각보다 자주 틀립니다 — 생각에 관한 생각 | Your judgment is wrong more often than you think
-
-#Shorts #생각에관한생각 #대니얼카너먼 #심리학 #독서 #책추천 #인간관계 #북스타그램 #책요약 #booktok
-홈: https://wewinjps.github.io/nighthawk-command
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
-### You don't have to be fast
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-05-wh447h2ke24.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
-```
-You don't have to be fast
-
-#sleepmusic #ambient #calmmusic #focusmusic #healing #shorts #수면음악 #힐링음악 #ambientmusic #relaxing
-홈: https://wewinjps.github.io/nighthawk-command
-전체 링크: https://litt.ly/moneyarchivelab
-```
 
 ### This Photo Is Dated Tomorrow — AI Mystery Short
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +433,30 @@ The Last Bus Stopped for No One — AI Mystery Short
 1%가 1년이면 37배가 됩니다 — 작은 습관의 힘 | 1% a Day Becomes 37 Times in a Year – The Power of Tiny Habits
 
 #Shorts #습관 #작은습관 #자기계발 #JamesClear #복리 #마음백과 #책추천 #북스타그램 #독서
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 작은 방, 큰 평온
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-08-cyi7dz9vlfw.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+작은 방, 큰 평온
+
+#Shorts #slowliving #calm #home #minimalism #happytreemusic #sleepmusic #수면음악 #힐링음악 #ambientmusic
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### This Elevator Has a Floor 13 — AI Mystery Short
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-04-hed2emvk4bo.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+This Elevator Has a Floor 13 — AI Mystery Short
+
+#mystery #twist #storytime #cliffhanger #unexplained #AIShorts #Shorts #수면음악 #힐링음악 #sleepmusic
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
