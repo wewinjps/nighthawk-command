@@ -15,14 +15,77 @@
    "category": "health",
    "topic_id": "health-01",
    "topic_title": "잠들기 전 10분 수면 루틴 3가지",
-   "formula_id": "HF14",
-   "formula_name": "시간 압축형",
-   "status": "planned",
-   "script_id": "",
-   "hook_score": null,
-   "verdict": "",
-   "pending_id": "",
-   "note": ""
+   "formula_id": "HF22",
+   "formula_name": "전·후 비교형",
+   "status": "queued",
+   "script_id": "vr-2026-12-25-1230-health-01-HF22-v6",
+   "hook_score": 83.5,
+   "verdict": "pass",
+   "pending_id": "pp-vr-20261225-1230",
+   "note": "",
+   "attempts": [
+    {
+     "try": 2,
+     "formula_id": "HF07",
+     "formula_name": "반전 예고형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF07-v1",
+     "score": 77.8,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 3,
+     "formula_id": "HF13",
+     "formula_name": "금지 경고형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF13-v2",
+     "score": 76.9,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 4,
+     "formula_id": "HF24",
+     "formula_name": "루프 예고형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF24-v3",
+     "score": 76.5,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 5,
+     "formula_id": "HF16",
+     "formula_name": "공감 못 박기형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF16-v4",
+     "score": 71.5,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 6,
+     "formula_id": "HF02",
+     "formula_name": "손실 회피 질문형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF02-v5",
+     "score": 79.0,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 7,
+     "formula_id": "HF22",
+     "formula_name": "전·후 비교형",
+     "script_id": "vr-2026-12-25-1230-health-01-HF22-v6",
+     "score": 83.5,
+     "verdict": "pass",
+     "hard_ok": true,
+     "hard_reasons": [],
+     "llm_skipped": "hub_error:json_parse_failed"
+    }
+   ]
   },
   {
    "slot_id": "vr-20261225-1900",
