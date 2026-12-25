@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 223,
-    "fail": 1637,
-    "avg_ms": 1020,
-    "last_at": "2026-12-26T00:12:30+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_ok_at": "2026-12-24T23:43:36+09:00",
-    "success_rate": 0.12,
-    "last_error": "같은 구절 되풀이",
+    "ok": 225,
+    "fail": 1638,
+    "avg_ms": 1017,
+    "last_at": "2026-12-26T00:20:42+09:00",
+    "quality": "ok",
+    "last_ok_at": "2026-12-26T00:20:41+09:00",
+    "success_rate": 0.121,
+    "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-24T23:43:50+09:00"
+    "resolved_at": "2026-12-26T00:20:42+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 6,
@@ -26,12 +26,12 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 260,
+    "ok": 261,
     "fail": 1345,
     "avg_ms": 2163,
-    "last_ok_at": "2026-12-26T00:04:31+09:00",
-    "success_rate": 0.162,
-    "last_at": "2026-12-26T00:04:31+09:00",
+    "last_ok_at": "2026-12-26T00:20:41+09:00",
+    "success_rate": 0.163,
+    "last_at": "2026-12-26T00:20:41+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
@@ -40,13 +40,13 @@
   },
   "groq-allam-2-7b": {
     "ok": 5,
-    "fail": 89,
+    "fail": 90,
     "avg_ms": 1149,
     "last_ok_at": "2026-12-13T07:15:12+09:00",
     "success_rate": 0.053,
-    "last_at": "2026-12-24T22:55:57+09:00",
+    "last_at": "2026-12-26T00:20:41+09:00",
     "quality": "ok",
-    "last_error": "JSON 아님",
+    "last_error": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `allam-2-7b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_demand` o",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-15T10:11:36+09:00"
@@ -77,16 +77,16 @@
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 861,
+    "ok": 862,
     "fail": 246,
-    "avg_ms": 3221,
-    "last_ok_at": "2026-12-25T02:01:22+09:00",
+    "avg_ms": 3222,
+    "last_ok_at": "2026-12-26T00:20:38+09:00",
     "success_rate": 0.778,
-    "last_at": "2026-12-26T00:12:33+09:00",
-    "last_error": "같은 구절 되풀이",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "last_at": "2026-12-26T00:20:38+09:00",
+    "last_error": "",
+    "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공",
-    "quality": "같은 구절 되풀이",
+    "quality": "ok",
     "resolved_at": "2026-12-24T08:53:38+09:00"
   },
   "gemini-36-flash": {
@@ -302,14 +302,14 @@
   },
   "cf-llama33-70b": {
     "ok": 4,
-    "fail": 7,
+    "fail": 8,
     "avg_ms": 7533,
     "last_error": "",
     "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-24T23:12:53+09:00",
-    "success_rate": 0.364,
-    "last_at": "2026-12-24T23:12:53+09:00",
+    "resolved_at": "2026-12-26T00:20:39+09:00",
+    "success_rate": 0.333,
+    "last_at": "2026-12-26T00:20:39+09:00",
     "last_ok_at": "2026-12-24T10:52:19+09:00",
     "quality": "너무 짧음(532자)"
   }

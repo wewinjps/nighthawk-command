@@ -1,7 +1,70 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T00:12:33+09:00",
+  "updated_at": "2026-12-26T00:20:42+09:00",
   "items": [
+    {
+      "at": "2026-12-26T00:20:42+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 50,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:41+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 382,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:41+09:00",
+      "engine": "groq-allam-2-7b",
+      "ok": false,
+      "ms": 42,
+      "err": "HTTP 400 {'error': {'message': 'Please reduce the length of the messages or comp",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:41+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 2312,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:39+09:00",
+      "engine": "cf-llama33-70b",
+      "ok": false,
+      "ms": 107,
+      "err": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, pleas",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:38+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 4289,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-26T00:20:35+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": true,
+      "ms": 1131,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-26T00:12:33+09:00",
       "engine": "gemini-flash-lite-latest",
@@ -3535,69 +3598,6 @@
       "engine": "gemini-flash-lite-latest",
       "ok": true,
       "ms": 1825,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:03:36+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 4086,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:03:32+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 1276,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:03:25+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 2328,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T18:03:19+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 4801,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T17:52:42+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 7002,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T17:52:14+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 38532,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-24T17:51:58+09:00",
-      "engine": "aurora-gateway",
-      "ok": true,
-      "ms": 23035,
       "err": "",
       "quality": "ok",
       "stage": "gen"

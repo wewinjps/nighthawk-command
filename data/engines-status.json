@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T00:11:38+09:00",
+  "updated_at": "2026-12-26T00:20:01+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -22,17 +22,17 @@
         ],
         "avg_ms": 1020,
         "ok": 223,
-        "fail": 1635,
-        "last_error": "",
+        "fail": 1637,
+        "last_error": "같은 구절 되풀이",
         "success_rate": 0.12,
         "last_ok_at": "2026-12-24T23:43:36+09:00",
-        "last_at": "2026-12-24T23:43:50+09:00",
+        "last_at": "2026-12-26T00:12:30+09:00",
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -228.0,
-        "rank": 16,
+        "score": -68.1,
+        "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -161,7 +161,7 @@
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 252.9,
+        "score": 298.4,
         "rank": 10,
         "speed_ms": 711,
         "actor": "나이트",
@@ -220,17 +220,17 @@
         ],
         "avg_ms": 3221,
         "ok": 861,
-        "fail": 245,
+        "fail": 246,
         "last_error": "같은 구절 되풀이",
         "success_rate": 0.778,
         "last_ok_at": "2026-12-25T02:01:22+09:00",
-        "last_at": "2026-12-26T00:04:37+09:00",
+        "last_at": "2026-12-26T00:12:33+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 732.7,
-        "rank": 1,
+        "score": 670.6,
+        "rank": 7,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -207.4,
-        "rank": 14,
+        "rank": 15,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -212.7,
-        "rank": 15,
+        "rank": 16,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -754,7 +754,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 695.0,
-        "rank": 6,
+        "rank": 5,
         "speed_ms": 900,
         "actor": "나이트",
         "made_by": "나이트",
@@ -786,7 +786,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 709.0,
-        "rank": 5,
+        "rank": 4,
         "speed_ms": 620,
         "actor": "나이트",
         "made_by": "나이트",
@@ -916,7 +916,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 732.0,
-        "rank": 2,
+        "rank": 1,
         "speed_ms": 160,
         "actor": "나이트",
         "made_by": "나이트",
@@ -948,7 +948,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 719.0,
-        "rank": 3,
+        "rank": 2,
         "speed_ms": 420,
         "actor": "나이트",
         "made_by": "나이트",
@@ -980,7 +980,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 695.0,
-        "rank": 7,
+        "rank": 6,
         "speed_ms": 900,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1012,7 +1012,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 714.0,
-        "rank": 4,
+        "rank": 3,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1082,9 +1082,9 @@
         "gemini-31-flash-lite",
         "groq-gptoss-120b",
         "gemini-36-flash",
+        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-lightning",
-        "groq-gptoss-20b",
         "groq-allam-2-7b",
         "cf-llama33-70b",
         "groq-gptoss-safeguard",
@@ -1110,8 +1110,8 @@
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
           "gemini-31-flash-lite",
-          "openrouter-nemotron3-nano",
           "groq-gptoss-20b",
+          "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "openrouter-lfm3",
           "cf-llama31-8b"
@@ -1155,9 +1155,9 @@
           "gemini-flash-lite-latest",
           "gemini-35-flash-lite",
           "gemini-31-flash-lite",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "openrouter-nemotron35-lightning",
-          "groq-gptoss-20b",
           "groq-allam-2-7b",
           "groq-gptoss-safeguard",
           "openrouter-lfm3",
@@ -1174,21 +1174,21 @@
         "key": "cf-llama31-8b",
         "ms": 284
       },
-      "avg_success_rate": 0.264,
+      "avg_success_rate": 0.27,
       "healthy": 21,
       "live": 24,
       "top5": [
         {
           "key": "gemini-flash-lite-latest",
-          "score": 732.7,
-          "ms": 2988,
-          "rate": 0.882
+          "score": 670.6,
+          "ms": 2977,
+          "rate": 0.819
         },
         {
           "key": "gemini-35-flash-lite",
-          "score": 252.9,
+          "score": 298.4,
           "ms": 8575,
-          "rate": 0.682
+          "rate": 0.727
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T00:11:38+09:00",
+    "updated_at": "2026-12-26T00:20:01+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1252,7 +1252,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (3개 두뇌 융합)",
     "heavy_brains": 13,
     "providers": [
       "Google",
@@ -1269,21 +1269,21 @@
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
       "at": null,
-      "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
-      "brain_count": 1,
-      "pool_count": 2,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "brain_count": null,
+      "pool_count": null,
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 8237,
+      "ms": 8060,
       "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 1887
+          "model": "openai/gpt-oss-20b",
+          "ms": 3685
         }
       ]
     },
@@ -1433,7 +1433,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T00:11:38+09:00",
+    "at": "2026-12-26T00:20:01+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1469,32 +1469,32 @@
       "필터",
       "발행"
     ],
-    "missing": 526,
+    "missing": 529,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다"
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
+        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
       },
       {
         "file": "live-published.json",
         "index": 2,
-        "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다"
+        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
       },
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "수분 세럼 30ml — what to check before buying (3-point comparison"
+        "title": "공모전 출품 패키지 — 배점표를 읽으면 준비 순서가 보인다"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "종합소득세 경비율 계산 시트 — 5월 신고용"
+        "title": "업무 프롬프트 100 — 이메일·회의록·상세페이지 복사용"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1780,7 +1780,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 156,
+      "pages": 159,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
