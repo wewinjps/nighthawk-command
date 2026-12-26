@@ -1,31 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T17:52:38+09:00",
+  "updated_at": "2026-12-26T17:59:52+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-26T17:52:38+09:00",
+    "at": "2026-12-26T17:59:52+09:00",
     "ok": true,
     "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 10,
+    "pool_count": 9,
     "fused_by": {
-      "key": "aurora-gateway"
+      "key": "gemini-31-flash-lite"
     },
     "verify_score": 95,
     "reality_score": null,
-    "ms": 24574,
-    "chars": 2587,
+    "ms": 69607,
+    "chars": 1406,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 3114
+        "ms": 3436
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-26T17:59:52+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 69607,
+      "chars": 1406,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 3436
+        }
+      ]
+    },
     {
       "at": "2026-12-26T17:52:38+09:00",
       "ok": true,
@@ -455,28 +477,6 @@
           "provider": "Aurora",
           "model": "auto",
           "ms": 4511
-        }
-      ]
-    },
-    {
-      "at": "2026-12-26T15:25:19+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 9,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 95,
-      "reality_score": null,
-      "ms": 14263,
-      "chars": 1213,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 2941
         }
       ]
     }
