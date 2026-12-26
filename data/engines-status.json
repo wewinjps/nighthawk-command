@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T18:20:24+09:00",
+  "updated_at": "2026-12-26T18:30:49+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -184,18 +184,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2999,
-        "ok": 1358,
+        "avg_ms": 3001,
+        "ok": 1362,
         "fail": 216,
         "last_error": "",
         "success_rate": 0.863,
-        "last_ok_at": "2026-12-26T18:15:14+09:00",
-        "last_at": "2026-12-26T18:15:14+09:00",
+        "last_ok_at": "2026-12-26T18:21:29+09:00",
+        "last_at": "2026-12-26T18:21:29+09:00",
         "probe_ms": 663,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 650.3,
+        "score": 638.2,
         "rank": 8,
         "speed_ms": 853,
         "actor": "나이트",
@@ -218,18 +218,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3139,
-        "ok": 1129,
-        "fail": 269,
+        "avg_ms": 3132,
+        "ok": 1135,
+        "fail": 270,
         "last_error": "",
         "success_rate": 0.808,
-        "last_ok_at": "2026-12-26T18:15:17+09:00",
-        "last_at": "2026-12-26T18:15:17+09:00",
+        "last_ok_at": "2026-12-26T18:22:15+09:00",
+        "last_at": "2026-12-26T18:22:15+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 745.5,
+        "score": 783.4,
         "rank": 1,
         "speed_ms": 889,
         "actor": "나이트",
@@ -1178,14 +1178,14 @@
       "top5": [
         {
           "key": "gemini-flash-lite-latest",
-          "score": 745.5,
-          "ms": 2877,
+          "score": 783.4,
+          "ms": 2122,
           "rate": 0.889
         },
         {
           "key": "gemini-31-flash-lite",
-          "score": 650.3,
-          "ms": 6307,
+          "score": 638.2,
+          "ms": 6551,
           "rate": 0.966
         },
         {
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T18:20:24+09:00",
+    "updated_at": "2026-12-26T18:30:49+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1250,7 +1250,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 9,
     "providers": [
       "Aurora",
@@ -1265,31 +1265,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T18:15:17+09:00",
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
-      },
-      "verify_score": 82,
+      "at": null,
+      "ok": true,
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 4733,
-      "chars": 1113,
-      "note": "검수 82점 · 현실성 None점 · 보안 True — 기준(85점) 미달로 발행 보류",
+      "ms": 2109,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 1832
-        },
-        {
-          "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 2298
+          "ms": 2060
         }
       ]
     },
@@ -1436,7 +1427,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T18:20:24+09:00",
+    "at": "2026-12-26T18:30:49+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1448,7 +1439,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
