@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T11:02:12+09:00",
+  "updated_at": "2026-12-26T11:10:01+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -584,16 +584,16 @@
         ],
         "avg_ms": 6371,
         "ok": 5,
-        "fail": 78,
+        "fail": 79,
         "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
         "success_rate": 0.06,
         "last_ok_at": "2026-12-13T10:18:07+09:00",
-        "last_at": "2026-12-26T10:44:39+09:00",
+        "last_at": "2026-12-26T11:04:15+09:00",
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -603.5,
+        "score": -603.7,
         "rank": 18,
         "speed_ms": 3018,
         "actor": "나이트",
@@ -1214,7 +1214,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T11:02:12+09:00",
+    "updated_at": "2026-12-26T11:10:01+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1269,22 +1269,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2026-12-26T11:04:43+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(85)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
+      "pool_count": 12,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 11022,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 110721,
+      "chars": 1191,
+      "note": "",
       "brains": [
         {
           "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 2657
+          "model": "gemini-3.5-flash-lite",
+          "ms": 3460
         }
       ]
     },
@@ -1295,7 +1297,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-26T05:04:09+09:00",
+    "updated_at": "2026-12-26T11:04:54+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1307,9 +1309,9 @@
       "google_trends_kr": 10,
       "amazon_books": 0,
       "amazon_business": 0,
-      "amazon_selfhelp": 0,
+      "amazon_selfhelp": 20,
       "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
@@ -1320,20 +1322,20 @@
         "rank": 1
       },
       {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 1,
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 7,
         "rank": 2
+      },
+      {
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 6,
+        "rank": 3
       },
       {
         "id": "health",
         "ko": "건강·수면",
-        "count": 1,
-        "rank": 3
-      },
-      {
-        "id": "kids",
-        "ko": "육아·아이",
         "count": 1,
         "rank": 4
       },
@@ -1344,8 +1346,8 @@
         "rank": 5
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
+        "id": "productivity",
+        "ko": "생산성·시간관리",
         "count": 0,
         "rank": 6
       }
@@ -1361,7 +1363,7 @@
       },
       {
         "rank": 2,
-        "title": "Twelfth Night",
+        "title": "Dune",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1377,15 +1379,13 @@
       },
       {
         "rank": 4,
-        "title": "Dune",
+        "title": "Project Hail Mary",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 5,
-        "title": "All In",
+        "title": "Big Little Truths: Reese's Book Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1393,9 +1393,11 @@
       },
       {
         "rank": 6,
-        "title": "Project Hail Mary",
+        "title": "Watch the Quiet Snow",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 7,
@@ -1407,7 +1409,7 @@
       },
       {
         "rank": 8,
-        "title": "Watch the Quiet Snow",
+        "title": "Twelfth Night",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1415,7 +1417,7 @@
       },
       {
         "rank": 9,
-        "title": "Big Little Truths: Reese's Book Club",
+        "title": "All In",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1433,7 +1435,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T11:02:12+09:00",
+    "at": "2026-12-26T11:10:01+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1445,7 +1447,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
