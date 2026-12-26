@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T00:49:46+09:00",
+ "updated_at": "2026-12-27T00:56:54+09:00",
  "run": {
-  "id": "51970164235",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51970164235",
-  "event": "schedule",
+  "id": "51970376915",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51970376915",
+  "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -15,9 +15,9 @@
  "counts": {
   "picked": 1,
   "attempted": 1,
-  "repaired": 0,
-  "promoted": 0,
-  "still_open": 1,
+  "repaired": 1,
+  "promoted": 1,
+  "still_open": 0,
   "closed": 40
  },
  "attempts": [
@@ -25,30 +25,29 @@
    "id": "pp-20261227-0048-coup-0-12270001",
    "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
    "before": 92,
-   "after": 92,
-   "retries": 1,
-   "outcome": "미달 — 다음 회차 재시도",
+   "after": 100,
+   "retries": 2,
+   "outcome": "승격(100점)",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 aurora-gateway · 비판 gemini-flash-lite-latest · 검증 gemini-31-flash-lite · 95→95"
    ],
-   "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
-   ],
+   "missing": [],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "aurora-gateway",
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "gemini-31-flash-lite",
+    "score_draft": 95,
+    "score_after": 95,
+    "gain": 0,
+    "revised": true,
+    "ms": 65676
+   }
   }
  ],
- "open": [
-  {
-   "id": "pp-20261227-0048-coup-0-12270001",
-   "after": 92,
-   "retries": 1,
-   "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
-   ],
-   "why": "제휴 포맷 미달 — 섹션 제목"
-  }
- ],
+ "open": [],
  "closed": [
   {
    "id": "pp-20261226-0212-affi-0-12260149",
@@ -432,7 +431,7 @@
   "pp-20261226-1420-affi-0-12260149": 3,
   "pp-20261227-0002-coup-0-12270001": 2,
   "pp-20261227-0033-coup-0-12270001": 1,
-  "pp-20261227-0048-coup-0-12270001": 1
+  "pp-20261227-0048-coup-0-12270001": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -496,5 +495,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 32.3
+ "secs": 65.7
 }
