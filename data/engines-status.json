@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T23:55:17+09:00",
+  "updated_at": "2026-12-27T00:02:44+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -150,18 +150,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2642,
-        "ok": 1048,
+        "avg_ms": 2649,
+        "ok": 1052,
         "fail": 320,
         "last_error": "",
-        "success_rate": 0.766,
-        "last_ok_at": "2026-12-26T23:23:30+09:00",
-        "last_at": "2026-12-26T23:23:30+09:00",
+        "success_rate": 0.767,
+        "last_ok_at": "2026-12-26T23:56:26+09:00",
+        "last_at": "2026-12-26T23:56:26+09:00",
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "주의",
-        "score": 628.8,
+        "health": "양호",
+        "score": 655.4,
         "rank": 8,
         "speed_ms": 711,
         "actor": "나이트",
@@ -218,19 +218,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3084,
-        "ok": 1197,
-        "fail": 286,
+        "avg_ms": 3081,
+        "ok": 1201,
+        "fail": 287,
         "last_error": "",
         "success_rate": 0.807,
-        "last_ok_at": "2026-12-26T23:23:30+09:00",
-        "last_at": "2026-12-26T23:23:30+09:00",
+        "last_ok_at": "2026-12-26T23:56:24+09:00",
+        "last_at": "2026-12-26T23:56:24+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 723.6,
-        "rank": 2,
+        "score": 747.5,
+        "rank": 1,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -916,7 +916,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 732.0,
-        "rank": 1,
+        "rank": 2,
         "speed_ms": 160,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1172,21 +1172,21 @@
         "key": "cf-llama31-8b",
         "ms": 284
       },
-      "avg_success_rate": 0.272,
+      "avg_success_rate": 0.274,
       "healthy": 14,
       "live": 24,
       "top5": [
         {
           "key": "gemini-flash-lite-latest",
-          "score": 723.6,
-          "ms": 3313,
+          "score": 747.5,
+          "ms": 2835,
           "rate": 0.889
         },
         {
           "key": "gemini-35-flash-lite",
-          "score": 628.8,
-          "ms": 2504,
-          "rate": 0.754
+          "score": 655.4,
+          "ms": 3225,
+          "rate": 0.817
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T23:55:17+09:00",
+    "updated_at": "2026-12-27T00:02:44+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1265,24 +1265,31 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T23:49:03+09:00",
+      "at": "2026-12-26T23:56:26+09:00",
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
       "brain_count": 2,
-      "pool_count": 10,
+      "pool_count": 2,
       "fused_by": {
-        "key": "aurora-gateway"
+        "key": "gemini-flash-lite-latest",
+        "provider": "Google",
+        "model": "gemini-flash-lite-latest"
       },
-      "verify_score": 100,
+      "verify_score": 92,
       "reality_score": null,
-      "ms": 32185,
-      "chars": 1843,
+      "ms": 8670,
+      "chars": 1009,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
-          "ms": 5614
+          "ms": 3892
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 4123
         }
       ]
     },
@@ -1429,7 +1436,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T23:55:17+09:00",
+    "at": "2026-12-27T00:02:44+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1441,7 +1448,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1790,7 +1797,10 @@
   "content": {
     "total": 4,
     "by_category": {
-      "total": 0
+      "content": 2,
+      "coupang": 1,
+      "contest": 1,
+      "total": 4
     }
   },
   "rules": [
