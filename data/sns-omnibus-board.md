@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-26T23:55:16+09:00 · 대기 84건 (최근 40건 표시)
+- 갱신: 2026-12-27T01:57:08+09:00 · 대기 84건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -460,6 +460,7 @@ This Elevator Has a Floor 13 — AI Mystery Short
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
 
 <!-- THREADS-AFFILIATE:START -->
 ## 🧵 Threads 제휴 1클릭 큐 — 2026-12-27 (오늘 5세트)
