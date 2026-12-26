@@ -1,7 +1,79 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T07:11:50+09:00",
+  "updated_at": "2026-12-27T07:40:57+09:00",
   "items": [
+    {
+      "at": "2026-12-27T07:40:57+09:00",
+      "engine": "openrouter-nemotron3-nano",
+      "ok": false,
+      "ms": 42,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:57+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 68,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:57+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 3964,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:53+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 3790,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:52+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 3300,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:49+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 6778,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:47+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 1055,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T07:40:46+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 4398,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-27T07:11:50+09:00",
       "engine": "gemini-35-flash-lite",
@@ -3528,78 +3600,6 @@
       "ms": 1831,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:14:31+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 6728,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:14:25+09:00",
-      "engine": "gemini-gemma-4-26b",
-      "ok": false,
-      "ms": 407,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:07:19+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3975,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:07:15+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 1051,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:07:14+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 6785,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:06:50+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 5782,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T15:06:45+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 6848,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T14:34:21+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": false,
-      "ms": 94,
-      "err": "HTTP 429 {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details",
-      "quality": "",
       "stage": "gen"
     }
   ]
