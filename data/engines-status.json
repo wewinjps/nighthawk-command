@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T21:50:08+09:00",
+  "updated_at": "2026-12-26T21:59:40+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1211,7 +1211,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T21:50:08+09:00",
+    "updated_at": "2026-12-26T21:59:41+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1265,24 +1265,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T21:43:07+09:00",
+      "at": "2026-12-26T21:51:16+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
       "pool_count": 10,
       "fused_by": {
-        "key": "gemini-35-flash-lite"
+        "key": "aurora-gateway"
       },
-      "verify_score": 95,
+      "verify_score": 100,
       "reality_score": null,
-      "ms": 58364,
-      "chars": 1572,
+      "ms": 27284,
+      "chars": 2032,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 5272
+          "ms": 5117
         }
       ]
     },
@@ -1429,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T21:50:08+09:00",
+    "at": "2026-12-26T21:59:41+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
