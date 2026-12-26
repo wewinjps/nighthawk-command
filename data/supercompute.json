@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T18:21:29+09:00",
+  "updated_at": "2026-12-26T18:22:03+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-26T18:21:29+09:00",
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "at": "2026-12-26T18:22:03+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
+    "pool_count": 9,
     "fused_by": {
-      "key": "gemini-flash-lite-latest",
-      "provider": "Google",
-      "model": "gemini-flash-lite-latest"
+      "key": "aurora-gateway"
     },
-    "verify_score": 75,
+    "verify_score": 92,
     "reality_score": null,
-    "ms": 17132,
-    "chars": 945,
-    "note": "검수 75점 · 현실성 None점 · 보안 True — 기준(85점) 미달로 발행 보류",
+    "ms": 30301,
+    "chars": 1346,
+    "note": "",
     "brains": [
       {
         "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 1855
-      },
-      {
-        "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 3064
+        "ms": 2894
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-26T18:22:03+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 92,
+      "reality_score": null,
+      "ms": 30301,
+      "chars": 1346,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 2894
+        }
+      ]
+    },
     {
       "at": "2026-12-26T18:21:29+09:00",
       "ok": false,
@@ -467,35 +482,6 @@
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
           "ms": 3820
-        }
-      ]
-    },
-    {
-      "at": "2026-12-26T17:02:21+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
-      },
-      "verify_score": 100,
-      "reality_score": null,
-      "ms": 6409,
-      "chars": 1510,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 2824
-        },
-        {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 4212
         }
       ]
     }
