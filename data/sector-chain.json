@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T01:42:51+09:00",
+  "updated_at": "2026-12-27T01:55:25+09:00",
   "run": {
-    "id": "51976397307",
-    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51976397307",
+    "id": "51977595925",
+    "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51977595925",
     "event": "workflow_dispatch",
     "speed_mode": "turbo",
     "max_parallel": 8
@@ -26,11 +26,11 @@
       "owner": "대빵",
       "stage": "track:content",
       "track": "content",
-      "state": "완료",
-      "ok": true,
+      "state": "막힘",
+      "ok": false,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-27T01:40:32+09:00",
+      "last_at": "",
       "note": "",
       "next": "store",
       "handoff": "병렬 동시 실행 — store와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -42,11 +42,11 @@
       "owner": "대빵",
       "stage": "track:content → live_publish(가이드·상세)",
       "track": "content",
-      "state": "완료",
-      "ok": true,
+      "state": "막힘",
+      "ok": false,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-27T01:40:32+09:00",
+      "last_at": "",
       "note": "",
       "next": "contest",
       "handoff": "병렬 동시 실행 — contest와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -60,10 +60,10 @@
       "track": "contests",
       "state": "완료",
       "ok": true,
-      "count": 2,
-      "target": 0,
-      "last_at": "2026-12-27T01:40:51+09:00",
-      "note": "2건",
+      "count": 1,
+      "target": 1,
+      "last_at": "2026-12-27T01:49:55+09:00",
+      "note": "1건",
       "next": "affiliate",
       "handoff": "병렬 동시 실행 — affiliate와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -76,10 +76,10 @@
       "track": "affiliate",
       "state": "완료",
       "ok": true,
-      "count": 1,
+      "count": 0,
       "target": 0,
-      "last_at": "2026-12-27T01:40:33+09:00",
-      "note": "1건",
+      "last_at": "2026-12-27T01:49:54+09:00",
+      "note": "",
       "next": "youtube",
       "handoff": "병렬 동시 실행 — youtube와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
     },
@@ -94,7 +94,7 @@
       "ok": true,
       "count": 0,
       "target": 0,
-      "last_at": "2026-12-27T01:40:38+09:00",
+      "last_at": "2026-12-27T01:49:55+09:00",
       "note": "",
       "next": "sns",
       "handoff": "병렬 동시 실행 — sns와 같은 회차에서 함께 돌고, 산출물은 합치기(finalize)에서 순서대로 합쳐진다"
@@ -126,7 +126,7 @@
       "ok": false,
       "count": 0,
       "target": 1,
-      "last_at": "2026-12-27T01:40:34+09:00",
+      "last_at": "2026-12-27T01:49:59+09:00",
       "note": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫",
       "next": "",
       "handoff": "마지막 분야 — 결과는 당일 보고·대시보드로"
@@ -212,7 +212,7 @@
     "queued_needs_login": 1,
     "blocked_for_pickle": 0,
     "posted_today": 3,
-    "done_queue_today": 20,
+    "done_queue_today": 21,
     "direct_live_today": 1,
     "sns_posted_today": 2,
     "pop_cadence": "주 1회",
@@ -222,6 +222,20 @@
   },
   "gaps": [
     {
+      "key": "content",
+      "type": "track_failed",
+      "owner": "대빵",
+      "why": "트랙 실패",
+      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
+    },
+    {
+      "key": "store",
+      "type": "track_failed",
+      "owner": "대빵",
+      "why": "트랙 실패",
+      "how": "해당 트랙 로그 확인 → scripts/track_runner.py --track content 로 재현"
+    },
+    {
       "key": "funding",
       "type": "no_output",
       "owner": "새벽엔진",
@@ -230,17 +244,17 @@
     }
   ],
   "next": {
-    "key": "funding",
-    "owner": "새벽엔진",
-    "why": "이번 회차 지원금·정책 카드 없음 — 공고 확인은 피클 예약 액션(💎) 몫"
+    "key": "content",
+    "owner": "대빵",
+    "why": ""
   },
   "health": {
     "runs_24h": 20,
     "rounds_recorded": 20,
-    "last_round_at": "2026-12-27T01:42:51+09:00",
+    "last_round_at": "2026-12-27T01:55:25+09:00",
     "minutes_since_last": 0.0,
     "max_gap_min": 13.1,
-    "avg_gap_min": 7.8,
+    "avg_gap_min": 8.1,
     "stall": false,
     "note": "24시간 무인 회차 수·공백. stall=true(90분 초과)면 워크플로가 멈춘 것 — 피클이 깨운다."
   },
