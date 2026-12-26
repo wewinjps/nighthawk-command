@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-26T20:03:32+09:00",
+ "updated_at": "2026-12-26T20:15:45+09:00",
  "run": {
-  "id": "51937734147",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51937734147",
+  "id": "51938831341",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51938831341",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -24,29 +24,29 @@
   {
    "id": "pp-20261226-1202-affi-0-12260149",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 92,
+   "before": 84,
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 85→92"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 100→100"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "본문 900자 미만(830자)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-flash-lite-latest",
     "critic_engine": "aurora-gateway",
-    "verifier": "gemini-31-flash-lite",
-    "score_draft": 85,
-    "score_after": 92,
-    "gain": 7,
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 100,
+    "score_after": 100,
+    "gain": 0,
     "revised": true,
-    "ms": 23183
+    "ms": 20886
    }
   }
  ],
@@ -54,12 +54,12 @@
   {
    "id": "pp-20261226-1202-affi-0-12260149",
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "본문 900자 미만(830자)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
-   "why": "제휴 포맷 미달 — 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "본문 900자 미만(830자), 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
   }
  ],
  "closed": [
@@ -436,7 +436,7 @@
   "pp-20261226-1120-affi-0-12260149": 3,
   "pp-20261226-1153-affi-0-12260149": 3,
   "pp-20261226-1179-affi-0-12260149": 2,
-  "pp-20261226-1202-affi-0-12260149": 1
+  "pp-20261226-1202-affi-0-12260149": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -500,5 +500,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 23.2
+ "secs": 21.0
 }
