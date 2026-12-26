@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-26T12:05:32+09:00 · 대기 81건 (최근 40건 표시)
+- 갱신: 2026-12-26T14:05:29+09:00 · 대기 84건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
-
-#Shorts #몰입 #시간관리
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### The quiet hour
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-06-oddpadwvdt8.mp4
@@ -227,18 +216,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-one-thing-1214-51-n3iqbl7ljpm.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
 
-#Shorts #몰입 #시간관리 #도전과실력
+#책추천 #북스타그램 #독서
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### The quiet hour
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### 시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-one-thing-1214-51-n3iqbl7ljpm.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-시간이 사라지는 순간은 우연이 아니다 — 몰입 | The Moment Time Disappears Is Not Accidental — Flow
+열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
 
-#Shorts #몰입 #시간관리 #도전과실력 #목표설정 #피드백 #책추천 #북스타그램 #독서 #책요약
-홈: https://wewinjps.github.io/nighthawk-command
+#책추천 #북스타그램 #독서 #자기계발
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### The quiet hour
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 재능이 높은 사람이 항상 이기지 않습니다 — 그릿 | Talent doesn't always win — Grit
 
 #그릿 #앤절라더크워스 #자기계발 #책스타그램 #독서 #심리학 #마음백과 #책추천 #북스타그램 #책요약
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-one-thing-1214-51-n3iqbl7ljpm.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+열심히 하는데 성과가 없다면 — 원씽 | The ONE Thing — 게리 켈러
+
+#책추천 #북스타그램 #독서 #자기계발 #책요약 #마음백과 #booktok #bookrecommendations #꿀팁 #생활정보
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
