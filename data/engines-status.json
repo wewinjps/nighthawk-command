@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T10:33:53+09:00",
+  "updated_at": "2026-12-26T10:42:26+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -584,16 +584,16 @@
         ],
         "avg_ms": 6371,
         "ok": 5,
-        "fail": 74,
+        "fail": 75,
         "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
-        "success_rate": 0.063,
+        "success_rate": 0.062,
         "last_ok_at": "2026-12-13T10:18:07+09:00",
-        "last_at": "2026-12-26T10:28:41+09:00",
+        "last_at": "2026-12-26T10:35:49+09:00",
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -602.7,
+        "score": -602.9,
         "rank": 20,
         "speed_ms": 3018,
         "actor": "나이트",
@@ -1214,7 +1214,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T10:33:53+09:00",
+    "updated_at": "2026-12-26T10:42:26+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1269,7 +1269,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T10:29:10+09:00",
+      "at": "2026-12-26T10:36:09+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
@@ -1277,16 +1277,16 @@
       "fused_by": {
         "key": "aurora-gateway"
       },
-      "verify_score": 93,
+      "verify_score": 95,
       "reality_score": null,
-      "ms": 93341,
-      "chars": 1634,
+      "ms": 95148,
+      "chars": 1693,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
-          "ms": 5891
+          "ms": 2464
         }
       ]
     },
@@ -1435,7 +1435,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T10:33:53+09:00",
+    "at": "2026-12-26T10:42:26+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
