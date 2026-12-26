@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-26T23:55:54+09:00",
+ "generated_at": "2026-12-27T06:00:11+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 0.0,
@@ -15,17 +15,17 @@
    "sample": 17
   },
   "maeum": {
-   "median_views": 94.5,
+   "median_views": 96.0,
    "sample": 22
   }
  },
  "rows_with_views": 89,
  "rows_total": 125,
  "formula_weights": {
-  "HF01": 1.121,
-  "HF02": 1.0,
+  "HF01": 1.12,
+  "HF02": 0.8,
   "HF03": 1.0,
-  "HF04": 0.852,
+  "HF04": 0.8,
   "HF05": 1.0,
   "HF06": 0.852,
   "HF07": 1.0,
@@ -55,18 +55,9 @@
    "name": "숫자 약속형",
    "n": 4,
    "avg_views": 62.5,
-   "avg_norm": 1.693,
+   "avg_norm": 1.687,
    "win_rate": 0.5,
-   "weight": 1.121
-  },
-  {
-   "formula_id": "HF04",
-   "name": "결과 선행형",
-   "n": 2,
-   "avg_views": 88.5,
-   "avg_norm": 0.5,
-   "win_rate": 0.0,
-   "weight": 0.852
+   "weight": 1.12
   },
   {
    "formula_id": "HF06",
@@ -85,6 +76,24 @@
    "avg_norm": 0.138,
    "win_rate": 0.0,
    "weight": 0.809
+  },
+  {
+   "formula_id": "HF02",
+   "name": "손실 회피 질문형",
+   "n": 1,
+   "avg_views": 0.0,
+   "avg_norm": 0.0,
+   "win_rate": 0.0,
+   "weight": 0.8
+  },
+  {
+   "formula_id": "HF04",
+   "name": "결과 선행형",
+   "n": 1,
+   "avg_views": 9.0,
+   "avg_norm": 0.0,
+   "win_rate": 0.0,
+   "weight": 0.8
   },
   {
    "formula_id": "HF17",
@@ -109,22 +118,22 @@
   {
    "bucket": ">60s",
    "n": 31,
-   "avg_norm": 1.77
+   "avg_norm": 1.802
   },
   {
    "bucket": "41-60s",
    "n": 24,
-   "avg_norm": 1.047
+   "avg_norm": 1.038
   },
   {
    "bucket": "21-40s",
-   "n": 12,
-   "avg_norm": 0.726
+   "n": 11,
+   "avg_norm": 0.701
   },
   {
    "bucket": "<=20s",
-   "n": 20,
-   "avg_norm": 0.27
+   "n": 21,
+   "avg_norm": 0.257
   }
  ],
  "best_length": ">60s",
@@ -167,7 +176,7 @@
   {
    "hour": 22,
    "n": 14,
-   "avg_norm": 1.168
+   "avg_norm": 1.162
   },
   {
    "hour": 11,
@@ -175,29 +184,29 @@
    "avg_norm": 1.048
   },
   {
+   "hour": 7,
+   "n": 1,
+   "avg_norm": 1.0
+  },
+  {
    "hour": 0,
    "n": 8,
-   "avg_norm": 0.915
+   "avg_norm": 0.912
   },
   {
    "hour": 13,
    "n": 13,
-   "avg_norm": 0.837
+   "avg_norm": 0.834
   },
   {
    "hour": 20,
    "n": 8,
-   "avg_norm": 0.823
-  },
-  {
-   "hour": 1,
-   "n": 1,
-   "avg_norm": 0.787
+   "avg_norm": 0.82
   },
   {
    "hour": 19,
-   "n": 18,
-   "avg_norm": 0.673
+   "n": 17,
+   "avg_norm": 0.652
   },
   {
    "hour": 16,
@@ -205,14 +214,14 @@
    "avg_norm": 0.652
   },
   {
+   "hour": 1,
+   "n": 2,
+   "avg_norm": 0.394
+  },
+  {
    "hour": 18,
    "n": 5,
    "avg_norm": 0.247
-  },
-  {
-   "hour": 7,
-   "n": 1,
-   "avg_norm": 0.0
   },
   {
    "hour": 2,
@@ -239,7 +248,7 @@
   {
    "category": "pop_biz",
    "n": 4,
-   "avg_norm": 1.018
+   "avg_norm": 1.003
   },
   {
    "category": "gov_support",
@@ -248,18 +257,18 @@
   },
   {
    "category": "ai_tools",
-   "n": 32,
-   "avg_norm": 0.9
+   "n": 31,
+   "avg_norm": 0.927
   },
   {
    "category": "productivity",
    "n": 6,
-   "avg_norm": 0.406
+   "avg_norm": 0.407
   },
   {
    "category": "life_tips",
-   "n": 12,
-   "avg_norm": 0.083
+   "n": 13,
+   "avg_norm": 0.077
   },
   {
    "category": "money",
@@ -325,7 +334,7 @@
   }
  ],
  "recommendations": [
-  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.693배 — 다음 기획 가중치 상향",
+  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.687배 — 다음 기획 가중치 상향",
   "잘 나온 길이 구간은 >60s — 대본 길이를 이 구간에 맞춘다",
   "잘 나온 게시 시간대(KST): 15시, 14시, 3시",
   "상위 첫 마디: 2025년 10월 9일 / 나의 처음...ai로 만든 영상입니다.구독자가 아직 / Ocean Waves at Night • 3.5 H"
