@@ -390,6 +390,18 @@ jobs:
       - name: 고전 큐 갱신 (인기순 다음 차례 · 다음 책 요청)
         run: python scripts/classics_engine.py --tick
         continue-on-error: true
+      # ── 🎁 경품·응모전·무료 기프티콘·퀴즈·후기 이벤트 자동 발굴 (2026-12-26 대표 지시 #67781·#67804·#67815) ──
+      #   · 이 스텝이 있는 finalize 는 autopilot 이 돌 때마다(게이트 통과 시 매 스케줄 사이클 · 24시간) 실행된다.
+      #     → event_sweep 도 하루 1회가 아니라 매 회차마다 계속 발굴한다(별도 잡·cron 추가 없음 — 기존 잡 구조 그대로).
+      #   · 무료 공개 목록 3곳만 순차 조회(동시 요청 0 · 요청당 15초 타임아웃 · 네트워크 오류만 1회 백오프 재시도).
+      #   · 금액 하한 0원(무료·금액 미기재 포함), 등급 4단계: 고액(≥5만)·중액(1만~)·소액·기프티콘(1~)·무료·금액미기재(0).
+      #   · 참가비·배송비(유료)·민감정보·허위/미사용 후기·매크로·스팸 제외, URL·제목·주최 중복 제거(기응모 seen_events 반영).
+      #   · 발굴·큐잉까지만 — 제출·자동응모 없음(대표님 승인 후). 출처가 막혀도 기존 원장을 지키고 exit 0.
+      #   · 후보 집합이 그대로면 data/event-opportunities.json 을 건드리지 않는다(멱등) — 아래 커밋 스텝은 변경이 있을 때만 커밋한다.
+      - name: 경품·기프티콘·후기 이벤트 자동 발굴 (event_sweep · 매 회차)
+        run: python scripts/event_sweep.py --sweep --summary "$GITHUB_STEP_SUMMARY"
+        timeout-minutes: 4
+        continue-on-error: true
       - name: 커밋 · 푸시 (최대 5회 재시도)
         run: |
           set -u
