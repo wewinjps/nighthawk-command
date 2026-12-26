@@ -1,7 +1,79 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T00:49:45+09:00",
+  "updated_at": "2026-12-27T01:11:02+09:00",
   "items": [
+    {
+      "at": "2026-12-27T01:11:02+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 206,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:11:02+09:00",
+      "engine": "cf-llama31-8b",
+      "ok": false,
+      "ms": 108,
+      "err": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily ",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:11:02+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 3792,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:10:58+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 2385,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:10:55+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 4647,
+      "err": "현실성 미달:overpromise",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:10:53+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 2512,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:10:51+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 5266,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T01:10:47+09:00",
+      "engine": "gemini-36-flash",
+      "ok": false,
+      "ms": 1782,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-27T00:49:45+09:00",
       "engine": "gemini-35-flash-lite",
@@ -3528,78 +3600,6 @@
       "ms": 3634,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:25+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2905,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:25+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 735,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:17+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 2402,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:14+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 255,
-      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:14+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 3254,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:14+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 3436,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:45:09+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 6680,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T10:43:53+09:00",
-      "engine": "openrouter-nemotron35-vl",
-      "ok": false,
-      "ms": 34645,
-      "err": "빈 응답(reasoning만 소모)",
-      "quality": "",
       "stage": "gen"
     }
   ]
