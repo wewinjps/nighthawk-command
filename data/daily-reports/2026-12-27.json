@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T00:55:00+09:00",
+  "updated_at": "2026-12-27T01:03:17+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -223,6 +223,35 @@
         "⑩ 글로벌 달러 틈새 7곳": 0,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-27T01:03:17+09:00",
+      "slot": 63,
+      "runner": "github-actions",
+      "items": 3,
+      "counts": {
+        "content": 1,
+        "storefront": 1,
+        "youtube": 1,
+        "total": 3
+      },
+      "quality": {
+        "scored": 3,
+        "passed": 3,
+        "rate": 100
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 1,
+        "③ 유튜브 3채널": 1,
+        "④ 전자책·디지털스토어": 1,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 1,
+        "⑧ 글로벌 무인자동화 발굴": 1,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -415,6 +444,20 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "live:2026-12-27:catalog:63",
+      "at": "2026-12-27T01:03:17+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -513,9 +556,46 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51970376915",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-27T01:03:17+09:00",
+      "key": "round:2026-12-27:63",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #63 — 자체 앱·채널 16/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/51971544286",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
+    {
+      "at": "2026-12-27T01:00:45+09:00",
+      "category": "content",
+      "track": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
+      "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
+      "site": "해당 판매·게시 사이트",
+      "how": "문안 확정 → 게시 → URL 저장",
+      "proof": "게시 URL",
+      "score": 100,
+      "safety": {
+        "daily": "1일 1건",
+        "gap": "최소 30분",
+        "dedupe": "같은 문구·이미지 반복 금지",
+        "legal": "자체 제작·출처 표기·대가성 고지"
+      },
+      "status": "배포 완료",
+      "rounds": 4,
+      "actor": "피클",
+      "made_by": "캡틴",
+      "blocked": "티스토리",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
+      "link": "https://moneyarchivelab.pages.dev/p/20261227-83c07496",
+      "done_at": "2026-12-27T00:11:49+09:00",
+      "publish_mode": "자동 직행(Pages 라이브)"
+    },
     {
       "at": "2026-12-27T00:54:03+09:00",
       "category": "growth",
@@ -554,7 +634,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 5,
+      "rounds": 6,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -576,29 +656,26 @@
       "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
-      "at": "2026-12-27T00:01:11+09:00",
-      "category": "content",
-      "track": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
-      "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율",
-      "site": "해당 판매·게시 사이트",
-      "how": "문안 확정 → 게시 → URL 저장",
-      "proof": "게시 URL",
-      "score": 100,
+      "at": "2026-12-27T01:00:41+09:00",
+      "category": "youtube",
+      "track": "해피트리Music",
+      "title": "해피트리Music 롱폼 — 「달빛 정원」 1시간 수면·힐링 8트랙",
+      "site": "YouTube Studio(해피트리Music · Elysian Healing Music · 마음백과)",
+      "how": "롱폼·숏츠 제작 → 제목·설명·태그 붙여넣기 → 공개 일정 등록 → 48시간 후 지표 점검",
+      "proof": "영상 URL + 조회·구독",
+      "score": 90,
       "safety": {
         "daily": "1일 1건",
         "gap": "최소 30분",
         "dedupe": "같은 문구·이미지 반복 금지",
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
-      "status": "배포 완료",
-      "rounds": 3,
+      "status": "로그인 필요",
+      "rounds": 1,
       "actor": "피클",
-      "made_by": "캡틴",
-      "blocked": "티스토리",
-      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다.",
-      "link": "https://moneyarchivelab.pages.dev/p/20261227-83c07496",
-      "done_at": "2026-12-27T00:11:49+09:00",
-      "publish_mode": "자동 직행(Pages 라이브)"
+      "made_by": "나이트",
+      "blocked": "유튜브 업로드",
+      "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
     },
     {
       "at": "2026-12-27T00:24:20+09:00",
@@ -672,22 +749,22 @@
     }
   ],
   "totals": {
-    "runs": 8,
-    "done": 14,
+    "runs": 9,
+    "done": 15,
     "done_exec": 3,
-    "done_auto": 8,
-    "queued": 7,
+    "done_auto": 9,
+    "queued": 8,
     "direct_live": 1,
-    "blocked_login": 2,
-    "produced": 13,
-    "produced_rounds": 13,
-    "rounds_sum_raw": 13,
+    "blocked_login": 3,
+    "produced": 16,
+    "produced_rounds": 16,
+    "rounds_sum_raw": 16,
     "published": 4,
     "listed": 4,
     "pending_field": 7,
-    "quality_checked": 13,
-    "quality_pass": 13,
-    "queue_cards": 8,
-    "queue_quality_pass": 7
+    "quality_checked": 16,
+    "quality_pass": 16,
+    "queue_cards": 9,
+    "queue_quality_pass": 8
   }
 }
