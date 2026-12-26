@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T15:05:56+09:00",
+  "updated_at": "2026-12-26T15:13:50+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -218,19 +218,19 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 3127,
-        "ok": 1078,
-        "fail": 266,
+        "avg_ms": 3135,
+        "ok": 1082,
+        "fail": 267,
         "last_error": "",
         "success_rate": 0.802,
-        "last_ok_at": "2026-12-26T14:34:20+09:00",
-        "last_at": "2026-12-26T14:34:20+09:00",
+        "last_ok_at": "2026-12-26T15:07:19+09:00",
+        "last_at": "2026-12-26T15:07:19+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 833.5,
-        "rank": 1,
+        "score": 696.6,
+        "rank": 5,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -390,16 +390,16 @@
         ],
         "avg_ms": 23439,
         "ok": 191,
-        "fail": 487,
-        "last_error": "",
-        "success_rate": 0.282,
+        "fail": 488,
+        "last_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
+        "success_rate": 0.281,
         "last_ok_at": "2026-12-24T11:23:04+09:00",
-        "last_at": "2026-12-24T11:23:04+09:00",
+        "last_at": "2026-12-26T15:07:02+09:00",
         "probe_ms": 7953,
         "probe_at": "2026-12-13T07:15:17+09:00",
         "probe_ok": false,
         "health": "불안정",
-        "score": -1190.2,
+        "score": -1190.7,
         "rank": 25,
         "speed_ms": 9003,
         "actor": "나이트",
@@ -786,7 +786,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 709.0,
-        "rank": 5,
+        "rank": 4,
         "speed_ms": 620,
         "actor": "나이트",
         "made_by": "나이트",
@@ -916,7 +916,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 732.0,
-        "rank": 2,
+        "rank": 1,
         "speed_ms": 160,
         "actor": "나이트",
         "made_by": "나이트",
@@ -948,7 +948,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 719.0,
-        "rank": 3,
+        "rank": 2,
         "speed_ms": 420,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1012,7 +1012,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 714.0,
-        "rank": 4,
+        "rank": 3,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1174,15 +1174,15 @@
         "key": "cf-llama31-8b",
         "ms": 284
       },
-      "avg_success_rate": 0.331,
+      "avg_success_rate": 0.328,
       "healthy": 11,
       "live": 24,
       "top5": [
         {
           "key": "gemini-flash-lite-latest",
-          "score": 833.5,
-          "ms": 2341,
-          "rate": 0.951
+          "score": 696.6,
+          "ms": 3715,
+          "rate": 0.882
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T15:05:56+09:00",
+    "updated_at": "2026-12-26T15:13:50+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1252,7 +1252,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 9,
     "providers": [
       "Aurora",
@@ -1267,24 +1267,22 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T14:59:43+09:00",
+      "at": null,
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 9,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 92,
+      "mode": "🧠 초안 1개 + 독립 교차검증(검증 불가)",
+      "brain_count": 1,
+      "pool_count": 1,
+      "fused_by": null,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 11506,
-      "chars": 1964,
-      "note": "",
+      "ms": 5079,
+      "chars": null,
+      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 5917
+          "ms": 5026
         }
       ]
     },
@@ -1433,7 +1431,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T15:05:56+09:00",
+    "at": "2026-12-26T15:13:50+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
