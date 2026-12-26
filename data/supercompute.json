@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T19:27:32+09:00",
+  "updated_at": "2026-12-26T19:27:49+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-26T19:27:32+09:00",
+    "at": "2026-12-26T19:27:49+09:00",
     "ok": true,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
+    "pool_count": 9,
     "fused_by": {
-      "key": "gemini-flash-lite-latest",
-      "provider": "Google",
-      "model": "gemini-flash-lite-latest"
+      "key": "aurora-gateway"
     },
-    "verify_score": null,
+    "verify_score": 95,
     "reality_score": null,
-    "ms": 3352,
-    "chars": 1382,
+    "ms": 12806,
+    "chars": 1204,
     "note": "",
     "brains": [
       {
         "provider": "Google",
         "model": "gemini-flash-lite-latest",
-        "ms": 1692
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 1767
+        "ms": 2447
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-26T19:27:49+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 9,
+      "fused_by": {
+        "key": "aurora-gateway"
+      },
+      "verify_score": 95,
+      "reality_score": null,
+      "ms": 12806,
+      "chars": 1204,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 2447
+        }
+      ]
+    },
     {
       "at": "2026-12-26T19:27:32+09:00",
       "ok": true,
@@ -467,28 +482,6 @@
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
           "ms": 3515
-        }
-      ]
-    },
-    {
-      "at": "2026-12-26T18:14:58+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 9,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 95,
-      "reality_score": null,
-      "ms": 51863,
-      "chars": 2067,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 3412
         }
       ]
     }
