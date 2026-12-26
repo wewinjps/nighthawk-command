@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T05:02:29+09:00",
+  "updated_at": "2026-12-27T05:10:09+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1212,7 +1212,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-27T05:02:29+09:00",
+    "updated_at": "2026-12-27T05:10:09+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1301,7 +1301,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-26T23:08:00+09:00",
+    "updated_at": "2026-12-27T05:10:09+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1312,7 +1312,7 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 20,
-      "amazon_business": 20,
+      "amazon_business": 0,
       "amazon_selfhelp": 0,
       "amazon_cooking": 20,
       "amazon_ai": 20
@@ -1322,57 +1322,43 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 20,
+        "count": 21,
         "rank": 1
-      },
-      {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 6,
-        "rank": 2
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
         "count": 6,
-        "rank": 3
+        "rank": 2
       },
       {
         "id": "ai",
         "ko": "AI·프롬프트",
         "count": 5,
-        "rank": 4
+        "rank": 3
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 3,
-        "rank": 5
+        "count": 1,
+        "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
-        "count": 1,
+        "count": 0,
+        "rank": 5
+      },
+      {
+        "id": "productivity",
+        "ko": "생산성·시간관리",
+        "count": 0,
         "rank": 6
       }
     ],
     "top10": [
       {
         "rank": 1,
-        "title": "The Whole Truth",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 2,
-        "title": "Project Hail Mary",
-        "source": "Apple Books 유료 GB",
-        "themes": []
-      },
-      {
-        "rank": 3,
         "title": "Big Little Truths: Reese's Book Club",
         "source": "Apple Books 유료 US",
         "themes": [
@@ -1380,8 +1366,24 @@
         ]
       },
       {
-        "rank": 4,
+        "rank": 2,
         "title": "Watch the Quiet Snow",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 3,
+        "title": "The Whole Truth",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 4,
+        "title": "May We Feed the King",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1397,15 +1399,13 @@
       },
       {
         "rank": 6,
-        "title": "May We Feed the King",
+        "title": "Project Hail Mary",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 7,
-        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "title": "Switzy",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1413,11 +1413,9 @@
       },
       {
         "rank": 8,
-        "title": "Dune",
+        "title": "The Wager",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 9,
@@ -1429,15 +1427,17 @@
       },
       {
         "rank": 10,
-        "title": "The Castle",
-        "source": "Apple Books 유료 GB",
-        "themes": []
+        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-27T05:02:29+09:00",
+    "at": "2026-12-27T05:10:09+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
