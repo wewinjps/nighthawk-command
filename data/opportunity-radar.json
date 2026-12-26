@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "day": "2026-12-26",
- "generated_at": "2026-12-26T23:56:48+09:00",
+ "day": "2026-12-27",
+ "generated_at": "2026-12-27T00:04:29+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -26,17 +26,17 @@
  "by_app": {
   "새벽엔진": 4,
   "나이트호크": 2,
-  "dawn": 15,
+  "dawn": 16,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 5
+  "daebbang": 4
  },
  "field_remaining": {
-  "daebbang": 0,
-  "faith": 0,
-  "nighthawk": 0,
-  "dawn": 0
+  "daebbang": 5,
+  "faith": 5,
+  "nighthawk": 5,
+  "dawn": 5
  },
  "top": [
   {
@@ -199,6 +199,28 @@
    "why": "공모전 상금 2,000,000원 · 마감 2027-02-28",
    "action": "제출 불가 — 접수 창 2027-01-01 00:00 KST 오픈(마감 2027-02-28 23:59). 2026-12-23 최신 공식 양식(참가신청서+게임기획안 통합)으로 작성본 재작성 완료(00-신청서_및_게임기획안(공식신양식_작성본).docx, 작품·참가자·인원·시간·본문·참고이미",
    "risk": "",
+   "score": 73
+  },
+  {
+   "id": "DW-23",
+   "kind": "work",
+   "app": "dawn",
+   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 2000000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
+   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
+   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
+   "needs_signup": "없음",
    "score": 73
   },
   {
@@ -466,28 +488,6 @@
    "score": 67
   },
   {
-   "id": "DW-23",
-   "kind": "work",
-   "app": "dawn",
-   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 2000000.0,
-   "parts": {
-    "revenue": 30,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
-   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
-   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
-   "needs_signup": "없음",
-   "score": 66
-  },
-  {
    "id": "DW-10",
    "kind": "work",
    "app": "dawn",
@@ -529,6 +529,28 @@
    "action": "제안서 1건 발송(고객 1곳 리서치 후)",
    "risk": "",
    "needs_signup": "승인심사",
+   "score": 63
+  },
+  {
+   "id": "DW-22",
+   "kind": "work",
+   "app": "dawn",
+   "title": "소상공인 지원사업 타깃 리스트(지자체·공공기관) 후보 10건",
+   "category": "growth",
+   "deadline_iso": "",
+   "value": 200000.0,
+   "parts": {
+    "revenue": 20,
+    "demand": 12,
+    "automation": 14,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "지원사업 매칭 → 제안·대행 · 단가/수수료 대행 1건 ₩200,000~ (범위는 협의)",
+   "action": "소상공인마당·지자체 공고에서 접수 중인 사업 10건 확인 → 대상·지원내용·마감 기록",
+   "risk": "자격 미확인 상태로 '선정 가능' 단정 금지",
+   "needs_signup": "없음",
    "score": 63
   },
   {
@@ -662,28 +684,6 @@
    "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
    "needs_signup": "없음",
    "score": 61
-  },
-  {
-   "id": "DB-16",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "자격증·시험 요약 노트(자체 정리)",
-   "category": "ebook",
-   "deadline_iso": "",
-   "value": 7900.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 16,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "요약 노트 판매 · 단가/수수료 ₩7,900 · 크티 14.68% / 유페이퍼 70%",
-   "action": "공개 범위 확인 후 과목 1개 요약 40p 작성 → 크티 등록",
-   "risk": "기출·교재 원문 인용 0건",
-   "needs_signup": "무료가입",
-   "score": 61
   }
  ],
  "top_ids": [
@@ -695,6 +695,7 @@
   "doridang-content-contest-2027",
   "DW-17",
   "redbutton-boardgame-2027",
+  "DW-23",
   "NH-30",
   "DW-09",
   "DW-13",
@@ -707,16 +708,15 @@
   "DB-26",
   "DW-01",
   "DW-08",
-  "DW-23",
   "DW-10",
   "DW-12",
+  "DW-22",
   "DB-33",
   "DB-06",
   "DB-31",
   "DW-05",
   "DW-11",
-  "DW-21",
-  "DB-16"
+  "DW-21"
  ],
- "updated_at": "2026-12-26T23:56:48+09:00"
+ "updated_at": "2026-12-27T00:04:29+09:00"
 }
