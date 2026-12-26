@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T12:41:43+09:00",
+  "updated_at": "2026-12-26T12:51:57+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -54,16 +54,16 @@
         ],
         "avg_ms": 747,
         "ok": 6,
-        "fail": 87,
-        "last_error": "",
-        "success_rate": 0.065,
+        "fail": 88,
+        "last_error": "빈 응답(reasoning만 소모)",
+        "success_rate": 0.064,
         "last_ok_at": "2026-12-26T00:03:59+09:00",
-        "last_at": "2026-12-26T00:03:59+09:00",
+        "last_at": "2026-12-26T12:42:56+09:00",
         "probe_ms": 335,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -272.8,
+        "score": -273.5,
         "rank": 13,
         "speed_ms": 276,
         "actor": "나이트",
@@ -150,18 +150,18 @@
           "GOOGLE_API_KEY",
           "GEMINI_API_KEYS"
         ],
-        "avg_ms": 2663,
-        "ok": 965,
+        "avg_ms": 2665,
+        "ok": 967,
         "fail": 310,
         "last_error": "",
         "success_rate": 0.757,
-        "last_ok_at": "2026-12-26T12:25:46+09:00",
-        "last_at": "2026-12-26T12:25:46+09:00",
+        "last_ok_at": "2026-12-26T12:42:55+09:00",
+        "last_at": "2026-12-26T12:42:55+09:00",
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 779.0,
+        "score": 773.5,
         "rank": 1,
         "speed_ms": 711,
         "actor": "나이트",
@@ -219,18 +219,18 @@
           "GEMINI_API_KEYS"
         ],
         "avg_ms": 3151,
-        "ok": 1051,
+        "ok": 1052,
         "fail": 264,
         "last_error": "",
         "success_rate": 0.799,
-        "last_ok_at": "2026-12-26T12:25:49+09:00",
-        "last_at": "2026-12-26T12:25:49+09:00",
+        "last_ok_at": "2026-12-26T12:42:51+09:00",
+        "last_at": "2026-12-26T12:42:51+09:00",
         "probe_ms": 1025,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 494.4,
-        "rank": 10,
+        "score": 710.3,
+        "rank": 5,
         "speed_ms": 889,
         "actor": "나이트",
         "made_by": "나이트",
@@ -722,7 +722,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 580.0,
-        "rank": 9,
+        "rank": 10,
         "speed_ms": 3200,
         "actor": "나이트",
         "made_by": "나이트",
@@ -754,7 +754,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 695.0,
-        "rank": 6,
+        "rank": 7,
         "speed_ms": 900,
         "actor": "나이트",
         "made_by": "나이트",
@@ -786,7 +786,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 709.0,
-        "rank": 5,
+        "rank": 6,
         "speed_ms": 620,
         "actor": "나이트",
         "made_by": "나이트",
@@ -884,7 +884,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 620.0,
-        "rank": 8,
+        "rank": 9,
         "speed_ms": 2400,
         "actor": "나이트",
         "made_by": "나이트",
@@ -980,7 +980,7 @@
         "probe_ok": false,
         "health": "검증전",
         "score": 695.0,
-        "rank": 7,
+        "rank": 8,
         "speed_ms": 900,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1174,21 +1174,21 @@
         "key": "cf-llama31-8b",
         "ms": 284
       },
-      "avg_success_rate": 0.254,
+      "avg_success_rate": 0.257,
       "healthy": 13,
       "live": 24,
       "top5": [
         {
           "key": "gemini-35-flash-lite",
-          "score": 779.0,
-          "ms": 3205,
+          "score": 773.5,
+          "ms": 3316,
           "rate": 0.939
         },
         {
           "key": "gemini-flash-lite-latest",
-          "score": 494.4,
-          "ms": 4858,
-          "rate": 0.887
+          "score": 710.3,
+          "ms": 4790,
+          "rate": 0.95
         },
         {
           "key": "gemini-31-flash-lite",
@@ -1204,16 +1204,16 @@
         },
         {
           "key": "groq-gptoss-safeguard",
-          "score": -272.8,
+          "score": -273.5,
           "ms": 747,
-          "rate": 0.065
+          "rate": 0.064
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T12:41:43+09:00",
+    "updated_at": "2026-12-26T12:51:57+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1267,24 +1267,31 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T12:26:07+09:00",
+      "at": "2026-12-26T12:42:56+09:00",
       "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
       "brain_count": 2,
-      "pool_count": 10,
+      "pool_count": 2,
       "fused_by": {
-        "key": "gemini-35-flash-lite"
+        "key": "gemini-35-flash-lite",
+        "provider": "Google",
+        "model": "gemini-3.5-flash-lite"
       },
-      "verify_score": 100,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 14292,
-      "chars": 1450,
+      "ms": 9172,
+      "chars": 1591,
       "note": "",
       "brains": [
         {
-          "provider": "Aurora",
-          "model": "auto",
-          "ms": 3578
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 4036
+        },
+        {
+          "provider": "Google",
+          "model": "gemini-3.5-flash-lite",
+          "ms": 5029
         }
       ]
     },
@@ -1433,7 +1440,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T12:41:43+09:00",
+    "at": "2026-12-26T12:51:57+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1445,7 +1452,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
