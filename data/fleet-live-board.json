@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-27T02:02:26+09:00",
+ "generated_at": "2026-12-27T02:16:38+09:00",
  "day": "2026-12-27",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -261,9 +261,9 @@
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "간격 대기",
-     "blocked_reason": "간격 대기 — 02:07 이후 가능(최소 120분)",
-     "next_at": "2026-12-27T02:07+09:00",
+     "state": "가동 중",
+     "blocked_reason": "",
+     "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
     },
@@ -281,9 +281,9 @@
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "간격 대기",
-     "blocked_reason": "간격 대기 — 02:07 이후 가능(최소 120분)",
-     "next_at": "2026-12-27T02:07+09:00",
+     "state": "가동 중",
+     "blocked_reason": "",
+     "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
     },
@@ -1657,9 +1657,9 @@
       "url": "https://youtu.be/iYvCxKd4P0A",
       "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
       "views": 0,
-      "age_days": 3,
+      "age_days": 4,
       "verdict": "OPTIMIZE_AND_CONTINUE",
-      "why": "업로드 3일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+      "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
      },
      {
       "channel": "youtube",
@@ -3873,9 +3873,9 @@
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "간격 대기",
-   "blocked_reason": "간격 대기 — 02:07 이후 가능(최소 120분)",
-   "next_at": "2026-12-27T02:07+09:00",
+   "state": "가동 중",
+   "blocked_reason": "",
+   "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -3895,9 +3895,9 @@
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "간격 대기",
-   "blocked_reason": "간격 대기 — 02:07 이후 가능(최소 120분)",
-   "next_at": "2026-12-27T02:07+09:00",
+   "state": "가동 중",
+   "blocked_reason": "",
+   "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
    "echo_no": 1,
@@ -4569,7 +4569,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-27T02:02:26+09:00",
+  "generated_at": "2026-12-27T02:16:38+09:00",
   "day": "2026-12-27",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4720,7 +4720,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-27T02:02:26+09:00",
+  "generated_at": "2026-12-27T02:16:38+09:00",
   "day": "2026-12-27",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4975,11 +4975,11 @@
     "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
     "views": 0,
     "likes": 0,
-    "age_days": 3,
+    "age_days": 4,
     "published_at": "2026-12-22T17:10:42Z",
     "url": "https://www.youtube.com/shorts/iYvCxKd4P0A",
     "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 3일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
+    "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
     "legacy_title": true
    },
    {
@@ -5065,9 +5065,9 @@
     "url": "https://youtu.be/iYvCxKd4P0A",
     "title": "(AI활용) 👆3번 검색👆 AGF 조금 사치스러운 커피 80g 100g당 13,938원 [광고] #Shorts",
     "views": 0,
-    "age_days": 3,
+    "age_days": 4,
     "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 3일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+    "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
    },
    {
     "channel": "youtube",
