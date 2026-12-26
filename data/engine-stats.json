@@ -52,14 +52,14 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 946,
-    "fail": 309,
-    "avg_ms": 2676,
-    "last_ok_at": "2026-12-26T11:19:45+09:00",
+    "ok": 949,
+    "fail": 310,
+    "avg_ms": 2669,
+    "last_ok_at": "2026-12-26T11:43:59+09:00",
     "success_rate": 0.754,
-    "last_at": "2026-12-26T11:19:45+09:00",
+    "last_at": "2026-12-26T11:43:59+09:00",
     "last_error": "",
-    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
+    "resolved_error": "너무 짧음(423자)",
     "resolved": "이후 호출 성공",
     "quality": "ok",
     "resolved_at": "2026-12-24T10:03:03+09:00"
@@ -77,12 +77,12 @@
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1030,
+    "ok": 1033,
     "fail": 263,
-    "avg_ms": 3146,
-    "last_ok_at": "2026-12-26T11:19:38+09:00",
+    "avg_ms": 3140,
+    "last_ok_at": "2026-12-26T11:44:00+09:00",
     "success_rate": 0.797,
-    "last_at": "2026-12-26T11:19:38+09:00",
+    "last_at": "2026-12-26T11:44:00+09:00",
     "last_error": "",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
@@ -217,16 +217,16 @@
   },
   "openrouter-nemotron35-vl": {
     "ok": 5,
-    "fail": 84,
+    "fail": 85,
     "avg_ms": 6371,
     "last_ok_at": "2026-12-13T10:18:07+09:00",
     "success_rate": 0.056,
-    "last_at": "2026-12-26T11:32:31+09:00",
-    "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
+    "last_at": "2026-12-26T11:43:57+09:00",
+    "last_error": "",
     "quality": "너무 짧음(186자)",
-    "resolved_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
-    "resolved": "일일 무료한도 소진 — 6시간 격리(재호출 안 함)",
-    "resolved_at": "2026-12-26T02:20:20+09:00"
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrout",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-26T11:43:57+09:00"
   },
   "openrouter-muse-ember": {
     "ok": 840,
@@ -301,16 +301,16 @@
     "resolved_at": "2026-12-26T07:11:15+09:00"
   },
   "cf-llama33-70b": {
-    "ok": 4,
+    "ok": 5,
     "fail": 9,
-    "avg_ms": 7533,
+    "avg_ms": 7950,
     "last_error": "",
     "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-26T05:53:02+09:00",
-    "success_rate": 0.308,
-    "last_at": "2026-12-26T05:53:02+09:00",
-    "last_ok_at": "2026-12-24T10:52:19+09:00",
-    "quality": "너무 짧음(532자)"
+    "success_rate": 0.357,
+    "last_at": "2026-12-26T11:43:55+09:00",
+    "last_ok_at": "2026-12-26T11:43:55+09:00",
+    "quality": "ok"
   }
 }
