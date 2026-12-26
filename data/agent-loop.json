@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T01:30:59+09:00",
+ "updated_at": "2026-12-27T01:44:51+09:00",
  "run": {
-  "id": "51975187099",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51975187099",
+  "id": "51976397307",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/51976397307",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -15,7 +15,7 @@
  "counts": {
   "picked": 1,
   "attempted": 1,
-  "repaired": 0,
+  "repaired": 1,
   "promoted": 0,
   "still_open": 1,
   "closed": 40
@@ -24,29 +24,35 @@
   {
    "id": "pp-20261227-0089-affi-0-12270128",
    "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 92,
-   "after": 92,
-   "retries": 1,
+   "before": 84,
+   "after": 88,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성 시도 — 엔진 응답 없음/키 없음"
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "본문 1200자 미만(1121자)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
    "from": "quality-gate/재생성",
-   "ensemble": {}
+   "ensemble": {
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
+   }
   }
  ],
  "open": [
   {
    "id": "pp-20261227-0089-affi-0-12270128",
-   "after": 92,
-   "retries": 1,
+   "after": 88,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목"
+    "본문 1200자 미만(1121자)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
-   "why": "제휴 포맷 미달 — 섹션 제목"
+   "why": "본문 1200자 미만(1121자), 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
   }
  ],
  "closed": [
@@ -433,7 +439,7 @@
   "pp-20261227-0002-coup-0-12270001": 2,
   "pp-20261227-0033-coup-0-12270001": 1,
   "pp-20261227-0048-coup-0-12270001": 2,
-  "pp-20261227-0089-affi-0-12270128": 1
+  "pp-20261227-0089-affi-0-12270128": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -497,5 +503,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 19.6
+ "secs": 30.5
 }
