@@ -19,10 +19,10 @@
     "last_ok_at": "2026-12-26T00:03:59+09:00",
     "success_rate": 0.063,
     "last_at": "2026-12-26T12:52:47+09:00",
-    "last_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
-    "resolved_error": "빈 응답(reasoning만 소모)",
+    "last_error": "",
+    "resolved_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
     "resolved": "HTTP 413 요청 크기 초과 — 격리(큰 프롬프트 재호출 안 함)",
-    "resolved_at": "2026-12-26T12:52:47+09:00",
+    "resolved_at": "2026-12-26T19:27:29+09:00",
     "quality": "ok"
   },
   "groq-gptoss-120b": {
@@ -65,24 +65,24 @@
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1363,
+    "ok": 1364,
     "fail": 216,
-    "avg_ms": 3022,
-    "last_ok_at": "2026-12-26T18:58:33+09:00",
+    "avg_ms": 3021,
+    "last_ok_at": "2026-12-26T19:27:30+09:00",
     "success_rate": 0.863,
-    "last_at": "2026-12-26T18:58:33+09:00",
+    "last_at": "2026-12-26T19:27:30+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1140,
-    "fail": 273,
-    "avg_ms": 3130,
-    "last_ok_at": "2026-12-26T18:58:03+09:00",
+    "ok": 1143,
+    "fail": 274,
+    "avg_ms": 3126,
+    "last_ok_at": "2026-12-26T19:27:32+09:00",
     "success_rate": 0.807,
-    "last_at": "2026-12-26T18:58:03+09:00",
+    "last_at": "2026-12-26T19:27:32+09:00",
     "last_error": "",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
@@ -192,15 +192,15 @@
   },
   "openrouter-auto-free": {
     "ok": 5,
-    "fail": 120,
+    "fail": 121,
     "avg_ms": 7136,
     "last_ok_at": "2026-12-26T01:32:12+09:00",
     "success_rate": 0.04,
-    "last_at": "2026-12-26T13:59:15+09:00",
+    "last_at": "2026-12-26T19:27:32+09:00",
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-26T13:59:15+09:00"
+    "resolved_at": "2026-12-26T19:27:32+09:00"
   },
   "openrouter-nemotron3-ultra": {
     "ok": 7,
