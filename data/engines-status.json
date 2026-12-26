@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T23:06:31+09:00",
+  "updated_at": "2026-12-26T23:14:20+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -30,9 +30,9 @@
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": -229.2,
-        "rank": 13,
+        "health": "쿨다운",
+        "score": -829.2,
+        "rank": 19,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -264,7 +264,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -785.3,
-        "rank": 19,
+        "rank": 18,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "쿨다운",
         "score": -556.8,
-        "rank": 16,
+        "rank": 15,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -594,7 +594,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -604.7,
-        "rank": 17,
+        "rank": 16,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -366.6,
-        "rank": 14,
+        "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -819,7 +819,7 @@
         "probe_ok": false,
         "health": "불안정",
         "score": -423.9,
-        "rank": 15,
+        "rank": 14,
         "speed_ms": 1100,
         "actor": "나이트",
         "made_by": "나이트",
@@ -852,7 +852,7 @@
         "probe_ok": false,
         "health": "쿨다운",
         "score": -714.2,
-        "rank": 18,
+        "rank": 17,
         "speed_ms": 520,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1051,7 +1051,6 @@
       }
     ],
     "order": [
-      "groq-gptoss-20b",
       "gemini-flash-lite-latest",
       "gemini-31-flash-lite",
       "gemini-35-flash-lite",
@@ -1072,13 +1071,13 @@
         "gemini-31-flash-lite",
         "gemini-35-flash-lite",
         "aurora-gateway",
-        "groq-gptoss-20b",
         "openrouter-muse-ember",
         "cf-llama33-70b",
         "openrouter-auto-free",
         "openrouter-nemotron35-vl",
         "cf-llama31-8b",
         "gemini-36-flash",
+        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "groq-gptoss-120b",
         "groq-gptoss-safeguard",
@@ -1096,6 +1095,7 @@
       "cooling": [
         "openrouter-auto-free",
         "cf-llama31-8b",
+        "groq-gptoss-20b",
         "openrouter-nemotron3-nano",
         "groq-gptoss-120b",
         "groq-gptoss-safeguard",
@@ -1108,8 +1108,8 @@
           "gemini-flash-lite-latest",
           "gemini-31-flash-lite",
           "gemini-35-flash-lite",
-          "groq-gptoss-20b",
           "cf-llama31-8b",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "openrouter-lfm3"
@@ -1155,9 +1155,9 @@
           "gemini-flash-lite-latest",
           "gemini-31-flash-lite",
           "gemini-35-flash-lite",
-          "groq-gptoss-20b",
           "openrouter-auto-free",
           "cf-llama31-8b",
+          "groq-gptoss-20b",
           "openrouter-nemotron3-nano",
           "groq-gptoss-safeguard",
           "openrouter-lfm3",
@@ -1173,7 +1173,7 @@
         "ms": 284
       },
       "avg_success_rate": 0.269,
-      "healthy": 15,
+      "healthy": 14,
       "live": 24,
       "top5": [
         {
@@ -1201,17 +1201,17 @@
           "rate": 0.903
         },
         {
-          "key": "groq-gptoss-20b",
-          "score": -229.2,
-          "ms": 1017,
-          "rate": 0.122
+          "key": "openrouter-muse-ember",
+          "score": -366.6,
+          "ms": 9743,
+          "rate": 0.121
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T23:06:31+09:00",
+    "updated_at": "2026-12-26T23:14:20+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1251,11 +1251,10 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 11,
+    "heavy_brains": 10,
     "providers": [
       "Aurora",
-      "Google",
-      "Groq"
+      "Google"
     ],
     "max_brains": 4,
     "pass_line": 85,
@@ -1266,31 +1265,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T22:50:59+09:00",
+      "at": "2026-12-26T23:07:48+09:00",
       "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+      "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 2,
+      "pool_count": 11,
       "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
+        "key": "aurora-gateway"
       },
-      "verify_score": 92,
+      "verify_score": 100,
       "reality_score": null,
-      "ms": 12898,
-      "chars": 828,
+      "ms": 27424,
+      "chars": 1478,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
-          "ms": 4671
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 6928
+          "ms": 3207
         }
       ]
     },
@@ -1301,7 +1293,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-26T17:07:11+09:00",
+    "updated_at": "2026-12-26T23:08:00+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1312,47 +1304,47 @@
       "google_trends_jp": 10,
       "google_trends_kr": 10,
       "amazon_books": 20,
-      "amazon_business": 0,
+      "amazon_business": 20,
       "amazon_selfhelp": 0,
-      "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_cooking": 20,
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 22,
+        "count": 20,
         "rank": 1
       },
       {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 1,
+        "id": "business",
+        "ko": "사업·마케팅",
+        "count": 6,
         "rank": 2
       },
       {
         "id": "cooking",
         "ko": "요리·레시피",
-        "count": 1,
+        "count": 6,
         "rank": 3
       },
       {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 0,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 5,
         "rank": 4
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 0,
+        "count": 3,
         "rank": 5
       },
       {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 0,
+        "id": "money",
+        "ko": "돈·재테크",
+        "count": 1,
         "rank": 6
       }
     ],
@@ -1367,11 +1359,9 @@
       },
       {
         "rank": 2,
-        "title": "Dune",
+        "title": "Project Hail Mary",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 3,
@@ -1383,9 +1373,11 @@
       },
       {
         "rank": 4,
-        "title": "Project Hail Mary",
+        "title": "Watch the Quiet Snow",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 5,
@@ -1397,7 +1389,7 @@
       },
       {
         "rank": 6,
-        "title": "Watch the Quiet Snow",
+        "title": "May We Feed the King",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1405,7 +1397,7 @@
       },
       {
         "rank": 7,
-        "title": "Mad Mabel",
+        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1413,13 +1405,15 @@
       },
       {
         "rank": 8,
-        "title": "The Castle",
+        "title": "Dune",
         "source": "Apple Books 유료 GB",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 9,
-        "title": "Piranesi",
+        "title": "Mad Mabel",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1427,17 +1421,15 @@
       },
       {
         "rank": 10,
-        "title": "May We Feed the King",
+        "title": "The Castle",
         "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       }
     ]
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T23:06:31+09:00",
+    "at": "2026-12-26T23:14:20+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1449,7 +1441,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
