@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T20:02:11+09:00",
+  "updated_at": "2026-12-26T20:14:15+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -160,9 +160,9 @@
         "probe_ms": 869,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -80.2,
-        "rank": 13,
+        "health": "양호",
+        "score": 519.8,
+        "rank": 11,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -626,7 +626,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": -3.8,
-        "rank": 12,
+        "rank": 13,
         "speed_ms": 2404,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1042,7 +1042,7 @@
         "probe_ok": false,
         "health": "양호",
         "score": 267.8,
-        "rank": 11,
+        "rank": 12,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1053,6 +1053,7 @@
     "order": [
       "gemini-flash-lite-latest",
       "gemini-31-flash-lite",
+      "gemini-35-flash-lite",
       "aurora-gateway",
       "gemini-36-flash",
       "gemini-gemma-4-26b",
@@ -1068,9 +1069,9 @@
       "order": [
         "gemini-flash-lite-latest",
         "gemini-31-flash-lite",
+        "gemini-35-flash-lite",
         "aurora-gateway",
         "openrouter-muse-ember",
-        "gemini-35-flash-lite",
         "cf-llama31-8b",
         "openrouter-lfm3",
         "cf-llama33-70b",
@@ -1092,7 +1093,6 @@
         "gemini-gemma-4-31b"
       ],
       "cooling": [
-        "gemini-35-flash-lite",
         "cf-llama31-8b",
         "openrouter-lfm3",
         "openrouter-auto-free",
@@ -1173,7 +1173,7 @@
         "ms": 284
       },
       "avg_success_rate": 0.344,
-      "healthy": 13,
+      "healthy": 14,
       "live": 24,
       "top5": [
         {
@@ -1189,6 +1189,12 @@
           "rate": 0.966
         },
         {
+          "key": "gemini-35-flash-lite",
+          "score": 519.8,
+          "ms": 2411,
+          "rate": 0.94
+        },
+        {
           "key": "aurora-gateway",
           "score": 267.8,
           "ms": 12697,
@@ -1199,19 +1205,13 @@
           "score": -3.8,
           "ms": 9743,
           "rate": 0.483
-        },
-        {
-          "key": "gemini-35-flash-lite",
-          "score": -80.2,
-          "ms": 2411,
-          "rate": 0.94
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-26T20:02:11+09:00",
+    "updated_at": "2026-12-26T20:14:15+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1251,7 +1251,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 9,
+    "heavy_brains": 10,
     "providers": [
       "Aurora",
       "Google"
@@ -1265,7 +1265,7 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-26T19:50:59+09:00",
+      "at": "2026-12-26T20:03:32+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
@@ -1273,16 +1273,16 @@
       "fused_by": {
         "key": "aurora-gateway"
       },
-      "verify_score": 95,
+      "verify_score": 92,
       "reality_score": null,
-      "ms": 27633,
-      "chars": 1265,
+      "ms": 23183,
+      "chars": 1656,
       "note": "",
       "brains": [
         {
           "provider": "Google",
           "model": "gemini-flash-lite-latest",
-          "ms": 2474
+          "ms": 2682
         }
       ]
     },
@@ -1429,7 +1429,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-26T20:02:11+09:00",
+    "at": "2026-12-26T20:14:15+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1441,7 +1441,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
