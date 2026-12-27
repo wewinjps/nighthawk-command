@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-27T17:56:25+09:00",
+ "generated_at": "2026-12-27T18:03:53+09:00",
  "day": "2026-12-27",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -134,12 +134,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6355,
+  "traffic_views": 6377,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
-  "optimize_and_continue": 5,
-  "warming_up": 14,
+  "optimize_and_continue": 4,
+  "warming_up": 13,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -1554,7 +1554,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6355,
+     "views": 6377,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1562,9 +1562,9 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 68,
-     "OPTIMIZE_AND_CONTINUE": 5,
-     "WARMING_UP": 14,
+     "TRAFFIC_PROVEN": 70,
+     "OPTIMIZE_AND_CONTINUE": 4,
+     "WARMING_UP": 13,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
@@ -1625,10 +1625,10 @@
       "no": 2,
       "url": "https://youtu.be/LnLleDgt0K4",
       "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
-      "views": 0,
+      "views": 2,
       "age_days": 4,
-      "verdict": "OPTIMIZE_AND_CONTINUE",
-      "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 2회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "youtube",
@@ -4525,7 +4525,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6355,
+      "views": 6377,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4533,9 +4533,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 68,
-      "OPTIMIZE_AND_CONTINUE": 5,
-      "WARMING_UP": 14,
+      "TRAFFIC_PROVEN": 70,
+      "OPTIMIZE_AND_CONTINUE": 4,
+      "WARMING_UP": 13,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4558,7 +4558,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-27T17:56:25+09:00",
+  "generated_at": "2026-12-27T18:03:53+09:00",
   "day": "2026-12-27",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4709,7 +4709,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-27T17:56:25+09:00",
+  "generated_at": "2026-12-27T18:03:53+09:00",
   "day": "2026-12-27",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4723,7 +4723,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6355,
+    "value": 6377,
     "passed": true,
     "note": ""
    },
@@ -4765,7 +4765,7 @@
    }
   ],
   "actual": {
-   "views": 6355,
+   "views": 6377,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4777,9 +4777,9 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 68,
-   "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 14,
+   "TRAFFIC_PROVEN": 70,
+   "OPTIMIZE_AND_CONTINUE": 4,
+   "WARMING_UP": 13,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
@@ -4787,7 +4787,7 @@
    {
     "channel": "maeum",
     "assets": 22,
-    "views": 2835,
+    "views": 2846,
     "likes": 5,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
@@ -4797,7 +4797,7 @@
    {
     "channel": "happytree_music",
     "assets": 25,
-    "views": 1197,
+    "views": 1200,
     "likes": 108,
     "max_views": 612,
     "top_title": "2025년 10월 9일",
@@ -4807,7 +4807,7 @@
    {
     "channel": "haebom_studio",
     "assets": 25,
-    "views": 1183,
+    "views": 1191,
     "likes": 2,
     "max_views": 920,
     "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
@@ -4921,13 +4921,13 @@
     "channel": "haebom_studio",
     "video_id": "JAnm37hrEr8",
     "title": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
-    "views": 198,
+    "views": 199,
     "likes": 0,
     "age_days": 6,
     "published_at": "2026-12-20T11:01:26Z",
     "url": "https://www.youtube.com/shorts/JAnm37hrEr8",
     "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 198회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "why": "조회 199회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
     "legacy_title": false
    }
   ],
@@ -4973,19 +4973,6 @@
    },
    {
     "channel": "haebom_studio",
-    "video_id": "LnLleDgt0K4",
-    "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
-    "views": 0,
-    "likes": 0,
-    "age_days": 4,
-    "published_at": "2026-12-22T15:10:30Z",
-    "url": "https://www.youtube.com/shorts/LnLleDgt0K4",
-    "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적",
-    "legacy_title": true
-   },
-   {
-    "channel": "haebom_studio",
     "video_id": "r7tCllHK3io",
     "title": "(AI활용) 👆1번 검색👆 스타벅스 다크 로스트 홀빈 200g 100g당 4,255원 [광고] #Shorts",
     "views": 0,
@@ -4998,7 +4985,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 14,
+  "warming_up_count": 13,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5043,10 +5030,10 @@
     "no": 2,
     "url": "https://youtu.be/LnLleDgt0K4",
     "title": "(AI활용) 👆2번 검색👆 칼디 포션 커피 무설탕 18g×20입 1입당 679원 [광고] #Shorts",
-    "views": 0,
+    "views": 2,
     "age_days": 4,
-    "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 4일 차 0뷰 — 옛 0뷰 제목 패턴. 실패 아님: 제목·훅 개선 테스트 + 꾸준 누적"
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 2회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "youtube",
@@ -5155,7 +5142,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6355,
+    "value": 6377,
     "passed": true,
     "note": ""
    },
@@ -5200,7 +5187,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6355,
+   "views": 6377,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5208,9 +5195,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 68,
-   "OPTIMIZE_AND_CONTINUE": 5,
-   "WARMING_UP": 14,
+   "TRAFFIC_PROVEN": 70,
+   "OPTIMIZE_AND_CONTINUE": 4,
+   "WARMING_UP": 13,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
