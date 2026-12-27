@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-27",
- "generated_at": "2026-12-27T23:40:53+09:00",
+ "generated_at": "2026-12-27T23:48:09+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,20 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 167,
-  "scored": 167,
+  "scanned": 166,
+  "scored": 166,
   "top": 30,
-  "contest": 7,
-  "work": 23
+  "contest": 6,
+  "work": 24
  },
  "by_app": {
-  "새벽엔진": 4,
+  "새벽엔진": 3,
   "나이트호크": 2,
   "대빵": 1,
   "dawn": 16,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 4
+  "daebbang": 5
  },
  "field_remaining": {
   "daebbang": 0,
@@ -55,7 +55,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 152,250,000원 · 마감 2026-12-31",
-   "action": "2026-12-21 #56267 재심사로 부활·제작 착수 — EP04 「The Gate Is Old」 완성(4/45화, 88.8초·1080×1920·30fps). EP05~45 제작 계속(20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31. ⛔ 대표 승인 전 제출 금",
+   "action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 ",
    "risk": "",
    "score": 87
   },
@@ -118,26 +118,6 @@
    "action": "완성본·검수·독립 심사 96점 확보 — 대표 승인 후 PC에서 aigc.adobaro.com/events/submit, 제작 계정 wewinjps@gmail.com 로그인 → 제목·소개·사용 모델(PixVerse v6)·MP4 업로드·동의 체크 후 제출. ⛔ 승인 전 제출·게시 금지.",
    "risk": "",
    "score": 81
-  },
-  {
-   "id": "comon-ai-game-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "제3회 컴투스 글로벌 게임개발 공모전 '컴:온' AI 게임 부문 — 「예언자 — 읽히지 마라」",
-   "category": "contest",
-   "deadline_iso": "2027-02-25T23:59:00+09:00",
-   "value": 20000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 3,
-    "freshness": 10
-   },
-   "why": "공모전 상금 20,000,000원 · 마감 2027-02-25",
-   "action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
-   "risk": "",
-   "score": 78
   },
   {
    "id": "doridang-content-contest-2027",
@@ -684,6 +664,28 @@
    "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
    "needs_signup": "없음",
    "score": 61
+  },
+  {
+   "id": "DB-21",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "명저 완역 1차 — 『명상록』(마르쿠스 아우렐리우스) 완역+역주 전자책",
+   "category": "ebook",
+   "deadline_iso": "",
+   "value": 12900.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 16,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "완역 전자책 판매(PDF·EPUB) · 단가/수수료 ₩12,900 · Gumroad $9(직판 수수료 10%+$0.50) · 크티 14.68% · Payhip ",
+   "action": "Gutenberg #2680 원문 대조 → 1장(1~2권) 완역·역주 20개 → 표지 1장 → 판매 페이지(목차·미리보기 3쪽) 초안",
+   "risk": "퍼블릭 도메인 원문만 사용 · 기존 번역본 문장 인용 금지 · AI 번역 사실 표기",
+   "needs_signup": "무료가입",
+   "score": 61
   }
  ],
  "top_ids": [
@@ -691,7 +693,6 @@
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
   "adobaro-beyond-imagination-2027",
-  "comon-ai-game-2027",
   "doridang-content-contest-2027",
   "redbutton-boardgame-2027",
   "DW-23",
@@ -716,7 +717,8 @@
   "DW-05",
   "DW-11",
   "DW-18",
-  "DW-21"
+  "DW-21",
+  "DB-21"
  ],
- "updated_at": "2026-12-27T23:40:53+09:00"
+ "updated_at": "2026-12-27T23:48:09+09:00"
 }
