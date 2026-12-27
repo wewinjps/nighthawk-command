@@ -1,18 +1,18 @@
 {
  "schema": 2,
- "day": "2026-12-27",
- "generated_at": "2026-12-27T00:04:29+09:00",
+ "day": "2026-12-28",
+ "generated_at": "2026-12-28T00:01:25+09:00",
  "source": "data/revenue-100-catalog.json",
  "rule": "이 파일은 '오늘 할 일(assigned)'이다. 실적(produced/published)은 app_count.py·results-ledger 가 각자 센다. 맨 앞 priority_rank=1 카드는 data/dawn-contests.json 의 공모전이며 승인 전 제출·발송·게시 금지.",
  "priority_source": "data/dawn-contests.json",
  "priority_rule": "completed_awaiting_approval → ready_for_creation 순 1순위(일반 콘텐츠·블로그·상품보다 먼저)",
  "totals": {
-  "assigned": 43,
+  "assigned": 41,
   "catalog": 160,
   "apps": 7,
-  "needs_external": 6,
-  "contests": 13,
-  "radar_first": 9
+  "needs_external": 7,
+  "contests": 11,
+  "radar_first": 10
  },
  "radar_source": "data/opportunity-radar.json",
  "radar_rule": "🎯 레이더 상위 항목은 일반 업무 중 맨 앞(공모전 1순위보다는 뒤) — 대표 지시 #46781",
@@ -27,10 +27,10 @@
    "assigned_ids": [
     "dawn-redbutton-boardgame-2027",
     "DB-06",
-    "DB-26",
-    "DB-22",
-    "DB-23",
-    "DB-24"
+    "DB-25",
+    "DB-27",
+    "DB-28",
+    "DB-29"
    ],
    "assigned": 6,
    "items": [
@@ -56,7 +56,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-02-28T23:59:00+09:00",
-     "d_day": "D-63",
+     "d_day": "D-62",
      "assigned_to": [
       "daebbang"
      ],
@@ -79,56 +79,56 @@
      "source": "ctee.kr/blog 정산·수수료 표 (2026-12-15 확인) · 크몽 판매 수수료 매출구간 3~15% 공개 기준"
     },
     {
-     "id": "DB-26",
-     "title": "공모전·지원사업 사업계획서 템플릿(배점표 대응형)",
+     "id": "DB-25",
+     "title": "가계부 노션 템플릿 — 고정비·변동비·저축 3칸 구조",
      "category": "template",
      "field_category": "storefront",
-     "revenue_model": "템플릿 판매 + 크몽 외주 유입",
-     "unit_price_or_commission": "₩19,000 · 크몽 외주 1건 ₩150,000~",
-     "daily_action": "평가항목(문제정의·차별성·실행계획·예산·기대효과) 5단 구조 문서 + 작성 예시 1개",
+     "revenue_model": "템플릿 판매(복제 링크)",
+     "unit_price_or_commission": "₩9,900 · Payhip 5% · 크티 14.68%",
+     "daily_action": "노션 DB 3개(고정비·변동비·저축) + 월 요약 뷰 → 복제 링크 + 사용법 1장",
      "needs_signup": "무료가입",
-     "verify": "실제 공고 요강 1건과 항목 1:1 대조",
-     "risk": "특정 공고 전용이 아닌 범용임을 명시",
-     "source": "공공기관 공모 요강 공통 항목 구조(K-Startup·지자체 공고 2026 확인)"
+     "verify": "복제 링크 실제 열림·수식 오류 0건",
+     "risk": "금융 자문 아님 고지 1줄",
+     "source": "notion.so 무료 플랜 · payhip.com/pricing (2026-12 확인)"
     },
     {
-     "id": "DB-22",
-     "title": "명저 완역 2차 — 『월든』(헨리 데이비드 소로) 완역+생활비 계산 주석",
-     "category": "ebook",
-     "field_category": "content",
-     "revenue_model": "완역 전자책 판매(PDF·EPUB)",
-     "unit_price_or_commission": "₩12,900 · Gumroad $9(직판 10%+$0.50) · 크티 14.68%",
-     "daily_action": "Gutenberg #205 원문 대조 → 1장(경제) 완역 + 1845년 물가→2026년 원화 환산 표 → 표지 시안",
+     "id": "DB-27",
+     "title": "대출 갈아타기 손익분기 계산 워크시트(엑셀·구글시트)",
+     "category": "calculator",
+     "field_category": "storefront",
+     "revenue_model": "워크시트 판매 + 계산기 웹툴 유입",
+     "unit_price_or_commission": "₩4,900 · Gumroad $4",
+     "daily_action": "금리차·중도상환수수료·잔여기간 입력 → 손익분기 개월 자동 계산 시트 제작",
      "needs_signup": "무료가입",
-     "verify": "원문 대조표·환산 근거(소비자물가지수 출처)",
-     "risk": "환산치는 추정임을 본문에 명시 · 퍼블릭 도메인 원문만",
-     "source": "data/classics.json(Project Gutenberg 최근 30일 다운로드 순위) · gutenberg.org/ebooks/205 · gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
+     "verify": "예시 3건 손계산과 시트 결과 일치",
+     "risk": "특정 상품 권유 0건 · 계산 결과는 참고용 고지",
+     "source": "금융감독원 대출 상품 공시 항목 구조(금리·수수료)"
     },
     {
-     "id": "DB-23",
-     "title": "명저 완역 3차 — 『생각하는 대로』(제임스 앨런) 완역+30일 실천 워크시트",
-     "category": "ebook",
-     "field_category": "content",
-     "revenue_model": "완역 전자책+워크시트 묶음 판매",
-     "unit_price_or_commission": "₩7,900(단권) / ₩12,900(워크시트 묶음) · Gumroad $6~$9",
-     "daily_action": "Gutenberg #4507 원문 완역(짧은 책 — 하루 완역 가능) → 워크시트 3장 → 판매 문구 작성",
+     "id": "DB-28",
+     "title": "명저 문장 엽서·포스터(POD) — 자체 번역 문장 12종",
+     "category": "pod",
+     "field_category": "storefront",
+     "revenue_model": "POD 판매(주문생산)",
+     "unit_price_or_commission": "엽서 세트 ₩12,000 · 포스터 ₩18,000 · 마플샵 수수료 별도",
+     "daily_action": "완역 문장 12개 선별 → 카드 12장 시안(자체 폰트·자체 배경) → 마플샵 등록",
      "needs_signup": "무료가입",
-     "verify": "쪽수·글자수(전자책 게이트 24쪽·15,000자)",
-     "risk": "자기계발 표현 중 수익 보장·효과 단정 금지",
-     "source": "data/classics.json(Project Gutenberg 최근 30일 다운로드 순위) · gutenberg.org/ebooks/4507 · scripts/ebook_gate.py 기준(2026-12-16)"
+     "verify": "상표·타인 이미지 0건 · 인쇄 해상도 300dpi",
+     "risk": "원저자 이름 표기 방식 확인 · 유명 문구 상표 침해 0건",
+     "source": "marpple.com 파트너 안내 · 자체 번역문(퍼블릭 도메인 원문)"
     },
     {
-     "id": "DB-24",
-     "title": "명저 완역 3권 번들 — 『명상록·월든·생각하는 대로』 묶음 상품",
-     "category": "ebook",
-     "field_category": "content",
-     "revenue_model": "번들 판매(객단가 상승)",
-     "unit_price_or_commission": "₩29,000(3권) · Gumroad $21(직판 10%+$0.50)",
-     "daily_action": "3권 표지 통일 → 번들 전용 판매 페이지(구성·미리보기·FAQ) → 크티·Gumroad 등록",
+     "id": "DB-29",
+     "title": "전자책 제작 프롬프트 30종 팩(목차·사례·표·FAQ 생성)",
+     "category": "prompt_pack",
+     "field_category": "storefront",
+     "revenue_model": "프롬프트 팩 판매",
+     "unit_price_or_commission": "₩9,900 · PromptBase·Gumroad $9",
+     "daily_action": "프롬프트 30종 정리(입력·출력 예시 1개씩) → 샘플 3개로 결과물 캡처 → 등록",
      "needs_signup": "무료가입",
-     "verify": "묶음 구성·가격이 단권 합계보다 낮은지 확인",
-     "risk": "단권과 중복 등록 시 구성·가격 차이를 페이지에 명시",
-     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
+     "verify": "샘플 결과물 직접 생성분만 사용",
+     "risk": "타인 프롬프트 복제 0건",
+     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인) · promptbase.com"
     }
    ],
    "contest_first": 1,
@@ -158,7 +158,7 @@
     "approval_required": true,
     "approved": false,
     "deadline_iso": "2027-02-28T23:59:00+09:00",
-    "d_day": "D-63",
+    "d_day": "D-62",
     "assigned_to": [
      "daebbang"
     ],
@@ -168,7 +168,7 @@
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
    "radar_first": 2,
-   "field_budget_remaining": 5,
+   "field_budget_remaining": 0,
    "needs_external": []
   },
   "faith": {
@@ -180,10 +180,10 @@
    "catalog_count": 31,
    "assigned_ids": [
     "FA-23",
-    "FA-01",
-    "FA-02",
-    "FA-03",
-    "FA-04"
+    "FA-06",
+    "FA-07",
+    "FA-08",
+    "FA-09"
    ],
    "assigned": 5,
    "items": [
@@ -201,56 +201,56 @@
      "source": "partners.coupang.com 자주 묻는 질문·운영정책 (2026-12-02·2026-12-17 확인)"
     },
     {
-     "id": "FA-01",
-     "title": "'2027 지원금·환급 총정리' SEO 허브 글",
-     "category": "seo_review",
-     "field_category": "content",
-     "revenue_model": "검색 유입 → 광고·제휴",
-     "unit_price_or_commission": "애드센스 RPM 변동 · 제휴 CPA 별도 (0원 개설)",
-     "daily_action": "허브 글 1편(2,500자·표 3개) + 하위 링크 5개 설계 → 티스토리/블로그 발행",
-     "needs_signup": "무료가입",
-     "verify": "애드센스 승인 별도",
-     "risk": "",
-     "source": "티스토리·Blogger·Telegraph·DEV.to·Hashnode 무료 개설 정책 · Google AdSense 게시자 정책 — 승인 심사 필요"
-    },
-    {
-     "id": "FA-02",
-     "title": "보험 리모델링 정보 가이드(비권유)",
-     "category": "seo_review",
-     "field_category": "content",
-     "revenue_model": "제휴(보험 비교 CPS·CPA)",
-     "unit_price_or_commission": "제휴 머천트별 커미션 · 링크프라이스 정산 2개월",
-     "daily_action": "보험 용어·체크리스트 정보글 1편 → 제휴 링크(대가성 문구 필수) 삽입",
-     "needs_signup": "승인심사",
-     "verify": "제휴 머천트 승인",
-     "risk": "권유·추천 표현 0건, 정보 제공만",
-     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
-    },
-    {
-     "id": "FA-03",
-     "title": "알뜰폰·통신요금 비교 계산기 웹툴",
+     "id": "FA-06",
+     "title": "전기·가스요금 절약 계산기",
      "category": "web_tool",
      "field_category": "content",
-     "revenue_model": "툴 유입 → 제휴 CPA",
-     "unit_price_or_commission": "통신 제휴 CPA(머천트별) · 툴 자체는 0원",
-     "daily_action": "요금제 데이터 30건 입력 + 계산 로직 → 정적 웹툴 배포(깃허브 페이지)",
+     "revenue_model": "툴 유입 → 제휴(가전)",
+     "unit_price_or_commission": "쿠팡파트너스 3% · 툴 0원",
+     "daily_action": "누진구간 계산 + 절약 팁 → 웹툴 게시 + 제휴 링크",
      "needs_signup": "무료가입",
-     "verify": "데이터 출처 표기",
+     "verify": "대가성 문구",
      "risk": "",
-     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
+     "source": "partners.coupang.com 이용가이드·운영정책 (2026-12-02 확인)"
     },
     {
-     "id": "FA-04",
-     "title": "대출이자·상환 계산기 웹툴",
+     "id": "FA-07",
+     "title": "PDF 합치기·압축 무료 웹툴",
      "category": "web_tool",
      "field_category": "content",
-     "revenue_model": "툴 유입 → 제휴",
-     "unit_price_or_commission": "금융 제휴 CPA(머천트별) · 툴 0원",
-     "daily_action": "원리금균등·만기일시 계산 + 법적 고지문 → 웹툴 배포",
+     "revenue_model": "무료툴 트래픽 → 광고/제휴",
+     "unit_price_or_commission": "애드센스 · 0원 운영(브라우저 내 처리)",
+     "daily_action": "브라우저 내 PDF 병합 툴 1개 배포 + 사용법 글",
      "needs_signup": "무료가입",
-     "verify": "고지문구(권유 아님)",
-     "risk": "금리 추천·권유 표현 0건",
-     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
+     "verify": "서버비 0원 확인(클라이언트 처리)",
+     "risk": "",
+     "source": "Google AdSense 게시자 정책 — 승인 심사 필요"
+    },
+    {
+     "id": "FA-08",
+     "title": "이미지 리사이즈·압축 웹툴",
+     "category": "web_tool",
+     "field_category": "content",
+     "revenue_model": "무료툴 트래픽 → 광고",
+     "unit_price_or_commission": "애드센스 · 0원",
+     "daily_action": "리사이즈·포맷 변환 툴 배포(캔버스 처리) + SEO 문구",
+     "needs_signup": "무료가입",
+     "verify": "클라이언트 처리 확인",
+     "risk": "",
+     "source": "Google AdSense 게시자 정책 — 승인 심사 필요"
+    },
+    {
+     "id": "FA-09",
+     "title": "글자수·맞춤법 카운터 웹툴",
+     "category": "web_tool",
+     "field_category": "content",
+     "revenue_model": "무료툴 트래픽 → 광고",
+     "unit_price_or_commission": "애드센스 · 0원",
+     "daily_action": "글자수·공백제외·바이트 카운터 배포(블로그·자소서 키워드 겨냥)",
+     "needs_signup": "무료가입",
+     "verify": "—",
+     "risk": "",
+     "source": "Google AdSense 게시자 정책 — 승인 심사 필요"
     }
    ],
    "contest_first": 0,
@@ -258,10 +258,9 @@
    "contest_awaiting_approval": 0,
    "contest_top": null,
    "radar_first": 1,
-   "field_budget_remaining": 5,
+   "field_budget_remaining": 0,
    "needs_external": [
-    "FA-23",
-    "FA-02"
+    "FA-23"
    ]
   },
   "nighthawk": {
@@ -272,21 +271,52 @@
    "daily": 6,
    "catalog_count": 34,
    "assigned_ids": [
+    "dawn-reelflix-ai-series-2026",
     "dawn-adobaro-beyond-imagination-2027",
     "dawn-sbs-foundation-script-2027",
     "dawn-visionpsy-hackathon-2027",
     "dawn-doridang-content-contest-2027",
-    "dawn-comon-ai-game-2027",
-    "dawn-reelflix-ai-series-2026",
     "NH-11",
     "NH-30",
-    "NH-05",
-    "NH-06",
-    "NH-07",
-    "NH-08"
+    "NH-12",
+    "NH-13",
+    "NH-14",
+    "NH-15"
    ],
-   "assigned": 12,
+   "assigned": 11,
    "items": [
+    {
+     "id": "dawn-reelflix-ai-series-2026",
+     "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
+     "category": "contest",
+     "field_category": "contest",
+     "field": "dawn",
+     "revenue_model": "공모전 상금",
+     "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
+     "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
+     "needs_signup": "무료가입",
+     "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
+     "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
+     "source": "https://reelflix.app/competition",
+     "priority_tier": "contest",
+     "priority_rank": 1,
+     "app": "nighthawk",
+     "app_label": "나이트호크",
+     "status": "ready_for_submission",
+     "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
+     "approval_required": true,
+     "approved": false,
+     "deadline_iso": "2026-12-31T23:59:00+09:00",
+     "d_day": "D-3",
+     "assigned_to": [
+      "dawn",
+      "nighthawk"
+     ],
+     "packet": "deliverables/contests/reelflix-ai-series-2026/",
+     "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
+     "next_action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 KST). 남은 것: ReelFlix 로그인 → /competition/enter 제출(Cloudflare Turnstile 1회 수동 통과 필요) → ⛔ 대표 승인 후 실행. 마감 2026-12-31 23:59 KST.",
+     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
+    },
     {
      "id": "dawn-adobaro-beyond-imagination-2027",
      "title": "🏆 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
@@ -309,7 +339,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-14",
+     "d_day": "D-13",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -341,7 +371,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-18T16:00:00+09:00",
-     "d_day": "D-22",
+     "d_day": "D-21",
      "assigned_to": [
       "nighthawk",
       "dawn"
@@ -373,7 +403,7 @@
      "approval_required": true,
      "approved": true,
      "deadline_iso": "2027-01-18T01:00:00+09:00",
-     "d_day": "D-22",
+     "d_day": "D-21",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -405,7 +435,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-31T23:59:00+09:00",
-     "d_day": "D-35",
+     "d_day": "D-34",
      "assigned_to": [
       "nighthawk",
       "dawn"
@@ -413,70 +443,6 @@
      "packet": "deliverables/contests/2027-01-31-doridang-contest/",
      "artifact": "deliverables/contests/2027-01-31-doridang-contest/out/도리당_한그릇이면_1080x1920.mp4",
      "next_action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-01-31.",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
-    {
-     "id": "dawn-comon-ai-game-2027",
-     "title": "🏆 제3회 컴투스 글로벌 게임개발 공모전 '컴:온' AI 게임 부문 — 「예언자 — 읽히지 마라」",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "대상 1편 2,000만 · 최우수상 1편 800만 · 우수상 부문별 2편(총 4편) 각 300만",
-     "daily_action": "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)",
-     "needs_signup": "없음",
-     "verify": "https://contest.com2us.com/gamecontest/guide — 접수 2026-12-23 10:00 ~ 2027-02-25 23:59 KST",
-     "risk": "수상작 저작권 당선자 귀속(수상 시 컴투스 홍보·전시 활용 허용) · 기출시작·타 공모전 수상작 불가",
-     "source": "https://contest.com2us.com/gamecontest/guide",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "nighthawk",
-     "app_label": "나이트호크",
-     "status": "completed_awaiting_approval",
-     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-     "approval_required": true,
-     "approved": true,
-     "deadline_iso": "2027-02-25T23:59:00+09:00",
-     "d_day": "D-60",
-     "assigned_to": [
-      "dawn",
-      "nighthawk"
-     ],
-     "packet": "",
-     "artifact": "deliverables/contests/2027-02-25-com2us-comon-ai-game/",
-     "next_action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
-    {
-     "id": "dawn-reelflix-ai-series-2026",
-     "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
-     "daily_action": "1등 출품 패키지 제작 착수(배점표 1:1·최상급 프리미엄·100점 검수·마감 역산 일정) — 완성 후 대표 확인·승인 대기",
-     "needs_signup": "무료가입",
-     "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
-     "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
-     "source": "https://reelflix.app/competition",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "nighthawk",
-     "app_label": "나이트호크",
-     "status": "ready_for_creation",
-     "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-     "approval_required": true,
-     "approved": false,
-     "deadline_iso": "2026-12-31T23:59:00+09:00",
-     "d_day": "D-4",
-     "assigned_to": [
-      "dawn",
-      "nighthawk"
-     ],
-     "packet": "deliverables/contests/reelflix-ai-series-2026/",
-     "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
-     "next_action": "2026-12-21 #56267 재심사로 부활·제작 착수 — EP04 「The Gate Is Old」 완성(4/45화, 88.8초·1080×1920·30fps). EP05~45 제작 계속(20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31. ⛔ 대표 승인 전 제출 금지.",
      "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
     },
     {
@@ -506,106 +472,107 @@
      "source": "partners.coupang.com 자주 묻는 질문·운영정책 (2026-12-02·2026-12-17 확인)"
     },
     {
-     "id": "NH-05",
-     "title": "페이스북 페이지 제휴 글",
-     "category": "social_card",
+     "id": "NH-12",
+     "title": "알리 핫딜 숏폼 → 알리 어필리에이트",
+     "category": "affiliate_global",
      "field_category": "affiliate",
-     "revenue_model": "제휴 3%",
-     "unit_price_or_commission": "쿠팡 3% · 링크프라이스 머천트별",
-     "daily_action": "제휴 글 1건(정보+링크+고지) 게시",
-     "needs_signup": "무료가입",
-     "verify": "페이지 운영 정책",
+     "revenue_model": "제휴 최대 9%",
+     "unit_price_or_commission": "기본 최대 9%(카테고리별) · Awin 3일 쿠키",
+     "daily_action": "핫딜 1건 숏폼(가격·배송·링크) 제작·게시",
+     "needs_signup": "승인심사",
+     "verify": "Portals 승인",
+     "risk": "",
+     "source": "portals.aliexpress.com · Awin 약관 (2026-10 확인)"
+    },
+    {
+     "id": "NH-13",
+     "title": "링크프라이스 브랜드 CPS 다중 링크 허브",
+     "category": "affiliate_kr",
+     "field_category": "coupang",
+     "revenue_model": "CPS·CPA(머천트별)",
+     "unit_price_or_commission": "머천트별 · 최소지급 2만원 · 정산 2개월",
+     "daily_action": "머천트 3곳 승인 신청 + 허브 페이지 링크 갱신",
+     "needs_signup": "승인심사",
+     "verify": "머천트 승인(수동 1~2주)",
      "risk": "",
      "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
     },
     {
-     "id": "NH-06",
-     "title": "스레드·X 짧은 팁 + 링크",
-     "category": "social_card",
+     "id": "NH-14",
+     "title": "글로벌 SaaS 리퍼럴(호스팅·툴)",
+     "category": "affiliate_global",
      "field_category": "affiliate",
-     "revenue_model": "제휴·유입",
-     "unit_price_or_commission": "쿠팡 3% · 트래픽→자체 상품",
-     "daily_action": "팁 3개 연속 글 + 마지막에 링크 1개 게시",
-     "needs_signup": "무료가입",
-     "verify": "스팸 금지 준수",
-     "risk": "",
-     "source": "partners.coupang.com 이용가이드·운영정책 (2026-12-02 확인)"
-    },
-    {
-     "id": "NH-07",
-     "title": "유튜브 롱폼 리뷰(10분) → 아마존",
-     "category": "longform",
-     "field_category": "youtube",
-     "revenue_model": "아마존 어소시에이트",
-     "unit_price_or_commission": "카테고리 3~4.5% · 전자 2.5%",
-     "daily_action": "롱폼 1편(챕터·표·설명란 링크) 업로드",
+     "revenue_model": "리퍼럴 커미션",
+     "unit_price_or_commission": "프로그램별(호스팅 CPA 최대 60% 등)",
+     "daily_action": "프로그램 1곳 가입 → 소개 글 1편(영문) + 링크",
      "needs_signup": "승인심사",
-     "verify": "아마존 어소시에이트 승인(사이트 심사)",
+     "verify": "프로그램 심사",
      "risk": "",
-     "source": "affiliate-program.amazon.com Standard Commission Statement (2026-12-16)"
+     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
     },
     {
-     "id": "NH-08",
-     "title": "'1분 생활심리' 숏츠 → 전자책 링크",
-     "category": "shorts",
-     "field_category": "youtube",
-     "revenue_model": "자체 상품 전환",
-     "unit_price_or_commission": "전자책 ₩4,900~ · 마진 85%+",
-     "daily_action": "숏츠 1편 + 고정댓글에 전자책 링크",
+     "id": "NH-15",
+     "title": "POD 굿즈 홍보 숏폼(자체 디자인)",
+     "category": "pod_promo",
+     "field_category": "affiliate",
+     "revenue_model": "로열티(무재고)",
+     "unit_price_or_commission": "Redbubble/Spreadshirt 로열티(상품별)",
+     "daily_action": "디자인 1종 업로드 + 숏폼 1편(착장 컷)",
      "needs_signup": "무료가입",
-     "verify": "채널 상태",
+     "verify": "플랫폼 가입",
      "risk": "",
-     "source": "gumroad.com/pricing · help/66-gumroads-fees (2026-12 확인)"
+     "source": "itch.io/docs/creators/payments · creator FAQ (2026-12 확인)"
     }
    ],
-   "contest_first": 6,
+   "contest_first": 5,
    "contest_ids": [
+    "dawn-reelflix-ai-series-2026",
     "dawn-adobaro-beyond-imagination-2027",
     "dawn-sbs-foundation-script-2027",
     "dawn-visionpsy-hackathon-2027",
-    "dawn-doridang-content-contest-2027",
-    "dawn-comon-ai-game-2027",
-    "dawn-reelflix-ai-series-2026"
+    "dawn-doridang-content-contest-2027"
    ],
-   "contest_awaiting_approval": 4,
+   "contest_awaiting_approval": 3,
    "contest_top": {
-    "id": "dawn-adobaro-beyond-imagination-2027",
-    "title": "🏆 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
+    "id": "dawn-reelflix-ai-series-2026",
+    "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
     "category": "contest",
     "field_category": "contest",
     "field": "dawn",
     "revenue_model": "공모전 상금",
-    "unit_price_or_commission": "현금 350만(대상 200·최우수 100·우수 50) + 크레딧 100만 상당(창의상 8명)",
-    "daily_action": "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)",
+    "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
+    "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
     "needs_signup": "무료가입",
-    "verify": "온라인 https://aigc.adobaro.com/events (PC만·제작 계정 로그인 후 제출 페이지)",
-    "risk": "창작자 권리 유지(비독점 활용)",
-    "source": "https://www.videocon.io/contest/ing/detail/808",
+    "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
+    "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
+    "source": "https://reelflix.app/competition",
     "priority_tier": "contest",
     "priority_rank": 1,
     "app": "nighthawk",
     "app_label": "나이트호크",
-    "status": "completed_awaiting_approval",
-    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "status": "ready_for_submission",
+    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
     "approval_required": true,
     "approved": false,
-    "deadline_iso": "2027-01-10T23:59:00+09:00",
-    "d_day": "D-14",
+    "deadline_iso": "2026-12-31T23:59:00+09:00",
+    "d_day": "D-3",
     "assigned_to": [
      "dawn",
      "nighthawk"
     ],
-    "packet": "deliverables/contests/2027-01-10-adobaro-beyond/",
-    "artifact": "deliverables/contests/2027-01-10-adobaro-beyond/production/out/기와위의별고래_2027_720x1280_FINAL.mp4",
-    "next_action": "완성본·검수·독립 심사 96점 확보 — 대표 승인 후 PC에서 aigc.adobaro.com/events/submit, 제작 계정 wewinjps@gmail.com 로그인 → 제목·소개·사용 모델(PixVerse v6)·MP4 업로드·동의 체크 후 제출. ⛔ 승인 전 제출·게시 금지.",
+    "packet": "deliverables/contests/reelflix-ai-series-2026/",
+    "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
+    "next_action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 KST). 남은 것: ReelFlix 로그인 → /competition/enter 제출(Cloudflare Turnstile 1회 수동 통과 필요) → ⛔ 대표 승인 후 실행. 마감 2026-12-31 23:59 KST.",
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
    "radar_first": 2,
-   "field_budget_remaining": 5,
+   "field_budget_remaining": 0,
    "needs_external": [
     "NH-11",
     "NH-30",
-    "NH-07"
+    "NH-12",
+    "NH-13",
+    "NH-14"
    ]
   },
   "dawn": {
@@ -616,20 +583,51 @@
    "daily": 5,
    "catalog_count": 23,
    "assigned_ids": [
+    "dawn-reelflix-ai-series-2026",
     "dawn-adobaro-beyond-imagination-2027",
     "dawn-sbs-foundation-script-2027",
     "dawn-visionpsy-hackathon-2027",
     "dawn-doridang-content-contest-2027",
-    "dawn-comon-ai-game-2027",
-    "dawn-reelflix-ai-series-2026",
     "DW-01",
     "DW-03",
-    "DW-17",
-    "DW-18",
-    "DW-16"
+    "DW-21",
+    "DW-22",
+    "DW-23"
    ],
-   "assigned": 11,
+   "assigned": 10,
    "items": [
+    {
+     "id": "dawn-reelflix-ai-series-2026",
+     "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
+     "category": "contest",
+     "field_category": "contest",
+     "field": "dawn",
+     "revenue_model": "공모전 상금",
+     "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
+     "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
+     "needs_signup": "무료가입",
+     "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
+     "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
+     "source": "https://reelflix.app/competition",
+     "priority_tier": "contest",
+     "priority_rank": 1,
+     "app": "dawn",
+     "app_label": "새벽엔진",
+     "status": "ready_for_submission",
+     "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
+     "approval_required": true,
+     "approved": false,
+     "deadline_iso": "2026-12-31T23:59:00+09:00",
+     "d_day": "D-3",
+     "assigned_to": [
+      "dawn",
+      "nighthawk"
+     ],
+     "packet": "deliverables/contests/reelflix-ai-series-2026/",
+     "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
+     "next_action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 KST). 남은 것: ReelFlix 로그인 → /competition/enter 제출(Cloudflare Turnstile 1회 수동 통과 필요) → ⛔ 대표 승인 후 실행. 마감 2026-12-31 23:59 KST.",
+     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
+    },
     {
      "id": "dawn-adobaro-beyond-imagination-2027",
      "title": "🏆 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
@@ -652,7 +650,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-10T23:59:00+09:00",
-     "d_day": "D-14",
+     "d_day": "D-13",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -684,7 +682,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-18T16:00:00+09:00",
-     "d_day": "D-22",
+     "d_day": "D-21",
      "assigned_to": [
       "nighthawk",
       "dawn"
@@ -716,7 +714,7 @@
      "approval_required": true,
      "approved": true,
      "deadline_iso": "2027-01-18T01:00:00+09:00",
-     "d_day": "D-22",
+     "d_day": "D-21",
      "assigned_to": [
       "dawn",
       "nighthawk"
@@ -748,7 +746,7 @@
      "approval_required": true,
      "approved": false,
      "deadline_iso": "2027-01-31T23:59:00+09:00",
-     "d_day": "D-35",
+     "d_day": "D-34",
      "assigned_to": [
       "nighthawk",
       "dawn"
@@ -756,70 +754,6 @@
      "packet": "deliverables/contests/2027-01-31-doridang-contest/",
      "artifact": "deliverables/contests/2027-01-31-doridang-contest/out/도리당_한그릇이면_1080x1920.mp4",
      "next_action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-01-31.",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
-    {
-     "id": "dawn-comon-ai-game-2027",
-     "title": "🏆 제3회 컴투스 글로벌 게임개발 공모전 '컴:온' AI 게임 부문 — 「예언자 — 읽히지 마라」",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "대상 1편 2,000만 · 최우수상 1편 800만 · 우수상 부문별 2편(총 4편) 각 300만",
-     "daily_action": "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)",
-     "needs_signup": "없음",
-     "verify": "https://contest.com2us.com/gamecontest/guide — 접수 2026-12-23 10:00 ~ 2027-02-25 23:59 KST",
-     "risk": "수상작 저작권 당선자 귀속(수상 시 컴투스 홍보·전시 활용 허용) · 기출시작·타 공모전 수상작 불가",
-     "source": "https://contest.com2us.com/gamecontest/guide",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "dawn",
-     "app_label": "새벽엔진",
-     "status": "completed_awaiting_approval",
-     "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
-     "approval_required": true,
-     "approved": true,
-     "deadline_iso": "2027-02-25T23:59:00+09:00",
-     "d_day": "D-60",
-     "assigned_to": [
-      "dawn",
-      "nighthawk"
-     ],
-     "packet": "",
-     "artifact": "deliverables/contests/2027-02-25-com2us-comon-ai-game/",
-     "next_action": "접수 전 준비 완료 — 2026-12-23 10:00 KST 이후 contest.com2us.com(PC) 접수 탭에서 참가신청서 작성·기획서 PDF 업로드·소개영상 Drive 폴더 주소 제출(comon@com2us.com 열람 권한 부여 완료). 마감 2027-02-25.",
-     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
-    },
-    {
-     "id": "dawn-reelflix-ai-series-2026",
-     "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
-     "category": "contest",
-     "field_category": "contest",
-     "field": "dawn",
-     "revenue_model": "공모전 상금",
-     "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
-     "daily_action": "1등 출품 패키지 제작 착수(배점표 1:1·최상급 프리미엄·100점 검수·마감 역산 일정) — 완성 후 대표 확인·승인 대기",
-     "needs_signup": "무료가입",
-     "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
-     "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
-     "source": "https://reelflix.app/competition",
-     "priority_tier": "contest",
-     "priority_rank": 1,
-     "app": "dawn",
-     "app_label": "새벽엔진",
-     "status": "ready_for_creation",
-     "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
-     "approval_required": true,
-     "approved": false,
-     "deadline_iso": "2026-12-31T23:59:00+09:00",
-     "d_day": "D-4",
-     "assigned_to": [
-      "dawn",
-      "nighthawk"
-     ],
-     "packet": "deliverables/contests/reelflix-ai-series-2026/",
-     "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
-     "next_action": "2026-12-21 #56267 재심사로 부활·제작 착수 — EP04 「The Gate Is Old」 완성(4/45화, 88.8초·1080×1920·30fps). EP05~45 제작 계속(20화 이상=장려 후보, 40화 이상=1~3위 최소). 마감 12-31. ⛔ 대표 승인 전 제출 금지.",
      "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
     },
     {
@@ -849,89 +783,88 @@
      "source": "algora.io payments.md — Stripe 지급, 수수료 0원(플랫폼 참가비 없음)"
     },
     {
-     "id": "DW-17",
-     "title": "글로벌 마이크로 그랜트 1건 — 지원서 초안(영문)",
-     "category": "grant",
-     "field_category": "growth",
-     "revenue_model": "그랜트 수주",
-     "unit_price_or_commission": "건별 $500~$5,000대 · 재단별 상이",
-     "daily_action": "마감 임박 그랜트 3건 요강 확인 → 자격 1:1 대조 → 1건 지원서 초안(대표 승인 대기)",
+     "id": "DW-21",
+     "title": "입찰·지원사업 공고 스캔 → B2B 리드 후보 10건(data/b2b-leads.json)",
+     "category": "growth",
+     "field_category": "",
+     "revenue_model": "B2B 제안 → 수주",
+     "unit_price_or_commission": "제안 1건 성사 시 ₩300,000~ (외주 단가 기준)",
+     "daily_action": "나라장터·기업마당 공개 목록에서 우리 역량과 맞는 공고 10건 확인 → 기관명·공고번호·마감·요구사항만 DB에 기록",
      "needs_signup": "없음",
-     "verify": "요강 원문·마감·권리 조항",
-     "risk": "확인 안 된 금액·마감 기재 금지 · 승인 전 제출 금지",
-     "source": "공개 그랜트 목록(재단 홈페이지 원문)"
+     "verify": "공고 원문 URL·공고번호가 실제로 열리는지 확인",
+     "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
+     "source": "나라장터(g2b.go.kr) 입찰공고 · 기업마당(bizinfo.go.kr) 지원사업 공고 — 공개 목록만 조회"
     },
     {
-     "id": "DW-18",
-     "title": "크몽 외주 상품 1건 등록 — 'AI 전자책 제작 패키지'",
+     "id": "DW-22",
+     "title": "소상공인 지원사업 타깃 리스트(지자체·공공기관) 후보 10건",
+     "category": "growth",
+     "field_category": "",
+     "revenue_model": "지원사업 매칭 → 제안·대행",
+     "unit_price_or_commission": "대행 1건 ₩200,000~ (범위는 협의)",
+     "daily_action": "소상공인마당·지자체 공고에서 접수 중인 사업 10건 확인 → 대상·지원내용·마감 기록",
+     "needs_signup": "없음",
+     "verify": "공고 원문 링크·접수 기간",
+     "risk": "자격 미확인 상태로 '선정 가능' 단정 금지",
+     "source": "소상공인마당(semas.or.kr) 지원사업 공고 — 공개 목록만 조회"
+    },
+    {
+     "id": "DW-23",
+     "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
      "category": "b2b_outreach",
      "field_category": "growth",
-     "revenue_model": "외주 판매",
-     "unit_price_or_commission": "₩150,000~₩400,000 · 크몽 수수료 별도",
-     "daily_action": "작업 범위·납기·수정 3회 확정 → 포트폴리오 3장 → 등록 폼 제출",
-     "needs_signup": "무료가입",
-     "verify": "샘플이 자체 제작인지·금지 표현 0건",
-     "risk": "1위·최저가·무제한 표현 금지",
-     "source": "kmong.com 판매 가이드"
-    },
-    {
-     "id": "DW-16",
-     "title": "오픈소스 바운티 1건 — 문서·테스트 개선(Algora)",
-     "category": "bounty",
-     "field_category": "contest",
-     "revenue_model": "바운티 현상금",
-     "unit_price_or_commission": "건별 $50~$500대 · 저장소별 상이",
-     "daily_action": "열린 바운티 3건 확인 → 라이선스·CLA 확인 → 1건 지원(수정 PR 초안)",
-     "needs_signup": "무료가입",
-     "verify": "저장소 라이선스·바운티 조건 원문",
-     "risk": "동시 다중 수주 금지 · 라이선스 위반 코드 금지",
-     "source": "algora.io · 대상 저장소 라이선스"
+     "revenue_model": "자동화 구축 외주",
+     "unit_price_or_commission": "₩500,000~₩2,000,000(범위·산출물 기준)",
+     "daily_action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
+     "needs_signup": "없음",
+     "verify": "제안 범위·산출물·일정이 실제로 가능한지 자체 점검",
+     "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
+     "source": "자체 작성 · 리드 DB(data/b2b-leads.json) 연동"
     }
    ],
-   "contest_first": 6,
+   "contest_first": 5,
    "contest_ids": [
+    "dawn-reelflix-ai-series-2026",
     "dawn-adobaro-beyond-imagination-2027",
     "dawn-sbs-foundation-script-2027",
     "dawn-visionpsy-hackathon-2027",
-    "dawn-doridang-content-contest-2027",
-    "dawn-comon-ai-game-2027",
-    "dawn-reelflix-ai-series-2026"
+    "dawn-doridang-content-contest-2027"
    ],
-   "contest_awaiting_approval": 4,
+   "contest_awaiting_approval": 3,
    "contest_top": {
-    "id": "dawn-adobaro-beyond-imagination-2027",
-    "title": "🏆 2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「기와 위의 별고래」",
+    "id": "dawn-reelflix-ai-series-2026",
+    "title": "🏆 ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
     "category": "contest",
     "field_category": "contest",
     "field": "dawn",
     "revenue_model": "공모전 상금",
-    "unit_price_or_commission": "현금 350만(대상 200·최우수 100·우수 50) + 크레딧 100만 상당(창의상 8명)",
-    "daily_action": "완성본 확인 요청 — 대표 승인만 받으면 제출 단계(자동 제출 금지)",
+    "unit_price_or_commission": "총 $105,000 (1위 $50,000·2위 $30,000·3위 $20,000·장려 5×$1,000)",
+    "daily_action": "기존 완성본으로 제출 준비 완료 — 대표 승인 뒤 접수(자동 제출 금지)",
     "needs_signup": "무료가입",
-    "verify": "온라인 https://aigc.adobaro.com/events (PC만·제작 계정 로그인 후 제출 페이지)",
-    "risk": "창작자 권리 유지(비독점 활용)",
-    "source": "https://www.videocon.io/contest/ing/detail/808",
+    "verify": "ReelFlix 로그인 후 /competition/enter 폼 제출 (대표 승인 후)",
+    "risk": "시리즈 소유권은 창작자 유지 · 출품 즉시 ReelFlix에 무상·비독점 전 세계 배급/홍보 라이선스(수상 3팀은 24개월 배급계약) — 소유권 유지라 #56267 기준 적격",
+    "source": "https://reelflix.app/competition",
     "priority_tier": "contest",
     "priority_rank": 1,
     "app": "dawn",
     "app_label": "새벽엔진",
-    "status": "completed_awaiting_approval",
-    "status_label": "완제품·검수 완료, 대표 승인 대기 (제출 금지)",
+    "status": "ready_for_submission",
+    "status_label": "기존 작품 등으로 즉시 제출 가능 — 승인 대기",
     "approval_required": true,
     "approved": false,
-    "deadline_iso": "2027-01-10T23:59:00+09:00",
-    "d_day": "D-14",
+    "deadline_iso": "2026-12-31T23:59:00+09:00",
+    "d_day": "D-3",
     "assigned_to": [
      "dawn",
      "nighthawk"
     ],
-    "packet": "deliverables/contests/2027-01-10-adobaro-beyond/",
-    "artifact": "deliverables/contests/2027-01-10-adobaro-beyond/production/out/기와위의별고래_2027_720x1280_FINAL.mp4",
-    "next_action": "완성본·검수·독립 심사 96점 확보 — 대표 승인 후 PC에서 aigc.adobaro.com/events/submit, 제작 계정 wewinjps@gmail.com 로그인 → 제목·소개·사용 모델(PixVerse v6)·MP4 업로드·동의 체크 후 제출. ⛔ 승인 전 제출·게시 금지.",
+    "packet": "deliverables/contests/reelflix-ai-series-2026/",
+    "artifact": "deliverables/contests/reelflix-ai-series-2026/out/",
+    "next_action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 KST). 남은 것: ReelFlix 로그인 → /competition/enter 제출(Cloudflare Turnstile 1회 수동 통과 필요) → ⛔ 대표 승인 후 실행. 마감 2026-12-31 23:59 KST.",
     "note": "승인 전 제출·발송·게시 금지(자동화 차단)"
    },
-   "radar_first": 4,
-   "field_budget_remaining": 5,
+   "radar_first": 5,
+   "field_budget_remaining": 0,
    "needs_external": []
   },
   "world": {
@@ -942,12 +875,38 @@
    "daily": 3,
    "catalog_count": 5,
    "assigned_ids": [
-    "WD-04",
-    "WD-05",
-    "WD-01"
+    "WD-02",
+    "WD-03",
+    "WD-04"
    ],
    "assigned": 3,
    "items": [
+    {
+     "id": "WD-02",
+     "title": "영문 1페이지 랜딩 — 퍼블릭 도메인 명저 완역 구독",
+     "category": "landing",
+     "field_category": "storefront",
+     "revenue_model": "구독·단건 판매 유입",
+     "unit_price_or_commission": "$9 단건 · $29 번들",
+     "daily_action": "영문 카피(헤드라인·구성·FAQ) → 결제 링크(Gumroad) 연결 → 라이브 확인",
+     "needs_signup": "없음",
+     "verify": "라이브 URL·결제 링크 실제 연결",
+     "risk": "환불·세금 정책 문구(Gumroad MoR) 표기",
+     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인)"
+    },
+    {
+     "id": "WD-03",
+     "title": "Reddit·Quora 답변 유입 — 고전 읽기 질문 3건",
+     "category": "community",
+     "field_category": "content",
+     "revenue_model": "유입 → 전자책·구독",
+     "unit_price_or_commission": "0원",
+     "daily_action": "질문 3건 선정(자기홍보 규정 확인) → 답변 1건 작성 → 링크는 규정 허용 시만",
+     "needs_signup": "무료가입",
+     "verify": "서브레딧 규정 해당 항목 캡처",
+     "risk": "스팸성 도배 금지 · 규정 위반 시 링크 없이 답변만",
+     "source": "reddit.com 각 서브레딧 규칙 · quora.com 정책"
+    },
     {
      "id": "WD-04",
      "title": "itch.io 무료 에셋 1세트 배포(자체 제작 폰트·패턴) + 후원 링크",
@@ -960,32 +919,6 @@
      "verify": "라이선스 표기·파일 무결성",
      "risk": "타인 폰트·이미지 포함 금지",
      "source": "itch.io/docs/creators/payments (2026-12-17 확인)"
-    },
-    {
-     "id": "WD-05",
-     "title": "Payhip·Gumroad·itch 3채널 상품 동기화 점검(가격·재고·링크)",
-     "category": "integration",
-     "field_category": "growth",
-     "revenue_model": "채널 확장(매출 누수 방지)",
-     "unit_price_or_commission": "채널별 수수료 상이(위 요율 참조)",
-     "daily_action": "3채널 상품 목록 대조 → 가격·구성 불일치 0건으로 정리 → 링크 점검표 기록",
-     "needs_signup": "없음",
-     "verify": "3채널 상품 URL·가격 일치",
-     "risk": "중복 등록 시 구성 차이 명시",
-     "source": "gumroad.com/pricing · gumroad.com/help/article/66-gumroads-fees (2026-12-17 확인) · itch.io/docs/creators/payments (2026-12-17 확인) · payhip.com/pricing"
-    },
-    {
-     "id": "WD-01",
-     "title": "글로벌 제휴 프로그램 2곳 지원(Payhip·Gumroad 추천 프로그램)",
-     "category": "affiliate_global",
-     "field_category": "affiliate",
-     "revenue_model": "추천 수수료",
-     "unit_price_or_commission": "프로그램별 상이 · 정산 조건 확인",
-     "daily_action": "자격 요건 확인 → 2곳 지원 → 승인 시 링크 배치 위치 확정",
-     "needs_signup": "승인심사",
-     "verify": "프로그램 약관·지급 조건 원문",
-     "risk": "셀프레퍼럴 금지 · 대가성 고지",
-     "source": "payhip.com · gumroad.com 추천 프로그램 안내"
     }
    ],
    "contest_first": 0,
@@ -994,9 +927,7 @@
    "contest_top": null,
    "radar_first": 0,
    "field_budget_remaining": null,
-   "needs_external": [
-    "WD-01"
-   ]
+   "needs_external": []
   },
   "captain": {
    "key": "captain",
@@ -1006,49 +937,49 @@
    "daily": 3,
    "catalog_count": 18,
    "assigned_ids": [
-    "CP-09",
-    "CP-10",
-    "CP-11"
+    "CP-12",
+    "CP-13",
+    "CP-14"
    ],
    "assigned": 3,
    "items": [
     {
-     "id": "CP-09",
-     "title": "사용 사례 글(브런치·블로그)",
-     "category": "landing",
+     "id": "CP-12",
+     "title": "무료 가입 온보딩 메일 7일 시퀀스",
+     "category": "onboarding",
      "field_category": "",
-     "revenue_model": "검색·브랜드 유입",
+     "revenue_model": "가입 → 활성 전환",
      "unit_price_or_commission": "0원",
-     "daily_action": "실사용 1건을 800자 사례로 작성·발행",
-     "needs_signup": "무료가입",
+     "daily_action": "1일차 메일 1통 작성(핵심 기능 1개·사용법 링크)",
+     "needs_signup": "없음",
      "verify": "—",
      "risk": "",
-     "source": "티스토리·Blogger·Telegraph·DEV.to·Hashnode 무료 개설 정책"
+     "source": "support.substack.com 'How much does Substack cost' (2026-10-29)"
     },
     {
-     "id": "CP-10",
-     "title": "유튜브 데모 영상(60초)",
-     "category": "demo_video",
+     "id": "CP-13",
+     "title": "업종별 가이드 PDF 배포(리드 마그넷)",
+     "category": "lead_magnet",
      "field_category": "",
-     "revenue_model": "영상 유입",
+     "revenue_model": "리드 수집",
      "unit_price_or_commission": "0원",
-     "daily_action": "60초 데모(화면녹화+자막) 제작·업로드",
-     "needs_signup": "무료가입",
+     "daily_action": "가이드 6p PDF 1종 제작·배포 페이지 연결",
+     "needs_signup": "없음",
      "verify": "—",
      "risk": "",
-     "source": "YouTube 파트너 프로그램 — 구독 1,000·시청 4,000시간 또는 숏츠 1,000만뷰 조건"
+     "source": "findly.tools / blastra.io / zuttolaunch.com 디렉터리 제출비 조사 (2026-11~12)"
     },
     {
-     "id": "CP-11",
-     "title": "커뮤니티 답변 → 프로필 링크(레딧·디스코드)",
-     "category": "community",
+     "id": "CP-14",
+     "title": "요금·크레딧 안내 콘텐츠(전환)",
+     "category": "pricing_content",
      "field_category": "",
-     "revenue_model": "유입",
-     "unit_price_or_commission": "0원",
-     "daily_action": "질문 1건에 실질 답변 작성(홍보 문구 금지)",
-     "needs_signup": "무료가입",
-     "verify": "각 커뮤니티 규칙 준수",
-     "risk": "자기홍보 규정 위반 금지",
+     "revenue_model": "유료 전환",
+     "unit_price_or_commission": "가격·정책은 대표 확정 필요",
+     "daily_action": "크레딧 사용처·충전 안내 초안 작성(가격 미정 표기)",
+     "needs_signup": "없음",
+     "verify": "가격 확정 필요",
+     "risk": "앱 내 결제·구독 미도입 원칙과 충돌 여부 대표 판단",
      "source": "findly.tools / blastra.io / zuttolaunch.com 디렉터리 제출비 조사 (2026-11~12)"
     }
    ],
@@ -1068,50 +999,50 @@
    "daily": 3,
    "catalog_count": 12,
    "assigned_ids": [
-    "DJ-05",
-    "DJ-06",
-    "DJ-07"
+    "DJ-08",
+    "DJ-09",
+    "DJ-10"
    ],
    "assigned": 3,
    "items": [
     {
-     "id": "DJ-05",
-     "title": "환율·원자재 지표 요약 카드",
-     "category": "fx_commodity",
-     "field_category": "",
-     "revenue_model": "트래픽 → 광고·제휴",
-     "unit_price_or_commission": "0원",
-     "daily_action": "환율·금·유가 전일 대비 표 1건 발행(수치·출처만)",
-     "needs_signup": "없음",
-     "verify": "출처 표기",
-     "risk": "",
-     "source": "은행연합회 소비자포털 '금리인사이드' 공시 비교"
-    },
-    {
-     "id": "DJ-06",
-     "title": "금리 동향 주간 요약(기준금리·CD·국고채)",
-     "category": "rate_trend",
-     "field_category": "",
-     "revenue_model": "트래픽 → 광고",
-     "unit_price_or_commission": "0원",
-     "daily_action": "주간 금리 표 1건(전주 대비 변화) 발행",
-     "needs_signup": "없음",
-     "verify": "공시 대조",
-     "risk": "",
-     "source": "은행연합회 소비자포털 '금리인사이드' 공시 비교"
-    },
-    {
-     "id": "DJ-07",
-     "title": "정부지원·환급 신청 캘린더",
-     "category": "support_calendar",
+     "id": "DJ-08",
+     "title": "소상공인 정책자금 공고 요약",
+     "category": "policy_loan",
      "field_category": "",
      "revenue_model": "트래픽 → 제휴",
      "unit_price_or_commission": "0원",
-     "daily_action": "이달 신청 일정 표(근로장려금·연말정산 등) 갱신",
+     "daily_action": "공고 3건 금리·한도·기간 표 정리(사실만)",
      "needs_signup": "없음",
      "verify": "기관 공고 대조",
-     "risk": "",
+     "risk": "대출 권유·추천 표현 0건",
      "source": "dart.fss.or.kr · 38커뮤니케이션 공모주 일정"
+    },
+    {
+     "id": "DJ-09",
+     "title": "카드·통신 혜택 비교표",
+     "category": "card_benefit",
+     "field_category": "",
+     "revenue_model": "트래픽 → 제휴",
+     "unit_price_or_commission": "0원 · 카드 제휴 CPA(고지 필수)",
+     "daily_action": "혜택 비교표 1건 갱신(연회비·실적·혜택 사실만)",
+     "needs_signup": "없음",
+     "verify": "각 사 공시 대조",
+     "risk": "권유 표현 0건",
+     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
+    },
+    {
+     "id": "DJ-10",
+     "title": "금융 비교 페이지 → 제휴 유입",
+     "category": "finance_affiliate",
+     "field_category": "",
+     "revenue_model": "제휴 CPA",
+     "unit_price_or_commission": "머천트별 · 링크프라이스 정산 2개월",
+     "daily_action": "비교 페이지에 제휴 링크 1곳 연결 + 고지 문구",
+     "needs_signup": "승인심사",
+     "verify": "머천트 승인",
+     "risk": "대가성 문구 필수 · 투자 권유 0건",
+     "source": "linkprice.com 약관·고객센터 (2026-10-21 확인)"
     }
    ],
    "contest_first": 0,
@@ -1120,7 +1051,9 @@
    "contest_top": null,
    "radar_first": 0,
    "field_budget_remaining": null,
-   "needs_external": []
+   "needs_external": [
+    "DJ-10"
+   ]
   }
  },
  "focus": {
@@ -1128,5 +1061,5 @@
  },
  "warnings": [],
  "notes": [],
- "day_index": 12
+ "day_index": 13
 }
