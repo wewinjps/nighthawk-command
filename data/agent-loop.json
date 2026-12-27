@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T02:35:05+09:00",
+ "updated_at": "2026-12-28T02:41:47+09:00",
  "run": {
-  "id": "52144925103",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52144925103",
+  "id": "52146157062",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52146157062",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -25,42 +25,12 @@
    "id": "pp-20261228-0116-grow-0-12280154",
    "title": "🌐 글로벌 무인자동화 발굴 — Gumroad: Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
    "before": 93,
-   "after": 81,
-   "retries": 1,
-   "outcome": "미달 — 다음 회차 재시도",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 100→93"
-   ],
-   "missing": [
-    "소제목·단계 구분 없음",
-    "본문 안 링크 없음(주소를 입혀야 합니다)",
-    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다",
-    "창작 완성도 74점(기준 75) — AI 상투구 또한×1"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 100,
-    "score_after": 93,
-    "gain": -7,
-    "revised": true,
-    "ms": 23619
-   }
-  },
-  {
-   "id": "pp-20261228-0116-affi-0-12280154",
-   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-   "before": 92,
    "after": 100,
-   "retries": 4,
+   "retries": 2,
    "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 98→100"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 98→95"
    ],
    "missing": [],
    "from": "quality-gate/재생성",
@@ -70,25 +40,51 @@
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-35-flash-lite",
     "score_draft": 98,
-    "score_after": 100,
-    "gain": 2,
+    "score_after": 95,
+    "gain": -3,
     "revised": true,
-    "ms": 21999
+    "ms": 23801
+   }
+  },
+  {
+   "id": "pp-20261228-0124-affi-0-12280202",
+   "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 88,
+   "retries": 2,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-35-flash-lite · 검증 aurora-gateway · 92→96"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "gemini-35-flash-lite",
+    "verifier": "aurora-gateway",
+    "score_draft": 92,
+    "score_after": 96,
+    "gain": 4,
+    "revised": true,
+    "ms": 26873
    }
   }
  ],
  "open": [
   {
-   "id": "pp-20261228-0116-grow-0-12280154",
-   "after": 81,
-   "retries": 1,
+   "id": "pp-20261228-0124-affi-0-12280202",
+   "after": 88,
+   "retries": 2,
    "missing": [
-    "소제목·단계 구분 없음",
-    "본문 안 링크 없음(주소를 입혀야 합니다)",
-    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다",
-    "창작 완성도 74점(기준 75) — AI 상투구 또한×1"
+    "제휴 포맷 미달 — 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
-   "why": "소제목·단계 구분 없음, 본문 안 링크 없음(주소를 입혀야 합니다), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다, 창작 완성도 74점(기준 75) — AI 상"
+   "why": "제휴 포맷 미달 — 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
@@ -481,8 +477,8 @@
   "pp-20261228-0088-coup-0-12280127": 2,
   "pp-20261228-0109-coup-0-12280127": 3,
   "pp-20261228-0116-affi-0-12280154": 4,
-  "pp-20261228-0124-affi-0-12280202": 1,
-  "pp-20261228-0116-grow-0-12280154": 1
+  "pp-20261228-0124-affi-0-12280202": 2,
+  "pp-20261228-0116-grow-0-12280154": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -546,5 +542,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 23.7
+ "secs": 26.9
 }
