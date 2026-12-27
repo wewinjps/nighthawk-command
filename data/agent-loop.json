@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T02:41:47+09:00",
+ "updated_at": "2026-12-28T02:48:31+09:00",
  "run": {
-  "id": "52146157062",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52146157062",
-  "event": "workflow_dispatch",
+  "id": "52146483625",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52146483625",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -16,90 +16,69 @@
   "picked": 2,
   "attempted": 2,
   "repaired": 2,
-  "promoted": 1,
-  "still_open": 1,
-  "closed": 40
+  "promoted": 0,
+  "still_open": 0,
+  "closed": 42
  },
  "attempts": [
   {
-   "id": "pp-20261228-0116-grow-0-12280154",
-   "title": "🌐 글로벌 무인자동화 발굴 — Gumroad: Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
-   "before": 93,
-   "after": 100,
-   "retries": 2,
-   "outcome": "승격(100점)",
+   "id": "pp-20261228-0109-coup-0-12280127",
+   "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
+   "before": 90,
+   "after": 92,
+   "retries": 4,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 98→95"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 95→100"
    ],
-   "missing": [],
+   "missing": [
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)"
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-flash-lite-latest",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-35-flash-lite",
-    "score_draft": 98,
-    "score_after": 95,
-    "gain": -3,
+    "score_draft": 95,
+    "score_after": 100,
+    "gain": 5,
     "revised": true,
-    "ms": 23801
+    "ms": 17682
    }
   },
   {
    "id": "pp-20261228-0124-affi-0-12280202",
    "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
-   "before": 92,
+   "before": 88,
    "after": 88,
-   "retries": 2,
-   "outcome": "미달 — 다음 회차 재시도",
+   "retries": 3,
+   "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-35-flash-lite · 검증 aurora-gateway · 92→96"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 100→85"
    ],
    "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "gemini-35-flash-lite",
-    "verifier": "aurora-gateway",
-    "score_draft": 92,
-    "score_after": 96,
-    "gain": 4,
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 100,
+    "score_after": 85,
+    "gain": -15,
     "revised": true,
-    "ms": 26873
+    "ms": 16197
    }
   }
  ],
- "open": [
-  {
-   "id": "pp-20261228-0124-affi-0-12280202",
-   "after": 88,
-   "retries": 2,
-   "missing": [
-    "제휴 포맷 미달 — 섹션 제목",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-   ],
-   "why": "제휴 포맷 미달 — 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-  }
- ],
+ "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0260-affi-0-12260149",
-   "at": "2026-12-26T04:57:36+09:00",
-   "after": 67,
-   "why": "본문 1200자 미만(1003자), 문단 구분 없음(한 덩어리), 소제목·단계 구분 없음, 본문 안 링크 없음(주소를 입혀야 합니다), 제휴 포맷 미달 — 본문 링크 2개 이상(상"
-  },
-  {
-   "id": "pp-20261226-0338-affi-0-12260149",
-   "at": "2026-12-26T05:53:37+09:00",
-   "after": 88,
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
-  },
   {
    "id": "pp-20261226-0366-affi-0-12260149",
    "at": "2026-12-26T06:29:00+09:00",
@@ -327,6 +306,18 @@
    "at": "2026-12-28T02:11:50+09:00",
    "after": 88,
    "why": "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
+  },
+  {
+   "id": "pp-20261228-0109-coup-0-12280127",
+   "at": "2026-12-28T02:48:31+09:00",
+   "after": 92,
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호)"
+  },
+  {
+   "id": "pp-20261228-0124-affi-0-12280202",
+   "at": "2026-12-28T02:48:29+09:00",
+   "after": 88,
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
   }
  ],
  "retries": {
@@ -475,9 +466,9 @@
   "pp-20261228-0011-coup-0-12280009": 4,
   "pp-20261228-0048-coup-0-12280009": 2,
   "pp-20261228-0088-coup-0-12280127": 2,
-  "pp-20261228-0109-coup-0-12280127": 3,
+  "pp-20261228-0109-coup-0-12280127": 4,
   "pp-20261228-0116-affi-0-12280154": 4,
-  "pp-20261228-0124-affi-0-12280202": 2,
+  "pp-20261228-0124-affi-0-12280202": 3,
   "pp-20261228-0116-grow-0-12280154": 2
  },
  "avoid": {
@@ -542,5 +533,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 26.9
+ "secs": 17.7
 }
