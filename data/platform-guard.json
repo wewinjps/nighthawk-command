@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T04:01:50+09:00",
+ "updated_at": "2026-12-28T04:10:21+09:00",
  "day": "2026-12-28",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -177,12 +177,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 2,
-   "remain": 1,
+   "used": 3,
+   "remain": 0,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "04:06",
-   "blocked": "인스타그램(릴스) 다른 레인 오늘 몫 도달(2/2건) — coupang_reel 몫 1건은 남긴다(쿠팡 릴스가 올라갈 자리)",
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(3/3건) — 내일 다시",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {
@@ -412,12 +412,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 2,
-   "remain": 4,
+   "used": 3,
+   "remain": 3,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "04:06",
-   "blocked": "간격 대기 — 04:06 이후 가능(최소 120분)",
+   "next_at": "06:08",
+   "blocked": "간격 대기 — 06:08 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -549,7 +549,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 5,
+   "used": 7,
    "daily": 32
   },
   {
@@ -576,7 +576,7 @@
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 5,
+ "today_used": 7,
  "today_cap": 59,
  "channels": 23,
  "paused_channels": [
@@ -587,6 +587,18 @@
  "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281 빈 템플릿 헛발행 중지, 완제품 승인 전 0건)",
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-28T04:08:51+09:00",
+   "key": "instagram",
+   "id": "coupang-reel:05",
+   "url": "https://www.instagram.com/reel/DhdpJh2S_ZM/"
+  },
+  {
+   "at": "2026-12-28T04:08:10+09:00",
+   "key": "facebook",
+   "id": "omni-ytc-elysian-ely-03-vnyxt93stuy",
+   "url": "https://www.facebook.com/1507113559152434_122109950259581643"
+  },
   {
    "at": "2026-12-28T02:06:29+09:00",
    "key": "instagram",
@@ -646,18 +658,6 @@
    "key": "facebook",
    "id": "happytree_music:ht-08",
    "url": "https://www.facebook.com/1507113559152434_122109632715581643"
-  },
-  {
-   "at": "2026-12-27T04:07:13+09:00",
-   "key": "tiktok",
-   "id": "omni-ytc-maeum-mb-flow-1214-47-61-kmylxf5s",
-   "url": ""
-  },
-  {
-   "at": "2026-12-27T02:27:21+09:00",
-   "key": "facebook",
-   "id": "happytree_music:ht-07",
-   "url": "https://www.facebook.com/1507113559152434_122109600987581643"
   }
  ]
 }
