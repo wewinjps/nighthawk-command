@@ -275,6 +275,122 @@
     return true;
   }
 
+  /* ══ 🚪 관리자 입구 버튼 (2026-12-27) ══════════════════════════════════════
+     로그인·가입 입구(폼)가 없는 앱 — ?adm=1·로고 5탭으로만 열리던 운영자 콘솔 — 에
+     첫 화면에 작은 🔑 버튼을 띄운다.
+       · window.CCADM.open 이 있으면 → 그 콘솔의 잠금창(#capAdmPw)을 그대로 띄운다.
+       · 창이 CPT_ADMIN_OPEN(서버 토큰을 받는 관리자 훅)을 열어 두었으면 → 코드 1회 입력 →
+         서버 /api/auth/passcode 검증 → 그 훅으로 관리자 모드를 바로 연다(재입력·?adm=1 없음).
+     자격 판정은 여전히 서버 또는 앱 자체 해시가 한다 — 버튼은 입구만 연다. */
+  var DOOR_ID = "admDoor";
+  function appSlug() {
+    try { return (String(global.location.pathname || "/").split("/").filter(Boolean)[0]) || "app"; } catch (e) { return "app"; }
+  }
+  function doorKind() {
+    try {
+      if (global.CPT_ADMIN_DOOR === false || global.CPT_ADMIN_DOOR === "off") return "";
+      if (global.CCADM && typeof global.CCADM.open === "function") return "ccadm";
+      if (typeof global.CPT_ADMIN_OPEN === "function") return "hook";
+      if (typeof global.openAdmin === "function" || typeof global.enterAdmin === "function" || typeof global.ADMIN_OPEN === "function") return "hook";
+    } catch (e) {}
+    return "";
+  }
+  function gateShowing() {
+    try {
+      var f = document.querySelector("#gateForm, form.gate-form, #loginForm, [data-gate]");
+      if (f && visible(f)) return true;
+      var gp = document.querySelector("#gatePasscode");
+      if (gp && visible(gp)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function adminActive() {
+    try {
+      if (/[?&]adm=1(?:&|$)/.test(String(global.location.search || ""))) return true;
+      var b = document.body;
+      if (b && b.classList && (b.classList.contains("adm-ok") || b.classList.contains("admin") || b.classList.contains("admin-mode"))) return true;
+      if (document.documentElement.getAttribute("data-admin") === "1") return true;
+      var c = document.getElementById("admChip"); if (c && visible(c)) return true;
+      if (global.CCADM && typeof global.CCADM.isOpen === "function") { try { if (global.CCADM.isOpen()) return true; } catch (e2) {} }
+    } catch (e) {}
+    return false;
+  }
+  function doorCss() {
+    if (document.getElementById("admDoorCss")) return;
+    var st = document.createElement("style");
+    st.id = "admDoorCss";
+    st.textContent =
+      "#admDoor{position:fixed;left:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:8000;width:42px;height:42px;" +
+      "border-radius:50%;border:1px solid rgba(243,192,92,.6);background:rgba(18,14,7,.82);color:#f3c05c;font-size:18px;line-height:1;" +
+      "display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;padding:0;" +
+      "-webkit-tap-highlight-color:transparent}" +
+      "#admDoor:active{transform:translateY(1px)}" +
+      "#admDoorModal{position:fixed;inset:0;z-index:8500;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.58);padding:20px}" +
+      "#admDoorModal .adm-door-card{width:100%;max-width:330px;border-radius:16px;padding:16px;background:#14110b;color:#f4ead3;" +
+      "border:1px solid rgba(243,192,92,.45);box-shadow:0 20px 60px rgba(0,0,0,.5);" +
+      "font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}" +
+      "#admDoorModal h3{margin:0 0 4px;font-size:16px;color:#f3c05c}" +
+      "#admDoorModal p{margin:0 0 10px;font-size:12px;opacity:.8;line-height:1.6}" +
+      "#admDoorModal input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid rgba(243,192,92,.4);" +
+      "background:rgba(0,0,0,.35);color:#fff;font-size:17px;letter-spacing:.25em;text-align:center;font-family:inherit}" +
+      "#admDoorModal .adm-door-acts{display:flex;gap:8px;margin-top:10px}" +
+      "#admDoorModal button{flex:1;padding:11px;border-radius:10px;border:1px solid rgba(243,192,92,.5);font-size:14px;" +
+      "font-weight:800;cursor:pointer;font-family:inherit}" +
+      "#admDoorMsg{min-height:16px;margin:8px 0 0;font-size:12px;color:#ff8a8a}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  function openDoorModal() {
+    if (document.getElementById("admDoorModal")) return;
+    doorCss();
+    var wrap = document.createElement("div");
+    wrap.id = "admDoorModal";
+    wrap.innerHTML = '<form class="adm-door-card" data-admin-skip="1">' +
+      '<h3>🔑 관리자 입장</h3>' +
+      '<p>관리자 코드를 넣으면 바로 관리자 모드로 들어갑니다.</p>' +
+      '<input id="admDoorPw" type="password" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="입장 코드" aria-label="관리자 코드">' +
+      '<div id="admDoorMsg"></div>' +
+      '<div class="adm-door-acts"><button type="button" id="admDoorCancel">닫기</button>' +
+      '<button type="button" id="admDoorGo" style="background:#f3c05c;color:#1a1203">입장</button></div></form>';
+    document.body.appendChild(wrap);
+    var inp = wrap.querySelector("#admDoorPw"), msg = wrap.querySelector("#admDoorMsg"), go = wrap.querySelector("#admDoorGo");
+    function close() { try { wrap.parentNode.removeChild(wrap); } catch (e) {} }
+    function goDoor() {
+      var code = String(inp.value || "").trim();
+      if (code.length < 6) { msg.textContent = "입장 코드를 넣어 주세요."; return; }
+      msg.textContent = "확인 중…";
+      go.disabled = true;
+      passcode(code, appSlug()).then(function (r) {
+        var j = (r && r.body) || {};
+        if (r.status === 200 && j.ok && j.mode === "admin" && j.token) {
+          close();
+          enter({ gotoAdm: false, app: appSlug() }, j.token, j.expires_in);
+          return;
+        }
+        if (r.status === 200 && j.ok && j.mode === "friend") { close(); enterFriend(j, {}); return; }
+        go.disabled = false;
+        msg.textContent = (j && j.error) || "입장 코드가 맞지 않습니다.";
+      });
+    }
+    go.addEventListener("click", goDoor);
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goDoor(); } });
+    wrap.querySelector("#admDoorCancel").addEventListener("click", close);
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
+    setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  }
+  function injectDoor(kind) {
+    if (document.getElementById(DOOR_ID)) return;
+    doorCss();
+    var b = document.createElement("button");
+    b.id = DOOR_ID; b.type = "button"; b.setAttribute("aria-label", "관리자 입장"); b.title = "관리자 입장";
+    b.textContent = "🔑";
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (kind === "ccadm") { try { global.CCADM.open(); } catch (e) {} return; }
+      openDoorModal();
+    });
+    document.body.appendChild(b);
+  }
+
   /* 입구 폼을 가로챈다 — 아이디가 비었고 코드가 있으면 서버 검증으로 보낸다.
      앱이 submit 을 먼저 막는 경우가 있어 캡처 단계의 click 까지 함께 잡는다.
      ⚠️ 입구(isGate) 폼에서만 동작한다 — 채팅·지시 입력창의 전송 버튼은 건드리지 않는다. */
@@ -299,12 +415,20 @@
       submit(form, ev);
     }, true);
 
-    /* 입구가 나중에 그려지는 앱도 있다 — 20초 동안 입구만 확인해 한 번만 붙인다 */
+    /* 입구가 나중에 그려지는 앱도 있다 — 20초 동안 입구만 확인해 한 번만 붙인다.
+       입구가 끝내 보이지 않는 앱(자동 VIP 등)에는 8초 뒤 관리자 입구 버튼(🔑)을 띄운다. */
+    var sawGate = false;
     (function watch(n) {
       cleanup();
+      var showing = gateShowing();
+      if (showing) sawGate = true;
       if (!signedIn()) {
         var form = document.querySelector("#gateForm, form.gate-form, #loginForm, [data-gate]");
         if (form && isGate(form)) ensureField(form);
+      }
+      if (n <= 12 && !sawGate && !document.getElementById(DOOR_ID) && !adminActive()) {
+        var dk = doorKind();
+        if (dk) injectDoor(dk);
       }
       if (n <= 0) return;
       setTimeout(function () { watch(n - 1); }, 1000);
@@ -336,7 +460,8 @@
 
   global.CPT_ADMIN_ENTRY = { install: install, passcode: passcode, verify: passcode, check: check,
                              enter: enter, enterFriend: enterFriend, device: device, KEYS: KEYS,
-                             SESS_KEY: SESS_KEY, isGate: isGate, signedIn: signedIn, cleanup: cleanup, mode: mode };
+                             SESS_KEY: SESS_KEY, isGate: isGate, signedIn: signedIn, cleanup: cleanup, mode: mode,
+                             door: injectDoor, doorKind: doorKind };
 
   /* 설치 스크립트만 넣으면 바로 동작 — 앱 이름은 경로 첫 조각(없으면 hostname) */
   function auto() {
