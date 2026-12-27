@@ -32,7 +32,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -348,6 +350,79 @@ def reconcile_journal() -> dict:
         except Exception:                                 # noqa: BLE001
             pass
     return {"ok": True, "added": added, "guard_replayed": guard_added, "journal": len(recs)}
+
+
+def _git(*args: str):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def sync_latest_main() -> dict:
+    """Actions 러너의 '낡은 체크아웃'을 지금의 origin/main 으로 맞춘다.
+
+    2026-12-27 사고: workflow_dispatch 회차의 github.sha 는 dispatch 시각의 커밋이라
+    actions/checkout 이 10분 전 장부를 받아 왔고, 앞 회차가 방금 올린 카드를 낡은 장부가
+    모른 채 같은 카드를 다시 올렸다. 워크플로 YAML 수정 없이 스크립트가 발행 직전에
+    최신 main 을 받아 장부를 맞진다(러너 밖에서는 아무 것도 안 한다).
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("XPOST_NO_SYNC") == "1":
+        return {"ok": True, "skipped": "러너 밖 — 동기화 안 함"}
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    f = _git("fetch", "--no-tags", "origin", branch)
+    if f.returncode != 0:
+        return {"ok": False, "why": (f.stderr or f.stdout or "")[:200]}
+    r = _git("reset", "--hard", "FETCH_HEAD")
+    if r.returncode != 0:
+        return {"ok": False, "why": (r.stderr or r.stdout or "")[:200]}
+    sha = _git("rev-parse", "--short", "HEAD").stdout.strip()
+    return {"ok": True, "sha": sha}
+
+
+def commit_state() -> dict:
+    """이번 회차 기록을 커밋·푸시한다 — 원격이 앞서면 최신 장부로 되돌린 뒤 저널을 다시 합친다(덮어쓰기 0)."""
+    if os.environ.get("GITHUB_ACTIONS") != "true" or os.environ.get("XPOST_NO_COMMIT") == "1":
+        return {"ok": False, "skipped": "러너 밖 — 커밋 안 함"}
+    branch = os.environ.get("GITHUB_REF_NAME") or "main"
+    ident = ["-c", "user.name=nighthawk-autopilot",
+             "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
+    files = ["data/social-crosspost.json", "data/social-crosspost-journal.json",
+             "data/platform-rate-guard.json", "data/platform-guard.json"]
+
+    def add() -> None:
+        _git("add", "-A", "--", *files)
+
+    def staged() -> bool:
+        return _git("diff", "--cached", "--quiet").returncode != 0
+
+    add()
+    if not staged():
+        return {"ok": True, "why": "바뀔 기록 없음"}
+    msg = ("chore(xpost): 페이스북·스레드·인스타 발행 기록 "
+           + datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))
+    c = _git(*ident, "commit", "-m", msg)
+    if c.returncode != 0:
+        return {"ok": False, "why": (c.stderr or c.stdout or "")[:200]}
+    for i in range(1, 4):
+        f = _git("fetch", "--no-tags", "origin", branch)
+        if f.returncode != 0:
+            time.sleep(i * 2)
+            continue
+        if _git("merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD").returncode == 0:
+            p = _git("push", "origin", f"HEAD:{branch}")
+            if p.returncode == 0:
+                return {"ok": True, "pushed": True, "tries": i}
+        else:
+            # 원격이 앞섰다 — 최신 장부로 되돌리고 방금 기록을 저널에서 다시 합친다.
+            _git("reset", "--hard", "FETCH_HEAD")
+            try:
+                reconcile_journal()
+            except Exception:                             # noqa: BLE001
+                pass
+            add()
+            if not staged():
+                return {"ok": True, "why": "이미 반영됨"}
+            _git(*ident, "commit", "-m", msg)
+        time.sleep(i * 2)
+    return {"ok": False, "why": "기록 푸시 3회 실패"}
 
 
 # ── 후보 고르기 ─────────────────────────────────────────────────────────────
@@ -790,8 +865,12 @@ def main() -> int:
     if not (a.dry_run or a.live):
         print("--status · --dry-run · --live · --reconcile-journal 중 하나를 쓰세요")
         return 0
+    sync = sync_latest_main() if a.live else {}
     res = run(only=only, dry=a.dry_run, live=a.live, max_items=max(1, a.max))
+    commit = commit_state() if a.live else {}
     print(json.dumps({k: res[k] for k in ("ok", "sent", "skipped")}, ensure_ascii=False, indent=1)[:3000])
+    if a.live:
+        print("[xpost] sync " + json.dumps(sync, ensure_ascii=False) + " · commit " + json.dumps(commit, ensure_ascii=False))
     return 0
 
 

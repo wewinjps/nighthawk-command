@@ -270,6 +270,17 @@ class HashtagTest(unittest.TestCase):
         self.assertEqual(len(self._tags(cap)), len({t.lower() for t in self._tags(cap)}))
 
 
+class GitSyncTest(unittest.TestCase):
+    def test_sync_and_commit_do_nothing_outside_runner(self) -> None:
+        old = os.environ.pop("GITHUB_ACTIONS", None)
+        try:
+            self.assertIn("러너 밖", X.sync_latest_main().get("skipped", ""))
+            self.assertIn("러너 밖", X.commit_state().get("skipped", ""))
+        finally:
+            if old is not None:
+                os.environ["GITHUB_ACTIONS"] = old
+
+
 class GuardRecentDupTest(_TmpData):
     def test_guard_blocks_same_fp_next_day(self) -> None:
         f = G.fp("Say less, mean more", "Pause before you answer.")
