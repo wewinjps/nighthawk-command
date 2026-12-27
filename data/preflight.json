@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-28T05:28:15+09:00",
+ "generated_at": "2026-12-28T05:38:20+09:00",
  "ok": true,
  "blocking": [],
  "warnings": [
@@ -10,7 +10,7 @@
   },
   {
    "name": "TOP50 주제 dry-run",
-   "note": "카드 4건 중 TOP50 밖 2건(경고만)"
+   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
   }
  ],
  "checks": [
@@ -119,11 +119,10 @@
    "ok": true,
    "warning": true,
    "outside": [
-    "Chroma Awards S2 ($450K) — 카테고리별 1등 전략",
     "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모"
    ],
    "checked": 4,
-   "note": "카드 4건 중 TOP50 밖 2건(경고만)"
+   "note": "카드 4건 중 TOP50 밖 1건(경고만)"
   },
   {
    "name": "4분야 예산 상한",
@@ -191,6 +190,6 @@
    "detail": []
   }
  ],
- "elapsed_ms": 34396,
+ "elapsed_ms": 32129,
  "rule": "문법·import·핵심 JSON·보안·7분야 연쇄가 하나라도 깨지면 회차를 시작하지 않는다. 깨진 data JSON 은 git HEAD 에서 자동 복구한다."
 }
