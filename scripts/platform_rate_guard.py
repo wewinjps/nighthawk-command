@@ -367,6 +367,59 @@ def fp(title: str, text: str = "") -> str:
     return hashlib.sha1(_norm_text(f"{title} {text[:700]}")[:700].encode("utf-8")).hexdigest()[:16]
 
 
+# ── 최근 N일 중복 게시 차단 (2026-12-27) ──────────────────────────────────────
+#   같은 카드(스크립트 id)나 같은 문구가 최근 7일 안에 이 채널에 이미 나갔으면 다시 올리지 않는다.
+#   (하루가 바뀌면 다시 올라가던 것까지 막는다 · 다른 레인이 같은 카드를 다시 올리는 것도 막는다)
+DUP_DAYS = 7
+# 카드 스크립트 id 토큰: ht-07 · hb-01 · ely-02 · mb-nvc-1214-43 …
+_CARD_TOKEN_RX = re.compile(r"(?:^|[:\-])((?:ht|hb|ely)-\d+|mb-(?:[a-z0-9]+-)*\d+(?:-\d+)*)(?=[:\-]|$)")
+
+
+def card_tokens(ident: str) -> set[str]:
+    """'happytree_music:ht-07' · 'omni-ytc-happytree-music-ht-07-oog5sdabe' 에서 카드 id(ht-07 등)를 뽑는다."""
+    s = str(ident or "").strip().lower()
+    if not s:
+        return set()
+    out = set(m.group(1) for m in _CARD_TOKEN_RX.finditer(s))
+    if ":" in s:
+        tail = s.split(":")[-1]
+        if len(tail) >= 4:                    # '04' 같은 짧은 해시 번호는 토큰 으로 안 쓴다
+            out.add(tail)
+    return out
+
+
+def same_card(a: str, b: str) -> bool:
+    """두 기록의 id 가 같은 카드인가 — 같거나, 한쪽 카드 id 토큰이 다른 쪽 id 에 들어 있으면 같은 카드."""
+    a, b = str(a or "").strip().lower(), str(b or "").strip().lower()
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    ta, tb = card_tokens(a), card_tokens(b)
+    if ta & tb:
+        return True
+    for x, y in ((a, b), (b, a)):
+        sid = x.split(":")[-1] if ":" in x else x
+        if len(sid) >= 4 and (f"-{sid}-" in y or y.endswith("-" + sid)):
+            return True
+    return False
+
+
+def _recent_posted(d: dict, key: str, days: int = DUP_DAYS) -> list[dict]:
+    """최근 N일(오늘 포함) 이 채널에 올라간 기록 — 각 항목에 _day 를 붙여 돌려준다."""
+    ck = norm_key(key)
+    cutoff = (now() - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+    out: list[dict] = []
+    for day, rows in (d.get("days") or {}).items():
+        if str(day) < cutoff:
+            continue
+        row = (rows or {}).get(ck) or {}
+        for i in row.get("items") or []:
+            if isinstance(i, dict):
+                out.append({**i, "_day": str(day)})
+    return out
+
+
 def _seed() -> dict:
     return {"schema": 1, "updated_at": "", "days": {}, "log": [], "blocked": []}
 
@@ -540,6 +593,28 @@ def check(key: str, title: str = "", text: str = "", source: str = "",
                     return stop("same_text", "같은 문구가 오늘 이 채널에 이미 올라감 — 문구를 바꿔 다시")
                 # 다른 채널이라도 같은 날 '같은 문장 그대로'는 도배 신호 → 막는다.
                 return stop("same_text", f"같은 문구가 오늘 {cap(k)['label']}에 이미 올라감 — 채널별로 다시 써야 함")
+
+    # 5-b) 오늘 같은 카드(id) 중복 — 문구가 조금 달라도 같은 스크립트 카드를 하루에 두 번 올리지 않는다.
+    src0 = str(source or "").strip()
+    if src0:
+        for i in u["items"]:
+            if isinstance(i, dict) and same_card(str(i.get("id") or ""), src0):
+                return stop("same_card", f"같은 카드({src0})가 오늘 이 채널에 이미 올라감 — 중복 게시 차단")
+
+    # 5-c) 최근 7일 중복 게시 차단 — 같은 카드·같은 문구가 이 채널에 최근 7일 안에 이미 나갔으면 막는다.
+    #   2026-12-27 사고: 낡은 장부로 같은 컨셉 카드(happytree_music:ht-06/07/08, maeum:mb-nvc-1214-43)를
+    #   6~8분 간격으로 두 번 올렸다. 다른 레인(옴니버스)이 같은 카드를 다시 올리는 것도 같이 막는다.
+    if f or src0:
+        for i in _recent_posted(d, c["key"], DUP_DAYS):
+            if str(i.get("_day") or "") == today():
+                continue                     # 오늘 것은 위 5) same_text · 5-b) same_card 가 이미 본다
+            hit = bool(f) and i.get("fp") == f
+            if not hit and src0 and same_card(str(i.get("id") or ""), src0):
+                hit = True
+            if hit:
+                return stop("recent_dup", f"최근 {DUP_DAYS}일 안에 같은 카드가 이 채널에 이미 게시됨"
+                                           f"({i.get('_day')} · {str(i.get('id') or i.get('title') or '')[:40]}) — 중복 게시 차단")
+        out["rules"].append({"rule": "recent_dup", "ok": True, "why": f"최근 {DUP_DAYS}일 같은 카드 없음"})
 
     # 6) 같은 제목 도배(최근 30일) — 같은 제목에 본문만 바꿔 반복하면 도배로 잡힌다
     if c["key"] in ("blogger", "naver_blog", "tistory", "telegraph", "cloudflare_pages") and title:

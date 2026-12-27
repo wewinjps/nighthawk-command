@@ -128,6 +128,69 @@ def tags(text: str, channel: str = "instagram") -> list[str]:
     return (base + TAG_BANK["generic"])[:n]
 
 
+# 태그 → 주제 역인덱스 — 주제와 무관한 태그(예: 자기계발 글에 #sleepmusic)를 거른다.
+TAG_THEME: dict[str, str] = {}
+for _theme, _lst in TAG_BANK.items():
+    for _t in _lst:
+        TAG_THEME.setdefault(_t.lower(), _theme)
+# 채널 해시태그에 섞여 들어오는 음악·수면 태그도 같은 주제(health)로 분류한다.
+TAG_THEME.update({"#ambient": "health", "#calmmusic": "health", "#focusmusic": "health",
+                  "#healing": "health", "#lofi": "health", "#nightambient": "health",
+                  "#breathe": "health", "#relax": "health", "#relaxingmusic": "health",
+                  "#sleep": "health", "#studymusic": "health", "#music": "health"})
+
+
+def _tag_norm(t) -> str:
+    s = str(t or "").strip().strip(",.;")
+    if not s:
+        return ""
+    return s if s.startswith("#") else "#" + s.lstrip("#")
+
+
+def _trailing_tags(body: str) -> tuple[str, list[str]]:
+    """본문 끝에 붙은 해시태그 줄을 떼어내 (본문, 태그목록)으로 돌려준다."""
+    m = re.search(r"(?:^|\n)\s*((?:#[0-9A-Za-z가-힣_]+\s*)+)$", str(body or ""))
+    if not m:
+        return str(body or ""), []
+    return str(body or "")[:m.start()].rstrip(), re.findall(r"#[0-9A-Za-z가-힣_]+", m.group(1))
+
+
+def tagline_for(text: str, channel: str = "instagram", extra_tags=None, body_tags=None) -> str:
+    """캡션 끝 해시태그 한 줄 — 본문 태그까지 합쳐 채널 상한(인스타 15 · 페이스북 8 · 스레드 4)을 지킨다.
+
+    2026-12-27: 채널 해시태그(6~10개)와 주제 태그(8~15개)를 그냥 이어 붙여 페이스북 캡션에
+    해시태그가 17~18개(#sleepmusic 중복 포함) 붙고, 자기계발 카드에 #sleepmusic #ambient 가
+    찍히던 문제를 고친다.  ① 대소문자 무시 중복 제거 ② 본문에 쓴 태그(작성자 선택)는 먼저
+    채우고 ③ 주제(themes_of)와 다른 태그 은행 주제는 버린다(분류 밖 태그는 통과) ④ 채널 상한까지.
+    """
+    n = int(CAP.get(channel, 8) or 8)
+    themes = set(themes_of(text))
+    out: list[str] = []
+    seen: set[str] = set()
+
+    def add(raw, check_theme: bool) -> None:
+        t = _tag_norm(raw)
+        if not t:
+            return
+        k = t.lower()
+        if k in seen:
+            return
+        if check_theme:
+            th = TAG_THEME.get(k)
+            if th and th != "generic" and th not in themes:
+                return                             # 주제 무관 태그(#sleepmusic 등) 차단
+        seen.add(k)
+        out.append(t)
+
+    for t in (body_tags or []):
+        add(t, False)                              # 본문에 이미 쓴 태그는 그대로
+    for t in (extra_tags or []):
+        add(t, True)
+    for t in tag_pool(themes_of(text)[:1]):
+        add(t, True)
+    return " ".join(out[:n])
+
+
 def en_topic(text: str, *, brand: str = "MoneyArchiveLab") -> str:
     """한국어 카드의 주제를 영문 '주제명'으로. (번역이 아니라 주제 표기 — 지어내지 않는다)"""
     themes = themes_of(text)
@@ -181,6 +244,8 @@ def _tidy(out: str, limit: int) -> str:
 def caption(channel: str, *, title: str, body: str, link: str = "", extra_tags=None,
             cta: str = "") -> str:
     """채널별 최종 캡션 — 2줄 훅 → 본문 → 영문 요약 → 링크 → 글로벌 해시태그."""
+    # 2026-12-27: 본문 끝 해시태그는 먼저 떼어 둔다(훅에 새어 들어가지 않게 · 마지막에 상한 안으로 다시 정리).
+    body, body_tags = _trailing_tags(str(body or "").strip())
     head = hook2(title, body)
     hook = "\n".join(head)
     body = str(body or "").strip()
@@ -192,12 +257,12 @@ def caption(channel: str, *, title: str, body: str, link: str = "", extra_tags=N
         if body.startswith(h):
             body = body[len(h):].lstrip(" .。\n·—-")
         body = re.sub(rf"^{re.escape(h)}[.。]?\s*", "", body).strip()
-    tagline = " ".join([*(extra_tags or []), *tags(f"{title} {body}", channel)])[:1200]
+    tagline = tagline_for(f"{title} {body}", channel, extra_tags, body_tags)
     cta = cta or ("해외 결제·제휴 허브 → " + LINKTREE)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     if channel == "threads":
         short = re.sub(r"\s+", " ", body)[:260].strip()
-        th_tags = " ".join([*(extra_tags or [])[:2], *tags(f"{title} {body}", "threads")[:2]])
+        th_tags = tagline_for(f"{title} {body}", "threads", extra_tags, body_tags)
         return _tidy(f"{hook}\n\n{short}\n\n{LINKTREE}\n{th_tags}", 500)
     if channel == "facebook":
         return _tidy(f"{hook}\n\n{body}\n\n{en_line(title + ' ' + body)}\n\n{cta}\n{link}\n\n{tagline}", 4900)

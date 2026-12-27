@@ -28,6 +28,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -42,6 +43,11 @@ KST = timezone(timedelta(hours=9))
 QUEUE = os.path.join(ROOT, "data", "pending-publish.json")
 LEDGER = os.path.join(ROOT, "data", "social-crosspost.json")
 PAUSE = os.path.join(ROOT, "data", "social-upload-pause.json")
+# 2026-12-27 중복 게시 수리 — 시도 기록 저널·idempotency 잠금·최근 N일 중복 차단
+JOURNAL = os.path.join(ROOT, "data", "social-crosspost-journal.json")
+LOCK_DIR = os.path.join(ROOT, "data", "_xpost-locks")
+LOCK_TTL_MIN = 45
+DUP_DAYS = 7
 DEALS = "https://wewinjps.github.io/nighthawk-command/deals.html"
 LITTLY = "https://litt.ly/moneyarchivelab"
 # 2026-12-13 대표 지시: 인스타 @hamster.711739 · 페이스북 머니아카이브랩은 **쿠팡·동종 제휴(직구/K-상품) 전용**.
@@ -104,6 +110,244 @@ def _ledger() -> dict:
     d.setdefault("schema", 1)
     d.setdefault("items", [])
     return d
+
+
+# ── 중복 게시 차단 (idempotency) ─────────────────────────────────────────────
+# 왜 (2026-12-27 실제 사고)
+#   workflow_dispatch 로 뜬 회차는 github.sha 가 10분 전 값이라 actions/checkout 이 **낡은 장부**를
+#   받아 왔다. 앞 회차가 방금 올린 카드(예: happytree_music:ht-06/07/08, maeum:mb-nvc-1214-43)가
+#   장부에 없으니 같은 카드를 6~8분 간격으로 두 번 올렸고, 게시 중 이미지 푸시가 origin/main 을
+#   합쳐 온 뒤 낡은 메모리 장부를 다시 저장하면서 앞 회차 기록까지 지워졌다.
+#   → 게시 직전 최신 장부 재확인 · 정규화 콘텐츠 해시/카드 id 기준 최근 7일 중복 차단 ·
+#     시도 기록을 게시 전에 먼저 저장(성공/실패 즉시 갱신) · 카드별 잠금 파일.
+
+def _parse_at(s) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(str(s or ""))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return dt
+    except Exception:                                     # noqa: BLE001
+        return None
+
+
+def _content_key(title: str, body: str = "") -> str:
+    """정규화 콘텐츠 해시 — 띄어쓰기·문장부호·URL·해시태그·이모지를 걷어낸 글자만으로 같은 글을 판정."""
+    t = f"{title or ''} {body or ''}"
+    t = re.sub(r"https?://\S+", " ", t)
+    t = re.sub(r"#[0-9A-Za-z가-힣_]+", " ", t)
+    t = re.sub(r"[^0-9A-Za-z가-힣]+", "", t).lower()
+    return hashlib.sha1(t[:800].encode("utf-8")).hexdigest()[:16] if t else ""
+
+
+def _script_tokens(ident: str) -> set[str]:
+    """'happytree_music:ht-07' · 'omni-ytc-happytree-music-ht-07-oog5sdabe' 에서 카드 id(ht-07 등)를 뽑는다."""
+    s = str(ident or "").lower()
+    toks: set[str] = set()
+    if not s:
+        return toks
+    if ":" in s:
+        tail = s.split(":")[-1]
+        if len(tail) >= 4:
+            toks.add(tail)
+    for m in re.finditer(r"(?:^|[:\-])((?:ht|hb|ely)-\d+|mb-(?:[a-z0-9]+-)*\d+(?:-\d+)*)(?=[:\-]|$)", s):
+        toks.add(m.group(1))
+    return toks
+
+
+def _dup_keys(rec: dict) -> set[str]:
+    """장부 한 줄에서 '같은 카드/같은 글' 판정 키 집합."""
+    ks: set[str] = set()
+    ident = str(rec.get("concept") or rec.get("id") or "") if isinstance(rec, dict) else ""
+    if ident:
+        ks.add("id:" + ident.lower())
+        for tok in _script_tokens(ident):
+            ks.add("sid:" + tok)
+    if isinstance(rec, dict):
+        if rec.get("ck"):
+            ks.add("ck:" + str(rec["ck"]))
+        if rec.get("title"):
+            c = _content_key(str(rec.get("title")))
+            if c:
+                ks.add("tt:" + c)
+    return ks
+
+
+def _keys_for_item(item: dict) -> set[str]:
+    ks: set[str] = set()
+    iid = str(item.get("id") or "")
+    if iid:
+        ks.add("id:" + iid.lower())
+    try:
+        title, body = _base(item)
+        ck = _content_key(title, body)
+    except Exception:                                     # noqa: BLE001
+        ck = ""
+        title = str(item.get("title") or "")
+    if ck:
+        ks.add("ck:" + ck)
+    tt = _content_key(title)
+    if tt:
+        ks.add("tt:" + tt)
+    return ks
+
+
+def _keys_for_concept(key: str, ch: dict, script: dict) -> set[str]:
+    sid = str(script.get("id") or "")
+    ks: set[str] = set()
+    if sid:
+        ks.add("id:" + f"{key}:{sid}".lower())
+        ks.add("sid:" + sid.lower())
+    ck = _content_key(str(script.get("title") or ""), str(script.get("caption") or ""))
+    if ck:
+        ks.add("ck:" + ck)
+    tt = _content_key(str(script.get("title") or ""))
+    if tt:
+        ks.add("tt:" + tt)
+    return ks
+
+
+def _is_posted(rec: dict) -> bool:
+    """이미 올라갔거나(ok) 게시 중인(state=posting) 기록 — 둘 다 중복으로 본다."""
+    return bool(rec.get("ok")) or str(rec.get("state") or "") in ("posting", "posted")
+
+
+def recent_duplicate(channel: str, ledger: dict, keys: set[str],
+                     days: int = DUP_DAYS) -> dict | None:
+    """최근 N일 안에 이 채널에 이미 올라간(또는 게시 중인) 같은 카드 — 있으면 그 기록."""
+    if not keys:
+        return None
+    cutoff = now() - timedelta(days=days)
+    for i in ledger.get("items") or []:
+        if not isinstance(i, dict) or i.get("channel") != channel or not _is_posted(i):
+            continue
+        at = _parse_at(i.get("at"))
+        if at is not None and at < cutoff:
+            continue
+        if _dup_keys(i) & keys:
+            return i
+    return None
+
+
+def _lock_acquire(channel: str, key: str) -> tuple[bool, str]:
+    """게시 직전 idempotency 잠금 — 같은 채널·같은 카드는 한 번에 하나만 게시한다."""
+    os.makedirs(LOCK_DIR, exist_ok=True)
+    safe = re.sub(r"[^a-z0-9.\-]+", "-", str(key).lower())[:70].strip("-") or "card"
+    path = os.path.join(LOCK_DIR, f"{channel}-{safe}.lock")
+    for _ in range(2):
+        try:
+            fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump({"channel": channel, "key": key, "at": _iso(), "pid": os.getpid()}, f)
+            return True, path
+        except FileExistsError:
+            try:
+                stale = now().timestamp() - os.path.getmtime(path) > LOCK_TTL_MIN * 60
+            except OSError:
+                stale = True
+            if stale:                                    # 깨진(오래된) 잠금은 회수한다
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
+                continue
+            return False, path
+        except OSError:
+            break
+    return False, path
+
+
+def _lock_release(path: str) -> None:
+    if path:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+def _journal_add(rec: dict) -> None:
+    """시도/결과 기록을 저널에도 남긴다 — 커밋 단계가 최신 main 위에 다시 합칠 때 쓴다(--reconcile-journal)."""
+    j = load(JOURNAL, {"schema": 1, "records": []})
+    if not isinstance(j, dict):
+        j = {"schema": 1, "records": []}
+    j["schema"] = 1
+    j["records"] = ((j.get("records") or []) + [dict(rec)])[-40:]
+    j["updated_at"] = _iso()
+    save(JOURNAL, j)
+
+
+def _begin(rec: dict) -> dict:
+    """게시 **직전** 시도 기록을 장부에 먼저 저장한다(크래시·타임아웃으로 기록을 잃지 않게)."""
+    ledger = _ledger()
+    ledger.setdefault("items", []).append(rec)
+    ledger["items"] = ledger["items"][-300:]
+    ledger["updated_at"] = _iso()
+    save(LEDGER, ledger)
+    _journal_add(rec)
+    return rec
+
+
+def _finish(rec: dict, res: dict) -> dict:
+    """게시 성공/실패를 **즉시** 장부에 반영한다.
+
+    게시 중 `publish_asset` 이 origin/main 을 합쳐 와 디스크 장부가 새로워졌을 수 있으므로
+    디스크 장부를 다시 읽어 같은 시도 기록을 찾아 갱신한다(없으면 새로 넣는다 — 덮어쓰기 0).
+    """
+    ledger = _ledger()
+    target = None
+    for i in ledger.get("items") or []:
+        if (isinstance(i, dict) and i.get("at") == rec.get("at") and i.get("channel") == rec.get("channel")
+                and str(i.get("concept") or i.get("id") or "") == str(rec.get("concept") or rec.get("id") or "")):
+            target = i
+            break
+    if target is None:
+        target = dict(rec)
+        ledger.setdefault("items", []).append(target)
+    target["ok"] = bool(res.get("ok"))
+    target["state"] = "posted" if res.get("ok") else "failed"
+    target["url"] = res.get("url") or ""
+    target["error"] = res.get("error") or res.get("skipped") or ""
+    ledger["items"] = (ledger.get("items") or [])[-300:]
+    ledger["updated_at"] = _iso()
+    save(LEDGER, ledger)
+    rec.update(target)
+    _journal_add(target)
+    return rec
+
+
+def reconcile_journal() -> dict:
+    """방금 남긴 기록(저널)을 지금 디스크의 장부(최신 main)에 다시 합친다 — JSON 충돌·덮어쓰기 0.
+
+    커밋 단계에서 `git reset --hard origin/main` 뒤에 부른다.
+    """
+    import platform_rate_guard as G
+    j = load(JOURNAL, {"records": []})
+    recs = [r for r in ((j or {}).get("records") or []) if isinstance(r, dict)]
+    ledger = _ledger()
+    have = {(str(i.get("at") or ""), i.get("channel"), str(i.get("concept") or i.get("id") or ""))
+            for i in ledger.get("items") or [] if isinstance(i, dict)}
+    added = 0
+    for r in recs:
+        k = (str(r.get("at") or ""), r.get("channel"), str(r.get("concept") or r.get("id") or ""))
+        if k in have or str(r.get("state") or "") == "posting":
+            continue
+        ledger.setdefault("items", []).append(r)
+        have.add(k)
+        added += 1
+    ledger["items"] = (ledger.get("items") or [])[-300:]
+    ledger["updated_at"] = _iso()
+    save(LEDGER, ledger)
+    guard_added = 0
+    for r in recs:
+        if not r.get("ok"):
+            continue
+        try:
+            G.record(r.get("channel"), str(r.get("concept") or r.get("id") or ""), r.get("title") or "",
+                     r.get("text") or "", url=r.get("url") or "", lane="crosspost")
+            guard_added += 1
+        except Exception:                                 # noqa: BLE001
+            pass
+    return {"ok": True, "added": added, "guard_replayed": guard_added, "journal": len(recs)}
 
 
 # ── 후보 고르기 ─────────────────────────────────────────────────────────────
@@ -411,7 +655,6 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
         print(f"[xpost] ⏸ 일시중지 — {why}")
         return out
     import platform_rate_guard as G
-    ledger = _ledger()
     for ch in only:
         ready, why = _key_ready(ch)
         if not ready:
@@ -419,25 +662,39 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
             print(f"[xpost] {ch} 대기 — {why}")
             continue
         made = 0
-        for item in _lane_candidates(ch, ledger)[:6]:
+        for item in _lane_candidates(ch, _ledger())[:6]:
             if made >= max_items:
                 break
+            # 게시 직전 최신 장부를 다시 읽는다 — 다른 회차·레인이 방금 남긴 기록을 놓고 판단하지 않게.
+            ledger = _ledger()
+            dup = recent_duplicate(ch, ledger, _keys_for_item(item))
+            if dup:
+                out["skipped"].append({"channel": ch, "id": item.get("id"),
+                                       "why": f"최근 {DUP_DAYS}일 중복 게시 차단 — 같은 카드가 이미 올라감({dup.get('at')})"})
+                print(f"[xpost] 건너뜀({ch}) 최근 {DUP_DAYS}일 중복 — {dup.get('at')}")
+                continue
             chk = G.check(ch, item.get("title") or "", item.get("body") or "",
                           source=item.get("source") or "", lane="crosspost")
             if not chk.get("ok"):
                 out["skipped"].append({"channel": ch, "id": item.get("id"), "why": chk.get("reason")})
                 print(f"[xpost] 건너뜀({ch}) {chk.get('reason')}")
                 continue
+            locked, lock_path = _lock_acquire(ch, f"id-{item.get('id')}")
+            if not locked:
+                out["skipped"].append({"channel": ch, "id": item.get("id"),
+                                       "why": "idempotency 잠금 — 같은 카드를 다른 회차가 게시 중"})
+                continue
             try:
-                res = (publish_facebook if ch == "facebook" else publish_threads)(item)
-            except Exception as exc:                      # noqa: BLE001 - 한 채널 실패가 회차를 멈추지 않는다
-                res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:220]}
-            rec = {"at": _iso(), "channel": ch, "id": item.get("id"), "source": item.get("source"),
-                   "title": item.get("title"), "ok": bool(res.get("ok")),
-                   # 2026-12-15: skipped 사유(예: 페이스북은 컨셉 카드 미게시)를 error 로 남기지 않아
-                   #   기록이 '실패·이유 없음'으로만 보였다. 사유를 반드시 남긴다.
-                   "url": res.get("url") or "", "error": res.get("error") or res.get("skipped") or ""}
-            ledger["items"] = (ledger.get("items") or []) + [rec]
+                rec = _begin({"at": _iso(), "channel": ch, "id": item.get("id"), "source": item.get("source"),
+                              "title": item.get("title"), "ck": _content_key(*_base(item)),
+                              "ok": None, "state": "posting", "url": "", "error": ""})
+                try:
+                    res = (publish_facebook if ch == "facebook" else publish_threads)(item)
+                except Exception as exc:                  # noqa: BLE001 - 한 채널 실패가 회차를 멈추지 않는다
+                    res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:220]}
+                rec = _finish(rec, res)
+            finally:
+                _lock_release(lock_path)
             if res.get("ok"):
                 out["sent"].append(rec)
                 made += 1
@@ -452,36 +709,61 @@ def run(only: tuple[str, ...] = CHANNELS, dry: bool = False, live: bool = False,
                 print(f"[xpost] 실패 {ch} · {res.get('error')}")
         if made < max_items:
             # 대기열 카드가 없거나 막혔으면 컨셉 카드로 한 건 — 같은 검증(폰트·픽셀·금지 문구)을 그대로 통과해야 한다.
+            ledger = _ledger()
             nxt = _next_concept(ch, ledger)
             if nxt:
-                chk = G.check(ch, nxt[2].get("title") or "", nxt[2].get("caption") or "",
-                              source=f"{nxt[0]}:{nxt[2].get('id')}", lane="crosspost")
-                if not chk.get("ok"):
-                    out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
-                                           "why": chk.get("reason")})
+                cid = f"{nxt[0]}:{nxt[2].get('id')}"
+                dup = recent_duplicate(ch, ledger, _keys_for_concept(nxt[0], nxt[1], nxt[2]))
+                if dup:
+                    # 이 카드는 최근 7일 안에 이미 나갔다 — 24시간 건너뛰도록 기록해 다음 카드로 넘어간다.
+                    rec = {"at": _iso(), "channel": ch, "concept": cid, "title": nxt[2].get("title"),
+                           "ok": False, "state": "duplicate", "url": "",
+                           "error": f"최근 {DUP_DAYS}일 중복 게시 차단({dup.get('at')})"}
+                    ledger.setdefault("items", []).append(rec)
+                    ledger["items"] = ledger["items"][-300:]
+                    ledger["updated_at"] = _iso()
+                    save(LEDGER, ledger)
+                    out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"), "why": rec["error"]})
+                    print(f"[xpost] 건너뜀({ch}) {rec['error']} — {cid}")
                 else:
-                    try:
-                        res = publish_concept(ch, *nxt)
-                    except Exception as exc:              # noqa: BLE001
-                        res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:220]}
-                    rec = {"at": _iso(), "channel": ch, "concept": res.get("concept") or
-                           f"{nxt[0]}:{nxt[2].get('id')}", "title": nxt[2].get("title"),
-                           "ok": bool(res.get("ok")), "url": res.get("url") or "",
-                           "error": res.get("error") or res.get("skipped") or ""}
-                    ledger["items"] = (ledger.get("items") or []) + [rec]
-                    if res.get("ok"):
-                        out["sent"].append(rec)
-                        try:
-                            G.record(ch, f"{nxt[0]}:{nxt[2].get('id')}", nxt[2].get("title") or "",
-                                     nxt[2].get("caption") or "", url=res.get("url") or "", lane="crosspost")
-                        except Exception:                 # noqa: BLE001
-                            pass
-                        print(f"[xpost] ✅ {ch} 컨셉 카드 게시 · {res.get('url')}")
-                    else:
+                    chk = G.check(ch, nxt[2].get("title") or "", nxt[2].get("caption") or "",
+                                  source=cid, lane="crosspost")
+                    if not chk.get("ok"):
                         out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
-                                               "why": res.get("error")})
-                        print(f"[xpost] 컨셉 카드 미게시 {ch} · {res.get('error') or res.get('skipped')}")
-        save(LEDGER, ledger)
+                                               "why": chk.get("reason")})
+                        print(f"[xpost] 건너뜀({ch}) {chk.get('reason')}")
+                    else:
+                        locked, lock_path = _lock_acquire(ch, f"concept-{cid}")
+                        if not locked:
+                            out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
+                                                   "why": "idempotency 잠금 — 같은 카드를 다른 회차가 게시 중"})
+                        else:
+                            try:
+                                rec = _begin({"at": _iso(), "channel": ch, "concept": cid,
+                                              "title": nxt[2].get("title"),
+                                              "ck": _content_key(str(nxt[2].get("title") or ""), str(nxt[2].get("caption") or "")),
+                                              "text": str(nxt[2].get("caption") or "")[:800],
+                                              "ok": None, "state": "posting", "url": "", "error": ""})
+                                try:
+                                    res = publish_concept(ch, *nxt)
+                                except Exception as exc:      # noqa: BLE001
+                                    res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:220]}
+                                rec = _finish(rec, res)
+                            finally:
+                                _lock_release(lock_path)
+                            if res.get("ok"):
+                                out["sent"].append(rec)
+                                try:
+                                    G.record(ch, cid, nxt[2].get("title") or "",
+                                             nxt[2].get("caption") or "", url=res.get("url") or "", lane="crosspost")
+                                except Exception:             # noqa: BLE001
+                                    pass
+                                print(f"[xpost] ✅ {ch} 컨셉 카드 게시 · {res.get('url')}")
+                            else:
+                                out["skipped"].append({"channel": ch, "concept": nxt[2].get("id"),
+                                                       "why": res.get("error")})
+                                print(f"[xpost] 컨셉 카드 미게시 {ch} · {res.get('error') or res.get('skipped')}")
+    ledger = _ledger()
     ledger["items"] = (ledger.get("items") or [])[-300:]
     ledger["updated_at"] = _iso()
     save(LEDGER, ledger)
@@ -493,15 +775,20 @@ def main() -> int:
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--live", action="store_true")
+    ap.add_argument("--reconcile-journal", action="store_true",
+                    help="방금 남긴 기록(저널)을 지금 디스크의 장부(최신 main)에 다시 합친다")
     ap.add_argument("--only", default="facebook,threads,instagram")
     ap.add_argument("--max", type=int, default=1)
     a = ap.parse_args()
     only = tuple(x.strip() for x in a.only.split(",") if x.strip())
+    if a.reconcile_journal:
+        print(json.dumps(reconcile_journal(), ensure_ascii=False))
+        return 0
     if a.status:
         print(json.dumps(status(), ensure_ascii=False, indent=1)[:3000])
         return 0
     if not (a.dry_run or a.live):
-        print("--status · --dry-run · --live 중 하나를 쓰세요")
+        print("--status · --dry-run · --live · --reconcile-journal 중 하나를 쓰세요")
         return 0
     res = run(only=only, dry=a.dry_run, live=a.live, max_items=max(1, a.max))
     print(json.dumps({k: res[k] for k in ("ok", "sent", "skipped")}, ensure_ascii=False, indent=1)[:3000])
