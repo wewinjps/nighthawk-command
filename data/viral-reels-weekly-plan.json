@@ -15,14 +15,77 @@
    "category": "cooking",
    "topic_id": "cooking-02",
    "topic_title": "5분 아침 식사 3가지",
-   "formula_id": "HF11",
-   "formula_name": "실패담 고백형",
-   "status": "planned",
-   "script_id": "",
-   "hook_score": null,
-   "verdict": "",
-   "pending_id": "",
-   "note": ""
+   "formula_id": "HF22",
+   "formula_name": "전·후 비교형",
+   "status": "queued",
+   "script_id": "vr-2026-12-27-1230-cooking-02-HF22-v10",
+   "hook_score": 83.5,
+   "verdict": "pass",
+   "pending_id": "pp-vr-20261227-1230",
+   "note": "",
+   "attempts": [
+    {
+     "try": 6,
+     "formula_id": "HF14",
+     "formula_name": "시간 압축형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF14-v5",
+     "score": 74.8,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 7,
+     "formula_id": "HF09",
+     "formula_name": "하수 vs 고수 비교형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF09-v6",
+     "score": 74.1,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 8,
+     "formula_id": "HF13",
+     "formula_name": "금지 경고형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF13-v7",
+     "score": 74.5,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 9,
+     "formula_id": "HF10",
+     "formula_name": "체크리스트 확인형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF10-v8",
+     "score": 76.6,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 10,
+     "formula_id": "HF05",
+     "formula_name": "감탄 시작형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF05-v9",
+     "score": 78.0,
+     "verdict": "retry",
+     "hard_ok": true,
+     "hard_reasons": []
+    },
+    {
+     "try": 11,
+     "formula_id": "HF22",
+     "formula_name": "전·후 비교형",
+     "script_id": "vr-2026-12-27-1230-cooking-02-HF22-v10",
+     "score": 83.5,
+     "verdict": "pass",
+     "hard_ok": true,
+     "hard_reasons": [],
+     "llm": "gemini/gemini-3.5-flash-lite"
+    }
+   ]
   },
   {
    "slot_id": "vr-20261227-1900",
