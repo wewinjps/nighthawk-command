@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "edition": "2026-12-28",
-  "slot": 116,
+  "slot": 124,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -9,8 +9,7 @@
     "counts": {
       "affiliate": 1,
       "contest": 2,
-      "growth": 1,
-      "total": 4
+      "total": 3
     },
     "shortfalls": {},
     "targets": {
@@ -33,14 +32,14 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 4,
+    "total_this_run": 3,
     "runs_per_day": 12,
     "per_day_target": 24,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
     "quality": {
       "pass_line": 80,
-      "scored": 4,
-      "passed": 4,
+      "scored": 3,
+      "passed": 3,
       "rate": 100,
       "failed": [],
       "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다."
@@ -427,11 +426,11 @@
       "cadence_label": "주 1회(7일)"
     },
     "delivered_this_run": 4,
-    "carried_this_run": 0,
+    "carried_this_run": 1,
     "daily_date": "2026-12-28",
-    "daily_total": 60,
-    "runs_today": 15,
-    "rolling_total": 30707,
+    "daily_total": 63,
+    "runs_today": 16,
+    "rolling_total": 30710,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -472,79 +471,10 @@
   },
   "items": [
     {
-      "id": "pr-k27-dacon-hitl-12280155",
+      "id": "pr-k04-chroma-12280202",
       "kind": "공모전 패키지",
       "category": "contest",
       "field": "daebbang",
-      "track": "데이터 분석",
-      "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
-      "body": "**마감** 2027-01-04 (D-7) · **상금** 총 100만원 (대상 60만 · 최우수 30만 · 우수 10만) + 데이콘 채용 전형 기회 · **현재** 1차 기획서 작성 가능 — 데이콘 회원 로그인 후 PDF 제출(1인 1팀)\n\n**한 줄 컨셉**\n\"대회 참가자가 마감 3일 전에 '빠진 서류'를 먼저 알게 하는 제출 점검 비서 — 우리가 이미 돌리는 품질 게이트를 그대로 쓰는 아이디어.\"\n\n**공모 핵심(원문 확인)**\n- 주최: 데이콘 / 주제: AI를 활용한 대회 서비스 및 대회 운영 개선(참가자·운영진 관점)\n- 1차: 문제 정의 + 서비스·AI 활용 기획, 기획서 PDF 20쪽 이내 → **LLM AI 50% + 심사위원 50%, 30명 선발**\n- 이후: UX/UI 설계(1/12) → 프로토타입(1/20) → 발표자료(1/23) → 오프라인 발표(1/29)\n- 조건: 1인 팀만, 로그인·서버·플랫폼 연동 필수 아님, 심사위원이 결제·개인 API 키 없이 체험 가능해야 함\n- 생성형 AI·바이브코딩 허용(외부 데이터·코드·API는 라이선스·출처 표기)\n\n**문제 정의(참가자 관점)**\n참가자는 '무엇이 빠졌는지'를 마감 직전에 압니다. 대회마다 양식·파일명·용량 규칙이 달라서, 같은 실수가 반복됩니다.\n\n**기획서 20쪽 목차**\n1. 문제(참가자 인터뷰 3건 요약·익명) 2. 기존 대회 경험 분석 3. 서비스 개요 4. 핵심 기능 4개\n5. 화면 흐름 6. AI 역할과 사람 확인 지점 7. 데이터·개인정보 처리 8. 운영진용 기능\n9. 측정 지표 10. 4단계 개발 일정 11. 리스크와 대응 12. 라이선스·출처\n\n**핵심 기능 4개(심사위원이 바로 체험 가능하게)**\n1. 공고문 붙여넣기 → 요구 서류·형식·마감을 표로 추출(룰 + AI 요약)\n2. 제출 파일 업로드 → 파일명·용량·페이지·개인정보 포함 여부 점검\n3. 마감 리마인드(3일·1일·6시간 전) 문구 자동 생성\n4. 제출 후 체크리스트 PDF 1장(접수번호 기록란 포함)\n\n**AI 역할 구분(휴먼 인 더 루프)**\nAI는 '추출·요약·누락 후보'까지만, 최종 제출 판단은 참가자가 누릅니다. AI가 틀릴 수 있는 항목(규정 해석)은 근거 문장을 함께 보여 줍니다.\n\n**측정 지표**\n점검 소요시간(분), 누락 발견 건수, 제출 후 반려율(운영진 관점), 재사용률.\n\n**0원 제작**\n정적 웹 1장 + 브라우저 내 파일 점검(서버 0). 심사위원이 별도 키 없이 체험 가능.\n\n**권리 100% 검증**\n이 아이디어는 나이트호크의 기존 품질 게이트(자체 제작)에서 출발 — 외부 코드 미사용, 공고문은 참가자 입력값으로만 처리.\n\n▸ 실행\n**이 카드에서 하는 일** 「데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지」 출품 초안을 **1등 목표로** 심사장에서 방어합니다. 배점표 항목을 1:1로 겨냥한 예상 질문 10개와 답변 골격, 3분 발표 구성을 미리 만들어 둡니다. 허접한 초안·일반론·추상적 미사여구는 쓰지 않고, 100점 미만이면 승인대기로 올리지 않고 다시 씁니다.\n**현재 상태** 상금 총 100만원 (대상 60만 · 최우수 30만 · 우수 10만) + 데이콘 채용 전형 기회 · 1차 기획서 작성 가능 — 데이콘 회원 로그인 후 PDF 제출(1인 1팀)\n\n**예상 질문 10개(유형별 2개)**\n| 유형 | 질문 | 답변 첫 문장 골격 |\n|---|---|---|\n| 문제 정의 | 이 문제가 왜 지금인가요 | 지금은 (수치)라서 (누가) (무엇을) 못 합니다 |\n| 문제 정의 | 실제로 겪은 일인가요 | (누가) (언제) (어떻게) 겪은 일에서 시작했습니다 |\n| 차별성 | 기존 방식과 무엇이 다른가요 | 기존은 (방식)인데, 저희는 (한 가지)만 바꿨습니다 |\n| 차별성 | 비슷한 서비스가 이미 있는데요 | 있습니다. 다만 (조건)에서는 동작하지 않습니다 |\n| 실현성 | 6개월 안에 가능한가요 | 1단계 (범위)만 먼저 하고, 2단계는 (조건)이 되면 갑니다 |\n| 실현성 | 돈은 얼마나 드나요 | 시작은 0원으로 (도구)만 씁니다. 유료가 필요한 지점은 (곳)입니다 |\n| 검증 | 숫자는 어떻게 확인했나요 | (데이터 출처·기간)로 (방법)을 돌려 (결과)를 봤습니다 |\n| 검증 | 실패하면 어떻게 되나요 | 실패해도 (자산)이 남습니다 — (문서·데이터·코드) |\n| 권리 | 결과물 권리는 어떻게 되나요 | 창작자에게 100% 남기고, 주최 측에는 소개 목적만 허락합니다 |\n| 확장 | 다음 단계는 무엇인가요 | (첫 적용처) 1곳에서 (지표)를 확인한 뒤 (다음 적용처)로 갑니다 |\n\n**답변 규칙 3가지**\n1. 첫 문장에 결론, 두 번째 문장에 근거, 세 번째 문장에 다음 행동. 3문장을 넘기지 않습니다.\n2. 모르는 것은 '확인해서 정리해 보내드리겠습니다'로 끝냅니다(그 자리에서 지어내지 않습니다).\n3. 숫자는 출처와 기간을 함께 말합니다.\n\n**3분 발표 구성**\n| 구간 | 내용 | 준비물 |\n|---|---|---|\n| 0:00~0:20 | 문제 한 문장 + 지금 손해 | 사진 1장 |\n| 0:20~1:00 | 해법이 바꾸는 한 가지 | 화면 1장 |\n| 1:00~1:50 | 검증 결과(표) | 표 1장 |\n| 1:50~2:30 | 실현 계획·0원 예산 | 일정표 |\n| 2:30~3:00 | 권리·확장·마무리 한 문장 | 없음 |\n\n**감점 방지 6항목**\n- [ ] 공고의 제출 형식(페이지 수·파일명·용량) 재확인\n- [ ] 실명·연락처 등 개인정보가 본문에 남아 있지 않은지\n- [ ] 확인하지 않은 수치에 가정 표기\n- [ ] 다른 사람 이미지·글 미사용(자체 제작분만)\n- [ ] 배점표 항목별 1:1 대응·실제 근거(수치·출처) 100점 확인 — 미달이면 승인대기 금지, 재생성\n- [ ] 발표 시간 초과 없음(연습 2회)\n- [ ] 권리 이전 조항 확인(있으면 대표 승인 전 제출 금지)\n\n▸ 점검\n**이 카드에서 하는 일** 「데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지」을 실제로 접수합니다. 서류 목록부터 파일명·형식검사·제출 메일 문안·제출 후 기록까지 한 번에 처리합니다.\n**접수처** https://teaser.daker.ai/dacon-human-in-the-loop · **공고 마감 표기** 2027-01-04 (D-7)\n\n**제출 서류 목록**\n| 순서 | 서류 | 준비 상태 | 비고 |\n|---|---|---|---|\n| 1 | 참가 신청서 | 공고 양식 사용 | 서명란 확인 |\n| 2 | 기획서·제안서 본문 | 초안 완료 | 페이지 수·용량 확인 |\n| 3 | 요약 1장 |  | 심사 첫 화면 |\n| 4 | 시연·화면 캡처 |  | 개인정보 가림 |\n| 5 | 개인정보 수집·이용 동의 | 공고 양식 | 필수/선택 구분 |\n| 6 | 권리 고지문 | 본문 맨 끝 | 글자 그대로 넣기 |\n\n**파일명 규칙(공고에 규칙이 있으면 공고가 우선)**\n- 기획서: 공모전명_기획서_[이름]_제출일.pdf\n- 요약: 공모전명_요약1장_[이름].pdf\n- 캡처: 공모전명_시연_01.png (번호 두 자리)\n- 한글 파일명이 거부되면 영문으로 바꾸고, 본문 첫 장에 한글 제목을 적습니다.\n\n**형식 검사 10항목**\n1. 페이지 수가 공고 기준 이내인가\n2. 파일 용량이 제한 이내인가(압축은 이미지만)\n3. PDF로 변환했을 때 글꼴이 깨지지 않는가\n4. 표·이미지가 페이지 밖으로 넘치지 않는가\n5. 개인정보(주민번호·계좌·연락처)가 본문에 없는가\n6. 다른 사람 저작물이 없는가\n7. 권리 고지문이 맨 끝에 있는가\n8. 목차·쪽번호가 맞는가\n9. 파일명 규칙을 지켰는가\n10. 제출 후 다시 내려받아 열어 봤는가\n\n**제출 메일 문안(그대로 수정해서 사용)**\n제목: [공모전명] 출품작 제출 — 장평세\n본문:\n안녕하세요. [공모전명] 담당자님.\n[작품명]을 아래와 같이 제출합니다.\n- 참가 신청서 / 기획서 / 요약 1장 / 시연 캡처 (총 4개 파일, 압축 1개)\n- 파일 용량: (  )MB · 제출 마감: (  )\n확인 부탁드립니다. 감사합니다.\n장평세 · (연락처) · (이메일)\n\n**제출 후 기록**\n| 제출일 | 접수처 | 파일 수 | 접수 확인 | 후속 일정 |\n|---|---|---|---|---|\n|  |  |  | 메일 회신·사이트 표시 | 결과 발표일 |\n\n**주의** 공고에 권리 귀속·양도·독점 조항이 있으면 제출 전에 대표 승인을 받습니다(아래 권리 점검 참조).\n\n**권리 이전형 점검 — 하나라도 있으면 대표 승인 전 제출 금지** 공고·이용약관·참가 동의서에서 ① 출품작 저작권(2차적 이용권 포함)의 주최 측 귀속·양도 ② 아이디어·기획의 무상 사용·2차 활용 ③ 독점·전용 실시 ④ 출품·응모만으로 권리가 넘어가는 조항 ⑤ 향후 사업권·활용 범위 제한 — **하나라도 있으면 '권리 이전형'입니다.** 이 경우 아이디어 정리·기획서 작성·제출·접수·서명·메일 발송을 하지 말고, (공모전명 | 주최 | 상금·혜택 | 문제 조항 원문 | 넘어가는 권리 | 선택지: 조항 삭제 요청·비독점 협의·포기)를 표로 정리해 대표에게 먼저 묻고 명시적 승인 뒤에만 진행합니다.\n\n조항을 확인하지 못했으면 '확인 필요 — 권리 이전형'으로 보고 진행하지 않습니다. 권리 검증: 글·이미지·코드·영상은 자체 제작분만 쓰고, 인용·외부 소재는 출처와 라이선스를 표로 남깁니다.\n\n**4종 역할 분배 — 4역할 풀가동(1등작 기준)**\n| 역할 | 하는 일 | 이번 카드에서 남길 산출물 |\n|---|---|---|\n| ① 기획·리서치 | 공고 원문에서 마감·시상·자격·**저작권 조항** 확인, 심사 배점표를 그대로 옮겨 적기, 소재·주제 후보 3개 중 1개 확정 | `00-공고검증.md`(마감·상금·권리 조항 인용) |\n| ② 창작·프로듀싱 | 배점표 항목을 1:1로 겨냥한 출품물 제작(코드/웹앱/영상/기획서/PDF), 0원 도구만 사용 | `10-출품물`(원본 파일) |\n| ③ 100점 검수 | 배점표 대조 채점(항목별 점수·근거), 규격(길이·해상도·용량·파일명)·오탈자·금칙표현 점검 | `20-품질검수.md`(항목별 점수표) |\n| ④ 배포·제출 | 접수 페이지 입력값 전부 채우고 제출, 접수번호·화면 캡처 저장, 발표일 캘린더 등록 | `30-접수기록.md` + 증빙 캡처 |\n\n**1등 판정 규칙** — 2026-12-16 대표 지시 #43570·#43583 \"목표는 1등이야. 허접한 거 만들지마\": ③에서 배점표 대조 100점 만점 기준 **100점 미만이거나 1등 프리미엄 기준(배점 1:1 대응·요강 대응·실제 근거·추상적 미사여구/자리표시 0건) 미달이면 승인대기로 올리지 않고 ②로 되돌려 다시 만든다.**\n**권리 게이트** — 주최 측에 저작권·사업권이 넘어가는 조항이 확인되면 제출 전에 대표 승인을 받는다.",
-      "cta": [
-        {
-          "label": "데이콘 대회 페이지",
-          "url": "https://teaser.daker.ai/dacon-human-in-the-loop"
-        },
-        {
-          "label": "데이콘",
-          "url": "https://dacon.io"
-        }
-      ],
-      "tags": [
-        "국내",
-        "해커톤",
-        "데이콘",
-        "AI"
-      ],
-      "est_min": 30,
-      "made_at": "2026-12-28T01:55:01+09:00",
-      "audience": "internal",
-      "artifact": "work-card",
-      "up": {
-        "site": "공모전 공식 접수 페이지",
-        "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
-        "proof": "접수번호·제출 화면"
-      },
-      "deadline": "2027-01-04T10:00:00+09:00",
-      "prize": "총 100만원 (대상 60만 · 최우수 30만 · 우수 10만) + 데이콘 채용 전형 기회",
-      "url": "https://teaser.daker.ai/dacon-human-in-the-loop",
-      "blocked_note": "데이커 회원가입·로그인 후 기획서 PDF(20쪽 이내)를 제출해야 접수됩니다 — 포털 업로드만 남음. 단계: 1차 기획(~1/4 10:00) → UX/UI(~1/12) → 프로토타입(~1/20) → 최종 발표(1/29 오프라인).",
-      "eligibility": "데이커 회원 누구나 · 1인 1팀",
-      "focus": true,
-      "tier": "B",
-      "priority": 29.0,
-      "quality": {
-        "score": 100,
-        "pass": true,
-        "missing": [
-          "실행·점검 단계"
-        ],
-        "chars": 5357
-      },
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "productization": {
-        "gate": "2026-12-18-productization-gate-1",
-        "source": "aurora-api",
-        "decision": "REJECTED",
-        "status": "NEEDS_FIX",
-        "auto_publish": false,
-        "requires_user_approval": false,
-        "approval_flags": [
-          "review_kind"
-        ],
-        "reasons": [
-          "품질 기준 미달(100점 < 80) 또는 자리표시·분량 부족"
-        ],
-        "at": "2026-12-28T01:55:04+09:00"
-      }
-    },
-    {
-      "id": "pr-k04-chroma-12280155",
-      "kind": "공모전 패키지",
-      "category": "contest",
-      "field": "faith",
       "track": "해외 AI영상·미디어",
       "title": "Chroma Awards S2 ($450K) — 카테고리별 1등 전략",
       "body": "**마감** 2027-01-08 (D-11) · **상금** $450,000+ · **현재** 8편 Pending · MV·Micro-Drama·Ad·BTS\n\n**전략 한 줄**\n\"기술 자랑이 아니라 90초 안에 감정이 한 번 움직이는 작품으로 간다.\"\n\n**카테고리별 우선순위**\n| 카테고리 | 강점 | 보완 |\n|---|---|---|\n| MV | 곡 길이 안에서 서사 완결 | 3막 구조·반복 후렴의 시각 변화 |\n| Micro-Drama | 짧은 갈등·반전 | 첫 3초에 인물의 욕망 |\n| Ad | 제품 효익 1개 | 마지막 5초 브랜드 각인 |\n| BTS | 제작 과정의 진정성 | 실패·수정 장면 포함 |\n\n**MV 3막 구조(초안)**\n1막(0~30초): 같은 장면의 반복 — 주인공이 매일 같은 문을 연다.\n2막(30~60초): 문 너머가 조금씩 달라진다 — 색·소리·군중.\n3막(60~90초): 마지막에 문을 닫는다 — 반복이 멈추고 한 컷이 남는다.\n\n**제출 체크**\n- [ ] 규격(해상도·길이·자막) 공고 확인\n- [ ] 음원·이미지 자체 제작 또는 라이선스 증빙\n- [ ] 크레딧에 AI 사용 범위 표기\n- [ ] 8편 중 상위 3편에 제작 노트 첨부\n\n**주의**\n수상 시 저작권·2차 이용 조항을 공고에서 확인합니다.\n\n▸ 실행\n**이 카드에서 하는 일** 「Chroma Awards S2 ($450K) — 카테고리별 1등 전략」 출품 초안을 **1등 목표로** 심사장에서 방어합니다. 배점표 항목을 1:1로 겨냥한 예상 질문 10개와 답변 골격, 3분 발표 구성을 미리 만들어 둡니다. 허접한 초안·일반론·추상적 미사여구는 쓰지 않고, 100점 미만이면 승인대기로 올리지 않고 다시 씁니다.\n**현재 상태** 상금 $450,000+ · 8편 Pending · MV·Micro-Drama·Ad·BTS\n\n**예상 질문 10개(유형별 2개)**\n| 유형 | 질문 | 답변 첫 문장 골격 |\n|---|---|---|\n| 문제 정의 | 이 문제가 왜 지금인가요 | 지금은 (수치)라서 (누가) (무엇을) 못 합니다 |\n| 문제 정의 | 실제로 겪은 일인가요 | (누가) (언제) (어떻게) 겪은 일에서 시작했습니다 |\n| 차별성 | 기존 방식과 무엇이 다른가요 | 기존은 (방식)인데, 저희는 (한 가지)만 바꿨습니다 |\n| 차별성 | 비슷한 서비스가 이미 있는데요 | 있습니다. 다만 (조건)에서는 동작하지 않습니다 |\n| 실현성 | 6개월 안에 가능한가요 | 1단계 (범위)만 먼저 하고, 2단계는 (조건)이 되면 갑니다 |\n| 실현성 | 돈은 얼마나 드나요 | 시작은 0원으로 (도구)만 씁니다. 유료가 필요한 지점은 (곳)입니다 |\n| 검증 | 숫자는 어떻게 확인했나요 | (데이터 출처·기간)로 (방법)을 돌려 (결과)를 봤습니다 |\n| 검증 | 실패하면 어떻게 되나요 | 실패해도 (자산)이 남습니다 — (문서·데이터·코드) |\n| 권리 | 결과물 권리는 어떻게 되나요 | 창작자에게 100% 남기고, 주최 측에는 소개 목적만 허락합니다 |\n| 확장 | 다음 단계는 무엇인가요 | (첫 적용처) 1곳에서 (지표)를 확인한 뒤 (다음 적용처)로 갑니다 |\n\n**답변 규칙 3가지**\n1. 첫 문장에 결론, 두 번째 문장에 근거, 세 번째 문장에 다음 행동. 3문장을 넘기지 않습니다.\n2. 모르는 것은 '확인해서 정리해 보내드리겠습니다'로 끝냅니다(그 자리에서 지어내지 않습니다).\n3. 숫자는 출처와 기간을 함께 말합니다.\n\n**3분 발표 구성**\n| 구간 | 내용 | 준비물 |\n|---|---|---|\n| 0:00~0:20 | 문제 한 문장 + 지금 손해 | 사진 1장 |\n| 0:20~1:00 | 해법이 바꾸는 한 가지 | 화면 1장 |\n| 1:00~1:50 | 검증 결과(표) | 표 1장 |\n| 1:50~2:30 | 실현 계획·0원 예산 | 일정표 |\n| 2:30~3:00 | 권리·확장·마무리 한 문장 | 없음 |\n\n**감점 방지 6항목**\n- [ ] 공고의 제출 형식(페이지 수·파일명·용량) 재확인\n- [ ] 실명·연락처 등 개인정보가 본문에 남아 있지 않은지\n- [ ] 확인하지 않은 수치에 가정 표기\n- [ ] 다른 사람 이미지·글 미사용(자체 제작분만)\n- [ ] 배점표 항목별 1:1 대응·실제 근거(수치·출처) 100점 확인 — 미달이면 승인대기 금지, 재생성\n- [ ] 발표 시간 초과 없음(연습 2회)\n- [ ] 권리 이전 조항 확인(있으면 대표 승인 전 제출 금지)\n\n▸ 점검\n**이 카드에서 하는 일** 「Chroma Awards S2 ($450K) — 카테고리별 1등 전략」을 실제로 접수합니다. 서류 목록부터 파일명·형식검사·제출 메일 문안·제출 후 기록까지 한 번에 처리합니다.\n**접수처** https://submit.chromaawards.com · **공고 마감 표기** 2027-01-08 (D-11)\n\n**제출 서류 목록**\n| 순서 | 서류 | 준비 상태 | 비고 |\n|---|---|---|---|\n| 1 | 참가 신청서 | 공고 양식 사용 | 서명란 확인 |\n| 2 | 기획서·제안서 본문 | 초안 완료 | 페이지 수·용량 확인 |\n| 3 | 요약 1장 |  | 심사 첫 화면 |\n| 4 | 시연·화면 캡처 |  | 개인정보 가림 |\n| 5 | 개인정보 수집·이용 동의 | 공고 양식 | 필수/선택 구분 |\n| 6 | 권리 고지문 | 본문 맨 끝 | 글자 그대로 넣기 |\n\n**파일명 규칙(공고에 규칙이 있으면 공고가 우선)**\n- 기획서: 공모전명_기획서_[이름]_제출일.pdf\n- 요약: 공모전명_요약1장_[이름].pdf\n- 캡처: 공모전명_시연_01.png (번호 두 자리)\n- 한글 파일명이 거부되면 영문으로 바꾸고, 본문 첫 장에 한글 제목을 적습니다.\n\n**형식 검사 10항목**\n1. 페이지 수가 공고 기준 이내인가\n2. 파일 용량이 제한 이내인가(압축은 이미지만)\n3. PDF로 변환했을 때 글꼴이 깨지지 않는가\n4. 표·이미지가 페이지 밖으로 넘치지 않는가\n5. 개인정보(주민번호·계좌·연락처)가 본문에 없는가\n6. 다른 사람 저작물이 없는가\n7. 권리 고지문이 맨 끝에 있는가\n8. 목차·쪽번호가 맞는가\n9. 파일명 규칙을 지켰는가\n10. 제출 후 다시 내려받아 열어 봤는가\n\n**제출 메일 문안(그대로 수정해서 사용)**\n제목: [공모전명] 출품작 제출 — 장평세\n본문:\n안녕하세요. [공모전명] 담당자님.\n[작품명]을 아래와 같이 제출합니다.\n- 참가 신청서 / 기획서 / 요약 1장 / 시연 캡처 (총 4개 파일, 압축 1개)\n- 파일 용량: (  )MB · 제출 마감: (  )\n확인 부탁드립니다. 감사합니다.\n장평세 · (연락처) · (이메일)\n\n**제출 후 기록**\n| 제출일 | 접수처 | 파일 수 | 접수 확인 | 후속 일정 |\n|---|---|---|---|---|\n|  |  |  | 메일 회신·사이트 표시 | 결과 발표일 |\n\n**주의** 공고에 권리 귀속·양도·독점 조항이 있으면 제출 전에 대표 승인을 받습니다(아래 권리 점검 참조).\n\n**권리 이전형 점검 — 하나라도 있으면 대표 승인 전 제출 금지** 공고·이용약관·참가 동의서에서 ① 출품작 저작권(2차적 이용권 포함)의 주최 측 귀속·양도 ② 아이디어·기획의 무상 사용·2차 활용 ③ 독점·전용 실시 ④ 출품·응모만으로 권리가 넘어가는 조항 ⑤ 향후 사업권·활용 범위 제한 — **하나라도 있으면 '권리 이전형'입니다.** 이 경우 아이디어 정리·기획서 작성·제출·접수·서명·메일 발송을 하지 말고, (공모전명 | 주최 | 상금·혜택 | 문제 조항 원문 | 넘어가는 권리 | 선택지: 조항 삭제 요청·비독점 협의·포기)를 표로 정리해 대표에게 먼저 묻고 명시적 승인 뒤에만 진행합니다.\n\n조항을 확인하지 못했으면 '확인 필요 — 권리 이전형'으로 보고 진행하지 않습니다. 권리 검증: 글·이미지·코드·영상은 자체 제작분만 쓰고, 인용·외부 소재는 출처와 라이선스를 표로 남깁니다.\n\n**4종 역할 분배 — 4역할 풀가동(1등작 기준)**\n| 역할 | 하는 일 | 이번 카드에서 남길 산출물 |\n|---|---|---|\n| ① 기획·리서치 | 공고 원문에서 마감·시상·자격·**저작권 조항** 확인, 심사 배점표를 그대로 옮겨 적기, 소재·주제 후보 3개 중 1개 확정 | `00-공고검증.md`(마감·상금·권리 조항 인용) |\n| ② 창작·프로듀싱 | 배점표 항목을 1:1로 겨냥한 출품물 제작(코드/웹앱/영상/기획서/PDF), 0원 도구만 사용 | `10-출품물`(원본 파일) |\n| ③ 100점 검수 | 배점표 대조 채점(항목별 점수·근거), 규격(길이·해상도·용량·파일명)·오탈자·금칙표현 점검 | `20-품질검수.md`(항목별 점수표) |\n| ④ 배포·제출 | 접수 페이지 입력값 전부 채우고 제출, 접수번호·화면 캡처 저장, 발표일 캘린더 등록 | `30-접수기록.md` + 증빙 캡처 |\n\n**1등 판정 규칙** — 2026-12-16 대표 지시 #43570·#43583 \"목표는 1등이야. 허접한 거 만들지마\": ③에서 배점표 대조 100점 만점 기준 **100점 미만이거나 1등 프리미엄 기준(배점 1:1 대응·요강 대응·실제 근거·추상적 미사여구/자리표시 0건) 미달이면 승인대기로 올리지 않고 ②로 되돌려 다시 만든다.**\n**권리 게이트** — 주최 측에 저작권·사업권이 넘어가는 조항이 확인되면 제출 전에 대표 승인을 받는다.",
@@ -560,7 +490,7 @@
         "AI"
       ],
       "est_min": 30,
-      "made_at": "2026-12-28T01:55:01+09:00",
+      "made_at": "2026-12-28T02:02:44+09:00",
       "audience": "internal",
       "artifact": "work-card",
       "up": {
@@ -601,7 +531,69 @@
         "reasons": [
           "품질 기준 미달(100점 < 80) 또는 자리표시·분량 부족"
         ],
-        "at": "2026-12-28T01:55:05+09:00"
+        "at": "2026-12-28T02:02:48+09:00"
+      }
+    },
+    {
+      "id": "pr-k10-cloud9-12280202",
+      "kind": "공모전 패키지",
+      "category": "contest",
+      "field": "faith",
+      "track": "해외 해커톤",
+      "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
+      "body": "**마감** 2027-01-12 (D-15) · **상금** $25,000 · **현재** 제작 완료 · JetBrains Junie 활성화 필요\n\n**먼저 풀 것**\nJunie 활성화가 막히면 ① 플러그인 최신 버전 ② 라이선스 계정 일치 ③ 재로그인 순서로 확인합니다. 그래도 안 되면 데모는 '기능 시연'이 아니라 '워크플로 시연'으로 구성해 심사 요건을 충족시킵니다.\n\n**한 줄 컨셉**\n\"회의가 끝나면 코드가 남는 도구 — DraftRoom.\"\n\n**심사 공략(가정 배점)**\n| 항목 | 가정 배점 | 답안에서 보여줄 것 |\n|---|---|---|\n| 아이디어 | 25 | 회의→코드 전환의 구체성 |\n| 구현 | 30 | 실제 생성·수정 장면 |\n| 활용성 | 25 | 팀 단위 사용 시나리오 |\n| 데모 | 20 | 2분 완주 |\n\n**데모 2분**\n0:00 팀 회의 메모 3줄 → 0:20 DraftRoom이 이슈·브랜치 초안 생성 → 0:50 코드 초안과 리뷰 포인트 → 1:30 사람이 수정 → 1:50 기록.\n\n**README 첫 문단**\n\"DraftRoom은 회의 메모를 이슈·브랜치·코드 초안으로 바꾸고, 사람이 고친 부분을 다음 회의 안건으로 되돌립니다.\"\n\n**주의**\n무료 라이선스 범위 안에서만 시연하고, 유료 결제는 하지 않습니다.\n\n▸ 실행\n**이 카드에서 하는 일** 「Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모」 출품 초안을 **1등 목표로** 심사장에서 방어합니다. 배점표 항목을 1:1로 겨냥한 예상 질문 10개와 답변 골격, 3분 발표 구성을 미리 만들어 둡니다. 허접한 초안·일반론·추상적 미사여구는 쓰지 않고, 100점 미만이면 승인대기로 올리지 않고 다시 씁니다.\n**현재 상태** 상금 $25,000 · 제작 완료 · JetBrains Junie 활성화 필요\n\n**예상 질문 10개(유형별 2개)**\n| 유형 | 질문 | 답변 첫 문장 골격 |\n|---|---|---|\n| 문제 정의 | 이 문제가 왜 지금인가요 | 지금은 (수치)라서 (누가) (무엇을) 못 합니다 |\n| 문제 정의 | 실제로 겪은 일인가요 | (누가) (언제) (어떻게) 겪은 일에서 시작했습니다 |\n| 차별성 | 기존 방식과 무엇이 다른가요 | 기존은 (방식)인데, 저희는 (한 가지)만 바꿨습니다 |\n| 차별성 | 비슷한 서비스가 이미 있는데요 | 있습니다. 다만 (조건)에서는 동작하지 않습니다 |\n| 실현성 | 6개월 안에 가능한가요 | 1단계 (범위)만 먼저 하고, 2단계는 (조건)이 되면 갑니다 |\n| 실현성 | 돈은 얼마나 드나요 | 시작은 0원으로 (도구)만 씁니다. 유료가 필요한 지점은 (곳)입니다 |\n| 검증 | 숫자는 어떻게 확인했나요 | (데이터 출처·기간)로 (방법)을 돌려 (결과)를 봤습니다 |\n| 검증 | 실패하면 어떻게 되나요 | 실패해도 (자산)이 남습니다 — (문서·데이터·코드) |\n| 권리 | 결과물 권리는 어떻게 되나요 | 창작자에게 100% 남기고, 주최 측에는 소개 목적만 허락합니다 |\n| 확장 | 다음 단계는 무엇인가요 | (첫 적용처) 1곳에서 (지표)를 확인한 뒤 (다음 적용처)로 갑니다 |\n\n**답변 규칙 3가지**\n1. 첫 문장에 결론, 두 번째 문장에 근거, 세 번째 문장에 다음 행동. 3문장을 넘기지 않습니다.\n2. 모르는 것은 '확인해서 정리해 보내드리겠습니다'로 끝냅니다(그 자리에서 지어내지 않습니다).\n3. 숫자는 출처와 기간을 함께 말합니다.\n\n**3분 발표 구성**\n| 구간 | 내용 | 준비물 |\n|---|---|---|\n| 0:00~0:20 | 문제 한 문장 + 지금 손해 | 사진 1장 |\n| 0:20~1:00 | 해법이 바꾸는 한 가지 | 화면 1장 |\n| 1:00~1:50 | 검증 결과(표) | 표 1장 |\n| 1:50~2:30 | 실현 계획·0원 예산 | 일정표 |\n| 2:30~3:00 | 권리·확장·마무리 한 문장 | 없음 |\n\n**감점 방지 6항목**\n- [ ] 공고의 제출 형식(페이지 수·파일명·용량) 재확인\n- [ ] 실명·연락처 등 개인정보가 본문에 남아 있지 않은지\n- [ ] 확인하지 않은 수치에 가정 표기\n- [ ] 다른 사람 이미지·글 미사용(자체 제작분만)\n- [ ] 배점표 항목별 1:1 대응·실제 근거(수치·출처) 100점 확인 — 미달이면 승인대기 금지, 재생성\n- [ ] 발표 시간 초과 없음(연습 2회)\n- [ ] 권리 이전 조항 확인(있으면 대표 승인 전 제출 금지)\n\n▸ 점검\n**이 카드에서 하는 일** 「Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모」을 실제로 접수합니다. 서류 목록부터 파일명·형식검사·제출 메일 문안·제출 후 기록까지 한 번에 처리합니다.\n**접수처** 공고 원문 확인 · **공고 마감 표기** 2027-01-12 (D-15)\n\n**제출 서류 목록**\n| 순서 | 서류 | 준비 상태 | 비고 |\n|---|---|---|---|\n| 1 | 참가 신청서 | 공고 양식 사용 | 서명란 확인 |\n| 2 | 기획서·제안서 본문 | 초안 완료 | 페이지 수·용량 확인 |\n| 3 | 요약 1장 |  | 심사 첫 화면 |\n| 4 | 시연·화면 캡처 |  | 개인정보 가림 |\n| 5 | 개인정보 수집·이용 동의 | 공고 양식 | 필수/선택 구분 |\n| 6 | 권리 고지문 | 본문 맨 끝 | 글자 그대로 넣기 |\n\n**파일명 규칙(공고에 규칙이 있으면 공고가 우선)**\n- 기획서: 공모전명_기획서_[이름]_제출일.pdf\n- 요약: 공모전명_요약1장_[이름].pdf\n- 캡처: 공모전명_시연_01.png (번호 두 자리)\n- 한글 파일명이 거부되면 영문으로 바꾸고, 본문 첫 장에 한글 제목을 적습니다.\n\n**형식 검사 10항목**\n1. 페이지 수가 공고 기준 이내인가\n2. 파일 용량이 제한 이내인가(압축은 이미지만)\n3. PDF로 변환했을 때 글꼴이 깨지지 않는가\n4. 표·이미지가 페이지 밖으로 넘치지 않는가\n5. 개인정보(주민번호·계좌·연락처)가 본문에 없는가\n6. 다른 사람 저작물이 없는가\n7. 권리 고지문이 맨 끝에 있는가\n8. 목차·쪽번호가 맞는가\n9. 파일명 규칙을 지켰는가\n10. 제출 후 다시 내려받아 열어 봤는가\n\n**제출 메일 문안(그대로 수정해서 사용)**\n제목: [공모전명] 출품작 제출 — 장평세\n본문:\n안녕하세요. [공모전명] 담당자님.\n[작품명]을 아래와 같이 제출합니다.\n- 참가 신청서 / 기획서 / 요약 1장 / 시연 캡처 (총 4개 파일, 압축 1개)\n- 파일 용량: (  )MB · 제출 마감: (  )\n확인 부탁드립니다. 감사합니다.\n장평세 · (연락처) · (이메일)\n\n**제출 후 기록**\n| 제출일 | 접수처 | 파일 수 | 접수 확인 | 후속 일정 |\n|---|---|---|---|---|\n|  |  |  | 메일 회신·사이트 표시 | 결과 발표일 |\n\n**주의** 공고에 권리 귀속·양도·독점 조항이 있으면 제출 전에 대표 승인을 받습니다(아래 권리 점검 참조).\n\n**권리 이전형 점검 — 하나라도 있으면 대표 승인 전 제출 금지** 공고·이용약관·참가 동의서에서 ① 출품작 저작권(2차적 이용권 포함)의 주최 측 귀속·양도 ② 아이디어·기획의 무상 사용·2차 활용 ③ 독점·전용 실시 ④ 출품·응모만으로 권리가 넘어가는 조항 ⑤ 향후 사업권·활용 범위 제한 — **하나라도 있으면 '권리 이전형'입니다.** 이 경우 아이디어 정리·기획서 작성·제출·접수·서명·메일 발송을 하지 말고, (공모전명 | 주최 | 상금·혜택 | 문제 조항 원문 | 넘어가는 권리 | 선택지: 조항 삭제 요청·비독점 협의·포기)를 표로 정리해 대표에게 먼저 묻고 명시적 승인 뒤에만 진행합니다.\n\n조항을 확인하지 못했으면 '확인 필요 — 권리 이전형'으로 보고 진행하지 않습니다. 권리 검증: 글·이미지·코드·영상은 자체 제작분만 쓰고, 인용·외부 소재는 출처와 라이선스를 표로 남깁니다.\n\n**4종 역할 분배 — 4역할 풀가동(1등작 기준)**\n| 역할 | 하는 일 | 이번 카드에서 남길 산출물 |\n|---|---|---|\n| ① 기획·리서치 | 공고 원문에서 마감·시상·자격·**저작권 조항** 확인, 심사 배점표를 그대로 옮겨 적기, 소재·주제 후보 3개 중 1개 확정 | `00-공고검증.md`(마감·상금·권리 조항 인용) |\n| ② 창작·프로듀싱 | 배점표 항목을 1:1로 겨냥한 출품물 제작(코드/웹앱/영상/기획서/PDF), 0원 도구만 사용 | `10-출품물`(원본 파일) |\n| ③ 100점 검수 | 배점표 대조 채점(항목별 점수·근거), 규격(길이·해상도·용량·파일명)·오탈자·금칙표현 점검 | `20-품질검수.md`(항목별 점수표) |\n| ④ 배포·제출 | 접수 페이지 입력값 전부 채우고 제출, 접수번호·화면 캡처 저장, 발표일 캘린더 등록 | `30-접수기록.md` + 증빙 캡처 |\n\n**1등 판정 규칙** — 2026-12-16 대표 지시 #43570·#43583 \"목표는 1등이야. 허접한 거 만들지마\": ③에서 배점표 대조 100점 만점 기준 **100점 미만이거나 1등 프리미엄 기준(배점 1:1 대응·요강 대응·실제 근거·추상적 미사여구/자리표시 0건) 미달이면 승인대기로 올리지 않고 ②로 되돌려 다시 만든다.**\n**권리 게이트** — 주최 측에 저작권·사업권이 넘어가는 조항이 확인되면 제출 전에 대표 승인을 받는다.",
+      "cta": [
+        {
+          "label": "공모전 현황",
+          "url": "https://wewinjps.github.io/nighthawk-command/#view-contests"
+        }
+      ],
+      "tags": [
+        "국제",
+        "개발도구",
+        "해커톤"
+      ],
+      "est_min": 30,
+      "made_at": "2026-12-28T02:02:44+09:00",
+      "audience": "internal",
+      "artifact": "work-card",
+      "up": {
+        "site": "공모전 공식 접수 페이지",
+        "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+        "proof": "접수번호·제출 화면"
+      },
+      "deadline": "2027-01-12T23:59:00+09:00",
+      "prize": "$25,000",
+      "url": "",
+      "focus": true,
+      "tier": "S",
+      "priority": 69.0,
+      "quality": {
+        "score": 100,
+        "pass": true,
+        "missing": [
+          "실행·점검 단계"
+        ],
+        "chars": 4595
+      },
+      "gate": {
+        "personal": "ok",
+        "top50": "제한 없음"
+      },
+      "productization": {
+        "gate": "2026-12-18-productization-gate-1",
+        "source": "aurora-api",
+        "decision": "REJECTED",
+        "status": "NEEDS_FIX",
+        "auto_publish": false,
+        "requires_user_approval": false,
+        "approval_flags": [
+          "review_kind"
+        ],
+        "reasons": [
+          "품질 기준 미달(100점 < 80) 또는 자리표시·분량 부족"
+        ],
+        "at": "2026-12-28T02:02:48+09:00"
       }
     },
     {
@@ -677,13 +669,13 @@
       "approval_state": "auto_productized"
     },
     {
-      "id": "cvg-ok01-eng-12280154",
+      "id": "cvg-ok02-eng-12280202",
       "kind": "제휴 포스트(영문)",
       "category": "affiliate",
       "field": "nighthawk",
-      "track": "해외 K-상품 · K-뷰티·스킨케어 · 전환형",
-      "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
-      "body": "[![수분 세럼 30ml — what to check before buying (3-point comparison)](https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg)](https://litt.ly/moneyarchivelab)\n\n▸ Buy / read more\n- 👉 [Check the price and stock](https://litt.ly/moneyarchivelab)\n- 🧾 [Today's deals hub](https://wewinjps.github.io/nighthawk-command/deals.html)\n\n## K-beauty serums all look the same online — check these three lines on the label.\n\nProduct: **hydrating serum (30ml)** (수분 세럼 30ml). K-뷰티에서 가장 먼저 검색되는 카테고리이고, 30ml 소용량이라 해외 배송비 부담이 작습니다.\n\n## Three things to compare\n\n1. **full ingredient list (not just 'key ingredients')** — most listings hide this in the fine print.\n\n2. **volume and price per 10ml** — compare price per 10ml, not the sticker price.\n\n3. **skin type the label targets** — check it on the label, not in the marketing copy.\n\n## Who it fits / who should skip\n\n- 👍 Fits: someone comparing two similar products and wanting the cheaper unit price.\n\n- 🙅 Skip if: you need it in 2 days or a local return address (cross-border returns cost more than the item).\n\nShipping note: 한국에서 해외로 직접 배송되는 몰(올리브영 글로벌·StyleKorean·Jolse)에서 판매\n\n## Shipping, returns, and the three things people miss\n\n1. **Delivery time** — cross-border orders usually take longer than the estimate on the product page. If you need it within a week, compare a local seller first.\n\n2. **Return address** — returning a cross-border item often costs more than the item itself. Check the return policy line before checkout.\n\n3. **Batch or expiry date** — skincare and food products carry a manufacture date. It is printed on the box, not always in the listing.\n\n## What this post is and is not\n\nThis is a buying checklist, not a review. I have not used this exact product, so I do not claim results. The numbers here come from the store page on the date noted above; prices and stock change.\n\n## Links\n\n- Affiliate store page: https://litt.ly/moneyarchivelab\n\n- Compare on the store (search): https://global.oliveyoung.com/search?query=korean%20hydrating%20serum\n\n- More buying guides: https://moneyarchivelab.blogspot.com\n\n_Disclosure: this post contains affiliate links. If you buy through them, I may earn a commission at no extra cost to you._\n\n▸ Run · 실행\n\n1. Paste the link in the post and once more in the first comment.\n\n2. Use only your own photos or the store's official embed — never copy someone else's image.\n\n▸ Check · 점검\n\n- After 24h check affiliate clicks; if zero, rewrite the hook, not the product.\n\n- 확인: 24시간 뒤 클릭 0이면 상품이 아니라 첫 문장을 바꿉니다. 증빙은 게시 URL과 리포트 캡처로 남깁니다.\n\n**Link in two places (both clickable https — body + comment)**\n· Body: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· First / pinned comment: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· Put the disclosure line right above each link; prices and shipping come from the store page on the day.\n· Where a body link is not clickable (Instagram, TikTok), use the profile link (https://litt.ly/moneyarchivelab) + the comment link.\n",
+      "track": "해외 K-상품 · K-뷰티·마스크팩 · 전환형",
+      "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
+      "body": "[![마스크팩 10매 세트 — what to check before buying (3-point comparison)](https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg)](https://litt.ly/moneyarchivelab)\n\n▸ Buy / read more\n- 👉 [Check the price and stock](https://litt.ly/moneyarchivelab)\n- 🧾 [Today's deals hub](https://wewinjps.github.io/nighthawk-command/deals.html)\n\n## A 10-sheet mask set can cost twice as much per sheet as the one next to it. Here is the math.\n\nProduct: **sheet mask set (10 sheets)** (마스크팩 10매 세트). 10매 세트는 선물·체험용으로 묶여 팔려 장바구니 금액이 커지고, 무게가 가벼워 배송비 비중이 낮습니다.\n\n## Three things to compare\n\n1. **price per sheet** — most listings hide this in the fine print.\n\n2. **essence volume per sheet (ml)** — compare price per 10ml, not the sticker price.\n\n3. **expiry date printed on the box** — check it on the label, not in the marketing copy.\n\n## Who it fits / who should skip\n\n- 👍 Fits: someone comparing two similar products and wanting the cheaper unit price.\n\n- 🙅 Skip if: you need it in 2 days or a local return address (cross-border returns cost more than the item).\n\nShipping note: 한국에서 해외로 직접 배송되는 몰에서 판매\n\n## Shipping, returns, and the three things people miss\n\n1. **Delivery time** — cross-border orders usually take longer than the estimate on the product page. If you need it within a week, compare a local seller first.\n\n2. **Return address** — returning a cross-border item often costs more than the item itself. Check the return policy line before checkout.\n\n3. **Batch or expiry date** — skincare and food products carry a manufacture date. It is printed on the box, not always in the listing.\n\n## What this post is and is not\n\nThis is a buying checklist, not a review. I have not used this exact product, so I do not claim results. The numbers here come from the store page on the date noted above; prices and stock change.\n\n## Links\n\n- Affiliate store page: https://litt.ly/moneyarchivelab\n\n- Compare on the store (search): https://global.oliveyoung.com/search?query=korean%20sheet%20mask%20set\n\n- More buying guides: https://moneyarchivelab.blogspot.com\n\n_Disclosure: this post contains affiliate links. If you buy through them, I may earn a commission at no extra cost to you._\n\n▸ Run · 실행\n\n1. Paste the link in the post and once more in the first comment.\n\n2. Use only your own photos or the store's official embed — never copy someone else's image.\n\n▸ Check · 점검\n\n- After 24h check affiliate clicks; if zero, rewrite the hook, not the product.\n\n- 확인: 24시간 뒤 클릭 0이면 상품이 아니라 첫 문장을 바꿉니다. 증빙은 게시 URL과 리포트 캡처로 남깁니다.\n\n**Link in two places (both clickable https — body + comment)**\n· Body: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· First / pinned comment: https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg\n· Put the disclosure line right above each link; prices and shipping come from the store page on the day.\n· Where a body link is not clickable (Instagram, TikTok), use the profile link (https://litt.ly/moneyarchivelab) + the comment link.\n",
       "cta": [
         {
           "label": "Store page",
@@ -692,9 +684,8 @@
       ],
       "tags": [
         "K-beauty",
-        "skincare",
-        "serum",
-        "ships worldwide"
+        "sheet mask",
+        "skincare set"
       ],
       "est_min": 20,
       "audience": "overseas buyers comparing K-products",
@@ -708,7 +699,7 @@
         "how": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
         "proof": "게시 URL + 클릭"
       },
-      "made_at": "2026-12-28T01:54:41+09:00",
+      "made_at": "2026-12-28T02:02:44+09:00",
       "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg",
       "layout": {
         "channel": "blogger",
@@ -723,7 +714,7 @@
         "score": 95,
         "pass": true,
         "missing": [],
-        "chars": 3006
+        "chars": 2976
       },
       "format": "conversion",
       "gate": {
@@ -739,7 +730,7 @@
         "requires_user_approval": false,
         "approval_flags": [],
         "reasons": [],
-        "at": "2026-12-28T01:54:44+09:00"
+        "at": "2026-12-28T02:02:46+09:00"
       },
       "approval_required": false,
       "approval_state": "auto_productized"
@@ -903,7 +894,7 @@
       ]
     }
   ],
-  "generated_at": "2026-12-28T01:56:40+09:00",
+  "generated_at": "2026-12-28T02:04:01+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -923,15 +914,6 @@
     "note": "POP 틀 창고는 최근 400종만 유지합니다. 새 틀은 주 1회(7일)에 3종만 만들고, 그 사이 회차는 기존 창고를 그대로 씁니다."
   },
   "global_radar": [
-    {
-      "at": "2026-12-27T22:49:35+09:00",
-      "domain": "달러 틈새",
-      "angle": "🐋 Microns — 미니 AI 웹툴 통매각 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.microns.io",
-      "status": "제안"
-    },
     {
       "at": "2026-12-27T22:55:47+09:00",
       "domain": "TOP50 영업",
@@ -1192,21 +1174,30 @@
       "why_free": "0원·자체 창작",
       "where": "https://gumroad.com/discover",
       "status": "제안"
+    },
+    {
+      "at": "2026-12-28T02:04:01+09:00",
+      "domain": "글로벌 발굴",
+      "angle": "🌐 글로벌 무인자동화 발굴 — Gumroad: Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
+      "first_step": "글로벌",
+      "why_free": "0원·자체 창작",
+      "where": "https://gumroad.com/discover",
+      "status": "제안"
     }
   ],
   "global_radar_count": 200,
   "reports_index": [
     {
       "date": "2026-12-28",
-      "done": 18,
+      "done": 19,
       "done_exec": 0,
-      "done_auto": 15,
-      "queued": 11,
-      "produced": 24,
-      "produced_rounds": 24,
-      "runs": 15,
-      "quality_pass": 24,
-      "updated_at": "2026-12-28T01:56:40+09:00"
+      "done_auto": 16,
+      "queued": 13,
+      "produced": 27,
+      "produced_rounds": 27,
+      "runs": 16,
+      "quality_pass": 27,
+      "updated_at": "2026-12-28T02:04:01+09:00"
     },
     {
       "date": "2026-12-27",
@@ -1415,25 +1406,25 @@
   ],
   "daily_report": {
     "date": "2026-12-28",
-    "updated_at": "2026-12-28T01:56:40+09:00",
+    "updated_at": "2026-12-28T02:04:01+09:00",
     "totals": {
-      "runs": 15,
-      "done": 18,
+      "runs": 16,
+      "done": 19,
       "done_exec": 0,
-      "done_auto": 15,
-      "queued": 11,
+      "done_auto": 16,
+      "queued": 13,
       "direct_live": 3,
-      "blocked_login": 6,
-      "produced": 24,
-      "produced_rounds": 24,
-      "rounds_sum_raw": 24,
-      "published": 2,
-      "listed": 2,
-      "pending_field": 8,
-      "quality_checked": 24,
-      "quality_pass": 24,
-      "queue_cards": 14,
-      "queue_quality_pass": 14
+      "blocked_login": 7,
+      "produced": 27,
+      "produced_rounds": 27,
+      "rounds_sum_raw": 27,
+      "published": 3,
+      "listed": 3,
+      "pending_field": 9,
+      "quality_checked": 27,
+      "quality_pass": 27,
+      "queue_cards": 16,
+      "queue_quality_pass": 16
     },
     "done": [
       {
@@ -1687,21 +1678,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2026-12-28T00:30:34+09:00",
-        "key": "round:2026-12-28:30",
+        "key": "live:2026-12-28:catalog:124",
+        "at": "2026-12-28T02:04:02+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #30 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/52130034228",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "생성 완료(커밋 대기)",
+        "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2026-12-28T00:40:01+09:00",
         "key": "round:2026-12-28:40",
@@ -1833,14 +1826,41 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/52140607933",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2026-12-28T02:04:01+09:00",
+        "key": "round:2026-12-28:124",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #124 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/52141172651",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
       {
-        "at": "2026-12-28T01:55:01+09:00",
+        "at": "2026-12-28T02:02:44+09:00",
         "category": "contest",
-        "track": "데이터 분석",
-        "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
+        "track": "해외 AI영상·미디어",
+        "title": "Chroma Awards S2 ($450K) — 카테고리별 1등 전략",
+        "site": "공모전 공식 접수 페이지",
+        "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
+        "proof": "접수번호·제출 화면",
+        "score": 100,
+        "safety": {},
+        "status": "업로드 대기",
+        "rounds": 2,
+        "actor": "피클",
+        "made_by": "캡틴"
+      },
+      {
+        "at": "2026-12-28T02:02:44+09:00",
+        "category": "contest",
+        "track": "해외 해커톤",
+        "title": "Cloud9 × JetBrains ($25K) — 활성화 이슈 해소·데모",
         "site": "공모전 공식 접수 페이지",
         "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
         "proof": "접수번호·제출 화면",
@@ -1854,8 +1874,8 @@
       {
         "at": "2026-12-28T01:55:01+09:00",
         "category": "contest",
-        "track": "해외 AI영상·미디어",
-        "title": "Chroma Awards S2 ($450K) — 카테고리별 1등 전략",
+        "track": "데이터 분석",
+        "title": "데이콘 월간 해커톤 HUMAN IN THE LOOP — 1차 기획서(20쪽) 패키지",
         "site": "공모전 공식 접수 페이지",
         "how": "공고 조항 확인 → 권리 이전형이면 대표 승인 → 제출본 확정 → 접수 → 접수번호 저장",
         "proof": "접수번호·제출 화면",
@@ -1882,7 +1902,7 @@
           "legal": "자체 제작·퍼블릭 도메인만, 표지 타인 이미지 금지"
         },
         "status": "로그인 필요",
-        "rounds": 11,
+        "rounds": 12,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -2016,6 +2036,23 @@
         "publish_mode": "자동 직행(Pages 라이브)"
       },
       {
+        "at": "2026-12-28T02:02:44+09:00",
+        "category": "affiliate",
+        "track": "해외 K-상품 · K-뷰티·마스크팩 · 전환형",
+        "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
+        "site": "Blogspot(영문) · X · 스레드",
+        "how": "blogger.com 새 글 → 라벨 → 게시 / X·스레드에 3줄 요약 + 링크",
+        "proof": "게시 URL + 클릭",
+        "score": 95,
+        "safety": {},
+        "status": "로그인 필요",
+        "rounds": 1,
+        "actor": "피클",
+        "made_by": "나이트",
+        "blocked": "블로그·SNS",
+        "note": "외부 로그인·본인인증이 있어야 올릴 수 있는 카드 — 피클 돌파 목록에 있습니다."
+      },
+      {
         "at": "2026-12-28T01:54:41+09:00",
         "category": "affiliate",
         "track": "해외 K-상품 · K-뷰티·스킨케어 · 전환형",
@@ -2119,32 +2156,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2026-12-28T00:30:34+09:00",
-        "slot": 30,
-        "runner": "github-actions",
-        "items": 0,
-        "counts": {
-          "total": 0
-        },
-        "quality": {
-          "scored": 0,
-          "passed": 0,
-          "rate": 0
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 0,
-          "⑧ 글로벌 무인자동화 발굴": 0,
-          "⑩ 글로벌 달러 틈새 7곳": 0,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2026-12-28T00:40:01+09:00",
         "slot": 40,
@@ -2430,6 +2441,34 @@
         "quality": {
           "scored": 4,
           "passed": 4,
+          "rate": 100
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 0,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 2,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 0,
+          "⑧ 글로벌 무인자동화 발굴": 0,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 1
+        }
+      },
+      {
+        "at": "2026-12-28T02:04:01+09:00",
+        "slot": 124,
+        "runner": "github-actions",
+        "items": 3,
+        "counts": {
+          "affiliate": 1,
+          "contest": 2,
+          "total": 3
+        },
+        "quality": {
+          "scored": 3,
+          "passed": 3,
           "rate": 100
         },
         "bundles": {
