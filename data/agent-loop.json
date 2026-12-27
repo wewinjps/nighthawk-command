@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T01:51:19+09:00",
+ "updated_at": "2026-12-28T01:58:26+09:00",
  "run": {
-  "id": "52139955228",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52139955228",
-  "event": "workflow_dispatch",
+  "id": "52140607933",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52140607933",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 1,
+ "workers": 2,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 2,
+  "attempted": 2,
+  "repaired": 2,
   "promoted": 0,
-  "still_open": 1,
+  "still_open": 2,
   "closed": 40
  },
  "attempts": [
@@ -26,11 +26,11 @@
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 90→95"
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · —→95"
    ],
    "missing": [
     "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
@@ -41,11 +41,39 @@
     "draft_engine": "gemini-flash-lite-latest",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-35-flash-lite",
-    "score_draft": 90,
+    "score_draft": null,
     "score_after": 95,
-    "gain": 5,
+    "gain": null,
     "revised": true,
-    "ms": 19912
+    "ms": 24445
+   }
+  },
+  {
+   "id": "pp-20261228-0116-affi-0-12280154",
+   "title": "수분 세럼 30ml — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 88,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 gemini-35-flash-lite · 검증 aurora-gateway · 92→93"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "gemini-35-flash-lite",
+    "verifier": "aurora-gateway",
+    "score_draft": 92,
+    "score_after": 93,
+    "gain": 1,
+    "revised": true,
+    "ms": 22284
    }
   }
  ],
@@ -53,11 +81,21 @@
   {
    "id": "pp-20261228-0109-coup-0-12280127",
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "missing": [
     "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
    ],
    "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  },
+  {
+   "id": "pp-20261228-0116-affi-0-12280154",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "closed": [
@@ -448,7 +486,8 @@
   "pp-20261228-0011-coup-0-12280009": 4,
   "pp-20261228-0048-coup-0-12280009": 2,
   "pp-20261228-0088-coup-0-12280127": 2,
-  "pp-20261228-0109-coup-0-12280127": 1
+  "pp-20261228-0109-coup-0-12280127": 2,
+  "pp-20261228-0116-affi-0-12280154": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -462,9 +501,9 @@
    "last": "2026-12-27T00:04:28+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 132,
+   "count": 133,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-28T01:51:19+09:00"
+   "last": "2026-12-28T01:58:26+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 69,
@@ -512,5 +551,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 20.0
+ "secs": 24.5
 }
