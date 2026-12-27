@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T03:01:20+09:00",
+ "updated_at": "2026-12-28T03:11:07+09:00",
  "run": {
-  "id": "52148546918",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52148546918",
+  "id": "52149789635",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52149789635",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -11,26 +11,26 @@
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 2,
+ "workers": 1,
  "counts": {
-  "picked": 2,
-  "attempted": 2,
-  "repaired": 2,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 1,
   "still_open": 0,
-  "closed": 41
+  "closed": 40
  },
  "attempts": [
   {
-   "id": "pp-20261228-0124-affi-0-12280202",
-   "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
+   "id": "pp-20261228-0109-coup-0-12280127",
+   "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 100,
-   "retries": 5,
+   "retries": 7,
    "outcome": "승격(100점)",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→90"
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 95→100"
    ],
    "missing": [],
    "from": "quality-gate/재생성",
@@ -39,39 +39,11 @@
     "draft_engine": "gemini-35-flash-lite",
     "critic_engine": "aurora-gateway",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 90,
-    "gain": -10,
-    "revised": true,
-    "ms": 15611
-   }
-  },
-  {
-   "id": "pp-20261228-0109-coup-0-12280127",
-   "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
-   "before": 90,
-   "after": 92,
-   "retries": 6,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
-   ],
-   "missing": [
-    "본문 1200자 미만(1170자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
+    "score_draft": 95,
     "score_after": 100,
-    "gain": 0,
+    "gain": 5,
     "revised": true,
-    "ms": 16031
+    "ms": 12114
    }
   }
  ],
@@ -464,7 +436,7 @@
   "pp-20261228-0011-coup-0-12280009": 4,
   "pp-20261228-0048-coup-0-12280009": 2,
   "pp-20261228-0088-coup-0-12280127": 2,
-  "pp-20261228-0109-coup-0-12280127": 6,
+  "pp-20261228-0109-coup-0-12280127": 7,
   "pp-20261228-0116-affi-0-12280154": 4,
   "pp-20261228-0124-affi-0-12280202": 5,
   "pp-20261228-0116-grow-0-12280154": 2
@@ -531,5 +503,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 16.1
+ "secs": 12.2
 }
