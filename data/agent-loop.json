@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T02:55:30+09:00",
+ "updated_at": "2026-12-28T03:01:20+09:00",
  "run": {
-  "id": "52147356588",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52147356588",
+  "id": "52148546918",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52148546918",
   "event": "workflow_dispatch",
   "speed_mode": "turbo",
   "max_parallel": 8
@@ -16,25 +16,50 @@
   "picked": 2,
   "attempted": 2,
   "repaired": 2,
-  "promoted": 0,
+  "promoted": 1,
   "still_open": 0,
-  "closed": 42
+  "closed": 41
  },
  "attempts": [
+  {
+   "id": "pp-20261228-0124-affi-0-12280202",
+   "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 100,
+   "retries": 5,
+   "outcome": "승격(100점)",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→90"
+   ],
+   "missing": [],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-35-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 100,
+    "score_after": 90,
+    "gain": -10,
+    "revised": true,
+    "ms": 15611
+   }
+  },
   {
    "id": "pp-20261228-0109-coup-0-12280127",
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 90,
    "after": 92,
-   "retries": 5,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
     "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→100"
    ],
    "missing": [
-    "본문 1200자 미만(1158자)",
-    "제휴 포맷 미달 — 비교 포인트 3개(번호)"
+    "본문 1200자 미만(1170자)",
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
@@ -46,47 +71,12 @@
     "score_after": 100,
     "gain": 0,
     "revised": true,
-    "ms": 6825
-   }
-  },
-  {
-   "id": "pp-20261228-0124-affi-0-12280202",
-   "title": "마스크팩 10매 세트 — what to check before buying (3-point comparison)",
-   "before": 88,
-   "after": 88,
-   "retries": 4,
-   "outcome": "재시도 상한(3회) — 보류",
-   "did": [
-    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-35-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 100→95"
-   ],
-   "missing": [
-    "본문 1200자 미만(1138자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
-    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
-   ],
-   "from": "quality-gate/재생성",
-   "ensemble": {
-    "route": "draft→critic→verify",
-    "draft_engine": "gemini-35-flash-lite",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
-    "score_after": 95,
-    "gain": -5,
-    "revised": true,
-    "ms": 11632
+    "ms": 16031
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0366-affi-0-12260149",
-   "at": "2026-12-26T06:48:01+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(950자), 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
-  },
   {
    "id": "pp-20261226-0446-affi-0-12260149",
    "at": "2026-12-26T07:42:35+09:00",
@@ -320,6 +310,12 @@
    "at": "2026-12-28T02:55:30+09:00",
    "after": 88,
    "why": "본문 1200자 미만(1138자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한"
+  },
+  {
+   "id": "pp-20261228-0109-coup-0-12280127",
+   "at": "2026-12-28T03:01:20+09:00",
+   "after": 92,
+   "why": "본문 1200자 미만(1170자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호)"
   }
  ],
  "retries": {
@@ -468,9 +464,9 @@
   "pp-20261228-0011-coup-0-12280009": 4,
   "pp-20261228-0048-coup-0-12280009": 2,
   "pp-20261228-0088-coup-0-12280127": 2,
-  "pp-20261228-0109-coup-0-12280127": 5,
+  "pp-20261228-0109-coup-0-12280127": 6,
   "pp-20261228-0116-affi-0-12280154": 4,
-  "pp-20261228-0124-affi-0-12280202": 4,
+  "pp-20261228-0124-affi-0-12280202": 5,
   "pp-20261228-0116-grow-0-12280154": 2
  },
  "avoid": {
@@ -535,5 +531,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 11.7
+ "secs": 16.1
 }
