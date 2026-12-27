@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T00:12:42+09:00",
+ "updated_at": "2026-12-28T00:19:16+09:00",
  "run": {
-  "id": "52127516930",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52127516930",
-  "event": "workflow_dispatch",
+  "id": "52128483111",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52128483111",
+  "event": "schedule",
   "speed_mode": "turbo",
   "max_parallel": 8
  },
@@ -26,19 +26,26 @@
    "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
    "before": 92,
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 90→95"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-flash-lite-latest",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 90,
+    "score_after": 95,
+    "gain": 5,
+    "revised": true,
+    "ms": 20515
    }
   }
  ],
@@ -46,11 +53,11 @@
   {
    "id": "pp-20261228-0011-coup-0-12280009",
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
    ],
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목"
   }
  ],
  "closed": [
@@ -438,13 +445,13 @@
   "pp-20261227-0033-coup-0-12270001": 1,
   "pp-20261227-0048-coup-0-12270001": 2,
   "pp-20261227-0089-affi-0-12270128": 2,
-  "pp-20261228-0011-coup-0-12280009": 1
+  "pp-20261228-0011-coup-0-12280009": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
-   "count": 289,
+   "count": 290,
    "first": "2026-12-16T08:18:16+09:00",
-   "last": "2026-12-26T19:50:59+09:00"
+   "last": "2026-12-28T00:19:16+09:00"
   },
   "소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요": {
    "count": 258,
@@ -502,5 +509,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 40.6
+ "secs": 20.6
 }
