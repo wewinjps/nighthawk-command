@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-27T15:41:12+09:00",
+  "updated_at": "2026-12-27T16:11:50+09:00",
   "items": [
+    {
+      "at": "2026-12-27T16:11:50+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 9851,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-27T16:11:40+09:00",
+      "engine": "openrouter-nemotron35-vl",
+      "ok": false,
+      "ms": 155,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-27T15:41:12+09:00",
       "engine": "openrouter-nemotron35-vl",
@@ -3582,24 +3600,6 @@
       "ms": 3683,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T21:10:44+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 3611,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-26T20:48:06+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 655,
-      "err": "",
-      "quality": "",
       "stage": "gen"
     }
   ]
