@@ -513,9 +513,18 @@ def _next_concept(channel: str, ledger: dict) -> tuple[str, dict, dict] | None:
     그 뒤의 hb-04… 카드가 영원히 차례를 못 받았다(인스타 하루 상한 3건 중 2건에서 멈춤).
     고친 카드(hb-03 캡션)는 이제 통과하지만, 앞으로 어떤 카드가 검수에서 막혀도
     같은 카드만 무한 재시도하지 않고 다음 카드로 넘어가게 한다. 남은 카드가 없을 때만 재시도한다.
+    2026-12-27: '이미 올린 카드' 기준을 최근 DUP_DAYS(7)일로 좁힌다 — 그 기간 안에 올라간 카드는 다시 고르지 않고,
+    7일이 지난 카드는 다시 후보가 된다(최근 7일 중복 차단과 같은 창). 예전에는 전체 이력으로 done 을 만들어,
+    모든 카드가 한 번씩 나간 뒤에는 cards[0](hb-01)만 반복 선택돼 매 회차 같은 카드를 다시 올렸다.
     """
-    done = {str(i.get("concept") or "") for i in ledger.get("items") or []
-            if i.get("ok") and i.get("channel") == channel}
+    _cut = now() - timedelta(days=DUP_DAYS)
+    done: set[str] = set()
+    for i in ledger.get("items") or []:
+        if not (i.get("ok") and i.get("channel") == channel):
+            continue
+        at = _parse_at(i.get("at"))
+        if at is not None and at >= _cut:
+            done.add(str(i.get("concept") or ""))
     cutoff = now() - timedelta(hours=24)
     recent_fail: set[str] = set()
     for i in ledger.get("items") or []:

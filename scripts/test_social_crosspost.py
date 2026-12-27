@@ -199,6 +199,23 @@ class RunFlowTest(_TmpData):
             os.environ["GITHUB_ACTIONS"] = self._env
         super().tearDown()
 
+    def test_next_concept_skips_cards_posted_within_7_days(self) -> None:
+        now = X.now()
+        led = {"items": [
+            {"at": _iso(now - timedelta(days=1)), "channel": "facebook", "concept": "haebom_studio:hb-01", "ok": True},
+            {"at": _iso(now - timedelta(days=8)), "channel": "facebook", "concept": "haebom_studio:hb-02", "ok": True},
+        ]}
+        nxt = X._next_concept("facebook", led)
+        self.assertIsNotNone(nxt)
+        cid = f"{nxt[0]}:{nxt[2].get('id')}"
+        self.assertNotIn(cid, ("haebom_studio:hb-01",), "어제 올린 카드를 또 골랐다")
+        # 8일 지난 카드는 다시 후보가 된다(done 은 7일 창)
+        led2 = {"items": [
+            {"at": _iso(now - timedelta(days=1)), "channel": "facebook", "concept": f"{k}:{s['id']}", "ok": True}
+            for k, _ch, s in X._concept_cards() if not (k == "haebom_studio" and s.get("id") == "hb-02")]}
+        nxt2 = X._next_concept("facebook", led2)
+        self.assertEqual(f"{nxt2[0]}:{nxt2[2].get('id')}", "haebom_studio:hb-02")
+
     def test_duplicate_concept_is_skipped_and_marked(self) -> None:
         # 어제 같은 카드를 올린 장부
         led = {"schema": 1, "items": [
