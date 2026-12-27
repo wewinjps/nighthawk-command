@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-27T23:53:56+09:00",
+ "updated_at": "2026-12-28T00:00:46+09:00",
  "health": {
   "ok": true,
-  "open_issues": 2
+  "open_issues": 0
  },
  "checks": {
   "json": {
@@ -51,20 +51,7 @@
   "guard": {
    "checked": 24,
    "deduped": 0,
-   "over": [
-    {
-     "id": "guard:cloudflare_pages",
-     "label": "Cloudflare Pages(무료 정적 블로그)",
-     "owner": "믿음",
-     "why": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지"
-    },
-    {
-     "id": "guard:devto",
-     "label": "DEV.to",
-     "owner": "믿음",
-     "why": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지"
-    }
-   ]
+   "over": []
   },
   "division": {
    "ok": true,
@@ -72,44 +59,25 @@
   },
   "ledger": {
    "ok": true,
-   "total": 1994,
+   "total": 1993,
    "baseline": 348
   },
   "preflight": {
    "ok": true,
-   "at": "2026-12-27T23:45:59+09:00"
+   "at": "2026-12-27T23:58:21+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 2,
+   "open": 0,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [
-    {
-     "id": "guard:cloudflare_pages",
-     "kind": "guard",
-     "why": "Cloudflare Pages(무료 정적 블로그) — 2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지",
-     "diagnosis": "플랫폼 한도·중복 위반",
-     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
-     "state": "1차 자동",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    },
-    {
-     "id": "guard:devto",
-     "kind": "guard",
-     "why": "DEV.to — 2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지",
-     "diagnosis": "플랫폼 한도·중복 위반",
-     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
-     "state": "1차 자동",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    }
-   ],
-   "open": 2,
+   "items": [],
+   "open": 0,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
