@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-28T00:40:46+09:00",
+  "updated_at": "2026-12-28T00:49:29+09:00",
   "pass_line": 100,
   "review_line": 80,
   "rubric": [
@@ -67,7 +67,7 @@
       "key": "generate",
       "label": "캡틴 100점 생성",
       "role": "캡틴",
-      "count": 0,
+      "count": 1,
       "hint": "80~99점 → 재생성 대기"
     },
     {
@@ -88,10 +88,10 @@
   "counts": {
     "scored": 8,
     "perfect": 6,
-    "regenerate": 0,
+    "regenerate": 1,
     "hold": 0,
     "blocked": 0,
-    "done": 2,
+    "done": 1,
     "closed": 0,
     "repaired": 1,
     "discarded": 52
@@ -101,24 +101,53 @@
     "completed": 1,
     "creative_rewrites": 0,
     "creative_rw": [],
-    "score_up": 1,
+    "score_up": 0,
     "items": [
       {
-        "id": "pp-20261228-0040-grow-0-12280009",
-        "title": "🌐 글로벌 무인자동화 발굴 — Gumroad: Gumroad 무인 디지털 상품 — 이번 주 새 카테고리",
-        "before": 94,
-        "after": 100
+        "id": "pp-20261228-0048-coup-0-12280009",
+        "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
+        "before": 92,
+        "after": 92
       }
     ]
   },
   "closed": [],
-  "regen": [],
+  "regen": [
+    {
+      "id": "pp-20261228-0048-coup-0-12280009",
+      "title": "스타벅스 에스프레소 리치 앤드 카라멜리 노트 다크 로스트 아라비카, 홀빈(분쇄안함), 200g — 100g당 단가부터 확인하는 구매 기준 3가지",
+      "platform": "사이트 작업",
+      "platform_key": "admin",
+      "category": "coupang",
+      "actor": "피클",
+      "made_by": "나이트",
+      "status": "대기",
+      "score": 92,
+      "missing": [
+        "제휴 포맷 미달 — 섹션 제목"
+      ],
+      "security_ok": true,
+      "security": {
+        "비밀키": 0,
+        "개인정보": 0,
+        "개인생활": 0,
+        "실행코드": 0,
+        "의심URL": 0
+      },
+      "reality_ok": true,
+      "reality": "ok",
+      "reality_findings": [],
+      "stage": "필터",
+      "badge": "[피클] 두뇌→필터",
+      "url": ""
+    }
+  ],
   "hold": [],
   "format": {
     "rule": "상단 대표이미지 · 팩트 분할(표/불릿/짧은 문단) · 구매 진입로 · 대가성 고지 · 사이트별 규정 분기",
     "source": "scripts/hero_layout.py (2026-12-16 대표 지시 #41701)",
     "applied": 1,
-    "with_image": 1,
+    "with_image": 2,
     "violations": 0,
     "items": []
   },
