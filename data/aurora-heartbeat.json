@@ -1,28 +1,28 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-27T14:54:58+09:00",
+ "updated_at": "2026-12-27T15:04:20+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "error",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-27T14:54:58+09:00",
+  "at": "2026-12-27T15:04:20+09:00",
   "health": {
    "ok": false,
    "status": 0,
-   "ms": 20048,
+   "ms": 20056,
    "error": "TimeoutError: The read operation timed out"
   },
   "warm": {
    "ok": false,
    "status": 0,
-   "ms": 20072,
+   "ms": 20047,
    "error": "TimeoutError: The read operation timed out"
   },
   "tick": {
    "ok": false,
    "status": 0,
-   "ms": 30057,
+   "ms": 30044,
    "recovered": 0,
    "optimizer_at": null,
    "optimizer_runs": null,
@@ -31,19 +31,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-12-27T08:57:13+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 3,
-   "selftest_ok": false,
-   "selftest_failed": [
-    "db",
-    "rls"
-   ]
-  },
   {
    "at": "2026-12-27T09:03:04+09:00",
    "auth": "secret",
@@ -438,6 +425,16 @@
   },
   {
    "at": "2026-12-27T14:54:58+09:00",
+   "auth": "error",
+   "health_ok": false,
+   "warm_ok": false,
+   "tick_ok": false,
+   "recovered": 0,
+   "selftest_ok": null,
+   "selftest_failed": []
+  },
+  {
+   "at": "2026-12-27T15:04:20+09:00",
    "auth": "error",
    "health_ok": false,
    "warm_ok": false,
