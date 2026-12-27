@@ -518,9 +518,9 @@
     "indexnow"
    ],
    "daily_safe_cap": {
-    "total": 30,
+    "total": 28,
     "unit": "건/일",
-    "basis": "platform_rate_guard CAPS (2026-12-24 개편) — telegraph 0(중단) · cloudflare_pages 1 · devto 1 · blogger 4 · hashnode 1 · medium 1 · naver_blog 3 · tistory 3 · threads 4 · sns 4 · x 4 · pinterest 4 (+ indexnow 무제한 색인 핑) · 나이트호크 생산 예산 6건/일(field-budget)"
+    "basis": "platform_rate_guard CAPS (2026-12-24 개편 · 2026-12-27 #72281 빈 템플릿 중지) — telegraph 0(중단) · cloudflare_pages 0(중단·12-27 #72281) · devto 0(중단·12-27 #72281) · blogger 4 · hashnode 1 · medium 1 · naver_blog 3 · tistory 3 · threads 4 · sns 4 · x 4 · pinterest 4 (+ indexnow 무제한 색인 핑) · 나이트호크 생산 예산 6건/일(field-budget)"
    },
    "auth_status": "live",
    "field_key": "nighthawk",
@@ -812,7 +812,7 @@
    "evidence": "data/live-status.json"
   }
  ],
- "revision": "2026-12-24T08:35:00+09:00",
+ "revision": "2026-12-27T21:30:00+09:00",
  "policy_2026_12_24": {
   "steering": "대표 2026-12-24 08:05·08:06·08:08·08:11 KST — 헛일 중단 + 판매처 우선(LIVE_SELLABLE_3) + 숏폼1·롱폼1 짝꿍 꾸준 누적",
   "channel_policy": {
@@ -821,12 +821,12 @@
     "reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일) — 계정·구독자·자체 도메인 누적이 없는 일회성 덤프"
    },
    "cloudflare_pages": {
-    "action": "STEADY_1_PER_DAY_HIGH_QUALITY",
-    "reason": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지"
+    "action": "PAUSED_0_PER_DAY",
+    "reason": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지(2026-12-24 08:11 1/일 보정 대체)"
    },
    "devto": {
-    "action": "STEADY_1_PER_DAY_HIGH_QUALITY",
-    "reason": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지"
+    "action": "PAUSED_0_PER_DAY",
+    "reason": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지(2026-12-24 08:11 1/일 보정 대체)"
    },
    "steady_channels": [
     "youtube",
@@ -982,7 +982,7 @@
     "duties": [
      "쿠팡 파트너스·제휴(네이버 쇼핑커넥트·아마존)",
      "유튜브 숏폼 1 + 롱폼 1 짝꿍 꾸준 누적",
-     "telegraph=0 · cloudflare_pages/devto=1/일 고품질"
+     "telegraph=0 · cloudflare_pages/devto=0/일(빈 템플릿 중지·2026-12-27 #72281)"
     ],
     "keep": "단기 0뷰여도 끊지 않는다 — OPTIMIZE_AND_CONTINUE/WARMING_UP"
    },

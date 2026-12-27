@@ -67,11 +67,13 @@ CAPS: dict[str, dict] = {
                 "why": "영문 원문만 · 1편당 60분 간격 · 하루 4편(대표 승인 2026-12-13)"},
     "hashnode": {"label": "Hashnode", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
                  "why": "개발 글 커뮤니티 — 하루 1편, 원문 재작성·캐노니컬"},
-    # 2026-12-24 08:11 대표 보정: "지금 당장 유입 없다고 포기하지 마라 — 꾸준히 해야 빛을 본다"
-    #   → devto 는 도메인 누적 SEO 자산이므로 덤프를 끊고 '고품질 1/일' 소량 꾸준 발행만 유지한다.
-    "devto": {"label": "DEV.to", "daily": 1, "gap_min": 120, "per_source": False, "group": "blog",
-              "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-              "why": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지 · 같은 글 복사 대신 캐노니컬 링크"},
+    # 2026-12-27 21:23 대표 지시 #72281: 빈 템플릿 헛발행 즉시 중지 — 완제품 승인 전 0건.
+    #   (2026-12-24 08:11 보정으로 1/일 유지하던 것을 12-27 0건 중단으로 대체)
+    #   근거: 12-27 글(중고거래 사기 예방…)은 요약·본문 문장 중복 복붙 + 수익 링크 0개 헛발행.
+    "devto": {"label": "DEV.to", "daily": 0, "gap_min": 120, "per_source": False, "group": "blog",
+              "paused": True,
+              "paused_reason": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지",
+              "why": "0건/일 중단 — 빈 껍데기 템플릿 덤프(요약·본문 중복 복붙·수익 링크 0개) 차단(2026-12-27 대표 지시 #72281)"},
     "medium": {"label": "Medium", "daily": 1, "gap_min": 60, "per_source": False, "group": "blog",
                "why": "하루 1편 · Partner Program 은 정산 국가 확인 뒤"},
     # ── 숏폼·SNS ──
@@ -120,10 +122,13 @@ CAPS: dict[str, dict] = {
                   "paused": True,
                   "paused_reason": "2026-12-24 대표 승인: 무유입 페이지 대량 발행 중단(최근 7일 55건 중 47건 헛일)",
                   "why": "무유입 중단(0건/일) — 검색·구매 유입 거의 없는 페이지 대량 발행 중단(2026-12-24 대표 승인)"},
-    # 2026-12-24 08:11 대표 보정: cloudflare_pages 는 자체 도메인 SEO/아카이브 자산 → 0건 중단 대신 '고품질 1/일' 소량 꾸준 발행
-    "cloudflare_pages": {"label": "Cloudflare Pages(무료 정적 블로그)", "daily": 1, "gap_min": 120, "per_source": True, "group": "blog",
-                         "quality_floor": "고품질 소량(1/일) — 양치기 덤프 금지",
-                         "why": "대표 08:11 보정: 도메인 누적 SEO는 소량 고품질 1/일 유지 — 20분 간격 5건 덤프 중단"},
+    # 2026-12-27 21:23 대표 지시 #72281: 빈 템플릿 헛발행 즉시 중지 — 완제품 승인 전 0건.
+    #   (2026-12-24 08:11 보정으로 1/일 유지하던 것을 12-27 0건 중단으로 대체)
+    #   근거: 12-27 페이지(연금저축·IRP…)는 계산기·파일·구매 링크 0개 빈 껍데기 + 조사 깨짐·복붙 문구.
+    "cloudflare_pages": {"label": "Cloudflare Pages(무료 정적 블로그)", "daily": 0, "gap_min": 120, "per_source": True, "group": "blog",
+                         "paused": True,
+                         "paused_reason": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지",
+                         "why": "0건/일 중단 — 계산기·파일·구매 링크 0개 빈 껍데기 템플릿(조사 깨짐·복붙 문구) 차단(2026-12-27 대표 지시 #72281)"},
     "indexnow": {"label": "IndexNow(색인 핑)", "daily": None, "gap_min": 0, "per_source": True, "group": "index",
                  "why": "검색엔진 색인 알림 — 새 URL만, 같은 URL 하루 1회(과다 핑은 무시됨)"},
     # ── 게시가 아닌 작업(가입·링크·점검) ──
@@ -875,7 +880,7 @@ def state(queue: dict | None = None) -> dict:
         "today_cap": cap_total,
         "channels": active_channels,
         "paused_channels": [r["key"] for r in rows if r.get("paused")],
-        "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 는 고품질 1/일 유지(08:11 보정)",
+        "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281 빈 템플릿 헛발행 중지, 완제품 승인 전 0건)",
         "admin_used": admin["count"],
         "log": (d.get("log") or [])[:12],
     }

@@ -5,7 +5,7 @@
   python3 scripts/test_echo_upgrade.py
 
 무엇을 보는가
-  [1] 에코 7호: telegraph 0건/일 중단(paused) · cloudflare_pages·devto 고품질 1/일 유지
+  [1] 에코 7호: telegraph 0건/일 중단(paused) · cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281 빈 템플릿 헛발행 중지)
   [2] 인스타 레인 상한: crosspost 2건 상한(쿠팡 릴스 몫 1건 확보) · 총 상한 3건 유지
   [3] 에코 1호: 쿠팡 릴스 새 제목 — 0뷰 도배 패턴 제거 · 25~45자 후킹 + 끝 [광고] #Shorts ·
       설명란에 공정위 고지·AI 생성 미디어 포함·번호 허브 검색 안내 100% 유지
@@ -45,7 +45,7 @@ def ok(cond: bool, label: str) -> None:
 
 
 def main() -> int:
-    print("[1] 에코 7호 — telegraph 0건/일 중단 · cloudflare_pages·devto 1/일")
+    print("[1] 에코 7호 — telegraph·cloudflare_pages·devto 0건/일 중단")
     t = G.cap("telegraph")
     ok(t["daily"] == 0 and t.get("paused") is True, "telegraph daily=0 · paused")
     v = G.check("telegraph", "제목", "본문")
@@ -53,8 +53,10 @@ def main() -> int:
        f"telegraph 발행 차단 + 사유 기록({v.get('reason', '')[:40]}…)")
     for k in ("cloudflare_pages", "devto"):
         c = G.cap(k)
-        ok(c["daily"] == 1 and not c.get("paused"), f"{k} 고품질 1/일 유지")
-        ok("08:11" in c.get("why", ""), f"{k} 사유에 08:11 대표 보정 기록")
+        ok(c["daily"] == 0 and c.get("paused") is True, f"{k} 0건/일 중단(빈 템플릿 헛발행 차단)")
+        ok("#72281" in (c.get("paused_reason", "") + c.get("why", "")), f"{k} 사유에 2026-12-27 #72281 대표 지시 기록")
+        vv = G.check(k, "제목", "본문")
+        ok((not vv["ok"]) and vv["rules"][-1]["rule"] == "paused", f"{k} 발행 차단(paused)")
     for k in ("blogger", "tistory", "naver_blog", "instagram", "facebook", "threads"):
         ok(int(G.cap(k)["daily"] or 0) > 0 and not G.cap(k).get("paused"), f"{k} 꾸준 누적 유지")
 
@@ -194,9 +196,10 @@ def main() -> int:
     b = FS.build_board()
     s = b["summary"]
     ok(s["storefront_gate_code"] == "LIVE_SELLABLE_3", "요약에 LIVE_SELLABLE_3 게이트")
-    ok(s["paused_channel_keys"] == ["telegraph"] and s["paused_channels"] == 1, "무유입 중단 채널 telegraph 1곳")
-    ok(s["paused_0_per_day"] == ["telegraph"] and set(s["steady_1_per_day"]) == {"cloudflare_pages", "devto"},
-       "0/일 중단=telegraph · 1/일 유지=cloudflare_pages·devto")
+    ok(s["paused_channel_keys"] == ["cloudflare_pages", "devto", "telegraph"] and s["paused_channels"] == 3,
+       "0건/일 중단 채널 3곳: cloudflare_pages·devto·telegraph")
+    ok(s["paused_0_per_day"] == ["cloudflare_pages", "devto", "telegraph"] and s["steady_1_per_day"] == [],
+       "0/일 중단=cloudflare_pages·devto·telegraph · 1/일 유지=0곳")
     ok(s["winner_count"] == 0 and s["revenue_confirmed"] == 0 and s["net_revenue_krw"] == 0,
        "WINNER 0 · REVENUE_CONFIRMED 0 · 실매출 0원 정직 표기")
     ok(s["optimize_and_continue"] == 5, "옵티마이즈앤컨티뉴 5건(쿠팡 릴스 #1~#5)")
@@ -224,7 +227,9 @@ def main() -> int:
     ok(all(e.get("gate_status") for e in b["echoes"]), "10대 전부 gate_status 산출")
     ch = {c["key"]: c for c in b["external_channels"]}
     ok(ch["telegraph"].get("paused") is True and ch["telegraph"]["live"] is False, "보드 채널: telegraph 중단·live 아님")
-    ok(ch["cloudflare_pages"]["cap"] == 1 and ch["devto"]["cap"] == 1, "보드 채널: cloudflare·devto cap 1")
+    ok(ch["cloudflare_pages"]["cap"] == 0 and ch["devto"]["cap"] == 0
+       and ch["cloudflare_pages"].get("paused") is True and ch["devto"].get("paused") is True,
+       "보드 채널: cloudflare·devto cap 0 · paused")
 
     print("\n[8] 공모전 3대 무중복 잠금 · sme-shortform 패스")
     import dawn_contests as DC

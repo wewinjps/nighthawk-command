@@ -660,8 +660,11 @@ def build_board(matrix: dict | None = None, day: str | None = None) -> dict:
         # ── 2026-12-24 개편: 무유입 중단 · 판매처 게이트 · 실매출 퍼널(정직 KPI) ──
         "paused_channels": len(paused_keys),
         "paused_channel_keys": paused_keys,
-        "paused_0_per_day": ["telegraph"],
-        "steady_1_per_day": ["cloudflare_pages", "devto"],
+        # 2026-12-27 #72281: cloudflare_pages·devto 0건/일 중단 — 0건 중단은 paused_keys, 1/일 유지는 CAPS 에서 계산한다
+        "paused_0_per_day": paused_keys,
+        "steady_1_per_day": [k for k in ("cloudflare_pages", "devto")
+                             if G is not None and not G.cap(k).get("paused")
+                             and int(G.cap(k).get("daily") or 0) == 1],
         "storefront_gate_code": gate_doc.get("hard_gate") or "LIVE_SELLABLE_3",
         "storefront_source_present": bool(gate_doc.get("source_present")),
         "storefront_categories_passed": len(gate_passed),
@@ -785,11 +788,13 @@ def selftest() -> int:
     check(sum(caps) == b["summary"]["today_safe_cap"], "안전상한 합계 일치")
 
     # 2026-12-24 개편 — telegraph 0건/일 중단 · cloudflare_pages·devto 1/일 · 판매처 게이트 · 정직 KPI
+    # 2026-12-27 #72281 — cloudflare_pages·devto 도 0건/일 중단(빈 템플릿 헛발행 차단, 완제품 승인 전 0건)
     if G is not None:
         check(G.cap("telegraph")["daily"] == 0 and bool(G.cap("telegraph").get("paused")),
               "에코 7호: telegraph 0건/일 중단(paused)")
-        check(G.cap("cloudflare_pages")["daily"] == 1 and G.cap("devto")["daily"] == 1,
-              "에코 7호: cloudflare_pages·devto 고품질 1/일 유지(08:11 보정)")
+        check(G.cap("cloudflare_pages")["daily"] == 0 and bool(G.cap("cloudflare_pages").get("paused"))
+              and G.cap("devto")["daily"] == 0 and bool(G.cap("devto").get("paused")),
+              "에코 7호: cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281)")
     check(b["summary"].get("storefront_gate_code") == "LIVE_SELLABLE_3", "판매처 게이트 LIVE_SELLABLE_3 요약")
     check(all(e.get("gate_status") for e in b["echoes"]), "에코 10대 전부 gate_status 산출")
     check(b["summary"].get("winner_count") == 0 and b["summary"].get("revenue_confirmed") == 0,
