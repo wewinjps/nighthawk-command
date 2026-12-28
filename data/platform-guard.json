@@ -1,9 +1,30 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T00:32:51+09:00",
+ "updated_at": "2026-12-29T01:34:32+09:00",
  "day": "2026-12-29",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
+  {
+   "key": "smartstore",
+   "label": "스마트스토어",
+   "daily": 2,
+   "gap_min": 30,
+   "used": 0,
+   "remain": 2,
+   "queued": 1,
+   "queue_cap": 4,
+   "next_at": "지금",
+   "blocked": "",
+   "paused": false,
+   "paused_reason": "",
+   "lane_caps": {},
+   "reserved_lanes": {},
+   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
+   "owner": "daebbang",
+   "owner_name": "대빵",
+   "owner_emoji": "📦",
+   "exec": "피클(로그인)"
+  },
   {
    "key": "hashnode",
    "label": "Hashnode",
@@ -129,27 +150,6 @@
    "owner_name": "나이트호크",
    "owner_emoji": "🛰",
    "exec": "자동(YouTube API)"
-  },
-  {
-   "key": "smartstore",
-   "label": "스마트스토어",
-   "daily": 2,
-   "gap_min": 30,
-   "used": 0,
-   "remain": 2,
-   "queued": 0,
-   "queue_cap": 4,
-   "next_at": "지금",
-   "blocked": "",
-   "paused": false,
-   "paused_reason": "",
-   "lane_caps": {},
-   "reserved_lanes": {},
-   "why": "상품 1~2개 · 같은 상품 중복 등록 금지(전자상거래법 표기 필수)",
-   "owner": "daebbang",
-   "owner_name": "대빵",
-   "owner_emoji": "📦",
-   "exec": "피클(로그인)"
   },
   {
    "key": "email",
@@ -412,12 +412,12 @@
    "label": "페이스북",
    "daily": 6,
    "gap_min": 120,
-   "used": 0,
-   "remain": 6,
+   "used": 1,
+   "remain": 5,
    "queued": 0,
    "queue_cap": 12,
-   "next_at": "지금",
-   "blocked": "",
+   "next_at": "02:35",
+   "blocked": "간격 대기 — 02:35 이후 가능(최소 120분)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {},
@@ -532,7 +532,7 @@
   {
    "key": "digital",
    "name": "📚 전자책·굿즈·번역",
-   "queued": 0
+   "queued": 1
   }
  ],
  "by_owner": [
@@ -549,7 +549,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -571,12 +571,12 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
+  "pending": 2,
   "done": 1,
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 2,
+ "today_used": 3,
  "today_cap": 59,
  "channels": 23,
  "paused_channels": [
@@ -587,6 +587,12 @@
  "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281 빈 템플릿 헛발행 중지, 완제품 승인 전 0건)",
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-29T00:35:20+09:00",
+   "key": "facebook",
+   "id": "haebom_studio:hb-04",
+   "url": "https://www.facebook.com/1507113559152434_122110198197581643"
+  },
   {
    "at": "2026-12-29T00:12:05+09:00",
    "key": "youtube",
@@ -652,12 +658,6 @@
    "key": "instagram",
    "id": "haebom_studio:hb-01",
    "url": "https://www.instagram.com/p/DhdNCrWHXP6/"
-  },
-  {
-   "at": "2026-12-28T00:02:29+09:00",
-   "key": "facebook",
-   "id": "haebom_studio:hb-02",
-   "url": "https://www.facebook.com/1507113559152434_122109891333581643"
   }
  ]
 }
