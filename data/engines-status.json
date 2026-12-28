@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T04:32:51+09:00",
+  "updated_at": "2026-12-29T05:09:33+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -30,9 +30,9 @@
         "probe_ms": 284,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "불안정",
-        "score": 156.2,
-        "rank": 13,
+        "health": "자동 강등",
+        "score": -93.8,
+        "rank": 14,
         "speed_ms": 357,
         "actor": "나이트",
         "made_by": "나이트",
@@ -96,7 +96,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 42.2,
-        "rank": 14,
+        "rank": 13,
         "speed_ms": 455,
         "actor": "나이트",
         "made_by": "나이트",
@@ -162,7 +162,7 @@
         "probe_ok": true,
         "health": "주의",
         "score": 415.3,
-        "rank": 11,
+        "rank": 10,
         "speed_ms": 711,
         "actor": "나이트",
         "made_by": "나이트",
@@ -195,8 +195,8 @@
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "양호",
-        "score": 514.9,
-        "rank": 10,
+        "score": 364.9,
+        "rank": 12,
         "speed_ms": 853,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1042,7 +1042,7 @@
         "probe_ok": false,
         "health": "주의",
         "score": 395.4,
-        "rank": 12,
+        "rank": 11,
         "speed_ms": 1500,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1054,9 +1054,9 @@
       "groq-gptoss-20b",
       "cf-llama31-8b",
       "gemini-flash-lite-latest",
-      "gemini-31-flash-lite",
       "gemini-35-flash-lite",
       "aurora-gateway",
+      "gemini-31-flash-lite",
       "groq-gptoss-120b",
       "cf-llama33-70b",
       "openrouter-nemotron3-nano",
@@ -1078,11 +1078,11 @@
       "policy": "성공률·평균지연·연속실패로 매 회차 순위를 다시 매긴다. 429·지연·5xx 는 즉시 다음 엔진(대기 0초).",
       "order": [
         "gemini-flash-lite-latest",
-        "gemini-31-flash-lite",
         "gemini-35-flash-lite",
         "aurora-gateway",
-        "groq-gptoss-20b",
+        "gemini-31-flash-lite",
         "groq-gptoss-120b",
+        "groq-gptoss-20b",
         "cf-llama33-70b",
         "cf-llama31-8b",
         "openrouter-nemotron3-nano",
@@ -1108,8 +1108,8 @@
       "tiers": {
         "1": [
           "gemini-flash-lite-latest",
-          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
+          "gemini-31-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
           "openrouter-nemotron3-nano",
@@ -1152,8 +1152,8 @@
         ],
         "light": [
           "gemini-flash-lite-latest",
-          "gemini-31-flash-lite",
           "gemini-35-flash-lite",
+          "gemini-31-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
           "openrouter-nemotron3-nano",
@@ -1175,7 +1175,7 @@
         "ms": 284
       },
       "avg_success_rate": 0.243,
-      "healthy": 19,
+      "healthy": 18,
       "live": 24,
       "top5": [
         {
@@ -1183,12 +1183,6 @@
           "score": 621.4,
           "ms": 4152,
           "rate": 0.829
-        },
-        {
-          "key": "gemini-31-flash-lite",
-          "score": 514.9,
-          "ms": 7142,
-          "rate": 0.872
         },
         {
           "key": "gemini-35-flash-lite",
@@ -1203,17 +1197,23 @@
           "rate": 0.652
         },
         {
-          "key": "groq-gptoss-20b",
-          "score": 156.2,
-          "ms": 1233,
-          "rate": 0.218
+          "key": "gemini-31-flash-lite",
+          "score": 364.9,
+          "ms": 7142,
+          "rate": 0.872
+        },
+        {
+          "key": "groq-gptoss-120b",
+          "score": 42.2,
+          "ms": 2168,
+          "rate": 0.451
         }
       ]
     }
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-29T04:32:51+09:00",
+    "updated_at": "2026-12-29T05:09:33+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1270,24 +1270,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2026-12-29T03:30:14+09:00",
+      "at": "2026-12-29T04:34:20+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
       "brain_count": 2,
-      "pool_count": 11,
+      "pool_count": 12,
       "fused_by": {
-        "key": "aurora-gateway"
+        "key": "gemini-flash-lite-latest"
       },
-      "verify_score": 95,
+      "verify_score": null,
       "reality_score": null,
-      "ms": 23964,
-      "chars": 1922,
+      "ms": 51599,
+      "chars": 1850,
       "note": "",
       "brains": [
         {
-          "provider": "Google",
-          "model": "gemini-flash-lite-latest",
-          "ms": 8402
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 2006
         }
       ]
     },
@@ -1438,20 +1438,21 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-29T04:32:51+09:00",
+    "at": "2026-12-29T05:09:33+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
         "gemini-36-flash",
         "openrouter-nemotron35-vl",
+        "groq-gptoss-20b",
         "openrouter-muse-ember"
       ],
-      "demoted_count": 3,
+      "demoted_count": 4,
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1475,17 +1476,17 @@
       "필터",
       "발행"
     ],
-    "missing": 538,
+    "missing": 540,
     "sample": [
       {
         "file": "live-published.json",
         "index": 0,
-        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지"
+        "title": "How to Remove Duplicate Rows and Emails from a CSV (Without "
       },
       {
         "file": "live-published.json",
         "index": 1,
-        "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율"
+        "title": "How Many Words Fit in 15, 30, 45, or 60 Seconds? A Short-Vid"
       },
       {
         "file": "live-published.json",
@@ -1495,12 +1496,12 @@
       {
         "file": "live-published.json",
         "index": 3,
-        "title": "연말정산 12월 준비 — 1월에 두 번 일하지 않는 순서"
+        "title": "연금저축·IRP 900만원 설계 시트 — 공제·수령 세율"
       },
       {
         "file": "live-published.json",
         "index": 4,
-        "title": "월세 정산 계산 시트 — 관리비·공과금·중개수수료 한 번에"
+        "title": "중고거래 사기 예방 — 돈을 보내기 전에 확인하는 5가지"
       }
     ],
     "rule": "모든 결과물·발행 로그·검수/필터 내역·대시보드 카드에 [주체] + 두뇌→필터→발행 + 엔진 표기(미표기 0건)"
@@ -1786,7 +1787,7 @@
       "kind": "무키 즉시 가동",
       "cost": "0원",
       "state": "가동",
-      "pages": 168,
+      "pages": 170,
       "note": "웹툴·가이드·SEO 비교·POP 상세 · sitemap·feed 자동 갱신"
     }
   },
@@ -1800,9 +1801,9 @@
   "content": {
     "total": 4,
     "by_category": {
-      "affiliate": 1,
-      "contest": 2,
-      "growth": 1,
+      "storefront": 1,
+      "contest": 1,
+      "growth": 2,
       "total": 4
     }
   },
