@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T05:23:22+09:00",
+ "generated_at": "2026-12-29T06:21:46+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,16 +17,16 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 165,
-  "scored": 165,
+  "scanned": 166,
+  "scored": 166,
   "top": 30,
-  "contest": 5,
-  "work": 25
+  "contest": 6,
+  "work": 24
  },
  "by_app": {
-  "새벽엔진": 2,
+  "새벽엔진": 3,
   "나이트호크": 2,
-  "dawn": 17,
+  "dawn": 16,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
@@ -98,6 +98,26 @@
    "action": "DoraHacks 참가 등록 완료(2026-12-23 07:41 KST) · 제출(Submit Build)은 2027-01-11 21:00 KST(12:00 UTC) 창 오픈 후 2027-01-18 01:00 KST 마감 — 지금은 제출 버튼 비활성. 공식 원문상 \"1/11~17 사이 ",
    "risk": "",
    "score": 81
+  },
+  {
+   "id": "drivendata-ai-social-science-prediction-league-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "AI & Social Science Prediction League (DrivenData) — 사회과학 RCT 결과 확률예측 리그",
+   "category": "contest",
+   "deadline_iso": "2027-03-02T08:59:59+09:00",
+   "value": 675000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 675,000,000원 · 마감 2027-03-02",
+   "action": "참가 등록 완료(2026-12-29 05:18 KST). 제출 오픈 2027년 1월 말 전까지: Data download에서 예측 세트·training_corpus_manifest.csv 확보 → 0원 베이스라인(drivendata_baseline.py) 작성·검증 → 1차 락 2027",
+   "risk": "",
+   "score": 78
   },
   {
    "id": "DW-09",
@@ -666,34 +686,13 @@
    "risk": "중복수혜·권리귀속 조항 확인",
    "needs_signup": "승인심사",
    "score": 59
-  },
-  {
-   "id": "DW-16",
-   "kind": "work",
-   "app": "dawn",
-   "title": "오픈소스 바운티 1건 — 문서·테스트 개선(Algora)",
-   "category": "bounty",
-   "deadline_iso": "",
-   "value": 675000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "바운티 현상금 · 단가/수수료 건별 $50~$500대 · 저장소별 상이",
-   "action": "열린 바운티 3건 확인 → 라이선스·CLA 확인 → 1건 지원(수정 PR 초안)",
-   "risk": "동시 다중 수주 금지 · 라이선스 위반 코드 금지",
-   "needs_signup": "무료가입",
-   "score": 59
   }
  ],
  "top_ids": [
   "adobaro-beyond-imagination-2027",
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
+  "drivendata-ai-social-science-prediction-league-2027",
   "DW-09",
   "doridang-content-contest-2027",
   "redbutton-boardgame-2027",
@@ -719,8 +718,7 @@
   "DW-21",
   "DB-16",
   "DB-30",
-  "DW-14",
-  "DW-16"
+  "DW-14"
  ],
- "updated_at": "2026-12-29T05:23:22+09:00"
+ "updated_at": "2026-12-29T06:21:46+09:00"
 }
