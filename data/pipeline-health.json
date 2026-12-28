@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T07:24:48+09:00",
+ "updated_at": "2026-12-29T08:29:33+09:00",
  "today": "2026-12-29",
  "ok": true,
  "alert_count": 0,
@@ -186,15 +186,28 @@
  },
  "contests": {
   "available": true,
-  "awaiting": 2,
-  "queue": 4,
+  "awaiting": 3,
+  "queue": 5,
   "ids": [
+   "sail-ai-tx-challenge-2027",
    "sbs-foundation-script-2027",
    "visionpsy-hackathon-2027",
    "doridang-content-contest-2027",
    "redbutton-boardgame-2027"
   ],
   "items": [
+   {
+    "id": "sail-ai-tx-challenge-2027",
+    "title": "SAIL AI-Tx Challenge 2027 — 가상 희귀질환 환자 치료 실행가능성 리포트 ($12,500)",
+    "status": "completed_awaiting_approval",
+    "assigned_to": [
+     "dawn",
+     "daebbang"
+    ],
+    "d_day": "D-8",
+    "packet": "deliverables/contests/sail-ai-tx-challenge-2027/",
+    "next_action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인"
+   },
    {
     "id": "sbs-foundation-script-2027",
     "title": "2027년 SBS문화재단 극본공모 — 2부작 단막 「대역(代役)」 · 미니시리즈 「낮달」",
@@ -245,14 +258,14 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-29T07:24:44+09:00",
+  "updated_at": "2026-12-29T08:29:30+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-29T07:24:47+09:00",
+   "updated_at": "2026-12-29T08:29:33+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -272,7 +285,7 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-29T07:24:02+09:00",
+   "updated_at": "2026-12-29T08:28:36+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -282,7 +295,7 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-29T07:24:02+09:00",
+   "updated_at": "2026-12-29T08:28:36+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
@@ -290,7 +303,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-29T07:24:00+09:00",
+   "updated_at": "2026-12-29T08:28:34+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false

@@ -1,7 +1,25 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T08:29:17+09:00",
+  "updated_at": "2026-12-29T08:29:50+09:00",
   "items": [
+    {
+      "at": "2026-12-29T08:29:50+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 760,
+      "err": "너무 짧음(504자)",
+      "quality": "너무 짧음(504자)",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-29T08:29:35+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 1807,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-29T08:29:17+09:00",
       "engine": "groq-gptoss-120b",
@@ -3582,24 +3600,6 @@
       "ms": 4492,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T16:12:02+09:00",
-      "engine": "openrouter-nemotron3-ultra",
-      "ok": false,
-      "ms": 46,
-      "err": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model reque",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T16:12:02+09:00",
-      "engine": "openrouter-muse-ember",
-      "ok": false,
-      "ms": 54,
-      "err": "HTTP 404 {'error': {'message': 'This model is unavailable for free. The paid version is available now - use this slug in",
-      "quality": "",
       "stage": "gen"
     }
   ]
