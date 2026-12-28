@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T05:45:00+09:00",
- "by": "피클(서브에이전트) — 2026-12-29 KST: 신규 4건 등록(DrivenData AI & Social Science $500K 참가 완료 · Kaggle GARC $50K 참가·규칙동의 완료 · Hack-Nation 8 참가 신청 완료(호스트 승인 대기) · Kaggle Google Quantum AI $150K 참가·규칙동의 완료) · 자원순환 국민제안 제출 완료(submitted · 05:08 KST)",
+ "updated_at": "2026-12-29T07:37:03+09:00",
+ "by": "피클 — 2026-12-29 KST: SAIL AI-Tx Challenge($12,500) 무료 등록 완료(Formspree)·4환자 리포트 초안·인용 감사 완성, 대표 승인 대기",
  "window": {
   "from": "2026-12-16",
   "to": "2027-02-28"
@@ -25,8 +25,23 @@
   "candidate": "발굴 후보 — 요강 원문·권리 조항 확인 전(제작 금지, 승인 대기 아님)"
  },
  "counts": {
-  "total": 81,
-  "awaiting_approval": 2
+  "total": 82,
+  "priority": 7,
+  "awaiting_approval": 3,
+  "ready_for_creation": 2,
+  "blocked": 11,
+  "done": 64,
+  "by_status": {
+   "submitted": 62,
+   "ready_for_creation": 2,
+   "submitted_partial": 2,
+   "blocked_identity": 7,
+   "blocked_account": 2,
+   "ready_for_submission": 2,
+   "blocked_waiting_consent": 2,
+   "completed_awaiting_approval": 3
+  },
+  "unassigned_priority": 0
  },
  "items": [
   {
@@ -4036,6 +4051,47 @@
    "blocked_reason": "kaggle_identity_verification_pending — 참가·규칙 동의는 완료(05:34 KST). 제출하려면 Kaggle 'Verify now' → Persona 신원확인(스마트폰/웹캠) 1회 필요 — 'Continue to Persona'는 누르지 않고 Cancel(대표 결정).",
    "next_action": "대표: Kaggle 'Verify now' → Persona 신원확인(스마트폰/웹캠) 1회 → 3개 과제 회로 최적화·노트북 제출. Entry 2027-01-14 08:59 KST · 최종 제출 2027-01-21 08:59 KST · 1일 5회·최종 2개.",
    "updated_at": "2026-12-29T05:34:00+09:00"
+  },
+  {
+   "id": "sail-ai-tx-challenge-2027",
+   "title": "SAIL AI-Tx Challenge 2027 — 가상 희귀질환 환자 치료 실행가능성 리포트 ($12,500)",
+   "scope": "global",
+   "organizer": "SAIL AI-Tx Challenge 조직위 (University of Washington·Harvard Medical School·Stanford·Hugging Face 등) / 상금 지급: Harvard University",
+   "topic": "가상 희귀질환 환자 4명(AITX-40001~40004)의 치료 실행가능성(Actionability Report) 마크다운 리포트 JSON 1개 — Established/Emerging/Hypothesized 3티어, 근거 인용·조건부 행동·우선순위",
+   "deadline_iso": "2027-01-06T20:59:00+09:00",
+   "deadline_confirmed": true,
+   "deadline_note": "2027-01-05 23:59 AoE(UTC−12) = 2027-01-06 20:59 KST · 수상자 발표 2027-02-26까지 · SAIL 2027 2027-05-11~14 푸에르토리코",
+   "prize_krw": 16875000,
+   "prize_text": "$12,500 현금 (티어별 1명 시상 예정 · 제출 수에 따라 추가 시상 가능 · Harvard 지급·과세)",
+   "fee_krw": 0,
+   "eligibility": "개인 또는 팀 · 전 세계 · 무료 등록(완료) · 참석 의무 없음",
+   "deliverables": "4명 가상 환자 리포트 JSON 배열 1개(최대 5MB), 각 항목 id+report_markdown만 · 12개 지정 섹션 순서 준수(500~300,000자, HTML 금지) · 시스템이 수동 편집 없이 생성해야 함",
+   "submission": "공식 업로드 폼 https://aitxchallenge.org/models/#submit (Formspree) — 대표 승인 전 제출 금지",
+   "submission_url": "https://aitxchallenge.org/models/#submit",
+   "rights": "제출 시 '리포트/발췌의 챌린지 출판물 인용 동의' 체크 필수(수상자는 공동저자 초대). 참가·제출 무료. 원문에 별도 저작권 양도 조항은 확인되지 않음 — 대표 승인 필요",
+   "rights_ok": true,
+   "rights_note": "제출 폼 체크박스 2개(시스템 생성 확인·출판물 인용 동의)에 대한 대표 승인 전 제출 금지",
+   "ai_policy": "AI 시스템 필수(에이전트·검색·오픈/폐쇄 모델 허용, 티어별 조건) · 수동 편집 금지 · 수상 시 HF Space /actionability_report 재현 검증",
+   "verified": "2026-12-29 공식 홈·FAQ·participate·models·tutorial·sponsorship·people 원문 확인 · 4개 케이스 JSON·리포트 템플릿·업로드 폼 validator 원문 확인 · 무료 참가 등록 완료(Formspree 접수, 06:57 KST)",
+   "status": "completed_awaiting_approval",
+   "priority": 1,
+   "approval_required": true,
+   "assigned_to": [
+    "새벽엔진",
+    "대빵"
+   ],
+   "artifact": "deliverables/contests/sail-ai-tx-challenge-2027/submission_draft.json",
+   "artifact_title": "SAIL AI-Tx Challenge 2027 4환자 Actionability Report 초안(JSON) + 인용 감사",
+   "preview": "",
+   "packet": "deliverables/contests/sail-ai-tx-challenge-2027/",
+   "produced": "deliverables/contests/sail-ai-tx-challenge-2027/",
+   "produced_at": "2026-12-29T07:30:00+09:00",
+   "registered_at": "2026-12-29T06:57:50+09:00",
+   "registration_ref": "Formspree thanks page https://formspree.io/thanks?language=ko · Haebom Studio / wewinjps@gmail.com",
+   "next_action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인",
+   "source": "https://aitxchallenge.org/models/",
+   "verified_at": "2026-12-29T07:40:00+09:00",
+   "updated_at": "2026-12-29T07:40:00+09:00"
   }
  ],
  "excluded": [
@@ -5120,7 +5176,7 @@
   "added": 3,
   "candidates": 3
  },
- "updated_by": "피클(서브에이전트) — 2026-12-29 KST: 신규 4건 등록(DrivenData AI & Social Science $500K 참가 완료 · Kaggle GARC $50K 참가·규칙동의 완료 · Hack-Nation 8 참가 신청 완료(호스트 승인 대기) · Kaggle Google Quantum AI $150K 참가·규칙동의 완료) · 자원순환 국민제안 제출 완료(submitted · 05:08 KST)",
+ "updated_by": "피클 (대표 지시 — SAIL AI-Tx Challenge 등록·초안 제작)",
  "dedup_lock": {
   "rule": "공모전 3대 무중복 잠금 — 새벽엔진=발굴·원문검수 / 대빵 AI=국내 제작 / 캡틴 AI=해외·글로벌 제작 · 한 ID 단일 owner",
   "focus_group": "contest_3",
