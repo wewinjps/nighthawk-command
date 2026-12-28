@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-28T22:13:45+09:00",
+ "updated_at": "2026-12-28T23:22:31+09:00",
  "health": {
-  "ok": false,
-  "open_issues": 1
+  "ok": true,
+  "open_issues": 0
  },
  "checks": {
   "json": {
@@ -12,7 +12,7 @@
    "fixed": 0
   },
   "http": {
-   "ok": false,
+   "ok": true,
    "urls": [
     {
      "id": "http:https://wewinjps.github.io/nighthawk-command/",
@@ -32,8 +32,8 @@
      "id": "http:https://wewinjps.github.io/nighthawk-command/data/performance.json",
      "label": "실적 원장",
      "url": "https://wewinjps.github.io/nighthawk-command/data/performance.json",
-     "code": 503,
-     "ok": false
+     "code": 200,
+     "ok": true
     },
     {
      "id": "http:https://wewinjps.github.io/nighthawk-command/data/division-of-labor.json",
@@ -64,30 +64,20 @@
   },
   "preflight": {
    "ok": true,
-   "at": "2026-12-28T22:11:56+09:00"
+   "at": "2026-12-28T23:19:45+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 1,
+   "open": 0,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [
-    {
-     "id": "http:https://wewinjps.github.io/nighthawk-command/data/performance.json",
-     "kind": "http",
-     "why": "실적 원장 HTTP 503",
-     "diagnosis": "공개 URL 이 200 이 아님",
-     "plan": "GitHub Pages 배포 로그 확인 → 1~2분 뒤 재요청. 계속 실패면 index.html·파일 경로 확인",
-     "state": "1차 재확인까지 실패",
-     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
-    }
-   ],
-   "open": 1,
+   "items": [],
+   "open": 0,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
