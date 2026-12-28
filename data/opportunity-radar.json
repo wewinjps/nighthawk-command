@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T04:34:21+09:00",
+ "generated_at": "2026-12-29T05:11:25+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,48 +17,28 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 166,
-  "scored": 166,
+  "scanned": 165,
+  "scored": 165,
   "top": 30,
-  "contest": 6,
-  "work": 24
+  "contest": 5,
+  "work": 25
  },
  "by_app": {
-  "새벽엔진": 3,
+  "새벽엔진": 2,
   "나이트호크": 2,
-  "dawn": 16,
+  "dawn": 17,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
   "daebbang": 5
  },
  "field_remaining": {
-  "daebbang": 1,
-  "faith": 1,
-  "nighthawk": 1,
-  "dawn": 1
+  "daebbang": 0,
+  "faith": 0,
+  "nighthawk": 0,
+  "dawn": 0
  },
  "top": [
-  {
-   "id": "reelflix-ai-series-2026",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "ReelFlix AI Series Competition 2026 — 「THE HOUSE OF FORGETTING」",
-   "category": "contest",
-   "deadline_iso": "2026-12-31T23:59:00+09:00",
-   "value": 152250000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 15,
-    "freshness": 10
-   },
-   "why": "공모전 상금 152,250,000원 · 마감 2026-12-31",
-   "action": "EP01~40(40화 · 59.7분 · 3,296.7 MB) 빌드 완료 + Google Drive 공개 폴더 82파일(mp4 40·srt 40·poster·SERIES_INFO · 3.072 GiB · anyoneWithLink/reader) 업로드 완료(2026-12-26 23:52 ",
-   "risk": "",
-   "score": 90
-  },
   {
    "id": "adobaro-beyond-imagination-2027",
    "kind": "contest",
@@ -83,7 +63,7 @@
    "id": "sbs-foundation-script-2027",
    "kind": "contest",
    "app": "나이트호크",
-   "title": "2027년 SBS문화재단 극본공모 — 2부작 단막 「대역(代役)」",
+   "title": "2027년 SBS문화재단 극본공모 — 2부작 단막 「대역(代役)」 · 미니시리즈 「낮달」",
    "category": "contest",
    "deadline_iso": "2027-01-18T16:00:00+09:00",
    "value": 100000000.0,
@@ -95,7 +75,7 @@
     "freshness": 10
    },
    "why": "공모전 상금 100,000,000원 · 마감 2027-01-18",
-   "action": "대표 승인 후 2027-01-06 10:00~01-18 16:00 SBS문화재단 홈페이지 온라인 접수(권장 1/17). 승인 전 확인: ① AI 보조 활용 응모 가능 여부 게시판 문의 ② 필명 사용 여부(파일명) ③ 미니시리즈 부문 추가 출품 여부(1인 2편 가능) ④ 최종 당선 시 7",
+   "action": "대표 승인 후 2027-01-06 10:00~01-18 16:00 SBS문화재단 홈페이지 온라인 접수(권장 1/17) — 「대역」 2부작 단막 + 「낮달」 미니시리즈 2편 각각 접수(1인 최대 2편 · 외부 제출 0건). 남은 대표 확인: ① 2편 출품 승인 ② 당선 시 7개월 인턴십 ",
    "risk": "",
    "score": 81
   },
@@ -686,10 +666,31 @@
    "risk": "중복수혜·권리귀속 조항 확인",
    "needs_signup": "승인심사",
    "score": 59
+  },
+  {
+   "id": "DW-16",
+   "kind": "work",
+   "app": "dawn",
+   "title": "오픈소스 바운티 1건 — 문서·테스트 개선(Algora)",
+   "category": "bounty",
+   "deadline_iso": "",
+   "value": 675000.0,
+   "parts": {
+    "revenue": 25,
+    "demand": 14,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "바운티 현상금 · 단가/수수료 건별 $50~$500대 · 저장소별 상이",
+   "action": "열린 바운티 3건 확인 → 라이선스·CLA 확인 → 1건 지원(수정 PR 초안)",
+   "risk": "동시 다중 수주 금지 · 라이선스 위반 코드 금지",
+   "needs_signup": "무료가입",
+   "score": 59
   }
  ],
  "top_ids": [
-  "reelflix-ai-series-2026",
   "adobaro-beyond-imagination-2027",
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
@@ -718,7 +719,8 @@
   "DW-21",
   "DB-16",
   "DB-30",
-  "DW-14"
+  "DW-14",
+  "DW-16"
  ],
- "updated_at": "2026-12-29T04:34:21+09:00"
+ "updated_at": "2026-12-29T05:11:25+09:00"
 }
