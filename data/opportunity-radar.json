@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T07:24:45+09:00",
+ "generated_at": "2026-12-29T08:29:31+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,16 +17,16 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 166,
-  "scored": 166,
+  "scanned": 167,
+  "scored": 167,
   "top": 30,
-  "contest": 6,
-  "work": 24
+  "contest": 7,
+  "work": 23
  },
  "by_app": {
-  "새벽엔진": 3,
+  "새벽엔진": 4,
   "나이트호크": 2,
-  "dawn": 16,
+  "dawn": 15,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
@@ -39,6 +39,26 @@
   "dawn": 0
  },
  "top": [
+  {
+   "id": "sail-ai-tx-challenge-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "SAIL AI-Tx Challenge 2027 — 가상 희귀질환 환자 치료 실행가능성 리포트 ($12,500)",
+   "category": "contest",
+   "deadline_iso": "2027-01-06T20:59:00+09:00",
+   "value": 16875000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 9,
+    "freshness": 10
+   },
+   "why": "공모전 상금 16,875,000원 · 마감 2027-01-06",
+   "action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인",
+   "risk": "",
+   "score": 84
+  },
   {
    "id": "adobaro-beyond-imagination-2027",
    "kind": "contest",
@@ -664,31 +684,10 @@
    "risk": "저작권 귀속·2차 사용 조항 명시",
    "needs_signup": "무료가입",
    "score": 60
-  },
-  {
-   "id": "DW-14",
-   "kind": "work",
-   "app": "dawn",
-   "title": "정부 창업지원사업 접수(2027)",
-   "category": "government",
-   "deadline_iso": "",
-   "value": 100000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 13,
-    "automation": 9,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 8,
-   "why": "지원금 · 단가/수수료 프로그램별 ₩3,000만~₩1억",
-   "action": "공고 모니터링 → 요건표·사업계획서 1건 작성",
-   "risk": "중복수혜·권리귀속 조항 확인",
-   "needs_signup": "승인심사",
-   "score": 59
   }
  ],
  "top_ids": [
+  "sail-ai-tx-challenge-2027",
   "adobaro-beyond-imagination-2027",
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
@@ -717,8 +716,7 @@
   "DW-18",
   "DW-21",
   "DB-16",
-  "DB-30",
-  "DW-14"
+  "DB-30"
  ],
- "updated_at": "2026-12-29T07:24:45+09:00"
+ "updated_at": "2026-12-29T08:29:31+09:00"
 }
