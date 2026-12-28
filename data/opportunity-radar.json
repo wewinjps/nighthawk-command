@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T00:34:11+09:00",
+ "generated_at": "2026-12-29T01:35:58+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -26,17 +26,17 @@
  "by_app": {
   "새벽엔진": 3,
   "나이트호크": 2,
-  "dawn": 15,
+  "dawn": 16,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 6
+  "daebbang": 5
  },
  "field_remaining": {
-  "daebbang": 5,
-  "faith": 5,
-  "nighthawk": 5,
-  "dawn": 5
+  "daebbang": 4,
+  "faith": 4,
+  "nighthawk": 4,
+  "dawn": 4
  },
  "top": [
   {
@@ -512,50 +512,6 @@
    "score": 63
   },
   {
-   "id": "DB-33",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "소상공인 매입·매출·재고 3시트 엑셀 장부(월 마감 자동화)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 20250.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "템플릿 판매(엑셀) · 단가/수수료 ₩19,000 · Gumroad $15 · 크티 14.68%",
-   "action": "매입·매출·재고 시트 + 월 마감 요약(회전율·마진) → 더미 데이터 1개월분 → 등록",
-   "risk": "특정 점포·거래처 정보 0건(전부 더미)",
-   "needs_signup": "무료가입",
-   "score": 63
-  },
-  {
-   "id": "DB-32",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "견적서·거래명세서 자동화 엑셀 장부(부가세 계산 포함)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 12900.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "템플릿 판매(엑셀) · 단가/수수료 ₩12,900 · Gumroad $9 · Payhip 5%",
-   "action": "견적서·명세서·합계 시트 3종 + 부가세 자동 계산 수식 → 사용법 1장 → 등록",
-   "risk": "세무 자문 아님 고지 · 사업자별 세율 차이 안내",
-   "needs_signup": "무료가입",
-   "score": 63
-  },
-  {
    "id": "DB-06",
    "kind": "work",
    "app": "daebbang",
@@ -666,13 +622,13 @@
    "score": 61
   },
   {
-   "id": "DB-21",
+   "id": "DB-16",
    "kind": "work",
    "app": "daebbang",
-   "title": "명저 완역 1차 — 『명상록』(마르쿠스 아우렐리우스) 완역+역주 전자책",
+   "title": "자격증·시험 요약 노트(자체 정리)",
    "category": "ebook",
    "deadline_iso": "",
-   "value": 12900.0,
+   "value": 7900.0,
    "parts": {
     "revenue": 8,
     "demand": 20,
@@ -681,11 +637,55 @@
     "freshness": 10
    },
    "penalty": 0,
-   "why": "완역 전자책 판매(PDF·EPUB) · 단가/수수료 ₩12,900 · Gumroad $9(직판 수수료 10%+$0.50) · 크티 14.68% · Payhip ",
-   "action": "Gutenberg #2680 원문 대조 → 1장(1~2권) 완역·역주 20개 → 표지 1장 → 판매 페이지(목차·미리보기 3쪽) 초안",
-   "risk": "퍼블릭 도메인 원문만 사용 · 기존 번역본 문장 인용 금지 · AI 번역 사실 표기",
+   "why": "요약 노트 판매 · 단가/수수료 ₩7,900 · 크티 14.68% / 유페이퍼 70%",
+   "action": "공개 범위 확인 후 과목 1개 요약 40p 작성 → 크티 등록",
+   "risk": "기출·교재 원문 인용 0건",
    "needs_signup": "무료가입",
    "score": 61
+  },
+  {
+   "id": "DB-30",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "전자책 표지+내지 편집 대행 상품(크몽)",
+   "category": "service",
+   "deadline_iso": "",
+   "value": 250000.0,
+   "parts": {
+    "revenue": 20,
+    "demand": 13,
+    "automation": 10,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "외주 판매 · 단가/수수료 ₩80,000~₩250,000 · 크몽 수수료 별도",
+   "action": "작업 범위·납기·수정 횟수 확정 → 포트폴리오 3장(자체 제작물) → 크몽 등록",
+   "risk": "저작권 귀속·2차 사용 조항 명시",
+   "needs_signup": "무료가입",
+   "score": 60
+  },
+  {
+   "id": "DW-14",
+   "kind": "work",
+   "app": "dawn",
+   "title": "정부 창업지원사업 접수(2027)",
+   "category": "government",
+   "deadline_iso": "",
+   "value": 100000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 13,
+    "automation": 9,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 8,
+   "why": "지원금 · 단가/수수료 프로그램별 ₩3,000만~₩1억",
+   "action": "공고 모니터링 → 요건표·사업계획서 1건 작성",
+   "risk": "중복수혜·권리귀속 조항 확인",
+   "needs_signup": "승인심사",
+   "score": 59
   }
  ],
  "top_ids": [
@@ -711,14 +711,14 @@
   "DW-08",
   "DW-23",
   "DW-12",
-  "DB-33",
-  "DB-32",
   "DB-06",
   "DW-05",
   "DW-11",
   "DW-18",
   "DW-21",
-  "DB-21"
+  "DB-16",
+  "DB-30",
+  "DW-14"
  ],
- "updated_at": "2026-12-29T00:34:11+09:00"
+ "updated_at": "2026-12-29T01:35:58+09:00"
 }
