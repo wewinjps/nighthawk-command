@@ -49,7 +49,8 @@ def t_dawn() -> None:
     every = DC.items(doc)
     c = DC.counts(NOW, doc)
     check(len(every) >= 19, f"원본 19건 이상을 읽음 (실제 {len(every)})")
-    check(c["priority"] >= 6, f"1순위 6건 이상(승인 대기 + 제작) (실제 {c['priority']})")
+    # 2026-12-29: ReelFlix 가 제출 완료(submitted · RF-9B2A0F)로 빠지며 1순위가 6 → 5건 (남은 1순위: SBS·VisionPsy·도리당·레드버튼·아도바로).
+    check(c["priority"] >= 5, f"1순위 5건 이상(승인 대기 + 제작) (실제 {c['priority']})")
     # 2026-12-16: YCU 숏폼은 제출 완료(submitted)로 상태가 바뀌어 완성·승인 대기는 1건 이상이면 된다.
     check(c["awaiting_approval"] >= 1, f"완성·승인 대기 1건 이상 (실제 {c['awaiting_approval']})")
     # 🏆 집중 모드 필수 조건 — 4종 모두 1순위 공모전을 하나 이상 갖는다(대빵·믿음 0건 문제 재발 방지)

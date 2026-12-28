@@ -37,6 +37,13 @@ DATA = os.path.join(ROOT, "data")
 KST = timezone(timedelta(hours=9))
 LOG_FILE = "upgrade-log.json"
 KEEP_DAYS = 30
+# ── 2026-12-29 산식 보정 (대표 승인 #75519) ───────────────────────────────────
+#   ① 처리능력 분모: 200(12-14 설계 목표) → 실제 하루 생산 상한(daily_target = 24)
+#   ② 자정 직후(00:00~05:59 KST)는 today.produced 가 하루를 대표하지 못한다(첫 회차가 00:01~00:34 에 돈다).
+#      이 시간대에는 직전 완료일의 하루 리포트(data/daily-reports/{어제}.json) totals.produced 로 잰다 —
+#      어느 날짜의 생산량을 썼는지 upgrade-log 에 produced_date·produced_value·daily_target 으로 남긴다.
+EARLY_HOURS = 6
+DEFAULT_DAILY_TARGET = 24          # 2026-12-18 #49916·#49930 — 분야당 6건 × 4분야 = 하루 24건 상한
 
 
 def now() -> datetime:
@@ -99,13 +106,26 @@ def measure() -> dict:
             "avg_ms": num(v.get("avg_ms")), "quality": v.get("quality") or "",
             "last_error": v.get("last_error") or "",
         })
+    # 2026-12-29(#75519): 영구 격리(retired — 404/402, 다시 안 부름) 엔진은 기록을 지우지 않고
+    #   누적 평균 계산에서만 분리한다(별도 분리 집계).
+    #     · rate     = 실제 가동(비격리) 엔진의 누적 성공률 평균
+    #     · rate_all = 격리 포함 전체 누적 성공률 평균(기존 숫자 그대로 — 비교용)
+    #   엔진별 retired 표시는 m['_engines'] 에 실려 tune_engines() 가 권고 목록에서 뺀다.
+    retired_keys: list[str] = []
+    try:
+        import factory_engines as _FE_r
+        for e in engines:
+            ret = bool(_FE_r.engine_retired(e["key"]))
+            e["retired"] = ret
+            if ret:
+                retired_keys.append(e["key"])
+    except Exception:                                     # noqa: BLE001
+        pass
     eng_used = [e for e in engines if e["total"] > 0]
-    # 2026-12-15 재설계 — 성공률을 '두 가지'로 낸다.
-    #   ① rate          : 누적 성공률(엔진별 평균). 과거 실패가 영원히 남아 **회복되지 않는 숫자**다
-    #                      (한도 소진 429 수천 건이 섞여 있어 실제 현재 능력과 달랐다).
-    #   ② rate_window   : **지금 처리능력** — 최근 실제 호출 60건의 성공률. 한도·죽은모델은 서킷브레이커가
-    #                      먼저 보내므로 이 숫자가 '현재 잘 돌고 있는가'를 말해 준다(기준 완화 0건: 성공/실패를 그대로 셈).
-    eng_rate = (sum(e["rate"] for e in eng_used) / len(eng_used)) if eng_used else 0
+    eng_active = [e for e in eng_used if not e.get("retired")]
+    eng_rate_all = (sum(e["rate"] for e in eng_used) / len(eng_used)) if eng_used else 0
+    eng_rate = (sum(e["rate"] for e in eng_active) / len(eng_active)) if eng_active else eng_rate_all
+    # rate_window: 최근 실제 호출 60건의 성공률 — '지금 처리능력'(점수에 쓰는 값, 기준 완화 0건: 성공/실패를 그대로 셈).
     rate_window, win_ok, win_n = 0.0, 0, 0
     holds: dict = {}
     try:
@@ -144,7 +164,9 @@ def measure() -> dict:
                     "hold": int(num((tg.get("counts") or {}).get("hold")) or num(hold.get("count")))},
         "speed": {"median_ms": int(med), "p90_ms": p90, "samples": lat_samples,
                   "engines_used": len(eng_used), "run_elapsed_ms": int(num(rs.get("elapsed_ms")))},
-        "engines": {"rate": round(eng_rate, 3), "used": len(eng_used), "total": len(engines),
+        "engines": {"rate": round(eng_rate, 3), "rate_all": round(eng_rate_all, 3),
+                    "used": len(eng_used), "active": len(eng_active), "total": len(engines),
+                    "retired_keys": retired_keys,
                     "rate_window": round(rate_window, 3), "window_ok": win_ok, "window_n": win_n,
                     "provider_holds": holds},
         "live": {"up": num(live.get("up")), "total": num(live.get("total")), "avg_ms": num(live.get("avg_ms"))},
@@ -198,13 +220,17 @@ def tune_engines(m: dict, actions: list) -> list:
     """
     out = []
     for e in m["_engines"]:
+        if e.get("retired"):
+            continue                       # 영구 격리 엔진은 권고 목록에서 제외(기록은 engine-stats.json 에 그대로 남는다)
         if e["total"] < 6 or e["rate"] >= 0.4:
             continue
         out.append({"key": e["key"], "rate": round(e["rate"], 2), "ok": e["ok"], "fail": e["fail"],
                     "why": e["last_error"] or "빈 응답·지연"})
     if out:
+        _ret_n = len((m.get("engines") or {}).get("retired_keys") or [])
         actions.append({"kind": "권고",
-                        "what": str(len(out)) + "개 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"})
+                        "what": str(len(out)) + "개 가동 엔진 성공률 40% 미만 — 순위 조정 후보로 기록(자동 강등은 회차 auto_tune 이 판단)"
+                        + (" · 영구 격리 " + str(_ret_n) + "종은 집계 제외" if _ret_n else "")})
     return out
 
 
@@ -246,15 +272,37 @@ def measure_axes(m: dict) -> dict:
                    "fast_ratio": round(quick, 3),
                    "why": f"중앙 {med}ms · 2초 내 응답 {quick:.0%}"}
 
-    # ② 처리능력 — 오늘 유효 생산 + 엔진 성공률 + 동시성
+    # ② 처리능력 — 하루 유효 생산 + 엔진 성공률 + 동시성
+    #   2026-12-29 산식 보정(대표 승인 #75519):
+    #     (a) 분모 200(12-14 설계 목표) → 실제 하루 생산 상한(runs-status.overall.daily_target → fields.daily_total → 24)
+    #     (b) 자정~06시 실행은 today.produced 가 하루를 대표하지 못한다 → 직전 완료일 리포트 totals.produced.
+    #         어떤 날짜의 생산량을 썼는지 produced_date·produced_value·daily_target 으로 upgrade-log 에 남긴다.
     try:
         rs = load("runs-status.json", {}) or {}
-        produced = int(num((rs.get("today") or {}).get("produced")))
+        produced_today = int(num((rs.get("today") or {}).get("produced")))
         done = int(num((rs.get("today") or {}).get("done")))
     except Exception:                                     # noqa: BLE001
-        produced, done = 0, 0
+        rs, produced_today, done = {}, 0, 0
+    daily_target = int(num((rs.get("overall") or {}).get("daily_target"))
+                       or num((rs.get("fields") or {}).get("daily_total")) or DEFAULT_DAILY_TARGET)
+    if daily_target <= 0:
+        daily_target = DEFAULT_DAILY_TARGET
+    _now = now()
+    produced_date = _now.date().isoformat()
+    produced = produced_today
+    produced_source = "runs-status.json today.produced"
+    if _now.hour < EARLY_HOURS:
+        y_date = (_now - timedelta(days=1)).date().isoformat()
+        y_rep = load(os.path.join("daily-reports", y_date + ".json"), {}) or {}
+        y_prod = (y_rep.get("totals") or {}).get("produced")
+        if y_prod is not None and int(num(y_prod, -1)) >= 0:
+            produced = int(num(y_prod))
+            produced_date = y_date
+            produced_source = f"daily-reports/{y_date}.json totals.produced"
+        else:
+            produced_source = "runs-status.json today.produced (직전 완료일 리포트 없음 폴백)"
     rate = min(1.0, float(m["engines"].get("rate_window") or m["engines"].get("rate") or 0))
-    vol = min(1.0, produced / 200) if produced else 0
+    vol = min(1.0, produced / float(daily_target)) if produced > 0 else 0.0
     # ── 2026-12-15 추가: **병렬 실측·안정성 실측**을 점수 근거로 넣는다 ─────────────────
     #   전에는 처리능력 = 생산량 + 엔진 성공률뿐이었다. 그래서 코드를 병렬화해도 점수가 오르지 않았다.
     #   지금은 실제 벤치 결과(data/parallel-bench.json)와 안정성 테스트(data/engine-resilience.json)가
@@ -280,14 +328,26 @@ def measure_axes(m: dict) -> dict:
     else:
         # 근거가 아직 없을 때: 기존 배점 그대로(비교 가능성 유지)
         sc2 = vol * 55 + rate * 45
-    ax["throughput"] = {"score": int(round(sc2)), "produced": produced, "done": done,
+    _eng = m.get("engines") or {}
+    _acc_active = float(_eng.get("rate") or 0)
+    _acc_all = float(_eng.get("rate_all") if _eng.get("rate_all") is not None else _acc_active)
+    _ret_n = len(_eng.get("retired_keys") or [])
+    _acc_txt = (f" 누적 평균: 가동 {_eng.get('active', _eng.get('used'))}종 {_acc_active:.0%}"
+                + (f" · 전체 {_eng.get('used')}종(영구 격리 {_ret_n}종 포함) {_acc_all:.0%}" if _ret_n else ""))
+    ax["throughput"] = {"score": int(round(sc2)), "produced": produced, "produced_value": produced,
+                        "produced_date": produced_date, "produced_today": produced_today,
+                        "produced_source": produced_source, "daily_target": daily_target,
+                        "vol": round(vol, 4), "done": done,
                         "engine_rate": round(rate, 3),
-                        "engine_rate_all": m["engines"].get("rate"),
-                        "window": f"{m['engines'].get('window_ok')}/{m['engines'].get('window_n')}",
+                        "engine_rate_active": round(_acc_active, 3),
+                        "engine_rate_all": round(_acc_all, 3),
+                        "retired_engines": _eng.get("retired_keys") or [],
+                        "window": f"{_eng.get('window_ok')}/{_eng.get('window_n')}",
                         "parallel_speedup": speedup if has_bench else None,
-                        "resilience": ({"live_leaks": r_live, "fault_leaks": r_fault} if has_resil else None),
-                        "why": (f"오늘 생산 {produced}건 · 완료 {done}건 · 지금 엔진 성공률 {rate:.0%}"
-                                f"(최근 {m['engines'].get('window_n')}회 {m['engines'].get('window_ok')}성공 · 누적 평균 {float(m['engines'].get('rate') or 0):.0%})"
+                        "resilience": ({"live_leaks": r_live, "fault_leaks": r_fault,
+                                        "at": resil.get("at")} if has_resil else None),
+                        "why": (f"{produced_date} 생산 {produced}건/하루 상한 {daily_target}건(오늘 {produced_today}건) · 완료 {done}건 · 지금 엔진 성공률 {rate:.0%}"
+                                f"(최근 {_eng.get('window_n')}회 {_eng.get('window_ok')}성공 ·{_acc_txt})"
                                 + (f" · 병렬 단축 x{speedup}(10/6 테스트 누락 {bench_leaks})" if has_bench else "")
                                 + (f" · 안정성 누락 live {r_live}/fault {r_fault}" if has_resil else ""))}
 
@@ -488,14 +548,17 @@ def main() -> int:
                            "serial_ms": (_bench.get("serial") or {}).get("wall_ms"),
                            "parallel_ms": (_bench.get("parallel") or {}).get("wall_ms"),
                            "leaks": _bench.get("leaks"), "at": _bench.get("at")} if _bench else {},
-        "resilience": {k: {"done": (v.get("sequential") or {}).get("done"),
+        "resilience": {k: {"at": v.get("at"), "done": (v.get("sequential") or {}).get("done"),
                             "seq_n": (v.get("sequential") or {}).get("n"),
                             "par_done": (v.get("parallel") or {}).get("done"),
                             "par_n": (v.get("parallel") or {}).get("n"),
                             "leaks": v.get("leaks"), "injected": v.get("injected"),
+                            "profile": v.get("profile"),
                             "retries": (v.get("retry") or {}).get("attempts"),
                             "recovered": (v.get("retry") or {}).get("recovered")}
                        for k, v in (("fault", _resil.get("fault")), ("live", _resil.get("live"))) if v},
+        "resilience_at": _resil.get("at"), "resilience_ok": _resil.get("ok"),
+        "resilience_leaks": _resil.get("leaks"),
         "retry": _retry,
         "ensemble": {"runs": len((_dc.get("history") or [])),
                      "last_mode": ((_dc.get("history") or [{}])[0] or {}).get("mode")},
