@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-28T17:52:37+09:00",
+ "generated_at": "2026-12-28T19:15:53+09:00",
  "day": "2026-12-28",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -135,7 +135,7 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6536,
+  "traffic_views": 6538,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
@@ -1562,7 +1562,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6536,
+     "views": 6538,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -4555,7 +4555,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6536,
+      "views": 6538,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4588,7 +4588,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-28T17:52:37+09:00",
+  "generated_at": "2026-12-28T19:15:53+09:00",
   "day": "2026-12-28",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4739,7 +4739,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-28T17:52:37+09:00",
+  "generated_at": "2026-12-28T19:15:53+09:00",
   "day": "2026-12-28",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4753,7 +4753,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6536,
+    "value": 6538,
     "passed": true,
     "note": ""
    },
@@ -4795,7 +4795,7 @@
    }
   ],
   "actual": {
-   "views": 6536,
+   "views": 6538,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4827,7 +4827,7 @@
    {
     "channel": "haebom_studio",
     "assets": 25,
-    "views": 1328,
+    "views": 1330,
     "likes": 2,
     "max_views": 920,
     "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
@@ -5192,7 +5192,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6536,
+    "value": 6538,
     "passed": true,
     "note": ""
    },
@@ -5237,7 +5237,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6536,
+   "views": 6538,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
