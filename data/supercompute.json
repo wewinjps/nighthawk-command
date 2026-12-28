@@ -1,31 +1,59 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T05:11:23+09:00",
+  "updated_at": "2026-12-29T05:23:15+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2026-12-29T05:11:23+09:00",
-    "ok": true,
-    "mode": "draft→critic→verify(2모델 교차검수)",
+    "at": null,
+    "ok": false,
+    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
     "brain_count": 2,
-    "pool_count": 12,
-    "fused_by": {
-      "key": "gemini-flash-lite-latest"
-    },
-    "verify_score": 93,
+    "pool_count": 2,
+    "fused_by": null,
+    "verify_score": null,
     "reality_score": null,
-    "ms": 22791,
-    "chars": 2070,
-    "note": "",
+    "ms": 17776,
+    "chars": null,
+    "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
     "brains": [
+      {
+        "provider": "Google",
+        "model": "gemini-flash-lite-latest",
+        "ms": 2497
+      },
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-120b",
-        "ms": 2204
+        "ms": 2590
       }
     ]
   },
   "history": [
+    {
+      "at": null,
+      "ok": false,
+      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합·합성 실패)",
+      "brain_count": 2,
+      "pool_count": 2,
+      "fused_by": null,
+      "verify_score": null,
+      "reality_score": null,
+      "ms": 17776,
+      "chars": null,
+      "note": "융합 엔진이 실패했고 초안도 검증·현실성 관문을 통과하지 못했다(발행 보류)",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-flash-lite-latest",
+          "ms": 2497
+        },
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 2590
+        }
+      ]
+    },
     {
       "at": "2026-12-29T05:11:23+09:00",
       "ok": true,
@@ -438,28 +466,6 @@
           "provider": "Google",
           "model": "gemini-3.5-flash-lite",
           "ms": 1508
-        }
-      ]
-    },
-    {
-      "at": "2026-12-28T02:55:30+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
-      "pool_count": 10,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 95,
-      "reality_score": null,
-      "ms": 11632,
-      "chars": 1444,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 1650
         }
       ]
     }

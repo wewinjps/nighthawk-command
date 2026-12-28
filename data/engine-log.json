@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T05:10:57+09:00",
+  "updated_at": "2026-12-29T05:23:01+09:00",
   "items": [
+    {
+      "at": "2026-12-29T05:23:01+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 372,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-29T05:23:00+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 2590,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-29T05:23:00+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": true,
+      "ms": 2259,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-29T05:22:58+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 238,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-29T05:10:57+09:00",
       "engine": "gemini-flash-lite-latest",
@@ -3564,42 +3600,6 @@
       "ms": 25824,
       "err": "빈 응답(reasoning만 소모)",
       "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T15:40:41+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 3597,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T15:40:19+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 5700,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T15:30:49+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": false,
-      "ms": 6755,
-      "err": "현실성 미달:overpromise",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T15:30:36+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 4571,
-      "err": "",
-      "quality": "ok",
       "stage": "gen"
     }
   ]

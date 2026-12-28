@@ -26,17 +26,17 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 273,
-    "fail": 1362,
-    "avg_ms": 2153,
-    "last_ok_at": "2026-12-29T05:10:35+09:00",
+    "ok": 274,
+    "fail": 1363,
+    "avg_ms": 2154,
+    "last_ok_at": "2026-12-29T05:23:00+09:00",
     "success_rate": 0.167,
-    "last_at": "2026-12-29T05:10:49+09:00",
-    "last_error": "너무 짧음(506자)",
-    "quality": "너무 짧음(506자)",
-    "resolved_error": "너무 짧음(334자)",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2026-12-27T23:21:12+09:00"
+    "last_at": "2026-12-29T05:23:01+09:00",
+    "last_error": "",
+    "quality": "ok",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-29T05:23:01+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -77,14 +77,14 @@
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1436,
-    "fail": 324,
-    "avg_ms": 3085,
-    "last_ok_at": "2026-12-29T05:10:57+09:00",
+    "ok": 1437,
+    "fail": 325,
+    "avg_ms": 3084,
+    "last_ok_at": "2026-12-29T05:23:00+09:00",
     "success_rate": 0.816,
-    "last_at": "2026-12-29T05:10:57+09:00",
+    "last_at": "2026-12-29T05:23:00+09:00",
     "last_error": "",
-    "resolved_error": "너무 짧음(407자)",
+    "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
     "quality": "ok",
     "resolved_at": "2026-12-26T14:34:16+09:00"
