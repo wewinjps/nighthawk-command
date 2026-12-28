@@ -1075,6 +1075,14 @@ def _judge_candidates(exclude: tuple = ()) -> list[dict]:
             continue
         if e.get("noncommercial") and os.environ.get("NH_COHERE_COMMERCIAL", "0") != "1":
             continue
+        # 2026-12-29: 영구 격리(404/402/410)·제공사 일일한도 휴식 중 엔진은 검수 후보에서도 뺀다.
+        #   order_engines 와 달리 여기에는 이 검사가 없어, 최근 표본이 4회 미만인 죽은 모델이
+        #   검수자로 다시 불려 404·429 실패를 쌓았다(실측: openrouter-nemotron3-ultra 12-29 03:29 404 ×2,
+        #   openrouter-muse-ember 12-27 16:21 404 ×4). 게이트 기준은 그대로, 헛호출만 없앤다.
+        if engine_retired(e["key"]):
+            continue
+        if provider_held(e.get("provider", "")):
+            continue
         if _health_row(e["key"]).get("cooldown_until", 0) > time.time():
             continue
         if _demotion_active(e["key"]):
@@ -1248,7 +1256,9 @@ def ask_verified(prompt: str, *, system: str = "한국어로 간결하고 구체
     if not heavies:
         # ♻️ 모든 대형 엔진이 쿨다운(분당 한도) 중이면 빈손으로 돌려보내지 않는다.
         #    가장 빨리 풀릴 엔진 2개로 다시 시작한다 — '엔진 없음'은 요청 누락과 같다.
-        heavies = [e for e in order_engines(include_cooling=True, purpose="content")][:2]
+        # 2026-12-29: include_cooling=True 는 retired 검사도 건너뛰므로, 영구 격리 엔진은 여기서도 뺀다.
+        heavies = [e for e in order_engines(include_cooling=True, purpose="content")
+                   if not engine_retired(e["key"])][:2]
         if heavies:
             tried_soft = [{"stage": "cooling-reopen", "engine": e["key"],
                            "note": "쿨다운 중이지만 다른 엔진이 없어 재개"} for e in heavies]
