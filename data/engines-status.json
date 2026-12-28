@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T06:21:07+09:00",
+  "updated_at": "2026-12-29T07:23:59+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -62,9 +62,9 @@
         "probe_ms": 335,
         "probe_at": "2026-12-13T07:15:11+09:00",
         "probe_ok": true,
-        "health": "쿨다운",
-        "score": -876.7,
-        "rank": 23,
+        "health": "불안정",
+        "score": -276.7,
+        "rank": 17,
         "speed_ms": 276,
         "actor": "나이트",
         "made_by": "나이트",
@@ -244,7 +244,7 @@
         "region": "미국",
         "model": "gemini-3.6-flash",
         "tier": 2,
-        "class": "light",
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -262,9 +262,9 @@
         "probe_ms": 1056,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
-        "health": "자동 강등",
-        "score": -943.8,
-        "rank": 25,
+        "health": "불안정",
+        "score": -693.8,
+        "rank": 24,
         "speed_ms": 3658,
         "actor": "나이트",
         "made_by": "나이트",
@@ -400,7 +400,7 @@
         "probe_ok": false,
         "health": "불안정",
         "score": -891.1,
-        "rank": 24,
+        "rank": 25,
         "speed_ms": 9003,
         "actor": "나이트",
         "made_by": "나이트",
@@ -466,7 +466,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -348.3,
-        "rank": 19,
+        "rank": 20,
         "speed_ms": 1269,
         "actor": "나이트",
         "made_by": "나이트",
@@ -498,7 +498,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -278.2,
-        "rank": 17,
+        "rank": 18,
         "speed_ms": 2949,
         "actor": "나이트",
         "made_by": "나이트",
@@ -530,7 +530,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -541.9,
-        "rank": 20,
+        "rank": 22,
         "speed_ms": 2170,
         "actor": "나이트",
         "made_by": "나이트",
@@ -576,7 +576,7 @@
         "region": "미국",
         "model": "nvidia/nemotron-3.5-super-vl:free",
         "tier": 2,
-        "class": "light",
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -592,9 +592,9 @@
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "자동 강등",
-        "score": -819.5,
-        "rank": 22,
+        "health": "불안정",
+        "score": -569.5,
+        "rank": 23,
         "speed_ms": 3018,
         "actor": "나이트",
         "made_by": "나이트",
@@ -608,7 +608,7 @@
         "region": "미국",
         "model": "meta/muse-ember-1.1:free",
         "tier": 2,
-        "class": "light",
+        "class": "heavy",
         "state": "연결됨",
         "key_source": "Secrets/환경변수",
         "env": [
@@ -624,8 +624,8 @@
         "probe_ms": 3388,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
-        "health": "자동 강등",
-        "score": -616.9,
+        "health": "불안정",
+        "score": -366.9,
         "rank": 21,
         "speed_ms": 2404,
         "actor": "나이트",
@@ -658,7 +658,7 @@
         "probe_ok": true,
         "health": "불안정",
         "score": -323.8,
-        "rank": 18,
+        "rank": 19,
         "speed_ms": 4859,
         "actor": "나이트",
         "made_by": "나이트",
@@ -1053,6 +1053,7 @@
     "order": [
       "groq-gptoss-20b",
       "cf-llama31-8b",
+      "groq-gptoss-safeguard",
       "gemini-flash-lite-latest",
       "gemini-35-flash-lite",
       "aurora-gateway",
@@ -1064,8 +1065,8 @@
       "openrouter-lfm3",
       "openrouter-auto-free",
       "openrouter-nemotron35-vl",
-      "gemini-gemma-4-26b",
       "gemini-36-flash",
+      "gemini-gemma-4-26b",
       "openrouter-flint",
       "gemini-flash-latest",
       "gemini-38-flash",
@@ -1085,15 +1086,15 @@
         "groq-gptoss-20b",
         "cf-llama33-70b",
         "cf-llama31-8b",
+        "groq-gptoss-safeguard",
         "openrouter-nemotron3-nano",
         "openrouter-nemotron35-lightning",
         "openrouter-lfm3",
-        "openrouter-auto-free",
         "openrouter-muse-ember",
+        "openrouter-auto-free",
         "openrouter-nemotron35-vl",
-        "groq-gptoss-safeguard",
-        "gemini-gemma-4-26b",
         "gemini-36-flash",
+        "gemini-gemma-4-26b",
         "openrouter-flint",
         "openrouter-nemotron3-ultra",
         "gemini-flash-latest",
@@ -1102,9 +1103,7 @@
         "gemini-37-flash",
         "gemini-gemma-4-31b"
       ],
-      "cooling": [
-        "groq-gptoss-safeguard"
-      ],
+      "cooling": [],
       "tiers": {
         "1": [
           "gemini-flash-lite-latest",
@@ -1112,17 +1111,17 @@
           "gemini-31-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
+          "groq-gptoss-safeguard",
           "openrouter-nemotron3-nano",
-          "openrouter-lfm3",
-          "groq-gptoss-safeguard"
+          "openrouter-lfm3"
         ],
         "2": [
           "aurora-gateway",
           "groq-gptoss-120b",
           "cf-llama33-70b",
           "openrouter-nemotron35-lightning",
-          "openrouter-auto-free",
           "openrouter-muse-ember",
+          "openrouter-auto-free",
           "openrouter-nemotron35-vl",
           "gemini-36-flash",
           "openrouter-nemotron3-ultra",
@@ -1142,6 +1141,9 @@
           "aurora-gateway",
           "groq-gptoss-120b",
           "cf-llama33-70b",
+          "openrouter-muse-ember",
+          "openrouter-nemotron35-vl",
+          "gemini-36-flash",
           "gemini-gemma-4-26b",
           "openrouter-flint",
           "openrouter-nemotron3-ultra",
@@ -1156,26 +1158,23 @@
           "gemini-31-flash-lite",
           "groq-gptoss-20b",
           "cf-llama31-8b",
+          "groq-gptoss-safeguard",
           "openrouter-nemotron3-nano",
           "openrouter-nemotron35-lightning",
           "openrouter-lfm3",
           "openrouter-auto-free",
-          "openrouter-muse-ember",
-          "openrouter-nemotron35-vl",
-          "groq-gptoss-safeguard",
-          "gemini-36-flash",
           "groq-allam-2-7b"
         ],
         "rule": "본문·기획·최종검수 = 대형(heavy)만 / 요약·태그·분류·보조 = 경량(light) 병렬 / 발행은 다른 대형 엔진의 100점 교차검증 통과분만",
-        "heavy_count": 10,
-        "light_count": 14
+        "heavy_count": 13,
+        "light_count": 11
       },
       "fastest": {
         "key": "cf-llama31-8b",
         "ms": 284
       },
       "avg_success_rate": 0.24,
-      "healthy": 18,
+      "healthy": 22,
       "live": 24,
       "top5": [
         {
@@ -1213,7 +1212,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-29T06:21:07+09:00",
+    "updated_at": "2026-12-29T07:23:59+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1253,7 +1252,7 @@
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
     "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "heavy_brains": 12,
+    "heavy_brains": 14,
     "providers": [
       "Aurora",
       "Cloudflare",
@@ -1301,7 +1300,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-29T00:32:28+09:00",
+    "updated_at": "2026-12-29T07:23:59+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1311,48 +1310,48 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 0,
-      "amazon_business": 0,
-      "amazon_selfhelp": 20,
+      "amazon_books": 20,
+      "amazon_business": 20,
+      "amazon_selfhelp": 0,
       "amazon_cooking": 0,
-      "amazon_ai": 0
+      "amazon_ai": 20
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 21,
+        "count": 24,
         "rank": 1
-      },
-      {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
-        "count": 7,
-        "rank": 2
-      },
-      {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 0,
-        "rank": 3
-      },
-      {
-        "id": "productivity",
-        "ko": "생산성·시간관리",
-        "count": 0,
-        "rank": 4
       },
       {
         "id": "business",
         "ko": "사업·마케팅",
-        "count": 0,
-        "rank": 5
+        "count": 6,
+        "rank": 2
       },
       {
         "id": "ai",
         "ko": "AI·프롬프트",
-        "count": 0,
+        "count": 5,
+        "rank": 3
+      },
+      {
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
+        "count": 2,
+        "rank": 4
+      },
+      {
+        "id": "money",
+        "ko": "돈·재테크",
+        "count": 1,
+        "rank": 5
+      },
+      {
+        "id": "kids",
+        "ko": "육아·아이",
+        "count": 1,
         "rank": 6
       }
     ],
@@ -1375,7 +1374,7 @@
       },
       {
         "rank": 3,
-        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "title": "Switzy",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1391,7 +1390,7 @@
       },
       {
         "rank": 5,
-        "title": "Switzy",
+        "title": "American Hagwon",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1399,22 +1398,6 @@
       },
       {
         "rank": 6,
-        "title": "May We Feed the King",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 7,
-        "title": "The Calamity Club",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 8,
         "title": "Every Little Lie",
         "source": "Apple Books 유료 GB",
         "themes": [
@@ -1422,8 +1405,24 @@
         ]
       },
       {
+        "rank": 7,
+        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 8,
+        "title": "May We Feed the King",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
         "rank": 9,
-        "title": "Mad Mabel",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1431,7 +1430,7 @@
       },
       {
         "rank": 10,
-        "title": "Everything was Beautiful and Nothing Hurt",
+        "title": "Harry Potter and the Philosopher's Stone (Enhanced Edition)",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1441,7 +1440,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-29T06:21:07+09:00",
+    "at": "2026-12-29T07:23:59+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
