@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T03:30:14+09:00",
+ "updated_at": "2026-12-29T04:34:20+09:00",
  "run": {
-  "id": "52357380049",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52357380049",
+  "id": "52368979270",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52368979270",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -16,38 +16,52 @@
   "picked": 1,
   "attempted": 1,
   "repaired": 1,
-  "promoted": 1,
-  "still_open": 0,
+  "promoted": 0,
+  "still_open": 1,
   "closed": 40
  },
  "attempts": [
   {
-   "id": "pp-20261229-0208-coup-0-12290326",
-   "title": "큐큣토 클리어 주방세제 녹차 향 리필용, 1.25L, 2개 — 1L당 단가(총 용량÷가격)부터 확인하는 구매 기준 3가지",
+   "id": "pp-20261229-0272-affi-0-12290432",
+   "title": "선크림 SPF50+ — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 100,
+   "after": 88,
    "retries": 1,
-   "outcome": "승격(100점)",
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-flash-lite-latest · 비판 aurora-gateway · 검증 gemini-31-flash-lite · 95→95"
+    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 gemini-flash-lite-latest · 검증 — · 93→—"
    ],
-   "missing": [],
+   "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
-    "draft_engine": "gemini-flash-lite-latest",
-    "critic_engine": "aurora-gateway",
-    "verifier": "gemini-31-flash-lite",
-    "score_draft": 95,
-    "score_after": 95,
-    "gain": 0,
+    "draft_engine": "groq-gptoss-120b",
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": null,
+    "score_draft": 93,
+    "score_after": null,
+    "gain": null,
     "revised": true,
-    "ms": 23964
+    "ms": 51599
    }
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "pp-20261229-0272-affi-0-12290432",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261226-0446-affi-0-12260149",
@@ -441,7 +455,8 @@
   "pp-20261228-0124-affi-0-12280202": 5,
   "pp-20261228-0116-grow-0-12280154": 2,
   "pp-20261229-0032-coup-0-12290031": 2,
-  "pp-20261229-0208-coup-0-12290326": 1
+  "pp-20261229-0208-coup-0-12290326": 1,
+  "pp-20261229-0272-affi-0-12290432": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -455,9 +470,9 @@
    "last": "2026-12-27T00:04:28+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 135,
+   "count": 136,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-29T01:35:55+09:00"
+   "last": "2026-12-29T04:34:20+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 70,
@@ -505,5 +520,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 24.0
+ "secs": 51.6
 }
