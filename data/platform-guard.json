@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T02:01:14+09:00",
+ "updated_at": "2026-12-30T02:56:58+09:00",
  "day": "2026-12-30",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
@@ -177,12 +177,12 @@
    "label": "인스타그램(릴스)",
    "daily": 3,
    "gap_min": 120,
-   "used": 1,
-   "remain": 2,
+   "used": 2,
+   "remain": 1,
    "queued": 0,
    "queue_cap": 6,
-   "next_at": "02:04",
-   "blocked": "간격 대기 — 02:04 이후 가능(최소 120분)",
+   "next_at": "04:10",
+   "blocked": "인스타그램(릴스) 다른 레인 오늘 몫 도달(2/2건) — coupang_reel 몫 1건은 남긴다(쿠팡 릴스가 올라갈 자리)",
    "paused": false,
    "paused_reason": "",
    "lane_caps": {
@@ -527,7 +527,7 @@
   {
    "key": "commerce",
    "name": "🛒 쿠팡·해외제휴·광고",
-   "queued": 1
+   "queued": 0
   },
   {
    "key": "digital",
@@ -549,7 +549,7 @@
    "name": "나이트호크",
    "emoji": "🛰",
    "channels": 11,
-   "used": 2,
+   "used": 3,
    "daily": 32
   },
   {
@@ -571,12 +571,12 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
-  "done": 1,
+  "pending": 0,
+  "done": 2,
   "archived": 2776,
   "archived_this_run": 0
  },
- "today_used": 3,
+ "today_used": 4,
  "today_cap": 59,
  "channels": 23,
  "paused_channels": [
@@ -587,6 +587,12 @@
  "paused_note": "telegraph 일회성 덤프 중단(0건/일) — 2026-12-24 대표 승인 · cloudflare_pages·devto 0건/일 중단(2026-12-27 #72281 빈 템플릿 헛발행 중지, 완제품 승인 전 0건)",
  "admin_used": 0,
  "log": [
+  {
+   "at": "2026-12-30T02:10:47+09:00",
+   "key": "instagram",
+   "id": "coupang-reel:08",
+   "url": "https://www.instagram.com/reel/DhilPFkhZaO/"
+  },
   {
    "at": "2026-12-30T02:00:52+09:00",
    "key": "devto",
@@ -652,12 +658,6 @@
    "key": "youtube",
    "id": "coupang-reel:10",
    "url": "https://youtu.be/MMEMToaYdKQ"
-  },
-  {
-   "at": "2026-12-29T00:12:03+09:00",
-   "key": "instagram",
-   "id": "omni-ytc-elysian-ely-04-hed2emvk4bo",
-   "url": "https://www.instagram.com/reel/Dhfy0NQBQQf/"
   }
  ]
 }
