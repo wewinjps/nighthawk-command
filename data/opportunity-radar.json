@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T18:08:51+09:00",
+ "generated_at": "2026-12-29T19:09:10+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,20 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 168,
-  "scored": 168,
+  "scanned": 170,
+  "scored": 170,
   "top": 30,
-  "contest": 8,
-  "work": 22
+  "contest": 10,
+  "work": 20
  },
  "by_app": {
-  "새벽엔진": 5,
+  "새벽엔진": 7,
   "나이트호크": 2,
-  "dawn": 15,
+  "dawn": 14,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
-  "daebbang": 4
+  "daebbang": 3
  },
  "field_remaining": {
   "daebbang": 0,
@@ -140,6 +140,26 @@
    "score": 78
   },
   {
+   "id": "jciaff-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "JCIAFF 2027 — 제2회 일중 국제 애니메이션 AI 영화제 (JPY 3,700,000)",
+   "category": "contest",
+   "deadline_iso": "2027-02-28T23:59:00+09:00",
+   "value": 34410000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 34,410,000원 · 마감 2027-02-28",
+   "action": "대표 승인 후(12/30 04:00 KST 크레딧 복구): JCG 무료 가입(등록 이메일) → 작품별 응모 폼(Short-Short 1부문·프리미어=プレミアではない·영상 업로드·AI 신고) → 2027-02-28 23:59 KST 마감. 후보: THE_NIGHT_THE_GUARDIANS",
+   "risk": "",
+   "score": 78
+  },
+  {
    "id": "DW-09",
    "kind": "work",
    "app": "dawn",
@@ -200,6 +220,26 @@
    "action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-0",
    "risk": "",
    "score": 78
+  },
+  {
+   "id": "coinstats-api-hackathon-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "CoinStats API Hackathon 2027 — 암호화폐 데이터 API 해커톤 ($500 USDC×4 + Business 1년)",
+   "category": "contest",
+   "deadline_iso": "2027-02-16T08:59:00+09:00",
+   "value": 2800000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 2,800,000원 · 마감 2027-02-16",
+   "action": "12/30 04:00 KST 크레딧 복구 후 대표 승인 시: 공식 해커톤 페이지에서 선착순 500 무료 등록(Full name·등록 이메일·GitHub 사용자명·X handle·Country South Korea·트랙 01 관심 체크) → 같은 이메일로 openapi.coinstats.",
+   "risk": "",
+   "score": 73
   },
   {
    "id": "redbutton-boardgame-2027",
@@ -638,50 +678,6 @@
    "risk": "1위·최저가·무제한 표현 금지",
    "needs_signup": "무료가입",
    "score": 61
-  },
-  {
-   "id": "DW-21",
-   "kind": "work",
-   "app": "dawn",
-   "title": "입찰·지원사업 공고 스캔 → B2B 리드 후보 10건(data/b2b-leads.json)",
-   "category": "growth",
-   "deadline_iso": "",
-   "value": 300000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 12,
-    "automation": 14,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "B2B 제안 → 수주 · 단가/수수료 제안 1건 성사 시 ₩300,000~ (외주 단가 기준)",
-   "action": "나라장터·기업마당 공개 목록에서 우리 역량과 맞는 공고 10건 확인 → 기관명·공고번호·마감·요구사항만 DB에 기록",
-   "risk": "확인 안 된 업체·담당자 정보 기재 금지 · 메일·전화 발송 금지(초안까지만)",
-   "needs_signup": "없음",
-   "score": 61
-  },
-  {
-   "id": "DB-16",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "자격증·시험 요약 노트(자체 정리)",
-   "category": "ebook",
-   "deadline_iso": "",
-   "value": 7900.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 16,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "요약 노트 판매 · 단가/수수료 ₩7,900 · 크티 14.68% / 유페이퍼 70%",
-   "action": "공개 범위 확인 후 과목 1개 요약 40p 작성 → 크티 등록",
-   "risk": "기출·교재 원문 인용 0건",
-   "needs_signup": "무료가입",
-   "score": 61
   }
  ],
  "top_ids": [
@@ -690,9 +686,11 @@
   "sbs-foundation-script-2027",
   "visionpsy-hackathon-2027",
   "drivendata-ai-social-science-prediction-league-2027",
+  "jciaff-2027",
   "DW-09",
   "qynari-story-competition-2027",
   "doridang-content-contest-2027",
+  "coinstats-api-hackathon-2027",
   "redbutton-boardgame-2027",
   "NH-30",
   "DW-10",
@@ -712,9 +710,7 @@
   "DB-06",
   "DW-05",
   "DW-11",
-  "DW-18",
-  "DW-21",
-  "DB-16"
+  "DW-18"
  ],
- "updated_at": "2026-12-29T18:08:51+09:00"
+ "updated_at": "2026-12-29T19:09:10+09:00"
 }
