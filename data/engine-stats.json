@@ -1,13 +1,13 @@
 {
   "groq-gptoss-20b": {
-    "ok": 229,
-    "fail": 1657,
-    "avg_ms": 1017,
-    "last_at": "2026-12-29T01:35:01+09:00",
-    "quality": "ok",
-    "last_ok_at": "2026-12-29T01:35:01+09:00",
-    "success_rate": 0.121,
-    "last_error": "",
+    "ok": 230,
+    "fail": 1659,
+    "avg_ms": 1018,
+    "last_at": "2026-12-30T00:02:33+09:00",
+    "quality": "너무 짧음(488자)",
+    "last_ok_at": "2026-12-30T00:02:25+09:00",
+    "success_rate": 0.122,
+    "last_error": "너무 짧음(488자)",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-27T23:21:01+09:00"
@@ -289,16 +289,17 @@
     "resolved": "이후 호출 성공"
   },
   "cf-llama31-8b": {
-    "ok": 2,
+    "ok": 3,
     "fail": 12,
-    "avg_ms": 284,
-    "last_ok_at": "2026-12-21T01:15:45+09:00",
-    "success_rate": 0.143,
-    "last_at": "2026-12-29T05:10:48+09:00",
-    "last_error": "JSON 아님",
-    "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily ",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-27T20:20:23+09:00"
+    "avg_ms": 1265,
+    "last_ok_at": "2026-12-30T00:02:23+09:00",
+    "success_rate": 0.2,
+    "last_at": "2026-12-30T00:02:23+09:00",
+    "last_error": "",
+    "resolved_error": "JSON 아님",
+    "resolved": "이후 호출 성공",
+    "resolved_at": "2026-12-27T20:20:23+09:00",
+    "quality": "ok"
   },
   "cf-llama33-70b": {
     "ok": 6,
