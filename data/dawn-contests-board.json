@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T22:09:18+09:00",
+ "updated_at": "2026-12-29T22:19:39+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 84,
-  "priority": 10,
+  "total": 86,
+  "priority": 12,
   "awaiting_approval": 3,
-  "ready_for_creation": 5,
+  "ready_for_creation": 7,
   "blocked": 10,
   "done": 64,
   "by_status": {
    "submitted": 62,
-   "ready_for_creation": 5,
+   "ready_for_creation": 7,
    "submitted_partial": 2,
    "blocked_identity": 7,
    "blocked_account": 2,
@@ -58,8 +58,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 8,
-   "ready_for_creation": 5,
+   "assigned": 10,
+   "ready_for_creation": 7,
    "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
@@ -78,8 +78,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 9,
-   "ready_for_creation": 5,
+   "assigned": 11,
+   "ready_for_creation": 7,
    "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
@@ -95,7 +95,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-29T22:09:18+09:00",
+ "generated_at": "2026-12-29T22:19:39+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -392,6 +392,27 @@
    "focus_selected": false
   },
   {
+   "id": "zindi-telcoretrieve-2027",
+   "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금 + MWC 바르셀로나 (헤드라인 €25,000)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-14T07:25:00+09:00",
+   "d_day": "D-16",
+   "prize_krw": 28600000,
+   "prize_text": "헤드라인 €25,000. 현금 €20,000 — 1위 €8,000 + MWC Barcelona Leader Pass(€2,000 상당) + 체류·항공 최대 €1,500(대표 1인) · 2위 €5,000 + 패스 + 최대 €1,500 · 3위 €3,500 + 패스 + 최대 €1,500 · 4위 €2,000 · 5위 €1,500. ECB 2026-12-28 €1=1,430.08원 기준 현금 €20,000 ≈ 2,860만 원(패스·체류비 제외). Zindi 원문은 각 상금을 '€8,000 USD'처럼 통화 표기를 혼용",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록은 이미 완료 → ① 기존 v2 파이프라인·Colab 노트북(`deliverables/contests/2027-01-14-zindi-telcoretrieve/`)을 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 실행해 Gemma 3n E4B-it 실제 답변 생성 → 정확도·TE 실측(현재 CPU dryrun만 완료·정확도 미측정) ② 01-08 비공개 200문항 공개 전 Phase 1 제출(2회/일·총 40회, 보수적 컷오프 01-06 23:59 KST) ③ 01-08~01-13 비공개 200문항 8회 한도 제출 → top 10 시 48시간 내 코드 제출(01-15~31 코드리뷰·결과 01-31). ⚠️ 공식 임베더 OTel-Embedding-600M·리랭커 OTel-Reranker-0.6B 는 Qwen3(알리바바) 파생 → 중국계 모델 금지 원칙상 사용 불가. 중국계 0% 경로는 Gemma 3n E4B-it + BM25/휴리스틱(기존 v2 fast 프로파일)뿐 — 대표 결정 필요. ⛔ 승인 전 제출 금지",
+   "packet": "deliverables/contests/zindi-telcoretrieve-2026/",
+   "award_score": 78.9,
+   "award_grade": "A",
+   "focus_selected": false
+  },
+  {
    "id": "qynari-story-competition-2027",
    "title": "Qynari Story Competition 2027 — 인터랙티브 분기 스토리 ($12,500)",
    "status": "ready_for_creation",
@@ -409,6 +430,27 @@
    "next_action": "12/30 04:00 KST 크레딧 복구 후: P1 Qynari 무료 계정(wewinjps@gmail.com·Haebom Studio)·에디터 실측 → P2 텍스트 스켈레톤(변수 7·노드 55~65) → P3 스틸 24컷(0원 무료 툴) → P4 자유입력 3장면(P1·P2·P3) → P5 독립 심사 90+ → 01/18~01/22 대표 승인 후 public 전환(자동 응모 §4.2) → 01/26 D-7 동결 → 2027-02-02 08:59 KST 마감. ⛔ 승인 전 public 게시·공유·메일 금지",
    "packet": "deliverables/contests/qynari-story-competition-2027/",
    "award_score": 82.3,
+   "award_grade": "S",
+   "focus_selected": false
+  },
+  {
+   "id": "zindi-amd-physical-ai-safety-2027",
+   "title": "Zindi AMD Global Physical AI Behavioral Safety Challenge ($10,000)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-02-15T08:29:00+09:00",
+   "d_day": "D-48",
+   "prize_krw": 14000000,
+   "prize_text": "$10,000 — 1위 $5,000 · 2위 $3,000 · 3위 $2,000 (현금, Phase 2 최종순위) · Zindi 포인트 10,000 · 환율 1,400원/$ 가정",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`) 있음 → AMD 대회 Join(무료·1클릭) → ① AMD AI Developer Program 무료 가입(AMD 계정 필요) → Member Perks 에서 Developer Cloud $100 크레딧 신청 ② ROCm Certified Associate 5모듈+시험(30문항·80%) → Credly 공개 배지 링크를 Zindi Learn 코스에 등록 ③ Phase 1: Habitat-Sim 0.3.3(Python 3.9·EGL)으로 864+ 에피소드 RGB-D 생성 → 베이스라인 학습·제출(02-14 18:29 UTC 마감·보수적 02-14 23:59 KST) ④ 상위 40팀 시 48시간 내 코드 제출 → Phase 2(02-14~03-14). ⛔ 승인 전 가입·제출 금지",
+   "packet": "deliverables/contests/zindi-amd-physical-ai-2027/",
+   "award_score": 81.6,
    "award_grade": "S",
    "focus_selected": false
   },
@@ -524,12 +566,34 @@
     "deprioritized": true
    },
    {
+    "id": "zindi-amd-physical-ai-safety-2027",
+    "title": "Zindi AMD Global Physical AI Behavioral Safety Challenge ($10,000)",
+    "award_score": 81.6,
+    "grade": "S",
+    "deadline_iso": "2027-02-15T08:29:00+09:00",
+    "prize_krw": 14000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "doridang-content-contest-2027",
     "title": "닭도리탕은 도리당 콘텐츠 공모전 (주식회사 도리당) — 「한 그릇이면, 소중한 사람이 가까워집니다」",
     "award_score": 80.2,
     "grade": "S",
     "deadline_iso": "2027-01-31T23:59:00+09:00",
     "prize_krw": 5000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "zindi-telcoretrieve-2027",
+    "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금",
+    "award_score": 78.9,
+    "grade": "A",
+    "deadline_iso": "2027-01-14T07:25:00+09:00",
+    "prize_krw": 28600000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -590,7 +654,7 @@
     "deprioritized": true
    }
   ],
-  "total": 10,
+  "total": 12,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
