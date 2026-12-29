@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T18:08:51+09:00",
+ "updated_at": "2026-12-29T18:47:51+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
-  "total": 82,
-  "priority": 8,
+  "total": 84,
+  "priority": 10,
   "awaiting_approval": 3,
-  "ready_for_creation": 3,
+  "ready_for_creation": 5,
   "blocked": 10,
   "done": 64,
   "by_status": {
    "submitted": 62,
-   "ready_for_creation": 3,
+   "ready_for_creation": 5,
    "submitted_partial": 2,
    "blocked_identity": 7,
    "blocked_account": 2,
@@ -58,8 +58,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 6,
-   "ready_for_creation": 3,
+   "assigned": 8,
+   "ready_for_creation": 5,
    "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
@@ -78,8 +78,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 7,
-   "ready_for_creation": 3,
+   "assigned": 9,
+   "ready_for_creation": 5,
    "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
@@ -95,7 +95,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-29T18:08:51+09:00",
+ "generated_at": "2026-12-29T18:47:51+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -410,6 +410,48 @@
    "packet": "deliverables/contests/qynari-story-competition-2027/",
    "award_score": 82.3,
    "award_grade": "S",
+   "focus_selected": false
+  },
+  {
+   "id": "coinstats-api-hackathon-2027",
+   "title": "CoinStats API Hackathon 2027 — 암호화폐 데이터 API 해커톤 ($500 USDC×4 + Business 1년)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-02-16T08:59:00+09:00",
+   "d_day": "D-49",
+   "prize_krw": 2800000,
+   "prize_text": "$500 USDC × 4트랙 각 우승 1명 = 현금 $2,000(약 280만 원) + 트랙별 CoinStats API Business 플랜 1년(80M 크레딧/월·100 req/s·정가 $11,988/년 ×4 = $47,952). CoinStats는 총상금 $50K로 표기(현금+플랜 가치). USDC 지급 · 환율 1,400원/$ 가정",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "12/30 04:00 KST 크레딧 복구 후 대표 승인 시: 공식 해커톤 페이지에서 선착순 500 무료 등록(Full name·등록 이메일·GitHub 사용자명·X handle·Country South Korea·트랙 01 관심 체크) → 같은 이메일로 openapi.coinstats.app에서 API 키 생성(잔여 207개, 12-29 18:36 KST 실측) → 2027-01-19 00:00 UTC 이후 신규 공개 저장소로 WALLET BRIEF 빌드(툴 5개) → 02-16 08:59 KST 제출. ⛔ 승인 전 등록·저장소 공개·제출 금지",
+   "packet": "deliverables/contests/coinstats-api-hackathon-2027/",
+   "award_score": 76.4,
+   "award_grade": "A",
+   "focus_selected": false
+  },
+  {
+   "id": "jciaff-2027",
+   "title": "JCIAFF 2027 — 제2회 일중 국제 애니메이션 AI 영화제 (JPY 3,700,000)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-02-28T23:59:00+09:00",
+   "d_day": "D-61",
+   "prize_krw": 34410000,
+   "prize_text": "총 JPY 3,700,000 (공식 4부문 GP+준GP 합계 실측) — Feature GP ¥1,000,000/준GP ¥300,000 · Short GP ¥500,000/준GP ¥200,000 · Short-Short GP ¥1,000,000/준GP ¥300,000 · Under 1 min GP ¥300,000/준GP ¥100,000 · 환율 9.3원/JPY 가정 = 약 3,441만 원 (브리프 초기 4,400,000은 원문 미확인 → 3,700,000 정정)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "대표 승인 후(12/30 04:00 KST 크레딧 복구): JCG 무료 가입(등록 이메일) → 작품별 응모 폼(Short-Short 1부문·프리미어=プレミアではない·영상 업로드·AI 신고) → 2027-02-28 23:59 KST 마감. 후보: THE_NIGHT_THE_GUARDIANS_DANCED_OMNI_1080p(3:27) · THE_LANTERN_FERRY_1080p(3:12) · SUBI-SORI_1080p_clean(4:57). 응모 전 募集要項 업로드 규격·타 대회 재출품 제한 재확인. ⛔ 승인 전 가입·응모·게시 금지",
+   "packet": "deliverables/contests/jciaff-2027/",
+   "award_score": 84.5,
+   "award_grade": "S",
    "focus_selected": true
   },
   {
@@ -449,15 +491,27 @@
     "selected": true
    },
    {
+    "id": "jciaff-2027",
+    "title": "JCIAFF 2027 — 제2회 일중 국제 애니메이션 AI 영화제 (JPY 3,700,000)",
+    "award_score": 84.5,
+    "grade": "S",
+    "deadline_iso": "2027-02-28T23:59:00+09:00",
+    "prize_krw": 34410000,
+    "focus_rank": 2,
+    "selected": true
+   },
+   {
     "id": "drivendata-ai-social-science-prediction-league-2027",
     "title": "AI & Social Science Prediction League (DrivenData) — 사회과학 RCT 결과 확률예측 리그",
     "award_score": 84.0,
     "grade": "S",
     "deadline_iso": "2027-03-02T08:59:59+09:00",
     "prize_krw": 675000000,
-    "focus_rank": 2,
+    "focus_rank": 3,
     "selected": true
-   },
+   }
+  ],
+  "deprioritized": [
    {
     "id": "qynari-story-competition-2027",
     "title": "Qynari Story Competition 2027 — 인터랙티브 분기 스토리 ($12,500)",
@@ -465,11 +519,10 @@
     "grade": "S",
     "deadline_iso": "2027-02-02T08:59:00+09:00",
     "prize_krw": 17500000,
-    "focus_rank": 3,
-    "selected": true
-   }
-  ],
-  "deprioritized": [
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
    {
     "id": "doridang-content-contest-2027",
     "title": "닭도리탕은 도리당 콘텐츠 공모전 (주식회사 도리당) — 「한 그릇이면, 소중한 사람이 가까워집니다」",
@@ -477,6 +530,17 @@
     "grade": "S",
     "deadline_iso": "2027-01-31T23:59:00+09:00",
     "prize_krw": 5000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "coinstats-api-hackathon-2027",
+    "title": "CoinStats API Hackathon 2027 — 암호화폐 데이터 API 해커톤 ($500 USDC×4 + Business 1년)",
+    "award_score": 76.4,
+    "grade": "A",
+    "deadline_iso": "2027-02-16T08:59:00+09:00",
+    "prize_krw": 2800000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -526,7 +590,7 @@
     "deprioritized": true
    }
   ],
-  "total": 8,
+  "total": 10,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
