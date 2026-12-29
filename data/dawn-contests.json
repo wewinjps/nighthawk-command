@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T22:19:39+09:00",
+ "updated_at": "2026-12-29T22:23:01+09:00",
  "by": "피클(서브에이전트) — 2026-12-29 KST: 대표 카드 [둘 다 부활] 결정 반영 — Zindi TelcoRetrieve Challenge(€25,000)·AMD Global Physical AI Behavioral Safety Challenge($10,000) excluded→items 부활, 규정 실측·실행성 검토 패키지 등록(제작 착수·대표 승인 대기)",
  "window": {
   "from": "2026-12-16",
@@ -4195,8 +4195,8 @@
    "ai_policy": "AI 코딩 어시스턴트는 개발 중에만 허용(제출 파이프라인에 포함·호출 금지) · 제출 파이프라인은 오픈소스 도구 + 허용 모델만(Gemma 3n E4B-it 생성기 · otel-0.6b 임베더 · otel-reranker-0.6b 리랭커), 추가 학습 모델 금지, BM25·휴리스틱 등 비모델 구성요소 허용 · AutoML 금지 · 유료 서비스·외부 API 금지 · 생성기·임베더 파인튜닝 허용(같은 베이스, 리랭커 불가, 어댑터 제출) · 공개 평가 문항으로 파인튜닝 금지 · 합성 학습데이터는 제공 Rel-19 문서에서 생성(오픈웨이트 모델 사용 가능)",
    "verified": "2026-12-29 22:10~22:20 KST web_fetch·curl 원문 실측: Zindi 대회 Rules·Data·Leaderboard·토론 36156(조직위 업데이트 1~12)·37527, GitHub Znbne/telco-retrieve README·docs/challenge/README.md, HuggingFace 모델 카드(OTel-Embedding-600M·OTel-Reranker-0.6B), Zindi 가입 페이지. 확인: 상금 현금 €20,000(1위 8,000·2위 5,000·3위 3,500·4위 2,000·5위 1,500)+상위 3팀 MWC 패스·최대 €1,500 체류비, 참가비 0원, 팀 최대 3인, 점수 0.7×정확도+0.3×토큰효율(B=850토큰/문항, 상한 4,096토큰), 최소 정확도 80%(미달 시 top 10 부적격), 100+200문항, 2회/일·Phase1 40회·Phase2 8회, 코드리뷰 15~31 Jan(AMD GPU), 결과 31 Jan. 미확인: 코드리뷰 재실행의 max_new_tokens·파서·수치 정밀도·허용 오차(조직위 확인 중), 입력 프롬프트 최소화 편법(토큰 효율 99.9%대) 처리 방침(질문 11-18 이후 미답변)",
    "feasibility": {
-    "verdict": "부활 완료·제한적 도전 가능 — Phase 1 참가·제출은 0원으로 가능하나 상금권(상위 5) 확률은 낮음. '중국계 모델 금지' 원칙 때문에 공식 임베더·리랭커를 못 쓰면 정확도 80% 문턱이 최대 관문.",
-    "chinese_model_check": "⚠️ 공식 고정 모델 3개 중 임베더 OTel-Embedding-600M 은 Qwen/Qwen3-Embedding-0.6B(알리바바) 파인튜닝, 리랭커 OTel-Reranker-0.6B 는 Qwen/Qwen3-0.6B 파인튜닝(HF 카드 base_model 실측). 생성기 Gemma 3n E4B-it(Google)만 비중국계. 추가 학습 모델 금지 규정 때문에 비중국계 대체 임베더도 불가 → 중국계 0% 경로는 Gemma 3n E4B-it + BM25/휴리스틱뿐.",
+    "verdict": "부활 완료 · 대표 결정 #78304([Gemma 3n + BM25만]) 확정 — 0원으로 Phase 1 참가·제출 가능. OTel 임베더·리랭커(Qwen3 파생) 미사용, Gemma 3n E4B-it 단독 + 초경량 BM25/휴리스틱으로만 진행해 TE 93~99.9% 구간(문항당 ≤약 60토큰)을 노린다. 관문은 정확도 80%(미실측)이며 상금권 확률은 낮음.",
+    "chinese_model_check": "대표 결정으로 OTel-Embedding-600M(Qwen/Qwen3-Embedding-0.6B 파생)·OTel-Reranker-0.6B(Qwen/Qwen3-0.6B 파생) 모두 미사용 확정. 허용 경로는 google/gemma-3n-E4B-it(Google) + BM25/휴리스틱뿐 — 중국계 모델 0%.",
     "compute": "로컬 GPU 0대(4 vCPU·torch 2.6.0+cpu). 0원 옵션은 Kaggle Notebooks(T4×2 16GB·주 30시간)·Colab 무료 T4·CPU llama.cpp 소형 프롬프트 추론. 프롬프트가 문항+선택지(약 41토큰)로 작으면 CPU 추론도 시도 가능.",
     "leaderboard_read": "1737명 참가·833명 활성. 공개 리더보드 상위 50명 전원 정확도 1.0, 토큰 효율 93~99.9%(1위 0.99965). 토큰 효율 93.5% ≈ 문항당 프롬프트 59토큰 → 검색 문맥을 거의 안 넣고 문항+선택지만으로 Gemma 3n 이 답하는 구도. 검색을 넣으면(문맥 ~900토큰) 토큰효율 ~48%로 점수가 0.85 아래로 떨어짐. 2026-12-25 자체 0원 v2 파이프라인 실측(fast 176.8토큰·TE 82.78% / balanced 325.9·72.29% / high-acc 444.8·65.65%, 형식 위반 0건)은 있으나 Gemma 실제 정확도는 미측정.",
     "blockers": [
@@ -4222,17 +4222,17 @@
    "artifact": "deliverables/contests/zindi-telcoretrieve-2026/00-rules-and-feasibility.md",
    "artifact_title": "Zindi TelcoRetrieve — 규정 실측·중국계 모델 배제 경로·냉정한 현실성 평가",
    "preview": "",
-   "next_action": "대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록은 이미 완료 → ① 기존 v2 파이프라인·Colab 노트북(`deliverables/contests/2027-01-14-zindi-telcoretrieve/`)을 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 실행해 Gemma 3n E4B-it 실제 답변 생성 → 정확도·TE 실측(현재 CPU dryrun만 완료·정확도 미측정) ② 01-08 비공개 200문항 공개 전 Phase 1 제출(2회/일·총 40회, 보수적 컷오프 01-06 23:59 KST) ③ 01-08~01-13 비공개 200문항 8회 한도 제출 → top 10 시 48시간 내 코드 제출(01-15~31 코드리뷰·결과 01-31). ⚠️ 공식 임베더 OTel-Embedding-600M·리랭커 OTel-Reranker-0.6B 는 Qwen3(알리바바) 파생 → 중국계 모델 금지 원칙상 사용 불가. 중국계 0% 경로는 Gemma 3n E4B-it + BM25/휴리스틱(기존 v2 fast 프로파일)뿐 — 대표 결정 필요. ⛔ 승인 전 제출 금지",
+   "next_action": "대표 결정 #78304([Gemma 3n + BM25만]) 확정 · 대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록 완료 → ① 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 기존 v2 파이프라인(노트북)을 `--dense`·`--reranker` 없이 실행해 Gemma 3n E4B-it 실답변 생성 → 정확도 실측 ② 프롬프트 최소화로 TE 93~99.9% 구간(문항당 ≤약 60토큰) 목표: fast(평균 176.8토큰·TE 82.78%)에서 시작해 문항+선택지 압축(~41토큰·TE 95.4%)·근거 1청크 초압축 순으로 비교 ③ Phase 1 제출(2회/일·총 40회, 보수적 컷오프 01-13 23:59 KST) → 01-08 비공개 200문항 8회 한도 제출 → top 10 시 48시간 내 코드 제출(01-15~31 코드리뷰·결과 01-31 09:00). ⛔ OTel-Embedding-600M·OTel-Reranker-0.6B 사용 금지(중국계 0%) · 승인 전 제출 금지",
    "source": "https://zindi.world/competitions/telcoretrieve-challenge-unlocking-telco-knowledge",
    "github_repo": "https://github.com/Znbne/telco-retrieve",
    "verified_at": "2026-12-29T22:17:22+09:00",
-   "updated_at": "2026-12-29T22:19:39+09:00",
+   "updated_at": "2026-12-29T22:23:01+09:00",
    "owner": "캡틴 AI",
    "focus_group": "contest_3",
    "revived_at": "2026-12-29T22:17:22+09:00",
    "revived_by": "대표 카드 선택 [둘 다 부활] (2026-12-29 22:10 KST)",
    "note_excluded_before": "2026-12-20 20:55 KST 제외: 수상작 저작권 Zindi 양도 조항('agree to assign all worldwide rights of copyright ... to Zindi') → 절대요건⑥ 위반 분류. 2026-12-21 대표 #56267(비창업 공모전 저작권 양도 허용) 이후 2026-12-29 [둘 다 부활]로 복귀.",
-   "notes": "제외 당시 기록(제목 'Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU)' · 마감 2027-01-13 · €25,000)은 history[0]에 원문 그대로 보존. 재검증에서 상금은 현금 €20,000+패스·체류비, 마감은 KST 기준 2027-01-14 07:25(등록 01-07 08:59)로 정정. 2026-12-25 선행 작업 확인: Zindi 가입(`haebomstudio`)·TelcoRetrieve 참가 등록(15:14 KST)·0원 RAG v2 파이프라인 10모듈·Colab/Kaggle 노트북·Drive 비공개 번들(`deliverables/contests/2027-01-14-zindi-telcoretrieve/`) 존재, 제출 0회. 이 자료는 공식 OTel 임베더·리랭커(GPU 선택)를 포함하나 CPU fast 프로파일은 BM25+휴리스틱만 사용 → 중국계 0% 경로와 호환.",
+   "notes": "제외 당시 기록(제목 'Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU)' · 마감 2027-01-13 · €25,000)은 history[0]에 원문 그대로 보존. 재검증에서 상금은 현금 €20,000+패스·체류비, 마감은 KST 기준 2027-01-14 07:25(등록 01-07 08:59)로 정정. 2026-12-25 선행 작업 확인: Zindi 가입(`haebomstudio`)·TelcoRetrieve 참가 등록(15:14 KST)·0원 RAG v2 파이프라인 10모듈·Colab/Kaggle 노트북·Drive 비공개 번들(`deliverables/contests/2027-01-14-zindi-telcoretrieve/`) 존재, 제출 0회. 이 자료는 공식 OTel 임베더·리랭커(GPU 선택)를 포함하나 CPU fast 프로파일은 BM25+휴리스틱만 사용 → 중국계 0% 경로와 호환. 2026-12-29 22:22 KST 대표 결정 #78304 [Gemma 3n + BM25만]: 중국계 모델 0% 엄수 — OTel 임베더·리랭커 미사용, Gemma 3n E4B-it 단독 + 초경량 BM25/휴리스틱으로 TE 93~99.9% 구간 목표·80% 정확도 실측 우선.",
    "history": [
     {
      "event": "excluded",
@@ -4255,7 +4255,9 @@
     }
    ],
    "artifact_secondary": "deliverables/contests/2027-01-14-zindi-telcoretrieve/",
-   "evidence": "deliverables/contests/2027-01-14-zindi-telcoretrieve/evidence/zindi-telcoretrieve-joined-2026-12-25-151410.png"
+   "evidence": "deliverables/contests/2027-01-14-zindi-telcoretrieve/evidence/zindi-telcoretrieve-joined-2026-12-25-151410.png",
+   "user_decision_2026_12_29": "대표 결정 #78304 (2026-12-29 22:22 KST) [Gemma 3n + BM25만] — 중국계 모델 0% 원칙 엄수: OTel-Embedding-600M·OTel-Reranker-0.6B(Qwen3 파생) 미사용. google/gemma-3n-E4B-it 단독 + 초경량 BM25/휴리스틱 경로로만 진행. TE 93~99.9% 구간(문항당 프롬프트 ≤약 60토큰) 목표로 프롬프트 최소화, 80% 정확도 실측 우선.",
+   "decision": "Gemma 3n E4B-it 단독 + 초경량 BM25/휴리스틱 (OTel 임베더·리랭커 미사용, --dense·--reranker 끔)"
   },
   {
    "id": "zindi-amd-physical-ai-safety-2027",
@@ -4279,7 +4281,7 @@
    "ai_policy": "오픈소스 언어·도구만 · AutoML 금지 · 공개 프리트레인 모델만 허용(ImageNet torchvision 가중치 허용 여부는 토론 중·답변 대기) · 확률 후처리·임계값 조정으로 순위 조작 금지 · 다중 계정·비팀 코드 공유 금지 · Test 적합 금지 · 코드 리뷰로 재현성 확인",
    "verified": "2026-12-29 22:10~22:20 KST web_fetch 원문 실측: Zindi 대회 Overview·Rules(전문)·Data·Leaderboard·토론 목록(37727·37866·37915 등), AMD 블로그 'Introducing the AMD Global Physical AI Behavioral Safety Challenge'(2026-11-23), developer.amd.com ROCm Certified 페이지·ROCm Certified Developer Program Agreement v1.1, AMD Developer Cloud FAQ, AMD Developer Community(ROCm Associate 시험 후기 2026-12-24 · 경로 후기 2026-11-03), Zindi Learn AMD ROCm Associate Certification 코스. 확인: 상금 $10,000(5,000/3,000/2,000), 참가비 0원, 팀 최대 4인, 2,160 테스트 ID·9개 확률·1−평균RMSE, 공개 648(30%)/사설 1,512(70%), 제출 10회/일·200회, 상위 40팀 코드리뷰·48시간 제출, Phase 2 02-14~03-14, ROCm Associate 무료(5모듈+30문항 시험 80% 합격·재응시 가능·Credly 배지·유효 24개월), AMD Developer Cloud $100 크레딧(승인제·고수요로 최대 1주·활성화 후 30일 만료·MI300X 약 $1.99/시간≈50시간·일부 반려 사례). 미확인: 'AMD 하드웨어/소프트웨어 사용 입증'의 구체적 증빙 기준(토론 37727·37915 무답변), Zindi 단계별 시각의 원 시간대(UTC-5 환산 추정), Phase 1 마감일 블로그(01-31)와 Zindi 페이지(02-14) 불일치의 최종 기준",
    "feasibility": {
-    "verdict": "부활 완료·현실성 낮음(저확률) — 참가는 0원이지만 Phase 1 학습데이터(RGB-D 864+ 에피소드) 생성에 Habitat-Sim GPU 환경이 필요하고, 상위 40팀 진출(활성 481명) + ROCm Associate 자격(15~30시간) + AMD 사용 입증이 모두 필요. 상금권은 사실상 어려움.",
+    "verdict": "부활 완료 · 대표 결정 #78304로 우선순위 하향 — 원장은 활성 유지, 무료 ROCm Associate 과정만 참고. 현실성 낮음: Phase 1 RGB-D 864+ 에피소드 생성에 Habitat-Sim 0.3.3 GPU 환경 필요(로컬 GPU 0대), 상위 40팀 진출(활성 481명)+ROCm 자격+AMD 사용 입증 모두 필요. 3D 에피소드 작업 보류.",
     "chinese_model_check": "고정 모델 없음 · 제공 데이터는 시뮬레이션 RGB-D·텔레메트리 → torchvision/미국·유럽계 공개 가중치(ResNet 등)로 구성 가능. 중국계 모델 배제 가능.",
     "compute": "로컬 GPU 0대(4 vCPU·torch 2.6.0+cpu). Phase1TrainGenerator 는 Linux x86-64·Python 3.9·Habitat-Lab/Habitat-Sim 0.3.3·EGL 렌더러 요구(자산 별도 다운로드). 0원 옵션은 Kaggle/Colab 무료 T4에서 Habitat 세팅 시도 또는 AMD Developer Cloud $100 크레딧(승인제·MI300X 약 50시간).",
     "leaderboard_read": "1454명 참가·481명 활성. 공개 리더보드 1위 0.9128(1−평균RMSE), 16위 0.9017 — 상위권이 0.90~0.91대. 상위 40팀 컷 추정 0.89~0.90대. 상위권 다수가 'AMD ROCm CERTIFIED' 배지 보유.",
@@ -4306,16 +4308,16 @@
    "artifact": "deliverables/contests/zindi-amd-physical-ai-2027/00-rules-and-feasibility.md",
    "artifact_title": "Zindi AMD Physical AI Safety — 규정 실측·ROCm Associate 무료 여부·냉정한 현실성 평가",
    "preview": "",
-   "next_action": "대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`) 있음 → AMD 대회 Join(무료·1클릭) → ① AMD AI Developer Program 무료 가입(AMD 계정 필요) → Member Perks 에서 Developer Cloud $100 크레딧 신청 ② ROCm Certified Associate 5모듈+시험(30문항·80%) → Credly 공개 배지 링크를 Zindi Learn 코스에 등록 ③ Phase 1: Habitat-Sim 0.3.3(Python 3.9·EGL)으로 864+ 에피소드 RGB-D 생성 → 베이스라인 학습·제출(02-14 18:29 UTC 마감·보수적 02-14 23:59 KST) ④ 상위 40팀 시 48시간 내 코드 제출 → Phase 2(02-14~03-14). ⛔ 승인 전 가입·제출 금지",
+   "next_action": "우선순위 하향(대표 결정 #78304): 원장 활성 유지하되 무료 AMD ROCm Associate 과정만 참고용으로 확인 — 3D 에피소드 생성·학습 등 무거운 작업 보류. 재개 시 순서: AMD AI Developer Program 무료 가입 → ROCm Associate(무료·5모듈·30문항 80%) → Credly 배지 Zindi Learn 코스 등록 → 무료 GPU에서 Habitat-Sim 렌더 가능성 실측 → 가능할 때만 Phase 1(마감 2027-02-15 08:29 KST·보수적 02-14 23:59 KST). ⛔ 승인 전 가입·제출 금지",
    "source": "https://zindi.world/competitions/amd-global-physical-ai-safety-challenge",
    "verified_at": "2026-12-29T22:17:22+09:00",
-   "updated_at": "2026-12-29T22:19:39+09:00",
+   "updated_at": "2026-12-29T22:23:01+09:00",
    "owner": "캡틴 AI",
    "focus_group": "contest_3",
    "revived_at": "2026-12-29T22:17:22+09:00",
    "revived_by": "대표 카드 선택 [둘 다 부활] (2026-12-29 22:10 KST)",
    "note_excluded_before": "2026-12-20 20:55 KST 제외: Zindi 공통 규칙(수상작 저작권 Zindi 양도 조항) → 절대요건⑥ 위반 분류 · 마감 2027-02-20 표기. 2026-12-21 대표 #56267(비창업 공모전 저작권 양도 허용) 이후 2026-12-29 [둘 다 부활]로 복귀.",
-   "notes": "제외 당시 기록(제목 'Zindi AMD Global Physical AI Behavioral Safety Challenge' · 마감 2027-02-20 · $10,000)은 history[0]에 원문 그대로 보존. 재검증에서 마감은 KST 기준 2027-02-15 08:29(Phase 1 제출 마감)로 정정.",
+   "notes": "제외 당시 기록(제목 'Zindi AMD Global Physical AI Behavioral Safety Challenge' · 마감 2027-02-20 · $10,000)은 history[0]에 원문 그대로 보존. 재검증에서 마감은 KST 기준 2027-02-15 08:29(Phase 1 제출 마감)로 정정. 2026-12-29 22:22 KST 대표 결정 #78304: 원장 활성 유지하되 무료 ROCm Associate 과정만 참고 — 현실성 낮음·GPU 병목으로 우선순위 하향, 3D 에피소드 작업 보류.",
    "history": [
     {
      "event": "excluded",
@@ -4336,7 +4338,9 @@
      "by": "대표 카드 선택 [둘 다 부활] (2026-12-29 22:10 KST)",
      "reason": "2026-12-21 #56267 비창업 공모전 저작권 양도 허용 + 2026-12-29 22:10 대표 카드 [둘 다 부활]"
     }
-   ]
+   ],
+   "user_decision_2026_12_29": "대표 결정 #78304 (2026-12-29 22:22 KST): 원장 활성 유지하되 무료 ROCm Associate 과정만 참고 — 현실성 낮음(GPU 병목)으로 우선순위 하향, 3D 에피소드 생성 등 무리한 작업 보류.",
+   "decision": "원장 활성 유지 · 무료 ROCm Associate 과정만 참고 · 우선순위 하향(3D 에피소드 작업 보류)"
   }
  ],
  "excluded": [
