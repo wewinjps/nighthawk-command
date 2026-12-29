@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-30T05:02:55+09:00",
+ "updated_at": "2026-12-30T05:57:23+09:00",
  "today": "2026-12-30",
  "ok": true,
  "alert_count": 0,
@@ -24,7 +24,7 @@
   ],
   "ready_count": 7,
   "total_channels": 13,
-  "sent_today_total": 5
+  "sent_today_total": 7
  },
  "channels": {
   "github_pages": {
@@ -80,7 +80,7 @@
    "auto": true,
    "state": "즉시 가동(키 불필요)",
    "cap": 0,
-   "sent_today": 1,
+   "sent_today": 3,
    "last_ok_at": "2026-12-27T00:11:16+09:00",
    "last_ok_url": "https://dev.to/moneyarchivelab/junggogeorae-sagi-yebang-doneul-bonaegi-jeone-hwaginhaneun-5gaji-51pl",
    "last_try_at": "2026-12-27T00:11:16+09:00",
@@ -186,10 +186,11 @@
  },
  "contests": {
   "available": true,
-  "awaiting": 3,
-  "queue": 5,
+  "awaiting": 4,
+  "queue": 6,
   "ids": [
    "sail-ai-tx-challenge-2027",
+   "adobaro-beyond-imagination-2027",
    "sbs-foundation-script-2027",
    "visionpsy-hackathon-2027",
    "doridang-content-contest-2027",
@@ -206,6 +207,18 @@
     "d_day": "D-7",
     "packet": "deliverables/contests/sail-ai-tx-challenge-2027/",
     "next_action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인"
+   },
+   {
+    "id": "adobaro-beyond-imagination-2027",
+    "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「출근길 서울 2027」",
+    "status": "completed_awaiting_approval",
+    "assigned_to": [
+     "dawn",
+     "nighthawk"
+    ],
+    "d_day": "D-11",
+    "packet": "deliverables/contests/2027-01-10-adobaro-beyond/",
+    "next_action": "대표 승인 대기 — 완성품(29.000초·1080×1920·143.19MB, final/출근길서울2027_1080x1920_FINAL.mp4 · contact_sheet_10cuts.jpg · scorecard.md) 확인·승인 후에만 PC aigc.adobaro.com/events/submit(wewinjps@gmail.com)에서 제목·소개·사용 모델(PixVerse v6)·MP4 업로드·동의 체크 후 제출. 마감 2027-01-10 23:59 KST. ⛔ 승인 전 제출·게시 금지. (선택) 12-30 10:00 KST 출석 +200 RP 후 9컷 연속성(베이지 코트) 재생성 여지(96 RP)."
    },
    {
     "id": "sbs-foundation-script-2027",
@@ -257,24 +270,24 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2026-12-30T05:02:52+09:00",
+  "updated_at": "2026-12-30T05:57:20+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2026-12-30T05:02:55+09:00",
+   "updated_at": "2026-12-30T05:57:23+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "today_count": 5,
+   "today_count": 7,
    "today": "2026-12-30",
-   "recent_count": 77,
+   "recent_count": 79,
    "by_platform": {
     "페이스북": 30,
     "인스타그램": 21,
-    "DEV.to": 7,
+    "DEV.to": 9,
     "유튜브": 7,
     "Telegraph": 7,
     "Cloudflare Pages": 4,
@@ -284,7 +297,7 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2026-12-30T05:00:50+09:00",
+   "updated_at": "2026-12-30T05:55:23+09:00",
    "age_min": 2,
    "stale_after_min": 90,
    "stale": false,
@@ -294,7 +307,7 @@
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2026-12-30T05:00:50+09:00",
+   "updated_at": "2026-12-30T05:55:23+09:00",
    "age_min": 2,
    "stale_after_min": 90,
    "stale": false
@@ -302,7 +315,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2026-12-30T05:00:47+09:00",
+   "updated_at": "2026-12-30T05:55:23+09:00",
    "age_min": 2,
    "stale_after_min": 90,
    "stale": false

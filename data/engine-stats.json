@@ -26,17 +26,17 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 294,
-    "fail": 1378,
-    "avg_ms": 2132,
-    "last_ok_at": "2026-12-30T05:55:49+09:00",
-    "success_rate": 0.176,
-    "last_at": "2026-12-30T05:56:00+09:00",
+    "ok": 297,
+    "fail": 1380,
+    "avg_ms": 2119,
+    "last_ok_at": "2026-12-30T05:57:44+09:00",
+    "success_rate": 0.177,
+    "last_at": "2026-12-30T05:57:44+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-30T05:56:00+09:00"
+    "resolved_at": "2026-12-30T05:57:44+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -52,16 +52,16 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 1333,
-    "fail": 380,
+    "ok": 1338,
+    "fail": 382,
     "avg_ms": 2699,
-    "last_ok_at": "2026-12-30T05:56:22+09:00",
+    "last_ok_at": "2026-12-30T05:57:50+09:00",
     "success_rate": 0.778,
-    "last_at": "2026-12-30T05:56:22+09:00",
-    "last_error": "",
+    "last_at": "2026-12-30T05:58:00+09:00",
+    "last_error": "너무 짧음(518자)",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
-    "quality": "ok",
+    "quality": "너무 짧음(518자)",
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
@@ -77,12 +77,12 @@
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1452,
+    "ok": 1457,
     "fail": 328,
-    "avg_ms": 3090,
-    "last_ok_at": "2026-12-30T05:56:19+09:00",
+    "avg_ms": 3084,
+    "last_ok_at": "2026-12-30T05:57:56+09:00",
     "success_rate": 0.816,
-    "last_at": "2026-12-30T05:56:19+09:00",
+    "last_at": "2026-12-30T05:57:56+09:00",
     "last_error": "",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencin",
     "resolved": "이후 호출 성공",
@@ -303,15 +303,15 @@
   },
   "cf-llama33-70b": {
     "ok": 6,
-    "fail": 17,
+    "fail": 19,
     "avg_ms": 7969,
-    "last_error": "너무 짧음(413자)",
+    "last_error": "너무 짧음(464자)",
     "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-27T23:54:01+09:00",
-    "success_rate": 0.261,
-    "last_at": "2026-12-30T05:03:26+09:00",
+    "success_rate": 0.24,
+    "last_at": "2026-12-30T05:58:01+09:00",
     "last_ok_at": "2026-12-29T01:35:08+09:00",
-    "quality": "너무 짧음(413자)"
+    "quality": "너무 짧음(464자)"
   }
 }
