@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-29T19:07:45+09:00",
+  "updated_at": "2026-12-29T20:01:56+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -84,18 +84,18 @@
         "env": [
           "GROQ_API_KEY"
         ],
-        "avg_ms": 2151,
-        "ok": 281,
-        "fail": 1370,
-        "last_error": "너무 짧음(548자)",
-        "success_rate": 0.17,
-        "last_ok_at": "2026-12-29T18:08:57+09:00",
-        "last_at": "2026-12-29T18:09:09+09:00",
+        "avg_ms": 2149,
+        "ok": 282,
+        "fail": 1371,
+        "last_error": "너무 짧음(383자)",
+        "success_rate": 0.171,
+        "last_ok_at": "2026-12-29T19:08:42+09:00",
+        "last_at": "2026-12-29T19:08:57+09:00",
         "probe_ms": 417,
         "probe_at": "2026-12-13T07:15:12+09:00",
         "probe_ok": true,
         "health": "주의",
-        "score": 312.1,
+        "score": 312.6,
         "rank": 13,
         "speed_ms": 455,
         "actor": "나이트",
@@ -1204,8 +1204,8 @@
         },
         {
           "key": "groq-gptoss-120b",
-          "score": 312.1,
-          "ms": 2109,
+          "score": 312.6,
+          "ms": 2101,
           "rate": 0.418
         }
       ]
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-29T19:07:45+09:00",
+    "updated_at": "2026-12-29T20:01:57+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1278,14 +1278,14 @@
       "fused_by": null,
       "verify_score": null,
       "reality_score": null,
-      "ms": 8089,
+      "ms": 8074,
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 853
+          "ms": 837
         }
       ]
     },
@@ -1436,7 +1436,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-29T19:07:45+09:00",
+    "at": "2026-12-29T20:01:57+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1450,7 +1450,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 1,
+      "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
