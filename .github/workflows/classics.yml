@@ -13,7 +13,7 @@ name: Classics Audiobook Pipeline (고전 완역·오디오북)
 # 0원: 유료 API 0 · 결제 0. 키는 Secrets 로만 들어오고 로그·저장소에 쓰지 않는다.
 on:
   schedule:
-    - cron: "23 */6 * * *"      # 6시간마다 한 회차(인기순 갱신 + 다음 책 제작)
+    - cron: "38 */6 * * *"      # 6시간마다 한 회차(인기순 갱신 + 다음 책 제작)
   workflow_dispatch:
     inputs:
       build:
