@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-29",
- "generated_at": "2026-12-29T22:09:19+09:00",
+ "generated_at": "2026-12-29T23:11:57+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,16 +17,16 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 170,
-  "scored": 170,
+  "scanned": 172,
+  "scored": 172,
   "top": 30,
-  "contest": 10,
-  "work": 20
+  "contest": 12,
+  "work": 18
  },
  "by_app": {
-  "새벽엔진": 7,
+  "새벽엔진": 9,
   "나이트호크": 2,
-  "dawn": 14,
+  "dawn": 12,
   "대빵": 1,
   "nighthawk": 2,
   "faith": 1,
@@ -96,6 +96,26 @@
    },
    "why": "공모전 상금 100,000,000원 · 마감 2027-01-18",
    "action": "대표 승인 후 2027-01-06 10:00~01-18 16:00 SBS문화재단 홈페이지 온라인 접수(권장 1/17) — 「대역」 2부작 단막 + 「낮달」 미니시리즈 2편 각각 접수(1인 최대 2편 · 외부 제출 0건). 남은 대표 확인: ① 2편 출품 승인 ② 당선 시 7개월 인턴십 ",
+   "risk": "",
+   "score": 81
+  },
+  {
+   "id": "zindi-telcoretrieve-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금 + MWC 바르셀",
+   "category": "contest",
+   "deadline_iso": "2027-01-14T07:25:00+09:00",
+   "value": 28600000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 6,
+    "freshness": 10
+   },
+   "why": "공모전 상금 28,600,000원 · 마감 2027-01-14",
+   "action": "대표 결정 #78304([Gemma 3n + BM25만]) 확정 · 대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록 완료 → ① 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 기존 ",
    "risk": "",
    "score": 81
   },
@@ -198,6 +218,26 @@
    },
    "why": "공모전 상금 17,500,000원 · 마감 2027-02-02",
    "action": "12/30 04:00 KST 크레딧 복구 후: P1 Qynari 무료 계정(wewinjps@gmail.com·Haebom Studio)·에디터 실측 → P2 텍스트 스켈레톤(변수 7·노드 55~65) → P3 스틸 24컷(0원 무료 툴) → P4 자유입력 3장면(P1·P2·P3) → P",
+   "risk": "",
+   "score": 78
+  },
+  {
+   "id": "zindi-amd-physical-ai-safety-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Zindi AMD Global Physical AI Behavioral Safety Challenge ($10,000)",
+   "category": "contest",
+   "deadline_iso": "2027-02-15T08:29:00+09:00",
+   "value": 14000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 14,000,000원 · 마감 2027-02-15",
+   "action": "우선순위 하향(대표 결정 #78304): 원장 활성 유지하되 무료 AMD ROCm Associate 과정만 참고용으로 확인 — 3D 에피소드 생성·학습 등 무거운 작업 보류. 재개 시 순서: AMD AI Developer Program 무료 가입 → ROCm Associate(무료·5모",
    "risk": "",
    "score": 78
   },
@@ -634,61 +674,19 @@
    "risk": "",
    "needs_signup": "승인심사",
    "score": 61
-  },
-  {
-   "id": "DW-11",
-   "kind": "work",
-   "app": "dawn",
-   "title": "소셜벤처·임팩트 그랜트 신청",
-   "category": "grant",
-   "deadline_iso": "",
-   "value": 100000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 8,
-   "why": "지원금 · 단가/수수료 프로그램별 ₩500만~₩1억",
-   "action": "자격 확인 → 사업계획서 목차·예산표 작성",
-   "risk": "중복수혜 제한 확인",
-   "needs_signup": "승인심사",
-   "score": 61
-  },
-  {
-   "id": "DW-18",
-   "kind": "work",
-   "app": "dawn",
-   "title": "크몽 외주 상품 1건 등록 — 'AI 전자책 제작 패키지'",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 400000.0,
-   "parts": {
-    "revenue": 25,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "외주 판매 · 단가/수수료 ₩150,000~₩400,000 · 크몽 수수료 별도",
-   "action": "작업 범위·납기·수정 3회 확정 → 포트폴리오 3장 → 등록 폼 제출",
-   "risk": "1위·최저가·무제한 표현 금지",
-   "needs_signup": "무료가입",
-   "score": 61
   }
  ],
  "top_ids": [
   "sail-ai-tx-challenge-2027",
   "adobaro-beyond-imagination-2027",
   "sbs-foundation-script-2027",
+  "zindi-telcoretrieve-2027",
   "visionpsy-hackathon-2027",
   "drivendata-ai-social-science-prediction-league-2027",
   "jciaff-2027",
   "DW-09",
   "qynari-story-competition-2027",
+  "zindi-amd-physical-ai-safety-2027",
   "doridang-content-contest-2027",
   "coinstats-api-hackathon-2027",
   "redbutton-boardgame-2027",
@@ -708,9 +706,7 @@
   "DW-23",
   "DW-12",
   "DB-06",
-  "DW-05",
-  "DW-11",
-  "DW-18"
+  "DW-05"
  ],
- "updated_at": "2026-12-29T22:09:19+09:00"
+ "updated_at": "2026-12-29T23:11:57+09:00"
 }
