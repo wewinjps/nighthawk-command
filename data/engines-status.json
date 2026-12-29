@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T02:56:36+09:00",
+  "updated_at": "2026-12-30T04:04:02+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1208,7 +1208,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-30T02:56:36+09:00",
+    "updated_at": "2026-12-30T04:04:02+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1292,7 +1292,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-29T20:57:06+09:00",
+    "updated_at": "2026-12-30T02:57:22+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1304,7 +1304,7 @@
       "google_trends_kr": 10,
       "amazon_books": 0,
       "amazon_business": 0,
-      "amazon_selfhelp": 0,
+      "amazon_selfhelp": 20,
       "amazon_cooking": 0,
       "amazon_ai": 20
     },
@@ -1317,20 +1317,20 @@
         "rank": 1
       },
       {
-        "id": "ai",
-        "ko": "AI·프롬프트",
+        "id": "selfhelp",
+        "ko": "자기계발·습관",
         "count": 7,
         "rank": 2
       },
       {
-        "id": "money",
-        "ko": "돈·재테크",
-        "count": 0,
+        "id": "ai",
+        "ko": "AI·프롬프트",
+        "count": 6,
         "rank": 3
       },
       {
-        "id": "selfhelp",
-        "ko": "자기계발·습관",
+        "id": "money",
+        "ko": "돈·재테크",
         "count": 0,
         "rank": 4
       },
@@ -1390,7 +1390,7 @@
       },
       {
         "rank": 6,
-        "title": "Every Little Lie",
+        "title": "Watch the Quiet Snow",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1406,7 +1406,7 @@
       },
       {
         "rank": 8,
-        "title": "Watch the Quiet Snow",
+        "title": "Every Little Lie",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1414,7 +1414,7 @@
       },
       {
         "rank": 9,
-        "title": "Switzy",
+        "title": "Mad Mabel",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1422,7 +1422,7 @@
       },
       {
         "rank": 10,
-        "title": "Everything was Beautiful and Nothing Hurt",
+        "title": "The Break",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1432,7 +1432,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-30T02:56:36+09:00",
+    "at": "2026-12-30T04:04:02+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1443,7 +1443,7 @@
       "rule": "성공률<0.5(표본 4+) → 강등(heavy 자격 박탈·점수−250) / ≥0.9·<8초 → 승격"
     },
     "queue": {
-      "direct_live": 0,
+      "direct_live": 1,
       "waiting_login": 0,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
@@ -1793,8 +1793,8 @@
   "content": {
     "total": 4,
     "by_category": {
-      "storefront": 2,
-      "youtube": 1,
+      "coupang": 1,
+      "contest": 2,
       "growth": 1,
       "total": 4
     }
