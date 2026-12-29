@@ -1,9 +1,30 @@
 {
  "schema": 1,
- "updated_at": "2026-12-29T12:01:20+09:00",
+ "updated_at": "2026-12-29T14:09:45+09:00",
  "day": "2026-12-29",
  "note": "사이트 정책이 확인된 값만 표에 넣었고, 확인 안 된 채널은 보수적으로 낮췄습니다. 자동화는 문안·한도 계산까지 — 로그인·게시 버튼은 사람이 누릅니다.",
  "platforms": [
+  {
+   "key": "youtube",
+   "label": "유튜브(쇼츠 포함)",
+   "daily": 1,
+   "gap_min": 240,
+   "used": 1,
+   "remain": 0,
+   "queued": 1,
+   "queue_cap": 2,
+   "next_at": "내일",
+   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
+   "paused": false,
+   "paused_reason": "",
+   "lane_caps": {},
+   "reserved_lanes": {},
+   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
+   "owner": "nighthawk",
+   "owner_name": "나이트호크",
+   "owner_emoji": "🛰",
+   "exec": "자동(YouTube API)"
+  },
   {
    "key": "email",
    "label": "제안·회신 메일",
@@ -66,27 +87,6 @@
    "owner_name": "믿음",
    "owner_emoji": "🤖",
    "exec": "피클(로그인)"
-  },
-  {
-   "key": "youtube",
-   "label": "유튜브(쇼츠 포함)",
-   "daily": 1,
-   "gap_min": 240,
-   "used": 1,
-   "remain": 0,
-   "queued": 0,
-   "queue_cap": 2,
-   "next_at": "내일",
-   "blocked": "오늘 상한 도달(1/1건) — 내일 다시",
-   "paused": false,
-   "paused_reason": "",
-   "lane_caps": {},
-   "reserved_lanes": {},
-   "why": "채널당 1일 1편 · 같은 영상 재업로드 금지",
-   "owner": "nighthawk",
-   "owner_name": "나이트호크",
-   "owner_emoji": "🛰",
-   "exec": "자동(YouTube API)"
   },
   {
    "key": "youtube_elysian",
@@ -522,7 +522,7 @@
   {
    "key": "shortform",
    "name": "🎬 숏폼(릴스·틱톡·쇼츠)",
-   "queued": 0
+   "queued": 1
   },
   {
    "key": "commerce",
@@ -571,7 +571,7 @@
  ],
  "queue": {
   "count": 60,
-  "pending": 1,
+  "pending": 2,
   "done": 1,
   "archived": 2776,
   "archived_this_run": 0
