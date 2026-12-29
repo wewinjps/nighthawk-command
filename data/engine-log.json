@@ -1,7 +1,43 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-30T00:02:33+09:00",
+  "updated_at": "2026-12-30T01:00:52+09:00",
   "items": [
+    {
+      "at": "2026-12-30T01:00:52+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 2502,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-30T01:00:49+09:00",
+      "engine": "aurora-gateway",
+      "ok": false,
+      "ms": 965,
+      "err": "HTTP 503 <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=dev",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-30T01:00:48+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": false,
+      "ms": 5709,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2026-12-30T01:00:42+09:00",
+      "engine": "gemini-flash-lite-latest",
+      "ok": false,
+      "ms": 3858,
+      "err": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usua",
+      "quality": "",
+      "stage": "gen"
+    },
     {
       "at": "2026-12-30T00:02:33+09:00",
       "engine": "groq-gptoss-20b",
@@ -3562,42 +3598,6 @@
       "engine": "gemini-35-flash-lite",
       "ok": true,
       "ms": 3363,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T17:40:52+09:00",
-      "engine": "gemini-flash-lite-latest",
-      "ok": true,
-      "ms": 2891,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T17:40:49+09:00",
-      "engine": "groq-gptoss-safeguard",
-      "ok": false,
-      "ms": 46,
-      "err": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T17:40:49+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 4385,
-      "err": "",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-27T17:40:45+09:00",
-      "engine": "gemini-35-flash-lite",
-      "ok": true,
-      "ms": 2143,
       "err": "",
       "quality": "ok",
       "stage": "gen"
