@@ -309,6 +309,12 @@
    "comment_id": "UgxajDek4x8u97LHHnJ4AaABAg",
    "video_id": "MMEMToaYdKQ",
    "pin_manual": true
+  },
+  "youtube:s7T17jAkuQ4": {
+   "at": "2026-12-30T02:10:48+09:00",
+   "comment_id": "UgwkDL_xYI6-ZkFiiEt4AaABAg",
+   "video_id": "s7T17jAkuQ4",
+   "pin_manual": true
   }
  },
  "days": {
@@ -353,6 +359,11 @@
    }
   },
   "2026-12-29": {
+   "youtube": {
+    "ctas": 1
+   }
+  },
+  "2026-12-30": {
    "youtube": {
     "ctas": 1
    }
@@ -1828,14 +1839,34 @@
    "ok": false,
    "comment_id": "",
    "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2026-12-30T02:10:48+09:00",
+   "kind": "cta",
+   "channel": "youtube",
+   "channel_key": "haebom_studio",
+   "video_id": "s7T17jAkuQ4",
+   "video_title": "마그네슘이 1정당 97원? 솔가 마그네슘 + 비타민B6 100정 [광고] #Shorts",
+   "text": "Q. 오늘 영상 3가지 중 제일 먼저 해볼 건 몇 번이에요?\n다음 편에서도 시간을 되찾는 팁으로 이어집니다.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!",
+   "ok": true,
+   "comment_id": "UgwkDL_xYI6-ZkFiiEt4AaABAg",
+   "error": "",
+   "pin_manual": true,
+   "pin_url": "https://www.youtube.com/watch?v=s7T17jAkuQ4&lc=UgwkDL_xYI6-ZkFiiEt4AaABAg"
+  },
+  {
+   "at": "2026-12-30T02:10:48+09:00",
+   "kind": "cta",
+   "channel": "instagram",
+   "media_id": "18093983690709206",
+   "permalink": "https://www.instagram.com/reel/DhilPFkhZaO/",
+   "text": "Q. 여러분은 어떻게 생각하세요? 댓글로 알려주세요.\n다음 편에도 바로 써먹는 팁으로 돌아옵니다.\n👉 저장해두고 필요할 때 다시 보고, 팔로우하면 다음 편도 바로 올라와요!",
+   "ok": false,
+   "comment_id": "",
+   "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
   }
  ],
  "blocked": [
-  {
-   "at": "2026-12-21T23:31:41+09:00",
-   "channel": "facebook",
-   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
-  },
   {
    "at": "2026-12-21T23:33:26+09:00",
    "channel": "instagram",
@@ -2820,8 +2851,23 @@
    "at": "2026-12-30T00:09:34+09:00",
    "channel": "facebook",
    "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
+  },
+  {
+   "at": "2026-12-30T02:10:52+09:00",
+   "channel": "youtube:maeum",
+   "reason": "댓글 조회 HTTP 403 The video, post, or channel identified by the <code><a href=\"/youtube/data/reference/rest/v3/commentThreads/list#body.QUERY_PARAMETERS.video_id\">videoId</a></code>, <code><a href=\"/youtube/data/reference/rest/v3/commentThreads/list#body.QUE"
+  },
+  {
+   "at": "2026-12-30T02:10:53+09:00",
+   "channel": "instagram",
+   "reason": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2026-12-30T02:10:54+09:00",
+   "channel": "facebook",
+   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
   }
  ],
- "updated_at": "2026-12-30T00:09:28+09:00",
+ "updated_at": "2026-12-30T02:10:48+09:00",
  "note": "내 채널 응대 기록 — 맞춤 답글(PART A)·참여형 고정 CTA. 유튜브 고정(pin)은 API 미지원 → pin_manual=true(첫 댓글 게시까지 자동)."
 }
