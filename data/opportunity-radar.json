@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-30",
- "generated_at": "2026-12-30T11:11:42+09:00",
+ "generated_at": "2026-12-30T12:03:01+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,20 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 174,
-  "scored": 174,
+  "scanned": 173,
+  "scored": 173,
   "top": 30,
-  "contest": 14,
-  "work": 16
+  "contest": 13,
+  "work": 17
  },
  "by_app": {
-  "새벽엔진": 11,
+  "새벽엔진": 10,
   "나이트호크": 2,
   "대빵": 1,
   "nighthawk": 2,
   "dawn": 12,
   "faith": 1,
-  "daebbang": 1
+  "daebbang": 2
  },
  "field_remaining": {
   "daebbang": 0,
@@ -56,26 +56,6 @@
    },
    "why": "공모전 상금 16,875,000원 · 마감 2027-01-06",
    "action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인",
-   "risk": "",
-   "score": 84
-  },
-  {
-   "id": "adobaro-beyond-imagination-2027",
-   "kind": "contest",
-   "app": "새벽엔진",
-   "title": "2027 Beyond Your Imagination AI 숏폼 콘테스트 — 「출근길 서울 2027」",
-   "category": "contest",
-   "deadline_iso": "2027-01-10T23:59:00+09:00",
-   "value": 3500000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 9,
-    "freshness": 10
-   },
-   "why": "공모전 상금 3,500,000원 · 마감 2027-01-10",
-   "action": "대표 승인 대기 — 완성품(29.000초·1080×1920·142.72MB, final/출근길서울2027_1080x1920_FINAL.mp4 · contact_sheet_10cuts.jpg · scorecard.md) 확인·승인 후에만 PC aigc.adobaro.com/events/s",
    "risk": "",
    "score": 84
   },
@@ -670,11 +650,32 @@
    "risk": "",
    "needs_signup": "승인심사",
    "score": 63
+  },
+  {
+   "id": "DB-35",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 25650.0,
+   "parts": {
+    "revenue": 8,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 10
+   },
+   "penalty": 0,
+   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
+   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
+   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
+   "needs_signup": "무료가입",
+   "score": 63
   }
  ],
  "top_ids": [
   "sail-ai-tx-challenge-2027",
-  "adobaro-beyond-imagination-2027",
   "sbs-foundation-script-2027",
   "zindi-telcoretrieve-2027",
   "visionpsy-hackathon-2027",
@@ -702,7 +703,8 @@
   "DW-14",
   "DW-23",
   "DW-10",
-  "DW-12"
+  "DW-12",
+  "DB-35"
  ],
- "updated_at": "2026-12-30T11:11:42+09:00"
+ "updated_at": "2026-12-30T12:03:01+09:00"
 }
