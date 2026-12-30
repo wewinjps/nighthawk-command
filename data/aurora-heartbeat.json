@@ -1,28 +1,28 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-30T15:03:05+09:00",
+ "updated_at": "2026-12-30T16:20:07+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "error",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-30T15:03:05+09:00",
+  "at": "2026-12-30T16:20:07+09:00",
   "health": {
    "ok": false,
    "status": 503,
-   "ms": 806,
+   "ms": 274,
    "error": "HTTP 503"
   },
   "warm": {
    "ok": false,
    "status": 503,
-   "ms": 779,
+   "ms": 272,
    "error": "HTTP 503"
   },
   "tick": {
    "ok": false,
    "status": 503,
-   "ms": 218,
+   "ms": 280,
    "recovered": 0,
    "optimizer_at": null,
    "optimizer_runs": null,
@@ -31,16 +31,6 @@
   }
  },
  "history": [
-  {
-   "at": "2026-12-28T22:13:32+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 1,
-   "selftest_ok": true,
-   "selftest_failed": []
-  },
   {
    "at": "2026-12-28T23:22:19+09:00",
    "auth": "secret",
@@ -423,6 +413,16 @@
   },
   {
    "at": "2026-12-30T15:03:05+09:00",
+   "auth": "error",
+   "health_ok": false,
+   "warm_ok": false,
+   "tick_ok": false,
+   "recovered": 0,
+   "selftest_ok": null,
+   "selftest_failed": []
+  },
+  {
+   "at": "2026-12-30T16:20:07+09:00",
    "auth": "error",
    "health_ok": false,
    "warm_ok": false,
