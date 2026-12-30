@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-31",
- "generated_at": "2026-12-31T06:26:54+09:00",
+ "generated_at": "2026-12-31T07:26:16+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,20 +17,20 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 173,
-  "scored": 173,
+  "scanned": 178,
+  "scored": 178,
   "top": 30,
-  "contest": 13,
-  "work": 17
+  "contest": 18,
+  "work": 12
  },
  "by_app": {
-  "새벽엔진": 10,
+  "새벽엔진": 15,
   "나이트호크": 2,
   "대빵": 1,
   "nighthawk": 2,
-  "dawn": 11,
+  "dawn": 8,
   "faith": 1,
-  "daebbang": 3
+  "daebbang": 1
  },
  "field_remaining": {
   "daebbang": 0,
@@ -39,6 +39,26 @@
   "dawn": 0
  },
  "top": [
+  {
+   "id": "kaggle-nfl-bdb-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Kaggle NFL Big Data Bowl 2027",
+   "category": "contest",
+   "deadline_iso": "2027-01-06T23:59:00+09:00",
+   "value": 135000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 12,
+    "freshness": 10
+   },
+   "why": "공모전 상금 135,000,000원 · 마감 2027-01-06",
+   "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "risk": "",
+   "score": 87
+  },
   {
    "id": "sail-ai-tx-challenge-2027",
    "kind": "contest",
@@ -58,6 +78,66 @@
    "action": "대표 승인(초안 검토·티어 선택) → 최종 제출 전 재현 시스템(HF Space /actionability_report·모델 버전 고정) 준비 → 2027-01-06 20:59 KST 전 업로드 폼 제출(승인 후에만) · 제출 전 validate_submission.py PASS 재확인",
    "risk": "",
    "score": 87
+  },
+  {
+   "id": "kaggle-name-that-llm-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Kaggle Name That LLM",
+   "category": "contest",
+   "deadline_iso": "2027-01-13T23:59:00+09:00",
+   "value": 67500000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 9,
+    "freshness": 10
+   },
+   "why": "공모전 상금 67,500,000원 · 마감 2027-01-13",
+   "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "risk": "",
+   "score": 84
+  },
+  {
+   "id": "zindi-telcoretrieve-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금 + MWC 바르셀",
+   "category": "contest",
+   "deadline_iso": "2027-01-14T07:25:00+09:00",
+   "value": 28600000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 9,
+    "freshness": 10
+   },
+   "why": "공모전 상금 28,600,000원 · 마감 2027-01-14",
+   "action": "대표 결정 #78304([Gemma 3n + BM25만]) 확정 · 대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록 완료 → ① 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 기존 ",
+   "risk": "",
+   "score": 84
+  },
+  {
+   "id": "kaggle-google-quantum-circuit-compilation-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
+   "category": "contest",
+   "deadline_iso": "2027-01-21T08:59:00+09:00",
+   "value": 202500000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 6,
+    "freshness": 10
+   },
+   "why": "공모전 상금 202,500,000원 · 마감 2027-01-21",
+   "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "risk": "",
+   "score": 81
   },
   {
    "id": "sbs-foundation-script-2027",
@@ -80,13 +160,13 @@
    "score": 81
   },
   {
-   "id": "zindi-telcoretrieve-2027",
+   "id": "kaggle-santa-2026",
    "kind": "contest",
    "app": "새벽엔진",
-   "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금 + MWC 바르셀",
+   "title": "Kaggle Santa 2026 — The Elf Calculator",
    "category": "contest",
-   "deadline_iso": "2027-01-14T07:25:00+09:00",
-   "value": 28600000.0,
+   "deadline_iso": "2027-01-28T23:59:00+09:00",
+   "value": 67500000.0,
    "parts": {
     "revenue": 35,
     "demand": 12,
@@ -94,8 +174,8 @@
     "urgency": 6,
     "freshness": 10
    },
-   "why": "공모전 상금 28,600,000원 · 마감 2027-01-14",
-   "action": "대표 결정 #78304([Gemma 3n + BM25만]) 확정 · 대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록 완료 → ① 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 기존 ",
+   "why": "공모전 상금 67,500,000원 · 마감 2027-01-28",
+   "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
    "risk": "",
    "score": 81
   },
@@ -156,6 +236,26 @@
    },
    "why": "공모전 상금 91,000,000원 · 마감 2027-03-31",
    "action": "1월 중순 이후 여유 시 진행(대표 승인 전 제출 금지): Hugging Face 로그인 → 도메인·언어·부문 선택 → 한국어·영어 가이드/에이전트 프롬프트로 `submission.jsonl` 제작(중국계 모델 0%) → `validate_submission.py` 검증 → 본인 계정 ",
+   "risk": "",
+   "score": 78
+  },
+  {
+   "id": "kaggle-generalist-gaming-agent-2027",
+   "kind": "contest",
+   "app": "새벽엔진",
+   "title": "Generalist Gaming Agent (GARC) — Kaggle 실시간 게임 범용 에이전트",
+   "category": "contest",
+   "deadline_iso": "2027-03-02T08:59:00+09:00",
+   "value": 67500000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 67,500,000원 · 마감 2027-03-02",
+   "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
    "risk": "",
    "score": 78
   },
@@ -562,125 +662,20 @@
    "risk": "권리 양도 조항 있으면 대표 확인 후 접수",
    "needs_signup": "무료가입",
    "score": 67
-  },
-  {
-   "id": "DW-23",
-   "kind": "work",
-   "app": "dawn",
-   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 2000000.0,
-   "parts": {
-    "revenue": 30,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
-   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
-   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
-   "needs_signup": "없음",
-   "score": 66
-  },
-  {
-   "id": "DW-10",
-   "kind": "work",
-   "app": "dawn",
-   "title": "사진 공모전(자체 촬영)",
-   "category": "photo_contest",
-   "deadline_iso": "",
-   "value": 10000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 10,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩50만~₩1,000만",
-   "action": "테마 맞춘 자체 촬영 5장 선별·출품",
-   "risk": "",
-   "needs_signup": "무료가입",
-   "score": 65
-  },
-  {
-   "id": "DW-12",
-   "kind": "work",
-   "app": "dawn",
-   "title": "크몽·Fiverr 고단가 외주 수주",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 3000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 8,
-   "why": "용역 매출 · 단가/수수료 건당 ₩50만~₩300만 · 크몽 3~15% / Fiverr 20%",
-   "action": "제안서 1건 발송(고객 1곳 리서치 후)",
-   "risk": "",
-   "needs_signup": "승인심사",
-   "score": 63
-  },
-  {
-   "id": "DB-04",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "업종별 오픈 체크리스트(카페·편의점·온라인몰)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 16200.0,
-   "parts": {
-    "revenue": 8,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 0,
-   "why": "체크리스트 PDF 판매 · 단가/수수료 $12 · Gumroad 10%+$0.50",
-   "action": "업종 1개 선정 → 60항목 체크리스트 PDF(2p) 제작 → Gumroad 등록",
-   "risk": "",
-   "needs_signup": "무료가입",
-   "score": 63
-  },
-  {
-   "id": "DB-06",
-   "kind": "work",
-   "app": "daebbang",
-   "title": "공모전 사업계획서 템플릿(평가배점 매핑표 포함)",
-   "category": "template",
-   "deadline_iso": "",
-   "value": 39000.0,
-   "parts": {
-    "revenue": 14,
-    "demand": 20,
-    "automation": 18,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "고단가 문서 템플릿 · 단가/수수료 ₩19,000~₩39,000 · 크티 14.68% / 크몽 3~15%",
-   "action": "배점표↔목차 매핑 1장 + 본문 뼈대 → 크티 등록, 크몽 상품도 동시 게시",
-   "risk": "",
-   "needs_signup": "무료가입",
-   "score": 62
   }
  ],
  "top_ids": [
+  "kaggle-nfl-bdb-2027",
   "sail-ai-tx-challenge-2027",
-  "sbs-foundation-script-2027",
+  "kaggle-name-that-llm-2027",
   "zindi-telcoretrieve-2027",
+  "kaggle-google-quantum-circuit-compilation-2027",
+  "sbs-foundation-script-2027",
+  "kaggle-santa-2026",
   "visionpsy-hackathon-2027",
   "drivendata-ai-social-science-prediction-league-2027",
   "backpropagation-free-challenge-2027",
+  "kaggle-generalist-gaming-agent-2027",
   "jciaff-2027",
   "qynari-story-competition-2027",
   "zindi-amd-physical-ai-safety-2027",
@@ -699,12 +694,7 @@
   "DW-17",
   "DB-26",
   "DW-01",
-  "DW-08",
-  "DW-23",
-  "DW-10",
-  "DW-12",
-  "DB-04",
-  "DB-06"
+  "DW-08"
  ],
- "updated_at": "2026-12-31T06:26:54+09:00"
+ "updated_at": "2026-12-31T07:26:16+09:00"
 }

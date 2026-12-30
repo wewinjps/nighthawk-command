@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T06:26:53+09:00",
+ "updated_at": "2026-12-31T07:26:16+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
   "total": 88,
-  "priority": 13,
+  "priority": 18,
   "awaiting_approval": 3,
-  "ready_for_creation": 8,
-  "blocked": 10,
+  "ready_for_creation": 13,
+  "blocked": 5,
   "done": 65,
   "by_status": {
    "submitted": 63,
    "submitted_partial": 2,
-   "blocked_identity": 7,
+   "blocked_identity": 2,
    "blocked_account": 2,
+   "ready_for_creation": 13,
    "ready_for_submission": 2,
    "completed_awaiting_approval": 3,
-   "ready_for_creation": 8,
    "blocked_waiting_consent": 1
   },
   "unassigned_priority": 0
@@ -58,8 +58,8 @@
    "key": "nighthawk",
    "name": "나이트호크",
    "emoji": "🛰",
-   "assigned": 11,
-   "ready_for_creation": 8,
+   "assigned": 13,
+   "ready_for_creation": 10,
    "awaiting_approval": 2,
    "ready_for_submission": 1,
    "top": {
@@ -78,8 +78,8 @@
    "key": "dawn",
    "name": "새벽엔진",
    "emoji": "🌅",
-   "assigned": 12,
-   "ready_for_creation": 8,
+   "assigned": 17,
+   "ready_for_creation": 13,
    "awaiting_approval": 3,
    "ready_for_submission": 1,
    "top": {
@@ -95,7 +95,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-31T06:26:53+09:00",
+ "generated_at": "2026-12-31T07:26:16+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -371,6 +371,46 @@
    "focus_selected": false
   },
   {
+   "id": "kaggle-nfl-bdb-2027",
+   "title": "Kaggle NFL Big Data Bowl 2027",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-06T23:59:00+09:00",
+   "d_day": "D-6",
+   "prize_krw": 135000000,
+   "prize_text": "$100,000",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "packet": "",
+   "award_score": 67.0,
+   "award_grade": "A",
+   "focus_selected": false
+  },
+  {
+   "id": "kaggle-name-that-llm-2027",
+   "title": "Kaggle Name That LLM",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-13T23:59:00+09:00",
+   "d_day": "D-13",
+   "prize_krw": 67500000,
+   "prize_text": "$50,000",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "packet": "",
+   "award_score": 71.7,
+   "award_grade": "A",
+   "focus_selected": false
+  },
+  {
    "id": "zindi-telcoretrieve-2027",
    "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금 + MWC 바르셀로나 (헤드라인 €25,000)",
    "status": "ready_for_creation",
@@ -387,8 +427,49 @@
    "approved": false,
    "next_action": "대표 결정 #78304([Gemma 3n + BM25만]) 확정 · 대표 승인 후(2026-12-30 04:00 KST 브라우저 크레딧 복구): Zindi 계정(`haebomstudio`)·참가 등록 완료 → ① 무료 GPU(Colab T4 16GB / Kaggle T4×2)에서 기존 v2 파이프라인(노트북)을 `--dense`·`--reranker` 없이 실행해 Gemma 3n E4B-it 실답변 생성 → 정확도 실측 ② 프롬프트 최소화로 TE 93~99.9% 구간(문항당 ≤약 60토큰) 목표: fast(평균 176.8토큰·TE 82.78%)에서 시작해 문항+선택지 압축(~41토큰·TE 95.4%)·근거 1청크 초압축 순으로 비교 ③ Phase 1 제출(2회/일·총 40회, 보수적 컷오프 01-13 23:59 KST) → 01-08 비공개 200문항 8회 한도 제출 → top 10 시 48시간 내 코드 제출(01-15~31 코드리뷰·결과 01-31 09:00). ⛔ OTel-Embedding-600M·OTel-Reranker-0.6B 사용 금지(중국계 0%) · 승인 전 제출 금지",
    "packet": "deliverables/contests/zindi-telcoretrieve-2026/",
-   "award_score": 78.9,
+   "award_score": 72.9,
    "award_grade": "A",
+   "focus_selected": false
+  },
+  {
+   "id": "kaggle-google-quantum-circuit-compilation-2027",
+   "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-21T08:59:00+09:00",
+   "d_day": "D-21",
+   "prize_krw": 202500000,
+   "prize_text": "총 $150,000 — 1위 $50,000·2위 $25,000·3위 $10,000·4~6위 각 $5,000 + 추가 $50,000(중간 마일스톤 $10,000·롱기스트 리더 $10,000·단일 과제별 $10,000×3)",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "packet": "deliverables/contests/2026-12-29-mega3/",
+   "award_score": 84.0,
+   "award_grade": "S",
+   "focus_selected": true
+  },
+  {
+   "id": "kaggle-santa-2026",
+   "title": "Kaggle Santa 2026 — The Elf Calculator",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-01-28T23:59:00+09:00",
+   "d_day": "D-28",
+   "prize_krw": 67500000,
+   "prize_text": "$50,000",
+   "assigned_to": [
+    "dawn"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "packet": "",
+   "award_score": 82.7,
+   "award_grade": "S",
    "focus_selected": false
   },
   {
@@ -494,7 +575,28 @@
    "packet": "deliverables/contests/2026-12-29-mega3/",
    "award_score": 84.0,
    "award_grade": "S",
-   "focus_selected": true
+   "focus_selected": false
+  },
+  {
+   "id": "kaggle-generalist-gaming-agent-2027",
+   "title": "Generalist Gaming Agent (GARC) — Kaggle 실시간 게임 범용 에이전트",
+   "status": "ready_for_creation",
+   "status_label": "요건 검증 통과 — 제작 착수 대상 (승인 대기)",
+   "deadline_iso": "2027-03-02T08:59:00+09:00",
+   "d_day": "D-61",
+   "prize_krw": 67500000,
+   "prize_text": "총 $50,000 (1위 $16,000 · 2위 $12,000 · 3위 $9,000 · 4위 $7,000 · 5위 $6,000) · NVIDIA RTX Pro 6000 (96GB) GPU 무료 제공",
+   "assigned_to": [
+    "dawn",
+    "nighthawk"
+   ],
+   "approval_required": true,
+   "approved": false,
+   "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "packet": "deliverables/contests/2026-12-29-mega3/",
+   "award_score": 82.7,
+   "award_grade": "S",
+   "focus_selected": false
   },
   {
    "id": "backpropagation-free-challenge-2027",
@@ -564,17 +666,28 @@
     "selected": true
    },
    {
+    "id": "kaggle-google-quantum-circuit-compilation-2027",
+    "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
+    "award_score": 84.0,
+    "grade": "S",
+    "deadline_iso": "2027-01-21T08:59:00+09:00",
+    "prize_krw": 202500000,
+    "focus_rank": 3,
+    "selected": true
+   }
+  ],
+  "deprioritized": [
+   {
     "id": "drivendata-ai-social-science-prediction-league-2027",
     "title": "AI & Social Science Prediction League (DrivenData) — 사회과학 RCT 결과 확률예측 리그",
     "award_score": 84.0,
     "grade": "S",
     "deadline_iso": "2027-03-02T08:59:59+09:00",
     "prize_krw": 675000000,
-    "focus_rank": 3,
-    "selected": true
-   }
-  ],
-  "deprioritized": [
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
    {
     "id": "backpropagation-free-challenge-2027",
     "title": "Backpropagation-Free Challenge (EGNIUM · VIDRAFT / Hugging Face)",
@@ -582,6 +695,28 @@
     "grade": "S",
     "deadline_iso": "2027-03-31T23:59:59+09:00",
     "prize_krw": 91000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "kaggle-santa-2026",
+    "title": "Kaggle Santa 2026 — The Elf Calculator",
+    "award_score": 82.7,
+    "grade": "S",
+    "deadline_iso": "2027-01-28T23:59:00+09:00",
+    "prize_krw": 67500000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "kaggle-generalist-gaming-agent-2027",
+    "title": "Generalist Gaming Agent (GARC) — Kaggle 실시간 게임 범용 에이전트",
+    "award_score": 82.7,
+    "grade": "S",
+    "deadline_iso": "2027-03-02T08:59:00+09:00",
+    "prize_krw": 67500000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -631,17 +766,6 @@
     "deprioritized": true
    },
    {
-    "id": "zindi-telcoretrieve-2027",
-    "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금",
-    "award_score": 78.9,
-    "grade": "A",
-    "deadline_iso": "2027-01-14T07:25:00+09:00",
-    "prize_krw": 28600000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
-   {
     "id": "coinstats-api-hackathon-2027",
     "title": "CoinStats API Hackathon 2027 — 암호화폐 데이터 API 해커톤 ($500 USDC×4 + Business 1년)",
     "award_score": 76.4,
@@ -664,12 +788,45 @@
     "deprioritized": true
    },
    {
+    "id": "zindi-telcoretrieve-2027",
+    "title": "Zindi TelcoRetrieve Challenge: Unlocking Telco Knowledge (ITU·GSMA) — €20,000 현금",
+    "award_score": 72.9,
+    "grade": "A",
+    "deadline_iso": "2027-01-14T07:25:00+09:00",
+    "prize_krw": 28600000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
     "id": "visionpsy-hackathon-2027",
     "title": "VisionPsy Hackathon: Build Agents That See (DoraHacks) — 「LabelLens」 오프라인 라벨 리더",
     "award_score": 72.3,
     "grade": "A",
     "deadline_iso": "2027-01-18T01:00:00+09:00",
     "prize_krw": 3700000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "kaggle-name-that-llm-2027",
+    "title": "Kaggle Name That LLM",
+    "award_score": 71.7,
+    "grade": "A",
+    "deadline_iso": "2027-01-13T23:59:00+09:00",
+    "prize_krw": 67500000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "kaggle-nfl-bdb-2027",
+    "title": "Kaggle NFL Big Data Bowl 2027",
+    "award_score": 67.0,
+    "grade": "A",
+    "deadline_iso": "2027-01-06T23:59:00+09:00",
+    "prize_krw": 135000000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
@@ -686,7 +843,7 @@
     "deprioritized": true
    }
   ],
-  "total": 13,
+  "total": 18,
   "rule": "다작 금지 — 수상 가능성 점수 상위 3건만 이번 회차 집중 제작",
   "build": "2026-12-20-contest-judge-2"
  },
@@ -1184,18 +1341,6 @@
    "d_day": "D-5"
   },
   {
-   "id": "kaggle-nfl-bdb-2027",
-   "title": "Kaggle NFL Big Data Bowl 2027",
-   "status": "blocked_identity",
-   "status_label": "본인 신원확인 필요",
-   "why": "본인 신원확인 필요",
-   "assigned_to": [
-    "dawn"
-   ],
-   "deadline_iso": "2027-01-06T23:59:00+09:00",
-   "d_day": "D-6"
-  },
-  {
    "id": "chroma-awards-s2",
    "title": "Chroma Awards Season 2",
    "status": "submitted_partial",
@@ -1322,18 +1467,6 @@
    "d_day": "D-13"
   },
   {
-   "id": "kaggle-name-that-llm-2027",
-   "title": "Kaggle Name That LLM",
-   "status": "blocked_identity",
-   "status_label": "본인 신원확인 필요",
-   "why": "본인 신원확인 필요",
-   "assigned_to": [
-    "dawn"
-   ],
-   "deadline_iso": "2027-01-13T23:59:00+09:00",
-   "d_day": "D-13"
-  },
-  {
    "id": "sangju-festival-idea-2027",
    "title": "2026 상주시 대표축제 대국민 아이디어 공모전",
    "status": "submitted",
@@ -1436,19 +1569,6 @@
    "d_day": "D-20"
   },
   {
-   "id": "kaggle-google-quantum-circuit-compilation-2027",
-   "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
-   "status": "blocked_identity",
-   "status_label": "본인 신원확인 필요",
-   "why": "본인 신원확인 필요",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "deadline_iso": "2027-01-21T08:59:00+09:00",
-   "d_day": "D-21"
-  },
-  {
    "id": "bright-eye-design-2027",
    "title": "밝은성모안과 폰트 출시 기념 「ㅂㅇㅅㅁ 디자인 공모전」 (3점)",
    "status": "submitted",
@@ -1469,18 +1589,6 @@
    ],
    "deadline_iso": "2027-01-26T10:00:00+09:00",
    "d_day": "D-26"
-  },
-  {
-   "id": "kaggle-santa-2026",
-   "title": "Kaggle Santa 2026 — The Elf Calculator",
-   "status": "blocked_identity",
-   "status_label": "본인 신원확인 필요",
-   "why": "본인 신원확인 필요",
-   "assigned_to": [
-    "dawn"
-   ],
-   "deadline_iso": "2027-01-28T23:59:00+09:00",
-   "d_day": "D-28"
   },
   {
    "id": "storyleague-trailer-2027",
@@ -1572,19 +1680,6 @@
    ],
    "deadline_iso": "2027-03-01T16:59:00+09:00",
    "d_day": "D-60"
-  },
-  {
-   "id": "kaggle-generalist-gaming-agent-2027",
-   "title": "Generalist Gaming Agent (GARC) — Kaggle 실시간 게임 범용 에이전트",
-   "status": "blocked_identity",
-   "status_label": "본인 신원확인 필요",
-   "why": "본인 신원확인 필요",
-   "assigned_to": [
-    "dawn",
-    "nighthawk"
-   ],
-   "deadline_iso": "2027-03-02T08:59:00+09:00",
-   "d_day": "D-61"
   },
   {
    "id": "kaggle-baseball-feature-2027",
