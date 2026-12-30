@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T04:37:22+09:00",
+  "updated_at": "2026-12-31T05:30:31+09:00",
   "engines_total": 43,
   "engines_ready": 34,
   "ai": {
@@ -1032,16 +1032,16 @@
         "env": [],
         "avg_ms": 8928,
         "ok": 175,
-        "fail": 117,
+        "fail": 118,
         "last_error": "재시도 1회 후 실패: HTTP 503 <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name",
-        "success_rate": 0.599,
+        "success_rate": 0.597,
         "last_ok_at": "2026-12-29T05:23:49+09:00",
-        "last_at": "2026-12-31T03:25:38+09:00",
+        "last_at": "2026-12-31T04:38:11+09:00",
         "probe_ms": 0,
         "probe_at": "",
         "probe_ok": false,
         "health": "주의",
-        "score": -126.4,
+        "score": -126.9,
         "rank": 15,
         "speed_ms": 1500,
         "actor": "나이트",
@@ -1213,7 +1213,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2026-12-31T04:37:22+09:00",
+    "updated_at": "2026-12-31T05:30:31+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1252,7 +1252,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (4개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 12,
     "providers": [
       "Aurora",
@@ -1269,22 +1269,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": null,
-      "pool_count": null,
-      "fused_by": null,
-      "verify_score": null,
+      "at": "2026-12-31T04:38:17+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 12,
+      "fused_by": {
+        "key": "gemini-35-flash-lite"
+      },
+      "verify_score": 100,
       "reality_score": null,
-      "ms": 836,
-      "chars": null,
-      "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
+      "ms": 19791,
+      "chars": 2183,
+      "note": "",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-120b",
-          "ms": 802
+          "ms": 2099
         }
       ]
     },
@@ -1295,7 +1297,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2026-12-30T22:46:16+09:00",
+    "updated_at": "2026-12-31T05:30:31+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1305,57 +1307,59 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 20,
-      "amazon_business": 20,
+      "amazon_books": 0,
+      "amazon_business": 0,
       "amazon_selfhelp": 0,
       "amazon_cooking": 0,
-      "amazon_ai": 20
+      "amazon_ai": 0
     },
     "stale": false,
     "themes": [
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 23,
+        "count": 20,
         "rank": 1
-      },
-      {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 6,
-        "rank": 2
-      },
-      {
-        "id": "ai",
-        "ko": "AI·프롬프트",
-        "count": 5,
-        "rank": 3
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 3,
-        "rank": 4
-      },
-      {
-        "id": "money",
-        "ko": "돈·재테크",
         "count": 1,
-        "rank": 5
+        "rank": 2
       },
       {
         "id": "health",
         "ko": "건강·수면",
         "count": 1,
+        "rank": 3
+      },
+      {
+        "id": "kids",
+        "ko": "육아·아이",
+        "count": 1,
+        "rank": 4
+      },
+      {
+        "id": "money",
+        "ko": "돈·재테크",
+        "count": 0,
+        "rank": 5
+      },
+      {
+        "id": "productivity",
+        "ko": "생산성·시간관리",
+        "count": 0,
         "rank": 6
       }
     ],
     "top10": [
       {
         "rank": 1,
-        "title": "The Ghost and Déjà Vu",
+        "title": "Remain",
         "source": "Apple Books 유료 US",
-        "themes": []
+        "themes": [
+          "fiction"
+        ]
       },
       {
         "rank": 2,
@@ -1367,11 +1371,9 @@
       },
       {
         "rank": 3,
-        "title": "American Hagwon",
+        "title": "The Ghost and Déjà Vu",
         "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
+        "themes": []
       },
       {
         "rank": 4,
@@ -1383,7 +1385,7 @@
       },
       {
         "rank": 5,
-        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "title": "American Hagwon",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1391,22 +1393,6 @@
       },
       {
         "rank": 6,
-        "title": "Every Little Lie",
-        "source": "Apple Books 유료 GB",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 7,
-        "title": "Remain",
-        "source": "Apple Books 유료 US",
-        "themes": [
-          "fiction"
-        ]
-      },
-      {
-        "rank": 8,
         "title": "The Break",
         "source": "Apple Books 유료 GB",
         "themes": [
@@ -1414,8 +1400,24 @@
         ]
       },
       {
+        "rank": 7,
+        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "source": "Apple Books 유료 US",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
+        "rank": 8,
+        "title": "Every Little Lie",
+        "source": "Apple Books 유료 GB",
+        "themes": [
+          "fiction"
+        ]
+      },
+      {
         "rank": 9,
-        "title": "Mad Mabel",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1433,7 +1435,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2026-12-31T04:37:22+09:00",
+    "at": "2026-12-31T05:30:32+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1447,7 +1449,7 @@
     },
     "queue": {
       "direct_live": 0,
-      "waiting_login": 0,
+      "waiting_login": 1,
       "backlog_cap_per_run": 8,
       "rule": "자동 발행 가능분은 회차 내 직행 → 적체 0 / 로그인·본인인증만 피클 인계"
     },
@@ -1796,9 +1798,9 @@
   "content": {
     "total": 4,
     "by_category": {
-      "affiliate": 1,
-      "contest": 2,
-      "growth": 1,
+      "storefront": 1,
+      "contest": 1,
+      "growth": 2,
       "total": 4
     }
   },
