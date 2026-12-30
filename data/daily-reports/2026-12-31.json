@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T05:30:28+09:00",
+  "updated_at": "2026-12-31T06:24:52+09:00",
   "note": "당일 업무 보고 — 실제 완료·제출(done) · 무인 회차가 반영한 것(auto) · 오늘 올릴 카드(queue, 중복 합침).",
   "runs": [
     {
@@ -178,6 +178,32 @@
         "⑩ 글로벌 달러 틈새 7곳": 1,
         "⑨ 해외 제휴·광고수익 무인화": 0
       }
+    },
+    {
+      "at": "2026-12-31T06:24:52+09:00",
+      "slot": 384,
+      "runner": "github-actions",
+      "items": 0,
+      "counts": {
+        "total": 0
+      },
+      "quality": {
+        "scored": 0,
+        "passed": 0,
+        "rate": 0
+      },
+      "bundles": {
+        "① 쿠팡파트너스 2트랙 18종": 0,
+        "② 블로그·티스토리·영문블로그": 0,
+        "③ 유튜브 3채널": 0,
+        "④ 전자책·디지털스토어": 0,
+        "⑤ 고상금 공모전": 0,
+        "⑥ 영업·제휴·B2B": 0,
+        "⑦ 피클 친구추천": 0,
+        "⑧ 글로벌 무인자동화 발굴": 0,
+        "⑩ 글로벌 달러 틈새 7곳": 0,
+        "⑨ 해외 제휴·광고수익 무인화": 0
+      }
     }
   ],
   "done": [
@@ -318,6 +344,32 @@
       "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
       "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
       "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+    },
+    {
+      "key": "pending:your-titlethumbnail-tests-are-lying-to-you-and-how-to-run-them-honestly-2a6j",
+      "at": "2026-12-31T06:24:57+09:00",
+      "bundle": "📮 실제 게시 · DEV.to",
+      "title": "Your Title/Thumbnail Tests Are Lying to You (and How to Run Them Honestly)",
+      "status": "게시 완료",
+      "link": "https://dev.to/moneyarchivelab/your-titlethumbnail-tests-are-lying-to-you-and-how-to-run-them-honestly-2a6j",
+      "evidence": "pending-publish your-titlethumbnail-tests-are-lying-to-you-and-how-to-run-them-honestly-2a6j → 실제 발행 URL 기록",
+      "kind": "실행",
+      "actor": "나이트",
+      "made_by": "나이트"
+    },
+    {
+      "key": "live:2026-12-31:catalog:384",
+      "at": "2026-12-31T06:24:52+09:00",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "stage": "발행",
+      "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+      "bundle": "🌐 라이브 발행",
+      "status": "갱신 완료",
+      "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
+      "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+      "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
     }
   ],
   "auto": [
@@ -392,6 +444,18 @@
       "status": "반영 완료",
       "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/52833396471",
       "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+    },
+    {
+      "at": "2026-12-31T06:24:52+09:00",
+      "key": "round:2026-12-31:384",
+      "kind": "자동",
+      "actor": "나이트",
+      "made_by": "나이트",
+      "bundle": "🤖 무인 회차 반영",
+      "title": "회차 #384 — 자체 앱·채널 16/17곳 응답 정상",
+      "status": "반영 완료",
+      "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/52842381536",
+      "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
     }
   ],
   "queue": [
@@ -411,7 +475,7 @@
         "legal": "디지털 상품 정책, 상표·폰트 라이선스 확인"
       },
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "나이트",
       "blocked": "제안 메일",
@@ -433,7 +497,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "로그인 필요",
-      "rounds": 1,
+      "rounds": 2,
       "actor": "피클",
       "made_by": "캡틴",
       "blocked": "스마트스토어",
@@ -455,7 +519,7 @@
         "legal": "자체 제작·출처 표기·대가성 고지"
       },
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "나이트"
     },
@@ -723,7 +787,7 @@
       "score": 88,
       "safety": {},
       "status": "업로드 대기",
-      "rounds": 2,
+      "rounds": 3,
       "actor": "피클",
       "made_by": "캡틴"
     },
@@ -759,19 +823,19 @@
     }
   ],
   "totals": {
-    "runs": 6,
-    "done": 10,
-    "done_exec": 1,
-    "done_auto": 6,
+    "runs": 7,
+    "done": 12,
+    "done_exec": 2,
+    "done_auto": 7,
     "queued": 19,
     "direct_live": 0,
     "blocked_login": 6,
     "produced": 24,
     "produced_rounds": 24,
     "rounds_sum_raw": 24,
-    "published": 6,
+    "published": 8,
     "listed": 6,
-    "pending_field": 8,
+    "pending_field": 7,
     "quality_checked": 24,
     "quality_pass": 24,
     "queue_cards": 19,
