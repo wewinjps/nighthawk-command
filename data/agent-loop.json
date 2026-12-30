@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T03:25:44+09:00",
+ "updated_at": "2026-12-31T04:38:17+09:00",
  "run": {
-  "id": "52811542206",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52811542206",
+  "id": "52824430992",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52824430992",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -16,38 +16,50 @@
   "picked": 1,
   "attempted": 1,
   "repaired": 1,
-  "promoted": 1,
-  "still_open": 0,
+  "promoted": 0,
+  "still_open": 1,
   "closed": 40
  },
  "attempts": [
   {
-   "id": "pp-20261231-0203-coup-0-12310322",
-   "title": "칼디 포션 커피 무설탕 10개입x2봉, 18g — 1포(1잔)당 단가부터 확인하는 구매 기준 3가지",
+   "id": "pp-20261231-0277-affi-0-12310435",
+   "title": "선크림 SPF50+ — what to check before buying (3-point comparison)",
    "before": 92,
-   "after": 100,
+   "after": 88,
    "retries": 1,
-   "outcome": "승격(100점)",
+   "outcome": "미달 — 다음 회차 재시도",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 — · 검증 gemini-35-flash-lite · 70→70"
+    "교차검수 기록: 쓰기 groq-gptoss-120b · 비판 gemini-35-flash-lite · 검증 gemini-flash-lite-latest · 100→100"
    ],
-   "missing": [],
+   "missing": [
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "groq-gptoss-120b",
-    "critic_engine": null,
-    "verifier": "gemini-35-flash-lite",
-    "score_draft": 70,
-    "score_after": 70,
+    "critic_engine": "gemini-35-flash-lite",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 100,
+    "score_after": 100,
     "gain": 0,
     "revised": false,
-    "ms": 11169
+    "ms": 19791
    }
   }
  ],
- "open": [],
+ "open": [
+  {
+   "id": "pp-20261231-0277-affi-0-12310435",
+   "after": 88,
+   "retries": 1,
+   "missing": [
+    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   ],
+   "why": "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261226-0491-affi-0-12260149",
@@ -447,7 +459,8 @@
   "pp-20261230-0244-coup-0-12300402": 3,
   "pp-20261230-0300-affi-0-12300458": 4,
   "pp-20261231-0033-coup-0-12310032": 1,
-  "pp-20261231-0203-coup-0-12310322": 1
+  "pp-20261231-0203-coup-0-12310322": 1,
+  "pp-20261231-0277-affi-0-12310435": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -511,5 +524,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 11.2
+ "secs": 19.8
 }
