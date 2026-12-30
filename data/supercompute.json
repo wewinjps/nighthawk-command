@@ -1,33 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T03:25:28+09:00",
+  "updated_at": "2026-12-31T03:25:44+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2026-12-31T03:25:28+09:00",
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "at": "2026-12-31T03:25:44+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 1,
-    "pool_count": 2,
+    "pool_count": 12,
     "fused_by": {
-      "key": "groq-gptoss-120b",
-      "provider": "Groq",
-      "model": "openai/gpt-oss-120b"
+      "key": null
     },
-    "verify_score": null,
-    "reality_score": 65,
-    "ms": 58255,
-    "chars": 1701,
-    "note": "검수 None점 · 현실성 65점 · 보안 True — 기준(85점) 미달로 발행 보류",
+    "verify_score": 70,
+    "reality_score": null,
+    "ms": 11169,
+    "chars": 2684,
+    "note": "",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-120b",
-        "ms": 1870
+        "ms": 2604
       }
     ]
   },
   "history": [
+    {
+      "at": "2026-12-31T03:25:44+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 12,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 70,
+      "reality_score": null,
+      "ms": 11169,
+      "chars": 2684,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-120b",
+          "ms": 2604
+        }
+      ]
+    },
     {
       "at": "2026-12-31T03:25:28+09:00",
       "ok": false,
@@ -475,30 +495,6 @@
       "chars": null,
       "note": "모든 두뇌가 품질·보안 게이트를 통과하지 못했다 — 발행 보류",
       "brains": []
-    },
-    {
-      "at": "2026-12-30T05:56:10+09:00",
-      "ok": true,
-      "mode": "🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-flash-lite-latest",
-        "provider": "Google",
-        "model": "gemini-flash-lite-latest"
-      },
-      "verify_score": null,
-      "reality_score": null,
-      "ms": 9648,
-      "chars": 773,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.5-flash-lite",
-          "ms": 2183
-        }
-      ]
     }
   ]
 }
