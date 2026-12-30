@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-31",
- "generated_at": "2026-12-31T00:35:50+09:00",
+ "generated_at": "2026-12-31T01:31:48+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -28,15 +28,15 @@
   "나이트호크": 2,
   "대빵": 1,
   "nighthawk": 2,
-  "dawn": 12,
+  "dawn": 11,
   "faith": 1,
-  "daebbang": 2
+  "daebbang": 3
  },
  "field_remaining": {
-  "daebbang": 5,
-  "faith": 5,
-  "nighthawk": 5,
-  "dawn": 5
+  "daebbang": 4,
+  "faith": 4,
+  "nighthawk": 4,
+  "dawn": 4
  },
  "top": [
   {
@@ -564,28 +564,6 @@
    "score": 67
   },
   {
-   "id": "DW-14",
-   "kind": "work",
-   "app": "dawn",
-   "title": "정부 창업지원사업 접수(2027)",
-   "category": "government",
-   "deadline_iso": "",
-   "value": 100000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 13,
-    "automation": 9,
-    "urgency": 7,
-    "freshness": 10
-   },
-   "penalty": 8,
-   "why": "지원금 · 단가/수수료 프로그램별 ₩3,000만~₩1억",
-   "action": "공고 모니터링 → 요건표·사업계획서 1건 작성",
-   "risk": "중복수혜·권리귀속 조항 확인",
-   "needs_signup": "승인심사",
-   "score": 66
-  },
-  {
    "id": "DW-23",
    "kind": "work",
    "app": "dawn",
@@ -652,13 +630,13 @@
    "score": 63
   },
   {
-   "id": "DB-35",
+   "id": "DB-04",
    "kind": "work",
    "app": "daebbang",
-   "title": "노션 사업 관리 OS — 리드·견적·정산 3DB 연동",
+   "title": "업종별 오픈 체크리스트(카페·편의점·온라인몰)",
    "category": "template",
    "deadline_iso": "",
-   "value": 25650.0,
+   "value": 16200.0,
    "parts": {
     "revenue": 8,
     "demand": 20,
@@ -667,11 +645,33 @@
     "freshness": 10
    },
    "penalty": 0,
-   "why": "노션 템플릿 판매 · 단가/수수료 ₩24,000 · Gumroad $19 · Payhip 5%",
-   "action": "리드·견적·정산 DB 3개 + 관계형 연결 + 대시보드 1장 → 복제 링크 → 등록",
-   "risk": "타사 템플릿 모방 0건(전부 자체 구성)",
+   "why": "체크리스트 PDF 판매 · 단가/수수료 $12 · Gumroad 10%+$0.50",
+   "action": "업종 1개 선정 → 60항목 체크리스트 PDF(2p) 제작 → Gumroad 등록",
+   "risk": "",
    "needs_signup": "무료가입",
    "score": 63
+  },
+  {
+   "id": "DB-06",
+   "kind": "work",
+   "app": "daebbang",
+   "title": "공모전 사업계획서 템플릿(평가배점 매핑표 포함)",
+   "category": "template",
+   "deadline_iso": "",
+   "value": 39000.0,
+   "parts": {
+    "revenue": 14,
+    "demand": 20,
+    "automation": 18,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "고단가 문서 템플릿 · 단가/수수료 ₩19,000~₩39,000 · 크티 14.68% / 크몽 3~15%",
+   "action": "배점표↔목차 매핑 1장 + 본문 뼈대 → 크티 등록, 크몽 상품도 동시 게시",
+   "risk": "",
+   "needs_signup": "무료가입",
+   "score": 62
   }
  ],
  "top_ids": [
@@ -700,11 +700,11 @@
   "DB-26",
   "DW-01",
   "DW-08",
-  "DW-14",
   "DW-23",
   "DW-10",
   "DW-12",
-  "DB-35"
+  "DB-04",
+  "DB-06"
  ],
- "updated_at": "2026-12-31T00:35:50+09:00"
+ "updated_at": "2026-12-31T01:31:48+09:00"
 }
