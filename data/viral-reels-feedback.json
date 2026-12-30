@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T17:24:43+09:00",
+ "generated_at": "2026-12-30T23:36:12+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 1.0,
@@ -15,14 +15,14 @@
    "sample": 17
   },
   "maeum": {
-   "median_views": 96.0,
-   "sample": 23
+   "median_views": 68.5,
+   "sample": 24
   }
  },
- "rows_with_views": 90,
- "rows_total": 126,
+ "rows_with_views": 91,
+ "rows_total": 127,
  "formula_weights": {
-  "HF01": 1.12,
+  "HF01": 1.066,
   "HF02": 0.912,
   "HF03": 1.0,
   "HF04": 0.8,
@@ -38,7 +38,7 @@
   "HF14": 1.0,
   "HF15": 1.0,
   "HF16": 1.0,
-  "HF17": 0.8,
+  "HF17": 0.825,
   "HF18": 0.8,
   "HF19": 1.0,
   "HF20": 1.0,
@@ -62,11 +62,11 @@
   {
    "formula_id": "HF01",
    "name": "숫자 약속형",
-   "n": 4,
-   "avg_views": 63.5,
-   "avg_norm": 1.692,
-   "win_rate": 0.5,
-   "weight": 1.12
+   "n": 5,
+   "avg_views": 50.8,
+   "avg_norm": 1.449,
+   "win_rate": 0.4,
+   "weight": 1.066
   },
   {
    "formula_id": "HF02",
@@ -76,6 +76,15 @@
    "avg_norm": 1.0,
    "win_rate": 0.0,
    "weight": 0.912
+  },
+  {
+   "formula_id": "HF17",
+   "name": "권위 경고형",
+   "n": 1,
+   "avg_views": 41.0,
+   "avg_norm": 0.273,
+   "win_rate": 0.0,
+   "weight": 0.825
   },
   {
    "formula_id": "HF08",
@@ -91,15 +100,6 @@
    "name": "결과 선행형",
    "n": 1,
    "avg_views": 12.0,
-   "avg_norm": 0.0,
-   "win_rate": 0.0,
-   "weight": 0.8
-  },
-  {
-   "formula_id": "HF17",
-   "name": "권위 경고형",
-   "n": 1,
-   "avg_views": 41.0,
    "avg_norm": 0.0,
    "win_rate": 0.0,
    "weight": 0.8
@@ -122,8 +122,8 @@
   },
   {
    "bucket": "41-60s",
-   "n": 24,
-   "avg_norm": 1.294
+   "n": 25,
+   "avg_norm": 1.484
   },
   {
    "bucket": "21-40s",
@@ -184,14 +184,19 @@
    "avg_norm": 1.585
   },
   {
-   "hour": 20,
-   "n": 8,
-   "avg_norm": 1.2
-  },
-  {
    "hour": 22,
    "n": 14,
-   "avg_norm": 1.138
+   "avg_norm": 1.309
+  },
+  {
+   "hour": 20,
+   "n": 9,
+   "avg_norm": 1.174
+  },
+  {
+   "hour": 19,
+   "n": 14,
+   "avg_norm": 1.113
   },
   {
    "hour": 11,
@@ -199,19 +204,14 @@
    "avg_norm": 1.048
   },
   {
-   "hour": 19,
-   "n": 14,
-   "avg_norm": 1.025
-  },
-  {
    "hour": 0,
    "n": 11,
-   "avg_norm": 0.919
+   "avg_norm": 0.963
   },
   {
    "hour": 13,
    "n": 13,
-   "avg_norm": 0.803
+   "avg_norm": 0.877
   },
   {
    "hour": 16,
@@ -251,24 +251,24 @@
    "avg_norm": 1.598
   },
   {
-   "category": "ai_tools",
-   "n": 29,
-   "avg_norm": 1.197
-  },
-  {
    "category": "pop_biz",
    "n": 4,
-   "avg_norm": 1.02
+   "avg_norm": 1.381
   },
   {
-   "category": "life_tips",
-   "n": 16,
-   "avg_norm": 0.573
+   "category": "ai_tools",
+   "n": 29,
+   "avg_norm": 1.247
   },
   {
    "category": "productivity",
    "n": 6,
-   "avg_norm": 0.558
+   "avg_norm": 0.684
+  },
+  {
+   "category": "life_tips",
+   "n": 17,
+   "avg_norm": 0.539
   },
   {
    "category": "money",
@@ -348,8 +348,8 @@
   "youtube_rss:elysian": 15,
   "youtube_api:elysian": 17,
   "youtube_rss:maeum": 0,
-  "youtube_api:maeum": 23,
+  "youtube_api:maeum": 24,
   "instagram_graph": 25,
-  "ledger": 46
+  "ledger": 47
  }
 }
