@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 230,
-    "fail": 1659,
-    "avg_ms": 1018,
-    "last_at": "2026-12-30T00:02:33+09:00",
+    "ok": 232,
+    "fail": 1660,
+    "avg_ms": 1013,
+    "last_at": "2026-12-31T21:30:32+09:00",
     "quality": "너무 짧음(488자)",
-    "last_ok_at": "2026-12-30T00:02:25+09:00",
-    "success_rate": 0.122,
-    "last_error": "너무 짧음(488자)",
-    "resolved_error": "같은 구절 되풀이",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2026-12-27T23:21:01+09:00"
+    "last_ok_at": "2026-12-31T21:30:32+09:00",
+    "success_rate": 0.123,
+    "last_error": "",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2026-12-31T21:30:32+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 6,
@@ -19,24 +19,24 @@
     "last_ok_at": "2026-12-26T00:03:59+09:00",
     "success_rate": 0.059,
     "last_at": "2026-12-31T15:03:38+09:00",
-    "last_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+    "last_error": "",
     "resolved_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
     "resolved": "HTTP 413 요청 크기 초과 — 격리(큰 프롬프트 재호출 안 함)",
-    "resolved_at": "2026-12-31T02:30:38+09:00",
+    "resolved_at": "2026-12-31T21:30:31+09:00",
     "quality": "ok"
   },
   "groq-gptoss-120b": {
     "ok": 330,
-    "fail": 1396,
+    "fail": 1397,
     "avg_ms": 2031,
     "last_ok_at": "2026-12-31T19:35:01+09:00",
     "success_rate": 0.191,
-    "last_at": "2026-12-31T19:35:09+09:00",
+    "last_at": "2026-12-31T21:30:25+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120",
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-31T19:35:09+09:00"
+    "resolved_at": "2026-12-31T21:30:25+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -52,12 +52,12 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 1399,
+    "ok": 1403,
     "fail": 383,
-    "avg_ms": 2682,
-    "last_ok_at": "2026-12-31T19:35:30+09:00",
-    "success_rate": 0.785,
-    "last_at": "2026-12-31T19:35:30+09:00",
+    "avg_ms": 2676,
+    "last_ok_at": "2026-12-31T21:30:47+09:00",
+    "success_rate": 0.786,
+    "last_at": "2026-12-31T21:30:47+09:00",
     "last_error": "",
     "resolved_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "resolved": "이후 호출 성공",
@@ -65,24 +65,24 @@
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1420,
-    "fail": 221,
-    "avg_ms": 2999,
-    "last_ok_at": "2026-12-31T19:35:30+09:00",
+    "ok": 1424,
+    "fail": 222,
+    "avg_ms": 2996,
+    "last_ok_at": "2026-12-31T21:30:43+09:00",
     "success_rate": 0.865,
-    "last_at": "2026-12-31T19:35:30+09:00",
+    "last_at": "2026-12-31T21:30:43+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "같은 구절 되풀이",
+    "resolved_error": "현실성 미달:overpromise",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1508,
+    "ok": 1510,
     "fail": 337,
-    "avg_ms": 3063,
-    "last_ok_at": "2026-12-31T19:35:30+09:00",
-    "success_rate": 0.817,
-    "last_at": "2026-12-31T19:35:30+09:00",
+    "avg_ms": 3059,
+    "last_ok_at": "2026-12-31T21:30:41+09:00",
+    "success_rate": 0.818,
+    "last_at": "2026-12-31T21:30:41+09:00",
     "last_error": "",
     "resolved_error": "HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try aga",
     "resolved": "이후 호출 성공",
@@ -304,15 +304,15 @@
   },
   "cf-llama33-70b": {
     "ok": 6,
-    "fail": 19,
+    "fail": 20,
     "avg_ms": 7969,
-    "last_error": "너무 짧음(464자)",
+    "last_error": "너무 짧음(457자)",
     "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-27T23:54:01+09:00",
-    "success_rate": 0.24,
-    "last_at": "2026-12-30T05:58:01+09:00",
+    "success_rate": 0.231,
+    "last_at": "2026-12-31T21:30:46+09:00",
     "last_ok_at": "2026-12-29T01:35:08+09:00",
-    "quality": "너무 짧음(464자)"
+    "quality": "너무 짧음(457자)"
   }
 }
