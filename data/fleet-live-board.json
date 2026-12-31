@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2027-01-01T08:20:07+09:00",
+ "generated_at": "2027-01-01T08:51:46+09:00",
  "day": "2027-01-01",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -135,12 +135,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6360,
+  "traffic_views": 6391,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
   "optimize_and_continue": 3,
-  "warming_up": 12,
+  "warming_up": 11,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -1569,7 +1569,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6360,
+     "views": 6391,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1577,9 +1577,9 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 75,
+     "TRAFFIC_PROVEN": 76,
      "OPTIMIZE_AND_CONTINUE": 3,
-     "WARMING_UP": 12,
+     "WARMING_UP": 11,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
@@ -1730,10 +1730,10 @@
       "no": 11,
       "url": "https://youtu.be/s7T17jAkuQ4",
       "title": "마그네슘이 1정당 97원? 솔가 마그네슘 + 비타민B6 100정 [광고] #Shorts",
-      "views": 0,
+      "views": 1,
       "age_days": 2,
-      "verdict": "WARMING_UP",
-      "why": "업로드 2일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 1회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "youtube",
@@ -1750,10 +1750,10 @@
       "no": 13,
       "url": "https://youtu.be/eKuODHB_9mM",
       "title": "바디로션 600ml, 100ml당 1,493원? [광고] #Shorts",
-      "views": 15,
+      "views": 28,
       "age_days": 0,
       "verdict": "TRAFFIC_PROVEN",
-      "why": "조회 15회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+      "why": "조회 28회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "instagram",
@@ -4672,7 +4672,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6360,
+      "views": 6391,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4680,9 +4680,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 75,
+      "TRAFFIC_PROVEN": 76,
       "OPTIMIZE_AND_CONTINUE": 3,
-      "WARMING_UP": 12,
+      "WARMING_UP": 11,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4705,7 +4705,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-01T08:20:07+09:00",
+  "generated_at": "2027-01-01T08:51:46+09:00",
   "day": "2027-01-01",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4856,7 +4856,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-01T08:20:07+09:00",
+  "generated_at": "2027-01-01T08:51:46+09:00",
   "day": "2027-01-01",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4870,7 +4870,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6360,
+    "value": 6391,
     "passed": true,
     "note": ""
    },
@@ -4912,7 +4912,7 @@
    }
   ],
   "actual": {
-   "views": 6360,
+   "views": 6391,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4924,9 +4924,9 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 75,
+   "TRAFFIC_PROVEN": 76,
    "OPTIMIZE_AND_CONTINUE": 3,
-   "WARMING_UP": 12,
+   "WARMING_UP": 11,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
@@ -4934,7 +4934,7 @@
    {
     "channel": "maeum",
     "assets": 25,
-    "views": 2893,
+    "views": 2910,
     "likes": 8,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
@@ -4964,7 +4964,7 @@
    {
     "channel": "haebom_studio",
     "assets": 25,
-    "views": 1124,
+    "views": 1138,
     "likes": 1,
     "max_views": 922,
     "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
@@ -5119,7 +5119,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 12,
+  "warming_up_count": 11,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5254,10 +5254,10 @@
     "no": 11,
     "url": "https://youtu.be/s7T17jAkuQ4",
     "title": "마그네슘이 1정당 97원? 솔가 마그네슘 + 비타민B6 100정 [광고] #Shorts",
-    "views": 0,
+    "views": 1,
     "age_days": 2,
-    "verdict": "WARMING_UP",
-    "why": "업로드 2일 차 0뷰 — 숙성 중(최소 14일) · 꾸준 누적"
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 1회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "youtube",
@@ -5274,10 +5274,10 @@
     "no": 13,
     "url": "https://youtu.be/eKuODHB_9mM",
     "title": "바디로션 600ml, 100ml당 1,493원? [광고] #Shorts",
-    "views": 15,
+    "views": 28,
     "age_days": 0,
     "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 15회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+    "why": "조회 28회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "instagram",
@@ -5406,7 +5406,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6360,
+    "value": 6391,
     "passed": true,
     "note": ""
    },
@@ -5451,7 +5451,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6360,
+   "views": 6391,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5459,9 +5459,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 75,
+   "TRAFFIC_PROVEN": 76,
    "OPTIMIZE_AND_CONTINUE": 3,
-   "WARMING_UP": 12,
+   "WARMING_UP": 11,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
