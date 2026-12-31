@@ -1,46 +1,36 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2026-12-31T23:36:40+09:00",
+ "updated_at": "2027-01-01T00:33:10+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "error",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2026-12-31T23:36:40+09:00",
+  "at": "2027-01-01T00:33:10+09:00",
   "health": {
    "ok": false,
    "status": 503,
-   "ms": 204,
+   "ms": 262,
    "error": "HTTP 503"
   },
   "warm": {
    "ok": false,
    "status": 503,
-   "ms": 191,
+   "ms": 255,
    "error": "HTTP 503"
   },
   "tick": {
    "ok": false,
-   "status": 429,
-   "ms": 25,
+   "status": 503,
+   "ms": 1035,
    "recovered": 0,
    "optimizer_at": null,
    "optimizer_runs": null,
    "providers_weighted": 0,
-   "error": "HTTP 429"
+   "error": "HTTP 503"
   }
  },
  "history": [
-  {
-   "at": "2026-12-30T08:19:30+09:00",
-   "auth": "error",
-   "health_ok": false,
-   "warm_ok": false,
-   "tick_ok": false,
-   "recovered": 0,
-   "selftest_ok": null,
-   "selftest_failed": []
-  },
   {
    "at": "2026-12-30T08:52:11+09:00",
    "auth": "error",
@@ -423,6 +413,16 @@
   },
   {
    "at": "2026-12-31T23:36:40+09:00",
+   "auth": "error",
+   "health_ok": false,
+   "warm_ok": false,
+   "tick_ok": false,
+   "recovered": 0,
+   "selftest_ok": null,
+   "selftest_failed": []
+  },
+  {
+   "at": "2027-01-01T00:33:10+09:00",
    "auth": "error",
    "health_ok": false,
    "warm_ok": false,
