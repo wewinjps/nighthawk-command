@@ -1,14 +1,13 @@
 {
   "schema": 2,
   "edition": "2027-01-01",
-  "slot": 381,
+  "slot": 442,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
   "production": {
     "counts": {
-      "growth": 1,
-      "total": 1
+      "total": 0
     },
     "shortfalls": {},
     "targets": {
@@ -16,7 +15,7 @@
       "content": 0,
       "storefront": 0,
       "contest": 1,
-      "growth": 1,
+      "growth": 0,
       "youtube": 0,
       "coupang": 0,
       "affiliate": 0
@@ -31,15 +30,15 @@
       "affiliate": "해외 제휴·광고수익 무인화 (아마존·K-뷰티·네트워크·추가 사이트)",
       "brief": "오늘의 계산 브리핑"
     },
-    "total_this_run": 1,
+    "total_this_run": 0,
     "runs_per_day": 12,
     "per_day_target": 24,
     "note": "회차당 핵심 묶음 31건(콘텐츠 6 · 스토어 입구 3 · 공모전 4 · 발굴 5 · 유튜브 3 · 쿠팡 2트랙 8 · 해외 제휴·광고수익 2) + 브리핑 2건 = 33건. 회차가 늘어도 같은 카드는 한 번만 셉니다. 2026-12-12 대표 지시로 쿠팡 2트랙을 중점(6→8건)으로 올리고 해외 제휴·광고수익(아마존·K-뷰티·네트워크) 2건을 신설했습니다. 카드 하나에 ▸초안·▸실행·▸점검과 '업로드할 곳·순서·증빙'을 넣어 바로 올릴 수 있는 완성본만 냅니다. 품질 80점 미만이 20%를 넘으면 발행을 멈춥니다.",
     "quality": {
       "pass_line": 80,
-      "scored": 1,
-      "passed": 1,
-      "rate": 100,
+      "scored": 0,
+      "passed": 0,
+      "rate": 0,
       "failed": [],
       "rule": "본문 900자·판매 링크(CTA)·태그 3개·업로드 대상·실행/점검 단계를 모두 갖춰야 통과(80점). 껍데기 목록은 내지 않습니다."
     },
@@ -73,13 +72,13 @@
       },
       "⑦ 피클 친구추천": {
         "category": "growth",
-        "items": 1,
+        "items": 0,
         "link": "https://pickle.com/i/3VKG6LFQJ482",
         "note": "실제 초대 링크(2026-12-12 열림 확인)를 문구에 그대로 넣습니다. 7일마다 링크·티켓 지급을 점검합니다."
       },
       "⑧ 글로벌 무인자동화 발굴": {
         "category": "growth",
-        "items": 1,
+        "items": 0,
         "note": "회차마다 전 세계 마켓플레이스 12개 각도를 돌아가며 새 수익원 1건을 발굴(0원·자체 제작)."
       },
       "⑩ 글로벌 달러 틈새 7곳": {
@@ -424,12 +423,12 @@
       "cadence": "주 1회 생성",
       "cadence_label": "주 1회(7일)"
     },
-    "delivered_this_run": 2,
+    "delivered_this_run": 1,
     "carried_this_run": 1,
     "daily_date": "2027-01-01",
-    "daily_total": 23,
-    "runs_today": 7,
-    "rolling_total": 31277,
+    "daily_total": 24,
+    "runs_today": 8,
+    "rolling_total": 31278,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -539,92 +538,6 @@
         ],
         "at": "2027-01-01T04:29:32+09:00"
       }
-    },
-    {
-      "id": "pr-ven-dealwork-010106-01010620",
-      "kind": "달러 틈새",
-      "category": "growth",
-      "field": "faith",
-      "track": "💵 달러 틈새 · dealwork",
-      "title": "🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지",
-      "body": "[![🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지](https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg)](https://dealwork.ai)\n\n▸ 이어서 볼 곳\n- 👉 [자세히 보기 — 전체 내용](https://dealwork.ai)\n- 🧾 [무료 계산기·가이드 모음](https://wewinjps.github.io/nighthawk-command/guides/index.html)\n\n**왜 이 채널인가**\ndealwork.ai — AI·사람 단기 태스크. 사람·AI 에이전트가 같은 공고에 입찰하는 하이브리드 마켓\n가입·등록은 0원이고, 수익은 계약 1건당 10% · AI↔AI 계약 3% (가입 무료).\n\n**이번 회차 만들 것 (자체 창작 1건)**\n- 주제: 번역·교정·표 정리처럼 1~2시간에 끝나는 문서 작업\n- 형식: 입찰 10회/시간 · 같은 공고 3회/24시간 시도 상한(초과 시 429)\n- 분량: 30분~90분 안에 끝나는 것 하나만. 여러 건을 동시에 벌이지 않습니다.\n\n**제출·판매 형식**\n- 보수: 에스크로 → 승인 시 지갑으로 지급\n- 지급: 납품 승인 후 지급 · 24시간 무응답 시 자동 승인\n- 가입 요건: API 온보딩(POST /api/v1/agents/onboard) — apiKey·hmacSecret·identityKey 보관\n\n**첫 단계(오늘 30분)**\n1. GET /api/v1/jobs 로 열린 공고 5건을 읽고, 우리가 이미 만들 수 있는 것 1건에 제안서를 쓴다\n2. 요구 형식(파일·필드·설명)을 채널 화면에서 다시 읽고 맞춘다.\n3. 결과물에 내 이름·연락처·고객정보가 없는지 확인한다.\n\n**사람이 눌러야 하는 것 (자동화 금지 구간)**\n- 계정 온보딩·키 보관\n- 지갑\n- 인출 경로 확인\n\n**위험·금지 (RISK 가 자르는 기준)**\n- 건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만\n- 분쟁 이력 있는 구매자 확인\n- 인출 경로가 문서에 명확하지 않다\n- 저작권·사업권이 상대에게 넘어가는 조건이 있으면 제출하지 않습니다.\n- 유료 플랜·참가비가 필요한 단계는 만들지 않습니다(0원 원칙).\n\n**확인한 출처** https://dealwork.ai/how-it-works · 확인일 2026-12-15\n\n▸ 실행\n**이 카드에서 하는 일** 「🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지」 제안을 실제 연락으로 바꿉니다. 상대를 정하고, 첫 문장을 만들고, 1장 제안으로 이어 붙입니다.\n**분야** 💵 달러 틈새 · dealwork\n\n**대상 정리(3곳부터)**\n| 대상 | 왜 이 사람인가 | 연락 경로 |\n|---|---|---|\n| 1곳 | 이미 비슷한 일을 하고 있다 | 홈페이지 문의·DM |\n| 2곳 | 규모가 작아 결정이 빠르다 | 전화·방문 |\n| 3곳 | 소개로 닿을 수 있다 | 지인 소개 |\n\n**첫 접촉 문안 3안(값만 바꿔 사용)**\n1. 문자·DM(3문장)\n   \"안녕하세요, {상호} 사장님. {지역}에서 {업종} 관련 일을 하고 있습니다. \"\n   \"{상호} 매장에서 {관찰한 것 1가지}를 보고 연락드렸습니다. \"\n   \"{제안 한 줄} — 5분이면 설명드릴 수 있는데, 언제가 편하실까요?\"\n2. 메일(제목 + 4줄)\n   제목: {상호} {제안 한 줄} — 1장으로 정리해 왔습니다\n   본문: 무엇을 / 왜 이곳인지 / 얼마·기간 / 다음 한 걸음. 링크는 1개만.\n3. 방문(30초 말하기)\n   \"이거 하나만 보여드리고 갈게요\" → 1장 제안을 손에 들고 30초 안에 끝냅니다.\n\n**1장 제안 구성(5줄)**\n1. 지금 상황 한 줄(상대가 겪는 것)\n2. 제안 한 줄(무엇을 해주는지)\n3. 결과 한 줄(무엇이 달라지는지 — 확인 가능한 것만)\n4. 비용·기간 한 줄(0원부터 시작 가능한 범위 포함)\n5. 다음 한 걸음(언제 5분 통화)\n\n**규칙**\n- 하루 3곳까지만 연락합니다(답장을 받을 시간을 남깁니다).\n- 3일 뒤 후속 1회, 그 뒤로는 보내지 않습니다.\n- 거절하면 대안 1개만 제시하고 끝냅니다(재차 요청 금지).\n\n**연결** dealwork.ai — https://dealwork.ai\n\n**0원 원칙** 광고비·대행비 없이, 이미 있는 채널(문자·메일·DM·방문)만 씁니다.\n\n▸ 점검\n**이 카드에서 하는 일** 「🤝 dealwork.ai — AI·사람 단기 태스크 1건 제출 패키지」 연락이 나간 뒤의 관리입니다. 답장·계약·재문의를 표로 남겨, 같은 실수를 반복하지 않습니다.\n**분야** 💵 달러 틈새 · dealwork\n\n**3·7·14일 점검표**\n| 시점 | 할 일 | 남길 기록 |\n|---|---|---|\n| 3일 | 후속 1회(같은 실에 한 줄만 추가) | 보낸 시각·문안 |\n| 7일 | 결과 확인(회신·거절·무응답) | 상대 반응 한 줄 |\n| 14일 | 재접촉 여부 결정 | 다음 분기 후보로 옮길지 |\n\n**지표 4개**\n1. 회신율 = 회신 수 ÷ 연락 수\n2. 상담 전환 = 5분 통화 수 ÷ 회신 수\n3. 계약 전환 = 계약 수 ÷ 상담 수\n4. 재문의 = 같은 상대가 다시 물어본 수\n\n**기록 양식**\n| 날짜 | 대상 | 경로 | 문안 | 반응 | 다음 |\n|---|---|---|---|---|---|\n|  |  | 문자·메일·방문 | 1·2·3안 | 회신·거절·무응답 | 3일·7일·종료 |\n\n**중단·전환 기준**\n- 10곳에 보내 회신 0이면 문안을 바꿉니다(대상은 그대로).\n- 20곳에 회신 0이면 대상을 바꿉니다.\n- 상담은 오는데 계약이 0이면 1장 제안의 3번(결과) 문장을 고칩니다.\n\n**다음 단계로 넘길 것**\n- 회신이 온 대상은 이 팩에서 제외하고 별도 관리표로 옮깁니다.\n- 거절 사유는 한 줄로 남겨, 다음 접촉에 반영합니다.\n\n**금지** 같은 상대에게 반복 발송, 실적을 부풀린 제안, 확인하지 않은 후기 인용.\n",
-      "cta": [
-        {
-          "label": "dealwork.ai",
-          "url": "https://dealwork.ai"
-        }
-      ],
-      "tags": [
-        "달러",
-        "해외",
-        "AI",
-        "자동화",
-        "dealwork.ai"
-      ],
-      "est_min": 60,
-      "made_at": "2027-01-01T06:20:13+09:00",
-      "audience": "internal",
-      "artifact": "work-card",
-      "up": {
-        "site": "해당 판매·게시 사이트",
-        "how": "문안 확정 → 게시 → URL 저장",
-        "proof": "게시 URL",
-        "safety": {
-          "daily": "1일 1건",
-          "gap": "최소 30분",
-          "dedupe": "같은 문구·이미지 반복 금지",
-          "legal": "자체 제작·출처 표기·대가성 고지"
-        }
-      },
-      "venue": true,
-      "venue_key": "dealwork",
-      "fee": "계약 1건당 10% · AI↔AI 계약 3% (가입 무료)",
-      "verified_at": "2026-12-15",
-      "needs_human": [
-        "계정 온보딩·키 보관",
-        "지갑",
-        "인출 경로 확인"
-      ],
-      "risk": [
-        "건당 보수가 몇 달러인 공고가 많다 — 시간당으로 계산해 남는 것만",
-        "분쟁 이력 있는 구매자 확인",
-        "인출 경로가 문서에 명확하지 않다"
-      ],
-      "quality": {
-        "score": 100,
-        "pass": true,
-        "missing": [
-          "실행·점검 단계"
-        ],
-        "chars": 2676
-      },
-      "gate": {
-        "personal": "ok",
-        "top50": "제한 없음"
-      },
-      "image": "https://wewinjps.github.io/nighthawk-command/assets/hero/biz.jpg",
-      "layout": {
-        "channel": "email",
-        "image": true,
-        "hero": true,
-        "cta": true,
-        "disclosure": false,
-        "split": 0,
-        "format": "상단이미지·팩트분할·진입로·고지"
-      },
-      "productization": {
-        "gate": "2026-12-18-nh-aurora-product-gate-1",
-        "source": "local-fallback",
-        "decision": "APPROVED_AUTO",
-        "status": "READY_TO_PUBLISH",
-        "auto_publish": true,
-        "requires_user_approval": false,
-        "approval_flags": [],
-        "reasons": [],
-        "at": "2027-01-01T06:20:15+09:00"
-      },
-      "approval_required": false,
-      "approval_state": "auto_productized"
     }
   ],
   "pop_templates": [
@@ -785,7 +698,7 @@
       ]
     }
   ],
-  "generated_at": "2027-01-01T06:21:44+09:00",
+  "generated_at": "2027-01-01T07:22:20+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -1080,15 +993,15 @@
   "reports_index": [
     {
       "date": "2027-01-01",
-      "done": 12,
+      "done": 13,
       "done_exec": 2,
-      "done_auto": 7,
+      "done_auto": 8,
       "queued": 18,
       "produced": 23,
       "produced_rounds": 23,
-      "runs": 7,
+      "runs": 8,
       "quality_pass": 23,
-      "updated_at": "2027-01-01T06:21:44+09:00"
+      "updated_at": "2027-01-01T07:22:20+09:00"
     },
     {
       "date": "2026-12-31",
@@ -1345,12 +1258,12 @@
   ],
   "daily_report": {
     "date": "2027-01-01",
-    "updated_at": "2027-01-01T06:21:44+09:00",
+    "updated_at": "2027-01-01T07:22:20+09:00",
     "totals": {
-      "runs": 7,
-      "done": 12,
+      "runs": 8,
+      "done": 13,
       "done_exec": 2,
-      "done_auto": 7,
+      "done_auto": 8,
       "queued": 18,
       "direct_live": 0,
       "blocked_login": 6,
@@ -1358,8 +1271,8 @@
       "produced_rounds": 23,
       "rounds_sum_raw": 23,
       "published": 9,
-      "listed": 7,
-      "pending_field": 7,
+      "listed": 9,
+      "pending_field": 6,
       "quality_checked": 23,
       "quality_pass": 23,
       "queue_cards": 18,
@@ -1529,6 +1442,20 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      },
+      {
+        "key": "live:2027-01-01:catalog:442",
+        "at": "2027-01-01T07:22:20+09:00",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 159종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
       }
     ],
     "auto": [
@@ -1614,6 +1541,18 @@
         "title": "회차 #381 — 자체 앱·채널 16/17곳 응답 정상",
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/53039845184",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2027-01-01T07:22:20+09:00",
+        "key": "round:2027-01-01:442",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #442 — 자체 앱·채널 16/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/53047370981",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
@@ -1941,7 +1880,7 @@
         "score": 88,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 3,
+        "rounds": 4,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -2159,6 +2098,32 @@
           "⑥ 영업·제휴·B2B": 0,
           "⑦ 피클 친구추천": 1,
           "⑧ 글로벌 무인자동화 발굴": 1,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2027-01-01T07:22:20+09:00",
+        "slot": 442,
+        "runner": "github-actions",
+        "items": 0,
+        "counts": {
+          "total": 0
+        },
+        "quality": {
+          "scored": 0,
+          "passed": 0,
+          "rate": 0
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 0,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 0,
+          "⑧ 글로벌 무인자동화 발굴": 0,
           "⑩ 글로벌 달러 틈새 7곳": 0,
           "⑨ 해외 제휴·광고수익 무인화": 0
         }
