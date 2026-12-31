@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2026-12-31T18:09:50+09:00 · 대기 87건 (최근 40건 표시)
+- 갱신: 2026-12-31T22:23:52+09:00 · 대기 90건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### 복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-02-axcxsgdtuug.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
-
-#미스터리 #AI스토리 #공포
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-subtle-1214-48-hklmtsiaamk.mp4
@@ -227,18 +216,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### 복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-02-axcxsgdtuug.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-money-1213-20-i-qwvs-emak.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
+부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
 
-#미스터리 #AI스토리 #공포 #기묘한이야기
+#책추천 #북스타그램 #독서
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### 복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-02-axcxsgdtuug.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-money-1213-20-i-qwvs-emak.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-복도가 거꾸로 흐르는 시계... 할머니가 숨을 거둔 밤 멈춘 그 시각
+부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
 
-#미스터리 #AI스토리 #공포 #기묘한이야기 #Shorts #mystery #scarystories #수면음악 #힐링음악 #sleepmusic
-홈: https://wewinjps.github.io/nighthawk-command
+#책추천 #북스타그램 #독서 #자기계발
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### 다 신경 쓰면 아무것도 못 지킵니다 — 신경 끄기의 기술 | If You Care About Everything, You Protect Nothing
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 남을 내 편으로 만드는 단 1가지 말 — 데일 카네기 인간관계론 | One Phrase to Make Anyone Your Ally — Dale Carnegie
 
 #Shorts #데일카네기 #인간관계론 #책스타그램 #독서 #인간관계 #자기계발 #책추천 #북스타그램 #책요약
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-money-1213-20-i-qwvs-emak.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+부자들이 절대 안 쓰는 돈 낭비 습관 — 돈의 속성 | The Spending the Rich Never Make — The Nature of Money
+
+#책추천 #북스타그램 #독서 #자기계발 #책요약 #마음백과 #booktok #bookrecommendations #꿀팁 #생활정보
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
