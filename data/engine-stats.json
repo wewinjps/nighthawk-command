@@ -1,13 +1,13 @@
 {
   "groq-gptoss-20b": {
     "ok": 237,
-    "fail": 1664,
+    "fail": 1666,
     "avg_ms": 1005,
-    "last_at": "2027-01-01T00:33:27+09:00",
-    "quality": "ok",
+    "last_at": "2027-01-01T00:34:24+09:00",
+    "quality": "같은 구절 되풀이",
     "last_ok_at": "2027-01-01T00:33:26+09:00",
     "success_rate": 0.125,
-    "last_error": "",
+    "last_error": "같은 구절 되풀이",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2027-01-01T00:33:27+09:00"
@@ -26,17 +26,17 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 331,
-    "fail": 1398,
-    "avg_ms": 2027,
-    "last_ok_at": "2026-12-31T22:47:03+09:00",
-    "success_rate": 0.191,
-    "last_at": "2027-01-01T00:33:20+09:00",
+    "ok": 333,
+    "fail": 1399,
+    "avg_ms": 2017,
+    "last_ok_at": "2027-01-01T00:34:24+09:00",
+    "success_rate": 0.192,
+    "last_at": "2027-01-01T00:34:24+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2027-01-01T00:33:20+09:00"
+    "resolved_at": "2027-01-01T00:34:24+09:00"
   },
   "groq-allam-2-7b": {
     "ok": 5,
@@ -52,12 +52,12 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 1409,
+    "ok": 1410,
     "fail": 383,
-    "avg_ms": 2676,
-    "last_ok_at": "2027-01-01T00:34:13+09:00",
+    "avg_ms": 2675,
+    "last_ok_at": "2027-01-01T00:34:50+09:00",
     "success_rate": 0.786,
-    "last_at": "2027-01-01T00:34:13+09:00",
+    "last_at": "2027-01-01T00:34:50+09:00",
     "last_error": "",
     "resolved_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "resolved": "이후 호출 성공",
@@ -65,12 +65,12 @@
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1432,
+    "ok": 1434,
     "fail": 223,
     "avg_ms": 2987,
-    "last_ok_at": "2027-01-01T00:33:48+09:00",
+    "last_ok_at": "2027-01-01T00:34:28+09:00",
     "success_rate": 0.865,
-    "last_at": "2027-01-01T00:33:48+09:00",
+    "last_at": "2027-01-01T00:34:28+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "틀에 박힌 표·기호 도배",
@@ -192,11 +192,11 @@
   },
   "openrouter-auto-free": {
     "ok": 6,
-    "fail": 125,
+    "fail": 126,
     "avg_ms": 6908,
     "last_ok_at": "2026-12-29T03:29:39+09:00",
-    "success_rate": 0.046,
-    "last_at": "2027-01-01T00:33:44+09:00",
+    "success_rate": 0.045,
+    "last_at": "2027-01-01T00:34:50+09:00",
     "last_error": "빈 응답(reasoning만 소모)",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
@@ -278,13 +278,13 @@
   },
   "aurora-gateway": {
     "ok": 175,
-    "fail": 119,
+    "fail": 120,
     "avg_ms": 8928,
     "last_ok_at": "2026-12-29T05:23:49+09:00",
-    "success_rate": 0.595,
-    "last_at": "2026-12-31T05:31:10+09:00",
+    "success_rate": 0.593,
+    "last_at": "2027-01-01T00:34:20+09:00",
     "quality": "ok",
-    "last_error": "",
+    "last_error": "재시도 1회 후 실패: HTTP 503 <!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name",
     "resolved_error": "HTTP 429 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><m",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-31T05:31:10+09:00"

@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T23:36:46+09:00",
+ "updated_at": "2027-01-01T00:34:50+09:00",
  "run": {
-  "id": "52982385469",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52982385469",
+  "id": "52990790484",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/52990790484",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -13,15 +13,46 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 40
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20270101-0032-coup-0-01010031",
+   "title": "하다라보 고쿠쥰 히알루론액, 170ml — 총 용량과 1회 사용량 표기부터 확인하는 구매 기준 3가지",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20270101-0032-coup-0-01010031",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 섹션 제목"
+   ],
+   "why": "제휴 포맷 미달 — 섹션 제목"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261226-0491-affi-0-12260149",
@@ -422,7 +453,8 @@
   "pp-20261230-0300-affi-0-12300458": 4,
   "pp-20261231-0033-coup-0-12310032": 1,
   "pp-20261231-0203-coup-0-12310322": 1,
-  "pp-20261231-0277-affi-0-12310435": 2
+  "pp-20261231-0277-affi-0-12310435": 2,
+  "pp-20270101-0032-coup-0-01010031": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -486,5 +518,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 32.6
 }

@@ -1,7 +1,88 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T00:34:13+09:00",
+  "updated_at": "2027-01-01T00:34:50+09:00",
   "items": [
+    {
+      "at": "2027-01-01T00:34:50+09:00",
+      "engine": "gemini-35-flash-lite",
+      "ok": true,
+      "ms": 1288,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:50+09:00",
+      "engine": "openrouter-auto-free",
+      "ok": false,
+      "ms": 22043,
+      "err": "빈 응답(reasoning만 소모)",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:28+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 3179,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:24+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": false,
+      "ms": 45,
+      "err": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e58870",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:24+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 548,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:24+09:00",
+      "engine": "groq-gptoss-120b",
+      "ok": true,
+      "ms": 415,
+      "err": "",
+      "quality": "",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:24+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 1772,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:24+09:00",
+      "engine": "gemini-31-flash-lite",
+      "ok": true,
+      "ms": 3562,
+      "err": "",
+      "quality": "ok",
+      "stage": "gen"
+    },
+    {
+      "at": "2027-01-01T00:34:22+09:00",
+      "engine": "groq-gptoss-20b",
+      "ok": false,
+      "ms": 1787,
+      "err": "같은 구절 되풀이",
+      "quality": "같은 구절 되풀이",
+      "stage": "gen"
+    },
     {
       "at": "2027-01-01T00:34:13+09:00",
       "engine": "gemini-35-flash-lite",
@@ -3519,87 +3600,6 @@
       "ms": 2198,
       "err": "",
       "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:56+09:00",
-      "engine": "openrouter-nemotron35-vl",
-      "ok": false,
-      "ms": 31941,
-      "err": "너무 짧음(360자)",
-      "quality": "너무 짧음(360자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:52+09:00",
-      "engine": "openrouter-nemotron35-vl",
-      "ok": false,
-      "ms": 44202,
-      "err": "빈 응답(reasoning만 소모)",
-      "quality": "",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:51+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 647,
-      "err": "너무 짧음(472자)",
-      "quality": "너무 짧음(472자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:34+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": true,
-      "ms": 1762,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:25+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 803,
-      "err": "너무 짧음(542자)",
-      "quality": "너무 짧음(542자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T14:10:10+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": true,
-      "ms": 2231,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T08:29:50+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 760,
-      "err": "너무 짧음(504자)",
-      "quality": "너무 짧음(504자)",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T08:29:35+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": true,
-      "ms": 1807,
-      "err": "",
-      "quality": "ok",
-      "stage": "gen"
-    },
-    {
-      "at": "2026-12-29T08:29:17+09:00",
-      "engine": "groq-gptoss-120b",
-      "ok": false,
-      "ms": 761,
-      "err": "너무 짧음(415자)",
-      "quality": "너무 짧음(415자)",
       "stage": "gen"
     }
   ]
