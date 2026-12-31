@@ -359,6 +359,12 @@
    "comment_id": "Ugx4t6bICNBTDJc9Fdp4AaABAg",
    "video_id": "x7cOXE4X2Jg",
    "pin_manual": true
+  },
+  "youtube:eKuODHB_9mM": {
+   "at": "2027-01-01T02:09:51+09:00",
+   "comment_id": "UgyC35N7dT5dYyj9HMV4AaABAg",
+   "video_id": "eKuODHB_9mM",
+   "pin_manual": true
   }
  },
  "days": {
@@ -419,7 +425,7 @@
   },
   "2027-01-01": {
    "youtube": {
-    "ctas": 1
+    "ctas": 2
    }
   }
  },
@@ -2230,19 +2236,34 @@
    "ok": false,
    "comment_id": "",
    "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2027-01-01T02:09:51+09:00",
+   "kind": "cta",
+   "channel": "youtube",
+   "channel_key": "haebom_studio",
+   "video_id": "eKuODHB_9mM",
+   "video_title": "바디로션 600ml, 100ml당 1,493원? [광고] #Shorts",
+   "text": "Q. 여러분만의 바디로션 600ml 루틴이 있다면 댓글로도 공유해 주세요!\n다음 편에서도 시간을 되찾는 팁으로 이어집니다.\n👉 다음 편도 놓치지 않게 구독 + 알림 한 번만 눌러두세요!",
+   "ok": true,
+   "comment_id": "UgyC35N7dT5dYyj9HMV4AaABAg",
+   "error": "",
+   "pin_manual": true,
+   "pin_url": "https://www.youtube.com/watch?v=eKuODHB_9mM&lc=UgyC35N7dT5dYyj9HMV4AaABAg"
+  },
+  {
+   "at": "2027-01-01T02:09:51+09:00",
+   "kind": "cta",
+   "channel": "instagram",
+   "media_id": "18141706426827738",
+   "permalink": "https://www.instagram.com/reel/DhnhJ9hNVYm/",
+   "text": "Q. 오늘 영상 중 제일 공감됐던 부분은 어디였나요?\n다음 편에도 바로 써먹는 팁으로 돌아옵니다.\n👉 저장해두고 필요할 때 다시 보고, 팔로우하면 다음 편도 바로 올라와요!",
+   "ok": false,
+   "comment_id": "",
+   "error": "댓글 HTTP 400 (#10) Application does not have permission for this action"
   }
  ],
  "blocked": [
-  {
-   "at": "2026-12-24T12:11:29+09:00",
-   "channel": "instagram",
-   "reason": "댓글 HTTP 400 (#10) Application does not have permission for this action"
-  },
-  {
-   "at": "2026-12-24T12:11:31+09:00",
-   "channel": "facebook",
-   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
-  },
   {
    "at": "2026-12-24T14:16:07+09:00",
    "channel": "youtube:happytree_music",
@@ -3232,8 +3253,18 @@
    "at": "2027-01-01T00:11:48+09:00",
    "channel": "facebook",
    "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
+  },
+  {
+   "at": "2027-01-01T02:09:57+09:00",
+   "channel": "instagram",
+   "reason": "댓글 HTTP 400 (#10) Application does not have permission for this action"
+  },
+  {
+   "at": "2027-01-01T02:09:59+09:00",
+   "channel": "facebook",
+   "reason": "댓글 조회 HTTP 400 (#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/"
   }
  ],
- "updated_at": "2027-01-01T00:11:42+09:00",
+ "updated_at": "2027-01-01T02:09:51+09:00",
  "note": "내 채널 응대 기록 — 맞춤 답글(PART A)·참여형 고정 CTA. 유튜브 고정(pin)은 API 미지원 → pin_manual=true(첫 댓글 게시까지 자동)."
 }
