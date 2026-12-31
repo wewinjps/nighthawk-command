@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T03:28:42+09:00",
+ "updated_at": "2027-01-01T04:36:02+09:00",
  "run": {
-  "id": "53016141623",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53016141623",
+  "id": "53025230208",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53025230208",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -11,11 +11,11 @@
  "rule": "80~99점은 다시 만들고 **다시 채점**한다. 100점 + 보안·현실성 게이트 통과만 승격. 3회에도 미달이면 보류. 실패 사유는 avoid 로 남겨 다음 생성이 같은 이유로 떨어지지 않게 한다. 카드 여러 장은 병렬로 보완한다(게이트·채점은 카드별 그대로).",
  "max_retry": 3,
  "pass_line": 100,
- "workers": 1,
+ "workers": 2,
  "counts": {
-  "picked": 1,
-  "attempted": 1,
-  "repaired": 1,
+  "picked": 2,
+  "attempted": 2,
+  "repaired": 2,
   "promoted": 0,
   "still_open": 1,
   "closed": 40
@@ -24,21 +24,43 @@
   {
    "id": "pp-20270101-0205-coup-0-01010324",
    "title": "리세스 피넛 버터 컵 밀크 초콜릿, 297g — 100g당 단가부터 확인하는 구매 기준 3가지",
-   "before": 92,
+   "before": 84,
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "창작 리라이팅(67→74)"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "본문 링크 1개 — 2개 이상",
+    "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음)"
    ],
    "from": "quality-gate/재생성",
+   "ensemble": {}
+  },
+  {
+   "id": "pp-20270101-0271-affi-0-01010429",
+   "title": "선크림 SPF50+ — what to check before buying (3-point comparison)",
+   "before": 92,
+   "after": 100,
+   "retries": 1,
+   "outcome": "100점이나 게이트 미통과 — 현실성:title_body_mismatch",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 gemini-flash-lite-latest · 검증 gemini-35-flash-lite · 75→100"
+   ],
+   "missing": [],
+   "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "gemini-flash-lite-latest",
+    "verifier": "gemini-35-flash-lite",
+    "score_draft": 75,
+    "score_after": 100,
+    "gain": 25,
+    "revised": true,
+    "ms": 169975
    }
   }
  ],
@@ -46,11 +68,12 @@
   {
    "id": "pp-20270101-0205-coup-0-01010324",
    "after": 92,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+    "본문 링크 1개 — 2개 이상",
+    "제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음)"
    ],
-   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+   "why": "본문 링크 1개 — 2개 이상, 제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음)"
   }
  ],
  "closed": [
@@ -455,7 +478,8 @@
   "pp-20261231-0203-coup-0-12310322": 1,
   "pp-20261231-0277-affi-0-12310435": 2,
   "pp-20270101-0032-coup-0-01010031": 2,
-  "pp-20270101-0205-coup-0-01010324": 1
+  "pp-20270101-0205-coup-0-01010324": 2,
+  "pp-20270101-0271-affi-0-01010429": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -504,9 +528,9 @@
    "last": "2026-12-16T08:08:38+09:00"
   },
   "현실성:title_body_mismatch": {
-   "count": 10,
+   "count": 11,
    "first": "2026-12-15T10:30:12+09:00",
-   "last": "2026-12-24T23:23:42+09:00"
+   "last": "2027-01-01T04:36:02+09:00"
   },
   "창작 완성도 69점(기준 75) — 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성),": {
    "count": 9,
@@ -519,5 +543,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 134.2
+ "secs": 198.2
 }
