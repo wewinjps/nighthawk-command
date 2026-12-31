@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2026-12-31T18:38:10+09:00",
+ "generated_at": "2026-12-31T19:35:36+09:00",
  "day": "2026-12-31",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -102,15 +102,15 @@
   "auth_mixed": 1,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 14,
+  "today_published": 15,
   "today_safe_cap": 59,
-  "today_remaining": 45,
-  "today_cap_pct": 24,
-  "today_live_remaining": 7,
+  "today_remaining": 44,
+  "today_cap_pct": 25,
+  "today_live_remaining": 6,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
-  "total_published_unique": 244,
+  "total_published_unique": 245,
   "external_channels_total": 24,
   "external_channels_live": 11,
   "external_channels_queue_only": 7,
@@ -135,12 +135,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6517,
+  "traffic_views": 6324,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
   "optimize_and_continue": 4,
-  "warming_up": 11,
+  "warming_up": 12,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -271,19 +271,19 @@
     {
      "key": "facebook",
      "label": "페이스북",
-     "used": 5,
+     "used": 6,
      "cap": 6,
-     "remain": 1,
+     "remain": 0,
      "auth": "live",
      "auth_why": "자동 발행 가동(Facebook 페이지)",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 1,
+     "remain_live": 0,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "가동 중",
-     "blocked_reason": "",
+     "state": "상한 도달",
+     "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
      "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
@@ -310,7 +310,7 @@
     }
    ],
    "field_budget": null,
-   "total_published": 165,
+   "total_published": 166,
    "total_label": "누적 공개 발행(고유 URL) — 유튜브·인스타·페북",
    "today_outputs": null,
    "today_outputs_label": "",
@@ -447,16 +447,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 9,
+   "today_published": 10,
    "daily_safe_cap": 16,
-   "cap_used_pct": 56,
-   "today_remaining_live": 7,
+   "cap_used_pct": 62,
+   "today_remaining_live": 6,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
    "active_mission": "엑셀 자동화+Notion 템플릿",
-   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 7건 남음 → 주임무 가동 중",
+   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 6건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -619,13 +619,6 @@
      "label": "유튜브(Elysian)",
      "used": 0,
      "cap": 1,
-     "remain": 1
-    },
-    {
-     "key": "facebook",
-     "label": "페이스북",
-     "used": 5,
-     "cap": 6,
      "remain": 1
     },
     {
@@ -1569,7 +1562,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6517,
+     "views": 6324,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1577,9 +1570,9 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 74,
+     "TRAFFIC_PROVEN": 73,
      "OPTIMIZE_AND_CONTINUE": 4,
-     "WARMING_UP": 11,
+     "WARMING_UP": 12,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
@@ -1720,10 +1713,10 @@
       "no": 10,
       "url": "https://youtu.be/MMEMToaYdKQ",
       "title": "비타민D 1정당 37원? 닥터스베스트 비타민 D3 5000IU 360정 [광고] #Shorts",
-      "views": 2,
+      "views": 3,
       "age_days": 2,
       "verdict": "TRAFFIC_PROVEN",
-      "why": "조회 2회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+      "why": "조회 3회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "youtube",
@@ -2197,7 +2190,7 @@
    "today_outputs_label": "오늘 생산 카드(믿음)",
    "backlog": 16,
    "backlog_label": "미검수 조달 기회",
-   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 6/6 · 발행 4",
+   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 6/6 · 발행 5",
    "evidence": [
     "revenue-centers.json",
     "app-count.json",
@@ -2749,9 +2742,9 @@
    "total_label": "누적 블로그·제휴 글(고유 URL)",
    "today_outputs": 6,
    "today_outputs_label": "오늘 생산 카드(나이트호크)",
-   "backlog": 7,
+   "backlog": 6,
    "backlog_label": "제휴 큐(Threads 1클릭·대기 카드)",
-   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 2건 · 오늘 생산 6/6",
+   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 1건 · 오늘 생산 6/6",
    "evidence": [
     "external-publish.json",
     "blogger-send.json",
@@ -3341,9 +3334,9 @@
    "total_label": "누적 데이터 기회(이 저장소 반영분)",
    "today_outputs": null,
    "today_outputs_label": "",
-   "backlog": 70,
+   "backlog": 63,
    "backlog_label": "오늘 마감 경품·이벤트(쌀먹 레이더)",
-   "note": "쌀먹 레이더 오늘 마감 70건(전체 198건·고당첨 23건) · 돈줄스캐너 앱 실측은 별도",
+   "note": "쌀먹 레이더 오늘 마감 63건(전체 191건·고당첨 22건) · 돈줄스캐너 앱 실측은 별도",
    "evidence": [
     "survey-radar-today.json",
     "revenue-centers.json"
@@ -4000,19 +3993,19 @@
   {
    "key": "facebook",
    "label": "페이스북",
-   "used": 5,
+   "used": 6,
    "cap": 6,
-   "remain": 1,
+   "remain": 0,
    "auth": "live",
    "auth_why": "자동 발행 가동(Facebook 페이지)",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 1,
+   "remain_live": 0,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "가동 중",
-   "blocked_reason": "",
+   "state": "상한 도달",
+   "blocked_reason": "오늘 상한 도달(6/6건) — 내일 다시",
    "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
@@ -4652,7 +4645,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6517,
+      "views": 6324,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4660,9 +4653,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 74,
+      "TRAFFIC_PROVEN": 73,
       "OPTIMIZE_AND_CONTINUE": 4,
-      "WARMING_UP": 11,
+      "WARMING_UP": 12,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4685,7 +4678,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-31T18:38:10+09:00",
+  "generated_at": "2026-12-31T19:35:36+09:00",
   "day": "2026-12-31",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4836,7 +4829,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2026-12-31T18:38:10+09:00",
+  "generated_at": "2026-12-31T19:35:36+09:00",
   "day": "2026-12-31",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4850,7 +4843,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6517,
+    "value": 6324,
     "passed": true,
     "note": ""
    },
@@ -4892,7 +4885,7 @@
    }
   ],
   "actual": {
-   "views": 6517,
+   "views": 6324,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4904,9 +4897,9 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 74,
+   "TRAFFIC_PROVEN": 73,
    "OPTIMIZE_AND_CONTINUE": 4,
-   "WARMING_UP": 11,
+   "WARMING_UP": 12,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
@@ -4920,16 +4913,6 @@
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
     "top_url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
     "video_id": "Uh__MxFGwBI"
-   },
-   {
-    "channel": "haebom_studio",
-    "assets": 25,
-    "views": 1299,
-    "likes": 1,
-    "max_views": 922,
-    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-    "video_id": "hSB6aIHFz84"
    },
    {
     "channel": "happytree_music",
@@ -4950,6 +4933,16 @@
     "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
     "top_url": "https://www.youtube.com/shorts/mrM1vql7cVc",
     "video_id": "mrM1vql7cVc"
+   },
+   {
+    "channel": "haebom_studio",
+    "assets": 25,
+    "views": 1106,
+    "likes": 1,
+    "max_views": 922,
+    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
+    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
+    "video_id": "hSB6aIHFz84"
    }
   ],
   "traffic_proven_top": [
@@ -5024,7 +5017,7 @@
     "title": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여 | On the Shortness of Life — 세네카",
     "views": 411,
     "likes": 0,
-    "age_days": 11,
+    "age_days": 12,
     "published_at": "2026-12-19T10:29:55Z",
     "url": "https://www.youtube.com/shorts/CHI9SHQP2wk",
     "verdict": "TRAFFIC_PROVEN",
@@ -5045,16 +5038,16 @@
     "legacy_title": false
    },
    {
-    "channel": "haebom_studio",
-    "video_id": "JAnm37hrEr8",
-    "title": "AI 추천 1위, 다 같은 1위일까? #젠랭크 #GenRank",
-    "views": 200,
+    "channel": "maeum",
+    "video_id": "htHHNIrvC9Q",
+    "title": "재능이 높은 사람이 항상 이기지 않습니다 — 그릿 | Talent doesn't always win — Grit",
+    "views": 192,
     "likes": 0,
-    "age_days": 10,
-    "published_at": "2026-12-20T11:01:26Z",
-    "url": "https://www.youtube.com/shorts/JAnm37hrEr8",
+    "age_days": 5,
+    "published_at": "2026-12-25T13:52:10Z",
+    "url": "https://www.youtube.com/shorts/htHHNIrvC9Q",
     "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 200회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "why": "조회 192회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
     "legacy_title": false
    }
   ],
@@ -5112,7 +5105,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 11,
+  "warming_up_count": 12,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5237,10 +5230,10 @@
     "no": 10,
     "url": "https://youtu.be/MMEMToaYdKQ",
     "title": "비타민D 1정당 37원? 닥터스베스트 비타민 D3 5000IU 360정 [광고] #Shorts",
-    "views": 2,
+    "views": 3,
     "age_days": 2,
     "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 2회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+    "why": "조회 3회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "youtube",
@@ -5379,7 +5372,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6517,
+    "value": 6324,
     "passed": true,
     "note": ""
    },
@@ -5424,7 +5417,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6517,
+   "views": 6324,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5432,9 +5425,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 74,
+   "TRAFFIC_PROVEN": 73,
    "OPTIMIZE_AND_CONTINUE": 4,
-   "WARMING_UP": 11,
+   "WARMING_UP": 12,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
