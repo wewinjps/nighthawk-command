@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T02:31:17+09:00",
+ "updated_at": "2027-01-01T03:28:42+09:00",
  "run": {
-  "id": "53008297403",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53008297403",
+  "id": "53016141623",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53016141623",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -13,15 +13,46 @@
  "pass_line": 100,
  "workers": 1,
  "counts": {
-  "picked": 0,
-  "attempted": 0,
-  "repaired": 0,
+  "picked": 1,
+  "attempted": 1,
+  "repaired": 1,
   "promoted": 0,
-  "still_open": 0,
+  "still_open": 1,
   "closed": 40
  },
- "attempts": [],
- "open": [],
+ "attempts": [
+  {
+   "id": "pp-20270101-0205-coup-0-01010324",
+   "title": "리세스 피넛 버터 컵 밀크 초콜릿, 297g — 100g당 단가부터 확인하는 구매 기준 3가지",
+   "before": 92,
+   "after": 92,
+   "retries": 1,
+   "outcome": "미달 — 다음 회차 재시도",
+   "did": [
+    "AI 재작성(미달 항목 겨냥·supercompute)",
+    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+   ],
+   "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+   ],
+   "from": "quality-gate/재생성",
+   "ensemble": {
+    "route": "supercompute",
+    "fallback_from": "draft_critic"
+   }
+  }
+ ],
+ "open": [
+  {
+   "id": "pp-20270101-0205-coup-0-01010324",
+   "after": 92,
+   "retries": 1,
+   "missing": [
+    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+   ],
+   "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추"
+  }
+ ],
  "closed": [
   {
    "id": "pp-20261226-0491-affi-0-12260149",
@@ -423,7 +454,8 @@
   "pp-20261231-0033-coup-0-12310032": 1,
   "pp-20261231-0203-coup-0-12310322": 1,
   "pp-20261231-0277-affi-0-12310435": 2,
-  "pp-20270101-0032-coup-0-01010031": 2
+  "pp-20270101-0032-coup-0-01010031": 2,
+  "pp-20270101-0205-coup-0-01010324": 1
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -437,9 +469,9 @@
    "last": "2026-12-31T05:35:52+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추": {
-   "count": 137,
+   "count": 138,
    "first": "2026-12-17T09:23:49+09:00",
-   "last": "2026-12-29T05:11:23+09:00"
+   "last": "2027-01-01T03:28:42+09:00"
   },
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 비교 포인트 3개(번호), 섹션 제목": {
    "count": 71,
@@ -487,5 +519,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 0.0
+ "secs": 134.2
 }
