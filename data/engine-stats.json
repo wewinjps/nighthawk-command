@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
-    "ok": 232,
-    "fail": 1660,
-    "avg_ms": 1013,
-    "last_at": "2026-12-31T21:30:32+09:00",
-    "quality": "너무 짧음(488자)",
-    "last_ok_at": "2026-12-31T21:30:32+09:00",
-    "success_rate": 0.123,
+    "ok": 235,
+    "fail": 1663,
+    "avg_ms": 1007,
+    "last_at": "2026-12-31T22:47:14+09:00",
+    "quality": "ok",
+    "last_ok_at": "2026-12-31T22:47:14+09:00",
+    "success_rate": 0.124,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
-    "resolved_at": "2026-12-31T21:30:32+09:00"
+    "resolved_at": "2026-12-31T22:47:14+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 6,
@@ -26,12 +26,12 @@
     "quality": "ok"
   },
   "groq-gptoss-120b": {
-    "ok": 330,
+    "ok": 331,
     "fail": 1397,
-    "avg_ms": 2031,
-    "last_ok_at": "2026-12-31T19:35:01+09:00",
-    "success_rate": 0.191,
-    "last_at": "2026-12-31T21:30:25+09:00",
+    "avg_ms": 2027,
+    "last_ok_at": "2026-12-31T22:47:03+09:00",
+    "success_rate": 0.192,
+    "last_at": "2026-12-31T22:47:03+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_",
@@ -52,12 +52,12 @@
     "resolved_at": "2026-12-15T10:11:36+09:00"
   },
   "gemini-35-flash-lite": {
-    "ok": 1403,
+    "ok": 1406,
     "fail": 383,
-    "avg_ms": 2676,
-    "last_ok_at": "2026-12-31T21:30:47+09:00",
+    "avg_ms": 2672,
+    "last_ok_at": "2026-12-31T22:47:42+09:00",
     "success_rate": 0.786,
-    "last_at": "2026-12-31T21:30:47+09:00",
+    "last_at": "2026-12-31T22:47:42+09:00",
     "last_error": "",
     "resolved_error": "재시도 1회 후 실패: HTTP 503 {'error': {'code': 503, 'message': 'This model is currently experiencing high dem",
     "resolved": "이후 호출 성공",
@@ -65,15 +65,15 @@
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1424,
-    "fail": 222,
-    "avg_ms": 2996,
-    "last_ok_at": "2026-12-31T21:30:43+09:00",
+    "ok": 1429,
+    "fail": 223,
+    "avg_ms": 2988,
+    "last_ok_at": "2026-12-31T22:47:16+09:00",
     "success_rate": 0.865,
-    "last_at": "2026-12-31T21:30:43+09:00",
+    "last_at": "2026-12-31T22:47:16+09:00",
     "last_error": "",
     "quality": "ok",
-    "resolved_error": "현실성 미달:overpromise",
+    "resolved_error": "틀에 박힌 표·기호 도배",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
@@ -192,12 +192,12 @@
   },
   "openrouter-auto-free": {
     "ok": 6,
-    "fail": 123,
+    "fail": 124,
     "avg_ms": 6908,
     "last_ok_at": "2026-12-29T03:29:39+09:00",
-    "success_rate": 0.047,
-    "last_at": "2026-12-29T03:29:39+09:00",
-    "last_error": "",
+    "success_rate": 0.046,
+    "last_at": "2026-12-31T22:47:42+09:00",
+    "last_error": "빈 응답(reasoning만 소모)",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit exceeded: free-models-per-day. Add 10",
     "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
     "resolved_at": "2026-12-27T07:40:57+09:00"
@@ -303,16 +303,16 @@
     "quality": "ok"
   },
   "cf-llama33-70b": {
-    "ok": 6,
+    "ok": 7,
     "fail": 20,
-    "avg_ms": 7969,
-    "last_error": "너무 짧음(457자)",
-    "resolved_error": "HTTP 429 {'errors': [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Wor",
-    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "avg_ms": 8245,
+    "last_error": "",
+    "resolved_error": "너무 짧음(457자)",
+    "resolved": "이후 호출 성공",
     "resolved_at": "2026-12-27T23:54:01+09:00",
-    "success_rate": 0.231,
-    "last_at": "2026-12-31T21:30:46+09:00",
-    "last_ok_at": "2026-12-29T01:35:08+09:00",
-    "quality": "너무 짧음(457자)"
+    "success_rate": 0.259,
+    "last_at": "2026-12-31T22:47:03+09:00",
+    "last_ok_at": "2026-12-31T22:47:03+09:00",
+    "quality": "ok"
   }
 }
