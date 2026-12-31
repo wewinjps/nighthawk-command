@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T05:25:12+09:00",
+  "updated_at": "2027-01-01T05:25:46+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
   "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
   "last": {
-    "at": "2027-01-01T05:25:12+09:00",
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "at": "2027-01-01T05:25:46+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
     "brain_count": 2,
-    "pool_count": 2,
+    "pool_count": 11,
     "fused_by": {
-      "key": "groq-gptoss-20b",
-      "provider": "Groq",
-      "model": "openai/gpt-oss-20b"
+      "key": "gemini-31-flash-lite"
     },
-    "verify_score": null,
-    "reality_score": 30,
-    "ms": 14750,
-    "chars": 1782,
-    "note": "검수 None점 · 현실성 30점 · 보안 True — 기준(85점) 미달로 발행 보류",
+    "verify_score": 92,
+    "reality_score": null,
+    "ms": 29816,
+    "chars": 1589,
+    "note": "",
     "brains": [
       {
         "provider": "Groq",
         "model": "openai/gpt-oss-20b",
-        "ms": 963
-      },
-      {
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite",
-        "ms": 2755
+        "ms": 1104
       }
     ]
   },
   "history": [
+    {
+      "at": "2027-01-01T05:25:46+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 11,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 92,
+      "reality_score": null,
+      "ms": 29816,
+      "chars": 1589,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Groq",
+          "model": "openai/gpt-oss-20b",
+          "ms": 1104
+        }
+      ]
+    },
     {
       "at": "2027-01-01T05:25:12+09:00",
       "ok": false,
@@ -521,35 +536,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2909
-        }
-      ]
-    },
-    {
-      "at": "2026-12-31T22:47:42+09:00",
-      "ok": false,
-      "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-      "brain_count": 2,
-      "pool_count": 2,
-      "fused_by": {
-        "key": "gemini-31-flash-lite",
-        "provider": "Google",
-        "model": "gemini-3.1-flash-lite"
-      },
-      "verify_score": null,
-      "reality_score": 75,
-      "ms": 32391,
-      "chars": 992,
-      "note": "검수 None점 · 현실성 75점 · 보안 True — 기준(85점) 미달로 발행 보류",
-      "brains": [
-        {
-          "provider": "Groq",
-          "model": "openai/gpt-oss-20b",
-          "ms": 1054
-        },
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 1617
         }
       ]
     }
