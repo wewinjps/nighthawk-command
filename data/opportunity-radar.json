@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2026-12-31",
- "generated_at": "2026-12-31T10:09:14+09:00",
+ "generated_at": "2026-12-31T11:09:33+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,18 +17,18 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 178,
-  "scored": 178,
+  "scanned": 177,
+  "scored": 177,
   "top": 30,
-  "contest": 18,
-  "work": 12
+  "contest": 17,
+  "work": 13
  },
  "by_app": {
   "새벽엔진": 15,
-  "나이트호크": 2,
+  "나이트호크": 1,
   "대빵": 1,
   "nighthawk": 2,
-  "dawn": 8,
+  "dawn": 9,
   "faith": 1,
   "daebbang": 1
  },
@@ -340,26 +340,6 @@
    "score": 78
   },
   {
-   "id": "doridang-content-contest-2027",
-   "kind": "contest",
-   "app": "나이트호크",
-   "title": "닭도리탕은 도리당 콘텐츠 공모전 (주식회사 도리당) — 「한 그릇이면, 소중한 사람이 가까워집니다」",
-   "category": "contest",
-   "deadline_iso": "2027-01-31T23:59:00+09:00",
-   "value": 5000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 18,
-    "urgency": 3,
-    "freshness": 10
-   },
-   "why": "공모전 상금 5,000,000원 · 마감 2027-01-31",
-   "action": "대표님 확인 대기 — ① 실제 도리당 매장·포장·배달 이용 고객 여부 ② 공개 게시 승인. 확인되면 ① YouTube/인스타그램 공개 게시(해시태그 #도리당 #도리당콘텐츠공모전) ② 카카오톡 도리당 채널 → 접수 → 네이버폼(작품 제목·의도·이름·연락처·게시물 링크). 마감 2027-0",
-   "risk": "",
-   "score": 78
-  },
-  {
    "id": "coinstats-api-hackathon-2027",
    "kind": "contest",
    "app": "새벽엔진",
@@ -662,6 +642,28 @@
    "risk": "권리 양도 조항 있으면 대표 확인 후 접수",
    "needs_signup": "무료가입",
    "score": 67
+  },
+  {
+   "id": "DW-23",
+   "kind": "work",
+   "app": "dawn",
+   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
+   "category": "b2b_outreach",
+   "deadline_iso": "",
+   "value": 2000000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 14,
+    "automation": 12,
+    "urgency": 7,
+    "freshness": 3
+   },
+   "penalty": 0,
+   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
+   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
+   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
+   "needs_signup": "없음",
+   "score": 66
   }
  ],
  "top_ids": [
@@ -680,7 +682,6 @@
   "qynari-story-competition-2027",
   "zindi-amd-physical-ai-safety-2027",
   "cellos-brain-teaching-challenge-2027",
-  "doridang-content-contest-2027",
   "coinstats-api-hackathon-2027",
   "redbutton-boardgame-2027",
   "NH-30",
@@ -694,7 +695,8 @@
   "DW-17",
   "DB-26",
   "DW-01",
-  "DW-08"
+  "DW-08",
+  "DW-23"
  ],
- "updated_at": "2026-12-31T10:09:14+09:00"
+ "updated_at": "2026-12-31T11:09:33+09:00"
 }
