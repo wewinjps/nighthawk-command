@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-31T08:53:11+09:00",
+ "updated_at": "2026-12-31T10:09:14+09:00",
  "source": "data/dawn-contests.json",
  "rule": "completed_awaiting_approval·ready_for_submission → ready_for_creation 순 1순위 · 승인 전 제출·발송·게시 금지",
  "counts": {
@@ -95,7 +95,7 @@
    "note": ""
   }
  ],
- "generated_at": "2026-12-31T08:53:11+09:00",
+ "generated_at": "2026-12-31T10:09:14+09:00",
  "lock": {
   "approval_required": true,
   "auto_submit": false,
@@ -448,9 +448,9 @@
    "approved": false,
    "next_action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
    "packet": "deliverables/contests/2026-12-29-mega3/",
-   "award_score": 84.0,
-   "award_grade": "S",
-   "focus_selected": true
+   "award_score": 79.0,
+   "award_grade": "A",
+   "focus_selected": false
   },
   {
    "id": "kaggle-santa-2026",
@@ -575,7 +575,7 @@
    "packet": "deliverables/contests/2026-12-29-mega3/",
    "award_score": 84.0,
    "award_grade": "S",
-   "focus_selected": false
+   "focus_selected": true
   },
   {
    "id": "kaggle-generalist-gaming-agent-2027",
@@ -666,28 +666,17 @@
     "selected": true
    },
    {
-    "id": "kaggle-google-quantum-circuit-compilation-2027",
-    "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
-    "award_score": 84.0,
-    "grade": "S",
-    "deadline_iso": "2027-01-21T08:59:00+09:00",
-    "prize_krw": 202500000,
-    "focus_rank": 3,
-    "selected": true
-   }
-  ],
-  "deprioritized": [
-   {
     "id": "drivendata-ai-social-science-prediction-league-2027",
     "title": "AI & Social Science Prediction League (DrivenData) — 사회과학 RCT 결과 확률예측 리그",
     "award_score": 84.0,
     "grade": "S",
     "deadline_iso": "2027-03-02T08:59:59+09:00",
     "prize_krw": 675000000,
-    "focus_rank": null,
-    "selected": false,
-    "deprioritized": true
-   },
+    "focus_rank": 3,
+    "selected": true
+   }
+  ],
+  "deprioritized": [
    {
     "id": "backpropagation-free-challenge-2027",
     "title": "Backpropagation-Free Challenge (EGNIUM · VIDRAFT / Hugging Face)",
@@ -761,6 +750,17 @@
     "grade": "A",
     "deadline_iso": "2027-03-31T23:59:59+09:00",
     "prize_krw": 7000000,
+    "focus_rank": null,
+    "selected": false,
+    "deprioritized": true
+   },
+   {
+    "id": "kaggle-google-quantum-circuit-compilation-2027",
+    "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation (Kaggle)",
+    "award_score": 79.0,
+    "grade": "A",
+    "deadline_iso": "2027-01-21T08:59:00+09:00",
+    "prize_krw": 202500000,
     "focus_rank": null,
     "selected": false,
     "deprioritized": true
