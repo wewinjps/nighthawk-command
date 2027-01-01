@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T08:51:35+09:00",
+ "generated_at": "2027-01-01T15:39:18+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 1.0,
@@ -23,7 +23,7 @@
  "rows_total": 129,
  "formula_weights": {
   "HF01": 1.15,
-  "HF02": 0.912,
+  "HF02": 1.233,
   "HF03": 1.0,
   "HF04": 0.8,
   "HF05": 1.0,
@@ -54,10 +54,19 @@
    "formula_id": "HF01",
    "name": "숫자 약속형",
    "n": 4,
-   "avg_views": 59.2,
+   "avg_views": 60.2,
    "avg_norm": 1.938,
    "win_rate": 0.5,
    "weight": 1.15
+  },
+  {
+   "formula_id": "HF02",
+   "name": "손실 회피 질문형",
+   "n": 1,
+   "avg_views": 2.0,
+   "avg_norm": 1.585,
+   "win_rate": 1.0,
+   "weight": 1.233
   },
   {
    "formula_id": "HF15",
@@ -67,15 +76,6 @@
    "avg_norm": 1.585,
    "win_rate": 1.0,
    "weight": 1.233
-  },
-  {
-   "formula_id": "HF02",
-   "name": "손실 회피 질문형",
-   "n": 1,
-   "avg_views": 1.0,
-   "avg_norm": 1.0,
-   "win_rate": 0.0,
-   "weight": 0.912
   },
   {
    "formula_id": "HF17",
@@ -137,12 +137,12 @@
   {
    "bucket": "<=20s",
    "n": 27,
-   "avg_norm": 0.824
+   "avg_norm": 0.846
   },
   {
    "bucket": "21-40s",
    "n": 10,
-   "avg_norm": 0.629
+   "avg_norm": 0.671
   }
  ],
  "best_length": ">60s",
@@ -173,19 +173,19 @@
    "avg_norm": 2.792
   },
   {
-   "hour": 4,
-   "n": 2,
-   "avg_norm": 2.0
+   "hour": 1,
+   "n": 3,
+   "avg_norm": 2.124
   },
   {
    "hour": 9,
    "n": 5,
-   "avg_norm": 1.994
+   "avg_norm": 2.077
   },
   {
-   "hour": 1,
-   "n": 3,
-   "avg_norm": 1.929
+   "hour": 4,
+   "n": 2,
+   "avg_norm": 2.0
   },
   {
    "hour": 7,
@@ -257,7 +257,7 @@
   {
    "category": "health",
    "n": 5,
-   "avg_norm": 1.598
+   "avg_norm": 1.681
   },
   {
    "category": "ai_tools",
@@ -267,7 +267,7 @@
   {
    "category": "life_tips",
    "n": 18,
-   "avg_norm": 0.986
+   "avg_norm": 1.019
   },
   {
    "category": "productivity",
@@ -345,13 +345,13 @@
  ],
  "rule": "우리 채널 영상의 실제 조회수·반응만 학습한다. 남의 영상 지표는 가져오지 않는다.",
  "source_status": {
-  "youtube_rss:haebom_studio": 15,
+  "youtube_rss:haebom_studio": 0,
   "youtube_api:haebom_studio": 25,
-  "youtube_rss:happytree_music": 15,
+  "youtube_rss:happytree_music": 0,
   "youtube_api:happytree_music": 25,
-  "youtube_rss:elysian": 15,
+  "youtube_rss:elysian": 0,
   "youtube_api:elysian": 17,
-  "youtube_rss:maeum": 3,
+  "youtube_rss:maeum": 0,
   "youtube_api:maeum": 25,
   "instagram_graph": 25,
   "ledger": 49
