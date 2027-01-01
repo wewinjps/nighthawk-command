@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "last_run_at": "2027-01-01T08:51:52+09:00",
+  "last_run_at": "2027-01-01T10:20:25+09:00",
   "last_run_date": "2027-01-01",
   "status": "ok",
   "sources": [
@@ -10,7 +10,7 @@
       "url": "https://ssulbox.com/events/",
       "ok": true,
       "error": "",
-      "found": 45
+      "found": 39
     },
     {
       "key": "nalmada",
@@ -18,7 +18,7 @@
       "url": "https://event.nalmada.net/",
       "ok": true,
       "error": "",
-      "found": 40
+      "found": 45
     },
     {
       "key": "freeticket",
@@ -30,15 +30,25 @@
     }
   ],
   "counts": {
-    "fetched": 155,
-    "filtered": 28,
-    "duplicates": 19,
-    "accepted": 108,
-    "new": 0
+    "fetched": 154,
+    "filtered": 6,
+    "duplicates": 22,
+    "accepted": 126,
+    "new": 18
   },
-  "candidates_total": 108,
-  "changed": false,
+  "candidates_total": 126,
+  "changed": true,
   "duplicates_examples": [
+    {
+      "title": "외교부 2026년 하반기 적극행정 우수사례 심사",
+      "reason": "organizer",
+      "source": "ssulbox"
+    },
+    {
+      "title": "2026년 지방자치단체 혁신 우수사례 국민심사",
+      "reason": "organizer",
+      "source": "ssulbox"
+    },
     {
       "title": "2026년 인천교통공사 Highlight Report 의견 조사",
       "reason": "url",
@@ -79,6 +89,12 @@
     },
     {
       "title": "「녹녹, 자연을 두드리다」 2026년 가을·겨울호 사보 만족도 조사",
+      "reason": "url",
+      "source": "nalmada",
+      "dup_of": "nalmada"
+    },
+    {
+      "title": "2026 한국벤처투자(KVIC) 기관 만족도 조사",
       "reason": "url",
       "source": "nalmada",
       "dup_of": "nalmada"
@@ -128,19 +144,17 @@
       "title": "외교부 기획조정실 — 모바일 상품권",
       "reason": "organizer",
       "source": "freeticket"
-    },
-    {
-      "title": "한국지질자원연구원 — 네이버페이 1만원권",
-      "reason": "organizer",
-      "source": "freeticket"
-    },
-    {
-      "title": "한국지질자원연구원(KIGAM) — 네이버페이 기프티콘 10,000원",
-      "reason": "organizer",
-      "source": "freeticket"
     }
   ],
   "filtered_examples": [
+    {
+      "title": "부천시 사회연대경제 인식 및 정책 수요 조사 (시민용)",
+      "reason": "경품·혜택 미확인"
+    },
+    {
+      "title": "청소년 도박 예방 웹드라마 시청자 퀴즈 이벤트",
+      "reason": "스팸·낚시(spam)"
+    },
     {
       "title": "통일부 통일정책실 시민사회소통과 — 모바일상품권 1만원권",
       "reason": "필수값(제목·주최·URL·마감) 누락"
