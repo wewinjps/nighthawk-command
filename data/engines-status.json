@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-01T16:59:13+09:00",
+  "updated_at": "2027-01-01T17:26:15+09:00",
   "engines_total": 43,
-  "engines_ready": 34,
+  "engines_ready": 35,
   "ai": {
     "count": 32,
     "ready": 24,
@@ -1214,7 +1214,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2027-01-01T16:59:14+09:00",
+    "updated_at": "2027-01-01T17:26:15+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1440,7 +1440,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2027-01-01T16:59:14+09:00",
+    "at": "2027-01-01T17:26:15+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
@@ -1564,13 +1564,10 @@
           "BLOGGER_BLOG_ID",
           "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
         ],
-        "ready": false,
-        "missing": [
-          "BLOGGER_BLOG_ID",
-          "GOOGLE_OAUTH_TOKEN|GOOGLE_REFRESH_TOKEN"
-        ],
+        "ready": true,
+        "missing": [],
         "auto": true,
-        "state": "대기(키 필요)",
+        "state": "가동",
         "how": "Secrets 에 블로그 ID(1279264845123114658)·Google OAuth(리프레시 토큰)를 넣으면 자동 발행 — 액세스 토큰은 매번 자동 발급",
         "note": "2026-12-20: Blogger API v3 사용 설정 완료 · blogId 확인 · 남은 것은 Google OAuth 동의 1회(scope https://www.googleapis.com/auth/blogger). 테스트 모드라 refresh token 7일 만료 → 7일마다 재동의 또는 앱 게시(브랜딩 필요). 지금은 메일 게시(blogger_mail)로 이미 돌아간다",
         "actor": "나이트",
