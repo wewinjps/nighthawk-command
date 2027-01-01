@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T04:03:47+09:00",
+ "updated_at": "2027-01-02T04:55:31+09:00",
  "run": {
-  "id": "53184212242",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53184212242",
+  "id": "53190578092",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53190578092",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -26,21 +26,27 @@
    "title": "선크림 SPF50+ — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "outcome": "미달 — 다음 회차 재시도",
    "did": [
-    "AI 재작성(미달 항목 겨냥·supercompute)",
-    "교차검수 기록: 쓰기 — · 비판 — · 검증 — · —→—"
+    "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-flash-lite-latest · 90→100"
    ],
    "missing": [
-    "본문 1200자 미만(952자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
-    "route": "supercompute",
-    "fallback_from": "draft_critic"
+    "route": "draft→critic→verify",
+    "draft_engine": "gemini-31-flash-lite",
+    "critic_engine": "aurora-gateway",
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 90,
+    "score_after": 100,
+    "gain": 10,
+    "revised": true,
+    "ms": 26205
    }
   }
  ],
@@ -48,13 +54,12 @@
   {
    "id": "pp-20270102-0242-affi-0-01020401",
    "after": 88,
-   "retries": 1,
+   "retries": 2,
    "missing": [
-    "본문 1200자 미만(952자)",
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추",
-    "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
+    "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
    ],
-   "why": "본문 1200자 미만(952자), 제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
   }
  ],
  "closed": [
@@ -463,7 +468,7 @@
   "pp-20270101-0271-affi-0-01010429": 4,
   "pp-20270102-0058-coup-0-01020057": 2,
   "pp-20270102-0197-coup-0-01020316": 1,
-  "pp-20270102-0242-affi-0-01020401": 1
+  "pp-20270102-0242-affi-0-01020401": 2
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -527,5 +532,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 14.8
+ "secs": 26.3
 }

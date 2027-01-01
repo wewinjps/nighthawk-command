@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2027-01-02T04:03:49+09:00",
+ "generated_at": "2027-01-02T04:55:34+09:00",
  "day": "2027-01-02",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -96,17 +96,17 @@
  },
  "summary": {
   "echoes": 10,
-  "primary_mode": 7,
-  "spillover_mode": 3,
+  "primary_mode": 6,
+  "spillover_mode": 4,
   "auth_live": 6,
   "auth_mixed": 1,
   "auth_queue_only": 3,
   "auth_needs_token": 0,
-  "today_published": 4,
+  "today_published": 5,
   "today_safe_cap": 59,
-  "today_remaining": 55,
-  "today_cap_pct": 7,
-  "today_live_remaining": 17,
+  "today_remaining": 54,
+  "today_cap_pct": 8,
+  "today_live_remaining": 16,
   "channels_duplicated": 0,
   "channels_unassigned": 0,
   "assignment_ok": true,
@@ -135,12 +135,12 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6360,
+  "traffic_views": 5584,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
   "optimize_and_continue": 3,
-  "warming_up": 11,
+  "warming_up": 10,
   "rewrite_needed": 2,
   "heads": 6,
   "hands": 10,
@@ -251,19 +251,19 @@
     {
      "key": "instagram",
      "label": "인스타그램(릴스)",
-     "used": 1,
+     "used": 2,
      "cap": 3,
-     "remain": 2,
+     "remain": 1,
      "auth": "live",
      "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
      "auth_basis": "sns-omnibus-status.json",
      "live": true,
-     "remain_live": 2,
+     "remain_live": 1,
      "paused": false,
      "paused_reason": "",
      "quality_floor": "",
-     "state": "가동 중",
-     "blocked_reason": "",
+     "state": "차단",
+     "blocked_reason": "인스타그램(릴스) 다른 레인 오늘 몫 도달(2/2건) — coupang_reel 몫 1건은 남긴다(쿠팡 릴스가 올라갈 자리)",
      "next_at": "",
      "exec": "자동(Graph API)",
      "owner_name": "나이트호크"
@@ -447,16 +447,16 @@
     ],
     "rule": "하나라도 미충족·미검증이면 HOLD_GATE — 신규 생산 보류 (단 기존 꾸준 누적 채널 유튜브·블로그·전자책·제휴는 유지)"
    },
-   "today_published": 2,
+   "today_published": 3,
    "daily_safe_cap": 16,
-   "cap_used_pct": 12,
-   "today_remaining_live": 14,
+   "cap_used_pct": 19,
+   "today_remaining_live": 13,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
    "active_mode": "primary",
    "mode_label": "주임무 가동 중",
    "active_mission": "엑셀 자동화+Notion 템플릿",
-   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 14건 남음 → 주임무 가동 중",
+   "reason": "주임무 자동 LIVE 채널 7곳에 오늘 여력 13건 남음 → 주임무 가동 중",
    "secondary_missions": [
     {
      "rank": 1,
@@ -624,9 +624,9 @@
     {
      "key": "instagram",
      "label": "인스타그램(릴스)",
-     "used": 1,
+     "used": 2,
      "cap": 3,
-     "remain": 2
+     "remain": 1
     },
     {
      "key": "facebook",
@@ -678,9 +678,9 @@
    ],
    "field_budget": {
     "key": "dawn",
-    "used": 5,
+    "used": 6,
     "limit": 6,
-    "remain": 1
+    "remain": 0
    },
    "total_published": 65,
    "total_label": "누적 출품 완료(제출 기준)",
@@ -812,7 +812,7 @@
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -1576,7 +1576,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6360,
+     "views": 5584,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1584,26 +1584,13 @@
     },
     "counts": {
      "WINNER": 0,
-     "TRAFFIC_PROVEN": 76,
+     "TRAFFIC_PROVEN": 77,
      "OPTIMIZE_AND_CONTINUE": 3,
-     "WARMING_UP": 11,
+     "WARMING_UP": 10,
      "REWRITE_NEEDED": 2,
      "UNMEASURED": 0
     },
     "traffic_proven_top": [
-     {
-      "channel": "haebom_studio",
-      "video_id": "hSB6aIHFz84",
-      "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-      "views": 922,
-      "likes": 1,
-      "age_days": 12,
-      "published_at": "2026-12-20T12:38:09Z",
-      "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-      "verdict": "TRAFFIC_PROVEN",
-      "why": "조회 922회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
-      "legacy_title": false
-     },
      {
       "channel": "happytree_music",
       "video_id": "8xFZ2LCop8o",
@@ -1628,6 +1615,19 @@
       "url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
       "verdict": "TRAFFIC_PROVEN",
       "why": "조회 548회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+      "legacy_title": false
+     },
+     {
+      "channel": "elysian",
+      "video_id": "mrM1vql7cVc",
+      "title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
+      "views": 459,
+      "likes": 5,
+      "age_days": 266,
+      "published_at": "2026-04-10T04:03:54Z",
+      "url": "https://www.youtube.com/shorts/mrM1vql7cVc",
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 459회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
       "legacy_title": false
      }
     ],
@@ -1678,9 +1678,9 @@
       "url": "https://youtu.be/m6S28aehQFs",
       "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
       "views": 0,
-      "age_days": 8,
+      "age_days": 9,
       "verdict": "OPTIMIZE_AND_CONTINUE",
-      "why": "업로드 8일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적"
+      "why": "업로드 9일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적"
      },
      {
       "channel": "youtube",
@@ -1757,20 +1757,20 @@
       "no": 13,
       "url": "https://youtu.be/eKuODHB_9mM",
       "title": "바디로션 600ml, 100ml당 1,493원? [광고] #Shorts",
-      "views": 28,
+      "views": 25,
       "age_days": 1,
       "verdict": "TRAFFIC_PROVEN",
-      "why": "조회 28회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+      "why": "조회 25회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "youtube",
       "no": 14,
       "url": "https://youtu.be/oXD8YliRi70",
       "title": "설거지할 때 향기까지? 카오 큐큣토 핸드 마일드 카모마일 1L당 10,765원 [광고] #Shorts",
-      "views": null,
-      "age_days": null,
-      "verdict": "UNMEASURED",
-      "why": "통계 매칭 없음"
+      "views": 113,
+      "age_days": 0,
+      "verdict": "TRAFFIC_PROVEN",
+      "why": "조회 113회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
      },
      {
       "channel": "instagram",
@@ -1901,6 +1901,16 @@
       "age_days": null,
       "verdict": "UNMEASURED",
       "why": "인스타 조회 실측 없음"
+     },
+     {
+      "channel": "instagram",
+      "no": 14,
+      "url": "https://www.instagram.com/reel/DhqhwlgPPKz/",
+      "title": "[쿠팡 꿀템 14번] 카오 큐큣토 핸드 마일드 카모마일 680ml",
+      "views": null,
+      "age_days": null,
+      "verdict": "UNMEASURED",
+      "why": "인스타 조회 실측 없음"
      }
     ],
     "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)"
@@ -1941,17 +1951,17 @@
    ],
    "field_budget": {
     "key": "daebbang",
-    "used": 5,
+    "used": 6,
     "limit": 6,
-    "remain": 1
+    "remain": 0
    },
    "total_published": 0,
    "total_label": "누적 B2B 리드",
-   "today_outputs": 5,
+   "today_outputs": 6,
    "today_outputs_label": "오늘 생산 카드(대빵)",
    "backlog": 0,
    "backlog_label": "대빵 대기 카드",
-   "note": "오늘 생산 5/6 · 발행 0 · 목록 0 · B2B 리드 0",
+   "note": "오늘 생산 6/6 · 발행 0 · 목록 0 · B2B 리드 0",
    "evidence": [
     "b2b-leads.json",
     "app-count.json",
@@ -2076,7 +2086,7 @@
    "active_mode": "secondary_spillover",
    "mode_label": "부가임무 자동 전환",
    "active_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -2234,17 +2244,17 @@
    "channels_measured": [],
    "field_budget": {
     "key": "faith",
-    "used": 5,
+    "used": 6,
     "limit": 6,
-    "remain": 1
+    "remain": 0
    },
    "total_published": 19,
    "total_label": "누적 조달 기회(이 저장소 반영분)",
-   "today_outputs": 5,
+   "today_outputs": 6,
    "today_outputs_label": "오늘 생산 카드(믿음)",
    "backlog": 16,
    "backlog_label": "미검수 조달 기회",
-   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 5/6 · 발행 2",
+   "note": "조달 기회 19건(승인 대기 3) · 오늘 생산 6/6 · 발행 2",
    "evidence": [
     "revenue-centers.json",
     "app-count.json",
@@ -2366,10 +2376,10 @@
    "today_remaining_live": 0,
    "auth_status": "live",
    "auth_label": "자동 LIVE",
-   "active_mode": "primary",
-   "mode_label": "주임무 가동 중",
-   "active_mission": "SNS 콘텐츠팩+쇼츠·릴스 대본(K3 연결)",
-   "reason": "내부 전용(외부 발행 0 · 제재 위험 0) — 주임무 가동 중",
+   "active_mode": "secondary_spillover",
+   "mode_label": "부가임무 자동 전환",
+   "active_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
+   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
    "secondary_missions": [
     {
      "rank": 1,
@@ -2377,7 +2387,7 @@
      "mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)",
      "kind": "internal",
      "evidence": "data/opportunity-radar.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "가동 중(자동 전환됨)"
     },
     {
      "rank": 2,
@@ -2385,7 +2395,7 @@
      "mission": "2027 중기부·소셜벤처 요건 업데이트·증빙 체크리스트 갱신",
      "kind": "internal",
      "evidence": "data/revenue-centers.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "대기"
     },
     {
      "rank": 3,
@@ -2393,7 +2403,7 @@
      "mission": "타 에코 산출물 교차검수 — 팩트체크·보안·금칙어 0건 감사(믿음 AI)",
      "kind": "internal",
      "evidence": "data/three-gate.json",
-     "state": "대기(주임무 상한 시 자동 전환)"
+     "state": "대기"
     }
    ],
    "live_channels": 0,
@@ -2600,8 +2610,8 @@
      "paused_reason": "",
      "quality_floor": "",
      "state": "간격 대기",
-     "blocked_reason": "간격 대기 — 04:17 이후 가능(최소 60분)",
-     "next_at": "2027-01-02T04:17+09:00",
+     "blocked_reason": "간격 대기 — 05:54 이후 가능(최소 60분)",
+     "next_at": "2027-01-02T05:54+09:00",
      "exec": "자동(Blogger API)",
      "owner_name": "믿음"
     },
@@ -2788,17 +2798,17 @@
    ],
    "field_budget": {
     "key": "nighthawk",
-    "used": 5,
+    "used": 6,
     "limit": 6,
-    "remain": 1
+    "remain": 0
    },
    "total_published": 74,
    "total_label": "누적 블로그·제휴 글(고유 URL)",
-   "today_outputs": 5,
+   "today_outputs": 6,
    "today_outputs_label": "오늘 생산 카드(나이트호크)",
    "backlog": 7,
    "backlog_label": "제휴 큐(Threads 1클릭·대기 카드)",
-   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 2건 · 오늘 생산 5/6",
+   "note": "Threads 제휴 큐 5건(토큰 대기) · 대기 카드 2건 · 오늘 생산 6/6",
    "evidence": [
     "external-publish.json",
     "blogger-send.json",
@@ -4033,19 +4043,19 @@
   {
    "key": "instagram",
    "label": "인스타그램(릴스)",
-   "used": 1,
+   "used": 2,
    "cap": 3,
-   "remain": 2,
+   "remain": 1,
    "auth": "live",
    "auth_why": "자동 발행 가동(Instagram 릴스(9:16))",
    "auth_basis": "sns-omnibus-status.json",
    "live": true,
-   "remain_live": 2,
+   "remain_live": 1,
    "paused": false,
    "paused_reason": "",
    "quality_floor": "",
-   "state": "가동 중",
-   "blocked_reason": "",
+   "state": "차단",
+   "blocked_reason": "인스타그램(릴스) 다른 레인 오늘 몫 도달(2/2건) — coupang_reel 몫 1건은 남긴다(쿠팡 릴스가 올라갈 자리)",
    "next_at": "",
    "exec": "자동(Graph API)",
    "owner_name": "나이트호크",
@@ -4265,8 +4275,8 @@
    "paused_reason": "",
    "quality_floor": "",
    "state": "간격 대기",
-   "blocked_reason": "간격 대기 — 04:17 이후 가능(최소 60분)",
-   "next_at": "2027-01-02T04:17+09:00",
+   "blocked_reason": "간격 대기 — 05:54 이후 가능(최소 60분)",
+   "next_at": "2027-01-02T05:54+09:00",
    "exec": "자동(Blogger API)",
    "owner_name": "믿음",
    "echo_no": 7,
@@ -4475,7 +4485,7 @@
   {
    "echo_no": 2,
    "echo_name": "에코 2호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
    "next_mission": "기존 공모전 출품 체크 — 마감·요강·제출물 누락 재검수 (awaiting_approval·ready_for_submission)"
   },
   {
@@ -4487,8 +4497,14 @@
   {
    "echo_no": 5,
    "echo_name": "에코 5호",
-   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) → 부가임무 자동 전환",
+   "reason": "주임무 여력 0건 — 자동 LIVE 채널 0곳 · 1클릭 큐 대기 1곳(사람 손 대기) · 생산 예산 6/6 도달 → 부가임무 자동 전환",
    "next_mission": "디지털 상품 상세페이지 카피·64항목 전환율 감사(마케팅 체크리스트)"
+  },
+  {
+   "echo_no": 6,
+   "echo_name": "에코 6호",
+   "reason": "오늘 생산 예산 6/6 도달 → 부가임무 자동 전환",
+   "next_mission": "정부지원금·창업패키지·지역 공모 사업계획서 초안 (2027 중기부·소셜벤처 요건 반영)"
   }
  ],
  "unconnected": [
@@ -4687,7 +4703,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6360,
+      "views": 5584,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4695,9 +4711,9 @@
      },
      "counts": {
       "WINNER": 0,
-      "TRAFFIC_PROVEN": 76,
+      "TRAFFIC_PROVEN": 77,
       "OPTIMIZE_AND_CONTINUE": 3,
-      "WARMING_UP": 11,
+      "WARMING_UP": 10,
       "REWRITE_NEEDED": 2,
       "UNMEASURED": 0
      },
@@ -4720,7 +4736,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-02T04:03:49+09:00",
+  "generated_at": "2027-01-02T04:55:34+09:00",
   "day": "2027-01-02",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4871,7 +4887,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-02T04:03:49+09:00",
+  "generated_at": "2027-01-02T04:55:34+09:00",
   "day": "2027-01-02",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4885,7 +4901,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6360,
+    "value": 5584,
     "passed": true,
     "note": ""
    },
@@ -4927,7 +4943,7 @@
    }
   ],
   "actual": {
-   "views": 6360,
+   "views": 5584,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4939,9 +4955,9 @@
   "winners": [],
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 76,
+   "TRAFFIC_PROVEN": 77,
    "OPTIMIZE_AND_CONTINUE": 3,
-   "WARMING_UP": 11,
+   "WARMING_UP": 10,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
@@ -4949,7 +4965,7 @@
    {
     "channel": "maeum",
     "assets": 25,
-    "views": 2875,
+    "views": 2909,
     "likes": 6,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
@@ -4967,16 +4983,6 @@
     "video_id": "8xFZ2LCop8o"
    },
    {
-    "channel": "haebom_studio",
-    "assets": 25,
-    "views": 1141,
-    "likes": 1,
-    "max_views": 922,
-    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-    "video_id": "hSB6aIHFz84"
-   },
-   {
     "channel": "elysian",
     "assets": 17,
     "views": 1140,
@@ -4985,22 +4991,19 @@
     "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
     "top_url": "https://www.youtube.com/shorts/mrM1vql7cVc",
     "video_id": "mrM1vql7cVc"
+   },
+   {
+    "channel": "haebom_studio",
+    "assets": 25,
+    "views": 331,
+    "likes": 0,
+    "max_views": 136,
+    "top_title": "50대 여성 영양제, 1정당 얼마예요? 1정당 157원 [광고] #Shorts",
+    "top_url": "https://www.youtube.com/shorts/lcLs7v_fw4s",
+    "video_id": "lcLs7v_fw4s"
    }
   ],
   "traffic_proven_top": [
-   {
-    "channel": "haebom_studio",
-    "video_id": "hSB6aIHFz84",
-    "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-    "views": 922,
-    "likes": 1,
-    "age_days": 12,
-    "published_at": "2026-12-20T12:38:09Z",
-    "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-    "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 922회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
-    "legacy_title": false
-   },
    {
     "channel": "happytree_music",
     "video_id": "8xFZ2LCop8o",
@@ -5091,6 +5094,19 @@
     "verdict": "TRAFFIC_PROVEN",
     "why": "조회 192회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
     "legacy_title": false
+   },
+   {
+    "channel": "maeum",
+    "video_id": "nSH3Bo-LOJQ",
+    "title": "무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal",
+    "views": 164,
+    "likes": 1,
+    "age_days": 14,
+    "published_at": "2026-12-18T10:41:50Z",
+    "url": "https://www.youtube.com/shorts/nSH3Bo-LOJQ",
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 164회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)",
+    "legacy_title": false
    }
   ],
   "optimize_and_continue": [
@@ -5100,11 +5116,11 @@
     "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
     "views": 0,
     "likes": 0,
-    "age_days": 8,
+    "age_days": 9,
     "published_at": "2026-12-23T19:19:21Z",
     "url": "https://www.youtube.com/shorts/m6S28aehQFs",
     "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 8일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적",
+    "why": "업로드 9일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적",
     "legacy_title": true
    },
    {
@@ -5134,7 +5150,7 @@
     "legacy_title": true
    }
   ],
-  "warming_up_count": 11,
+  "warming_up_count": 10,
   "rewrite_needed": [
    {
     "channel": "happytree_music",
@@ -5210,9 +5226,9 @@
     "url": "https://youtu.be/m6S28aehQFs",
     "title": "(AI활용) 👆5번 검색👆 네스카페 골드 블랜드 80g×2 100g당 7,575원 [광고] #Shorts",
     "views": 0,
-    "age_days": 8,
+    "age_days": 9,
     "verdict": "OPTIMIZE_AND_CONTINUE",
-    "why": "업로드 8일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적"
+    "why": "업로드 9일 차 0뷰(숙성 14일 미만) — 제목·훅 개선 테스트 + 꾸준 누적"
    },
    {
     "channel": "youtube",
@@ -5289,20 +5305,20 @@
     "no": 13,
     "url": "https://youtu.be/eKuODHB_9mM",
     "title": "바디로션 600ml, 100ml당 1,493원? [광고] #Shorts",
-    "views": 28,
+    "views": 25,
     "age_days": 1,
     "verdict": "TRAFFIC_PROVEN",
-    "why": "조회 28회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
+    "why": "조회 25회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "youtube",
     "no": 14,
     "url": "https://youtu.be/oXD8YliRi70",
     "title": "설거지할 때 향기까지? 카오 큐큣토 핸드 마일드 카모마일 1L당 10,765원 [광고] #Shorts",
-    "views": null,
-    "age_days": null,
-    "verdict": "UNMEASURED",
-    "why": "통계 매칭 없음"
+    "views": 113,
+    "age_days": 0,
+    "verdict": "TRAFFIC_PROVEN",
+    "why": "조회 113회 — 반응은 있으나 매출 0(승자 아님 · 클릭·주문으로만 판정)"
    },
    {
     "channel": "instagram",
@@ -5433,6 +5449,16 @@
     "age_days": null,
     "verdict": "UNMEASURED",
     "why": "인스타 조회 실측 없음"
+   },
+   {
+    "channel": "instagram",
+    "no": 14,
+    "url": "https://www.instagram.com/reel/DhqhwlgPPKz/",
+    "title": "[쿠팡 꿀템 14번] 카오 큐큣토 핸드 마일드 카모마일 680ml",
+    "views": null,
+    "age_days": null,
+    "verdict": "UNMEASURED",
+    "why": "인스타 조회 실측 없음"
    }
   ],
   "source": "data/viral-reels-channel-stats.json · data/coupang-revenue-db.json · data/sns-omnibus-coupang-reels.json"
@@ -5441,7 +5467,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6360,
+    "value": 5584,
     "passed": true,
     "note": ""
    },
@@ -5486,7 +5512,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6360,
+   "views": 5584,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -5494,9 +5520,9 @@
   },
   "counts": {
    "WINNER": 0,
-   "TRAFFIC_PROVEN": 76,
+   "TRAFFIC_PROVEN": 77,
    "OPTIMIZE_AND_CONTINUE": 3,
-   "WARMING_UP": 11,
+   "WARMING_UP": 10,
    "REWRITE_NEEDED": 2,
    "UNMEASURED": 0
   },
