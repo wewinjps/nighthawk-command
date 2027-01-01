@@ -1,10 +1,21 @@
 {
  "schema": 1,
- "updated_at": "2027-01-01T17:00:08+09:00",
+ "updated_at": "2027-01-01T17:26:54+09:00",
  "today": "2027-01-01",
- "ok": true,
- "alert_count": 0,
- "alerts": [],
+ "ok": false,
+ "alert_count": 1,
+ "alerts": [
+  {
+   "key": "ready_but_zero_today",
+   "level": "high",
+   "why": "키가 연결된 채널인데 오늘 0건: blogger — secrets·env 도달·품질 게이트 확인",
+   "channels": [
+    "blogger"
+   ],
+   "path": "data/external-publish.json",
+   "field": "days.2027-01-01"
+  }
+ ],
  "thresholds": {
   "results_ledger": 90,
   "publish_adapters": 90,
@@ -14,6 +25,7 @@
  "zero_alert_after_hour_kst": 12,
  "external": {
   "ready_channels": [
+   "blogger",
    "devto",
    "facebook",
    "youtube",
@@ -22,7 +34,7 @@
    "indexnow",
    "instagram"
   ],
-  "ready_count": 7,
+  "ready_count": 8,
   "total_channels": 13,
   "sent_today_total": 11
  },
@@ -52,9 +64,9 @@
    "last_note": ""
   },
   "blogger": {
-   "ready": false,
+   "ready": true,
    "auto": true,
-   "state": "대기(키 필요)",
+   "state": "가동",
    "cap": 4,
    "sent_today": 0,
    "last_ok_at": "",
@@ -244,14 +256,14 @@
   ],
   "focus": false,
   "banner": "일반 작업 모드 (공모전은 1순위로 계속 돌아감)",
-  "updated_at": "2027-01-01T17:00:06+09:00",
+  "updated_at": "2027-01-01T17:26:51+09:00",
   "path": "data/dawn-contests-board.json"
  },
  "files": {
   "results_ledger": {
    "path": "data/results-ledger.json",
    "field": "updated_at",
-   "updated_at": "2027-01-01T17:00:08+09:00",
+   "updated_at": "2027-01-01T17:26:54+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
@@ -270,17 +282,17 @@
   "publish_adapters": {
    "path": "data/publish-adapters.json",
    "field": "updated_at",
-   "updated_at": "2027-01-01T16:59:17+09:00",
+   "updated_at": "2027-01-01T17:26:18+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false,
-   "ready": 10,
+   "ready": 11,
    "count": 13
   },
   "external_publish": {
    "path": "data/external-publish.json",
    "field": "updated_at",
-   "updated_at": "2027-01-01T16:59:17+09:00",
+   "updated_at": "2027-01-01T17:26:18+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
@@ -288,7 +300,7 @@
   "live_published": {
    "path": "data/live-published.json",
    "field": "updated_at",
-   "updated_at": "2027-01-01T16:59:15+09:00",
+   "updated_at": "2027-01-01T17:26:16+09:00",
    "age_min": 0,
    "stale_after_min": 90,
    "stale": false
