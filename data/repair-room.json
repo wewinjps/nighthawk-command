@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T00:59:30+09:00",
+ "updated_at": "2027-01-02T01:59:55+09:00",
  "health": {
   "ok": true,
-  "open_issues": 0
+  "open_issues": 1
  },
  "checks": {
   "json": {
@@ -51,7 +51,14 @@
   "guard": {
    "checked": 24,
    "deduped": 0,
-   "over": []
+   "over": [
+    {
+     "id": "guard:devto",
+     "label": "DEV.to",
+     "owner": "믿음",
+     "why": "2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지"
+    }
+   ]
   },
   "division": {
    "ok": true,
@@ -59,25 +66,35 @@
   },
   "ledger": {
    "ok": true,
-   "total": 2206,
+   "total": 2212,
    "baseline": 348
   },
   "preflight": {
    "ok": true,
-   "at": "2027-01-02T00:56:23+09:00"
+   "at": "2027-01-02T01:55:51+09:00"
   }
  },
  "tiers": {
   "t1": {
    "label": "1차 — 시스템 직접(자동)",
    "fixed": [],
-   "open": 0,
+   "open": 1,
    "rule": "깨진 JSON 복구 · 한도 장부 dedupe · 분담표·실적 원장 재생성 · 보안/HTTP 점검"
   },
   "t2": {
    "label": "2차 — 내부 관리 AI(캡틴 AI · 믿음 AI)",
-   "items": [],
-   "open": 0,
+   "items": [
+    {
+     "id": "guard:devto",
+     "kind": "guard",
+     "why": "DEV.to — 2026-12-27 대표 지시 #72281: 빈 템플릿 헛발행 중지 — 완제품 승인 전 0건 유지",
+     "diagnosis": "플랫폼 한도·중복 위반",
+     "plan": "장부를 dedupe 하고 상한을 넘긴 채널은 다음 날로 미룬다",
+     "state": "1차 자동",
+     "by": "내부 관리 AI(캡틴 AI · 믿음 AI) · 규칙 기반 진단"
+    }
+   ],
+   "open": 1,
    "rule": "1차로 남은 문제의 원인 진단과 우회안·패치안. 같은 증상 3회면 주제·경로를 바꾼다"
   },
   "t3": {
