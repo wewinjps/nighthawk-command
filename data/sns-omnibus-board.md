@@ -1,6 +1,6 @@
 # 📋 SNS 옴니버스 1클릭 게시 보드
 
-- 갱신: 2027-01-01T18:11:12+09:00 · 대기 93건 (최근 40건 표시)
+- 갱신: 2027-01-01T20:05:26+09:00 · 대기 96건 (최근 40건 표시)
 - 아래 문안을 복사해 해당 채널에 붙여넣으면 된다. 자동 게시가 아니다.
 
 ## TikTok(9:16) · @dangahunter_kr
@@ -117,17 +117,6 @@
 
 ## X(트위터)
 
-### 덜 말하고 더 의미 있게
-- 게시 화면: https://x.com/compose/post
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-07-oog5sdabev8.mp4
-- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
-```
-덜 말하고 더 의미 있게
-
-#Shorts #confidence #calm
-전체 링크: https://litt.ly/moneyarchivelab
-```
-
 ### The Last Bus Stopped for No One — AI Mystery Short
 - 게시 화면: https://x.com/compose/post
 - 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-elysian-ely-03-vnyxt93stuy.mp4
@@ -227,18 +216,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Threads
-
-### 덜 말하고 더 의미 있게
-- 게시 화면: https://www.threads.net/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-07-oog5sdabev8.mp4
-- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
+### 무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
+- 게시 화면: https://x.com/compose/post
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-reverse-1213-21-bpytfhti1d4.mp4
+- 방법: X 작성창 → 영상 첨부 + 캡션 붙여넣기 → 게시. (X API 토큰 미연결 — 피클 X 연결은 읽기 전용)
 ```
-덜 말하고 더 의미 있게
+무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
 
-#Shorts #confidence #calm #relationships
+#책추천 #북스타그램 #독서
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Threads
 
 ### The Last Bus Stopped for No One — AI Mystery Short
 - 게시 화면: https://www.threads.net/
@@ -339,19 +328,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 전체 링크: https://litt.ly/moneyarchivelab
 ```
 
-## Pinterest 핀(9:16)
-
-### 덜 말하고 더 의미 있게
-- 게시 화면: https://www.pinterest.com/pin-builder/
-- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-happytree-music-ht-07-oog5sdabev8.mp4
-- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+### 무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
+- 게시 화면: https://www.threads.net/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-reverse-1213-21-bpytfhti1d4.mp4
+- 방법: Threads 앱/웹 → 영상·글 붙여넣기 → 게시. (THREADS_ACCESS_TOKEN 없음 — 테스터 초대 수락 뒤 토큰 발급 시 자동)
 ```
-덜 말하고 더 의미 있게
+무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
 
-#Shorts #confidence #calm #relationships #communication #listening #sleepmusic #수면음악 #힐링음악 #ambientmusic
-홈: https://wewinjps.github.io/nighthawk-command
+#책추천 #북스타그램 #독서 #자기계발
 전체 링크: https://litt.ly/moneyarchivelab
 ```
+
+## Pinterest 핀(9:16)
 
 ### The Last Bus Stopped for No One — AI Mystery Short
 - 게시 화면: https://www.pinterest.com/pin-builder/
@@ -457,6 +445,18 @@ This Elevator Has a Floor 13 — AI Mystery Short
 부자들이 절대 안 쓰는 돈 낭비 습관 – 돈의 속성 | Wealthy People Avoid These Money‑Wasting Habits
 
 #Shorts #돈의속성 #부자습관 #재테크 #경제 #책추천 #마음백과 #북스타그램 #독서 #책요약
+홈: https://wewinjps.github.io/nighthawk-command
+전체 링크: https://litt.ly/moneyarchivelab
+```
+
+### 무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
+- 게시 화면: https://www.pinterest.com/pin-builder/
+- 영상/원본: https://wewinjps.github.io/nighthawk-command/reels/omni-ytc-maeum-mb-reverse-1213-21-bpytfhti1d4.mp4
+- 방법: Pinterest 핀 만들기 → 영상/이미지 + 제목·설명 + 링크 → 게시. (Pinterest 앱 심사 대기)
+```
+무기력할 때 뇌를 깨우는 1가지 습관 — 역행자 | One Habit That Wakes a Drained Brain — The Reversal
+
+#책추천 #북스타그램 #독서 #자기계발 #책요약 #마음백과 #booktok #bookrecommendations #꿀팁 #생활정보
 홈: https://wewinjps.github.io/nighthawk-command
 전체 링크: https://litt.ly/moneyarchivelab
 ```
