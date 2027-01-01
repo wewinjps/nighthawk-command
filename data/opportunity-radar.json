@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "day": "2027-01-02",
- "generated_at": "2027-01-02T08:19:53+09:00",
+ "generated_at": "2027-01-02T08:49:06+09:00",
  "rule": "매일 자동 스캔 → 수익성·실수요·자동화 가능성·마감·신선도로 점수화 → 상위 30건을 오늘 배정의 일반 업무 맨 앞에 놓는다. 공모전 1순위 규칙은 그대로 유지된다. 투자자문·매수/매도 표현 0건 · 개인 생활 상업화 0건 · 무단 스크래핑/스팸 0건.",
  "weights": {
   "revenue": 35,
@@ -17,17 +17,17 @@
   "data/revenue-100-state.json"
  ],
  "counts": {
-  "scanned": 177,
-  "scored": 177,
+  "scanned": 180,
+  "scored": 180,
   "top": 30,
-  "contest": 17,
-  "work": 13
+  "contest": 20,
+  "work": 10
  },
  "by_app": {
   "새벽엔진": 15,
   "나이트호크": 1,
-  "dawn": 9,
-  "대빵": 1,
+  "대빵": 4,
+  "dawn": 6,
   "nighthawk": 2,
   "faith": 1,
   "daebbang": 1
@@ -176,6 +176,26 @@
    },
    "why": "공모전 상금 67,500,000원 · 마감 2027-01-28",
    "action": "2026-12-31 Kaggle Persona 본인인증 완료 — 제미나이 공조 제작 대기",
+   "risk": "",
+   "score": 81
+  },
+  {
+   "id": "cosnori-ai-video-2027",
+   "kind": "contest",
+   "app": "대빵",
+   "title": "2027 코스노리 AI 영상 공모전 — 「BEST & NEXT: 코스노리의 현재와 무한한 가능성」",
+   "category": "contest",
+   "deadline_iso": "2027-01-29T23:59:00+09:00",
+   "value": 13000000.0,
+   "parts": {
+    "revenue": 35,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 6,
+    "freshness": 10
+   },
+   "why": "공모전 상금 13,000,000원 · 마감 2027-01-29",
+   "action": "Step 3 제작 — 캡틴 AI 루프 투입(0원·자연 성우 AI 보이스·AI 고지 문구 필수). 01-04 접수 오픈 후 공식 제품 이미지·로고 키트 확보 → 3편 제작 → 피클 검수 → 대표 승인 후 제출",
    "risk": "",
    "score": 81
   },
@@ -362,6 +382,26 @@
    "score": 76
   },
   {
+   "id": "daegu-sdgs-shortform-2027",
+   "kind": "contest",
+   "app": "대빵",
+   "title": "대구·경북 SDGs 숏폼공모전 「대구에서 만나는 세계: 일상 속 SDGs 챌린지」 (대구국제개발협력센터)",
+   "category": "contest",
+   "deadline_iso": "2027-01-17T23:59:00+09:00",
+   "value": 1800000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 6,
+    "freshness": 10
+   },
+   "why": "공모전 상금 1,800,000원 · 마감 2027-01-17",
+   "action": "Step 3 제작 — 캡틴 AI 루프 투입(0원·자연 성우 AI 보이스·AI 고지 포함, AI는 타이틀·전환 그래픽 한정). 안내문·제출양식 확인 → 제작 → 피클 검수 → 대표 승인 후 이메일 제출",
+   "risk": "",
+   "score": 76
+  },
+  {
    "id": "coinstats-api-hackathon-2027",
    "kind": "contest",
    "app": "새벽엔진",
@@ -398,6 +438,26 @@
    },
    "why": "공모전 상금 2,000,000원 · 마감 2027-02-28",
    "action": "제출 불가 — 접수 창 2027-01-01 00:00 KST 오픈(마감 2027-02-28 23:59). 2026-12-23 최신 공식 양식(참가신청서+게임기획안 통합)으로 작성본 재작성 완료(00-신청서_및_게임기획안(공식신양식_작성본).docx, 작품·참가자·인원·시간·본문·참고이미",
+   "risk": "",
+   "score": 73
+  },
+  {
+   "id": "pick-shorts-awards-2027",
+   "kind": "contest",
+   "app": "대빵",
+   "title": "2027년 제1회 PICK 쇼츠 어워즈 (픽엔터테인먼트)",
+   "category": "contest",
+   "deadline_iso": "2027-02-28T23:30:00+09:00",
+   "value": 1500000.0,
+   "parts": {
+    "revenue": 30,
+    "demand": 12,
+    "automation": 18,
+    "urgency": 3,
+    "freshness": 10
+   },
+   "why": "공모전 상금 1,500,000원 · 마감 2027-02-28",
+   "action": "Step 3 제작 — 캡틴 AI 루프 투입(0원·자연 성우 AI 보이스·AI 고지 포함). SNS 전체공개 업로드·구글폼 제출은 대표 승인 후",
    "risk": "",
    "score": 73
   },
@@ -598,72 +658,6 @@
    "risk": "특정 공고 전용이 아닌 범용임을 명시",
    "needs_signup": "무료가입",
    "score": 68
-  },
-  {
-   "id": "DW-01",
-   "kind": "work",
-   "app": "dawn",
-   "title": "Devpost 글로벌 해커톤 출품",
-   "category": "hackathon",
-   "deadline_iso": "",
-   "value": 67500000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 13,
-    "automation": 9,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "상금·크레딧 · 단가/수수료 대회별 $1,000~$50,000 · 참가 0원",
-   "action": "진행 중 해커톤 1건 선정 → 요구 산출물 체크리스트 → 제출",
-   "risk": "",
-   "needs_signup": "무료가입",
-   "score": 67
-  },
-  {
-   "id": "DW-08",
-   "kind": "work",
-   "app": "dawn",
-   "title": "디자인 공모전(포스터·패키지)",
-   "category": "design_contest",
-   "deadline_iso": "",
-   "value": 10000000.0,
-   "parts": {
-    "revenue": 35,
-    "demand": 12,
-    "automation": 10,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "상금 · 단가/수수료 대회별 ₩100만~₩1,000만",
-   "action": "자체 제작 시안 1점 응모(원본 파일 보관)",
-   "risk": "권리 양도 조항 있으면 대표 확인 후 접수",
-   "needs_signup": "무료가입",
-   "score": 67
-  },
-  {
-   "id": "DW-23",
-   "kind": "work",
-   "app": "dawn",
-   "title": "기업 자동화 제안서 초안 1건 — 업종별 3템플릿(문서·재고·정산)",
-   "category": "b2b_outreach",
-   "deadline_iso": "",
-   "value": 2000000.0,
-   "parts": {
-    "revenue": 30,
-    "demand": 14,
-    "automation": 12,
-    "urgency": 7,
-    "freshness": 3
-   },
-   "penalty": 0,
-   "why": "자동화 구축 외주 · 단가/수수료 ₩500,000~₩2,000,000(범위·산출물 기준)",
-   "action": "업종 3종(소매·외식·물류) 제안서 초안(문제→자동화 3단계→비용→일정) → 리드 DB의 후보 1곳에 맞춰 각색",
-   "risk": "발송은 대표 승인 뒤 사람이 1건씩 · 자동 대량 발송 금지 · 허위 실적 금지",
-   "needs_signup": "없음",
-   "score": 66
   }
  ],
  "top_ids": [
@@ -674,6 +668,7 @@
   "kaggle-google-quantum-circuit-compilation-2027",
   "sbs-foundation-script-2027",
   "kaggle-santa-2026",
+  "cosnori-ai-video-2027",
   "visionpsy-hackathon-2027",
   "drivendata-ai-social-science-prediction-league-2027",
   "backpropagation-free-challenge-2027",
@@ -683,8 +678,10 @@
   "zindi-amd-physical-ai-safety-2027",
   "cellos-brain-teaching-challenge-2027",
   "DW-07",
+  "daegu-sdgs-shortform-2027",
   "coinstats-api-hackathon-2027",
   "redbutton-boardgame-2027",
+  "pick-shorts-awards-2027",
   "NH-30",
   "DW-09",
   "DW-13",
@@ -693,10 +690,7 @@
   "NH-11",
   "DW-03",
   "DW-17",
-  "DB-26",
-  "DW-01",
-  "DW-08",
-  "DW-23"
+  "DB-26"
  ],
- "updated_at": "2027-01-02T08:19:53+09:00"
+ "updated_at": "2027-01-02T08:49:06+09:00"
 }
