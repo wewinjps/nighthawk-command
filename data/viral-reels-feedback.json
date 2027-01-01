@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T22:05:46+09:00",
+ "generated_at": "2027-01-02T04:54:45+09:00",
  "channels": {
   "haebom_studio": {
    "median_views": 1.0,
@@ -22,7 +22,7 @@
  "rows_with_views": 92,
  "rows_total": 130,
  "formula_weights": {
-  "HF01": 1.079,
+  "HF01": 1.088,
   "HF02": 1.233,
   "HF03": 1.0,
   "HF04": 0.8,
@@ -51,6 +51,15 @@
  },
  "formula_stats": [
   {
+   "formula_id": "HF01",
+   "name": "숫자 약속형",
+   "n": 5,
+   "avg_views": 55.6,
+   "avg_norm": 1.627,
+   "win_rate": 0.4,
+   "weight": 1.088
+  },
+  {
    "formula_id": "HF02",
    "name": "손실 회피 질문형",
    "n": 1,
@@ -69,19 +78,10 @@
    "weight": 1.233
   },
   {
-   "formula_id": "HF01",
-   "name": "숫자 약속형",
-   "n": 5,
-   "avg_views": 48.4,
-   "avg_norm": 1.55,
-   "win_rate": 0.4,
-   "weight": 1.079
-  },
-  {
    "formula_id": "HF17",
    "name": "권위 경고형",
    "n": 2,
-   "avg_views": 30.0,
+   "avg_views": 29.0,
    "avg_norm": 0.5,
    "win_rate": 0.0,
    "weight": 0.852
@@ -127,17 +127,17 @@
   {
    "bucket": ">60s",
    "n": 25,
-   "avg_norm": 2.08
+   "avg_norm": 2.11
   },
   {
    "bucket": "41-60s",
-   "n": 28,
-   "avg_norm": 1.675
+   "n": 27,
+   "avg_norm": 1.603
   },
   {
    "bucket": "<=20s",
-   "n": 27,
-   "avg_norm": 0.846
+   "n": 28,
+   "avg_norm": 0.958
   },
   {
    "bucket": "21-40s",
@@ -158,11 +158,6 @@
    "avg_norm": 4.0
   },
   {
-   "hour": 21,
-   "n": 2,
-   "avg_norm": 3.0
-  },
-  {
    "hour": 23,
    "n": 3,
    "avg_norm": 3.0
@@ -171,6 +166,11 @@
    "hour": 3,
    "n": 2,
    "avg_norm": 2.792
+  },
+  {
+   "hour": 7,
+   "n": 1,
+   "avg_norm": 2.322
   },
   {
    "hour": 1,
@@ -188,9 +188,14 @@
    "avg_norm": 2.0
   },
   {
-   "hour": 7,
+   "hour": 21,
    "n": 1,
-   "avg_norm": 1.585
+   "avg_norm": 2.0
+  },
+  {
+   "hour": 0,
+   "n": 14,
+   "avg_norm": 1.62
   },
   {
    "hour": 11,
@@ -203,11 +208,6 @@
    "avg_norm": 1.464
   },
   {
-   "hour": 0,
-   "n": 13,
-   "avg_norm": 1.437
-  },
-  {
    "hour": 2,
    "n": 1,
    "avg_norm": 1.0
@@ -218,14 +218,14 @@
    "avg_norm": 0.937
   },
   {
+   "hour": 19,
+   "n": 11,
+   "avg_norm": 0.846
+  },
+  {
    "hour": 20,
    "n": 8,
    "avg_norm": 0.822
-  },
-  {
-   "hour": 19,
-   "n": 11,
-   "avg_norm": 0.811
   },
   {
    "hour": 16,
@@ -241,7 +241,7 @@
  "best_hours": [
   15,
   14,
-  21
+  23
  ],
  "category_stats": [
   {
@@ -260,14 +260,14 @@
    "avg_norm": 1.681
   },
   {
-   "category": "ai_tools",
-   "n": 28,
-   "avg_norm": 1.125
+   "category": "life_tips",
+   "n": 19,
+   "avg_norm": 1.176
   },
   {
-   "category": "life_tips",
-   "n": 18,
-   "avg_norm": 1.019
+   "category": "ai_tools",
+   "n": 28,
+   "avg_norm": 1.165
   },
   {
    "category": "productivity",
@@ -281,17 +281,6 @@
   }
  ],
  "top_hooks": [
-  {
-   "video_id": "hSB6aIHFz84",
-   "channel": "haebom_studio",
-   "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-   "hook": "이 문자, 누르면 끝?",
-   "views": 922,
-   "norm": 4.0,
-   "formula_id": "UNCLASSIFIED",
-   "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-   "published_at": "2026-12-20T12:38:09Z"
-  },
   {
    "video_id": "8xFZ2LCop8o",
    "channel": "happytree_music",
@@ -335,13 +324,24 @@
    "formula_id": "UNCLASSIFIED",
    "url": "https://www.youtube.com/shorts/fZEZgXrdRK4",
    "published_at": "2026-12-20T04:25:24Z"
+  },
+  {
+   "video_id": "CHI9SHQP2wk",
+   "channel": "maeum",
+   "title": "인생이 짧은 게 아닙니다 — 인생의 짧음에 대하여 | On the Shortness of Life — 세네카",
+   "hook": "인생이 짧은 게 아닙니다",
+   "views": 411,
+   "norm": 4.0,
+   "formula_id": "UNCLASSIFIED",
+   "url": "https://www.youtube.com/shorts/CHI9SHQP2wk",
+   "published_at": "2026-12-19T10:29:55Z"
   }
  ],
  "recommendations": [
-  "우리 채널에서 '손실 회피 질문형'(HF 최상위) 공식이 평균 1.585배 — 다음 기획 가중치 상향",
+  "우리 채널에서 '숫자 약속형'(HF 최상위) 공식이 평균 1.627배 — 다음 기획 가중치 상향",
   "잘 나온 길이 구간은 >60s — 대본 길이를 이 구간에 맞춘다",
-  "잘 나온 게시 시간대(KST): 15시, 14시, 21시",
-  "상위 첫 마디: 이 문자, 누르면 끝? / 2025년 10월 9일 / 2000년 전 황제도 같은 고민을 했습니다"
+  "잘 나온 게시 시간대(KST): 15시, 14시, 23시",
+  "상위 첫 마디: 2025년 10월 9일 / 2000년 전 황제도 같은 고민을 했습니다 / 나의 처음...ai로 만든 영상입니다.구독자가 아직"
  ],
  "rule": "우리 채널 영상의 실제 조회수·반응만 학습한다. 남의 영상 지표는 가져오지 않는다.",
  "source_status": {
