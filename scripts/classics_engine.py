@@ -203,10 +203,11 @@ def refresh_catalog() -> dict:
             it["status"] = "excluded"
             it["excluded_by"] = hit
             excl_hits += 1
-    # 인기순 정렬 — ① 지금 피드에서 팔리는(역주행) ② 순위 있는 것 ③ 순위 오름차순 ④ 다운로드 많은 순
+    # 인기순 정렬 — ① 순위 있는 것 ② 순위(rank) 오름차순 ③ 다운로드 많은 순
+    # (in_bestseller 는 표시용 메타데이터이며 정렬 우선순위를 바꾸지 않는다 — rank 오름차순 보존)
     doc["items"] = sorted(doc.get("items") or [], key=lambda r: (
-        0 if r.get("in_bestseller") else 1, 0 if r.get("rank") else 1,
-        r.get("rank") or 999, -(r.get("downloads") or 0)))
+        0 if r.get("rank") else 1, r.get("rank") or 999,
+        -(r.get("downloads") or 0)))
     doc["count"] = len(doc.get("items") or [])
     doc["updated_at"] = doc.get("updated_at") or now_iso()
     doc["produced_gids"] = sorted(made_gids)

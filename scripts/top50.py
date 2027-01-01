@@ -311,6 +311,21 @@ def _gutenberg_top(limit: int = 100) -> list[dict]:
     return out
 
 
+def _classic_title_key(s: str) -> str:
+    """제목 대조용 정규화 — 부제(: ; ( ) · 대시 뒤) 제거 · 소문자 · 구두점 제거.
+
+    'The Prince's Challenge' 같은 다른 책이 'The Prince' 로 오인되지 않도록
+    부분 문자열(in) 대신 정규화한 제목이 같을 때만 같은 책으로 본다.
+    """
+    t = str(s or "").lower()
+    t = re.sub(r"\([^)]*\)", " ", t)
+    t = re.split(r"[;:]", t, maxsplit=1)[0]
+    t = re.split(r"\s[-–—]\s", t, maxsplit=1)[0]
+    t = re.sub(r"['’]", "", t)
+    t = re.sub(r"[^\w]+", " ", t).strip()
+    return re.sub(r"\s+", " ", t)
+
+
 def collect_classics() -> dict:
     """고전 인기순 — Gutenberg 순위 + 이 TOP50 피드에 지금 올라온 고전(역주행) 표시."""
     top = _gutenberg_top()
@@ -325,10 +340,9 @@ def collect_classics() -> dict:
         seen.add(b["gid"])
         g = by_gid.get(b["gid"])
         now_sell = ""
-        low = b["en"].lower()
+        key = _classic_title_key(b["en"])
         for f in feed_titles:
-            ft = f["title"].lower()
-            if low and (low in ft or ft in low) and len(ft) > 6:
+            if key and _classic_title_key(f["title"]) == key:
                 now_sell = f"{f['source']} {f['rank']}위 (TOP50 피드)"
                 break
         rows.append({**b, "rank": g["rank"] if g else None,
@@ -336,8 +350,9 @@ def collect_classics() -> dict:
                      "gt_title": (g or {}).get("en") or b["en"],
                      "in_bestseller": now_sell,
                      "theme_fit": b["theme"] in FIT_CLASSIC_THEMES})
-    ranked = sorted(rows, key=lambda r: (0 if r["in_bestseller"] else 1,
-                                         0 if r["rank"] else 1, r["rank"] or 999,
+    # 인기순 = Gutenberg 최근 30일 다운로드 순위(rank 오름차순) · 순위 없는 항목은 맨 뒤.
+    # in_bestseller 는 표시용 메타데이터이며 정렬 우선순위를 바꾸지 않는다.
+    ranked = sorted(rows, key=lambda r: (0 if r["rank"] else 1, r["rank"] or 999,
                                          -(r["downloads"] or 0)))
     return {
         "schema": 1,
@@ -346,8 +361,8 @@ def collect_classics() -> dict:
         "checked": len(top),
         "items": ranked,
         "count": len(ranked),
-        "rule": ("고전 완역·전자책 주제는 인기순으로 고른다 — ① 지금 피드에서 팔리는(역주행) 고전 "
-                 "② Gutenberg 최근 30일 다운로드 순위 ③ 순위권 밖이면 스테디셀러 후보로만 둔다. "
+        "rule": ("고전 완역·전자책 주제는 인기순으로 고른다 — ① Gutenberg 최근 30일 다운로드 순위(rank 오름차순) "
+                 "② 순위권 밖이면 스테디셀러 후보로만 두고 맨 뒤 ③ 지금 TOP50 피드에서 팔리는(역주행) 고전은 in_bestseller 로 표시만 한다. "
                  "모든 원문은 퍼블릭 도메인(Gutenberg)만 쓴다."),
     }
 
