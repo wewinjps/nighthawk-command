@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "build": "fleet-spillover-2026-12-22",
- "generated_at": "2027-01-01T20:54:31+09:00",
+ "generated_at": "2027-01-01T22:05:56+09:00",
  "day": "2027-01-01",
  "rule": "각 에코(1~10호)는 ① 주임무를 오늘 안전 상한까지 먼저 소진 → ② 상한 도달·토큰/로그인 대기·승인 대기·429 로 막히면 유휴 0분으로 부가임무 1→2→3순위 자동 전환. 안전 상한은 scripts/platform_rate_guard.py CAPS 한 곳에서만 온다(여기서 새 숫자를 만들지 않는다). 외부 자동 발행이 안 되는 채널은 auth 로 정직하게 표시하고 live 로 세지 않는다.",
  "caps_source": "scripts/platform_rate_guard.py CAPS (단일 기준표)",
@@ -135,7 +135,7 @@
   "a_grade_storefronts_total": 0,
   "revenue_confirmed": 0,
   "winner_count": 0,
-  "traffic_views": 6397,
+  "traffic_views": 6360,
   "actual_clicks": 0,
   "actual_orders": 0,
   "net_revenue_krw": 0,
@@ -1569,7 +1569,7 @@
     "winner_count": 0,
     "revenue_confirmed": false,
     "actual": {
-     "views": 6397,
+     "views": 6360,
      "link_clicks": 0,
      "orders": 0,
      "actual_commission_krw": 0,
@@ -1590,7 +1590,7 @@
       "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
       "views": 922,
       "likes": 1,
-      "age_days": 11,
+      "age_days": 12,
       "published_at": "2026-12-20T12:38:09Z",
       "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
       "verdict": "TRAFFIC_PROVEN",
@@ -4666,7 +4666,7 @@
      "winner_count": 0,
      "revenue_confirmed": 0,
      "actual": {
-      "views": 6397,
+      "views": 6360,
       "link_clicks": 0,
       "orders": 0,
       "actual_commission_krw": 0,
@@ -4699,7 +4699,7 @@
  "storefront_gate": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-01T20:54:31+09:00",
+  "generated_at": "2027-01-01T22:05:56+09:00",
   "day": "2027-01-01",
   "hard_gate": "LIVE_SELLABLE_3",
   "min_verified_stores": 3,
@@ -4850,7 +4850,7 @@
  "winner_audit": {
   "schema": 1,
   "rule_version": "2026-12-24",
-  "generated_at": "2027-01-01T20:54:31+09:00",
+  "generated_at": "2027-01-01T22:05:56+09:00",
   "day": "2027-01-01",
   "funnel_rule": "REVENUE_CONFIRMED 만 WINNER — 상품수·등록수·작업수·단순조회수는 승자 판정에 쓰지 않는다 (현재 REVENUE_CONFIRMED 0건 정직 표기)",
   "maturity_days": {
@@ -4864,7 +4864,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6397,
+    "value": 6360,
     "passed": true,
     "note": ""
    },
@@ -4906,7 +4906,7 @@
    }
   ],
   "actual": {
-   "views": 6397,
+   "views": 6360,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
@@ -4928,8 +4928,8 @@
    {
     "channel": "maeum",
     "assets": 25,
-    "views": 2914,
-    "likes": 8,
+    "views": 2875,
+    "likes": 6,
     "max_views": 548,
     "top_title": "2000년 전 황제도 같은 고민을 했습니다 — 명상록 | Meditations — 마르쿠스 아우렐리우스",
     "top_url": "https://www.youtube.com/shorts/Uh__MxFGwBI",
@@ -4946,6 +4946,16 @@
     "video_id": "8xFZ2LCop8o"
    },
    {
+    "channel": "haebom_studio",
+    "assets": 25,
+    "views": 1141,
+    "likes": 1,
+    "max_views": 922,
+    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
+    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
+    "video_id": "hSB6aIHFz84"
+   },
+   {
     "channel": "elysian",
     "assets": 17,
     "views": 1140,
@@ -4954,16 +4964,6 @@
     "top_title": "나의 처음...ai로 만든 영상입니다.구독자가 아직은작지만 언젠가 1만명 이상이 되는 그날을 꿈꾸며 좋은곡으로 보답하겠습니다♡",
     "top_url": "https://www.youtube.com/shorts/mrM1vql7cVc",
     "video_id": "mrM1vql7cVc"
-   },
-   {
-    "channel": "haebom_studio",
-    "assets": 25,
-    "views": 1139,
-    "likes": 1,
-    "max_views": 922,
-    "top_title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
-    "top_url": "https://www.youtube.com/shorts/hSB6aIHFz84",
-    "video_id": "hSB6aIHFz84"
    }
   ],
   "traffic_proven_top": [
@@ -4973,7 +4973,7 @@
     "title": "이 문자, 누르면 끝? — 피싱 문자 3초 구별법",
     "views": 922,
     "likes": 1,
-    "age_days": 11,
+    "age_days": 12,
     "published_at": "2026-12-20T12:38:09Z",
     "url": "https://www.youtube.com/shorts/hSB6aIHFz84",
     "verdict": "TRAFFIC_PROVEN",
@@ -5400,7 +5400,7 @@
   "funnel": [
    {
     "stage": "TRAFFIC",
-    "value": 6397,
+    "value": 6360,
     "passed": true,
     "note": ""
    },
@@ -5445,7 +5445,7 @@
   "winner_count": 0,
   "revenue_confirmed_count": 0,
   "actual": {
-   "views": 6397,
+   "views": 6360,
    "link_clicks": 0,
    "orders": 0,
    "actual_commission_krw": 0,
