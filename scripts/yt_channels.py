@@ -1172,23 +1172,25 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 def _channel_history(ch_key: str, days: int = DIVERSITY_HISTORY_DAYS) -> list[dict]:
     """최근 N일 이 채널에 실제로 올라간(ok) 기록 — 업로드 장부 + 렌더 장부."""
     cutoff = now() - timedelta(days=days)
-    seen = set()
-    out: list[dict] = []
+    latest: dict[tuple, tuple] = {}
     for src in (_ledger().get("items") or [], (load(RENDERED, {}) or {}).get("items") or []):
         for it in src:
             if it.get("channel") != ch_key or not it.get("ok"):
                 continue
             key = (str(it.get("script") or ""), str(it.get("title") or ""))
-            if key in seen:
-                continue
             try:
                 dt = datetime.fromisoformat(str(it.get("at") or ""))
             except ValueError:
                 continue
-            if dt >= cutoff:
-                seen.add(key)
-                out.append(it)
-    return out
+            if dt < cutoff:
+                continue
+            # 2026-12-31 수리: 같은 (문안, 제목) 은 '가장 최근' 기록만 남긴다.
+            #   예전엔 먼저 만난(가장 오래된) 기록을 남겨, 14일 쿨다운 나이가 실제보다 커졌고
+            #   그 탓에 같은 문안을 몇 시간 뒤 또 올렸다(12-31 마음백과 mb-money-1213-20 두 번).
+            cur = latest.get(key)
+            if cur is None or dt > cur[0]:
+                latest[key] = (dt, it)
+    return [it for _, it in sorted(latest.values(), key=lambda x: x[0])]
 
 
 def _template_title(ch: dict, script: dict) -> str:
@@ -1729,14 +1731,20 @@ def publish(ch_key: str, ch: dict, script: dict) -> dict:
     if os.path.exists(pause):
         why = (load(pause, {}) or {}).get("note") or "업로드 일시중지(data/social-upload-pause.json)"
         return {"ok": False, "stage": "일시중지", "error": why}
+    import platform_rate_guard as G
+    guard_key = guard_key_for(ch_key)
+    # 2026-12-31 수리: 하루 상한·간격·중복은 실패가 아니라 '오늘은 건너뜀'이다(maeum_queue 와 같은 규칙).
+    #   Haebom Studio 는 쿠팡 릴스(00:10 KST)와 'youtube' 하루 1편 자리를 공유해 저녁 회차마다 한도에 걸리는데,
+    #   그걸 실패(exit 1)로 돌려 워크플로가 매일 빨갛게 떴다. 렌더(약 1분)도 아끼도록 한도는 만들기 전에 먼저 본다.
+    pre = G.check(guard_key, source=str(script.get("id") or ""))
+    if not pre.get("ok"):
+        return {"ok": True, "stage": "한도", "skipped": pre.get("reason") or "오늘 상한 도달 — 내일 다시"}
     made = make(ch_key, ch, script)
     if not made.get("ok"):
         return made
-    import platform_rate_guard as G
-    guard_key = guard_key_for(ch_key)
     chk = G.check(guard_key, made["title"], made["desc"], source=str(script.get("id") or ""))
     if not chk.get("ok"):
-        return {"ok": False, "stage": "한도", "error": chk.get("reason")}
+        return {"ok": True, "stage": "한도", "skipped": chk.get("reason") or "오늘 상한 도달 — 내일 다시"}
     import social_publish as SP
     r = SP.youtube_upload(made["video"], made["title"], made["desc"],
                           privacy=(os.environ.get("YT_PRIVACY") or ch.get("privacy") or "private"),
@@ -1954,9 +1962,12 @@ def main() -> int:
             res = make(k, ch, script)
         result["channels"][k] = res
         if res.get("ok"):
-            print(f"[yt] {k} 생성·검증 통과 — {res.get('video') or res.get('url')} "
-                  f"({res.get('seconds')}초, 글자 {res.get('verify', {}).get('frame_ink')}, "
-                  f"오디오 {res.get('verify', {}).get('audio')})")
+            if res.get("skipped"):
+                print(f"[yt] {k} 건너뜀({res.get('stage')}) — {res.get('skipped')}")
+            else:
+                print(f"[yt] {k} 생성·검증 통과 — {res.get('video') or res.get('url')} "
+                      f"({res.get('seconds')}초, 글자 {res.get('verify', {}).get('frame_ink')}, "
+                      f"오디오 {res.get('verify', {}).get('audio')})")
         else:
             result["ok"] = False
             print(f"[yt] {k} 실패({res.get('stage')}) — {res.get('error')}")
