@@ -1,4 +1,4 @@
-/*! 📲 새 아이콘 받기 — 홈 화면 설치 한 번에 (2026-12-12d)
+/*! 📲 새 아이콘 받기 — 홈 화면 설치 한 번에 (2027-01-01a · ✕ 영구닫기/재노출 0건 수정)
  *
  *  · beforeinstallprompt 를 잡아 두었다가 「📲 새 아이콘 받기」를 누르면 바로 설치 창을 띄운다.
  *  · 이미 예전 아이콘이 설치돼 있거나 브라우저가 설치 창을 주지 않으면,
@@ -13,14 +13,21 @@
  *   ③ 카톡·인스타·네이버 등 앱 안 브라우저에서는 설치가 원래 막힌다 → 크롬으로 여는 길을 안내.
  *   ④ 안드로이드 크롬 ⋮ 메뉴에 [앱 설치]가 없으면 이미 설치된 상태라는 설명을 넣었다.
  *
- *  의존성 없음. index.html 에 <script src="icon-install.js?v=20261212d" defer> 한 줄만 추가하면 된다.
+ *  2027-01-01a — "✕ 를 눌러도 안 닫히고 매번 다시 뜬다"는 신고로 손본 곳:
+ *   ① ✕ 를 누르면 localStorage 'nil.dismiss.perm'='1' 영구 저장 + 배너를 DOM 에서 즉시 제거(버전 올려도 재노출 0).
+ *   ② 설치 버튼 클릭·설치 완료(appinstalled/accepted)·standalone 감지 시 'nil.installed.perm'='1' 영구 저장 + 즉시 제거.
+ *   ③ 로드 즉시(DOMContentLoaded 전) 위 영구 키나 standalone 이면 배너를 아예 만들지 않는다.
+ *   ④ PC 일반 브라우저(beforeinstallprompt 없음 · iOS/Android 아님)에서는 배너를 띄우지 않는다.
+ *   ⑤ ✕ 에 click+touchend(중복 방지)·stopPropagation·pointer-events:auto 를 걸어 탭이 항상 먹히게 했다.
+ *
+ *  의존성 없음. index.html 에 <script src="icon-install.js?v=20270101a" defer> 한 줄만 추가하면 된다.
  */
 (function () {
   "use strict";
   if (window.__newIconLoaded) return;
   window.__newIconLoaded = true;
 
-  var V = "20261212d";
+  var V = "20270101a";
   var deferred = null;
   var installed = false;
   var waiting = false;
@@ -35,14 +42,33 @@
     return deferred;
   }
 
-  var KEY_SESSION = "nil.dismiss." + V;
-  var KEY_STANDALONE = "nil.standalone." + V;
+  /* 2027-01-01 · 버전과 무관한 영구 키 — 한 번 닫거나 설치하면 새 버전에서도 다시 뜨지 않는다. */
+  var KEY_DISMISS = "nil.dismiss.perm";
+  var KEY_INSTALLED = "nil.installed.perm";
+  var blockedMem = false;
 
   function store(kind, key, val) {
     try { window[kind].setItem(key, val); } catch (e) {}
   }
   function read(kind, key) {
     try { return window[kind].getItem(key); } catch (e) { return null; }
+  }
+
+  function isBlocked() {
+    if (blockedMem) return true;
+    if (read("localStorage", KEY_DISMISS) === "1") return true;
+    if (read("localStorage", KEY_INSTALLED) === "1") return true;
+    return isStandalone();
+  }
+  function dismissPerm() {
+    blockedMem = true;
+    store("localStorage", KEY_DISMISS, "1");
+    removeBar();
+  }
+  function installPerm() {
+    blockedMem = true;
+    store("localStorage", KEY_INSTALLED, "1");
+    removeBar();
   }
 
   function isStandalone() {
@@ -98,6 +124,9 @@
       ".nil-x{width:26px;height:26px;flex:0 0 auto;border:0;border-radius:999px;cursor:pointer;",
       "background:rgba(255,255,255,.13);color:#FFF6DC;font:700 14px/1 sans-serif;display:grid;place-items:center;padding:0}",
       ".nil-x:hover{background:rgba(255,255,255,.22)}",
+      ".nil-bar,.nil-bar *{pointer-events:auto}",
+      ".nil-x{position:relative;z-index:5;pointer-events:auto!important;touch-action:manipulation;",
+      "-webkit-user-select:none;user-select:none}",
       "@media (max-width:420px){.nil-bar{font-size:12px;gap:7px}}",
       /* 예전 설치 버튼(#installBtn)은 이 띠 하나로 통합한다 */
       "#installBtn{display:none!important}",
@@ -203,17 +232,30 @@
     go.appendChild(e);
     go.appendChild(lbl);
     go.appendChild(badge);
-    go.addEventListener("click", onClick);
+    go.addEventListener("click", function (ev) {
+      try { if (ev) ev.stopPropagation(); } catch (e2) {}
+      onClick(ev);
+    });
 
     var x = document.createElement("button");
     x.type = "button";
     x.className = "nil-x";
     x.setAttribute("aria-label", "설치 안내 닫기");
     x.innerHTML = "&times;";
-    x.addEventListener("click", function () {
-      store("sessionStorage", KEY_SESSION, "1");
-      hideBar();
-    });
+    var lastX = 0;
+    function onX(ev) {
+      try { if (ev) { ev.preventDefault(); ev.stopPropagation(); } } catch (e2) {}
+      var now = Date.now();
+      if (now - lastX < 400) return;
+      lastX = now;
+      dismissPerm();
+    }
+    x.addEventListener("click", onX, { passive: false });
+    x.addEventListener("touchend", onX, { passive: false });
+
+    /* 앱 쪽 클릭/터치 핸들러가 배너 탭을 가로채지 않게 막는다 */
+    bar.addEventListener("click", function (ev) { try { ev.stopPropagation(); } catch (e2) {} });
+    bar.addEventListener("touchend", function (ev) { try { ev.stopPropagation(); } catch (e2) {} }, { passive: true });
 
     bar.appendChild(go);
     bar.appendChild(x);
@@ -240,27 +282,32 @@
     }
   }
 
-  function hideBar() {
+  /* 2027-01-01 — 숨김이 아니라 DOM 에서 완전히 제거한다(옛 hideBar 이름은 호환용). */
+  function removeBar() {
     if (!bar) return;
-    bar.classList.remove("in");
+    var b = bar;
+    bar = null;
+    try { window.removeEventListener("scroll", place); } catch (e) {}
+    try { window.removeEventListener("resize", place); } catch (e) {}
+    try { if (b.parentNode) b.parentNode.removeChild(b); } catch (e) {}
   }
+  function hideBar() { removeBar(); }
 
   function showBar() {
+    /* 영구 닫기 · 설치 · 설치본(standalone) 이면 배너를 아예 만들지 않는다. */
+    if (isBlocked()) { return; }
     if (!document.body) return;
-    if (!isStandalone() && read("sessionStorage", KEY_SESSION) === "1") return;
-    if (isStandalone()) {
-      var today = new Date().toISOString().slice(0, 10);
-      if (read("localStorage", KEY_STANDALONE) === today) return;
-      store("localStorage", KEY_STANDALONE, today);
-    }
+    /* PC 일반 브라우저: 설치 창(beforeinstallprompt)을 띄울 수 없으면 배너를 띄우지 않는다. */
+    if (!deferred && !window.__bip && !isIOS() && !isAndroid()) return;
     buildBar();
     if (bar) bar.classList.add("in");
-    if (isStandalone()) setTimeout(function () { if (bar) hideBar(); }, 12000);
   }
 
   /* -------------------------------------------------------------------- 동작 */
   function onClick() {
     syncBip();
+    /* 설치 버튼을 누른 시점에 영구 저장 + 즉시 제거 — 다음 방문부터 다시 뜨지 않는다. */
+    installPerm();
     if (deferred) { promptInstall(); return; }
     if (isStandalone()) { hardReload(); return; }
     waitForPrompt();
@@ -282,7 +329,10 @@
       waitTimer = 0;
       if (bar) refreshBar();
       syncBip();
-      if (deferred) { toast("준비됐어요. 버튼을 한 번 더 누르면 설치 창이 떠요."); return; }
+      if (deferred) {
+        if (bar) { toast("준비됐어요. 버튼을 한 번 더 누르면 설치 창이 떠요."); return; }
+        promptInstall(); return;
+      }
       openGuide();
     }, 25000);
   }
@@ -295,7 +345,7 @@
       ev.userChoice.then(function (c) {
         if (c && c.outcome === "accepted") {
           installed = true;
-          hideBar();
+          installPerm();
           toast("새 아이콘으로 설치하고 있어요. 홈 화면을 확인해 보세요.");
         } else {
           openGuide();
@@ -465,17 +515,24 @@
     if (waiting) {
       waiting = false;
       if (waitTimer) { clearTimeout(waitTimer); waitTimer = 0; }
-      if (bar) refreshBar();
-      toast("준비됐어요! 버튼을 한 번 더 누르면 설치 창이 떠요.");
+      if (bar) {
+        refreshBar();
+        toast("준비됐어요! 버튼을 한 번 더 누르면 설치 창이 떠요.");
+      } else {
+        /* 설치 버튼을 누른 뒤 배너는 이미 닫혔고 이벤트가 뒤늦게 온 경우 — 바로 설치 창으로 */
+        promptInstall();
+      }
       return;
     }
-    if (bar) refreshBar();
+    if (isBlocked()) return;
+    if (!bar) { showBar(); return; }
+    refreshBar();
   });
 
   window.addEventListener("appinstalled", function () {
     installed = true;
     deferred = null;
-    hideBar();
+    installPerm();
     toast("새 아이콘으로 설치가 끝났어요. 홈 화면을 확인해 보세요.");
   });
 
@@ -497,6 +554,9 @@
   }
 
   function boot() {
+    /* 로드 즉시(DOMContentLoaded 전) 판정 — 설치본이면 영구 설치로 기록하고 끝. */
+    if (isStandalone()) { installPerm(); return; }
+    if (isBlocked()) return;
     ensureSW();
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () { setTimeout(showBar, 600); });
@@ -510,9 +570,12 @@
     version: V,
     get available() { return !!deferred; },
     get standalone() { return isStandalone(); },
+    get blocked() { return blockedMem || isBlocked(); },
     bar: function () { return bar; },
     show: showBar,
     hide: hideBar,
+    dismiss: dismissPerm,
+    install: installPerm,
     guide: openGuide,
     click: onClick
   };
