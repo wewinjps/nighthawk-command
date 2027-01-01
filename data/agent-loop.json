@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T07:23:40+09:00",
+ "updated_at": "2027-01-02T08:19:51+09:00",
  "run": {
-  "id": "53208162441",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53208162441",
+  "id": "53214667786",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53214667786",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -26,38 +26,32 @@
    "title": "선크림 SPF50+ — what to check before buying (3-point comparison)",
    "before": 92,
    "after": 88,
-   "retries": 5,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 — · 검증 gemini-35-flash-lite · 90→90"
+    "교차검수 기록: 쓰기 gemini-31-flash-lite · 비판 aurora-gateway · 검증 gemini-35-flash-lite · 100→100"
    ],
    "missing": [
-    "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목",
+    "제휴 포맷 미달 — 비교 포인트 3개(번호)",
     "레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "gemini-31-flash-lite",
-    "critic_engine": null,
+    "critic_engine": "aurora-gateway",
     "verifier": "gemini-35-flash-lite",
-    "score_draft": 90,
-    "score_after": 90,
+    "score_draft": 100,
+    "score_after": 100,
     "gain": 0,
     "revised": false,
-    "ms": 50425
+    "ms": 47653
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0662-affi-0-12260149",
-   "at": "2026-12-26T11:19:20+09:00",
-   "after": 80,
-   "why": "본문 900자 미만(856자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음), "
-  },
   {
    "id": "pp-20261226-0719-affi-0-12260149",
    "at": "2026-12-26T12:14:39+09:00",
@@ -291,6 +285,12 @@
    "at": "2027-01-02T07:23:40+09:00",
    "after": 88,
    "why": "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목, 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
+  },
+  {
+   "id": "pp-20270102-0242-affi-0-01020401",
+   "at": "2027-01-02T08:19:51+09:00",
+   "after": 88,
+   "why": "제휴 포맷 미달 — 비교 포인트 3개(번호), 레이아웃 미달 — 본문 최상단 대표 이미지가 없음 — 이미지 가능 채널은 필수"
   }
  ],
  "retries": {
@@ -457,7 +457,7 @@
   "pp-20270101-0271-affi-0-01010429": 4,
   "pp-20270102-0058-coup-0-01020057": 2,
   "pp-20270102-0197-coup-0-01020316": 1,
-  "pp-20270102-0242-affi-0-01020401": 5
+  "pp-20270102-0242-affi-0-01020401": 6
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -521,5 +521,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 50.5
+ "secs": 47.7
 }
