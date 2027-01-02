@@ -1,11 +1,11 @@
 {
   "groq-gptoss-20b": {
-    "ok": 327,
+    "ok": 328,
     "fail": 1708,
-    "avg_ms": 915,
-    "last_at": "2027-01-02T12:57:16+09:00",
-    "quality": "같은 구절 되풀이",
-    "last_ok_at": "2027-01-02T12:57:02+09:00",
+    "avg_ms": 916,
+    "last_at": "2027-01-02T21:18:58+09:00",
+    "quality": "ok",
+    "last_ok_at": "2027-01-02T21:18:58+09:00",
     "success_rate": 0.161,
     "last_error": "",
     "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
@@ -19,10 +19,10 @@
     "last_ok_at": "2026-12-26T00:03:59+09:00",
     "success_rate": 0.058,
     "last_at": "2027-01-02T07:22:44+09:00",
-    "last_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
+    "last_error": "",
     "resolved_error": "HTTP 413 {'error': {'message': 'Request too large for model `openai/gpt-oss-safe",
     "resolved": "HTTP 413 요청 크기 초과 — 격리(큰 프롬프트 재호출 안 함)",
-    "resolved_at": "2027-01-01T11:21:25+09:00",
+    "resolved_at": "2027-01-02T21:19:03+09:00",
     "quality": "ok"
   },
   "groq-gptoss-120b": {
@@ -66,12 +66,12 @@
   },
   "gemini-31-flash-lite": {
     "ok": 1575,
-    "fail": 231,
+    "fail": 233,
     "avg_ms": 2796,
     "last_ok_at": "2027-01-02T13:04:33+09:00",
-    "success_rate": 0.872,
-    "last_at": "2027-01-02T13:04:33+09:00",
-    "last_error": "",
+    "success_rate": 0.871,
+    "last_at": "2027-01-02T21:19:03+09:00",
+    "last_error": "같은 구절 되풀이",
     "quality": "같은 구절 되풀이",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
