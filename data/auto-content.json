@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "edition": "2027-01-02",
-  "slot": 1075,
+  "slot": 1130,
   "runner": "github-actions",
   "how": "계산과 공개 데이터만으로 만듭니다. 외부 AI·유료 API·남의 글을 쓰지 않습니다.",
   "notice": "참고용 정보입니다. 투자·세무 판단은 전문가 상담이 필요하고, 실제 금액은 각 서비스 화면이 우선입니다.",
@@ -426,9 +426,9 @@
     "delivered_this_run": 4,
     "carried_this_run": 4,
     "daily_date": "2027-01-02",
-    "daily_total": 88,
-    "runs_today": 22,
-    "rolling_total": 31383,
+    "daily_total": 92,
+    "runs_today": 23,
+    "rolling_total": 31387,
     "rolling_note": "daily_total·rolling_total 은 '회차 × 33건'을 더한 값이라 실제 성과가 아닙니다(화면에 쓰지 않음). 실제 성과는 data/daily-reports/{날짜}.json 의 done(올림·제출)과 produced(고유 카드)로 봅니다."
   },
   "monitor": {
@@ -946,7 +946,7 @@
       ]
     }
   ],
-  "generated_at": "2027-01-02T17:55:19+09:00",
+  "generated_at": "2027-01-02T18:50:26+09:00",
   "pop": {
     "per_run": 3,
     "count_this_run": 0,
@@ -967,24 +967,6 @@
   },
   "global_radar": [
     {
-      "at": "2027-01-02T06:47:29+09:00",
-      "domain": "TOP50 영업",
-      "angle": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
-      "first_step": "사업·마케팅",
-      "why_free": "0원·자체 창작",
-      "where": "https://wewinjps.github.io/moneytools/",
-      "status": "제안"
-    },
-    {
-      "at": "2027-01-02T06:47:29+09:00",
-      "domain": "달러 틈새",
-      "angle": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
-      "first_step": "달러",
-      "why_free": "0원·자체 창작",
-      "where": "https://www.diaflow.io",
-      "status": "제안"
-    },
-    {
       "at": "2027-01-02T07:22:05+09:00",
       "domain": "TOP50 영업",
       "angle": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
@@ -1229,6 +1211,24 @@
     },
     {
       "at": "2027-01-02T17:55:19+09:00",
+      "domain": "달러 틈새",
+      "angle": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
+      "first_step": "달러",
+      "why_free": "0원·자체 창작",
+      "where": "https://www.diaflow.io",
+      "status": "제안"
+    },
+    {
+      "at": "2027-01-02T18:50:26+09:00",
+      "domain": "TOP50 영업",
+      "angle": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
+      "first_step": "사업·마케팅",
+      "why_free": "0원·자체 창작",
+      "where": "https://wewinjps.github.io/moneytools/",
+      "status": "제안"
+    },
+    {
+      "at": "2027-01-02T18:50:26+09:00",
       "domain": "달러 틈새",
       "angle": "🔗 Diaflow Creator Program — 워크플로 템플릿 + 30% 반복 커미션 1건 제출 패키지",
       "first_step": "달러",
@@ -1241,15 +1241,15 @@
   "reports_index": [
     {
       "date": "2027-01-02",
-      "done": 32,
+      "done": 33,
       "done_exec": 4,
-      "done_auto": 22,
+      "done_auto": 23,
       "queued": 18,
       "produced": 24,
       "produced_rounds": 24,
-      "runs": 22,
+      "runs": 23,
       "quality_pass": 24,
-      "updated_at": "2027-01-02T17:55:19+09:00"
+      "updated_at": "2027-01-02T18:50:26+09:00"
     },
     {
       "date": "2027-01-01",
@@ -1518,12 +1518,12 @@
   ],
   "daily_report": {
     "date": "2027-01-02",
-    "updated_at": "2027-01-02T17:55:19+09:00",
+    "updated_at": "2027-01-02T18:50:26+09:00",
     "totals": {
-      "runs": 22,
-      "done": 32,
+      "runs": 23,
+      "done": 33,
       "done_exec": 4,
-      "done_auto": 22,
+      "done_auto": 23,
       "queued": 18,
       "direct_live": 1,
       "blocked_login": 5,
@@ -1978,21 +1978,23 @@
         "title": "POP 틀 카탈로그 갱신 — 전체 162종(이번 회차 신규 0종)",
         "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
         "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
-      }
-    ],
-    "auto": [
+      },
       {
-        "at": "2027-01-02T08:47:17+09:00",
-        "key": "round:2027-01-02:527",
+        "key": "live:2027-01-02:catalog:1130",
+        "at": "2027-01-02T18:50:26+09:00",
         "kind": "자동",
         "actor": "나이트",
         "made_by": "나이트",
-        "bundle": "🤖 무인 회차 반영",
-        "title": "회차 #527 — 자체 앱·채널 17/17곳 응답 정상",
-        "status": "반영 완료",
-        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/53218059553",
-        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
-      },
+        "stage": "발행",
+        "badge": "[나이트] 두뇌→필터→발행 · 카탈로그",
+        "bundle": "🌐 라이브 발행",
+        "status": "갱신 완료",
+        "title": "POP 틀 카탈로그 갱신 — 전체 162종(이번 회차 신규 0종)",
+        "link": "https://wewinjps.github.io/nighthawk-command/pop-catalog.html",
+        "evidence": "data/pop-templates-queue.json → pop-catalog.html 동기화 · 상세 페이지 링크 자동 갱신"
+      }
+    ],
+    "auto": [
       {
         "at": "2027-01-02T09:18:33+09:00",
         "key": "round:2027-01-02:558",
@@ -2124,6 +2126,18 @@
         "status": "반영 완료",
         "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/53274609203",
         "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
+      },
+      {
+        "at": "2027-01-02T18:50:26+09:00",
+        "key": "round:2027-01-02:1130",
+        "kind": "자동",
+        "actor": "나이트",
+        "made_by": "나이트",
+        "bundle": "🤖 무인 회차 반영",
+        "title": "회차 #1130 — 자체 앱·채널 17/17곳 응답 정상",
+        "status": "반영 완료",
+        "link": "https://github.com/wewinjps/nighthawk-command/actions/runs/53280351163",
+        "evidence": "이 회차 결과가 같은 커밋으로 라이브 반영(data/pop-templates-queue.json · data/live-status.json)"
       }
     ],
     "queue": [
@@ -2143,7 +2157,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "배포 완료",
-        "rounds": 17,
+        "rounds": 18,
         "actor": "피클",
         "made_by": "캡틴",
         "link": "https://telegra.ph/견적서거래명세서-자동-생성-엑셀-3종--부가세-자동-12-18",
@@ -2166,7 +2180,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "로그인 필요",
-        "rounds": 18,
+        "rounds": 19,
         "actor": "피클",
         "made_by": "나이트",
         "blocked": "제안 메일",
@@ -2188,7 +2202,7 @@
           "legal": "자체 제작·출처 표기·대가성 고지"
         },
         "status": "업로드 대기",
-        "rounds": 17,
+        "rounds": 18,
         "actor": "피클",
         "made_by": "나이트"
       },
@@ -2456,7 +2470,7 @@
         "score": 88,
         "safety": {},
         "status": "업로드 대기",
-        "rounds": 18,
+        "rounds": 19,
         "actor": "피클",
         "made_by": "캡틴"
       },
@@ -2492,32 +2506,6 @@
       }
     ],
     "runs": [
-      {
-        "at": "2027-01-02T08:47:17+09:00",
-        "slot": 527,
-        "runner": "github-actions",
-        "items": 0,
-        "counts": {
-          "total": 0
-        },
-        "quality": {
-          "scored": 0,
-          "passed": 0,
-          "rate": 0
-        },
-        "bundles": {
-          "① 쿠팡파트너스 2트랙 18종": 0,
-          "② 블로그·티스토리·영문블로그": 0,
-          "③ 유튜브 3채널": 0,
-          "④ 전자책·디지털스토어": 0,
-          "⑤ 고상금 공모전": 0,
-          "⑥ 영업·제휴·B2B": 0,
-          "⑦ 피클 친구추천": 0,
-          "⑧ 글로벌 무인자동화 발굴": 0,
-          "⑩ 글로벌 달러 틈새 7곳": 0,
-          "⑨ 해외 제휴·광고수익 무인화": 0
-        }
-      },
       {
         "at": "2027-01-02T09:18:33+09:00",
         "slot": 558,
@@ -2781,6 +2769,32 @@
       {
         "at": "2027-01-02T17:55:19+09:00",
         "slot": 1075,
+        "runner": "github-actions",
+        "items": 0,
+        "counts": {
+          "total": 0
+        },
+        "quality": {
+          "scored": 0,
+          "passed": 0,
+          "rate": 0
+        },
+        "bundles": {
+          "① 쿠팡파트너스 2트랙 18종": 0,
+          "② 블로그·티스토리·영문블로그": 0,
+          "③ 유튜브 3채널": 0,
+          "④ 전자책·디지털스토어": 0,
+          "⑤ 고상금 공모전": 0,
+          "⑥ 영업·제휴·B2B": 0,
+          "⑦ 피클 친구추천": 0,
+          "⑧ 글로벌 무인자동화 발굴": 0,
+          "⑩ 글로벌 달러 틈새 7곳": 0,
+          "⑨ 해외 제휴·광고수익 무인화": 0
+        }
+      },
+      {
+        "at": "2027-01-02T18:50:26+09:00",
+        "slot": 1130,
         "runner": "github-actions",
         "items": 0,
         "counts": {
