@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T17:04:17+09:00",
+ "updated_at": "2027-01-02T17:56:22+09:00",
  "run": {
-  "id": "53269209448",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53269209448",
+  "id": "53274609203",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53274609203",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -25,41 +25,32 @@
    "id": "pp-20270102-0718-grow-0-01020453",
    "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
    "before": 93,
-   "after": 89,
-   "retries": 5,
+   "after": 94,
+   "retries": 6,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 — · —→—"
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · 93→95"
    ],
    "missing": [
-    "소제목·단계 구분 없음",
-    "본문 링크 1개 — 2개 이상",
-    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다",
-    "창작 완성도 69점(기준 75) — 첫 문장이 길거나 후킹이 없습니다(질문·숫자·충돌로 시작), 감각 묘사·연출 지시가 부족합니다(냄새·소리·빛 또는 구도·조명·편성)"
+    "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
    "from": "quality-gate/재생성",
    "ensemble": {
     "route": "draft→critic→verify",
     "draft_engine": "groq-gptoss-20b",
     "critic_engine": "gemini-31-flash-lite",
-    "verifier": null,
-    "score_draft": null,
-    "score_after": null,
-    "gain": null,
-    "revised": false,
-    "ms": 50107
+    "verifier": "gemini-flash-lite-latest",
+    "score_draft": 93,
+    "score_after": 95,
+    "gain": 2,
+    "revised": true,
+    "ms": 10842
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0891-affi-0-12260149",
-   "at": "2026-12-26T15:25:19+09:00",
-   "after": 86,
-   "why": "본문 1200자 미만(1045자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 본문 링크 1개 — 2개 이상, 제휴 포맷 미달 — 본문 링크 2개 이상(상품·모음)"
-  },
   {
    "id": "pp-20261226-0891-affi-0-12260149",
    "at": "2026-12-26T15:32:34+09:00",
@@ -293,6 +284,12 @@
    "at": "2027-01-02T17:04:17+09:00",
    "after": 89,
    "why": "소제목·단계 구분 없음, 본문 링크 1개 — 2개 이상, 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다, 창작 완성도 69점(기준 75) — 첫 문장이 길거나 후"
+  },
+  {
+   "id": "pp-20270102-0718-grow-0-01020453",
+   "at": "2027-01-02T17:56:22+09:00",
+   "after": 94,
+   "why": "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
   }
  ],
  "retries": {
@@ -460,7 +457,7 @@
   "pp-20270102-0058-coup-0-01020057": 2,
   "pp-20270102-0197-coup-0-01020316": 1,
   "pp-20270102-0242-affi-0-01020401": 10,
-  "pp-20270102-0718-grow-0-01020453": 5
+  "pp-20270102-0718-grow-0-01020453": 6
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -524,5 +521,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 50.2
+ "secs": 10.9
 }
