@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-02T14:53:42+09:00",
+  "updated_at": "2027-01-02T16:07:44+09:00",
   "engines_total": 43,
   "engines_ready": 35,
   "ai": {
@@ -584,16 +584,16 @@
         ],
         "avg_ms": 6371,
         "ok": 5,
-        "fail": 133,
+        "fail": 134,
         "last_error": "재시도 1회 후 실패: 빈 응답(reasoning만 소모)",
         "success_rate": 0.036,
         "last_ok_at": "2026-12-13T10:18:07+09:00",
-        "last_at": "2027-01-02T13:04:13+09:00",
+        "last_at": "2027-01-02T14:55:00+09:00",
         "probe_ms": 2164,
         "probe_at": "2026-12-13T07:15:32+09:00",
         "probe_ok": true,
         "health": "불안정",
-        "score": -609.5,
+        "score": -609.6,
         "rank": 22,
         "speed_ms": 3018,
         "actor": "나이트",
@@ -1212,7 +1212,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2027-01-02T14:53:42+09:00",
+    "updated_at": "2027-01-02T16:07:45+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1251,7 +1251,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
     "heavy_brains": 15,
     "providers": [
       "Aurora",
@@ -1269,24 +1269,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": "2027-01-02T13:58:02+09:00",
+      "at": "2027-01-02T14:55:07+09:00",
       "ok": true,
       "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 2,
+      "brain_count": 1,
       "pool_count": 15,
       "fused_by": {
         "key": "gemini-31-flash-lite"
       },
-      "verify_score": 90,
+      "verify_score": 100,
       "reality_score": null,
-      "ms": 12541,
-      "chars": 1811,
+      "ms": 46225,
+      "chars": 1225,
       "note": "",
       "brains": [
         {
           "provider": "Groq",
           "model": "openai/gpt-oss-20b",
-          "ms": 1633
+          "ms": 1120
         }
       ]
     },
@@ -1297,7 +1297,7 @@
     "mode": "🌍 글로벌 TOP50 수요 레이더",
     "rule": "상업용 콘텐츠·상품 주제는 실시간 베스트셀러·급상승 검색 TOP50 안에서만 고른다.",
     "count": 50,
-    "updated_at": "2027-01-02T09:18:39+09:00",
+    "updated_at": "2027-01-02T16:07:44+09:00",
     "sources": {
       "apple_books_us": 12,
       "apple_books_gb": 12,
@@ -1307,10 +1307,10 @@
       "google_trends_gb": 10,
       "google_trends_jp": 10,
       "google_trends_kr": 10,
-      "amazon_books": 20,
-      "amazon_business": 20,
-      "amazon_selfhelp": 20,
-      "amazon_cooking": 20,
+      "amazon_books": 0,
+      "amazon_business": 0,
+      "amazon_selfhelp": 0,
+      "amazon_cooking": 0,
       "amazon_ai": 0
     },
     "stale": false,
@@ -1318,37 +1318,37 @@
       {
         "id": "fiction",
         "ko": "소설·스토리",
-        "count": 24,
+        "count": 17,
         "rank": 1
       },
       {
         "id": "selfhelp",
         "ko": "자기계발·습관",
-        "count": 7,
+        "count": 2,
         "rank": 2
       },
       {
-        "id": "business",
-        "ko": "사업·마케팅",
-        "count": 7,
+        "id": "health",
+        "ko": "건강·수면",
+        "count": 1,
         "rank": 3
       },
       {
-        "id": "cooking",
-        "ko": "요리·레시피",
-        "count": 4,
+        "id": "kids",
+        "ko": "육아·아이",
+        "count": 1,
         "rank": 4
       },
       {
         "id": "money",
         "ko": "돈·재테크",
-        "count": 2,
+        "count": 0,
         "rank": 5
       },
       {
         "id": "productivity",
         "ko": "생산성·시간관리",
-        "count": 1,
+        "count": 0,
         "rank": 6
       }
     ],
@@ -1371,7 +1371,7 @@
       },
       {
         "rank": 3,
-        "title": "The Calamity Club",
+        "title": "Hollow Bones",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1387,7 +1387,7 @@
       },
       {
         "rank": 5,
-        "title": "Hollow Bones",
+        "title": "The Calamity Club",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1419,7 +1419,7 @@
       },
       {
         "rank": 9,
-        "title": "Harry Potter and the Sorcerer's Stone (Enhanced Edition)",
+        "title": "Murder at the Grand Alpine Hotel",
         "source": "Apple Books 유료 US",
         "themes": [
           "fiction"
@@ -1427,7 +1427,7 @@
       },
       {
         "rank": 10,
-        "title": "Harry Potter and the Philosopher's Stone (Enhanced Edition)",
+        "title": "Every Little Lie",
         "source": "Apple Books 유료 GB",
         "themes": [
           "fiction"
@@ -1437,7 +1437,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2027-01-02T14:53:42+09:00",
+    "at": "2027-01-02T16:07:45+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
