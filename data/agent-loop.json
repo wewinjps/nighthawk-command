@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T17:56:22+09:00",
+ "updated_at": "2027-01-02T18:51:25+09:00",
  "run": {
-  "id": "53274609203",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53274609203",
+  "id": "53280351163",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53280351163",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -25,14 +25,16 @@
    "id": "pp-20270102-0718-grow-0-01020453",
    "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
    "before": 93,
-   "after": 94,
-   "retries": 6,
+   "after": 82,
+   "retries": 7,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · 93→95"
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · —→100"
    ],
    "missing": [
+    "본문 1200자 미만(976자)",
+    "본문 안 링크 없음(주소를 입혀야 합니다)",
     "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
    "from": "quality-gate/재생성",
@@ -41,22 +43,16 @@
     "draft_engine": "groq-gptoss-20b",
     "critic_engine": "gemini-31-flash-lite",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 93,
-    "score_after": 95,
-    "gain": 2,
+    "score_draft": null,
+    "score_after": 100,
+    "gain": null,
     "revised": true,
-    "ms": 10842
+    "ms": 14025
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0891-affi-0-12260149",
-   "at": "2026-12-26T15:32:34+09:00",
-   "after": 88,
-   "why": "레이아웃 미달 — 대표 이미지에 링크가 걸리지 않음 — 이미지를 누르면 바로 구매로 가야 한다"
-  },
   {
    "id": "pp-20261226-1033-affi-0-12260149",
    "at": "2026-12-26T17:31:15+09:00",
@@ -290,6 +286,12 @@
    "at": "2027-01-02T17:56:22+09:00",
    "after": 94,
    "why": "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
+  },
+  {
+   "id": "pp-20270102-0718-grow-0-01020453",
+   "at": "2027-01-02T18:51:25+09:00",
+   "after": 82,
+   "why": "본문 1200자 미만(976자), 본문 안 링크 없음(주소를 입혀야 합니다), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
   }
  ],
  "retries": {
@@ -457,7 +459,7 @@
   "pp-20270102-0058-coup-0-01020057": 2,
   "pp-20270102-0197-coup-0-01020316": 1,
   "pp-20270102-0242-affi-0-01020401": 10,
-  "pp-20270102-0718-grow-0-01020453": 6
+  "pp-20270102-0718-grow-0-01020453": 7
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -521,5 +523,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 10.9
+ "secs": 14.1
 }
