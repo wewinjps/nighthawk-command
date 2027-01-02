@@ -1,21 +1,21 @@
 {
  "schema": 1,
  "build": "2026-12-18-nh-aurora-bridge-1",
- "updated_at": "2027-01-02T21:18:19+09:00",
+ "updated_at": "2027-01-02T22:03:12+09:00",
  "base": "https://donjul-api.onrender.com",
  "admin_auth": "secret",
  "auth_rule": "관리자 PIN 은 GitHub Actions Secret(AURORA_ADMIN_PIN) → 환경변수로만. 기록·출력 0건.",
  "last": {
-  "at": "2027-01-02T21:18:19+09:00",
+  "at": "2027-01-02T22:03:12+09:00",
   "health": {
    "ok": true,
    "status": 200,
-   "ms": 5991,
+   "ms": 6474,
    "build": "2026-12-18-captain-aurora-3.1",
    "os_build": "2026-12-18-aurora-os-3.0",
    "router_version": "3.0",
    "baseline": "BASELINE_V1",
-   "at": "2027-01-02T21:18:19+09:00",
+   "at": "2027-01-02T22:03:12+09:00",
    "hard_budget": 0.0,
    "paid_calls_allowed": false,
    "paid_provider": "BLOCKED",
@@ -29,9 +29,9 @@
   "warm": {
    "ok": true,
    "status": 200,
-   "ms": 240,
+   "ms": 285,
    "warm": true,
-   "at": "2027-01-02 12:18:25",
+   "at": "2027-01-02 13:03:19",
    "build": "2026-12-27-donjul-v2.2-ai-repair",
    "prewarm": {
     "ok": 0,
@@ -42,35 +42,27 @@
   "tick": {
    "ok": true,
    "status": 200,
-   "ms": 9413,
+   "ms": 9498,
    "recovered": 0,
-   "optimizer_at": "2027-01-02T21:18:26+09:00",
+   "optimizer_at": "2027-01-02T22:03:20+09:00",
    "optimizer_runs": 1,
    "providers_weighted": 11
   },
   "selftest": {
-   "ok": true,
+   "ok": false,
    "status": 200,
-   "ms": 1160,
-   "pass": 8,
-   "fail": 0,
+   "ms": 1292,
+   "pass": 7,
+   "fail": 1,
    "skip": 0,
-   "failed": [],
+   "failed": [
+    "browser"
+   ],
    "isolated": [],
-   "took_ms": 609
+   "took_ms": 674
   }
  },
  "history": [
-  {
-   "at": "2027-01-01T12:39:26+09:00",
-   "auth": "secret",
-   "health_ok": true,
-   "warm_ok": true,
-   "tick_ok": true,
-   "recovered": 1,
-   "selftest_ok": true,
-   "selftest_failed": []
-  },
   {
    "at": "2027-01-01T13:44:04+09:00",
    "auth": "secret",
@@ -484,10 +476,22 @@
    "recovered": 0,
    "selftest_ok": true,
    "selftest_failed": []
+  },
+  {
+   "at": "2027-01-02T22:03:12+09:00",
+   "auth": "secret",
+   "health_ok": true,
+   "warm_ok": true,
+   "tick_ok": true,
+   "recovered": 0,
+   "selftest_ok": false,
+   "selftest_failed": [
+    "browser"
+   ]
   }
  ],
  "weights": {
-  "at": "2027-01-02T21:18:26+09:00",
+  "at": "2027-01-02T22:03:20+09:00",
   "runs": 1,
   "weights": {
    "cache": {
