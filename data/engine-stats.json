@@ -1,16 +1,16 @@
 {
   "groq-gptoss-20b": {
     "ok": 325,
-    "fail": 1703,
+    "fail": 1705,
     "avg_ms": 915,
-    "last_at": "2027-01-02T11:05:44+09:00",
+    "last_at": "2027-01-02T11:05:52+09:00",
     "quality": "ok",
     "last_ok_at": "2027-01-02T11:05:44+09:00",
     "success_rate": 0.16,
     "last_error": "",
-    "resolved_error": "너무 짧음(534자)",
-    "resolved": "이후 호출 성공",
-    "resolved_at": "2027-01-02T10:19:02+09:00"
+    "resolved_error": "HTTP 429 {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9ap6bs1e588707j3fa9v8sw` service tier `on_d",
+    "resolved": "일일 무료한도 소진 — 격리 중(재호출 안 함)",
+    "resolved_at": "2027-01-02T11:05:52+09:00"
   },
   "groq-gptoss-safeguard": {
     "ok": 6,
@@ -65,24 +65,24 @@
     "resolved_at": "2026-12-26T14:34:21+09:00"
   },
   "gemini-31-flash-lite": {
-    "ok": 1561,
+    "ok": 1562,
     "fail": 225,
-    "avg_ms": 2818,
-    "last_ok_at": "2027-01-02T11:05:41+09:00",
+    "avg_ms": 2817,
+    "last_ok_at": "2027-01-02T11:05:55+09:00",
     "success_rate": 0.874,
-    "last_at": "2027-01-02T11:05:41+09:00",
+    "last_at": "2027-01-02T11:05:55+09:00",
     "last_error": "",
     "quality": "ok",
     "resolved_error": "같은 구절 되풀이",
     "resolved": "이후 호출 성공"
   },
   "gemini-flash-lite-latest": {
-    "ok": 1571,
+    "ok": 1573,
     "fail": 339,
-    "avg_ms": 2999,
-    "last_ok_at": "2027-01-02T11:05:44+09:00",
+    "avg_ms": 2995,
+    "last_ok_at": "2027-01-02T11:05:56+09:00",
     "success_rate": 0.823,
-    "last_at": "2027-01-02T11:05:44+09:00",
+    "last_at": "2027-01-02T11:05:56+09:00",
     "last_error": "",
     "resolved_error": "JSON 아님",
     "resolved": "이후 호출 성공",
