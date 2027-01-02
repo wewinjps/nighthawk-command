@@ -545,21 +545,126 @@
   "": {
    "status": "needs_review",
    "reason": "missing_id_or_pg",
-   "batch": "08",
-   "at": "2027-01-02T17:48:54+09:00",
-   "pg_id": 39397,
-   "title_ko": "유령 호텔: 현대 베네치아의 미스터리",
+   "batch": "10",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 1061,
+   "title_ko": "신화와 신화를 만든 사람들",
    "title_en": "",
-   "death_year": 1889,
+   "death_year": null,
    "year": null
+  },
+  "EN_211": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 974,
+   "title_ko": "비밀요원",
+   "title_en": ""
+  },
+  "EN_214": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 447,
+   "title_ko": "거리의 소녀 매기",
+   "title_en": ""
+  },
+  "EN_215": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 972,
+   "title_ko": "악마의 사전",
+   "title_en": ""
+  },
+  "EN_227": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 1450,
+   "title_ko": "폴리아나",
+   "title_en": ""
+  },
+  "EN_229": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 271,
+   "title_ko": "검은 말의 일생 (블랙 뷰티)",
+   "title_en": ""
+  },
+  "EN_230": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 40426,
+   "title_ko": "키다리 아저씨",
+   "title_en": ""
+  },
+  "EN_241": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 3207,
+   "title_ko": "리바이어던",
+   "title_en": ""
+  },
+  "EN_242": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:51:38+09:00",
+   "pg_id": 7370,
+   "title_ko": "통치론",
+   "title_en": ""
+  },
+  "EN_250": {
+   "status": "gated",
+   "batch": "11",
+   "pg_id": 9662,
+   "title_ko": "인간 지성에 관한 탐구",
+   "title_en": "",
+   "author": "David Hume",
+   "year": null,
+   "death_year": 1951,
+   "rights": {
+    "us_pd": true,
+    "kr_pd": true
+   },
+   "words": 55721,
+   "chapters": 14,
+   "sha256": "647459bc720d0fe0",
+   "source_url": "https://www.gutenberg.org/cache/epub/9662/pg9662.txt",
+   "applied": false,
+   "at": "2027-01-02T21:52:45+09:00",
+   "library_id": "pg-09662",
+   "queue_id": ""
+  },
+  "EN_353": {
+   "status": "rejected",
+   "reason": "dup_library_catalog",
+   "batch": "11",
+   "at": "2027-01-02T21:52:45+09:00",
+   "pg_id": 1424,
+   "title_ko": "래크런트 성",
+   "title_en": ""
   }
  },
- "pg_ids": {},
+ "pg_ids": {
+  "9662": "EN_250"
+ },
  "batches": {
   "01": {
    "status": "source_missing",
    "error": "릴리스 미러에 없음: Haebom_B_KO_Library_Batch_01_package.zip",
-   "at": "2027-01-02T17:48:54+09:00"
+   "at": "2027-01-02T21:51:37+09:00"
   },
   "02": {
    "status": "done",
@@ -623,13 +728,41 @@
    "review": 10,
    "fetch_failed": 0,
    "at": "2027-01-02T17:48:54+09:00"
+  },
+  "09": {
+   "status": "done",
+   "books_total": 10,
+   "gated": 0,
+   "rejected": 0,
+   "review": 10,
+   "fetch_failed": 0,
+   "at": "2027-01-02T21:51:38+09:00"
+  },
+  "10": {
+   "status": "done",
+   "books_total": 10,
+   "gated": 0,
+   "rejected": 0,
+   "review": 10,
+   "fetch_failed": 0,
+   "at": "2027-01-02T21:51:38+09:00"
+  },
+  "11": {
+   "status": "done",
+   "books_total": 10,
+   "gated": 1,
+   "rejected": 9,
+   "review": 0,
+   "fetch_failed": 0,
+   "at": "2027-01-02T21:51:38+09:00"
   }
  },
- "updated_at": "2027-01-02T17:48:54+09:00",
+ "updated_at": "2027-01-02T21:52:45+09:00",
  "counters": {
-  "gated": 0,
-  "rejected": 60,
-  "review": 10,
+  "gated": 1,
+  "rejected": 69,
+  "review": 30,
   "fetch_failed": 0
- }
+ },
+ "gutendex": {}
 }
