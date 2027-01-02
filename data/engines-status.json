@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-02T13:57:13+09:00",
+  "updated_at": "2027-01-02T14:53:42+09:00",
   "engines_total": 43,
   "engines_ready": 35,
   "ai": {
@@ -1212,7 +1212,7 @@
   },
   "premium": {
     "schema": 1,
-    "updated_at": "2027-01-02T13:57:13+09:00",
+    "updated_at": "2027-01-02T14:53:42+09:00",
     "axes": {
       "성능": {
         "엔진": 24,
@@ -1251,7 +1251,7 @@
   "supercompute": {
     "schema": 1,
     "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
+    "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
     "heavy_brains": 15,
     "providers": [
       "Aurora",
@@ -1269,22 +1269,24 @@
     ],
     "rule": "기획·공모전·고퀄리티 글·복잡한 문제 해결 = 슈퍼컴 앙상블 / 단순·반복·메타 작업 = 경량 단일 경로(속전속결)",
     "last": {
-      "at": null,
+      "at": "2027-01-02T13:58:02+09:00",
       "ok": true,
-      "mode": "🧠 초안 1개 + 독립 교차검증(95)",
-      "brain_count": 1,
-      "pool_count": 2,
-      "fused_by": null,
-      "verify_score": null,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 2,
+      "pool_count": 15,
+      "fused_by": {
+        "key": "gemini-31-flash-lite"
+      },
+      "verify_score": 90,
       "reality_score": null,
-      "ms": 9359,
-      "chars": null,
-      "note": "초안이 1개뿐이라 융합을 건너뜀 — 독립 검증·현실성 관문은 통과",
+      "ms": 12541,
+      "chars": 1811,
+      "note": "",
       "brains": [
         {
           "provider": "Groq",
-          "model": "openai/gpt-oss-120b",
-          "ms": 2149
+          "model": "openai/gpt-oss-20b",
+          "ms": 1633
         }
       ]
     },
@@ -1435,7 +1437,7 @@
   },
   "self_heal": {
     "schema": 1,
-    "at": "2027-01-02T13:57:13+09:00",
+    "at": "2027-01-02T14:53:42+09:00",
     "loop": "Nighthawk Autopilot(공개 저장소 Actions = 무료) · Apps Script 펄스 5분 · 피클 크레딧 0",
     "engine_autotune": {
       "demoted": [
