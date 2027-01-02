@@ -1,38 +1,53 @@
 {
   "schema": 1,
-  "updated_at": "2027-01-02T09:19:53+09:00",
+  "updated_at": "2027-01-02T09:20:53+09:00",
   "mode": "🧠 슈퍼컴 앙상블 (MoA Fusion)",
-  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
+  "badge": "[나이트] 두뇌→필터 · 🧠 슈퍼컴 앙상블 (1개 두뇌 융합)",
   "last": {
-    "at": "2027-01-02T09:19:53+09:00",
-    "ok": false,
-    "mode": "🧠 슈퍼컴 앙상블 (2개 두뇌 융합)",
-    "brain_count": 2,
-    "pool_count": 2,
+    "at": "2027-01-02T09:20:53+09:00",
+    "ok": true,
+    "mode": "draft→critic→verify(2모델 교차검수)",
+    "brain_count": 1,
+    "pool_count": 15,
     "fused_by": {
-      "key": "groq-gptoss-20b",
-      "provider": "Groq",
-      "model": "openai/gpt-oss-20b"
+      "key": null
     },
-    "verify_score": 88,
-    "reality_score": 40,
-    "ms": 7406,
-    "chars": 1580,
-    "note": "검수 88점 · 현실성 40점 · 보안 True — 기준(85점) 미달로 발행 보류",
+    "verify_score": 100,
+    "reality_score": null,
+    "ms": 55937,
+    "chars": 1513,
+    "note": "",
     "brains": [
-      {
-        "provider": "Groq",
-        "model": "openai/gpt-oss-20b",
-        "ms": 1097
-      },
       {
         "provider": "Google",
         "model": "gemini-3.1-flash-lite",
-        "ms": 2877
+        "ms": 2684
       }
     ]
   },
   "history": [
+    {
+      "at": "2027-01-02T09:20:53+09:00",
+      "ok": true,
+      "mode": "draft→critic→verify(2모델 교차검수)",
+      "brain_count": 1,
+      "pool_count": 15,
+      "fused_by": {
+        "key": null
+      },
+      "verify_score": 100,
+      "reality_score": null,
+      "ms": 55937,
+      "chars": 1513,
+      "note": "",
+      "brains": [
+        {
+          "provider": "Google",
+          "model": "gemini-3.1-flash-lite",
+          "ms": 2684
+        }
+      ]
+    },
     {
       "at": "2027-01-02T09:19:53+09:00",
       "ok": false,
@@ -538,28 +553,6 @@
           "provider": "Google",
           "model": "gemini-3.1-flash-lite",
           "ms": 2897
-        }
-      ]
-    },
-    {
-      "at": "2027-01-02T05:52:51+09:00",
-      "ok": true,
-      "mode": "draft→critic→verify(2모델 교차검수)",
-      "brain_count": 1,
-      "pool_count": 12,
-      "fused_by": {
-        "key": "aurora-gateway"
-      },
-      "verify_score": 90,
-      "reality_score": null,
-      "ms": 27269,
-      "chars": 1662,
-      "note": "",
-      "brains": [
-        {
-          "provider": "Google",
-          "model": "gemini-3.1-flash-lite",
-          "ms": 2898
         }
       ]
     }
