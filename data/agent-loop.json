@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "updated_at": "2027-01-02T14:55:07+09:00",
+ "updated_at": "2027-01-02T16:08:44+09:00",
  "run": {
-  "id": "53256305533",
-  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53256305533",
+  "id": "53263621211",
+  "url": "https://github.com/wewinjps/nighthawk-command/actions/runs/53263621211",
   "event": "schedule",
   "speed_mode": "standard",
   "max_parallel": 8
@@ -25,17 +25,15 @@
    "id": "pp-20270102-0718-grow-0-01020453",
    "title": "TOP50 사업·마케팅 — 판매처·제휴 3곳 접촉 카드",
    "before": 93,
-   "after": 75,
-   "retries": 3,
+   "after": 94,
+   "retries": 4,
    "outcome": "재시도 상한(3회) — 보류",
    "did": [
     "AI 재작성(미달 항목 겨냥·draft→critic→verify)",
-    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · 100→100"
+    "교차검수 기록: 쓰기 groq-gptoss-20b · 비판 gemini-31-flash-lite · 검증 gemini-flash-lite-latest · 95→100"
    ],
    "missing": [
-    "본문 1200자 미만(931자)",
-    "소제목·단계 구분 없음",
-    "본문 안 링크 없음(주소를 입혀야 합니다)",
+    "본문 1200자 미만(1131자)",
     "레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
    ],
    "from": "quality-gate/재생성",
@@ -44,22 +42,16 @@
     "draft_engine": "groq-gptoss-20b",
     "critic_engine": "gemini-31-flash-lite",
     "verifier": "gemini-flash-lite-latest",
-    "score_draft": 100,
+    "score_draft": 95,
     "score_after": 100,
-    "gain": 0,
-    "revised": false,
-    "ms": 46225
+    "gain": 5,
+    "revised": true,
+    "ms": 11935
    }
   }
  ],
  "open": [],
  "closed": [
-  {
-   "id": "pp-20261226-0891-affi-0-12260149",
-   "at": "2026-12-26T15:07:03+09:00",
-   "after": 88,
-   "why": "본문 1200자 미만(1188자), 소제목 2개 — 3개 이상으로 나눠 페이지 호흡을 주세요, 제휴 포맷 미달 — 비교 포인트 3개(번호), 섹션 제목, 레이아웃 미달 — 본문 최"
-  },
   {
    "id": "pp-20261226-0891-affi-0-12260149",
    "at": "2026-12-26T15:16:40+09:00",
@@ -293,6 +285,12 @@
    "at": "2027-01-02T14:55:07+09:00",
    "after": 75,
    "why": "본문 1200자 미만(931자), 소제목·단계 구분 없음, 본문 안 링크 없음(주소를 입혀야 합니다), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
+  },
+  {
+   "id": "pp-20270102-0718-grow-0-01020453",
+   "at": "2027-01-02T16:08:44+09:00",
+   "after": 94,
+   "why": "본문 1200자 미만(1131자), 레이아웃 보완 — 대표 이미지 없음 — 넣으면 클릭률이 올라간다"
   }
  ],
  "retries": {
@@ -460,7 +458,7 @@
   "pp-20270102-0058-coup-0-01020057": 2,
   "pp-20270102-0197-coup-0-01020316": 1,
   "pp-20270102-0242-affi-0-01020401": 10,
-  "pp-20270102-0718-grow-0-01020453": 3
+  "pp-20270102-0718-grow-0-01020453": 4
  },
  "avoid": {
   "제휴 포맷 미달 — 누구에게 맞고 누구에게는 비추, 섹션 제목": {
@@ -524,5 +522,5 @@
    "last": "2026-12-15T13:19:41+09:00"
   }
  },
- "secs": 46.3
+ "secs": 12.0
 }
