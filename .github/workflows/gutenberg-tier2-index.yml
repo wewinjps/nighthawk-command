@@ -1,0 +1,85 @@
+name: Gutenberg Tier 2 Index (전권 ~7.8만 · 주 1회 갱신)
+
+# 🌍 나이트·새벽(GitHub Actions 0원) — Tier 2: 구텐베르크 전권 경량 카탈로그 색인
+#   · 공식 pg_catalog.csv(약 21MB)를 **회차당 1회**만 내려받아(UA HaebomLibraryIndexer/1.0) Text 전권을 색인한다.
+#     (Gutendex 전체 페이지 2,495쪽 크롤 금지 — 필요할 때 책 1권씩 온디맨드만)
+#   · 원문·표지는 저장소에 넣지 않는다 → GitHub Pages 1GB 한도 회피. 색인만 약 12MB(실측 78,572권 · 102샤드).
+#   · 권리 구분 메타: us = Project Gutenberg 수록(미국 PD 전제), kr = 저자 사망연도 + 70년(한국, 기준 2027 → 1956년 이하).
+#     kr_pd=0 인 책은 리더에서 출처 링크만(전체 열람 금지). 사망연도 미상은 자동으로 kr_pd=0.
+#   · 산출: haebom-library/data/pg-index/manifest.json + shards/*.json → haebom-library main 에 커밋·푸시.
+#     리더 UI 연결(Tier 2 패널)은 haebom-library 프런트 작업 1건(다음 단계) — 데이터부터 주 1회 자동 갱신.
+#   · 비밀값은 env 로만. NIGHTHAWK_CI_PAT 는 haebom-library push 권한(실측 admin)을 이미 보유.
+on:
+  schedule:
+    - cron: "40 19 * * 0"      # 월 04:40 KST (UTC 일 19:40)
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "시험용 권수 제한 (0 = 전권)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gutenberg-tier2-index
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  NIGHTHAWK_CI_PAT: ${{ secrets.NIGHTHAWK_CI_PAT }}
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: haebom-library 클론 (NIGHTHAWK_CI_PAT)
+        run: |
+          set +x
+          git clone --depth 1 "https://x-access-token:${NIGHTHAWK_CI_PAT}@github.com/wewinjps/haebom-library.git" build/haebom-library
+          git -C build/haebom-library config user.name nighthawk-autopilot
+          git -C build/haebom-library config user.email 41898282+github-actions[bot]@users.noreply.github.com
+
+      - name: 주간 색인 갱신 (pg_catalog.csv 1회 요청)
+        id: idx
+        env:
+          LIMIT: ${{ github.event.inputs.limit }}
+        run: |
+          LIM="$LIMIT"; [ -z "$LIM" ] && LIM="0"
+          python3 scripts/gutenberg_tier2_index.py --library-repo build/haebom-library --limit "$LIM" | tee "$RUNNER_TEMP/tier2.json"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("data/pg-index/manifest.json")) if False else None
+          try:
+              m = json.load(open("build/haebom-library/data/pg-index/manifest.json"))
+              print("### Gutenberg Tier 2 색인 갱신")
+              print(f"- 책 {m['counts']['books']:,}권 · 언어 {m['counts']['languages']} · kr_pd {m['counts']['kr_pd']:,} / 확인필요 {m['counts']['kr_check']:,}")
+              print(f"- 샤드 {len(m['shards'])}개 · 색인 {m['total_index_bytes']/1024/1024:.1f}MB (Pages 1GB 한도 대비 {m['total_index_bytes']/1024/1024/1024*100:.1f}%)")
+              print(f"- 원본 pg_catalog.csv {m['source_bytes']:,}B · 요청 1회 · 갱신 {m['generated_at']}")
+          except Exception as e:
+              print("- 요약 실패:", e)
+          PY
+
+      - name: haebom-library 커밋·푸시 (data/pg-index)
+        run: |
+          cd build/haebom-library
+          git add -A data/pg-index 2>/dev/null || true
+          if git diff --cached --quiet; then echo "변경 없음(동일 색인)"; exit 0; fi
+          git commit -m "chore(pg-index): Tier 2 구텐베르크 전권 색인 주간 갱신 $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "푸시 성공 (시도 ${i})"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "::warning::haebom-library 푸시 실패 — 다음 주 갱신에 다시 시도"

@@ -421,6 +421,10 @@ IMPORTANT_FLAGS = ("paid_payment", "ad_spend", "contract", "financial_transactio
                    "account_security_change", "phone_call", "legal_liability")
 IMPORTANT_WORDS = ("공모전", "브랜드", "유료", "계약", "달러 틈새", "제안 메일", "외주", "B2B", "입점 제안")
 WAITING_ST = ("대기", "보류", PICKLE_REVIEW_STATUS)
+# 2027-01-02 수리 — 종료된 카드(폐기·종결·완료)가 MAX_ITEMS(60) 자리를 차지해 새 카드가 같은 회차에
+#   '파일 상한 초과'로 보관되던 문제(실측: 폐기 50 + 종결 3 + ready 5 가 60칸을 점유). 종료 카드는
+#   아래 시간만 보여주고 보관한다 — 활성 대기열 자리를 되찾고, 카운트(pending)도 실제 대기만 세게 한다.
+TERMINAL_KEEP_HOURS = {"폐기": 2, "종결": 2, "완료": 24}
 
 
 def quality_score_of(it: dict) -> float | None:
@@ -569,8 +573,15 @@ def _stale_why(x: dict, now: datetime) -> str:
     """이 대기 카드를 지금 보관해야 하는 이유(없으면 빈 문자열).
 
     '대기(피클검수)'도 같은 기준으로 본다 — 36시간 넘게 검수되지 않은 초안은 새 카드로 교체한다.
+    2027-01-02: 종료 카드(폐기·종결·완료)도 일정 시간이 지나면 보관해 활성 대기열 자리를 되찾는다.
     """
-    if x.get("status") not in ("대기", PICKLE_REVIEW_STATUS):
+    st = str(x.get("status") or "")
+    if st in TERMINAL_KEEP_HOURS:
+        age_h = (now.timestamp() - _ts(x.get("created_at"))) / 3600 if _ts(x.get("created_at")) else 0
+        if age_h > TERMINAL_KEEP_HOURS[st]:
+            return f"종료 카드({st}) 정리 — {int(age_h)}시간 경과(활성 대기열 상한 보호)"
+        return ""
+    if st not in ("대기", PICKLE_REVIEW_STATUS):
         return ""
     # 마감이 지난 공모전 카드는 접수할 수 없다 → 보관(근거로 남긴다)
     if x.get("category") == "contest" and x.get("deadline"):
@@ -842,7 +853,7 @@ def build(content: dict | None = None) -> dict:
                         "id": apid, "created_at": now.isoformat(timespec="seconds"),
                         "status": "승인대기",          # '대기'가 아니다 — 자동 발행 대상이 아니다
                         "platform": "🏆 대표 승인 대기(제출 금지)", "platform_key": "ceo_approval",
-                        "bundle": it.get("kind") or cat, "category": cat,
+                        "bundle": it.get("kind") or cat, "category": cat, "field": str(it.get("field") or ""),
                         "actor": "대표", "made_by": "나이트", "priority": 0, "urgent": True,
                         "title": title0, "body": _body(it, "대표 승인 뒤 사람이 제출·게시", "ceo_approval"),
                         "tags": _tags(it), "link": it.get("url") or "",
@@ -957,9 +968,15 @@ def build(content: dict | None = None) -> dict:
             if (key, title) in seen_key:
                 continue
             live_url = _live_url_for(it, title, live_idx) if (cat in AUTO_DIRECT_CATS and not it.get("platform_override")) else ""
+            src_key = f"{cat}:{it.get('id')}"
             pid = f"pp-{date.replace('-', '')}-{slot:04d}-{cat[:4]}-{pi}-" \
                   f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}"
             if live_url:
+                # 2027-01-02 수리 — 같은 카드의 자동 라이브 기록을 회차마다 새 id 로 또 쌓지 않는다
+                #   (auto-content 에 남은 카드가 매 회차 새 완료 레코드를 만들어 대기열을 채우던 문제).
+                if any(v.get("platform_key") == "live_direct" and str(v.get("source") or "") == src_key
+                       for v in old.values()):
+                    break
                 # 자동으로 라이브 배포된 카드 — 대기열 대신 '완료' 한 줄로 기록하고 다음 카드로.
                 dpid = f"pp-{date.replace('-', '')}-{slot:04d}-{cat[:4]}-live-" \
                        f"{re.sub(r'[^a-z0-9]+', '', str(it.get('id') or ''))[-8:] or 'x'}"
@@ -967,7 +984,8 @@ def build(content: dict | None = None) -> dict:
                     old[dpid] = {
                         "id": dpid, "created_at": now.isoformat(timespec="seconds"),
                         "status": "완료", "platform": "자동 발행 페이지(Pages)", "platform_key": "live_direct",
-                        "bundle": it.get("kind") or cat, "category": cat, "actor": "나이트",
+                        "bundle": it.get("kind") or cat, "category": cat, "field": str(it.get("field") or ""),
+                        "actor": "나이트",
                         "made_by": "나이트", "priority": PRIORITY.get(cat, 9), "urgent": False,
                         "title": title, "body": _body(it, "자동 발행 — 사이트 가이드 페이지로 배포"),
                         "tags": _tags(it), "link": live_url, "how": "자동(코드가 발행)",
@@ -1032,6 +1050,7 @@ def build(content: dict | None = None) -> dict:
                 "platform_key": key,
                 "bundle": it.get("kind") or cat,
                 "category": cat,
+                "field": str(it.get("field") or ""),
                 # 담당 주체 — 마무리(외부 로그인·게시·제출)는 피클, 기획·검수는 캡틴, 무인 제작은 나이트.
                 "actor": "피클",
                 "made_by": _made_by(cat),

@@ -235,6 +235,13 @@ def is_gated(item: dict) -> bool:
 
 
 def gate_of(item: dict) -> dict:
+    # 2027-01-02 P1: 문학 에디션(classics)은 문학 전용 게이트(쪽수·EPUB·표지·가격·AI고지·정직 제목)로 평가한다.
+    try:
+        import gumroad_gate_profiles as GPROF
+        if GPROF.profile_of(item) == "classics":
+            return GPROF.check_classics_item(item)
+    except Exception as e:                                   # noqa: BLE001
+        return {"ok": False, "missing": [f"gate profile 오류: {type(e).__name__}: {e}"], "score": 0}
     if not is_gated(item):
         return {"ok": True, "skipped": True, "missing": []}
     if EG is None:
@@ -447,6 +454,7 @@ def main() -> int:
     ap.add_argument("--enhance", action="store_true", help="이미 게시된 상품의 판매 페이지를 고급화")
     ap.add_argument("--rebuild-covers", action="store_true", help="기존 cover 를 지우고 다시 첨부")
     ap.add_argument("--max", type=int, default=1)
+    ap.add_argument("--only", default="", help="쉼표로 지정한 큐 id 만 대상(게이트 선통과분만 발행할 때)")
     a = ap.parse_args()
 
     tok = token()
@@ -455,6 +463,9 @@ def main() -> int:
     q = load(QUEUE, {"items": []})
     all_items = q.get("items") or []
     cands = [x for x in all_items if str(x.get("id") or "") not in done_map]
+    _only = {s.strip() for s in (getattr(a, "only", "") or "").split(",") if s.strip()}
+    if _only:
+        cands = [x for x in cands if str(x.get("id")) in _only]
 
     if a.gate:
         if EG is None:

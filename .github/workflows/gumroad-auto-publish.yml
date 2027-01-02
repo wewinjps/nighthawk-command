@@ -1,0 +1,303 @@
+name: Gumroad Auto Publish (Haebom · 0원 무인)
+
+# 🔁 나이트·새벽(GitHub Actions 0원) — Gumroad 무인 자동 발행
+#   · 하루 2회(09:10 / 21:10 KST) · 회차당 최대 1~2건 · 하루 성공 2건이면 그날은 더 발행하지 않는다.
+#   · 순서: 시크릿 확인(없으면 조용히 skip) → P1 패치 확인 → 구 ebook_gate 감사(--gate, 참고)
+#           → 자산 스테이징(저장소 assets → WS/products) → 프로파일 게이트 선통과(classics/ebook)
+#           → scripts/gumroad_publish.py --publish --max N --only <통과분> → 결과 검증
+#           → data/gumroad-publish.json "만" 커밋(실패 시 summary + exit 1 정직).
+#   · 비밀값은 GUMROAD_ACCESS_TOKEN 하나뿐이며 env 로만 들어오고 로그·저장소에 쓰지 않는다. 비용 0원(공식 API).
+#   · ⏰ 시크릿 미설정 시 이 워크플로는 조용히 skip(exit 0)한다. 등록은 저장소 → Settings → Secrets and variables → Actions.
+#     ⚠️ 등록용 `NIGHTHAWK_SECRETS_PAT`(Secrets RW · nighthawk-command · **만료 2027-01-12**)은 Actions 에 넣지 않는다 —
+#        만료 전에 GUMROAD_ACCESS_TOKEN 등록을 끝내고, 만료 뒤 재등록은 GitHub 웹 UI 또는 새 fine-grained PAT 로 한다.
+#   · 필요한 저장소 파일(P1 이관, nighthawk-command 에 먼저 올라가 있어야 함):
+#       scripts/gumroad_publish.py                ← patches/gumroad_publish_gate_profile.patch 적용본
+#       scripts/gumroad_gate_profiles.py          ← 이 키트 scripts/
+#       scripts/gumroad_stage_assets.py           ← 이 키트 scripts/
+#       .github/workflows/gumroad-auto-publish.yml ← 이 파일
+#     ⚠️ 문학 에디션(queue id gb-*, hg-*)은 기존 실용서용 ebook_gate 로는 구조상 통과 불가(실측 score 40)라
+#        프로파일 게이트(classics)를 쓴다. 구 ebook_gate 감사는 참고 기록으로만 남긴다.
+on:
+  schedule:
+    - cron: "10 0,12 * * *"      # 09:10 · 21:10 KST (UTC 00:10 · 12:10)
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "이번 회차 발행 상한 (1~2)"
+        type: choice
+        default: "1"
+        options: ["1", "2"]
+      dry_run:
+        description: "true = 게이트·스테이징·dry 검증만 (실제 업로드·로그 커밋 안 함)"
+        type: choice
+        default: "false"
+        options: ["false", "true"]
+      enhance:
+        description: "true = 신규 발행 대신 기존 상품 페이지 고급화(--enhance)"
+        type: choice
+        default: "false"
+        options: ["false", "true"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gumroad-auto-publish
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 (Pillow · pypdf · reportlab)
+        run: python -m pip install --quiet --disable-pip-version-check pillow pypdf reportlab
+
+      - name: 시크릿 확인 — 없으면 조용히 skip
+        id: secret
+        run: |
+          if [ -z "${GUMROAD_ACCESS_TOKEN}" ]; then
+            echo "have=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### Gumroad 자동 발행 — SKIPPED (시크릿 미설정)"
+              echo "- \`GUMROAD_ACCESS_TOKEN\` 이 없어 아무 것도 하지 않았습니다(값은 출력하지 않음)."
+              echo "- 등록: nighthawk-command → Settings → Secrets and variables → Actions → New repository secret"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::GUMROAD_ACCESS_TOKEN 미설정 — 조용히 건너뜁니다."
+          else
+            echo "have=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: P1 이관 파일·패치 확인
+        if: steps.secret.outputs.have == 'true'
+        run: |
+          ok=1
+          grep -q "GPROF\|gate_profile" scripts/gumroad_publish.py || ok=0
+          grep -q -- "--only" scripts/gumroad_publish.py || ok=0
+          test -f scripts/gumroad_gate_profiles.py || ok=0
+          test -f scripts/gumroad_stage_assets.py || ok=0
+          if [ "$ok" != "1" ]; then
+            echo "::error::P1 이관 파일/패치 없음 — gumroad_publish.py 패치 + gumroad_gate_profiles.py + gumroad_stage_assets.py 를 먼저 올려라"
+            echo "### ❌ FAILED — P1 패치 미적용" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: 입력값 · 하루 상한 확인
+        id: cfg
+        run: |
+          IN_MAX="${{ github.event.inputs.max }}"; [ -z "$IN_MAX" ] && IN_MAX="1"
+          case "$IN_MAX" in 1|2) ;; *) IN_MAX="1" ;; esac
+          IN_DRY="${{ github.event.inputs.dry_run }}"; [ -z "$IN_DRY" ] && IN_DRY="false"
+          IN_ENH="${{ github.event.inputs.enhance }}"; [ -z "$IN_ENH" ] && IN_ENH="false"
+          TODAY_OK=$(python3 - <<'PY'
+          import json, datetime
+          try:
+              d = json.load(open('data/gumroad-publish.json'))
+              day = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).strftime('%Y-%m-%d')
+              print(int((d.get('days') or {}).get(day, 0)))
+          except Exception:
+              print(0)
+          PY
+          )
+          CAP="true"; [ "$TODAY_OK" -ge 2 ] && CAP="false"
+          echo "max=$IN_MAX" >> "$GITHUB_OUTPUT"
+          echo "dry=$IN_DRY" >> "$GITHUB_OUTPUT"
+          echo "enh=$IN_ENH" >> "$GITHUB_OUTPUT"
+          echo "today_ok=$TODAY_OK" >> "$GITHUB_OUTPUT"
+          echo "cap_ok=$CAP" >> "$GITHUB_OUTPUT"
+          echo "start=$(date -u -d '+9 hours' +%Y-%m-%dT%H:%M)" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Gumroad 자동 발행 — 시작"
+            echo "- 모드: max=\`$IN_MAX\` · dry=\`$IN_DRY\` · enhance=\`$IN_ENH\` · 오늘 성공 $TODAY_OK/2"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 구 ebook_gate 감사 (--gate, 참고 기록 — 발행 조건은 아래 프로파일 게이트)
+        if: steps.secret.outputs.have == 'true'
+        id: legacygate
+        run: |
+          set +e
+          python3 scripts/gumroad_publish.py --gate > "$RUNNER_TEMP/gumroad-legacy-gate.txt" 2>&1
+          rc=$?
+          set -e
+          echo "legacy_gate_rc=$rc" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
+          import json
+          try:
+              d = json.load(open('data/ebook-gate.json'))
+              print(f"- 구 `ebook_gate` 감사(참고·실용서 기준): 통과 {d.get('passed')}/{d.get('count')} — 문학 에디션은 프로파일 게이트로 심사")
+          except Exception:
+              print("- 구 `ebook_gate` 감사(참고): 기록 없음")
+          PY
+
+      - name: 자산 스테이징 (저장소 자산 → WS/products) [신규 발행]
+        if: steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false'
+        run: |
+          python3 scripts/gumroad_stage_assets.py --max "${{ steps.cfg.outputs.max }}" --report data/gumroad-stage.json
+
+      - name: 프로파일 게이트 선통과 (classics/ebook) — 통과분만 발행 [신규 발행]
+        if: steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false'
+        id: gate
+        run: |
+          python3 scripts/gumroad_gate_profiles.py --select --max "${{ steps.cfg.outputs.max }}" \
+            --stage data/gumroad-stage.json --write data/gumroad-gate-profiles.json --github-output
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
+          import json
+          try:
+              d = json.load(open('data/gumroad-gate-profiles.json'))
+              print(f"- 프로파일 게이트: 후보 {d.get('candidates')} · 통과 {len(d.get('eligible') or [])} {d.get('eligible')}")
+              for r in d.get('results') or []:
+                  if not r.get('ok'):
+                      print(f"  - ❌ `{r['id']}` ({r['profile']}) {r.get('score')}/100 — 누락: {', '.join(r.get('missing') or [])}")
+          except Exception:
+              pass
+          PY
+
+      - name: 발행 (--publish --max N --only 게이트통과분) [신규 발행]
+        if: >-
+          steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false' &&
+          steps.gate.outputs.eligible != '0' && steps.cfg.outputs.cap_ok == 'true'
+        id: pub
+        env:
+          IN_DRY: ${{ steps.cfg.outputs.dry }}
+          IN_MAX: ${{ steps.cfg.outputs.max }}
+          IDS: ${{ steps.gate.outputs.eligible_ids }}
+        run: |
+          set +e
+          if [ "$IN_DRY" = "true" ]; then
+            python3 scripts/gumroad_publish.py --dry --max "$IN_MAX" --only "$IDS"
+          else
+            python3 scripts/gumroad_publish.py --publish --max "$IN_MAX" --only "$IDS"
+          fi
+          echo "publish_rc=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 기존 상품 고급화 (--enhance) [선택]
+        if: steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'true'
+        id: enh
+        run: |
+          set +e
+          python3 scripts/gumroad_publish.py --enhance --max "${{ steps.cfg.outputs.max }}"
+          echo "enhance_rc=$?" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: 결과 검증 · 정직한 요약 (신규 기록만)
+        if: >-
+          steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false' &&
+          steps.gate.outputs.eligible != '0' && steps.cfg.outputs.cap_ok == 'true'
+        id: verify
+        env:
+          IDS: ${{ steps.gate.outputs.eligible_ids }}
+          START: ${{ steps.cfg.outputs.start }}
+          IN_DRY: ${{ steps.cfg.outputs.dry }}
+          PUB_RC: ${{ steps.pub.outputs.publish_rc }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          ids = [x for x in (os.environ.get("IDS") or "").split(",") if x]
+          dry = os.environ.get("IN_DRY") == "true"
+          rc = int(os.environ.get("PUB_RC") or "0")
+          log = json.load(open("data/gumroad-publish.json"))
+          start = (os.environ.get("START") or "")[:16]
+          new = [i for i in (log.get("items") or []) if str(i.get("id")) in ids and str(i.get("at") or "")[:16] >= start]
+          ok = [i for i in new if i.get("ok") and not i.get("dry")]
+          bad = [i for i in new if (not i.get("ok")) and not i.get("dry")]
+          lines = ["### Gumroad 자동 발행 결과"]
+          for i in new:
+              mark = "✅" if i.get("ok") else "❌"
+              lines.append(f"- {mark} `{i.get('id')}` · {str(i.get('title') or '')[:70]} → {i.get('url') or i.get('error', '')[:140]}")
+          if not new:
+              lines.append(f"- ⚠️ 새 기록 없음 (publish rc={rc}, dry={dry})")
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write("\n".join(lines) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"new_ok={len(ok)}\nnew_bad={len(bad)}\n")
+          if dry:
+              print("dry-run 완료 — 업로드·커밋 없음")
+              sys.exit(0)
+          if rc != 0 or bad or not ok:
+              print(f"::error::발행 실패 또는 신규 성공 기록 없음 (rc={rc}, ok={len(ok)}, bad={len(bad)})")
+              sys.exit(1)
+          PY
+
+      - name: 상한 도달 안내 (발행 생략)
+        if: steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false' && steps.cfg.outputs.cap_ok == 'false'
+        run: |
+          echo "### Gumroad 자동 발행 — SKIPPED (오늘 성공 2건 도달)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::오늘 하루 상한(2건) 도달 — 다음 회차(21:10 또는 내일 09:10 KST)에 이어서."
+
+      - name: 통과 후보 없음 안내 (발행 생략)
+        if: >-
+          steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false' &&
+          steps.gate.outputs.eligible == '0' && steps.cfg.outputs.cap_ok == 'true'
+        run: |
+          echo "### Gumroad 자동 발행 — SKIPPED (게이트 선통과 후보 0건)" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::게이트를 통과한 후보가 없어 발행하지 않았습니다(위 누락 항목 참고)."
+
+      - name: 결과 커밋 — data/gumroad-publish.json 만
+        if: >-
+          steps.secret.outputs.have == 'true' && steps.cfg.outputs.enh == 'false' &&
+          steps.cfg.outputs.dry == 'false' && steps.gate.outputs.eligible != '0' &&
+          steps.cfg.outputs.cap_ok == 'true' && steps.verify.outcome == 'success'
+        shell: bash
+        run: |
+          set -u
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          if git diff --quiet -- data/gumroad-publish.json; then
+            echo "바뀐 기록 없음"; exit 0
+          fi
+          git add -- data/gumroad-publish.json
+          git commit -m "chore(gumroad): 자동 발행 기록 $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}" || true
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              for f in $(git diff --name-only --diff-filter=U); do
+                if [ "$f" = "data/gumroad-publish.json" ]; then
+                  # 같은 파일 충돌: 양쪽 items 를 합쳐 기록을 잃지 않는다.
+                  python3 - <<'PY'
+          import json, subprocess
+          def show(stage):
+              try:
+                  return json.loads(subprocess.check_output(["git", "show", f":{stage}:data/gumroad-publish.json"]))
+              except Exception:
+                  return {}
+          ours, theirs = show(2), show(3)
+          items = {}
+          for src in (theirs, ours):
+              for x in (src.get("items") or []):
+                  items[(x.get("at"), x.get("id"), bool(x.get("ok")), x.get("product_id"), bool(x.get("dry")))] = x
+          out = dict(ours or theirs)
+          out["items"] = sorted(items.values(), key=lambda x: str(x.get("at") or ""), reverse=True)[:120]
+          days = {}
+          for src in (theirs, ours):
+              for d, n in (src.get("days") or {}).items():
+                  days[d] = max(int(days.get(d, 0)), int(n))
+          out["days"] = days
+          out["updated_at"] = max(str(ours.get("updated_at") or ""), str(theirs.get("updated_at") or ""))
+          open("data/gumroad-publish.json", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+          PY
+                else
+                  git checkout --theirs "$f" 2>/dev/null || git checkout --ours "$f" 2>/dev/null || true
+                fi
+                git add "$f" 2>/dev/null || true
+              done
+              if ! GIT_EDITOR=true git rebase --continue; then
+                git rebase --abort 2>/dev/null || true
+                sleep $((i * 3)); continue
+              fi
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "푸시 성공 (시도 ${i})"; exit 0
+            fi
+            sleep $((i * 3))
+          done
+          echo "::warning::gumroad-publish.json 푸시 실패 — 발행은 이미 끝났고 기록은 다음 회차에 다시 남습니다"

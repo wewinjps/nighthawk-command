@@ -563,3 +563,17 @@ python3 scripts/test_parallel_speedup.py --n 6   # 카드 6장 순차 vs 병렬(
 - 실행: `python3 scripts/revenue_centers.py --selftest` · `--scan --offline` · `--status` · `--decide <id> approved|revise|rejected` · `--revenue <id> <원> --verified`
 - 시험: `python3 scripts/test_revenue_centers.py` (네트워크 0 · 6 tests) · preflight 체크 `10개 무인수익센터 · 1천 업무` 추가.
 - 관제 API(돈줄서버): `/api/aurora/centers`(관리자) · `/api/aurora/centers/public` · `/api/aurora/centers/scan` · `/api/aurora/centers/<id>/decision` · `/api/aurora/centers/<id>/revenue` · `/api/aurora/echo-fleet` · 본사 홈 `captain-command/hq.html`.
+
+## ⚙️ 나이트·새벽 무인 책 자동화 이관 (2027-01-02) — Gumroad 무인 발행 · Tier 1 수화 · Tier 2 색인
+
+무인 책 파이프라인을 GitHub Actions(0원)로 옮긴 이관 키트를 적용했다.
+
+- `.github/workflows/gumroad-auto-publish.yml` — 09:10·21:10 KST · 회차 1~2건 · 하루 성공 2건 상한. `GUMROAD_ACCESS_TOKEN` 시크릿이 없으면 조용히 skip(exit 0). 문학 에디션은 `scripts/gumroad_gate_profiles.py`(classics 100점: PDF 100쪽+ · EPUB · 표지/썸네일 · $2.99~$9.99 · 4섹션 · 위생(AI 고지) · 정직한 오디오 표기 · PD 출처) 선통과분만 `scripts/gumroad_publish.py --publish --only` 로 발행하고 `data/gumroad-publish.json` 만 커밋한다.
+- `.github/workflows/gemini-book-hydrate.yml` — 4시간마다 Tier 1 `Batch_01~69` 수화(소스: 릴리스 미러 tag `gemini-batches` → Drive `drive.readonly`). 소스가 없으면 rc=2 → SKIPPED(exit 0).
+- `.github/workflows/gutenberg-tier2-index.yml` — 주 1회(월 04:40 KST) 구텐베르크 전권 경량 색인을 `haebom-library` 에 커밋.
+- 신규 스크립트: `scripts/gumroad_gate_profiles.py` · `scripts/gumroad_stage_assets.py` · `scripts/hydrate_runner.py` · `scripts/gutenberg_tier2_index.py` · `data/haebom-exclusions.json`. `scripts/gumroad_publish.py` 에 `gate_profile=classics` 분기와 `--only` 를 추가했다.
+
+### ⚠️ 시크릿 · 만료 주의
+- **`GUMROAD_ACCESS_TOKEN` 은 아직 GitHub Actions Secret 에 없다**(2027-01-02 실측: 32개 목록에 없음). 등록: 저장소 → Settings → Secrets and variables → Actions → New repository secret (vault 의 `GUMROAD_ACCESS_TOKEN` 값). 등록 전까지 gumroad-auto-publish 는 조용히 skip 한다.
+- **`NIGHTHAWK_SECRETS_PAT` 은 2027-01-12 에 만료된다**(Secrets: Read and write · nighthawk-command 1개 저장소 전용). Actions 에 넣지 않는다. 시크릿 등록은 만료 전에 끝내고, 이후 필요하면 GitHub 웹 UI 또는 새 fine-grained PAT 로 한다.
+- `GOOGLE_REFRESH_TOKEN` 은 scope `blogger` 단독이라 Drive 수화에 쓸 수 없다 → `GOOGLE_DRIVE_REFRESH_TOKEN`(`drive.readonly`) 등록 또는 릴리스 미러(`gemini-batches`) 사용.

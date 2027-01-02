@@ -1,0 +1,247 @@
+name: Haebom Gemini Book Hydrate (Tier 1 · Batch_01~69)
+
+# 📚 나이트·새벽(GitHub Actions 0원) — 제미나이 Batch_01~69 압축팩 무인 수화
+#   · 한 회차에 N배치(기본 3) → manifest 파싱 → 4중 중복·권리·브랜드 게이트 → Project Gutenberg 원문 수화
+#     (1.5초 간격 · 전용 UA · 타임아웃) → 콘텐츠 게이트 → state.json 영속 커밋
+#   · 통과분만: [ko] haebom-library(한국어 우선 도서관 — 한국어 완역 전에는 '영문 원문·한국어 해설 가이드'로 정직 표기)
+#              [global] haebom-books 허브(data/catalog-auto.json + 마커 카드) + data/gumroad-queue.json(hg-*, gate_profile=classics)
+#   · 순서: KO 크론(:13) → GLOBAL 크론(:43) 이라 같은 배치를 먼저 KO 가 도서관에 올린 뒤 GLOBAL 이 판매 큐에 올린다.
+#   · 수화 소스 우선순위(auto): ① 릴리스 미러(tag gemini-batches, GITHUB_TOKEN) ② Google Drive(drive.readonly 필요)
+#     ③ 로컬폴더(테스트). 소스가 없으면(rc=2) 조용히 SKIPPED(notice+summary, exit 0) — 설정 전 스케줄 실패 메일 0건.
+#   · 비밀값은 env 로만 들어오고 로그·저장소에 쓰지 않는다. 비용 0원(무료 API·무료 다운로드).
+#   · 실측 주의(2027-01-02): GOOGLE_REFRESH_TOKEN 의 scope 는 blogger 단독 → Drive 수화에는
+#       GOOGLE_DRIVE_REFRESH_TOKEN(drive.readonly) 이 따로 필요하거나, Pickle 이 배치 zip(~50KB/개, 메타만)을
+#       nighthawk-command 릴리스 tag `gemini-batches` 에 미러 업로드하면 된다(코드 변경 0).
+on:
+  schedule:
+    - cron: "13 */4 * * *"      # KO(내 도서관) 4시간마다 — KST 01:13, 05:13, …
+    - cron: "43 */4 * * *"      # GLOBAL(글로벌 허브·Gumroad 큐) 4시간마다 — KST 01:43, 05:43, …
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "ko = 한국어 우선 도서관 / global = 글로벌 허브 + Gumroad 큐"
+        type: choice
+        default: "ko"
+        options: ["ko", "global"]
+      max_batches:
+        description: "이번 회차 배치 수 (1~6)"
+        required: false
+        default: "3"
+      source:
+        description: "auto = 릴리스 미러 → Drive 순 / release / drive"
+        type: choice
+        default: "auto"
+        options: ["auto", "release", "drive"]
+      delay:
+        description: "Gutenberg 요청 간 예절 간격(초)"
+        required: false
+        default: "1.5"
+      no_fetch:
+        description: "true = 원문 다운로드 없이 메타 게이트만(시험)"
+        type: choice
+        default: "false"
+        options: ["false", "true"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: haebom-gemini-hydrate
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  NIGHTHAWK_CI_PAT: ${{ secrets.NIGHTHAWK_CI_PAT }}
+  GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+  GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+  GOOGLE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  GOOGLE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+
+jobs:
+  hydrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 의존성 (Pillow · reportlab · pypdf)
+        run: python -m pip install --quiet --disable-pip-version-check pillow reportlab pypdf
+
+      - name: 에디션 · 입력값 결정
+        id: cfg
+        run: |
+          ED="${{ github.event.inputs.edition }}"
+          if [ -z "$ED" ]; then
+            if [ "${{ github.event.schedule }}" = "13 */4 * * *" ]; then ED="ko"; else ED="global"; fi
+          fi
+          MB="${{ github.event.inputs.max_batches }}"; [ -z "$MB" ] && MB="3"
+          case "$MB" in 1|2|3|4|5|6) ;; *) MB="3" ;; esac
+          SRC="${{ github.event.inputs.source }}"; [ -z "$SRC" ] && SRC="auto"
+          DLY="${{ github.event.inputs.delay }}"; [ -z "$DLY" ] && DLY="1.5"
+          NF="${{ github.event.inputs.no_fetch }}"; [ -z "$NF" ] && NF="false"
+          echo "edition=$ED" >> "$GITHUB_OUTPUT"
+          echo "max_batches=$MB" >> "$GITHUB_OUTPUT"
+          echo "source=$SRC" >> "$GITHUB_OUTPUT"
+          echo "delay=$DLY" >> "$GITHUB_OUTPUT"
+          echo "no_fetch=$NF" >> "$GITHUB_OUTPUT"
+          echo "state=data/gemini-hydrate-state-$ED.json" >> "$GITHUB_OUTPUT"
+          echo "### Haebom Gemini 수화 — 시작 (edition=$ED · 배치 $MB · source=$SRC · delay=${DLY}s)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 대상 저장소 클론 (haebom-library · haebom-books) — NIGHTHAWK_CI_PAT
+        run: |
+          set +x
+          git clone --depth 1 "https://x-access-token:${NIGHTHAWK_CI_PAT}@github.com/wewinjps/haebom-library.git" build/haebom-library
+          git clone --depth 1 "https://x-access-token:${NIGHTHAWK_CI_PAT}@github.com/wewinjps/haebom-books.git" build/haebom-books
+          for r in build/haebom-library build/haebom-books; do
+            git -C "$r" config user.name nighthawk-autopilot
+            git -C "$r" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          done
+
+      - name: 수화 실행 (다운로드 → 게이트 → 원문 → 산출물 → state)
+        id: run
+        env:
+          EDITION: ${{ steps.cfg.outputs.edition }}
+          MAXB: ${{ steps.cfg.outputs.max_batches }}
+          SRC: ${{ steps.cfg.outputs.source }}
+          DLY: ${{ steps.cfg.outputs.delay }}
+          NF: ${{ steps.cfg.outputs.no_fetch }}
+          STATE: ${{ steps.cfg.outputs.state }}
+        run: |
+          set +e
+          EXTRA=""
+          [ "$NF" = "true" ] && EXTRA="--no-fetch"
+          python3 scripts/hydrate_runner.py run \
+            --edition "$EDITION" --max-batches "$MAXB" --delay "$DLY" --source "$SRC" \
+            --library-repo build/haebom-library --state "$STATE" --out build/hydrate $EXTRA
+          rc=$?
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" = "2" ]; then
+            {
+              echo "### 수화 — SKIPPED (수화 소스 사용 불가)"
+              echo "- 릴리스 미러(tag \`gemini-batches\`)에 배치 zip 업로드 또는 \`GOOGLE_DRIVE_REFRESH_TOKEN\`(drive.readonly) 등록 후 자동 시작됩니다."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::notice::수화 소스 없음 — 이번 회차는 건너뜁니다(설정 전 스케줄 실패 방지)."
+            exit 0
+          fi
+          exit $rc
+
+      - name: 산출물 반영 (apply — 도서관/허브/큐, 멱등)
+        if: steps.run.outputs.rc == '0'
+        id: apply
+        env:
+          EDITION: ${{ steps.cfg.outputs.edition }}
+          STATE: ${{ steps.cfg.outputs.state }}
+        run: |
+          if [ "$EDITION" = "ko" ]; then
+            python3 scripts/hydrate_runner.py apply --edition ko --out build/hydrate \
+              --library-repo build/haebom-library --state "$STATE"
+          else
+            python3 scripts/hydrate_runner.py apply --edition global --out build/hydrate \
+              --hub-repo build/haebom-books --queue data/gumroad-queue.json --state "$STATE"
+          fi
+
+      - name: 도서관 반영 커밋·푸시 (haebom-library) [ko]
+        id: pushlib
+        if: steps.run.outputs.rc == '0' && steps.cfg.outputs.edition == 'ko'
+        run: |
+          cd build/haebom-library
+          git add -A data/reader-ko data/catalog.json assets/covers 2>/dev/null || true
+          if git diff --cached --quiet; then echo "도서관 변경 없음"; echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "feat(library): Haebom Gemini Batch 자동 수화 $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "pushed=$ok" >> "$GITHUB_OUTPUT"
+          [ "$ok" = "1" ] || echo "::warning::haebom-library 푸시 실패 — 다음 회차에 재반영(state applied 롤백)"
+
+      - name: 허브 반영 커밋·푸시 (haebom-books) [global]
+        id: pushhub
+        if: steps.run.outputs.rc == '0' && steps.cfg.outputs.edition == 'global'
+        run: |
+          cd build/haebom-books
+          git add -A data/catalog-auto.json index.html assets 2>/dev/null || true
+          if git diff --cached --quiet; then echo "허브 변경 없음"; echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "feat(hub): Haebom Gemini Batch 자동 수화 $(date -u +%Y-%m-%dT%H:%MZ)"
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then ok=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "pushed=$ok" >> "$GITHUB_OUTPUT"
+          [ "$ok" = "1" ] || echo "::warning::haebom-books 푸시 실패 — 다음 회차에 재반영(state applied 롤백)"
+
+      - name: 반영 실패 시 applied 롤백 (다음 회차 재적용 보장)
+        if: steps.run.outputs.rc == '0' && steps.apply.outcome == 'success'
+        env:
+          EDITION: ${{ steps.cfg.outputs.edition }}
+          STATE: ${{ steps.cfg.outputs.state }}
+          PUSHLIB: ${{ steps.pushlib.outputs.pushed }}
+          PUSHHUB: ${{ steps.pushhub.outputs.pushed }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          edition = os.environ["EDITION"]
+          pushed = os.environ.get("PUSHLIB") if edition == "ko" else os.environ.get("PUSHHUB")
+          if pushed == "1":
+              print("반영 성공 — 롤백 없음"); sys.exit(0)
+          p = os.environ["STATE"]
+          st = json.load(open(p))
+          n = 0
+          for b in (st.get("books") or {}).values():
+              if b.get("applied"):
+                  b["applied"] = False; n += 1
+          json.dump(st, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(f"applied 롤백 {n}건 — 다음 회차에 다시 반영")
+          PY
+
+      - name: state · queue 커밋 (nighthawk-command)
+        if: steps.run.outputs.rc == '0'
+        env:
+          EDITION: ${{ steps.cfg.outputs.edition }}
+          STATE: ${{ steps.cfg.outputs.state }}
+        run: |
+          set -u
+          git config user.name nighthawk-autopilot
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -- "$STATE" || true
+          if [ "$EDITION" = "global" ]; then git add -- data/gumroad-queue.json 2>/dev/null || true; fi
+          if git diff --cached --quiet; then echo "nighthawk 변경 없음"; exit 0; fi
+          git commit -m "chore(hydrate): Gemini Batch 수화 state $(date -u +%Y-%m-%dT%H:%MZ) [$EDITION]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "푸시 성공 (시도 ${i})"; exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 3))
+          done
+          echo "::warning::state 푸시 실패 — 다음 회차에 다시 시도"
+
+      - name: 회차 요약
+        if: always()
+        env:
+          EDITION: ${{ steps.cfg.outputs.edition }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY" || true
+          import json, os
+          ed = os.environ.get("EDITION") or "?"
+          p = f"build/hydrate/{ed}/report.json"
+          try:
+              r = json.load(open(p))
+              print(f"- 결과: 수화 {r.get('gated', 0)} · 거절 {r.get('rejected', 0)} · 보류 {r.get('review', 0)} · 원문실패 {r.get('fetch_failed', 0)} · (source={r.get('source')})")
+              for k, v in (r.get("batches") or {}).items():
+                  print(f"  - Batch_{k}: {v.get('status')} · 통과 {v.get('gated', 0)} / 거절 {v.get('rejected', 0)} / 보류 {v.get('review', 0)} / 실패 {v.get('fetch_failed', 0)}")
+          except Exception:
+              print("- 이번 회차 산출물 없음")
+          PY
